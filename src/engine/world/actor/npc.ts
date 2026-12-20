@@ -1,3 +1,4 @@
+import type { CacheRef } from '@engine/config/cache-refs';
 import { findNpc, npcDefinition } from '@engine/config/config-handler';
 import type { BlockWalk, NpcDetails } from '@engine/config/npc-config';
 import { NpcSpawn } from '@engine/config/npc-spawn-config';
@@ -307,7 +308,7 @@ export class Npc extends Actor {
     }
 
     public async tick(): Promise<void> {
-        super.tick();
+        await super.tick();
 
         return new Promise<void>(resolve => {
             resolve();
@@ -373,11 +374,11 @@ export class Npc extends Actor {
 
     /**
      * Plays a sound at the Npc's location for all nearby players.
-     * @param soundId The ID of the sound effect.
+     * @param sound The sound effect: the 435's by number, a mod's by key.
      * @param plays How many times it plays back to back: once by default.
      */
-    public playSound(soundId: number, plays: number = 1): void {
-        activeWorld.playLocationSound(this.position, this.instance.instanceId, soundId, plays);
+    public playSound(sound: CacheRef, plays: number = 1): void {
+        activeWorld.playLocationSound(this.position, this.instance.instanceId, sound, plays);
     }
 
     /**

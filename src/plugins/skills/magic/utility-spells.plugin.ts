@@ -1,0 +1,349 @@
+import type { buttonActionHandler } from '@engine/action/pipe/button.action';
+import type { MagicOnItemAction } from '@engine/action/pipe/magic-on-item.action';
+import type { MagicOnObjectAction } from '@engine/action/pipe/magic-on-object.action';
+import type { MagicOnWorldItemAction } from '@engine/action/pipe/magic-on-world-item.action';
+import { findItem, widgets } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
+import type { ContentPlugin } from '@engine/plugins/plugin.types';
+import { activeWorld } from '@engine/world';
+import type { Player } from '@engine/world/actor/player/player';
+import { hasLineOfSight } from '@engine/world/map/line-of-sight';
+import { type CombatSpell, canCast, consumeRunes } from '@plugins/combat/core/spells';
+import { widgetButtonIds } from '@plugins/skills/smithing/smelting-constants';
+import * as data from '../../../../data/config/utility-spells.json';
+
+/**
+ * The standard spellbook's spells that are not for fighting: alchemy, enchanting jewellery, Superheat Item,
+ * Telekinetic Grab, charging orbs and Bones to Bananas (data/config/utility-spells.json, from Lost City 377). Each
+ * checks its level and runes as a combat spell does (a staff supplying its element), and spends them as one.
+ */
+
+interface Convert {
+    from: string | null;
+    to: string;
+    animation: number;
+    graphic: number;
+    sound: string;
+}
+
+interface UtilitySpell {
+    key: string;
+    button: number;
+    level: number;
+    runes: Record<string, number>;
+    experience: number;
+    converts?: Convert[];
+    obelisk?: string;
+    wrongItem?: string;
+    unstrung?: { item: string; message: string };
+}
+
+const spells = data.spells as unknown as Record<string, UtilitySpell>;
+const SPELLBOOK = data.widget;
+const show = data.presentation;
+/** The height of a cast graphic over the caster (2004Scape's spotanim_pl(…, 92, 0)). */
+const CAST_HEIGHT = 92;
+
+/** The spell as the combat code's rune and level checks read one. */
+const asCast = (spell: UtilitySpell): CombatSpell =>
+    ({
+        key: spell.key,
+        name: spell.key,
+        button: spell.button,
+        level: spell.level,
+        runes: spell.runes,
+        experience: spell.experience,
+        graphics: { impact: -1 },
+    }) as CombatSpell;
+
+/** The cast as it shows: the caster's animation, the graphic over them, the sound. */
+const castLook = (player: Player, animation: number, graphic: number, sound: string | number): void => {
+    player.playAnimation(animation);
+    player.playGraphics({ id: graphic, height: CAST_HEIGHT });
+    player.playSound(sound);
+};
+
+/** A spell cast: its runes spent, its XP given, and its look. */
+const cast = (player: Player, spell: UtilitySpell, animation: number, graphic: number, sound: string | number): void => {
+    consumeRunes(player, asCast(spell));
+    player.skills.addExp('magic', spell.experience);
+    castLook(player, animation, graphic, sound);
+};
+
+const backToSpellbook = (player: Player): void => {
+    player.interfaceState.closeAllSlots();
+};
+
+/** A spell's delay before the next cast, as 2004Scape's p_delay(n): n + 1 ticks. */
+const pause = (player: Player, pDelay: number): void => {
+    player.delayManager.applyDelay(pDelay + 1);
+};
+
+const keyOf = (itemId: number): string => findItem(itemId)?.key ?? '';
+
+/** The runes a spell needs, counted with the one being spent on it (alchemy on the very runes it takes). */
+const enoughLeftWith = (player: Player, spell: UtilitySpell, itemId: number): boolean => {
+    const key = keyOf(itemId);
+    const needed = spell.runes[key];
+    if (needed !== undefined && player.inventory.amount(itemId) - needed < 1) {
+        player.sendMessage(`You do not have enough ${findItem(itemId)?.name.replace(/ rune$/, '')} Runes to cast this spell.`);
+        return false;
+    }
+    return true;
+};
+
+/** Low and High Level Alchemy: the item into four or six tenths of its value in coins. */
+const alchemy =
+    (spell: UtilitySpell, share: number, look: { animation: number; graphic: number; sound: number }, pDelay: number) =>
+    ({ player, item, itemSlot }: MagicOnItemAction): void => {
+        backToSpellbook(player);
+        if (!canCast(player, asCast(spell)) || !enoughLeftWith(player, spell, item.itemId)) {
+            return;
+        }
+        if (item.itemId === gameId('rs:coins')) {
+            player.sendMessage('Coins are already made of gold.');
+            return;
+        }
+        const value = findItem(item.itemId)?.value ?? 0;
+        const coins = Math.max(Math.floor((value * share) / 10), 1);
+        cast(player, spell, look.animation, look.graphic, look.sound);
+        if (item.amount > 1) {
+            player.inventory.set(itemSlot, { ...item, amount: item.amount - 1 });
+        } else {
+            player.removeItem(itemSlot);
+        }
+        player.giveItem({ itemId: gameId('rs:coins'), amount: coins });
+        pause(player, pDelay);
+    };
+
+/** The enchantments: a ring or strung amulet of the spell's gem into its enchanted kind. */
+const enchant =
+    (spell: UtilitySpell) =>
+    ({ player, item, itemSlot }: MagicOnItemAction): void => {
+        if (!canCast(player, asCast(spell))) {
+            return;
+        }
+        const key = keyOf(item.itemId);
+        const convert = spell.converts?.find(each => each.from === key);
+        if (!convert) {
+            if (spell.unstrung && spell.unstrung.item === key) {
+                player.sendMessage(spell.unstrung.message);
+            }
+            if (spell.wrongItem) {
+                player.sendMessage(spell.wrongItem);
+            }
+            return;
+        }
+        const name = (findItem(item.itemId)?.name ?? '').toLowerCase();
+        player.inventory.set(itemSlot, { itemId: gameId(convert.to), amount: 1 });
+        cast(player, spell, convert.animation, convert.graphic, convert.sound);
+        player.sendMessage(
+            key === 'rs:dragonstone_ammy:1702'
+                ? 'You successfully enchant the dragonstone amulet.'
+                : `You successfully enchant the ${name}.`,
+        );
+        pause(player, 1);
+    };
+
+/** The bars by the ore that goes into them, from Smithing's furnace table. */
+const barsByOre = new Map([...widgetButtonIds.values()].map(smeltable => [smeltable.bar.ingredients[0].itemId, smeltable.bar] as const));
+
+/** Superheat Item: an ore, with its coal, into a bar on the spot, with the Smithing XP of smelting it. */
+const superheat =
+    (spell: UtilitySpell) =>
+    ({ player, item }: MagicOnItemAction): void => {
+        backToSpellbook(player);
+        if (!canCast(player, asCast(spell))) {
+            return;
+        }
+        let bar = barsByOre.get(item.itemId);
+        if (!bar) {
+            player.playSound(show.superheat.failSound);
+            player.playGraphics({ id: show.superheat.failGraphic, height: CAST_HEIGHT });
+            player.sendMessage('You need to cast superheat item on ore.');
+            return;
+        }
+        // Iron with coal to hand, and the level for it, goes to steel
+        const steel = [...barsByOre.values()].find(each => each.barId === gameId('rs:steel_bar'));
+        if (
+            item.itemId === gameId('rs:iron_ore') &&
+            steel &&
+            player.inventory.amount(gameId('rs:coal')) > 1 &&
+            player.skills.getLevel('smithing') >= 30
+        ) {
+            bar = steel;
+        }
+        const barName = findItem(bar.barId)?.name ?? 'bar';
+        if (player.skills.getLevel('smithing') < bar.requiredLevel) {
+            player.sendMessage(
+                `You need a smithing level of at least ${bar.requiredLevel} to smelt ${barName.replace(/ bar$/, '').toLowerCase()}.`,
+            );
+            return;
+        }
+        if (bar.ingredients.some(ingredient => player.inventory.amount(ingredient.itemId) < ingredient.amount)) {
+            const missingOre = show.superheat.missingOre as Record<string, string>;
+            player.sendMessage(missingOre[findItem(bar.barId)?.key ?? ''] ?? `You don't have the ores to make a ${barName.toLowerCase()}.`);
+            return;
+        }
+        cast(player, spell, show.superheat.animation, show.superheat.graphic, show.superheat.sound);
+        for (const ingredient of bar.ingredients) {
+            for (let taken = 0; taken < ingredient.amount; taken++) {
+                player.removeFirstItem(ingredient.itemId);
+            }
+        }
+        player.giveItem(bar.barId);
+        player.skills.addExp('smithing', bar.experience);
+        pause(player, 1);
+    };
+
+/** How far Telekinetic Grab reaches (2004Scape's approach range for an op on a ground item). */
+const TELEGRAB_RANGE = 10;
+
+/** Telekinetic Grab: the spell flies to the item and brings it back, if it is still there when it lands. */
+const telegrab =
+    (spell: UtilitySpell) =>
+    async ({ player, worldItem }: MagicOnWorldItemAction): Promise<void> => {
+        if (!canCast(player, asCast(spell))) {
+            return;
+        }
+        const to = worldItem.position;
+        if (!player.position.withinInteractionDistance(to, TELEGRAB_RANGE) || !hasLineOfSight(player.position, to, 1, 1, player.instance)) {
+            player.sendMessage("I can't reach that!");
+            return;
+        }
+        const details = findItem(worldItem.itemId);
+        if (player.inventory.isFull() && !(details?.stackable && player.inventory.has(worldItem.itemId))) {
+            player.sendMessage("You don't have enough inventory space to hold that item.");
+            return;
+        }
+        const look = show.telegrab;
+        // The cast stops the walk the client set out on towards the item (2004Scape's p_stopaction); the runes go now,
+        // the XP when the spell lands (its give_spell_xp after the p_delay)
+        player.walkingQueue.clear();
+        consumeRunes(player, asCast(spell));
+        castLook(player, look.animation, look.graphic, look.sound);
+        // 2004Scape's coord_projectile(…, 35, 0, 48, 16, -2, 64, 10): leaves after 48 cycles, ten a tile in flight
+        const distance = Math.max(Math.abs(to.x - player.position.x), Math.abs(to.y - player.position.y));
+        const duration = 48 + (-2 + distance * 10);
+        for (const viewer of activeWorld.findNearbyPlayers(player.position, 32, player.instance.instanceId)) {
+            viewer.outgoingPackets.sendProjectile(
+                player.position,
+                to.x - player.position.x,
+                to.y - player.position.y,
+                look.projectile,
+                35,
+                0,
+                duration,
+                0,
+                48,
+                16,
+                64,
+            );
+            viewer.outgoingPackets.sendStationaryGraphic(to, look.impact, 0, duration);
+        }
+        player.delayManager.applyDelay(3);
+        await activeWorld.ticks(3);
+        player.skills.addExp('magic', spell.experience);
+        if (!worldItem.instance || worldItem.removed) {
+            player.sendMessage("Too late - it's gone!");
+            return;
+        }
+        worldItem.instance.despawnWorldItem(worldItem);
+        const added = player.inventory.add({
+            itemId: worldItem.itemId,
+            amount: worldItem.amount,
+            ...(worldItem.data ? { data: worldItem.data } : {}),
+        });
+        if (added) {
+            player.outgoingPackets.sendUpdateSingleWidgetItem(widgets.inventory, added.slot, added.item);
+        }
+    };
+
+/** Charging an orb: cast on the obelisk of its element, an unpowered orb in the pack. */
+const chargeOrb =
+    (spell: UtilitySpell) =>
+    ({ player, object }: MagicOnObjectAction): void => {
+        if (!player.hasItemInInventory('rs:unpowered_orb')) {
+            player.sendMessage('You must be holding an orb to enchant it.');
+            return;
+        }
+        if (!canCast(player, asCast(spell))) {
+            return;
+        }
+        if (spell.obelisk !== `rs:object/${object.objectId}`) {
+            const element = spell.key.replace('rs:charge_', '').replace('_orb', '');
+            player.sendMessage(`This spell needs to be cast on an ${element} obelisk.`);
+            return;
+        }
+        const convert = spell.converts![0];
+        player.removeFirstItem('rs:unpowered_orb');
+        player.giveItem(convert.to);
+        cast(player, spell, convert.animation, convert.graphic, convert.sound);
+        pause(player, 2);
+    };
+
+/** Bones to Bananas: every bone held into a banana. */
+const bonesToBananas =
+    (spell: UtilitySpell): buttonActionHandler =>
+    ({ player }) => {
+        if (!canCast(player, asCast(spell))) {
+            return;
+        }
+        const bones = gameId('rs:bones');
+        const slots = player.inventory.findAll(bones);
+        if (slots.length === 0) {
+            player.sendMessage("You aren't holding any bones!");
+            return;
+        }
+        const convert = spell.converts![0];
+        for (const slot of slots) {
+            player.inventory.set(slot, { itemId: gameId(convert.to), amount: 1 });
+        }
+        cast(player, spell, convert.animation, convert.graphic, convert.sound);
+        pause(player, 2);
+    };
+
+const on = (spell: UtilitySpell, handler: (action: MagicOnItemAction) => void) => ({
+    type: 'magic_on_item',
+    widgetIds: [SPELLBOOK],
+    buttonIds: [spell.button],
+    handler,
+});
+
+const enchantments = [
+    'rs:enchant_level1',
+    'rs:enchant_level2',
+    'rs:enchant_level3',
+    'rs:enchant_level4',
+    'rs:enchant_level5',
+    'rs:enchant_level6',
+];
+const orbs = ['rs:charge_water_orb', 'rs:charge_earth_orb', 'rs:charge_fire_orb', 'rs:charge_air_orb'];
+
+export default {
+    pluginId: 'rs:utility_spells',
+    hooks: [
+        on(spells['rs:low_alch'], alchemy(spells['rs:low_alch'], 4, show.lowAlchemy, 1)),
+        on(spells['rs:high_alch'], alchemy(spells['rs:high_alch'], 6, show.highAlchemy, 3)),
+        on(spells['rs:superheat'], superheat(spells['rs:superheat'])),
+        ...enchantments.map(key => on(spells[key], enchant(spells[key]))),
+        {
+            type: 'magic_on_world_item',
+            widgetIds: [SPELLBOOK],
+            buttonIds: [spells['rs:telegrab'].button],
+            handler: telegrab(spells['rs:telegrab']),
+        },
+        ...orbs.map(key => ({
+            type: 'magic_on_object',
+            widgetIds: [SPELLBOOK],
+            buttonIds: [spells[key].button],
+            handler: chargeOrb(spells[key]),
+        })),
+        {
+            type: 'button',
+            widgetId: SPELLBOOK,
+            buttonIds: [spells['rs:bones_to_bananas'].button],
+            handler: bonesToBananas(spells['rs:bones_to_bananas']),
+        },
+    ],
+} as ContentPlugin;

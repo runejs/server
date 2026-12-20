@@ -15,6 +15,7 @@ import {
     itemIdentity,
     itemMap,
     jingleEvents,
+    soundId,
     musicRegions,
     newPlayerKit,
     npcIdMap,
@@ -32,6 +33,7 @@ import { OutboundPacketHandler } from '@engine/net/outbound-packet-handler';
 import { actionHookMap, questMap } from '@engine/plugins/loader';
 import { colors, hexToRgb, rgbTo16Bit } from '@engine/util/colors';
 import { chatHuffman } from '@engine/util/huffman';
+import type { CacheRef } from '@engine/config/cache-refs';
 import { random } from '@engine/util/rng';
 import { daysSinceLastLogin } from '@engine/util/time';
 import { getVarbitMorphIndex, setVarbit } from '@engine/util/varbits';
@@ -601,7 +603,7 @@ export class Player extends Actor {
     }
 
     public async tick(): Promise<void> {
-        super.tick();
+        await super.tick();
         this.updateRunEnergy();
 
         return new Promise<void>(resolve => {
@@ -931,12 +933,12 @@ export class Player extends Actor {
 
     /**
      * Plays a sound for this specific player.
-     * @param soundId The id of the sound effect.
+     * @param sound The sound effect: the 435's by number, a mod's by key.
      * @param volume The volume to play the sound at; defaults to 10 (max).
      * @param delay The delay after which to play the sound; defaults to 0 (no delay).
      */
-    public playSound(soundId: number, plays: number = 1, delay: number = 0): void {
-        this.outgoingPackets.playSound(soundId, plays, delay);
+    public playSound(sound: CacheRef, plays: number = 1, delay: number = 0): void {
+        this.outgoingPackets.playSound(soundId(sound), plays, delay);
     }
 
     /**

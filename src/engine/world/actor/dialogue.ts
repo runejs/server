@@ -741,7 +741,13 @@ export async function dialogue(
     }
 }
 
-const itemSelectionDialogueAmounts = [1, 5, 'X', 'All'];
+/**
+ * What each of an item's links makes, in the order its option row lists them: the "What would you like to make?"
+ * chatboxes (303-306, 309) read Make 1, Make 5, Make 10 and Make X in the 435 client; the cooking one (307) Cook 1,
+ * Cook 5, Cook X and Cook All.
+ */
+const makeAmounts = [1, 5, 10, 'X'];
+const cookAmounts = [1, 5, 'X', 'All'];
 const itemSelectionDialogues = {
     // 303-306 - what would you like to make?
     303: {
@@ -856,7 +862,7 @@ export async function itemSelectionDialogue(player: Player, type: 'COOKING' | 'M
         throw new Error('No item was chosen');
     }
     const itemId = items[choiceIndex].itemId;
-    const amount = itemSelectionDialogueAmounts[options[choiceIndex].indexOf(childId as number)];
+    const amount = (widgetId === 307 ? cookAmounts : makeAmounts)[options[choiceIndex].indexOf(childId as number)];
     if (amount === 'All') {
         // As many as the inventory holds of the item shown
         return { itemId, amount: player.inventory.findAll(itemId).length };

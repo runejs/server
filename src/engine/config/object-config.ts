@@ -68,16 +68,18 @@ export async function loadObjectConfigurations(
                 problems.push(named);
             }
         }
-        const { models, typed_models, animation, transforms } = config.cache;
+        const { models, typed_models, animation, transforms, ambient_sound, random_sounds } = config.cache;
         const refs = [
             ...(models ?? []),
             ...(typed_models ?? []).map(([model]) => model),
             animation,
             transforms?.varbit ?? undefined,
             transforms?.varp ?? undefined,
+            ambient_sound?.sound,
+            ...(random_sounds?.sounds ?? []),
         ];
         for (const named of mod ? refKeys(refs) : []) {
-            const problem = namedKeyProblem(mod!, named, `${key}'s models, animation and transforms`);
+            const problem = namedKeyProblem(mod!, named, `${key}'s models, animation, transforms and sounds`);
             if (problem) {
                 problems.push(problem);
             }

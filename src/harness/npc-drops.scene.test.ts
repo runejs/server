@@ -55,11 +55,12 @@ describe('NPCs with imported loot', () => {
             const kills: number[][] = [];
             for (let kill = 0; kill < KILLS; kill++) {
                 const npc = await scene.world.spawnNpc(key, new Position(AT.x + 3, AT.y), 'WEST', 0, null, { respawn: false });
-                // What lies on its tile as the server keeps it, each drop its own item where the client shows one a tile
+                await time.advance(1);
+                // What lies on the tile it dies on as the server keeps it, each drop its own item where the client
+                // shows one a tile. An aggressive NPC may have stepped towards the player in its first turn
                 const tile = npc.position.clone();
                 const lying = () => npc.instance.getTileModifications(tile).mods.worldItems.filter(item => !item.removed);
                 const before = new Set(lying());
-                await time.advance(1);
                 void die(npc, me);
                 // Its death runs its ticks, then what it drops lies where it fell
                 await time.advance(12);

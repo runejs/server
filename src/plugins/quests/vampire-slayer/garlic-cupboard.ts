@@ -1,7 +1,7 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { LandscapeObject } from '@runejs/filestore';
-import { showLocAs } from './personal-locs';
+import { showLocAs } from '@plugins/quests/personal-locs';
 import { GARLIC, carries } from './stages';
 
 /**

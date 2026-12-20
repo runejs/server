@@ -1,0 +1,16 @@
+[
+    {
+        "npc": "rs:cap_n_izzy_no_beard",
+        "spawn_x": 2807,
+        "spawn_y": 3190,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate_jackie_the_fruit",
+        "spawn_x": 2811,
+        "spawn_y": 3191,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    }
+]

@@ -1,0 +1,369 @@
+{
+    "___source": "Lost City 377's magic_spells.dbrow (levels, runes, whole XP, what each spell turns into what with its animation, graphic and sound, the obelisks, the messages), its alchemy/superheat/telegrab/convert_bones/charge_orb scripts for the rest; the buttons are widget 192's children as the 435 cache names them (spellName). Enchant level 6 is not in Lost City: its level, runes and XP are the OSRS wiki's and its animation, graphic and sound level 5's, a stand-in.",
+    "widget": 192,
+    "presentation": {
+        "lowAlchemy": {
+            "animation": 712,
+            "graphic": 112,
+            "sound": 98
+        },
+        "highAlchemy": {
+            "animation": 713,
+            "graphic": 113,
+            "sound": 97
+        },
+        "superheat": {
+            "animation": 725,
+            "graphic": 148,
+            "sound": 190,
+            "failSound": 191,
+            "failGraphic": 85,
+            "missingOre": {
+                "rs:bronze_bar": "You need one copper ore and one tin ore to make bronze.",
+                "rs:mithril_bar": "You need four heaps of coal to smelt mithril.",
+                "rs:adamantite_bar": "You need six heaps of coal to smelt adamantite.",
+                "rs:runite_bar": "You need eight heaps of coal to smelt runite."
+            }
+        },
+        "telegrab": {
+            "animation": 723,
+            "graphic": 142,
+            "projectile": 143,
+            "impact": 144,
+            "sound": 192
+        }
+    },
+    "spells": {
+        "rs:enchant_level1": {
+            "key": "rs:enchant_level1",
+            "button": 3,
+            "level": 7,
+            "runes": {
+                "rs:water_rune": 1,
+                "rs:cosmic_rune": 1
+            },
+            "experience": 17.5,
+            "converts": [
+                {
+                    "from": "rs:sapphire_ring",
+                    "to": "rs:ring_of_recoil",
+                    "animation": 931,
+                    "graphic": 238,
+                    "sound": "rs:sound/enchant_sapphire_ring"
+                },
+                {
+                    "from": "rs:sapphire_amulet:1694",
+                    "to": "rs:amulet_of_magic",
+                    "animation": 719,
+                    "graphic": 114,
+                    "sound": "rs:sound/enchant_sapphire_amulet"
+                },
+                {
+                    "from": "rs:sapphire_necklace",
+                    "to": "rs:games_necklace_8",
+                    "animation": 719,
+                    "graphic": 114,
+                    "sound": "rs:sound/enchant_sapphire_amulet"
+                }
+            ],
+            "wrongItem": "This spell can only be cast on Sapphire Amulets, Necklaces and Rings.",
+            "unstrung": {
+                "item": "rs:sapphire_amulet",
+                "message": "You need to string the Sapphire Amulet before enchanting it."
+            }
+        },
+        "rs:enchant_level2": {
+            "key": "rs:enchant_level2",
+            "button": 13,
+            "level": 27,
+            "runes": {
+                "rs:air_rune": 3,
+                "rs:cosmic_rune": 1
+            },
+            "experience": 37.0,
+            "converts": [
+                {
+                    "from": "rs:emerald_ring",
+                    "to": "rs:ring_of_dueling_8",
+                    "animation": 931,
+                    "graphic": 238,
+                    "sound": "rs:sound/enchant_emerald_ring"
+                },
+                {
+                    "from": "rs:emerald_amulet:1696",
+                    "to": "rs:amulet_of_defence",
+                    "animation": 720,
+                    "graphic": 115,
+                    "sound": "rs:sound/enchant_emerald_amulet"
+                }
+            ],
+            "wrongItem": "This spell can only be cast on emerald rings and amulets.",
+            "unstrung": {
+                "item": "rs:emerald_amulet",
+                "message": "You need to string the emerald amulet before enchanting it."
+            }
+        },
+        "rs:enchant_level3": {
+            "key": "rs:enchant_level3",
+            "button": 24,
+            "level": 49,
+            "runes": {
+                "rs:fire_rune": 5,
+                "rs:cosmic_rune": 1
+            },
+            "experience": 59.0,
+            "converts": [
+                {
+                    "from": "rs:ruby_ring",
+                    "to": "rs:ring_of_forging",
+                    "animation": 931,
+                    "graphic": 238,
+                    "sound": "rs:sound/enchant_ruby_ring"
+                },
+                {
+                    "from": "rs:ruby_amulet:1698",
+                    "to": "rs:amulet_of_strength",
+                    "animation": 721,
+                    "graphic": 116,
+                    "sound": "rs:sound/enchant_ruby_amulet"
+                }
+            ],
+            "wrongItem": "This spell can only be cast on ruby rings and amulets.",
+            "unstrung": {
+                "item": "rs:ruby_amulet",
+                "message": "You need to string the ruby amulet before enchanting it."
+            }
+        },
+        "rs:enchant_level4": {
+            "key": "rs:enchant_level4",
+            "button": 28,
+            "level": 57,
+            "runes": {
+                "rs:earth_rune": 10,
+                "rs:cosmic_rune": 1
+            },
+            "experience": 67.0,
+            "converts": [
+                {
+                    "from": "rs:diamond_ring",
+                    "to": "rs:ring_of_life",
+                    "animation": 931,
+                    "graphic": 238,
+                    "sound": "rs:sound/enchant_diamond_ring"
+                },
+                {
+                    "from": "rs:diamond_amulet:1700",
+                    "to": "rs:amulet_of_power",
+                    "animation": 719,
+                    "graphic": 153,
+                    "sound": "rs:sound/enchant_diamond_amulet"
+                }
+            ],
+            "wrongItem": "This spell can only be cast on diamond rings and amulets.",
+            "unstrung": {
+                "item": "rs:diamond_amulet",
+                "message": "You need to string the diamond amulet before enchanting it."
+            }
+        },
+        "rs:enchant_level5": {
+            "key": "rs:enchant_level5",
+            "button": 35,
+            "level": 68,
+            "runes": {
+                "rs:earth_rune": 15,
+                "rs:water_rune": 15,
+                "rs:cosmic_rune": 1
+            },
+            "experience": 78.0,
+            "converts": [
+                {
+                    "from": "rs:dragonstone_ring",
+                    "to": "rs:ring_of_wealth",
+                    "animation": 931,
+                    "graphic": 238,
+                    "sound": "rs:sound/enchant_dragon_ring"
+                },
+                {
+                    "from": "rs:dragonstone_ammy:1702",
+                    "to": "rs:amulet_of_glory",
+                    "animation": 720,
+                    "graphic": 154,
+                    "sound": "rs:sound/enchant_dragon_amulet"
+                }
+            ],
+            "wrongItem": "This spell can only be cast on dragonstone rings and amulets.",
+            "unstrung": {
+                "item": "rs:dragonstone_ammy",
+                "message": "You need to string the dragonstone amulet before enchanting it."
+            }
+        },
+        "rs:low_alch": {
+            "key": "rs:low_alch",
+            "button": 10,
+            "level": 21,
+            "runes": {
+                "rs:nature_rune": 1,
+                "rs:fire_rune": 3
+            },
+            "experience": 31.0
+        },
+        "rs:high_alch": {
+            "key": "rs:high_alch",
+            "button": 26,
+            "level": 55,
+            "runes": {
+                "rs:nature_rune": 1,
+                "rs:fire_rune": 5
+            },
+            "experience": 65.0
+        },
+        "rs:superheat": {
+            "key": "rs:superheat",
+            "button": 21,
+            "level": 43,
+            "runes": {
+                "rs:nature_rune": 1,
+                "rs:fire_rune": 4
+            },
+            "experience": 53.0
+        },
+        "rs:telegrab": {
+            "key": "rs:telegrab",
+            "button": 16,
+            "level": 33,
+            "runes": {
+                "rs:air_rune": 1,
+                "rs:law_rune": 1
+            },
+            "experience": 43.0
+        },
+        "rs:charge_water_orb": {
+            "key": "rs:charge_water_orb",
+            "button": 27,
+            "level": 56,
+            "runes": {
+                "rs:water_rune": 30,
+                "rs:cosmic_rune": 3
+            },
+            "experience": 66.0,
+            "converts": [
+                {
+                    "from": "rs:unpowered_orb",
+                    "to": "rs:water_orb",
+                    "animation": 726,
+                    "graphic": 149,
+                    "sound": "rs:sound/charge_water_orb"
+                }
+            ],
+            "obelisk": "rs:object/2151"
+        },
+        "rs:charge_earth_orb": {
+            "key": "rs:charge_earth_orb",
+            "button": 30,
+            "level": 60,
+            "runes": {
+                "rs:earth_rune": 30,
+                "rs:cosmic_rune": 3
+            },
+            "experience": 70.0,
+            "converts": [
+                {
+                    "from": "rs:unpowered_orb",
+                    "to": "rs:earth_orb",
+                    "animation": 726,
+                    "graphic": 151,
+                    "sound": "rs:sound/charge_earth_orb"
+                }
+            ],
+            "obelisk": "rs:object/2150"
+        },
+        "rs:charge_fire_orb": {
+            "key": "rs:charge_fire_orb",
+            "button": 32,
+            "level": 63,
+            "runes": {
+                "rs:fire_rune": 30,
+                "rs:cosmic_rune": 3
+            },
+            "experience": 73.0,
+            "converts": [
+                {
+                    "from": "rs:unpowered_orb",
+                    "to": "rs:fire_orb",
+                    "animation": 726,
+                    "graphic": 152,
+                    "sound": "rs:sound/charge_fire_orb"
+                }
+            ],
+            "obelisk": "rs:object/2153"
+        },
+        "rs:charge_air_orb": {
+            "key": "rs:charge_air_orb",
+            "button": 34,
+            "level": 66,
+            "runes": {
+                "rs:air_rune": 30,
+                "rs:cosmic_rune": 3
+            },
+            "experience": 76.0,
+            "converts": [
+                {
+                    "from": "rs:unpowered_orb",
+                    "to": "rs:air_orb",
+                    "animation": 726,
+                    "graphic": 150,
+                    "sound": "rs:sound/charge_air_orb"
+                }
+            ],
+            "obelisk": "rs:object/2152"
+        },
+        "rs:bones_to_bananas": {
+            "key": "rs:bones_to_bananas",
+            "button": 7,
+            "level": 15,
+            "runes": {
+                "rs:earth_rune": 2,
+                "rs:water_rune": 2,
+                "rs:nature_rune": 1
+            },
+            "experience": 25.0,
+            "converts": [
+                {
+                    "from": null,
+                    "to": "rs:banana",
+                    "animation": 722,
+                    "graphic": 141,
+                    "sound": "rs:sound/bones_to_bananas_all"
+                }
+            ]
+        },
+        "rs:enchant_level6": {
+            "key": "rs:enchant_level6",
+            "button": 549,
+            "level": 87,
+            "runes": {
+                "rs:earth_rune": 20,
+                "rs:fire_rune": 20,
+                "rs:cosmic_rune": 1
+            },
+            "experience": 97,
+            "converts": [
+                {
+                    "from": "rs:onyx_ring:6575",
+                    "to": "rs:ring_of_stone",
+                    "animation": 931,
+                    "graphic": 238,
+                    "sound": "rs:sound/enchant_dragon_ring"
+                },
+                {
+                    "from": "rs:onyx_amulet:6581",
+                    "to": "rs:amulet_of_fury",
+                    "animation": 720,
+                    "graphic": 154,
+                    "sound": "rs:sound/enchant_dragon_amulet"
+                }
+            ],
+            "wrongItem": "This spell can only be cast on onyx rings and amulets."
+        }
+    }
+}

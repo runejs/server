@@ -3,11 +3,11 @@ import { Position } from '@engine/world/position';
 import { Scene } from './scene';
 
 /**
- * A player going after an NPC that moves walks on along the route they planned until they are on its last leg, and
- * only then plans for where the NPC is now, as 2004Scape's engine re-plans a player's chase (isLastOrNoWaypoint).
- * It used to plan again the tick the NPC moved, cutting corners the game does not. Hans stands still on open ground
- * east of Lumbridge, two tiles east and five north, so the route has a turn in it; once the player has taken a step
- * he is put four tiles east of them, away from the turn.
+ * A player going after an NPC that moves plans again for where it is now the tick it moves, wherever they are on
+ * their route: OSRS capture (research MOVEMENT.md §7: 97 of 138 approaches ended by the NPC's current tile and two
+ * or more from the clicked one). 2004scape re-plans on the last leg only (isLastOrNoWaypoint). Hans stands still on
+ * open ground east of Lumbridge, two tiles east and five north, so the route has a turn in it; once the player has
+ * taken a step he is put four tiles east of them, away from the turn.
  */
 describe('going after an NPC that moves', () => {
     const START = { x: 3253, y: 3266 };
@@ -18,6 +18,7 @@ describe('going after an NPC that moves', () => {
     let planned: { x: number; y: number }[] = [];
     let turnAhead = false;
     let stepAfterTheMove: { x: number; y: number };
+    let stepBeforeTheMove: { x: number; y: number };
     let talking = false;
 
     beforeAll(async () => {
@@ -32,9 +33,17 @@ describe('going after an NPC that moves', () => {
         await player.click(view!.ref, 'Talk-to');
         await time.advance(1);
         planned = [...(self.walkingQueue as unknown as { queue: Position[] }).queue].map(({ x, y }) => ({ x, y }));
-        turnAhead = !self.walkingQueue.onLastLeg();
+        // A turn still ahead: the planned steps do not all go the same way
+        turnAhead =
+            new Set(
+                planned.map((step, i) => {
+                    const from = i === 0 ? self.position : planned[i - 1];
+                    return `${Math.sign(step.x - from.x)},${Math.sign(step.y - from.y)}`;
+                }),
+            ).size > 1;
 
         // Off to the east of the player, away from the turn the route still has ahead
+        stepBeforeTheMove = { x: self.position.x, y: self.position.y };
         hans.teleport(new Position(self.position.x + 4, self.position.y, 0));
         await time.advance(1);
         stepAfterTheMove = { x: self.position.x, y: self.position.y };
@@ -54,8 +63,10 @@ describe('going after an NPC that moves', () => {
         expect(turnAhead).toBe(true);
     });
 
-    it('takes the next step of the old route rather than turning after him at once', () => {
-        expect(stepAfterTheMove).toEqual(planned[0]);
+    it('turns after him at once rather than walking on along the old route', () => {
+        expect(stepAfterTheMove).not.toEqual(planned[0]);
+        // East, towards where he is now
+        expect(stepAfterTheMove.x).toBeGreaterThan(stepBeforeTheMove.x);
     });
 
     it('still gets to him and talks', () => {

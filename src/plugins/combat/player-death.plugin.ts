@@ -23,7 +23,7 @@ const respawn: playerDeathActionHandler = ({ player, killer, rules }) => {
     const winner = killer && isPlayer(killer) ? killer : undefined;
     winner?.sendMessage(defeatMessage(player));
     if (rules.dropItems) {
-        dropOnDeath(player, player.position.copy(), { skulled: isSkulled(player), owner: winner, onLost: rules.onLost });
+        dropOnDeath(player, player.position.copy(), { skulled: isSkulled(player), owner: winner, onLost: rules.onLost, instance: rules.dropIn });
     }
     clearSkull(player);
 

@@ -1,5 +1,6 @@
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
+import { Position } from '@engine/world/position';
 import { RECOIL_CHARGES, recoilDamage } from '@plugins/combat/ring-of-recoil.plugin';
 import type { Observation } from './clock';
 import { Scene } from './scene';
@@ -29,8 +30,12 @@ describe('a black knight striking a wearer of the ring of recoil', () => {
             equipment: { ring: RING_OF_RECOIL },
             settings: { autoRetaliateEnabled: false },
         });
-        knight = await scene.spawnNpc('rs:black_knight_aggressive', { x: PLAYER.x + 1, y: PLAYER.y }, 'WEST', { respawn: false });
         const { time } = await scene.begin();
+        // Spawned once the scene is watching: it strikes the tick it finds the player, and the scene must see that
+        // blow as well as its recoil
+        knight = await scene.world.spawnNpc('rs:black_knight_aggressive', new Position(PLAYER.x + 1, PLAYER.y, 0), 'WEST', 0, null, {
+            respawn: false,
+        });
         seen = (await time.advance(30)).observations;
     }, 180_000);
 

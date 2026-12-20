@@ -36,6 +36,9 @@ export type ActorType = 'player' | 'npc';
 /**
  * Handles an entity within the game world.
  */
+/** Lets the promise work a queue's resolutions started run to its end: everything already queued, and its own. */
+const queueSettled = (): Promise<void> => new Promise(resolve => setImmediate(resolve));
+
 export abstract class Actor {
     public readonly type: ActorType;
     public readonly updateFlags: UpdateFlags = new UpdateFlags();
@@ -553,7 +556,7 @@ export abstract class Actor {
         this.interaction.destroy();
     }
 
-    protected tick() {
+    protected async tick(): Promise<void> {
         // Delays count down at the start of the tick, so a delay applied during a tick holds through the
         // input window that follows it, and a script awaiting its own delay resumes at the start of the
         // tick the delay ends, before the queue runs
@@ -561,6 +564,11 @@ export abstract class Actor {
 
         // A delayed actor skips everything in the queue but soft tasks
         this.tickQueue.tick();
+
+        // What the queue let go lands before the actor acts, as 2004Scape's engine runs an NPC's queue before its
+        // mode: a hit due this turn (and the flinch or death it brings) comes before the swing it might stop. The
+        // queue resolves promises; what they run settles first
+        await queueSettled();
 
         // The turn's movement is the interaction's to take: it checks reach, steps, and checks again
         this.interaction.tick();

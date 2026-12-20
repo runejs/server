@@ -1,0 +1,16 @@
+{
+    "___source": "rune-js-research, research/MOVEMENT.md 'Werewolf and Ape Atoll agility courses': OSRS recording r227 1858 (a full lap) for every obstacle's tiles, timing, animations, sounds and lines; the 2006 XP (stones 10, hurdles 20, pipe 15, slope 25, deathslide 200, the stick's bonus 190 until 12 Jul 2018) and the gate (Creature of Fenkenstrain completed, a ring of charos worn) from the OSRS wiki's history and a 2008 snapshot. Ids and spawns: the 435 cache's, as Lost City 377's map places them (OSRS renumbered the course). The trapdoor's landing beside the ladder below and the ladder's beside the trapdoor are the map's, not recorded. The deathslide's fall is not implemented: no rate is known.",
+    "quest": "rs:creature_of_fenkenstrain",
+    "ring": "rs:ring_of_charos",
+    "xp": {
+        "stone": 10,
+        "hurdle": 20,
+        "pipe": 15,
+        "slope": 25,
+        "deathslide": 200,
+        "stick": 190
+    },
+    "down": [3549, 9865, 0],
+    "up": [3543, 3463, 0],
+    "stick": [3543, 9911, 0]
+}

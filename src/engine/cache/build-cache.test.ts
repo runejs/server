@@ -412,6 +412,7 @@ describeWithCache('buildCache', () => {
                 varbits: new Map(),
                 varps: new Map(),
                 spotanims: new Map(),
+                sounds: new Map(),
                 songs: [],
                 squares: new Map(),
                 bytes: { gwd: 10 },
@@ -461,6 +462,35 @@ describeWithCache('buildCache', () => {
         }
     });
 
+    it("adds a mod's sounds to archive 4 at their numbers, the 435's untouched, and lists the archive", () => {
+        const dir = mkdtempSync(join(tmpdir(), 'runejs-built-sounds-'));
+        try {
+            const source = Js5Store.open(cacheDir);
+            const gong = source.groupFiles(4, 71).get(0)!;
+            const built = buildCache({
+                sourceCacheDir: cacheDir,
+                builtCacheDir: dir,
+                items,
+                registry: new ItemRegistry(registry.toJSON()),
+                modCache: {
+                    groups: { ...emptyModCacheGroups(), sounds: new Map([[3239, gong]]), bytes: { gwd: gong.length } },
+                    sequences: new KindRegistry('sequences'),
+                    sequenceFormat: '435',
+                },
+            });
+            expect(built.archives).toEqual([2, 4]);
+            const store = Js5Store.open(dir);
+            expect(store.groupFiles(4, 3239).get(0)).toEqual(gong);
+            expect(store.referenceTable(4).groups.size).toBe(3240);
+            const changed = [...source.referenceTable(4).groups.keys()].filter(
+                id => !store.groupFiles(4, id).get(0)!.equals(source.groupFiles(4, id).get(0)!),
+            );
+            expect(changed).toEqual([]);
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
     it("builds no group 64 on the 435 format, and leaves group 12 the 435's", () => {
         const dir = mkdtempSync(join(tmpdir(), 'runejs-built-435-sequences-'));
         try {
@@ -476,6 +506,7 @@ describeWithCache('buildCache', () => {
                 varbits: new Map(),
                 varps: new Map(),
                 spotanims: new Map(),
+                sounds: new Map(),
                 songs: [],
                 squares: new Map(),
                 bytes: {},
@@ -517,6 +548,7 @@ describeWithCache('buildCache', () => {
                 varbits: new Map(),
                 varps: new Map(),
                 spotanims: new Map(),
+                sounds: new Map(),
                 songs: [],
                 squares,
                 bytes: {},

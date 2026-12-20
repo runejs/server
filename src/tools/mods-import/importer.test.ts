@@ -2,6 +2,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, w
 import { tmpdir } from 'os';
 import { join, relative } from 'path';
 import { decodeSequenceFile } from '@engine/cache/sequence-codec';
+import { soundFileProblem } from '@engine/cache/sound-codec';
 import { checkImport, runImport } from './cli';
 import { slugOf } from './importer';
 
@@ -66,6 +67,28 @@ describeWithSource('the importer, from OSRS 26', () => {
             rmSync(second, { recursive: true, force: true });
         }
     }, 120_000);
+
+    it("brings a sound none of ours is: a frame sound's, named after its sequence, and the selection's, named by it", () => {
+        const dir = mkdtempSync(join(tmpdir(), 'import-sounds-'));
+        try {
+            // Graardor's attack carries frame sound 3843; 3838 is his swing as captured, which nothing in the cache names
+            runImport(
+                { ...options(dir), selection: { sequences: { general_graardor_attack: 7018 }, sounds: { general_graardor_swing: 3838 } } },
+                true,
+            );
+            const files = tree(dir);
+            const numbers = JSON.parse(files.get('gwd/cache/numbers.json')!.toString('utf8'));
+            expect(numbers.sounds).toEqual({ general_graardor_swing: 3838, general_graardor_attack: 3843 });
+            for (const slug of Object.keys(numbers.sounds)) {
+                expect(soundFileProblem(files.get(`gwd/cache/sounds/${slug}.dat`)!)).toBeNull();
+            }
+            // The sequence keeps its frame sound at the source's number, which the build renumbers with the sound
+            const attack = decodeSequenceFile(7018, files.get('gwd/cache/sequences/general_graardor_attack.dat')!, 'newer');
+            expect(attack.frameSounds!.filter(sound => sound !== 0).map(sound => sound >>> 8)).toEqual([3843]);
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
+    });
 
     it('refuses to replace an import from other source bytes without --force', () => {
         const dir = mkdtempSync(join(tmpdir(), 'import-c-'));

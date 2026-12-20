@@ -1,0 +1,56 @@
+{
+    "___source": "rune-js-research, research/MOVEMENT.md 'Agility Pyramid: 2006 values and a recorded lap' and 'The lap route, recorded (1757)': OSRS recording r227 1757 (one lap, no fails) for every obstacle's tiles, timing, animations and XP; the 2006 coins (1,000 a top: RuneScape Wiki 10 Sep 2006) and top XP (300 flat, before the 11 Feb 2016 change, inferred). Spawns: 2009scape's npc_spawns.json (Simon Templeton 3123, the blocks 3124 on level 1 and 3125 on level 3). Fail rolls are not implemented: no 2006 or OSRS rates are known and no fail was recorded.",
+    "level": 30,
+    "topXp": 300,
+    "coinsPerTop": 1000,
+    "xp": { "stoneBlock": 12, "lowWall": 8, "ledge": 52, "plank": 56.4, "gapCross": 56.4, "gapJump": 22 },
+    "base": [3364, 2830, 0],
+    "steps": {
+        "3354,2831,0": { "from": [3355, 2830, 0], "to": [3355, 2833, 1] },
+        "3356,2833,1": { "from": [3357, 2832, 1], "to": [3356, 2835, 2] },
+        "3358,2835,2": { "from": [3359, 2834, 2], "to": [3358, 2837, 3] },
+        "3360,2837,3": { "from": [3361, 2836, 3], "to": [3041, 4695, 2] },
+        "3042,4695,2": { "from": [3043, 4694, 2], "to": [3043, 4697, 3] }
+    },
+    "downSteps": {
+        "3354,2831,1": [3355, 2830, 0],
+        "3356,2833,2": [3357, 2832, 1],
+        "3358,2835,3": [3359, 2834, 2],
+        "3040,4693,2": [3361, 2836, 3],
+        "3042,4695,3": [3043, 4694, 2]
+    },
+    "obstacles": {
+        "3354,2849,1": { "kind": "lowWall", "from": [3355, 2848], "to": [3355, 2850] },
+        "3364,2851,1": { "kind": "ledge", "from": [3363, 2851], "to": [3368, 2851] },
+        "3375,2845,1": { "kind": "plank", "from": [3375, 2845], "to": [3375, 2840] },
+        "3370,2831,1": { "kind": "gapCross", "from": [3372, 2832], "to": [3367, 2832] },
+        "3362,2831,1": { "kind": "ledge", "from": [3363, 2832], "to": [3359, 2832] },
+        "3356,2837,2": { "kind": "gapCross", "from": [3357, 2836], "to": [3357, 2841] },
+        "3356,2847,2": { "kind": "gapJump", "from": [3357, 2846], "to": [3357, 2849] },
+        "3360,2849,2": { "kind": "gapCross", "from": [3359, 2849], "to": [3364, 2849] },
+        "3372,2839,2": { "kind": "ledge", "from": [3372, 2840], "to": [3372, 2836] },
+        "3370,2833,2": { "kind": "lowWall", "from": [3371, 2834], "to": [3369, 2834] },
+        "3364,2833,2": { "kind": "gapJump", "from": [3366, 2834], "to": [3363, 2834] },
+        "3358,2839,3": { "kind": "lowWall", "from": [3358, 2838], "to": [3358, 2840] },
+        "3358,2843,3": { "kind": "ledge", "from": [3359, 2843], "to": [3359, 2847] },
+        "3370,2841,3": { "kind": "gapJump", "from": [3370, 2843], "to": [3370, 2840] },
+        "3370,2835,3": { "kind": "plank", "from": [3370, 2835], "to": [3365, 2835] },
+        "3040,4697,2": { "kind": "gapJump", "from": [3041, 4696], "to": [3041, 4699] },
+        "3042,4701,2": { "kind": "lowWall", "from": [3041, 4701], "to": [3043, 4701] },
+        "3048,4695,2": { "kind": "gapJump", "from": [3048, 4697], "to": [3048, 4694] },
+        "3047,4693,2": { "kind": "lowWall", "from": [3048, 4694], "to": [3046, 4694] },
+        "3046,4697,3": { "kind": "gapJump", "from": [3046, 4699], "to": [3046, 4696] }
+    },
+    "stoneBlocks": {
+        "3355,2841,1": [3355, 2843],
+        "3375,2836,1": [3375, 2834],
+        "3368,2849,2": [3370, 2849],
+        "3048,4700,2": [3048, 4698],
+        "3044,4699,3": [3046, 4699]
+    },
+    "top": [3043, 4697, 3],
+    "blocks": {
+        "rs:pyramid_block": { "out": [2, 0], "period": 15 },
+        "rs:pyramid_block:3125": { "out": [0, 2], "period": 13 }
+    }
+}

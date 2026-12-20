@@ -53,7 +53,7 @@ export interface BuildCacheOptions {
      */
     objects?: { definitions: Map<number, ObjectDefinition>; registry: ObjectRegistry };
     /**
-     * Mods' raw cache files, numbered (docs/MODS.md#cache): models, framemaps and frame groups each a group of their own,
+     * Mods' raw cache files, numbered (docs/MODS.md#cache): models, framemaps, frame groups and sounds each a group of their own,
      * and sequences. Group 12 is always the source cache's, byte for byte, which every 435 client reads. With
      * `sequenceFormat` 'newer' the build also writes group 64 (NEWER_SEQUENCE_GROUP): every sequence in the newer
      * format, the 435's re-encoded losslessly and the mods' as they are, which a client that reads the newer format
@@ -125,6 +125,8 @@ const SPOTANIM_GROUP = 13;
 const FRAME_INDEX = 0;
 const FRAMEMAP_INDEX = 1;
 const MODEL_INDEX = 7;
+/** Archive 4: the sound effects, a group each (sound-codec). */
+const SOUND_INDEX = 4;
 const MAP_INDEX = 5;
 /** A mod's model, framemap or frame group: its CRC, not its version, tells a client it changed. */
 const MOD_GROUP_VERSION = 1;
@@ -296,11 +298,12 @@ export const soundbankGroups = (soundbank: Buffer): Buffer[] => {
 
 const hashBytes = (bytes: Buffer | undefined): string | undefined => (bytes ? createHash('sha1').update(bytes).digest('hex') : undefined);
 
-/** The item archive always; the song and jingle archives when songs or jingles are added to them. */
+/** The item archive always; the others a mod or an added song writes groups into, in index order. */
 export const builtArchives = (songs: BuiltSong[] = [], modCache?: ModCacheGroups): number[] => [
     ...(modCache?.frames.size ? [FRAME_INDEX] : []),
     ...(modCache?.framemaps.size ? [FRAMEMAP_INDEX] : []),
     ITEM_INDEX,
+    ...(modCache?.sounds.size ? [SOUND_INDEX] : []),
     ...(modCache?.squares.size ? [MAP_INDEX] : []),
     ...(songs.some(song => song.archive === 'song') ? [SONG_INDEX] : []),
     ...(modCache?.models.size ? [MODEL_INDEX] : []),
@@ -384,6 +387,7 @@ const hashModCache = (modCache: BuildCacheOptions['modCache']): string | undefin
         !groups.varbits.size &&
         !groups.varps.size &&
         !groups.spotanims.size &&
+        !groups.sounds.size &&
         sequenceFormat === '435'
     ) {
         return undefined;
@@ -399,6 +403,7 @@ const hashModCache = (modCache: BuildCacheOptions['modCache']): string | undefin
     for (const [id, varbit] of ordered(groups.varbits)) digest.update(`vb${id}:`).update(varbit);
     for (const [id, varp] of ordered(groups.varps)) digest.update(`vp${id}:`).update(varp);
     for (const [id, spot] of ordered(groups.spotanims)) digest.update(`sa${id}:`).update(spot);
+    for (const [id, sound] of ordered(groups.sounds)) digest.update(`so${id}:`).update(sound);
     for (const [square, { map, locs }] of [...groups.squares].sort(([a], [b]) => a.localeCompare(b))) {
         digest.update(`m${square}:`).update(map).update(`l${square}:`).update(locs);
     }
@@ -540,7 +545,7 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
         store.replaceGroup(NPC_INDEX, group, groupFiles, varVersion, 1);
         recordBuild(varRegistry, kind, varVersion, groupHash);
     }
-    // A mod's models, framemaps and frame groups are groups of their own; the CRC tells a client one changed.
+    // A mod's models, framemaps, frame groups and sounds are groups of their own; the CRC tells a client one changed.
     const modGroups = options.modCache?.groups;
     const writeAll = (index: number, groups: Map<number, Buffer[] | Map<number, Buffer>>) =>
         groups.size &&
@@ -552,6 +557,7 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
         writeAll(MODEL_INDEX, new Map([...modGroups.models].map(([id, model]) => [id, [model]])));
         writeAll(FRAMEMAP_INDEX, new Map([...modGroups.framemaps].map(([id, framemap]) => [id, [framemap]])));
         writeAll(FRAME_INDEX, modGroups.frames);
+        writeAll(SOUND_INDEX, new Map([...modGroups.sounds].map(([id, sound]) => [id, [sound]])));
         writeSquares(store, modGroups.squares);
     }
     for (const song of options.songs ?? []) {
