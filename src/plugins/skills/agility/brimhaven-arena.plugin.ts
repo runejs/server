@@ -49,9 +49,13 @@ const set = (player: Player, bit: number, on: boolean): void => {
     player.outgoingPackets.updateClientConfig(ARENA_VARP, value);
 };
 
+/**
+ * In the arena's map square, whatever the level: the pit a fall drops a player into is part of it. Lost City 377 keys
+ * the arena's mapzone as 0_43_149 though the arena stands on level 3, so the zone is the square's, not a level's.
+ */
 const inArena = (player: Player): boolean => {
-    const { x, y, level } = player.position;
-    return level === ARENA.level && x >= ARENA.x && x < ARENA.x + ARENA.w && y >= ARENA.y && y < ARENA.y + ARENA.h;
+    const { x, y } = player.position;
+    return x >= ARENA.x && x < ARENA.x + ARENA.w && y >= ARENA.y && y < ARENA.y + ARENA.h;
 };
 
 const pointAtPillar = (player: Player): void => {
