@@ -1,0 +1,5749 @@
+{
+    "rs:shop/mcannonshop": {
+        "name": "Multi cannon parts for sale:",
+        "general_store": false,
+        "shop_sell_rate": 1.07,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:cannon_base",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:cannon_stand",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:cannon_barrels",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:cannon_furnace",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:instruction_manual",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:ammo_mould",
+                "amount": 5,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/magicguildshop": {
+        "name": "Magic Guild Store",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:air_rune",
+                "amount": 5000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:water_rune",
+                "amount": 5000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "amount": 5000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "amount": 5000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:mind_rune",
+                "amount": 5000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:body_rune",
+                "amount": 5000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "amount": 250,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "amount": 250,
+                "restock": 30
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "amount": 250,
+                "restock": 15
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "amount": 250,
+                "restock": 30
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "amount": 250,
+                "restock": 30
+            },
+            {
+                "itemKey": "rs:soul_rune",
+                "amount": 250,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:battlestaff",
+                "amount": 5,
+                "restock": 90
+            },
+            {
+                "itemKey": "rs:staff_of_fire",
+                "amount": 2,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:staff_of_water",
+                "amount": 2,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:staff_of_air",
+                "amount": 2,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:staff_of_earth",
+                "amount": 2,
+                "restock": 1000
+            }
+        ]
+    },
+    "rs:shop/gnomeshop": {
+        "name": "Bolkoy's Village Shop",
+        "general_store": true,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:pot",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bronze_pickaxe",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:jug",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:shears",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bucket",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:chisel",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hammer",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bronze_arrow",
+                "amount": 30,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:cooked_meat",
+                "amount": 2,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/shilojunglestore": {
+        "name": "Obli's General Store.",
+        "general_store": true,
+        "shop_sell_rate": 1.5,
+        "shop_buy_rate": 0.5,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 2,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:vial",
+                "amount": 10,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:pestle_and_mortar",
+                "amount": 3,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:pot",
+                "amount": 3,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:bronze_axe",
+                "amount": 3,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:bronze_pickaxe",
+                "amount": 2,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:iron_axe",
+                "amount": 5,
+                "restock": 700
+            },
+            {
+                "itemKey": "rs:leather_body",
+                "amount": 12,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:leather_gloves",
+                "amount": 10,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:leather_boots",
+                "amount": 10,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:cooked_meat",
+                "amount": 2,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:bread",
+                "amount": 10,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:bronze_bar",
+                "amount": 10,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:spade",
+                "amount": 10,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:candle",
+                "amount": 10,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:unlit_torch",
+                "amount": 10,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:chisel",
+                "amount": 10,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:hammer",
+                "amount": 10,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:papyrus",
+                "amount": 50,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:charcoal",
+                "amount": 50,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:vial:water",
+                "amount": 50,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:machete",
+                "amount": 50,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:rope",
+                "amount": 10,
+                "restock": 200
+            }
+        ]
+    },
+    "rs:shop/shilofishingshop": {
+        "name": "Fernahei's Fishing Hut.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.7,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:fishing_rod",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:fly_fishing_rod",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "amount": 200,
+                "restock": 1
+            },
+            {
+                "itemKey": "rs:feather",
+                "amount": 800,
+                "restock": 1
+            },
+            {
+                "itemKey": "rs:raw_trout",
+                "amount": 0,
+                "restock": 1500
+            },
+            {
+                "itemKey": "rs:raw_pike",
+                "amount": 0,
+                "restock": 1800
+            },
+            {
+                "itemKey": "rs:raw_salmon",
+                "amount": 0,
+                "restock": 2100
+            }
+        ]
+    },
+    "rs:shop/generalshop1": {
+        "name": "Lumbridge General Store",
+        "general_store": true,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:pot",
+                "amount": 5,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:jug",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:shears",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bucket",
+                "amount": 3,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:bowl",
+                "amount": 2,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:cake_tin",
+                "amount": 2,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:chisel",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hammer",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:newcomer_map",
+                "amount": 5,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/generalshop2": {
+        "name": "Varrock General Store",
+        "general_store": true,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:pot",
+                "amount": 5,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:jug",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:shears",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bucket",
+                "amount": 3,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:bowl",
+                "amount": 2,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:cake_tin",
+                "amount": 2,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:chisel",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hammer",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:newcomer_map",
+                "amount": 5,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/generalshop3": {
+        "name": "Al-Kharid General Store",
+        "general_store": true,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:pot",
+                "amount": 5,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:jug",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:shears",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bucket",
+                "amount": 3,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:bowl",
+                "amount": 2,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:cake_tin",
+                "amount": 2,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:chisel",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hammer",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:newcomer_map",
+                "amount": 5,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/generalshop4": {
+        "name": "Falador General Store",
+        "general_store": true,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:pot",
+                "amount": 5,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:jug",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:shears",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bucket",
+                "amount": 3,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:bowl",
+                "amount": 2,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:cake_tin",
+                "amount": 2,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:chisel",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hammer",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:newcomer_map",
+                "amount": 5,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/generalshop5": {
+        "name": "Edgeville General Store",
+        "general_store": true,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:pot",
+                "amount": 5,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:jug",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:shears",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bucket",
+                "amount": 3,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:bowl",
+                "amount": 2,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:cake_tin",
+                "amount": 2,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:chisel",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hammer",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:newcomer_map",
+                "amount": 5,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/generalshop6": {
+        "name": "Rimmington General Store",
+        "general_store": true,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:pot",
+                "amount": 5,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:jug",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:shears",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bucket",
+                "amount": 3,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:bowl",
+                "amount": 2,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:cake_tin",
+                "amount": 2,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:chisel",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hammer",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:newcomer_map",
+                "amount": 5,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/generalshop7": {
+        "name": "Karamja General Store",
+        "general_store": true,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:pot",
+                "amount": 5,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:jug",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:shears",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bucket",
+                "amount": 3,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:bowl",
+                "amount": 2,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:cake_tin",
+                "amount": 2,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:chisel",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hammer",
+                "amount": 5,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/generalshop8": {
+        "name": "Zanaris General Store",
+        "general_store": true,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:pot",
+                "amount": 5,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:jug",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:shears",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bucket",
+                "amount": 3,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:bowl",
+                "amount": 2,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:cake_tin",
+                "amount": 2,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:chisel",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hammer",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:newcomer_map",
+                "amount": 5,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/championshop": {
+        "name": "Valaine's Shop of Champions.",
+        "general_store": true,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:cape:1021",
+                "amount": 2,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:black_full_helm",
+                "amount": 1,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:black_platelegs",
+                "amount": 1,
+                "restock": 20000
+            },
+            {
+                "itemKey": "rs:adamant_platebody",
+                "amount": 1,
+                "restock": 8000
+            }
+        ]
+    },
+    "rs:shop/runiteshop": {
+        "name": "Scavvo's Rune Store.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:rune_plateskirt",
+                "amount": 1,
+                "restock": 12000
+            },
+            {
+                "itemKey": "rs:rune_platelegs",
+                "amount": 1,
+                "restock": 11500
+            },
+            {
+                "itemKey": "rs:rune_mace",
+                "amount": 1,
+                "restock": 7000
+            },
+            {
+                "itemKey": "rs:rune_chainbody",
+                "amount": 1,
+                "restock": 15000
+            },
+            {
+                "itemKey": "rs:rune_longsword",
+                "amount": 1,
+                "restock": 14000
+            },
+            {
+                "itemKey": "rs:rune_sword",
+                "amount": 1,
+                "restock": 10000
+            },
+            {
+                "itemKey": "rs:green_d_hide_chaps",
+                "amount": 1,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:green_d_hide_vamb",
+                "amount": 1,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:coif",
+                "amount": 2,
+                "restock": 1000
+            }
+        ]
+    },
+    "rs:shop/helmetshop": {
+        "name": "Helmet Shop.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:bronze_med_helm",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:iron_med_helm",
+                "amount": 3,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:steel_med_helm",
+                "amount": 3,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:mithril_med_helm",
+                "amount": 1,
+                "restock": 3000
+            },
+            {
+                "itemKey": "rs:adamant_med_helm",
+                "amount": 1,
+                "restock": 12000
+            },
+            {
+                "itemKey": "rs:bronze_full_helm",
+                "amount": 4,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:iron_full_helm",
+                "amount": 3,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:steel_full_helm",
+                "amount": 2,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:mithril_full_helm",
+                "amount": 1,
+                "restock": 3000
+            },
+            {
+                "itemKey": "rs:adamant_full_helm",
+                "amount": 1,
+                "restock": 12000
+            }
+        ]
+    },
+    "rs:shop/scimitarshop": {
+        "name": "Zeke's Superior Scimitars.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.55,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:bronze_scimitar",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:iron_scimitar",
+                "amount": 3,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:steel_scimitar",
+                "amount": 2,
+                "restock": 600
+            },
+            {
+                "itemKey": "rs:mithril_scimitar",
+                "amount": 1,
+                "restock": 4000
+            }
+        ]
+    },
+    "rs:shop/clotheshop": {
+        "name": "Thessalia Fine Clothes.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.55,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:white_apron",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:leather_body",
+                "amount": 12,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:leather_gloves",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:leather_boots",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:brown_apron",
+                "amount": 1,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:pink_skirt",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:black_skirt",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:blue_skirt",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:cape",
+                "amount": 4,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:silk",
+                "amount": 5,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:priest_gown:428",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:priest_gown",
+                "amount": 3,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/armourshop": {
+        "name": "Horvik's Armour Shop.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:bronze_chainbody",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:iron_chainbody",
+                "amount": 3,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:steel_chainbody",
+                "amount": 3,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:mithril_chainbody",
+                "amount": 1,
+                "restock": 3000
+            },
+            {
+                "itemKey": "rs:bronze_platebody",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:iron_platebody",
+                "amount": 1,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:steel_platebody",
+                "amount": 1,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:black_platebody",
+                "amount": 1,
+                "restock": 3000
+            },
+            {
+                "itemKey": "rs:mithril_platebody",
+                "amount": 1,
+                "restock": 3000
+            },
+            {
+                "itemKey": "rs:iron_platelegs",
+                "amount": 1,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:studded_body",
+                "amount": 1,
+                "restock": 700
+            },
+            {
+                "itemKey": "rs:studded_chaps",
+                "amount": 1,
+                "restock": 700
+            }
+        ]
+    },
+    "rs:shop/archeryshop": {
+        "name": "Lowe's Archery Emporium",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.55,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:bronze_arrow",
+                "amount": 2000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:iron_arrow",
+                "amount": 1500,
+                "restock": 15
+            },
+            {
+                "itemKey": "rs:steel_arrow",
+                "amount": 1000,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:bronze_bolt",
+                "amount": 1500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:shortbow",
+                "amount": 4,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:longbow",
+                "amount": 4,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:oak_shortbow",
+                "amount": 3,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:oak_longbow",
+                "amount": 3,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:willow_shortbow",
+                "amount": 2,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:willow_longbow",
+                "amount": 2,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:maple_shortbow",
+                "amount": 1,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:maple_longbow",
+                "amount": 1,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:crossbow",
+                "amount": 2,
+                "restock": 400
+            }
+        ]
+    },
+    "rs:shop/swordshop": {
+        "name": "Varrock Swordshop.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:bronze_sword",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:iron_sword",
+                "amount": 4,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:steel_sword",
+                "amount": 4,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:black_sword",
+                "amount": 3,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:mithril_sword",
+                "amount": 3,
+                "restock": 3000
+            },
+            {
+                "itemKey": "rs:adamant_sword",
+                "amount": 2,
+                "restock": 12000
+            },
+            {
+                "itemKey": "rs:bronze_longsword",
+                "amount": 4,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:iron_longsword",
+                "amount": 3,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:steel_longsword",
+                "amount": 3,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:black_longsword",
+                "amount": 2,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:mithril_longsword",
+                "amount": 2,
+                "restock": 3000
+            },
+            {
+                "itemKey": "rs:adamant_longsword",
+                "amount": 1,
+                "restock": 12000
+            },
+            {
+                "itemKey": "rs:bronze_dagger",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:iron_dagger",
+                "amount": 6,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:steel_dagger",
+                "amount": 5,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:black_dagger",
+                "amount": 4,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:mithril_dagger",
+                "amount": 3,
+                "restock": 3000
+            },
+            {
+                "itemKey": "rs:adamant_dagger",
+                "amount": 2,
+                "restock": 12000
+            }
+        ]
+    },
+    "rs:shop/fancyclothesstore": {
+        "name": "Fancy Clothes Store",
+        "general_store": false,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:chef_s_hat",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:blue_wizard_hat",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:cape:1023",
+                "amount": 1,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:grey_wolf_fur",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bear_fur",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:needle",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:thread",
+                "amount": 100,
+                "restock": 5
+            },
+            {
+                "itemKey": "rs:leather_gloves",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:leather_boots",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:priest_gown:428",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:priest_gown",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:brown_apron",
+                "amount": 1,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:pink_skirt",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:black_skirt",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:blue_skirt",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:cape",
+                "amount": 4,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:eye_patch",
+                "amount": 3,
+                "restock": 2000
+            }
+        ]
+    },
+    "rs:shop/khazardshop": {
+        "name": "Khazard General Store",
+        "general_store": true,
+        "shop_sell_rate": 1.4,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:bronze_pickaxe",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:pot",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:jug",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:shears",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bucket",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:chisel",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hammer",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:rope",
+                "amount": 30,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:pot_of_flour",
+                "amount": 30,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bailing_bucket",
+                "amount": 30,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:swamp_paste",
+                "amount": 500,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:knife",
+                "amount": 2,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/goldshop": {
+        "name": "Grum's Gold Exchange.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.7,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:gold_ring",
+                "amount": 0,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:sapphire_ring",
+                "amount": 0,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:emerald_ring",
+                "amount": 0,
+                "restock": 2000
+            },
+            {
+                "itemKey": "rs:ruby_ring",
+                "amount": 0,
+                "restock": 2000
+            },
+            {
+                "itemKey": "rs:diamond_ring",
+                "amount": 0,
+                "restock": 3000
+            },
+            {
+                "itemKey": "rs:gold_necklace",
+                "amount": 0,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:sapphire_necklace",
+                "amount": 0,
+                "restock": 2000
+            },
+            {
+                "itemKey": "rs:emerald_necklace",
+                "amount": 0,
+                "restock": 2000
+            },
+            {
+                "itemKey": "rs:ruby_necklace",
+                "amount": 0,
+                "restock": 3000
+            },
+            {
+                "itemKey": "rs:diamond_necklace",
+                "amount": 0,
+                "restock": 3000
+            },
+            {
+                "itemKey": "rs:gold_amulet:1692",
+                "amount": 0,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:sapphire_amulet:1694",
+                "amount": 0,
+                "restock": 2000
+            },
+            {
+                "itemKey": "rs:emerald_amulet:1696",
+                "amount": 0,
+                "restock": 3000
+            },
+            {
+                "itemKey": "rs:ruby_amulet:1698",
+                "amount": 0,
+                "restock": 4000
+            },
+            {
+                "itemKey": "rs:diamond_amulet:1700",
+                "amount": 0,
+                "restock": 5000
+            }
+        ]
+    },
+    "rs:shop/wydinstore": {
+        "name": "Food Store",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.7,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:pot_of_flour",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:raw_beef",
+                "amount": 1,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:raw_chicken",
+                "amount": 1,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:cabbage",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:banana",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:redberries",
+                "amount": 1,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bread",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:chocolate_bar",
+                "amount": 1,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:cheese",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:tomato",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:potato",
+                "amount": 1,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/fishingshop": {
+        "name": "Gerrant's Fishy Business.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.7,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:small_fishing_net",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:fishing_rod",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:fly_fishing_rod",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:harpoon",
+                "amount": 2,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:lobster_pot",
+                "amount": 2,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "amount": 1500,
+                "restock": 1
+            },
+            {
+                "itemKey": "rs:feather",
+                "amount": 1000,
+                "restock": 1
+            },
+            {
+                "itemKey": "rs:raw_shrimp",
+                "amount": 0,
+                "restock": 300
+            },
+            {
+                "itemKey": "rs:raw_sardine",
+                "amount": 200,
+                "restock": 1
+            },
+            {
+                "itemKey": "rs:raw_herring",
+                "amount": 0,
+                "restock": 900
+            },
+            {
+                "itemKey": "rs:raw_anchovies",
+                "amount": 0,
+                "restock": 1200
+            },
+            {
+                "itemKey": "rs:raw_trout",
+                "amount": 0,
+                "restock": 1500
+            },
+            {
+                "itemKey": "rs:raw_pike",
+                "amount": 0,
+                "restock": 1800
+            },
+            {
+                "itemKey": "rs:raw_salmon",
+                "amount": 0,
+                "restock": 2100
+            },
+            {
+                "itemKey": "rs:raw_tuna",
+                "amount": 0,
+                "restock": 2300
+            },
+            {
+                "itemKey": "rs:raw_lobster",
+                "amount": 0,
+                "restock": 2600
+            },
+            {
+                "itemKey": "rs:raw_swordfish",
+                "amount": 0,
+                "restock": 2900
+            }
+        ]
+    },
+    "rs:shop/battleaxeshop": {
+        "name": "Brian's Battleaxe Bazaar.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.55,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:bronze_battleaxe",
+                "amount": 4,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:iron_battleaxe",
+                "amount": 3,
+                "restock": 300
+            },
+            {
+                "itemKey": "rs:steel_battleaxe",
+                "amount": 2,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:black_battleaxe",
+                "amount": 1,
+                "restock": 700
+            },
+            {
+                "itemKey": "rs:mithril_battleaxe",
+                "amount": 1,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:adamant_battleaxe",
+                "amount": 1,
+                "restock": 15000
+            }
+        ]
+    },
+    "rs:shop/junglestore": {
+        "name": "Jiminua's Jungle Store.",
+        "general_store": true,
+        "shop_sell_rate": 1.5,
+        "shop_buy_rate": 0.5,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 2,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:candle",
+                "amount": 10,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:unlit_torch",
+                "amount": 10,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:pot",
+                "amount": 3,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:rope",
+                "amount": 10,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:leather_body",
+                "amount": 12,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:leather_gloves",
+                "amount": 10,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:leather_boots",
+                "amount": 10,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:cooked_meat",
+                "amount": 2,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:bread",
+                "amount": 10,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:vial",
+                "amount": 10,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:vial:water",
+                "amount": 50,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:pestle_and_mortar",
+                "amount": 3,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:antipoison_3",
+                "amount": 10,
+                "restock": 150
+            },
+            {
+                "itemKey": "rs:papyrus",
+                "amount": 50,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:charcoal",
+                "amount": 50,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:knife",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hammer",
+                "amount": 10,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:machete",
+                "amount": 50,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:chisel",
+                "amount": 10,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:spade",
+                "amount": 10,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:bronze_axe",
+                "amount": 2,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:bronze_pickaxe",
+                "amount": 2,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:iron_axe",
+                "amount": 5,
+                "restock": 700
+            },
+            {
+                "itemKey": "rs:bronze_bar",
+                "amount": 10,
+                "restock": 500
+            }
+        ]
+    },
+    "rs:shop/lathastrainingstore": {
+        "name": "Armoury",
+        "general_store": false,
+        "shop_sell_rate": 1.5,
+        "shop_buy_rate": 0.5,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:bronze_arrow",
+                "amount": 200,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:bronze_bolt",
+                "amount": 200,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:shortbow",
+                "amount": 4,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:longbow",
+                "amount": 2,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:crossbow",
+                "amount": 2,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:bronze_arrowtips",
+                "amount": 800,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:iron_arrowtips",
+                "amount": 800,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:steel_arrowtips",
+                "amount": 800,
+                "restock": 40
+            },
+            {
+                "itemKey": "rs:mithril_arrowtips",
+                "amount": 800,
+                "restock": 80
+            },
+            {
+                "itemKey": "rs:iron_axe",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:steel_axe",
+                "amount": 3,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:iron_battleaxe",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:steel_battleaxe",
+                "amount": 2,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:mithril_battleaxe",
+                "amount": 1,
+                "restock": 3000
+            },
+            {
+                "itemKey": "rs:bronze_2h_sword",
+                "amount": 4,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:iron_2h_sword",
+                "amount": 3,
+                "restock": 300
+            },
+            {
+                "itemKey": "rs:steel_2h_sword",
+                "amount": 2,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:black_2h_sword",
+                "amount": 1,
+                "restock": 700
+            },
+            {
+                "itemKey": "rs:mithril_2h_sword",
+                "amount": 1,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:adamant_2h_sword",
+                "amount": 1,
+                "restock": 15000
+            }
+        ]
+    },
+    "rs:shop/candleshop": {
+        "name": "Candle Shop",
+        "general_store": false,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:candle",
+                "amount": 10,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/arheinstore": {
+        "name": "Arhein Store",
+        "general_store": true,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:bucket",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bronze_pickaxe",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bowl",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:cake_tin",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:chisel",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hammer",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:rope",
+                "amount": 2,
+                "restock": 300
+            },
+            {
+                "itemKey": "rs:pot",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:knife",
+                "amount": 2,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/dragonswordshop": {
+        "name": "jakut",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:dragon_longsword",
+                "amount": 2,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:dragon_dagger",
+                "amount": 2,
+                "restock": 500
+            }
+        ]
+    },
+    "rs:shop/cheapringshop": {
+        "name": "irksol",
+        "general_store": false,
+        "shop_sell_rate": 0.5,
+        "shop_buy_rate": 0.3,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:ruby_ring",
+                "amount": 5,
+                "restock": 500
+            }
+        ]
+    },
+    "rs:shop/boozeshop": {
+        "name": "Karamja Wines, Spirits, and Beers.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.7,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:beer",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:karamjan_rum",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:wine",
+                "amount": 1,
+                "restock": 15000
+            }
+        ]
+    },
+    "rs:shop/silverstall": {
+        "name": "Ardougne Silver Stall.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.7,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:unstrung_symbol",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:silver_ore",
+                "amount": 1,
+                "restock": 2000
+            },
+            {
+                "itemKey": "rs:silver_bar",
+                "amount": 1,
+                "restock": 1000
+            }
+        ]
+    },
+    "rs:shop/ardougnegemstall": {
+        "name": "Ardougne Gem Stall.",
+        "general_store": false,
+        "shop_sell_rate": 1.5,
+        "shop_buy_rate": 0.8,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:sapphire",
+                "amount": 2,
+                "restock": 15000
+            },
+            {
+                "itemKey": "rs:emerald",
+                "amount": 1,
+                "restock": 35000
+            },
+            {
+                "itemKey": "rs:ruby",
+                "amount": 1,
+                "restock": 60000
+            },
+            {
+                "itemKey": "rs:diamond",
+                "amount": 0,
+                "restock": 4000
+            }
+        ]
+    },
+    "rs:shop/bakery": {
+        "name": "Ardougne Baker's Stall.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.8,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:bread",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:cake:0",
+                "amount": 3,
+                "restock": 800
+            },
+            {
+                "itemKey": "rs:chocolate_cake:2",
+                "amount": 8,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:chocolate_bar",
+                "amount": 7,
+                "restock": 200
+            }
+        ]
+    },
+    "rs:shop/spicestall": {
+        "name": "Ardougne Spice Stall.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:spice",
+                "amount": 1,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:knife",
+                "amount": 1,
+                "restock": 2
+            },
+            {
+                "itemKey": "rs:garlic",
+                "amount": 2,
+                "restock": 5
+            }
+        ]
+    },
+    "rs:shop/furshop": {
+        "name": "Ardougne Fur Stall.",
+        "general_store": false,
+        "shop_sell_rate": 1.2,
+        "shop_buy_rate": 0.95,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:bear_fur",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:grey_wolf_fur",
+                "amount": 3,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/archeryshop2": {
+        "name": "Hicktons Archery Emporium.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.5,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:bronze_bolt",
+                "amount": 200,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:bronze_arrow",
+                "amount": 1000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:iron_arrow",
+                "amount": 800,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:steel_arrow",
+                "amount": 0,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:mithril_arrow",
+                "amount": 0,
+                "restock": 2000
+            },
+            {
+                "itemKey": "rs:adamant_arrow",
+                "amount": 0,
+                "restock": 3000
+            },
+            {
+                "itemKey": "rs:rune_arrow",
+                "amount": 0,
+                "restock": 4000
+            },
+            {
+                "itemKey": "rs:bronze_brutal",
+                "amount": 0,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:iron_brutal",
+                "amount": 0,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:steel_brutal",
+                "amount": 0,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:black_brutal",
+                "amount": 0,
+                "restock": 1500
+            },
+            {
+                "itemKey": "rs:mithril_brutal",
+                "amount": 0,
+                "restock": 2000
+            },
+            {
+                "itemKey": "rs:adamant_brutal",
+                "amount": 0,
+                "restock": 3000
+            },
+            {
+                "itemKey": "rs:rune_brutal",
+                "amount": 0,
+                "restock": 4000
+            },
+            {
+                "itemKey": "rs:bronze_arrowtips",
+                "amount": 1000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:iron_arrowtips",
+                "amount": 800,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:steel_arrowtips",
+                "amount": 600,
+                "restock": 40
+            },
+            {
+                "itemKey": "rs:mithril_arrowtips",
+                "amount": 400,
+                "restock": 40
+            },
+            {
+                "itemKey": "rs:adamant_arrowtips",
+                "amount": 200,
+                "restock": 40
+            },
+            {
+                "itemKey": "rs:rune_arrowtips",
+                "amount": 100,
+                "restock": 40
+            },
+            {
+                "itemKey": "rs:shortbow",
+                "amount": 4,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:longbow",
+                "amount": 2,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:crossbow",
+                "amount": 2,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:oak_shortbow",
+                "amount": 4,
+                "restock": 800
+            },
+            {
+                "itemKey": "rs:oak_longbow",
+                "amount": 4,
+                "restock": 1600
+            },
+            {
+                "itemKey": "rs:comp_ogre_bow",
+                "amount": 0,
+                "restock": 2000
+            },
+            {
+                "itemKey": "rs:studded_body",
+                "amount": 2,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:studded_chaps",
+                "amount": 2,
+                "restock": 1000
+            }
+        ]
+    },
+    "rs:shop/fishingshop2": {
+        "name": "Harrys Fishing Shop.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.7,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:small_fishing_net",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:fishing_rod",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:harpoon",
+                "amount": 2,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:lobster_pot",
+                "amount": 2,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "amount": 1200,
+                "restock": 1
+            },
+            {
+                "itemKey": "rs:big_fishing_net",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:raw_shrimp",
+                "amount": 0,
+                "restock": 300
+            },
+            {
+                "itemKey": "rs:raw_sardine",
+                "amount": 0,
+                "restock": 600
+            },
+            {
+                "itemKey": "rs:raw_herring",
+                "amount": 0,
+                "restock": 900
+            },
+            {
+                "itemKey": "rs:raw_mackerel",
+                "amount": 0,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:raw_cod",
+                "amount": 0,
+                "restock": 1100
+            },
+            {
+                "itemKey": "rs:raw_anchovies",
+                "amount": 0,
+                "restock": 1200
+            },
+            {
+                "itemKey": "rs:raw_tuna",
+                "amount": 0,
+                "restock": 2300
+            },
+            {
+                "itemKey": "rs:raw_lobster",
+                "amount": 0,
+                "restock": 2600
+            },
+            {
+                "itemKey": "rs:raw_bass",
+                "amount": 0,
+                "restock": 2700
+            },
+            {
+                "itemKey": "rs:raw_swordfish",
+                "amount": 0,
+                "restock": 2900
+            },
+            {
+                "itemKey": "rs:raw_shark",
+                "amount": 0,
+                "restock": 3500
+            }
+        ]
+    },
+    "rs:shop/shieldshop": {
+        "name": "Cassies' Shield Shop.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:wooden_shield",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bronze_sq_shield",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bronze_kiteshield",
+                "amount": 3,
+                "restock": 300
+            },
+            {
+                "itemKey": "rs:iron_sq_shield",
+                "amount": 2,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:iron_kiteshield",
+                "amount": 0,
+                "restock": 1500
+            },
+            {
+                "itemKey": "rs:steel_sq_shield",
+                "amount": 0,
+                "restock": 1500
+            },
+            {
+                "itemKey": "rs:steel_kiteshield",
+                "amount": 0,
+                "restock": 1500
+            },
+            {
+                "itemKey": "rs:mithril_sq_shield",
+                "amount": 0,
+                "restock": 1500
+            }
+        ]
+    },
+    "rs:shop/herbloreshop2": {
+        "name": "Frincos Fabulous Herb Store.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.7,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:vial",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:pestle_and_mortar",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:eye_of_newt",
+                "amount": 50,
+                "restock": 20
+            }
+        ]
+    },
+    "rs:shop/miningstore": {
+        "name": "Drogo's Mining Emporium.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.7,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:hammer",
+                "amount": 4,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bronze_pickaxe",
+                "amount": 4,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "amount": 0,
+                "restock": 15000
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "amount": 0,
+                "restock": 15000
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "amount": 0,
+                "restock": 5000
+            },
+            {
+                "itemKey": "rs:coal",
+                "amount": 0,
+                "restock": 5000
+            },
+            {
+                "itemKey": "rs:bronze_bar",
+                "amount": 0,
+                "restock": 4000
+            },
+            {
+                "itemKey": "rs:iron_bar",
+                "amount": 0,
+                "restock": 4000
+            },
+            {
+                "itemKey": "rs:gold_bar",
+                "amount": 0,
+                "restock": 3000
+            }
+        ]
+    },
+    "rs:shop/maceshop": {
+        "name": "Flynn's Mace Market.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:bronze_mace",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:iron_mace",
+                "amount": 4,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:steel_mace",
+                "amount": 4,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:mithril_mace",
+                "amount": 3,
+                "restock": 3000
+            },
+            {
+                "itemKey": "rs:adamant_mace",
+                "amount": 2,
+                "restock": 12000
+            }
+        ]
+    },
+    "rs:shop/chainmailshop": {
+        "name": "Wayne's Chains! - Chainmail specialist.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.65,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:bronze_chainbody",
+                "amount": 3,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:iron_chainbody",
+                "amount": 2,
+                "restock": 300
+            },
+            {
+                "itemKey": "rs:steel_chainbody",
+                "amount": 1,
+                "restock": 2000
+            },
+            {
+                "itemKey": "rs:black_chainbody",
+                "amount": 1,
+                "restock": 2500
+            },
+            {
+                "itemKey": "rs:mithril_chainbody",
+                "amount": 1,
+                "restock": 3500
+            },
+            {
+                "itemKey": "rs:adamant_chainbody",
+                "amount": 1,
+                "restock": 9000
+            }
+        ]
+    },
+    "rs:shop/generaldwarf": {
+        "name": "Dwarven shopping store",
+        "general_store": true,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.3,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:pot",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:jug",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:shears",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bucket",
+                "amount": 3,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:chisel",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hammer",
+                "amount": 5,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/gemshop": {
+        "name": "Herquin's Gems.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.7,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "amount": 1,
+                "restock": 25000
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "amount": 0,
+                "restock": 2000
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "amount": 0,
+                "restock": 2000
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "amount": 0,
+                "restock": 4000
+            },
+            {
+                "itemKey": "rs:sapphire",
+                "amount": 1,
+                "restock": 15000
+            },
+            {
+                "itemKey": "rs:emerald",
+                "amount": 0,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:ruby",
+                "amount": 0,
+                "restock": 2000
+            },
+            {
+                "itemKey": "rs:diamond",
+                "amount": 0,
+                "restock": 4000
+            }
+        ]
+    },
+    "rs:shop/craftingshop": {
+        "name": "Rommiks Crafty Supplies.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.65,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:chisel",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:ring_mould",
+                "amount": 4,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:necklace_mould",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:amulet_mould",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:needle",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:thread",
+                "amount": 100,
+                "restock": 5
+            },
+            {
+                "itemKey": "rs:holy_mould",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:sickle_mould",
+                "amount": 6,
+                "restock": 15
+            },
+            {
+                "itemKey": "rs:tiara_mould",
+                "amount": 10,
+                "restock": 10
+            }
+        ]
+    },
+    "rs:shop/2handedshop": {
+        "name": "Gaius' Two Handed Shop.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:bronze_2h_sword",
+                "amount": 4,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:iron_2h_sword",
+                "amount": 3,
+                "restock": 300
+            },
+            {
+                "itemKey": "rs:steel_2h_sword",
+                "amount": 2,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:black_2h_sword",
+                "amount": 1,
+                "restock": 700
+            },
+            {
+                "itemKey": "rs:mithril_2h_sword",
+                "amount": 1,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:adamant_2h_sword",
+                "amount": 1,
+                "restock": 15000
+            }
+        ]
+    },
+    "rs:shop/herbloreshop": {
+        "name": "Jatix's Herblore Shop.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.7,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:vial",
+                "amount": 800,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:pestle_and_mortar",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:eye_of_newt",
+                "amount": 800,
+                "restock": 20
+            }
+        ]
+    },
+    "rs:shop/amuletshop": {
+        "name": "Davon's Amulet Store",
+        "general_store": false,
+        "shop_sell_rate": 1.2,
+        "shop_buy_rate": 0.9,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:holy_symbol",
+                "amount": 0,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:amulet_of_magic",
+                "amount": 0,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:amulet_of_defence",
+                "amount": 0,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:amulet_of_strength",
+                "amount": 0,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:amulet_of_power",
+                "amount": 0,
+                "restock": 200
+            }
+        ]
+    },
+    "rs:shop/topshop": {
+        "name": "Zenesha's Plate Mail Body Shop.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:bronze_platebody",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:iron_platebody",
+                "amount": 1,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:steel_platebody",
+                "amount": 1,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:black_platebody",
+                "amount": 1,
+                "restock": 3000
+            },
+            {
+                "itemKey": "rs:mithril_platebody",
+                "amount": 1,
+                "restock": 3000
+            }
+        ]
+    },
+    "rs:shop/adventurershop": {
+        "name": "Aemad's Adventuring Supplies.",
+        "general_store": true,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:vial:water",
+                "amount": 500,
+                "restock": 30
+            },
+            {
+                "itemKey": "rs:bronze_pickaxe",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:iron_axe",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:cooked_meat",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:ball_of_wool",
+                "amount": 30,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bronze_arrow",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:rope",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:papyrus",
+                "amount": 50,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:knife",
+                "amount": 50,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/fishingguild": {
+        "name": "Fishing Guild Shop.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.7,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:fishing_bait",
+                "amount": 2000,
+                "restock": 1
+            },
+            {
+                "itemKey": "rs:feather",
+                "amount": 1500,
+                "restock": 1
+            },
+            {
+                "itemKey": "rs:raw_cod",
+                "amount": 0,
+                "restock": 300
+            },
+            {
+                "itemKey": "rs:raw_mackerel",
+                "amount": 0,
+                "restock": 600
+            },
+            {
+                "itemKey": "rs:raw_bass",
+                "amount": 0,
+                "restock": 900
+            },
+            {
+                "itemKey": "rs:raw_tuna",
+                "amount": 0,
+                "restock": 2300
+            },
+            {
+                "itemKey": "rs:raw_lobster",
+                "amount": 0,
+                "restock": 2600
+            },
+            {
+                "itemKey": "rs:raw_swordfish",
+                "amount": 0,
+                "restock": 2900
+            },
+            {
+                "itemKey": "rs:cod",
+                "amount": 0,
+                "restock": 300
+            },
+            {
+                "itemKey": "rs:mackerel",
+                "amount": 0,
+                "restock": 600
+            },
+            {
+                "itemKey": "rs:bass",
+                "amount": 0,
+                "restock": 900
+            },
+            {
+                "itemKey": "rs:tuna",
+                "amount": 0,
+                "restock": 2300
+            },
+            {
+                "itemKey": "rs:lobster",
+                "amount": 0,
+                "restock": 2600
+            },
+            {
+                "itemKey": "rs:swordfish",
+                "amount": 0,
+                "restock": 2900
+            }
+        ]
+    },
+    "rs:shop/cookeryshop": {
+        "name": "Frenita's Cookery Shop.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.55,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:pie_dish",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:cooking_apple",
+                "amount": 2,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:cake_tin",
+                "amount": 2,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:bowl",
+                "amount": 2,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:potato",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 4,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:jug",
+                "amount": 1,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:pot",
+                "amount": 8,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:chocolate_bar",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:pot_of_flour",
+                "amount": 8,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:empty_cup",
+                "amount": 20,
+                "restock": 50
+            }
+        ]
+    },
+    "rs:shop/pickaxeshop": {
+        "name": "Nurmof's Pickaxe Shop.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:bronze_pickaxe",
+                "amount": 6,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:iron_pickaxe",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:steel_pickaxe",
+                "amount": 4,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:mithril_pickaxe",
+                "amount": 3,
+                "restock": 300
+            },
+            {
+                "itemKey": "rs:adamant_pickaxe",
+                "amount": 2,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:rune_pickaxe",
+                "amount": 1,
+                "restock": 700
+            }
+        ]
+    },
+    "rs:shop/teashop": {
+        "name": "Ye Olde Tea Shoppe",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:cup_of_tea:1978",
+                "amount": 20,
+                "restock": 50
+            }
+        ]
+    },
+    "rs:shop/pizzabaseshop": {
+        "name": "Tony's Pizza Bases",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:pizza_base",
+                "amount": 30,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/taxfree": {
+        "name": "Bandit Duty Free",
+        "general_store": true,
+        "shop_sell_rate": 0.9,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:pot",
+                "amount": 5,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:jug",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:chisel",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hammer",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bronze_pickaxe",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bronze_axe",
+                "amount": 10,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/gnomeshop_hudo": {
+        "name": "Grand Tree Groceries",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.55,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:gianne_dough",
+                "amount": 8,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:equa_leaves",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:pot_of_flour",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:gnome_spice",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:onion",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:potato",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:cabbage",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:tomato",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:cheese",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:lime",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:orange",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:lemon",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:pineapple",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:dwellberries",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:cocktail_shaker",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:chocolate_bar",
+                "amount": 8,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:chocolate_dust",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:pot_of_cream",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bucket_of_milk",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:knife",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:gianne_s_cook_book",
+                "amount": 5,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/gnomeshop_rometti": {
+        "name": "Fine Fashions",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.55,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:robe_bottoms",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:robe_bottoms:648",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:robe_bottoms:650",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:robe_bottoms:652",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:robe_bottoms:654",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:hat",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:hat:658",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:hat:660",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:hat:662",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:hat:664",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:robe_top",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:robe_top:638",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:robe_top:640",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:robe_top:642",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:robe_top:644",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:boots",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:boots:628",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:boots:630",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:boots:632",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:boots:634",
+                "amount": 5,
+                "restock": 200
+            }
+        ]
+    },
+    "rs:shop/gnomeshop_gulluck": {
+        "name": "Gulluck and Sons",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.25,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:bronze_arrow",
+                "amount": 200,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:bronze_bolt",
+                "amount": 150,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:pearl_bolts",
+                "amount": 1,
+                "restock": 1500
+            },
+            {
+                "itemKey": "rs:shortbow",
+                "amount": 4,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:longbow",
+                "amount": 2,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:crossbow",
+                "amount": 2,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:bronze_arrowtips",
+                "amount": 200,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:iron_arrowtips",
+                "amount": 180,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:steel_arrowtips",
+                "amount": 160,
+                "restock": 40
+            },
+            {
+                "itemKey": "rs:mithril_arrowtips",
+                "amount": 140,
+                "restock": 80
+            },
+            {
+                "itemKey": "rs:iron_axe",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:steel_axe",
+                "amount": 3,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:iron_battleaxe",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:steel_battleaxe",
+                "amount": 2,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:mithril_battleaxe",
+                "amount": 1,
+                "restock": 3000
+            },
+            {
+                "itemKey": "rs:bronze_2h_sword",
+                "amount": 4,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:iron_2h_sword",
+                "amount": 3,
+                "restock": 300
+            },
+            {
+                "itemKey": "rs:steel_2h_sword",
+                "amount": 2,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:black_2h_sword",
+                "amount": 1,
+                "restock": 700
+            },
+            {
+                "itemKey": "rs:mithril_2h_sword",
+                "amount": 1,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:adamant_2h_sword",
+                "amount": 1,
+                "restock": 15000
+            }
+        ]
+    },
+    "rs:shop/gnomeshop_heck": {
+        "name": "Funch's Fine Groceries",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.55,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:brandy",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:gin",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:vodka",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:whisky",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:pineapple",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:equa_leaves",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:orange",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:lemon",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:lime",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:dwellberries",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:cocktail_shaker",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:chocolate_bar",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:chocolate_dust",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:pot_of_cream",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bucket_of_milk",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:knife",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:cocktail_guide",
+                "amount": 5,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/ranging_guild_armourshop": {
+        "name": "Aaron's Archery Appendages.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.5,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:leather_body",
+                "amount": 10,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:hardleather_body",
+                "amount": 10,
+                "restock": 60
+            },
+            {
+                "itemKey": "rs:studded_body",
+                "amount": 10,
+                "restock": 70
+            },
+            {
+                "itemKey": "rs:leather_chaps",
+                "amount": 20,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:studded_chaps",
+                "amount": 15,
+                "restock": 80
+            },
+            {
+                "itemKey": "rs:coif",
+                "amount": 10,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:leather_cowl",
+                "amount": 10,
+                "restock": 70
+            },
+            {
+                "itemKey": "rs:leather_vambraces",
+                "amount": 10,
+                "restock": 150
+            }
+        ]
+    },
+    "rs:shop/ranging_guild_bowshop": {
+        "name": "Dargaud's Bow and Arrows.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.5,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:arrow_shaft",
+                "amount": 1000,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:bronze_arrowtips",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:iron_arrowtips",
+                "amount": 400,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:steel_arrowtips",
+                "amount": 300,
+                "restock": 30
+            },
+            {
+                "itemKey": "rs:mithril_arrowtips",
+                "amount": 200,
+                "restock": 40
+            },
+            {
+                "itemKey": "rs:adamant_arrowtips",
+                "amount": 200,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:rune_arrowtips",
+                "amount": 150,
+                "restock": 60
+            },
+            {
+                "itemKey": "rs:bronze_arrow",
+                "amount": 1000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:iron_arrow",
+                "amount": 500,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:steel_arrow",
+                "amount": 500,
+                "restock": 40
+            },
+            {
+                "itemKey": "rs:mithril_arrow",
+                "amount": 500,
+                "restock": 60
+            },
+            {
+                "itemKey": "rs:adamant_arrow",
+                "amount": 450,
+                "restock": 120
+            },
+            {
+                "itemKey": "rs:rune_arrow",
+                "amount": 400,
+                "restock": 130
+            },
+            {
+                "itemKey": "rs:bronze_brutal",
+                "amount": 0,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:iron_brutal",
+                "amount": 0,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:steel_brutal",
+                "amount": 0,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:black_brutal",
+                "amount": 0,
+                "restock": 1500
+            },
+            {
+                "itemKey": "rs:mithril_brutal",
+                "amount": 0,
+                "restock": 2000
+            },
+            {
+                "itemKey": "rs:adamant_brutal",
+                "amount": 0,
+                "restock": 3000
+            },
+            {
+                "itemKey": "rs:rune_brutal",
+                "amount": 0,
+                "restock": 4000
+            },
+            {
+                "itemKey": "rs:shortbow",
+                "amount": 20,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:oak_shortbow",
+                "amount": 20,
+                "restock": 60
+            },
+            {
+                "itemKey": "rs:willow_shortbow",
+                "amount": 20,
+                "restock": 70
+            },
+            {
+                "itemKey": "rs:longbow",
+                "amount": 20,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:oak_longbow",
+                "amount": 20,
+                "restock": 60
+            },
+            {
+                "itemKey": "rs:comp_ogre_bow",
+                "amount": 0,
+                "restock": 2000
+            },
+            {
+                "itemKey": "rs:willow_longbow",
+                "amount": 20,
+                "restock": 70
+            }
+        ]
+    },
+    "rs:shop/ranging_guild_tribalshop": {
+        "name": "Authentic Throwing Weapons.",
+        "general_store": false,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.5,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:bronze_javelin",
+                "amount": 900,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:iron_javelin",
+                "amount": 800,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:steel_javelin",
+                "amount": 700,
+                "restock": 40
+            },
+            {
+                "itemKey": "rs:mithril_javelin",
+                "amount": 600,
+                "restock": 60
+            },
+            {
+                "itemKey": "rs:adamant_javelin",
+                "amount": 500,
+                "restock": 80
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "amount": 400,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bronze_thrownaxe",
+                "amount": 900,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:iron_thrownaxe",
+                "amount": 800,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:steel_thrownaxe",
+                "amount": 700,
+                "restock": 40
+            },
+            {
+                "itemKey": "rs:mithril_thrownaxe",
+                "amount": 600,
+                "restock": 60
+            },
+            {
+                "itemKey": "rs:adamant_thrownaxe",
+                "amount": 500,
+                "restock": 80
+            },
+            {
+                "itemKey": "rs:rune_thrownaxe",
+                "amount": 400,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/runeplateshop": {
+        "name": "oziach",
+        "general_store": false,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:rune_platebody",
+                "amount": 2,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:green_d_hide_body",
+                "amount": 2,
+                "restock": 500
+            }
+        ]
+    },
+    "rs:shop/fishrestaurant": {
+        "name": "The Shrimp and Parrot",
+        "general_store": false,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.75,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:herring",
+                "amount": 5,
+                "restock": 900
+            },
+            {
+                "itemKey": "rs:cod",
+                "amount": 5,
+                "restock": 1100
+            },
+            {
+                "itemKey": "rs:tuna",
+                "amount": 5,
+                "restock": 2300
+            },
+            {
+                "itemKey": "rs:lobster",
+                "amount": 3,
+                "restock": 2600
+            },
+            {
+                "itemKey": "rs:swordfish",
+                "amount": 2,
+                "restock": 2900
+            }
+        ]
+    },
+    "rs:shop/dragonaxeshop": {
+        "name": "Happy Heroes' Hemporium.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.55,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:dragon_battleaxe",
+                "amount": 1,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:dragon_mace",
+                "amount": 1,
+                "restock": 500
+            }
+        ]
+    },
+    "rs:shop/bedabincampshop": {
+        "name": "Bedabin Village Bartering",
+        "general_store": false,
+        "shop_sell_rate": 1.2,
+        "shop_buy_rate": 0.8,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:waterskin_4",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:waterskin_0",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:jug_of_water",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bowl_of_water",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bucket_of_water",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:knife",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hammer",
+                "amount": 5,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/blurberrybar": {
+        "name": "Blurberry Bar",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.25,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:premade_burb_sp",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:premade_choc_s_dy",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:premade_dr_dragon",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:premade_fr_blast",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:premade_p_punch",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:premade_sgg",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:premade_wiz_blz_d",
+                "amount": 10,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/giannerestaurant": {
+        "name": "Gianne's Restaurant",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.25,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:premade_veg_batta",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:premade_w_m_batta",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:premade_t_d_batta",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:premade_fr_t_batta",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:premade_worm_hole",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:premade_ttl",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:premade_veg_ball",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:premade_choc_bomb",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:premade_w_m_crun",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:premade_t_d_crunch",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:premade_ch_crunch",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:premade_s_y_crunch",
+                "amount": 3,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/generalshopogre": {
+        "name": "Dal's General Ogre Supplies",
+        "general_store": true,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:pot",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:jug",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:knife",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bucket",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:chisel",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hammer",
+                "amount": 5,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/herbloreshopogre": {
+        "name": "Grud's Herblore Stall.",
+        "general_store": false,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:vial",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:pestle_and_mortar",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:eye_of_newt",
+                "amount": 50,
+                "restock": 20
+            }
+        ]
+    },
+    "rs:shop/generallegends": {
+        "name": "Legends Guild General Store.",
+        "general_store": true,
+        "shop_sell_rate": 1.55,
+        "shop_buy_rate": 0.55,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:swordfish",
+                "amount": 20,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:apple_pie:0",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:attack_potion_3",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:steel_arrow",
+                "amount": 500,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/legendsguildshop": {
+        "name": "Legends Guild Shop of Useful Items.",
+        "general_store": false,
+        "shop_sell_rate": 1.5,
+        "shop_buy_rate": 0.5,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:mithril_seeds",
+                "amount": 6,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:dusty_key",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:silverlight",
+                "amount": 4,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:maze_key",
+                "amount": 3,
+                "restock": 300
+            },
+            {
+                "itemKey": "rs:shield_right_half",
+                "amount": 1,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:cape_of_legends",
+                "amount": 3,
+                "restock": 500
+            }
+        ]
+    },
+    "rs:shop/aprilfoolshorseshop": {
+        "name": "Diango's Toy Store",
+        "general_store": false,
+        "shop_sell_rate": 1.5,
+        "shop_buy_rate": 0.5,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:toy_horsey",
+                "amount": 5,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:toy_horsey:2522",
+                "amount": 5,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:toy_horsey:2524",
+                "amount": 5,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:toy_horsey:2526",
+                "amount": 5,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:spinning_plate",
+                "amount": 250,
+                "restock": 20
+            }
+        ]
+    },
+    "rs:shop/upassgeneralshop": {
+        "name": "West Ardougne General Store",
+        "general_store": true,
+        "shop_sell_rate": 1.2,
+        "shop_buy_rate": 0.55,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:pot",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:rope",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bronze_pickaxe",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bucket",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hammer",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:leather_boots",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:longbow",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bronze_arrow",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:salmon",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:meat_pie:0",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bread",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:cooked_meat",
+                "amount": 10,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/werewolfstore1": {
+        "name": "Rufus' Meat Emporium",
+        "general_store": false,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.7,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:raw_beef",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:raw_chicken",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:raw_rat_meat",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:raw_bear_meat",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:raw_trout",
+                "amount": 5,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:raw_pike",
+                "amount": 5,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:raw_salmon",
+                "amount": 5,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:raw_shark",
+                "amount": 1,
+                "restock": 1000
+            }
+        ]
+    },
+    "rs:shop/werewolfstore2": {
+        "name": "Barkers' Habidashery",
+        "general_store": false,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:boots:2894",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:robe_top:2896",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:robe_bottoms:2898",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hat:2900",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:gloves",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:boots:2904",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:robe_top:2906",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:robe_bottoms:2908",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hat:2910",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:gloves:2912",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:boots:2914",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:robe_top:2916",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:robe_bottoms:2918",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hat:2920",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:gloves:2922",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:boots:2924",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:robe_top:2926",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:robe_bottoms:2928",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hat:2930",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:gloves:2932",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:boots:2934",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:robe_top:2936",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:robe_bottoms:2938",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hat:2940",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:gloves:2942",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:cape",
+                "amount": 5,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:cape:1019",
+                "amount": 5,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:cape:1021",
+                "amount": 5,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:cape:1023",
+                "amount": 5,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:cape:1027",
+                "amount": 5,
+                "restock": 500
+            }
+        ]
+    },
+    "rs:shop/werewolfgeneralstore": {
+        "name": "General Store",
+        "general_store": true,
+        "shop_sell_rate": 2.0,
+        "shop_buy_rate": 0.1,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:needle",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:thread",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:pot",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bucket",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:jug",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:chisel",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hammer",
+                "amount": 2,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/death_pub": {
+        "name": "The Toad and Chicken",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.0,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:asgarnian_ale",
+                "amount": 12,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:wizards_mind_bomb",
+                "amount": 12,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:dwarven_stout",
+                "amount": 12,
+                "restock": 10
+            }
+        ]
+    },
+    "rs:shop/salesman_ranging": {
+        "name": "Brian's Archery Supplies.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:steel_arrow",
+                "amount": 1500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:mithril_arrow",
+                "amount": 1000,
+                "restock": 15
+            },
+            {
+                "itemKey": "rs:adamant_arrow",
+                "amount": 800,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:oak_shortbow",
+                "amount": 4,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:oak_longbow",
+                "amount": 4,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:willow_shortbow",
+                "amount": 3,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:willow_longbow",
+                "amount": 3,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:maple_shortbow",
+                "amount": 2,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:maple_longbow",
+                "amount": 2,
+                "restock": 200
+            }
+        ]
+    },
+    "rs:shop/rasoolshop1": {
+        "name": "Rasolo the Wandering Merchant.",
+        "general_store": true,
+        "shop_sell_rate": 2.0,
+        "shop_buy_rate": 0.05,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:spinach_roll",
+                "amount": 5,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:cocktail_guide",
+                "amount": 1,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:hat:660",
+                "amount": 1,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:dragon_dagger",
+                "amount": 1,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:newcomer_map",
+                "amount": 20,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:bailing_bucket",
+                "amount": 1,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:swamp_paste",
+                "amount": 1,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:poison",
+                "amount": 1,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:papyrus",
+                "amount": 5,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:machete",
+                "amount": 1,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:holy_mould",
+                "amount": 1,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:sickle_mould",
+                "amount": 1,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:waterskin_4",
+                "amount": 1,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:desert_boots",
+                "amount": 1,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:shantay_pass",
+                "amount": 1,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:toy_horsey:2524",
+                "amount": 10,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:sample_bottle",
+                "amount": 10,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:boots:2894",
+                "amount": 1,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:greenman_s_ale",
+                "amount": 1,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:fremennik_cloak:3787",
+                "amount": 1,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:keg_of_beer:3801",
+                "amount": 20,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:flamtaer_hammer",
+                "amount": 1,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:olive_oil_3",
+                "amount": 2,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:limestone_brick",
+                "amount": 2,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:instruction_manual",
+                "amount": 1,
+                "restock": 500
+            }
+        ]
+    },
+    "rs:shop/seed_stall": {
+        "name": "Draynor Seed Market.",
+        "general_store": false,
+        "shop_sell_rate": 1.2,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:potato_seed",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:onion_seed",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:cabbage_seed",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:tomato_seed",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:sweetcorn_seed",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:strawberry_seed",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:watermelon_seed",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:barley_seed",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:jute_seed",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:rosemary_seed",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:marigold_seed",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hammerstone_seed",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:asgarnian_seed",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:yanillian_seed",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:krandorian_seed",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:wildblood_seed",
+                "amount": 0,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/roguesden_shop": {
+        "name": "Martin Thwait's Lost and Found.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:rope",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:lockpick",
+                "amount": 25,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:chisel",
+                "amount": 30,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:knife",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:stethoscope",
+                "amount": 25,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bronze_knife",
+                "amount": 15,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:iron_knife",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:steel_knife",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bronze_claws",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:iron_claws",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:steel_claws",
+                "amount": 1,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/farming_shop_1": {
+        "name": "Sarah's Farming shop.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.7,
+        "rate_modifier": 0.001,
+        "stock": [
+            {
+                "itemKey": "rs:rake",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:seed_dibber",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:secateurs",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:spade",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:gardening_trowel",
+                "amount": 500,
+                "restock": 120
+            },
+            {
+                "itemKey": "rs:watering_can",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:plant_pot:5354",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:compost",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:empty_sack",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:basket",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:potato",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:onion",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:cabbage",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:tomato",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:sweetcorn:5986",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:strawberry",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:watermelon",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hammerstone_hops",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:asgarnian_hops",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:yanillian_hops",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:krandorian_hops",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:wildblood_hops",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:jute_fibre",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:barley",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:plant_cure",
+                "amount": 100,
+                "restock": 10
+            }
+        ]
+    },
+    "rs:shop/farming_shop_2": {
+        "name": "Vanessa's Farming shop.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.7,
+        "rate_modifier": 0.001,
+        "stock": [
+            {
+                "itemKey": "rs:rake",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:seed_dibber",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:secateurs",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:spade",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:gardening_trowel",
+                "amount": 500,
+                "restock": 120
+            },
+            {
+                "itemKey": "rs:watering_can",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:plant_pot:5354",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:compost",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:empty_sack",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:basket",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:potato",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:onion",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:cabbage",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:tomato",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:sweetcorn:5986",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:strawberry",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:watermelon",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hammerstone_hops",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:asgarnian_hops",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:yanillian_hops",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:krandorian_hops",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:wildblood_hops",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:jute_fibre",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:barley",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:plant_cure",
+                "amount": 100,
+                "restock": 10
+            }
+        ]
+    },
+    "rs:shop/farming_shop_3": {
+        "name": "Richard's Farming shop.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.7,
+        "rate_modifier": 0.001,
+        "stock": [
+            {
+                "itemKey": "rs:rake",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:seed_dibber",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:secateurs",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:spade",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:gardening_trowel",
+                "amount": 500,
+                "restock": 120
+            },
+            {
+                "itemKey": "rs:watering_can",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:plant_pot:5354",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:compost",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:empty_sack",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:basket",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:potato",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:onion",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:cabbage",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:tomato",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:sweetcorn:5986",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:strawberry",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:watermelon",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hammerstone_hops",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:asgarnian_hops",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:yanillian_hops",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:krandorian_hops",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:wildblood_hops",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:jute_fibre",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:barley",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:plant_cure",
+                "amount": 100,
+                "restock": 10
+            }
+        ]
+    },
+    "rs:shop/farming_shop_4": {
+        "name": "Alice's Farming shop.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.7,
+        "rate_modifier": 0.001,
+        "stock": [
+            {
+                "itemKey": "rs:rake",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:seed_dibber",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:secateurs",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:spade",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:gardening_trowel",
+                "amount": 500,
+                "restock": 120
+            },
+            {
+                "itemKey": "rs:watering_can",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:plant_pot:5354",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:compost",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:empty_sack",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:basket",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:potato",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:onion",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:cabbage",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:tomato",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:sweetcorn:5986",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:strawberry",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:watermelon",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hammerstone_hops",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:asgarnian_hops",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:yanillian_hops",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:krandorian_hops",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:wildblood_hops",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:jute_fibre",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:barley",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:plant_cure",
+                "amount": 100,
+                "restock": 10
+            }
+        ]
+    },
+    "rs:shop/tzhaar_shop_equipment": {
+        "name": "TzHaar-Hur-Tel's Equipment Store.",
+        "general_store": false,
+        "shop_sell_rate": 1.5,
+        "shop_buy_rate": 0.15,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:toktz_xil_ul",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:toktz_xil_ak",
+                "amount": 1,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:toktz_ket_xil",
+                "amount": 1,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:toktz_xil_ek",
+                "amount": 1,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:toktz_mej_tal",
+                "amount": 1,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:tzhaar_ket_em",
+                "amount": 1,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:tzhaar_ket_om",
+                "amount": 1,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:obsidian_cape",
+                "amount": 1,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/tzhaar_shop_oreandgem": {
+        "name": "TzHaar-Hur-Lek's Ore and Gem Store.",
+        "general_store": false,
+        "shop_sell_rate": 1.5,
+        "shop_buy_rate": 0.15,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:tin_ore",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:silver_ore",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:coal",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:gold_ore",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:mithril_ore",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:adamantite_ore",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:runite_ore",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "amount": 1,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "amount": 1,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:uncut_dragonstone",
+                "amount": 0,
+                "restock": 0
+            },
+            {
+                "itemKey": "rs:uncut_onyx",
+                "amount": 1,
+                "restock": 100
+            }
+        ]
+    }
+}
