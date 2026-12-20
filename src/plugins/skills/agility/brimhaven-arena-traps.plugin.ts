@@ -1,5 +1,5 @@
 import type { AreaEnterAction } from '@engine/action/pipe/area-enter.action';
-import { randomBetween } from '@engine/util/rng';
+import { rollBetween, streamOf } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
@@ -322,7 +322,14 @@ const BRIDGES: { rows: number[]; xs: number[] }[] = [
     { rows: [9556, 9557, 9558], xs: [2765, 2766, 2767, 2768] },
 ];
 const spawnedPlanks: LandscapeObject[] = [];
-const soundPlank = (): number => PLANKS[randomBetween(0, PLANKS.length - 1)];
+/**
+ * The arena's clock rolls on a stream of its own: it runs for the whole world all the time, and on the world's stream
+ * it would shift every roll of a seeded run.
+ */
+const clockRoll = streamOf('brimhaven-agility-arena');
+export const clockBetween = (min: number, max: number): number => rollBetween(clockRoll, min, max);
+
+const soundPlank = (): number => PLANKS[clockBetween(0, PLANKS.length - 1)];
 
 /** Lays the bridges' planks afresh (377's ~agilityarena_change_planks). Called every 100 ticks by the clock. */
 export const changePlanks = (): void => {
@@ -331,11 +338,11 @@ export const changePlanks = (): void => {
         instance.despawnGameObject(plank);
     }
     for (const { rows, xs } of BRIDGES) {
-        const sound = randomBetween(0, rows.length - 1);
+        const sound = clockBetween(0, rows.length - 1);
         rows.forEach((y, row) => {
             xs.forEach((x, index) => {
                 const outer = index === 0 || index === xs.length - 1;
-                const id = row === sound ? soundPlank() : outer ? BROKEN_PLANK : randomBetween(0, 1) === 0 ? soundPlank() : BROKEN_PLANK;
+                const id = row === sound ? soundPlank() : outer ? BROKEN_PLANK : clockBetween(0, 1) === 0 ? soundPlank() : BROKEN_PLANK;
                 const at = new Position(x, y, ARENA_LEVEL);
                 // The map's own plank there, under the ones laid since
                 const chunk = activeWorld.chunkManager.getChunkForWorldPosition(at);
