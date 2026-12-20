@@ -16,8 +16,8 @@ import { LADY_KELI, Stage, nearestNpc, stageOf } from './stages';
 /** 2004scape's poshdooropen, the door swung open. */
 const OPEN_DOOR = 1541;
 /** grate_open and locked, as the 435 cache numbers them. */
-const GATE_SOUND = 69;
-const LOCKED_SOUND = 2402;
+const GATE_SOUND = 'rs:sound/grate_open';
+const LOCKED_SOUND = 'rs:sound/locked';
 /** How near Keli may be for the door to be unlocked under her nose (2004scape's npc_find distance). */
 const KELI_WATCHES = 10;
 

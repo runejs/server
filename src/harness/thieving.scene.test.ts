@@ -165,4 +165,41 @@ describe('thieving', () => {
         expect((await chat()).slice(-4)).toContain('You have activated a trap on the chest.');
         expect(self().skills.hitpoints.level).toBe(hitpoints - (Math.floor((hitpoints * 12) / 100) + 3));
     });
+
+    it("picks the lock of East Ardougne's south door, and goes back out through it", async () => {
+        self().skills.setLevel('thieving', 10);
+        await put(2674, 3304);
+        await clickObject(2551, 2674, 3304, 'Open');
+        await time.advance(2);
+        expect(await chat()).toContain('This door is locked.');
+
+        await clickObject(2551, 2674, 3304, 'Pick-lock');
+        await time.advance(2);
+        expect(await dialogueText()).toContain('You need level 16 Thieving to pick this lock.');
+        self().interfaceState.closeAllSlots();
+
+        self().skills.setLevel('thieving', 99);
+        const before = xp();
+        for (let attempt = 0; attempt < 10 && self().position.y !== 3303; attempt++) {
+            await clickObject(2551, 2674, 3304, 'Pick-lock');
+            await time.advance(4);
+        }
+        expect(self().position.y).toBe(3303);
+        expect(await chat()).toContain('You manage to pick the lock.');
+        expect(xp() - before).toBe(15);
+
+        // The door shuts behind, and from this side it simply opens
+        await time.advance(4);
+        await clickObject(2551, 2674, 3304, 'Open');
+        await time.advance(4);
+        expect(self().position.y).toBe(3304);
+        expect(await chat()).toContain('You go through the door.');
+    });
+
+    it("wants a lockpick for the Magic axe hut's door", async () => {
+        await put(3190, 3957);
+        await clickObject(2557, 3190, 3957, 'Pick-lock');
+        await time.advance(2);
+        expect(await chat()).toContain('You need a lockpick for this lock.');
+    });
 });

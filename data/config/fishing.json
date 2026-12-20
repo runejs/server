@@ -1,5 +1,5 @@
 {
-    "___source": "Lost City 377's skill_fishing (2004 behaviour carried over, ranked with 2004scape; OSRS recordings of the time are Leagues runs whose rates and speeds are boosted): levels, XP (whole XP), stat_random rates, messages, the cast and roll ticks, the big net's haul, and where each spot moves among (fishing_movement.enum). Animations by Jagex's names in its seq.pack (human_smallnet 621, human_largenet 620, human_fishing_casting 622, human_fish_onspot 623, human_lobster 619, human_harpoon 618). Spot ids by its npc categories, which are our 435 ids.",
+    "___source": "Lost City 377's skill_fishing (2004 behaviour carried over, ranked with 2004scape; OSRS recordings of the time are Leagues runs whose rates and speeds are boosted): levels, XP (whole XP), stat_random rates, messages, the cast and roll ticks, the big net's haul, and where each spot moves among (fishing_movement.enum). Animations by Jagex's names in its seq.pack (human_smallnet 621, human_largenet 620, human_fishing_casting 622, human_fish_onspot 623, human_lobster 619, human_harpoon 618). Spot ids by its npc categories, which are our 435 ids. Monkfish (2 May 2006, Swan Song), karambwanji and karambwan (Tai Bwo Wannai Trio, 2004) are not in Lost City: levels, XP and rates are the OSRS wiki's, the gates and their refusals ours, and their spots wait on the world's spawns (feat/world-spawns-377). Caskets and oysters open as Lost City's (rates from the OSRS wiki). Review fixes (fishing review F1-F5, F7): karambwan is fished at its own spots 1176-1178 ('Fish'), for 105 XP (2006; 50 from 10 Aug 2017), with the loaded vessel spent on every attempt (a failure: 'A Karambwan deftly snatches the Karambwanji from your vessel!'), reloaded by using raw karambwanji on the empty vessel (the automatic refill is 27 Oct 2016); the Mort Myre spots 1236-1238 are slimy eels (rod and bait, 28, 65 XP, the OSRS wiki's 10/80 chart, its pre-2024 'You catch a slimy swamp eel.'); the Lava Maze's lava locs 2630 and 14428 'Bait' as the lava eel spot (Lost City lavafish_loc.rs2); the Master Fisher's two lines (Lost City fishing_guild.rs2). Open with research: the vessel's load/missing lines and the Swamp Caves (review N6, N9, N11).",
     "nothingInteresting": "Nothing interesting happens.",
     "full": "You can't carry any more fish.",
     "move": {
@@ -91,6 +91,34 @@
             "low": 16,
             "high": 96,
             "message": "You catch a lava eel."
+        },
+        "rs:raw_monkfish": {
+            "level": 62,
+            "xp": 120,
+            "low": 48,
+            "high": 90,
+            "message": "You catch a monkfish."
+        },
+        "rs:raw_karambwanji": {
+            "level": 5,
+            "xp": 5,
+            "low": 100,
+            "high": 250,
+            "message": "You catch some karambwanji."
+        },
+        "rs:raw_karambwan": {
+            "level": 65,
+            "xp": 105,
+            "low": 5,
+            "high": 160,
+            "message": "You catch a karambwan."
+        },
+        "rs:raw_slimy_eel": {
+            "level": 28,
+            "xp": 65,
+            "low": 10,
+            "high": 80,
+            "message": "You catch a slimy swamp eel."
         }
     },
     "tools": {
@@ -126,6 +154,9 @@
             "missing": "You need a flame-proof fishing rod to bait these fish.",
             "bait": "rs:fishing_bait",
             "noBait": "You don't have any fishing bait left."
+        },
+        "rs:karambwan_vessel:3159": {
+            "missing": "You need a karambwan vessel to catch karambwan."
         }
     },
     "methods": {
@@ -369,6 +400,96 @@
                 }
             ],
             "firstRoll": 5,
+            "period": 5,
+            "animation": 623
+        },
+        "monkfish": {
+            "tool": "rs:small_fishing_net",
+            "level": 62,
+            "fish": ["rs:raw_monkfish"],
+            "start": [
+                {
+                    "at": 1,
+                    "message": "You cast out your net...",
+                    "animation": 621,
+                    "sound": "rs:sound/net"
+                }
+            ],
+            "firstRoll": 4,
+            "period": 6,
+            "animation": 621,
+            "tooLow": "You need at least 62 Fishing to catch these fish.",
+            "quest": {
+                "id": "rs:swan_song",
+                "stage": "started",
+                "refusal": "You can't fish here until you've helped the Piscatoris fishing colony."
+            }
+        },
+        "karambwanji": {
+            "tool": "rs:small_fishing_net",
+            "level": 1,
+            "fish": ["rs:raw_shrimp", "rs:raw_karambwanji"],
+            "start": [
+                {
+                    "at": 1,
+                    "message": "You cast out your net...",
+                    "animation": 621,
+                    "sound": "rs:sound/net"
+                }
+            ],
+            "firstRoll": 4,
+            "period": 6,
+            "animation": 621,
+            "quest": {
+                "id": "rs:tai_bwo_wannai_trio",
+                "stage": "started",
+                "refusal": "You can't catch karambwanji yet."
+            }
+        },
+        "karambwan": {
+            "tool": "rs:karambwan_vessel:3159",
+            "level": 65,
+            "tooLow": "You need at least 65 Fishing to catch karambwan.",
+            "fish": ["rs:raw_karambwan"],
+            "start": [
+                {
+                    "at": 1,
+                    "message": "You cast out your vessel...",
+                    "animation": 1193
+                }
+            ],
+            "firstRoll": 5,
+            "period": 5,
+            "animation": 1193,
+            "quest": {
+                "id": "rs:tai_bwo_wannai_trio",
+                "stage": "complete",
+                "refusal": "You need to finish Tai Bwo Wannai Trio before you can catch karambwan."
+            },
+            "vessel": {
+                "loaded": "rs:karambwan_vessel:3159",
+                "empty": "rs:karambwan_vessel",
+                "snatched": "A Karambwan deftly snatches the Karambwanji from your vessel!"
+            }
+        },
+        "mort_myre_bait": {
+            "tool": "rs:fishing_rod",
+            "level": 28,
+            "tooLow": "You need at least 28 Fishing to bait these fish.",
+            "fish": ["rs:raw_slimy_eel"],
+            "start": [
+                {
+                    "at": 1,
+                    "message": "You cast out your line...",
+                    "animation": 622
+                },
+                {
+                    "at": 2,
+                    "message": "You attempt to catch a fish.",
+                    "sound": "rs:sound/fishing_cast"
+                }
+            ],
+            "firstRoll": 4,
             "period": 5,
             "animation": 623
         }
@@ -870,6 +991,187 @@
                 "rs:oily_fishing_rod": "lava"
             },
             "moves": "taverley_dungeon"
+        },
+        {
+            "kind": "monkfish",
+            "npc": "rs:fishing_spot:3848",
+            "options": {
+                "net": "monkfish",
+                "harpoon": "harpoon"
+            },
+            "items": {
+                "rs:small_fishing_net": "monkfish",
+                "rs:harpoon": "harpoon"
+            },
+            "moves": ""
+        },
+        {
+            "kind": "monkfish",
+            "npc": "rs:fishing_spot:3849",
+            "options": {
+                "net": "monkfish",
+                "harpoon": "harpoon"
+            },
+            "items": {
+                "rs:small_fishing_net": "monkfish",
+                "rs:harpoon": "harpoon"
+            },
+            "moves": ""
+        },
+        {
+            "kind": "karambwanji",
+            "npc": "rs:fishing_spot:1174",
+            "options": {
+                "net": "karambwanji"
+            },
+            "items": {
+                "rs:small_fishing_net": "karambwanji"
+            },
+            "moves": ""
+        },
+        {
+            "kind": "karambwanji",
+            "npc": "rs:fishing_spot:1175",
+            "options": {
+                "net": "karambwanji"
+            },
+            "items": {
+                "rs:small_fishing_net": "karambwanji"
+            },
+            "moves": ""
+        },
+        {
+            "kind": "karambwan",
+            "npc": "rs:fishing_spot:1176",
+            "options": {
+                "fish": "karambwan"
+            },
+            "items": {
+                "rs:karambwan_vessel:3159": "karambwan"
+            },
+            "moves": ""
+        },
+        {
+            "kind": "karambwan",
+            "npc": "rs:fishing_spot:1177",
+            "options": {
+                "fish": "karambwan"
+            },
+            "items": {
+                "rs:karambwan_vessel:3159": "karambwan"
+            },
+            "moves": ""
+        },
+        {
+            "kind": "karambwan",
+            "npc": "rs:fishing_spot:1178",
+            "options": {
+                "fish": "karambwan"
+            },
+            "items": {
+                "rs:karambwan_vessel:3159": "karambwan"
+            },
+            "moves": ""
+        },
+        {
+            "kind": "mort_myre",
+            "npc": "rs:fishing_spot:1236",
+            "options": {
+                "bait": "mort_myre_bait"
+            },
+            "items": {
+                "rs:fishing_rod": "mort_myre_bait"
+            },
+            "moves": ""
+        },
+        {
+            "kind": "mort_myre",
+            "npc": "rs:fishing_spot:1237",
+            "options": {
+                "bait": "mort_myre_bait"
+            },
+            "items": {
+                "rs:fishing_rod": "mort_myre_bait"
+            },
+            "moves": ""
+        },
+        {
+            "kind": "mort_myre",
+            "npc": "rs:fishing_spot:1238",
+            "options": {
+                "bait": "mort_myre_bait"
+            },
+            "items": {
+                "rs:fishing_rod": "mort_myre_bait"
+            },
+            "moves": ""
         }
-    ]
+    ],
+    "casket": {
+        "sounds": {
+            "open": "rs:sound/lever",
+            "found": "rs:sound/found_gem"
+        },
+        "outOf": 128,
+        "rows": [
+            {
+                "below": 60,
+                "coins": true,
+                "message": "You open the casket. Inside you find some coins."
+            },
+            {
+                "below": 92,
+                "item": "rs:uncut_sapphire",
+                "message": "You open the casket. Inside you find an uncut sapphire."
+            },
+            {
+                "below": 108,
+                "item": "rs:uncut_emerald",
+                "message": "You open the casket. Inside you find an uncut emerald."
+            },
+            {
+                "below": 116,
+                "item": "rs:uncut_ruby",
+                "message": "You open the casket. Inside you find an uncut ruby."
+            },
+            {
+                "below": 124,
+                "item": "rs:cosmic_talisman",
+                "message": "You open the casket. Inside you find a cosmic talisman."
+            },
+            {
+                "below": 126,
+                "item": "rs:uncut_diamond",
+                "message": "You open the casket. Inside you find an uncut diamond."
+            },
+            {
+                "below": 127,
+                "item": "rs:half_of_a_key",
+                "message": "You open the casket. Inside you find half a key."
+            },
+            {
+                "below": 128,
+                "item": "rs:half_of_a_key:987",
+                "message": "You open the casket. Inside you find half a key."
+            }
+        ]
+    },
+    "oyster": {
+        "pearlBelow": 25,
+        "outOf": 32,
+        "pearl": "rs:oyster_pearl",
+        "empty": "rs:empty_oyster",
+        "message": "You open the oyster shell."
+    },
+    "lavaLocs": {
+        "objects": ["rs:object/2630", "rs:object/14428"],
+        "option": "bait",
+        "method": "lava"
+    },
+    "masterFisher": {
+        "npc": "rs:master_fisher",
+        "level": 68,
+        "below": "Hello, I'm afraid only the top fishers are allowed to use our premier fishing facilities.",
+        "atOrAbove": "Hello, welcome to the fishing guild.  Please feel free to make use of any of our facilities."
+    }
 }

@@ -1,0 +1,118 @@
+import { PASS } from '@engine/action/hook/action-hook';
+import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
+import { activeWorld } from '@engine/world';
+import type { Npc } from '@engine/world/actor/npc';
+import type { Player } from '@engine/world/actor/player/player';
+import { Position } from '@engine/world/position';
+import { isDying } from '@plugins/combat/core/combat-state';
+import { turnOn } from '@plugins/combat/core/turn-on';
+import { COINS, EMERALD, GARDENER, GOLD_RING, QUEST_ID, Stage, giveOrDrop, stageOf, stateOf, tilesApart, updateState } from './stages';
+
+/**
+ * Digging for the treasure in Falador park, where Saradomin's statue points: 2004scape's spade.rs2 and dig.rs2 for
+ * the spot (within a tile of 2999, 3383), the lines and the treasure. The flowers' defender is OSRS's (its transcript;
+ * 2009scape's PiratesTreasurePlugin has him too): the first dig brings the Gardener (1217, level 4), for this player
+ * alone, and no treasure comes up while he is at them; once he is dead or gone, the next dig finds it. 2004scape's
+ * Wyson the gardener fought instead, but the 435 gives Wyson no Attack.
+ *
+ * A spade dug anywhere else is passed on to whoever digs there (the barrows' mounds, or the plain dig).
+ */
+
+export const DIG_SPOT = { x: 2999, y: 3383, level: 0 };
+const DIG_ANIMATION = 830;
+/** p_delay(4) between the hole and the treasure. */
+const DIGGING = 4;
+/** How far the Gardener follows before he gives up and goes (2009scape's 16). */
+const GARDENER_LEASH = 16;
+
+export const TREASURE_COINS = 450;
+
+/** What a dig at the spot comes to. */
+export type Dig = 'flowers' | 'gardenerComes' | 'beingAttacked' | 'treasure';
+
+export const digOutcome = (stage: number | 'complete', gardenerCame: boolean, gardenerAttacking: boolean): Dig => {
+    if (stage !== Stage.readNote) {
+        return 'flowers';
+    }
+    if (gardenerAttacking) {
+        return 'beingAttacked';
+    }
+    return gardenerCame ? 'treasure' : 'gardenerComes';
+};
+
+export const atDigSpot = (at: { x: number; y: number; level: number }): boolean =>
+    at.level === DIG_SPOT.level && tilesApart(at, DIG_SPOT) <= 1;
+
+/** Each player's gardener while he is about. */
+const gardeners = new WeakMap<Player, Npc>();
+
+const gardenerOf = (player: Player): Npc | undefined => {
+    const gardener = gardeners.get(player);
+    return gardener?.exists && !isDying(gardener) ? gardener : undefined;
+};
+
+const isOnline = (player: Player): boolean => activeWorld.findPlayer(player.username) === player;
+
+/** He goes when the player is gone or has run off (checked every tick). */
+const watchGardener = async (gardener: Npc, player: Player): Promise<void> => {
+    while (gardener.exists && !isDying(gardener)) {
+        await activeWorld.ticks(1);
+        const strayed =
+            !isOnline(player) ||
+            player.position.level !== gardener.position.level ||
+            tilesApart(player.position, gardener.position) > GARDENER_LEASH;
+        if (strayed && gardener.exists && !isDying(gardener)) {
+            gardener.despawn();
+        }
+    }
+};
+
+const gardenerComes = async (player: Player): Promise<void> => {
+    player.playAnimation(DIG_ANIMATION);
+    updateState(player, { gardenerCame: true });
+    const { x, y, level } = player.position;
+    const gardener = await activeWorld.spawnNpc(GARDENER, new Position(x, y + 1, level), 'SOUTH', 0, player.personalInstance, {
+        respawn: false,
+    });
+    gardeners.set(player, gardener);
+    gardener.say('First moles, now this! Take this, vandal!');
+    turnOn(gardener, player, { leash: GARDENER_LEASH });
+    void watchGardener(gardener, player);
+};
+
+const findTreasure = async (player: Player): Promise<void> => {
+    player.playAnimation(DIG_ANIMATION);
+    player.sendMessage('You dig a hole in the ground...');
+    try {
+        await player.delayManager.scriptDelay(DIGGING);
+    } catch {
+        return;
+    }
+    if (stageOf(player) !== Stage.readNote) {
+        return;
+    }
+    player.sendMessage('and find a little bag of treasure.');
+    giveOrDrop(player, COINS, TREASURE_COINS);
+    giveOrDrop(player, GOLD_RING);
+    giveOrDrop(player, EMERALD);
+    player.setQuestProgress(QUEST_ID, 'complete');
+};
+
+export const digWithSpade: itemInteractionActionHandler = async ({ player }) => {
+    if (!atDigSpot(player.position)) {
+        return PASS;
+    }
+    switch (digOutcome(stageOf(player), stateOf(player).gardenerCame, gardenerOf(player) !== undefined)) {
+        case 'flowers':
+            player.sendMessage('It seems a shame to dig up these nice flowers for no reason.');
+            return;
+        case 'beingAttacked':
+            player.sendMessage("I can't dig up anything with him attacking me!");
+            return;
+        case 'gardenerComes':
+            await gardenerComes(player);
+            return;
+        case 'treasure':
+            await findTreasure(player);
+    }
+};

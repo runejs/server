@@ -62,6 +62,13 @@ const doors: DoorConfig[] = [
         hinge: 'RIGHT',
     },
     {
+        // The Black Knights' Fortress and the Wilderness's fortresses: the 435 cache's 1530, coloured as their sturdy
+        // doors (2004scape has 1530 in the Black Knights' Fortress)
+        closed: 14749,
+        open: 14750,
+        hinge: 'RIGHT',
+    },
+    {
         // Camelot's upper floor, among others; a standard door, which the game turns clockwise to open
         closed: 1512,
         open: 1515,
@@ -215,6 +222,8 @@ export default {
                 'rs:object/11471',
                 'rs:object/1512',
                 'rs:object/1515',
+                'rs:object/14749',
+                'rs:object/14750',
             ],
             options: ['open', 'close'],
             walkTo: true,

@@ -131,7 +131,8 @@ export interface NpcAttackServerConfig {
     /** The sound the target hears when the attack misses, as it lands (227, the spell fail, for Graardor's rock), by number or key. */
     miss_sound?: CacheRef;
     ammunition?: string;
-    animation?: number;
+    /** The NPC's animation for this attack, by number (the 435's) or a mod's key. */
+    animation?: CacheRef;
     weight?: number;
     /**
      * A ranged or magic attack that lands on every player within this many tiles of the NPC, or within a rectangle
@@ -436,7 +437,7 @@ const translateNpcAttacks = (combat: NpcCombatServerConfig, ref: RefResolver, wh
         impactHeight: attack.impact_height,
         missImpact: attack.miss_impact === undefined ? undefined : ref('spotanims', attack.miss_impact, `${where}'s miss graphic`),
         ammunition: attack.ammunition ?? base.ammunition,
-        animation: attack.animation,
+        animation: attack.animation === undefined ? undefined : ref('sequences', attack.animation, `${where}'s attack animation`),
         weight: attack.weight ?? 1,
         area: attack.area,
         maxHit: attack.max_hit,

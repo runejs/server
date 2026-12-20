@@ -45,7 +45,11 @@ describe('fletching', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 47 });
-        scene.placePlayer({ at: { x: 3222, y: 3218 }, skills: { fletching: 40 } });
+        scene.placePlayer({
+            at: { x: 3222, y: 3218 },
+            skills: { fletching: 99, crafting: 99 },
+            quests: { 'rs:big_chompy_bird_hunting': 1 },
+        });
         ({ player, time } = await scene.begin());
         await time.advance(2);
     }, 180_000);
@@ -73,8 +77,12 @@ describe('fletching', () => {
 
     it('cuts arrow shafts with Make 1', async () => {
         await useOn('rs:knife', 'rs:logs');
+        const sounds = jest.spyOn(self().outgoingPackets, 'playSound');
         await player.click(`widget:${(304 << 16) | 8}`);
         await time.advance(4);
+        // Cutting logs is silent (OSRS sends no sound, nor does Lost City's cut_logs.rs2)
+        expect(sounds).not.toHaveBeenCalled();
+        sounds.mockRestore();
         expect(count('rs:arrow_shaft')).toBe(15);
         expect(count('rs:logs')).toBe(0);
     });
@@ -112,5 +120,39 @@ describe('fletching', () => {
         await useOn('rs:feather', 'rs:bronze_dart_tip');
         expect(count('rs:bronze_dart')).toBe(10);
         expect(count('rs:feather')).toBe(2);
+    });
+
+    it('feathers ten bronze bolts, cuts opal tips and tips the bolts', async () => {
+        give([
+            ['rs:bronze_bolts_unf', 12, true],
+            ['rs:feather', 12, true],
+            ['rs:chisel', 1],
+            ['rs:opal', 1],
+        ]);
+        await useOn('rs:feather', 'rs:bronze_bolts_unf');
+        expect(count('rs:bronze_bolt')).toBe(10);
+        await useOn('rs:chisel', 'rs:opal');
+        expect(count('rs:opal_bolt_tips')).toBe(12);
+        await useOn('rs:opal_bolt_tips', 'rs:bronze_bolt');
+        expect(count('rs:opal_bolt')).toBe(10);
+        expect(count('rs:opal_bolt_tips')).toBe(2);
+    });
+
+    it('makes ogre arrows from achey logs, feathers and wolf bones', async () => {
+        give([
+            ['rs:knife', 1],
+            ['rs:chisel', 1],
+            ['rs:achey_logs', 1],
+            ['rs:bones_wolf', 1],
+            ['rs:feather', 30, true],
+        ]);
+        await useOn('rs:knife', 'rs:achey_logs');
+        const shafts = count('rs:ogre_arrow_shaft');
+        expect(shafts).toBeGreaterThanOrEqual(2);
+        await useOn('rs:chisel', 'rs:bones_wolf');
+        await useOn('rs:feather', 'rs:ogre_arrow_shaft');
+        expect(count('rs:flighted_ogre_arrow')).toBe(Math.min(shafts, 6));
+        await useOn('rs:wolfbone_arrowtips', 'rs:flighted_ogre_arrow');
+        expect(count('rs:ogre_arrow')).toBeGreaterThanOrEqual(2);
     });
 });

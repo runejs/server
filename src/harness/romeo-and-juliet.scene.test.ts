@@ -1,4 +1,6 @@
 import { findItem } from '@engine/config/config-handler';
+import { getVarbitMorphIndex } from '@engine/util/varbits';
+import { filestore } from '@server/game/game-server';
 import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -24,6 +26,12 @@ describe('Romeo & Juliet', () => {
     const server = () => scene.world.findPlayer(scene.username)!;
     const id = (key: string) => findItem(key)!.gameId;
     const stage = () => server().getQuest(QUEST).progress;
+    /** Juliet's varbit (1838) as the client holds it: 1 hides the 2006 world's Juliet, 3323. */
+    const JULIET_VARBIT = 1838;
+    const julietHidden = async (): Promise<number> => {
+        const varp = filestore.configStore.varbitStore.getVarbit(JULIET_VARBIT)!.index;
+        return getVarbitMorphIndex(JULIET_VARBIT, { [varp]: (await player.varp(varp)).value });
+    };
     const goTo = async (at: { x: number; y: number; level: number }) => {
         server().teleport(new Position(at.x, at.y, at.level));
         await time.advance(3);
@@ -157,6 +165,8 @@ describe('Romeo & Juliet', () => {
         expect(said).toContain('Poor Juliet...make preparations for her body to be placed in the Crypt...');
         expect(server().lock.has('cutscene')).toBe(false);
         expect(stage()).toBe(60);
+        // The 2006 world's Juliet (3323) is gone from her house for this player while she lies in the crypt
+        expect(await julietHidden()).toBe(1);
         expect(server().inventory.has(id('rs:cadava_potion'))).toBe(false);
         expect(server().position.level).toBe(1);
         // Draul came through the balcony door the cutscene took away, to the tile north of the player
@@ -175,6 +185,7 @@ describe('Romeo & Juliet', () => {
         expect(seenAt('object:Juliet', { x: 2322, y: 4642, level: 0 })).toBe(true);
         expect(staged.has('npc:Phillipa')).toBe(true);
         expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
+        expect(await julietHidden()).toBe(0);
         expect(server().position.distanceBetween(new Position(BESIDE_ROMEO.x, BESIDE_ROMEO.y, 0))).toBeLessThan(10);
     }, 240_000);
 });

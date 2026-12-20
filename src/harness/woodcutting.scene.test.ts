@@ -1,4 +1,4 @@
-import { findItem } from '@engine/config/config-handler';
+import { findItem, soundId } from '@engine/config/config-handler';
 import { Skills } from '@engine/world/actor/skills';
 import { chopChance } from '@plugins/skills/woodcutting/chance';
 import {
@@ -168,15 +168,15 @@ describe('woodcutting', () => {
 
         it('plays a chop every swing', () => {
             const ticks = ofType(chopObs, 'message.PlaySound')
-                .filter(o => WOODCUTTING_SOUNDS.CHOP.includes(Number(o.soundId)) && Number(o.tick) <= logTick)
+                .filter(o => Number(o.soundId) === soundId(WOODCUTTING_SOUNDS.CHOP) && Number(o.tick) <= logTick)
                 .map(o => Number(o.tick));
             expect(ticks[0]).toBe(firstSwingTick);
             expect(consecutiveDiffs(ticks)).toEqual(new Array(ticks.length - 1).fill(CHOP_CYCLE_TICKS));
         });
 
-        it('plays one of the three chop sounds, from the cache', () => {
+        it("plays Lost City's woodchop1 (3037), which the cache has", () => {
             const sound = Number(ofType(swing.observations, 'message.PlaySound')[0].soundId);
-            expect(WOODCUTTING_SOUNDS.CHOP).toContain(sound);
+            expect(sound).toBe(3037);
             expect(filestore.soundStore.getSound(sound)).not.toBeNull();
         });
 
@@ -204,9 +204,8 @@ describe('woodcutting', () => {
             });
 
             it('plays the fall as it falls', () => {
-                expect(ofType(atTick(log.observations, logTick), 'message.PlaySound').map(o => Number(o.soundId))).toContain(
-                    WOODCUTTING_SOUNDS.TREE_FALLS,
-                );
+                // tree_fall (2734): Lost City's, and recorded as a tree falls in OSRS
+                expect(ofType(atTick(log.observations, logTick), 'message.PlaySound').map(o => Number(o.soundId))).toContain(2734);
             });
 
             it('stops the animation as it falls', () => {
@@ -759,18 +758,9 @@ describe('woodcutting', () => {
     });
 
     describe('the tree-fall sound', () => {
-        let scene: Scene;
-
-        beforeAll(async () => {
-            scene = await Scene.create({ seed: SEED });
-        });
-
-        afterAll(async () => {
-            await scene.destroy();
-        });
-
-        it.failing('is missing from this cache, so the fall is heard as the ore-depleted sound', () => {
-            expect(filestore.soundStore.getSound(WOODCUTTING_SOUNDS.TREE_FALLS)).not.toBeNull();
+        it('is tree_fall, which the cache has', () => {
+            expect(soundId(WOODCUTTING_SOUNDS.TREE_FALLS)).toBe(2734);
+            expect(filestore.soundStore.getSound(2734)).not.toBeNull();
         });
     });
 });

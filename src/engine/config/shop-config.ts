@@ -75,9 +75,11 @@ export class Shop {
             if (foundStock) {
                 originalStockAmount = foundStock.amount;
             }
-        } else {
+        } else if (!this.generalStore) {
             return -1; // Cannot buy from this shop
         }
+        // An item a general store doesn't stock itself (one players sold it) is priced as overstock on none: the more
+        // it holds, the cheaper. Before, it was -1, and a negative cost paid the buyer.
 
         let finalAmount: number;
         if (itemStock === originalStockAmount) {

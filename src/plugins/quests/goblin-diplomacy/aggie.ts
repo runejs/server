@@ -23,7 +23,7 @@ import { BLUE_DYE, RED_DYE, YELLOW_DYE } from './dyes';
 const CAULDRON = new Position(3085, 3258, 0);
 const DYE_MAKING = 4352;
 const HUMAN_PICKPOCKET = 881;
-const PICK_SOUND = 2581;
+const PICK_SOUND = 'rs:sound/pick';
 const DYE_PRICE = 5;
 
 interface Dye {

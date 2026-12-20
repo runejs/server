@@ -44,6 +44,12 @@ export const isFriendOfAlKharid = (player: Player): boolean => reached(player, P
 /** Known to Karamja's customs officer as a plantation worker, so not searched (%hunt >= 2). */
 export const worksAtThePlantation = (player: Player): boolean => reached(player, PIRATES_TREASURE, HUNT_RUM_HANDED_OVER);
 
+/**
+ * May use Pay-fare on the ship to and from Karamja: a reward of Pirate's Treasure, complete ("access to the Pay-fare
+ * option to travel to and from Karamja", 2009scape's quest journal; OSRS's reward the same).
+ */
+export const paysFareToKaramja = (player: Player): boolean => stageOf(player, PIRATES_TREASURE) === 'complete';
+
 /** On the way to Crandor: Oziach has been spoken to and the dragon is not yet slain. */
 export const isBoundForCrandor = (player: Player): boolean => {
     const at = stageOf(player, DRAGON_SLAYER);

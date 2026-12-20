@@ -15,9 +15,9 @@ import { LEVERS, LEVER_IDS, QUEST_ID, doorOpens, isDown, leversOf, setLevers } f
  * doors facing west (rotation 0), south to north for those facing south (3).
  */
 
-const LEVER_SOUND = 2400;
-const LOCKED_SOUND = 2402;
-const DOOR_OPEN_SOUND = 62;
+const LEVER_SOUND = 'rs:sound/lever';
+const LOCKED_SOUND = 'rs:sound/locked';
+const DOOR_OPEN_SOUND = 'rs:sound/door_open';
 /** macro_lever_switch_down and _up, as 2009scape plays them. */
 const LEVER_DOWN_ANIMATION = 2140;
 const LEVER_UP_ANIMATION = 2139;

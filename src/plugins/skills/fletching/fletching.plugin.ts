@@ -1,7 +1,9 @@
+import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
 import type { ItemOnItemAction, ItemOnItemActionHook } from '@engine/action/pipe/item-on-item.action';
 import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
+import { randomBetween } from '@engine/util/rng';
 import { itemSelectionDialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
@@ -15,7 +17,7 @@ import * as data from '../../../../data/config/fletching.json';
  */
 
 type Log = (typeof data.logs)[number];
-type Made = (typeof data.arrows)[number] | (typeof data.darts)[number] | (typeof data.stringing)[number];
+type Made = { item: string; product: string; count: number; level: number; xp: number };
 
 const KNIFE = 'rs:knife';
 const FEATHER = 'rs:feather';
@@ -84,8 +86,8 @@ const knifeOnLog = async ({ player, usedItem, usedWithItem }: ItemOnItemAction):
         } catch {
             return;
         }
+        // No sound: OSRS sends none for cutting logs, nor does Lost City's cut_logs.rs2 (fletch is the feathers' and tips')
         player.playAnimation(data.animation);
-        player.playSound(data.sounds.fletch);
         if (!cutOnce(player, log, product)) {
             return;
         }
@@ -166,6 +168,106 @@ const makeSet =
         player.sendMessage(message(count));
     };
 
+/** A chisel on a gem: its bolt tips (Crossbows, July 2006). */
+const boltTips =
+    (tip: (typeof data.boltTips)[number]) =>
+    ({ player }: ItemOnItemAction): void => {
+        if (level(player) < tip.level) {
+            void player.sendMessage(`You need a Fletching level of ${tip.level} to make ${nameOf(tip.tips).toLowerCase()}.`, true);
+            return;
+        }
+        player.removeFirstItem(gameId(tip.gem));
+        player.giveItem({ itemId: gameId(tip.tips), amount: tip.count });
+        player.skills.addExp('fletching', tip.xp);
+        player.sendMessage('You use your chisel to fletch small bolt tips.');
+    };
+
+/** Whether the player has begun Big Chompy Bird Hunting, which ogre arrows need; says so when not. */
+const huntingChompies = (player: Player): boolean => {
+    if (questStageReached(questProgressOf(player, data.ogre.quest), 1)) {
+        return true;
+    }
+    player.sendMessage("You're not sure what you would make with these.");
+    return false;
+};
+
+const ogreLevel = (player: Player): boolean => {
+    if (level(player) >= data.ogre.level) {
+        return true;
+    }
+    void player.sendMessage(`You need a Fletching level of ${data.ogre.level} to do that.`, true);
+    return false;
+};
+
+/** A knife on achey logs: two to six ogre arrow shafts. */
+const ogreShafts = ({ player }: ItemOnItemAction): void => {
+    if (!huntingChompies(player) || !ogreLevel(player)) {
+        return;
+    }
+    const { log, min, max, xpEach } = data.ogre.shafts;
+    const count = randomBetween(min, max);
+    player.removeFirstItem(gameId(log));
+    player.giveItem({ itemId: gameId('rs:ogre_arrow_shaft'), amount: count });
+    player.skills.addExp('fletching', count * xpEach);
+    player.sendMessage(`You carefully cut the wood into ${count} arrow shafts.`);
+};
+
+/** A chisel on wolf bones: two to six wolfbone arrowtips, XP in Fletching and Crafting both (Lost City's). */
+const wolfboneTips = ({ player }: ItemOnItemAction): void => {
+    if (!huntingChompies(player) || !ogreLevel(player)) {
+        return;
+    }
+    if (player.skills.getLevel('crafting') < data.ogre.level) {
+        void player.sendMessage(`You need a Crafting level of ${data.ogre.level} to do that.`, true);
+        return;
+    }
+    const count = randomBetween(2, 6);
+    player.removeFirstItem(gameId('rs:bones_wolf'));
+    player.giveItem({ itemId: gameId(data.ogre.arrows.tips), amount: count });
+    player.skills.addExp('fletching', count * 2.5);
+    player.skills.addExp('crafting', count * 2.5);
+    player.sendMessage(`You chisel ${count} wolf bone arrow tips.`);
+};
+
+/** Feathers on ogre shafts: four to a shaft, up to six. */
+const flightOgreArrows = ({ player }: ItemOnItemAction): void => {
+    if (!huntingChompies(player) || !ogreLevel(player)) {
+        return;
+    }
+    const { feathersEach, most, xpEach } = data.ogre.flight;
+    const count = Math.min(Math.floor(held(player, FEATHER) / feathersEach), held(player, 'rs:ogre_arrow_shaft'), most);
+    if (count < 1) {
+        player.sendMessage('You need at least 4 matching feathers to make an ogre arrow.');
+        return;
+    }
+    takeFrom(player, FEATHER, count * feathersEach);
+    takeFrom(player, 'rs:ogre_arrow_shaft', count);
+    player.giveItem({ itemId: gameId('rs:flighted_ogre_arrow'), amount: count });
+    player.skills.addExp('fletching', count * xpEach);
+    player.sendMessage(
+        count > 1
+            ? `You attach ${count * feathersEach} feathers to ${count} ogre arrow shafts.`
+            : 'You attach four feathers to an ogre arrow shaft.',
+    );
+};
+
+/** Wolfbone arrowtips on flighted ogre arrows, up to six. */
+const ogreArrows = ({ player }: ItemOnItemAction): void => {
+    if (!huntingChompies(player) || !ogreLevel(player)) {
+        return;
+    }
+    const { tips, most, xpEach } = data.ogre.arrows;
+    const count = Math.min(held(player, 'rs:flighted_ogre_arrow'), held(player, tips), most);
+    if (count < 1) {
+        return;
+    }
+    takeFrom(player, 'rs:flighted_ogre_arrow', count);
+    takeFrom(player, tips, count);
+    player.giveItem({ itemId: gameId('rs:ogre_arrow'), amount: count });
+    player.skills.addExp('fletching', count * xpEach);
+    player.sendMessage(count > 1 ? `You make ${count} ogre arrows.` : 'You make an ogre arrow.');
+};
+
 const pair = (a: string, b: string) => ({ item1: gameId(a), item2: gameId(b) });
 
 export default {
@@ -182,6 +284,33 @@ export default {
                     handler: makeSet(arrow, HEADLESS_ARROW, count => `You attach ${arrow.metal} arrowtips to ${count} headless arrows.`),
                 }) as ItemOnItemActionHook,
         ),
+        ...data.bolts.map(
+            bolt =>
+                ({
+                    type: 'item_on_item',
+                    items: [pair(FEATHER, bolt.item)],
+                    handler: makeSet(bolt, FEATHER, count => `You fletch ${count} bolts.`),
+                }) as ItemOnItemActionHook,
+        ),
+        ...data.boltTips.map(
+            tip => ({ type: 'item_on_item', items: [pair('rs:chisel', tip.gem)], handler: boltTips(tip) }) as ItemOnItemActionHook,
+        ),
+        ...data.tippedBolts.map(
+            tipped =>
+                ({
+                    type: 'item_on_item',
+                    items: [pair(tipped.tips, tipped.bolts)],
+                    handler: makeSet({ ...tipped, item: tipped.tips }, tipped.bolts, count => `You fletch ${count} bolts.`),
+                }) as ItemOnItemActionHook,
+        ),
+        { type: 'item_on_item', items: [pair(KNIFE, data.ogre.shafts.log)], handler: ogreShafts } as ItemOnItemActionHook,
+        { type: 'item_on_item', items: [pair('rs:chisel', 'rs:bones_wolf')], handler: wolfboneTips } as ItemOnItemActionHook,
+        { type: 'item_on_item', items: [pair(FEATHER, 'rs:ogre_arrow_shaft')], handler: flightOgreArrows } as ItemOnItemActionHook,
+        {
+            type: 'item_on_item',
+            items: [pair(data.ogre.arrows.tips, 'rs:flighted_ogre_arrow')],
+            handler: ogreArrows,
+        } as ItemOnItemActionHook,
         ...data.darts.map(
             dart =>
                 ({

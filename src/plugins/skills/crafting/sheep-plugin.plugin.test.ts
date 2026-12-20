@@ -1,9 +1,9 @@
 import type { ItemOnNpcAction } from '@engine/action/pipe/item-on-npc.action';
+import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
 import { createPlayerHarness } from '@engine/world/actor/player/utils/_testing';
 import { createActorHarness } from '@engine/world/actor/utils/_testing';
 import { bleat, shearAction } from './sheep-plugin.plugin';
-import { gameId } from '@engine/config/item-keys';
 
 jest.mock('@engine/util/rng', () => ({ random: () => mockRoll, randomBetween: () => 10 }));
 let mockRoll = 0.9;

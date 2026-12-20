@@ -52,6 +52,9 @@ describe('jingles', () => {
         await step('magic 3', () => raiseTo(actor, Skill.MAGIC, 3));
         await step('magic 4', () => raiseTo(actor, Skill.MAGIC, 4));
         await step('agility 2', () => raiseTo(actor, Skill.AGILITY, 2));
+        // Construction's second jingle at every tenth level, as recorded: 39 plays the first, 40 the second
+        await step('construction 39', () => raiseTo(actor, Skill.CONSTRUCTION, 39));
+        await step('construction 40', () => raiseTo(actor, Skill.CONSTRUCTION, 40));
         await step('quest complete', () => {
             actor.setQuestProgress('rs:cooks_assistant', 1);
             actor.setQuestProgress('rs:cooks_assistant', 'complete');
@@ -69,6 +72,8 @@ describe('jingles', () => {
         ['magic 3', 52],
         ['magic 4', 51],
         ['agility 2', 28],
+        ['construction 39', 31],
+        ['construction 40', 32],
     ])('plays one jingle on %s: %i', (step, id) => {
         expect(heard[step]).toEqual([id]);
     });
