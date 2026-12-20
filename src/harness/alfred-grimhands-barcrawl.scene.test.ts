@@ -1,0 +1,260 @@
+import { findItem } from '@engine/config/config-handler';
+import type { Npc } from '@engine/world/actor/npc';
+import { Position } from '@engine/world/position';
+import type { PlayerChannel } from './player';
+import { Scene } from './scene';
+import { talkThrough } from './talk';
+import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
+
+/**
+ * Alfred Grimhand's Barcrawl played through the client: the barbarian guard hands over the card, the outpost's gate
+ * sends a player who has not finished back to him, the Blue Moon Inn, the Jolly Boar and the Rising Sun's new barmaid
+ * sell their drinks through their menus, the Rusty Anchor's bartender is handed the card, a relog, the card read, the
+ * other bars signed through the same talk, the player too drunk to read it, the guard taking it, and the gate open.
+ * A miniquest: no scroll on completion, no points.
+ */
+describe("Alfred Grimhand's Barcrawl", () => {
+    const SEED = 127;
+    const QUEST = 'rs:alfred_grimhands_barcrawl';
+    const INVENTORY_TAB = 3;
+    const SCROLL = 220;
+    const BY_THE_GATE = { x: 2543, y: 3570, level: 0 };
+    const THROUGH_THE_GATE = '2546,3570,0';
+    const GATE = 2115;
+    const STARTING_COINS = 500;
+    const BARCRAWL = "I'm doing Alfred Grimhand's Barcrawl.";
+    /** The barkeepers by NPC id, and where the world spawns them. */
+    const BARS = {
+        blueMoon: { npc: 733, at: { x: 3226, y: 3399, level: 0 } },
+        jollyBoar: { npc: 731, at: { x: 3277, y: 3488, level: 0 } },
+        rustyAnchor: { npc: 734, at: { x: 3045, y: 3257, level: 0 } },
+        risingSun: { npc: 736, at: { x: 2954, y: 3373, level: 0 } },
+        blurberry: { npc: 848, at: { x: 2480, y: 3490, level: 1 } },
+        deadMansChest: { npc: 735, at: { x: 2797, y: 3155, level: 0 } },
+        dragonInn: { npc: 739, at: { x: 2556, y: 3078, level: 0 } },
+        flyingHorse: { npc: 738, at: { x: 2575, y: 3320, level: 0 } },
+        forestersArms: { npc: 737, at: { x: 2690, y: 3493, level: 0 } },
+        karamjaSpirits: { npc: 568, at: { x: 2925, y: 3143, level: 0 } },
+    };
+
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+
+    const server = () => scene.world.findPlayer(scene.username)!;
+    const id = (key: string) => findItem(key)!.gameId;
+    const quest = () => server().getQuest(QUEST);
+    const signed = (): string[] => quest().metadata.signed ?? [];
+    const held = (key: string) => server().inventory.amount(id(key));
+    const where = () => `${server().position.x},${server().position.y},${server().position.level}`;
+    const chat = async (): Promise<string[]> => (await player.look(0)).chat.map(line => line.text);
+    const goTo = async (at: { x: number; y: number; level: number }) => {
+        server().teleport(new Position(at.x, at.y, at.level));
+        await time.advance(3);
+    };
+    /** An NPC by id in view and in the mouse's reach: they wander, so the camera swings round to one off screen. */
+    const npcInReach = async (npcId: number, option: string) => {
+        for (let tries = 0; ; tries++) {
+            const npc = (await player.look(10)).entities.find(seen => seen.type === 'npc' && seen.id === npcId);
+            const menu = npc ? await player.menuFor(npc.ref).catch(() => null) : null;
+            const row = menu?.menu.find(each => each.option.startsWith(option));
+            if (npc && row) {
+                return { npc, row };
+            }
+            if (tries === 20) {
+                throw new Error(`NPC ${npcId} never came within the player's reach for ${option}.`);
+            }
+            if (npc && !menu) {
+                await player.camera('left', 20);
+            }
+            await time.advance(2);
+        }
+    };
+    const talkTo = async (npcId: number, choices: string[] = []): Promise<string> => {
+        const { npc } = await npcInReach(npcId, 'Talk-to');
+        await player.click(npc.ref, 'Talk-to');
+        const said = await talkThrough(player, time, choices, 300);
+        await time.advance(1);
+        return said;
+    };
+    /** Waits out a drink: the card signed for this bar, and the player free of the drink's delays. */
+    const drunkAt = async (bar: string) => {
+        for (let tick = 0; tick < 40 && (!signed().includes(bar) || server().delayManager.isDelayed()); tick++) {
+            await time.advance(1);
+        }
+        await time.advance(2);
+        server().interfaceState.closeAllSlots();
+        await time.advance(1);
+    };
+    /** The same talk without the click: the server player asks the barkeeper, the client plays it through. */
+    const orderAt = async (bar: keyof typeof BARS, choices: string[]) => {
+        const { npc: npcId, at } = BARS[bar];
+        await goTo(at);
+        // The nearest: some barkeepers stand in two places (the Dragon Inn's bartender also far to the north)
+        const npc = scene.world.npcList
+            .filter((each): each is Npc => !!each && each.id === npcId && each.instanceId === server().instance.instanceId)
+            .sort((a, b) => a.position.distanceBetween(server().position) - b.position.distanceBetween(server().position))[0];
+        if (!npc) {
+            throw new Error(`No NPC ${npcId} for ${bar} in the world.`);
+        }
+        server().actionPipeline.call('npc_interaction', server(), npc, npc.position, 'talk-to');
+        await talkThrough(player, time, choices, 300);
+        await drunkAt(bar);
+    };
+    const readCard = async () => {
+        await player.openTab(INVENTORY_TAB);
+        await time.advance(1);
+        await player.click(`item:${server().inventory.findIndex(id('rs:barcrawl_card'))}`, 'Read');
+        await time.advance(2);
+    };
+    const screenText = async (): Promise<string[]> =>
+        ((await player.interfaces()).widgets.screen ?? []).filter(widget => widget.visible && widget.text).map(widget => widget.text!);
+    const openGate = async () => {
+        const gate = (await player.look(15)).entities.find(entity => entity.type === 'object' && entity.id === GATE)!;
+        await clickInView(player, time, gate.ref, 'Open');
+    };
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: SEED, leaveOutNpcSpawns: [] });
+        scene.placePlayer({
+            at: BY_THE_GATE,
+            skills: { attack: 40, strength: 40, defence: 40, hitpoints: 99, smithing: 40, magic: 40 },
+            inventory: [{ itemId: id('rs:coins'), amount: STARTING_COINS }],
+        });
+        ({ player, time } = await scene.begin());
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('starts with the barbarian guard, who hands over a barcrawl card', async () => {
+        const said = await talkTo(384, ['I want to come through this gate.', 'Looks can be deceiving, I am in fact a barbarian.']);
+        expect(said).toContain('Oi, whaddya want?');
+        expect(said).toContain("Barbarians only. Are you a barbarian? You don't look like one.");
+        expect(said).toContain('The Alfred Grimhand Barcrawl!');
+        expect(said).toContain('The guard hands you a Barcrawl card');
+        expect(said).toContain("When you've done all that, we'll be happy to let you in.");
+        expect(quest().progress).toBe(1);
+        expect(held('rs:barcrawl_card')).toBe(1);
+    }, 180_000);
+
+    it('has the gate send a player who has not finished back to the guard', async () => {
+        await openGate();
+        const said = await talkThrough(player, time, [], 60);
+        expect(said).toContain("So, how's the Barcrawl coming along?");
+        expect(said).toContain('Well come back when you have, you lightweight.');
+        expect(server().position.x).toBeLessThanOrEqual(2545);
+    }, 180_000);
+
+    it("buys Uncle Humphrey's Gutrot at the Blue Moon Inn, the bartender's whole menu with it", async () => {
+        await goTo(BARS.blueMoon.at);
+        const attack = server().skills.attack.level;
+        const said = await talkTo(BARS.blueMoon.npc, [BARCRAWL]);
+        expect(said).toContain('What can I do yer for?');
+        expect(said).toContain('Can you recommend where an adventurer might make his fortune?');
+        expect(said).toContain('These barbarian barcrawls cause too much damage to my bar.');
+        expect(said).toContain("You're going to have to pay 50 gold for the Uncle Humphrey's Gutrot.");
+        await drunkAt('blueMoon');
+        expect(await chat()).toEqual(
+            expect.arrayContaining([
+                "You drink the Uncle Humphrey's Gutrot.",
+                'Your insides feel terrible.',
+                'The bartender signs your card.',
+            ]),
+        );
+        expect(held('rs:coins')).toBe(STARTING_COINS - 50);
+        // stat_sub(attack, 5, 5) of 40: 5 + 2
+        expect(server().skills.attack.level).toBe(attack - 7);
+        expect(server().skills.hitpoints.level).toBeLessThan(99);
+        // Signed: the bartender no longer offers it
+        expect(await talkTo(BARS.blueMoon.npc, ['Do you know where I can get some good equipment?'])).not.toContain(BARCRAWL);
+    }, 180_000);
+
+    it('buys Olde Suspiciouse at the Jolly Boar Inn', async () => {
+        await goTo(BARS.jollyBoar.at);
+        const said = await talkTo(BARS.jollyBoar.npc, ["I'm doing Alfred Grimhands Barcrawl."]);
+        expect(said).toContain('Can I help you?');
+        expect(said).toContain('My supply of Olde Suspiciouse is starting to run low');
+        await drunkAt('jollyBoar');
+        expect(await chat()).toEqual(expect.arrayContaining(['Your head is spinning.', 'The bartender signs your card.']));
+        expect(held('rs:coins')).toBe(STARTING_COINS - 60);
+    }, 180_000);
+
+    it('buys the Hand of Death from the Rising Sun barmaid', async () => {
+        await goTo(BARS.risingSun.at);
+        const said = await talkTo(BARS.risingSun.npc, [BARCRAWL]);
+        expect(said).toContain("Heehee, this'll be fun!");
+        expect(said).toContain('so it will cost you 70 coins.');
+        await drunkAt('risingSun');
+        expect(await chat()).toEqual(expect.arrayContaining(['You stumble around the room.', 'The barmaid signs your card.']));
+        expect(held('rs:coins')).toBe(STARTING_COINS - 130);
+    }, 180_000);
+
+    it("hands the card to the Rusty Anchor's bartender for a Black Skull Ale", async () => {
+        await goTo(BARS.rustyAnchor.at);
+        await npcInReach(BARS.rustyAnchor.npc, 'Talk-to');
+        await player.openTab(INVENTORY_TAB);
+        await time.advance(1);
+        await player.click(`item:${server().inventory.findIndex(id('rs:barcrawl_card'))}`, 'Use');
+        await time.advance(1);
+        const { npc, row } = await npcInReach(BARS.rustyAnchor.npc, 'Use');
+        await player.click(npc.ref, row.option);
+        const said = await talkThrough(player, time, [], 120);
+        expect(said).toContain('Are you sure? You look a bit skinny for that.');
+        expect(said).toContain('Ok one Black Skull Ale coming up, 8 coins please.');
+        await drunkAt('rustyAnchor');
+        expect(await chat()).toEqual(expect.arrayContaining(['Your vision blurs.', 'Hiccup!']));
+        expect(held('rs:coins')).toBe(STARTING_COINS - 138);
+    }, 180_000);
+
+    it('keeps the card over a relog, and reads who has signed', async () => {
+        await scene.relog(time);
+        await time.advance(2);
+        expect(signed()).toEqual(['blueMoon', 'jollyBoar', 'risingSun', 'rustyAnchor']);
+        await readCard();
+        expect((await player.look(0)).interfaces.screen).toBe(SCROLL);
+        const card = (await screenText()).join(' | ');
+        expect(card).toContain('The Official Alfred Grimhand Barcrawl!');
+        expect(card).toContain('BlueMoon Inn - Completed!');
+        expect(card).toContain('Rusty Anchor Inn - Completed!');
+        expect(card).toContain("Blurberry's Bar - Not Completed...");
+        expect(card).toContain('Karamja Spirits Bar - Not Completed...');
+        server().interfaceState.closeAllSlots();
+        await time.advance(1);
+    }, 180_000);
+
+    it('signs the other six through the same talk', async () => {
+        await orderAt('blurberry', []);
+        await orderAt('deadMansChest', ["I'm doing Alfred Grimhand's barcrawl."]);
+        await orderAt('dragonInn', [BARCRAWL]);
+        await orderAt('flyingHorse', [BARCRAWL]);
+        await orderAt('forestersArms', [BARCRAWL]);
+        await orderAt('karamjaSpirits', ["I'm doing Alfred Grimhand's barcrawl."]);
+        expect(signed()).toHaveLength(10);
+        expect(held('rs:coins')).toBe(STARTING_COINS - 138 - (10 + 15 + 12 + 8 + 18 + 7));
+        await readCard();
+        expect(await chat()).toContain('You are too drunk to be able to read the barcrawl card');
+        expect((await player.look(0)).interfaces.screen).toBeNull();
+    }, 600_000);
+
+    it('has the guard take the signed card, and let the player through the gate', async () => {
+        await goTo(BY_THE_GATE);
+        const said = await talkTo(384);
+        expect(said).toContain("I tink I jusht 'bout done dem all... but I losht count...");
+        expect(said).toContain('You give the card to the barbarian');
+        expect(said).toContain("Yep that seems fine, you can come in now. I never learned to read, but you look like you've drunk plenty.");
+        expect(quest().complete).toBe(true);
+        expect(held('rs:barcrawl_card')).toBe(0);
+        // A miniquest: no completion scroll, no quest points
+        expect((await player.look(0)).interfaces.screen).toBeNull();
+        expect(server().getQuestPoints()).toBe(0);
+        expect(await talkTo(384)).toContain("'Ello friend.");
+        await openGate();
+        for (let tick = 0; tick < 8 && where() !== THROUGH_THE_GATE; tick++) {
+            await time.advance(1);
+        }
+        expect(where()).toBe(THROUGH_THE_GATE);
+    }, 180_000);
+});
