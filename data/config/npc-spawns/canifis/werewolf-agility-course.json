@@ -1,0 +1,58 @@
+[
+    {
+        "npc": "rs:werewolf",
+        "spawn_x": 3544,
+        "spawn_y": 3462,
+        "spawn_level": 0,
+        "movement_radius": 0,
+        "face": "WEST"
+    },
+    {
+        "npc": "rs:agility_boss",
+        "spawn_x": 3540,
+        "spawn_y": 9873,
+        "spawn_level": 0,
+        "movement_radius": 0,
+        "face": "NORTH"
+    },
+    {
+        "npc": "rs:agility_trainer:1664",
+        "spawn_x": 3528,
+        "spawn_y": 9865,
+        "spawn_level": 0,
+        "movement_radius": 0,
+        "face": "NORTH"
+    },
+    {
+        "npc": "rs:agility_trainer",
+        "spawn_x": 3527,
+        "spawn_y": 9909,
+        "spawn_level": 0,
+        "movement_radius": 0,
+        "face": "EAST"
+    },
+    {
+        "npc": "rs:agility_trainer",
+        "spawn_x": 3533,
+        "spawn_y": 9912,
+        "spawn_level": 0,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:agility_trainer",
+        "spawn_x": 3540,
+        "spawn_y": 9892,
+        "spawn_level": 0,
+        "movement_radius": 0,
+        "face": "WEST"
+    },
+    {
+        "npc": "rs:agility_trainer",
+        "spawn_x": 3540,
+        "spawn_y": 9902,
+        "spawn_level": 0,
+        "movement_radius": 0,
+        "face": "WEST"
+    }
+]
