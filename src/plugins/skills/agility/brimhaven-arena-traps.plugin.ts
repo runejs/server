@@ -107,11 +107,13 @@ const pressurePad = (player: Player, pad: Position) =>
             hurt(player, trapDamage(player));
             return;
         }
+        // As OSRS records it: the dive, the rocks and collapse_avoid on one tick, both 20 cycles on, and the rocks again
+        // two ticks later (Lost City 377 plays the sound at once and the rocks only once)
         const over = new Position(player.position.x + 2 * dx, player.position.y + 2 * dy, ARENA_LEVEL);
-        await glide(player, Seq.DIVE, 20, over, 30, 49, directionOf(dx, dy), 0);
         player.instance.playGraphic(pad, ROOF_COLLAPSE, 0, 20);
-        player.playSound(TrapSound.COLLAPSE_AVOID);
-        await pDelay(0);
+        player.playSound(TrapSound.COLLAPSE_AVOID, 1, 20);
+        await glide(player, Seq.DIVE, 20, over, 30, 49, directionOf(dx, dy), 1);
+        player.instance.playGraphic(pad, ROOF_COLLAPSE, 0, 0);
         player.skills.addExp('agility', XP.pressurePad);
     });
 
@@ -172,6 +174,8 @@ const sawBlades = (player: Player, way: BladeLane) =>
             hurt(player, trapDamage(player));
             return;
         }
+        // The swing with the dive, as OSRS records it (Lost City 377 leaves it out); the blades and the landing a tick on
+        player.playSound(TrapSound.BLADE_SWING, 1, 20);
         await glide(player, Seq.DIVE, 20, side.dive, 30, 49, side.diveDir, 0);
         player.instance.animateGameObject(blade, Seq.SAW_TWIST);
         player.playSound(TrapSound.LAND_FLAT, 1, 30);
@@ -179,18 +183,32 @@ const sawBlades = (player: Player, way: BladeLane) =>
         player.skills.addExp('agility', XP.sawBlades);
     });
 
-/** The dart traps (377's get_poisondart_vals): where the player steps, the pillar that fires, the dart's mark, the
- * landing past it, and the landing a hit throws them to. */
-const DARTS: { at: Position; pillar: Position; target: Position; dest: Position; fail: Position; direction: number }[] = [
-    [42, 38, 42, 32, 38, 42, 42, 36, 42, 39, Glide.SOUTH],
-    [42, 37, 42, 43, 46, 33, 42, 39, 42, 36, Glide.NORTH],
-    [37, 21, 31, 21, 41, 25, 35, 21, 38, 21, Glide.WEST],
-    [36, 21, 42, 21, 32, 17, 38, 21, 35, 21, Glide.EAST],
-    [26, 32, 20, 32, 30, 36, 24, 32, 27, 32, Glide.WEST],
-    [25, 32, 31, 32, 21, 28, 27, 32, 24, 32, Glide.WEST],
-].map(([x, y, px, py, tx, ty, dx, dy, fx, fy, direction]) => ({
+/**
+ * The dart traps, as Lost City 377's get_poisondart_vals has them: where the player steps, the pillar that fires, where
+ * the camera goes and then goes on to, the dart's mark (the tile past the player), the landing past the trap, and the
+ * landing a hit throws them to. OSRS records every value at the 2778,9568 trap.
+ */
+const DARTS: {
+    at: Position;
+    pillar: Position;
+    camera: Position;
+    cameraOn: Position;
+    target: Position;
+    dest: Position;
+    fail: Position;
+    direction: number;
+}[] = [
+    [42, 38, 42, 32, 42, 28, 38, 42, 42, 40, 42, 36, 42, 39, Glide.SOUTH],
+    [42, 37, 42, 43, 42, 47, 46, 33, 42, 35, 42, 39, 42, 36, Glide.NORTH],
+    [37, 21, 31, 21, 27, 21, 41, 25, 39, 21, 35, 21, 38, 21, Glide.WEST],
+    [36, 21, 42, 21, 46, 21, 32, 17, 34, 21, 38, 21, 35, 21, Glide.EAST],
+    [26, 32, 20, 32, 16, 32, 30, 36, 28, 32, 24, 32, 27, 32, Glide.WEST],
+    [25, 32, 31, 32, 35, 32, 21, 28, 23, 32, 27, 32, 24, 32, Glide.WEST],
+].map(([x, y, px, py, cx, cy, ox, oy, tx, ty, dx, dy, fx, fy, direction]) => ({
     at: tile(2752 + x, 9536 + y),
     pillar: tile(2752 + px, 9536 + py),
+    camera: tile(2752 + cx, 9536 + cy),
+    cameraOn: tile(2752 + ox, 9536 + oy),
     target: tile(2752 + tx, 9536 + ty),
     dest: tile(2752 + dx, 9536 + dy),
     fail: tile(2752 + fx, 9536 + fy),
@@ -216,12 +234,18 @@ const darts = (player: Player, trap: (typeof DARTS)[number]) =>
             hurt(player, trapDamage(player));
             return;
         }
+        // The camera turns on the player and swings round to watch the dart go by (cam_lookat, cam_moveto twice)
         player.playSound(TrapSound.DART_AVOID);
+        const { x, y } = player.position;
+        player.camera.lookAt({ x, y, height: 100 }, { base: 100, scale: 100 });
+        player.camera.moveTo({ x: trap.camera.x, y: trap.camera.y, height: 400 }, { base: 232, scale: 232 });
         await pDelay(0);
         player.playAnimation({ id: Seq.DART_DUCK, delay: 70 });
         fireDart(player, trap.pillar, trap.target, 150);
+        player.camera.moveTo({ x: trap.cameraOn.x, y: trap.cameraOn.y, height: 440 }, { base: 5, scale: 4 });
         await pDelay(6);
         await walkOverTo(player, trap.dest);
+        player.camera.reset();
         player.skills.addExp('agility', XP.darts);
     });
 
