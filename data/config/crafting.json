@@ -1,0 +1,208 @@
+{
+    "___source": "Lost City 377's skill_crafting (2004 behaviour carried over, ranked with 2004scape): gem cutting (levels, whole XP, the semi-precious gems' slip rates), battlestaves, stringing amulets (4 XP each), pottery (soft clay, the wheel and the oven, the oven's stat_random(180, 800)). The wheel's plant pot and pot lid (2005-06) are in its data but not its 2004 menu; they are offered here. Gem cutting repeats at the pace of an OSRS recording (7 ticks); a stand-in, since that recording is from a modern world.",
+    "gems": [
+        {
+            "uncut": "rs:uncut_diamond",
+            "cut": "rs:diamond",
+            "level": 43,
+            "xp": 107.5,
+            "animation": 886
+        },
+        {
+            "uncut": "rs:uncut_emerald",
+            "cut": "rs:emerald",
+            "level": 27,
+            "xp": 67.5,
+            "animation": 889
+        },
+        {
+            "uncut": "rs:uncut_ruby",
+            "cut": "rs:ruby",
+            "level": 34,
+            "xp": 85.0,
+            "animation": 887
+        },
+        {
+            "uncut": "rs:uncut_sapphire",
+            "cut": "rs:sapphire",
+            "level": 20,
+            "xp": 50.0,
+            "animation": 888
+        },
+        {
+            "uncut": "rs:uncut_opal",
+            "cut": "rs:opal",
+            "level": 1,
+            "xp": 15.0,
+            "animation": 890,
+            "slip": {
+                "low": 128,
+                "high": 250
+            }
+        },
+        {
+            "uncut": "rs:uncut_red_topaz",
+            "cut": "rs:red_topaz",
+            "level": 16,
+            "xp": 25.0,
+            "animation": 892,
+            "slip": {
+                "low": 100,
+                "high": 245
+            },
+            "name": "Red Topaz",
+            "plural": "red topaz"
+        },
+        {
+            "uncut": "rs:uncut_jade",
+            "cut": "rs:jade",
+            "level": 13,
+            "xp": 20.0,
+            "animation": 891,
+            "slip": {
+                "low": 90,
+                "high": 240
+            }
+        },
+        {
+            "uncut": "rs:uncut_dragonstone",
+            "cut": "rs:dragonstone",
+            "level": 55,
+            "xp": 137.5,
+            "animation": 885
+        },
+        {
+            "uncut": "rs:uncut_onyx",
+            "cut": "rs:onyx",
+            "level": 67,
+            "xp": 167.5,
+            "animation": 2717
+        }
+    ],
+    "battlestaves": [
+        {
+            "orb": "rs:fire_orb",
+            "staff": "rs:fire_battlestaff",
+            "level": 62,
+            "xp": 125.0
+        },
+        {
+            "orb": "rs:water_orb",
+            "staff": "rs:water_battlestaff",
+            "level": 54,
+            "xp": 100.0
+        },
+        {
+            "orb": "rs:air_orb",
+            "staff": "rs:air_battlestaff",
+            "level": 66,
+            "xp": 137.5
+        },
+        {
+            "orb": "rs:earth_orb",
+            "staff": "rs:earth_battlestaff",
+            "level": 58,
+            "xp": 112.5
+        }
+    ],
+    "stringing": [
+        {
+            "unstrung": "rs:gold_amulet",
+            "strung": "rs:gold_amulet:1692",
+            "name": "amulet"
+        },
+        {
+            "unstrung": "rs:sapphire_amulet",
+            "strung": "rs:sapphire_amulet:1694",
+            "name": "amulet"
+        },
+        {
+            "unstrung": "rs:emerald_amulet",
+            "strung": "rs:emerald_amulet:1696",
+            "name": "amulet"
+        },
+        {
+            "unstrung": "rs:ruby_amulet",
+            "strung": "rs:ruby_amulet:1698",
+            "name": "amulet"
+        },
+        {
+            "unstrung": "rs:diamond_amulet",
+            "strung": "rs:diamond_amulet:1700",
+            "name": "amulet"
+        },
+        {
+            "unstrung": "rs:dragonstone_ammy",
+            "strung": "rs:dragonstone_ammy:1702",
+            "name": "amulet"
+        },
+        {
+            "unstrung": "rs:onyx_amulet:6579",
+            "strung": "rs:onyx_amulet:6581",
+            "name": "amulet"
+        },
+        {
+            "unstrung": "rs:unstrung_symbol",
+            "strung": "rs:unblessed_symbol",
+            "name": "holy symbol"
+        },
+        {
+            "unstrung": "rs:unstrung_emblem",
+            "strung": "rs:unpowered_symbol",
+            "name": "unholy symbol"
+        }
+    ],
+    "pottery": [
+        {
+            "unfired": "rs:unfired_pot",
+            "fired": "rs:pot",
+            "level": 1,
+            "makeXp": 6.3,
+            "fireXp": 6.3
+        },
+        {
+            "unfired": "rs:unfired_pie_dish",
+            "fired": "rs:pie_dish",
+            "level": 7,
+            "makeXp": 15.0,
+            "fireXp": 10.0
+        },
+        {
+            "unfired": "rs:unfired_bowl",
+            "fired": "rs:bowl",
+            "level": 8,
+            "makeXp": 18.0,
+            "fireXp": 15.0
+        },
+        {
+            "unfired": "rs:unfired_plant_pot",
+            "fired": "rs:plant_pot",
+            "level": 19,
+            "makeXp": 20.0,
+            "fireXp": 17.5
+        },
+        {
+            "unfired": "rs:unfired_pot_lid",
+            "fired": "rs:pot_lid",
+            "level": 25,
+            "makeXp": 20.0,
+            "fireXp": 20.0
+        }
+    ],
+    "wheels": ["rs:object/2642", "rs:object/4310"],
+    "ovens": ["rs:object/2643", "rs:object/4308", "rs:object/11601"],
+    "animations": {
+        "wheel": 883,
+        "oven": 899
+    },
+    "sounds": {
+        "chisel": "rs:sound/chisel",
+        "pottery": "rs:sound/pottery",
+        "furnace": "rs:sound/furnace"
+    },
+    "oven": {
+        "low": 180,
+        "high": 800
+    },
+    "gemCutTicks": 7
+}
