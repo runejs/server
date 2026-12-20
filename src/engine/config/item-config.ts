@@ -1,5 +1,5 @@
 import type { ItemConfig } from '@engine/cache/item-codec';
-import { type RefResolver, nativeRefsOnly, refKeys } from '@engine/config/cache-refs';
+import { type CacheRef, type RefResolver, nativeRefsOnly, refKeys } from '@engine/config/cache-refs';
 import type { ItemCacheConfiguration } from '@engine/config/item-cache-config';
 import { NOTED_SUFFIX, NOTE_TEMPLATE_KEY, definitionFromCacheBlock, noteDefinition } from '@engine/config/item-cache-config';
 import { type ItemEdit, applyItemEdit } from '@engine/config/item-edits';
@@ -137,7 +137,8 @@ export interface WeaponInfo {
      */
     special_attack?: { energy: number; key: string };
     /**
-     * The sound of a swing with this weapon, when it is not the one its weapon style plays (a longbow's).
+     * The sound of a swing with this weapon, when it is not the one its weapon style plays (a longbow's): a sound
+     * effect's id, resolved from the config's number or key (WeaponInfoConfig).
      */
     attack_sound?: number;
     /**
@@ -146,6 +147,9 @@ export interface WeaponInfo {
      */
     demonbane?: boolean;
 }
+
+/** A weapon's info as a config writes it: its attack sound by number (the 435's) or key (a mod's), resolved at load. */
+export type WeaponInfoConfig = Omit<WeaponInfo, 'attack_sound'> & { attack_sound?: CacheRef };
 
 export interface ItemMetadata {
     [key: string]: unknown;
@@ -206,7 +210,7 @@ export interface ItemConfiguration {
         offensive_bonuses?: OffensiveBonuses;
         defensive_bonuses?: DefensiveBonuses;
         skill_bonuses?: SkillBonuses;
-        weapon_info?: WeaponInfo;
+        weapon_info?: WeaponInfoConfig;
     };
     metadata?: ItemMetadata;
     /**
@@ -352,6 +356,20 @@ const withPresets = (item: any, presets: ItemPresetConfiguration): any => {
  * @param additions Items added live (see item-additions.ts), read as entries beside the files' (the registry must
  * already know their ids). A key the files define too has been folded into them, and the files' entry is used.
  */
+/** An item's equipment data with its weapon's attack sound resolved to an id, or nothing when it names none. */
+const resolvedAttackSound = (key: string, details: any, ref: RefResolver): { equipmentData?: unknown } => {
+    const weaponInfo = details.equipmentData?.weaponInfo as WeaponInfoConfig | undefined;
+    if (weaponInfo?.attack_sound === undefined) {
+        return {};
+    }
+    return {
+        equipmentData: {
+            ...details.equipmentData,
+            weaponInfo: { ...weaponInfo, attack_sound: ref('sounds', weaponInfo.attack_sound, `${key}'s attack sound`) },
+        },
+    };
+};
+
 export async function loadItemConfigurations(
     path: string,
     registry: ItemRegistry,
@@ -425,6 +443,12 @@ export async function loadItemConfigurations(
                     const modelProblem = namedKeyProblem(source, named, `${key}'s models`);
                     if (modelProblem) {
                         problems.push(modelProblem);
+                    }
+                }
+                for (const named of refKeys([(config as ItemConfiguration).equipment_data?.weapon_info?.attack_sound])) {
+                    const soundProblem = namedKeyProblem(source, named, `${key}'s attack sound`);
+                    if (soundProblem) {
+                        problems.push(soundProblem);
                     }
                 }
                 for (const preset of [(config as ItemConfiguration).extends ?? []].flat()) {
@@ -513,6 +537,7 @@ export async function loadItemConfigurations(
         const definition = definitionFromCacheBlock(gameId, entry.cache, resolveKey(entry.key), ref);
         const item: ItemDetails = Object.assign(new ItemDetails(), {
             ...entry.details,
+            ...resolvedAttackSound(entry.key, entry.details, ref),
             gameId,
             name: entry.cache.name ?? '',
             value: entry.cache.value ?? 0,

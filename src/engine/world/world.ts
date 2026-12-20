@@ -7,7 +7,8 @@ import { logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
 
 import { loadActionFiles } from '@engine/action/loader';
-import { findItem, findNpc, findObject, itemSpawns, modScenery, npcSpawns } from '@engine/config/config-handler';
+import type { CacheRef } from '@engine/config/cache-refs';
+import { findItem, findNpc, findObject, itemSpawns, modScenery, npcSpawns, soundId } from '@engine/config/config-handler';
 import { NpcSpawn } from '@engine/config/npc-spawn-config';
 import { loadPlugins } from '@engine/plugins/loader';
 import type { Task } from '@engine/task/task';
@@ -343,15 +344,16 @@ export class World {
     /**
      * Players a sound at a specific position for all players within range of that position.
      * @param position The position to play the sound at.
-     * @param soundId The ID of the sound effect.
+     * @param sound The sound effect: the 435's by number, a mod's by key.
      * @param plays How many times it plays back to back (the client has no volume for it): once by default.
      * @param distance The distance which the sound should reach, in tiles each way.
      */
-    public playLocationSound(position: Position, instanceId: string, soundId: number, plays: number = 1, distance: number = 10): void {
+    public playLocationSound(position: Position, instanceId: string, sound: CacheRef, plays: number = 1, distance: number = 10): void {
+        const id = soundId(sound);
         // findNearbyPlayers takes a square's side: this many tiles each way is twice it and one
         this.findNearbyPlayers(position, distance * 2 + 1, instanceId).forEach(player => {
             player.outgoingPackets.updateReferencePosition(position);
-            player.outgoingPackets.playSoundAtPosition(soundId, position.x, position.y, plays);
+            player.outgoingPackets.playSoundAtPosition(id, position.x, position.y, plays);
         });
     }
 

@@ -3,11 +3,22 @@ import { KeyRegistry, type RegistryData, type RegistryOptions, type RegistryRule
 
 /**
  * The registries of the cache kinds a mod brings as raw files (docs/MODS.md#numbering): models, frame groups, framemaps,
- * sequences, songs and jingles (archives 6 and 11), varbits and varps (config groups 14 and 16) and spot anims (13).
+ * sequences, songs and jingles (archives 6 and 11), varbits and varps (config groups 14 and 16), spot anims (13) and
+ * sound effects (archive 4).
  * The 435's own are named by number, `rs:model/1234`, and hold no entries; a mod's are keyed in its namespace and
  * take the lowest number free past the 435's.
  */
-export type CacheKind = 'models' | 'frames' | 'framemaps' | 'sequences' | 'songs' | 'jingles' | 'varbits' | 'varps' | 'spotanims';
+export type CacheKind =
+    | 'models'
+    | 'frames'
+    | 'framemaps'
+    | 'sequences'
+    | 'songs'
+    | 'jingles'
+    | 'varbits'
+    | 'varps'
+    | 'spotanims'
+    | 'sounds';
 
 interface KindRules {
     /** What the 435 cache has: 0 to this, less one. */
@@ -31,6 +42,8 @@ export const CACHE_KINDS: Record<CacheKind, KindRules> = {
     varps: { native: 911, end: 2000, prefix: 'rs:varp/' },
     // Config group 13, the graphics played at a tile, on an actor or in flight (M7)
     spotanims: { native: 877, end: 65536, prefix: 'rs:spotanim/' },
+    // Archive 4, the synth sound effects (sound-codec); the SOUND packets carry a 16-bit id
+    sounds: { native: 3239, end: 65536, prefix: 'rs:sound/' },
 };
 
 const rules = (kind: CacheKind): RegistryRules<CacheKind> => ({
@@ -76,5 +89,4 @@ export class KindRegistry extends KeyRegistry<CacheKind> {
         const { prefix } = CACHE_KINDS[this.cacheKind];
         return key.startsWith(prefix) ? Number(key.slice(prefix.length)) : this.idOf(key);
     }
-
 }
