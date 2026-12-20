@@ -5,7 +5,7 @@ import type { ObjectInteractionAction } from '@engine/action/pipe/object-interac
 import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
-import { Emote, dialogue } from '@engine/world/actor/dialogue';
+import { type DialogueTree, Emote, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { scriptedStance } from '@engine/world/actor/player/sync/stance';
@@ -254,49 +254,145 @@ const slide = async (npc: Npc): Promise<void> => {
 
 /** Set once Simon has told the player who he is and what he wants (the 435 varp's `simon_named` bit). */
 const SIMON_NAMED = 'agility:simon_named';
+/** Set once the player has sold Simon a pyramid top (OSRS's third stage of his talk). */
+const SIMON_SOLD = 'agility:simon_sold';
+
+const topsHeld = (player: Player): number => player.inventory.items.filter(item => item?.itemId === gameId(PYRAMID_TOP)).length;
 
 /**
- * Simon Templeton's talk, as OSRS recorded it (cap1757 t22296-22308; the heads' animations as recorded), with 2006's
- * 1,000 coins for 10,000. No other state of his talk is recorded, so every Talk-to is this one: a stand-in for a talk
- * after the first, marked in FIDELITY-AUDIT.
+ * Simon takes every top the player holds, 1,000 coins each in 2006, told in an item box, and is pleased (OSRS
+ * Transcript:Simon Templeton, "Using items on him"; research/wiki-transcripts/Simon_Templeton.md).
  */
-const talkToSimon = async ({ player, npc }: NpcInteractionAction): Promise<void> => {
+const sellTops = async (player: Player, npc: Npc): Promise<void> => {
+    const tops = topsHeld(player);
+    for (let taken = 0; taken < tops; taken++) {
+        player.inventory.removeFirst(gameId(PYRAMID_TOP), false);
+    }
+    player.giveItem({ itemId: gameId(COINS), amount: tops * data.coinsPerTop });
+    player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
+    player.savedMetadata[SIMON_SOLD] = true;
     await dialogue(
         [player, { npc, key: 'simon' }],
         [
-            player => [Emote.HAPPY, 'Hello.'],
-            simon => [Emote.HAPPY, "G'day, mate. I'm Simon - Simon Templeton. Who are you?"],
-            player => [Emote.HAPPY, `I'm ${player.username}. What are you doing all the way out here?`],
-            simon => [Emote.GENERIC, "I've been contracted to retrieve artefacts from the top of this magnificent pyramid."],
-            player => [Emote.POMPOUS, 'So, why are you down here and not up there then?'],
+            item => [gameId(PYRAMID_TOP), `You hand over the artefact(s) and Simon hands you ${tops * data.coinsPerTop} coins.`],
             simon => [
-                Emote.SAD,
-                "Well, it's me back - an old injury I picked up in Sophanem has come back to haunt me. I was working for the " +
-                    "Museum of Varrock, and the gold I had been given wasn't enough to pay for the carpet rides, let alone any " +
-                    "decent equipment. But that was a long time ago... I can't even lift a chisel right now. There's no way I " +
-                    'can climb all the way up there.',
+                Emote.HAPPY,
+                "Ripper! Thanks a bundle, mate! Thanks to you I can fulfill me contract. You're a true blue! The boss will be pleased.",
             ],
-            player => [Emote.POMPOUS, 'How on earth did you get down the cliff face, then?'],
-            simon => [
-                Emote.SAD,
-                "That's what set off the injury. I was fine before I scrabbled down that pesky slope. I think it will be a " +
-                    'while before I can climb back up again; I must be getting old.',
-            ],
-            simon => [
-                Emote.GENERIC,
-                "Hang on a second... You look like you're pretty agile and up for a challenge. How about you retrieve it for me?",
-            ],
-            simon => [Emote.HAPPY, `I'll tell you what, I'll give you ${data.coinsPerTop} coins for every artefact you get for me.`],
-            player => [Emote.HAPPY, "I'll see what I can do."],
-            simon => [Emote.HAPPY, 'Good on ya, mate!'],
+            player => [Emote.WONDERING, 'Glad I was able to help... but who is your boss? I thought you worked for the museum?'],
+            simon => [Emote.GENERIC, 'Mind your own bizzo, mate. But if you get any more, you know where I am!'],
         ],
     );
-    player.savedMetadata[SIMON_NAMED] = true;
 };
 
 /**
- * A pyramid top used on Simon: he buys them, 1,000 coins each in 2006, once he has explained himself (as recorded:
- * before that, his line about talking first). All the player's tops are taken at once ("artefact(s)").
+ * Simon's talk, by stage, as the OSRS transcript has it (research/wiki-transcripts/Simon_Templeton.md), with 2006's
+ * 1,000 coins for 10,000 and without Pyramid Plunder (after our cache): the first meeting, as OSRS recorded it with its
+ * heads (cap1757 t22296-22308); then, until a top is sold, "Hello, Simon."; after one is, his own greeting. With tops
+ * held the player sells them or keeps them. The later stages' heads are not recorded: the recorded ones' moods are
+ * used for them.
+ */
+const talkToSimon = async ({ player, npc }: NpcInteractionAction): Promise<void> => {
+    const simon = { npc, key: 'simon' };
+    if (!player.savedMetadata[SIMON_NAMED]) {
+        await dialogue(
+            [player, simon],
+            [
+                player => [Emote.HAPPY, 'Hello.'],
+                simon => [Emote.HAPPY, "G'day, mate. I'm Simon - Simon Templeton. Who are you?"],
+                player => [Emote.HAPPY, `I'm ${player.username}. What are you doing all the way out here?`],
+                simon => [Emote.GENERIC, "I've been contracted to retrieve artefacts from the top of this magnificent pyramid."],
+                player => [Emote.POMPOUS, 'So, why are you down here and not up there then?'],
+                simon => [
+                    Emote.SAD,
+                    "Well, it's me back - an old injury I picked up in Sophanem has come back to haunt me. I was working for the " +
+                        "Museum of Varrock, and the gold I had been given wasn't enough to pay for the carpet rides, let alone any " +
+                        "decent equipment. But that was a long time ago... I can't even lift a chisel right now. There's no way I " +
+                        'can climb all the way up there.',
+                ],
+                player => [Emote.POMPOUS, 'How on earth did you get down the cliff face, then?'],
+                simon => [
+                    Emote.SAD,
+                    "That's what set off the injury. I was fine before I scrabbled down that pesky slope. I think it will be a " +
+                        'while before I can climb back up again; I must be getting old.',
+                ],
+                simon => [
+                    Emote.GENERIC,
+                    "Hang on a second... You look like you're pretty agile and up for a challenge. How about you retrieve it for me?",
+                ],
+                simon => [Emote.HAPPY, `I'll tell you what, I'll give you ${data.coinsPerTop} coins for every artefact you get for me.`],
+                player => [Emote.HAPPY, "I'll see what I can do."],
+                simon => [Emote.HAPPY, 'Good on ya, mate!'],
+            ],
+        );
+        player.savedMetadata[SIMON_NAMED] = true;
+        return;
+    }
+    const sold = !!player.savedMetadata[SIMON_SOLD];
+    const greeting: DialogueTree = sold
+        ? [simon => [Emote.HAPPY, "G'day, mate. Got any new pyramid artefacts for me?"]]
+        : [
+              player => [Emote.HAPPY, 'Hello, Simon.'],
+              simon => [Emote.HAPPY, `G'day, ${player.username}.`],
+              player => [Emote.HAPPY, "How's it going?"],
+              simon => [Emote.HAPPY, 'Not bad, mate, not bad at all. Got any artefacts for me?'],
+          ];
+    const tops = topsHeld(player);
+    if (tops === 0) {
+        await dialogue(
+            [player, simon],
+            [
+                ...greeting,
+                ...(sold
+                    ? [
+                          player => [Emote.GENERIC, "No, I haven't."],
+                          simon => [Emote.GENERIC, 'Well, keep my offer in mind if you do find one.'],
+                          player => [Emote.GENERIC, 'I will. Goodbye, Simon.'],
+                          simon => [Emote.HAPPY, 'Bye, mate.'],
+                      ]
+                    : [
+                          player => [Emote.SAD, "No, I haven't."],
+                          simon => [
+                              Emote.GENERIC,
+                              "Try harder, mate! It won't be long till some other critter turns up and snatches them out from under your eyes.",
+                          ],
+                          player => [Emote.GENERIC, 'I will, goodbye.'],
+                          simon => [Emote.HAPPY, 'Bye, cobber.'],
+                      ]),
+            ],
+        );
+        return;
+    }
+    let sell = false;
+    const one = tops === 1;
+    await dialogue(
+        [player, simon],
+        [
+            ...greeting,
+            options => [
+                one ? 'Sell it.' : 'Sell them.',
+                [execute(() => (sell = true))],
+                one ? 'Keep it.' : 'Keep them.',
+                [
+                    player => [
+                        Emote.GENERIC,
+                        one ? 'I have one, but I want to keep it for now.' : 'I have some, but I want to keep them for now.',
+                    ],
+                    simon => [Emote.WORRIED, 'Careful, mate, people might come looking for a thing like that!'],
+                    player => [Emote.GENERIC, "Thanks for the advice, but I'll hang onto it for now."],
+                    simon => [Emote.HAPPY, 'Bye, cobber.'],
+                ],
+            ],
+        ],
+    );
+    if (sell) {
+        await sellTops(player, npc as Npc);
+    }
+};
+
+/**
+ * A pyramid top used on Simon: before he has explained himself, his line about talking first (recorded); after, he
+ * buys every top held.
  */
 const topOnSimon = async ({ player, npc }: ItemOnNpcAction): Promise<void> => {
     if (!player.savedMetadata[SIMON_NAMED]) {
@@ -311,16 +407,7 @@ const topOnSimon = async ({ player, npc }: ItemOnNpcAction): Promise<void> => {
         );
         return;
     }
-    const tops = player.inventory.items.filter(item => item?.itemId === gameId(PYRAMID_TOP)).length;
-    for (let taken = 0; taken < tops; taken++) {
-        player.inventory.removeFirst(gameId(PYRAMID_TOP), false);
-    }
-    player.giveItem({ itemId: gameId(COINS), amount: tops * data.coinsPerTop });
-    player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
-    await dialogue(
-        [player],
-        [item => [gameId(PYRAMID_TOP), `You hand over the artefact(s) and Simon hands you ${tops * data.coinsPerTop} coins.`]],
-    );
+    await sellTops(player, npc as Npc);
 };
 
 const hook = (objectIds: string | string[], options: string, handler: (action: ObjectInteractionAction) => unknown) => ({

@@ -217,10 +217,24 @@ describe('the Agility Pyramid', () => {
         const said = await chat.through([]);
         expect(said.join(' ')).toContain("I'll give you 1000 coins for every artefact you get for me.");
         expect(said.join(' ')).toContain('Good on ya, mate!');
-        // Now the top fetches its coins
-        await useTopOnSimon();
-        await chat.until('You hand over the artefact(s) and Simon hands you 1000 coins.');
+        // Talked to again with the top held (the transcript's second stage): sold for 1,000
+        await clickInView(player, time, simon!.ref, 'Talk-to');
+        const sold = await chat.through(['Sell it.']);
+        expect(sold.join(' ')).toContain('Hello, Simon.');
+        expect(sold.join(' ')).toContain('You hand over the artefact(s) and Simon hands you 1000 coins.');
+        expect(sold.join(' ')).toContain('Mind your own bizzo, mate.');
         expect(self().inventory.has(id('rs:pyramid_top'))).toBe(false);
         expect(self().inventory.amount(id('rs:coins'))).toBe(1000);
+        // A top used on him once he has explained himself: bought at once
+        self().giveItem(id('rs:pyramid_top'));
+        await useTopOnSimon();
+        await chat.until('You hand over the artefact(s) and Simon hands you 1000 coins.');
+        await chat.through([]);
+        expect(self().inventory.amount(id('rs:coins'))).toBe(2000);
+        // After a sale, with nothing to sell (the third stage)
+        await clickInView(player, time, simon!.ref, 'Talk-to');
+        const after = await chat.through([]);
+        expect(after.join(' ')).toContain('Got any new pyramid artefacts for me?');
+        expect(after.join(' ')).toContain('Well, keep my offer in mind if you do find one.');
     });
 });
