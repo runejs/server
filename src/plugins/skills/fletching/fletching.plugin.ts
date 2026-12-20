@@ -86,8 +86,8 @@ const knifeOnLog = async ({ player, usedItem, usedWithItem }: ItemOnItemAction):
         } catch {
             return;
         }
+        // No sound: OSRS sends none for cutting logs, nor does Lost City's cut_logs.rs2 (fletch is the feathers' and tips')
         player.playAnimation(data.animation);
-        player.playSound(data.sounds.fletch);
         if (!cutOnce(player, log, product)) {
             return;
         }
