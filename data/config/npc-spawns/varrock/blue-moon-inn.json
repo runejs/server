@@ -18,12 +18,6 @@
         "movement_radius": 1
     },
     {
-        "npc": "rs:jonny_the_beard",
-        "spawn_x": 3225,
-        "spawn_y": 3395,
-        "movement_radius": 5
-    },
-    {
         "npc": "rs:dr_harlow",
         "spawn_x": 3222,
         "spawn_y": 3397,

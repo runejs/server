@@ -24,12 +24,6 @@
         "movement_radius": 2
     },
     {
-        "npc": "rs:varrock_baraek",
-        "spawn_x": 3220,
-        "spawn_y": 3433,
-        "movement_radius": 1
-    },
-    {
         "npc": "rs:romeo",
         "spawn_x": 3211,
         "spawn_y": 3424,
