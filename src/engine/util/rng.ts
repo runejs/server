@@ -69,3 +69,33 @@ export const random = (): number => source.next();
 export const randomBetween = (min: number, max: number): number => {
     return Math.floor(random() * (max - min + 1) + min);
 };
+
+/**
+ * A stream of rolls of its own, for content that rolls on a clock of its own whoever is about (a minigame's timer):
+ * in a seeded world, a generator seeded from the world's seed and `name`, so a seeded run replays it exactly and its
+ * rolls never shift anything else's; unseeded, the game's own. Follows the world's seed if it is seeded again.
+ */
+export const streamOf = (name: string): (() => number) => {
+    let seededFor: number | null = null;
+    let own: RandomSource | null = null;
+    return () => {
+        const worldSeed = currentSeed();
+        if (worldSeed === null) {
+            return random();
+        }
+        if (own === null || seededFor !== worldSeed) {
+            let hash = 0x811c9dc5;
+            for (const character of `${worldSeed}:${name}`) {
+                hash = Math.imul(hash ^ character.charCodeAt(0), 0x01000193);
+            }
+            own = new SeededRandomSource(hash >>> 0);
+            seededFor = worldSeed;
+        }
+        return own.next();
+    };
+};
+
+/**
+ * An integer between `min` and `max`, both inclusive, from a stream of `streamOf`'s.
+ */
+export const rollBetween = (roll: () => number, min: number, max: number): number => Math.floor(roll() * (max - min + 1) + min);

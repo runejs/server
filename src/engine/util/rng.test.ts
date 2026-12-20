@@ -1,4 +1,4 @@
-import { SeededRandomSource, random, randomBetween, seedRandom, unseedRandom } from './rng';
+import { SeededRandomSource, random, randomBetween, rollBetween, seedRandom, streamOf, unseedRandom } from './rng';
 
 describe('rng', () => {
     afterEach(() => {
@@ -81,6 +81,63 @@ describe('rng', () => {
             it('returns that value', () => {
                 expect(randomBetween(9, 9)).toBe(9);
             });
+        });
+    });
+
+    describe('streamOf()', () => {
+        describe('in a seeded world', () => {
+            it("leaves the world's rolls where they would have been", () => {
+                seedRandom(11);
+                const untouched = [random(), random()];
+                seedRandom(11);
+                const own = streamOf('a clock');
+                const first = random();
+                own();
+                own();
+                expect([first, random()]).toEqual(untouched);
+            });
+
+            it('replays the same rolls for the same seed and name', () => {
+                seedRandom(11);
+                const once = streamOf('a clock');
+                const rolls = [once(), once()];
+                seedRandom(11);
+                const again = streamOf('a clock');
+                expect([again(), again()]).toEqual(rolls);
+            });
+
+            it('rolls differently under another name', () => {
+                seedRandom(11);
+                expect(streamOf('a clock')()).not.toBe(streamOf('another clock')());
+            });
+
+            it('follows the world when it is seeded again', () => {
+                const stream = streamOf('a clock');
+                seedRandom(11);
+                const underEleven = stream();
+                seedRandom(12);
+                stream();
+                seedRandom(11);
+                expect(stream()).toBe(underEleven);
+            });
+        });
+
+        describe('in an unseeded world', () => {
+            it('rolls in [0, 1)', () => {
+                unseedRandom();
+                const roll = streamOf('a clock')();
+                expect(roll).toBeGreaterThanOrEqual(0);
+                expect(roll).toBeLessThan(1);
+            });
+        });
+    });
+
+    describe('rollBetween()', () => {
+        it('keeps to the inclusive range', () => {
+            seedRandom(7);
+            const stream = streamOf('a clock');
+            const rolls = Array.from({ length: 300 }, () => rollBetween(stream, 3, 5));
+            expect(new Set(rolls)).toEqual(new Set([3, 4, 5]));
         });
     });
 });

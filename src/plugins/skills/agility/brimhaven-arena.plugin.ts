@@ -5,14 +5,13 @@ import type { NpcInteractionAction } from '@engine/action/pipe/npc-interaction.a
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
 import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
-import { randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import { Emote, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import * as data from '../../../../data/config/agility/brimhaven-arena.json';
-import { changePlanks, raiseTimedBlades } from './brimhaven-arena-traps.plugin';
+import { changePlanks, clockBetween, raiseTimedBlades } from './brimhaven-arena-traps.plugin';
 
 /**
  * Brimhaven's Agility Arena, as Lost City's 377 scripts (May 2006) run it: Cap'n Izzy No-Beard takes the 200 coin
@@ -112,7 +111,7 @@ const keepTime = async (clerk: Npc): Promise<void> => {
         // Every 10 ticks the timed blades rise; every 100 the arrow moves on and the plank bridges change
         for (let tick = 0; clerk.exists; tick += TIMED_BLADE_TICKS) {
             if (tick % data.pillarMoveTicks === 0) {
-                movePillar(randomBetween(0, PILLARS.length - 1));
+                movePillar(clockBetween(0, PILLARS.length - 1));
                 changePlanks();
             }
             raiseTimedBlades();
