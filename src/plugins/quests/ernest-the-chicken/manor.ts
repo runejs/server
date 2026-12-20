@@ -15,7 +15,6 @@ import { CLOSET_KEY, setLevers } from './stages';
  * 11446 and 11447 for the front doors (opencastledoubledoorl and doubledoorhingel) and 11448 for the back door.
  */
 
-const DOOR_OPEN_SOUND = 'rs:sound/door_open';
 const LOCKED_SOUND = 'rs:sound/locked';
 const LEVER_SOUND = 'rs:sound/lever';
 /** The bookcases moving aside: 2004scape plays coffin_open (Jagex's 54). */
@@ -48,8 +47,13 @@ const FRONT_DOORS = [
     { id: 135, x: 3109, leaf: 11447, turn: 2 },
 ];
 const FRONT_DOOR_Y = 3353;
-/** How long the front doors stand open (2004scape's loc_del and loc_add durations). */
-const FRONT_DOORS_OPEN_TICKS = 4;
+/**
+ * The front doors as OSRS recording 3209 has them: they open with bigdoor_open on the tick the player steps in, the
+ * slam comes the next tick with its message and bigdoor_close, and they are shut again the tick after.
+ */
+const FRONT_DOORS_OPEN_TICKS = 2;
+const FRONT_DOORS_OPEN_SOUND = 'rs:sound/bigdoor_open';
+const FRONT_DOORS_SLAM_SOUND = 'rs:sound/bigdoor_close';
 
 /**
  * The front doors let a player in, and slam shut behind them; from the inside they will not open (2004scape's
@@ -71,10 +75,12 @@ export const openFrontDoors: objectInteractionActionHandler = async ({ player, p
         [...walls, ...leaves],
         FRONT_DOORS_OPEN_TICKS,
     );
-    player.playSound(DOOR_OPEN_SOUND);
+    player.playSound(FRONT_DOORS_OPEN_SOUND);
     player.teleport(new Position(position.x, FRONT_DOOR_Y + 1, 0));
-    await pDelay(player, 2);
+    // p_delay(0): the next tick
+    await pDelay(player, 0);
     player.sendMessage('The doors slam shut behind you.');
+    player.playSound(FRONT_DOORS_SLAM_SOUND);
 };
 
 /** The back door, an ordinary door the player walks through (2004scape's category door_open_and_close). */
