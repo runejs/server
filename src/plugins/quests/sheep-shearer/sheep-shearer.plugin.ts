@@ -6,6 +6,7 @@ import type { DialogueTree } from '@engine/world/actor/dialogue';
 import { Emote, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { retreat } from '@plugins/combat/core/retreat';
 import { Quest } from '@engine/world/actor/player/quest';
 import { animationIds } from '@engine/world/config/animation-ids';
 import { soundIds } from '@engine/world/config/sound-ids';
@@ -24,6 +25,12 @@ import { SHEEP_SHEARER_JOURNAL } from './journal';
 export const QUEST_ID = 'rs:sheep_shearer';
 export const STARTED = 1;
 export const BALLS_WANTED = 20;
+
+/** The world map's icons as items for Fred's boxes (Jagex's general_store_icon_dummy, crafting_icon_dummy). */
+const GENERAL_STORE_ICON = 'rs:unnamed_5094';
+const CRAFTING_ICON = 'rs:unnamed_7670';
+/** ~objbox(..., 250, 0, divide(^objbox_height, 2)): drawn at 250, moved down half the box's 32. */
+const MAP_ICON_BOX = { scale: 250, y: 16 };
 
 const BALL_OF_WOOL = () => gameId('rs:ball_of_wool');
 const WOOL = () => gameId('rs:wool');
@@ -76,6 +83,8 @@ const spinning: DialogueTree = [
             fred => [Emote.HAPPY, `Don't worry, it's quite simple!`],
             fred => [Emote.GENERIC, `The nearest Spinning Wheel can be found on the first floor of Lumbridge Castle.`],
             fred => [Emote.GENERIC, `To get to Lumbridge Castle just follow the road east.`],
+            // Lost City 377's rework (fred_the_farmer.rs2): the map icon's box
+            item => [CRAFTING_ICON, `This icon denotes a Spinning Wheel on the world map.`, MAP_ICON_BOX],
             player => [Emote.HAPPY, `Thank you!`],
         ],
     ],
@@ -98,6 +107,8 @@ const howToShear = (player: Player): DialogueTree =>
               fred => [Emote.GENERIC, `Well, first things first, you need a pair of shears, there's a pair in the house on the table.`],
               fred => [Emote.GENERIC, `Or you could buy your own pair from the General Store in Lumbridge.`],
               fred => [Emote.GENERIC, `To get to Lumbridge travel east on the road outside.`],
+              // Lost City 377's rework (fred_the_farmer.rs2, from 2008 videos): the map icon's box
+              item => [GENERAL_STORE_ICON, `General Stores are marked on the map by this symbol.`, MAP_ICON_BOX],
               fred => [Emote.GENERIC, `Once you get some shears use them on the sheep in my field.`],
               player => [Emote.HAPPY, `Sounds easy!`],
               fred => [Emote.LAUGH, `That's what they all say!`],
@@ -305,19 +316,22 @@ const afterQuest: npcInteractionActionHandler = ({ player, npc }) => {
 
 /**
  * The Thing: a penguin in a sheep's coat (npc 3579, whose only option is Shear). It always gets away; trying is what
- * lets the player tell Fred about it. The message is the OSRS wiki's. Without shears nothing happens, as with a sheep.
+ * lets the player tell Fred about it. Lost City 377's Sheep Shearer rework (its the_thing_shear): the shearing
+ * animation and sound, The Thing's own the_thing_shear (3570), the message, and it runs from the player
+ * (playerescape, combat's retreat). Without shears nothing happens, as with a sheep.
  */
-const shearTheThing = async (player: Player, npc: Npc): Promise<void> => {
+const THE_THING_SHEAR = 3570;
+const shearTheThing = (player: Player, npc: Npc): void => {
     if (!SHEARS().some(shears => player.hasItemInInventory(shears))) {
         player.sendMessage(`Nothing interesting happens.`);
         return;
     }
-    player.playAnimation(animationIds.shearSheep);
-    player.playSound(soundIds.shearSheep, 5);
-    npc.face(player.position);
-    await player.delayManager.applyDelay(1);
-    player.sendMessage(`The... whatever it is... manages to get away from you!`);
     player.getQuest(QUEST_ID).metadata.sawTheThing = true;
+    player.playAnimation(animationIds.shearSheep);
+    player.playSound(soundIds.shearSheep);
+    npc.playAnimation(THE_THING_SHEAR);
+    player.sendMessage(`The... whatever it is... manages to get away from you!`);
+    void retreat(npc, player);
 };
 
 const shearOption: npcInteractionActionHandler = ({ player, npc }) => shearTheThing(player, npc);
@@ -335,9 +349,10 @@ export default {
             points: 1,
             journalHandler: journal,
             onComplete: {
+                // Lost City 377's rework: the shears at 250
                 questCompleteWidget: {
                     rewardText: ['150 Crafting XP', '60 coins'],
-                    itemId: gameId('rs:coins'),
+                    itemId: gameId('rs:shears'),
                     modelZoom: 250,
                 },
                 // 2004scape's sheep_complete: 60 coins and 150 Crafting experience
