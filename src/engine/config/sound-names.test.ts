@@ -43,7 +43,29 @@ describe("Jagex's names for the 435's sounds", () => {
 
         it('leaves an id the two name differently unnamed, on the review list', () => {
             expect(built.names.blade4).toBeUndefined();
-            expect(built.review).toEqual([{ id: 2, gamevals: 'blade4', lost_city: ['brassclash2'] }]);
+            expect(built.review).toEqual(expect.arrayContaining([{ id: 2, gamevals: 'blade4', lost_city: ['brassclash2'] }]));
+        });
+
+        it('puts on review a gamevals name Lost City gives, spelled with or without underscores, to another of our sounds', () => {
+            const disputed = buildSoundNames(
+                new Map([
+                    [10, bytes(9)],
+                    [11, bytes(8)],
+                    [12, bytes(7)],
+                ]),
+                new Map([
+                    [10, 'steel2'],
+                    [11, 'steel_2'],
+                    [12, 'manhole_close'],
+                ]),
+                // Lost City's steel2 is our 10; its manhole_close is bytes we hold nowhere (another version of 12)
+                [
+                    { name: 'steel2', bytes: bytes(9) },
+                    { name: 'manhole_close', bytes: bytes(6) },
+                ],
+            );
+            expect(disputed.names).toEqual({ steel2: 10, manhole_close: 12 });
+            expect(disputed.review).toEqual([{ id: 11, gamevals: 'steel_2', lost_city: [] }]);
         });
 
         it('lists a name no key can spell instead of rewriting it', () => {
@@ -62,10 +84,15 @@ describe("Jagex's names for the 435's sounds", () => {
             expect(names.idOf('goblin_death')).toBe(471);
         });
 
-        it("names only the 435's own, and leaves the two on review unnamed", () => {
+        it("names only the 435's own, and leaves the ones the sources disagree on unnamed", () => {
             expect([...names.names.values()].every(id => id < CACHE_KINDS.sounds.native)).toBe(true);
-            expect(names.nameOf(1979)).toBeUndefined();
-            expect(names.nameOf(2751)).toBeUndefined();
+            // Lost City's names on other bytes: brassclash2 on 1979 and 2751, steel2 on 25, woodchop_4 on 2736, mine_3 on
+            // 2657 (review/music.md M10)
+            for (const id of [1976, 1979, 2751, 2777, 2849, 3040, 3222, 3224]) {
+                expect(names.nameOf(id)).toBeUndefined();
+            }
+            expect(names.idOf('steel2')).toBe(25);
+            expect(names.idOf('mine_3')).toBe(2657);
         });
     });
 
