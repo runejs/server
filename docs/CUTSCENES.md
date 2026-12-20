@@ -91,7 +91,8 @@ When the last tick has played:
 
 1. If the cutscene fades, the screen goes to black over 4 ticks.
 2. The camera is given back to the player (which also stops any shake), the music a `song` step took is given back
-   after 2 more ticks, the minimap goes back to normal and the side tabs come back, if a step changed them. The
+   after 2 more ticks, the minimap goes back to normal and the side tabs come back, if a step changed them, and the
+   player has their own look back if a step transformed them (on a logout, before they are saved). The
    player's walk is cleared, their animation stopped and their facing cleared, and the chatbox closes.
 3. Every actor is despawned, every object the cutscene added is removed, every map object it took away is put
    back, and every ground item it added is removed.
@@ -212,7 +213,7 @@ shout and turn at once. A step must do at least one thing, and may only use one 
 | `anim`      | integer or `null`                           | 0 to 65534 | Play an animation (sequence) id; `null` stops the one playing. |
 | `gfx`       | `{ id, height?, delay? }`                   | `id` 0 to 65534; `height` and `delay` 0 to 65535, default 0 | A spot animation on the actor. |
 | `say`       | string                                      | 1 to 80 characters | Words over the actor's head. The player's own line also shows in their chatbox. |
-| `transform` | config key                                  | NPC actors only | The NPC becomes another NPC where it stands. |
+| `transform` | config key                                  |        | An NPC actor becomes another NPC where it stands. The player takes the NPC's look (the appearance's NPC form, its stand and walk animations too) until the cutscene ends, however it ends: a vision that plays the player as someone else. |
 | `teleport`  | Tile                                        |        | Put the actor on the tile at once. |
 | `exactMove` | `{ to: Tile, ticks: int, direction }`       | the player only; `ticks` 1 to 10; `direction` `NORTH`, `EAST`, `SOUTH` or `WEST` | Move the player along a straight line to `to` over `ticks` ticks, facing `direction`, as a jump or a knockback moves them. NPCs have no such move in this client: they walk, run or teleport. |
 | `despawn`   | `true`                                      | NPC actors only | Take the actor off the stage. Later steps may not use it. |
@@ -249,8 +250,8 @@ Each world step is `{ "at": tick, "<kind>": ... }` with exactly one kind:
 | `object`      | `{ add }`, `{ remove }` or `{ animate }` | [Objects](#objects) |
 | `groundItem`  | `{ add }` or `{ remove }` | [Ground items](#ground-items) |
 | `spotAnim`    | `{ id, at, height?, delay? }` | [Spot animations](#spot-animations) |
-| `projectile`  | `{ from, to, gfx, ticks?, startHeight?, endHeight? }` | [Projectiles](#projectiles) |
-| `sound`       | `{ id, volume? }` | [Sound and music](#sound-and-music) |
+| `projectile`  | `{ from, to, gfx, ticks?, startHeight?, endHeight?, slope?, offset? }` | [Projectiles](#projectiles) |
+| `sound`       | `{ id, delay? }` | [Sound and music](#sound-and-music) |
 | `jingle`      | song key or integer 0 to 65535 | [Sound and music](#sound-and-music) |
 | `song`        | song key | [Sound and music](#sound-and-music) |
 | `message`     | string, 1 to 80 characters | [Messages, minimap and tabs](#messages-minimap-and-tabs) |
@@ -309,13 +310,19 @@ short.
 The cutscene's clock stands still until the last line is clicked through. If the player closes the chatbox, the rest
 of the lines are skipped and the cutscene goes on.
 
+A line with `continue: false` is a box the game times itself: it shows without "Click here to continue" and the
+cutscene goes on at once, the box staying up until the next dialogue replaces it (or the cutscene ends). Such a line
+is the last of its step. A narration while an explosion plays, a cry while the speaker charges.
+
 | Field   | Type            | Required | Meaning |
 | ------- | --------------- | -------- | ------- |
 | `who`   | string          | yes      | `npc` (spoken by `actor` or `npc`, with their head), `player` (the player's head) or `text` (narration). |
 | `actor` | actor name      | for `npc`, or `npc` instead | The actor speaking: a declared actor, not `player`. Only `npc` lines have it. |
 | `npc`   | config key      | for `npc`, or `actor` instead | A speaker who is not on stage, by NPC config: their head and name, nobody spawned. A narrator, such as Gypsy Aris telling of a vision. Never with `actor`. |
 | `emote` | string          | no       | The speaker's head animation, default `GENERIC`: one of `POMPOUS`, `UNKOWN_CREATURE`, `VERY_SAD`, `HAPPY`, `SHOCKED`, `WONDERING`, `GOBLIN`, `TREE`, `GENERIC`, `SKEPTICAL`, `WORRIED`, `DROWZY`, `LAUGH`, `SAD`, `ANGRY`, `EASTER_BUNNY`, `BLANK_STARE`, `SINGLE_WORD`, `EVIL_STARE`, `LAUGH_EVIL` (spelled as listed). Ignored for `text`. |
+| `name`  | string          | no       | 1 to 40 characters: the name over an `npc` line's head, the speaker's own when absent. A chorus: "Dark wizards" with one wizard's head. Only `npc` lines have it. |
 | `text`  | string          | yes      | 1 to 400 characters. |
+| `continue` | `false`      | no       | A box without "Click here to continue" that does not hold the clock (see above). |
 
 The validator checks that an `npc` line's actor is on stage at that tick (declared, entered and not gone), and that an
 off-stage speaker's `npc` is a configured NPC.
@@ -365,6 +372,8 @@ only.
 | `ticks`       | integer                    | no       | 1 to 10, default 1: how long it flies. |
 | `startHeight` | integer                    | no       | 0 to 255, default 43: height above the ground at the start, in units of 4 (43 is about chest height). |
 | `endHeight`   | integer                    | no       | 0 to 255, default 43: the same at the end. |
+| `slope`       | integer                    | no       | 0 to 255, default 16 (a spell's arc): the arc's slope; 0 flies flat. |
+| `offset`      | integer                    | no       | 0 to 255, default 64: how far along its line it starts, in 64ths of a tile. |
 
 A projectile from or to an actor who is not on stage at that moment is not sent.
 
@@ -372,7 +381,7 @@ A projectile from or to an actor who is not on stage at that moment is not sent.
 
 | Kind     | Value | Meaning |
 | -------- | ----- | ------- |
-| `sound`  | `{ id: 0 to 65535, volume?: 1 to 10 }` | A sound effect for the player; `volume` defaults to 10. |
+| `sound`  | `{ id: 0 to 65535, delay?: 0 to 65535 }` | A sound effect for the player, played once, after `delay` client cycles of 20 ms (none by default). The 435 has no volume for a sound. |
 | `jingle` | song key, or the jingle archive's id (0 to 65535) | A jingle over the music. An id `n` means `rs:jingle_<n>`. A key that names no jingle plays nothing. |
 | `song`   | song key | Takes the music over with a song from this tick until the cutscene is over and 2 ticks after, so a fight that follows can carry it on; then the area's song comes back unless something else takes the music. A second `song` step changes the song. A key that names no song plays nothing. |
 
@@ -448,7 +457,8 @@ Each problem is reported as `"<where>: <what>"`, `where` a path such as `steps.3
 | A dialogue line's `actor` is not on stage at the step's tick (see below), or is `player`. | `steps.<n>.dialogue.<line>` |
 | A projectile end names an actor that is not on stage at the step's tick. | `steps.<n>.projectile` |
 | An actor step's actor is not on stage at its tick. | `steps.<n>` |
-| The player is transformed or despawned. | `steps.<n>` |
+| The player is despawned. | `steps.<n>` |
+| A line with `continue: false` is not the last of its step. | `steps.<n>.dialogue.<line>` |
 | An NPC is given an `exactMove`. | `steps.<n>.exactMove` |
 | A `face` names an actor that is not on stage at the step's tick. | `steps.<n>.face` |
 | A walk or run's `ticks` is fewer than its distance needs. | `steps.<n>.ticks` |

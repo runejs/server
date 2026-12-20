@@ -64,14 +64,16 @@ const STRAIGHT_CLOSE_OFFSETS: [number, number][] = [
 export const doorCloseOffset = (door: LandscapeObject): [number, number] => STRAIGHT_CLOSE_OFFSETS[door.orientation & 3];
 
 /**
- * Swings the door for {@link DOOR_SWING_TICKS}: an invisible wall in its place, and `leafId` swung onto the next
- * tile, turned a quarter (or as `leafOrientation` says, for a double door's leaves, which turn opposite ways).
+ * Swings the door for `ticks` ({@link DOOR_SWING_TICKS} unless a door's script says otherwise): an invisible wall in
+ * its place, and `leafId` swung onto the next tile, turned a quarter (or as `leafOrientation` says, for a double
+ * door's leaves, which turn opposite ways).
  */
 export const swingDoor = async (
     instance: WorldInstance,
     door: LandscapeObject,
     leafId: number,
     leafOrientation = (door.orientation + 1) & 3,
+    ticks = DOOR_SWING_TICKS,
 ): Promise<void> => {
     const [dx, dy] = doorOpenOffset(door);
     const wall = { ...door, objectId: INVISIBLE_WALL };
@@ -79,7 +81,7 @@ export const swingDoor = async (
     instance.hideGameObject(door);
     instance.spawnGameObject(wall);
     instance.spawnGameObject(leaf);
-    await schedule(DOOR_SWING_TICKS);
+    await schedule(ticks);
     instance.despawnGameObject(leaf);
     // The wall first: on the door's tile and slot, removing it after would remove the door too
     instance.despawnGameObject(wall);

@@ -87,6 +87,8 @@ class CutsceneRun {
     private fading: 'in' | 'out' | null = null;
     private minimapChanged = false;
     private tabsHidden = false;
+    // The player's own NPC look before a `transform` step gave them another, put back when the cutscene is over
+    private ownLook: { npc: number | undefined } | null = null;
     // The music a `song` step took, given back when the cutscene is over
     private music: MusicHold | null = null;
 
@@ -137,6 +139,10 @@ class CutsceneRun {
         if (reason === 'logout' && !this.arena && this.cutscene.end !== 'stay') {
             // The save follows at once; an arena puts its player back by itself
             this.player.position = this.start.copy();
+        }
+        if (reason === 'logout') {
+            // Nor is the cutscene's look saved with them
+            this.restoreLook();
         }
         this.abort(reason);
     }
@@ -295,7 +301,12 @@ class CutsceneRun {
             actor.overhead(step.say);
         }
         if (step.transform) {
-            (actor as Npc).transformInto(step.transform);
+            if (actor === this.player) {
+                this.ownLook ??= { npc: this.player.savedMetadata.npcTransformation };
+                this.player.transformInto(step.transform);
+            } else {
+                (actor as Npc).transformInto(step.transform);
+            }
         }
         if (step.despawn) {
             (actor as Npc).despawn();
@@ -369,7 +380,7 @@ class CutsceneRun {
             const { id, at, height, delay } = step.spotAnim;
             this.stageInstance.playGraphic(this.position(at), id, height ?? 0, delay ?? 0);
         } else if ('sound' in step) {
-            player.playSound(step.sound.id, step.sound.volume ?? 10);
+            player.playSound(step.sound.id, 1, step.sound.delay ?? 0);
         } else if ('projectile' in step) {
             this.fire(step.projectile);
         } else if ('jingle' in step) {
@@ -399,10 +410,12 @@ class CutsceneRun {
         for (const line of lines) {
             // An actor on stage speaks with their own face; a narrator off stage by their config's
             const speaker = line.actor ? this.actors.get(line.actor) : line.npc;
-            const participants = speaker ? [this.player, { npc: speaker, key: 'npc' }] : [this.player];
+            const participants = speaker ? [this.player, { npc: speaker, key: 'npc', name: line.name }] : [this.player];
+            // A line without continue is up as soon as it is shown, and the clock goes on
+            const options = line.continue === false ? { held: true } : undefined;
             let shown: boolean;
             try {
-                shown = await Promise.race([dialogue(participants, [dialogueLine(line)]), this.aborted.then(() => false)]);
+                shown = await Promise.race([dialogue(participants, [dialogueLine(line)], options), this.aborted.then(() => false)]);
             } catch {
                 shown = false;
             }
@@ -472,6 +485,8 @@ class CutsceneRun {
             flight,
             lockon,
             0,
+            projectile.slope,
+            projectile.offset,
         );
     }
 
@@ -541,6 +556,14 @@ class CutsceneRun {
         }
     }
 
+    /** Gives the player back the look they had before a `transform` step. */
+    private restoreLook(): void {
+        if (this.ownLook) {
+            this.player.transformInto(this.ownLook.npc ?? null);
+            this.ownLook = null;
+        }
+    }
+
     private faceDirection(actor: Actor, direction: Direction): void {
         const { deltaX, deltaY } = directionData[direction];
         actor.face(new Position(actor.position.x + deltaX, actor.position.y + deltaY, actor.position.level), false, false, false);
@@ -560,6 +583,7 @@ class CutsceneRun {
         if (this.tabsHidden) {
             this.showTabs(true);
         }
+        this.restoreLook();
         player.walkingQueue.speed = null;
         player.walkingQueue.clear();
         player.stopAnimation();

@@ -1,3 +1,4 @@
+import { type TabType, tabIndex } from '@engine/interface/interface-state';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { hitpointsOf, maxHitpointsOf } from '@plugins/combat/core/combat-state';
@@ -5,8 +6,10 @@ import { PLAYER_RESPAWN } from '@plugins/combat/core/death';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { incantationOf, playArisVision, startDelrithEncounter } from '@plugins/quests/demon-slayer/set-pieces/api';
 import { Position } from '@engine/world/position';
+import { combatStateOf } from '@plugins/combat/core/combat-state';
 import type { PlayerChannel } from './player';
 import { Conversation } from './util/conversation';
+import { type SentCamera, type SentShake, SentToPlayer } from './util/sent';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 
@@ -16,8 +19,12 @@ import type { Lockstep } from './time';
  * Delrith and the incantation: a wrong one raises him at full hitpoints, the right one banishes him.
  *
  * The quest that calls these is rune-js-quests'; the scene calls them as its stage handlers will. Delrith is brought
- * to nothing by the scene (combat is tested on its own), and the three wizards who stay to fight are sent away first:
- * a hit closes the chatbox the incantation is said in, which is the game's way but not what is tested here.
+ * to nothing by the scene (combat is tested on its own), and the wizard who fights is sent away first: a hit closes
+ * the chatbox the incantation is said in, which is the game's way but not what is tested here.
+ *
+ * What the client is sent is held against OSRS recordings of the quest: the vision (cap1723 t10409-10446) and the
+ * summoning, the fight's start, the banishing and the end (cap1843 t10110-10227): tiles, camera, shakes, sounds,
+ * objects, rocks, chat heads, the minimap and tabs, and the timing between them.
  */
 const SILVERLIGHT = 2402;
 const RUNE_SCIMITAR = 1333;
@@ -29,6 +36,67 @@ const BONES = 526;
 const SONG_WALLY = 196;
 const SONG_DELRITH_SUMMONING = 195;
 const VORTEX = 'The vortex collapses. That was the wrong incantation.';
+const WALLY = 4664;
+const SNAP = { base: 0, scale: 100 };
+
+/** The player's own animations, spot animations and moves, with the tick and where they stood. */
+class Acts {
+    public readonly animations: { tick: number; id: number; x: number; y: number }[] = [];
+    public readonly graphics: { tick: number; id: number; height: number }[] = [];
+    public readonly moves: { tick: number; x: number; y: number }[] = [];
+    public readonly overheads: string[] = [];
+
+    public constructor(player: Player, scene: Scene) {
+        const tick = () => scene.world.currentTick;
+        const playAnimation = player.playAnimation.bind(player);
+        player.playAnimation = (animation: Parameters<Player['playAnimation']>[0]) => {
+            if (animation !== null) {
+                const id = typeof animation === 'number' ? animation : animation.id;
+                this.animations.push({ tick: tick(), id, x: player.position.x, y: player.position.y });
+            }
+            playAnimation(animation);
+        };
+        const playGraphics = player.playGraphics.bind(player);
+        player.playGraphics = (graphics: Parameters<Player['playGraphics']>[0]) => {
+            const { id, height } = typeof graphics === 'number' ? { id: graphics, height: 120 } : graphics;
+            this.graphics.push({ tick: tick(), id, height: height ?? 0 });
+            playGraphics(graphics);
+        };
+        const teleport = player.teleport.bind(player);
+        player.teleport = (to: Position, updateRegion?: boolean, withinArena?: boolean) => {
+            this.moves.push({ tick: tick(), x: to.x, y: to.y });
+            return teleport(to, updateRegion, withinArena);
+        };
+        const jumpTo = player.jumpTo.bind(player);
+        player.jumpTo = (to: Position, withinArena?: boolean) => {
+            this.moves.push({ tick: tick(), x: to.x, y: to.y });
+            jumpTo(to, withinArena);
+        };
+        const overhead = player.overhead.bind(player);
+        player.overhead = (text: string) => {
+            this.overheads.push(text);
+            overhead(text);
+        };
+    }
+}
+
+/** Whether `expected` was sent in this order, others between them or not. */
+const inOrder = <T>(sent: T[], expected: T[], same: (a: T, b: T) => boolean): boolean => {
+    let next = 0;
+    for (const item of sent) {
+        if (next < expected.length && same(item, expected[next])) {
+            next++;
+        }
+    }
+    return next === expected.length;
+};
+
+const camera = (kind: 'move' | 'look', x: number, y: number, height: number, speed = SNAP) => ({ kind, x, y, height, ...speed });
+const sameCamera = (a: Omit<SentCamera, 'tick'>, b: Omit<SentCamera, 'tick'>): boolean =>
+    a.kind === b.kind && a.x === b.x && a.y === b.y && a.height === b.height && a.base === b.base && a.scale === b.scale;
+const shake = (axis: number, jitter: number, amplitude: number, frequency: number) => ({ axis, jitter, amplitude, frequency });
+const sameShake = (a: Omit<SentShake, 'tick'>, b: Omit<SentShake, 'tick'>): boolean =>
+    a.axis === b.axis && a.jitter === b.jitter && a.amplitude === b.amplitude && a.frequency === b.frequency;
 
 /**
  * Clicks through whatever the chatbox shows until `done` holds, noting every line read on the way; gives up after
@@ -88,27 +156,23 @@ describe("Gypsy Aris's vision", () => {
     let player: PlayerChannel;
     let time: Lockstep;
     const seen: Record<string, unknown> = {};
-    const songs: number[] = [];
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 101 });
         scene.placePlayer({ at: { x: 3203, y: 3424 } });
         ({ player, time } = await scene.begin());
         const owner = scene.world.findPlayer(scene.username)!;
-        const playSong = owner.outgoingPackets.playSong.bind(owner.outgoingPackets);
-        owner.outgoingPackets.playSong = (id: number) => {
-            songs.push(id);
-            playSong(id);
-        };
+        const sent = new SentToPlayer(owner, scene.world);
+        const acts = new Acts(owner, scene);
         const start = { x: owner.position.x, y: owner.position.y };
         let outcome: string | null = null;
         void playArisVision(owner).then(result => (outcome = result));
         const read: string[] = [];
-        let sawWally = false;
+        let lookedLikeWally = false;
         const chat = new Conversation(player, time);
         let previous = '';
         for (let tick = 0; tick < 80 && outcome === null; tick++) {
-            sawWally ||= (await player.look(10)).entities.some(entity => entity.name === 'Wally');
+            lookedLikeWally ||= owner.savedMetadata.npcTransformation === WALLY;
             const shown = await chat.text();
             read.push(...shown.filter(text => !read.includes(text)));
             const current = JSON.stringify(shown);
@@ -122,24 +186,114 @@ describe("Gypsy Aris's vision", () => {
         }
         seen.vision = {
             outcome,
-            sawWally,
+            wally: lookedLikeWally,
+            ownLookBack: owner.savedMetadata.npcTransformation === undefined,
             incantation: read.some(text => text.includes(`${incantationOf(owner).join('... ')}!`)),
             narrated: read.some(text => text.startsWith('Wally managed to arrive at the stone circle')),
             boast: read.includes('I am the greatest demon slayer EVER!'),
-            song: songs.includes(SONG_WALLY),
+            song: sent.songs.some(song => song.id === SONG_WALLY),
             back: { x: owner.position.x, y: owner.position.y } as object,
             start,
         };
+
+        // cap1723: arrives at 3225,3371, is put south of the circle with the cry, strikes 4 ticks after it at 3227,3367
+        // (south of the table, facing it), and the question comes 8 ticks after the cry
+        const cry = sent.textTick('Die, foul demon!');
+        const question = sent.textTick('Now, what was that incantation again?');
+        const strike = acts.animations.find(animation => animation.id === 4603);
+        const boast = acts.animations.find(animation => animation.id === 4604);
+        seen.staging = {
+            moves: inOrder(
+                acts.moves,
+                [
+                    { tick: 0, x: 3225, y: 3371 },
+                    { tick: 0, x: 3225, y: 3363 },
+                ],
+                (a, b) => a.x === b.x && a.y === b.y,
+            ),
+            strike: strike && cry !== null ? { at: { x: strike.x, y: strike.y }, afterCry: strike.tick - cry } : null,
+            questionAfterCry: question !== null && cry !== null ? question - cry : null,
+            // The cry's box has its continue line blanked, and nobody clicked it on
+            cryHeld: sent.strings.some(string => string.tick === cry && string.text === '' && string.child === 3),
+            boast: boast ? { x: boast.x, y: boast.y } : null,
+            glint: boast ? acts.graphics.some(graphic => graphic.id === 778 && graphic.tick === boast.tick && graphic.height === 0) : false,
+        };
+        seen.camera = inOrder(
+            sent.cameras,
+            [
+                camera('move', 3227, 3369, 300),
+                camera('look', 3229, 3367, 250),
+                camera('look', 3227, 3367, 200, { base: 2, scale: 10 }),
+                camera('look', 3227, 3367, 100, { base: 1, scale: 10 }),
+                camera('move', 3227, 3369, 100, { base: 2, scale: 10 }),
+                camera('move', 3225, 3363, 500),
+                camera('look', 3227, 3367, 200),
+            ],
+            sameCamera,
+        );
+        // The sway's height (axis 1), faster with the question, stopped on the boast; the recording's yaw sway (axis 3)
+        // is left out until the client takes a yaw shake (aris-vision.ts), and nothing sends one
+        seen.shakes = {
+            height: inOrder(sent.shakes, [shake(1, 0, 10, 10), shake(1, 0, 10, 5), shake(1, 0, 0, 0)], sameShake),
+            yaw: sent.shakes.some(sent => sent.axis === 3),
+        };
+        seen.sounds = {
+            rumbling: sent.sounds.filter(sound => sound.id === 1678).length,
+            sword: sent.sounds.some(sound => sound.id === 2989 && sound.delay === 10 && sound.tick === strike?.tick),
+            silverlight: sent.sounds.some(sound => sound.id === 2990 && sound.tick === boast?.tick),
+            jingle: sent.jingles.some(jingle => jingle.id === 152 && jingle.tick === boast?.tick),
+        };
+        // Every side tab hidden, then each given back as the player had it
+        const lastSent = new Map(sent.tabs.map(tab => [tab.tab, tab.widget]));
+        seen.ui = {
+            minimap: sent.minimap.map(change => change.state),
+            tabsHidden: Object.values(tabIndex).every(index => sent.tabs.some(tab => tab.tab === index && tab.widget === null)),
+            tabsBack: Object.entries(tabIndex).every(
+                ([type, index]) => lastSent.get(index) === (owner.interfaceState.getTab(type as TabType)?.widgetId ?? null),
+            ),
+        };
+        // Aris neutral, Wally angry, quizzical, angry, happy; Aris happy (cap1723 t10414-10439)
+        seen.heads = sent.headAnimations.map(head => head.anim);
     }, 300_000);
 
     afterAll(async () => {
         await scene?.destroy();
     });
 
-    it("shows Wally saying the player's own incantation, Aris narrating, to his song, and brings the player back", () => {
+    it('plays the player as Wally saying their own incantation, Aris narrating, to his song, and brings them back as themselves', () => {
         const vision = seen.vision as Record<string, unknown>;
-        expect(vision).toMatchObject({ outcome: 'finished', sawWally: true, incantation: true, narrated: true, boast: true, song: true });
+        expect(vision).toMatchObject({
+            outcome: 'finished',
+            wally: true,
+            ownLookBack: true,
+            incantation: true,
+            narrated: true,
+            boast: true,
+            song: true,
+        });
         expect(vision.back).toEqual(vision.start);
+    });
+
+    it('stages the strike and the boast on the recorded tiles and ticks, the cry a box the game times', () => {
+        expect(seen.staging).toEqual({
+            moves: true,
+            strike: { at: { x: 3227, y: 3367 }, afterCry: 4 },
+            questionAfterCry: 8,
+            cryHeld: true,
+            boast: { x: 3227, y: 3367 },
+            glint: true,
+        });
+    });
+
+    it('moves the camera as recorded, swaying it, and plays the rumbling, the sword, Silverlight and the jingle', () => {
+        expect(seen.camera).toBe(true);
+        expect(seen.shakes).toEqual({ height: true, yaw: false });
+        expect(seen.sounds).toEqual({ rumbling: 4, sword: true, silverlight: true, jingle: true });
+    });
+
+    it('hides the minimap and the side tabs for the vision, and speaks with the recorded chat heads', () => {
+        expect(seen.ui).toEqual({ minimap: [2, 0], tabsHidden: true, tabsBack: true });
+        expect(inOrder(seen.heads as number[], [589, 614, 554, 614, 567, 570], (a, b) => a === b)).toBe(true);
     });
 });
 
@@ -148,7 +302,6 @@ describe('Delrith at the stone circle', () => {
     let player: PlayerChannel;
     let time: Lockstep;
     const seen: Record<string, unknown> = {};
-    const songs: number[] = [];
     const owner = (): Player => scene.world.findPlayer(scene.username)!;
     const inFight = (key: string): Npc | undefined =>
         scene.world.npcList.find(npc => npc?.key === key && npc.instanceId === owner().instance.instanceId) ?? undefined;
@@ -162,12 +315,8 @@ describe('Delrith at the stone circle', () => {
             settings: { autoRetaliateEnabled: false },
         });
         ({ player, time } = await scene.begin());
-        const playSong = owner().outgoingPackets.playSong.bind(owner().outgoingPackets);
-        owner().outgoingPackets.playSong = (id: number) => {
-            songs.push(id);
-            playSong(id);
-        };
-        const start = { x: owner().position.x, y: owner().position.y };
+        const sent = new SentToPlayer(owner(), scene.world);
+        const acts = new Acts(owner(), scene);
         let outcome: string | null = null;
         void startDelrithEncounter(owner()).then(
             result => (outcome = result),
@@ -183,13 +332,92 @@ describe('Delrith at the stone circle', () => {
             denath: readIn(read, 'Arise, O mighty Delrith! Bring destruction to this soft, weak city!'),
             spell: read.includes('The wizards cast an evil spell...'),
             fled: read.includes("I've got to get out of here..."),
-            song: songs.includes(SONG_DELRITH_SUMMONING),
+            song: sent.songs.some(song => song.id === SONG_DELRITH_SUMMONING),
             delrith: entities.some(entity => entity.name === 'Delrith'),
             wizards: entities.filter(entity => entity.name === 'Dark wizard').length,
-            denathGone: !entities.some(entity => entity.name === 'Denath'),
+            denathStands: entities.some(entity => entity.name === 'Denath'),
         };
 
-        // The wizards are sent away (see above), and Delrith brought to nothing
+        // cap1843 t10110-10135: the player stands at 3225,3375 throughout and is never moved after
+        seen.watching = {
+            moves: [...new Set(acts.moves.filter(move => move.x !== 3227 || move.y !== 3369).map(({ x, y }) => `${x},${y}`))],
+            at: { x: owner().position.x, y: owner().position.y },
+        };
+        seen.camera = inOrder(
+            sent.cameras,
+            [
+                camera('move', 3224, 3376, 475),
+                camera('look', 3227, 3369, 300),
+                camera('move', 3231, 3376, 475, { base: 1, scale: 1 }),
+                camera('move', 3227, 3365, 500),
+                camera('look', 3227, 3369, 100),
+                camera('look', 3227, 3369, 400, { base: 1, scale: 1 }),
+                camera('move', 3226, 3375, 500),
+                camera('look', 3227, 3367, 300),
+                camera('move', 3226, 3383, 1000, { base: 1, scale: 1 }),
+            ],
+            sameCamera,
+        );
+        seen.ui = { minimap: sent.minimap.map(change => change.state), tabsHidden: sent.tabs.some(tab => tab.widget === null) };
+
+        // The table explodes (17436, 4622), the rocks fly and burst, the camera shakes a tick, Delrith rises through it
+        // (17437) and it lies broken (17438): ticks counted from the spell
+        const table = { x: 3227, y: 3369 };
+        const onTable = (kind: 'set' | 'animate', id: number) =>
+            sent.locs.find(loc => loc.kind === kind && loc.id === id && loc.x === table.x && loc.y === table.y)?.tick ?? null;
+        const spell = onTable('set', 17436);
+        const sinceSpell = (tick: number | null) => (tick === null || spell === null ? null : tick - spell);
+        const exploding = sent.locs.find(loc => loc.kind === 'animate' && loc.x === table.x && loc.y === table.y);
+        seen.explosion = {
+            spellSounds: spell === null ? [] : sent.soundsOn(spell),
+            spellHeld: sent.strings.some(string => string.text === 'The wizards cast an evil spell...' && string.widget === 215),
+            animated: exploding ? { anim: exploding.anim, after: sinceSpell(exploding.tick) } : null,
+            rocks: sent.projectiles
+                .filter(projectile => projectile.id === 782)
+                .map(({ tick, from, to, startHeight, endHeight, flight, slope, offset }) => ({
+                    after: sinceSpell(tick),
+                    from,
+                    to,
+                    startHeight,
+                    endHeight,
+                    flight,
+                    slope,
+                    offset,
+                })),
+            blasts: sent.graphics.filter(graphic => graphic.id === 783).map(({ tick, x, y }) => ({ after: sinceSpell(tick), x, y })),
+            shakes: sent.shakes.map(({ tick, axis, jitter, amplitude, frequency }) => ({
+                after: sinceSpell(tick),
+                axis,
+                jitter,
+                amplitude,
+                frequency,
+            })),
+            risen: sinceSpell(onTable('set', 17437)),
+            riseSounds: sent.sounds.filter(sound => sound.tick === onTable('set', 17437)).map(({ id, delay }) => ({ id, delay })),
+            broken: sinceSpell(onTable('set', 17438)),
+        };
+        // Moods and heads (cap1843 t10111-10134): Denath happy; the chorus with wizard 2's head, titled "Dark wizards";
+        // Denath laughing; wizard 1 shocked; Denath scared, then shifty
+        seen.heads = {
+            anims: sent.headAnimations.map(head => head.anim),
+            chorus: sent.heads.some(
+                head => head.npc === 4659 && sent.strings.some(string => string.tick === head.tick && string.text === 'Dark wizards'),
+            ),
+        };
+
+        // The fight: the summoning's wizards and Denath where they stood; only the first wizard is set on the player
+        const standing = (key: string) => {
+            const npc = inFight(key);
+            return npc ? { x: npc.position.x, y: npc.position.y, onPlayer: combatStateOf(npc).target === owner() } : null;
+        };
+        seen.fight = {
+            first: standing('rs:dark_wizard:4658'),
+            second: standing('rs:dark_wizard:4659'),
+            third: standing('rs:dark_wizard:4660'),
+            denath: standing('rs:denath:4663'),
+        };
+
+        // The fighting wizard is sent away (see above), and Delrith brought to nothing
         for (const npc of scene.world.npcList) {
             if (npc && npc.key === 'rs:dark_wizard:4658' && npc.instanceId === owner().instance.instanceId) {
                 npc.despawn();
@@ -199,9 +427,13 @@ describe('Delrith at the stone circle', () => {
         dealDamage(inFight('rs:delrith')!, { damage: 50, source: owner() });
         await time.advance(3);
         const weakened = inFight('rs:weakened_delrith');
+        const askedAt = sent.textTick('Now what was that incantation again?');
         seen.weakened = {
             weakened: Boolean(weakened),
             asked: (await chat.text()).includes('Now what was that incantation again?'),
+            // The portal opens as he weakens, and the question is asked angrily (cap1843 t10168)
+            portal: sent.sounds.some(sound => sound.id === 2985),
+            angry: sent.headAnimations.some(head => head.tick === askedAt && head.anim === 614),
         };
 
         // A wrong incantation: he rises again at full hitpoints
@@ -227,6 +459,9 @@ describe('Delrith at the stone circle', () => {
         await readThrough(chat, time, () => outcome !== null, said, 60);
         // The message after the fight reaches the client a tick later
         await time.advance(2);
+        const banished = sent.sounds.find(sound => sound.id === 2981);
+        const whole = sent.locs.find(loc => loc.kind === 'set' && loc.id === 17454 && loc.x === 3227 && loc.y === 3369);
+        const raised = acts.animations.find(animation => animation.id === 4604);
         seen.right = {
             outcome,
             sucked: readIn(said, 'Delrith is sucked into the vortex...'),
@@ -235,8 +470,24 @@ describe('Delrith at the stone circle', () => {
                 line => line.text === 'You scurry away from the enraged dark wizards having defeated the demon.',
             ),
             shared: owner().instance.instanceId === scene.world.globalInstance.instanceId,
-            back: { x: owner().position.x, y: owner().position.y } as object,
-            start,
+            at: { x: owner().position.x, y: owner().position.y },
+        };
+        // cap1843 t10209-10227: the first box without continue, with the banishing sound; 16 ticks on, the table whole
+        // again with its sound and the last box; then the player on the circle raising Silverlight
+        seen.banishing = {
+            held: sent.strings.some(string => string.text === 'Delrith is sucked into the vortex...' && string.widget === 215),
+            sound: banished ? { delay: banished.delay } : null,
+            whole: whole && banished ? whole.tick - banished.tick : null,
+            replaced: whole ? sent.soundsOn(whole.tick).includes(2986) : false,
+            lastBox: whole ? sent.textTick('...back into the dark dimension from which he came.') === whole.tick : false,
+            pose: raised
+                ? {
+                      at: { x: raised.x, y: raised.y },
+                      glint: acts.graphics.some(graphic => graphic.id === 778 && graphic.tick === raised.tick),
+                      sound: sent.soundsOn(raised.tick).includes(2990),
+                  }
+                : null,
+            overheads: acts.overheads,
         };
     }, 600_000);
 
@@ -244,23 +495,152 @@ describe('Delrith at the stone circle', () => {
         await scene?.destroy();
     });
 
-    it('summons Delrith: Denath and the wizards chant, the spell is cast, Denath flees, three wizards stay to fight', () => {
+    it('summons Delrith: Denath and the wizards chant, the spell is cast, Denath turns, the wizards and Denath stay', () => {
         expect(seen.failed).toBeUndefined();
-        expect(seen.summoned).toEqual({ denath: true, spell: true, fled: true, song: true, delrith: true, wizards: 3, denathGone: true });
+        expect(seen.summoned).toEqual({ denath: true, spell: true, fled: true, song: true, delrith: true, wizards: 3, denathStands: true });
     });
 
-    it('weakens Delrith brought to nothing, and asks for the incantation', () => {
-        expect(seen.weakened).toEqual({ weakened: true, asked: true });
+    it('leaves the player where they watch from, moves the camera as recorded, and hides the minimap and tabs', () => {
+        expect(seen.watching).toEqual({ moves: ['3225,3375'], at: { x: 3225, y: 3375 } });
+        expect(seen.camera).toBe(true);
+        expect(seen.ui).toEqual({ minimap: [2, 0], tabsHidden: true });
+    });
+
+    it('explodes the stone table as recorded: the rocks, the shake, the sounds, Delrith rising through it, the table broken', () => {
+        const corner = (fromX: number, fromY: number, toX: number, toY: number) => ({
+            after: 2,
+            from: { x: fromX, y: fromY },
+            to: { x: toX, y: toY },
+            startHeight: 0,
+            endHeight: 0,
+            flight: 30,
+            slope: 0,
+            offset: 0,
+        });
+        expect(seen.explosion).toEqual({
+            spellSounds: [188, 2988],
+            spellHeld: true,
+            animated: { anim: 4622, after: 1 },
+            rocks: [
+                corner(3227, 3369, 3224, 3366),
+                corner(3227, 3370, 3224, 3373),
+                corner(3228, 3369, 3231, 3366),
+                corner(3228, 3370, 3231, 3373),
+            ],
+            blasts: [
+                { after: 3, x: 3224, y: 3366 },
+                { after: 3, x: 3224, y: 3373 },
+                { after: 3, x: 3231, y: 3366 },
+                { after: 3, x: 3231, y: 3373 },
+            ],
+            shakes: [
+                { after: 2, axis: 0, jitter: 15, amplitude: 0, frequency: 0 },
+                { after: 3, axis: 0, jitter: 0, amplitude: 0, frequency: 0 },
+            ],
+            risen: 6,
+            riseSounds: [
+                { id: 2974, delay: 10 },
+                { id: 2980, delay: 0 },
+            ],
+            broken: 11,
+        });
+    });
+
+    it('speaks with the recorded chat heads, the chorus titled "Dark wizards"', () => {
+        const heads = seen.heads as { anims: number[]; chorus: boolean };
+        expect(inOrder(heads.anims, [568, 567, 607, 571, 596, 592], (a, b) => a === b)).toBe(true);
+        expect(heads.chorus).toBe(true);
+    });
+
+    it("keeps the summoning's wizards and Denath where they stood, only the first wizard set on the player", () => {
+        expect(seen.fight).toEqual({
+            first: { x: 3226, y: 3371, onPlayer: true },
+            second: { x: 3229, y: 3371, onPlayer: false },
+            third: { x: 3226, y: 3368, onPlayer: false },
+            denath: { x: 3229, y: 3368, onPlayer: false },
+        });
+    });
+
+    it('weakens Delrith brought to nothing with the portal opening, and asks for the incantation angrily', () => {
+        expect(seen.weakened).toEqual({ weakened: true, asked: true, portal: true, angry: true });
     });
 
     it('raises him at full hitpoints on a wrong incantation', () => {
         expect(seen.wrong).toEqual({ said: true, collapsed: true, risen: true, full: true });
     });
 
-    it('banishes him on the right one: the fight is won and the player is back in the shared world', () => {
-        const right = seen.right as Record<string, unknown>;
-        expect(right).toMatchObject({ outcome: 'won', sucked: true, dimension: true, scurry: true, shared: true });
-        expect(right.back).toEqual(right.start);
+    it('banishes him on the right one: the fight is won and the player is on the circle in the shared world', () => {
+        expect(seen.right).toEqual({
+            outcome: 'won',
+            sucked: true,
+            dimension: true,
+            scurry: true,
+            shared: true,
+            at: { x: 3226, y: 3368 },
+        });
+    });
+
+    it('banishes him as recorded: a box the game times, 16 ticks, the table whole again, and Silverlight raised', () => {
+        expect(seen.banishing).toEqual({
+            held: true,
+            sound: { delay: 10 },
+            whole: 16,
+            replaced: true,
+            lastBox: true,
+            pose: { at: { x: 3226, y: 3368 }, glint: true, sound: true },
+            // The incantation's words are said in the chatbox only
+            overheads: [],
+        });
+    });
+});
+
+describe('Weakened Delrith left too long', () => {
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+    const seen: Record<string, unknown> = {};
+    const owner = (): Player => scene.world.findPlayer(scene.username)!;
+    const inFight = (key: string): Npc | undefined =>
+        scene.world.npcList.find(npc => npc?.key === key && npc.instanceId === owner().instance.instanceId) ?? undefined;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 104 });
+        scene.placePlayer({
+            at: { x: 3229, y: 3378 },
+            skills: { attack: 70, strength: 70, defence: 70, hitpoints: 90 },
+            equipment: { main_hand: SILVERLIGHT },
+            settings: { autoRetaliateEnabled: false },
+        });
+        ({ player, time } = await scene.begin());
+        void startDelrithEncounter(owner());
+        await readThrough(new Conversation(player, time), time, () => inFight('rs:delrith') !== undefined, [], 120);
+        for (const npc of scene.world.npcList) {
+            if (npc && npc.key === 'rs:dark_wizard:4658' && npc.instanceId === owner().instance.instanceId) {
+                npc.despawn();
+            }
+        }
+        dealDamage(inFight('rs:delrith')!, { damage: 50, source: owner() });
+        await time.advance(3);
+        const weakenedAt = scene.world.currentTick;
+        seen.weakened = Boolean(inFight('rs:weakened_delrith'));
+        // Unanswered: still weakened a tick short of the hundred, himself again after them
+        await time.advance(Math.max(0, weakenedAt + 96 - scene.world.currentTick));
+        seen.stillWeakened = Boolean(inFight('rs:weakened_delrith'));
+        await time.advance(6);
+        const risen = inFight('rs:delrith');
+        seen.risen = {
+            risen: Boolean(risen),
+            full: risen ? hitpointsOf(risen) === maxHitpointsOf(risen) : false,
+            onPlayer: risen ? combatStateOf(risen).target === owner() : false,
+        };
+    }, 600_000);
+
+    afterAll(async () => {
+        await scene?.destroy();
+    });
+
+    it("is himself again after a hundred ticks (Lost City's note on OSRS), at full hitpoints and fighting on", () => {
+        expect(seen).toEqual({ weakened: true, stillWeakened: true, risen: { risen: true, full: true, onPlayer: true } });
     });
 });
 
