@@ -14,6 +14,10 @@ const validate: (level: number) => boolean = level => {
  */
 const CLIMB_TICKS = 1;
 
+/** human_reachforladder up (and either way from a middle floor), human_pickupfloor down. */
+const CLIMB_UP = 828;
+const CLIMB_DOWN = 827;
+
 /**
  * Ladders that land on a set tile, as 2004Scape's scripts have them, rather than straight above or below the player
  * (or, between a cellar and the surface, a fixed offset from the player): the Wizards' Tower and its cellar, whose
@@ -71,23 +75,20 @@ export const action: objectInteractionActionHandler = async details => {
     }
 
     if (option === 'climb') {
+        // 2004scape's [label,ladder_options]: its choice, the reach either way at once, p_delay(1), and the far end
         dialogueAction(player)
-            .then(async d =>
-                d.options(`Climb up or down the ${ladderObjectName.toLowerCase()}?`, [
-                    `Climb up the ${ladderObjectName.toLowerCase()}.`,
-                    `Climb down the ${ladderObjectName.toLowerCase()}.`,
-                ]),
-            )
+            .then(async d => d.options('Climb up or down the ladder?', ['Climb Up.', 'Climb Down.']))
             .then(async d => {
                 d.close();
-                switch (d.action) {
-                    case 1:
-                    case 2:
-                        // The climb starts the tick after the choice, once the dialogue has closed
-                        await player.tickQueue.requestTicks({ ticks: 1 });
-                        action({ ...details, option: `climb-${d.action === 1 ? 'up' : 'down'}` });
-                        return;
+                if (d.action !== 1 && d.action !== 2) {
+                    return;
                 }
+                const up = d.action === 1;
+                const newPosition = landingAt(details.object.objectId, details.position) ?? landingFrom(player.position, up);
+                if (!validate(newPosition.level)) return;
+                player.playAnimation(CLIMB_UP);
+                await player.delayManager.scriptDelay(1);
+                player.teleport(newPosition);
             });
         return;
     }
@@ -95,7 +96,7 @@ export const action: objectInteractionActionHandler = async details => {
     const newPosition = landingAt(details.object.objectId, details.position) ?? landingFrom(player.position, up);
     if (!validate(newPosition.level)) return;
     // No message: 2004scape's ~climb_ladder says nothing, nor do some 90 OSRS climbs of common ladders
-    player.playAnimation(up ? 828 : 827);
+    player.playAnimation(up ? CLIMB_UP : CLIMB_DOWN);
     await player.delayManager.applyDelay(CLIMB_TICKS);
     player.teleport(newPosition);
 };
