@@ -4913,6 +4913,7 @@
             "death": 228
         },
         "combat": {
+            "poison_severity": 36,
             "type": "melee",
             "attack_type": "stab",
             "attack_range": 1,
@@ -5254,6 +5255,7 @@
             "death": 228
         },
         "combat": {
+            "poison_severity": 36,
             "type": "melee",
             "attack_type": "stab",
             "attack_range": 1,
@@ -5595,6 +5597,7 @@
             "death": 228
         },
         "combat": {
+            "poison_severity": 36,
             "type": "melee",
             "attack_type": "stab",
             "attack_range": 1,
@@ -5936,6 +5939,7 @@
             "death": 228
         },
         "combat": {
+            "poison_severity": 36,
             "type": "melee",
             "attack_type": "stab",
             "attack_range": 1,

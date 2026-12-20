@@ -1,6 +1,7 @@
 import { findItem } from '@engine/config/config-handler';
 import type { Npc } from '@engine/world/actor/npc';
 import { setHitpoints } from '@plugins/combat/core/combat-state';
+import { turnOn } from '@plugins/combat/core/turn-on';
 import type { Observation } from './clock';
 import { Scene } from './scene';
 
@@ -333,5 +334,36 @@ describe('a nechryael fighting', () => {
         expect(off).toBeGreaterThanOrEqual(1);
         expect(off).toBeLessThanOrEqual(3);
         expect(spawn!.target).toBe(scene.username);
+    });
+});
+
+/** A cave crawler's blow that lands poisons the player, the first poison hit 8 (OSRS wiki "Yes (8)", LC severity 36). */
+describe('a cave crawler at a player', () => {
+    let scene: Scene;
+    let poisoned: number;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 419 });
+        scene.placePlayer({ at: AT, skills: { defence: 1, hitpoints: 99 }, settings: { autoRetaliateEnabled: false } });
+        const crawler = await scene.spawnNpc('rs:cave_crawler', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
+        const { time } = await scene.begin();
+        const me = scene.world.findPlayer(scene.username)!;
+        me.skills.setLevel('hitpoints', 2000);
+        turnOn(crawler as Npc, me);
+        // Until a blow does damage, which carries the poison
+        for (let tick = 0; tick < 40; tick++) {
+            const step = await time.advance(1);
+            if (step.observations.some(o => o.type === 'self.hit' && Number(o.damage) > 0)) break;
+        }
+        await time.advance(1);
+        poisoned = scene.truth().player.combat.poison;
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('poisons with a blow that lands, at a severity whose first hit is 8', () => {
+        expect(Math.floor((poisoned + 4) / 5)).toBe(8);
     });
 });

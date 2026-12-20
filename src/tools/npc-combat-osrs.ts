@@ -654,8 +654,8 @@ const CAPTURED: Record<string, CapturedNpc> = {
     // Slayer families LC 377 skill_slayer (#148) configures whole (slayer_monsters.npc; the abyssal ones
     // areas/area_abyss/configs/abyss.npc): their attack, defend and death sequences and sounds, each the same id in our
     // cache under the same Jagex name; the wiki's styles, max hits and stats. Their extras (the abyssal demon's
-    // teleports, the nechryael's death spawn, salt and icy water) are slayer.plugin.ts's. The cave crawler's poison is
-    // left out: LC's severity gives a first poison hit of 8 against OSRS's 3
+    // teleports, the nechryael's death spawn, salt and icy water) are slayer.plugin.ts's. The cave crawler poisons, its
+    // first poison hit 8 (the OSRS wiki's "Yes (8)", LC's severity 36), set in its config
     'abyssal demon': {
         attacks: [melee('stab', 1537)],
         defend: 2309,
