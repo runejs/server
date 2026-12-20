@@ -10626,6 +10626,7 @@
         }
     },
     "rs:lady_keli": {
+        "respawn_time": 100,
         "cache": {
             "name": "Lady Keli",
             "models": [390, 456, 332, 353, 428, 358],
@@ -10644,6 +10645,7 @@
         }
     },
     "rs:prince_ali": {
+        "respawn_time": 100,
         "cache": {
             "name": "Prince Ali",
             "models": [215, 323, 246, 292, 151, 176, 254, 181, 201],
