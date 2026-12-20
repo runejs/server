@@ -1,0 +1,116 @@
+import { gameId } from '@engine/config/item-keys';
+import type { PlayerChannel } from './player';
+import { Scene } from './scene';
+import type { Lockstep } from './time';
+
+/**
+ * Fletching as a player does it: a knife on logs and a pick in the "What would you like to make?" chatbox, a string on
+ * a bow, feathers on shafts, arrowheads on headless arrows, feathers on dart tips.
+ */
+describe('fletching', () => {
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+    const self = () => scene.world.findPlayer(scene.username)!;
+    const count = (key: string) =>
+        self()
+            .inventory.items.filter(item => item?.itemId === gameId(key))
+            .reduce((sum, item) => sum + (item?.amount ?? 0), 0);
+    const xp = () => self().skills.fletching.exp;
+
+    const give = (items: [string, number, boolean?][]) => {
+        self().inventory.clear();
+        for (const [key, amount, stacks] of items) {
+            if (stacks) {
+                self().giveItem({ itemId: gameId(key), amount });
+            } else {
+                for (let each = 0; each < amount; each++) {
+                    self().giveItem(gameId(key));
+                }
+            }
+        }
+    };
+
+    /** Uses one held item on another, as a player does: Use, then the other's Use row. */
+    const useOn = async (used: string, on: string) => {
+        await player.openTab(3);
+        await time.advance(1);
+        await player.click(`item:${self().inventory.findIndex(gameId(used))}`, 'Use');
+        await time.advance(1);
+        const target = `item:${self().inventory.findIndex(gameId(on))}`;
+        const row = (await player.menuFor(target)).menu.find(each => each.option.startsWith('Use'))!;
+        await player.click(target, row.option);
+        await time.advance(2);
+    };
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 47 });
+        scene.placePlayer({ at: { x: 3222, y: 3218 }, skills: { fletching: 40 } });
+        ({ player, time } = await scene.begin());
+        await time.advance(2);
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('cuts five shortbows with Make 5', async () => {
+        give([
+            ['rs:knife', 1],
+            ['rs:logs', 6],
+        ]);
+        const before = xp();
+        await useOn('rs:knife', 'rs:logs');
+        // The three-choice chatbox: shafts, shortbow, longbow; the shortbow's Make 5
+        await player.click(`widget:${(304 << 16) | 11}`);
+        for (let tick = 0; tick < 30 && count('rs:shortbow_u') < 5; tick++) {
+            await time.advance(1);
+        }
+        expect(count('rs:shortbow_u')).toBe(5);
+        expect(count('rs:logs')).toBe(1);
+        expect(xp() - before).toBeCloseTo(25);
+    });
+
+    it('cuts arrow shafts with Make 1', async () => {
+        await useOn('rs:knife', 'rs:logs');
+        await player.click(`widget:${(304 << 16) | 8}`);
+        await time.advance(4);
+        expect(count('rs:arrow_shaft')).toBe(15);
+        expect(count('rs:logs')).toBe(0);
+    });
+
+    it('strings a shortbow', async () => {
+        give([
+            ['rs:shortbow_u', 1],
+            ['rs:bow_string', 1],
+        ]);
+        await useOn('rs:bow_string', 'rs:shortbow_u');
+        expect(count('rs:shortbow')).toBe(1);
+        expect(count('rs:bow_string')).toBe(0);
+    });
+
+    it('feathers fifteen shafts, then heads them with bronze', async () => {
+        give([
+            ['rs:arrow_shaft', 20, true],
+            ['rs:feather', 20, true],
+            ['rs:bronze_arrowtips', 20, true],
+        ]);
+        const before = xp();
+        await useOn('rs:feather', 'rs:arrow_shaft');
+        expect(count('rs:headless_arrow')).toBe(15);
+        await useOn('rs:bronze_arrowtips', 'rs:headless_arrow');
+        expect(count('rs:bronze_arrow')).toBe(15);
+        expect(count('rs:bronze_arrowtips')).toBe(5);
+        expect(xp() - before).toBeCloseTo(15 + 15 * 1.3);
+    });
+
+    it('makes ten darts from tips and feathers', async () => {
+        give([
+            ['rs:bronze_dart_tip', 12, true],
+            ['rs:feather', 12, true],
+        ]);
+        await useOn('rs:feather', 'rs:bronze_dart_tip');
+        expect(count('rs:bronze_dart')).toBe(10);
+        expect(count('rs:feather')).toBe(2);
+    });
+});
