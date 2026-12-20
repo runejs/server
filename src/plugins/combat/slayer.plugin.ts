@@ -244,16 +244,19 @@ export const finishWithItem: itemOnNpcActionHandler = ({ player, npc }) => {
 
 /**
  * A banshee, cockatrice or basilisk at a player without what protects them (LC 377 skill_slayer (#148): banshee.rs2,
- * cockatrice.rs2, basilisk.rs2): from up to 5 tiles, every 4 ticks, no roll. It hits a share of the player's base
- * Hitpoints, rounded down, nothing under Protect from Melee, and drains a share of their current levels, rounded down,
+ * cockatrice.rs2, basilisk.rs2): from up to 5 tiles, every 4 ticks, no roll. It hits the banshee's 6 and the
+ * cockatrice's 11 (the OSRS wiki, which outranks LC's shares of base Hitpoints; plans/server/review/
+ * combat-slayer-monsters.md SM-BAN-4, SM-COCK-4), the basilisk LC's 13% of base Hitpoints (its damage, and every drain
+ * amount, still a needs-source row, F7 and F12), nothing under Protect from Melee, and drains a share of their current
+ * levels, rounded down,
  * whether or not the prayer is up; the hit lands at once, not with the projectile. With the item it closes in and
  * strikes as any other (its melee, the wiki's). Its gaze is the magic attack in its config, the only one it uses at an
  * unprotected player and never at a protected one (an attack rule); the flight is LC's, which LC marks TODO (GUESS).
  */
 interface Gaze {
     protection: string;
-    // Of base Hitpoints
-    damagePercent: number;
+    // A fixed hit, or a share of base Hitpoints
+    damage: { fixed: number } | { percent: number };
     // Of current levels: Attack, Strength, Ranged and Magic; Defence and Prayer; Agility
     drains: { offence: number; defence: number; agility: number };
     sound: number;
@@ -262,25 +265,25 @@ interface Gaze {
 }
 const GAZE_TICKS = 4;
 const GAZES: [string[], Gaze][] = [
-    // The sound: LC plays banshee_attack_earmuffs (283) for both; banshee_attack (282) unmuffled is a GUESS by name
+    // The screech's sound is banshee_attack_normal (284), by Jagex's name (the review's SM-BAN-5)
     [
         keysOf('rs:banshee'),
         {
             protection: 'rs:ear_muffs',
-            damagePercent: 10,
+            damage: { fixed: 6 },
             drains: { offence: 20, defence: 10, agility: 0 },
-            sound: 282,
+            sound: 284,
             playerAnimation: 1572,
         },
     ],
     [
         keysOf('rs:cockatrice'),
-        { protection: 'rs:mirror_shield', damagePercent: 12, drains: { offence: 40, defence: 20, agility: 20 }, sound: 363 },
+        { protection: 'rs:mirror_shield', damage: { fixed: 11 }, drains: { offence: 40, defence: 20, agility: 20 }, sound: 363 },
     ],
     // basilisk_attack2, which LC plays for the gaze rather than its attack sound
     [
         keysOf('rs:basilisk'),
-        { protection: 'rs:mirror_shield', damagePercent: 13, drains: { offence: 60, defence: 30, agility: 30 }, sound: 288 },
+        { protection: 'rs:mirror_shield', damage: { percent: 13 }, drains: { offence: 60, defence: 30, agility: 30 }, sound: 288 },
     ],
 ];
 const gazeOf = (npc: Npc): Gaze | undefined => GAZES.find(([keys]) => keys.includes(npc.key))?.[1];
@@ -309,7 +312,9 @@ const gazeTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
                 fireProjectile(npc, target, attack.projectile.travel, flightDistance(npc, target), attack.projectile.profile);
             }
             npc.playSound(gaze.sound);
-            const damage = protectsFrom(target, 'melee') ? 0 : Math.floor((baseLevelOf(target, 'hitpoints') * gaze.damagePercent) / 100);
+            const hits =
+                'fixed' in gaze.damage ? gaze.damage.fixed : Math.floor((baseLevelOf(target, 'hitpoints') * gaze.damage.percent) / 100);
+            const damage = protectsFrom(target, 'melee') ? 0 : hits;
             for (const skill of ['attack', 'strength', 'ranged', 'magic'] as const) drainCurrentStat(target, skill, 0, gaze.drains.offence);
             for (const skill of ['defence', 'prayer'] as const) drainCurrentStat(target, skill, 0, gaze.drains.defence);
             if (gaze.drains.agility > 0) drainCurrentStat(target, 'agility', 0, gaze.drains.agility);
