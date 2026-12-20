@@ -581,6 +581,14 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:aluft_gianne_snr",
+        "spawn_x": 2449,
+        "spawn_y": 3501,
+        "spawn_level": 1,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:gnome:67",
         "spawn_x": 2449,
         "spawn_y": 3506,

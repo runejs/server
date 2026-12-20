@@ -350,13 +350,6 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:cap_n_izzy_no_beard",
-        "spawn_x": 2807,
-        "spawn_y": 3190,
-        "movement_radius": 5,
-        "face": "SOUTH"
-    },
-    {
         "npc": "rs:rat",
         "spawn_x": 2810,
         "spawn_y": 3170,

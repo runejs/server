@@ -14,6 +14,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:captain_lawgof",
+        "spawn_x": 2571,
+        "spawn_y": 3463,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:giant_bat",
         "spawn_x": 2571,
         "spawn_y": 3481,

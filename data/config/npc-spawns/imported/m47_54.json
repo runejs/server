@@ -119,6 +119,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:black_knight_captain",
+        "spawn_x": 3028,
+        "spawn_y": 3508,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:black_knight_aggressive",
         "spawn_x": 3028,
         "spawn_y": 3514,

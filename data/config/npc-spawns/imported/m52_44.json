@@ -19,12 +19,5 @@
         "spawn_y": 2864,
         "movement_radius": 5,
         "face": "SOUTH"
-    },
-    {
-        "npc": "rs:simon_templeton",
-        "spawn_x": 3363,
-        "spawn_y": 2829,
-        "movement_radius": 5,
-        "face": "SOUTH"
     }
 ]

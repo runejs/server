@@ -7,6 +7,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:gypsy_aris",
+        "spawn_x": 3203,
+        "spawn_y": 3424,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:thessalia",
         "spawn_x": 3204,
         "spawn_y": 3417,
@@ -32,6 +39,20 @@
         "spawn_x": 3218,
         "spawn_y": 3415,
         "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:varrock_baraek",
+        "spawn_x": 3218,
+        "spawn_y": 3435,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jonny_the_beard",
+        "spawn_x": 3223,
+        "spawn_y": 3395,
+        "movement_radius": 4,
         "face": "SOUTH"
     },
     {

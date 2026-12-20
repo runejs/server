@@ -63,6 +63,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:surgeon_general_tafani",
+        "spawn_x": 3373,
+        "spawn_y": 3272,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:hamid",
         "spawn_x": 3375,
         "spawn_y": 3285,

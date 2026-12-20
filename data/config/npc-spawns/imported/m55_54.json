@@ -7,13 +7,6 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:werewolf",
-        "spawn_x": 3544,
-        "spawn_y": 3462,
-        "movement_radius": 5,
-        "face": "SOUTH"
-    },
-    {
         "npc": "rs:leech",
         "spawn_x": 3545,
         "spawn_y": 3502,

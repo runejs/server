@@ -7,6 +7,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:baby_dragon:1589",
+        "spawn_x": 2696,
+        "spawn_y": 9501,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:wild_dog",
         "spawn_x": 2696,
         "spawn_y": 9514,
@@ -25,6 +32,13 @@
         "spawn_x": 2697,
         "spawn_y": 9506,
         "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_dragon:1589",
+        "spawn_x": 2698,
+        "spawn_y": 9524,
+        "movement_radius": 5,
         "face": "SOUTH"
     },
     {
@@ -84,6 +98,20 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:baby_dragon:1589",
+        "spawn_x": 2708,
+        "spawn_y": 9500,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_dragon:1589",
+        "spawn_x": 2708,
+        "spawn_y": 9526,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:black_demon",
         "spawn_x": 2709,
         "spawn_y": 9479,
@@ -98,9 +126,23 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:baby_dragon:1589",
+        "spawn_x": 2711,
+        "spawn_y": 9516,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:wild_dog",
         "spawn_x": 2713,
         "spawn_y": 9522,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_dragon:1589",
+        "spawn_x": 2714,
+        "spawn_y": 9505,
         "movement_radius": 5,
         "face": "SOUTH"
     },
@@ -147,10 +189,24 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:baby_dragon:1589",
+        "spawn_x": 2721,
+        "spawn_y": 9511,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:red_dragon",
         "spawn_x": 2723,
         "spawn_y": 9517,
         "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_dragon:1589",
+        "spawn_x": 2730,
+        "spawn_y": 9512,
+        "movement_radius": 5,
         "face": "SOUTH"
     },
     {
