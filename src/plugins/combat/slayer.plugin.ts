@@ -21,6 +21,7 @@ import { dealDamage, queueHit } from './core/hits';
 import { npcAttacksOf, setNpcAttackRule } from './core/npc-attacks';
 import { npcDetailsOf } from './core/npc-details';
 import { fireProjectile, flightDistance } from './core/projectiles';
+import { npcSoundsOf, playFightSound } from './core/sounds';
 import { freeTileAround } from './core/squares';
 import { turnOn } from './core/turn-on';
 import { protectsFrom } from './prayer/prayers';
@@ -69,6 +70,8 @@ const dustDevilTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
     replace(() => {
         const animation = npcAttacksOf(npc)[0]?.animation;
         if (animation !== undefined) npc.playAnimation(animation);
+        // Its attack sound, as any swing of its plays it to the player it strikes
+        playFightSound([target], npcSoundsOf(npc).attack);
         target.playGraphics({ id: DUST, height: 92 });
         queueHit(target, { source: npc, damage: DUST_DEVIL_HIT, kind: 'hit', combatType: 'ranged', delay: 0 });
         for (const skill of ['attack', 'strength', 'ranged', 'magic'] as const) setStat(target, skill, 0);

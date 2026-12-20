@@ -813,7 +813,8 @@ const CAPTURED: Record<string, CapturedNpc> = {
     },
     // Mostly the headbutt, sometimes spores (GUESS: three to one, from the wiki's "occasionally"). GUESS: the spores
     // (576) are a graphic on the target, as the player's fungicide spray's model is, not a projectile. Its emerging from
-    // the fungus (3330 with 577/578) is not written; both sizes take the adult's sounds
+    // the fungus (3330 with 577/578) is not written. The adolescent (3346) has sounds of its own, 1960/1962/1961, set in
+    // its config (this table is by name, and both sizes share it)
     zygomite: {
         attacks: [
             melee('magic', 3326, 3),
@@ -950,6 +951,7 @@ const CAPTURED: Record<string, CapturedNpc> = {
         ],
         defend: 1555,
         death: 1558,
+        sounds: { attack: 414, defend: 416, death: 415 },
     },
     'skeletal wyvern': {
         attacks: [
@@ -991,8 +993,9 @@ const CAPTURED: Record<string, CapturedNpc> = {
     // r227, cap3275 and earlier: the slayer monsters' magical melee, their recorded blows, blocks and deaths
     'cave horror': { attacks: [melee('magic', 4234), melee('magic', 4235)], defend: 4232, death: 4233 },
     banshee: { attacks: [melee('magic', 1523)], defend: 1525, death: 1524 },
-    pyrefiend: { attacks: [melee('magic', 1582)], defend: 1581, death: 1580 },
-    bloodveld: { attacks: [melee('magic', 1552)], defend: 1550, death: 1553 },
+    // Sounds by Jagex's names, our ids by their bytes (sound-names.json); the review's SM-PYRE-2, SM-BLV-2
+    pyrefiend: { attacks: [melee('magic', 1582)], defend: 1581, death: 1580, sounds: { attack: 696, defend: 698, death: 697 } },
+    bloodveld: { attacks: [melee('magic', 1552)], defend: 1550, death: 1553, sounds: { attack: 312, defend: 314, death: 313 } },
     // cap3275: Water Strike and Confuse, the book's own spells. OSRS casts them with later "walkmerge" sequences that
     // are not in 435; ours are the strike and confuse casts (711, 716), an inference from Jagex's names
     'dark wizard': {

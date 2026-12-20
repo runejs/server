@@ -12430,6 +12430,7 @@
             "death": 1553
         },
         "combat": {
+            "sounds": { "attack": 312, "defend": 314, "death": 313 },
             "type": "melee",
             "attack_type": "magic",
             "attack_range": 1,
@@ -12486,6 +12487,7 @@
             "death": 1553
         },
         "combat": {
+            "sounds": { "attack": 312, "defend": 314, "death": 313 },
             "type": "melee",
             "attack_type": "magic",
             "attack_range": 1,
@@ -13802,6 +13804,7 @@
             "death": 1558
         },
         "combat": {
+            "sounds": { "attack": 414, "defend": 416, "death": 415 },
             "type": "ranged",
             "attack_type": "ranged",
             "attack_range": 1,
@@ -15602,6 +15605,7 @@
             "death": 1580
         },
         "combat": {
+            "sounds": { "attack": 696, "defend": 698, "death": 697 },
             "type": "melee",
             "attack_type": "magic",
             "attack_range": 1,
@@ -15837,6 +15841,7 @@
             "death": 1580
         },
         "combat": {
+            "sounds": { "attack": 696, "defend": 698, "death": 697 },
             "type": "melee",
             "attack_type": "magic",
             "attack_range": 1,
@@ -16072,6 +16077,7 @@
             "death": 1580
         },
         "combat": {
+            "sounds": { "attack": 696, "defend": 698, "death": 697 },
             "type": "melee",
             "attack_type": "magic",
             "attack_range": 1,
@@ -16307,6 +16313,7 @@
             "death": 1580
         },
         "combat": {
+            "sounds": { "attack": 696, "defend": 698, "death": 697 },
             "type": "melee",
             "attack_type": "magic",
             "attack_range": 1,

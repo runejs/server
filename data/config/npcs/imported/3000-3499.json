@@ -16073,11 +16073,7 @@
                     "max_hit": 6
                 }
             ],
-            "sounds": {
-                "attack": 1968,
-                "defend": 1970,
-                "death": 1969
-            }
+            "sounds": { "attack": 1960, "defend": 1962, "death": 1961 }
         },
         "drop_table": [
             {
