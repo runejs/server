@@ -9,7 +9,8 @@ const goToTheManor = `When I'm ready, I should go to ${red('Draynor Manor')}, no
 
 export const VAMPIRE_SLAYER_JOURNAL: QuestJournalHandler = {
     [Stage.notStarted]: journal(
-        `I can start this quest by speaking to ${red('Morgan who is in Draynor Village.')}`,
+        // Names in red, the rest in the journal's blue: Lost City 377 and a 2007 guide's screenshot agree
+        `I can start this quest by speaking to ${red('Morgan')} who is in ${red('Draynor Village.')}`,
         `Requirements:`,
         `Must be able to kill a level 34 ${red('Vampire.')}`,
     ),
@@ -27,7 +28,7 @@ export const VAMPIRE_SLAYER_JOURNAL: QuestJournalHandler = {
         morgan,
         harlow,
         done(
-            `Dr Harlow gave me a stake to finish off the Vampire then I'm fighting it. I've got a hammer to drive the stake deep into the Vampire's chest, and I have some garlic which should weaken the Vampire.`,
+            `Dr Harlow gave me a stake to finish off the Vampire when I'm fighting it. I've got a hammer to drive the stake deep into the Vampire's chest, and I have some garlic which should weaken the Vampire.`,
         ),
         goToTheManor,
     ),

@@ -7,7 +7,7 @@ import { Position } from '@engine/world/position';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import type { LandscapeObject } from '@runejs/filestore';
 import { claimCount, risenCountOf } from './count-draynor';
-import { locShownAs, showLocAs } from './personal-locs';
+import { locShownAs, showLocAs } from '@plugins/quests/personal-locs';
 import { COUNT, RISING_COUNT, underWay } from './stages';
 
 /**
