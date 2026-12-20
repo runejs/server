@@ -78,6 +78,13 @@ describe('the 2005 and 2006 agility shortcuts', () => {
         expect(seen.messages).toContain('You leap across with a mighty leap!');
     });
 
+    it("squeezes through Brimhaven Dungeon's pipe both ways, as recorded", async () => {
+        expect(await shortcut([2698, 9492], 5099, [2698, 9493], 'Squeeze-through', [2698, 9500])).toBeCloseTo(8.5);
+        expect(seen.animations.filter(id => id === 749)).toHaveLength(2);
+        expect(seen.sounds.filter(id => id === 2489)).toHaveLength(2);
+        expect(await shortcut([2698, 9500], 5099, [2698, 9498], 'Squeeze-through', [2698, 9492])).toBeCloseTo(8.5);
+    });
+
     it("climbs over Cairn Isle's rock slide", async () => {
         // XP as the slide ends (recorded; Lost City's 1)
         expect(await shortcut([2795, 2979], 2231, [2794, 2979], 'Climb', [2791, 2979])).toBeCloseTo(1);

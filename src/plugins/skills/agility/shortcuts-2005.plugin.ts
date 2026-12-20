@@ -1,7 +1,7 @@
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
-import { CLIMBING, Sound, onObstacle, pDelay, tick, walkOver, walkOverTo } from './obstacles';
+import { CLIMBING, Glide, Sound, onObstacle, pDelay, tick, walkOver, walkOverTo } from './obstacles';
 import {
     Seq,
     ShortcutSound,
@@ -145,6 +145,40 @@ const swampStone = async ({ player, position }: ObjectInteractionAction) => {
         leap();
         player.skills.addExp('agility', 3);
         await tick();
+    });
+};
+
+/**
+ * Brimhaven Dungeon's pipe (22, 8.5 XP; the dated list and 2009scape): as recorded both ways (cap90 t5807, t5845):
+ * a three-tile squeeze (749, 30 to 126 cycles), squeeze_in four ticks on, two tiles on the next tick, the second
+ * squeeze the tick after, and squeeze_in with the XP four ticks later. North from 2698,9492 two ticks after arriving,
+ * south from 2698,9500 one tick after. The refusal's words have no source; the shortcuts' own line is used.
+ */
+const brimhavenPipe = ({ player }: ObjectInteractionAction) => {
+    if (!hasAgility(player, 22)) {
+        return;
+    }
+    const north = player.position.y < 9495;
+    const way = north ? 1 : -1;
+    const direction = north ? Glide.NORTH : Glide.SOUTH;
+    const squeeze = () => {
+        const { x, y, level } = player.position;
+        player.playAnimation({ id: Seq.PIPE, delay: 30 });
+        player.exactMove(new Position(x, y + 3 * way, level), 126, direction, false, 30);
+    };
+    return onObstacle(player, async () => {
+        await (north ? pDelay(1) : pDelay(0));
+        squeeze();
+        await pDelay(3);
+        player.playSound(Sound.SQUEEZE_IN);
+        await tick();
+        const { x, y, level } = player.position;
+        player.teleport(new Position(x, y + 2 * way, level));
+        await tick();
+        squeeze();
+        await pDelay(3);
+        player.playSound(Sound.SQUEEZE_IN);
+        player.skills.addExp('agility', 8.5);
     });
 };
 
@@ -335,6 +369,7 @@ export default {
         hook(['rs:object/9316', 'rs:object/9317'], 'climb', gnomeRocks),
         hook(['rs:object/9303'], 'climb', trollheimRocks),
         hook(['rs:object/5948', 'rs:object/5949'], 'jump-across', swampStone, false),
+        hook(['rs:object/5099'], 'squeeze-through', brimhavenPipe),
         hook(['rs:object/5110'], 'jump-from', brimhavenStones),
         hook(['rs:object/9328', 'rs:object/9329', 'rs:object/9330'], 'walk-across', ardougneLog),
         hook(['rs:object/9319'], 'climb-up', chain(true)),

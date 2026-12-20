@@ -293,7 +293,8 @@ const SHORTCUTS: Record<string, Crossing[]> = {
     // The Arandar pass's three scrambles (elves_overpass_sc_rocks_top/bottom), Regicide done
     'rs:object/9296': [],
     'rs:object/9297': [],
-    // The pipe at Brimhaven Dungeon's entrance (karam_dungeon_pipe2): 22 toward the moss giants, none back
+    // The pipe toward Brimhaven Dungeon's moss giants (karam_dungeon_pipe2): 2009scape's 34 and 10 XP (the recorded
+    // pipe at 2698,9493, 5099, is the 22 one)
     'rs:object/5100': [
         {
             name: 'Brimhaven Dungeon pipe',
@@ -305,9 +306,9 @@ const SHORTCUTS: Record<string, Crossing[]> = {
                 [2655, 9566],
                 [2655, 9573],
             ],
-            level: 22,
+            level: 34,
             levelBack: 1,
-            xp: 8.5,
+            xp: 10,
             move: { kind: 'pipe', squeezes: [3, 4] },
         },
     ],
