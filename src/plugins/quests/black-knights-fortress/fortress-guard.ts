@@ -1,0 +1,117 @@
+import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
+import type { Npc } from '@engine/world/actor/npc';
+import type { Player } from '@engine/world/actor/player/player';
+import { Position } from '@engine/world/position';
+import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
+import { Mood } from '@plugins/quests/mesanim';
+import { FORTRESS_DOOR_LEAF, THE_MEETING, knightsAttack } from './fortress';
+import { FORTRESS_GUARD, npcsNear, wearsDisguise } from './stages';
+
+/**
+ * The fortress guards: 2004scape's fortress_guard.rs2 for Talk-to, and quest_blackknight.rs2's two doors they keep, the
+ * guards' entrance (bkfortressdoor1, 2337) that lets in only a player in their uniform, and the door to the Black
+ * Knights' meeting (bkfortressdoor2, 2338) that a guard warns the player off.
+ */
+
+/** 2004scape looks for a guard within 5 of 0_47_54_8_56, just outside the entrance. */
+const ENTRANCE_WATCHED_FROM = new Position(3016, 3512, 0);
+const ENTRANCE_WATCH = 5;
+/** And for one within 10 of the player at the meeting's door. */
+const MEETING_DOOR_WATCH = 10;
+
+export const talkToFortressGuard: npcInteractionActionHandler = async ({ player, npc }) => {
+    const tree: DialogueTree = wearsDisguise(player)
+        ? [guard => [Mood.angry, `Hey! Get back on duty!`], player => [Mood.confused, `Uh...`]]
+        : [guard => [Mood.angry, `Get lost. This is private property.`]];
+    await dialogue([player, { npc, key: 'guard' }], tree);
+};
+
+/** 2004scape's blackknight_entrance_fortressguard. */
+const turnedAway = (player: Player, guard: Npc): Promise<boolean> =>
+    dialogue(
+        [player, { npc: guard, key: 'guard' }],
+        [
+            guard => [Mood.angry, `Hey, you can't come in here! This is a high security military installation.`],
+            options => [
+                `Yes, but I work here!`,
+                [
+                    player => [Mood.angry, `Yes, but I work here!`],
+                    guard => [
+                        Mood.angry,
+                        `Well this the guards entrance. I might be new here but I can tell you're not a guard. You're not even wearing proper guards uniform!`,
+                    ],
+                    options => [
+                        `Pleaassee let me in!`,
+                        [player => [Mood.sad, `Pleaassee let me in!`], guard => [Mood.angry, `Go away, you're getting annoying.`]],
+                        `So what is this uniform?`,
+                        [
+                            player => [Mood.neutral, `So what is this uniform?`],
+                            guard => [Mood.confused, `Well you can see me wearing it. It's iron chain mail and a medium bronze helmet.`],
+                        ],
+                    ],
+                ],
+                `Oh sorry.`,
+                [player => [Mood.neutral, `Oh sorry.`], guard => [Mood.angry, `Don't let it happen again.`]],
+                `So who does it belong to?`,
+                [
+                    player => [Mood.neutral, `So who does it belong to?`],
+                    guard => [Mood.angry, `This fortress belongs to the order of Black Knights known as the Kinshra.`],
+                ],
+            ],
+        ],
+    );
+
+/**
+ * The guards' entrance. It stands on the outer tile and closes its north edge: from outside, only a player in the
+ * uniform goes in, and anyone else is turned away by a guard near it (or, with none near, simply not let in). Anyone
+ * inside walks out.
+ */
+export const openEntrance: objectInteractionActionHandler = async ({ player, object }) => {
+    const outside = onDoorAxis(player, object);
+    if (outside && !wearsDisguise(player)) {
+        const [guard] = npcsNear(player, FORTRESS_GUARD, ENTRANCE_WATCHED_FROM, ENTRANCE_WATCH);
+        if (guard) {
+            await turnedAway(player, guard);
+        }
+        return;
+    }
+    await walkThroughDoor(player, object, FORTRESS_DOOR_LEAF, outside);
+};
+
+/**
+ * The door of the Black Knights' meeting. It stands in the meeting's room and closes its west edge: a player going in
+ * is warned by a guard near them, and the knights set on one who goes in anyway; with no guard near, the door stays
+ * shut, as 2004scape has it. Anyone inside walks out.
+ */
+export const openMeetingDoor: objectInteractionActionHandler = async ({ player, object }) => {
+    if (onDoorAxis(player, object)) {
+        await walkThroughDoor(player, object, FORTRESS_DOOR_LEAF, true);
+        return;
+    }
+    const [guard] = npcsNear(player, FORTRESS_GUARD, player.position, MEETING_DOOR_WATCH);
+    if (!guard) {
+        return;
+    }
+    let goingIn = false;
+    await dialogue(
+        [player, { npc: guard, key: 'guard' }],
+        [
+            guard => [
+                Mood.neutral,
+                `I wouldn't go in there if I woz you. Those Black Knights are in an important meeting; They said they'd kill anyone who went in there!`,
+            ],
+            options => [
+                `Ok I won't.`,
+                [player => [Mood.neutral, `Ok I won't.`]],
+                `I don't care. I'm going in anyway.`,
+                [player => [Mood.neutral, `I don't care. I'm going in anyway.`], execute(() => (goingIn = true))],
+            ],
+        ],
+    );
+    if (goingIn) {
+        await walkThroughDoor(player, object, FORTRESS_DOOR_LEAF, false);
+        knightsAttack(player, THE_MEETING, THE_MEETING);
+    }
+};
