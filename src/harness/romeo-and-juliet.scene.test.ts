@@ -1,5 +1,6 @@
 import { findItem } from '@engine/config/config-handler';
 import { Position } from '@engine/world/position';
+import { JULIETS } from '@plugins/quests/romeo-and-juliet/stages';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { readJournal, talkThrough } from './talk';
@@ -29,8 +30,8 @@ describe('Romeo & Juliet', () => {
         await time.advance(3);
     };
     /** Next to where an NPC has wandered: Juliet's floor has rooms that a click from her spawn cannot reach. */
-    const goToNpc = async (key: string) => {
-        const npc = scene.world.npcList.find(each => each?.key === key)!;
+    const goToNpc = async (keys: string | string[]) => {
+        const npc = scene.world.npcList.find(each => !!each && [keys].flat().includes(each.key))!;
         await goTo({ x: npc.position.x, y: npc.position.y, level: npc.position.level });
     };
     /**
@@ -91,7 +92,7 @@ describe('Romeo & Juliet', () => {
     }, 120_000);
 
     it('gets a message from Juliet', async () => {
-        await goToNpc('rs:juliet');
+        await goToNpc(JULIETS);
         const said = await talkTo('Juliet');
         expect(said).toContain('Juliet gives you a message.');
         expect(stage()).toBe(20);
@@ -149,7 +150,7 @@ describe('Romeo & Juliet', () => {
     }, 120_000);
 
     it('gives Juliet the potion, which she drinks on her balcony', async () => {
-        await goToNpc('rs:juliet');
+        await goToNpc(JULIETS);
         const said = await talkTo('Juliet');
         expect(said).toContain('You pass the suspicious potion to Juliet.');
         expect(said).toContain('Right...bottoms up!');
