@@ -387,4 +387,24 @@ describe("Pirate's Treasure", () => {
         await itemOption('rs:spade', 'Dig');
         expect(await messagesOver(3)).toContain('It seems a shame to dig up these nice flowers for no reason.');
     }, 180_000);
+
+    it('pays the fare home from Karamja with rum and is not searched, the quest done', async () => {
+        // OSRS and 2009scape give the quest's finishers Pay-fare on the Karamja ships; before it, the officer searches
+        await goTo(BY_THE_CUSTOMS_OFFICER);
+        give('rs:karamjan_rum');
+        await time.advance(1);
+        const coins = held('rs:coins');
+        const { npc } = await npcInReach('Customs officer', 'Pay-Fare');
+        await player.click(npc.ref, 'Pay-Fare');
+        for (let tick = 0; tick < 20 && !server().position.equals(new Position(PORT_SARIM_DECK.x, PORT_SARIM_DECK.y, 1)); tick++) {
+            await time.advance(1);
+        }
+        expect([server().position.x, server().position.y, server().position.level]).toEqual([
+            PORT_SARIM_DECK.x,
+            PORT_SARIM_DECK.y,
+            PORT_SARIM_DECK.level,
+        ]);
+        expect(held('rs:karamjan_rum')).toBe(1);
+        expect(held('rs:coins')).toBeLessThan(coins);
+    }, 180_000);
 });
