@@ -9,6 +9,7 @@ import { SearchFlags } from './search-flags';
 
 const WALL_WEST = 0x80;
 const BRIDGE = 0x2;
+const BLOCKED = 0x1;
 
 // One chunk's flags per level (8 x 8, south-west corner 3200,3200), the world's and an instance's copy
 const world: Record<number, (number | null)[][]> = {};
@@ -76,5 +77,19 @@ describe('the flags a route search reads', () => {
         // A bridge above the bridge makes it walkable ground, read on its own level again
         settings[2][2][2] = BRIDGE;
         expect(flags().cornerOpen(3202, 3202, WALL_WEST)).toBe(false);
+    });
+
+    it("refuses blocked floor (water) on the walker's level as the walk does, though the collision map holds none", () => {
+        settings[0][3][4] = BLOCKED;
+        expect(flags().open(3203, 3204, 0x1280120)).toBe(false);
+        expect(flags().open(3203, 3205, 0x1280120)).toBe(true);
+        // A corner is not refused for it, as Pathfinding.canMoveTo tests only where the step lands
+        expect(flags().cornerOpen(3203, 3204, 0x1280108)).toBe(true);
+    });
+
+    it('reads blocked floor under a bridge as walkable ground, as getTile reads it', () => {
+        settings[0][3][4] = BLOCKED;
+        settings[1][3][4] = BRIDGE;
+        expect(flags().open(3203, 3204, 0x1280120)).toBe(true);
     });
 });

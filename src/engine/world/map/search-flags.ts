@@ -8,8 +8,12 @@ const TOP_LEVEL = 3;
 /** A tile no step may enter, whatever the mask: where the map holds no flags for it. */
 const CLOSED = -1;
 
-/** The map settings' bridge bit. */
+/** The map settings' blocked floor and bridge bits. */
+const BLOCKED = 0x1;
 const BRIDGE = 0x2;
+
+/** The collision flag of a tile no one walks onto, as the client marks blocked floor. */
+const BLOCKED_FLOOR = 0x200000;
 
 interface ChunkFlags {
     insetX: number;
@@ -24,8 +28,9 @@ interface ChunkFlags {
  * for each. What a tile holds is what `Pathfinding.movementPermitted` reads: the instance's own flags where it has
  * set them, the world's otherwise, and no way in at all where the world holds none.
  *
- * Two readings of a tile: on the walker's level, and as the corner of a diagonal step, which reads the level above
- * where that is a bridge (`Pathfinding.findLocalCornerChunk`).
+ * Two readings of a tile: on the walker's level, where blocked floor (water) is refused as the walk refuses it, and
+ * as the corner of a diagonal step, which reads the level above where that is a bridge
+ * (`Pathfinding.findLocalCornerChunk`).
  */
 export class SearchFlags {
     private readonly onLevel: Int32Array;
@@ -60,13 +65,21 @@ export class SearchFlags {
     private flagsOnLevel(x: number, y: number): number {
         const index = this.indexOf(x, y);
         if (index === -1) {
-            return this.readTile(x, y, this.level);
+            return this.onLevelFlags(x, y);
         }
         if ((this.read[index] & 1) === 0) {
-            this.onLevel[index] = this.readTile(x, y, this.level);
+            this.onLevel[index] = this.onLevelFlags(x, y);
             this.read[index] |= 1;
         }
         return this.onLevel[index];
+    }
+
+    /**
+     * A tile's flags on the walker's level, and blocked floor as a flag: the collision map does not hold it, but the
+     * walk refuses it (`Pathfinding.canMoveTo`), as the client's own map does.
+     */
+    private onLevelFlags(x: number, y: number): number {
+        return this.readTile(x, y, this.level) | (this.blockedAt(x, y, this.level) ? BLOCKED_FLOOR : 0);
     }
 
     private flagsAsCorner(x: number, y: number): number {
@@ -89,12 +102,22 @@ export class SearchFlags {
         return this.bridgeAt(x, y, this.level + 1) ? this.level + 1 : this.level;
     }
 
-    /**
-     * Whether the tile is a bridge, as `ChunkManager.getTile` reads it: its map settings' bridge bit, but none where
-     * the tile above it is a bridge (it is then walkable ground). The region's settings are found once a search; one
-     * not loaded yet goes through getTile itself, which loads it.
-     */
+    /** Whether the tile is a bridge, as `ChunkManager.getTile` reads it. */
     private bridgeAt(x: number, y: number, level: number): boolean {
+        return (this.tileSettings(x, y, level) & BRIDGE) === BRIDGE;
+    }
+
+    /** Whether the tile is blocked floor (water, say), as `ChunkManager.getTile` reads it. */
+    private blockedAt(x: number, y: number, level: number): boolean {
+        return (this.tileSettings(x, y, level) & BLOCKED) === BLOCKED;
+    }
+
+    /**
+     * The tile's map settings as `ChunkManager.getTile` gives them: none where the tile above it is a bridge (it is
+     * then walkable ground). The region's settings are found once a search; one not loaded yet goes through getTile
+     * itself, which loads it.
+     */
+    private tileSettings(x: number, y: number, level: number): number {
         const regionX = x >> 6;
         const regionY = y >> 6;
         const key = regionX * 0x10000 + regionY;
@@ -102,17 +125,16 @@ export class SearchFlags {
         if (settings === undefined) {
             settings = activeWorld.chunkManager.regionMap.get(`${regionX},${regionY}`)?.mapFile?.tileSettings;
             if (!settings) {
-                return activeWorld.chunkManager.getTile(new Position(x, y, level))?.bridge ?? false;
+                return activeWorld.chunkManager.getTile(new Position(x, y, level))?.settings ?? 0;
             }
             this.regions.set(key, settings);
         }
         const localX = x - (regionX & 0xff) * 64;
         const localY = y - regionY * 64;
-        let tile = settings[level][localX][localY];
         if (level < TOP_LEVEL && (settings[level + 1][localX][localY] & BRIDGE) === BRIDGE) {
-            tile = 0;
+            return 0;
         }
-        return (tile & BRIDGE) === BRIDGE;
+        return settings[level][localX][localY];
     }
 
     private indexOf(x: number, y: number): number {
