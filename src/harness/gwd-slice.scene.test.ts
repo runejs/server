@@ -136,6 +136,9 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
     it('counts a follower that comes for a player without one, fought to death', async () => {
         expect(await until(() => targetingMe().length > 0, 40)).toBe(true);
         const follower = targetingMe()[0];
+        // Two followers at once on a maxed player is a coin toss on the seed's rolls; this is about the count, so the
+        // player is given hitpoints enough to see the fight through
+        me().skills.setLevel('hitpoints', 400);
         await player.click(`npc:${follower.worldIndex}`, 'Attack');
         expect(await until(() => killCount() === 1, 150)).toBe(true);
     });

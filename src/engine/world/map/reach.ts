@@ -1,6 +1,6 @@
+import { findObject } from '@engine/config/config-handler';
 import type { LandscapeObject } from '@runejs/filestore';
 import { objectFootprint } from './object-footprint';
-import { findObject } from '@engine/config/config-handler';
 
 /**
  * Where a player has to stand to use a map object, as the game decides it: the reach strategies of the client's
@@ -158,4 +158,41 @@ export const reachesObject = (flags: TileFlags, from: Tile, object: LandscapeObj
 
     const blocked = findObject(object.objectId)?.rendering?.face ?? 0;
     return reachesRectangle(flags, from, objectFootprint(object), turnBlockedSides(blocked & 0xf, orientation));
+};
+
+/**
+ * Whether something `fromSize` tiles square on `from` can use a moving entity (an NPC or a player) `toSize` tiles
+ * square on `to`: rsmod's `reached` with shape -2, which 2004Scape's engine uses for every op on an NPC or a player
+ * (`reachedEntity`). Never from inside the target's footprint; only from a tile sharing a side with it, never a
+ * corner; and with no wall on the target's edge between the two along the side they share.
+ */
+export const reachesEntity = (flags: TileFlags, from: Tile, fromSize: number, to: Tile, toSize: number): boolean => {
+    const fromEast = from.x + fromSize - 1;
+    const fromNorth = from.y + fromSize - 1;
+    const toEast = to.x + toSize - 1;
+    const toNorth = to.y + toSize - 1;
+    const alongY = (): [number, number] => [Math.max(from.y, to.y), Math.min(fromNorth, toNorth)];
+    const alongX = (): [number, number] => [Math.max(from.x, to.x), Math.min(fromEast, toEast)];
+    const anyOpen = ([first, last]: [number, number], open: (at: number) => boolean): boolean => {
+        for (let at = first; at <= last; at++) {
+            if (open(at)) {
+                return true;
+            }
+        }
+        return false;
+    };
+
+    if (from.x === toEast + 1) {
+        return anyOpen(alongY(), y => (flags(toEast, y) & WALL_EAST) === 0);
+    }
+    if (fromEast === to.x - 1) {
+        return anyOpen(alongY(), y => (flags(to.x, y) & WALL_WEST) === 0);
+    }
+    if (from.y === toNorth + 1) {
+        return anyOpen(alongX(), x => (flags(x, toNorth) & WALL_NORTH) === 0);
+    }
+    if (fromNorth === to.y - 1) {
+        return anyOpen(alongX(), x => (flags(x, to.y) & WALL_SOUTH) === 0);
+    }
+    return false;
 };

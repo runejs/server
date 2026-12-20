@@ -107,8 +107,8 @@ const drawnOut = async (hole: Npc, player: Player): Promise<void> => {
     hole.playSound(FOILED_SOUND);
     // On the beast's own count of turns, which is what its fights are marked by (combat-state.ts)
     const out = hole.tickQueue.currentTick;
-    // A fight started now swings on its next turn
-    if (!(await wait(hole, FIRST_CLAW_TICKS - 1))) return;
+    // A fight started from a wait swings in that same turn: an actor's queue lands before it acts
+    if (!(await wait(hole, FIRST_CLAW_TICKS))) return;
     if (!isDying(hole) && !isDying(player) && playersInReach(hole).includes(player)) {
         startCombat(hole, player, npcStrategy(hole));
     }

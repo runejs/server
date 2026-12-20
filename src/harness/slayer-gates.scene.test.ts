@@ -1,4 +1,5 @@
 import { findItem } from '@engine/config/config-handler';
+import { Position } from '@engine/world/position';
 import type { Observation } from './clock';
 import { Scene } from './scene';
 
@@ -108,9 +109,10 @@ describe.each([
             skills: { attack: 60, strength: 60, defence: 60, hitpoints: 99, slayer: 60 },
             equipment: pegged ? { head: { itemId: findItem('rs:nose_peg')!.gameId, amount: 1 } } : {},
         });
-        await scene.spawnNpc('rs:aberrant_specter', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
         const { time } = await scene.begin();
         scene.world.findPlayer(scene.username)!.skills.setLevel('hitpoints', 2000);
+        // Spawned once the scene is watching: it throws the tick it finds the player, and the first goo must be seen
+        await scene.world.spawnNpc('rs:aberrant_specter', new Position(AT.x + 1, AT.y, 0), 'WEST', 0, null, { respawn: false });
         // Its first goo
         await time.until({ observation: 'npc.animation', where: { animation: 1507 }, maxTicks: 30 });
         await time.advance(1);

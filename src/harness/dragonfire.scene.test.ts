@@ -1,3 +1,4 @@
+import { Position } from '@engine/world/position';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -103,8 +104,10 @@ describe('Elvarg breathing from afar', () => {
     beforeAll(async () => {
         scene = await Scene.create({ seed: 122 });
         scene.placePlayer({ at: PLAYER, skills: { defence: 99, hitpoints: 99 }, settings: { autoRetaliateEnabled: false } });
-        await scene.spawnNpc('rs:elvarg', ELVARG_TILE, 'WEST', { respawn: false });
         const { time } = await scene.begin();
+        // Spawned once the scene is watching: she hunts and breathes in the same tick she finds the player, as
+        // 2004Scape's NPCs act on a hunt's target in that turn
+        await scene.world.spawnNpc('rs:elvarg', new Position(ELVARG_TILE.x, ELVARG_TILE.y, 0), 'WEST', 0, null, { respawn: false });
         const until = await time.until({ observation: 'npc.animation', where: { animation: BREATH }, maxTicks: 40 });
         const breath = until.observations.find(observation => observation.type === 'npc.animation' && observation.animation === BREATH)!;
         expect(breath).toBeDefined();
