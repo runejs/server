@@ -1,0 +1,107 @@
+[
+    {
+        "npc": "rs:baby_mole",
+        "spawn_x": 1736,
+        "spawn_y": 5227,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_mole",
+        "spawn_x": 1741,
+        "spawn_y": 5188,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_mole",
+        "spawn_x": 1772,
+        "spawn_y": 5200,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_mole",
+        "spawn_x": 1776,
+        "spawn_y": 5241,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_mole:3342",
+        "spawn_x": 1734,
+        "spawn_y": 5202,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_mole:3342",
+        "spawn_x": 1746,
+        "spawn_y": 5221,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_mole:3342",
+        "spawn_x": 1755,
+        "spawn_y": 5199,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_mole:3342",
+        "spawn_x": 1770,
+        "spawn_y": 5226,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_mole:3342",
+        "spawn_x": 1783,
+        "spawn_y": 5191,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_mole:3343",
+        "spawn_x": 1737,
+        "spawn_y": 5209,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_mole:3343",
+        "spawn_x": 1760,
+        "spawn_y": 5215,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_mole:3343",
+        "spawn_x": 1763,
+        "spawn_y": 5196,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_mole:3343",
+        "spawn_x": 1778,
+        "spawn_y": 5232,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_mole:3343",
+        "spawn_x": 1779,
+        "spawn_y": 5210,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_mole",
+        "spawn_x": 1759,
+        "spawn_y": 5189,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

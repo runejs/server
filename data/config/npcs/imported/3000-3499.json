@@ -16156,6 +16156,52 @@
             "scale_x": 118,
             "scale_y": 118,
             "render_priority": true
+        },
+        "killable": true,
+        "respawn_time": 56,
+        "skills": {
+            "hitpoints": 200,
+            "attack": 200,
+            "strength": 200,
+            "defence": 200,
+            "ranged": 1,
+            "magic": 200
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 60,
+            "slash": 80,
+            "crush": 100,
+            "magic": 80,
+            "ranged": 60
+        },
+        "animations": {
+            "defend": 3311,
+            "death": 3310
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 3312,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 21
+                }
+            ],
+            "sounds": {
+                "attack": 1642,
+                "defend": 1646,
+                "death": 1645
+            }
         }
     },
     "rs:baby_mole": {
