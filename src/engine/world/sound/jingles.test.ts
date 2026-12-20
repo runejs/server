@@ -90,7 +90,7 @@ describe('jingles', () => {
             expect(idOf(game.levelUp('magic', 4))).toBe(51);
         });
 
-        it("plays Slayer's, Farming's and Construction's second jingles at their 2006 unlocks", () => {
+        it("plays Slayer's, Farming's and Prayer's second jingles at their 2006 unlocks", () => {
             // Lost City 377's list, and cave horrors (58), which came after it; Lost City leaves dark beasts (90) out
             expect(idOf(game.levelUp('slayer', 85))).toBe(62);
             expect(idOf(game.levelUp('slayer', 58))).toBe(62);
@@ -101,9 +101,21 @@ describe('jingles', () => {
             expect(idOf(game.levelUp('farming', 37))).toBe(10);
             // Lost City's Smite (52)
             expect(idOf(game.levelUp('prayer', 52))).toBe(56);
-            // The one level OSRS plays Construction's second jingle at, of those captured
-            expect(idOf(game.levelUp('construction', 40))).toBe(32);
-            expect(idOf(game.levelUp('construction', 25))).toBe(31);
+        });
+
+        it("plays Construction's second jingle at every tenth level, as recorded (156 level-ups), its first at every other", () => {
+            for (const level of [10, 40, 90]) {
+                expect(idOf(game.levelUp('construction', level))).toBe(32);
+            }
+            for (const level of [2, 25, 41, 98]) {
+                expect(idOf(game.levelUp('construction', level))).toBe(31);
+            }
+        });
+
+        it('ships no unlock list marked a guess', () => {
+            for (const entry of Object.values(file.levelUp)) {
+                expect(entry.note ?? '').not.toMatch(/guess/i);
+            }
         });
 
         it('says where every unlock list comes from', () => {
