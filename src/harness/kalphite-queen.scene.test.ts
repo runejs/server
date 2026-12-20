@@ -88,6 +88,10 @@ describe('the Queen brought down', () => {
         expect(seen.find(o => o.type === 'npc.animation' && Number(o.animation) === 1187)!.tick).toBe(died + 4);
         expect(seen.find(o => o.type === 'npc.animation' && Number(o.animation) === 1181)!.tick).toBe(died + 4);
         expect(after).toEqual({ key: 'rs:kalphite_queen:1160', hitpoints: 255 });
+        // Heard about her: her death (564) as she falls, the crack (552) as the shell opens
+        const heard = (sound: number) => seen.find(o => o.type === 'message.PlaySoundAtPosition' && o.soundId === sound)?.tick;
+        expect(heard(564)).toBe(died);
+        expect(heard(552)).toBe(died + 4);
     });
 
     it('attacks again thirteen ticks after rising', () => {
