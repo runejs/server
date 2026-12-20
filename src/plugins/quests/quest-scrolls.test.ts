@@ -1,6 +1,6 @@
-import { type Quest, questScrollPoints, questScrollTitle } from '@engine/world/actor/player/quest';
 import { readdirSync } from 'fs';
 import { join } from 'path';
+import { type Quest, questScrollPoints, questScrollTitle } from '@engine/world/actor/player/quest';
 
 /**
  * Every free-to-play quest's scroll as salmoneus.net's screenshots of 2006-07 show it (Wayback copies of December 2006
@@ -39,7 +39,10 @@ const questPlugins = (dir: string): string[] =>
     );
 
 describe('the quest scrolls', () => {
-    const quests = questPlugins(__dirname).flatMap(file => (require(file).default.quests ?? []) as Quest[]);
+    // A miniquest completes without one
+    const quests = questPlugins(__dirname)
+        .flatMap(file => (require(file).default.quests ?? []) as Quest[])
+        .filter(quest => quest.onComplete.questCompleteWidget);
 
     it('are all checked: a quest without a screenshot here needs one, or a source of its own', () => {
         expect(quests.map(quest => quest.id).sort()).toEqual(Object.keys(SCROLLS).sort());
@@ -47,7 +50,7 @@ describe('the quest scrolls', () => {
 
     it.each(Object.entries(SCROLLS))('%s reads as its screenshot', (questId, lines) => {
         const quest = quests.find(each => each.id === questId)!;
-        expect([questScrollTitle(quest), questScrollPoints(quest), ...(quest.onComplete.questCompleteWidget.rewardText ?? [])]).toEqual(
+        expect([questScrollTitle(quest), questScrollPoints(quest), ...(quest.onComplete.questCompleteWidget?.rewardText ?? [])]).toEqual(
             lines,
         );
     });

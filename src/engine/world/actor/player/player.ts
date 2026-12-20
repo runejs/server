@@ -762,10 +762,10 @@ export class Player extends Actor {
 
         if (progress !== 'complete' || playerQuest.complete) {
             // Under way (or set back after completion, which keeps it complete). The line turns yellow on the way
-            // out of stage 0.
+            // out of stage 0 (a miniquest has no line).
             const starting = playerQuest.progress === 0 && !playerQuest.complete && progress !== 0;
             playerQuest.progress = progress;
-            if (starting) {
+            if (starting && questData.questTabId !== undefined) {
                 this.modifyWidget(widgets.questTab, { childId: questData.questTabId, textColor: colors.yellow });
             }
             this.sendQuestVarps(questData);
@@ -1689,11 +1689,14 @@ export class Player extends Actor {
                 color = colors.red;
             }
 
-            this.modifyWidget(widgets.questTab, {
-                childId: questData.questTabId,
-                textColor: color,
-                ...(questData.questTabText !== undefined ? { text: questData.questTabText } : {}),
-            });
+            // A miniquest has no line to colour
+            if (questData.questTabId !== undefined) {
+                this.modifyWidget(widgets.questTab, {
+                    childId: questData.questTabId,
+                    textColor: color,
+                    ...(questData.questTabText !== undefined ? { text: questData.questTabText } : {}),
+                });
+            }
 
             // Quest varps are not saved: each is worked out again from the saved progress.
             if (playerQuest) {
