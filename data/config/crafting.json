@@ -1,5 +1,5 @@
 {
-    "___source": "Lost City 377's skill_crafting (2004 behaviour carried over, ranked with 2004scape): gem cutting (levels, whole XP, the semi-precious gems' slip rates), battlestaves, stringing amulets (4 XP each), pottery (soft clay, the wheel and the oven, the oven's stat_random(180, 800)). The wheel's plant pot and pot lid (2005-06) are in its data but not its 2004 menu; they are offered here. Gem cutting repeats at the pace of an OSRS recording (7 ticks); a stand-in, since that recording is from a modern world. Leather (screen 154, Make 10/5/1) and glassblowing (screen 137, Make X/10/5/1) are the 435's own screens; the rows, levels and XP Lost City's, its unused weakqueue's three ticks between pieces (OSRS's pace).",
+    "___source": "Lost City 377's skill_crafting (2004 behaviour carried over, ranked with 2004scape): gem cutting (levels, whole XP, the semi-precious gems' slip rates), battlestaves, stringing amulets (4 XP each), pottery (soft clay, the wheel and the oven, the oven's stat_random(180, 800)). The wheel's plant pot and pot lid (2005-06) are in its data but not its 2004 menu; they are offered here. Gem cutting repeats at the pace of an OSRS recording (7 ticks); a stand-in, since that recording is from a modern world. Leather (screen 154, Make 10/5/1) and glassblowing (screen 137, Make X/10/5/1) are the 435's own screens; the rows, levels and XP Lost City's, its unused weakqueue's three ticks between pieces (OSRS's pace). Studded leather is Lost City's (studded.struct); snakeskin (Tai Bwo Wannai Clean-Up, Aug 2005) and the silver casting screen's pieces past the symbols and sickle (438, in the 435 cache) take their levels, XP and counts from the OSRS wiki.",
     "gems": [
         {
             "uncut": "rs:uncut_diamond",
@@ -381,6 +381,46 @@
                 "name": "a black Dragonhide Body",
                 "leather": "rs:black_d_leather",
                 "count": 3
+            },
+            {
+                "product": "rs:snakeskin_boots",
+                "level": 45,
+                "xp": 30,
+                "name": "a pair of snakeskin boots",
+                "leather": "rs:snakeskin",
+                "count": 6
+            },
+            {
+                "product": "rs:snakeskin_v_brace",
+                "level": 47,
+                "xp": 35,
+                "name": "a pair of snakeskin vambraces",
+                "leather": "rs:snakeskin",
+                "count": 8
+            },
+            {
+                "product": "rs:snakeskin_bandana",
+                "level": 48,
+                "xp": 45,
+                "name": "a snakeskin bandana",
+                "leather": "rs:snakeskin",
+                "count": 5
+            },
+            {
+                "product": "rs:snakeskin_chaps",
+                "level": 51,
+                "xp": 50,
+                "name": "some snakeskin chaps",
+                "leather": "rs:snakeskin",
+                "count": 12
+            },
+            {
+                "product": "rs:snakeskin_body",
+                "level": 53,
+                "xp": 55,
+                "name": "a snakeskin body",
+                "leather": "rs:snakeskin",
+                "count": 15
             }
         ],
         "threadEvery": 5,
@@ -625,5 +665,106 @@
         ],
         "amounts": ["X", 10, 5, 1],
         "ticks": 3
+    },
+    "studded": [
+        {
+            "leather": "rs:leather_body",
+            "product": "rs:studded_body",
+            "level": 41,
+            "xp": 40,
+            "message": "You make a studded body.",
+            "tooLow": "You need a Crafting level of 41 to make a studded body."
+        },
+        {
+            "leather": "rs:leather_chaps",
+            "product": "rs:studded_chaps",
+            "level": 44,
+            "xp": 42,
+            "message": "You make some studded chaps.",
+            "tooLow": "You need a Crafting level of 44 to make studded chaps."
+        }
+    ],
+    "silver": {
+        "screen": 438,
+        "links": {
+            "first": 91,
+            "step": 11
+        },
+        "models": {
+            "first": 95,
+            "step": 11
+        },
+        "mouldTexts": {
+            "first": 99,
+            "step": 11
+        },
+        "amounts": ["X", 10, 5, 1],
+        "ticks": 3,
+        "items": [
+            {
+                "mould": "rs:holy_mould",
+                "product": "rs:unstrung_symbol",
+                "count": 1,
+                "level": 16,
+                "xp": 50,
+                "name": "Holy Symbol of Saradomin"
+            },
+            {
+                "mould": "rs:unholy_mould",
+                "product": "rs:unstrung_emblem",
+                "count": 1,
+                "level": 17,
+                "xp": 50,
+                "name": "Unholy Symbol of Zamorak"
+            },
+            {
+                "mould": "rs:sickle_mould",
+                "product": "rs:silver_sickle",
+                "count": 1,
+                "level": 18,
+                "xp": 50,
+                "name": "Silver sickle"
+            },
+            {
+                "mould": "rs:conductor_mould",
+                "product": "rs:conductor",
+                "count": 1,
+                "level": 20,
+                "xp": 50,
+                "name": "lightning rod"
+            },
+            {
+                "mould": "rs:tiara_mould",
+                "product": "rs:tiara",
+                "count": 1,
+                "level": 23,
+                "xp": 52.5,
+                "name": "tiara"
+            },
+            {
+                "mould": "rs:rod_clay_mould",
+                "product": "rs:silvthrill_rod:7637",
+                "count": 1,
+                "level": 25,
+                "xp": 55,
+                "name": "silvthrill rod"
+            },
+            {
+                "mould": "rs:demonic_sigil_mould",
+                "product": "rs:demonic_sigil",
+                "count": 1,
+                "level": 30,
+                "xp": 50,
+                "name": "demonic sigil"
+            },
+            {
+                "mould": "rs:bolt_mould",
+                "product": "rs:silver_bolts_unf",
+                "count": 10,
+                "level": 21,
+                "xp": 50,
+                "name": "set of silver bolts"
+            }
+        ]
     }
 }

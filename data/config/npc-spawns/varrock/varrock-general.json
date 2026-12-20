@@ -52,5 +52,11 @@
         "spawn_x": 3302,
         "spawn_y": 3492,
         "movement_radius": 1
+    },
+    {
+        "npc": "rs:gypsy_aris",
+        "spawn_x": 3203,
+        "spawn_y": 3424,
+        "movement_radius": 1
     }
 ]

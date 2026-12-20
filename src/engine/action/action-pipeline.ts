@@ -1,4 +1,4 @@
-import type { ActionHook } from '@engine/action/hook/action-hook';
+import { type ActionHook, PASS } from '@engine/action/hook/action-hook';
 import type { Actor } from '@engine/world/actor/actor';
 import { logger } from '@runejs/common';
 
@@ -130,7 +130,11 @@ export class ActionPipeline {
                 continue;
             }
 
-            await hook.handler(runnableHooks.action);
+            const answer: unknown = await hook.handler(runnableHooks.action);
+            // A hook that may pass hands the action to the next matching hook by answering PASS
+            if (hook.mayPass && answer === PASS) {
+                continue;
+            }
             if (!hook.multi) {
                 // If the highest priority hook does not allow other hooks
                 // to run during this same action, then return here to break

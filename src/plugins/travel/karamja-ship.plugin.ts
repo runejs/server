@@ -5,7 +5,7 @@ import { type DialogueTree, Emote, dialogue, execute } from '@engine/world/actor
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
-import { isBoundForCrandor, worksAtThePlantation } from '@plugins/quests/f2p-quest-states';
+import { isBoundForCrandor, paysFareToKaramja, worksAtThePlantation } from '@plugins/quests/f2p-quest-states';
 import { coinsHeld, payCoins, takeItems } from './fare';
 import { TO_KARAMJA, TO_PORT_SARIM, type Voyage, setSail } from './ship';
 
@@ -14,7 +14,7 @@ import { TO_KARAMJA, TO_PORT_SARIM, type Voyage, setSail } from './ship';
  * the trip out (area_port_sarim/scripts/sailors.rs2), and Karamja's customs officer searches the player for rum
  * before taking 30 coins for the trip back (area_karamja/scripts/customs_officer.rs2). The gangplanks
  * (general_use/scripts/gangplank.rs2) take the player on board and off; boarding is not sailing, and the plank says
- * whom to speak to. Pay-fare, which the 435 gives them both, skips the talk (and the search).
+ * whom to speak to. Pay-fare, which the 435 gives them both, skips the talk (and the search) once Pirate's Treasure is done.
  */
 
 const FARE = 30;
@@ -50,11 +50,17 @@ const sail = (player: Player, voyage: Voyage): Promise<void> => setSail(player, 
 /**
  * Pay-fare, the 435's third option on the sailors and the customs officer (OSRS's, since May 2006): no dialogue and
  * no search, the fare paid and the ship boarded at once, as an OSRS recording shows it (rune-js-research, rsprox
- * 1434). Short of the fare, the player says so in 2004Scape's words; no recording has that case.
+ * 1434). Short of the fare, the player says so in 2004Scape's words; no recording has that case. It is a reward of
+ * Pirate's Treasure: before the quest is done, the option is the talk, so the customs officer searches for rum.
  */
 const payFareTo =
-    (voyage: Voyage): npcInteractionActionHandler =>
-    async ({ player }) => {
+    (voyage: Voyage, talk: npcInteractionActionHandler): npcInteractionActionHandler =>
+    async details => {
+        const { player } = details;
+        if (!paysFareToKaramja(player)) {
+            await talk(details);
+            return;
+        }
         if (coinsHeld(player) < FARE) {
             await dialogue([player], [player => [SAD, "Oh dear, I don't actually seem to have enough money."]]);
             return;
@@ -262,8 +268,14 @@ export default {
     hooks: [
         { type: 'npc_interaction', npcs: SAILORS, options: 'talk-to', walkTo: true, handler: talkToSailor },
         { type: 'npc_interaction', npcs: CUSTOMS_OFFICER, options: 'talk-to', walkTo: true, handler: talkToCustomsOfficer },
-        { type: 'npc_interaction', npcs: SAILORS, options: 'pay-fare', walkTo: true, handler: payFareTo(TO_KARAMJA) },
-        { type: 'npc_interaction', npcs: CUSTOMS_OFFICER, options: 'pay-fare', walkTo: true, handler: payFareTo(TO_PORT_SARIM) },
+        { type: 'npc_interaction', npcs: SAILORS, options: 'pay-fare', walkTo: true, handler: payFareTo(TO_KARAMJA, talkToSailor) },
+        {
+            type: 'npc_interaction',
+            npcs: CUSTOMS_OFFICER,
+            options: 'pay-fare',
+            walkTo: true,
+            handler: payFareTo(TO_PORT_SARIM, talkToCustomsOfficer),
+        },
         ...GANGPLANKS.map(plank => ({
             type: 'object_interaction',
             objectIds: plank.object,

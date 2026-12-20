@@ -1,3 +1,4 @@
+import type { CacheRef } from '@engine/config/cache-refs';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { soundIds } from '@engine/world/config/sound-ids';
@@ -86,11 +87,26 @@ export const swingDoor = async (
 };
 
 /**
+ * How a door swings beyond the usual: a metal gate's leaf turns back a quarter when `mirrored`, as 2004Scape's
+ * `~open_and_close_metal_gate2` turns it, and plays its own `sound` (a sound id or key).
+ */
+export interface WalkThroughOptions {
+    mirrored?: boolean;
+    sound?: CacheRef;
+}
+
+/**
  * Takes the player through the door. `entering` is the guild script's own say, from {@link onDoorAxis}: a player
  * entering is put on the door's tile (and held there) and goes through to the tile it swings to; one leaving steps
  * onto the door's tile.
  */
-export const walkThroughDoor = async (player: Player, door: LandscapeObject, leafId: number, entering: boolean): Promise<void> => {
+export const walkThroughDoor = async (
+    player: Player,
+    door: LandscapeObject,
+    leafId: number,
+    entering: boolean,
+    { mirrored = false, sound = soundIds.openDoor }: WalkThroughOptions = {},
+): Promise<void> => {
     const doorTile = new Position(door.x, door.y, door.level);
     let destination = doorTile;
     if (entering) {
@@ -102,8 +118,8 @@ export const walkThroughDoor = async (player: Player, door: LandscapeObject, lea
         destination = new Position(door.x + dx, door.y + dy, door.level);
     }
     player.teleport(destination);
-    void swingDoor(player.instance, door, leafId);
-    player.playSound(soundIds.openDoor);
+    void swingDoor(player.instance, door, leafId, (door.orientation + (mirrored ? 3 : 1)) & 3);
+    player.playSound(sound);
 };
 
 /** A double door's two leaves: the closed left and right doors' object numbers, and the open leaf each swings to. */

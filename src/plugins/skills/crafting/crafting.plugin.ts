@@ -185,6 +185,21 @@ const inOven = async ({ player, item }: ItemOnObjectAction): Promise<void> => {
     }
 };
 
+/** Steel studs on a leather body or chaps. */
+const stud =
+    (piece: (typeof data.studded)[number]) =>
+    ({ player }: ItemOnItemAction): void => {
+        if (level(player) < piece.level) {
+            player.sendMessage(piece.tooLow);
+            return;
+        }
+        player.removeFirstItem(gameId(piece.leather));
+        player.removeFirstItem(gameId('rs:steel_studs'));
+        player.giveItem(piece.product);
+        player.skills.addExp('crafting', piece.xp);
+        player.sendMessage(piece.message);
+    };
+
 const pair = (a: string, b: string) => ({ item1: gameId(a), item2: gameId(b) });
 
 export default {
@@ -202,6 +217,10 @@ export default {
                     items: [pair('rs:ball_of_wool', piece.unstrung)],
                     handler: stringIt(piece),
                 }) as ItemOnItemActionHook,
+        ),
+        ...data.studded.map(
+            piece =>
+                ({ type: 'item_on_item', items: [pair('rs:steel_studs', piece.leather)], handler: stud(piece) }) as ItemOnItemActionHook,
         ),
         ...WATER.map(
             ([water, emptied]) =>

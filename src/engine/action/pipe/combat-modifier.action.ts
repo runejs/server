@@ -52,6 +52,9 @@ export interface CombatModifierAction {
     defender: Actor;
     multipliers: number[];
     bonuses: number[];
+    // The spell cast, by key, when the attack is a spell: content may treat one spell otherwise (only Magic Dart hurts
+    // a kurask)
+    spell?: string;
     /**
      * The swing lands whatever the defender rolls and whatever protects them (Verac's set): set by a hook at the
      * accuracy stage, and seen by the later stages of the same swing, so a protection prayer leaves it alone.

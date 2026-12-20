@@ -11,7 +11,8 @@ import * as data from '../../../../data/config/crafting.json';
 /**
  * Gold jewellery at a furnace (data/config/crafting.json, from Lost City 377, on the 435's own screen 446): a gold bar
  * on a furnace opens the screen, a row of seven for each mould held (gold, then sapphire to onyx, each shown when its
- * gem is held), and a link makes X, ten, five or one, three ticks at the furnace each.
+ * gem is held), and a link makes X, ten, five or one, three ticks at the furnace each. A silver bar opens the silver
+ * casting screen (438): symbols, sickle, lightning rod, tiara, silvthrill rod, demonic sigil and bolts, by mould.
  */
 
 const screen = data.jewellery;
@@ -102,6 +103,76 @@ const pickPiece = async ({ player, childId }: { player: Player; childId: number 
     }
 };
 
+const silver = data.silver;
+type SilverPiece = (typeof silver.items)[number];
+
+/** A silver bar on a furnace: the silver casting screen (438), each piece's model and its mould line hidden when held. */
+const openSilver = ({ player }: ItemOnObjectAction): void => {
+    silver.items.forEach((piece, index) => {
+        player.outgoingPackets.toggleWidgetVisibility(
+            silver.screen,
+            silver.mouldTexts.first + index * silver.mouldTexts.step,
+            holds(player, piece.mould),
+        );
+        player.outgoingPackets.setItemOnWidget(
+            silver.screen,
+            silver.models.first + index * silver.models.step,
+            gameId(piece.product),
+            MODEL_ZOOM,
+        );
+    });
+    player.interfaceState.openWidget(silver.screen, { slot: 'screen' });
+};
+
+const castSilver = (player: Player, piece: SilverPiece): boolean => {
+    if (!holds(player, piece.mould) || !player.inventory.has(gameId('rs:silver_bar'))) {
+        return false;
+    }
+    player.removeFirstItem(gameId('rs:silver_bar'));
+    player.giveItem({ itemId: gameId(piece.product), amount: piece.count });
+    player.skills.addExp('crafting', piece.xp);
+    player.sendMessage(`You make ${article(piece.name)}.`);
+    return true;
+};
+
+const pickSilver = async ({ player, childId }: { player: Player; childId: number }): Promise<void> => {
+    const offset = childId - silver.links.first;
+    const piece = silver.items[Math.floor(offset / silver.links.step)];
+    const asked = silver.amounts[offset % silver.links.step];
+    if (!piece || asked === undefined) {
+        return;
+    }
+    player.interfaceState.closeAllSlots();
+    if (!holds(player, piece.mould)) {
+        void player.sendMessage('You require a mould to make that.', true);
+        return;
+    }
+    if (level(player) < piece.level) {
+        void player.sendMessage(`You need at least level ${piece.level} Crafting to make that.`, true);
+        return;
+    }
+    let amount: number;
+    try {
+        amount = asked === 'X' ? await askHowMany(player) : (asked as number);
+    } catch {
+        return;
+    }
+    for (let made = 0; made < amount; made++) {
+        player.playAnimation(data.animations.oven);
+        player.playSound(data.sounds.furnace);
+        try {
+            await player.tickQueue.requestTicks({ ticks: silver.ticks, type: QueueType.WEAK });
+        } catch {
+            return;
+        }
+        if (!castSilver(player, piece)) {
+            return;
+        }
+    }
+};
+
+const silverLinks = silver.items.flatMap((_, index) => [0, 1, 2, 3].map(offset => silver.links.first + index * silver.links.step + offset));
+
 const links = screen.rows.flatMap(row =>
     Array.from({ length: row.items.length * row.links.step }, (_, offset) => row.links.first + offset),
 );
@@ -117,6 +188,20 @@ export default {
             handler: openJewellery,
         },
         { type: 'widget_interaction', widgetIds: screen.screen, childIds: links, handler: pickPiece },
+        {
+            type: 'item_on_object',
+            objectIds: [objectIds.furnace, 'rs:object/11666'],
+            itemIds: 'rs:silver_bar',
+            walkTo: true,
+            handler: openSilver,
+        },
+        { type: 'widget_interaction', widgetIds: silver.screen, childIds: silverLinks, handler: pickSilver },
+        {
+            type: 'button',
+            widgetId: silver.screen,
+            buttonIds: silverLinks,
+            handler: ({ player, buttonId }: { player: Player; buttonId: number }) => pickSilver({ player, childId: buttonId }),
+        },
         {
             type: 'button',
             widgetId: screen.screen,

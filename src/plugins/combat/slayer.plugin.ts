@@ -1,20 +1,29 @@
+import type { combatHitActionHandler } from '@engine/action/pipe/combat-hit.action';
 import type { combatModifierActionHandler } from '@engine/action/pipe/combat-modifier.action';
 import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.action';
 import type { npcAttackActionHandler } from '@engine/action/pipe/npc-attack.action';
 import type { npcDefeatActionHandler } from '@engine/action/pipe/npc-defeat.action';
 import { findItem } from '@engine/config/config-handler';
-import type { ContentPlugin } from '@engine/plugins/plugin.types';
+import type { ContentPlugin, PluginHook } from '@engine/plugins/plugin.types';
+import { random } from '@engine/util/rng';
+import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
+import type { Position } from '@engine/world/position';
 import table from '../../../data/config/slayer.json';
 import { setAttackRule } from './core/attack-rules';
-import { hitpointsOf, setHitpoints } from './core/combat-state';
+import { combatStateOf, hitpointsOf, isDying, setHitpoints } from './core/combat-state';
 import { die } from './core/death';
-import { drainCurrentStat, setStat } from './core/effects';
-import { queueHit } from './core/hits';
-import { npcAttacksOf } from './core/npc-attacks';
+import { baseLevelOf, drainCurrentStat, setStat } from './core/effects';
+import { dealDamage, queueHit } from './core/hits';
+import { npcAttacksOf, setNpcAttackRule } from './core/npc-attacks';
+import { npcDetailsOf } from './core/npc-details';
+import { fireProjectile, flightDistance } from './core/projectiles';
+import { freeTileAround } from './core/squares';
+import { turnOn } from './core/turn-on';
+import { protectsFrom } from './prayer/prayers';
 
 /**
  * Slayer as of late 2006 (gap 15): the monsters a player cannot fight below their Slayer level, by any means, and
@@ -100,11 +109,11 @@ const specterThroughPrayer: combatModifierActionHandler = action => {
 
 /**
  * Turoth and kurask take harm only from a leaf-bladed spear, broad arrows or Magic Dart (the 2007 Knowledge Base; the
- * sword, battleaxe and broad bolts came later): any other blow does nothing, and no source has a message for it.
- * Magic Dart needs the Slayer staff, so a spell counts with the staff wielded (another spell cast with it slips by).
+ * sword, battleaxe and broad bolts came later): any other blow does nothing, and no source has a message for it. Of
+ * spells only Magic Dart, as LC 377 skill_slayer (#148) has it; another spell cast with the Slayer staff does nothing.
  */
 const LEAF_BLADED = [...keysOf('rs:turoth'), ...keysOf('rs:kurask')];
-export const leafBladed: combatModifierActionHandler = ({ attacker, defender, combatType, multipliers }) => {
+export const leafBladed: combatModifierActionHandler = ({ attacker, defender, combatType, multipliers, spell }) => {
     if (!isPlayer(attacker) || !isNpc(defender) || !LEAF_BLADED.includes(defender.key)) {
         return;
     }
@@ -113,49 +122,283 @@ export const leafBladed: combatModifierActionHandler = ({ attacker, defender, co
     const allowed =
         (combatType === 'melee' && weapon === findItem('rs:leaf_bladed_spear')?.gameId) ||
         (combatType === 'ranged' && quiver === findItem('rs:broad_arrows')?.gameId) ||
-        (combatType === 'magic' && weapon === findItem('rs:slayer_staff')?.gameId);
+        (combatType === 'magic' && spell === 'rs:magic_dart');
     if (!allowed) {
         multipliers.push(0);
     }
 };
 
 /**
- * A gargoyle never dies to a blow: it stays standing at a hitpoint, and is finished with the rock hammer at 10 or
- * fewer (the 2007 wiki and OSRS's rock hammer page; OSRS's gargoyle page says 8). Recorded: "The gargoyle cracks
- * apart." (OSRS, 499 times), with 1520; too early, 2009scape's line (community).
+ * Slayer monsters no blow kills, finished with an item once weak enough (LC 377 skill_slayer (#148): gargoyle.rs2,
+ * rockslug.rs2, desert_lizard.rs2). A blow that would kill one leaves it standing at a hitpoint (a rockslug stops
+ * fighting, too); the item used on it at that many hitpoints or fewer finishes it, and used earlier the player is told
+ * so. Using it shows the same either way, and salt and icy water are used up either way.
+ * - Gargoyle, the rock hammer at 8 or fewer: recorded (research: 68 smashes at 1 to 8 hitpoints, none at 9 or 10; as
+ *   OSRS's gargoyle page and LC's gargoyle.rs2:8, against the 2007 wiki's 10). "The gargoyle cracks apart." is
+ *   recorded (OSRS, 499 times); the line too early is 2009scape's and LC's. The player pounds (401) with
+ *   warhammer_crush (2567); the crack turns it into the broken gargoyle (1611), which dies with its own gargoyle_boom
+ *   (1520, on the broken model's skeleton, not the whole gargoyle's) and is gone two ticks on (recorded; LC's 5): its
+ *   config's death_ticks.
+ * - Rockslug, a bag of salt at 4 or fewer: the player sprinkles (1574) with the salt over them (327, at 92) and
+ *   sprinkle_salt (2719).
+ * - Lizards, the ice cooler (LC's slayer_icy_water) at 4 or fewer: the player throws (2779) and the water splashes on
+ *   the lizard (456), with slayer_throwbucket (2716).
  */
-const GARGOYLES = keysOf('rs:gargoyle');
-const HAMMER_AT = 10;
-const CRACK_APART = 1520;
-// Gargoyles the rock hammer has finished, which then may die
-const hammered = new WeakSet<Npc>();
-export const gargoyleStands: npcDefeatActionHandler = ({ npc, spare }) => {
-    if (hammered.has(npc)) {
+interface Finisher {
+    item: string;
+    at: number;
+    usedUp: boolean;
+    tooEarly: string;
+    finished: string;
+    playerAnimation: number;
+    sound: number;
+    playerGraphic?: { id: number; height: number };
+    npcGraphic?: { id: number; height: number; delay: number };
+    // What it turns into as it dies
+    broken?: string;
+    // Spared, it stops fighting
+    standsDown?: boolean;
+}
+const FINISHERS: [string[], Finisher][] = [
+    [
+        keysOf('rs:gargoyle'),
+        {
+            item: 'rs:rock_hammer',
+            at: 8,
+            usedUp: false,
+            tooEarly: "The gargoyle isn't weak enough to be harmed by the hammer.",
+            finished: 'The gargoyle cracks apart.',
+            playerAnimation: 401,
+            sound: 2567,
+            broken: 'rs:gargoyle:1611',
+        },
+    ],
+    [
+        keysOf('rs:rockslug'),
+        {
+            item: 'rs:bag_of_salt',
+            at: 4,
+            usedUp: true,
+            tooEarly: "The rockslug isn't weak enough to be affected by the salt.",
+            finished: 'The rockslug shrivels up and dies.',
+            playerAnimation: 1574,
+            sound: 2719,
+            playerGraphic: { id: 327, height: 92 },
+            standsDown: true,
+        },
+    ],
+    [
+        [...keysOf('rs:desert_lizard'), ...keysOf('rs:small_lizard'), ...keysOf('rs:lizard')],
+        {
+            item: 'rs:ice_cooler',
+            at: 4,
+            usedUp: true,
+            tooEarly: "The lizard isn't weak enough to be affected by the icy water.",
+            finished: 'The lizard shudders and collapses from the freezing water.',
+            playerAnimation: 2779,
+            sound: 2716,
+            npcGraphic: { id: 456, height: 0, delay: 1 },
+        },
+    ],
+];
+const finisherOf = (npc: Npc): Finisher | undefined => FINISHERS.find(([keys]) => keys.includes(npc.key))?.[1];
+// Those an item has finished, which then may die
+const finished = new WeakSet<Npc>();
+export const standsAtAHitpoint: npcDefeatActionHandler = ({ npc, spare }) => {
+    if (finished.has(npc)) {
         return;
     }
     spare();
     setHitpoints(npc, 1);
+    if (finisherOf(npc)?.standsDown) {
+        combatStateOf(npc).target = null;
+    }
 };
-export const rockHammer: itemOnNpcActionHandler = ({ player, npc }) => {
-    if (hitpointsOf(npc) > HAMMER_AT) {
-        player.sendMessage("The gargoyle isn't weak enough to be harmed by the hammer.");
+export const finishWithItem: itemOnNpcActionHandler = ({ player, npc }) => {
+    const finisher = finisherOf(npc);
+    if (!finisher) {
         return;
     }
-    player.sendMessage('The gargoyle cracks apart.');
-    hammered.add(npc);
-    npc.playAnimation(CRACK_APART);
+    if (finisher.usedUp && player.removeFirstItem(finisher.item) === -1) {
+        return;
+    }
+    player.playAnimation(finisher.playerAnimation);
+    player.playSound(finisher.sound);
+    if (finisher.playerGraphic) player.playGraphics({ id: finisher.playerGraphic.id, delay: 0, height: finisher.playerGraphic.height });
+    if (finisher.npcGraphic)
+        npc.playGraphics({ id: finisher.npcGraphic.id, delay: finisher.npcGraphic.delay, height: finisher.npcGraphic.height });
+    if (hitpointsOf(npc) > finisher.at) {
+        player.sendMessage(finisher.tooEarly);
+        return;
+    }
+    player.sendMessage(finisher.finished);
+    finished.add(npc);
+    if (finisher.broken) {
+        npc.changeType(finisher.broken);
+    }
     void die(npc, player);
+};
+
+/**
+ * A banshee, cockatrice or basilisk at a player without what protects them (LC 377 skill_slayer (#148): banshee.rs2,
+ * cockatrice.rs2, basilisk.rs2): from up to 5 tiles, every 4 ticks, no roll. It hits a share of the player's base
+ * Hitpoints, rounded down, nothing under Protect from Melee, and drains a share of their current levels, rounded down,
+ * whether or not the prayer is up; the hit lands at once, not with the projectile. With the item it closes in and
+ * strikes as any other (its melee, the wiki's). Its gaze is the magic attack in its config, the only one it uses at an
+ * unprotected player and never at a protected one (an attack rule); the flight is LC's, which LC marks TODO (GUESS).
+ */
+interface Gaze {
+    protection: string;
+    // Of base Hitpoints
+    damagePercent: number;
+    // Of current levels: Attack, Strength, Ranged and Magic; Defence and Prayer; Agility
+    drains: { offence: number; defence: number; agility: number };
+    sound: number;
+    // On the player, as the banshee's screech makes their ears bleed
+    playerAnimation?: number;
+}
+const GAZE_TICKS = 4;
+const GAZES: [string[], Gaze][] = [
+    // The sound: LC plays banshee_attack_earmuffs (283) for both; banshee_attack (282) unmuffled is a GUESS by name
+    [
+        keysOf('rs:banshee'),
+        {
+            protection: 'rs:ear_muffs',
+            damagePercent: 10,
+            drains: { offence: 20, defence: 10, agility: 0 },
+            sound: 282,
+            playerAnimation: 1572,
+        },
+    ],
+    [
+        keysOf('rs:cockatrice'),
+        { protection: 'rs:mirror_shield', damagePercent: 12, drains: { offence: 40, defence: 20, agility: 20 }, sound: 363 },
+    ],
+    // basilisk_attack2, which LC plays for the gaze rather than its attack sound
+    [
+        keysOf('rs:basilisk'),
+        { protection: 'rs:mirror_shield', damagePercent: 13, drains: { offence: 60, defence: 30, agility: 30 }, sound: 288 },
+    ],
+];
+const gazeOf = (npc: Npc): Gaze | undefined => GAZES.find(([keys]) => keys.includes(npc.key))?.[1];
+const unprotected = (target: Actor, gaze: Gaze): target is Player => isPlayer(target) && !wears(target, gaze.protection);
+
+// At a player without the item only its gaze, at one with it only its melee
+setNpcAttackRule('slayer_gaze', (npc, target, attack) => {
+    const gaze = gazeOf(npc);
+    if (!gaze || !isPlayer(target)) {
+        return true;
+    }
+    return (attack.type === 'magic') === unprotected(target, gaze);
+});
+
+const gazeTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
+    const gaze = gazeOf(npc);
+    if (!gaze || !unprotected(target, gaze)) {
+        return;
+    }
+    const attack = npcAttacksOf(npc).find(each => each.type === 'magic');
+    replace(
+        () => {
+            if (attack?.animation !== undefined) npc.playAnimation(attack.animation);
+            if (gaze.playerAnimation !== undefined) target.playAnimation(gaze.playerAnimation);
+            if (attack?.projectile?.travel !== undefined && attack.projectile.profile) {
+                fireProjectile(npc, target, attack.projectile.travel, flightDistance(npc, target), attack.projectile.profile);
+            }
+            npc.playSound(gaze.sound);
+            const damage = protectsFrom(target, 'melee') ? 0 : Math.floor((baseLevelOf(target, 'hitpoints') * gaze.damagePercent) / 100);
+            for (const skill of ['attack', 'strength', 'ranged', 'magic'] as const) drainCurrentStat(target, skill, 0, gaze.drains.offence);
+            for (const skill of ['defence', 'prayer'] as const) drainCurrentStat(target, skill, 0, gaze.drains.defence);
+            if (gaze.drains.agility > 0) drainCurrentStat(target, 'agility', 0, gaze.drains.agility);
+            dealDamage(target, { damage, source: npc });
+        },
+        { speed: GAZE_TICKS },
+    );
+};
+
+/**
+ * An abyssal demon struck (LC 377 skill_slayer (#148), abyssal_demon.rs2): each hit that lands and leaves it standing,
+ * nothing included, may teleport it, one time in six, to a free tile beside the player; failing that, one time in
+ * three, the player to a free tile beside it. Its teleport graphic (409) where it leaves and where it lands, or on the
+ * player, with grim_reaper_appear (2398).
+ */
+const ABYSSAL_DEMONS = keysOf('rs:abyssal_demon');
+const DEMON_TELEPORT = 409;
+const DEMON_TELEPORT_SOUND = 2398;
+const abyssalTeleport: combatHitActionHandler = ({ source, target }) => {
+    if (!isNpc(target) || !source || !isPlayer(source) || isDying(target) || hitpointsOf(target) <= 0) {
+        return;
+    }
+    if (random() < 1 / 6) {
+        const to = freeTileAround(target, source.position, 1, 1);
+        if (!to) return;
+        target.instance.playGraphic(target.position.copy(), DEMON_TELEPORT);
+        source.playSound(DEMON_TELEPORT_SOUND);
+        target.teleport(to);
+        target.instance.playGraphic(to.copy(), DEMON_TELEPORT);
+    } else if (random() < 1 / 3) {
+        const to = freeTileAround(source, target.position, 1, 1);
+        if (!to) return;
+        source.playGraphics({ id: DEMON_TELEPORT, delay: 0, height: 0 });
+        source.playSound(DEMON_TELEPORT_SOUND);
+        source.teleport(to);
+    }
+};
+
+/**
+ * A nechryael's turn (LC 377 skill_slayer (#148), necharyael.rs2): three times in fifty it summons a death spawn rather
+ * than striking ("18 times in 300 testing on OSRS", LC's note). It raises its arms (1529) with its attack sound, and the
+ * spawn rises through its portal (333, at 92) on a free tile one or two from it that isn't the player's, sets upon the
+ * player, and is gone after 100 ticks. Its next turn comes four ticks on.
+ */
+const NECHRYAELS = keysOf('rs:nechryael');
+const SUMMON_CHANCE = 3 / 50;
+const BRING_DEAD = 1529;
+const SPAWN = 'rs:death_spawn';
+const SPAWN_PORTAL = 333;
+const SPAWN_LIFE_TICKS = 100;
+const SUMMON_TICKS = 4;
+const nechryaelTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
+    if (!isPlayer(target) || random() >= SUMMON_CHANCE) {
+        return;
+    }
+    replace(
+        async () => {
+            let at: Position | null = null;
+            for (let i = 0; i < 10 && (!at || at.equals(target.position)); i++) {
+                at = freeTileAround(npc, npc.position, 1, 2);
+            }
+            npc.playAnimation(BRING_DEAD);
+            const sound = npcDetailsOf(npc)?.combat?.sounds?.attack;
+            if (sound !== undefined) npc.playSound(sound);
+            if (!at || at.equals(target.position)) return;
+            const spawn = await activeWorld.spawnNpc(SPAWN, at, 'SOUTH', 0, npc.instance, { respawn: false });
+            if (!spawn) return;
+            npc.instance.playGraphic(at.copy(), SPAWN_PORTAL, 92);
+            turnOn(spawn, target);
+            void spawn.tickQueue.requestTicks({ ticks: SPAWN_LIFE_TICKS }).then(
+                () => spawn.exists && spawn.despawn(),
+                () => undefined,
+            );
+        },
+        { speed: SUMMON_TICKS },
+    );
 };
 
 const plugin: ContentPlugin = {
     pluginId: 'rs:slayer',
     hooks: [
+        { type: 'npc_attack', npcs: GAZES.flatMap(([keys]) => keys), handler: gazeTurn },
+        { type: 'npc_attack', npcs: NECHRYAELS, handler: nechryaelTurn },
+        { type: 'combat_hit', targets: 'npc', npcs: ABYSSAL_DEMONS, handler: abyssalTeleport },
         { type: 'npc_attack', npcs: DUST_DEVILS, handler: dustDevilTurn },
         { type: 'npc_attack', npcs: SPECTERS, handler: specterTurn },
         { type: 'combat_modifier', stages: ['accuracy', 'maxHit'], combatTypes: 'magic', handler: specterThroughPrayer },
         { type: 'combat_modifier', stages: 'damage', handler: leafBladed },
-        { type: 'npc_defeat', npcs: GARGOYLES, handler: gargoyleStands },
-        { type: 'item_on_npc', npcs: GARGOYLES, itemIds: 'rs:rock_hammer', walkTo: true, handler: rockHammer },
+        ...FINISHERS.flatMap(([keys, finisher]): PluginHook[] => [
+            { type: 'npc_defeat', npcs: keys, handler: standsAtAHitpoint },
+            { type: 'item_on_npc', npcs: keys, itemIds: finisher.item, walkTo: true, handler: finishWithItem },
+        ]),
     ],
 };
 

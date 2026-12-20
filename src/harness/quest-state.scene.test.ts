@@ -101,7 +101,8 @@ describe("a quest's state across a relog", () => {
         });
 
         it("leaves Demon Slayer's line to Demon Slayer", () => {
-            expect(Object.values<Quest>(questMap).filter(quest => quest.questTabId === DEMON_SLAYER_LINE)).toEqual([]);
+            const onTheLine = Object.values<Quest>(questMap).filter(quest => quest.questTabId === DEMON_SLAYER_LINE);
+            expect(onTheLine.map(quest => quest.id)).toEqual(['rs:demon_slayer']);
         });
     });
 

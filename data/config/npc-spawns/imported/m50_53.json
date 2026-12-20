@@ -7,13 +7,6 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:gypsy_aris",
-        "spawn_x": 3203,
-        "spawn_y": 3424,
-        "movement_radius": 5,
-        "face": "SOUTH"
-    },
-    {
         "npc": "rs:thessalia",
         "spawn_x": 3204,
         "spawn_y": 3417,
