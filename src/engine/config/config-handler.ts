@@ -63,6 +63,7 @@ import {
 import { type Song, SongRegistry, loadAddedSongs } from './song-registry';
 import { MusicPlaces, MusicPlacesFileSchema, loadMusicPlaces } from '@engine/world/sound/music-places';
 import { JingleEvents, JinglesFileSchema, namedGameJingles } from '@engine/world/sound/jingles';
+import { SoundNames } from '@engine/config/sound-names';
 import type { Position } from '@engine/world/position';
 import type { LandscapeObject, NpcConfig, ObjectConfig, XteaRegion } from '@runejs/filestore';
 import { loadXteaRegionFiles } from '@runejs/filestore';
@@ -356,6 +357,8 @@ export let kindRegistries: Record<CacheKind, KindRegistry>;
 export let modCacheGroups: ModCacheGroups = emptyModCacheGroups();
 /** Resolves a config's model, sequence, varbit or varp references (cache-refs), once the kinds are numbered. */
 let cacheRef: RefResolver = nativeRefsOnly;
+/** Jagex's names for the 435's sound effects (sound-names.ts): `rs:sound/<name>` in configs and hooks. */
+export let soundNames = new SoundNames(new Map());
 
 export function saveKindRegistriesIfDirty(): void {
     for (const registry of Object.values(kindRegistries ?? {})) {
@@ -466,7 +469,8 @@ export async function loadGameConfigurations(): Promise<void> {
         .filter((files): files is ModCacheFiles => files !== null);
     modCacheGroups = numberModCacheFiles(modCacheFiles, kindRegistries);
     saveKindRegistriesIfDirty();
-    cacheRef = kindRefResolver(kindRegistries);
+    soundNames = SoundNames.load(dataPath('config', 'registry', 'sound-names.json'));
+    cacheRef = kindRefResolver(kindRegistries, { sounds: soundNames });
 
     // In CI the registry is read-only: an item without a committed id is an error there, not a new assignment.
     itemRegistry = ItemRegistry.load(itemRegistryPath(), registryOptionsFromEnv());
@@ -726,7 +730,7 @@ export const findObject = (objectId: number): ObjectConfig | null => {
 
 /**
  * A sound effect's id as code plays it: a number is an id already (the 435's, or one a config's key resolved to), a key
- * a mod's (`gwd:godwars_bandos_avatar_death`) or the 435's by number (`rs:sound/71`). Throws, saying why, for a key that
+ * a mod's (`gwd:godwars_bandos_avatar_death`) or the 435's by name (`rs:sound/iron_door_open`) or number (`rs:sound/71`). Throws, saying why, for a key that
  * names no sound. Configs are checked as they load (cache-refs), where a number may only be the 435's.
  */
 export const soundId = (sound: CacheRef, where: string = 'A sound'): number => (typeof sound === 'number' ? sound : cacheRef('sounds', sound, where));

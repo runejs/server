@@ -111,9 +111,16 @@ name the same key again, without a `cache` block, to add the server's facts (com
 Configs name cache content by reference: a number names one of the game's own (`7018` only where the game has it), a
 key names a mod's (`gwd:general_graardor_attack`), and `rs:<kind>/<number>` names one of the game's in a key's place
 (`rs:model/1234`, `rs:sequence/808`, `rs:spotanim/85`, `rs:sound/71`). Sound effects are named so wherever a config
-names one: an NPC's `combat.sounds` and its attacks' `miss_sound` and `impact_sound`, a weapon's `attack_sound`, an
-object's `ambient_sound` and `random_sounds`. Hooks play one by number or key too (`player.playSound`,
-`npc.playSound`, `world.playLocationSound`).
+names one: an NPC's `combat.sounds` and its attacks' `sound`, `miss_sound` and `impact_sound`, a weapon's
+`attack_sound`, an object's `ambient_sound` and `random_sounds`. Hooks play one by number or key too
+(`player.playSound`, `npc.playSound`, `world.playLocationSound`).
+
+The game's own sounds also have Jagex's names, `rs:sound/<name>`: `rs:sound/iron_door_open` is 71,
+`rs:sound/goblin_attack` 469 (`data/config/registry/sound-names.json`, built by `npm run sounds:names` from gamevals'
+names checked against Lost City 377's synths by their bytes; the few the two disagree on are on its review list,
+unnamed). **New content names sounds by key, not number**: a number says nothing of what it is, and a wrong one goes
+unseen (a door's "gong" that is `iron_door_open`). Numbers already written stay until their owners edit them;
+`npm run sounds:audit` lists each with its name, so a reviewer can spot a wrong one.
 
 ## hooks/
 
