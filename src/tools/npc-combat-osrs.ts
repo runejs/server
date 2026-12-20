@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from 'fs';
 import { join, relative } from 'path';
+import combatSpells from '../../data/config/combat-spells.json';
 import { type Definition, read2004scapeNpcs, readPack, walk } from './npc-combat-import';
 import { OSRS_NAMES } from './slayer-levels';
 
@@ -234,6 +235,12 @@ const GNOME_ARROW = {
     },
 } as const;
 const GNOME_SOUNDS = { attack: 2693, defend: 455, death: 454 };
+
+/** Whether a spell lowers a stat and does no damage (a curse in combat-spells.json: a drain, no max hit). */
+const curseSpell = (key: string | undefined): boolean => {
+    const spell = key ? combatSpells.spells.find(each => each.key === key) : undefined;
+    return spell !== undefined && 'drain' in spell && !('maxHit' in spell) && !('maxHitFromLevel' in spell);
+};
 
 const CAPTURED: Record<string, CapturedNpc> = {
     // cap3276: fireballs 448 three ticks after 2656 (the 90 cycles of that wait are the delay), 2+8 per tile; launch
@@ -1302,7 +1309,8 @@ export const importOsrsCombat = (
                         ...attack,
                         max_from: undefined,
                         weight: weight ?? 1,
-                        max_hit: maxHitFor(row, attack.max_from ?? style),
+                        // A curse does no damage: its spell lowers a stat, and a max hit would roll hidden damage
+                        max_hit: curseSpell(attack.spell) ? undefined : maxHitFor(row, attack.max_from ?? style),
                     }),
                 ),
                 aggressive: aggressive ? true : undefined,
