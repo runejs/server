@@ -279,6 +279,17 @@ interface TextDialogueAction extends DialogueAction {
 interface ItemDialogueAction extends DialogueAction {
     itemId: number;
     lines: string[];
+    look?: ItemBoxLook;
+}
+
+/**
+ * How an item box draws its item (RuneScript's ~objbox scale, x, y): the scale it is drawn at, and how far it is moved
+ * from where the box lays it. `item => [key, text, { scale: 250, y: 16 }]`.
+ */
+export interface ItemBoxLook {
+    scale?: number;
+    x?: number;
+    y?: number;
 }
 
 interface TitledTextDialogueAction extends DialogueAction {
@@ -418,7 +429,7 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
         } else if (dialogueType === 'item') {
             // Text beside a picture of an item, four lines to a box.
 
-            const [item, text]: [number | string, string] = dialogueAction();
+            const [item, text, look]: [number | string, string, ItemBoxLook?] = dialogueAction();
             const itemId = typeof item === 'number' ? item : findItem(item)?.gameId;
             if (itemId === undefined) {
                 logger.error(`Item dialogue names an unknown item: ${item}`);
@@ -427,7 +438,7 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
 
             const lines = wrapDialogueText(text, 'ACTOR');
             for (let start = 0; start < lines.length; start += 4) {
-                parsedDialogueTree.push({ itemId, lines: lines.slice(start, start + 4), tag, type: 'ITEM' } as ItemDialogueAction);
+                parsedDialogueTree.push({ itemId, lines: lines.slice(start, start + 4), tag, type: 'ITEM', look } as ItemDialogueAction);
             }
         } else if (dialogueType === 'titled') {
             // Text-only dialogue (no option to continue).
@@ -600,11 +611,13 @@ async function runDialogueAction(
         if (tag === undefined || dialogueAction.tag === tag) {
             tag = undefined;
 
-            const { itemId, lines } = dialogueAction as ItemDialogueAction;
+            const { itemId, lines, look } = dialogueAction as ItemDialogueAction;
             const widget = itemWidgets[lines.length - 1];
             widgetId = widget.widgetId;
 
-            player.outgoingPackets.setItemOnWidget(widgetId, 0, itemId, itemDialogueZoom);
+            player.outgoingPackets.setItemOnWidget(widgetId, 0, itemId, look?.scale ?? itemDialogueZoom);
+            // Sent with every box: the client keeps an item's move for the next box on the same interface
+            player.outgoingPackets.moveWidgetChild(widgetId, 0, look?.x ?? 0, look?.y ?? 0);
             lines.forEach((line, index) => player.outgoingPackets.updateWidgetString(widgetId, widget.lineChildren[index], line));
         }
     } else if (dialogueAction.type === 'TITLED') {
