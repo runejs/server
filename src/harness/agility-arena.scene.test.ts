@@ -81,6 +81,20 @@ describe("Brimhaven's Agility Arena", () => {
         expect((await player.look(0)).interfaces.walkable).toBe(5);
     });
 
+    it('keeps a player who falls to the floor below in the arena: the overlay up and the fee still paid', async () => {
+        // A fall drops the player three levels, onto the arena's lower floor (the obstacles' dropBelow)
+        const PAID = 1 << 1;
+        const paidBefore = ((self().savedMetadata.agilityArena as number) & PAID) !== 0;
+        const { x, y } = self().position;
+        self().teleport(new Position(x, y, 0));
+        await time.advance(2);
+        expect(paidBefore).toBe(true);
+        expect(((self().savedMetadata.agilityArena as number) & PAID) !== 0).toBe(true);
+        expect((await player.look(0)).interfaces.walkable).toBe(5);
+        self().teleport(new Position(x, y, 3));
+        await time.advance(2);
+    });
+
     it("gives no ticket for the first pillar of a run, and one for the next, the arrow's", async () => {
         const [first, second] = [0, 1];
         arena().movePillar(first);
@@ -176,7 +190,8 @@ describe("Brimhaven's Agility Arena", () => {
         });
 
         it('jumps from pillar top to pillar top', async () => {
-            expect(await cross([2761, 9548, 3], 3578, [2761, 9549], 'Jump-on', [2761, 9554, 3])).toBeCloseTo(18);
+            // Seven jumps: onto the first pillar, and on to the platform beyond the last
+            expect(await cross([2761, 9548, 3], 3578, [2761, 9549], 'Jump-on', [2761, 9555, 3])).toBeCloseTo(18);
         });
 
         it('swings on a rope', async () => {

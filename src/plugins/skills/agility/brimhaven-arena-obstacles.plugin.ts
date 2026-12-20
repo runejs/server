@@ -127,7 +127,10 @@ const ropeswing = ({ player, object, position }: ObjectInteractionAction) => {
     });
 };
 
-/** A run of six jumps from pillar top to pillar top, the way the first is from the player. */
+/**
+ * A run of seven jumps, onto the first pillar and from pillar top to pillar top to the far side, the way the first is
+ * from the player: two, the footing roll, then five more (Lost City 377's agilityarena.rs2; OSRS records seven).
+ */
 const pillarTops = ({ player, position }: ObjectInteractionAction) =>
     onObstacle(player, async () => {
         await pDelay(0);
@@ -150,7 +153,7 @@ const pillarTops = ({ player, position }: ObjectInteractionAction) =>
             dealDamage(player, { damage: arenaFall(player) });
             return;
         }
-        for (let left = 0; left < 4; left++) {
+        for (let left = 0; left < 5; left++) {
             await jump();
         }
         player.skills.addExp('agility', XP.pillars);
