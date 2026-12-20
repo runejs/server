@@ -44,10 +44,10 @@ enum EmoteAnimation {
     UNKOWN_CREATURE_2LINE = 559,
     UNKOWN_CREATURE_3LINE = 560,
     UNKOWN_CREATURE_4LINE = 561,
-    VERY_SAD1LINE = 562,
-    VERY_SAD2LINE = 563,
-    VERY_SAD3LINE = 564,
-    VERY_SAD4LINE = 565,
+    VERY_SAD_1LINE = 562,
+    VERY_SAD_2LINE = 563,
+    VERY_SAD_3LINE = 564,
+    VERY_SAD_4LINE = 565,
     SINGLE_WORD = 566,
     HAPPY_1LINE = 567,
     HAPPY_2LINE = 568,
@@ -107,6 +107,16 @@ enum EmoteAnimation {
 }
 
 const nonLineEmotes = [Emote.BLANK_STARE, Emote.SINGLE_WORD, Emote.EVIL_STARE, Emote.LAUGH_EVIL];
+
+/** The chathead animation for a mood said over a page of so many lines (1-4); every mood has one. */
+export const emoteAnimation = (emote: Emote, lines: number): number => {
+    const key = nonLineEmotes.indexOf(emote) !== -1 ? emote : `${emote}_${lines}LINE`;
+    const animation = EmoteAnimation[key as keyof typeof EmoteAnimation];
+    if (animation === undefined) {
+        throw new Error(`No chathead animation for ${key}.`);
+    }
+    return animation;
+};
 const playerWidgetIds = [64, 65, 66, 67];
 const npcWidgetIds = [241, 242, 243, 244];
 const optionWidgetIds = [228, 230, 232, 234, 235];
@@ -126,6 +136,18 @@ const itemWidgets = [
 /** How large the item is drawn, in percent of its inventory size. */
 const itemDialogueZoom = 150;
 export const itemDialogueWidgetIds = itemWidgets.map(widget => widget.widgetId);
+
+/** Whether a chatbox interface is one of a conversation's boxes (a chathead, a choice, a message box), not a level-up. */
+export const isConversationBox = (widgetId: number): boolean =>
+    [
+        ...playerWidgetIds,
+        ...npcWidgetIds,
+        ...optionWidgetIds,
+        ...continuableTextWidgetIds,
+        ...textWidgetIds,
+        titledTextWidgetId,
+        ...itemDialogueWidgetIds,
+    ].includes(widgetId);
 
 /**
  * Wraps dialogue text into multiple lines.
@@ -467,8 +489,7 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
             // each with the head animation for its own number of lines. (It used to carry the rest into the next
             // entry, which put it on another speaker's page, or lost it when the next entry was a choice.)
             for (const lines of dialoguePages(wrapDialogueText(text, 'ACTOR'))) {
-                const animation =
-                    nonLineEmotes.indexOf(emote) !== -1 ? EmoteAnimation[emote] : EmoteAnimation[`${emote}_${lines.length}LINE`];
+                const animation = emoteAnimation(emote, lines.length);
                 if (dialogueType !== 'player') {
                     const npcDialogueAction: NpcDialogueAction = {
                         npcId: npc as number,
