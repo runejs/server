@@ -117,5 +117,12 @@
         "spawn_y": 2651,
         "movement_radius": 5,
         "face": "SOUTH"
+    },
+    {
+        "npc": "rs:warrior:1318",
+        "spawn_x": 2685,
+        "spawn_y": 2685,
+        "movement_radius": 5,
+        "face": "SOUTH"
     }
 ]

@@ -6,5 +6,133 @@
         "spawn_level": 3,
         "movement_radius": 5,
         "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat:2482",
+        "spawn_x": 2755,
+        "spawn_y": 9548,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat:2482",
+        "spawn_x": 2756,
+        "spawn_y": 9541,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat:2482",
+        "spawn_x": 2757,
+        "spawn_y": 9589,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat:2482",
+        "spawn_x": 2758,
+        "spawn_y": 9552,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat:2482",
+        "spawn_x": 2763,
+        "spawn_y": 9540,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat:2482",
+        "spawn_x": 2764,
+        "spawn_y": 9596,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat:2482",
+        "spawn_x": 2765,
+        "spawn_y": 9586,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat:2482",
+        "spawn_x": 2766,
+        "spawn_y": 9551,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat:2482",
+        "spawn_x": 2782,
+        "spawn_y": 9540,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat:2482",
+        "spawn_x": 2788,
+        "spawn_y": 9540,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat:2482",
+        "spawn_x": 2789,
+        "spawn_y": 9548,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat:2482",
+        "spawn_x": 2793,
+        "spawn_y": 9538,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat:2482",
+        "spawn_x": 2794,
+        "spawn_y": 9595,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat:2482",
+        "spawn_x": 2800,
+        "spawn_y": 9596,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat:2482",
+        "spawn_x": 2801,
+        "spawn_y": 9594,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat:2482",
+        "spawn_x": 2811,
+        "spawn_y": 9590,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
     }
 ]

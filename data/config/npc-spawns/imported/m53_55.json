@@ -266,6 +266,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:bat",
+        "spawn_x": 3445,
+        "spawn_y": 3526,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:bloodveld:1619",
         "spawn_x": 3409,
         "spawn_y": 3571,

@@ -84,6 +84,14 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:rewards_guardian",
+        "spawn_x": 3362,
+        "spawn_y": 3318,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:charmed_warrior:3106",
         "spawn_x": 3363,
         "spawn_y": 3307,

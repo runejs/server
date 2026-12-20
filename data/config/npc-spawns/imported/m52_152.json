@@ -68,5 +68,12 @@
         "spawn_y": 9754,
         "movement_radius": 5,
         "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton",
+        "spawn_x": 3384,
+        "spawn_y": 9747,
+        "movement_radius": 5,
+        "face": "SOUTH"
     }
 ]

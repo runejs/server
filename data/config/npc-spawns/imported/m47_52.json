@@ -7,6 +7,20 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:banker",
+        "spawn_x": 3010,
+        "spawn_y": 3353,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker",
+        "spawn_x": 3011,
+        "spawn_y": 3353,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:gardener:3234",
         "spawn_x": 3011,
         "spawn_y": 3386,
@@ -18,6 +32,34 @@
         "spawn_x": 3012,
         "spawn_y": 3337,
         "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker",
+        "spawn_x": 3012,
+        "spawn_y": 3353,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker",
+        "spawn_x": 3013,
+        "spawn_y": 3353,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker",
+        "spawn_x": 3014,
+        "spawn_y": 3353,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker",
+        "spawn_x": 3015,
+        "spawn_y": 3353,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

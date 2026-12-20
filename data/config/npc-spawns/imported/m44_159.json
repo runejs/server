@@ -56,6 +56,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:dromunds_cat",
+        "spawn_x": 2835,
+        "spawn_y": 10226,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:banker:2163",
         "spawn_x": 2836,
         "spawn_y": 10205,

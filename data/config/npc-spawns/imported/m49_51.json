@@ -49,6 +49,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:millie_miller",
+        "spawn_x": 3168,
+        "spawn_y": 3307,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:duck",
         "spawn_x": 3169,
         "spawn_y": 3270,
@@ -67,6 +74,20 @@
         "spawn_x": 3171,
         "spawn_y": 3326,
         "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:duckling",
+        "spawn_x": 3172,
+        "spawn_y": 3271,
+        "movement_radius": 35,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:duckling",
+        "spawn_x": 3173,
+        "spawn_y": 3271,
+        "movement_radius": 35,
         "face": "SOUTH"
     },
     {
@@ -164,6 +185,27 @@
         "npc": "rs:cow",
         "spawn_x": 3197,
         "spawn_y": 3320,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep",
+        "spawn_x": 3198,
+        "spawn_y": 3265,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep",
+        "spawn_x": 3198,
+        "spawn_y": 3272,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spy_penguin_sheep",
+        "spawn_x": 3199,
+        "spawn_y": 3267,
         "movement_radius": 5,
         "face": "SOUTH"
     },

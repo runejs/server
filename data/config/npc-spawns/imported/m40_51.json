@@ -329,6 +329,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:monkey:1463",
+        "spawn_x": 2605,
+        "spawn_y": 3281,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:pit_scorpion",
         "spawn_x": 2606,
         "spawn_y": 3271,
@@ -392,6 +399,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:parrots",
+        "spawn_x": 2612,
+        "spawn_y": 3287,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:woman:25",
         "spawn_x": 2612,
         "spawn_y": 3316,
@@ -402,6 +416,13 @@
         "npc": "rs:jerico",
         "spawn_x": 2612,
         "spawn_y": 3324,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:parrots",
+        "spawn_x": 2613,
+        "spawn_y": 3287,
         "movement_radius": 5,
         "face": "SOUTH"
     },

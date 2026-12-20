@@ -92,6 +92,13 @@
     },
     {
         "npc": "rs:goblin_with_spear",
+        "spawn_x": 2574,
+        "spawn_y": 3446,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_spear",
         "spawn_x": 2576,
         "spawn_y": 3436,
         "movement_radius": 15,

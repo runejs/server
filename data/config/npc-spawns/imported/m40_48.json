@@ -154,6 +154,20 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:banker",
+        "spawn_x": 2615,
+        "spawn_y": 3092,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker",
+        "spawn_x": 2615,
+        "spawn_y": 3094,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:imp",
         "spawn_x": 2616,
         "spawn_y": 3126,

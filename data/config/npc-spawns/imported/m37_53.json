@@ -441,6 +441,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:butterfly:154",
+        "spawn_x": 2423,
+        "spawn_y": 3399,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:gnome",
         "spawn_x": 2423,
         "spawn_y": 3426,
@@ -613,6 +620,14 @@
         "spawn_x": 2424,
         "spawn_y": 3442,
         "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_troop",
+        "spawn_x": 2415,
+        "spawn_y": 3433,
+        "spawn_level": 3,
         "movement_radius": 5,
         "face": "SOUTH"
     }

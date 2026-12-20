@@ -159,5 +159,19 @@
         "spawn_y": 3049,
         "movement_radius": 5,
         "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shark",
+        "spawn_x": 3003,
+        "spawn_y": 3069,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shark",
+        "spawn_x": 3007,
+        "spawn_y": 3063,
+        "movement_radius": 5,
+        "face": "SOUTH"
     }
 ]

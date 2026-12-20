@@ -217,6 +217,22 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:unnamed_697",
+        "spawn_x": 2764,
+        "spawn_y": 3288,
+        "spawn_level": 1,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sea_slug",
+        "spawn_x": 2765,
+        "spawn_y": 3282,
+        "spawn_level": 1,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:fisherman:703",
         "spawn_x": 2766,
         "spawn_y": 3285,
@@ -246,6 +262,14 @@
         "spawn_y": 3282,
         "spawn_level": 1,
         "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sea_slug",
+        "spawn_x": 2771,
+        "spawn_y": 3290,
+        "spawn_level": 1,
+        "movement_radius": 1,
         "face": "SOUTH"
     },
     {

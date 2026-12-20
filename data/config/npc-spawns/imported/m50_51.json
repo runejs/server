@@ -7,6 +7,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:sheep",
+        "spawn_x": 3205,
+        "spawn_y": 3266,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:sheep:1765",
         "spawn_x": 3210,
         "spawn_y": 3274,
@@ -304,6 +311,13 @@
         "npc": "rs:cow",
         "spawn_x": 3252,
         "spawn_y": 3288,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gillie_groats",
+        "spawn_x": 3254,
+        "spawn_y": 3274,
         "movement_radius": 5,
         "face": "SOUTH"
     },

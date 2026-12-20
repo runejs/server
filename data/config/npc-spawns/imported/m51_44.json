@@ -29,6 +29,13 @@
     },
     {
         "npc": "rs:crocodile",
+        "spawn_x": 3270,
+        "spawn_y": 2818,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crocodile",
         "spawn_x": 3272,
         "spawn_y": 2841,
         "movement_radius": 5,

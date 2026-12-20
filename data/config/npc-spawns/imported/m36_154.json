@@ -43,6 +43,13 @@
     },
     {
         "npc": "rs:souless",
+        "spawn_x": 2323,
+        "spawn_y": 9863,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:souless",
         "spawn_x": 2324,
         "spawn_y": 9856,
         "movement_radius": 3,

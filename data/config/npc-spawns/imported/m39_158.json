@@ -602,6 +602,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:door_support:2443",
+        "spawn_x": 2543,
+        "spawn_y": 10143,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:dagannoth:2456",
         "spawn_x": 2544,
         "spawn_y": 10131,
@@ -619,6 +626,34 @@
         "npc": "rs:dagannoth:2456",
         "spawn_x": 2545,
         "spawn_y": 10129,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:door_support",
+        "spawn_x": 2545,
+        "spawn_y": 10141,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:door_support:2446",
+        "spawn_x": 2545,
+        "spawn_y": 10145,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:egg",
+        "spawn_x": 2546,
+        "spawn_y": 10142,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:egg",
+        "spawn_x": 2546,
+        "spawn_y": 10144,
         "movement_radius": 5,
         "face": "SOUTH"
     },

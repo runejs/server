@@ -7,6 +7,20 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:gypsy_aris",
+        "spawn_x": 3203,
+        "spawn_y": 3424,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:varrock_zaff",
+        "spawn_x": 3203,
+        "spawn_y": 3433,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:thessalia",
         "spawn_x": 3204,
         "spawn_y": 3417,
@@ -17,6 +31,13 @@
         "npc": "rs:shop_assistant:552",
         "spawn_x": 3205,
         "spawn_y": 3399,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:romeo",
+        "spawn_x": 3211,
+        "spawn_y": 3425,
         "movement_radius": 5,
         "face": "SOUTH"
     },
@@ -42,6 +63,27 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:varrock_shilop",
+        "spawn_x": 3221,
+        "spawn_y": 3434,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:varrock_wilough",
+        "spawn_x": 3221,
+        "spawn_y": 3435,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dr_harlow",
+        "spawn_x": 3222,
+        "spawn_y": 3397,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:jonny_the_beard",
         "spawn_x": 3223,
         "spawn_y": 3395,
@@ -63,9 +105,30 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:barbarian_woman",
+        "spawn_x": 3225,
+        "spawn_y": 3395,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blue_moon_inn_bartender",
+        "spawn_x": 3226,
+        "spawn_y": 3399,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:tramp:2792",
         "spawn_x": 3228,
         "spawn_y": 3412,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:varrock_horvic",
+        "spawn_x": 3229,
+        "spawn_y": 3438,
         "movement_radius": 5,
         "face": "SOUTH"
     },
@@ -140,9 +203,23 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:banker",
+        "spawn_x": 3253,
+        "spawn_y": 3418,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:banker:495",
         "spawn_x": 3254,
         "spawn_y": 3417,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker",
+        "spawn_x": 3254,
+        "spawn_y": 3418,
         "movement_radius": 0,
         "face": "SOUTH"
     },
@@ -151,6 +228,13 @@
         "spawn_x": 3255,
         "spawn_y": 3445,
         "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker",
+        "spawn_x": 3256,
+        "spawn_y": 3418,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

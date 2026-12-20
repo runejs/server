@@ -7,6 +7,20 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:hobgoblin:123",
+        "spawn_x": 2656,
+        "spawn_y": 3727,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin:123",
+        "spawn_x": 2661,
+        "spawn_y": 3731,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:rocks:1268",
         "spawn_x": 2663,
         "spawn_y": 3716,

@@ -1,8 +1,29 @@
 [
     {
+        "npc": "rs:guard:2",
+        "spawn_x": 2635,
+        "spawn_y": 3339,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:2",
+        "spawn_x": 2636,
+        "spawn_y": 3340,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:master_farmer",
         "spawn_x": 2636,
         "spawn_y": 3364,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:2",
+        "spawn_x": 2637,
+        "spawn_y": 3339,
         "movement_radius": 5,
         "face": "SOUTH"
     },

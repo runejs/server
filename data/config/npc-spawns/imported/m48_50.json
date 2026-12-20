@@ -161,6 +161,20 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:banker",
+        "spawn_x": 3088,
+        "spawn_y": 3242,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_3820",
+        "spawn_x": 3088,
+        "spawn_y": 3255,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:banker:495",
         "spawn_x": 3090,
         "spawn_y": 3242,
@@ -171,6 +185,20 @@
         "npc": "rs:banker:495",
         "spawn_x": 3090,
         "spawn_y": 3243,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker",
+        "spawn_x": 3090,
+        "spawn_y": 3245,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:miss_schism",
+        "spawn_x": 3095,
+        "spawn_y": 3252,
         "movement_radius": 0,
         "face": "SOUTH"
     },
@@ -241,6 +269,14 @@
         "npc": "rs:lady_keli",
         "spawn_x": 3128,
         "spawn_y": 3244,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bed",
+        "spawn_x": 3087,
+        "spawn_y": 3254,
+        "spawn_level": 1,
         "movement_radius": 5,
         "face": "SOUTH"
     }

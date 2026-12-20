@@ -21,6 +21,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:wild_dog:1594",
+        "spawn_x": 2697,
+        "spawn_y": 9491,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:wild_dog",
         "spawn_x": 2697,
         "spawn_y": 9492,

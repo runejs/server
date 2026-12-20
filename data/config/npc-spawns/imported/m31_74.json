@@ -1,8 +1,29 @@
 [
     {
+        "npc": "rs:strange_watcher:1059",
+        "spawn_x": 2006,
+        "spawn_y": 4755,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:mime",
         "spawn_x": 2011,
         "spawn_y": 4762,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:strange_watcher:1058",
+        "spawn_x": 2012,
+        "spawn_y": 4754,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:strange_watcher",
+        "spawn_x": 2015,
+        "spawn_y": 4756,
         "movement_radius": 5,
         "face": "SOUTH"
     }

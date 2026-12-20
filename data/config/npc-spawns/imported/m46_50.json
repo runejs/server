@@ -56,6 +56,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:hetty",
+        "spawn_x": 2968,
+        "spawn_y": 3206,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:goblin:1770",
         "spawn_x": 2995,
         "spawn_y": 3209,

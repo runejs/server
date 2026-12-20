@@ -50,6 +50,13 @@
     },
     {
         "npc": "rs:skeleton",
+        "spawn_x": 3379,
+        "spawn_y": 9822,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton",
         "spawn_x": 3381,
         "spawn_y": 9821,
         "movement_radius": 5,
@@ -59,6 +66,13 @@
         "npc": "rs:skeleton",
         "spawn_x": 3383,
         "spawn_y": 9818,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton",
+        "spawn_x": 3384,
+        "spawn_y": 9811,
         "movement_radius": 5,
         "face": "SOUTH"
     }

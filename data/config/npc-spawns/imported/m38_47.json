@@ -91,6 +91,20 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:skogre:2056",
+        "spawn_x": 2469,
+        "spawn_y": 3039,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zogre:2055",
+        "spawn_x": 2470,
+        "spawn_y": 3055,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:skogre:2057",
         "spawn_x": 2480,
         "spawn_y": 3046,

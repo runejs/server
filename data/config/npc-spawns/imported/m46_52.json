@@ -14,6 +14,20 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:banker",
+        "spawn_x": 2945,
+        "spawn_y": 3366,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker",
+        "spawn_x": 2946,
+        "spawn_y": 3366,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:hairdresser",
         "spawn_x": 2946,
         "spawn_y": 3379,
@@ -28,10 +42,31 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:banker",
+        "spawn_x": 2947,
+        "spawn_y": 3366,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:guard:3228",
         "spawn_x": 2948,
         "spawn_y": 3353,
         "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker",
+        "spawn_x": 2948,
+        "spawn_y": 3366,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker",
+        "spawn_x": 2949,
+        "spawn_y": 3366,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -354,6 +389,13 @@
         "spawn_x": 2996,
         "spawn_y": 3381,
         "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sir_tiffy_cashien",
+        "spawn_x": 2997,
+        "spawn_y": 3373,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

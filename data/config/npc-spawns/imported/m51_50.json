@@ -42,6 +42,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:alkharid_gem_trader",
+        "spawn_x": 3288,
+        "spawn_y": 3212,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:ollie_the_camel",
         "spawn_x": 3290,
         "spawn_y": 3209,

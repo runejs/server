@@ -15,6 +15,13 @@
     },
     {
         "npc": "rs:swamp_toad",
+        "spawn_x": 2392,
+        "spawn_y": 3051,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
         "spawn_x": 2394,
         "spawn_y": 3043,
         "movement_radius": 5,

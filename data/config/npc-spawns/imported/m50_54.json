@@ -161,10 +161,24 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:jeremy_clerksin",
+        "spawn_x": 3253,
+        "spawn_y": 3477,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:father_lawrence",
         "spawn_x": 3254,
         "spawn_y": 3484,
         "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:martina_scorsby",
+        "spawn_x": 3256,
+        "spawn_y": 3481,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

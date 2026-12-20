@@ -252,6 +252,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:dwarven_miner:2211",
+        "spawn_x": 2943,
+        "spawn_y": 10178,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:trader:2122",
         "spawn_x": 2880,
         "spawn_y": 10194,

@@ -35,6 +35,41 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:tree",
+        "spawn_x": 3103,
+        "spawn_y": 3347,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree",
+        "spawn_x": 3107,
+        "spawn_y": 3337,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree",
+        "spawn_x": 3107,
+        "spawn_y": 3342,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree",
+        "spawn_x": 3107,
+        "spawn_y": 3344,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree",
+        "spawn_x": 3108,
+        "spawn_y": 3346,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:veronica",
         "spawn_x": 3110,
         "spawn_y": 3330,
@@ -51,7 +86,35 @@
     {
         "npc": "rs:tree",
         "spawn_x": 3111,
+        "spawn_y": 3339,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree",
+        "spawn_x": 3111,
         "spawn_y": 3348,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree",
+        "spawn_x": 3115,
+        "spawn_y": 3344,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree",
+        "spawn_x": 3120,
+        "spawn_y": 3344,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree",
+        "spawn_x": 3122,
+        "spawn_y": 3335,
         "movement_radius": 0,
         "face": "SOUTH"
     },

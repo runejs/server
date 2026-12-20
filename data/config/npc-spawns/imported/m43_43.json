@@ -336,9 +336,23 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:mizaru",
+        "spawn_x": 2787,
+        "spawn_y": 2795,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:monkey_guard:1459",
         "spawn_x": 2788,
         "spawn_y": 2778,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:kikazaru",
+        "spawn_x": 2788,
+        "spawn_y": 2795,
         "movement_radius": 5,
         "face": "SOUTH"
     },
@@ -353,6 +367,13 @@
         "npc": "rs:snake:1479",
         "spawn_x": 2789,
         "spawn_y": 2758,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iwazaru",
+        "spawn_x": 2789,
+        "spawn_y": 2795,
         "movement_radius": 5,
         "face": "SOUTH"
     },
@@ -552,6 +573,14 @@
         "npc": "rs:monkey_archer",
         "spawn_x": 2774,
         "spawn_y": 2799,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2778,
+        "spawn_y": 2768,
         "spawn_level": 1,
         "movement_radius": 5,
         "face": "SOUTH"

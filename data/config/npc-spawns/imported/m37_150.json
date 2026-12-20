@@ -393,8 +393,22 @@
     },
     {
         "npc": "rs:rat",
+        "spawn_x": 2409,
+        "spawn_y": 9629,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
         "spawn_x": 2412,
         "spawn_y": 9619,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2412,
+        "spawn_y": 9640,
         "movement_radius": 15,
         "face": "SOUTH"
     },

@@ -119,6 +119,20 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:banker",
+        "spawn_x": 2722,
+        "spawn_y": 3496,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker",
+        "spawn_x": 2724,
+        "spawn_y": 3495,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:banker:495",
         "spawn_x": 2726,
         "spawn_y": 3496,
@@ -128,6 +142,20 @@
     {
         "npc": "rs:banker:495",
         "spawn_x": 2727,
+        "spawn_y": 3495,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker",
+        "spawn_x": 2727,
+        "spawn_y": 3496,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker",
+        "spawn_x": 2729,
         "spawn_y": 3495,
         "movement_radius": 0,
         "face": "SOUTH"

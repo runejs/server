@@ -14,10 +14,31 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:murphy:466",
+        "spawn_x": 1947,
+        "spawn_y": 4827,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:gull:150",
         "spawn_x": 1948,
         "spawn_y": 4833,
         "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shark:468",
+        "spawn_x": 1950,
+        "spawn_y": 4819,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shark:467",
+        "spawn_x": 1955,
+        "spawn_y": 4833,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

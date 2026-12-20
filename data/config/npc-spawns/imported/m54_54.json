@@ -1,5 +1,103 @@
 [
     {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3459,
+        "spawn_y": 3457,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3460,
+        "spawn_y": 3462,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3462,
+        "spawn_y": 3459,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3463,
+        "spawn_y": 3490,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3464,
+        "spawn_y": 3511,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3465,
+        "spawn_y": 3466,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3466,
+        "spawn_y": 3495,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3466,
+        "spawn_y": 3497,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3467,
+        "spawn_y": 3485,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3467,
+        "spawn_y": 3497,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3467,
+        "spawn_y": 3509,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3469,
+        "spawn_y": 3470,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3470,
+        "spawn_y": 3469,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3471,
+        "spawn_y": 3477,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:man:1025",
         "spawn_x": 3474,
         "spawn_y": 3474,
@@ -7,9 +105,23 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3474,
+        "spawn_y": 3505,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:fidelio",
         "spawn_x": 3475,
         "spawn_y": 3497,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3476,
+        "spawn_y": 3507,
         "movement_radius": 5,
         "face": "SOUTH"
     },
@@ -28,6 +140,34 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3479,
+        "spawn_y": 3511,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3480,
+        "spawn_y": 3468,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3480,
+        "spawn_y": 3470,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3482,
+        "spawn_y": 3469,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:man:1024",
         "spawn_x": 3483,
         "spawn_y": 3478,
@@ -42,6 +182,20 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3483,
+        "spawn_y": 3511,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3484,
+        "spawn_y": 3464,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:woman:1028",
         "spawn_x": 3485,
         "spawn_y": 3489,
@@ -49,9 +203,23 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3485,
+        "spawn_y": 3509,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:man:1025",
         "spawn_x": 3489,
         "spawn_y": 3490,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3490,
+        "spawn_y": 3461,
         "movement_radius": 5,
         "face": "SOUTH"
     },
@@ -77,9 +245,30 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3491,
+        "spawn_y": 3460,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:roavar",
         "spawn_x": 3493,
         "spawn_y": 3471,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3494,
+        "spawn_y": 3461,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3494,
+        "spawn_y": 3512,
         "movement_radius": 5,
         "face": "SOUTH"
     },
@@ -112,6 +301,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3498,
+        "spawn_y": 3461,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:barker",
         "spawn_x": 3499,
         "spawn_y": 3506,
@@ -119,9 +315,30 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3499,
+        "spawn_y": 3513,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:man:1024",
         "spawn_x": 3501,
         "spawn_y": 3493,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3501,
+        "spawn_y": 3513,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3502,
+        "spawn_y": 3464,
         "movement_radius": 5,
         "face": "SOUTH"
     },
@@ -140,9 +357,30 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3504,
+        "spawn_y": 3463,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:woman:1027",
         "spawn_x": 3505,
         "spawn_y": 3491,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3506,
+        "spawn_y": 3512,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3506,
+        "spawn_y": 3515,
         "movement_radius": 5,
         "face": "SOUTH"
     },
@@ -154,6 +392,20 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3507,
+        "spawn_y": 3515,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3509,
+        "spawn_y": 3512,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:man:1025",
         "spawn_x": 3511,
         "spawn_y": 3482,
@@ -161,9 +413,44 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3511,
+        "spawn_y": 3488,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:mazchna",
         "spawn_x": 3511,
         "spawn_y": 3509,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3513,
+        "spawn_y": 3467,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3513,
+        "spawn_y": 3487,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3513,
+        "spawn_y": 3489,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3513,
+        "spawn_y": 3503,
         "movement_radius": 5,
         "face": "SOUTH"
     },
@@ -179,6 +466,34 @@
         "spawn_x": 3514,
         "spawn_y": 3481,
         "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3514,
+        "spawn_y": 3490,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3515,
+        "spawn_y": 3495,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3515,
+        "spawn_y": 3499,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3516,
+        "spawn_y": 3469,
+        "movement_radius": 5,
         "face": "SOUTH"
     },
     {

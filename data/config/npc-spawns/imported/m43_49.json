@@ -182,6 +182,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:blue_moon_inn_charlie",
+        "spawn_x": 2790,
+        "spawn_y": 3191,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:kangai_mau",
         "spawn_x": 2791,
         "spawn_y": 3182,

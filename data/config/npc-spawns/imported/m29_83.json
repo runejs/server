@@ -28,6 +28,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:culinaromancer",
+        "spawn_x": 1863,
+        "spawn_y": 5317,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:skrach_uglogwee",
         "spawn_x": 1863,
         "spawn_y": 5352,

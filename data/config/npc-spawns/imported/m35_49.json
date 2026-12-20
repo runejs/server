@@ -70,6 +70,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:butterfly",
+        "spawn_x": 2243,
+        "spawn_y": 3140,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:rabbit",
         "spawn_x": 2243,
         "spawn_y": 3161,
@@ -122,6 +129,13 @@
         "npc": "rs:butterfly",
         "spawn_x": 2245,
         "spawn_y": 3139,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2245,
+        "spawn_y": 3141,
         "movement_radius": 10,
         "face": "SOUTH"
     },
@@ -184,6 +198,13 @@
     {
         "npc": "rs:butterfly",
         "spawn_x": 2247,
+        "spawn_y": 3147,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2247,
         "spawn_y": 3177,
         "movement_radius": 10,
         "face": "SOUTH"
@@ -234,6 +255,13 @@
         "npc": "rs:butterfly",
         "spawn_x": 2251,
         "spawn_y": 3141,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:154",
+        "spawn_x": 2252,
+        "spawn_y": 3139,
         "movement_radius": 10,
         "face": "SOUTH"
     },
@@ -385,10 +413,45 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:will_o_the_wisp:1212",
+        "spawn_x": 2282,
+        "spawn_y": 3140,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2282,
+        "spawn_y": 3147,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:will_o_the_wisp:1211",
         "spawn_x": 2283,
         "spawn_y": 3136,
         "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp:1211",
+        "spawn_x": 2283,
+        "spawn_y": 3145,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:154",
+        "spawn_x": 2284,
+        "spawn_y": 3140,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2284,
+        "spawn_y": 3151,
+        "movement_radius": 10,
         "face": "SOUTH"
     },
     {

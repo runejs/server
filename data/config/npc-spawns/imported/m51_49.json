@@ -49,6 +49,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:alkharid_karim",
+        "spawn_x": 3272,
+        "spawn_y": 3182,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:al_the_camel",
         "spawn_x": 3274,
         "spawn_y": 3167,
@@ -217,6 +224,20 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:alkharid_ranael",
+        "spawn_x": 3316,
+        "spawn_y": 3164,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:alkharid_louie",
+        "spawn_x": 3316,
+        "spawn_y": 3175,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:shop_assistant:525",
         "spawn_x": 3316,
         "spawn_y": 3182,
@@ -249,6 +270,13 @@
         "spawn_x": 3322,
         "spawn_y": 3141,
         "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:alkharid_dommik",
+        "spawn_x": 3322,
+        "spawn_y": 3194,
+        "movement_radius": 5,
         "face": "SOUTH"
     },
     {

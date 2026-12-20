@@ -7,6 +7,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:betty",
+        "spawn_x": 3012,
+        "spawn_y": 3259,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:gerrant",
         "spawn_x": 3013,
         "spawn_y": 3225,
@@ -214,6 +221,13 @@
         "spawn_x": 3049,
         "spawn_y": 3235,
         "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ahab",
+        "spawn_x": 3049,
+        "spawn_y": 3256,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

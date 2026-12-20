@@ -117,5 +117,12 @@
         "spawn_y": 9559,
         "movement_radius": 10,
         "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_spider",
+        "spawn_x": 2603,
+        "spawn_y": 9558,
+        "movement_radius": 10,
+        "face": "SOUTH"
     }
 ]

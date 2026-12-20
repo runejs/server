@@ -1,5 +1,8 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs';
+import { tmpdir } from 'os';
+import { join } from 'path';
 import { classifyId, exclusionOf, placedBy2006, wanderOf } from './classify';
-import { parseNpcSection } from './placements';
+import { floorFlagsOf, parseNpcSection } from './placements';
 
 describe("2004scape's NPC placements", () => {
     it("are read from a map square's NPC section, local z as y", () => {
@@ -9,6 +12,21 @@ describe("2004scape's NPC placements", () => {
             { id: 0, x: 3203, y: 3263, level: 1, square: '50_50' },
         ]);
         expect(parseNpcSection('==== MAP ====', 50, 50)).toEqual([]);
+    });
+});
+
+describe("the source's floor flags", () => {
+    it("are read from a square's MAP section, by world tile and level, 0 where a tile has none or there is no map", () => {
+        const source = mkdtempSync(join(tmpdir(), 'floor-flags-'));
+        try {
+            mkdirSync(join(source, 'maps'));
+            const map = ['==== MAP ====', '0 41 56: h35 o123 f1 u63', '1 41 56: h37 f2', '0 2 3: h4', '==== LOC ====', '0 2 3: 4736 22 3'];
+            writeFileSync(join(source, 'maps', 'm47_52.jm2'), map.join('\n'));
+            const flags = floorFlagsOf(source);
+            expect([flags(3049, 3384, 0), flags(3049, 3384, 1), flags(3010, 3331, 0), flags(3200, 3200, 0)]).toEqual([1, 2, 0, 0]);
+        } finally {
+            rmSync(source, { recursive: true, force: true });
+        }
     });
 });
 

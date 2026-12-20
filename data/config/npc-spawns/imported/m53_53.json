@@ -22,6 +22,13 @@
     },
     {
         "npc": "rs:ghast",
+        "spawn_x": 3413,
+        "spawn_y": 3443,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghast",
         "spawn_x": 3414,
         "spawn_y": 3418,
         "movement_radius": 5,
@@ -38,6 +45,20 @@
         "npc": "rs:ghast",
         "spawn_x": 3415,
         "spawn_y": 3432,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3418,
+        "spawn_y": 3420,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghast",
+        "spawn_x": 3419,
+        "spawn_y": 3395,
         "movement_radius": 5,
         "face": "SOUTH"
     },
@@ -119,6 +140,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3424,
+        "spawn_y": 3452,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:ghast",
         "spawn_x": 3425,
         "spawn_y": 3395,
@@ -155,6 +183,13 @@
     },
     {
         "npc": "rs:ghast",
+        "spawn_x": 3427,
+        "spawn_y": 3431,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghast",
         "spawn_x": 3428,
         "spawn_y": 3395,
         "movement_radius": 5,
@@ -164,6 +199,13 @@
         "npc": "rs:ochre_blamish_snail",
         "spawn_x": 3428,
         "spawn_y": 3400,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3428,
+        "spawn_y": 3409,
         "movement_radius": 5,
         "face": "SOUTH"
     },
@@ -196,9 +238,37 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:ghast",
+        "spawn_x": 3432,
+        "spawn_y": 3445,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3433,
+        "spawn_y": 3416,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3434,
+        "spawn_y": 3394,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:fishing_spot:1237",
         "spawn_x": 3434,
         "spawn_y": 3417,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3436,
+        "spawn_y": 3407,
         "movement_radius": 5,
         "face": "SOUTH"
     },
@@ -217,9 +287,23 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3438,
+        "spawn_y": 3414,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:ochre_blamish_snail",
         "spawn_x": 3439,
         "spawn_y": 3398,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3439,
+        "spawn_y": 3449,
         "movement_radius": 5,
         "face": "SOUTH"
     },
@@ -234,6 +318,13 @@
         "npc": "rs:ghast",
         "spawn_x": 3441,
         "spawn_y": 3415,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghast",
+        "spawn_x": 3441,
+        "spawn_y": 3428,
         "movement_radius": 5,
         "face": "SOUTH"
     },
@@ -280,6 +371,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3446,
+        "spawn_y": 3439,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:ghast",
         "spawn_x": 3448,
         "spawn_y": 3393,
@@ -302,6 +400,13 @@
     },
     {
         "npc": "rs:ghast",
+        "spawn_x": 3451,
+        "spawn_y": 3396,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghast",
         "spawn_x": 3453,
         "spawn_y": 3395,
         "movement_radius": 5,
@@ -309,8 +414,29 @@
     },
     {
         "npc": "rs:ghast",
+        "spawn_x": 3453,
+        "spawn_y": 3436,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3454,
+        "spawn_y": 3410,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghast",
         "spawn_x": 3454,
         "spawn_y": 3414,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp",
+        "spawn_x": 3454,
+        "spawn_y": 3423,
         "movement_radius": 5,
         "face": "SOUTH"
     }

@@ -1,5 +1,12 @@
 [
     {
+        "npc": "rs:unnamed_3470",
+        "spawn_x": 2753,
+        "spawn_y": 3081,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:unnamed_2522",
         "spawn_x": 2759,
         "spawn_y": 3096,

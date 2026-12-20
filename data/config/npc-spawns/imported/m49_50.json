@@ -467,5 +467,12 @@
         "spawn_y": 3255,
         "movement_radius": 15,
         "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep",
+        "spawn_x": 3198,
+        "spawn_y": 3261,
+        "movement_radius": 5,
+        "face": "SOUTH"
     }
 ]

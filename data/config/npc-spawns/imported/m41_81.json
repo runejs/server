@@ -1,8 +1,36 @@
 [
     {
         "npc": "rs:storm_cloud:3204",
+        "spawn_x": 2644,
+        "spawn_y": 5199,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud:3204",
+        "spawn_x": 2646,
+        "spawn_y": 5223,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud:3204",
         "spawn_x": 2647,
         "spawn_y": 5213,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud:3204",
+        "spawn_x": 2651,
+        "spawn_y": 5203,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud:3204",
+        "spawn_x": 2653,
+        "spawn_y": 5219,
         "movement_radius": 5,
         "face": "SOUTH"
     },
@@ -15,8 +43,50 @@
     },
     {
         "npc": "rs:storm_cloud:3204",
+        "spawn_x": 2659,
+        "spawn_y": 5208,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud:3204",
+        "spawn_x": 2659,
+        "spawn_y": 5217,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud:3204",
+        "spawn_x": 2662,
+        "spawn_y": 5225,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud:3204",
+        "spawn_x": 2663,
+        "spawn_y": 5200,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud:3204",
         "spawn_x": 2670,
         "spawn_y": 5219,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud:3204",
+        "spawn_x": 2671,
+        "spawn_y": 5203,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud:3204",
+        "spawn_x": 2674,
+        "spawn_y": 5214,
         "movement_radius": 5,
         "face": "SOUTH"
     },
@@ -120,6 +190,14 @@
         "npc": "rs:killerwatt:3202",
         "spawn_x": 2651,
         "spawn_y": 5204,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud",
+        "spawn_x": 2652,
+        "spawn_y": 5218,
         "spawn_level": 2,
         "movement_radius": 5,
         "face": "SOUTH"

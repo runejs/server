@@ -24,7 +24,7 @@ import {
     placedBy2006,
     wanderOf,
 } from './classify';
-import { type Placement, readPlacements } from './placements';
+import { type Placement, floorFlagsOf, readPlacements } from './placements';
 import { type Provenance, placementKey, provenances } from './provenance';
 
 /**
@@ -51,8 +51,8 @@ import { type Provenance, placementKey, provenances } from './provenance';
  */
 
 const GENERATED_DIR = 'imported';
-/** What blocks standing on a tile, besides its blocked flag (pathfinding's mask, without the directions). */
-const BLOCKING = 0x1280100;
+/** A map tile's blocked floor flag, in the source's maps as in the 435's. */
+const FLOOR_BLOCKED = 1;
 
 const arg = (name: string): string | undefined => {
     const index = process.argv.indexOf(name);
@@ -218,14 +218,13 @@ const main = async (): Promise<void> => {
         return classes.get(id)!;
     };
 
-    const walkable = ({ x, y, level }: Placement): boolean => {
-        const position = new Position(x, y, level);
-        if (world.chunkManager.getTile(position).blocked) {
-            return false;
-        }
-        const map = world.chunkManager.getChunkForWorldPosition(position).collisionMap;
-        return ((map.adjacency[x - map.insetX][y - map.insetY] ?? 0) & BLOCKING) === 0;
-    };
+    // A placement on a tile the 435 map's floor blocks stands where the area changed after the source's map, unless
+    // the source's own map (Jagex's) blocks it too: then the NPC was put there on purpose, behind a counter, at a bar,
+    // in a swamp, as OSRS still shows many of them. Scenery standing on the tile says nothing either way: the game
+    // places an NPC wherever its spawn says, and bankers stand on their booths' tiles.
+    const sourceFloor = floorFlagsOf(source);
+    const walkable = ({ x, y, level }: Placement): boolean =>
+        !world.chunkManager.getTile(new Position(x, y, level)).blocked || (sourceFloor(x, y, level) & FLOOR_BLOCKED) !== 0;
 
     // Where each of the source's placements came from, for the report: its maps' history
     const provenance = arg('--report') ? provenances(source, compare, raw) : null;

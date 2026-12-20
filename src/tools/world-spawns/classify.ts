@@ -298,6 +298,7 @@ export interface PlacementFacts {
     idClass: IdClass;
     /** The 435 name, lower case. */
     name435: string | null;
+    /** False where the 435 map's floor blocks the tile and the source's own map does not: the area changed since. */
     walkable: boolean;
     /** A hand-placed spawn of the same NPC within DUPLICATE_DISTANCE, on the same level. */
     handSpawnNear: boolean;

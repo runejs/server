@@ -189,6 +189,20 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:h_a_m_member:1717",
+        "spawn_x": 3164,
+        "spawn_y": 9631,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member:1717",
+        "spawn_x": 3164,
+        "spawn_y": 9633,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:h_a_m_member:1715",
         "spawn_x": 3164,
         "spawn_y": 9634,
@@ -385,6 +399,20 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:h_a_m_member:1716",
+        "spawn_x": 3180,
+        "spawn_y": 9630,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member:1716",
+        "spawn_x": 3181,
+        "spawn_y": 9632,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:h_a_m_member:1715",
         "spawn_x": 3181,
         "spawn_y": 9633,
@@ -395,6 +423,13 @@
         "npc": "rs:h_a_m_member",
         "spawn_x": 3182,
         "spawn_y": 9630,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:h_a_m_member:1716",
+        "spawn_x": 3182,
+        "spawn_y": 9631,
         "movement_radius": 5,
         "face": "SOUTH"
     },

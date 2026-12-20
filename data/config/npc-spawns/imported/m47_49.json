@@ -84,6 +84,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:guard:2704",
+        "spawn_x": 3019,
+        "spawn_y": 3185,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:crab",
         "spawn_x": 3020,
         "spawn_y": 3146,

@@ -49,6 +49,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:innocent_looking_key",
+        "spawn_x": 2788,
+        "spawn_y": 4455,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:mine_cart:1544",
         "spawn_x": 2791,
         "spawn_y": 4447,

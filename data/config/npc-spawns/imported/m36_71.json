@@ -176,8 +176,22 @@
     },
     {
         "npc": "rs:butterfly",
+        "spawn_x": 2326,
+        "spawn_y": 4595,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
         "spawn_x": 2327,
         "spawn_y": 4591,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2327,
+        "spawn_y": 4595,
         "movement_radius": 10,
         "face": "SOUTH"
     },
@@ -185,6 +199,20 @@
         "npc": "rs:butterfly:154",
         "spawn_x": 2328,
         "spawn_y": 4589,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2328,
+        "spawn_y": 4593,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:154",
+        "spawn_x": 2328,
+        "spawn_y": 4596,
         "movement_radius": 10,
         "face": "SOUTH"
     },

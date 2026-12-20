@@ -7,6 +7,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:ms_hynn_terprett",
+        "spawn_x": 2451,
+        "spawn_y": 4939,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:sir_kuam_ferentse",
         "spawn_x": 2457,
         "spawn_y": 4966,

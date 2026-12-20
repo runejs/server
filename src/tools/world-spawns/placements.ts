@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from 'fs';
+import { existsSync, readFileSync, readdirSync } from 'fs';
 import { join } from 'path';
 
 /** One NPC a 2004scape map square places: its type's id (2004scape's), and where. */
@@ -42,4 +42,30 @@ export const readPlacements = (source: string): Placement[] => {
         .filter((match): match is RegExpMatchArray => match !== null)
         .sort((a, b) => Number(a[1]) - Number(b[1]) || Number(a[2]) - Number(b[2]))
         .flatMap(match => parseNpcSection(readFileSync(join(dir, match[0]), 'utf8'), Number(match[1]), Number(match[2])));
+};
+
+/**
+ * The source's own floor flags (each `.jm2` file's `==== MAP ====` section, a line `level localX localZ: ... f<flags>`
+ * per tile that has any), by square, read as asked for. Bit 1 blocks the tile, as in the 435 map.
+ */
+export const floorFlagsOf = (source: string): ((x: number, y: number, level: number) => number) => {
+    const squares = new Map<string, Map<string, number>>();
+    const square = (squareX: number, squareY: number): Map<string, number> => {
+        const key = `${squareX}_${squareY}`;
+        let flags = squares.get(key);
+        if (!flags) {
+            flags = new Map();
+            const file = join(source, 'maps', `m${key}.jm2`);
+            const section = existsSync(file) ? readFileSync(file, 'utf8').split('==== MAP ====')[1]?.split('====')[0] : undefined;
+            for (const line of section?.split('\n') ?? []) {
+                const match = line.match(/^(\d) (\d+) (\d+):.*\bf(\d+)/);
+                if (match) {
+                    flags.set(`${match[1]},${match[2]},${match[3]}`, Number(match[4]));
+                }
+            }
+            squares.set(key, flags);
+        }
+        return flags;
+    };
+    return (x, y, level) => square(x >> 6, y >> 6).get(`${level},${x & 63},${y & 63}`) ?? 0;
 };

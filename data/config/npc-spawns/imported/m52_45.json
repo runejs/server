@@ -35,6 +35,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:crocodile",
+        "spawn_x": 3343,
+        "spawn_y": 2931,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:jackal",
         "spawn_x": 3345,
         "spawn_y": 2896,
@@ -73,6 +80,13 @@
         "npc": "rs:crocodile",
         "spawn_x": 3349,
         "spawn_y": 2922,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crocodile",
+        "spawn_x": 3351,
+        "spawn_y": 2927,
         "movement_radius": 5,
         "face": "SOUTH"
     },

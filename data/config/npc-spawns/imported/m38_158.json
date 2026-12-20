@@ -28,6 +28,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:egg",
+        "spawn_x": 2444,
+        "spawn_y": 10137,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:dagannoth:2455",
         "spawn_x": 2444,
         "spawn_y": 10141,
@@ -49,6 +56,20 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:egg",
+        "spawn_x": 2447,
+        "spawn_y": 10164,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:egg",
+        "spawn_x": 2448,
+        "spawn_y": 10166,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:rocks",
         "spawn_x": 2449,
         "spawn_y": 10160,
@@ -59,6 +80,20 @@
         "npc": "rs:rocks:1268",
         "spawn_x": 2449,
         "spawn_y": 10164,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:egg",
+        "spawn_x": 2449,
+        "spawn_y": 10167,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:egg",
+        "spawn_x": 2451,
+        "spawn_y": 10134,
         "movement_radius": 5,
         "face": "SOUTH"
     },
@@ -80,6 +115,41 @@
         "npc": "rs:rocks",
         "spawn_x": 2451,
         "spawn_y": 10165,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:egg",
+        "spawn_x": 2452,
+        "spawn_y": 10133,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:egg",
+        "spawn_x": 2452,
+        "spawn_y": 10136,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:egg",
+        "spawn_x": 2454,
+        "spawn_y": 10126,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:egg",
+        "spawn_x": 2454,
+        "spawn_y": 10129,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:egg",
+        "spawn_x": 2454,
+        "spawn_y": 10132,
         "movement_radius": 5,
         "face": "SOUTH"
     },
@@ -140,6 +210,20 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:egg",
+        "spawn_x": 2458,
+        "spawn_y": 10147,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:egg",
+        "spawn_x": 2458,
+        "spawn_y": 10148,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:dagannoth:2455",
         "spawn_x": 2458,
         "spawn_y": 10156,
@@ -154,6 +238,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:egg",
+        "spawn_x": 2459,
+        "spawn_y": 10127,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:dagannoth:2455",
         "spawn_x": 2459,
         "spawn_y": 10136,
@@ -164,6 +255,13 @@
         "npc": "rs:rocks",
         "spawn_x": 2459,
         "spawn_y": 10166,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:egg",
+        "spawn_x": 2459,
+        "spawn_y": 10169,
         "movement_radius": 5,
         "face": "SOUTH"
     },
@@ -189,6 +287,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:egg",
+        "spawn_x": 2460,
+        "spawn_y": 10169,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:dagannoth:2455",
         "spawn_x": 2461,
         "spawn_y": 10138,
@@ -206,6 +311,13 @@
         "npc": "rs:dagannoth:2455",
         "spawn_x": 2461,
         "spawn_y": 10163,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:egg",
+        "spawn_x": 2462,
+        "spawn_y": 10128,
         "movement_radius": 5,
         "face": "SOUTH"
     },
@@ -252,6 +364,20 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:egg",
+        "spawn_x": 2465,
+        "spawn_y": 10125,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:egg",
+        "spawn_x": 2466,
+        "spawn_y": 10141,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:dagannoth:2455",
         "spawn_x": 2466,
         "spawn_y": 10164,
@@ -266,6 +392,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:egg",
+        "spawn_x": 2467,
+        "spawn_y": 10141,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:dagannoth:2455",
         "spawn_x": 2468,
         "spawn_y": 10133,
@@ -276,6 +409,13 @@
         "npc": "rs:dagannoth:2455",
         "spawn_x": 2468,
         "spawn_y": 10158,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:egg",
+        "spawn_x": 2469,
+        "spawn_y": 10125,
         "movement_radius": 5,
         "face": "SOUTH"
     },
@@ -357,6 +497,20 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:egg",
+        "spawn_x": 2474,
+        "spawn_y": 10159,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:egg",
+        "spawn_x": 2475,
+        "spawn_y": 10126,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:dagannoth:2455",
         "spawn_x": 2476,
         "spawn_y": 10143,
@@ -378,6 +532,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:egg",
+        "spawn_x": 2477,
+        "spawn_y": 10158,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:dagannoth:2455",
         "spawn_x": 2478,
         "spawn_y": 10141,
@@ -392,6 +553,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:egg",
+        "spawn_x": 2478,
+        "spawn_y": 10158,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:dagannoth:2455",
         "spawn_x": 2479,
         "spawn_y": 10145,
@@ -402,6 +570,13 @@
         "npc": "rs:dagannoth:2455",
         "spawn_x": 2480,
         "spawn_y": 10148,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:egg",
+        "spawn_x": 2481,
+        "spawn_y": 10125,
         "movement_radius": 5,
         "face": "SOUTH"
     },
@@ -430,6 +605,13 @@
         "npc": "rs:dagannoth:2455",
         "spawn_x": 2482,
         "spawn_y": 10157,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:egg",
+        "spawn_x": 2485,
+        "spawn_y": 10123,
         "movement_radius": 5,
         "face": "SOUTH"
     },
@@ -476,6 +658,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:egg",
+        "spawn_x": 2487,
+        "spawn_y": 10124,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:dagannoth:2455",
         "spawn_x": 2487,
         "spawn_y": 10131,
@@ -507,6 +696,27 @@
         "npc": "rs:dagannoth:2455",
         "spawn_x": 2488,
         "spawn_y": 10162,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:egg",
+        "spawn_x": 2489,
+        "spawn_y": 10144,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:egg",
+        "spawn_x": 2492,
+        "spawn_y": 10139,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:egg",
+        "spawn_x": 2492,
+        "spawn_y": 10155,
         "movement_radius": 5,
         "face": "SOUTH"
     }

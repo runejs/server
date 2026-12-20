@@ -57,8 +57,29 @@
     },
     {
         "npc": "rs:ice_wolf:1952",
+        "spawn_x": 2892,
+        "spawn_y": 3726,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_wolf:1952",
         "spawn_x": 2894,
         "spawn_y": 3725,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_wolf:1952",
+        "spawn_x": 2895,
+        "spawn_y": 3728,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_wolf:1952",
+        "spawn_x": 2895,
+        "spawn_y": 3730,
         "movement_radius": 5,
         "face": "SOUTH"
     },
@@ -94,6 +115,13 @@
         "npc": "rs:ice_wolf:1953",
         "spawn_x": 2897,
         "spawn_y": 3737,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_wolf:1953",
+        "spawn_x": 2898,
+        "spawn_y": 3733,
         "movement_radius": 5,
         "face": "SOUTH"
     },

@@ -14,10 +14,24 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:sheep",
+        "spawn_x": 3202,
+        "spawn_y": 3262,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:giant_spider",
         "spawn_x": 3203,
         "spawn_y": 3239,
         "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep",
+        "spawn_x": 3204,
+        "spawn_y": 3259,
+        "movement_radius": 5,
         "face": "SOUTH"
     },
     {
@@ -98,6 +112,34 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:hans",
+        "spawn_x": 3207,
+        "spawn_y": 3233,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep",
+        "spawn_x": 3207,
+        "spawn_y": 3260,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lumbridge_castle_cook",
+        "spawn_x": 3209,
+        "spawn_y": 3215,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shop_keeper",
+        "spawn_x": 3209,
+        "spawn_y": 3247,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:ram:3673",
         "spawn_x": 3209,
         "spawn_y": 3259,
@@ -108,6 +150,20 @@
         "npc": "rs:sheep:1765",
         "spawn_x": 3210,
         "spawn_y": 3262,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:varrock_shop_assistant",
+        "spawn_x": 3212,
+        "spawn_y": 3247,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man",
+        "spawn_x": 3216,
+        "spawn_y": 3219,
         "movement_radius": 5,
         "face": "SOUTH"
     },
@@ -199,6 +255,13 @@
         "npc": "rs:woman:6",
         "spawn_x": 3231,
         "spawn_y": 3240,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lumbridge_bob",
+        "spawn_x": 3232,
+        "spawn_y": 3203,
         "movement_radius": 5,
         "face": "SOUTH"
     },

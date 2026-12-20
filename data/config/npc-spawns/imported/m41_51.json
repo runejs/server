@@ -28,6 +28,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:hero",
+        "spawn_x": 2630,
+        "spawn_y": 3288,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:grizzly_bear",
         "spawn_x": 2632,
         "spawn_y": 3280,
@@ -98,10 +105,38 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:hero",
+        "spawn_x": 2647,
+        "spawn_y": 3306,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:2",
+        "spawn_x": 2651,
+        "spawn_y": 3307,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:knight:0",
+        "spawn_x": 2652,
+        "spawn_y": 3318,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:zenesha",
         "spawn_x": 2653,
         "spawn_y": 3295,
         "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:knight:0",
+        "spawn_x": 2653,
+        "spawn_y": 3300,
+        "movement_radius": 15,
         "face": "SOUTH"
     },
     {
@@ -112,9 +147,37 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:baker",
+        "spawn_x": 2654,
+        "spawn_y": 3311,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:silk_merchant",
+        "spawn_x": 2656,
+        "spawn_y": 3301,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:banker:495",
         "spawn_x": 2657,
         "spawn_y": 3280,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker",
+        "spawn_x": 2657,
+        "spawn_y": 3283,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker",
+        "spawn_x": 2657,
+        "spawn_y": 3286,
         "movement_radius": 0,
         "face": "SOUTH"
     },
@@ -123,6 +186,104 @@
         "spawn_x": 2657,
         "spawn_y": 3307,
         "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spice_seller",
+        "spawn_x": 2658,
+        "spawn_y": 3296,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:silver_merchant",
+        "spawn_x": 2658,
+        "spawn_y": 3316,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:2",
+        "spawn_x": 2659,
+        "spawn_y": 3309,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:2",
+        "spawn_x": 2660,
+        "spawn_y": 3309,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:2",
+        "spawn_x": 2661,
+        "spawn_y": 3309,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:2",
+        "spawn_x": 2663,
+        "spawn_y": 3301,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:2",
+        "spawn_x": 2664,
+        "spawn_y": 3318,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:2",
+        "spawn_x": 2665,
+        "spawn_y": 3300,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fur_trader",
+        "spawn_x": 2666,
+        "spawn_y": 3295,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hero",
+        "spawn_x": 2667,
+        "spawn_y": 3316,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:knight:0",
+        "spawn_x": 2669,
+        "spawn_y": 3298,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gem_merchant",
+        "spawn_x": 2669,
+        "spawn_y": 3303,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baker",
+        "spawn_x": 2669,
+        "spawn_y": 3310,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:knight:0",
+        "spawn_x": 2671,
+        "spawn_y": 3313,
+        "movement_radius": 15,
         "face": "SOUTH"
     },
     {

@@ -14,9 +14,23 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:bald_headed_eagle",
+        "spawn_x": 2762,
+        "spawn_y": 3671,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:ragnar:1808",
         "spawn_x": 2765,
         "spawn_y": 3676,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bald_headed_eagle",
+        "spawn_x": 2785,
+        "spawn_y": 3658,
         "movement_radius": 5,
         "face": "SOUTH"
     },
