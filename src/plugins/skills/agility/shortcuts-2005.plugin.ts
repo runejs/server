@@ -1,5 +1,6 @@
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
 import type { Player } from '@engine/world/actor/player/player';
+import { scriptedStance } from '@engine/world/actor/player/sync/stance';
 import { Position } from '@engine/world/position';
 import { CLIMBING, Glide, Sound, hurt as hurtBy, keepsFooting, onObstacle, pDelay, tick, walkOver, walkOverTo } from './obstacles';
 import {
@@ -167,9 +168,13 @@ const veryEasyRocks = ({ player, position }: ObjectInteractionAction) => {
 
 /**
  * The Lumbridge Swamp Caves' stepping stones (1), as recorded (cap3308 t147-153): a mighty leap onto the stone, and
- * four ticks later another off it, two tiles each, the XP with the second. The recorded slip (cap1441) is not built:
- * its chance has no source.
+ * four ticks later another off it, two tiles each, 3 XP with the second. Or the slip, at Mod Ash's rate (research
+ * NS-53) and as recorded (cap1441 t34-43): four ticks after the first leap "You slip over on the slimy stone.", the
+ * fall (764) and stumble_loop; into the water the next tick (the swimming gait, pool_plop); out on the far side two
+ * ticks later; "You scramble out of the muddy water." and 1 XP two ticks after that. A slip also puts out the
+ * player's light (Mod Ash): we have no lit lights to put out.
  */
+const SWAMP_SWIM = scriptedStance(765, 765, 765);
 const swampStone = async ({ player, position }: ObjectInteractionAction) => {
     // From the tile two before the stone on the player's side of it, along the line they come from
     const alongX = Math.abs(player.position.x - position.x) > Math.abs(player.position.y - position.y);
@@ -189,6 +194,21 @@ const swampStone = async ({ player, position }: ObjectInteractionAction) => {
         player.sendMessage('You leap across with a mighty leap!');
         leap();
         await pDelay(3);
+        if (!keepsFooting(player, 51, 252)) {
+            player.sendMessage('You slip over on the slimy stone.');
+            player.playAnimation(Seq.STUMBLE);
+            player.playSound(Sound.STUMBLE_LOOP, 7);
+            await tick();
+            player.overrideStance(SWAMP_SWIM);
+            player.playSound(Sound.POOL_PLOP);
+            await pDelay(1);
+            await walkOver(player, 2 * dx, 2 * dy, 'run');
+            player.overrideStance(null);
+            await tick();
+            player.sendMessage('You scramble out of the muddy water.');
+            player.skills.addExp('agility', 1);
+            return;
+        }
         leap();
         player.skills.addExp('agility', 3);
         await tick();

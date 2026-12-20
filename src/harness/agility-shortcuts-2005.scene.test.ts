@@ -132,6 +132,35 @@ describe('the 2005 and 2006 agility shortcuts', () => {
         }
     });
 
+    it('slips on a slimy swamp stone as recorded: into the water, out the far side, 1 XP', async () => {
+        const { self, put, use, where } = user;
+        // At level 1 a slip comes four times in five; leapt until one does
+        self().skills.setLevel('agility', 1);
+        let slipped = false;
+        for (let attempt = 0; attempt < 8 && !slipped; attempt++) {
+            await put([3221, 9557]);
+            for (const list of Object.values(seen)) {
+                list.length = 0;
+            }
+            const before = self().skills.agility.exp;
+            await use(5949, [3221, 9554], 'Jump-across');
+            for (let tick = 0; tick < 16 && where() !== '3221,9552,0'; tick++) {
+                await time.advance(1);
+            }
+            await time.advance(3);
+            slipped = seen.messages.includes('You slip over on the slimy stone.');
+            if (slipped) {
+                expect(where()).toBe('3221,9552,0');
+                expect(seen.messages).toContain('You scramble out of the muddy water.');
+                expect(seen.animations).toContain(764);
+                expect(seen.sounds).toEqual(expect.arrayContaining([2493, 1658]));
+                expect(self().skills.agility.exp - before).toBeCloseTo(1);
+            }
+        }
+        self().skills.setLevel('agility', 99);
+        expect(slipped).toBe(true);
+    });
+
     it("climbs over Cairn Isle's rock slide", async () => {
         // XP as the slide ends (recorded; Lost City's 1)
         expect(await shortcut([2795, 2979], 2231, [2794, 2979], 'Climb', [2791, 2979])).toBeCloseTo(1);

@@ -16,6 +16,7 @@ export const Seq = {
     HURDLE_JUMP: 1603,
     CLIMB_DOWN_ROCKS: 740,
     CLIMB_FALL: 739,
+    STUMBLE: 764,
     PIPE: 749,
     CLIMB_ROCKS: 1148,
     STONE_LEAP: 769,
