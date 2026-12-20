@@ -651,6 +651,15 @@ const CAPTURED: Record<string, CapturedNpc> = {
         death: 313,
         sounds: { attack: 470 },
     },
+    // The cave bug (the level-6 one; the others came in March 2007): its sequences and sounds by Jagex's names
+    // (plans/server/review/combat-slayer-monsters.md SM-BUG-2/3), the wiki's stats (HP 5; LC's 6 is wrong)
+    'cave bug': {
+        attacks: [melee('stab', 1777)],
+        defend: 1775,
+        death: 1778,
+        sounds: { attack: 1577, defend: 1580, death: 1578 },
+        always: true,
+    },
     // Slayer families LC 377 skill_slayer (#148) configures whole (slayer_monsters.npc; the abyssal ones
     // areas/area_abyss/configs/abyss.npc): their attack, defend and death sequences and sounds, each the same id in our
     // cache under the same Jagex name; the wiki's styles, max hits and stats. Their extras (the abyssal demon's

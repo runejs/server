@@ -28,6 +28,8 @@ describe.each([
     ['a lizard', 'rs:lizard', 'Lizard', 2776],
     ['an abyssal leech', 'rs:abyssal_leech', 'Abyssal leech', 2181],
     ['an abyssal walker', 'rs:abyssal_walker', 'Abyssal walker', 2192],
+    // The review's SM-BUG: the level-6 cave bug, its own sequences (and sounds 1577/1580/1578)
+    ['a cave bug', 'rs:cave_bug', 'Cave Bug', 1777],
 ])('%s', (_name, key, name, attack) => {
     let scene: Scene;
     let seen: Observation[];

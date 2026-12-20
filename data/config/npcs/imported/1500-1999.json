@@ -26447,7 +26447,123 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[1585, 1699], [431, 4766], [551, 545], [8088, 7062]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 35,
+        "skills": {
+            "hitpoints": 5,
+            "attack": 6,
+            "strength": 5,
+            "defence": 6,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 10,
+            "slash": 10,
+            "crush": 5,
+            "magic": 5
+        },
+        "animations": {
+            "defend": 1775,
+            "death": 1778
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 1777,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 1
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 1577,
+                "defend": 1580,
+                "death": 1578
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/102.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/204.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/409.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/1092.27",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/1638.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/3276.8",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/3276.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/3276.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/52428.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/104857.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/139810.13",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Cave bug\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 6; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:cave_bug_larva": {
         "cache": {
