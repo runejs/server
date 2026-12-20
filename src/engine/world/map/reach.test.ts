@@ -1,5 +1,5 @@
 import type { LandscapeObject } from '@runejs/filestore';
-import { type TileFlags, reachesObject } from './reach';
+import { type TileFlags, reachesEntity, reachesObject } from './reach';
 
 // Sizes and the sides closed to approach, as the 435 cache has them
 const CONFIGS: Record<number, { sizeX: number; sizeY: number; face: number }> = {
@@ -93,5 +93,37 @@ describe('reaching an object', () => {
             expect(reachesObject(walled, { x: 100, y: 101 }, ladder)).toBe(false);
             expect(reachesObject(walled, { x: 100, y: 99 }, ladder)).toBe(false);
         });
+    });
+});
+
+/**
+ * Using a moving entity (talking to an NPC, trading a player), as rsmod's reached with shape -2 has it.
+ */
+describe('reaching an entity', () => {
+    const WALL_EAST = 0x8;
+    const npc = { x: 3200, y: 3200 };
+
+    it('reaches a one-tile NPC from a tile beside it, square on', () => {
+        expect(reachesEntity(open, { x: 3201, y: 3200 }, 1, npc, 1)).toBe(true);
+        expect(reachesEntity(open, { x: 3200, y: 3199 }, 1, npc, 1)).toBe(true);
+    });
+
+    it('does not reach it from a corner, from its own tile, or from further off', () => {
+        expect(reachesEntity(open, { x: 3201, y: 3201 }, 1, npc, 1)).toBe(false);
+        expect(reachesEntity(open, { x: 3200, y: 3200 }, 1, npc, 1)).toBe(false);
+        expect(reachesEntity(open, { x: 3202, y: 3200 }, 1, npc, 1)).toBe(false);
+    });
+
+    it('reaches a big NPC from beside any tile of its side, not from under it or its corners', () => {
+        expect(reachesEntity(open, { x: 3202, y: 3201 }, 1, npc, 2)).toBe(true);
+        expect(reachesEntity(open, { x: 3201, y: 3202 }, 1, npc, 2)).toBe(true);
+        expect(reachesEntity(open, { x: 3201, y: 3201 }, 1, npc, 2)).toBe(false);
+        expect(reachesEntity(open, { x: 3202, y: 3202 }, 1, npc, 2)).toBe(false);
+    });
+
+    it('does not reach it across a wall on its edge', () => {
+        const fenced: TileFlags = (x, y) => (x === npc.x && y === npc.y ? WALL_EAST : 0);
+        expect(reachesEntity(fenced, { x: 3201, y: 3200 }, 1, npc, 1)).toBe(false);
+        expect(reachesEntity(fenced, { x: 3200, y: 3201 }, 1, npc, 1)).toBe(true);
     });
 });

@@ -133,6 +133,10 @@ describe("the gods' chamber", () => {
     it('is handed the matching staff by the Guardian, who then sells more', async () => {
         await player.walkTo(2508, 4700);
         await time.advance(25);
+        // He wanders: up to him, north of him where the camera shows him, wherever he has got to
+        const guardian = scene.world.npcList.find(npc => npc?.name === 'Chamber guardian')!;
+        await player.walkTo(guardian.position.x, guardian.position.y + 2);
+        await time.advance(10);
         await click('npc', 'Chamber guardian', 'Talk-to');
         const lines = await talkThrough();
         expect(lines).toContain('The guardian hands you an ornate magic staff.');
