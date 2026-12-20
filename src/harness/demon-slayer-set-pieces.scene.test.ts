@@ -1,4 +1,4 @@
-import { type TabType, tabIndex } from '@engine/interface/interface-state';
+import { tabIndex } from '@engine/interface/interface-state';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { hitpointsOf, maxHitpointsOf } from '@plugins/combat/core/combat-state';
@@ -152,6 +152,7 @@ const sayWords = async (chat: Conversation, time: Lockstep, words: string[], rea
 };
 
 describe("Gypsy Aris's vision", () => {
+    let tabsBefore: number[] = [];
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
@@ -165,6 +166,7 @@ describe("Gypsy Aris's vision", () => {
         const sent = new SentToPlayer(owner, scene.world);
         const acts = new Acts(owner, scene);
         const start = { x: owner.position.x, y: owner.position.y };
+        tabsBefore = (await player.look(0)).interfaces.tabs;
         let outcome: string | null = null;
         void playArisVision(owner).then(result => (outcome = result));
         const read: string[] = [];
@@ -194,6 +196,8 @@ describe("Gypsy Aris's vision", () => {
             song: sent.songs.some(song => song.id === SONG_WALLY),
             back: { x: owner.position.x, y: owner.position.y } as object,
             start,
+            // The side tabs the vision hid are the player's own again: the quest goes on in them
+            tabsBack: (await player.look(0)).interfaces.tabs,
         };
 
         // cap1723: arrives at 3225,3371, is put south of the circle with the cry, strikes 4 ticks after it at 3227,3367
@@ -248,9 +252,10 @@ describe("Gypsy Aris's vision", () => {
         seen.ui = {
             minimap: sent.minimap.map(change => change.state),
             tabsHidden: Object.values(tabIndex).every(index => sent.tabs.some(tab => tab.tab === index && tab.widget === null)),
-            tabsBack: Object.entries(tabIndex).every(
-                ([type, index]) => lastSent.get(index) === (owner.interfaceState.getTab(type as TabType)?.widgetId ?? null),
-            ),
+            // Each tab's last packet is what the player had in it, and that is something (the inventory, the skills...)
+            tabsBack:
+                Object.values(tabIndex).every(index => lastSent.get(index) === owner.sidebarWidget(index)) &&
+                owner.sidebarWidget(tabIndex.inventory) !== null,
         };
         // Aris neutral, Wally angry, quizzical, angry, happy; Aris happy (cap1723 t10414-10439)
         seen.heads = sent.headAnimations.map(head => head.anim);
@@ -272,6 +277,7 @@ describe("Gypsy Aris's vision", () => {
             song: true,
         });
         expect(vision.back).toEqual(vision.start);
+        expect(vision.tabsBack).toEqual(tabsBefore);
     });
 
     it('stages the strike and the boast on the recorded tiles and ticks, the cry a box the game times', () => {

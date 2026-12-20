@@ -1,6 +1,6 @@
 import { findItem } from '@engine/config/config-handler';
 import { setDarkness } from '@engine/interface/fade';
-import { type TabType, tabIndex } from '@engine/interface/interface-state';
+import { tabIndex } from '@engine/interface/interface-state';
 import { MinimapState } from '@engine/net/outbound-packet-handler';
 import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
@@ -539,10 +539,17 @@ class CutsceneRun {
         return spawned ?? activeWorld.findObjectAtLocation(this.player, id, position).object;
     }
 
+    /**
+     * Hides the side tabs without forgetting them (straight to the client, past the player's own record), or puts back
+     * what each held, as the player's record has it.
+     */
     private showTabs(shown: boolean): void {
-        for (const [type, index] of Object.entries(tabIndex)) {
-            const widget = shown ? (this.player.interfaceState.getTab(type as TabType)?.widgetId ?? null) : null;
-            this.player.outgoingPackets.sendTabWidget(index, widget);
+        for (const index of Object.values(tabIndex)) {
+            if (shown) {
+                this.player.setSidebarWidget(index, this.player.sidebarWidget(index));
+            } else {
+                this.player.outgoingPackets.sendTabWidget(index, null);
+            }
         }
         this.tabsHidden = !shown;
     }
