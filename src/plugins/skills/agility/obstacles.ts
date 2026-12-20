@@ -89,15 +89,15 @@ export const climb = async (player: Player, xp: number, to: Position): Promise<v
 };
 
 /**
- * 2004Scape's `~forcemove`: walks the player `dx`, `dy` tiles, a tile a tick, whatever the map says about the tiles
- * between, in whatever stance they have on. Resolves as they land on the last tile.
+ * 2004Scape's `~forcemove`: walks the player `dx`, `dy` tiles, a tile a tick (two at a run), whatever the map says
+ * about the tiles between, in whatever stance they have on. Resolves as they land on the last tile.
  */
-export const walkOver = async (player: Player, dx: number, dy: number): Promise<void> => {
+export const walkOver = async (player: Player, dx: number, dy: number, speed: 'walk' | 'run' = 'walk'): Promise<void> => {
     const steps = Math.max(Math.abs(dx), Math.abs(dy));
     const queue = player.walkingQueue;
     queue.clear();
     queue.valid = true;
-    queue.speed = 'walk';
+    queue.speed = speed;
     queue.forced = true;
     const start = player.position;
     // A tile a step towards the end on each axis still short of it, as `~agility_walk` steps
