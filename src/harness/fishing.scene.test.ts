@@ -1,3 +1,4 @@
+import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
 import { Position } from '@engine/world/position';
 import * as fishing from '../../data/config/fishing.json';
@@ -106,7 +107,9 @@ describe('fishing', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 77, leaveOutNpcSpawns: [] });
-        scene.placePlayer({ at: { x: 2988, y: 3176 }, skills: { fishing: 20 } });
+        // A monkfish spot by Rimmington for the test, the world spawning Piscatoris's only with the 2006 spawns
+        await scene.spawnNpc('rs:fishing_spot:3848', { x: 2996, y: 3157 }, 'SOUTH');
+        scene.placePlayer({ at: { x: 2988, y: 3176 }, skills: { fishing: 20 }, quests: { 'rs:swan_song': 1 } });
         ({ player, time } = await scene.begin());
         await time.advance(2);
     }, 180_000);
@@ -191,5 +194,28 @@ describe('fishing', () => {
         await fishAt(325, `use ${HARPOON}`);
         await time.advance(3);
         expect(await dialogueText()).toContain("There aren't any fish suitable for Harpooning here.");
+    });
+
+    it('nets a monkfish at 62 once Swan Song is begun', async () => {
+        self().skills.setLevel('fishing', 99);
+        give(NET);
+        await put(2998, 3157);
+        await fishAt(3848, 'Net');
+        await until(() => count(gameId('rs:raw_monkfish')) >= 1, 120);
+        expect(count(gameId('rs:raw_monkfish'))).toBeGreaterThanOrEqual(1);
+    });
+
+    it('opens a casket and an oyster from the big net', async () => {
+        give(gameId('rs:casket'), gameId('rs:oyster'));
+        await player.openTab(3);
+        await time.advance(1);
+        await player.click(`item:${self().inventory.findIndex(gameId('rs:casket'))}`, 'Open');
+        await time.advance(2);
+        await player.click(`item:${self().inventory.findIndex(gameId('rs:oyster'))}`, 'Open');
+        await time.advance(2);
+        expect(count(gameId('rs:casket'))).toBe(0);
+        expect(count(gameId('rs:oyster'))).toBe(0);
+        expect(count(gameId('rs:oyster_pearl')) + count(gameId('rs:empty_oyster'))).toBe(1);
+        expect(self().inventory.items.filter(Boolean).length).toBe(2);
     });
 });
