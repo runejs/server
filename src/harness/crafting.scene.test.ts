@@ -17,6 +17,8 @@ describe('crafting', () => {
     const xp = () => self().skills.crafting.exp;
 
     const give = (...keys: string[]) => {
+        // Nothing left open from the test before
+        self().interfaceState.closeAllSlots();
         self().inventory.clear();
         for (const key of keys) {
             self().giveItem(gameId(key));
@@ -112,5 +114,47 @@ describe('crafting', () => {
         const chat = (await player.look(1)).chat.map(line => line.text);
         expect(chat).toContain('The Pot hardens in the oven.');
         expect(count('rs:pot') + (chat.includes('The Pot cracks in the oven.') ? 1 : 0)).toBe(1);
+    });
+
+    it('sews a leather body with Make 1, and five pairs of gloves with Make 5, using up a reel of thread', async () => {
+        give('rs:needle', 'rs:thread', 'rs:thread', 'rs:leather', 'rs:leather', 'rs:leather', 'rs:leather', 'rs:leather', 'rs:leather');
+        await useOn('rs:needle', 'rs:leather');
+        await time.advance(2);
+        // The leather screen (154): the body's Make 1
+        await player.click(`widget:${(154 << 16) | 112}`);
+        await time.advance(4);
+        expect(count('rs:leather_body')).toBe(1);
+        await useOn('rs:needle', 'rs:leather');
+        await time.advance(2);
+        // The gloves' Make 5
+        await player.click(`widget:${(154 << 16) | 114}`);
+        for (let tick = 0; tick < 30 && count('rs:leather_gloves') < 5; tick++) {
+            await time.advance(1);
+        }
+        expect(count('rs:leather_gloves')).toBe(5);
+        expect(count('rs:thread')).toBe(1);
+    });
+
+    it('blows a vial from molten glass', async () => {
+        give('rs:glassblowing_pipe', 'rs:molten_glass');
+        await useOn('rs:glassblowing_pipe', 'rs:molten_glass');
+        await time.advance(2);
+        // The glassblowing screen (137): the vial's Make 1
+        await player.click(`widget:${(137 << 16) | 12}`);
+        await time.advance(4);
+        expect(count('rs:vial')).toBe(1);
+        expect(count('rs:molten_glass')).toBe(0);
+    });
+
+    it("melts soda ash and sand into glass at Lumbridge's furnace", async () => {
+        give('rs:soda_ash', 'rs:bucket_of_sand');
+        self().teleport(new Position(3227, 3254, 0));
+        await time.advance(6);
+        await useOnObject('rs:soda_ash', 11666, 3226, 3256);
+        for (let tick = 0; tick < 15 && count('rs:molten_glass') < 1; tick++) {
+            await time.advance(1);
+        }
+        expect(count('rs:molten_glass')).toBe(1);
+        expect(count('rs:bucket')).toBe(1);
     });
 });

@@ -1,5 +1,5 @@
 {
-    "___source": "Lost City 377's skill_crafting (2004 behaviour carried over, ranked with 2004scape): gem cutting (levels, whole XP, the semi-precious gems' slip rates), battlestaves, stringing amulets (4 XP each), pottery (soft clay, the wheel and the oven, the oven's stat_random(180, 800)). The wheel's plant pot and pot lid (2005-06) are in its data but not its 2004 menu; they are offered here. Gem cutting repeats at the pace of an OSRS recording (7 ticks); a stand-in, since that recording is from a modern world.",
+    "___source": "Lost City 377's skill_crafting (2004 behaviour carried over, ranked with 2004scape): gem cutting (levels, whole XP, the semi-precious gems' slip rates), battlestaves, stringing amulets (4 XP each), pottery (soft clay, the wheel and the oven, the oven's stat_random(180, 800)). The wheel's plant pot and pot lid (2005-06) are in its data but not its 2004 menu; they are offered here. Gem cutting repeats at the pace of an OSRS recording (7 ticks); a stand-in, since that recording is from a modern world. Leather (screen 154, Make 10/5/1) and glassblowing (screen 137, Make X/10/5/1) are the 435's own screens; the rows, levels and XP Lost City's, its unused weakqueue's three ticks between pieces (OSRS's pace).",
     "gems": [
         {
             "uncut": "rs:uncut_diamond",
@@ -204,5 +204,245 @@
         "low": 180,
         "high": 800
     },
-    "gemCutTicks": 7
+    "gemCutTicks": 7,
+    "leather": {
+        "screen": 154,
+        "items": [
+            "rs:leather_body",
+            "rs:leather_gloves",
+            "rs:leather_boots",
+            "rs:leather_vambraces",
+            "rs:leather_chaps",
+            "rs:coif",
+            "rs:leather_cowl"
+        ],
+        "links": {
+            "first": 110,
+            "perItem": 3,
+            "amounts": [10, 5, 1]
+        },
+        "rows": [
+            {
+                "product": "rs:leather_gloves",
+                "level": 1,
+                "xp": 13.8,
+                "name": "a pair of Leather Gloves",
+                "leather": "rs:leather",
+                "count": 1
+            },
+            {
+                "product": "rs:leather_boots",
+                "level": 7,
+                "xp": 16.3,
+                "name": "a pair of Leather Boots",
+                "leather": "rs:leather",
+                "count": 1
+            },
+            {
+                "product": "rs:leather_vambraces",
+                "level": 11,
+                "xp": 22.0,
+                "name": "a pair of Leather Vambraces",
+                "leather": "rs:leather",
+                "count": 1
+            },
+            {
+                "product": "rs:green_d_hide_vamb",
+                "level": 57,
+                "xp": 62.0,
+                "name": "a pair of green Dragonhide Vambraces",
+                "leather": "rs:green_d_leather",
+                "count": 1
+            },
+            {
+                "product": "rs:leather_chaps",
+                "level": 18,
+                "xp": 27.0,
+                "name": "some Leather Chaps",
+                "leather": "rs:leather",
+                "count": 1
+            },
+            {
+                "product": "rs:green_d_hide_chaps",
+                "level": 60,
+                "xp": 124.0,
+                "name": "a pair of green Dragonhide Chaps",
+                "leather": "rs:green_d_leather",
+                "count": 2
+            },
+            {
+                "product": "rs:leather_body",
+                "level": 14,
+                "xp": 25.0,
+                "name": "a Leather Body",
+                "leather": "rs:leather",
+                "count": 1
+            },
+            {
+                "product": "rs:hardleather_body",
+                "level": 28,
+                "xp": 35.0,
+                "name": "a Hard Leather Body",
+                "leather": "rs:hard_leather",
+                "count": 1
+            },
+            {
+                "product": "rs:green_d_hide_body",
+                "level": 63,
+                "xp": 186.0,
+                "name": "a green Dragonhide Body",
+                "leather": "rs:green_d_leather",
+                "count": 3
+            },
+            {
+                "product": "rs:leather_cowl",
+                "level": 9,
+                "xp": 18.5,
+                "name": "a Leather Cowl",
+                "leather": "rs:leather",
+                "count": 1
+            },
+            {
+                "product": "rs:coif",
+                "level": 38,
+                "xp": 37.0,
+                "name": "a Coif",
+                "leather": "rs:leather",
+                "count": 1
+            },
+            {
+                "product": "rs:blue_d_hide_vamb",
+                "level": 66,
+                "xp": 70.0,
+                "name": "a pair of blue Dragonhide Vambraces",
+                "leather": "rs:blue_d_leather",
+                "count": 1
+            },
+            {
+                "product": "rs:red_d_hide_vamb",
+                "level": 73,
+                "xp": 78.0,
+                "name": "a pair of red Dragonhide Vambraces",
+                "leather": "rs:red_dragon_leather",
+                "count": 1
+            },
+            {
+                "product": "rs:black_d_hide_vamb",
+                "level": 79,
+                "xp": 86.0,
+                "name": "a pair of black Dragonhide Vambraces",
+                "leather": "rs:black_d_leather",
+                "count": 1
+            },
+            {
+                "product": "rs:blue_d_hide_chaps",
+                "level": 68,
+                "xp": 140.0,
+                "name": "a pair of blue Dragonhide Chaps",
+                "leather": "rs:blue_d_leather",
+                "count": 2
+            },
+            {
+                "product": "rs:red_d_hide_chaps",
+                "level": 75,
+                "xp": 156.0,
+                "name": "a pair of red Dragonhide Chaps",
+                "leather": "rs:red_dragon_leather",
+                "count": 2
+            },
+            {
+                "product": "rs:black_d_hide_chaps",
+                "level": 82,
+                "xp": 172.0,
+                "name": "a pair of black Dragonhide Chaps",
+                "leather": "rs:black_d_leather",
+                "count": 2
+            },
+            {
+                "product": "rs:blue_d_hide_body",
+                "level": 71,
+                "xp": 210.0,
+                "name": "a blue Dragonhide Body",
+                "leather": "rs:blue_d_leather",
+                "count": 3
+            },
+            {
+                "product": "rs:red_d_hide_body",
+                "level": 77,
+                "xp": 234.0,
+                "name": "a red Dragonhide Body",
+                "leather": "rs:red_dragon_leather",
+                "count": 3
+            },
+            {
+                "product": "rs:black_d_hide_body",
+                "level": 84,
+                "xp": 258.0,
+                "name": "a black Dragonhide Body",
+                "leather": "rs:black_d_leather",
+                "count": 3
+            }
+        ],
+        "threadEvery": 5,
+        "ticks": 3,
+        "animation": 1249
+    },
+    "glass": {
+        "screen": 137,
+        "items": [
+            {
+                "product": "rs:vial",
+                "level": 33,
+                "xp": 35.0,
+                "name": "a vial"
+            },
+            {
+                "product": "rs:unpowered_orb",
+                "level": 46,
+                "xp": 52.5,
+                "name": "an orb"
+            },
+            {
+                "product": "rs:beer_glass",
+                "level": 1,
+                "xp": 17.5,
+                "name": "a beer glass"
+            },
+            {
+                "product": "rs:candle_lanterns",
+                "level": 4,
+                "xp": 19.5,
+                "name": "a candle lantern"
+            },
+            {
+                "product": "rs:oil_lamp:4525",
+                "level": 12,
+                "xp": 25.0,
+                "name": "an oil lamp"
+            },
+            {
+                "product": "rs:lantern_lens",
+                "level": 49,
+                "xp": 55.0,
+                "name": "a bullseye lantern lens"
+            },
+            {
+                "product": "rs:fishbowl",
+                "level": 42,
+                "xp": 62.5,
+                "name": "a fishbowl"
+            }
+        ],
+        "links": {
+            "first": 9,
+            "perItem": 4,
+            "amounts": ["X", 10, 5, 1]
+        },
+        "ticks": 3,
+        "animation": 884,
+        "molten": {
+            "xp": 20,
+            "animation": 899
+        }
+    }
 }
