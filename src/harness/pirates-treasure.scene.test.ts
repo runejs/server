@@ -33,6 +33,8 @@ describe("Pirate's Treasure", () => {
     /** In Hector's old room, the chest in its north-west corner. */
     const BY_HECTORS_CHEST = { x: 3219, y: 3395, level: 1 };
     const CHEST_AT = { x: 3218, y: 3396 };
+    /** The quest scroll; its item is child 3. */
+    const QUEST_SCROLL = 277;
     const BY_THE_STATUE = { x: 2999, y: 3383, level: 0 };
     const STARTING_COINS = 100;
     const RUNE_SCIMITAR = 1333;
@@ -382,6 +384,9 @@ describe("Pirate's Treasure", () => {
         await time.until({ observation: 'message.ShowScreenWidget', maxTicks: 4 });
         expect(quest()).toMatchObject({ progress: 'complete', complete: true });
         expect(await screenText()).toEqual(expect.arrayContaining(["You have completed Pirate's Treasure!", "One-Eyed Hector's Treasure"]));
+        // The scroll draws the emerald as the item, with its recolours (its bare model is red)
+        const drawn = ((await player.interfaces()).widgets.screen ?? []).find(widget => widget.id === ((QUEST_SCROLL << 16) | 3));
+        expect(drawn?.itemId).toBe(id('rs:emerald'));
         expect([held('rs:coins'), held('rs:gold_ring'), held('rs:emerald')]).toEqual([STARTING_COINS + 450, 1, 1]);
         expect(server().getQuestPoints()).toBe(2);
         const read = await journal();

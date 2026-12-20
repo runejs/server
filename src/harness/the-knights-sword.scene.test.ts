@@ -16,6 +16,9 @@ describe("The Knight's Sword", () => {
     const SEED = 109;
     const QUEST = 'rs:the_knights_sword';
     const QUEST_NAME = "The Knight's Sword";
+    /** The quest scroll, and Smithing's level-up box. */
+    const QUEST_SCROLL = 277;
+    const SMITHING_LEVEL_UP = 174;
     const BY_SQUIRE = { x: 2977, y: 3340, level: 0 };
     const BY_RELDO = { x: 3210, y: 3493, level: 0 };
     const BY_THURGO = { x: 3000, y: 3143, level: 0 };
@@ -217,6 +220,16 @@ describe("The Knight's Sword", () => {
     it('gives the sword to the squire, for 12,725 Smithing XP and a quest point', async () => {
         await goTo(BY_SQUIRE);
         const before = server().skills.get(Skill.SMITHING).exp;
+        // The chat as it comes, through the talk and after it
+        const chat: string[] = [];
+        const advance = time.advance.bind(time);
+        time.advance = async (ticks?: number) => {
+            const result = await advance(ticks);
+            chat.push(
+                ...result.observations.filter(each => each.type === 'message.ReceiveChatboxMessage').map(each => String(each.message)),
+            );
+            return result;
+        };
         const said = await talkTo('Squire');
         expect(said).toContain('I have retrieved your sword for you.');
         expect(said).toContain('You give the sword to the squire.');
@@ -224,6 +237,17 @@ describe("The Knight's Sword", () => {
         expect(held('rs:blurite_sword')).toBe(0);
         expect(server().skills.get(Skill.SMITHING).exp - before).toBe(12725);
         expect(server().getQuestPoints()).toBe(1);
+        // As 2004scape's queued squire_complete: once the conversation has closed, the scroll comes up and stays,
+        // its level-up box beside it, with the congratulations in the chat
+        await time.advance(2);
+        const open = server().interfaceState;
+        expect([open.getWidget('screen')?.widgetId, open.getWidget('chatbox')?.widgetId]).toEqual([QUEST_SCROLL, SMITHING_LEVEL_UP]);
+        const scroll = ((await player.interfaces()).widgets.screen ?? []).map(widget => widget.text ?? '');
+        expect(scroll).toContain("You have completed The Knight's Sword!");
+        expect(chat).toContain('Congratulations! Quest complete!');
+        time.advance = advance;
+        open.closeAllSlots();
+        await time.advance(1);
         const read = await journal();
         expect(read.text).toContain('he made me a fine replica of Sir Vyvin');
         expect(read.text).toContain('QUEST COMPLETE!');
