@@ -1,15 +1,15 @@
 import type { buttonActionHandler } from '@engine/action/pipe/button.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
-import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { MinimapState } from '@engine/net/outbound-packet-handler';
+import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { getVarbitMorphIndex, setVarbit } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import { SidebarTab, defaultPlayerTabWidgets } from '@engine/world/actor/player/player';
-import { showAttackStyleTab } from '@plugins/combat/attack-styles.plugin';
 import type { Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { Position } from '@engine/world/position';
+import { showAttackStyleTab } from '@plugins/combat/attack-styles.plugin';
 import { bestAxe } from '../axes';
 import { rollChop } from '../chance';
 import { CHOP_CYCLE_TICKS, TREES, WOODCUTTING_SOUNDS } from '../woodcutting.constants';
@@ -82,7 +82,7 @@ const chopDown: objectInteractionActionHandler = async ({ player, object }) => {
 
     for (;;) {
         player.playAnimation(axe.animationId);
-        player.playSound(WOODCUTTING_SOUNDS.CHOP[0]);
+        player.playSound(WOODCUTTING_SOUNDS.CHOP);
         try {
             await player.tickQueue.requestTicks({ ticks: CHOP_CYCLE_TICKS, type: QueueType.WEAK });
         } catch {
