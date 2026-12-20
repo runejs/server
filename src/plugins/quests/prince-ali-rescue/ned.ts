@@ -1,6 +1,7 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, execute } from '@engine/world/actor/dialogue';
+import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { type GoTo, converse } from '@plugins/quests/conversation';
@@ -161,4 +162,15 @@ const parts = (player: Player) => ({
 
 export const talkToNed: npcInteractionActionHandler = async ({ player, npc }) => {
     await converse([player, { npc, key: 'ned' }], parts(player), 'start');
+};
+
+/** The choices of Ned's greeting that another quest's greeting for him may hand over to. */
+export type NedChoice = 'otherThings' | 'rope' | 'decline';
+
+/**
+ * Ned's own talk from one of his greeting's choices: Dragon Slayer's greeting for him carries the Crandor question
+ * first, and when the player picks one of Ned's own choices instead, it goes on here without greeting them again.
+ */
+export const continueWithNed = async (player: Player, npc: Npc, from: NedChoice): Promise<void> => {
+    await converse([player, { npc, key: 'ned' }], parts(player), from);
 };
