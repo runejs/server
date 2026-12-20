@@ -1,95 +1,278 @@
 import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { soundId } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
-import { dialogue, execute } from '@engine/world/actor/dialogue';
+import { type DialogueTree, dialogue } from '@engine/world/actor/dialogue';
+import { playCutscene } from '@engine/world/actor/player/cutscene/runner';
+import { Cutscene } from '@engine/world/actor/player/cutscene/schema';
 import type { Player } from '@engine/world/actor/player/player';
+import { setVarbit } from '@engine/util/varbits';
 import { Mood } from '@plugins/quests/mesanim';
-import { CABBAGE, CAPTAIN, DRAYNOR_CABBAGE, GRELDO, Stage, WITCH, setStage, stageOf } from './stages';
+import {
+    BLACK_CAT,
+    CABBAGE,
+    CAPTAIN,
+    CAULDRON_SABOTAGED,
+    CAULDRON_VARBIT,
+    DRAYNOR_CABBAGE,
+    GRELDO,
+    QUEST_ID,
+    Stage,
+    WITCH,
+    potionSpoilt,
+    setStage,
+    stageOf,
+} from './stages';
 
 /**
- * The secret weapon: the grill the player listens at to the witch and the Black Knights' captain (witchgrill, 2342),
- * and the hole above her cauldron a cabbage is dropped down (blackknighthole, 2336). 2004scape's quest_blackknight.rs2.
+ * The secret weapon, as the 2006 rework has it: the grill the player listens at to the witch and the Black Knights'
+ * captain (witchgrill, 2342), and the hole above her cauldron (blackknighthole, 2336) a cabbage is thrown down. The
+ * lines are the OSRS wiki's transcript of the quest; 2009scape's BKFortressPlugin and BKListenDialogue for the moods
+ * and the listening; Jagex's names (gamevals) for the rework's animations, spot animations and sounds.
  */
 
-/** 2004scape's p_delay(2) between the cabbage's messages. */
-const MESSAGE_PAUSE = 2;
+/** 2009scape's listening: the player bends to listen (dttd_bend_to_listen_at_door), and two ticks on stays bent. */
+const BENDING_TO_LISTEN = 4195;
+const BENT_LISTENING = 4552;
+const BENDS_FOR = 2;
+
+const voices = (player: Player) => [
+    player,
+    { npc: CAPTAIN, key: 'captain' },
+    { npc: WITCH, key: 'witch' },
+    { npc: GRELDO, key: 'greldo' },
+    { npc: BLACK_CAT, key: 'cat' },
+];
+
+const thePlan: DialogueTree = [
+    captain => [Mood.quiz, `So... how's the secret weapon coming along?`],
+    witch => [Mood.happy, `The invincibility potion is almost ready...`],
+    witch => [Mood.happy, `It's taken me FIVE YEARS, but it's almost ready.`],
+    witch => [Mood.neutral, `Greldo the Goblin here is just going to fetch the last ingredient for me.`],
+    witch => [Mood.neutral, `It's a specially grown cabbage grown by my cousin Helda who lives in Draynor Manor.`],
+    witch => [Mood.neutral, `The soil there is slightly magical and it gives the cabbages slight magical properties....`],
+    witch => [Mood.shock, `...not to mention the trees!`],
+    witch => [
+        Mood.neutral,
+        `Now remember Greldo, only a Draynor Manor cabbage will do! Don't get lazy and bring any old cabbage, THAT would ENTIRELY wreck the potion!`,
+    ],
+    greldo => [Mood.goblin, `Yeth, Mithreth.`],
+];
+
+/** After the cabbage: the transcript gives these no moods, so they are the words'. */
+const ruined: DialogueTree = [
+    witch => [Mood.angry, `It's RUINED! All that work, FIVE years down the drain, who was it! I'll find them and when I do....`],
+    captain => [Mood.scared, `Erm.. maybe we can save some of it?`],
+    witch => [
+        Mood.angry,
+        `SAVE some of it? Are you mad!? That cabbage was a normal cabbage, it spoilt the whole thing and now I have to start all over again!`,
+    ],
+    captain => [Mood.scared, `No need to... get upset... you're scaring the cat.`],
+    witch => [Mood.angry, `'The CAT'? She's not 'THE CAT'!`],
+    witch => [Mood.happy, `She's Maemi... aren't you dear....`],
+    cat => [Mood.neutral, `Purrr....`],
+];
 
 /**
- * Listen-at: the voices through the grill, spoken by the captain, the witch and Greldo, none of whom is spawned
- * (2004scape's chatnpc_specific). The quest moves on as the last line closes.
+ * Listen-at: once sent to spy, the plan, which moves the quest on as its last line closes; once the potion is spoilt,
+ * the witch's fury. Otherwise there is nothing to hear (2004scape's line).
  */
 export const listenAtGrill: objectInteractionActionHandler = async ({ player }) => {
-    if (stageOf(player) !== Stage.started) {
+    const quest = player.getQuest(QUEST_ID);
+    const stage = stageOf(player);
+    const spoilt = potionSpoilt(quest.progress, quest.complete);
+    if (stage !== Stage.started && !spoilt) {
         player.sendMessage(`I can't hear much right now.`);
         return;
     }
-    await dialogue(
-        [player, { npc: CAPTAIN, key: 'captain' }, { npc: WITCH, key: 'witch' }, { npc: GRELDO, key: 'greldo' }],
-        [
-            captain => [Mood.quiz, `So, how's the secret weapon coming along?`],
-            witch => [Mood.happy, `The invincibility potion is almost ready...`],
-            witch => [Mood.happy, `It's taken me five years but it's almost ready.`],
-            witch => [Mood.neutral, `Greldo the Goblin here is just going to fetch the last ingredient for me.`],
-            witch => [Mood.neutral, `It's a specially grown cabbage. Grown by my cousin Helda who lives in Draynor Manor.`],
-            witch => [Mood.neutral, `The soil there is slightly magical. And it gives the cabbages slight magic properties.`],
-            witch => [Mood.shock, `Not to mention the trees!`],
-            witch => [
-                Mood.neutral,
-                `Now remember Greldo only a Draynor Manor cabbage will do! Don't get lazy and bring any old cabbage, THAT would ENTIRELY wreck the potion!`,
-            ],
-            greldo => [Mood.goblin, `Yes mithreth.`],
-            execute(() => {
-                if (stageOf(player) === Stage.started) {
-                    setStage(player, Stage.heardPlan);
-                }
-            }),
-        ],
-    );
-};
-
-const pausedMessages = async (player: Player, messages: string[]): Promise<void> => {
-    for (const [index, message] of messages.entries()) {
-        if (index > 0) {
-            await player.delayManager.scriptDelay(MESSAGE_PAUSE);
-        }
-        player.sendMessage(message);
+    player.playAnimation(BENDING_TO_LISTEN);
+    await player.delayManager.applyDelay(BENDS_FOR);
+    player.playAnimation(BENT_LISTENING);
+    const heard = await dialogue(voices(player), spoilt ? ruined : thePlan);
+    if (heard && stageOf(player) === Stage.started) {
+        setStage(player, Stage.heardPlan);
     }
 };
 
-const whyWouldI = (player: Player): Promise<boolean> => dialogue([player], [player => [Mood.confused, `Why would I want to do that?`]]);
+/*
+ * The cabbage cutscene, as OSRS recorded it (rev 240/241 RSProx recordings and a rev 243 playthrough, via OpenRune's
+ * BlackKnightsScene, PR #454 and #530), with the 435 cache's own pieces by Jagex's names. In the shared world: the
+ * throw (bkf_throw_cabbage 4553, bkfortress_cabbage_thrown 771 on the player at 96), the cabbage flying to the hole
+ * (bkfortress_cabbage_travel 772 from the player to 3031,3507 on the floor above the cauldron: heights 130 to 0, from
+ * client cycle 96 to 196, angle 55, progress 60) and BK_throw_cabbage; five ticks. Then the scene, on a private copy
+ * of the fortress: the player put at 3017,3497 facing the witch, the camera at once over 3035,3499 at 1500 looking
+ * at 3032,3505 at 300 (rates 100/100), and jingle 5, "Ruined Potion"; eleven ticks after two more, the witch's line;
+ * two ticks, BK_cabbage_hit; three, the captain's and the witch's; one, the cabbage falling from 3032,3507 into the
+ * cauldron at 3031,3507 (heights 500 to 50, cycles 0 to 100, angle 192, progress 128), the bubbles
+ * (bkfortress_cauldron_cabbage_bubbles 773) on the cauldron a hundred cycles on, and BK_cabbage_land; five, the
+ * cauldron sabotaged (varbit 2494), "My potion!" and her emote_cry (860); one, the captain's line and his
+ * emote_panic (2105), and the cat's "Meow!" with cat_attack. The 435's projectile heights are in fours (130 is 32,
+ * 500 is 125, 50 is 12). Not built: the recording's song "silence" over the scene and "Knightmare" after it, which the
+ * 435's songs are not checked to have.
+ */
+const THROWING = 4553;
+const CABBAGE_THROWN = 771;
+const CABBAGE_TRAVEL = 772;
+const CAULDRON_BUBBLING = 773;
+const WITCH_CRIES = 860;
+const CAPTAIN_PANICS = 2105;
+const THROW_TICKS = 5;
+const CAULDRON = { x: 3031, y: 3507, level: 0 };
+const HOLE = { x: 3031, y: 3507, level: 1 };
+const VANTAGE = { x: 3017, y: 3497 };
+const RUINED_POTION = 'rs:jingle_5';
+/** The tick the cauldron turns: the "My potion!" beat. */
+const RUINS = 24;
+
+/** The throw, where the player stands at the hole. */
+export const cabbageThrow = (at: { x: number; y: number; level: number }): Cutscene =>
+    Cutscene.parse({
+        id: 'black_knights_fortress_cabbage_throw',
+        stage: 'shared',
+        player: { at },
+        fade: false,
+        steps: [
+            { at: 0, actor: 'player', anim: THROWING, gfx: { id: CABBAGE_THROWN, height: 96 } },
+            {
+                at: 0,
+                projectile: {
+                    from: 'player',
+                    to: HOLE,
+                    gfx: CABBAGE_TRAVEL,
+                    startHeight: 32,
+                    endHeight: 0,
+                    delay: 96,
+                    duration: 196,
+                    slope: 55,
+                    offset: 60,
+                },
+            },
+            { at: 0, sound: { id: soundId('rs:sound/bk_throw_cabbage') } },
+        ],
+        length: THROW_TICKS,
+        end: 'stay',
+    });
+
+/** The scene below, on a private copy of the fortress. */
+export const cabbageScene = (): Cutscene =>
+    Cutscene.parse({
+        id: 'black_knights_fortress_cabbage',
+        stage: { around: CAULDRON, radiusChunks: 1 },
+        player: { at: VANTAGE },
+        actors: {
+            witch: { npc: WITCH, at: { x: 3030, y: 3509 } },
+            captain: { npc: CAPTAIN, at: { x: 3028, y: 3509 } },
+            cat: { npc: BLACK_CAT, at: { x: 3027, y: 3507 } },
+        },
+        fade: false,
+        steps: [
+            { at: 0, actor: 'player', face: 'witch' },
+            {
+                at: 0,
+                camera: {
+                    moveTo: { x: 3035, y: 3499, height: 1500 },
+                    lookAt: { x: 3032, y: 3505, height: 300 },
+                    speed: { base: 100, scale: 100 },
+                },
+            },
+            { at: 0, jingle: RUINED_POTION },
+            {
+                at: 13,
+                dialogue: [{ who: 'npc', npc: WITCH, emote: Mood.neutral, text: `Where has Greldo got to with that magic cabbage!` }],
+            },
+            { at: 15, sound: { id: soundId('rs:sound/bk_cabbage_hit') } },
+            {
+                at: 18,
+                dialogue: [
+                    { who: 'npc', npc: CAPTAIN, emote: Mood.quiz, text: `What's that noise?` },
+                    {
+                        who: 'npc',
+                        npc: WITCH,
+                        emote: Mood.neutral,
+                        text: `Hopefully Greldo with the cabbage... yes, look here it co....NOOOOOoooo!`,
+                    },
+                ],
+            },
+            {
+                at: 19,
+                projectile: {
+                    from: { x: 3032, y: 3507 },
+                    to: CAULDRON,
+                    gfx: CABBAGE_TRAVEL,
+                    startHeight: 125,
+                    endHeight: 12,
+                    delay: 0,
+                    duration: 100,
+                    slope: 192,
+                    offset: 128,
+                },
+            },
+            { at: 19, spotAnim: { id: CAULDRON_BUBBLING, at: CAULDRON, delay: 100 } },
+            { at: 19, sound: { id: soundId('rs:sound/bk_cabbage_land') } },
+            { at: RUINS, dialogue: [{ who: 'npc', npc: WITCH, emote: Mood.shock, text: `My potion!` }] },
+            { at: RUINS, actor: 'witch', anim: WITCH_CRIES },
+            { at: RUINS + 1, dialogue: [{ who: 'npc', npc: CAPTAIN, emote: Mood.scared, text: `Oh boy, this doesn't look good!` }] },
+            { at: RUINS + 1, actor: 'captain', anim: CAPTAIN_PANICS },
+            { at: RUINS + 1, dialogue: [{ who: 'npc', npc: BLACK_CAT, emote: Mood.neutral, text: `Meow!` }] },
+            { at: RUINS + 1, sound: { id: soundId('rs:sound/cat_attack') } },
+        ],
+        length: RUINS + 2,
+        end: 'return',
+    });
+
+/** The transcript's line for any item on the hole, or a cabbage before the player knows the plan. */
+const whyWouldI = (player: Player): Promise<boolean> =>
+    dialogue([player], [player => [Mood.confused, `Why exactly would I want to do that?`]]);
 
 /**
- * A cabbage on the hole once the player knows the plan: an ordinary one goes into the cauldron and spoils the potion; a
- * Draynor Manor cabbage, the one the witch wants, is refused. Before the plan is known, the player sees no reason to.
+ * An item on the hole. Once the player knows the plan, an ordinary cabbage goes down it in the cutscene and spoils
+ * the potion, and the Draynor Manor cabbage the witch wants is refused; anything else, or any time else, the player
+ * sees no reason to.
  */
-export const cabbageDownHole: itemOnObjectActionHandler = async ({ player, item }) => {
-    if (stageOf(player) !== Stage.heardPlan) {
+export const useOnHole: itemOnObjectActionHandler = async ({ player, item }) => {
+    const cabbage = item.itemId === gameId(CABBAGE);
+    const draynorCabbage = item.itemId === gameId(DRAYNOR_CABBAGE);
+    if (stageOf(player) !== Stage.heardPlan || (!cabbage && !draynorCabbage)) {
         await whyWouldI(player);
         return;
     }
-    if (item.itemId === gameId(DRAYNOR_CABBAGE)) {
-        await pausedMessages(player, [
-            `This is the wrong sort of cabbage!`,
-            `You are meant to be hindering the witch.`,
-            `Not helping her.`,
-        ]);
-        // 2004scape's last p_delay(2), before the player can act again
-        await player.delayManager.scriptDelay(MESSAGE_PAUSE);
+    if (draynorCabbage) {
+        await dialogue(
+            [player],
+            [
+                text => `This is the wrong sort of cabbage!`,
+                player => [Mood.confused, `I'm not supposed to be HELPING the witch you know...`],
+            ],
+        );
         return;
     }
+    const at = { x: player.position.x, y: player.position.y, level: player.position.level };
+    if ((await playCutscene(player, cabbageThrow(at))) !== 'finished') {
+        return;
+    }
+    const outcome = await playCutscene(player, cabbageScene(), {
+        onTick: tick => {
+            if (tick === RUINS) {
+                setVarbit(player, CAULDRON_VARBIT, CAULDRON_SABOTAGED);
+            }
+        },
+    });
     const slot = player.inventory.findIndex(gameId(CABBAGE));
-    if (slot === -1) {
+    if (outcome !== 'finished' || slot === -1) {
+        // Cut short: the cauldron is as the player's progress has it
+        player.sendQuestVarps(QUEST_ID);
         return;
     }
+    // 2009scape takes the cabbage and moves the quest on with the player's line
     player.removeItem(slot);
-    await pausedMessages(player, [
-        `You drop a cabbage down the hole.`,
-        `The cabbage lands in the cauldron below.`,
-        `The mixture in the cauldron starts to froth and bubble.`,
-        `You hear the witch groan in dismay.`,
-    ]);
-    await player.delayManager.scriptDelay(MESSAGE_PAUSE);
-    // Moved on before the line, so a player who walks off it has still done it (2004scape's own note)
     setStage(player, Stage.sabotaged);
-    await dialogue([player], [player => [Mood.quiz, `Right I think that's successfully sabotaged the secret weapon.`]]);
+    await dialogue(
+        [player],
+        [
+            player => [
+                Mood.happy,
+                `Looks like my work here is done. Seems like that's successfully sabotaged their little secret weapon plan.`,
+            ],
+        ],
+    );
 };

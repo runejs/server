@@ -36,11 +36,11 @@ export const THE_MEETING = new Position(3025, 3515, 0);
 
 /**
  * 2004scape's ~black_knights_aggro: the knight nearest `shoutFrom` shouts, and every knight near `attackFrom` that is
- * not fighting the player already attacks them.
+ * not fighting the player already attacks them. The shout is the rework's (the OSRS transcript and 2009scape's guard).
  */
 export const knightsAttack = (player: Player, shoutFrom: Position, attackFrom: Position): void => {
     const [shouter] = npcsNear(player, BLACK_KNIGHT, shoutFrom, AGGRO_REACH);
-    shouter?.say('Die intruder!!!');
+    shouter?.say('Die, intruder!');
     for (const knight of npcsNear(player, BLACK_KNIGHT, attackFrom, AGGRO_REACH)) {
         if (combatStateOf(knight).target !== player) {
             turnOn(knight, player);
