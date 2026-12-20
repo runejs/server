@@ -409,8 +409,8 @@ const rubbleDown = ({ player }: ObjectInteractionAction) => {
 };
 
 /**
- * The underwall tunnels of September 2005, under Falador's south wall (26) and the Varrock-Edgeville wall (21), where
- * Lost City 377 has them on the 2006 map. The crossing is OSRS's, recorded (rune-js-research, research/MOVEMENT.md):
+ * The underwall tunnels of September 2005, under Falador's south wall (26), the Varrock-Edgeville wall (21) and
+ * Yanille's (16), where Lost City 377 and the 2006 map have them. The crossing is OSRS's, recorded (rune-js-research, research/MOVEMENT.md):
  * two ticks after arriving the player drops onto the tunnel's mouth, the next tick comes up at the far mouth, and the
  * tick after steps off it.
  */
@@ -462,6 +462,8 @@ export default {
         hook('rs:object/9310', 'climb-into', tunnel(26, at([2948, 3312]), at([2948, 3310]), at([2948, 3309]), Glide.SOUTH)),
         hook('rs:object/9311', 'climb-into', tunnel(21, at([3189, 3493]), at([3192, 3493]), at([3193, 3493]), Glide.EAST)),
         hook('rs:object/9312', 'climb-into', tunnel(21, at([3192, 3493]), at([3189, 3493]), at([3188, 3493]), Glide.WEST)),
+        hook('rs:object/9302', 'climb-into', tunnel(16, at([2575, 3111]), at([2575, 3108]), at([2575, 3107]), Glide.SOUTH)),
+        hook('rs:object/9301', 'climb-under', tunnel(16, at([2575, 3108]), at([2575, 3111]), at([2575, 3112]), Glide.NORTH)),
         ...data.ropeswings.swings.map(swing => hook(swing.object, 'swing-on', ropeswing(swing))),
         ...data.monkeybars.bars.map(bars => hook(bars.object, 'swing across', monkeybars(bars))),
     ],

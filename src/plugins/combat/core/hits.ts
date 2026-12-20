@@ -42,13 +42,20 @@ const splatType = (kind: CombatHit['kind']): DamageType => {
 };
 
 /**
- * Puts a hit on the target's queue as a soft script, the way the game does: it lands when the target's queue
- * next runs, through delays and modal interfaces alike, and is dropped if the target leaves the world first.
- * With no delay that is the target's next turn, and since NPCs take their turns before players, an NPC's melee
- * hit on a player lands in the same tick as its swing while a player's hit on an NPC lands the tick after.
+ * Puts a hit on the target's queue as a soft script: it lands when the target's queue next runs, through delays and
+ * modal interfaces alike, and is dropped if the target leaves the world first. With no delay that is the target's
+ * next turn, and since NPCs take their turns before players, an NPC's melee hit on a player lands in the same tick as
+ * its swing while a player's hit on an NPC lands the tick after.
+ *
+ * Soft, not strong, though OSRS queues damage as strong. What strong adds there is already done: our queue closes a
+ * player's modal interface when a soft task is requested, so a hit closes the bank at the attack, not when its
+ * projectile lands (measured in the client). Strong here would also clear the player's weak tasks, which our skilling
+ * loops are (woodcutting, mining, cooking and the rest), so every hit would stop them; and it would hold the damage
+ * through a delay, which no recording shows. Content that a hit should break listens for `combat_hit` (the home
+ * teleport). A ring of recoil's return blow is normal, as in OSRS: it waits for the modal rather than closing it.
  */
 export const queueHit = (target: Actor, hit: PendingHit): void => {
-    target.tickQueue.requestTicks({ ticks: Math.max(0, hit.delay), type: QueueType.SOFT }).then(
+    target.tickQueue.requestTicks({ ticks: Math.max(0, hit.delay), type: hit.recoil ? QueueType.NORMAL : QueueType.SOFT }).then(
         () => land(target, hit).catch(error => logger.error('Error landing a hit', error)),
         () => undefined,
     );

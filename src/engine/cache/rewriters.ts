@@ -25,3 +25,12 @@ export const rewriteSequenceFrames = (sequence: SequenceDefinition, map: (group:
     ...(sequence.frames ? { frames: sequence.frames.map(({ length, frame }) => ({ length, frame: regroup(frame, map) })) } : {}),
     ...(sequence.secondaryFrames ? { secondaryFrames: sequence.secondaryFrames.map(frame => regroup(frame, map)) } : {}),
 });
+
+/**
+ * The sequence with the sounds its frame sounds name renumbered: a frame sound is a sound's id times 256 plus its loops
+ * and radius (the low byte, kept); 0 is a frame without a sound.
+ */
+export const rewriteSequenceSounds = (sequence: SequenceDefinition, map: (sound: number) => number): SequenceDefinition =>
+    sequence.frameSounds
+        ? { ...sequence, frameSounds: sequence.frameSounds.map(sound => (sound === 0 ? 0 : (map(sound >>> 8) << 8) | (sound & 0xff))) }
+        : sequence;

@@ -338,6 +338,8 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
             }
             if (attack.type === 'magic') {
                 attacker.playAnimation(attack.animation ?? (animations.length > 0 ? animations[0] : CAST_ANIMATION));
+                // A cast's sounds are its spell's; an attack may name its own as well (Steelwill's cast, as captured)
+                playFightSound([target], attack.sound);
                 playLaunch(npc, attack, attack.projectile?.profile ?? SPELL, CAST_HEIGHT);
                 await Promise.all(areaTargets(npc, target, attack).map(each => castSpell(npc, each, attack)));
                 return;
@@ -366,7 +368,7 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
             } else if (animations.length > 0) {
                 attacker.playAnimation(animations[randomBetween(0, animations.length - 1)]);
             }
-            playFightSound([target], npcSoundsOf(npc).attack);
+            playFightSound([target], attack.sound ?? npcSoundsOf(npc).attack);
             if (attack.type === 'ranged') {
                 playLaunch(npc, attack, rangedProfileOf(attack), LAUNCH_HEIGHT);
                 await Promise.all(areaTargets(npc, target, attack).map(each => shoot(npc, each, attack)));
