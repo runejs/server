@@ -78,18 +78,18 @@ describe('a gargoyle', () => {
         expect(setTo).toEqual([1]);
     });
 
-    it('cracks apart under the rock hammer at 10 hitpoints or fewer, broken, and then may die', () => {
+    it('cracks apart under the rock hammer at 8 hitpoints or fewer (recorded), broken, and then may die', () => {
         const sendMessage = jest.fn();
         const player = { sendMessage, playAnimation: jest.fn(), playSound: jest.fn() };
         const gargoyle = npc('rs:gargoyle');
-        hitpoints = 11;
+        hitpoints = 9;
         finishWithItem({ player, npc: gargoyle } as never);
         expect(sendMessage).toHaveBeenLastCalledWith("The gargoyle isn't weak enough to be harmed by the hammer.");
         expect(died).toEqual([]);
         // The pound and its sound, early or not
         expect(player.playAnimation).toHaveBeenLastCalledWith(401);
         expect(player.playSound).toHaveBeenLastCalledWith(2567);
-        hitpoints = 10;
+        hitpoints = 8;
         finishWithItem({ player, npc: gargoyle } as never);
         expect(sendMessage).toHaveBeenLastCalledWith('The gargoyle cracks apart.');
         expect((gargoyle as unknown as { changeType: jest.Mock }).changeType).toHaveBeenCalledWith('rs:gargoyle:1611');

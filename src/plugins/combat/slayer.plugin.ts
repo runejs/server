@@ -133,11 +133,12 @@ export const leafBladed: combatModifierActionHandler = ({ attacker, defender, co
  * rockslug.rs2, desert_lizard.rs2). A blow that would kill one leaves it standing at a hitpoint (a rockslug stops
  * fighting, too); the item used on it at that many hitpoints or fewer finishes it, and used earlier the player is told
  * so. Using it shows the same either way, and salt and icy water are used up either way.
- * - Gargoyle, the rock hammer at 10 or fewer (the 2007 wiki, OSRS's rock hammer page and 2009scape; OSRS's gargoyle
- *   page and LC's gargoyle.rs2:8 say 8: the coordinator kept 10, the nearest dated source, until a capture says).
- *   "The gargoyle cracks apart." is recorded (OSRS, 499 times); the line too early is 2009scape's and LC's. The player
- *   pounds (401) with warhammer_crush (2567); the crack turns it into the broken gargoyle (1611), which dies with its
- *   own gargoyle_boom (1520, on the broken model's skeleton, not the whole gargoyle's).
+ * - Gargoyle, the rock hammer at 8 or fewer: recorded (research: 68 smashes at 1 to 8 hitpoints, none at 9 or 10; as
+ *   OSRS's gargoyle page and LC's gargoyle.rs2:8, against the 2007 wiki's 10). "The gargoyle cracks apart." is
+ *   recorded (OSRS, 499 times); the line too early is 2009scape's and LC's. The player pounds (401) with
+ *   warhammer_crush (2567); the crack turns it into the broken gargoyle (1611), which dies with its own gargoyle_boom
+ *   (1520, on the broken model's skeleton, not the whole gargoyle's) and is gone two ticks on (recorded; LC's 5): its
+ *   config's death_ticks.
  * - Rockslug, a bag of salt at 4 or fewer: the player sprinkles (1574) with the salt over them (327, at 92) and
  *   sprinkle_salt (2719).
  * - Lizards, the ice cooler (LC's slayer_icy_water) at 4 or fewer: the player throws (2779) and the water splashes on
@@ -163,7 +164,7 @@ const FINISHERS: [string[], Finisher][] = [
         keysOf('rs:gargoyle'),
         {
             item: 'rs:rock_hammer',
-            at: 10,
+            at: 8,
             usedUp: false,
             tooEarly: "The gargoyle isn't weak enough to be harmed by the hammer.",
             finished: 'The gargoyle cracks apart.',

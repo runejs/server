@@ -9952,7 +9952,8 @@
                 "attack": 428,
                 "defend": 430,
                 "death": 429
-            }
+            },
+            "death_ticks": 2
         },
         "drop_table": [
             {

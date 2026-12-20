@@ -59,11 +59,14 @@ describe.each([
  */
 describe.each([
     ['not yet weak enough', 20, false],
+    // Recorded: none at 9 or 10
+    ['at 9 hitpoints', 9, false],
     ['weak enough', 5, true],
 ])('the rock hammer on a gargoyle %s', (_name, hitpoints, cracks) => {
     let scene: Scene;
     let seen: Observation[];
     let after: string[];
+    let gone: number | null;
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 283 });
@@ -82,7 +85,13 @@ describe.each([
         const target = (await player.look(4)).entities.find(entity => entity.type === 'npc' && entity.name === 'Gargoyle')!;
         const row = (await player.menuFor(target.ref)).menu.find(each => each.option.startsWith('Use'))!;
         await player.click(target.ref, row.option);
-        seen = (await time.advance(8)).observations;
+        seen = [];
+        gone = null;
+        for (let tick = 0; tick < 8; tick++) {
+            const step = await time.advance(1);
+            seen.push(...step.observations);
+            if (gone === null && !scene.truth().npcs.some(n => n.key.startsWith('rs:gargoyle'))) gone = step.tick;
+        }
         after = scene
             .truth()
             .npcs.filter(n => n.key.startsWith('rs:gargoyle'))
@@ -98,7 +107,9 @@ describe.each([
         expect(seen.some(o => o.type === 'self.animation' && o.id === 401)).toBe(true);
         if (cracks) {
             expect(said).toContain('The gargoyle cracks apart.');
-            expect(seen.some(o => o.type === 'npc.animation' && o.animation === 1520)).toBe(true);
+            // Crumbling for two ticks, then gone (recorded)
+            const boom = seen.find(o => o.type === 'npc.animation' && o.animation === 1520)!.tick;
+            expect(gone! - boom).toBe(2);
             expect(after).toEqual([]);
         } else {
             expect(said).toContain("The gargoyle isn't weak enough to be harmed by the hammer.");
