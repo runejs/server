@@ -224,12 +224,15 @@ const gaze = (animation: number, travel: number, startHeight: number) =>
         },
     }) as const;
 
-/** A gnome's bow shot (research's NPC-ATTACKS.md section 6), the same for every gnome that shoots. */
+/**
+ * A gnome's bow shot (research's NPC-ATTACKS.md section 6), the same for every gnome that shoots; from six tiles, as
+ * 2004scape's gnome.npc and LC 377's have it (plans/server/review/combat-npcs.md NF-GT-2).
+ */
 const GNOME_ARROW = {
     style: 'ranged',
     attack_type: 'ranged',
     animation: 190,
-    attack_range: 7,
+    attack_range: 6,
     projectile: {
         launch: 18,
         travel: 9,
@@ -829,7 +832,8 @@ const CAPTURED: Record<string, CapturedNpc> = {
     // is captured (cap4155, 821, 822, OSRS troop and archer; 2004scape the same): 18 on the gnome at 48, 9 flying from
     // 100 to 146, a projectile's quarter so 25 -> 36; start 41, angle 15, progress 11, 46 + 5 a tile. Sounds by name:
     // arrowlaunch2 2693, gnome_hit 455, gnome_death 454. The wiki's styles, max hits and speeds (the capture's interval
-    // of 4 fits all but the archer, which the wiki gives 6, kept); the reach of 7 and the gnomes' equal weights GUESS
+    // of 4 fits all but the archer, which the wiki gives 6, kept); the reach of 6 is 2004scape's and LC 377's; the
+    // gnomes' equal weights GUESS
     gnome: { attacks: [melee('crush', 191), GNOME_ARROW], defend: 193, death: 196, sounds: GNOME_SOUNDS, always: true },
     'gnome troop': { attacks: [GNOME_ARROW], defend: 193, death: 196, sounds: GNOME_SOUNDS, always: true },
     'gnome archer': { attacks: [GNOME_ARROW], defend: 193, death: 196, sounds: GNOME_SOUNDS, always: true },
