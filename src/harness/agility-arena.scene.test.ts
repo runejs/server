@@ -60,6 +60,11 @@ describe("Brimhaven's Agility Arena", () => {
 
     it('keeps the ladder shut until the fee is paid, and takes 200 coins on Pay', async () => {
         await clickInView(player, time, await object(3617, 2809, 3194), 'Climb-Down');
+        // Izzy's parrot first, by name, then Izzy (OSRS records both)
+        const parrot = await chat.until("Clap 'em in irons!");
+        expect(parrot).toContain('Parrot');
+        await time.advance(1);
+        await chat.click('Click here to continue');
         await chat.until('Ahoy there! Pay up first!');
         await time.advance(1);
         await chat.click('Click here to continue');
@@ -271,7 +276,9 @@ describe("Brimhaven's Agility Arena", () => {
                     }
                 }
             };
-            await put(2783, 9551, 3);
+            // Onto the blade's tile and listening from then on: the blade may rise before the client shows the player there
+            self().teleport(new Position(2783, 9551, 3));
+            heard((await time.advance(1)).observations);
             for (let tick = 0; tick < 14 && where() === '2783,9551,3'; tick++) {
                 heard((await time.advance(1)).observations);
             }
