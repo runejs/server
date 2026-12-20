@@ -3,6 +3,7 @@ import type { Actor } from '@engine/world/actor/actor';
 import type { WorldInstance } from '@engine/world/instances';
 import type { Chunk } from '@engine/world/map/chunk';
 import type { Tile } from '@engine/world/map/chunk-manager';
+import { SearchFlags } from '@engine/world/map/search-flags';
 import { tileFlagsIn } from '@engine/world/map/standing';
 import { logger } from '@runejs/common';
 import { Position } from '../position';
@@ -106,7 +107,10 @@ export class Pathfinding {
         const depth = new Int32Array(size * size);
         const start = indexOf(originX, originY);
         cameFrom[start] = start;
-        const queue: number[] = [start];
+        // Each tile enters the queue once at most
+        const queue = new Int32Array(size * size);
+        queue[0] = start;
+        let tail = 1;
         const pathTo = (end: number): { x: number; y: number }[] => {
             const path: { x: number; y: number }[] = [];
             for (let index = end; index !== start; index = cameFrom[index]) {
@@ -115,19 +119,24 @@ export class Pathfinding {
             return path.reverse();
         };
 
-        // The client's order, with the masks it tests the step against
+        // The client's order, with the masks it tests the step against: the tile stepped onto, and for a diagonal the
+        // two tiles beside it on the way. Each tile's flags are read from the map once for the whole search
+        const flags = new SearchFlags(this.instance, lowestX - 1, lowestY - 1, size + 2, level);
+        const straight = (dx: number, dy: number, mask: number) => (x: number, y: number) => flags.open(x + dx, y + dy, mask);
+        const diagonal = (dx: number, dy: number, mask: number, cornerX: number, cornerY: number) => (x: number, y: number) =>
+            flags.open(x + dx, y + dy, mask) && flags.cornerOpen(x + dx, y, cornerX) && flags.cornerOpen(x, y + dy, cornerY);
         const steps: [number, number, (x: number, y: number) => boolean][] = [
-            [-1, 0, (x, y) => this.canPathNSEW(new Position(x - 1, y, level), 0x1280108)],
-            [1, 0, (x, y) => this.canPathNSEW(new Position(x + 1, y, level), 0x1280180)],
-            [0, -1, (x, y) => this.canPathNSEW(new Position(x, y - 1, level), 0x1280102)],
-            [0, 1, (x, y) => this.canPathNSEW(new Position(x, y + 1, level), 0x1280120)],
-            [-1, -1, (x, y) => this.canPathDiagonally(x, y, new Position(x - 1, y - 1, level), -1, -1, 0x128010e, 0x1280108, 0x1280102)],
-            [1, -1, (x, y) => this.canPathDiagonally(x, y, new Position(x + 1, y - 1, level), 1, -1, 0x1280183, 0x1280180, 0x1280102)],
-            [-1, 1, (x, y) => this.canPathDiagonally(x, y, new Position(x - 1, y + 1, level), -1, 1, 0x1280138, 0x1280108, 0x1280120)],
-            [1, 1, (x, y) => this.canPathDiagonally(x, y, new Position(x + 1, y + 1, level), 1, 1, 0x12801e0, 0x1280180, 0x1280120)],
+            [-1, 0, straight(-1, 0, 0x1280108)],
+            [1, 0, straight(1, 0, 0x1280180)],
+            [0, -1, straight(0, -1, 0x1280102)],
+            [0, 1, straight(0, 1, 0x1280120)],
+            [-1, -1, diagonal(-1, -1, 0x128010e, 0x1280108, 0x1280102)],
+            [1, -1, diagonal(1, -1, 0x1280183, 0x1280180, 0x1280102)],
+            [-1, 1, diagonal(-1, 1, 0x1280138, 0x1280108, 0x1280120)],
+            [1, 1, diagonal(1, 1, 0x12801e0, 0x1280180, 0x1280120)],
         ];
 
-        for (let head = 0; head < queue.length; head++) {
+        for (let head = 0; head < tail; head++) {
             if (this.stopped) {
                 return null;
             }
@@ -150,7 +159,7 @@ export class Pathfinding {
                 if (cameFrom[next] === -1 && open(x, y)) {
                     cameFrom[next] = current;
                     depth[next] = depth[current] + 1;
-                    queue.push(next);
+                    queue[tail++] = next;
                 }
             }
         }
@@ -449,42 +458,6 @@ export class Pathfinding {
         const localY: number = cornerY - cornerChunk.collisionMap.insetY;
 
         return { localX, localY, chunk: cornerChunk };
-    }
-
-    private canPathNSEW(position: Position, i: number): boolean {
-        const chunk = activeWorld.chunkManager.getChunkForWorldPosition(position);
-        const destinationLocalX: number = position.x - chunk.collisionMap.insetX;
-        const destinationLocalY: number = position.y - chunk.collisionMap.insetY;
-        return this.movementPermitted(this.instance, chunk, destinationLocalX, destinationLocalY, i);
-    }
-
-    private canPathDiagonally(
-        originX: number,
-        originY: number,
-        position: Position,
-        offsetX: number,
-        offsetY: number,
-        destMask: number,
-        cornerMask1: number,
-        cornerMask2: number,
-    ): boolean {
-        const chunk = activeWorld.chunkManager.getChunkForWorldPosition(position);
-        const destinationLocalX: number = position.x - chunk.collisionMap.insetX;
-        const destinationLocalY: number = position.y - chunk.collisionMap.insetY;
-        return this.diagonalMovementPermitted(
-            this.instance,
-            position,
-            chunk,
-            destinationLocalX,
-            destinationLocalY,
-            originX,
-            originY,
-            offsetX,
-            offsetY,
-            destMask,
-            cornerMask1,
-            cornerMask2,
-        );
     }
 
     /**
