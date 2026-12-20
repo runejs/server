@@ -11,6 +11,15 @@ const ESCAPED_DISTANCE = 25;
 
 const MAX_RANGE_BEYOND_WANDER = 2;
 
+/** How many ticks a retreat may go without a step before it ends (Lost City 377's playerEscapeMode stuckCounter). */
+const STUCK_TICKS = 5;
+
+/** As far from home as its max range lets it on both axes: cornered there, it keeps its retreat up. */
+const atMaxRangeBothWays = (npc: Npc, maxRange: number): boolean => {
+    const home = npc.initialPosition;
+    return Math.abs(npc.position.x - home.x) >= maxRange && Math.abs(npc.position.y - home.y) >= maxRange;
+};
+
 /**
  * Whether the NPC's config has it run at these hitpoints: the game's `retreat` parameter.
  */
@@ -53,7 +62,8 @@ const stepAway = (npc: Npc, from: Actor, maxRange: number): boolean => {
 
 /**
  * Runs from the attacker a tile a tick, staying within reach of home, until far enough away, until the
- * attacker is gone, or until death; then wanders again. The NPC does not fight while it runs: its combat
+ * attacker is gone, until it has had no step to take for five ticks short of its max range both ways, or until
+ * death; then wanders again (Lost City 377's playerEscapeMode). The NPC does not fight while it runs: its combat
  * loop sees it retreating and ends on its next check.
  */
 export const retreat = async (npc: Npc, from: Actor): Promise<void> => {
@@ -64,13 +74,18 @@ export const retreat = async (npc: Npc, from: Actor): Promise<void> => {
     npc.haltRandomMovement();
     const maxRange = npcDetailsOf(npc)?.combat?.maxRange ?? npc.movementRadius + MAX_RANGE_BEYOND_WANDER;
 
+    let stuck = 0;
     try {
         while (!isDying(npc) && npc.exists) {
             const distance = Math.max(Math.abs(from.position.x - npc.position.x), Math.abs(from.position.y - npc.position.y));
             if (distance > ESCAPED_DISTANCE || from.position.level !== npc.position.level) {
                 break;
             }
-            stepAway(npc, from, maxRange);
+            stuck = stepAway(npc, from, maxRange) ? 0 : stuck + 1;
+            // Five ticks with no step away, short of its max range both ways from home, and it gives up running
+            if (stuck >= STUCK_TICKS && !atMaxRangeBothWays(npc, maxRange)) {
+                break;
+            }
             try {
                 await npc.tickQueue.requestTicks({ ticks: 1 });
             } catch {
