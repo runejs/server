@@ -106,3 +106,53 @@ describe.each([
         }
     });
 });
+
+/**
+ * A turoth hurt by magic only through Magic Dart (slayer.plugin.ts, LC 377 skill_slayer (#148)): six darts from the
+ * Slayer staff do it harm; six Fire Bolts cast with the same staff do none.
+ */
+const SPELLBOOK = 192;
+describe.each([
+    ['Magic Dart', 500, true],
+    ['Fire Bolt', 17, false],
+])('%s at a turoth', (_name, button, harms) => {
+    let scene: Scene;
+    let damage: number[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 293 });
+        const rune = (key: string) => ({ itemId: findItem(key)!.gameId, amount: 100 });
+        scene.placePlayer({
+            at: AT,
+            skills: { magic: 99, defence: 99, hitpoints: 99, slayer: 99 },
+            equipment: { main_hand: { itemId: findItem('rs:slayer_staff')!.gameId, amount: 1 } },
+            inventory: ['rs:death_rune', 'rs:mind_rune', 'rs:fire_rune', 'rs:air_rune', 'rs:chaos_rune'].map(rune),
+        });
+        const turoth = await scene.spawnNpc('rs:turoth:1627', { x: AT.x + 3, y: AT.y }, 'WEST', { respawn: false });
+        const { player, time } = await scene.begin();
+        scene.world.findPlayer(scene.username)!.skills.setLevel('hitpoints', 2000);
+        damage = [];
+        for (let cast = 0; cast < 6; cast++) {
+            const target = (await player.look(5)).entities.find(entity => entity.type === 'npc' && entity.name === 'Turoth')!;
+            await player.openTab(6);
+            await time.advance(1);
+            await player.click(`widget:${(SPELLBOOK << 16) | button}`);
+            await player.click(target.ref, 'Cast');
+            const seen = (await time.advance(7)).observations;
+            damage.push(...seen.filter(o => o.type === 'npc.hit' && o.index === turoth.worldIndex).map(o => Number(o.damage)));
+        }
+    }, 300_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it(harms ? 'harms it' : 'does it no harm', () => {
+        expect(damage.length).toBeGreaterThan(0);
+        if (harms) {
+            expect(Math.max(...damage)).toBeGreaterThan(0);
+        } else {
+            expect(damage.every(d => d === 0)).toBe(true);
+        }
+    });
+});

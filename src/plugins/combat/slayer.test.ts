@@ -34,7 +34,7 @@ const player = (main?: number, quiver?: number) =>
             slot === 'main_hand' && main ? { itemId: main } : slot === 'quiver' && quiver ? { itemId: quiver } : null,
     }) as unknown as Actor;
 const npc = (key: string) => ({ type: 'npc', key, playAnimation: jest.fn(), changeType: jest.fn() }) as unknown as Actor;
-const roll = (attacker: Actor, defender: Actor, combatType: CombatModifierAction['combatType']): number[] => {
+const roll = (attacker: Actor, defender: Actor, combatType: CombatModifierAction['combatType'], spell?: string): number[] => {
     const action = {
         stage: 'damage',
         combatType,
@@ -43,16 +43,19 @@ const roll = (attacker: Actor, defender: Actor, combatType: CombatModifierAction
         defender,
         multipliers: [],
         bonuses: [],
+        spell,
     } as CombatModifierAction;
     leafBladed(action);
     return action.multipliers;
 };
 
 describe('turoth and kurask', () => {
-    it('take harm from the leaf-bladed spear, broad arrows and the Slayer staff, and from nothing else', () => {
+    it('take harm from the leaf-bladed spear, broad arrows and Magic Dart, and from nothing else', () => {
         expect(roll(player(4158), npc('rs:turoth'), 'melee')).toEqual([]);
         expect(roll(player(undefined, 4160), npc('rs:kurask:1609'), 'ranged')).toEqual([]);
-        expect(roll(player(4170), npc('rs:turoth'), 'magic')).toEqual([]);
+        expect(roll(player(4170), npc('rs:turoth'), 'magic', 'rs:magic_dart')).toEqual([]);
+        // Another spell, though cast with the Slayer staff
+        expect(roll(player(4170), npc('rs:turoth'), 'magic', 'rs:fire_bolt')).toEqual([0]);
         expect(roll(player(1281), npc('rs:turoth'), 'melee')).toEqual([0]);
         expect(roll(player(4158), npc('rs:turoth'), 'ranged')).toEqual([0]);
     });

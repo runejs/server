@@ -102,11 +102,11 @@ const specterThroughPrayer: combatModifierActionHandler = action => {
 
 /**
  * Turoth and kurask take harm only from a leaf-bladed spear, broad arrows or Magic Dart (the 2007 Knowledge Base; the
- * sword, battleaxe and broad bolts came later): any other blow does nothing, and no source has a message for it.
- * Magic Dart needs the Slayer staff, so a spell counts with the staff wielded (another spell cast with it slips by).
+ * sword, battleaxe and broad bolts came later): any other blow does nothing, and no source has a message for it. Of
+ * spells only Magic Dart, as LC 377 skill_slayer (#148) has it; another spell cast with the Slayer staff does nothing.
  */
 const LEAF_BLADED = [...keysOf('rs:turoth'), ...keysOf('rs:kurask')];
-export const leafBladed: combatModifierActionHandler = ({ attacker, defender, combatType, multipliers }) => {
+export const leafBladed: combatModifierActionHandler = ({ attacker, defender, combatType, multipliers, spell }) => {
     if (!isPlayer(attacker) || !isNpc(defender) || !LEAF_BLADED.includes(defender.key)) {
         return;
     }
@@ -115,7 +115,7 @@ export const leafBladed: combatModifierActionHandler = ({ attacker, defender, co
     const allowed =
         (combatType === 'melee' && weapon === findItem('rs:leaf_bladed_spear')?.gameId) ||
         (combatType === 'ranged' && quiver === findItem('rs:broad_arrows')?.gameId) ||
-        (combatType === 'magic' && weapon === findItem('rs:slayer_staff')?.gameId);
+        (combatType === 'magic' && spell === 'rs:magic_dart');
     if (!allowed) {
         multipliers.push(0);
     }
