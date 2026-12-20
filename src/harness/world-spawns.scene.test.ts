@@ -2,6 +2,7 @@ import { readFileSync } from 'fs';
 import { join } from 'path';
 import { findNpc } from '@engine/config/config-handler';
 import type { NpcSpawnConfiguration } from '@engine/config/npc-spawn-config';
+import { ambientOf } from '@engine/world/actor/ambient/runner';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
 import { WATCH_DISTANCE } from '@engine/world/world';
@@ -82,9 +83,11 @@ describe("the world's NPCs from 2004scape", () => {
     it('lets an NPC far from every player skip its turns, standing still, and take them again when one comes', async () => {
         self().teleport(new Position(LUMBRIDGE.x, LUMBRIDGE.y, 0));
         await time.advance(3);
+        // Not a background character: those act on the world's clock whether anyone is near or not (the Falador
+        // guards), and which far NPC stands at home depends on every random roll made since the world started
         const far = farSpawns()
             .map(npcOf)
-            .find(npc => npc && npc.position.equals(npc.initialPosition))!;
+            .find(npc => npc && npc.position.equals(npc.initialPosition) && !ambientOf(npc))!;
         expect(far.paused).toBe(true);
         const before = far.position.copy();
         await time.advance(40);

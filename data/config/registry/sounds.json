@@ -1,0 +1,19 @@
+{
+    "next_id": 3248,
+    "builds": {
+        "sounds": {
+            "seeded": 0
+        }
+    },
+    "ids": {
+        "gwd:godwars_avatar_clang_and_bang": 3239,
+        "gwd:godwars_avatar_fall": 3240,
+        "gwd:godwars_avatar_footsteps": 3241,
+        "gwd:godwars_axe_throw": 3242,
+        "gwd:godwars_bandos_avatar_attack": 3243,
+        "gwd:godwars_bandos_avatar_death": 3244,
+        "gwd:godwars_bandos_avatar_punch": 3245,
+        "gwd:godwars_bandos_magic_cast": 3246,
+        "gwd:godwars_bandos_magic_impact": 3247
+    }
+}
