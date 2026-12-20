@@ -215,6 +215,8 @@ function expenseMagic(player: Player, cost: MagicCost): boolean {
 /**
  * A teleport spell holds the player for this many ticks before they arrive.
  */
+/** Karamjan rum, broken by a teleport's landing. */
+const KARAMJAN_RUM = 'rs:karamjan_rum';
 const TELEPORT_TICKS = 3;
 
 /**
@@ -374,7 +376,22 @@ const castTeleport = async (player: Player, spell: Teleports): Promise<void> => 
     }
 
     player.teleport(TeleportLocations[spell]);
+    landedSafely(player);
     player.skills.addExp(Skill.MAGIC, TeleportXP[spell]);
+};
+
+/**
+ * What a teleport spell's landing does to what the player carries, as 2004scape's and Lost City's p_telejump_safe:
+ * Karamjan rum does not survive the crossing, which is why Pirate's Treasure has it smuggled off Karamja in a crate.
+ */
+const landedSafely = (player: Player): void => {
+    const rum = player.inventory.findAll(gameId(KARAMJAN_RUM)).length;
+    if (rum > 0) {
+        for (let i = 0; i < rum; i++) {
+            player.inventory.removeFirst(KARAMJAN_RUM);
+        }
+        player.sendMessage('Your Karamjan rum gets broken and spilled.');
+    }
 };
 
 export default {
