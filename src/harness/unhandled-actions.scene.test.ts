@@ -44,7 +44,9 @@ describe('unhandled actions', () => {
     });
 
     it('answers the player the way the game does, with no debug line', () => {
-        expect(chat).toEqual(expect.arrayContaining(['Sir Pelleas is not interested in talking.', 'Nothing interesting happens.']));
+        // Talk-to with no script and the bucket used on him: both the game's own answer for an option with no script
+        expect(chat.filter(line => line === 'Nothing interesting happens.')).toHaveLength(2);
+        expect(chat.some(line => line.includes('not interested in talking'))).toBe(false);
         expect(chat.some(line => line.startsWith('Unhandled'))).toBe(false);
     });
 
