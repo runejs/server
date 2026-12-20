@@ -175,4 +175,42 @@ describe('crafting', () => {
         expect(count('rs:sapphire')).toBe(0);
         expect(count('rs:gold_bar')).toBe(1);
     });
+
+    it('studs a leather body', async () => {
+        give('rs:steel_studs', 'rs:leather_body');
+        await useOn('rs:steel_studs', 'rs:leather_body');
+        expect(count('rs:studded_body')).toBe(1);
+    });
+
+    it('sews a snakeskin body from fifteen skins', async () => {
+        give('rs:needle', 'rs:thread', ...Array.from({ length: 15 }, () => 'rs:snakeskin'));
+        await useOn('rs:needle', 'rs:snakeskin');
+        for (let tick = 0; tick < 10 && (await player.look(0)).interfaces.chatbox !== 306; tick++) {
+            await time.advance(1);
+        }
+        // Five pieces (306): the body, last, Make 1
+        await player.click(`widget:${(306 << 16) | 26}`);
+        for (let tick = 0; tick < 10 && count('rs:snakeskin_body') < 1; tick++) {
+            await time.advance(1);
+        }
+        expect(count('rs:snakeskin_body')).toBe(1);
+        expect(count('rs:snakeskin')).toBe(0);
+    });
+
+    it('casts a tiara from silver at the furnace', async () => {
+        give('rs:tiara_mould', 'rs:silver_bar');
+        self().teleport(new Position(3227, 3254, 0));
+        await time.advance(4);
+        await useOnObject('rs:silver_bar', 11666, 3226, 3256);
+        for (let tick = 0; tick < 10 && (await player.look(0)).interfaces.screen !== 438; tick++) {
+            await time.advance(1);
+        }
+        // The silver casting screen (438): the tiara, fifth, Make 1
+        await player.click(`widget:${(438 << 16) | 138}`);
+        for (let tick = 0; tick < 10 && count('rs:tiara') < 1; tick++) {
+            await time.advance(1);
+        }
+        expect(count('rs:tiara')).toBe(1);
+        expect(count('rs:silver_bar')).toBe(0);
+    });
 });
