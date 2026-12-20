@@ -24,6 +24,23 @@ describe('cutscene data', () => {
         expect(cutsceneLength(cutscene)).toBe(8);
     });
 
+    it('lets an npc line be spoken off stage by an NPC config (a narrator), but not by both an actor and an NPC', () => {
+        const narrated = parse({
+            steps: [{ at: 0, dialogue: [{ who: 'npc', npc: 'rs:gypsy_aris', text: 'Wally managed to arrive...' }] }],
+        });
+        expect(cutsceneProblems(narrated)).toEqual([]);
+        expect(
+            Cutscene.safeParse({
+                ...base,
+                steps: [{ at: 0, dialogue: [{ who: 'npc', actor: 'knight', npc: 'rs:gypsy_aris', text: 'Both.' }] }],
+            }).success,
+        ).toBe(false);
+        expect(
+            Cutscene.safeParse({ ...base, steps: [{ at: 0, dialogue: [{ who: 'text', npc: 'rs:gypsy_aris', text: 'Narrated.' }] }] })
+                .success,
+        ).toBe(false);
+    });
+
     it('rejects shapes the runner cannot play', () => {
         const bad = [
             { steps: [{ at: 0, actor: 'knight' }] },

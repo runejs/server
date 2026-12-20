@@ -69,6 +69,11 @@ export const GONE_BY_2006: readonly { id: number; square: string; source: string
         square: '49_50',
         source: 'OSRS wiki (the 2007 game), Grizzly bear and Black bear: no bears west of Lumbridge',
     },
+    {
+        id: 879,
+        square: '50_52',
+        source: "the 29 Aug 2006 Demon Slayer rework: Delrith is summoned for each player at the stone circle (2009scape, the OSRS wiki; here Demon Slayer's set pieces), never a world spawn",
+    },
 ];
 
 /**

@@ -1141,6 +1141,16 @@ describe('quest cutscenes', () => {
                 ),
             ),
         ).toEqual(['cutscenes.arrival.steps.4: ghost is not an actor on stage']);
+        expect(
+            errorsOf(
+                new DynamicQuest(
+                    saga,
+                    [...beats, plays],
+                    [],
+                    [variant({ steps: [...arrival.steps, { at: 8, dialogue: [{ who: 'npc', npc: 'rs:nobody', text: 'From afar.' }] }] })],
+                ),
+            ),
+        ).toEqual(['cutscenes.arrival.steps.4.dialogue.0.npc: rs:nobody is not a configured NPC']);
 
         const missing = beat({ id: 'missing', entry: { on: { talk: 'thief' }, acts: [2] }, effects: [{ cutscene: 'nowhere' }] });
         const withOptions = {
