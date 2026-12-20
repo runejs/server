@@ -207,7 +207,8 @@ shout and turn at once. A step must do at least one thing, and may only use one 
 | `actor`     | actor reference                             | a declared actor or `player` | Who. |
 | `walk`      | array of Tile                               | 1 to 16 tiles | Walk through these tiles in turn, in straight lines between them, one tile a tick. |
 | `run`       | array of Tile                               | 1 to 16 tiles | The same, running two tiles a tick. |
-| `ticks`     | integer                                     | 1 to 200; only with `walk` or `run` | The walk's budget: when it runs out the actor is put on the last tile if they have not reached it. |
+| `ticks`     | integer                                     | 1 to 200; only with `walk` or `run` | The walk's budget: when it runs out the actor is put on the last tile if they have not reached it (a forced walk is not). |
+| `forced`    | `true`                                      | only with `walk` or `run` | Take every step as given, through walls, doors and tiles the map refuses, and never put the actor on the last tile: Lost City's `~forcemove`, which "doesnt respect clipping" (content-377 skill_agility/scripts/agility.rs2:123-128). |
 | `face`      | Tile or actor reference                     |        | Turn to a tile, or to an actor or the player. |
 | `anim`      | integer or `null`                           | 0 to 65534 | Play an animation (sequence) id; `null` stops the one playing. |
 | `gfx`       | `{ id, height?, delay? }`                   | `id` 0 to 65534; `height` and `delay` 0 to 65535, default 0 | A spot animation on the actor. |
@@ -223,7 +224,9 @@ The parts of one step play in this order: `teleport`, `exactMove`, `walk` or `ru
 Walks: the distance of a walk is counted tile by tile from where the actor stands, a diagonal step counting as one
 (the largest of the x and y differences, summed over the legs). Walking needs that many ticks, running half of it
 rounded up. With `ticks`, the walk is settled at the end of tick `at + ticks`; without it, at the end of tick
-`at + needed + 2`. Settling puts an actor who has not arrived straight onto the last tile. A walk must finish
+`at + needed + 2`. Settling puts an actor who has not arrived straight onto the last tile; a forced walk is not
+settled, as every one of its steps is taken. A new walk of the same actor replaces the one it was on, settling and
+all. A walk must finish
 within the cutscene: `at + (ticks or the ticks it needs)` may not be past `length`, and `ticks` may not be fewer
 than the walk needs.
 
@@ -249,7 +252,7 @@ Each world step is `{ "at": tick, "<kind>": ... }` with exactly one kind:
 | `object`      | `{ add }`, `{ remove }` or `{ animate }` | [Objects](#objects) |
 | `groundItem`  | `{ add }` or `{ remove }` | [Ground items](#ground-items) |
 | `spotAnim`    | `{ id, at, height?, delay? }` | [Spot animations](#spot-animations) |
-| `projectile`  | `{ from, to, gfx, ticks?, startHeight?, endHeight? }` | [Projectiles](#projectiles) |
+| `projectile`  | `{ from, to, gfx, ticks?, startHeight?, endHeight?, delay?, duration?, slope?, offset? }` | [Projectiles](#projectiles) |
 | `sound`       | `{ id, volume? }` | [Sound and music](#sound-and-music) |
 | `jingle`      | song key or integer 0 to 65535 | [Sound and music](#sound-and-music) |
 | `song`        | song key | [Sound and music](#sound-and-music) |
@@ -265,14 +268,17 @@ Each world step is `{ "at": tick, "<kind>": ... }` with exactly one kind:
 | -------- | ----------------------------- | ------- |
 | `moveTo` | `{ x, y, height }`            | Where the camera stands. |
 | `lookAt` | `{ x, y, height }`            | What it looks at. |
-| `speed`  | `{ base, scale }`             | How it gets there; absent, it is there at once. |
+| `speed`  | `{ base, scale }`             | How it gets there; absent, it is there at once (`base` 0, `scale` 100). |
 
 A camera step has `moveTo`, `lookAt` or both. A target's `x` and `y` are a world tile (0 or more), and `height`
 (0 to 4000) is world units above the ground at that tile, 128 to a tile; the ground is taken on the player's own
 floor. Each target must be within 32 tiles (in x and in y) of the stage's middle.
 
 `speed`: every 20 ms (30 times a tick) the client moves the camera `base` units (0 to 255) plus `scale`
-thousandths (0 to 99) of the distance left. The client divides in whole units, so `base` 0 stops 1000/`scale`
+thousandths (0 to 255) of the distance left. A `scale` of 100 or more puts it there at once, but the client keeps
+both rates and turns by them every cycle after, to keep the camera on its look target as it or the target moves
+(client Game.java:1158-1260): a snap's rates are sent as given, as RuneScript sends them, and recordings snap with
+rates such as 232 and 0. The client divides in whole units, so `base` 0 stops 1000/`scale`
 units short of the target and a small move never starts: the slowest move that arrives is `base` 1 (thirty units a
 tick), and `base` 1 with a `scale` of 20 to 50 eases out and arrives. Larger bases are fast: `base` 2 turns about ten
 degrees a tick.
@@ -362,9 +368,19 @@ only.
 | `from`        | Tile or actor reference    | yes      | Where it starts: a tile, or where the actor stands. |
 | `to`          | Tile or actor reference    | yes      | Where it lands. Aimed at an actor, it locks on and follows them if they move. |
 | `gfx`         | integer                    | yes      | 0 to 65534: the projectile's spot animation. |
-| `ticks`       | integer                    | no       | 1 to 10, default 1: how long it flies. |
-| `startHeight` | integer                    | no       | 0 to 255, default 43: height above the ground at the start, in units of 4 (43 is about chest height). |
+| `ticks`       | integer                    | no       | 1 to 10, default 1: how long it flies after its delay. Not with `duration`. |
+| `startHeight` | integer                    | no       | 0 to 255, default 43: height above the ground at the start, in units of 4 (43 is about chest height, a stand-in). |
 | `endHeight`   | integer                    | no       | 0 to 255, default 43: the same at the end. |
+| `delay`       | integer                    | no       | 0 to 65535 client cycles (20 ms, 30 a tick), default 0: how long before it sets off. |
+| `duration`    | integer                    | no       | 1 to 65535 client cycles, counted from when it is sent with the delay included, so more than `delay`: when it lands. Default `delay` + 30 × `ticks`. |
+| `slope`       | integer                    | no       | 0 to 255, default 16 (a spell's): the arc's slope, the angle it sets off at in 256ths of a turn; 0 flies flat. |
+| `offset`      | integer                    | no       | 0 to 255, default 64: how far along its line it starts, in world units (128 a tile) from its start tile toward the target. |
+
+`delay`, `duration`, `slope` and `offset` are RuneScript's own per-call numbers, the last two its peak and arc:
+`projanim_map(from, to, spotanim, srcHeight, dstHeight, delay, duration, peak, arc)` (Lost City content-377
+engine.rs2:70-74), sent as the client reads
+them (client CreateProjectileMessageHandler.java:23, Projectile.java:92-101). Lost City's `~coord_projectile` works
+its duration out as delay + length + distance × step (skill_combat/scripts/projectile.rs2:25-29).
 
 A projectile from or to an actor who is not on stage at that moment is not sent.
 
@@ -392,7 +408,8 @@ the game's own (`rs:lightwalk`, `rs:jingle_12`) or a mod's namespace.
 Lost City's and 2004scape's scripts move the camera with `cam_moveto(coord, height, rate, rate2)`,
 `cam_lookat(coord, height, rate, rate2)`, `cam_shake(axis, random, amplitude, rate)` and `cam_reset`. They send the
 packets this client reads, so their numbers carry over one for one: `rate` and `rate2` are a camera step's `speed`
-`base` and `scale`, a `rate2` of 100 or more is at once (no speed), and `cam_shake`'s axis is the client's 0 to 4
+`base` and `scale`, a `rate2` of 100 or more is at once with both rates kept (only 0 and 100, what a step without a
+speed sends, is left out), and `cam_shake`'s axis is the client's 0 to 4
 (`x`, `height`, `y`, `yaw`, `pitch`). `cutscene/runescript.ts` writes the steps from those arguments:
 
 ```ts
@@ -405,15 +422,39 @@ camReset(9),                                  // cam_reset;
 `rsCoord('0_40_49_45_24')` reads RuneScript's `level_mx_mz_lx_lz` as a tile.
 
 `npm run cam-bridge -- <script.rs2> <block>` lays a whole block out as a cutscene's steps. It counts the ticks the
-script waits: `p_delay(n)` and `delay(n)` hold it n + 1 ticks, `~forcemove` walks the player a tile a tick, and chat
-and boxes wait for the click. Camera calls come out as the builders above, the player's teleports and forced walks as
-steps, and chat as dialogue. Every other line stays a comment at its tick, as do the script's own comments: a door, an
-NPC, a condition, left for whoever ports the script. Branches are not followed, so a branch's camera work is there to
-keep or to cut. `--from x,y,level` says where the player stands as the block starts (the script's `coord`), and
-`--loc x,y,level` the object it is about (`loc_coord`). Without them, calls placed by those are listed rather than
-guessed. The output names the file, its last commit and whether its history has Lost City's "(377)" tag. Some of
-Lost City's camera numbers are their own estimates, and their comments say so. `--all <scripts dir>` reports every
-block in a clone that moves the camera.
+script waits as Lost City's engine-377 does:
+
+- `p_delay(n)`, `world_delay(n)` and `npc_delay(n)` hold it n + 1 ticks (`delay(n)` is no RuneScript command and is
+  left a comment);
+- `~forcemove` walks the player a tile a tick, through walls: a `forced` walk;
+- chat waits for the click, and the script goes on on the click's own tick, so a chat takes no tick of the
+  cutscene's clock: its dialogue holds the clock instead, and what follows plays on the same `at`, after the click.
+
+A wait it cannot count (a variable's or a proc's `p_delay`, `p_arrivedelay`, a choice, an item box, a chat it cannot
+read) is left a comment that says so and is listed as unresolved, and the skeleton's head says `SHORT` from the tick
+it happens: every tick after it is early by it.
+
+Camera calls come out as the builders above. The player's moves come out as steps: `p_teleport` and `p_telejump` as
+a `teleport` (with the floor, which `movecoord` can change), except that a `p_teleport` of 1 or 2 tiles on one floor
+is a forced `walk` or `run` of one tick, as the game shows it (no jump: Lost City engine-377
+engine/entity/PathingEntity.ts:287-335, client Actor.java:467-493). The bridge follows where the player stands
+through `p_teleport`, `p_telejump`, `p_exactmove` and `~forcemove`; after a `p_walk`, a move it cannot place, or a
+move behind a condition, it no longer knows, and calls placed by `coord` after it are listed rather than guessed.
+`projanim_map` and `~coord_projectile` come out as projectile steps with their delay, duration, peak (`slope`) and
+arc (`offset`); a
+spotanim by name, or `npc_coord` as the actor `'npc'`, is listed for the porter to fill in. Chat comes out as
+dialogue with its mood (`<p,shock>`) as the `emote`, by `src/plugins/quests/mesanim.ts`, and `|` as a line break.
+
+Every other line stays a comment at its tick, as do the script's own comments: a door, an NPC, a condition, left for
+whoever ports the script. Branches are not followed, so a branch's camera work is there to keep or to cut. A move,
+wait, camera call or projectile behind an `if` or `else` on its own line (`if(coordx(coord) = 2893)
+p_teleport(...)`) is not laid out: it stays a comment with its condition and is listed. A script fades nothing and
+leaves the player where it put them, so the skeleton sets `fade: false` and `end: 'stay'`. `--from x,y,level` says
+where the player stands as the block starts (the script's `coord`), and `--loc x,y,level` the object it is about
+(`loc_coord`). Without them, calls placed by those are listed rather than guessed. The output names the file, its last
+commit and whether its history has Lost City's "(377)" tag. Some of Lost City's camera numbers are their own
+estimates, and their comments say so. `--all <scripts dir>` reports every block in a clone that moves the camera, by
+its trigger and name, a block with a wait it could not count marked `+`.
 
 ## Validation
 
@@ -426,7 +467,8 @@ Besides field types and limits, the schema refuses:
 
 - an actor step that does nothing;
 - an actor step with more than one of `walk`, `run`, `teleport` and `exactMove`;
-- `ticks` on an actor step without `walk` or `run`;
+- `ticks` or `forced` on an actor step without `walk` or `run`;
+- a projectile with both `ticks` and `duration`, or a `duration` not past its `delay`;
 - a camera step with neither `moveTo` nor `lookAt`;
 - a dialogue line whose `actor` is present on a line that is not `npc`, or missing on an `npc` line;
 - any field the format does not have.
