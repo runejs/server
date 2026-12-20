@@ -187,4 +187,91 @@ describe("Brimhaven's Agility Arena", () => {
             expect(await cross([2760, 9558, 0], 3610, [2760, 9557], 'Climb', [2760, 9557, 3])).toBe(0);
         });
     });
+
+    describe('the traps', () => {
+        const xp = () => self().skills.agility.exp;
+        /**
+         * From `from`, walks onto `onto` and waits for the trap to put the player past it (`dodged`, paying `xp`) or back
+         * (`hit`, costing hitpoints): even at 99 a trap is dodged by a roll, so either may happen.
+         */
+        const spring = async (
+            from: [number, number],
+            onto: [number, number],
+            dodged: [number, number],
+            hit: [number, number],
+            xpForDodge: number,
+        ) => {
+            await put(from[0], from[1], 3);
+            const before = xp();
+            const hitpoints = self().skills.getLevel('hitpoints');
+            const past = `${dodged[0]},${dodged[1]},3`;
+            const back = `${hit[0]},${hit[1]},3`;
+            await player.walkTo(...onto);
+            // Until the trap has paid out or hurt: a hit can throw the player back onto the tile they came from
+            for (let tick = 0; tick < 20 && xp() === before && self().skills.getLevel('hitpoints') === hitpoints; tick++) {
+                await time.advance(1);
+            }
+            await time.advance(2);
+            if (xp() > before) {
+                expect([where(), xp() - before]).toEqual([past, expect.closeTo(xpForDodge, 1)]);
+            } else {
+                expect(where()).toBe(back);
+                expect(self().skills.getLevel('hitpoints')).toBeLessThan(hitpoints);
+            }
+            self().skills.setLevel('hitpoints', 99);
+            self().skills.setLevel('agility', 99);
+        };
+
+        beforeAll(async () => {
+            self().interfaceState.closeAllSlots();
+            self().skills.setLevel('agility', 99);
+            self().skills.setLevel('hitpoints', 99);
+            await time.advance(2);
+        });
+
+        it('dives over the floor spikes', async () => {
+            await spring([2761, 9572], [2761, 9573], [2761, 9575], [2761, 9572], 24);
+        });
+
+        it('dives past a pressure pad before the roof comes down', async () => {
+            await spring([2798, 9557], [2799, 9557], [2801, 9557], [2798, 9557], 26);
+        });
+
+        it('dives under the spinning saw blades', async () => {
+            await spring([2780, 9557], [2779, 9557], [2776, 9557], [2780, 9557], 28);
+        });
+
+        it('ducks the poison darts', async () => {
+            await spring([2779, 9568], [2778, 9568], [2776, 9568], [2779, 9568], 30);
+        });
+
+        it('is thrown aside by a timed blade rising under them', async () => {
+            // Read before going there: the blade may rise while the client is still drawing the player on it
+            const hitpoints = self().skills.getLevel('hitpoints');
+            await put(2783, 9551, 3);
+            for (let tick = 0; tick < 14 && where() === '2783,9551,3'; tick++) {
+                await time.advance(1);
+            }
+            expect(where()).toBe('2783,9550,3');
+            // The blade's hit is queued, and lands a few ticks on
+            for (let tick = 0; tick < 6 && self().skills.getLevel('hitpoints') === hitpoints; tick++) {
+                await time.advance(1);
+            }
+            expect(self().skills.getLevel('hitpoints')).toBeLessThan(hitpoints);
+            self().skills.setLevel('hitpoints', 99);
+        });
+
+        it('crosses a plank bridge, or falls through a broken plank', async () => {
+            const { activeWorld } = await import('@engine/world');
+            const broken = activeWorld.findObjectAtLocation(self(), 3576, new Position(2768, 9557, 3)).object !== null;
+            await put(2770, 9557, 3);
+            const plank = (await player.look(5)).entities.find(e => e.type === 'object' && e.at.x === 2769 && e.at.y === 9557)!;
+            await clickInView(player, time, plank.ref, 'Walk-on');
+            const landing = broken ? '2769,9557,0' : '2763,9557,3';
+            for (let tick = 0; tick < 20 && where() !== landing; tick++) {
+                await time.advance(1);
+            }
+            expect([where(), broken]).toEqual([landing, broken]);
+        });
+    });
 });
