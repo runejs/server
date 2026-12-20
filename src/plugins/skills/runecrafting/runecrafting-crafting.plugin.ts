@@ -133,6 +133,37 @@ const useBindingNecklace = (player: Player): void => {
     player.savedMetadata[NECKLACE_KEY] = left - 1;
 };
 
+/**
+ * A tiara and the altar's own talisman, either used on the altar, become its tiara, for the tiara's XP (OSRS wiki:
+ * Tiara). The lines are Lost City 377's (runecraft_tiaras.rs2); no recording has them. Anything else used on an
+ * altar does nothing.
+ */
+const bindTiara = (player: Player, objectId: number, itemId: number): void => {
+    const rune = getEntityByAttr(runes, 'altar.craftingId', objectId);
+    const talisman = rune?.talisman?.id;
+    const tiara = rune?.tiara;
+    const plain = gameId('rs:tiara');
+    if (!rune || talisman === undefined || !tiara || (itemId !== plain && itemId !== talisman)) {
+        player.sendMessage('Nothing interesting happens.');
+        return;
+    }
+    if (itemId === plain && player.inventory.findIndex(talisman) < 0) {
+        const name = findItem(talisman)?.name ?? '';
+        player.sendMessage(`You need ${/^[AEIOU]/.test(name) ? 'an' : 'a'} ${name} to bind a Tiara here.`);
+        return;
+    }
+    if (player.inventory.findIndex(plain) < 0) {
+        player.sendMessage('You need a Tiara to bind your talisman.');
+        return;
+    }
+    player.inventory.removeFirst(talisman);
+    player.inventory.removeFirst(plain);
+    player.inventory.add({ itemId: tiara.id, amount: 1 });
+    player.skills.addExp(Skill.RUNECRAFTING, tiara.xp);
+    player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
+    player.sendMessage('You bind the power of the talisman into your Tiara.');
+};
+
 const craftCombinationRune: itemOnObjectActionHandler = (details: ItemOnObjectAction) => {
     const { player, object, item } = details;
     // Essence used on an altar binds it, as the altar's Craft-rune does
@@ -142,7 +173,7 @@ const craftCombinationRune: itemOnObjectActionHandler = (details: ItemOnObjectAc
     }
     const found = combinationFor(item.itemId, object.objectId);
     if (!found) {
-        player.sendMessage('Nothing interesting happens.');
+        bindTiara(player, object.objectId, item.itemId);
         return;
     }
     const { rune, here } = found;
