@@ -94,8 +94,8 @@ export const action: objectInteractionActionHandler = async details => {
     const up = option === 'climb-up';
     const newPosition = landingAt(details.object.objectId, details.position) ?? landingFrom(player.position, up);
     if (!validate(newPosition.level)) return;
+    // No message: 2004scape's ~climb_ladder says nothing, nor do some 90 OSRS climbs of common ladders
     player.playAnimation(up ? 828 : 827);
-    player.sendMessage(`You climb ${option.slice(6)} the ${ladderObjectName.toLowerCase()}.`);
     await player.delayManager.applyDelay(CLIMB_TICKS);
     player.teleport(newPosition);
 };
