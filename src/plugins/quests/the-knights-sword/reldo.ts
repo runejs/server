@@ -2,15 +2,13 @@ import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-intera
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
+import { arravReldoBranches } from '@plugins/quests/shield-of-arrav/reldo-branch';
 import { Stage, setStage, stageOf } from './stages';
 
 /**
  * Reldo, the palace librarian in Varrock: 2004scape's reldo.rs2. He is in more than one quest, so his menu is built
- * from the branches each quest offers the player now, after the two lines he always has.
- *
- * Shield of Arrav (2004scape's `phoenixgang`) is not built: its "I'm in search of a quest." branch, which comes first
- * in his menu, and its read-book conversation, which he opens with in place of the menu, belong in `questBranches`
- * and `talkToReldo` once it is.
+ * from the branches each quest offers the player now, after the two lines he always has. Shield of Arrav's read-book
+ * conversation, which he opens with in place of the menu, is that quest's own hook ahead of these.
  */
 
 /** A choice in Reldo's menu: its text, and what follows. */
@@ -73,8 +71,11 @@ const imcando = (player: Player): Branch => [
     ],
 ];
 
-/** The quests' own choices, in 2004scape's order after his two standing ones. */
-const questBranches = (player: Player): Branch[] => (stageOf(player) === Stage.started ? [imcando(player)] : []);
+/** The quests' own choices after his two standing ones: Shield of Arrav's, then The Knight's Sword's. */
+const questBranches = (player: Player): Branch[] => [
+    ...arravReldoBranches(player),
+    ...(stageOf(player) === Stage.started ? [imcando(player)] : []),
+];
 
 export const talkToReldo: npcInteractionActionHandler = async ({ player, npc }) => {
     // The world's Reldo is a nameless multi-NPC: the face and name are those of the Reldo the player sees
