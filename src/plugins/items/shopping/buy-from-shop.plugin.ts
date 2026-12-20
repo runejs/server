@@ -64,7 +64,10 @@ export const handler: itemInteractionActionHandler = details => {
         return;
     }
     const buyItemValue = shop.getBuyFromShopPrice(buyItem);
-    player.sendMessage(`${buyItem.key} : ${buyItemValue}, ${buyItem.value}`);
+    if (buyItemValue <= 0) {
+        // Not for sale here; never a free or paying purchase
+        return;
+    }
     let buyCost = buyAmount * buyItemValue;
     const coinsIndex = player.hasCoins(buyCost);
 
@@ -76,13 +79,17 @@ export const handler: itemInteractionActionHandler = details => {
     const inventory = player.inventory;
 
     if (buyItem.stackable) {
-        const inventoryStackSlot = inventory.items.findIndex(item => itemId === itemId);
+        const inventoryStackSlot = inventory.items.findIndex(item => item !== null && item.itemId === itemId);
 
         if (inventoryStackSlot === -1) {
-            if (inventory.getFirstOpenSlot() === -1) {
+            const openSlot = inventory.getFirstOpenSlot();
+            if (openSlot === -1) {
                 player.sendMessage(`You don't have enough space in your inventory.`);
                 return;
             }
+            shopContainer.set(itemSlot, { itemId, amount: shopItem.amount - buyAmount });
+            removeCoins(inventory, coinsIndex, buyCost);
+            inventory.set(openSlot, { itemId, amount: buyAmount });
         } else {
             const inventoryItem = inventory.items[inventoryStackSlot];
 

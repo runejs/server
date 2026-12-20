@@ -45,6 +45,12 @@ export const handler: itemInteractionActionHandler = details => {
 
     const shopItem = shopContainer.items[shopItemIndex];
 
+    // Priced before anything leaves the inventory: a shop that doesn't buy this item (-1) used to take it for nothing
+    const itemValue = shop.getSellToShopPrice(itemDetails); // @TODO scale price per item, not per sale
+    if (itemValue < 0) {
+        return;
+    }
+
     if (itemDetails.stackable) {
         if (inventoryItem.amount < sellAmount) {
             inventory.remove(itemSlot);
@@ -72,8 +78,6 @@ export const handler: itemInteractionActionHandler = details => {
             inventory.remove(itemSlot);
         }
     }
-
-    const itemValue = shop.getSellToShopPrice(itemDetails); // @TODO scale price per item, not per sale
 
     if (!shopItem) {
         shopContainer.set(shopContainer.getFirstOpenSlot(), { itemId, amount: sellAmount });
