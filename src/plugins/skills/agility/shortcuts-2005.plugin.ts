@@ -1,7 +1,7 @@
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
-import { CLIMBING, Glide, Sound, keepsFooting, onObstacle, pDelay, tick, walkOver, walkOverTo } from './obstacles';
+import { CLIMBING, Glide, Sound, hurt as hurtBy, keepsFooting, onObstacle, pDelay, tick, walkOver, walkOverTo } from './obstacles';
 import {
     Seq,
     ShortcutSound,
@@ -48,12 +48,14 @@ const jumpWay = (player: Player, object: { type: number; orientation: number }, 
     return player.position.equals(position) ? [ex, ey] : [-ex, -ey];
 };
 
-/** The strange floor's spikes on a slip: the OSRS wiki has the rate but not the hurt, so this is a stand-in. */
-const SPIKES: [number, number] = [1, 4];
+/**
+ * The Fremennik strange floor's trap, 2009scape's: up to 6 hitpoints and its line (Mod Ash's rate, research NS-55).
+ */
+const FLOOR_TRAP: [number, number] = [0, 6];
 
 /**
- * A fence, or the Fremennik dungeon's strange floor: jumped two tiles over. The floor can catch the jumper on its
- * spikes (the OSRS wiki's rate; a slip was never recorded, so they land hurt and without the XP).
+ * A fence, or the Fremennik dungeon's strange floor: run up to and jumped over. The floor can catch the jumper in its
+ * trap, landing them hurt and without the XP.
  */
 const jumpTwo =
     (needed: number, xp: number, slip?: { low: number; high: number }) =>
@@ -65,7 +67,8 @@ const jumpTwo =
             const [dx, dy] = jumpWay(player, object, position);
             await jumpOver(player, new Position(player.position.x + 2 * dx, player.position.y + 2 * dy, player.position.level));
             if (slip && !keepsFooting(player, slip.low, slip.high)) {
-                hurt(player, SPIKES);
+                player.sendMessage('You trigger the trap as you jump over it.');
+                hurt(player, FLOOR_TRAP);
                 return;
             }
             player.skills.addExp('agility', xp);
@@ -123,6 +126,42 @@ const trollheimRocks = ({ player, position }: ObjectInteractionAction) => {
         await pDelay(3);
         // 8 XP as it ends (cap1461 t135, cap1463 t3610, ordinary worlds)
         player.skills.addExp('agility', 8);
+    });
+};
+
+/**
+ * Trollheim's very easy rocks (3803, 3804; 15, 1 XP; Jagex's Knowledge Base of Oct 2006), as OSRS records the climb
+ * (cap1461 t108, cap1463 t3601, west-bound): two ticks after arriving, two tiles across in the climb down (740),
+ * facing back the way they came, the XP that tick, and the climb ended two ticks on. The fall: Lost City's rate and
+ * refusal, and the recorded rock fall (739 and two tiles back, stumble_loop; two ticks later the line and the hurt,
+ * 5% of hitpoints and one; research NS-49).
+ */
+const TROLLHEIM_VERY_EASY = 15;
+const veryEasyRocks = ({ player, position }: ObjectInteractionAction) => {
+    if (player.skills.getLevel('agility') < TROLLHEIM_VERY_EASY) {
+        player.sendMessage(`You need an Agility level of at least ${TROLLHEIM_VERY_EASY} to attempt this.`);
+        return;
+    }
+    return onObstacle(player, async () => {
+        const way = player.position.x > position.x ? -1 : 1;
+        // Climbing down backwards: facing east going west, as recorded
+        const facing = way < 0 ? Glide.EAST : Glide.WEST;
+        await pDelay(1);
+        const { x, y, level } = player.position;
+        if (!keepsFooting(player, 125, 250)) {
+            player.playSound(Sound.STUMBLE_LOOP, 10);
+            player.playAnimation(Seq.CLIMB_FALL);
+            player.exactMove(new Position(x - 2 * way, y, level), 50, facing);
+            await pDelay(1);
+            player.sendMessage('You fall and hurt yourself.');
+            hurtBy(player, Math.floor(player.skills.getLevel('hitpoints') * 0.05) + 1);
+            return;
+        }
+        player.playAnimation({ id: Seq.CLIMB_DOWN_ROCKS, delay: 15 });
+        player.exactMove(new Position(x + 2 * way, y, level), 50, facing);
+        player.skills.addExp('agility', 1);
+        await pDelay(1);
+        player.playAnimation(-1);
     });
 };
 
@@ -253,9 +292,9 @@ const chain =
         });
     };
 
-/** The Fremennik Slayer Dungeon's crevice (61): in, four tiles through, out the far side. */
+/** The Fremennik Slayer Dungeon's crevice (62, Jagex's Knowledge Base of Oct 2006): in, four tiles through, out. */
 const crevice = ({ player, position }: ObjectInteractionAction) => {
-    if (!hasAgility(player, 61)) {
+    if (!hasAgility(player, 62)) {
         return;
     }
     return onObstacle(player, async () => {
@@ -371,13 +410,15 @@ export default {
     hooks: [
         hook(['rs:object/9300'], 'jump-over', jumpTwo(13, 0)),
         hook(['rs:object/12776'], 'jump-over', jumpTwo(25, 0)),
-        hook(['rs:object/9326'], 'jump-over', jumpTwo(43, 5, { low: 1, high: 254 })),
+        // 81 in 2006 (Jagex's Knowledge Base, Oct 2006; OSRS lowered it in 2024)
+        hook(['rs:object/9326'], 'jump-over', jumpTwo(81, 5, { low: 1, high: 254 })),
         hook(['rs:object/9295'], 'squeeze-through', pipe(51)),
         hook(['rs:object/9293'], 'squeeze-through', pipe(70)),
         hook(['rs:object/9316', 'rs:object/9317'], 'climb', gnomeRocks),
         hook(['rs:object/9303'], 'climb', trollheimRocks),
         hook(['rs:object/5948', 'rs:object/5949'], 'jump-across', swampStone, false),
         hook(['rs:object/5099'], 'squeeze-through', brimhavenPipe),
+        hook(['rs:object/3803', 'rs:object/3804'], 'climb', veryEasyRocks),
         hook(['rs:object/5110'], 'jump-from', brimhavenStones),
         hook(['rs:object/9328', 'rs:object/9329', 'rs:object/9330'], 'walk-across', ardougneLog),
         hook(['rs:object/9319'], 'climb-up', chain(true)),
