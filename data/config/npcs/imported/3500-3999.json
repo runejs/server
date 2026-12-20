@@ -2563,7 +2563,8 @@
             "stab": 25,
             "slash": 25,
             "crush": 5,
-            "magic": 50
+            "magic": 50,
+            "ranged": 50
         },
         "animations": {
             "defend": 1186,

@@ -1,5 +1,6 @@
 import { findItem } from '@engine/config/config-handler';
 import { activeWorld } from '@engine/world';
+import { npcDetailsOf } from '@plugins/combat/core/npc-details';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -31,6 +32,14 @@ describe('the Kalphite Hive and Lair', () => {
 
     afterAll(async () => {
         await scene.destroy();
+    });
+
+    it("defends against ranged as LC 377 has it (the OSRS wiki's single value is gone)", () => {
+        const ranged = (key: string) =>
+            npcDetailsOf(activeWorld.npcList.find(npc => npc?.exists && npc.key === key)!)?.defensiveStats?.ranged;
+        expect(['rs:kalphite_worker', 'rs:kalphite_soldier', 'rs:kalphite_guardian', 'rs:kalphite_guardian:1157'].map(ranged)).toEqual([
+            10, 50, 50, 50,
+        ]);
     });
 
     it('holds its workers, soldiers, guardians and larvae', () => {
