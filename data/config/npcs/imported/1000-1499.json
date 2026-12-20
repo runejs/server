@@ -12758,6 +12758,59 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[10659, 20364], [22412, 11160]]
+        },
+        "killable": true,
+        "respawn_time": 25,
+        "skills": {
+            "hitpoints": 40,
+            "attack": 20,
+            "strength": 20,
+            "defence": 20,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 5,
+            "slash": 5,
+            "crush": 1,
+            "magic": 10
+        },
+        "animations": {
+            "defend": 1186,
+            "death": 1190
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 1184,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 3
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 1185,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 3
+                }
+            ],
+            "sounds": {
+                "attack": 571,
+                "defend": 573,
+                "death": 572
+            }
         }
     },
     "rs:kalphite_soldier": {
@@ -12774,6 +12827,61 @@
             "colours": [[10659, 26506], [22412, 10894]],
             "scale_x": 172,
             "scale_y": 172
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 90,
+            "attack": 70,
+            "strength": 70,
+            "defence": 70,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 25,
+            "slash": 25,
+            "crush": 5,
+            "magic": 50
+        },
+        "animations": {
+            "defend": 1186,
+            "death": 1190
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 1184,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 8
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 1185,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 8
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 567,
+                "defend": 569,
+                "death": 568
+            },
+            "poison_severity": 20
         }
     },
     "rs:kalphite_guardian": {
@@ -12790,6 +12898,62 @@
             "colours": [[10659, 27528]],
             "scale_x": 256,
             "scale_y": 256
+        },
+        "killable": true,
+        "respawn_time": 20,
+        "skills": {
+            "hitpoints": 170,
+            "attack": 110,
+            "strength": 110,
+            "defence": 110,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 25,
+            "slash": 25,
+            "crush": 5,
+            "magic": 50
+        },
+        "animations": {
+            "defend": 1186,
+            "death": 1190
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 1184,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 12
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 1185,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 12
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 560,
+                "defend": 562,
+                "death": 561
+            },
+            "poison_severity": 30
         }
     },
     "rs:kalphite_worker:1156": {
@@ -12804,6 +12968,61 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[10659, 20364], [22412, 11160]]
+        },
+        "killable": true,
+        "respawn_time": 25,
+        "skills": {
+            "hitpoints": 40,
+            "attack": 20,
+            "strength": 20,
+            "defence": 20,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 5,
+            "slash": 5,
+            "crush": 1,
+            "magic": 10
+        },
+        "animations": {
+            "defend": 1186,
+            "death": 1190
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 1184,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 3
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 1185,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 3
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 571,
+                "defend": 573,
+                "death": 572
+            }
         }
     },
     "rs:kalphite_guardian:1157": {
@@ -12820,6 +13039,62 @@
             "colours": [[10659, 27528]],
             "scale_x": 256,
             "scale_y": 256
+        },
+        "killable": true,
+        "respawn_time": 20,
+        "skills": {
+            "hitpoints": 170,
+            "attack": 110,
+            "strength": 110,
+            "defence": 110,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 25,
+            "slash": 25,
+            "crush": 5,
+            "magic": 50
+        },
+        "animations": {
+            "defend": 1186,
+            "death": 1190
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 1184,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 12
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 1185,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 12
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 560,
+                "defend": 562,
+                "death": 561
+            },
+            "poison_severity": 30
         }
     },
     "rs:kalphite_queen": {

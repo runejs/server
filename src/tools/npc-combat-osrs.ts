@@ -675,6 +675,31 @@ const CAPTURED: Record<string, CapturedNpc> = {
         death: 313,
         sounds: { attack: 470 },
     },
+    // The Kalphite Hive and Lair (LC 377 area_kalphite, its own work for the lair of Sep 2004): a blow with the
+    // mandibles or the claws, one or the other at even odds; Jagex's sounds by name (2327 gamevals). Set in their
+    // configs: the soldiers' poison (severity 20, a first hit of 4) and the guardians' (30, 6), LC's and the OSRS
+    // wiki's alike, and the lair's own workers (1156) aggressive, as the wiki has only the lower level's
+    'kalphite worker': {
+        attacks: [melee('crush', 1184), melee('crush', 1185)],
+        defend: 1186,
+        death: 1190,
+        sounds: { attack: 571, defend: 573, death: 572 },
+        always: true,
+    },
+    'kalphite soldier': {
+        attacks: [melee('crush', 1184), melee('crush', 1185)],
+        defend: 1186,
+        death: 1190,
+        sounds: { attack: 567, defend: 569, death: 568 },
+        always: true,
+    },
+    'kalphite guardian': {
+        attacks: [melee('crush', 1184), melee('crush', 1185)],
+        defend: 1186,
+        death: 1190,
+        sounds: { attack: 560, defend: 562, death: 561 },
+        always: true,
+    },
     // Two of the four slayer families LC 377 lacks (research's SLAYER-FAMILIES.md, Jagex's names; the wiki's stats). The
     // cave slime's sounds are a needs-source row (none named), so it has none
     'cave slime': { attacks: [melee('stab', 1789)], defend: 1791, death: 1792, always: true },
