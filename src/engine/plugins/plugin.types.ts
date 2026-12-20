@@ -1,4 +1,6 @@
 import type { ActionType } from '@engine/action/action-pipeline';
+import type { AreaEnterActionHook } from '@engine/action/pipe/area-enter.action';
+import type { AreaLeaveActionHook } from '@engine/action/pipe/area-leave.action';
 import type { ButtonActionHook } from '@engine/action/pipe/button.action';
 import type { CombatHitActionHook } from '@engine/action/pipe/combat-hit.action';
 import type { CombatModifierActionHook } from '@engine/action/pipe/combat-modifier.action';
@@ -10,23 +12,24 @@ import type { ItemOnObjectActionHook } from '@engine/action/pipe/item-on-object.
 import type { ItemOnPlayerActionHook } from '@engine/action/pipe/item-on-player.action';
 import type { ItemOnWorldItemActionHook } from '@engine/action/pipe/item-on-world-item.action';
 import type { ItemSwapActionHook } from '@engine/action/pipe/item-swap.action';
+import type { MagicOnItemActionHook } from '@engine/action/pipe/magic-on-item.action';
 import type { MagicOnNPCActionHook } from '@engine/action/pipe/magic-on-npc.action';
+import type { MagicOnObjectActionHook } from '@engine/action/pipe/magic-on-object.action';
 import type { MagicOnPlayerActionHook } from '@engine/action/pipe/magic-on-player.action';
+import type { MagicOnWorldItemActionHook } from '@engine/action/pipe/magic-on-world-item.action';
 import type { MoveItemActionHook } from '@engine/action/pipe/move-item.action';
-import type { NpcDeathActionHook } from '@engine/action/pipe/npc-death.action';
 import type { NpcAttackActionHook } from '@engine/action/pipe/npc-attack.action';
+import type { NpcDeathActionHook } from '@engine/action/pipe/npc-death.action';
 import type { NpcDefeatActionHook } from '@engine/action/pipe/npc-defeat.action';
-import type { PlayerDefeatActionHook } from '@engine/action/pipe/player-defeat.action';
-import type { PlayerDeathRulesActionHook } from '@engine/action/pipe/player-death-rules.action';
 import type { NpcInitActionHook } from '@engine/action/pipe/npc-init.action';
 import type { NpcInteractionActionHook } from '@engine/action/pipe/npc-interaction.action';
 import type { ObjectInteractionActionHook } from '@engine/action/pipe/object-interaction.action';
 import type { PlayerCommandActionHook } from '@engine/action/pipe/player-command.action';
+import type { PlayerDeathRulesActionHook } from '@engine/action/pipe/player-death-rules.action';
 import type { PlayerDeathActionHook } from '@engine/action/pipe/player-death.action';
+import type { PlayerDefeatActionHook } from '@engine/action/pipe/player-defeat.action';
 import type { PlayerInitActionHook } from '@engine/action/pipe/player-init.action';
 import type { PlayerInteractionActionHook } from '@engine/action/pipe/player-interaction.action';
-import type { AreaEnterActionHook } from '@engine/action/pipe/area-enter.action';
-import type { AreaLeaveActionHook } from '@engine/action/pipe/area-leave.action';
 import type { RegionChangeActionHook } from '@engine/action/pipe/region-change.action';
 import type { SpawnedItemInteractionHook } from '@engine/action/pipe/spawned-item-interaction.action';
 import type { WidgetInteractionActionHook } from '@engine/action/pipe/widget-interaction.action';
@@ -57,6 +60,9 @@ export type PluginHook =
     | HookOf<'move_item', MoveItemActionHook>
     | HookOf<'spawned_item_interaction', SpawnedItemInteractionHook>
     | HookOf<'magic_on_npc', MagicOnNPCActionHook>
+    | HookOf<'magic_on_item', MagicOnItemActionHook>
+    | HookOf<'magic_on_world_item', MagicOnWorldItemActionHook>
+    | HookOf<'magic_on_object', MagicOnObjectActionHook>
     | HookOf<'magic_on_player', MagicOnPlayerActionHook>
     | HookOf<'player_init', PlayerInitActionHook>
     | HookOf<'player_command', PlayerCommandActionHook>
