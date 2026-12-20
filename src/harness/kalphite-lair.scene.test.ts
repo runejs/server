@@ -1,6 +1,9 @@
+import { findItem } from '@engine/config/config-handler';
 import { activeWorld } from '@engine/world';
 import type { Observation } from './clock';
+import type { PlayerChannel } from './player';
 import { Scene } from './scene';
+import type { Lockstep } from './time';
 
 /**
  * The Kalphite Hive and Lair (LC 377 area_kalphite, the OSRS wiki's stats): peopled as LC 377's map has them; each
@@ -113,5 +116,88 @@ describe('a Hive worker beside a weak player', () => {
 
     it('leaves them be', () => {
         expect(struck).toBe(false);
+    });
+});
+
+/** Uses the inventory slot `slot` on the object `id`, as a player does: Use, then the object's Use row. */
+const useOn = async (player: PlayerChannel, time: Lockstep, slot: number, id: number): Promise<void> => {
+    await player.openTab(3);
+    await time.advance(1);
+    await player.click(`item:${slot}`, 'Use');
+    await time.advance(1);
+    const target = (await player.look(6)).entities.find(entity => entity.type === 'object' && entity.id === id)!;
+    const row = (await player.menuFor(target.ref)).menu.find(each => each.option.startsWith('Use'))!;
+    await player.click(target.ref, row.option);
+};
+
+const objectNear = async (player: PlayerChannel, id: number) =>
+    (await player.look(6)).entities.find(entity => entity.type === 'object' && entity.id === id);
+
+describe.each([
+    [
+        'the desert down into the Hive',
+        { x: 3226, y: 3106, level: 0 },
+        3827,
+        3828,
+        3829,
+        { x: 3483, y: 9510, level: 2 },
+        { x: 3226, y: 3108, level: 0 },
+    ],
+    [
+        "the Hive down into the Queen's chamber",
+        { x: 3507, y: 9499, level: 2 },
+        3830,
+        3831,
+        3832,
+        { x: 3508, y: 9493, level: 0 },
+        { x: 3508, y: 9497, level: 2 },
+    ],
+])('the tunnel from %s', (_name, start, bare, roped, exit, below, above) => {
+    let scene: Scene;
+    let ropesLeft: number;
+    let tied: boolean;
+    let already: boolean;
+    let down: { x: number; y: number; level: number };
+    let up: { x: number; y: number; level: number };
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 523 });
+        const rope = findItem('rs:rope')!.gameId;
+        scene.placePlayer({
+            at: start,
+            inventory: [
+                { itemId: rope, amount: 1 },
+                { itemId: rope, amount: 1 },
+            ],
+        });
+        const { player, time } = await scene.begin();
+        const me = () => scene.world.findPlayer(scene.username)!;
+        const ropeSlot = () => me().inventory.items.findIndex(item => item?.itemId === rope);
+        await useOn(player, time, ropeSlot(), bare);
+        await time.advance(8);
+        tied = (await objectNear(player, roped)) !== undefined;
+        ropesLeft = me().inventory.amount(rope);
+        await useOn(player, time, ropeSlot(), roped);
+        already = (await time.advance(8)).observations.some(
+            o => o.type === 'message.ReceiveChatboxMessage' && o.message === "There's already a rope attached to this entrance.",
+        );
+        await player.click((await objectNear(player, roped))!.ref, 'Climb-down');
+        await time.advance(8);
+        down = scene.truth().player.position;
+        await player.click((await objectNear(player, exit))!.ref, 'Climb-up');
+        await time.advance(8);
+        up = scene.truth().player.position;
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('takes a rope, refuses a second, and goes down and up', () => {
+        expect(tied).toBe(true);
+        expect(ropesLeft).toBe(1);
+        expect(already).toBe(true);
+        expect(down).toEqual(expect.objectContaining(below));
+        expect(up).toEqual(expect.objectContaining(above));
     });
 });
