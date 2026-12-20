@@ -311,13 +311,14 @@ of the lines are skipped and the cutscene goes on.
 
 | Field   | Type            | Required | Meaning |
 | ------- | --------------- | -------- | ------- |
-| `who`   | string          | yes      | `npc` (spoken by `actor`, with their head), `player` (the player's head) or `text` (narration). |
-| `actor` | actor name      | for `npc` only | The actor speaking: a declared actor, not `player`. Only `npc` lines have it. |
+| `who`   | string          | yes      | `npc` (spoken by `actor` or `npc`, with their head), `player` (the player's head) or `text` (narration). |
+| `actor` | actor name      | for `npc`, or `npc` instead | The actor speaking: a declared actor, not `player`. Only `npc` lines have it. |
+| `npc`   | config key      | for `npc`, or `actor` instead | A speaker who is not on stage, by NPC config: their head and name, nobody spawned. A narrator, such as Gypsy Aris telling of a vision. Never with `actor`. |
 | `emote` | string          | no       | The speaker's head animation, default `GENERIC`: one of `POMPOUS`, `UNKOWN_CREATURE`, `VERY_SAD`, `HAPPY`, `SHOCKED`, `WONDERING`, `GOBLIN`, `TREE`, `GENERIC`, `SKEPTICAL`, `WORRIED`, `DROWZY`, `LAUGH`, `SAD`, `ANGRY`, `EASTER_BUNNY`, `BLANK_STARE`, `SINGLE_WORD`, `EVIL_STARE`, `LAUGH_EVIL` (spelled as listed). Ignored for `text`. |
 | `text`  | string          | yes      | 1 to 400 characters. |
 
-The validator checks that an `npc` line's actor is declared, not that it is on stage at that tick: make sure it has
-entered and not left.
+The validator checks that an `npc` line's actor is on stage at that tick (declared, entered and not gone), and that an
+off-stage speaker's `npc` is a configured NPC.
 
 ### Objects
 

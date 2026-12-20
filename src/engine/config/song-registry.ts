@@ -12,7 +12,8 @@ import { z } from 'zod';
  * The client plays music by cache id: songs from archive 6, jingles from archive 11, each a standard MIDI file. The
  * game's own songs are keyed `rs:<name>` from the music regions (`rs:lightwalk` is song 74), its jingles, which the
  * cache leaves unnamed, `rs:jingle_<id>`, and those named in data/config/music/jingles.json by that name as well
- * (`rs:advance_attack` is jingle 29). Songs added to the cache are keyed `<namespace>:<slug>` like live items and
+ * (`rs:advance_attack` is jingle 29). A game song no music region names (it plays only in a cutscene) is `rs:song_<id>`.
+ * Songs added to the cache are keyed `<namespace>:<slug>` like live items and
  * carry the ids the cache build puts them at: a mod's (its cache/music, numbered by the songs' and jingles' registries,
  * docs/MODS.md#music), or one listed in `data/music/songs.json` with its .mid beside it and its id written out.
  */
@@ -153,6 +154,12 @@ export class SongRegistry {
         if (jingle) {
             const id = Number(jingle[1]);
             return { key, id, name: `Jingle ${id}`, archive: 'jingle' };
+        }
+        // A game song no music region names, which only a cutscene plays (196, Wally the Hero), by its id
+        const song = /^rs:song_(\d+)$/.exec(key);
+        if (song) {
+            const id = Number(song[1]);
+            return this.songById(id) ?? { key, id, name: `Song ${id}`, archive: 'song' };
         }
         return null;
     }
