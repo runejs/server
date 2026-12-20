@@ -1,10 +1,10 @@
 import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.action';
 import type { npcInitActionHandler } from '@engine/action/pipe/npc-init.action';
+import { gameId } from '@engine/config/item-keys';
 import { random, randomBetween } from '@engine/util/rng';
 import type { Npc } from '@engine/world/actor/npc';
 import { animationIds } from '@engine/world/config/animation-ids';
 import { soundIds } from '@engine/world/config/sound-ids';
-import { gameId } from '@engine/config/item-keys';
 
 /**
  * Shearing takes a tick, during which the player is delayed; the sheep gets away one time in three.

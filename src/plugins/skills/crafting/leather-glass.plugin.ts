@@ -116,7 +116,7 @@ const leatherLink = ({ player, childId }: { player: Player; childId: number }): 
     }
 };
 
-/** A needle on dragon leather: body, vambraces or chaps of its colour, through the chatbox. */
+/** A needle on dragon leather or snakeskin: its pieces through the make chatbox. */
 const needleOnDragonLeather = async ({ player, usedItem, usedWithItem }: ItemOnItemAction): Promise<void> => {
     const leatherId = usedItem.itemId === gameId('rs:needle') ? usedWithItem.itemId : usedItem.itemId;
     const rows = data.leather.rows.filter(row => gameId(row.leather) === leatherId);
@@ -227,7 +227,7 @@ const smeltGlass = ({ player }: ItemOnObjectAction): void => {
 const pair = (a: string, b: string) => ({ item1: gameId(a), item2: gameId(b) });
 const linkRange = ({ first, perItem }: { first: number; perItem: number }, count: number): number[] =>
     Array.from({ length: count * perItem }, (_, offset) => first + offset);
-/** The dragon leathers: every leather the rows use but plain and hard. */
+/** The dragon leathers and snakeskin: every leather the rows use but plain and hard. */
 const dragonLeathers = [...new Set(data.leather.rows.map(row => row.leather))].filter(
     key => key !== 'rs:leather' && key !== 'rs:hard_leather',
 );
