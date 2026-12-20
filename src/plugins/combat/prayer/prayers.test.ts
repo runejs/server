@@ -111,6 +111,8 @@ describe('turning a prayer on', () => {
     });
 });
 
+// Each prayer goes on between ticks, as by its button: the drain timer counts from the coming tick, the one the click
+// is played in, so the first point goes five (or twenty) ticks after that
 describe('the drain', () => {
     let who: ReturnType<typeof priest>;
 
@@ -127,7 +129,7 @@ describe('the drain', () => {
     it('should take a point from Thick Skin every twenty ticks', async () => {
         activatePrayer(who.player, prayer('thick_skin'));
 
-        await who.advance(19);
+        await who.advance(20);
         expect(who.player.skills.prayer.level).toBe(52);
 
         await who.advance(1);
@@ -142,6 +144,8 @@ describe('the drain', () => {
         activatePrayer(who.player, prayer('protect_from_melee'));
 
         await who.advance(5);
+        expect(who.player.skills.prayer.level).toBe(52);
+        await who.advance(1);
 
         expect(who.player.skills.prayer.level).toBe(51);
     });
@@ -150,7 +154,7 @@ describe('the drain', () => {
         who.player.skills.setLevel(Skill.PRAYER, 1);
         activatePrayer(who.player, prayer('protect_from_melee'));
 
-        await who.advance(5);
+        await who.advance(6);
 
         expect(who.player.skills.prayer.level).toBe(0);
         expect(isPraying(who.player, 'protect_from_melee')).toBe(false);
@@ -174,7 +178,7 @@ describe('the drain', () => {
         togglePrayer(who.player, prayer('protect_from_melee'));
         togglePrayer(who.player, prayer('protect_from_melee'));
 
-        await who.advance(4);
+        await who.advance(5);
         expect(who.player.skills.prayer.level).toBe(52);
 
         await who.advance(1);
@@ -184,7 +188,7 @@ describe('the drain', () => {
     it('should keep the timer when one of several prayers goes off', async () => {
         activatePrayer(who.player, prayer('protect_from_melee'));
         activatePrayer(who.player, prayer('thick_skin'));
-        await who.advance(4);
+        await who.advance(5);
         togglePrayer(who.player, prayer('thick_skin'));
 
         await who.advance(1);

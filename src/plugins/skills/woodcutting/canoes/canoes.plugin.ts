@@ -214,8 +214,9 @@ const paddleCanoe: objectInteractionActionHandler = ({ player, object }) => {
 const ride = async (player: Player, scene: typeof RIDE.river | typeof RIDE.cave, type: CanoeType): Promise<void> => {
     const { boat } = scene;
     // A normal delay, as for a teleport: the player's own input is ignored for the trip, while the SOFT waits
-    // below still run under it (soft scripts run under a delay: src/engine/world/actor/docs/queue.md). It ends with the last wait.
-    player.delayManager.applyDelay(PADDLE_TICKS);
+    // below still run under it (soft scripts run under a delay: src/engine/world/actor/docs/queue.md). It ends with the
+    // last wait, PADDLE_TICKS after the tick the destination is played in: a p_delay one less than that
+    void player.delayManager.scriptDelay(PADDLE_TICKS - 1);
     setVarbit(player, RIDE.canoeVarbit, CANOE_TYPES.indexOf(type) + 1);
     player.outgoingPackets.setMinimapState(MinimapState.BLACK);
     defaultPlayerTabWidgets().forEach((_, tab) => player.setSidebarWidget(tab, null));

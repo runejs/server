@@ -29,6 +29,7 @@ describe('lighting a log', () => {
         beforeEach(() => {
             // Two rolls per attempt: the first is scaled by the log level, the second by the margin above it, so a
             // roll that always lands the same way lights at once.
+            // Started between ticks, as by a tinderbox used on logs held: the rubbing counts from the coming tick
             mockRoll = 0.5;
             attemptToLight(lighter.player, lighter.log);
         });
@@ -39,13 +40,13 @@ describe('lighting a log', () => {
         });
 
         it('does not catch before the minimum rubbing', async () => {
-            await lighter.advance(10);
+            await lighter.advance(11);
 
             expect(lighter.player.playSound).not.toHaveBeenCalledWith(soundIds.fireLit);
         });
 
         it('catches on the tick after the minimum, and holds the player', async () => {
-            await lighter.advance(11);
+            await lighter.advance(12);
 
             expect(lighter.player.playSound).toHaveBeenCalledWith(soundIds.fireLit);
             expect(lighter.delayManager.isDelayed()).toBe(true);
@@ -53,7 +54,7 @@ describe('lighting a log', () => {
         });
 
         it('lights the fire three ticks after catching', async () => {
-            await lighter.advance(14);
+            await lighter.advance(15);
 
             expect(lightFire).toHaveBeenCalledWith(lighter.player, lighter.player.position, lighter.log, 40);
             expect(lighter.delayManager.isDelayed()).toBe(false);
