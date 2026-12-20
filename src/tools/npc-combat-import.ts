@@ -56,10 +56,13 @@ export const readPack = (path: string): Map<string, number> =>
     );
 
 /** Every 2004scape `.npc` definition, by its id. */
-export const read2004scapeNpcs = (source: string): Map<number, Definition> => {
-    const ids = readPack(join(source, 'pack', 'npc.pack'));
+export const read2004scapeNpcs = (source: string): Map<number, Definition> => readDefinitions(source, 'npc');
+
+/** Every definition of a config type in a 2004scape-layout source (`.npc`, `.obj`...), by its id in the type's pack. */
+export const readDefinitions = (source: string, type: 'npc' | 'obj'): Map<number, Definition> => {
+    const ids = readPack(join(source, 'pack', `${type}.pack`));
     const definitions = new Map<number, Definition>();
-    for (const file of walk(join(source, 'scripts'), '.npc')) {
+    for (const file of walk(join(source, 'scripts'), `.${type}`)) {
         let current: Definition | null = null;
         for (const raw of readFileSync(file, 'utf8').split('\n')) {
             const line = raw.trim();

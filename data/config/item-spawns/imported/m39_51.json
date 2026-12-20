@@ -1,0 +1,14 @@
+[
+    {
+        "item": "rs:chisel",
+        "spawn_x": 2543,
+        "spawn_y": 3287,
+        "respawn": 100
+    },
+    {
+        "item": "rs:knife",
+        "spawn_x": 2543,
+        "spawn_y": 3288,
+        "respawn": 100
+    }
+]

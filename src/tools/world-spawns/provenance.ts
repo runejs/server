@@ -1,11 +1,11 @@
 import { execFileSync } from 'child_process';
 import { existsSync, readFileSync } from 'fs';
 import { join } from 'path';
-import { type Placement, parseNpcSection } from './placements';
+import { type Placement, type Section, parseSection } from './placements';
 
 /**
- * Where a placement in the source's map came from. NPC placements are server data, never in a cache: a source's maps
- * carry Jagex's terrain and objects, but their NPC sections are the project's own.
+ * Where a placement in the source's map came from. NPC and ground-item placements are server data, never in a cache: a
+ * source's maps carry Jagex's terrain and scenery (MAP, LOC), but their NPC and OBJ sections are the project's own.
  */
 export type Provenance =
     /** Also in the compared map (2004scape's): carried from 2004. */
@@ -33,10 +33,16 @@ export const provenanceOf = ({ commit, author, summary }: BlamedCommit): Provena
 const placementKey = ({ id, x, y, level }: { id: number; x: number; y: number; level: number }): string => `${id}@${x},${y},${level}`;
 
 /**
- * Which commit last wrote each NPC line of a map square (`git blame -M`, so lines moved within the file, as a sort
+ * Which commit last wrote each line of a map square's section (NPC unless asked) (`git blame -M`, so lines moved within the file, as a sort
  * moves them, keep their author), by placement.
  */
-export const blameSquare = (repo: string, mapFile: string, squareX: number, squareY: number): Map<string, BlamedCommit> => {
+export const blameSquare = (
+    repo: string,
+    mapFile: string,
+    squareX: number,
+    squareY: number,
+    section: Section = 'NPC',
+): Map<string, BlamedCommit> => {
     const out = execFileSync('git', ['-C', repo, 'blame', '-M', '--line-porcelain', '--', mapFile], {
         encoding: 'utf8',
         maxBuffer: 256 * 1024 * 1024,
@@ -45,7 +51,7 @@ export const blameSquare = (repo: string, mapFile: string, squareX: number, squa
     let commit = '';
     let author = '';
     let summary = '';
-    let inNpcs = false;
+    let inSection = false;
     for (const line of out.split('\n')) {
         const header = line.match(/^([0-9a-f]{40}) \d+ \d+/);
         if (header) {
@@ -57,11 +63,11 @@ export const blameSquare = (repo: string, mapFile: string, squareX: number, squa
         } else if (line.startsWith('\t')) {
             const content = line.slice(1);
             if (content.startsWith('====')) {
-                inNpcs = content.startsWith('==== NPC');
+                inSection = content.startsWith(`==== ${section}`);
                 continue;
             }
-            if (inNpcs) {
-                for (const placement of parseNpcSection(`==== NPC ====\n${content}`, squareX, squareY)) {
+            if (inSection) {
+                for (const placement of parseSection(`==== ${section} ====\n${content}`, section, squareX, squareY)) {
                     blamed.set(placementKey(placement), { commit, author, summary });
                 }
             }
@@ -74,7 +80,12 @@ export const blameSquare = (repo: string, mapFile: string, squareX: number, squa
  * Every placement's provenance: carried where the compared map has it, otherwise the commit that wrote it. Without a
  * git checkout of the source, null.
  */
-export const provenances = (source: string, compare: string | undefined, placements: Placement[]): Map<string, Provenance> | null => {
+export const provenances = (
+    source: string,
+    compare: string | undefined,
+    placements: Placement[],
+    section: Section = 'NPC',
+): Map<string, Provenance> | null => {
     try {
         execFileSync('git', ['-C', source, 'rev-parse', '--git-dir'], { stdio: 'ignore' });
     } catch {
@@ -86,7 +97,7 @@ export const provenances = (source: string, compare: string | undefined, placeme
         const [sx, sy] = square.split('_').map(Number);
         const old = compare && join(compare, 'maps', `m${square}.jm2`);
         if (old && existsSync(old)) {
-            for (const placement of parseNpcSection(readFileSync(old, 'utf8'), sx, sy)) {
+            for (const placement of parseSection(readFileSync(old, 'utf8'), section, sx, sy)) {
                 carried.add(placementKey(placement));
             }
         }
@@ -94,7 +105,7 @@ export const provenances = (source: string, compare: string | undefined, placeme
     const result = new Map<string, Provenance>();
     for (const square of squares) {
         const [sx, sy] = square.split('_').map(Number);
-        const blamed = blameSquare(source, join('maps', `m${square}.jm2`), sx, sy);
+        const blamed = blameSquare(source, join('maps', `m${square}.jm2`), sx, sy, section);
         for (const placement of placements.filter(p => p.square === square)) {
             const key = placementKey(placement);
             const by = blamed.get(key);

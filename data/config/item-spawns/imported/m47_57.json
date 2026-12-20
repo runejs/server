@@ -1,0 +1,14 @@
+[
+    {
+        "item": "rs:tomato",
+        "spawn_x": 3039,
+        "spawn_y": 3706,
+        "respawn": 100
+    },
+    {
+        "item": "rs:cheese",
+        "spawn_x": 3039,
+        "spawn_y": 3707,
+        "respawn": 100
+    }
+]

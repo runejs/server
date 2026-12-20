@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'fs';
 import { join } from 'path';
 
-/** One NPC a 2004scape map square places: its type's id (2004scape's), and where. */
+/** One NPC, or one pile of an object, a source's map square places: its type's id (the source's), and where. */
 export interface Placement {
     id: number;
     x: number;
@@ -9,39 +9,51 @@ export interface Placement {
     level: number;
     /** The map square, `<x>_<y>`. */
     square: string;
+    /** How many of an object lie there (the OBJ section's count). */
+    count?: number;
 }
 
+/** A map square's section of placements: its NPCs, or the objects (ground items) lying on it. */
+export type Section = 'NPC' | 'OBJ';
+
 /**
- * A map square's NPCs, from its `.jm2` file's `==== NPC ====` section: a line `level localX localZ: id` each. A
- * square's local z is our y.
+ * A map square's placements, from a section of its `.jm2` file (`==== NPC ====` or `==== OBJ ====`): a line `level
+ * localX localZ: id` each, an object's with its count after the id. A square's local z is our y.
  */
-export const parseNpcSection = (text: string, squareX: number, squareY: number): Placement[] => {
-    const section = text.split('==== NPC ====')[1];
-    if (!section) {
+export const parseSection = (text: string, section: Section, squareX: number, squareY: number): Placement[] => {
+    const lines = text.split(`==== ${section} ====`)[1];
+    if (!lines) {
         return [];
     }
     const placements: Placement[] = [];
-    for (const line of section.split('\n')) {
+    for (const line of lines.split('\n')) {
         if (line.startsWith('====')) {
             break;
         }
-        const match = line.trim().match(/^(\d+) (\d+) (\d+): (\d+)$/);
+        const match = line.trim().match(/^(\d+) (\d+) (\d+): (\d+)(?: (\d+))?$/);
         if (match) {
-            const [, level, localX, localY, id] = match.map(Number);
-            placements.push({ id, x: squareX * 64 + localX, y: squareY * 64 + localY, level, square: `${squareX}_${squareY}` });
+            const [, level, localX, localY, id] = match.slice(0, 5).map(Number);
+            const placement: Placement = { id, x: squareX * 64 + localX, y: squareY * 64 + localY, level, square: `${squareX}_${squareY}` };
+            if (section === 'OBJ') {
+                placement.count = match[5] === undefined ? 1 : Number(match[5]);
+            }
+            placements.push(placement);
         }
     }
     return placements;
 };
 
-/** Every NPC placement in 2004scape's maps (`<data/src>/maps/m<x>_<z>.jm2`), square by square. */
-export const readPlacements = (source: string): Placement[] => {
+/** A map square's NPCs (its `==== NPC ====` section). */
+export const parseNpcSection = (text: string, squareX: number, squareY: number): Placement[] => parseSection(text, 'NPC', squareX, squareY);
+
+/** Every placement of a section in a source's maps (`<data/src>/maps/m<x>_<z>.jm2`), square by square: NPCs unless asked. */
+export const readPlacements = (source: string, section: Section = 'NPC'): Placement[] => {
     const dir = join(source, 'maps');
     return readdirSync(dir)
         .map(name => name.match(/^m(\d+)_(\d+)\.jm2$/))
         .filter((match): match is RegExpMatchArray => match !== null)
         .sort((a, b) => Number(a[1]) - Number(b[1]) || Number(a[2]) - Number(b[2]))
-        .flatMap(match => parseNpcSection(readFileSync(join(dir, match[0]), 'utf8'), Number(match[1]), Number(match[2])));
+        .flatMap(match => parseSection(readFileSync(join(dir, match[0]), 'utf8'), section, Number(match[1]), Number(match[2])));
 };
 
 /**

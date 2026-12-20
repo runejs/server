@@ -346,3 +346,46 @@ export const exclusionOf = (facts: PlacementFacts): Exclusion | null => {
  */
 export const wanderOf = (props: Record<string, string>): number =>
     props.moverestrict === 'nomove' ? 0 : props.wanderrange !== undefined ? Number(props.wanderrange) : 5;
+
+/** Why a ground item placement is left out. */
+export type ItemExclusion = { reason: 'id' } | { reason: 'key' } | { reason: 'near-hand-spawn' } | { reason: 'floor' };
+
+export interface ItemPlacementFacts {
+    /** The source's name for the object, and the 435 item's of the same id. */
+    nameSource: string | null;
+    name435: string | null;
+    /** Whether the source's object and the 435 item of the id have the same inventory model: renamed, not another item. */
+    sameModel: boolean;
+    /** Whether our registry has a key for the id. */
+    hasKey: boolean;
+    /** A hand-placed spawn of the same item within a tile, on the same level. */
+    handSpawnNear: boolean;
+    /** The 435 map's floor blocks the tile and the source's map does not: the area changed since. */
+    floorChanged: boolean;
+}
+
+/** Whether the 435 item of the id is the source's object renamed: another name, the same inventory model. */
+export const itemRenamed = (facts: ItemPlacementFacts): boolean =>
+    !!facts.name435 && !!facts.nameSource && facts.name435.toLowerCase() !== facts.nameSource.toLowerCase() && facts.sameModel;
+
+/**
+ * Why a ground item placement is left out, or null when it is imported: an id that is another item in 435 (another
+ * name and model, or none), one with no key, a hand-placed spawn of the item beside it, or a floor that changed. A
+ * tile that scenery stands on is fine: items lie on tables.
+ */
+export const itemExclusionOf = (facts: ItemPlacementFacts): ItemExclusion | null => {
+    const sameName = !!facts.name435 && !!facts.nameSource && facts.name435.toLowerCase() === facts.nameSource.toLowerCase();
+    if (!sameName && !itemRenamed(facts)) {
+        return { reason: 'id' };
+    }
+    if (!facts.hasKey) {
+        return { reason: 'key' };
+    }
+    if (facts.handSpawnNear) {
+        return { reason: 'near-hand-spawn' };
+    }
+    if (facts.floorChanged) {
+        return { reason: 'floor' };
+    }
+    return null;
+};

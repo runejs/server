@@ -1,0 +1,14 @@
+[
+    {
+        "item": "rs:plank",
+        "spawn_x": 2701,
+        "spawn_y": 2717,
+        "respawn": 100
+    },
+    {
+        "item": "rs:plank",
+        "spawn_x": 2704,
+        "spawn_y": 2718,
+        "respawn": 100
+    }
+]

@@ -1,0 +1,16 @@
+[
+    {
+        "item": "rs:monk_s_robe:544",
+        "spawn_x": 3059,
+        "spawn_y": 3487,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:monk_s_robe",
+        "spawn_x": 3059,
+        "spawn_y": 3488,
+        "spawn_level": 1,
+        "respawn": 100
+    }
+]

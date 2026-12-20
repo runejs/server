@@ -1,0 +1,20 @@
+[
+    {
+        "item": "rs:white_apron",
+        "spawn_x": 3009,
+        "spawn_y": 3204,
+        "respawn": 100
+    },
+    {
+        "item": "rs:banana",
+        "spawn_x": 3009,
+        "spawn_y": 3207,
+        "respawn": 100
+    },
+    {
+        "item": "rs:ahab_s_beer",
+        "spawn_x": 3049,
+        "spawn_y": 3257,
+        "respawn": 100
+    }
+]

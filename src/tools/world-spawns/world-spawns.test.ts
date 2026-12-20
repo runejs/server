@@ -1,8 +1,8 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
-import { classifyId, exclusionOf, placedBy2006, wanderOf } from './classify';
-import { floorFlagsOf, parseNpcSection } from './placements';
+import { classifyId, exclusionOf, itemExclusionOf, itemRenamed, placedBy2006, wanderOf } from './classify';
+import { floorFlagsOf, parseNpcSection, parseSection } from './placements';
 
 describe("2004scape's NPC placements", () => {
     it("are read from a map square's NPC section, local z as y", () => {
@@ -12,6 +12,39 @@ describe("2004scape's NPC placements", () => {
             { id: 0, x: 3203, y: 3263, level: 1, square: '50_50' },
         ]);
         expect(parseNpcSection('==== MAP ====', 50, 50)).toEqual([]);
+    });
+});
+
+describe("a source's ground items", () => {
+    it("are read from a map square's OBJ section, with their counts", () => {
+        const text = ['==== NPC ====', '0 28 15: 149', '==== OBJ ====', '0 5 12: 946 1', '1 3 63: 995 25', '0 1 2: 1925'].join('\n');
+        expect(parseSection(text, 'OBJ', 50, 50)).toEqual([
+            { id: 946, x: 3205, y: 3212, level: 0, square: '50_50', count: 1 },
+            { id: 995, x: 3203, y: 3263, level: 1, square: '50_50', count: 25 },
+            { id: 1925, x: 3201, y: 3202, level: 0, square: '50_50', count: 1 },
+        ]);
+    });
+
+    it('are imported when the 435 item of the id has their name, and left out for a hand spawn beside them or a changed floor', () => {
+        const facts = {
+            nameSource: 'Bucket',
+            name435: 'Bucket',
+            sameModel: false,
+            hasKey: true,
+            handSpawnNear: false,
+            floorChanged: false,
+        };
+        expect(itemExclusionOf(facts)).toBeNull();
+        expect(itemExclusionOf({ ...facts, name435: 'bucket' })).toBeNull();
+        expect(itemExclusionOf({ ...facts, name435: 'Pot' })).toEqual({ reason: 'id' });
+        // Renamed by 2006, the same model: Lost City's Cog is the 435's White cog
+        expect(itemExclusionOf({ ...facts, nameSource: 'Cog', name435: 'White cog', sameModel: true })).toBeNull();
+        expect(itemRenamed({ ...facts, nameSource: 'Cog', name435: 'White cog', sameModel: true })).toBe(true);
+        expect(itemRenamed(facts)).toBe(false);
+        expect(itemExclusionOf({ ...facts, name435: null })).toEqual({ reason: 'id' });
+        expect(itemExclusionOf({ ...facts, hasKey: false })).toEqual({ reason: 'key' });
+        expect(itemExclusionOf({ ...facts, handSpawnNear: true })).toEqual({ reason: 'near-hand-spawn' });
+        expect(itemExclusionOf({ ...facts, floorChanged: true })).toEqual({ reason: 'floor' });
     });
 });
 

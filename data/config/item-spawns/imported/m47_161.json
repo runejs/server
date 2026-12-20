@@ -1,0 +1,14 @@
+[
+    {
+        "item": "rs:attack_potion_1",
+        "spawn_x": 3026,
+        "spawn_y": 10325,
+        "respawn": 100
+    },
+    {
+        "item": "rs:grimy_guam",
+        "spawn_x": 3044,
+        "spawn_y": 10313,
+        "respawn": 200
+    }
+]

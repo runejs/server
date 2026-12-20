@@ -40,6 +40,7 @@
         "npcs:drops-osrs": "node dist/tools/npc-drops-osrs.js",
         "npcs:slayer-levels": "node dist/tools/slayer-levels.js",
         "npcs:spawns": "node dist/tools/world-spawns/cli.js",
+        "items:spawns": "node dist/tools/world-spawns/items-cli.js",
         "cam-bridge": "node dist/tools/cam-bridge/cli.js",
         "mods:import": "node dist/tools/mods-import/cli.js",
         "sounds:names": "node dist/tools/sounds/names.js",
