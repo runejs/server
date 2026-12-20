@@ -18,7 +18,6 @@ import {
     soundId,
     musicRegions,
     newPlayerKit,
-    npcIdMap,
     widgets,
 } from '@engine/config/config-handler';
 import type { EquipmentSlot, ItemDetails } from '@engine/config/item-config';
@@ -1475,7 +1474,8 @@ export class Player extends Actor {
         if (typeof npc !== 'number') {
             if (typeof npc === 'string') {
                 if (npc.indexOf(':') !== -1) {
-                    npc = npcIdMap[npc];
+                    // A config key (npcIdMap goes the other way, from id to key)
+                    npc = findNpc(npc)?.gameId as number;
                 } else {
                     npc = parseInt(npc, 10);
                 }

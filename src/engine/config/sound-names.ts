@@ -78,6 +78,15 @@ export const buildSoundNames = (
         lostCityNames.set(key, new Set([...(lostCityNames.get(key) ?? []), name.toLowerCase()]));
     }
     const lower = new Map([...gamevals].map(([id, name]) => [id, name.toLowerCase()]));
+    // Every name Lost City gives, and the bytes it gives it to: a gamevals name Lost City puts on other bytes is in doubt.
+    // Compared without underscores, as the two spell some names differently (Lost City's steel2, gamevals' steel_2).
+    const bare = (text: string) => text.replace(/_/g, '');
+    const lostCityBytesOf = new Map<string, Set<string>>();
+    for (const [key, set] of lostCityNames) {
+        for (const each of set) {
+            lostCityBytesOf.set(bare(each), new Set([...(lostCityBytesOf.get(bare(each)) ?? []), key]));
+        }
+    }
     const digests = new Map([...ours].map(([id, bytes]) => [id, digest(bytes)]));
     const idsByDigest = new Map<string, number[]>();
     for (const [id, key] of digests) {
@@ -93,6 +102,10 @@ export const buildSoundNames = (
         const lost = lostCityNames.get(key) ?? new Set<string>();
         const name = lower.get(id);
         const copyNamedElsewhere = (idsByDigest.get(key) ?? []).some(other => other !== id && lost.has(lower.get(other) ?? ''));
+        // Lost City gives this name to bytes that are another of our sounds: the two sources disagree on which sound it
+        // is. (Bytes we hold nowhere are the same sound at another version, Lost City's build against our cache's.)
+        const nameOnOtherBytes =
+            name !== undefined && [...(lostCityBytesOf.get(bare(name)) ?? [])].some(other => other !== key && idsByDigest.has(other));
         // A name a key cannot hold (a space, a sharp: charmflute_a#) is listed as it is, never rewritten
         const keyable = name === undefined || /^[a-z0-9_]+$/.test(name);
         if (name !== undefined && names[name] !== undefined) {
@@ -104,7 +117,7 @@ export const buildSoundNames = (
         } else if (name !== undefined && lost.has(name)) {
             names[name] = id;
             counts.both++;
-        } else if (name !== undefined && (lost.size === 0 || copyNamedElsewhere)) {
+        } else if (name !== undefined && (lost.size === 0 || copyNamedElsewhere) && !nameOnOtherBytes) {
             names[name] = id;
             gamevalsOnly.push(id);
             counts.gamevals++;
@@ -117,7 +130,7 @@ export const buildSoundNames = (
     }
     return {
         sources:
-            "Jagex's names for the 435's sound effects (archive 4), in lower case, by id: gamevals' sound list (OSRS cache 2807, Jagex's id space) compared with Lost City 377's synth files by their bytes (Lost City's synth.pack numbers its own build, not Jagex's ids). 'names' holds every id both agree on, and every id Lost City names nothing real, whose name is gamevals' alone ('gamevals_only': OSRS's current names, which a later update may have given an old sound). 'review' holds the ids the two name differently: unnamed until someone decides. 'unkeyable' holds names a key cannot spell (a space, a sharp), unnamed rather than rewritten. Written by src/tools/sounds/names.ts; do not edit by hand.",
+            "Jagex's names for the 435's sound effects (archive 4), in lower case, by id: gamevals' sound list (OSRS cache 2807, Jagex's id space) compared with Lost City 377's synth files by their bytes (Lost City's synth.pack numbers its own build, not Jagex's ids). 'names' holds every id both agree on, and every id Lost City names nothing real, whose name is gamevals' alone ('gamevals_only': OSRS's current names, which a later update may have given an old sound). 'review' holds the ids the two name differently, and the ids gamevals names with a name Lost City gives to other bytes: unnamed until someone decides. 'unkeyable' holds names a key cannot spell (a space, a sharp), unnamed rather than rewritten. Written by src/tools/sounds/names.ts; do not edit by hand.",
         names,
         gamevals_only: gamevalsOnly,
         review,

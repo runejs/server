@@ -5,29 +5,52 @@ import { ensureIncantation, spoken } from './incantation';
 
 /**
  * Gypsy Aris's vision: Wally at the stone circle as Delrith was summoned, his incantation (the player's own: the one
- * Aris goes on to tell them), and his boast. From 2009scape's GypsyArisDialogue (case 200 on) on the circle's region
- * (12852, base 3200,3328): Wally at base+31,40 facing west, his strike 4603 (qip_ds_wally_cutscene), a fade, then
- * by the stone at base+28,40 facing south-west with 4604 (2009scape's choice: qip_ds_recieving_silverlight). The lines
- * are the OSRS wiki transcript's. Song 196, Wally the Hero (no music region names it: `rs:song_196`), plays through: the OSRS wiki puts it on this vision.
- *
- * 2009scape's camera numbers are its own engine's; ours stand south-west of the circle and look at Wally, then come
- * in over the stone. Aris narrates from off stage, as 2009scape shows her head over the circle.
+ * Aris goes on to tell them), and his boast. The player plays Wally: their look is his (the appearance's NPC form, as
+ * the recording's appearance block shows npc 5092, our 4664) for the length of the vision. Rebuilt from an OSRS
+ * recording of it (cap1723, ticks 10409-10446): the tiles, the camera and its sway, the rumbling, the strike and its
+ * sound, the boast with Silverlight's glint, its sound and the quest-complete jingle over Wally the Hero (song 196,
+ * `rs:song_196`), the chat heads, the minimap and side tabs hidden throughout. The lines are the OSRS wiki
+ * transcript's, as the recording shows them. Aris narrates from off stage. Each dialogue holds the vision's clock while
+ * the player reads; the recording's next step comes on the click.
  */
 const ARIS = 'rs:gypsy_aris';
+const WALLY = 'rs:wally';
+// Where the vision puts the player (t10413), and where Wally strikes from (t10417) and strikes (t10419)
+const ARRIVAL = { x: 3225, y: 3371 };
+const CHARGE = { x: 3225, y: 3363 };
+const STRIKE = { x: 3227, y: 3367 };
+// Sequences, the spot animation, the sounds and the jingle, by Jagex name (gamevals)
+const WALLY_STRIKE = 4603; // qip_ds_wally_cutscene
+const RECEIVING_SILVERLIGHT = 4604; // qip_ds_recieving_silverlight
+const SWORD_GLINT = 778; // qip_ds_sword_glint
+const RUMBLING = 1678;
+const DS_WALLY_SWORD = 2989;
+const EQUIP_SILVERLIGHT = 2990;
+const QUEST_COMPLETE_1 = 152;
+/*
+ * Stand-in: the recording sways the camera on two axes, its height (CAM_SHAKE type 1) and its yaw (type 3: 0/90/1 at
+ * the start, off with the cry, 0/2/50 with the question, off with the boast). Only the height sway is sent: the RuneJS
+ * client throws on any yaw shake (CameraRotation's constructor reads Model.SINE[yaw] with the unmasked yaw, so a
+ * negative shake, or one that carries the yaw past 2047, indexes out of the table). The yaw steps go in once the
+ * client masks it.
+ */
 
 export const arisVision = (incantation: string[]): Cutscene =>
     Cutscene.parse({
         id: 'demon_slayer_aris_vision',
         stage: { around: { x: 3227, y: 3369 }, radiusChunks: 1 },
-        player: { at: { x: 3226, y: 3366 }, face: 'EAST' },
-        actors: {
-            wally: { npc: 'rs:wally', at: { x: 3231, y: 3368 }, face: 'WEST', enters: 5 },
-        },
+        player: { at: ARRIVAL },
         steps: [
+            // t10409-10414: the minimap and tabs gone, the player is Wally, the camera on the circle and swaying
+            { at: 0, minimap: 'black' },
+            { at: 0, tabs: 'hidden' },
+            { at: 0, actor: 'player', transform: WALLY },
             { at: 0, song: 'rs:song_196' },
-            { at: 0, camera: { moveTo: { x: 3223, y: 3363, height: 420 }, lookAt: { x: 3229, y: 3368, height: 150 } } },
+            { at: 0, camera: { moveTo: { x: 3227, y: 3369, height: 300 }, lookAt: { x: 3229, y: 3367, height: 250 } } },
+            { at: 0, shake: { axis: 'height', jitter: 0, amplitude: 10, frequency: 10 } },
+            { at: 0, sound: { id: RUMBLING } },
             {
-                at: 4,
+                at: 0,
                 dialogue: [
                     {
                         who: 'npc',
@@ -36,34 +59,53 @@ export const arisVision = (incantation: string[]): Cutscene =>
                     },
                 ],
             },
-            { at: 5, dialogue: [{ who: 'npc', actor: 'wally', emote: 'ANGRY', text: 'Die, foul demon!' }] },
-            { at: 6, actor: 'wally', anim: 4603 },
+            // t10417: Wally south of the circle, the camera sinking onto the table (the recording stills the yaw sway
+            // here); his cry is a box the game times, without continue
+            { at: 0, actor: 'player', teleport: CHARGE },
+            { at: 0, camera: { lookAt: { x: 3227, y: 3367, height: 200 }, speed: { base: 2, scale: 10 } } },
+            { at: 0, camera: { lookAt: { x: 3227, y: 3367, height: 100 }, speed: { base: 1, scale: 10 } } },
+            { at: 0, sound: { id: RUMBLING } },
+            { at: 0, dialogue: [{ who: 'npc', npc: WALLY, emote: 'ANGRY', text: 'Die, foul demon!', continue: false }] },
+            // t10418-10419: he runs to the table, and strikes four ticks after his cry (t10421)
+            { at: 1, actor: 'player', run: [{ x: 3226, y: 3365 }, STRIKE], ticks: 2 },
+            { at: 4, actor: 'player', anim: WALLY_STRIKE },
+            { at: 4, sound: { id: DS_WALLY_SWORD, delay: 10 } },
+            // t10425: eight ticks after the cry, the camera down to the table and swaying faster
+            { at: 8, camera: { moveTo: { x: 3227, y: 3369, height: 100 }, speed: { base: 2, scale: 10 } } },
+            { at: 8, shake: { axis: 'height', jitter: 0, amplitude: 10, frequency: 5 } },
+            { at: 8, sound: { id: RUMBLING } },
             {
                 at: 8,
                 dialogue: [
-                    { who: 'npc', actor: 'wally', text: 'Now, what was that incantation again?' },
-                    { who: 'npc', actor: 'wally', text: `${spoken(incantation)}!` },
+                    { who: 'npc', npc: WALLY, emote: 'POMPOUS', text: 'Now, what was that incantation again?' },
+                    { who: 'npc', npc: WALLY, emote: 'ANGRY', text: `${spoken(incantation)}!` },
                 ],
             },
-            { at: 9, fade: 'out' },
-            { at: 13, actor: 'wally', teleport: { x: 3228, y: 3368 } },
-            { at: 13, actor: 'wally', face: { x: 3227, y: 3367 } },
-            { at: 13, camera: { moveTo: { x: 3225, y: 3364, height: 520 }, lookAt: { x: 3228, y: 3368, height: 120 } } },
-            { at: 13, fade: 'in' },
-            { at: 17, actor: 'wally', anim: 4604 },
-            { at: 17, dialogue: [{ who: 'npc', actor: 'wally', emote: 'HAPPY', text: 'I am the greatest demon slayer EVER!' }] },
+            // t10432: dark for four ticks
+            { at: 8, fade: 'out' },
+            // t10436: light again at once on the boast: the sway stopped, Silverlight raised with its glint and sound,
+            // the quest's jingle over the song
+            { at: 12, darkness: 0 },
+            { at: 12, shake: { axis: 'height', jitter: 0, amplitude: 0, frequency: 0 } },
+            { at: 12, sound: { id: RUMBLING } },
+            { at: 12, camera: { moveTo: { x: 3225, y: 3363, height: 500 }, lookAt: { x: 3227, y: 3367, height: 200 } } },
+            { at: 12, actor: 'player', anim: RECEIVING_SILVERLIGHT, gfx: { id: SWORD_GLINT, height: 0 } },
+            { at: 12, sound: { id: EQUIP_SILVERLIGHT } },
+            { at: 12, jingle: QUEST_COMPLETE_1 },
             {
-                at: 18,
+                at: 12,
                 dialogue: [
+                    { who: 'npc', npc: WALLY, emote: 'HAPPY', text: 'I am the greatest demon slayer EVER!' },
                     {
                         who: 'npc',
                         npc: ARIS,
+                        emote: 'HAPPY',
                         text: 'By reciting the correct magical incantation, and thrusting Silverlight into Delrith while he was newly summoned, Wally was able to imprison Delrith in the stone block in the centre of the circle.',
                     },
                 ],
             },
         ],
-        length: 20,
+        length: 13,
     });
 
 /** Plays the vision for the player, with their incantation (made now if it was not yet). */

@@ -106,7 +106,10 @@ export const ActorStep = z
             .optional(),
         /** Words over the actor's head. */
         say: z.string().min(1).max(80).optional(),
-        /** An NPC actor becomes another NPC (by config key) where it stands. */
+        /**
+         * An NPC actor becomes another NPC (by config key) where it stands; the player takes an NPC's look (the
+         * appearance's NPC form) until the cutscene ends: Aris's vision plays the player as Wally.
+         */
         transform: ConfigKey.optional(),
         /** Put the actor on a tile at once. */
         teleport: Tile.optional(),
@@ -159,7 +162,14 @@ export const DialogueLine = z
         actor: ActorRef.optional(),
         npc: ConfigKey.optional(),
         emote: z.enum(Emote).optional(),
+        /** The name over an npc line's head: the speaker's own when absent ("Dark wizards" for a chorus). */
+        name: z.string().min(1).max(40).optional(),
         text: z.string().min(1).max(400),
+        /**
+         * False: the line shows without "Click here to continue" and the cutscene goes on at once; it stays in the
+         * chatbox until the next dialogue replaces it, as the game times a line of its own. The last line of its step.
+         */
+        continue: z.literal(false).optional(),
     })
     .refine(line => (line.who === 'npc') === (line.actor !== undefined || line.npc !== undefined), {
         message: 'an npc line names who speaks it, an actor or an npc, and only npc lines do',
@@ -168,6 +178,10 @@ export const DialogueLine = z
     .refine(line => line.actor === undefined || line.npc === undefined, {
         message: 'an npc line is spoken by an actor on stage or by an npc off stage, not both',
         path: ['npc'],
+    })
+    .refine(line => line.name === undefined || line.who === 'npc', {
+        message: 'only an npc line has a name over its head',
+        path: ['name'],
     });
 
 export const ObjectChange = z.union([
@@ -220,7 +234,8 @@ export const WorldStep = z.union([
     }),
     z.strictObject({
         at: Tick,
-        sound: z.strictObject({ id: z.int().min(0).max(65535), volume: z.int().min(1).max(10).optional() }),
+        /** A sound effect for the player, after `delay` client cycles of 20 ms (none when absent). */
+        sound: z.strictObject({ id: z.int().min(0).max(65535), delay: z.int().min(0).max(65535).optional() }),
     }),
     z.strictObject({
         at: Tick,
