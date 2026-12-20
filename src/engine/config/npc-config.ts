@@ -123,8 +123,13 @@ export interface NpcAttackServerConfig {
     impact_height?: number;
     /** The graphic on the target when the attack misses (85, the splash), where `impact` plays on a hit. */
     miss_impact?: CacheRef;
-    /** The sound the target hears when the attack misses, as it lands (227, the spell fail, for Graardor's rock). */
-    miss_sound?: number;
+    /**
+     * The sound the target hears as this attack is made, in place of the NPC's `sounds.attack` (Graardor's punch on his
+     * melee only, none with his smash), by number or key.
+     */
+    sound?: CacheRef;
+    /** The sound the target hears when the attack misses, as it lands (227, the spell fail, for Graardor's rock), by number or key. */
+    miss_sound?: CacheRef;
     ammunition?: string;
     animation?: number;
     weight?: number;
@@ -146,8 +151,8 @@ export interface NpcAttackServerConfig {
      * a max hit it does no damage. It is not made while any of them is already lowered: the NPC attacks another way.
      */
     drains?: NpcStatDrain[];
-    /** The sound the target hears when the attack lands (the spell's success sound, at the cast). */
-    impact_sound?: number;
+    /** The sound the target hears when the attack lands (the spell's success sound, at the cast), by number or key. */
+    impact_sound?: CacheRef;
     /** What the NPC says as it makes the attack ("I infect your body with rot..."). */
     say?: string;
     /**
@@ -173,6 +178,8 @@ export interface NpcAttackConfig {
     impact?: number;
     impactHeight?: number;
     missImpact?: number;
+    /** The sound as the attack is made, in place of the NPC's attack sound. */
+    sound?: number;
     missSound?: number;
     ammunition?: string;
     animation?: number;
@@ -214,8 +221,8 @@ export interface NpcCombatServerConfig {
     spell?: string;
     // Hitpoints at or below which the NPC stops fighting and runs from its attacker
     retreat_hitpoints?: number;
-    // The sounds of its attack, its block and its death, as synth ids
-    sounds?: { attack?: number; defend?: number; death?: number };
+    // The sounds of its attack, its block and its death, each a sound effect by number (the 435's) or key (a mod's)
+    sounds?: { attack?: CacheRef; defend?: CacheRef; death?: CacheRef };
     // The poison its blows carry: the severity a hit of more than nothing leaves on the target
     poison_severity?: number;
     // Refuses an attack, by hand or by spell, from a player who wields none of these (Delrith and Silverlight)
@@ -249,6 +256,9 @@ export interface NpcCombatServerConfig {
     // Hunts players however much stronger than it they are (2004scape's check_nottoostrong=off: the Mage Arena's
     // battle mages); an aggressive NPC otherwise leaves alone those over twice its level
     hunts_any_level?: boolean;
+    // Fights whoever it is set upon though they are fighting something else outside a multi-way area (a nechryael's
+    // death spawn, which LC 377's script runs with no in-combat checks)
+    ignores_single_way?: boolean;
 }
 
 export interface NpcCombatConfig {
@@ -283,6 +293,7 @@ export interface NpcCombatConfig {
     peacefulToWearers?: string[];
     ignoresTolerance: boolean;
     huntsAnyLevel: boolean;
+    ignoresSingleWay: boolean;
 }
 
 /**
@@ -430,9 +441,10 @@ const translateNpcAttacks = (combat: NpcCombatServerConfig, ref: RefResolver, wh
         area: attack.area,
         maxHit: attack.max_hit,
         minHit: attack.min_hit,
-        missSound: attack.miss_sound,
+        sound: attack.sound === undefined ? undefined : ref('sounds', attack.sound, `${where}'s attack sound`),
+        missSound: attack.miss_sound === undefined ? undefined : ref('sounds', attack.miss_sound, `${where}'s miss sound`),
         drains: attack.drains,
-        impactSound: attack.impact_sound,
+        impactSound: attack.impact_sound === undefined ? undefined : ref('sounds', attack.impact_sound, `${where}'s impact sound`),
         say: attack.say,
         minRange: attack.min_range,
     }));
@@ -459,7 +471,20 @@ const resolveCombatAnimations = (
     );
 };
 
-/** The keys a config names among its models and animations, for the namespace check. */
+/** Combat sounds with their references resolved. */
+const resolveCombatSounds = (
+    sounds: NpcCombatServerConfig['sounds'],
+    ref: RefResolver,
+    where: string,
+): { attack?: number; defend?: number; death?: number } | undefined =>
+    sounds &&
+    Object.fromEntries(
+        Object.entries(sounds)
+            .filter(([, sound]) => sound !== undefined)
+            .map(([name, sound]) => [name, ref('sounds', sound as CacheRef, `${where}'s ${name} sound`)]),
+    );
+
+/** The keys a config names among its models, animations and sounds, for the namespace check. */
 const namedRefKeys = (config: NpcServerConfig): string[] => {
     const animations = config.animations ?? {};
     return refKeys([
@@ -471,6 +496,8 @@ const namedRefKeys = (config: NpcServerConfig): string[] => {
         ...[animations.attack ?? []].flat(),
         animations.defend,
         animations.death,
+        ...Object.values(config.combat?.sounds ?? {}),
+        ...(config.combat?.attacks ?? []).flatMap(attack => [attack.sound, attack.miss_sound, attack.impact_sound]),
     ]);
 };
 
@@ -502,7 +529,7 @@ export function translateNpcServerConfig(
                   spell: config.combat.spell,
                   retreatHitpoints: config.combat.retreat_hitpoints,
                   poisonSeverity: config.combat.poison_severity,
-                  sounds: config.combat.sounds,
+                  sounds: resolveCombatSounds(config.combat.sounds, ref, npcKey ?? 'An NPC'),
                   attackRequires: config.combat.attack_requires,
                   deathRequires: config.combat.death_requires,
                   demon: config.combat.demon ?? false,
@@ -526,6 +553,7 @@ export function translateNpcServerConfig(
                   peacefulToWearers: config.combat.peaceful_to_wearers,
                   ignoresTolerance: config.combat.ignores_tolerance ?? false,
                   huntsAnyLevel: config.combat.hunts_any_level ?? false,
+                  ignoresSingleWay: config.combat.ignores_single_way ?? false,
               }
             : undefined,
         offensiveStats: config.offensive_stats

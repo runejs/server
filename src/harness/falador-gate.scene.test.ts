@@ -18,7 +18,8 @@ describe('an afternoon at the gate', () => {
     // Background characters are slow; twenty minutes of the game day is enough to hear them
     const WATCH_TICKS = 1200;
     const HUMAN_DEATH = 836;
-    const FIGHTER = { attack: 50, strength: 50, defence: 50, hitpoints: 50 };
+    // Thieving 40 for a guard's pocket
+    const FIGHTER = { attack: 50, strength: 50, defence: 50, hitpoints: 50, thieving: 40 };
 
     const knownLines = (): Set<string> => {
         const known = new Set<string>();
@@ -76,12 +77,21 @@ describe('an afternoon at the gate', () => {
             watched = (await time.advance(WATCH_TICKS)).observations;
 
             // The guards have moved by now; the veteran is picked by who it is, not by where it stands
-            const veteran = (await player.look()).entities.find(entity => entity.type === 'npc' && entity.id === VETERAN_ID);
-            await player.click(veteran!.ref, 'Pickpocket');
-            // Walking up takes a few ticks, during which the veteran may notice the player and say so first
-            caught = (await time.advance(12)).observations;
-            caughtChat = (await player.look(0)).chat.map(line => line.text);
+            // A hand in a guard's pocket comes out clean about half the time at 40, so the player tries until caught
+            caught = [];
+            for (let attempt = 0; attempt < 8; attempt++) {
+                const veteran = (await player.look()).entities.find(entity => entity.type === 'npc' && entity.id === VETERAN_ID);
+                await player.click(veteran!.ref, 'Pickpocket');
+                // Walking up takes a few ticks, during which the veteran may notice the player and say so first
+                caught.push(...(await time.advance(12)).observations);
+                caughtChat = (await player.look(0)).chat.map(line => line.text);
+                if (caughtChat.includes("You've been stunned!")) {
+                    break;
+                }
+            }
 
+            // A stunned thief can do nothing until the birds stop
+            await time.advance(9);
             const recruit = (await player.look()).entities.find(entity => entity.type === 'npc' && entity.id === RECRUIT_ID);
             await player.click(recruit!.ref, 'Attack');
             attacked = (await time.until({ observation: 'npc.animation', where: { id: RECRUIT_ID, animation: HUMAN_DEATH }, maxTicks: 60 }))
@@ -122,7 +132,7 @@ describe('an afternoon at the gate', () => {
                 .map(o => String(o.text));
             expect(said.some(line => CAUGHT_LINES.includes(line))).toBe(true);
             expect(animations(caught).some(o => o.id === VETERAN_ID && o.animation === EMOTE.angry)).toBe(true);
-            expect(caughtChat).toContain('The guard catches your hand.');
+            expect(caughtChat).toEqual(expect.arrayContaining(["You fail to pick the guard's pocket.", "You've been stunned!"]));
         });
 
         it('has the recruit cry out when struck, fight back, and fall', () => {

@@ -1,0 +1,146 @@
+import { findItem } from '@engine/config/config-handler';
+import { equipmentIndex } from '@engine/config/item-config';
+import { Position } from '@engine/world/position';
+import type { PlayerChannel } from './player';
+import { Scene } from './scene';
+import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
+import { Conversation } from './util/conversation';
+
+const id = (key: string) => findItem(key)!.gameId;
+
+/**
+ * The Werewolf agility course under Canifis, a lap as OSRS was recorded running it: the trapdoor (Creature of
+ * Fenkenstrain and a ring of charos), the stepping stones and the Agility Boss's stick, the hurdles, the pipe, the
+ * skull slope, the deathslide, and the stick handed in for the lap's bonus.
+ */
+describe('the Werewolf agility course', () => {
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+    let chat: Conversation;
+    const self = () => scene.world.findPlayer(scene.username)!;
+    const xp = () => self().skills.agility.exp;
+    const where = () => `${self().position.x},${self().position.y},${self().position.level}`;
+    const put = async (x: number, y: number, level = 0) => {
+        self().teleport(new Position(x, y, level));
+        for (let tick = 0; tick < 12; tick++) {
+            await time.advance(1);
+            const seen = (await player.look(0)).self;
+            if (seen.position.x === x && seen.position.y === y && seen.level === level) {
+                break;
+            }
+        }
+        await time.advance(2);
+    };
+    const object = async (objectId: number, x: number, y: number) => {
+        const found = (await player.look(15)).entities.find(e => e.type === 'object' && e.id === objectId && e.at.x === x && e.at.y === y);
+        if (!found) {
+            throw new Error(`no object ${objectId} at ${x},${y} in view from ${where()}`);
+        }
+        return found.ref;
+    };
+    /** From `from`, uses the object at `tile` and waits for the player at `to`; the XP it paid. */
+    const cross = async (from: [number, number], objectId: number, tile: [number, number], option: string, to: [number, number]) => {
+        await put(...from);
+        const before = xp();
+        await clickInView(player, time, await object(objectId, ...tile), option);
+        for (let tick = 0; tick < 25 && where() !== `${to[0]},${to[1]},0`; tick++) {
+            await time.advance(1);
+        }
+        expect([where(), objectId]).toEqual([`${to[0]},${to[1]},0`, objectId]);
+        await time.advance(5);
+        return xp() - before;
+    };
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 93 });
+        scene.placePlayer({
+            at: { x: 3543, y: 3464 },
+            skills: { agility: 60, hitpoints: 99 },
+            quests: { 'rs:creature_of_fenkenstrain': 'complete' },
+            equipment: { head: id('rs:bronze_med_helm') },
+        });
+        ({ player, time } = await scene.begin());
+        chat = new Conversation(player, time);
+        await time.advance(2);
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('keeps the trapdoor shut to a player without a ring of charos', async () => {
+        await clickInView(player, time, await object(5131, 3543, 3462), 'Open');
+        await time.advance(4);
+        // Still above ground, by the trapdoor
+        expect(self().position.y).toBeLessThan(4000);
+    });
+
+    it('lets a friend of the werewolves down, the guard wishing them luck', async () => {
+        self().equipment.set(equipmentIndex('ring'), { itemId: id('rs:ring_of_charos'), amount: 1 });
+        await clickInView(player, time, await object(5131, 3543, 3462), 'Open');
+        await chat.until('Good luck down there, my friend.');
+        await time.advance(1);
+        await chat.click('Click here to continue');
+        for (let tick = 0; tick < 6 && where() !== '3549,9865,0'; tick++) {
+            await time.advance(1);
+        }
+        expect(where()).toBe('3549,9865,0');
+    });
+
+    it('jumps the stepping stones, the first setting the Agility Boss throwing the stick', async () => {
+        expect(await cross([3538, 9873], 5138, [3538, 9875], 'Jump-to', [3538, 9875])).toBeCloseTo(10);
+        const stick = self().instance.getTileModifications(new Position(3543, 9911, 0)).mods.worldItems;
+        expect(stick.some(item => item.itemId === id('rs:stick'))).toBe(true);
+        for (const [from, tile] of [
+            [
+                [3538, 9875],
+                [3538, 9877],
+            ],
+            [
+                [3538, 9877],
+                [3540, 9877],
+            ],
+        ] as [number, number][][]) {
+            expect(await cross(from as [number, number], 5138, tile as [number, number], 'Jump-to', tile as [number, number])).toBeCloseTo(
+                10,
+            );
+        }
+    });
+
+    it('jumps a hurdle', async () => {
+        expect(await cross([3539, 9892], 5133, [3539, 9893], 'Jump', [3539, 9894])).toBeCloseTo(20);
+    });
+
+    it('squeezes through a pipe', async () => {
+        expect(await cross([3541, 9904], 5152, [3541, 9905], 'Squeeze-through', [3541, 9910])).toBeCloseTo(15);
+    });
+
+    it('climbs the skull slope', async () => {
+        expect(await cross([3532, 9910], 5136, [3532, 9910], 'Climb-up', [3530, 9910])).toBeCloseTo(25);
+    });
+
+    it('will not slide with headgear on, and slides by the teeth without it', async () => {
+        await put(3529, 9911);
+        await clickInView(player, time, await object(5139, 3528, 9911), 'Teeth-grip');
+        await chat.until('You need to take your headgear off before you try the Deathslide');
+        await time.advance(1);
+        await chat.click('Click here to continue');
+        self().equipment.remove(equipmentIndex('head'));
+        expect(await cross([3529, 9911], 5139, [3528, 9911], 'Teeth-grip', [3529, 9873])).toBeCloseTo(200);
+    });
+
+    it("hands an Agility Trainer the stick for the lap's 190", async () => {
+        self().giveItem({ itemId: id('rs:stick'), amount: 1 });
+        await put(3528, 9867);
+        const trainer = (await player.look(6)).entities.find(
+            e => e.type === 'npc' && e.name === 'Agility Trainer' && e.options.includes('Give-Stick'),
+        )!;
+        const before = xp();
+        await clickInView(player, time, trainer.ref, 'Give-Stick');
+        await chat.until('Remember - no stick, no agility bonus!');
+        expect(xp() - before).toBeCloseTo(190);
+        expect(self().inventory.has(id('rs:stick'))).toBe(false);
+    });
+});

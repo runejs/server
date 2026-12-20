@@ -631,6 +631,17 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
+    /** Takes away whatever hint arrow the client shows: type 0, which the client reads as none (the rest is padding). */
+    public hideHintIcon(): void {
+        const packet = new Packet(186);
+        packet.put(0, 'BYTE');
+        packet.put(0, 'SHORT');
+        packet.put(0, 'SHORT');
+        packet.put(0, 'BYTE');
+
+        this.queue(packet);
+    }
+
     public showPlayerHintIcon(player: Player): void {
         const packet = new Packet(186);
         packet.put(10, 'BYTE');

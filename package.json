@@ -41,6 +41,8 @@
         "npcs:slayer-levels": "node dist/tools/slayer-levels.js",
         "npcs:spawns-2004scape": "node dist/tools/world-spawns/cli.js",
         "mods:import": "node dist/tools/mods-import/cli.js",
+        "sounds:names": "node dist/tools/sounds/names.js",
+        "sounds:audit": "node dist/tools/sounds/audit.js",
         "mods:fetch": "node dist/tools/mods-remote/cli.js fetch",
         "mods:update": "node dist/tools/mods-remote/cli.js update",
         "items:mcp": "node dist/tools/item-config/mcp.js 3>&1 1>&2",

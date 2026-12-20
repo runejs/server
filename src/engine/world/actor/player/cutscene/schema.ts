@@ -138,15 +138,20 @@ export const ActorStep = z
 
 export const DialogueLine = z
     .strictObject({
-        /** `npc` lines are spoken by `actor`; `text` is narration. */
+        /** `npc` lines are spoken by `actor`, or by `npc` off stage (a narrator: their head, nobody spawned); `text` is narration. */
         who: z.enum(['npc', 'player', 'text']),
         actor: ActorRef.optional(),
+        npc: ConfigKey.optional(),
         emote: z.enum(Emote).optional(),
         text: z.string().min(1).max(400),
     })
-    .refine(line => (line.who === 'npc') === (line.actor !== undefined), {
-        message: 'an npc line names the actor who speaks it, and only npc lines do',
+    .refine(line => (line.who === 'npc') === (line.actor !== undefined || line.npc !== undefined), {
+        message: 'an npc line names who speaks it, an actor or an npc, and only npc lines do',
         path: ['actor'],
+    })
+    .refine(line => line.actor === undefined || line.npc === undefined, {
+        message: 'an npc line is spoken by an actor on stage or by an npc off stage, not both',
+        path: ['npc'],
     });
 
 export const ObjectChange = z.union([

@@ -1,0 +1,875 @@
+{
+    "___source": "Lost City 377's skill_fishing (2004 behaviour carried over, ranked with 2004scape; OSRS recordings of the time are Leagues runs whose rates and speeds are boosted): levels, XP (whole XP), stat_random rates, messages, the cast and roll ticks, the big net's haul, and where each spot moves among (fishing_movement.enum). Animations by Jagex's names in its seq.pack (human_smallnet 621, human_largenet 620, human_fishing_casting 622, human_fish_onspot 623, human_lobster 619, human_harpoon 618). Spot ids by its npc categories, which are our 435 ids.",
+    "nothingInteresting": "Nothing interesting happens.",
+    "full": "You can't carry any more fish.",
+    "move": {
+        "delayTicks": 2,
+        "everyLow": 280,
+        "everyHigh": 529
+    },
+    "fish": {
+        "rs:raw_shrimp": {
+            "level": 1,
+            "xp": 10,
+            "low": 48,
+            "high": 256,
+            "message": "You catch some shrimps."
+        },
+        "rs:raw_anchovies": {
+            "level": 15,
+            "xp": 40,
+            "low": 24,
+            "high": 128,
+            "message": "You catch some anchovies."
+        },
+        "rs:raw_sardine": {
+            "level": 5,
+            "xp": 20,
+            "low": 32,
+            "high": 192,
+            "message": "You catch a sardine."
+        },
+        "rs:raw_herring": {
+            "level": 10,
+            "xp": 30,
+            "low": 24,
+            "high": 128,
+            "message": "You catch a herring."
+        },
+        "rs:raw_trout": {
+            "level": 20,
+            "xp": 50,
+            "low": 32,
+            "high": 192,
+            "message": "You catch a trout."
+        },
+        "rs:raw_salmon": {
+            "level": 30,
+            "xp": 70,
+            "low": 16,
+            "high": 96,
+            "message": "You catch a salmon."
+        },
+        "rs:raw_pike": {
+            "level": 25,
+            "xp": 60,
+            "low": 16,
+            "high": 96,
+            "message": "You catch a pike."
+        },
+        "rs:raw_tuna": {
+            "level": 35,
+            "xp": 80,
+            "low": 8,
+            "high": 64,
+            "message": "You catch a tuna."
+        },
+        "rs:raw_lobster": {
+            "level": 40,
+            "xp": 90,
+            "low": 6,
+            "high": 95,
+            "message": "You catch a lobster."
+        },
+        "rs:raw_swordfish": {
+            "level": 50,
+            "xp": 100,
+            "low": 4,
+            "high": 48,
+            "message": "You catch a swordfish."
+        },
+        "rs:raw_shark": {
+            "level": 76,
+            "xp": 110,
+            "low": 3,
+            "high": 40,
+            "message": "You catch a shark!"
+        },
+        "rs:raw_lava_eel": {
+            "level": 53,
+            "xp": 60,
+            "low": 16,
+            "high": 96,
+            "message": "You catch a lava eel."
+        }
+    },
+    "tools": {
+        "rs:small_fishing_net": {
+            "missing": "You need a net to catch these fish.",
+            "wrongSpot": "There is nothing suitable for catching with a net here."
+        },
+        "rs:big_fishing_net": {
+            "missing": "You need a big net to catch these fish.",
+            "wrongSpot": "There is nothing suitable for catching with a net here."
+        },
+        "rs:fishing_rod": {
+            "missing": "You need a Fishing Rod to bait these fish.",
+            "wrongSpot": "There is nothing suitable for catching with a rod here.",
+            "bait": "rs:fishing_bait",
+            "noBait": "You don't have any fishing bait left."
+        },
+        "rs:fly_fishing_rod": {
+            "missing": "You need a fly fishing rod to lure these fish.",
+            "wrongSpot": "You should use this rod to catch freshwater fish.",
+            "bait": "rs:feather",
+            "noBait": "You don't have any feathers left."
+        },
+        "rs:harpoon": {
+            "missing": "You need a harpoon to catch these fish.",
+            "wrongSpot": "There aren't any fish suitable for Harpooning here."
+        },
+        "rs:lobster_pot": {
+            "missing": "You need a lobster pot to catch lobsters.",
+            "wrongSpot": "There aren't any Lobsters to catch here."
+        },
+        "rs:oily_fishing_rod": {
+            "missing": "You need a flame-proof fishing rod to bait these fish.",
+            "bait": "rs:fishing_bait",
+            "noBait": "You don't have any fishing bait left."
+        }
+    },
+    "methods": {
+        "small_net": {
+            "tool": "rs:small_fishing_net",
+            "level": 1,
+            "fish": ["rs:raw_shrimp", "rs:raw_anchovies"],
+            "start": [
+                {
+                    "at": 1,
+                    "message": "You cast out your net...",
+                    "animation": 621,
+                    "sound": "rs:sound/net"
+                }
+            ],
+            "firstRoll": 4,
+            "period": 6,
+            "animation": 621
+        },
+        "sea_bait": {
+            "tool": "rs:fishing_rod",
+            "level": 5,
+            "tooLow": "You need at least 5 Fishing to catch these fish.",
+            "fish": ["rs:raw_sardine", "rs:raw_herring"],
+            "start": [
+                {
+                    "at": 1,
+                    "message": "You cast out your line...",
+                    "animation": 622
+                },
+                {
+                    "at": 2,
+                    "message": "You attempt to catch a fish.",
+                    "sound": "rs:sound/fishing_cast"
+                }
+            ],
+            "firstRoll": 5,
+            "period": 5,
+            "animation": 623
+        },
+        "lure": {
+            "tool": "rs:fly_fishing_rod",
+            "level": 20,
+            "tooLow": "You need at least 20 Fishing to lure these fish.",
+            "fish": ["rs:raw_trout", "rs:raw_salmon"],
+            "start": [
+                {
+                    "at": 1,
+                    "message": "You cast out your line...",
+                    "animation": 622
+                },
+                {
+                    "at": 2,
+                    "message": "You attempt to catch a fish.",
+                    "sound": "rs:sound/fishing_cast"
+                }
+            ],
+            "firstRoll": 4,
+            "period": 5,
+            "animation": 623
+        },
+        "river_bait": {
+            "tool": "rs:fishing_rod",
+            "level": 25,
+            "tooLow": "You need at least 25 Fishing to bait these fish.",
+            "fish": ["rs:raw_pike"],
+            "start": [
+                {
+                    "at": 1,
+                    "message": "You cast out your line...",
+                    "animation": 622
+                },
+                {
+                    "at": 2,
+                    "message": "You attempt to catch a fish.",
+                    "sound": "rs:sound/fishing_cast"
+                }
+            ],
+            "firstRoll": 4,
+            "period": 5,
+            "animation": 623
+        },
+        "cage": {
+            "tool": "rs:lobster_pot",
+            "level": 40,
+            "tooLow": "You need at least 40 Fishing to catch Lobsters.",
+            "full": "You can't carry any more lobsters.",
+            "fish": ["rs:raw_lobster"],
+            "start": [
+                {
+                    "at": 1,
+                    "message": "You attempt to catch a Lobster.",
+                    "animation": 619,
+                    "sound": "rs:sound/fishing_cast",
+                    "soundDelay": 20
+                }
+            ],
+            "firstRoll": 4,
+            "period": 6,
+            "animation": 619
+        },
+        "harpoon": {
+            "tool": "rs:harpoon",
+            "level": 35,
+            "tooLow": "You need at least 35 Fishing to harpoon these fish.",
+            "fish": ["rs:raw_tuna", "rs:raw_swordfish"],
+            "start": [
+                {
+                    "at": 1,
+                    "message": "You start Harpooning fish.",
+                    "animation": 618,
+                    "sound": "rs:sound/fishing_cast"
+                }
+            ],
+            "firstRoll": 5,
+            "period": 6,
+            "animation": 618
+        },
+        "big_net": {
+            "tool": "rs:big_fishing_net",
+            "level": 16,
+            "tooLow": "You need at least 16 Fishing to catch these fish.",
+            "haul": [
+                {
+                    "item": "rs:leather_boots",
+                    "level": 16,
+                    "low": 10,
+                    "high": 10,
+                    "xp": 1,
+                    "message": "You catch some boots."
+                },
+                {
+                    "item": "rs:seaweed",
+                    "level": 16,
+                    "low": 10,
+                    "high": 10,
+                    "xp": 0.1,
+                    "message": "You catch some seaweed."
+                },
+                {
+                    "item": "rs:leather_gloves",
+                    "level": 16,
+                    "low": 5,
+                    "high": 5,
+                    "xp": 1,
+                    "message": "You catch some gloves."
+                },
+                {
+                    "item": "rs:raw_mackerel",
+                    "level": 16,
+                    "low": 5,
+                    "high": 65,
+                    "xp": 20,
+                    "message": "You catch a mackerel."
+                },
+                {
+                    "item": "rs:raw_mackerel",
+                    "level": 16,
+                    "low": 10,
+                    "high": 10,
+                    "xp": 20,
+                    "message": "You catch a mackerel."
+                },
+                {
+                    "item": "rs:oyster",
+                    "level": 16,
+                    "low": 3,
+                    "high": 7,
+                    "xp": 10,
+                    "message": "You catch an oyster shell."
+                },
+                {
+                    "item": "rs:casket",
+                    "level": 16,
+                    "low": 1,
+                    "high": 2,
+                    "xp": 10,
+                    "message": "You catch a casket."
+                },
+                {
+                    "item": "rs:raw_cod",
+                    "level": 23,
+                    "low": 4,
+                    "high": 55,
+                    "xp": 45,
+                    "message": "You catch a cod."
+                },
+                {
+                    "item": "rs:raw_bass",
+                    "level": 46,
+                    "low": 3,
+                    "high": 40,
+                    "xp": 100,
+                    "message": "You catch a bass."
+                }
+            ],
+            "start": [
+                {
+                    "at": 1,
+                    "message": "You cast out your net...",
+                    "animation": 620,
+                    "sound": "rs:sound/net"
+                }
+            ],
+            "firstRoll": 4,
+            "period": 6,
+            "animation": 620
+        },
+        "shark": {
+            "tool": "rs:harpoon",
+            "level": 76,
+            "tooLow": "You need at least 76 Fishing to harpoon these fish.",
+            "fish": ["rs:raw_shark"],
+            "start": [
+                {
+                    "at": 1,
+                    "message": "You start Harpooning fish.",
+                    "animation": 618,
+                    "sound": "rs:sound/fishing_cast"
+                }
+            ],
+            "firstRoll": 5,
+            "period": 6,
+            "animation": 618
+        },
+        "lava": {
+            "tool": "rs:oily_fishing_rod",
+            "level": 53,
+            "tooLow": "You need to be at least level 53 Fishing to bait these eels.",
+            "full": "You can't carry any more eels.",
+            "fish": ["rs:raw_lava_eel"],
+            "start": [
+                {
+                    "at": 1,
+                    "message": "You cast out your line...",
+                    "animation": 622
+                },
+                {
+                    "at": 2,
+                    "message": "You attempt to catch an eel."
+                }
+            ],
+            "firstRoll": 5,
+            "period": 5,
+            "animation": 623
+        }
+    },
+    "moves": {
+        "catherby": [
+            [2836, 3431, 0],
+            [2837, 3431, 0],
+            [2838, 3431, 0],
+            [2844, 3429, 0],
+            [2845, 3429, 0],
+            [2846, 3429, 0],
+            [2853, 3423, 0],
+            [2854, 3423, 0],
+            [2855, 3423, 0],
+            [2859, 3426, 0],
+            [2860, 3426, 0]
+        ],
+        "gnome_stronghold": [
+            [2386, 3425, 0],
+            [2385, 3423, 0],
+            [2383, 3418, 0],
+            [2382, 3416, 0],
+            [2382, 3415, 0],
+            [2382, 3414, 0],
+            [2385, 3410, 0],
+            [2388, 3425, 0],
+            [2389, 3423, 0],
+            [2391, 3421, 0],
+            [2394, 3418, 0],
+            [2390, 3407, 0]
+        ],
+        "baxtorian_falls": [
+            [2527, 3412, 0],
+            [2530, 3412, 0],
+            [2532, 3411, 0],
+            [2533, 3410, 0],
+            [2535, 3408, 0],
+            [2537, 3406, 0],
+            [2537, 3405, 0],
+            [2534, 3403, 0],
+            [2507, 3421, 0],
+            [2508, 3421, 0]
+        ],
+        "ardougne_river": [[2568, 3365, 0], [2566, 3369, 0], [2566, 3370, 0], [2562, 3374, 0], [2561, 3374, 0]],
+        "fishing_guild": [
+            [2612, 3411, 0],
+            [2612, 3412, 0],
+            [2612, 3414, 0],
+            [2612, 3415, 0],
+            [2602, 3415, 0],
+            [2602, 3414, 0],
+            [2602, 3412, 0],
+            [2602, 3411, 0],
+            [2608, 3416, 0],
+            [2606, 3416, 0],
+            [2605, 3416, 0],
+            [2604, 3417, 0],
+            [2603, 3417, 0],
+            [2603, 3419, 0],
+            [2599, 3419, 0],
+            [2605, 3420, 0],
+            [2605, 3421, 0],
+            [2605, 3424, 0],
+            [2605, 3425, 0],
+            [2604, 3426, 0],
+            [2602, 3426, 0],
+            [2601, 3422, 0],
+            [2607, 3410, 0]
+        ],
+        "fisher_realm": [
+            [2667, 4710, 0],
+            [2668, 4710, 0],
+            [2673, 4708, 0],
+            [2677, 4706, 0],
+            [2679, 4702, 0],
+            [2679, 4701, 0],
+            [2679, 4700, 0]
+        ],
+        "seers_village": [
+            [2728, 3524, 0],
+            [2727, 3524, 0],
+            [2726, 3524, 0],
+            [2718, 3529, 0],
+            [2716, 3530, 0],
+            [2714, 3532, 0],
+            [2714, 3533, 0]
+        ],
+        "fishing_platform": [
+            [2794, 3283, 0],
+            [2795, 3279, 0],
+            [2791, 3280, 0],
+            [2791, 3279, 0],
+            [2790, 3276, 0],
+            [2790, 3273, 0],
+            [2789, 3276, 0],
+            [2789, 3273, 0],
+            [2795, 3278, 0],
+            [2793, 3283, 0]
+        ],
+        "shilo_village": [
+            [2822, 2969, 0],
+            [2834, 2974, 0],
+            [2835, 2974, 0],
+            [2836, 2971, 0],
+            [2841, 2971, 0],
+            [2850, 2976, 0],
+            [2857, 2973, 0],
+            [2860, 2976, 0],
+            [2862, 2972, 0],
+            [2869, 2977, 0]
+        ],
+        "entrana1": [[2840, 3356, 0], [2845, 3356, 0], [2842, 3359, 0], [2843, 3359, 0], [2847, 3361, 0], [2848, 3361, 0], [2849, 3361, 0]],
+        "entrana2": [
+            [2875, 3342, 0],
+            [2876, 3342, 0],
+            [2877, 3342, 0],
+            [2877, 3331, 0],
+            [2876, 3331, 0],
+            [2875, 3331, 0],
+            [2879, 3334, 0],
+            [2879, 3335, 0],
+            [2879, 3338, 0],
+            [2879, 3339, 0]
+        ],
+        "musa_point": [
+            [2921, 3178, 0],
+            [2926, 3176, 0],
+            [2926, 3179, 0],
+            [2926, 3180, 0],
+            [2925, 3181, 0],
+            [2924, 3181, 0],
+            [2923, 3180, 0],
+            [2923, 3179, 0]
+        ],
+        "rimmington": [
+            [2986, 3177, 0],
+            [2986, 3176, 0],
+            [2990, 3169, 0],
+            [2996, 3159, 0],
+            [2996, 3158, 0],
+            [2996, 3157, 0],
+            [2996, 3156, 0],
+            [2996, 3155, 0]
+        ],
+        "wilderness_camp": [[3054, 3706, 0], [3050, 3704, 0], [3045, 3702, 0]],
+        "draynor_village": [[3086, 3227, 0], [3086, 3228, 0], [3085, 3230, 0], [3085, 3231, 0]],
+        "barbarian_village": [[3110, 3434, 0], [3110, 3433, 0], [3110, 3432, 0], [3104, 3425, 0], [3104, 3424, 0]],
+        "lumbridge_river": [
+            [3239, 3241, 0],
+            [3239, 3242, 0],
+            [3239, 3243, 0],
+            [3239, 3244, 0],
+            [3238, 3251, 0],
+            [3238, 3252, 0],
+            [3238, 3254, 0],
+            [3238, 3255, 0]
+        ],
+        "al_kharid": [[3267, 3148, 0], [3268, 3147, 0], [3275, 3140, 0], [3276, 3140, 0], [3278, 3138, 0]],
+        "taverley_dungeon": [
+            [2894, 9764, 0],
+            [2891, 9766, 0],
+            [2890, 9766, 0],
+            [2889, 9766, 0],
+            [2888, 9766, 0],
+            [2887, 9766, 0],
+            [2884, 9765, 0]
+        ],
+        "observatory": [
+            [2462, 3145, 0],
+            [2461, 3146, 0],
+            [2461, 3150, 0],
+            [2461, 3151, 0],
+            [2465, 3156, 0],
+            [2468, 3157, 0],
+            [2469, 3157, 0],
+            [2472, 3156, 0],
+            [2474, 3153, 0]
+        ]
+    },
+    "spots": [
+        {
+            "kind": "salt",
+            "npc": "rs:fishing_spot:316",
+            "options": {
+                "net": "small_net",
+                "bait": "sea_bait"
+            },
+            "items": {
+                "rs:small_fishing_net": "small_net",
+                "rs:fishing_rod": "sea_bait",
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+            },
+            "moves": "fishing_platform"
+        },
+        {
+            "kind": "salt",
+            "npc": "rs:fishing_spot:319",
+            "options": {
+                "net": "small_net",
+                "bait": "sea_bait"
+            },
+            "items": {
+                "rs:small_fishing_net": "small_net",
+                "rs:fishing_rod": "sea_bait",
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+            },
+            "moves": "entrana2"
+        },
+        {
+            "kind": "salt",
+            "npc": "rs:fishing_spot:320",
+            "options": {
+                "net": "small_net",
+                "bait": "sea_bait"
+            },
+            "items": {
+                "rs:small_fishing_net": "small_net",
+                "rs:fishing_rod": "sea_bait",
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+            },
+            "moves": "catherby"
+        },
+        {
+            "kind": "salt",
+            "npc": "rs:fishing_spot:323",
+            "options": {
+                "net": "small_net",
+                "bait": "sea_bait"
+            },
+            "items": {
+                "rs:small_fishing_net": "small_net",
+                "rs:fishing_rod": "sea_bait",
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+            },
+            "moves": "musa_point"
+        },
+        {
+            "kind": "salt",
+            "npc": "rs:fishing_spot:325",
+            "options": {
+                "net": "small_net",
+                "bait": "sea_bait"
+            },
+            "items": {
+                "rs:small_fishing_net": "small_net",
+                "rs:fishing_rod": "sea_bait",
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+            },
+            "moves": "rimmington"
+        },
+        {
+            "kind": "salt",
+            "npc": "rs:fishing_spot:326",
+            "options": {
+                "net": "small_net",
+                "bait": "sea_bait"
+            },
+            "items": {
+                "rs:small_fishing_net": "small_net",
+                "rs:fishing_rod": "sea_bait",
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+            },
+            "moves": "wilderness_camp"
+        },
+        {
+            "kind": "salt",
+            "npc": "rs:fishing_spot:327",
+            "options": {
+                "net": "small_net",
+                "bait": "sea_bait"
+            },
+            "items": {
+                "rs:small_fishing_net": "small_net",
+                "rs:fishing_rod": "sea_bait",
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+            },
+            "moves": "draynor_village"
+        },
+        {
+            "kind": "salt",
+            "npc": "rs:fishing_spot:330",
+            "options": {
+                "net": "small_net",
+                "bait": "sea_bait"
+            },
+            "items": {
+                "rs:small_fishing_net": "small_net",
+                "rs:fishing_rod": "sea_bait",
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+            },
+            "moves": "al_kharid"
+        },
+        {
+            "kind": "fresh",
+            "npc": "rs:fishing_spot:309",
+            "options": {
+                "lure": "lure",
+                "bait": "river_bait"
+            },
+            "items": {
+                "rs:fishing_rod": "river_bait",
+                "rs:fly_fishing_rod": "lure"
+            },
+            "moves": "gnome_stronghold"
+        },
+        {
+            "kind": "fresh",
+            "npc": "rs:fishing_spot:310",
+            "options": {
+                "lure": "lure",
+                "bait": "river_bait"
+            },
+            "items": {
+                "rs:fishing_rod": "river_bait",
+                "rs:fly_fishing_rod": "lure"
+            },
+            "moves": "baxtorian_falls"
+        },
+        {
+            "kind": "fresh",
+            "npc": "rs:fishing_spot:311",
+            "options": {
+                "lure": "lure",
+                "bait": "river_bait"
+            },
+            "items": {
+                "rs:fishing_rod": "river_bait",
+                "rs:fly_fishing_rod": "lure"
+            },
+            "moves": "ardougne_river"
+        },
+        {
+            "kind": "fresh",
+            "npc": "rs:fishing_spot:314",
+            "options": {
+                "lure": "lure",
+                "bait": "river_bait"
+            },
+            "items": {
+                "rs:fishing_rod": "river_bait",
+                "rs:fly_fishing_rod": "lure"
+            },
+            "moves": "fisher_realm"
+        },
+        {
+            "kind": "fresh",
+            "npc": "rs:fishing_spot:315",
+            "options": {
+                "lure": "lure",
+                "bait": "river_bait"
+            },
+            "items": {
+                "rs:fishing_rod": "river_bait",
+                "rs:fly_fishing_rod": "lure"
+            },
+            "moves": "seers_village"
+        },
+        {
+            "kind": "fresh",
+            "npc": "rs:fishing_spot:317",
+            "options": {
+                "lure": "lure",
+                "bait": "river_bait"
+            },
+            "items": {
+                "rs:fishing_rod": "river_bait",
+                "rs:fly_fishing_rod": "lure"
+            },
+            "moves": "shilo_village"
+        },
+        {
+            "kind": "fresh",
+            "npc": "rs:fishing_spot:318",
+            "options": {
+                "lure": "lure",
+                "bait": "river_bait"
+            },
+            "items": {
+                "rs:fishing_rod": "river_bait",
+                "rs:fly_fishing_rod": "lure"
+            },
+            "moves": "entrana1"
+        },
+        {
+            "kind": "fresh",
+            "npc": "rs:fishing_spot:328",
+            "options": {
+                "lure": "lure",
+                "bait": "river_bait"
+            },
+            "items": {
+                "rs:fishing_rod": "river_bait",
+                "rs:fly_fishing_rod": "lure"
+            },
+            "moves": "barbarian_village"
+        },
+        {
+            "kind": "fresh",
+            "npc": "rs:fishing_spot:329",
+            "options": {
+                "lure": "lure",
+                "bait": "river_bait"
+            },
+            "items": {
+                "rs:fishing_rod": "river_bait",
+                "rs:fly_fishing_rod": "lure"
+            },
+            "moves": "lumbridge_river"
+        },
+        {
+            "kind": "fresh",
+            "npc": "rs:fishing_spot:927",
+            "options": {
+                "lure": "lure",
+                "bait": "river_bait"
+            },
+            "items": {
+                "rs:fishing_rod": "river_bait",
+                "rs:fly_fishing_rod": "lure"
+            },
+            "moves": "observatory"
+        },
+        {
+            "kind": "cage-harpoon",
+            "npc": "rs:fishing_spot:312",
+            "options": {
+                "cage": "cage",
+                "harpoon": "harpoon"
+            },
+            "items": {
+                "rs:harpoon": "harpoon",
+                "rs:lobster_pot": "cage",
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a big net."
+            },
+            "moves": "fishing_guild"
+        },
+        {
+            "kind": "cage-harpoon",
+            "npc": "rs:fishing_spot:321",
+            "options": {
+                "cage": "cage",
+                "harpoon": "harpoon"
+            },
+            "items": {
+                "rs:harpoon": "harpoon",
+                "rs:lobster_pot": "cage",
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a big net."
+            },
+            "moves": "catherby"
+        },
+        {
+            "kind": "cage-harpoon",
+            "npc": "rs:fishing_spot:324",
+            "options": {
+                "cage": "cage",
+                "harpoon": "harpoon"
+            },
+            "items": {
+                "rs:harpoon": "harpoon",
+                "rs:lobster_pot": "cage",
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a big net."
+            },
+            "moves": "musa_point"
+        },
+        {
+            "kind": "net-harpoon",
+            "npc": "rs:fishing_spot:313",
+            "options": {
+                "net": "big_net",
+                "harpoon": "shark"
+            },
+            "items": {
+                "rs:big_fishing_net": "big_net",
+                "rs:harpoon": "shark"
+            },
+            "moves": "fishing_guild"
+        },
+        {
+            "kind": "net-harpoon",
+            "npc": "rs:fishing_spot:322",
+            "options": {
+                "net": "big_net",
+                "harpoon": "shark"
+            },
+            "items": {
+                "rs:big_fishing_net": "big_net",
+                "rs:harpoon": "shark"
+            },
+            "moves": "catherby"
+        },
+        {
+            "kind": "lava",
+            "npc": "rs:fishing_spot:800",
+            "options": {
+                "bait": "lava"
+            },
+            "items": {
+                "rs:oily_fishing_rod": "lava"
+            },
+            "moves": "taverley_dungeon"
+        }
+    ]
+}

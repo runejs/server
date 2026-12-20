@@ -1,0 +1,94 @@
+import type { Npc } from '@engine/world/actor/npc';
+import type { PlayerChannel } from './player';
+import { Scene } from './scene';
+import { talkThrough } from './talk';
+import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
+
+/**
+ * The common people answer when spoken to: a man, a monk who heals, a gnome woman and a banker, each with one of the
+ * conversations of 2006 rather than "not interested in talking".
+ */
+describe('talking to the common people', () => {
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+    const npcs: Record<string, Npc> = {};
+    const self = () => scene.world.findPlayer(scene.username)!;
+
+    const talkTo = async (npc: Npc, choices: string[] = []): Promise<string> => {
+        const seen = (await player.look(10)).entities.find(entity => entity.type === 'npc' && entity.index === npc.worldIndex)!;
+        await clickInView(player, time, seen.ref, 'Talk-to');
+        return talkThrough(player, time, choices);
+    };
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 64 });
+        npcs.man = await scene.spawnNpc('rs:man', { x: 3220, y: 3222 }, 'SOUTH');
+        npcs.monk = await scene.spawnNpc('rs:monk:281', { x: 3224, y: 3222 }, 'SOUTH');
+        npcs.gnomeWoman = await scene.spawnNpc('rs:gnome_woman', { x: 3220, y: 3214 }, 'NORTH');
+        npcs.banker = await scene.spawnNpc('rs:banker:495', { x: 3224, y: 3214 }, 'NORTH');
+        scene.placePlayer({ at: { x: 3222, y: 3218 }, skills: { hitpoints: 99 } });
+        ({ player, time } = await scene.begin());
+        await time.advance(2);
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('has a man answer "Hello, how\'s it going?" with one of the town\'s 23 replies', async () => {
+        const said = await talkTo(npcs.man, ['Do you want to trade?']);
+        expect(said).toContain("Hello, how's it going?");
+        expect(said).not.toContain('not interested in talking');
+        const replies = [
+            'goblins',
+            'How can I help you?',
+            "I'm in a hurry",
+            "I'm fine, how are you?",
+            'Nice weather',
+            "I'm very well thank you.",
+            'Who are you?',
+            'new king',
+            'Not too bad thanks.',
+            'Are you asking for a fight?',
+            "I'm busy right now.",
+            'Hello.',
+            'None of your business.',
+            'Do you wish to trade?',
+            "I'm in search of a quest.",
+            "I'm in search of enemies to kill.",
+            'spare change',
+            'killing citizens at random',
+            "I don't want to buy anything",
+            'classified information',
+            'Have this flyer...',
+            'Yo, wassup!',
+        ];
+        expect(replies.some(reply => said.includes(reply))).toBe(true);
+    });
+
+    it('has a monk heal a hurt player', async () => {
+        self().skills.setLevel('hitpoints', 5);
+        const said = await talkTo(npcs.monk, ["Can you heal me? I'm injured."]);
+        expect(said).toContain('Greetings traveller.');
+        expect(said).toContain('Ok.');
+        // Two and a fifth of 99
+        expect(self().skills.hitpoints.level).toBe(5 + 2 + 19);
+    });
+
+    it('has a gnome woman share a word', async () => {
+        const said = await talkTo(npcs.gnomeWoman);
+        expect(said).toContain('Hello.');
+        expect(
+            ['wise words', 'thorns', 'good night out', 'so many humans', 'worn out', 'eating properly'].some(line => said.includes(line)),
+        ).toBe(true);
+    });
+
+    it('has a banker say where the player is, by its name of 2006', async () => {
+        const said = await talkTo(npcs.banker, ['What is this place?', "Didn't you used to be called the Bank of Varrock?"]);
+        expect(said).toContain('Good day, how may I help you?');
+        expect(said).toContain('This is a branch of the Bank of RuneScape. We have branches in many towns.');
+        expect(said).toContain("They acted as if we didn't know what town we were in or something.");
+    });
+});

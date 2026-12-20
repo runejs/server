@@ -4,6 +4,7 @@ import { getActionHooks } from '@engine/action/hook/action-hook';
 import { questHookFilter } from '@engine/action/hook/hook-filters';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
+import type { WorldInstance } from '@engine/world/instances';
 import type { Item } from '@engine/world/items/item';
 import type { Position } from '@engine/world/position';
 
@@ -19,6 +20,9 @@ export interface PlayerDeathRules {
     // Takes what is lost in place of the ground: the death divides as usual, the kept units go back in the pack,
     // and the rest is handed here (no bones are dropped then)
     onLost?: (lost: Item[]) => void;
+    // Where what is lost falls: the instance the player died in unless said (a private arena's death in the shared
+    // world, where the player can walk back for it)
+    dropIn?: WorldInstance;
 }
 
 /**

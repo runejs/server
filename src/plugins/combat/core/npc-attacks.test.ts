@@ -1,7 +1,7 @@
 import type { NpcAttackConfig } from '@engine/config/npc-config';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
-import { chooseAttack, farthestReach } from './npc-attacks';
+import { chooseAttack, farthestReach, setNpcAttackRule, usableAttacks } from './npc-attacks';
 
 let roll = 0;
 const rolls: number[] = [];
@@ -124,5 +124,39 @@ describe('an NPC that casts only from afar', () => {
     it('casts at one farther off', () => {
         distance = 4;
         expect(chooseAttack(npc, target, [slash, flamestrike])).toBe(flamestrike);
+    });
+});
+
+describe('an attack rule', () => {
+    // At a target without what protects it, only the gaze; at one with it, only the melee (the slayer gazes)
+    let protectedTarget = false;
+    beforeAll(() => {
+        setNpcAttackRule('test_gaze', (_npc, _target, attack) => (attack.type === 'magic') === !protectedTarget);
+    });
+
+    afterAll(() => {
+        setNpcAttackRule('test_gaze', () => true);
+    });
+
+    it('leaves only the attacks it allows, and the reach goes with them', () => {
+        protectedTarget = false;
+        expect(usableAttacks(npc, target, [bite, bolt])).toEqual([bolt]);
+        expect(farthestReach(usableAttacks(npc, target, [bite, bolt]))).toBe(8);
+        protectedTarget = true;
+        expect(usableAttacks(npc, target, [bite, bolt])).toEqual([bite]);
+        expect(farthestReach(usableAttacks(npc, target, [bite, bolt]))).toBe(1);
+    });
+
+    it('never picks an attack it rules out, even one that reaches', () => {
+        protectedTarget = true;
+        distance = 1;
+        expect(chooseAttack(npc, target, [bite, bolt])).toBe(bite);
+        protectedTarget = false;
+        expect(chooseAttack(npc, target, [bite, bolt])).toBe(bolt);
+    });
+
+    it('leaves every attack when it allows none, so the NPC can still fight', () => {
+        protectedTarget = false;
+        expect(usableAttacks(npc, target, [bite])).toEqual([bite]);
     });
 });

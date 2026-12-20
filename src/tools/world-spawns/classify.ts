@@ -264,6 +264,18 @@ export const HELD: readonly { from: { x: number; y: number }; to: { x: number; y
     },
 ];
 
+/**
+ * 2004scape placements that content spawns itself, so the world must not: an NPC a quest summons for each player in a
+ * private copy of its scene (an NPC by its 2004scape id, on the tile 2004scape gives it), each with the content.
+ */
+export const LEFT_TO_CONTENT: readonly { id: number; at: { x: number; y: number; level: number }; content: string }[] = [
+    {
+        id: 879,
+        at: { x: 3229, y: 3370, level: 0 },
+        content: 'Demon Slayer (reworked 2006): Delrith is summoned for each player in a private copy of the stone circle',
+    },
+];
+
 /** Why a placement is left out, when it is. */
 export type Exclusion =
     | { reason: 'id'; idClass: IdClass }
@@ -271,7 +283,8 @@ export type Exclusion =
     | { reason: 'near-hand-spawn' }
     | { reason: 'cast' }
     | { reason: 'era'; source: string }
-    | { reason: 'held'; why: string };
+    | { reason: 'held'; why: string }
+    | { reason: 'content'; content: string };
 
 /** How near, in tiles, a hand-placed spawn of the same NPC makes a placement a duplicate of it. */
 export const DUPLICATE_DISTANCE = 8;
@@ -293,12 +306,17 @@ export interface PlacementFacts {
     goneBy2006?: string;
     /** In an area held for a decision (HELD): why. */
     held?: string;
+    /** Spawned by content itself (LEFT_TO_CONTENT): which. */
+    leftToContent?: string;
 }
 
 /** Why a placement is left out, or null when it is imported. Hand-placed spawns always win. */
 export const exclusionOf = (facts: PlacementFacts): Exclusion | null => {
     if (!IMPORTED_CLASSES.has(facts.idClass)) {
         return { reason: 'id', idClass: facts.idClass };
+    }
+    if (facts.leftToContent) {
+        return { reason: 'content', content: facts.leftToContent };
     }
     if (facts.held) {
         return { reason: 'held', why: facts.held };

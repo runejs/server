@@ -1,0 +1,335 @@
+import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
+import type { Player } from '@engine/world/actor/player/player';
+import { Position } from '@engine/world/position';
+import { CLIMBING, Sound, keepsFooting, onObstacle, pDelay, tick, walkOver, walkOverTo } from './obstacles';
+import {
+    Seq,
+    ShortcutSound,
+    balanceLog,
+    directionOf,
+    hasAgility,
+    hopStones,
+    hurt,
+    jumpOver,
+    squeezeCrevice,
+    squeezePipe,
+    squeezeRailing,
+    towards,
+} from './shortcut-moves';
+
+/**
+ * The agility shortcuts of 2005 and 2006 that OSRS was recorded using (rune-js-research, research/MOVEMENT.md, the
+ * timelines in research/captures/agility_uses.txt), on the 435 cache's ids at the tiles where the 2006 map has them.
+ * Levels and XP are the OSRS wiki's 'Shortcuts'. A shortcut is used either way; where only one way was recorded the
+ * other mirrors it. The unrecorded ones are in shortcuts-2005-wiki.plugin.ts.
+ */
+
+/** A straight wall's object type. */
+const WALL = 0;
+
+/** Edges a wall closes, by its orientation (west, north, east, south). */
+const EDGES: [number, number][] = [
+    [-1, 0],
+    [0, 1],
+    [1, 0],
+    [0, -1],
+];
+
+/**
+ * Which way a jump goes: over a fence (a wall on one edge of its tile), out across that edge from the fence's tile or in
+ * across it from the other side; over anything else, on from where the player stands.
+ */
+const jumpWay = (player: Player, object: { type: number; orientation: number }, position: Position): [number, number] => {
+    if (object.type !== WALL) {
+        return towards(player.position, position);
+    }
+    const [ex, ey] = EDGES[object.orientation & 3];
+    return player.position.equals(position) ? [ex, ey] : [-ex, -ey];
+};
+
+/** The strange floor's spikes on a slip: the OSRS wiki has the rate but not the hurt, so this is a stand-in. */
+const SPIKES: [number, number] = [1, 4];
+
+/**
+ * A fence, or the Fremennik dungeon's strange floor: jumped two tiles over. The floor can catch the jumper on its
+ * spikes (the OSRS wiki's rate; a slip was never recorded, so they land hurt and without the XP).
+ */
+const jumpTwo =
+    (needed: number, xp: number, slip?: { low: number; high: number }) =>
+    ({ player, object, position }: ObjectInteractionAction) => {
+        if (!hasAgility(player, needed)) {
+            return;
+        }
+        return onObstacle(player, async () => {
+            const [dx, dy] = jumpWay(player, object, position);
+            await jumpOver(player, new Position(player.position.x + 2 * dx, player.position.y + 2 * dy, player.position.level));
+            if (slip && !keepsFooting(player, slip.low, slip.high)) {
+                hurt(player, SPIKES);
+                return;
+            }
+            player.skills.addExp('agility', xp);
+        });
+    };
+
+/** The dungeon pipes (Edgeville 51, Taverley 70): through in two squeezes of three tiles each, ten XP at the end. */
+const pipe =
+    (needed: number) =>
+    ({ player, position }: ObjectInteractionAction) => {
+        if (!hasAgility(player, needed)) {
+            return;
+        }
+        return onObstacle(player, async () => {
+            const [dx, dy] = towards(player.position, position);
+            await squeezePipe(player, dx, dy, [3, 3]);
+            player.skills.addExp('agility', 10);
+        });
+    };
+
+/** The Gnome Stronghold's rocks (37): a scramble up onto the ledge and a climb of four tiles, or the same down. */
+const gnomeRocks = ({ player, position }: ObjectInteractionAction) => {
+    if (!hasAgility(player, 37)) {
+        return;
+    }
+    const up = position.y < 3518;
+    return onObstacle(player, async () => {
+        await pDelay(2);
+        const way = up ? 1 : -1;
+        const { x, y, level: z } = player.position;
+        player.playAnimation(Seq.CLIMB_ROCKS);
+        player.playSound(Sound.CLIMBING_LOOP, 2);
+        player.exactMove(new Position(x + way, y + way, z), 60, directionOf(0, way), false, 20);
+        await pDelay(3);
+        await walkOver(player, way, way);
+        await pDelay(1);
+        const here = player.position;
+        player.playAnimation(Seq.CLIMB_ROCKS);
+        player.playSound(Sound.CLIMBING_LOOP, 5);
+        player.exactMove(new Position(here.x, here.y + 4 * way, z), 120, directionOf(0, way));
+    });
+};
+
+/** Trollheim's easy scramble (41): three tiles across the rocks in one climb, done four ticks later. */
+const trollheimRocks = ({ player, position }: ObjectInteractionAction) => {
+    if (!hasAgility(player, 41)) {
+        return;
+    }
+    return onObstacle(player, async () => {
+        const way = player.position.x > position.x ? -1 : 1;
+        const { x, y, level: z } = player.position;
+        player.playAnimation({ id: Seq.CLIMB_ROCKS, delay: 10 });
+        player.playSound(Sound.CLIMBING_LOOP, 4);
+        player.exactMove(new Position(x + 3 * way, y, z), 120, directionOf(way, 0));
+        await pDelay(3);
+    });
+};
+
+/** The Lumbridge Swamp Caves' stepping stones (1): a mighty leap of two tiles, three XP. */
+const swampStone = ({ player, position }: ObjectInteractionAction) =>
+    onObstacle(player, async () => {
+        const [dx, dy] = towards(player.position, position);
+        player.sendMessage('You leap across with a mighty leap!');
+        player.playAnimation({ id: Seq.STONE_LEAP, delay: 30 });
+        player.playSound(ShortcutSound.JUMP, 1, 35);
+        const { x, y, level: z } = player.position;
+        player.exactMove(new Position(x + 2 * dx, y + 2 * dy, z), 70, directionOf(dx, dy), false, 58);
+        await tick();
+        player.skills.addExp('agility', 3);
+    });
+
+/** Brimhaven dungeon's stepping stones (12): five jumps a tick each along the stones, 7.5 XP the tick after. */
+const BRIMHAVEN_STONES = [
+    [2649, 9561],
+    [2648, 9560],
+    [2647, 9559],
+    [2647, 9558],
+    [2647, 9557],
+].map(([x, y]) => new Position(x, y, 0));
+const brimhavenStones = ({ player }: ObjectInteractionAction) => {
+    if (!hasAgility(player, 12)) {
+        return;
+    }
+    // From the north end down the recorded path, or back up it from the south
+    const south = player.position.y > 9559;
+    const path = south
+        ? BRIMHAVEN_STONES
+        : [...BRIMHAVEN_STONES]
+              .reverse()
+              .slice(1)
+              .concat([new Position(2649, 9562, 0)]);
+    return onObstacle(player, async () => {
+        await pDelay(1);
+        player.sendMessage('You carefully start crossing the stepping stones...');
+        await hopStones(player, path);
+        player.sendMessage('...You safely cross to the other side.');
+        player.skills.addExp('agility', 7.5);
+    });
+};
+
+/** East Ardougne's log (33): two tiles a tick in the log-balance gait, four XP three ticks after. */
+const ardougneLog = ({ player, position }: ObjectInteractionAction) => {
+    if (!hasAgility(player, 33)) {
+        return;
+    }
+    return onObstacle(player, async () => {
+        const way = player.position.x < position.x ? 1 : -1;
+        await pDelay(1);
+        await balanceLog(player, 4 * way, 0);
+        await pDelay(2);
+        player.skills.addExp('agility', 4);
+    });
+};
+
+/**
+ * The Slayer Tower's spiked chains, the medium one (61) by the entrance and the advanced (71) above: up or down a
+ * floor the tick after reaching for them.
+ */
+const chain =
+    (up: boolean) =>
+    ({ player, position }: ObjectInteractionAction) => {
+        if (!hasAgility(player, position.x === 3447 ? 71 : 61)) {
+            return;
+        }
+        return onObstacle(player, async () => {
+            player.playAnimation(up ? Seq.CLIMB_UP : Seq.CLIMB_DOWN);
+            await tick();
+            const { x, y, level: z } = player.position;
+            player.teleport(new Position(x, y, z + (up ? 1 : -1)));
+        });
+    };
+
+/** The Fremennik Slayer Dungeon's crevice (61): in, four tiles through, out the far side. */
+const crevice = ({ player, position }: ObjectInteractionAction) => {
+    if (!hasAgility(player, 61)) {
+        return;
+    }
+    return onObstacle(player, async () => {
+        const [dx, dy] = towards(player.position, position);
+        await squeezeCrevice(player, dx, dy, 6);
+    });
+};
+
+/** Cairn Isle's rock slide (15): four tiles in the climbing gait. */
+const rockSlide = ({ player }: ObjectInteractionAction) => {
+    if (!hasAgility(player, 15)) {
+        return;
+    }
+    return onObstacle(player, async () => {
+        const way = player.position.x > 2792 ? -1 : 1;
+        player.overrideStance(CLIMBING);
+        await walkOver(player, 4 * way, 0);
+        player.overrideStance(null);
+    });
+};
+
+/**
+ * The Salve's shortcut into Morytania (65): through the north railing, over the rocks and through the south railing.
+ * A railing is a tile's squeeze; the rocks are three climbs a tick up (1148), or a walk down in the climbing gait.
+ */
+const SALVE = { level: 65, northRailingY: 3484, southRailing: new Position(3424, 3476, 0) };
+const salveNorthRailing = ({ player, position }: ObjectInteractionAction) => {
+    if (!hasAgility(player, SALVE.level)) {
+        return;
+    }
+    const to = new Position(position.x, player.position.y >= SALVE.northRailingY ? position.y - 1 : position.y, position.level);
+    return onObstacle(player, () => squeezeRailing(player, to));
+};
+const salveSouthRailing = ({ player, position }: ObjectInteractionAction) => {
+    if (!hasAgility(player, SALVE.level)) {
+        return;
+    }
+    const to = player.position.x >= position.x ? new Position(position.x - 1, position.y, 0) : position;
+    return onObstacle(player, () => squeezeRailing(player, to));
+};
+const SALVE_CLIMB = [
+    [3425, 3476],
+    [3426, 3476],
+    [3427, 3477],
+].map(([x, y]) => new Position(x, y, 0));
+const salveRocksUp = ({ player }: ObjectInteractionAction) => {
+    if (!hasAgility(player, SALVE.level)) {
+        return;
+    }
+    return onObstacle(player, async () => {
+        for (const step of SALVE_CLIMB) {
+            const [dx, dy] = towards(player.position, step);
+            player.playAnimation({ id: Seq.CLIMB_ROCKS, delay: 5 });
+            player.playSound(Sound.CLIMBING_LOOP, 1, 5);
+            player.exactMove(step, 40, directionOf(dx, dy));
+            await tick();
+        }
+    });
+};
+const salveRocksDown = ({ player }: ObjectInteractionAction) => {
+    if (!hasAgility(player, SALVE.level)) {
+        return;
+    }
+    return onObstacle(player, async () => {
+        player.overrideStance(CLIMBING);
+        player.playSound(Sound.CLIMBING_LOOP, 5);
+        for (const step of [new Position(3426, 3477, 0), new Position(3425, 3476, 0), SALVE.southRailing]) {
+            if (!player.position.equals(step)) {
+                await walkOverTo(player, step);
+            }
+        }
+        player.overrideStance(null);
+    });
+};
+
+/**
+ * Port Phasmatys' weathered wall by the Ectopool (58): down off it (2586, then a level lower a tile east, 2588), or
+ * back up, which was not recorded and mirrors it.
+ */
+const weatheredWall =
+    (down: boolean) =>
+    ({ player, position }: ObjectInteractionAction) => {
+        if (!hasAgility(player, 58)) {
+            return;
+        }
+        return onObstacle(player, async () => {
+            await tick();
+            player.playAnimation(Seq.WALL_JUMP_DOWN);
+            player.playSound(ShortcutSound.WALL_JUMP);
+            await tick();
+            player.teleport(
+                down
+                    ? new Position(position.x + 1, position.y, position.level - 1)
+                    : new Position(position.x, position.y, position.level + 1),
+            );
+            player.playAnimation(Seq.WALL_LAND);
+        });
+    };
+
+const hook = (objectIds: string[], options: string, handler: (action: ObjectInteractionAction) => unknown) => ({
+    type: 'object_interaction',
+    objectIds,
+    options,
+    walkTo: true,
+    arriveDelay: false,
+    handler,
+});
+
+export default {
+    pluginId: 'rs:agility_shortcuts_2005',
+    hooks: [
+        hook(['rs:object/9300'], 'jump-over', jumpTwo(13, 0)),
+        hook(['rs:object/12776'], 'jump-over', jumpTwo(25, 0)),
+        hook(['rs:object/9326'], 'jump-over', jumpTwo(43, 5, { low: 1, high: 254 })),
+        hook(['rs:object/9295'], 'squeeze-through', pipe(51)),
+        hook(['rs:object/9293'], 'squeeze-through', pipe(70)),
+        hook(['rs:object/9316', 'rs:object/9317'], 'climb', gnomeRocks),
+        hook(['rs:object/9303'], 'climb', trollheimRocks),
+        hook(['rs:object/5948', 'rs:object/5949'], 'jump-across', swampStone),
+        hook(['rs:object/5110'], 'jump-from', brimhavenStones),
+        hook(['rs:object/9328', 'rs:object/9329', 'rs:object/9330'], 'walk-across', ardougneLog),
+        hook(['rs:object/9319'], 'climb-up', chain(true)),
+        hook(['rs:object/9320'], 'climb-down', chain(false)),
+        hook(['rs:object/9321'], 'squeeze-through', crevice),
+        hook(['rs:object/2231'], 'climb', rockSlide),
+        hook(['rs:object/9337'], 'squeeze-through', salveNorthRailing),
+        hook(['rs:object/9334'], 'squeeze-through', salveSouthRailing),
+        hook(['rs:object/9335'], 'climb', salveRocksUp),
+        hook(['rs:object/9336'], 'climb', salveRocksDown),
+        hook(['rs:object/9308'], 'jump-down', weatheredWall(true)),
+        hook(['rs:object/9307'], 'jump-up', weatheredWall(false)),
+    ],
+};

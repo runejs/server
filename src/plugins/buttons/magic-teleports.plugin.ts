@@ -1,10 +1,12 @@
 import type { ButtonAction, ButtonActionHook } from '@engine/action/pipe/button.action';
+import type { combatHitActionHandler } from '@engine/action/pipe/combat-hit.action';
 import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
 import { QueueType } from '@engine/world/actor/tick-queue';
+import { isPlayer } from '@engine/world/actor/util';
 import { animationIds } from '@engine/world/config/animation-ids';
 import { gfxIds } from '@engine/world/config/gfx-ids';
 import { soundIds } from '@engine/world/config/sound-ids';
@@ -271,6 +273,19 @@ const heldHere = (player: Player, destination: Position): boolean => {
     return true;
 };
 
+/** Breaks a home teleport being cast, by the player casting it. */
+const homeTeleportBreakers = new Map<Player, () => void>();
+
+/**
+ * Someone's attack landing on a player casting the home teleport breaks it. A hit with no one behind it (poison)
+ * does not: the cast is broken by being attacked, as by the player's own actions.
+ */
+const attackedWhileHomeTeleporting: combatHitActionHandler = ({ source, target }) => {
+    if (source && isPlayer(target)) {
+        homeTeleportBreakers.get(target)?.();
+    }
+};
+
 /**
  * Casts the home teleport spell (not their player owned home).
  */
@@ -284,11 +299,15 @@ const homeTeleport = async (player: Player): Promise<void> => {
     }
 
     homeTeleporting.add(player);
+    // An attack that lands breaks the cast, as any of the player's own actions do
+    const attacked = new Promise<never>((_, reject) => homeTeleportBreakers.set(player, () => reject(new Error('attacked'))));
+    attacked.catch(() => undefined);
+    const wait = (ticks: number): Promise<void> => Promise.race([player.tickQueue.requestTicks({ ticks, type: QueueType.WEAK }), attacked]);
     try {
         let tick = 0;
         for (const stage of HOME_TELEPORT_STAGES) {
             if (stage.at > tick) {
-                await player.tickQueue.requestTicks({ ticks: stage.at - tick, type: QueueType.WEAK });
+                await wait(stage.at - tick);
                 tick = stage.at;
             }
             player.playAnimation(stage.animation);
@@ -297,12 +316,13 @@ const homeTeleport = async (player: Player): Promise<void> => {
                 player.outgoingPackets.playSound(stage.sound);
             }
         }
-        await player.tickQueue.requestTicks({ ticks: HOME_TELEPORT_TICKS - tick, type: QueueType.WEAK });
+        await wait(HOME_TELEPORT_TICKS - tick);
     } catch {
         player.stopAnimation();
         return;
     } finally {
         homeTeleporting.delete(player);
+        homeTeleportBreakers.delete(player);
     }
 
     player.teleport(TeleportLocations[Teleports.Home]);
@@ -367,5 +387,6 @@ export default {
             handler: ({ player, buttonId }: ButtonAction) =>
                 buttonId === Teleports.Home ? homeTeleport(player) : castTeleport(player, buttonId as Teleports),
         } as ButtonActionHook,
+        { type: 'combat_hit', targets: 'player', handler: attackedWhileHomeTeleporting },
     ],
 };
