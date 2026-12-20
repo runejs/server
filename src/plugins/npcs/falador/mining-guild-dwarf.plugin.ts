@@ -3,9 +3,11 @@ import { dialogue, execute } from '@engine/world/actor/dialogue';
 import { Mood } from '@plugins/quests/mesanim';
 
 /**
- * The dwarf at the Mining Guild's entrance, Falador (382). Lost City 377's dwarf_mining_guild.rs2 is 377 work (its
- * greeting's mood differs from 289's), so it is the source, line for line: the guild's question repeats until the
- * player is fine. "atleast" is the script's spelling. The level shown is the player's current Mining level (stat).
+ * The dwarf at the Mining Guild's entrance, Falador (382). The OSRS wiki's Transcript:Dwarf (Mining Guild) is OSRS's
+ * 2018 rework of the guild (amethyst, runite, Keldagrim's blast furnace), and its first revision (2019) is after it, so
+ * no revision of it is of the time, and the 435 cache has no amethyst. So Lost City 377's dwarf_mining_guild.rs2, which is
+ * 377 work (its greeting's mood differs from 289's), is the source, line for line: the guild's question repeats until
+ * the player is fine. "atleast" is the script's spelling. The level shown is the player's current Mining level (stat).
  */
 const GUILD_LEVEL = 60;
 
