@@ -1,5 +1,13 @@
 [
     {
+        "npc": "rs:lord_iban",
+        "spawn_x": 2133,
+        "spawn_y": 4647,
+        "spawn_level": 1,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:iban_disciple",
         "spawn_x": 2149,
         "spawn_y": 4646,
