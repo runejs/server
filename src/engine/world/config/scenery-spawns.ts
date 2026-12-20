@@ -1,9 +1,9 @@
 import { readFileSync, readdirSync } from 'fs';
 import { join } from 'path';
+import { dataPath } from '@engine/config/data-dir';
 import { logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
 import { JSON_SCHEMA, load } from 'js-yaml';
-import { dataPath } from '@engine/config/data-dir';
 
 export function parseScenerySpawns(): LandscapeObject[] {
     try {
@@ -13,7 +13,7 @@ export function parseScenerySpawns(): LandscapeObject[] {
             schema: JSON_SCHEMA,
         }) as LandscapeObject[];
 
-        if (!scenerySpawns || scenerySpawns.length === 0) {
+        if (!Array.isArray(scenerySpawns)) {
             throw new Error('Unable to read scenery spawns.');
         }
 
