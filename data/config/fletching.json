@@ -273,7 +273,6 @@
         "fletch": "rs:sound/fletch",
         "string": "rs:sound/string_bow"
     },
-    "cutTicks": 3,
     "bolts": [
         {
             "item": "rs:bronze_bolts_unf",

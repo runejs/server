@@ -208,12 +208,20 @@ describe('crafting', () => {
         for (let tick = 0; tick < 10 && (await player.look(0)).interfaces.screen !== 446; tick++) {
             await time.advance(1);
         }
-        // The jewellery screen (446): the rings' second piece, the sapphire ring, Make 1
-        await player.click(`widget:${(446 << 16) | 81}`);
-        for (let tick = 0; tick < 10 && count('rs:sapphire_ring') < 1; tick++) {
-            await time.advance(1);
-        }
+        const events = await timeline(async () => {
+            // The jewellery screen (446): the rings' second piece, the sapphire ring, Make 1
+            await player.click(`widget:${(446 << 16) | 81}`);
+            for (let tick = 0; tick < 10 && count('rs:sapphire_ring') < 1; tick++) {
+                await time.advance(1);
+            }
+        });
         expect(count('rs:sapphire_ring')).toBe(1);
+        // Lost City's jewellery.rs2: the furnace's animation and sound as the choice is played, the ring p_delay(2) on,
+        // three ticks after that tick
+        const [chosen] = ticksOf(events, 'anim', d => d === 899);
+        expect(ticksOf(events, 'anim', d => d === 899)).toEqual([chosen]);
+        expect(ticksOf(events, 'sound')).toEqual([chosen]);
+        expect(ticksOf(events, 'message', d => d === 'You make a sapphire ring.')).toEqual([chosen + 3]);
         expect(count('rs:sapphire')).toBe(0);
         expect(count('rs:gold_bar')).toBe(1);
     });
@@ -247,12 +255,18 @@ describe('crafting', () => {
         for (let tick = 0; tick < 10 && (await player.look(0)).interfaces.screen !== 438; tick++) {
             await time.advance(1);
         }
-        // The silver casting screen (438): the tiara, fifth, Make 1
-        await player.click(`widget:${(438 << 16) | 138}`);
-        for (let tick = 0; tick < 10 && count('rs:tiara') < 1; tick++) {
-            await time.advance(1);
-        }
+        const events = await timeline(async () => {
+            // The silver casting screen (438): the tiara, fifth, Make 1
+            await player.click(`widget:${(438 << 16) | 138}`);
+            for (let tick = 0; tick < 10 && count('rs:tiara') < 1; tick++) {
+                await time.advance(1);
+            }
+        });
         expect(count('rs:tiara')).toBe(1);
+        // Lost City's craft_silver: the animation as the choice is played, the piece p_delay(2) on
+        const [chosen] = ticksOf(events, 'anim', d => d === 899);
+        expect(ticksOf(events, 'anim', d => d === 899)).toEqual([chosen]);
+        expect(ticksOf(events, 'message', d => d === 'You make a tiara.')).toEqual([chosen + 3]);
         expect(count('rs:silver_bar')).toBe(0);
     });
 
@@ -321,9 +335,16 @@ describe('crafting', () => {
         expect(lines[used - 1]).toBe('You make a leather body.');
     });
 
-    it('cuts a gem every two ticks', async () => {
+    it('cuts the first gem a tick after the choice, then one every two ticks', async () => {
         give('rs:chisel', 'rs:uncut_sapphire', 'rs:uncut_sapphire', 'rs:uncut_sapphire');
         await useOn('rs:chisel', 'rs:uncut_sapphire');
+        // The tick the choice is played in: the one the chatbox closes in
+        let chosen = -1;
+        void self()
+            .interfaceState.widgetClosed('chatbox')
+            .then(() => {
+                chosen = scene.world.currentTick;
+            });
         const events = await timeline(async () => {
             await player.click(`widget:${(309 << 16) | 5}`);
             for (let tick = 0; tick < 20 && count('rs:sapphire') < 3; tick++) {
@@ -332,6 +353,8 @@ describe('crafting', () => {
         });
         const cuts = ticksOf(events, 'message', d => d === 'You cut the sapphire.');
         expect(cuts.length).toBe(3);
+        // r227/cap1875 t18→19, 83→84 (every click that reached the server in its own tick), agility/cap1102 t1442→1443
+        expect(cuts[0] - chosen).toBe(1);
         expect([cuts[1] - cuts[0], cuts[2] - cuts[1]]).toEqual([2, 2]);
     });
 });
