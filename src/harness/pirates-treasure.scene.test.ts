@@ -363,8 +363,8 @@ describe("Pirate's Treasure", () => {
             "I can't dig up anything with him attacking me!",
         );
         expect(stage()).toBe(3);
-        const { npc } = await npcInReach('Gardener', 'Attack');
-        await player.click(npc.ref, 'Attack');
+        // This player's own gardener: the 2006 park has ordinary gardeners of the same id walking about too
+        await player.click(`npc:${spawned!.worldIndex}`, 'Attack');
         for (let tick = 0; tick < 60 && spawned!.exists; tick++) {
             await time.advance(1);
         }
@@ -373,6 +373,8 @@ describe("Pirate's Treasure", () => {
     }, 180_000);
 
     it('digs up the treasure once the gardener is beaten, and the quest is done', async () => {
+        // The fight can carry the player off the spot (the gardener wanders or flees): back to it, as a player would
+        await goTo(BY_THE_STATUE);
         await itemOption('rs:spade', 'Dig');
         const said = await messagesUntil('and find a little bag of treasure.', 10);
         expect(said).toEqual(expect.arrayContaining(['You dig a hole in the ground...', 'and find a little bag of treasure.']));
