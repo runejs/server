@@ -10,7 +10,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { scriptedStance } from '@engine/world/actor/player/sync/stance';
 import { Position } from '@engine/world/position';
 import * as data from '../../../../data/config/agility/agility-pyramid.json';
-import { Glide, LOG_BALANCE, onObstacle, pDelay, tick, walkOverTo } from './obstacles';
+import { Glide, LOG_BALANCE, Sound, onObstacle, pDelay, tick, walkOverTo } from './obstacles';
 
 /**
  * The Agility Pyramid (30, released 16 January 2006), as OSRS was recorded running a lap (rune-js-research,
@@ -44,6 +44,17 @@ const GAP_JUMP = 3067;
 const STONE_BLOCK = 1115;
 const TOP_CLIMB = 3063;
 
+/** The sounds of a recorded lap (OSRS, rune-js-research's cap1757), by the 435 cache's numbers. */
+const PyramidSound = {
+    BLOCK: 1395,
+    SCRAPE: 1396,
+    HANDHOLDS: 2450,
+    FALL_LAND: 2455,
+    JUMP_FURTHER: 2465,
+} as const;
+/** The jingle at the top (pyramid_top). */
+const TOP_JINGLE = 'rs:jingle_151';
+
 const key = (x: number, y: number, level: number) => `${x},${y},${level}`;
 const tile = (at: number[], level: number) => new Position(at[0], at[1], at[2] ?? level);
 
@@ -65,6 +76,7 @@ const lowWall = async (player: Player, to: Position): Promise<void> => {
     await pDelay(1);
     player.sendMessage('You climb the low wall...');
     player.playAnimation({ id: LOW_WALL, delay: 30 });
+    player.playSound(Sound.CLIMB_WALL, 1, 30);
     player.exactMove(to, 100, towards(player.position, to) as 0 | 1 | 2 | 3, false, 30);
     await pDelay(2);
     player.sendMessage('... and make it over.');
@@ -76,6 +88,7 @@ const ledge = async (player: Player, to: Position): Promise<void> => {
     await pDelay(0);
     player.sendMessage('You put your foot on the ledge and try to edge across...');
     player.playAnimation(LEDGE_ON);
+    player.playSound(Sound.BALANCING_LEDGE, 5);
     player.overrideStance(SIDESTEP);
     await walkOverTo(player, to);
     await pDelay(1);
@@ -89,6 +102,7 @@ const ledge = async (player: Player, to: Position): Promise<void> => {
 const plank = async (player: Player, to: Position): Promise<void> => {
     await pDelay(1);
     player.sendMessage('You walk carefully across the slippery plank...');
+    player.playSound(Sound.LOG_BALANCE, 3);
     player.overrideStance(LOG_BALANCE);
     await walkOverTo(player, to);
     await tick();
@@ -100,9 +114,11 @@ const plank = async (player: Player, to: Position): Promise<void> => {
 const gapCross = async (player: Player, to: Position): Promise<void> => {
     await pDelay(0);
     player.playAnimation(GAP_ON);
+    player.playSound(PyramidSound.HANDHOLDS);
     player.overrideStance(GAP_HANG);
     await walkOverTo(player, to);
     player.playAnimation(GAP_OFF);
+    player.playSound(PyramidSound.FALL_LAND);
     player.overrideStance(null);
     pay(player, 'gapCross');
 };
@@ -111,6 +127,7 @@ const gapCross = async (player: Player, to: Position): Promise<void> => {
 const gapJump = async (player: Player, to: Position): Promise<void> => {
     player.sendMessage('You jump the gap...');
     player.playAnimation({ id: GAP_JUMP, delay: 20 });
+    player.playSound(PyramidSound.JUMP_FURTHER, 1, 20);
     player.exactMove(to, 85, towards(player.position, to) as 0 | 1 | 2 | 3, false, 53);
     await pDelay(2);
     pay(player, 'gapJump');
@@ -163,7 +180,9 @@ const topRocks = ({ player }: ObjectInteractionAction) => {
     }
     return onObstacle(player, async () => {
         player.playAnimation(TOP_CLIMB);
+        player.playSound(Sound.CLIMBING_LOOP, 4);
         await tick();
+        player.music.jingle(TOP_JINGLE);
         player.savedMetadata[TOP_TAKEN] = true;
         player.giveItem(gameId(PYRAMID_TOP));
         await dialogue([player], [item => [gameId(PYRAMID_TOP), 'You find a golden pyramid!']]);
@@ -173,13 +192,14 @@ const topRocks = ({ player }: ObjectInteractionAction) => {
 /** The passage down to the base: the lap's bonus when the top was taken on it. */
 const doorway = ({ player }: ObjectInteractionAction) =>
     onObstacle(player, async () => {
-        player.sendMessage('You climb down the steep passage. It leads to the base of the pyramid.');
-        await pDelay(2);
+        // As recorded: the tick after arriving, the player at the base, the bonus, and the passage told in a message box
+        await pDelay(0);
         player.teleport(tile(data.base, 0));
         if (player.savedMetadata[TOP_TAKEN]) {
             player.skills.addExp('agility', data.topXp);
             delete player.savedMetadata[TOP_TAKEN];
         }
+        await dialogue([player], [text => 'You climb down the steep passage. It leads to the base of the pyramid.']);
     });
 
 /** A stone block: stepped on going the lap's way, it slides the player two tiles on. */
@@ -195,6 +215,8 @@ const stoneBlock = ({ player, to, teleporting }: AreaEnterAction) => {
     }
     return onObstacle(player, async () => {
         player.playAnimation(STONE_BLOCK);
+        player.playSound(PyramidSound.SCRAPE);
+        player.playSound(PyramidSound.FALL_LAND, 1, 25);
         player.exactMove(block.landing, 30, towards(block.trigger, block.landing) as 0 | 1 | 2 | 3, false, 10);
         await tick();
         pay(player, 'stoneBlock');
@@ -216,6 +238,8 @@ const slide = async (npc: Npc): Promise<void> => {
         npc.walkingQueue.add(x, y);
     };
     while (npc.exists) {
+        // The block grinds out (pyramid_block, heard within five tiles of its home, as recorded)
+        activeWorld.playLocationSound(home, npc.instance.instanceId, PyramidSound.BLOCK, 1, 5);
         stepTo(home.x + Math.sign(dx), home.y + Math.sign(dy));
         await tick();
         stepTo(home.x + dx, home.y + dy);
