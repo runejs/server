@@ -157,4 +157,22 @@ describe('crafting', () => {
         expect(count('rs:molten_glass')).toBe(1);
         expect(count('rs:bucket')).toBe(1);
     });
+
+    it('makes a sapphire ring at the furnace with a ring mould', async () => {
+        give('rs:ring_mould', 'rs:gold_bar', 'rs:sapphire', 'rs:gold_bar');
+        self().teleport(new Position(3227, 3254, 0));
+        await time.advance(4);
+        await useOnObject('rs:gold_bar', 11666, 3226, 3256);
+        for (let tick = 0; tick < 10 && (await player.look(0)).interfaces.screen !== 446; tick++) {
+            await time.advance(1);
+        }
+        // The jewellery screen (446): the rings' second piece, the sapphire ring, Make 1
+        await player.click(`widget:${(446 << 16) | 81}`);
+        for (let tick = 0; tick < 10 && count('rs:sapphire_ring') < 1; tick++) {
+            await time.advance(1);
+        }
+        expect(count('rs:sapphire_ring')).toBe(1);
+        expect(count('rs:sapphire')).toBe(0);
+        expect(count('rs:gold_bar')).toBe(1);
+    });
 });

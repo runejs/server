@@ -444,5 +444,186 @@
             "xp": 20,
             "animation": 899
         }
+    },
+    "jewellery": {
+        "screen": 446,
+        "rows": [
+            {
+                "kind": "ring",
+                "mould": "rs:ring_mould",
+                "items": [
+                    {
+                        "product": "rs:gold_ring",
+                        "gem": null,
+                        "level": 5,
+                        "xp": 15.0
+                    },
+                    {
+                        "product": "rs:sapphire_ring",
+                        "gem": "rs:sapphire",
+                        "level": 20,
+                        "xp": 40.0
+                    },
+                    {
+                        "product": "rs:emerald_ring",
+                        "gem": "rs:emerald",
+                        "level": 27,
+                        "xp": 55.0
+                    },
+                    {
+                        "product": "rs:ruby_ring",
+                        "gem": "rs:ruby",
+                        "level": 34,
+                        "xp": 70.0
+                    },
+                    {
+                        "product": "rs:diamond_ring",
+                        "gem": "rs:diamond",
+                        "level": 43,
+                        "xp": 85.0
+                    },
+                    {
+                        "product": "rs:dragonstone_ring",
+                        "gem": "rs:dragonstone",
+                        "level": 55,
+                        "xp": 100.0
+                    },
+                    {
+                        "product": "rs:onyx_ring:6575",
+                        "gem": "rs:onyx",
+                        "level": 67,
+                        "xp": 115.0
+                    }
+                ],
+                "models": {
+                    "first": 70,
+                    "step": 6
+                },
+                "links": {
+                    "first": 72,
+                    "step": 6
+                },
+                "mouldText": 67,
+                "placeholder": "rs:unnamed_1647"
+            },
+            {
+                "kind": "necklace",
+                "mould": "rs:necklace_mould",
+                "items": [
+                    {
+                        "product": "rs:gold_necklace",
+                        "gem": null,
+                        "level": 6,
+                        "xp": 20.0
+                    },
+                    {
+                        "product": "rs:sapphire_necklace",
+                        "gem": "rs:sapphire",
+                        "level": 22,
+                        "xp": 55.0
+                    },
+                    {
+                        "product": "rs:emerald_necklace",
+                        "gem": "rs:emerald",
+                        "level": 29,
+                        "xp": 60.0
+                    },
+                    {
+                        "product": "rs:ruby_necklace",
+                        "gem": "rs:ruby",
+                        "level": 40,
+                        "xp": 75.0
+                    },
+                    {
+                        "product": "rs:diamond_necklace",
+                        "gem": "rs:diamond",
+                        "level": 56,
+                        "xp": 90.0
+                    },
+                    {
+                        "product": "rs:dragon_necklace",
+                        "gem": "rs:dragonstone",
+                        "level": 72,
+                        "xp": 105.0
+                    },
+                    {
+                        "product": "rs:onyx_necklace:6577",
+                        "gem": "rs:onyx",
+                        "level": 82,
+                        "xp": 120.0
+                    }
+                ],
+                "models": {
+                    "first": 117,
+                    "step": 6
+                },
+                "links": {
+                    "first": 119,
+                    "step": 6
+                },
+                "mouldText": 114,
+                "placeholder": "rs:unnamed_1666"
+            },
+            {
+                "kind": "amulet",
+                "mould": "rs:amulet_mould",
+                "items": [
+                    {
+                        "product": "rs:gold_amulet",
+                        "gem": null,
+                        "level": 8,
+                        "xp": 30.0
+                    },
+                    {
+                        "product": "rs:sapphire_amulet",
+                        "gem": "rs:sapphire",
+                        "level": 24,
+                        "xp": 65.0
+                    },
+                    {
+                        "product": "rs:emerald_amulet",
+                        "gem": "rs:emerald",
+                        "level": 31,
+                        "xp": 70.0
+                    },
+                    {
+                        "product": "rs:ruby_amulet",
+                        "gem": "rs:ruby",
+                        "level": 50,
+                        "xp": 85.0
+                    },
+                    {
+                        "product": "rs:diamond_amulet",
+                        "gem": "rs:diamond",
+                        "level": 70,
+                        "xp": 100.0
+                    },
+                    {
+                        "product": "rs:dragonstone_ammy",
+                        "gem": "rs:dragonstone",
+                        "level": 80,
+                        "xp": 150.0
+                    },
+                    {
+                        "product": "rs:onyx_amulet:6579",
+                        "gem": "rs:onyx",
+                        "level": 90,
+                        "xp": 165.0
+                    }
+                ],
+                "models": {
+                    "first": 164,
+                    "step": 6
+                },
+                "links": {
+                    "first": 166,
+                    "step": 6
+                },
+                "mouldText": 161,
+                "placeholder": "rs:unnamed_1685"
+            }
+        ],
+        "amounts": ["X", 10, 5, 1],
+        "ticks": 3
     }
 }
