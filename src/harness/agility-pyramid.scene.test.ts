@@ -4,6 +4,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { Conversation } from './util/conversation';
 
 const id = (key: string) => findItem(key)!.gameId;
 
@@ -191,14 +192,34 @@ describe('the Agility Pyramid', () => {
         expect(heard.filter(o => o.type === 'message.PlaySoundAtPosition').map(o => o.soundId)).toContain(1395);
     });
 
-    it('sells the pyramid top to Simon Templeton for 1,000 coins', async () => {
+    it('buys the pyramid top as Simon Templeton does: once he has had his say, 1,000 coins for it', async () => {
         await put(3346, 2827, 0);
+        const chat = new Conversation(player, time);
         const simon = (await player.look(8)).entities.find(entity => entity.type === 'npc' && entity.name === 'Simon Templeton');
         expect(simon).toBeDefined();
-        await clickInView(player, time, simon!.ref, 'Talk-to');
-        for (let tick = 0; tick < 10 && self().inventory.has(id('rs:pyramid_top')); tick++) {
+        const useTopOnSimon = async () => {
+            const slot = self().inventory.findIndex(id('rs:pyramid_top'));
+            await player.openTab(3);
             await time.advance(1);
-        }
+            await player.click(`item:${slot}`, 'Use');
+            await time.advance(1);
+            const row = (await player.menuFor(simon!.ref)).menu.find(each => each.option.startsWith('Use'))!;
+            await player.click(simon!.ref, row.option);
+        };
+        // Before he has explained himself, he will not take it (as recorded)
+        await useTopOnSimon();
+        await chat.until('Gimme a chat and lemme explain what these are all about first!');
+        expect(self().inventory.has(id('rs:pyramid_top'))).toBe(true);
+        await time.advance(1);
+        await chat.click('Click here to continue');
+        // His talk, as recorded, through to the end
+        await clickInView(player, time, simon!.ref, 'Talk-to');
+        const said = await chat.through([]);
+        expect(said.join(' ')).toContain("I'll give you 1000 coins for every artefact you get for me.");
+        expect(said.join(' ')).toContain('Good on ya, mate!');
+        // Now the top fetches its coins
+        await useTopOnSimon();
+        await chat.until('You hand over the artefact(s) and Simon hands you 1000 coins.');
         expect(self().inventory.has(id('rs:pyramid_top'))).toBe(false);
         expect(self().inventory.amount(id('rs:coins'))).toBe(1000);
     });
