@@ -20,8 +20,8 @@ const CUPBOARD_OPEN_TICKS = 300;
 /** human_openchest and human_closechest; cupboard_open and cupboard_close by their 435 ids. */
 const OPEN_ANIMATION = 536;
 const CLOSE_ANIMATION = 535;
-const CUPBOARD_OPEN_SOUND = 58;
-const CUPBOARD_CLOSE_SOUND = 57;
+const CUPBOARD_OPEN_SOUND = 'rs:sound/cupboard_open';
+const CUPBOARD_CLOSE_SOUND = 'rs:sound/cupboard_close';
 
 export const openBlackArmDoor: objectInteractionActionHandler = async ({ player, object }) => {
     if (!isBlackArm(player)) {

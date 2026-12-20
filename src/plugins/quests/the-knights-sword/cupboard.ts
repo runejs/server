@@ -21,8 +21,8 @@ const OPEN_TICKS = 300;
 const OPEN_ANIMATION = 536;
 const CLOSE_ANIMATION = 535;
 /** cupboard_open and cupboard_close by their 435 ids. */
-const OPEN_SOUND = 58;
-const CLOSE_SOUND = 57;
+const OPEN_SOUND = 'rs:sound/cupboard_open';
+const CLOSE_SOUND = 'rs:sound/cupboard_close';
 /** 2004scape's npc_find(coord, sir_vyvin, 1, 0): how near the player Vyvin catches them. */
 const VYVIN_SEES = 1;
 
