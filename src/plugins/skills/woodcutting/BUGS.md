@@ -22,8 +22,8 @@ drives the real client. What the old plugin got wrong, and what is fixed:
   `src/engine/world/config/item-ids.ts` list, where they point at 1363/1365, the battleaxes. Woodcutting now keeps
   its own cache-validated axe table (matching the `rs:*_axe` tags in `data/config/items/equipment/hatchets.json`):
   iron 1349, steel 1353, plus black (1361) and dragon (6739) with the 2006 levels (black 11, dragon 61 as of the
-  August 2006 speed buff). The global id list is being retired and is not touched; note that smithing's forging
-  table still reads the same wrong `itemIds.axes.iron`/`steel` entries, so it forges battleaxes where it means axes.
+  August 2006 speed buff). The global id list is being retired and is not touched. Smithing's forging table, which
+  forged battleaxes where it meant axes the same way, now names its products by key (`rs:iron_axe`, `rs:steel_axe`).
 
 - **Trees were listed twice and farming-patch trees were choppable.** Dramen and hollow trees had duplicate,
   disagreeing entries; the willow and oak farming-patch objects (8487, 8467) were in the choppable set via the
