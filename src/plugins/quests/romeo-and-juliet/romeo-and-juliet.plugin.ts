@@ -1,3 +1,4 @@
+import type { QuestVarps } from '@engine/config/quest-config';
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
@@ -10,7 +11,7 @@ import { ROMEO_AND_JULIET_JOURNAL } from './journal';
 import { talkToJuliet } from './juliet';
 import { talkToDraul, talkToPhillipa } from './juliets-house';
 import { talkToRomeo } from './romeo';
-import { CADAVA_POTION, QUEST_ID } from './stages';
+import { CADAVA_POTION, QUEST_ID, Stage } from './stages';
 
 /** 2009scape's CadavaPotionListener: the potion is for Juliet, not for drinking. */
 const drinkCadavaPotion: itemInteractionActionHandler = ({ player }) => {
@@ -21,6 +22,13 @@ const lookAtCadavaPotion: itemInteractionActionHandler = ({ player }) => {
     dialogue([player], [item => [CADAVA_POTION, `This looks very colourful.`]]);
 };
 
+/**
+ * The 2006 world's Juliet is 3323, shown as Juliet (637) or not at all by varbit 1838 (0 and 2 show her, 1 hides
+ * her): gone from her house while she lies in the crypt for this player, as 2009scape's JulietNPC hides her between
+ * the potion and the end. The world's older Juliet (637 itself) does not look at the varbit.
+ */
+const julietVarps: QuestVarps = quest => [{ varbit: 1838, value: !quest.complete && quest.progress === Stage.julietCrypt ? 1 : 0 }];
+
 export default {
     pluginId: 'rs:romeo_and_juliet_quest',
     quests: [
@@ -30,6 +38,7 @@ export default {
             name: 'Romeo & Juliet',
             points: 5,
             journalHandler: ROMEO_AND_JULIET_JOURNAL,
+            varps: julietVarps,
             onComplete: {
                 // Quest points are the only reward in 2004scape and 2009scape; 2004scape's scroll shows the potion
                 questCompleteWidget: {
