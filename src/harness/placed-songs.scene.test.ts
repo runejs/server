@@ -18,6 +18,9 @@ describe('songs placed by their unlock areas', () => {
         { place: 'the Elemental Workshop II', at: { x: 1950, y: 5150, level: 0 }, song: 'Prime Time' },
         { place: "the Mos Le'Harmless Cave", at: { x: 3800, y: 9440, level: 0 }, song: 'Little Cave of Horrors' },
         { place: 'the anger room', at: { x: 2980, y: 5215, level: 1 }, song: 'Wrath And Ruin' },
+        // Lost City 377's musicregion (May 2006)
+        { place: 'the way to the Underground Pass', at: { x: 2400, y: 3290, level: 0 }, song: 'Underground Pass' },
+        { place: 'the sea off the Piscatoris coast', at: { x: 2400, y: 3680, level: 0 }, song: 'Making Waves' },
     ];
 
     let scene: Scene;

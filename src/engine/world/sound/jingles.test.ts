@@ -91,12 +91,16 @@ describe('jingles', () => {
         });
 
         it("plays Slayer's, Farming's and Construction's second jingles at their 2006 unlocks", () => {
-            // Dark beasts (90) are in the 435 cache; molanisks (39) are not
-            expect(idOf(game.levelUp('slayer', 90))).toBe(62);
-            expect(idOf(game.levelUp('slayer', 39))).toBe(61);
-            // The scarecrow (23) unlocks; nothing does at 37, where OSRS plays the first jingle too
+            // Lost City 377's list, and cave horrors (58), which came after it; Lost City leaves dark beasts (90) out
+            expect(idOf(game.levelUp('slayer', 85))).toBe(62);
+            expect(idOf(game.levelUp('slayer', 58))).toBe(62);
+            expect(idOf(game.levelUp('slayer', 90))).toBe(61);
+            // Lost City's barley (3); OSRS's scarecrow (23) over Lost City; nothing at 37, where OSRS plays the first too
+            expect(idOf(game.levelUp('farming', 3))).toBe(11);
             expect(idOf(game.levelUp('farming', 23))).toBe(11);
             expect(idOf(game.levelUp('farming', 37))).toBe(10);
+            // Lost City's Smite (52)
+            expect(idOf(game.levelUp('prayer', 52))).toBe(56);
             // The one level OSRS plays Construction's second jingle at, of those captured
             expect(idOf(game.levelUp('construction', 40))).toBe(32);
             expect(idOf(game.levelUp('construction', 25))).toBe(31);
