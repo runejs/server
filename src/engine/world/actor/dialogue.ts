@@ -742,12 +742,24 @@ export async function dialogue(
 }
 
 /**
- * What each of an item's links makes, in the order its option row lists them: the "What would you like to make?"
- * chatboxes (303-306, 309) read Make 1, Make 5, Make 10 and Make X in the 435 client; the cooking one (307) Cook 1,
- * Cook 5, Cook X and Cook All.
+ * What a link makes, read from its own button text in the cache ("Make 10", "Make X", "Cook All"): the 435's
+ * chatboxes differ (303-306 offer Make 1/5/10/X, 309 Make 1/5/X/All, 307 Cook 1/5/X/All), so no list is kept here.
  */
-const makeAmounts = [1, 5, 10, 'X'];
-const cookAmounts = [1, 5, 'X', 'All'];
+/** "All": as many as the materials allow, each skill's loop stopping when they run out (Lost City's ^max_32bit_int). */
+const MAKE_ALL = 2 ** 31 - 1;
+
+const linkAmount = (widgetId: number, childId: number): number | 'X' | 'All' => {
+    const child = (filestore.widgetStore.decodeWidget(widgetId) as ParentWidget).children[childId] as { hintText?: string };
+    const amount = (child.hintText ?? '').split(' ').pop() ?? '';
+    if (amount === 'X' || amount === 'All') {
+        return amount;
+    }
+    const count = Number(amount);
+    if (!Number.isInteger(count) || count < 1) {
+        throw new Error(`Chatbox ${widgetId} link ${childId} reads "${child.hintText}", not an amount`);
+    }
+    return count;
+};
 const itemSelectionDialogues = {
     // 303-306 - what would you like to make?
     303: {
@@ -862,10 +874,10 @@ export async function itemSelectionDialogue(player: Player, type: 'COOKING' | 'M
         throw new Error('No item was chosen');
     }
     const itemId = items[choiceIndex].itemId;
-    const amount = (widgetId === 307 ? cookAmounts : makeAmounts)[options[choiceIndex].indexOf(childId as number)];
+    const amount = linkAmount(widgetId, childId as number);
     if (amount === 'All') {
-        // As many as the inventory holds of the item shown
-        return { itemId, amount: player.inventory.findAll(itemId).length };
+        // Lost City's skillmulti: ^max_32bit_int, the skill's own loop stopping when the materials run out
+        return { itemId, amount: MAKE_ALL };
     }
     if (typeof amount === 'number') {
         return { itemId, amount };

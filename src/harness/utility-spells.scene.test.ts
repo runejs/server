@@ -132,4 +132,63 @@ describe('the spells that are not for fighting', () => {
         expect(count('rs:unpowered_orb')).toBe(0);
         expect(count('rs:water_rune')).toBe(0);
     });
+
+    it('superheats iron ore alone into an iron bar, and tin ore into bronze', async () => {
+        give({ 'rs:nature_rune': 4, 'rs:fire_rune': 16, 'rs:iron_ore': 1, 'rs:tin_ore': 1, 'rs:copper_ore': 1 });
+        await castOn(21, 'rs:iron_ore');
+        expect(count('rs:iron_bar')).toBe(1);
+        expect(count('rs:steel_bar')).toBe(0);
+        await castOn(21, 'rs:tin_ore');
+        expect(count('rs:bronze_bar')).toBe(1);
+        expect(count('rs:tin_ore') + count('rs:copper_ore')).toBe(0);
+    });
+
+    it('puts the player back on the spellbook after a cast', async () => {
+        give({ 'rs:nature_rune': 1, 'rs:fire_rune': 5, 'rs:steel_platebody': 1 });
+        await castOn(26, 'rs:steel_platebody');
+        expect((await player.look(0)).interfaces.currentTab).toBe(MAGIC_TAB);
+    });
+
+    it('holds the caster five ticks after High Level Alchemy, dropping a cast clicked meanwhile', async () => {
+        give({ 'rs:nature_rune': 3, 'rs:fire_rune': 15, 'rs:steel_platebody': 2 });
+        const plates = () => count('rs:steel_platebody');
+        /** The spell picked and cast on a platebody, as the player clicks it: four ticks of clicking. */
+        const clickAlch = async () => {
+            await player.openTab(MAGIC_TAB);
+            await time.advance(1);
+            await player.click(`widget:${(SPELLBOOK << 16) | 26}`);
+            await time.advance(1);
+            await player.openTab(INVENTORY_TAB);
+            await time.advance(1);
+            const slot = self().inventory.findIndex(gameId('rs:steel_platebody'));
+            const menu = await player.menuFor(`item:${slot}`);
+            await player.click(`item:${slot}`, menu.menu.find(each => each.option.startsWith('Cast'))!.option);
+        };
+        await clickAlch();
+        for (let tick = 0; tick < 4 && plates() === 2; tick++) {
+            await time.advance(1);
+        }
+        expect(plates()).toBe(1);
+        const castTick = scene.world.currentTick;
+        // Clicked again at once, it lands while the caster is still held, and is dropped rather than kept
+        await clickAlch();
+        await time.advance(1);
+        expect(scene.world.currentTick - castTick).toBeLessThan(5);
+        await time.advance(6);
+        expect(plates()).toBe(1);
+        // How long a cast holds the caster: five ticks to the next (p_delay(3), recorded 5)
+        await clickAlch();
+        let held = -1;
+        for (let tick = 0; tick < 8 && held < 0; tick++) {
+            await time.advance(1);
+            if (plates() === 0) {
+                const cast = scene.world.currentTick;
+                while (self().delayManager.isDelayed()) {
+                    await time.advance(1);
+                }
+                held = scene.world.currentTick - cast;
+            }
+        }
+        expect(held).toBe(5);
+    });
 });
