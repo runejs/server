@@ -1,0 +1,384 @@
+import type { Npc } from '@engine/world/actor/npc';
+import { dealDamage } from '@plugins/combat/core/hits';
+import { data, puzzleOf, runOf, showRun, useRandom } from '@plugins/minigames/barrows/barrows';
+import type { BarrowsRun } from '@plugins/minigames/barrows/barrows-run';
+import type { Interfaces, PlayerChannel } from './player';
+import { Scene } from './scene';
+
+import type { Lockstep } from './time';
+
+/**
+ * The Barrows minigame through the client: digging into a mound, a brother rising from his sarcophagus for the player
+ * alone and laid to rest, the prayer the crypts drain, the stairs out, the hidden tunnel's crypt and its ladder, a run
+ * kept over a logout; in the tunnels, the doors the run opens, the chest-room door's puzzle (a wrong answer moves the
+ * doors, the right one opens the way), the chest bringing out the tunnel's brother, its loot and the collapse.
+ *
+ * The run is laid out by the scene, and the brothers are killed by it (combat is tested on its own), as an author
+ * arranging a scene; everything else is done through the client.
+ */
+const SPADE = 952;
+const INVENTORY_TAB = 3;
+const OVERLAY = 24;
+const VERAC_SARCOPHAGUS = 'object:6823@3573,9705';
+const VERAC_STAIRS = 'object:6707@3578,9703';
+const KARIL_SARCOPHAGUS = 'object:6822@3550,9682';
+const SE_LADDER = 'object:6712@3568,9678';
+const CHEST = 'object:10284@3551,9695';
+// The run's two open connections: m (rooms 8 and 5) and j (rooms 5 and 4, the chest room's door)
+const M_SOUTH = 'object:6728@3568,9684';
+const M_NORTH = 'object:6747@3568,9688';
+const M_LEAVES = [M_SOUTH, 'object:6747@3569,9684', M_NORTH, 'object:6728@3569,9688'];
+const J_EAST = 'object:6725@3562,9694';
+const J_WEST = 'object:6744@3558,9694';
+const J_LEAVES = [J_EAST, 'object:6744@3562,9695', J_WEST, 'object:6725@3558,9695'];
+
+/** A seeded random, so the run's rolls are the same every time. */
+const seeded = (seed: number) => {
+    let state = seed >>> 0;
+    return () => {
+        state = (state * 1664525 + 1013904223) >>> 0;
+        return state / 2 ** 32;
+    };
+};
+
+/** A run laid out for the scene: the tunnel under Karil's mound, the south-east ladder, the way to the chest. */
+const arrangedRun = (overrides: Partial<BarrowsRun> = {}): BarrowsRun => ({
+    killed: [],
+    tunnelCrypt: 'karil',
+    ladder: 3,
+    open: ['m', 'j'],
+    chestOpen: false,
+    looted: false,
+    puzzleSolved: false,
+    killCount: 0,
+    levelSum: 0,
+    ...overrides,
+});
+
+const visibleTexts = (views: Interfaces): string[] =>
+    Object.values(views.widgets)
+        .flat()
+        .filter(widget => widget?.visible && widget.text)
+        .map(widget => widget!.text!);
+
+const clickText = async (player: PlayerChannel, text: string): Promise<void> => {
+    const line = Object.values((await player.interfaces()).widgets)
+        .flat()
+        .find(widget => widget?.visible && widget.text === text);
+    if (!line) {
+        throw new Error(`No line on screen reads "${text}"`);
+    }
+    await player.click(line.ref);
+};
+
+const lastChat = async (player: PlayerChannel, count = 6): Promise<string[]> =>
+    (await player.look(1)).chat.slice(-count).map(line => line.text);
+
+/** Steps the clock a tick at a time until the client shows a screen, or gives up after `maxTicks`. */
+const untilScreen = async (player: PlayerChannel, time: Lockstep, screen: number, maxTicks = 12): Promise<boolean> => {
+    for (let tick = 0; tick < maxTicks; tick++) {
+        if ((await player.look(0)).interfaces.screen === screen) {
+            return true;
+        }
+        await time.advance(1);
+    }
+    return false;
+};
+
+/**
+ * Sends away the monsters the doors brought out for the scene's player: a hit closes the screen it lands on, the
+ * puzzle's too, and the puzzle is what is tested here (combat is tested on its own).
+ */
+const clearDoorSpawns = (scene: Scene): void => {
+    const owner = scene.world.findPlayer(scene.username)!;
+    for (const npc of scene.world.npcList) {
+        if (npc && npc.instanceId === owner.personalInstance.instanceId) {
+            npc.despawn();
+        }
+    }
+};
+
+/** Where a player stands, as a tile. */
+const tileOf = (scene: Scene) => {
+    const { x, y, level } = scene.world.findPlayer(scene.username)!.position;
+    return { x, y, level };
+};
+
+/** The brother risen for the scene's player, if he stands. */
+const risen = (scene: Scene, key: string): Npc | undefined => {
+    const owner = scene.world.findPlayer(scene.username)!;
+    return scene.world.npcList.find(npc => npc?.key === key && npc.instanceId === owner.personalInstance.instanceId) ?? undefined;
+};
+
+describe('the Barrows crypts', () => {
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+    const seen: Record<string, unknown> = {};
+    const owner = () => scene.world.findPlayer(scene.username)!;
+
+    beforeAll(async () => {
+        useRandom(seeded(5));
+        scene = await Scene.create({ seed: 95 });
+        scene.placePlayer({
+            at: { x: 3557, y: 3297 },
+            inventory: [SPADE],
+            skills: { prayer: 40, hitpoints: 99, defence: 99 },
+            settings: { autoRetaliateEnabled: false },
+        });
+        ({ player, time } = await scene.begin());
+        owner().savedMetadata.barrows = arrangedRun();
+        showRun(owner());
+        await player.openTab(INVENTORY_TAB);
+        await time.advance(2);
+
+        // Into Verac's crypt
+        await player.click('item:0', 'Dig');
+        await time.advance(3);
+        const look = await player.look(1);
+        seen.dug = { at: tileOf(scene), told: look.chat.some(line => line.text === data.messages.dig), overlay: look.interfaces.walkable };
+        const prayerBefore = owner().skills.prayer.level;
+        const underSince = scene.world.currentTick;
+
+        // Verac rises for the player alone, and is laid to rest
+        await player.walkTo(3575, 9706);
+        await time.advance(4);
+        await player.click(VERAC_SARCOPHAGUS, 'Search');
+        await time.advance(4);
+        const verac = risen(scene, data.brothers.verac.npc);
+        seen.rose = {
+            risen: Boolean(verac),
+            seenByPlayer: (await player.look(8)).entities.some(entity => entity.name === 'Verac the Defiled'),
+        };
+        if (verac) {
+            dealDamage(verac, { damage: 500, source: owner() });
+        }
+        await time.advance(8);
+        seen.laidToRest = {
+            killed: [...runOf(owner()).killed],
+            veracBit: ((await player.varp(data.varps.kills)).value >> data.brothers.verac.killedBit) & 1,
+        };
+        await player.click(VERAC_SARCOPHAGUS, 'Search');
+        await time.advance(3);
+        seen.searchedAgain = await lastChat(player);
+
+        // Once the drain's interval has passed underground: 8 points, and one for Verac
+        await time.advance(Math.max(1, data.prayerDrain.intervalTicks + 2 - (scene.world.currentTick - underSince)));
+        seen.prayer = { before: prayerBefore, after: owner().skills.prayer.level };
+
+        // Up the stairs to his mound
+        await player.walkTo(3578, 9704);
+        await time.advance(4);
+        await player.click(VERAC_STAIRS, 'Climb-up');
+        // The client loads the surface's map after the move
+        await time.advance(8);
+        seen.climbed = { at: tileOf(scene), overlay: (await player.look(0)).interfaces.walkable };
+
+        // Karil's mound hides the tunnel
+        await player.walkTo(3566, 3276);
+        await time.advance(20);
+        await player.click('item:0', 'Dig');
+        await time.advance(3);
+        await player.walkTo(3548, 9683);
+        await time.advance(4);
+        await player.click(KARIL_SARCOPHAGUS, 'Search');
+        await time.advance(4);
+        seen.question = visibleTexts(await player.interfaces());
+        await clickText(player, 'Click here to continue');
+        await time.advance(2);
+        await clickText(player, data.messages.tunnelYes);
+        await time.advance(3);
+        seen.tunnel = { at: tileOf(scene), overlay: (await player.look(0)).interfaces.walkable };
+
+        // The ladder leads back to Karil's crypt
+        await player.click(SE_LADDER, 'Climb-up');
+        await time.advance(5);
+        seen.ladder = tileOf(scene);
+
+        // A logout keeps the run
+        await scene.relog(time);
+        await time.advance(2);
+        seen.relogged = {
+            killed: [...runOf(owner()).killed],
+            veracBit: ((await player.varp(data.varps.kills)).value >> data.brothers.verac.killedBit) & 1,
+            overlay: (await player.look(0)).interfaces.walkable,
+        };
+    }, 600_000);
+
+    afterAll(async () => {
+        useRandom(Math.random);
+        await scene?.destroy();
+    });
+
+    it('digs into the crypt of the mound dug, under the overlay', () => {
+        expect(seen.dug).toEqual({ at: data.brothers.verac.crypt, told: true, overlay: OVERLAY });
+    });
+
+    it("raises the crypt's brother for the player, and once laid to rest he stays so", () => {
+        expect(seen.rose).toEqual({ risen: true, seenByPlayer: true });
+        expect(seen.laidToRest).toEqual({ killed: ['verac'], veracBit: 1 });
+        expect(seen.searchedAgain).toContain(data.messages.nothing);
+    });
+
+    it('drains prayer by 8 and one more for each brother laid to rest', () => {
+        const { before, after } = seen.prayer as { before: number; after: number };
+        expect(before - after).toBe(9);
+    });
+
+    it('climbs out to the mound, the overlay gone', () => {
+        expect(seen.climbed).toEqual({ at: data.brothers.verac.surface, overlay: null });
+    });
+
+    it("asks before the hidden tunnel, and goes down at the run's ladder", () => {
+        expect(seen.question).toContain(data.messages.tunnelQuestion);
+        expect(seen.tunnel).toEqual({ at: data.tunnel.ladders[3].landing, overlay: OVERLAY });
+    });
+
+    it('climbs the ladder back to the crypt that hid the tunnel', () => {
+        expect(seen.ladder).toEqual(data.brothers.karil.crypt);
+    });
+
+    it('keeps the run over a logout', () => {
+        expect(seen.relogged).toEqual({ killed: ['verac'], veracBit: 1, overlay: OVERLAY });
+    });
+});
+
+describe('the Barrows tunnels', () => {
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+    const seen: Record<string, unknown> = {};
+    const jingles: number[] = [];
+    const owner = () => scene.world.findPlayer(scene.username)!;
+
+    beforeAll(async () => {
+        useRandom(seeded(9));
+        scene = await Scene.create({ seed: 96 });
+        scene.placePlayer({
+            at: { x: 3568, y: 9683, level: 0 },
+            skills: { prayer: 99, hitpoints: 99, defence: 99 },
+            settings: { autoRetaliateEnabled: false },
+        });
+        ({ player, time } = await scene.begin());
+        owner().savedMetadata.barrows = arrangedRun({ killed: ['verac'] });
+        showRun(owner());
+        const actor = owner();
+        const playQuickSong = actor.outgoingPackets.playQuickSong.bind(actor.outgoingPackets);
+        actor.outgoingPackets.playQuickSong = (id: number, lengthMs: number) => {
+            jingles.push(id);
+            playQuickSong(id, lengthMs);
+        };
+        await time.advance(2);
+
+        // The doors the run opens offer Open, the others nothing; an open one is passed
+        seen.doorsOffered = (await player.map(14)).legend
+            .filter(entry => entry.name === 'Door' && entry.options.includes('Open'))
+            .map(entry => entry.ref);
+        await player.click(M_SOUTH, 'Open');
+        await time.advance(3);
+        seen.passed = tileOf(scene);
+
+        // Along the corridor and through room 5 to the chest room's door, where the puzzle asks
+        await player.walkTo(3568, 9688);
+        await time.advance(5);
+        await player.click(M_NORTH, 'Open');
+        await time.advance(3);
+        await player.walkTo(3563, 9694);
+        await time.advance(10);
+        await player.click(J_EAST, 'Open');
+        await time.advance(3);
+        // The puzzle door is clicked from two tiles off: the camera cannot point at a door on the player's own tile
+        await player.walkTo(3560, 9694);
+        await time.advance(6);
+        clearDoorSpawns(scene);
+        await time.advance(1);
+        await player.click(J_WEST, 'Open');
+        const shown = await untilScreen(player, time, data.puzzle.widget);
+        const asked = puzzleOf(owner());
+        seen.puzzle = { shown, asked: Boolean(asked), told: (await lastChat(player)).includes(data.messages.puzzleLocked) };
+
+        // A wrong answer moves the doors
+        if (asked) {
+            const wrong = data.puzzle.answers[asked.answers.findIndex(model => model !== asked.right)];
+            await player.click(`widget:${(data.puzzle.widget << 16) | wrong}`);
+            await time.advance(3);
+        }
+        seen.wrong = { told: (await lastChat(player)).includes(data.messages.puzzleWrong), at: tileOf(scene) };
+
+        // Asked again (the doors put back as the scene needs them), the right answer opens the way
+        owner().savedMetadata.barrows = { ...runOf(owner()), open: ['m', 'j'] };
+        showRun(owner());
+        await player.walkTo(3560, 9694);
+        await time.advance(4);
+        clearDoorSpawns(scene);
+        await time.advance(1);
+        await player.click(J_WEST, 'Open');
+        await untilScreen(player, time, data.puzzle.widget);
+        const again = puzzleOf(owner());
+        if (again) {
+            const right = data.puzzle.answers[again.answers.indexOf(again.right)];
+            await player.click(`widget:${(data.puzzle.widget << 16) | right}`);
+            await time.advance(3);
+        }
+        seen.right = { told: (await lastChat(player)).includes(data.messages.puzzleSolved), at: tileOf(scene) };
+
+        // The chest brings out the tunnel's brother; looted, the tunnels collapse
+        await player.walkTo(3553, 9694);
+        await time.advance(5);
+        await player.click(CHEST, 'Open');
+        await time.advance(6);
+        const karil = risen(scene, data.brothers.karil.npc);
+        seen.opened = { chestBit: ((await player.varp(data.varps.kills)).value >> data.tunnel.chest.bit) & 1, karil: Boolean(karil) };
+        if (karil) {
+            dealDamage(karil, { damage: 500, source: owner() });
+        }
+        await time.advance(8);
+        const before = owner().inventory.items.filter(Boolean).length;
+        await player.click(CHEST, 'Search');
+        await time.advance(3);
+        seen.looted = {
+            killed: [...runOf(owner()).killed].sort(),
+            looted: runOf(owner()).looted,
+            rewards: owner().inventory.items.filter(Boolean).length - before,
+            jingle: jingles.includes(77),
+        };
+        const hitpoints = owner().skills.hitpoints.level;
+        await time.advance(data.collapse.everyTicks + 2);
+        seen.collapse = { before: hitpoints, after: owner().skills.hitpoints.level };
+    }, 600_000);
+
+    afterAll(async () => {
+        useRandom(Math.random);
+        await scene?.destroy();
+    });
+
+    it('offers Open only on the doors the run opens, and passes them', () => {
+        // In view: the m corridor's four leaves and the j corridor's four; the shut o and h doors offer nothing
+        expect([...(seen.doorsOffered as string[])].sort()).toEqual([...M_LEAVES, ...J_LEAVES].sort());
+        expect(seen.passed).toEqual({ x: 3568, y: 9684, level: 0 });
+    });
+
+    it("locks the chest room's door with the puzzle", () => {
+        expect(seen.puzzle).toEqual({ shown: true, asked: true, told: true });
+    });
+
+    it('moves the doors on a wrong answer, and opens the way on the right one', () => {
+        expect(seen.wrong).toEqual({ told: true, at: { x: 3558, y: 9694, level: 0 } });
+        expect(seen.right).toEqual({ told: true, at: { x: 3557, y: 9694, level: 0 } });
+    });
+
+    it("brings out the tunnel's brother when the chest opens", () => {
+        expect(seen.opened).toEqual({ chestBit: 1, karil: true });
+    });
+
+    it('gives a roll and one per brother laid to rest, plays the jingle, and the tunnels collapse', () => {
+        const looted = seen.looted as { killed: string[]; looted: boolean; rewards: number; jingle: boolean };
+        expect(looted.killed).toEqual(['karil', 'verac']);
+        expect(looted.looted).toBe(true);
+        expect(looted.rewards).toBeGreaterThanOrEqual(1);
+        expect(looted.rewards).toBeLessThanOrEqual(3);
+        expect(looted.jingle).toBe(true);
+        const { before, after } = seen.collapse as { before: number; after: number };
+        expect(after).toBeLessThan(before);
+    });
+});

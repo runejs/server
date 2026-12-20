@@ -10,6 +10,12 @@ jest.mock('@server/game/game-server', () => ({
     },
 }));
 
+// A chunk asks the world to load its map square; the tests give it the squares themselves
+jest.mock('@engine/world', () => ({ activeWorld: { chunkManager: { registerMapRegion: () => undefined } } }));
+// Collision needs an object's config; where the object is registered does not
+jest.mock('@engine/config/config-handler', () => ({ findObject: () => null }));
+
+import { Position } from '@engine/world/position';
 import { ChunkManager } from './chunk-manager';
 
 describe('a map square the cache does not have', () => {
@@ -35,5 +41,38 @@ describe('a map square the cache does not have', () => {
         chunks.registerMapRegion(50, 50);
         chunks.registerMapRegion(50, 50);
         expect(getMapFile).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe('where a map object is registered', () => {
+    /** A map square's tile settings, every tile 0 but those given, as [level, localX, localY, settings]. */
+    const settings = (flags: [number, number, number, number][]): number[][][] => {
+        const levels = [0, 1, 2, 3].map(() => Array.from({ length: 64 }, () => new Array(64).fill(0)));
+        for (const [level, x, y, value] of flags) {
+            levels[level][x][y] = value;
+        }
+        return levels;
+    };
+    const door = (level: number) => ({ objectId: 6728, x: 3568, y: 9684, level, type: 0, orientation: 3 });
+    const mapFile = (flags: [number, number, number, number][]) => ({ regionX: 55, regionY: 151, tileSettings: settings(flags) });
+    const found = (chunks: ChunkManager, level: number) => {
+        const at = new Position(3568, 9684, level);
+        return chunks.getChunkForWorldPosition(at).getFilestoreLandscapeObject(6728, at);
+    };
+
+    it('stays on its own level when only another level carries the bridge flag (the Barrows tunnels, flagged on level 0)', () => {
+        const chunks = new ChunkManager();
+        chunks.registerObjects([door(0)] as never, mapFile([[0, 48, 20, 6]]) as never);
+        expect(found(chunks, 0)).not.toBeNull();
+        const crypt = new ChunkManager();
+        crypt.registerObjects([door(3)] as never, mapFile([[0, 48, 20, 6]]) as never);
+        expect(found(crypt, 3)).not.toBeNull();
+    });
+
+    it('goes a level down under a bridge on level 1, as the client places it', () => {
+        const chunks = new ChunkManager();
+        chunks.registerObjects([door(1)] as never, mapFile([[1, 48, 20, 2]]) as never);
+        expect(found(chunks, 0)).not.toBeNull();
+        expect(found(chunks, 1)).toBeNull();
     });
 });
