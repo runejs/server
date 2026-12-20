@@ -1,5 +1,6 @@
 import EventEmitter from 'events';
 import type { AddressInfo, Socket } from 'net';
+import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
 import type { EquipmentChangeType } from '@engine/action/pipe/equipment-change.action';
 import type { PlayerCommandActionHook } from '@engine/action/pipe/player-command.action';
 import { regionChangeActionFactory } from '@engine/action/pipe/region-change.action';
@@ -177,6 +178,8 @@ export class Player extends Actor {
     public skullIcon: number = -1;
     public sessionMetadata: { [key: string]: any } = {};
     public quests: PlayerQuest[] = [];
+    /** The stance a script has put on (a log balance's walk), sent over the weapon's; null when none. */
+    public stanceOverride: number[] | null = null;
     public musicTracks: Array<number> = [0, 400, 547, 321];
     public achievements: string[] = [];
     public friendsList: string[] = [];
@@ -598,7 +601,7 @@ export class Player extends Actor {
     }
 
     public async tick(): Promise<void> {
-        super.tick();
+        await super.tick();
         this.updateRunEnergy();
 
         return new Promise<void>(resolve => {
@@ -1047,21 +1050,32 @@ export class Player extends Actor {
     }
 
     /**
-     * Moves the player along a straight line to a tile over `cycles` client cycles (30 to a tick), facing one way, as
-     * a jump or a knockback does: the client glides them, and the server has them on the end tile at once.
+     * Moves the player along a straight line to a tile, facing one way, as a jump or a knockback does: the client
+     * glides them, and the server has them on the end tile at once. The glide ends `cycles` client cycles (30 to a
+     * tick) from now and starts `startCycle` cycles from now (2004Scape's exactmove start and end cycles), so an
+     * animation can play before the body moves.
      */
-    public exactMove(to: Position, cycles: number, direction: 0 | 1 | 2 | 3, withinArena: boolean = false): void {
+    public exactMove(to: Position, cycles: number, direction: 0 | 1 | 2 | 3, withinArena: boolean = false, startCycle: number = 0): void {
         const from = this.position;
         this.updateFlags.exactMove = {
             startX: from.x,
             startY: from.y,
             endX: to.x,
             endY: to.y,
-            startCycle: 0,
-            endCycle: Math.max(1, cycles),
+            startCycle: Math.max(0, startCycle),
+            endCycle: Math.max(startCycle + 1, cycles),
             direction,
         };
         this.jumpTo(to, withinArena);
+    }
+
+    /**
+     * Puts on a stance a script chose (sync/stance.ts's `scriptedStance`), over the weapon's and an NPC form's, or
+     * takes it off with null: the appearance is sent again either way.
+     */
+    public overrideStance(stance: readonly number[] | null): void {
+        this.stanceOverride = stance ? [...stance] : null;
+        this.updateFlags.appearanceUpdateRequired = true;
     }
 
     /**

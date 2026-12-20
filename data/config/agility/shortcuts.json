@@ -1,0 +1,86 @@
+{
+    "___source": "2004scape's skill_agility/scripts/shortcuts.rs2 and areas/area_yanille/scripts/agility_dungeon.rs2 for how each shortcut works; their objects where the 435 map has them (some under newer ids: the Falador wall 11844, the stiles 993, 7527, 12982). Levels and XP the OSRS wiki's 'Shortcuts' where it disagrees with 2004scape: the Falador wall 0.5 XP (2004scape 12.5), the Karamja stepping stones 30 (2004scape none), Yanille's ledge 22 (22.5) and pipe 0 (7.5), its rubble 6 (5.5). The Shilo log is 2004scape's alone (the wiki does not list it). Lost City 377 (May 2006, content-377 scripts/skill_agility/scripts/shortcuts.rs2) for what came after 2004scape: the Falador wall crossed either way, the underwall tunnels (Falador 26, Varrock-Edgeville 21) and the sounds. Lost City's broken fence (9299, 29) east of Lumbridge is left out: the 435 map has no such fence there.",
+    "faladorWall": {
+        "level": 5,
+        "xp": 0.5
+    },
+    "yanilleRocks": {
+        "level": 5,
+        "xp": 25
+    },
+    "coalTrucksLog": {
+        "level": 20,
+        "xp": 8.5
+    },
+    "shiloLog": {
+        "xp": 4,
+        "failXp": 2
+    },
+    "ropeswings": {
+        "level": 10,
+        "xp": 3,
+        "swings": [
+            {
+                "object": "rs:object/2322",
+                "start": [2709, 3209, 0],
+                "end": [2704, 3209, 0],
+                "direction": 3,
+                "noLevel": false
+            },
+            {
+                "object": "rs:object/2323",
+                "start": [2705, 3205, 0],
+                "end": [2709, 3205, 0],
+                "direction": 1,
+                "noLevel": true
+            },
+            {
+                "object": "rs:object/2324",
+                "start": [2511, 3091, 0],
+                "end": [2511, 3096, 0],
+                "direction": 0,
+                "noLevel": false
+            }
+        ]
+    },
+    "monkeybars": {
+        "xp": 20,
+        "bars": [
+            {
+                "object": "rs:object/2320",
+                "level": 15,
+                "start": [3120, 9964, 0],
+                "end": [3121, 9969, 0],
+                "lowFail": 256,
+                "highFail": 512,
+                "exemptY": 9969
+            },
+            {
+                "object": "rs:object/2321",
+                "level": 57,
+                "start": [2598, 9489, 0],
+                "end": [2599, 9494, 0],
+                "lowFail": 36,
+                "highFail": 330,
+                "exemptY": 9489
+            }
+        ]
+    },
+    "karamjaStones": {
+        "level": 30,
+        "xp": 3,
+        "failXp": 1
+    },
+    "yanillePipe": {
+        "level": 49,
+        "xp": 0
+    },
+    "yanilleLedge": {
+        "level": 40,
+        "xp": 22
+    },
+    "yanilleRubble": {
+        "level": 67,
+        "xp": 6
+    }
+}

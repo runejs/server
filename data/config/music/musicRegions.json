@@ -1282,7 +1282,7 @@
             "songId": 544,
             "songName": "Making Waves",
             "musicTabButtonId": 420,
-            "regionIds": [9272, 9528, 9273]
+            "regionIds": [9272, 9528, 9273, 9529]
         },
         {
             "songId": 559,
@@ -1420,7 +1420,7 @@
             "songId": 10,
             "songName": "Moody",
             "musicTabButtonId": 111,
-            "regionIds": [9523, 9779, 12600]
+            "regionIds": [9779, 12600]
         },
         {
             "songId": 48,
@@ -2314,7 +2314,7 @@
             "songId": 323,
             "songName": "Underground Pass",
             "musicTabButtonId": 157,
-            "regionIds": [9622, 9621]
+            "regionIds": [9622, 9621, 9523]
         },
         {
             "songId": 131,

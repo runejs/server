@@ -144,11 +144,11 @@ export class ChunkManager {
             const localX = object.x - mapWorldPositionX;
             const localY = object.y - mapWorldPositionY;
 
-            for (let level = 3; level >= 0; level--) {
-                if ((mapFile.tileSettings[level][localX][localY] & 0x2) === 2) {
-                    // Object is on or underneath a bridge tile and needs to move down one level
-                    position.move(object.x, object.y, object.level - 1);
-                }
+            // An object over a bridge belongs a level down, as the client places its collision: only level 1's bridge
+            // flag says so (the client's tile_flags[1]); the same flag on another level is something else (the Barrows
+            // tunnels carry it on level 0, and lowering by it put their doors on level -1, where nothing found them)
+            if ((mapFile.tileSettings[1][localX][localY] & 0x2) === 2) {
+                position.move(object.x, object.y, object.level - 1);
             }
 
             this.getChunkForWorldPosition(position).setFilestoreLandscapeObject(object);

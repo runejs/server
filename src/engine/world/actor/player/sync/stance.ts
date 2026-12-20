@@ -25,3 +25,10 @@ export const stanceAnimations = (weapon: WeaponAnimations | undefined): number[]
     }
     return stance;
 };
+
+/**
+ * A stance a script puts on for a while (2004Scape's `bas_set`): its ready animation at rest and one gait for every
+ * direction and for running, as `~set_readywalk_bas` and `~set_readywalkturn_bas` set them for a log balance or a
+ * sidestep along a ledge. The turn on the spot is the gait unless given.
+ */
+export const scriptedStance = (ready: number, walk: number, turn: number = walk): number[] => [ready, turn, walk, walk, walk, walk, walk];
