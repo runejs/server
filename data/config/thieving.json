@@ -643,5 +643,138 @@
         }
     ],
     "lootedChest": "rs:object/2572",
-    "openChest": "rs:object/2574"
+    "openChest": "rs:object/2574",
+    "lockedDoors": {
+        "___source": "Lost City 377's locked_door.dbrow and locked_door.rs2 for which doors, their open leaves, sides and lines; the OSRS wiki's Jagex success charts (low/high out of 256) for the rates, where Lost City rolls a flat 50% it calls arbitrary. The north East Ardougne door has no chart, so it takes the south's. The traps (Ross's house, the Chaos Druid tower, Ardougne Castle) are the OSRS wiki's rolls; their line is ours.",
+        "messages": {
+            "attempt": "You attempt to pick the lock.",
+            "fail": "You fail to pick the lock.",
+            "success": "You manage to pick the lock.",
+            "locked": "This door is locked.",
+            "through": "You go through the door.",
+            "unlocked": "The door is already unlocked.",
+            "trap": "You have activated a trap on the lock."
+        },
+        "sounds": {
+            "locked": "rs:sound/locked",
+            "door": "rs:sound/door_open",
+            "gate": "rs:sound/grate_open"
+        },
+        "doors": [
+            {
+                "object": 2550,
+                "at": [[2674, 3305, 0]],
+                "level": 1,
+                "xp": 3.8,
+                "chance": [32, 250],
+                "leaf": 2055,
+                "place": "East Ardougne, north door"
+            },
+            {
+                "object": 2551,
+                "at": [[2674, 3304, 0]],
+                "level": 16,
+                "xp": 15,
+                "chance": [32, 250],
+                "leaf": 2055,
+                "place": "East Ardougne, south door (nature rune chest)"
+            },
+            {
+                "object": 2552,
+                "at": [[2655, 9715, 0]],
+                "level": 31,
+                "xp": 25,
+                "chance": [16, 100],
+                "leaf": 1562,
+                "gate": true,
+                "mirror": true,
+                "place": "Ardougne Sewers gate"
+            },
+            {
+                "object": 2553,
+                "at": [[2655, 9714, 0]],
+                "level": 31,
+                "xp": 25,
+                "chance": [16, 100],
+                "leaf": 1563,
+                "gate": true,
+                "place": "Ardougne Sewers gate"
+            },
+            {
+                "object": 2554,
+                "at": [[2565, 3356, 0]],
+                "level": 46,
+                "xp": 37.5,
+                "chance": [8, 75],
+                "leaf": 2055,
+                "trap": {
+                    "chance": [220, 280],
+                    "percent": 6,
+                    "of": "current"
+                },
+                "place": "Chaos Druid tower"
+            },
+            {
+                "object": 2555,
+                "at": [[2572, 3288, 1], [2572, 3305, 1]],
+                "level": 61,
+                "xp": 50,
+                "chance": [4, 40],
+                "leaf": 2001,
+                "trap": {
+                    "chance": [200, 270],
+                    "percent": 10,
+                    "of": "max"
+                },
+                "place": "Ardougne Castle, south wing"
+            },
+            {
+                "object": 2556,
+                "at": [[2610, 3316, 0]],
+                "level": 13,
+                "xp": 15,
+                "chance": [3, 38],
+                "leaf": 2001,
+                "trap": {
+                    "chance": [30, 250],
+                    "percent": 10,
+                    "of": "current",
+                    "above": 10
+                },
+                "place": "Ross's house"
+            },
+            {
+                "object": 2557,
+                "at": [[3190, 3957, 0], [3191, 3963, 0]],
+                "level": 23,
+                "xp": 22.5,
+                "chance": [24, 175],
+                "leaf": 1541,
+                "tool": "rs:lockpick",
+                "place": "Magic axe hut"
+            },
+            {
+                "object": 2558,
+                "at": [[3041, 3959, 0], [3044, 3956, 0]],
+                "level": 39,
+                "xp": 35,
+                "chance": [12, 87],
+                "leaf": 2055,
+                "tool": "rs:lockpick",
+                "inversed": true,
+                "place": "Pirates' hideout"
+            },
+            {
+                "object": 2559,
+                "at": [[2601, 9482, 0]],
+                "level": 82,
+                "xp": 50,
+                "chance": [4, 40],
+                "leaf": 2070,
+                "tool": "rs:lockpick",
+                "inversed": true,
+                "place": "Yanille agility dungeon"
+            }
+        ]
+    }
 }
