@@ -1,4 +1,5 @@
 import { Scene } from './scene';
+import type { Lockstep } from './time';
 import { shortcutUser } from './util/use-shortcut';
 
 /**
@@ -9,12 +10,16 @@ describe('the 2005 and 2006 agility shortcuts', () => {
     let scene: Scene;
     let shortcut: ReturnType<typeof shortcutUser>['shortcut'];
     let seen: ReturnType<typeof shortcutUser>['seen'];
+    let user: ReturnType<typeof shortcutUser>;
+    let time: Lockstep;
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 95 });
         scene.placePlayer({ at: { x: 3240, y: 3337 }, skills: { agility: 99, hitpoints: 99 } });
-        const { player, time } = await scene.begin();
-        ({ shortcut, seen } = shortcutUser(scene, player, time));
+        const begun = await scene.begin();
+        time = begun.time;
+        user = shortcutUser(scene, begun.player, time);
+        ({ shortcut, seen } = user);
         await time.advance(2);
     }, 180_000);
 
@@ -83,6 +88,48 @@ describe('the 2005 and 2006 agility shortcuts', () => {
         expect(seen.animations.filter(id => id === 749)).toHaveLength(2);
         expect(seen.sounds.filter(id => id === 2489)).toHaveLength(2);
         expect(await shortcut([2698, 9500], 5099, [2698, 9498], 'Squeeze-through', [2698, 9492])).toBeCloseTo(8.5);
+    });
+
+    it('keeps the Fremennik strange floor to 81 and the crevice to 62, as Jagex listed them in October 2006', async () => {
+        const { self, put, use } = user;
+        for (const list of Object.values(seen)) {
+            list.length = 0;
+        }
+        self().skills.setLevel('agility', 80);
+        await put([2777, 10003]);
+        await use(9326, [2774, 10003], 'Jump-over');
+        await time.advance(6);
+        expect(seen.messages).toContain('You need an Agility level of 81 to use this shortcut.');
+        self().skills.setLevel('agility', 61);
+        await put([2735, 10008]);
+        await use(9321, [2734, 10008], 'Squeeze-through');
+        await time.advance(6);
+        expect(seen.messages).toContain('You need an Agility level of 62 to use this shortcut.');
+        self().skills.setLevel('agility', 99);
+    });
+
+    it("climbs Trollheim's very easy rocks as recorded, or falls back hurt", async () => {
+        const { self, put, use, where } = user;
+        await put([2886, 3683]);
+        for (const list of Object.values(seen)) {
+            list.length = 0;
+        }
+        const before = self().skills.agility.exp;
+        await use(3803, [2885, 3683], 'Climb');
+        for (let tick = 0; tick < 10 && where() === '2886,3683,0'; tick++) {
+            await time.advance(1);
+        }
+        await time.advance(4);
+        if (where() === '2884,3683,0') {
+            // The climb down (740), and 1 XP
+            expect(seen.animations).toContain(740);
+            expect(self().skills.agility.exp - before).toBeCloseTo(1);
+        } else {
+            // The recorded fall (739), two tiles back, hurt
+            expect(where()).toBe('2888,3683,0');
+            expect(seen.animations).toContain(739);
+            expect(seen.messages).toContain('You fall and hurt yourself.');
+        }
     });
 
     it("climbs over Cairn Isle's rock slide", async () => {

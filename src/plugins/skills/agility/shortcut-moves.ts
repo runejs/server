@@ -14,6 +14,8 @@ import { Glide, LOG_BALANCE, Sound, pDelay, tick, walkOver, walkOverTo } from '.
 export const Seq = {
     FENCE_JUMP: 1995,
     HURDLE_JUMP: 1603,
+    CLIMB_DOWN_ROCKS: 740,
+    CLIMB_FALL: 739,
     PIPE: 749,
     CLIMB_ROCKS: 1148,
     STONE_LEAP: 769,
