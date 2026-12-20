@@ -1,0 +1,4 @@
+[
+    { "item": "rs:phoenix_crossbow", "amount": 1, "spawn_x": 3243, "spawn_y": 3383, "spawn_level": 1, "instance": "global" },
+    { "item": "rs:phoenix_crossbow", "amount": 1, "spawn_x": 3245, "spawn_y": 3385, "spawn_level": 1, "instance": "global" }
+]

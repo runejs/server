@@ -6,6 +6,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { Mood } from '@plugins/quests/mesanim';
+import { skinPasteOption } from '@plugins/quests/prince-ali-rescue/disguise';
 import { coinsHeld, payCoins, takeItems } from '@plugins/travel/fare';
 import { BLUE_DYE, RED_DYE, YELLOW_DYE } from './dyes';
 
@@ -16,7 +17,7 @@ import { BLUE_DYE, RED_DYE, YELLOW_DYE } from './dyes';
  *
  * Only her dyes and small talk are here. Prince Ali Rescue's skin paste is that quest's: 2004scape offers
  * "Could you think of a way to make skin paste?" first in her menu while %princequest is between
- * ^prince_spoken_osman and ^prince_saved. When that quest is built, `topics` is where the option goes.
+ * ^prince_spoken_osman and ^prince_saved, and `topics` puts that quest's option there.
  */
 
 const CAULDRON = new Position(3085, 3258, 0);
@@ -156,6 +157,7 @@ const fine = (player: Player, npc: Npc): DialogueTree => {
 /** Her menu. Prince Ali Rescue's skin paste goes first, for a player part-way through it (see above). */
 const topics = (player: Player, npc: Npc): DialogueTree => [
     options => [
+        ...skinPasteOption(player),
         `What could you make for me?`,
         [
             player => [Mood.quiz, `What could you make for me?`],
