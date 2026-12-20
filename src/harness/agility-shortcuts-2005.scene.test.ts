@@ -8,12 +8,13 @@ import { shortcutUser } from './util/use-shortcut';
 describe('the 2005 and 2006 agility shortcuts', () => {
     let scene: Scene;
     let shortcut: ReturnType<typeof shortcutUser>['shortcut'];
+    let seen: ReturnType<typeof shortcutUser>['seen'];
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 95 });
         scene.placePlayer({ at: { x: 3240, y: 3337 }, skills: { agility: 99, hitpoints: 99 } });
         const { player, time } = await scene.begin();
-        ({ shortcut } = shortcutUser(scene, player, time));
+        ({ shortcut, seen } = shortcutUser(scene, player, time));
         await time.advance(2);
     }, 180_000);
 
@@ -27,6 +28,9 @@ describe('the 2005 and 2006 agility shortcuts', () => {
 
     it("jumps Varrock's south fence", async () => {
         expect(await shortcut([3240, 3336], 9300, [3240, 3335], 'Jump-over', [3240, 3333])).toBe(0);
+        // The run-up (1995, jump_blades) and then the hurdle over (1603), as recorded
+        expect(seen.animations).toEqual(expect.arrayContaining([1995, 1603]));
+        expect(seen.sounds).toContain(2464);
     });
 
     it("jumps Burgh de Rott's low fence", async () => {
@@ -42,7 +46,8 @@ describe('the 2005 and 2006 agility shortcuts', () => {
     });
 
     it("scrambles over Trollheim's easy rocks", async () => {
-        expect(await shortcut([2872, 3671], 9303, [2871, 3671], 'Climb', [2869, 3671])).toBe(0);
+        // 8 XP, as recorded on ordinary worlds
+        expect(await shortcut([2872, 3671], 9303, [2871, 3671], 'Climb', [2869, 3671])).toBeCloseTo(8);
     });
 
     it("crosses Brimhaven dungeon's stepping stones", async () => {
@@ -51,14 +56,31 @@ describe('the 2005 and 2006 agility shortcuts', () => {
 
     it("walks East Ardougne's log", async () => {
         expect(await shortcut([2598, 3336], 9328, [2599, 3336], 'Walk-across', [2602, 3336])).toBeCloseTo(4);
+        // log_balance with each tick's two tiles, as recorded
+        expect(seen.sounds.filter(id => id === 2470)).toHaveLength(2);
     });
 
     it("climbs the Slayer Tower's spiked chain", async () => {
-        expect(await shortcut([3422, 3551], 9319, [3422, 3550], 'Climb-up', [3422, 3551, 1])).toBe(0);
+        // The reach and 3 XP, as recorded
+        expect(await shortcut([3422, 3551], 9319, [3422, 3550], 'Climb-up', [3422, 3551, 1])).toBeCloseTo(3);
+        expect(seen.animations).toContain(828);
+    });
+
+    it("climbs back down the Slayer Tower's spiked chain, reaching (828) as for up", async () => {
+        expect(await shortcut([3422, 3551, 1], 9320, [3422, 3550], 'Climb-down', [3422, 3551, 0])).toBeCloseTo(3);
+        expect(seen.animations).toContain(828);
+        expect(seen.animations).not.toContain(827);
+    });
+
+    it("leaps the Lumbridge Swamp Caves' stones: onto the stone, and off it four ticks later", async () => {
+        expect(await shortcut([3221, 9557], 5949, [3221, 9554], 'Jump-across', [3221, 9552])).toBeCloseTo(3);
+        expect(seen.animations.filter(id => id === 769)).toHaveLength(2);
+        expect(seen.messages).toContain('You leap across with a mighty leap!');
     });
 
     it("climbs over Cairn Isle's rock slide", async () => {
-        expect(await shortcut([2795, 2979], 2231, [2794, 2979], 'Climb', [2791, 2979])).toBe(0);
+        // XP as the slide ends (recorded; Lost City's 1)
+        expect(await shortcut([2795, 2979], 2231, [2794, 2979], 'Climb', [2791, 2979])).toBeCloseTo(1);
     });
 
     it("squeezes through the Salve's north railing", async () => {

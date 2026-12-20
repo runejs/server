@@ -15,6 +15,7 @@ import {
     squeezePipe,
     squeezeRailing,
     towards,
+    walkUpTo,
 } from './shortcut-moves';
 
 /**
@@ -108,7 +109,7 @@ const gnomeRocks = ({ player, position }: ObjectInteractionAction) => {
     });
 };
 
-/** Trollheim's easy scramble (41): three tiles across the rocks in one climb, done four ticks later. */
+/** Trollheim's easy scramble (41): three tiles across the rocks in one climb, done and paid four ticks later (recorded). */
 const trollheimRocks = ({ player, position }: ObjectInteractionAction) => {
     if (!hasAgility(player, 41)) {
         return;
@@ -117,24 +118,43 @@ const trollheimRocks = ({ player, position }: ObjectInteractionAction) => {
         const way = player.position.x > position.x ? -1 : 1;
         const { x, y, level: z } = player.position;
         player.playAnimation({ id: Seq.CLIMB_ROCKS, delay: 10 });
-        player.playSound(Sound.CLIMBING_LOOP, 4);
+        player.playSound(Sound.CLIMBING_LOOP, 4, 10);
         player.exactMove(new Position(x + 3 * way, y, z), 120, directionOf(way, 0));
         await pDelay(3);
+        // 8 XP as it ends (cap1461 t135, cap1463 t3610, ordinary worlds)
+        player.skills.addExp('agility', 8);
     });
 };
 
-/** The Lumbridge Swamp Caves' stepping stones (1): a mighty leap of two tiles, three XP. */
-const swampStone = ({ player, position }: ObjectInteractionAction) =>
-    onObstacle(player, async () => {
-        const [dx, dy] = towards(player.position, position);
+/**
+ * The Lumbridge Swamp Caves' stepping stones (1), as recorded (cap3308 t147-153): a mighty leap onto the stone, and
+ * four ticks later another off it, two tiles each, the XP with the second. The recorded slip (cap1441) is not built:
+ * its chance has no source.
+ */
+const swampStone = async ({ player, position }: ObjectInteractionAction) => {
+    // From the tile two before the stone on the player's side of it, along the line they come from
+    const alongX = Math.abs(player.position.x - position.x) > Math.abs(player.position.y - position.y);
+    const [dx, dy] = alongX ? [Math.sign(position.x - player.position.x), 0] : [0, Math.sign(position.y - player.position.y)];
+    const launch = new Position(position.x - 2 * dx, position.y - 2 * dy, position.level);
+    if (!(await walkUpTo(player, launch))) {
+        return;
+    }
+    await tick();
+    return onObstacle(player, async () => {
+        const leap = () => {
+            player.playAnimation({ id: Seq.STONE_LEAP, delay: 30 });
+            player.playSound(ShortcutSound.JUMP, 1, 35);
+            const { x, y, level: z } = player.position;
+            player.exactMove(new Position(x + 2 * dx, y + 2 * dy, z), 70, directionOf(dx, dy), false, 58);
+        };
         player.sendMessage('You leap across with a mighty leap!');
-        player.playAnimation({ id: Seq.STONE_LEAP, delay: 30 });
-        player.playSound(ShortcutSound.JUMP, 1, 35);
-        const { x, y, level: z } = player.position;
-        player.exactMove(new Position(x + 2 * dx, y + 2 * dy, z), 70, directionOf(dx, dy), false, 58);
-        await tick();
+        leap();
+        await pDelay(3);
+        leap();
         player.skills.addExp('agility', 3);
+        await tick();
     });
+};
 
 /** Brimhaven dungeon's stepping stones (12): five jumps a tick each along the stones, 7.5 XP the tick after. */
 const BRIMHAVEN_STONES = [
@@ -189,11 +209,13 @@ const chain =
         if (!hasAgility(player, position.x === 3447 ? 71 : 61)) {
             return;
         }
+        // The reach (828) either way, a tick, the floor and 3 XP (cap1044, cap4101, ordinary worlds)
         return onObstacle(player, async () => {
-            player.playAnimation(up ? Seq.CLIMB_UP : Seq.CLIMB_DOWN);
+            player.playAnimation(Seq.CLIMB_UP);
             await tick();
             const { x, y, level: z } = player.position;
             player.teleport(new Position(x, y, z + (up ? 1 : -1)));
+            player.skills.addExp('agility', 3);
         });
     };
 
@@ -218,6 +240,8 @@ const rockSlide = ({ player }: ObjectInteractionAction) => {
         player.overrideStance(CLIMBING);
         await walkOver(player, 4 * way, 0);
         player.overrideStance(null);
+        // XP as the gait ends (recorded, cap1102 t15928, cap75 t4761); the amount is Lost City 377's
+        player.skills.addExp('agility', 1);
     });
 };
 
@@ -299,11 +323,11 @@ const weatheredWall =
         });
     };
 
-const hook = (objectIds: string[], options: string, handler: (action: ObjectInteractionAction) => unknown) => ({
+const hook = (objectIds: string[], options: string, handler: (action: ObjectInteractionAction) => unknown, walkTo = true) => ({
     type: 'object_interaction',
     objectIds,
     options,
-    walkTo: true,
+    walkTo,
     arriveDelay: false,
     handler,
 });
@@ -318,7 +342,7 @@ export default {
         hook(['rs:object/9293'], 'squeeze-through', pipe(70)),
         hook(['rs:object/9316', 'rs:object/9317'], 'climb', gnomeRocks),
         hook(['rs:object/9303'], 'climb', trollheimRocks),
-        hook(['rs:object/5948', 'rs:object/5949'], 'jump-across', swampStone),
+        hook(['rs:object/5948', 'rs:object/5949'], 'jump-across', swampStone, false),
         hook(['rs:object/5110'], 'jump-from', brimhavenStones),
         hook(['rs:object/9328', 'rs:object/9329', 'rs:object/9330'], 'walk-across', ardougneLog),
         hook(['rs:object/9319'], 'climb-up', chain(true)),
