@@ -1,5 +1,5 @@
 {
-    "___source": "Lost City 377's skill_fletching (2004 behaviour carried over, ranked with 2004scape): the logs, what each cuts into at what level and XP, the stringing, arrowheads and dart tips, whole XP. The make-1/5/10/X chatbox (303/304) is the 435 cache's; arrows and darts go a set at a time per use, as Lost City and OSRS before its 2018 rework have them.",
+    "___source": "Lost City 377's skill_fletching (2004 behaviour carried over, ranked with 2004scape): the logs, what each cuts into at what level and XP, the stringing, arrowheads and dart tips, whole XP. The make-1/5/10/X chatbox (303/304) is the 435 cache's; arrows and darts go a set at a time per use, as Lost City and OSRS before its 2018 rework have them. Bolts, gem bolt tips and tipped bolts (Crossbows, 31 July 2006, after Lost City) are the OSRS wiki's levels, XP (per bolt) and counts, by item id; ogre arrows (Big Chompy Bird Hunting) are Lost City's ogre_arrows.rs2.",
     "logs": [
         {
             "log": "rs:logs",
@@ -273,5 +273,244 @@
         "fletch": "rs:sound/fletch",
         "string": "rs:sound/string_bow"
     },
-    "cutTicks": 3
+    "cutTicks": 3,
+    "bolts": [
+        {
+            "item": "rs:bronze_bolts_unf",
+            "product": "rs:bronze_bolt",
+            "count": 10,
+            "level": 9,
+            "xp": 0.5
+        },
+        {
+            "item": "rs:blurite_bolts_unf",
+            "product": "rs:blurite_bolt",
+            "count": 10,
+            "level": 24,
+            "xp": 1.0
+        },
+        {
+            "item": "rs:iron_bolts_unf",
+            "product": "rs:iron_bolt",
+            "count": 10,
+            "level": 39,
+            "xp": 1.5
+        },
+        {
+            "item": "rs:silver_bolts_unf",
+            "product": "rs:silver_bolt",
+            "count": 10,
+            "level": 43,
+            "xp": 2.5
+        },
+        {
+            "item": "rs:steel_bolts_unf",
+            "product": "rs:steel_bolt",
+            "count": 10,
+            "level": 46,
+            "xp": 3.5
+        },
+        {
+            "item": "rs:mithril_bolts_unf",
+            "product": "rs:mithril_bolt",
+            "count": 10,
+            "level": 54,
+            "xp": 5.0
+        },
+        {
+            "item": "rs:adamant_bolts_unf",
+            "product": "rs:adamant_bolt",
+            "count": 10,
+            "level": 61,
+            "xp": 7.0
+        },
+        {
+            "item": "rs:runite_bolts_unf",
+            "product": "rs:runite_bolt",
+            "count": 10,
+            "level": 69,
+            "xp": 10.0
+        }
+    ],
+    "boltTips": [
+        {
+            "gem": "rs:opal",
+            "tips": "rs:opal_bolt_tips",
+            "count": 12,
+            "level": 11,
+            "xp": 1.5
+        },
+        {
+            "gem": "rs:jade",
+            "tips": "rs:jade_bolt_tips",
+            "count": 12,
+            "level": 26,
+            "xp": 2
+        },
+        {
+            "gem": "rs:oyster_pearl",
+            "tips": "rs:pearl_bolt_tips",
+            "count": 6,
+            "level": 41,
+            "xp": 3.2
+        },
+        {
+            "gem": "rs:oyster_pearls",
+            "tips": "rs:pearl_bolt_tips",
+            "count": 24,
+            "level": 41,
+            "xp": 3.2
+        },
+        {
+            "gem": "rs:red_topaz",
+            "tips": "rs:topaz_bolt_tips",
+            "count": 12,
+            "level": 48,
+            "xp": 3.9
+        },
+        {
+            "gem": "rs:sapphire",
+            "tips": "rs:sapphire_bolt_tips",
+            "count": 12,
+            "level": 56,
+            "xp": 4
+        },
+        {
+            "gem": "rs:emerald",
+            "tips": "rs:emerald_bolt_tips",
+            "count": 12,
+            "level": 58,
+            "xp": 5.5
+        },
+        {
+            "gem": "rs:ruby",
+            "tips": "rs:ruby_bolt_tips",
+            "count": 12,
+            "level": 63,
+            "xp": 6.3
+        },
+        {
+            "gem": "rs:diamond",
+            "tips": "rs:diamond_bolt_tips",
+            "count": 12,
+            "level": 65,
+            "xp": 7
+        },
+        {
+            "gem": "rs:dragonstone",
+            "tips": "rs:dragon_bolt_tips",
+            "count": 12,
+            "level": 71,
+            "xp": 8.2
+        },
+        {
+            "gem": "rs:onyx",
+            "tips": "rs:onyx_bolt_tips",
+            "count": 24,
+            "level": 73,
+            "xp": 9.4
+        }
+    ],
+    "tippedBolts": [
+        {
+            "bolts": "rs:bronze_bolt",
+            "tips": "rs:opal_bolt_tips",
+            "product": "rs:opal_bolt",
+            "count": 10,
+            "level": 11,
+            "xp": 1.6
+        },
+        {
+            "bolts": "rs:blurite_bolt",
+            "tips": "rs:jade_bolt_tips",
+            "product": "rs:jade_bolts",
+            "count": 10,
+            "level": 26,
+            "xp": 2.4
+        },
+        {
+            "bolts": "rs:iron_bolt",
+            "tips": "rs:pearl_bolt_tips",
+            "product": "rs:pearl_bolts",
+            "count": 10,
+            "level": 41,
+            "xp": 3.2
+        },
+        {
+            "bolts": "rs:steel_bolt",
+            "tips": "rs:topaz_bolt_tips",
+            "product": "rs:topaz_bolts",
+            "count": 10,
+            "level": 48,
+            "xp": 3.9
+        },
+        {
+            "bolts": "rs:mithril_bolt",
+            "tips": "rs:sapphire_bolt_tips",
+            "product": "rs:sapphire_bolt",
+            "count": 10,
+            "level": 56,
+            "xp": 4.7
+        },
+        {
+            "bolts": "rs:mithril_bolt",
+            "tips": "rs:emerald_bolt_tips",
+            "product": "rs:emerald_bolt",
+            "count": 10,
+            "level": 58,
+            "xp": 5.5
+        },
+        {
+            "bolts": "rs:adamant_bolt",
+            "tips": "rs:ruby_bolt_tips",
+            "product": "rs:ruby_bolts",
+            "count": 10,
+            "level": 63,
+            "xp": 6.3
+        },
+        {
+            "bolts": "rs:adamant_bolt",
+            "tips": "rs:diamond_bolt_tips",
+            "product": "rs:diamond_bolts",
+            "count": 10,
+            "level": 65,
+            "xp": 7.0
+        },
+        {
+            "bolts": "rs:runite_bolt",
+            "tips": "rs:dragon_bolt_tips",
+            "product": "rs:dragon_bolts",
+            "count": 10,
+            "level": 71,
+            "xp": 8.2
+        },
+        {
+            "bolts": "rs:runite_bolt",
+            "tips": "rs:onyx_bolt_tips",
+            "product": "rs:onyx_bolt",
+            "count": 10,
+            "level": 73,
+            "xp": 9.4
+        }
+    ],
+    "ogre": {
+        "quest": "rs:big_chompy_bird_hunting",
+        "level": 5,
+        "shafts": {
+            "log": "rs:achey_logs",
+            "min": 2,
+            "max": 6,
+            "xpEach": 1.8
+        },
+        "flight": {
+            "feathersEach": 4,
+            "most": 6,
+            "xpEach": 1.5
+        },
+        "arrows": {
+            "tips": "rs:wolfbone_arrowtips",
+            "most": 6,
+            "xpEach": 1
+        }
+    }
 }
