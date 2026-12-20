@@ -1,7 +1,7 @@
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
-import { CLIMBING, Glide, Sound, onObstacle, pDelay, tick, walkOver, walkOverTo } from './obstacles';
+import { CLIMBING, Glide, Sound, keepsFooting, onObstacle, pDelay, tick, walkOver, walkOverTo } from './obstacles';
 import {
     Seq,
     ShortcutSound,
@@ -9,6 +9,7 @@ import {
     directionOf,
     hasAgility,
     hopStones,
+    hurt,
     jumpOver,
     squeezeCrevice,
     squeezePipe,
@@ -47,12 +48,15 @@ const jumpWay = (player: Player, object: { type: number; orientation: number }, 
     return player.position.equals(position) ? [ex, ey] : [-ex, -ey];
 };
 
+/** The strange floor's spikes on a slip: the OSRS wiki has the rate but not the hurt, so this is a stand-in. */
+const SPIKES: [number, number] = [1, 4];
+
 /**
- * A fence, or the Fremennik dungeon's strange floor: run up to and jumped over. No slip is built: none was recorded in
- * three uses of the floor, and only 2009scape has one (needs-source).
+ * A fence, or the Fremennik dungeon's strange floor: jumped two tiles over. The floor can catch the jumper on its
+ * spikes (the OSRS wiki's rate; a slip was never recorded, so they land hurt and without the XP).
  */
 const jumpTwo =
-    (needed: number, xp: number) =>
+    (needed: number, xp: number, slip?: { low: number; high: number }) =>
     ({ player, object, position }: ObjectInteractionAction) => {
         if (!hasAgility(player, needed)) {
             return;
@@ -60,6 +64,10 @@ const jumpTwo =
         return onObstacle(player, async () => {
             const [dx, dy] = jumpWay(player, object, position);
             await jumpOver(player, new Position(player.position.x + 2 * dx, player.position.y + 2 * dy, player.position.level));
+            if (slip && !keepsFooting(player, slip.low, slip.high)) {
+                hurt(player, SPIKES);
+                return;
+            }
             player.skills.addExp('agility', xp);
         });
     };
@@ -363,7 +371,7 @@ export default {
     hooks: [
         hook(['rs:object/9300'], 'jump-over', jumpTwo(13, 0)),
         hook(['rs:object/12776'], 'jump-over', jumpTwo(25, 0)),
-        hook(['rs:object/9326'], 'jump-over', jumpTwo(43, 5)),
+        hook(['rs:object/9326'], 'jump-over', jumpTwo(43, 5, { low: 1, high: 254 })),
         hook(['rs:object/9295'], 'squeeze-through', pipe(51)),
         hook(['rs:object/9293'], 'squeeze-through', pipe(70)),
         hook(['rs:object/9316', 'rs:object/9317'], 'climb', gnomeRocks),

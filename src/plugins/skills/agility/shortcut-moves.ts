@@ -1,5 +1,7 @@
+import { randomBetween } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { dealDamage } from '@plugins/combat/core/hits';
 import { Glide, LOG_BALANCE, Sound, pDelay, tick, walkOver, walkOverTo } from './obstacles';
 
 /**
@@ -64,6 +66,11 @@ export const hasAgility = (player: Player, needed: number): boolean => {
     }
     player.sendMessage(`You need an Agility level of ${needed} to use this shortcut.`);
     return false;
+};
+
+/** A hurt of `min` to `max` hitpoints, as a slip on a shortcut deals. */
+export const hurt = (player: Player, [min, max]: readonly [number, number]): void => {
+    dealDamage(player, { damage: randomBetween(min, max) });
 };
 
 /**
