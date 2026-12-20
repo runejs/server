@@ -675,6 +675,16 @@ const CAPTURED: Record<string, CapturedNpc> = {
         death: 313,
         sounds: { attack: 470 },
     },
+    // Two of the four slayer families LC 377 lacks (research's SLAYER-FAMILIES.md, Jagex's names; the wiki's stats). The
+    // cave slime's sounds are a needs-source row (none named), so it has none
+    'cave slime': { attacks: [melee('stab', 1789)], defend: 1791, death: 1792, always: true },
+    'harpie bug swarm': {
+        attacks: [melee('crush', 3110)],
+        defend: 3109,
+        death: 3111,
+        sounds: { attack: 2743, defend: 2745, death: 2744 },
+        always: true,
+    },
     // The cave bug (the level-6 one; the others came in March 2007): its sequences and sounds by Jagex's names
     // (plans/server/review/combat-slayer-monsters.md SM-BUG-2/3), the wiki's stats (HP 5; LC's 6 is wrong)
     'cave bug': {

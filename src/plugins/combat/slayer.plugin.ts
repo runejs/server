@@ -20,6 +20,7 @@ import { baseLevelOf, drainCurrentStat, setStat } from './core/effects';
 import { dealDamage, queueHit } from './core/hits';
 import { npcAttacksOf, setNpcAttackRule } from './core/npc-attacks';
 import { npcDetailsOf } from './core/npc-details';
+import { poison } from './core/poison';
 import { fireProjectile, flightDistance } from './core/projectiles';
 import { npcSoundsOf, playFightSound } from './core/sounds';
 import { freeTileAround } from './core/squares';
@@ -128,6 +129,33 @@ export const leafBladed: combatModifierActionHandler = ({ attacker, defender, co
         (combatType === 'magic' && spell === 'rs:magic_dart');
     if (!allowed) {
         multipliers.push(0);
+    }
+};
+
+/**
+ * A harpie bug swarm is harmed only by a player wearing a lit bug lantern, whatever they strike with (the OSRS wiki;
+ * plans/server/review/combat-slayer-monsters.md SM-HARP-2): without it every blow does nothing. No message for such a
+ * blow is recorded (a needs-source row), so none is sent; lighting the lantern is NS-19.
+ */
+const HARPIE_SWARMS = keysOf('rs:harpie_bug_swarm');
+export const lanternLit: combatModifierActionHandler = ({ attacker, defender, multipliers }) => {
+    if (!isPlayer(attacker) || !isNpc(defender) || !HARPIE_SWARMS.includes(defender.key)) {
+        return;
+    }
+    if (!wears(attacker, 'rs:lit_bug_lantern')) {
+        multipliers.push(0);
+    }
+};
+
+/**
+ * A cave slime's blow poisons whether or not it does damage ("they poison regardless of whether they do damage or not",
+ * the RS wiki of September 2007; SM-SLIME-2), the poison hitting 3 at most: a severity of 15.
+ */
+const CAVE_SLIMES = keysOf('rs:cave_slime');
+const SLIME_POISON = 15;
+const slimePoisons: combatHitActionHandler = ({ source, target }) => {
+    if (source && isNpc(source) && CAVE_SLIMES.includes(source.key) && isPlayer(target)) {
+        poison(target, SLIME_POISON);
     }
 };
 
@@ -403,6 +431,8 @@ const plugin: ContentPlugin = {
         { type: 'npc_attack', npcs: SPECTERS, handler: specterTurn },
         { type: 'combat_modifier', stages: ['accuracy', 'maxHit'], combatTypes: 'magic', handler: specterThroughPrayer },
         { type: 'combat_modifier', stages: 'damage', handler: leafBladed },
+        { type: 'combat_modifier', stages: 'damage', handler: lanternLit },
+        { type: 'combat_hit', sources: 'npc', targets: 'player', npcs: CAVE_SLIMES, handler: slimePoisons },
         ...FINISHERS.flatMap(([keys, finisher]): PluginHook[] => [
             { type: 'npc_defeat', npcs: keys, handler: standsAtAHitpoint },
             { type: 'item_on_npc', npcs: keys, itemIds: finisher.item, walkTo: true, handler: finishWithItem },

@@ -30,6 +30,9 @@ describe.each([
     ['an abyssal walker', 'rs:abyssal_walker', 'Abyssal walker', 2192],
     // The review's SM-BUG: the level-6 cave bug, its own sequences (and sounds 1577/1580/1578)
     ['a cave bug', 'rs:cave_bug', 'Cave Bug', 1777],
+    // The review's F5 and F18: two of the families LC 377 lacks, with the wiki's stats and Jagex's sequences
+    ['a cave slime', 'rs:cave_slime', 'Cave Slime', 1789],
+    ['a harpie bug swarm', 'rs:harpie_bug_swarm', 'Harpie Bug Swarm', 3110],
 ])('%s', (_name, key, name, attack) => {
     let scene: Scene;
     let seen: Observation[];
@@ -367,5 +370,68 @@ describe('a cave crawler at a player', () => {
 
     it('poisons with a blow that lands, at a severity whose first hit is 8', () => {
         expect(Math.floor((poisoned + 4) / 5)).toBe(8);
+    });
+});
+
+/** A harpie bug swarm takes harm only from a player wearing a lit bug lantern (SM-HARP-2). */
+describe.each([
+    ['without a lit bug lantern', false],
+    ['with a lit bug lantern', true],
+])('a harpie bug swarm struck %s', (_name, lantern) => {
+    let scene: Scene;
+    let damage: number[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 347 });
+        scene.placePlayer({
+            at: AT,
+            skills: { attack: 99, strength: 99, defence: 99, hitpoints: 99, slayer: 99 },
+            equipment: lantern ? { off_hand: { itemId: findItem('rs:lit_bug_lantern')!.gameId, amount: 1 } } : {},
+        });
+        const swarm = await scene.spawnNpc('rs:harpie_bug_swarm', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
+        const { player, time } = await scene.begin();
+        const npc = (await player.look(3)).entities.find(entity => entity.type === 'npc' && entity.name === 'Harpie Bug Swarm')!;
+        await player.click(npc.ref, 'Attack');
+        damage = (await time.advance(24)).observations
+            .filter(o => o.type === 'npc.hit' && o.index === swarm.worldIndex)
+            .map(o => Number(o.damage));
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it(lantern ? 'is harmed' : 'is not harmed', () => {
+        expect(damage.length).toBeGreaterThan(2);
+        if (lantern) {
+            expect(Math.max(...damage)).toBeGreaterThan(0);
+        } else {
+            expect(damage.every(d => d === 0)).toBe(true);
+        }
+    });
+});
+
+/** A cave slime's blows poison the player whether or not they do damage (SM-SLIME-2): a Defence-99 player, first blow. */
+describe('a cave slime at a player', () => {
+    let scene: Scene;
+    let poisoned: number;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 353 });
+        scene.placePlayer({ at: AT, skills: { defence: 99, hitpoints: 99 }, settings: { autoRetaliateEnabled: false } });
+        const slime = await scene.spawnNpc('rs:cave_slime', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
+        const { time } = await scene.begin();
+        turnOn(slime as Npc, scene.world.findPlayer(scene.username)!);
+        await time.until({ observation: 'npc.animation', where: { animation: 1789 }, maxTicks: 20 });
+        await time.advance(1);
+        poisoned = scene.truth().player.combat.poison;
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('poisons with its first blow', () => {
+        expect(poisoned).toBeGreaterThan(0);
     });
 });
