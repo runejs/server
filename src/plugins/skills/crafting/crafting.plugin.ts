@@ -8,6 +8,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { statRandom } from '@engine/world/skill-util/stat-random';
 import * as data from '../../../../data/config/crafting.json';
+import { makeInBatches } from './batch';
 
 /**
  * Crafting's hand work (data/config/crafting.json, from Lost City 377): cutting gems with a chisel (as many as the
@@ -130,7 +131,7 @@ const onWheel = async ({ player, item }: ItemOnObjectAction): Promise<void> => {
     if (item.itemId !== gameId('rs:soft_clay')) {
         return;
     }
-    let chosen: { itemId: number };
+    let chosen: { itemId: number; amount: number };
     try {
         chosen = await itemSelectionDialogue(
             player,
@@ -141,21 +142,33 @@ const onWheel = async ({ player, item }: ItemOnObjectAction): Promise<void> => {
         return;
     }
     const piece = data.pottery.find(each => gameId(each.unfired) === chosen.itemId)!;
-    if (level(player) < piece.level) {
-        void player.sendMessage(`You need a Crafting level of ${piece.level} to make a ${nameOf(piece.fired).toLowerCase()}.`, true);
-        return;
-    }
-    player.playSound(data.sounds.pottery);
-    player.playAnimation(data.animations.wheel);
-    try {
-        await wait(player, 3);
-    } catch {
-        return;
-    }
-    player.removeFirstItem(gameId('rs:soft_clay'));
-    player.giveItem(piece.unfired);
-    player.skills.addExp('crafting', piece.makeXp);
-    player.sendMessage(`You make the clay into a ${nameOf(piece.fired).toLowerCase()}.`);
+    // As many as chosen (recorded: two bowls, cap1757 t8428-8433), at the batch rhythm
+    await makeInBatches(player, chosen.amount, {
+        ready: () => {
+            if (level(player) < piece.level) {
+                void player.sendMessage(
+                    `You need a Crafting level of ${piece.level} to make a ${nameOf(piece.fired).toLowerCase()}.`,
+                    true,
+                );
+                return false;
+            }
+            return player.inventory.has(gameId('rs:soft_clay'));
+        },
+        start: () => {
+            player.playSound(data.sounds.pottery);
+            player.playAnimation(data.animations.wheel);
+        },
+        make: () => {
+            if (!player.inventory.has(gameId('rs:soft_clay'))) {
+                return false;
+            }
+            player.removeFirstItem(gameId('rs:soft_clay'));
+            player.giveItem(piece.unfired);
+            player.skills.addExp('crafting', piece.makeXp);
+            player.sendMessage(`You make the clay into a ${nameOf(piece.fired).toLowerCase()}.`);
+            return true;
+        },
+    });
 };
 
 /** An unfired piece in a pottery oven: it hardens, then comes out whole or cracked (2004Scape's stat_random(180, 800)). */
