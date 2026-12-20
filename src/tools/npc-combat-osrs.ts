@@ -811,14 +811,26 @@ const CAPTURED: Record<string, CapturedNpc> = {
         defend: 425,
         death: 836,
     },
-    // Mostly the headbutt, sometimes spores (GUESS: three to one, from the wiki's "occasionally"). GUESS: the spores
-    // (576) are a graphic on the target, as the player's fungicide spray's model is, not a projectile. Its emerging from
+    // Mostly the headbutt, sometimes spores (GUESS: three to one, from the wiki's "occasionally"; a needs-source row).
+    // The spores fly (576, recorded r227 #86: 92 -> 124 in OSRS units so 23 -> 31, start 14, end 24 next to the target,
+    // angle 0, progress 64) with zygo_spore_cast_and_fire (1965), set in the configs. Its emerging from
     // the fungus (3330 with 577/578) is not written. The adolescent (3346) has sounds of its own, 1960/1962/1961, set in
     // its config (this table is by name, and both sizes share it)
     zygomite: {
         attacks: [
             melee('magic', 3326, 3),
-            { style: 'magic', attack_type: 'magic', animation: 3326, attack_range: 1, weight: 1, impact: 576, max_from: 'ranged' },
+            {
+                style: 'magic',
+                attack_type: 'magic',
+                animation: 3326,
+                attack_range: 1,
+                weight: 1,
+                projectile: {
+                    travel: 576,
+                    profile: { start_height: 23, end_height: 31, delay: 14, slope: 0, length: 10, offset: 64, step: 0 },
+                },
+                max_from: 'ranged',
+            },
         ],
         defend: 3325,
         death: 3327,

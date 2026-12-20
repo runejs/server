@@ -16068,7 +16068,11 @@
                     "attack_type": "magic",
                     "animation": 3326,
                     "attack_range": 1,
-                    "impact": 576,
+                    "projectile": {
+                        "travel": 576,
+                        "profile": { "start_height": 23, "end_height": 31, "delay": 14, "slope": 0, "length": 10, "offset": 64, "step": 0 }
+                    },
+                    "sound": 1965,
                     "weight": 1,
                     "max_hit": 6
                 }
@@ -16324,7 +16328,11 @@
                     "attack_type": "magic",
                     "animation": 3326,
                     "attack_range": 1,
-                    "impact": 576,
+                    "projectile": {
+                        "travel": 576,
+                        "profile": { "start_height": 23, "end_height": 31, "delay": 14, "slope": 0, "length": 10, "offset": 64, "step": 0 }
+                    },
+                    "sound": 1965,
                     "weight": 1,
                     "max_hit": 10
                 }
