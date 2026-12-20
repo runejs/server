@@ -1,7 +1,7 @@
 import { PlayerQuest } from '@engine/config/quest-config';
 import { questMap } from '@engine/plugins/loader';
 import type { Player } from '@engine/world/actor/player/player';
-import { isBoundForCrandor, isFriendOfAlKharid, worksAtThePlantation } from './f2p-quest-states';
+import { isBoundForCrandor, isFriendOfAlKharid, paysFareToKaramja, worksAtThePlantation } from './f2p-quest-states';
 
 jest.mock('@engine/plugins/loader', () => ({ questMap: {} }));
 
@@ -30,6 +30,7 @@ describe('the quest states free-to-play travel reads', () => {
             expect(isFriendOfAlKharid(player)).toBe(false);
             expect(worksAtThePlantation(player)).toBe(false);
             expect(isBoundForCrandor(player)).toBe(false);
+            expect(paysFareToKaramja(player)).toBe(false);
         });
     });
 
@@ -51,6 +52,12 @@ describe('the quest states free-to-play travel reads', () => {
             expect(worksAtThePlantation(playerWith(at('rs:pirates_treasure', 1)))).toBe(false);
             expect(worksAtThePlantation(playerWith(at('rs:pirates_treasure', 2)))).toBe(true);
             expect(worksAtThePlantation(playerWith(at('rs:pirates_treasure', 'complete')))).toBe(true);
+        });
+
+        it("lets Pay-fare to and from Karamja only one who finished Pirate's Treasure", () => {
+            expect(paysFareToKaramja(playerWith())).toBe(false);
+            expect(paysFareToKaramja(playerWith(at('rs:pirates_treasure', 2)))).toBe(false);
+            expect(paysFareToKaramja(playerWith(at('rs:pirates_treasure', 'complete')))).toBe(true);
         });
 
         it('has one bound for Crandor from speaking to Oziach (stage 2) until the dragon is slain (stage 10)', () => {
