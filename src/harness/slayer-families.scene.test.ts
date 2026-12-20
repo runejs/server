@@ -129,6 +129,7 @@ describe.each([
 ])('%s at a turoth', (_name, button, harms) => {
     let scene: Scene;
     let damage: number[];
+    let heard: number[];
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 293 });
@@ -143,6 +144,7 @@ describe.each([
         const { player, time } = await scene.begin();
         scene.world.findPlayer(scene.username)!.skills.setLevel('hitpoints', 2000);
         damage = [];
+        heard = [];
         for (let cast = 0; cast < 6; cast++) {
             const target = (await player.look(5)).entities.find(entity => entity.type === 'npc' && entity.name === 'Turoth')!;
             await player.openTab(6);
@@ -151,6 +153,7 @@ describe.each([
             await player.click(target.ref, 'Cast');
             const seen = (await time.advance(7)).observations;
             damage.push(...seen.filter(o => o.type === 'npc.hit' && o.index === turoth.worldIndex).map(o => Number(o.damage)));
+            heard.push(...seen.filter(o => o.type === 'message.PlaySound').map(o => Number(o.soundId)));
         }
     }, 300_000);
 
@@ -162,6 +165,9 @@ describe.each([
         expect(damage.length).toBeGreaterThan(0);
         if (harms) {
             expect(Math.max(...damage)).toBeGreaterThan(0);
+            // Its own sounds: magic_dart_fire as it is cast, magic_dart_hit as it lands (the review's SM-ITM-DART-3)
+            expect(heard).toContain(1718);
+            expect(heard).toContain(174);
         } else {
             expect(damage.every(d => d === 0)).toBe(true);
         }
