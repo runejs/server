@@ -18,7 +18,7 @@ describe('an id, 2004scape against 435', () => {
         expect(classifyId({ name: 'Man', models: [1, 2] }, { name: 'man', models: [3] })).toBe('remodelled');
         expect(classifyId({ name: 'Jakut', models: [5] }, { name: 'Jukat', models: [5] })).toBe('renamed');
         // Renamed and remade: only a reviewed rename says so
-        const renamed = { 'hill giant': 'giant' };
+        const renamed = { 'hill giant': ['giant'] };
         expect(classifyId({ name: 'Giant', models: [2870] }, { name: 'Hill Giant', models: [17463] }, renamed)).toBe('renamed');
         expect(classifyId({ name: 'Dwarf', models: [2970] }, { name: 'Guard', models: [2971] }, renamed)).toBe('other');
     });

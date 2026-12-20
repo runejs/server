@@ -42,11 +42,14 @@ const sameModels = (a: number[] = [], b: number[] = []): boolean =>
  * @param renamed The renames known to be the same NPC, by the 435 name (lower case) to the source's (npc-combat-import's
  * RENAMED).
  */
-export const classifyId = (from2004: NpcLook, in435: NpcLook, renamed: Record<string, string> = {}): IdClass => {
+export const classifyId = (from2004: NpcLook, in435: NpcLook, renamed: Record<string, readonly string[]> = {}): IdClass => {
     if (sameName(from2004.name, in435.name)) {
         return sameModels(from2004.models, in435.models) ? 'same' : 'remodelled';
     }
-    if (sameModels(from2004.models, in435.models) || sameName(renamed[(in435.name ?? '').trim().toLowerCase()], from2004.name)) {
+    if (
+        sameModels(from2004.models, in435.models) ||
+        (renamed[(in435.name ?? '').trim().toLowerCase()] ?? []).some(earlier => sameName(earlier, from2004.name))
+    ) {
         return 'renamed';
     }
     // Nameless in 435 and turning into others: the same NPC where one of its forms has the source's name, or where the

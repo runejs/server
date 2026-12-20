@@ -111,12 +111,23 @@ export const read2004scapeCasters = (source: string): Set<string> => {
  * NPCs the game renamed between 2004 and late 2006, the same id the same NPC: the 435 name, and 2004scape's. Their
  * models were remade too, so only a person's judgement says they are the same; the spawn import uses this list.
  */
-export const RENAMED: Record<string, string> = {
-    'hill giant': 'giant',
-    'grizzly bear': 'bear',
-    'black bear': 'bear',
-    'baby dragon': 'baby blue dragon',
+export const RENAMED: Record<string, readonly string[]> = {
+    'hill giant': ['giant'],
+    'grizzly bear': ['bear'],
+    'black bear': ['bear'],
+    'baby dragon': ['baby blue dragon', 'baby red dragon'],
+    // Quest characters named in full by 2006 (Lost City 377 has the short names at the same ids)
+    'captain lawgof': ['dwarf commander'],
+    'black knight captain': ['black knight'],
+    'doug deeping': ['digsite workman'],
+    'aluft gianne snr.': ['aluft gianne'],
+    'gypsy aris': ['gypsy'],
+    'surgeon general tafani': ['tafani'],
 };
+
+/** Whether `earlier` is a name RENAMED knows the NPC named `ours` (the 435's, lower case) went by. */
+export const wasNamed = (ours: string, earlier: string | null | undefined): boolean =>
+    !!earlier && (RENAMED[ours.trim().toLowerCase()] ?? []).includes(earlier.trim().toLowerCase());
 
 /**
  * The casters whose scripts are only a spell or a choice of spells, as read from them: the spell, its weight, and a
@@ -323,7 +334,7 @@ export const importNpcCombat = (paths: CombatImportSources, options: { write: bo
         }
         const ours = (cache.name ?? '').toLowerCase();
         const theirs = (definition.props.name ?? '').toLowerCase();
-        if (theirs !== ours && RENAMED[ours] !== theirs) {
+        if (theirs !== ours && !wasNamed(ours, theirs)) {
             report.nameMismatch.push(`${key} (${cache.name} / 2004scape ${definition.props.name})`);
             return null;
         }
