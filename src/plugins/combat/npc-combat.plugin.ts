@@ -67,9 +67,18 @@ const retaliate: combatHitActionHandler = ({ source, target }) => {
         return;
     }
     npc.haltRandomMovement();
+    const strategy = npcStrategy(npc);
+    // Hit by someone it would not keep after, beyond its max range from home: it flees from them rather than giving
+    // chase. OSRS capture (research MOVEMENT.md, n=1: an Outlaw hit from about 8 tiles off its spawn fled four
+    // diagonal steps away, then turned back; a Man hit from about 5 off chased); agrees with Lost City 377's
+    // npc_default_retaliate (feature #51, npc_inrange)
+    if (strategy.holds && !strategy.holds(npc, source)) {
+        retreat(npc, source);
+        return;
+    }
     const state = combatStateOf(npc);
     state.nextAttackTick = Math.max(state.nextAttackTick, npc.tickQueue.currentTick + retaliationDelay(npc));
-    startCombat(npc, source, npcStrategy(npc));
+    startCombat(npc, source, strategy);
 };
 
 const plugin: ContentPlugin = {
