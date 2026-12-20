@@ -21,6 +21,32 @@ export const npcAttacksOf = (npc: Npc): NpcAttackConfig[] => {
 };
 
 /**
+ * Content's say over which of an NPC's attacks it may use against a target: false rules the attack out. A banshee
+ * screeches from afar at a player without earmuffs and closes in to strike one wearing them (slayer.plugin.ts).
+ */
+export type NpcAttackRule = (npc: Npc, target: Actor, attack: NpcAttackConfig) => boolean;
+
+const attackRules = new Map<string, NpcAttackRule>();
+
+/** Sets the rule kept under this name, replacing any earlier one of that name (a plugin loaded again). */
+export const setNpcAttackRule = (name: string, rule: NpcAttackRule): void => {
+    attackRules.set(name, rule);
+};
+
+/**
+ * The NPC's attacks that content allows against the target. All of them when content allows none, so a rule can
+ * never leave an NPC with no way to fight.
+ */
+export const usableAttacks = (npc: Npc, target: Actor, attacks: NpcAttackConfig[]): NpcAttackConfig[] => {
+    if (attackRules.size === 0) {
+        return attacks;
+    }
+    const rules = [...attackRules.values()];
+    const usable = attacks.filter(attack => rules.every(rule => rule(npc, target, attack)));
+    return usable.length > 0 ? usable : attacks;
+};
+
+/**
  * The farthest any of its attacks reaches.
  */
 export const farthestReach = (attacks: NpcAttackConfig[]): number => Math.max(...attacks.map(attack => attack.attackRange));
@@ -35,11 +61,12 @@ export const drainsAllowed = (attack: NpcAttackConfig, target: Actor): boolean =
 };
 
 /**
- * The attack the NPC makes this turn: one of those that reach the target, picked by weight, leaving out one that
+ * The attack the NPC makes this turn: of those content allows, one that reaches the target, picked by weight, leaving out one that
  * lowers stats while any of them is lowered already (the skeleton mage swings instead). Nothing is rolled when only
  * one can, so an NPC with one way of attacking draws no random number for it. Null when none of several reaches.
  */
-export const chooseAttack = (npc: Npc, target: Actor, attacks: NpcAttackConfig[]): NpcAttackConfig | null => {
+export const chooseAttack = (npc: Npc, target: Actor, configured: NpcAttackConfig[]): NpcAttackConfig | null => {
+    const attacks = usableAttacks(npc, target, configured);
     // One way of attacking needs no choosing: the fight's own reach check is what let the turn through
     if (attacks.length === 1) {
         return attacks[0];

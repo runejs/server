@@ -89,7 +89,9 @@ const strike = async (caster: Player, target: Actor, spell: CombatSpell): Promis
     if (spell.graphics.projectile !== undefined) {
         fireProjectile(caster, target, spell.graphics.projectile, distance, profile);
     }
-    const hit = await resolveSwing(caster, target, playerMagicRoll(caster, spellMaxHit(caster, spell)), 'magic', delay);
+    const hit = await resolveSwing(caster, target, playerMagicRoll(caster, spellMaxHit(caster, spell)), 'magic', delay, {
+        spell: spell.key,
+    });
     if (!hit.accurate) {
         hit.splat = false;
         target.playGraphics({ id: SPLASH_GRAPHIC, delay: landingCycles, height: CAST_HEIGHT });

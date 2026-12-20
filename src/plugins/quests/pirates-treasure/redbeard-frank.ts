@@ -1,0 +1,109 @@
+import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.action';
+import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
+import type { Npc } from '@engine/world/actor/npc';
+import type { Player } from '@engine/world/actor/player/player';
+import { type GoTo, type Parts, converse } from '@plugins/quests/conversation';
+import { Mood } from '@plugins/quests/mesanim';
+import { CHEST_KEY, KARAMJAN_RUM, Stage, carries, giveOrDrop, setStage, stageOf } from './stages';
+
+/**
+ * Redbeard Frank on Port Sarim's quay: 2004scape's redbeard_frank.rs2. He starts the quest, takes the rum for
+ * Hector's chest key, and has another key made for one who lost theirs.
+ */
+
+type Label = 'options' | 'treasure' | 'arr' | 'trade';
+
+const participants = (player: Player, npc: Npc) => [player, { npc, key: 'frank' }];
+
+/** The rum handed over: the tale, the key, and the Blue Moon Inn. */
+const handRum = (player: Player): DialogueTree => [
+    frank => [
+        Mood.shifty,
+        `Now a deal's a deal, I'll tell ye about the treasure. I used to serve under a pirate captain called One-Eyed Hector.`,
+    ],
+    frank => [
+        Mood.shifty,
+        `Hector were very successful and became very rich. But about a year ago we were boarded by the Customs and Excise Agents.`,
+    ],
+    frank => [Mood.sad, `Hector were killed along with many of the crew, I were one of the few to escape and I escaped with this.`],
+    execute(() => {
+        if (player.removeFirstItem(KARAMJAN_RUM) !== -1) {
+            setStage(player, Stage.receivedKey);
+            giveOrDrop(player, CHEST_KEY);
+        }
+    }),
+    item => [CHEST_KEY, `Frank happily takes the rum... ... and hands you a key.`],
+    frank => [Mood.shifty, `This be Hector's key. I believe it opens his chest in his old room in the Blue Moon Inn in Varrock.`],
+    frank => [Mood.neutral, `With any luck his treasure will be in there.`],
+    options => [
+        `Ok thanks, I'll go and get it.`,
+        [player => [Mood.happy, `Ok thanks, I'll go and get it.`]],
+        `So why didn't you ever get it?`,
+        [
+            player => [Mood.quiz, `So why didn't you ever get it?`],
+            frank => [Mood.sad, `I'm not allowed in the Blue Moon Inn. Apparently I'm a drunken trouble maker.`],
+        ],
+    ],
+];
+
+const parts = (player: Player): Parts<Label> => ({
+    options: (goTo: GoTo<Label>): DialogueTree => [
+        options => [
+            ...(stageOf(player) === Stage.notStarted ? [`I'm in search of treasure.`, [goTo('treasure')]] : []),
+            `Arr!`,
+            [goTo('arr')],
+            `Do you have anything for trade?`,
+            [goTo('trade')],
+        ],
+    ],
+    treasure: (): DialogueTree => [
+        player => [Mood.shifty, `I'm in search of treasure.`],
+        frank => [Mood.shifty, `Arr, treasure you be after eh? Well I might be able to tell you where to find some... For a price...`],
+        player => [Mood.quiz, `What sort of price?`],
+        frank => [Mood.neutral, `Well for example if you can get me a bottle of rum... Not just any rum mind...`],
+        frank => [Mood.happy, `I'd like some rum made on Karamja Island. There's no rum like Karamja Rum!`],
+        execute(() => setStage(player, Stage.fetchRum)),
+    ],
+    arr: (goTo: GoTo<Label>): DialogueTree => [player => [Mood.laugh, `Arr!`], frank => [Mood.laugh, `Arr!`], goTo('options')],
+    trade: (): DialogueTree => [
+        player => [Mood.quiz, `Do you have anything for trade?`],
+        frank => [Mood.neutral, `Nothin' at the moment, but then again the Customs Agents are on the warpath right now.`],
+    ],
+});
+
+export const talkToFrank: npcInteractionActionHandler = async ({ player, npc }) => {
+    if (!(await dialogue(participants(player, npc), [frank => [Mood.laugh, `Arrrh Matey!`]]))) {
+        return;
+    }
+    const stage = stageOf(player);
+    if (stage === Stage.fetchRum) {
+        const hasRum = carries(player, KARAMJAN_RUM);
+        await dialogue(participants(player, npc), [
+            frank => [Mood.quiz, `Have ye brought some rum for yer ol' mate Frank?`],
+            ...(hasRum ? [player => [Mood.happy, `Yes, I've got some.`], ...handRum(player)] : [player => [Mood.sad, `No, not yet.`]]),
+        ]);
+        return;
+    }
+    if (stage === Stage.receivedKey && !carries(player, CHEST_KEY)) {
+        const done = await dialogue(participants(player, npc), [
+            player => [Mood.sad, `I seem to have lost my chest key...`],
+            frank => [Mood.neutral, `Arr, silly you. Fortunately I took the precaution to have another one made.`],
+            execute(() => giveOrDrop(player, CHEST_KEY)),
+            item => [CHEST_KEY, `Frank hands you a chest key`],
+        ]);
+        if (!done) {
+            return;
+        }
+    }
+    await converse(participants(player, npc), parts(player), 'options');
+};
+
+/** The rum used on Frank: the deal at stage 1, his own bottle to finish otherwise. */
+export const rumOnFrank: itemOnNpcActionHandler = async ({ player, npc }) => {
+    if (stageOf(player) === Stage.fetchRum) {
+        await dialogue(participants(player, npc), [player => [Mood.happy, `Frank, I have some Karamja Rum.`], ...handRum(player)]);
+        return;
+    }
+    await dialogue(participants(player, npc), [frank => [Mood.happy, `Thanks fer the thought, but I still have to finish this bottle.`]]);
+};

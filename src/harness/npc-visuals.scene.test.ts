@@ -95,3 +95,34 @@ describe('a thrower troll on open ground', () => {
         }
     });
 });
+
+/**
+ * The gnome troops 479/480 shoot (LC 377 has them shooting, the same ids; ours struck with a melee blow from six tiles):
+ * the bow 190, and the captured gnome arrow (9) with its launch sound, struck first from four tiles off.
+ */
+describe('a gnome troop (479)', () => {
+    let scene: Scene;
+    let seen: Observation[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 307 });
+        const AT = { x: 3222, y: 3218 };
+        scene.placePlayer({ at: AT, skills: { defence: 1, hitpoints: 99 }, settings: { autoRetaliateEnabled: false } });
+        await scene.spawnNpc('rs:gnome_troop', { x: AT.x + 4, y: AT.y }, 'WEST', { respawn: false });
+        const { player, time } = await scene.begin();
+        const troop = (await player.look(6)).entities.find(entity => entity.type === 'npc' && entity.name === 'Gnome troop')!;
+        await player.click(troop.ref, 'Attack');
+        seen = (await time.until({ observation: 'message.CreateProjectile', where: {}, maxTicks: 30 })).observations;
+        seen.push(...(await time.advance(4)).observations);
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('shoots its arrow, as the other gnomes do', () => {
+        expect(seen.some(o => o.type === 'npc.animation' && o.animation === 190)).toBe(true);
+        expect(seen.some(o => o.type === 'message.CreateProjectile' && Number(o.gfxId) === 9)).toBe(true);
+        expect(seen.some(o => /PlaySound/.test(o.type) && o.soundId === 2693)).toBe(true);
+    });
+});

@@ -16,8 +16,8 @@ const OPEN_TICKS = 300;
 const OPEN_ANIMATION = 536;
 const CLOSE_ANIMATION = 535;
 /** cupboard_open and cupboard_close by their 435 ids, which are OSRS's (2004scape numbers its sounds otherwise). */
-const OPEN_SOUND = 58;
-const CLOSE_SOUND = 57;
+const OPEN_SOUND = 'rs:sound/cupboard_open';
+const CLOSE_SOUND = 'rs:sound/cupboard_close';
 
 export const openCupboard: objectInteractionActionHandler = ({ player }) => {
     player.playAnimation(OPEN_ANIMATION);

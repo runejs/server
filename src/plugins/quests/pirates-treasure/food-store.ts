@@ -1,0 +1,196 @@
+import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { findShop } from '@engine/config/config-handler';
+import { activeWorld } from '@engine/world';
+import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
+import type { Npc } from '@engine/world/actor/npc';
+import type { Player } from '@engine/world/actor/player/player';
+import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
+import { type GoTo, type Parts, converse } from '@plugins/quests/conversation';
+import { Mood } from '@plugins/quests/mesanim';
+import {
+    BANANA,
+    CrateRum,
+    Employer,
+    KARAMJAN_RUM,
+    PICKUP_TABLE,
+    Stage,
+    WHITE_APRON,
+    WYDIN,
+    employ,
+    giveOrDrop,
+    stageOf,
+    stateOf,
+    tilesApart,
+    updateState,
+    worksFor,
+} from './stages';
+
+/**
+ * Wydin's food store in Port Sarim: 2004scape's wydin.rs2 and food_store.rs2. Wydin takes on a player who has a
+ * white apron while they hunt for the rum, lets only an employee wearing it into his back room (the door, 2069),
+ * and the crate in there (2071) holds the bananas from Karamja, the smuggled rum among them.
+ */
+
+const WYDIN_SHOP = 'rs:shop/wydinstore';
+/** The back room's door swung open: 2004scape's wydindooropen. */
+const OPEN_DOOR_LEAF = 2070;
+/** How far from his door Wydin still minds it (npc_find, 10). */
+const WYDIN_WATCHES = 10;
+const PICK = 'rs:sound/pick2';
+/** p_delay(3) searching the crate, and p_delay(1) after finding the rum. */
+const SEARCHING = 3;
+const FOUND_RUM = 1;
+
+type Label = 'shop' | 'no' | 'recommend' | 'tryOne' | 'notForMe' | 'job';
+
+const openShop = (player: Player): void => {
+    findShop(WYDIN_SHOP)?.open(player);
+};
+
+const ownsApron = (player: Player): boolean => player.inventory.has(WHITE_APRON) || player.isItemEquipped(WHITE_APRON);
+
+const parts = (player: Player, shopping: () => void): Parts<Label> => ({
+    shop: (): DialogueTree => [player => [Mood.happy, `Yes please.`], execute(shopping)],
+    no: (): DialogueTree => [player => [Mood.neutral, `No, thank you.`]],
+    recommend: (goTo: GoTo<Label>): DialogueTree => [
+        player => [Mood.quiz, `What can you recommend?`],
+        wydin => [Mood.happy, `We have this really exotic fruit all the way from Karamja. It's called a banana.`],
+        options => [`Hmm, I think I'll try one.`, [goTo('tryOne')], `I don't like the sound of that.`, [goTo('notForMe')]],
+    ],
+    tryOne: (): DialogueTree => [
+        player => [Mood.neutral, `Hmm, I think I'll try one.`],
+        wydin => [Mood.neutral, `Great. You might as well take a look at the rest of my wares as well.`],
+        execute(shopping),
+    ],
+    notForMe: (): DialogueTree => [
+        player => [Mood.neutral, `I don't like the sound of that.`],
+        wydin => [Mood.neutral, `Well, it's your choice, but I do recommend them.`],
+    ],
+    job: (): DialogueTree => [
+        player => [Mood.quiz, `Can I get a job here?`],
+        wydin => [Mood.neutral, `Well, you're keen, I'll give you that. Okay, I'll give you a go. Have you got your own white apron?`],
+        ...(ownsApron(player)
+            ? [
+                  player => [Mood.happy, `Yes, I have one right here.`],
+                  execute(() => employ(player, Employer.foodStore)),
+                  wydin => [Mood.happy, `Wow - you are well prepared! You're hired. Go through to the back and tidy up for me, please.`],
+              ]
+            : [
+                  player => [Mood.sad, `No, I haven't.`],
+                  wydin => [
+                      Mood.neutral,
+                      `Well, you can't work here unless you have a white apron. Health and safety regulations, you understand.`,
+                  ],
+              ]),
+    ],
+});
+
+/**
+ * Wydin's talk: his employee is asked about the back room; anyone else is offered the shop, and a job while
+ * looking for the rum. 2004scape gives no menu at all past stage 1; the shop's menu stands there as before it.
+ */
+export const talkToWydin: npcInteractionActionHandler = async ({ player, npc }) => {
+    const participants = [player, { npc, key: 'wydin' }];
+    let shopping = false;
+    const shop = () => (shopping = true);
+    if (worksFor(stateOf(player), Employer.foodStore)) {
+        await dialogue(participants, [
+            wydin => [Mood.quiz, `Is it nice and tidy round the back now?`],
+            options => [
+                `Yes, can I work out front now?`,
+                [player => [Mood.happy, `Yes, can I work out front now?`], wydin => [Mood.neutral, `I'm the one who works here.`]],
+                `Yes, are you going to pay me yet?`,
+                [player => [Mood.happy, `Yes, are you going to pay me yet?`], wydin => [Mood.shifty, `Umm... No, not yet.`]],
+                `No, it's a complete mess`,
+                [
+                    player => [Mood.sad, `No, it's a complete mess.`],
+                    wydin => [Mood.neutral, `Ah well, it'll give you something to do, won't it.`],
+                ],
+                `Can I buy something please?`,
+                [player => [Mood.quiz, `Can I buy something please?`], wydin => [Mood.happy, `Yes, of course.`], execute(shop)],
+            ],
+        ]);
+    } else {
+        await converse(
+            participants,
+            {
+                ...parts(player, shop),
+                start: (goTo: GoTo<Label | 'start'>) => [
+                    wydin => [Mood.happy, `Welcome to my food store! Would you like to buy anything?`],
+                    options => [
+                        `Yes please.`,
+                        [goTo('shop')],
+                        `No, thank you.`,
+                        [goTo('no')],
+                        `What can you recommend?`,
+                        [goTo('recommend')],
+                        ...(stageOf(player) === Stage.fetchRum ? [`Can I get a job here?`, [goTo('job')]] : []),
+                    ],
+                ],
+            },
+            'start',
+        );
+    }
+    if (shopping) {
+        openShop(player);
+    }
+};
+
+const wydinNear = (player: Player): Npc | undefined =>
+    activeWorld
+        .findNpcsByKey(WYDIN, player.instance.instanceId)
+        .find(
+            npc => npc.exists && npc.position.level === player.position.level && tilesApart(npc.position, player.position) <= WYDIN_WATCHES,
+        );
+
+/**
+ * The back room's door (2069): with Wydin about, only an employee in a white apron goes in; anyone comes out. The
+ * door swings shut behind the player, as 2004scape's ~open_and_close_door has it.
+ */
+export const openBackRoomDoor: objectInteractionActionHandler = async ({ player, object }) => {
+    const entering = onDoorAxis(player, object);
+    const wydin = entering ? wydinNear(player) : undefined;
+    if (wydin) {
+        const participants = [player, { npc: wydin, key: 'wydin' }];
+        if (!worksFor(stateOf(player), Employer.foodStore)) {
+            await dialogue(participants, [
+                wydin => [Mood.neutral, `Hey, you can't go in there. Only employees of the grocery store can go in.`],
+                player => [Mood.neutral, `Sorry, I didn't realise.`],
+            ]);
+            return;
+        }
+        if (!player.isItemEquipped(WHITE_APRON)) {
+            await dialogue(participants, [wydin => [Mood.neutral, `Can you put your apron on before going in there, please?`]]);
+            return;
+        }
+    }
+    await walkThroughDoor(player, object, OPEN_DOOR_LEAF, entering);
+};
+
+/** The crate in the back room (2071): the rum shipped from Karamja, then a banana if the player wants one. */
+export const searchBackRoomCrate: objectInteractionActionHandler = async ({ player }) => {
+    player.sendMessage('There are a lot of bananas in the crate.');
+    try {
+        await player.delayManager.scriptDelay(SEARCHING);
+        if (stateOf(player).crateRum === CrateRum.shipped) {
+            player.sendMessage('You find your bottle of rum amongst the bananas.');
+            player.playAnimation(PICKUP_TABLE);
+            updateState(player, { crateRum: CrateRum.none });
+            giveOrDrop(player, KARAMJAN_RUM);
+            player.playSound(PICK);
+            await player.delayManager.scriptDelay(FOUND_RUM);
+        }
+    } catch {
+        return;
+    }
+    let takes = false;
+    // 2004scape's menu is headed "Do you want to take a banana?"; the dialogue engine has no menu heading
+    await dialogue([player], [options => [`Yes.`, [execute(() => (takes = true))], `No`, []]]);
+    if (takes) {
+        player.sendMessage('You take a banana.');
+        player.playAnimation(PICKUP_TABLE);
+        player.playSound(PICK);
+        giveOrDrop(player, BANANA);
+    }
+};

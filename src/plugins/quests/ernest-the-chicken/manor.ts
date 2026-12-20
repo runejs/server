@@ -15,11 +15,11 @@ import { CLOSET_KEY, setLevers } from './stages';
  * 11446 and 11447 for the front doors (opencastledoubledoorl and doubledoorhingel) and 11448 for the back door.
  */
 
-const DOOR_OPEN_SOUND = 62;
-const LOCKED_SOUND = 2402;
-const LEVER_SOUND = 2400;
+const DOOR_OPEN_SOUND = 'rs:sound/door_open';
+const LOCKED_SOUND = 'rs:sound/locked';
+const LEVER_SOUND = 'rs:sound/lever';
 /** The bookcases moving aside: 2004scape plays coffin_open (Jagex's 54). */
-const BOOKCASE_SOUND = 54;
+const BOOKCASE_SOUND = 'rs:sound/coffin_open';
 
 /** human_leverdown, the passage lever's pull; human_reachforladder and human_pickupfloor, the ladders. */
 const LEVER_ANIMATION = 834;

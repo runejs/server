@@ -6,7 +6,7 @@ import { startCombat } from './core/combat-loop';
 import { combatStateOf, isDying } from './core/combat-state';
 import { startHunting } from './core/hunt';
 import { npcDetailsOf } from './core/npc-details';
-import { isRetreating, retreat, shouldRetreat } from './core/retreat';
+import { callOffRetreat, isRetreating, retreat, shouldRetreat } from './core/retreat';
 import { npcStrategy, retaliationDelay } from './core/strategies/npc';
 
 /**
@@ -63,13 +63,27 @@ const retaliate: combatHitActionHandler = ({ source, target }) => {
         retreat(npc, source);
         return;
     }
-    if (!combat.retaliates || isRetreating(npc) || !readyToRetaliate(npc)) {
+    if (!combat.retaliates || !readyToRetaliate(npc)) {
         return;
     }
     npc.haltRandomMovement();
+    const strategy = npcStrategy(npc);
+    // Hit by someone it would not keep after, beyond its max range from home: it flees from them rather than giving
+    // chase. OSRS capture (research MOVEMENT.md, n=1: an Outlaw hit from about 8 tiles off its spawn fled four
+    // diagonal steps away, then turned back; a Man hit from about 5 off chased); agrees with Lost City 377's
+    // npc_default_retaliate (feature #51, npc_inrange)
+    if (strategy.holds && !strategy.holds(npc, source)) {
+        retreat(npc, source);
+        return;
+    }
+    // Hit again while it flees, by someone now within its range, it turns on them: the capture's Outlaw, hit a second
+    // time from 7 off its spawn, came back at the player (research MOVEMENT.md, cap1534 t810-813)
+    if (isRetreating(npc)) {
+        callOffRetreat(npc);
+    }
     const state = combatStateOf(npc);
     state.nextAttackTick = Math.max(state.nextAttackTick, npc.tickQueue.currentTick + retaliationDelay(npc));
-    startCombat(npc, source, npcStrategy(npc));
+    startCombat(npc, source, strategy);
 };
 
 const plugin: ContentPlugin = {

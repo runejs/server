@@ -1,0 +1,123 @@
+import type { PlayerQuest, QuestVarps } from '@engine/config/quest-config';
+import { gameId } from '@engine/config/item-keys';
+import type { Player } from '@engine/world/actor/player/player';
+
+/**
+ * Demon Slayer as reworked on 29 August 2006: Gypsy Aris's fortune and her vision of Wally, Sir Prysin's three keys
+ * (Captain Rovin's, Wizard Traiborn's for 25 bones, and Prysin's own down the palace kitchen drain), Silverlight from
+ * its case, and Delrith summoned at the stone circle south of Varrock (the set pieces in ./set-pieces).
+ *
+ * Stages are 2004scape's `demonstart` varp (quest_demon/configs/demon.constant), which the rework did not change:
+ * 2009scape's 10/20/30 are the same steps, and its Traiborn keeps the bones as a flag where 2004scape counts them in
+ * the varp, one stage a bone, 3 to 28. 2004scape's ^demon_complete is the quest's `complete` here.
+ */
+export const QUEST_ID = 'rs:demon_slayer';
+
+export const Stage = {
+    notStarted: 0,
+    /** Aris told the player's fortune and showed them Wally's fight. */
+    talkedAris: 1,
+    /** Sir Prysin told of the three keys. */
+    keyHunt: 2,
+    /** Traiborn wants 25 bones: each one handed in is one stage more. */
+    findBones: 3,
+    /** All 25 bones in, and Traiborn's key handed over. */
+    gotTraibornKey: 28,
+    /** Sir Prysin handed over Silverlight. */
+    silverlight: 29,
+} as const;
+
+/** Traiborn's price for his ritual. */
+export const BONES_NEEDED = Stage.gotTraibornKey - Stage.findBones;
+
+export const ARIS = 'rs:gypsy_aris';
+export const PRYSIN = 'rs:sir_prysin';
+/** Sir Prysin as he holds Silverlight out to the player (2009scape's transform during the hand-over). */
+export const PRYSIN_PRESENTING = 'rs:sir_prysin:4657';
+export const ROVIN = 'rs:captain_rovin';
+export const TRAIBORN = 'rs:traiborn';
+
+export const SILVERLIGHT = 'rs:silverlight';
+/**
+ * The three keys, by their 435 models: the rusty key in the sewer (loc 17429) is drawn with 2401's model 17471, so
+ * 2401 is Prysin's; 2009scape has 2400 Rovin's and 2399 Traiborn's, as 2004scape's silverlight_key_1..3 are.
+ */
+export const TRAIBORN_KEY = 'rs:silverlight_key';
+export const ROVIN_KEY = 'rs:silverlight_key:2400';
+export const PRYSIN_KEY = 'rs:silverlight_key:2401';
+export const BONES = ['rs:bones', 'rs:bones:2530'];
+export const COINS = 'rs:coins';
+export const BUCKET_OF_WATER = 'rs:bucket_of_water';
+export const BUCKET = 'rs:bucket';
+
+/** How long an item that did not fit the inventory lies on the ground for its owner. */
+const DROPPED_TICKS = 300;
+
+export const stageOf = (player: Player): number | 'complete' => {
+    const quest = player.getQuest(QUEST_ID);
+    return quest.complete ? 'complete' : quest.progress;
+};
+
+export const setStage = (player: Player, stage: number): void => player.setQuestProgress(QUEST_ID, stage);
+
+/** Between Prysin's naming the keys and his handing over Silverlight. */
+export const huntingKeys = (stage: number | 'complete'): boolean =>
+    stage !== 'complete' && stage >= Stage.keyHunt && stage < Stage.silverlight;
+
+/** Bones Traiborn still wants, at a stage of the bone hunt. */
+export const bonesStillNeeded = (stage: number): number => Stage.gotTraibornKey - stage;
+
+/**
+ * What a hand-over of bones comes to: how many Traiborn takes of those offered (no more than he still needs) and the
+ * stage after.
+ */
+export const handOverBones = (stage: number, offered: number): { taken: number; stage: number } => {
+    const taken = Math.min(offered, bonesStillNeeded(stage));
+    return { taken, stage: stage + taken };
+};
+
+export const carries = (player: Player, itemKey: string): boolean => player.inventory.has(itemKey);
+
+/** Carried or banked, as 2004scape's inv_total(inv) and inv_total(bank) together. */
+export const owns = (player: Player, itemKey: string): boolean => player.inventory.has(itemKey) || player.bank.has(itemKey);
+
+/** Silverlight carried, worn or banked. */
+export const ownsSilverlight = (player: Player): boolean => owns(player, SILVERLIGHT) || player.isItemEquipped(SILVERLIGHT);
+
+/** Gives an item, or puts it on the ground under the player for them when the inventory is full. */
+export const giveOrDrop = (player: Player, itemKey: string): void => {
+    if (!player.giveItem(itemKey)) {
+        player.instance.spawnWorldItem({ itemId: gameId(itemKey), amount: 1 }, player.position.copy(), {
+            owner: player,
+            expires: DROPPED_TICKS,
+        });
+    }
+};
+
+/**
+ * Prysin's key in the drain: varbit 2568 (varp 222, bits 21-22), which both the drain outside the palace kitchen
+ * (multiloc 2843: 17424 with the key, 17423 without) and the sewer under it (multiloc 17431: 17430 mud, 17429 the
+ * rusty key in the mud) read. 0 the key is in the drain, 1 washed into the sewer, 2 taken. The values are 2009scape's
+ * (its DSlayerDrainPlugin and DemonSlayerPlugin set varp 222 to them).
+ */
+export const DRAIN_KEY_VARBIT = 2568;
+export const DrainKey = { inDrain: 0, inSewer: 1, taken: 2 } as const;
+
+/** Silverlight's case in Prysin's room: varbit 2567 (multiloc 17428), 0 the sword in it, 1 empty. */
+export const SWORD_CASE_VARBIT = 2567;
+
+const reachedSilverlight = (quest: PlayerQuest): boolean =>
+    quest.complete || (typeof quest.progress === 'number' && quest.progress >= Stage.silverlight);
+
+/** Where the player sees Prysin's key: kept in the drain until washed down, gone once picked up. */
+export const drainKeyOf = (quest: PlayerQuest, player: Player): number => {
+    if (reachedSilverlight(quest) || owns(player, PRYSIN_KEY)) {
+        return DrainKey.taken;
+    }
+    return quest.metadata.keyWashed === true ? DrainKey.inSewer : DrainKey.inDrain;
+};
+
+export const demonSlayerVarps: QuestVarps = (quest, player) => [
+    { varbit: DRAIN_KEY_VARBIT, value: drainKeyOf(quest, player) },
+    { varbit: SWORD_CASE_VARBIT, value: reachedSilverlight(quest) ? 1 : 0 },
+];

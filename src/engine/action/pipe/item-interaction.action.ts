@@ -24,9 +24,10 @@ export interface ItemInteractionActionHook extends ActionHook<ItemInteractionAct
 }
 
 /**
- * The item action hook handler function to be called when the hook's conditions are met.
+ * The item action hook handler function to be called when the hook's conditions are met. A hook declared `mayPass`
+ * may return (or resolve to) PASS to hand the action to the next matching hook.
  */
-export type itemInteractionActionHandler = (itemInteractionAction: ItemInteractionAction) => void;
+export type itemInteractionActionHandler = (itemInteractionAction: ItemInteractionAction) => unknown;
 
 /**
  * Details about an item action being performed.

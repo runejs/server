@@ -1,6 +1,6 @@
 import type { ActionPipe, RunnableHooks } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
-import { getActionHooks } from '@engine/action/hook/action-hook';
+import { PASS, getActionHooks } from '@engine/action/hook/action-hook';
 import { questHookFilter, stringHookFilter } from '@engine/action/hook/hook-filters';
 import { reportUnhandled } from '@engine/action/unhandled';
 import { settled } from '@engine/world/actor/interaction';
@@ -26,8 +26,7 @@ export interface NpcInteractionActionHook extends ActionHook<NpcInteractionActio
     mayPass?: boolean;
 }
 
-/** What an NPC hook's handler returns to let the next matching hook answer the click instead. */
-export const PASS = 'pass' as const;
+export { PASS };
 
 /**
  * The npc action hook handler function to be called when the hook's conditions are met. A hook declared
