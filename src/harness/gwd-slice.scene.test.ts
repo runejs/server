@@ -37,20 +37,31 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
     const me = () => scene.world.findPlayer(scene.username)!;
     const at = () => ({ x: me().position.x, y: me().position.y, level: me().position.level });
     const killCount = () => (me().savedMetadata[KILL_COUNT] as number | undefined) ?? 0;
-    /** Every sound the server sends the player from now on, its own and those at a place, by id: until jest.restoreAllMocks. */
+    // The sounds the server sends the player, its own and those at a place, by id, into the record listen() last
+    // started. Each player's packets are wrapped once (a relog brings new ones) and put back after all the tests, so
+    // a test that fails part-way leaves nothing wrapped twice.
+    let heard: number[] = [];
+    const unwrap: (() => void)[] = [];
+    const wrapped = new WeakSet<object>();
     const listen = (): number[] => {
-        const heard: number[] = [];
         const packets = me().outgoingPackets;
-        const send = packets.playSound.bind(packets);
-        jest.spyOn(packets, 'playSound').mockImplementation((id, ...rest) => {
-            heard.push(id);
-            send(id, ...rest);
-        });
-        const sendAt = packets.playSoundAtPosition.bind(packets);
-        jest.spyOn(packets, 'playSoundAtPosition').mockImplementation((id, ...rest) => {
-            heard.push(id);
-            sendAt(id, ...rest);
-        });
+        if (!wrapped.has(packets)) {
+            wrapped.add(packets);
+            const { playSound, playSoundAtPosition } = packets;
+            packets.playSound = (id, ...rest) => {
+                heard.push(id);
+                playSound.call(packets, id, ...rest);
+            };
+            packets.playSoundAtPosition = (id, ...rest) => {
+                heard.push(id);
+                playSoundAtPosition.call(packets, id, ...rest);
+            };
+            unwrap.push(() => {
+                packets.playSound = playSound;
+                packets.playSoundAtPosition = playSoundAtPosition;
+            });
+        }
+        heard = [];
         return heard;
     };
     const npcOf = (key: string) => scene.world.npcList.find(npc => npc?.key === key && !isDying(npc));
@@ -79,6 +90,10 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
     }, 300_000);
 
     afterAll(async () => {
+        for (const put of unwrap) {
+            put();
+        }
+        jest.restoreAllMocks();
         await scene?.destroy();
         rmSync(work, { recursive: true, force: true });
     });
@@ -116,7 +131,6 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
         expect(await until(() => at().x === 2850, 10)).toBe(true);
         // The gong, sound 71: the same in the 435 cache as live
         expect(heard).toContain(71);
-        jest.restoreAllMocks();
     });
 
     const targetingMe = () => followers().filter(npc => combatStateOf(npc).target === me());
@@ -136,7 +150,8 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
     });
 
     it('counts a follower that comes for a player without one, fought to death', async () => {
-        expect(await until(() => targetingMe().length > 0, 40)).toBe(true);
+        // Followers wander: how soon one is in reach of the player depends on the rolls, so this waits on it
+        expect(await until(() => targetingMe().length > 0, 200)).toBe(true);
         const follower = targetingMe()[0];
         // Two followers at once on a maxed player is a coin toss on the seed's rolls; this is about the count, so the
         // player is given hitpoints enough to see the fight through
@@ -280,22 +295,25 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
         const hitpoints = me().skills.hitpoints.level;
         // He and his sergeants fight back
         expect(await until(() => me().skills.hitpoints.level < hitpoints, 20)).toBe(true);
-        // Kept standing until every one of their graphics has played: Graardor smashes one time in three
+        // Strongstack's swing sounds as live: the goblins' attack, 469. Graardor's punch (with his melee only),
+        // Steelwill's cast and Grimspike's axe are GWD's own, the mod's sounds at the numbers its registry gave them
+        const sounds = [
+            469,
+            soundOf('gwd:godwars_bandos_avatar_attack'),
+            soundOf('gwd:godwars_bandos_magic_cast'),
+            soundOf('gwd:godwars_axe_throw'),
+        ];
+        // Kept standing until every one of their graphics has played and every sound been heard: which way Graardor
+        // attacks is rolled (a smash one time in three), so how long that takes depends on the rolls, not the test
         const allSeen = await until(() => {
             me().skills.setLevel('hitpoints', 99);
-            return expected.every(graphic => (Array.isArray(graphic) ? graphic.some(one => seen.has(one)) : seen.has(graphic)));
-        }, 100);
+            return (
+                expected.every(graphic => (Array.isArray(graphic) ? graphic.some(one => seen.has(one)) : seen.has(graphic))) &&
+                sounds.every(sound => heard.includes(sound))
+            );
+        }, 300);
         expect(allSeen).toBe(true);
-        // Strongstack's swing sounds as live: the goblins' attack, 469. Graardor's punch, Steelwill's cast and
-        // Grimspike's axe are GWD's own, the mod's sounds at the numbers its registry gave them
-        expect(heard).toContain(469);
-        expect(heard).toEqual(
-            expect.arrayContaining([
-                soundOf('gwd:godwars_bandos_avatar_attack'),
-                soundOf('gwd:godwars_bandos_magic_cast'),
-                soundOf('gwd:godwars_axe_throw'),
-            ]),
-        );
+        expect(heard).toEqual(expect.arrayContaining(sounds));
         // Graardor's rock flies as captured: from his south-west tile and one each way, from the ground to the ground,
         // launched at cycle 31 and down at 60 and five a tile, at a slope from 8 to 23, 200 along its line
         expect(rocks.length).toBeGreaterThan(0);
@@ -309,6 +327,7 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
             expect(rock.slope).toBeLessThanOrEqual(23);
             expect(rock.offset).toBe(200);
         }
+        // The projectile and graphics spies (the sounds stay recorded: listen() starts a new record)
         jest.restoreAllMocks();
         const dying = listen();
         void die(graardor, me());
@@ -321,7 +340,6 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
         }
         expect(drop).toBeDefined();
         expect(dying).toContain(soundOf('gwd:godwars_bandos_avatar_death'));
-        jest.restoreAllMocks();
         await player.click(drop!.ref, 'Take');
         expect(await until(() => me().inventory.has(bones), 20)).toBe(true);
         expect(me().savedMetadata['gwd:general_graardor_kills']).toBe(1);
@@ -340,7 +358,6 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
         expect(back).toBe(true);
         // A sergeant dies with the goblins' death, 471
         expect(heard).toContain(471);
-        jest.restoreAllMocks();
         expect(await until(() => npcOf('gwd:sergeant_steelwill') !== undefined, 3)).toBe(true);
         expect(scene.world.currentTick - diedAt).toBeLessThan(findNpc('gwd:sergeant_steelwill')!.respawnTime!);
     });
