@@ -2,6 +2,7 @@ import { cpSync, mkdtempSync, rmSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import { kindRegistries } from '@engine/config/config-handler';
+import { Position } from '@engine/world/position';
 import type { Observation } from './clock';
 import { describeWithLockedMod, lockedMod } from './locked-mods';
 import type { PlayerChannel } from './player';
@@ -14,8 +15,8 @@ import type { Lockstep } from './time';
  * sound heard 15 tiles away, as OSRS plays them (research/GWD-RESEARCH.md: frame sounds 3843 in 7018, 3889 in 7021).
  * The mod brings both sounds under numbers of its own; the client reports each sound it plays from a frame.
  *
- * His two animations are played on him here as his attacks send them, outside a fight, so the client's part is
- * checked on its own: a player standing outside his room, in sight of him.
+ * First his two animations are played on him as his attacks send them, outside a fight, so the client's part is
+ * checked on its own from outside his room; then in his room, in the fight, both are heard from his own attacks.
  */
 describeWithLockedMod('gwd', lockedMod('gwd'))("General Graardor's frame sounds", () => {
     let work: string;
@@ -72,4 +73,25 @@ describeWithLockedMod('gwd', lockedMod('gwd'))("General Graardor's frame sounds"
             expect.objectContaining({ sequence: kindRegistries.sequences.idOf('gwd:general_graardor_smash'), frame: 8, loops: 1, radius: 15 }),
         ]);
     });
+
+    it('plays both in the fight, from his own attacks', async () => {
+        const me = () => scene.world.findPlayer(scene.username)!;
+        me().teleport(new Position(2868, 5358, 2));
+        const punch = kindRegistries.sounds.idOf('gwd:godwars_bandos_avatar_punch');
+        const clang = kindRegistries.sounds.idOf('gwd:godwars_avatar_clang_and_bang');
+        const graardor = (await player.look(15)).entities.find(e => e.type === 'npc' && e.name === 'General Graardor')!;
+        const fromHim: Observation[] = [];
+        // His attacks come every six ticks, one in three a smash; the player is kept standing
+        for (let tick = 0; tick < 90 && !(fromHim.some(o => o.soundId === punch) && fromHim.some(o => o.soundId === clang)); tick++) {
+            me().skills.setLevel('hitpoints', 99);
+            const { observations } = await time.advance(1);
+            fromHim.push(...observations.filter(o => o.type === 'sound.frame' && o.actor === graardor.ref));
+        }
+        expect(fromHim).toEqual(
+            expect.arrayContaining([
+                expect.objectContaining({ soundId: punch, frame: 7 }),
+                expect.objectContaining({ soundId: clang, frame: 8 }),
+            ]),
+        );
+    }, 120_000);
 });
