@@ -1,5 +1,7 @@
 import { findItem } from '@engine/config/config-handler';
 import { activeWorld } from '@engine/world';
+import { Position } from '@engine/world/position';
+import { inMultiwayArea } from '@plugins/combat/core/areas';
 import { npcDetailsOf } from '@plugins/combat/core/npc-details';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
@@ -40,6 +42,11 @@ describe('the Kalphite Hive and Lair', () => {
         expect(['rs:kalphite_worker', 'rs:kalphite_soldier', 'rs:kalphite_guardian', 'rs:kalphite_guardian:1157'].map(ranged)).toEqual([
             10, 50, 50, 50,
         ]);
+    });
+
+    it("is multi-way, the Hive and the Queen's chamber both (LC 377 multiway.csv)", () => {
+        expect(inMultiwayArea(new Position(3483, 9510, 2))).toBe(true);
+        expect(inMultiwayArea(new Position(3474, 9496, 0))).toBe(true);
     });
 
     it('holds its workers, soldiers, guardians and larvae', () => {
