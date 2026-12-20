@@ -64,9 +64,9 @@ const STRAIGHT_CLOSE_OFFSETS: [number, number][] = [
 export const doorCloseOffset = (door: LandscapeObject): [number, number] => STRAIGHT_CLOSE_OFFSETS[door.orientation & 3];
 
 /**
- * Swings the door for `ticks` ({@link DOOR_SWING_TICKS} unless a door's script says otherwise): an invisible wall in
- * its place, and `leafId` swung onto the next tile, turned a quarter (or as `leafOrientation` says, for a double
- * door's leaves, which turn opposite ways).
+ * Swings the door for {@link DOOR_SWING_TICKS} (or `ticks`, for a door recorded otherwise): an invisible wall in its
+ * place, and `leafId` swung onto the next tile, turned a quarter (or as `leafOrientation` says, for a double door's
+ * leaves, which turn opposite ways).
  */
 export const swingDoor = async (
     instance: WorldInstance,

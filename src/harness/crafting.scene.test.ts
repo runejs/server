@@ -71,6 +71,18 @@ describe('crafting', () => {
         expect(xp() - before).toBeCloseTo(150);
     });
 
+    it("cuts every sapphire held with 309's Make All", async () => {
+        give('rs:chisel', ...Array.from({ length: 7 }, () => 'rs:uncut_sapphire'));
+        await useOn('rs:chisel', 'rs:uncut_sapphire');
+        // 309's first link reads "Make All" in the 435 cache (Make All, X, 5, 1)
+        await player.click(`widget:${(309 << 16) | 3}`);
+        for (let tick = 0; tick < 80 && count('rs:sapphire') < 7; tick++) {
+            await time.advance(1);
+        }
+        expect(count('rs:sapphire')).toBe(7);
+        expect((await player.look(0)).interfaces.chatbox).not.toBe(309);
+    });
+
     it('puts a water orb on a battlestaff', async () => {
         give('rs:water_orb', 'rs:battlestaff');
         await useOn('rs:water_orb', 'rs:battlestaff');

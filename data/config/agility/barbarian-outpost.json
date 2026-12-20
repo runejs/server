@@ -1,9 +1,9 @@
 {
-    "___source": "2004scape's skill_agility/scripts/barbarian_course.rs2 (obstacles, fails, the lap of five: the last crumbling wall finishes it), its objects where the 435 map has them. XP after the November 2005 rebalance, as the OSRS wiki has it (2004scape's are the 2004 ones, 10% lower): ropeswing 22, log 13.7, net 8.2, ledge 22, each crumbling wall 13.7, lap bonus 46.3 (the wiki's added Strength XP is later). The pipe in, 35 from the outpost side, gives 10. Fall damage 2004scape's: ropeswing and ledge 15% of hitpoints + 1, log 9% + 1. The outpost's gate needs Alfred Grimhand's Barcrawl (2004scape's outpost_gate.rs2, the OSRS wiki).",
+    "___source": "2004scape's skill_agility/scripts/barbarian_course.rs2 (obstacles, fails, the lap of five: the last crumbling wall finishes it), its objects where the 435 map has them. XP after the November 2005 rebalance, as the OSRS wiki has it (2004scape's are the 2004 ones, 10% lower): ropeswing 22, log 13.7, net 8.2, ledge 22, each crumbling wall 13.7, lap bonus 46.2 (Lost City 377 from tip.it's guide of May 2006, as 2009scape has it; the OSRS wiki's 46.3 and its added Strength XP are later). The pipe in, 35 from the outpost side, gives 10. Fall damage 2004scape's: ropeswing and ledge 15% of hitpoints + 1, log 9% + 1. The outpost's gate needs Alfred Grimhand's Barcrawl (2004scape's outpost_gate.rs2, the OSRS wiki).",
     "pipeLevel": 35,
     "pipeXp": 10,
     "barcrawl": "rs:alfred_grimhands_barcrawl",
-    "lapBonus": 46.3,
+    "lapBonus": 46.2,
     "obstacles": [
         { "name": "ropeswing", "objects": ["rs:object/2282"], "xp": 22 },
         { "name": "log balance", "objects": ["rs:object/2294"], "xp": 13.7 },

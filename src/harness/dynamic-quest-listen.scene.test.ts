@@ -63,7 +63,7 @@ describe('a dynamic quest listening in its area', () => {
         await player.click(pelleas, 'Talk-to');
         await time.advance(3);
         const chat = (await player.look()).chat.map(line => line.text);
-        expect(chat).toContain('Sir Pelleas is not interested in talking.');
+        expect(chat).toContain('Nothing interesting happens.');
 
         const { signals } = await observations();
         expect(signals).toEqual([
