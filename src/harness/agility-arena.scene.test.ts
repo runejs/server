@@ -263,16 +263,28 @@ describe("Brimhaven's Agility Arena", () => {
         it('is thrown aside by a timed blade rising under them', async () => {
             // Read before going there: the blade may rise while the client is still drawing the player on it
             const hitpoints = self().skills.getLevel('hitpoints');
+            const sounds: number[] = [];
+            const heard = (observations: Array<{ type: string }>) => {
+                for (const o of observations) {
+                    if (o.type === 'message.PlaySound') {
+                        sounds.push((o as { soundId?: number }).soundId ?? -1);
+                    }
+                }
+            };
             await put(2783, 9551, 3);
             for (let tick = 0; tick < 14 && where() === '2783,9551,3'; tick++) {
-                await time.advance(1);
+                heard((await time.advance(1)).observations);
             }
             expect(where()).toBe('2783,9550,3');
             // The blade's hit is queued, and lands a few ticks on
             for (let tick = 0; tick < 6 && self().skills.getLevel('hitpoints') === hitpoints; tick++) {
-                await time.advance(1);
+                heard((await time.advance(1)).observations);
             }
+            heard((await time.advance(1)).observations);
             expect(self().skills.getLevel('hitpoints')).toBeLessThan(hitpoints);
+            // The blade's rise and sliced (OSRS), and a cry of pain for the hit (Lost City's ~damage_self)
+            expect(sounds).toEqual(expect.arrayContaining([1386, 1393]));
+            expect(sounds.some(id => [514, 515, 516, 506, 508].includes(id))).toBe(true);
             self().skills.setLevel('hitpoints', 99);
         });
 

@@ -3,9 +3,8 @@ import { rollBetween, streamOf } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
-import { dealDamage } from '@plugins/combat/core/hits';
 import type { LandscapeObject } from '@runejs/filestore';
-import { Glide, glide, keepsFooting, onObstacle, pDelay, walkOverTo } from './obstacles';
+import { Glide, glide, hurt, keepsFooting, onObstacle, pDelay, walkOverTo } from './obstacles';
 
 /**
  * The traps of Brimhaven's Agility Arena, as Lost City's 377 scripts spring them (agilityarena_zones.rs2,
@@ -29,6 +28,8 @@ const TrapSound = {
     DART_HIT: 1382,
     DART_AVOID: 1378,
     SAW_RISE: 1386,
+    SLICED: 1393,
+    BLADE_SWING: 1377,
 };
 const FLOOR_SPIKES = 3582;
 const PRESSURE_PAD = 3585;
@@ -79,7 +80,7 @@ const floorSpikes = (player: Player, spikes: LandscapeObject) =>
             player.instance.animateGameObject(spikes, Seq.SPIKES);
             const back = new Position(player.position.x - dx, player.position.y - dy, ARENA_LEVEL);
             await glide(player, Seq.SPIKED_BACK, 11, back, 30, 60, directionOf(dx, dy), 1);
-            dealDamage(player, { damage: trapDamage(player) });
+            hurt(player, trapDamage(player));
             return;
         }
         const over = new Position(player.position.x + 2 * dx, player.position.y + 2 * dy, ARENA_LEVEL);
@@ -103,7 +104,7 @@ const pressurePad = (player: Player, pad: Position) =>
             player.playSound(TrapSound.ROOF_COLLAPSE2);
             player.instance.playGraphic(pad, ROOF_COLLAPSE);
             await pDelay(0);
-            dealDamage(player, { damage: trapDamage(player) });
+            hurt(player, trapDamage(player));
             return;
         }
         const over = new Position(player.position.x + 2 * dx, player.position.y + 2 * dy, ARENA_LEVEL);
@@ -168,7 +169,7 @@ const sawBlades = (player: Player, way: BladeLane) =>
             player.instance.animateGameObject(blade, Seq.SAW_TWIST);
             player.playSound(TrapSound.BLADE_HIT);
             await pDelay(0);
-            dealDamage(player, { damage: trapDamage(player) });
+            hurt(player, trapDamage(player));
             return;
         }
         await glide(player, Seq.DIVE, 20, side.dive, 30, 49, side.diveDir, 0);
@@ -212,7 +213,7 @@ const darts = (player: Player, trap: (typeof DARTS)[number]) =>
             player.sendMessage('You were hit by some darts, something on them makes you feel dizzy!');
             const agility = player.skills.getLevel('agility');
             player.skills.setLevel('agility', Math.max(0, agility - 2));
-            dealDamage(player, { damage: trapDamage(player) });
+            hurt(player, trapDamage(player));
             return;
         }
         player.playSound(TrapSound.DART_AVOID);
@@ -309,9 +310,11 @@ export const raiseTimedBlades = (): void => {
                         ? Glide.EAST
                         : Glide.NORTH;
             player.sendMessage('You were hit by the saw blade!');
+            // OSRS records sliced with the rise on the hit's tick (Lost City 377 leaves it out)
+            player.playSound(TrapSound.SLICED);
             player.playAnimation({ id: Seq.STUMBLE_BACK, delay: 30 });
             player.exactMove(dest, 56, direction as 0 | 1 | 2 | 3, false, 30);
-            dealDamage(player, { damage: trapDamage(player) });
+            hurt(player, trapDamage(player));
         }
     }
 };

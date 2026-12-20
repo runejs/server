@@ -3,8 +3,7 @@ import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { scriptedStance } from '@engine/world/actor/player/sync/stance';
 import { Position } from '@engine/world/position';
-import { dealDamage } from '@plugins/combat/core/hits';
-import { Glide, LOG_BALANCE, Sound, glide, keepsFooting, onObstacle, pDelay, walkOver, walkOverTo } from './obstacles';
+import { Glide, LOG_BALANCE, Sound, glide, hurt, keepsFooting, onObstacle, pDelay, walkOver, walkOverTo } from './obstacles';
 
 /**
  * The obstacles between Brimhaven's Agility Arena's platforms, as Lost City's 377 scripts play them (agilityarena.rs2,
@@ -72,7 +71,7 @@ const ropeBalance = ({ player, object, position }: ObjectInteractionAction) =>
             await pDelay(0);
             player.sendMessage('You lost your balance!');
             await walkOver(player, 0, -way);
-            dealDamage(player, { damage: arenaFall(player) });
+            hurt(player, arenaFall(player));
             return;
         }
         await walkOver(player, 0, way);
@@ -117,7 +116,7 @@ const ropeswing = ({ player, object, position }: ObjectInteractionAction) => {
             player.playSound(ArenaSound.FALL_LAND);
             dropBelow(player);
             await pDelay(0);
-            dealDamage(player, { damage: arenaFall(player) });
+            hurt(player, arenaFall(player));
             return;
         }
         player.instance.animateGameObject(object, Seq.ROPE_ANIMATION);
@@ -150,7 +149,7 @@ const pillarTops = ({ player, position }: ObjectInteractionAction) =>
             await pDelay(0);
             player.sendMessage('You lost your balance!');
             await walkOver(player, -dy, dx);
-            dealDamage(player, { damage: arenaFall(player) });
+            hurt(player, arenaFall(player));
             return;
         }
         for (let left = 0; left < 5; left++) {
@@ -198,7 +197,7 @@ const handholds = ({ player, object, position }: ObjectInteractionAction) => {
             player.teleport(step(player, -dx, -dy));
             player.playSound(Sound.STUMBLE_LOOP, 5);
             await pDelay(0);
-            dealDamage(player, { damage: arenaFall(player) });
+            hurt(player, arenaFall(player));
             return;
         }
         for (let hold = 0; hold < 5; hold++) {
@@ -261,7 +260,7 @@ const monkeybars = ({ player, object, position }: ObjectInteractionAction) => {
             dropBelow(player);
             await pDelay(0);
             await walkOver(player, 0, -dy);
-            dealDamage(player, { damage: arenaFall(player) });
+            hurt(player, arenaFall(player));
             return;
         }
         await walkOver(player, dx, dy);
@@ -317,7 +316,7 @@ const log = ({ player, position }: ObjectInteractionAction) =>
             await pDelay(0);
             player.sendMessage('You lost your balance!');
             await walkOver(player, -dx, -dy);
-            dealDamage(player, { damage: arenaFall(player) });
+            hurt(player, arenaFall(player));
             return;
         }
         await walkOver(player, dx, dy);
@@ -350,7 +349,7 @@ const plank = ({ player, position }: ObjectInteractionAction) =>
             player.sendMessage('You stepped on a broken piece of plank!');
             player.teleport(step(player, -way, 0));
             await pDelay(0);
-            dealDamage(player, { damage: arenaFall(player) });
+            hurt(player, arenaFall(player));
             return;
         }
         player.playSound(ArenaSound.PLANKWALK, 4, 10);
