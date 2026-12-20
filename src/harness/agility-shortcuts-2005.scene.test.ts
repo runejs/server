@@ -1,8 +1,5 @@
-import { Position } from '@engine/world/position';
-import type { PlayerChannel } from './player';
 import { Scene } from './scene';
-import type { Lockstep } from './time';
-import { clickInView } from './util/click-in-view';
+import { shortcutUser } from './util/use-shortcut';
 
 /**
  * The agility shortcuts of 2005 and 2006 that OSRS was recorded using, each from where a player comes to it: where it
@@ -10,54 +7,13 @@ import { clickInView } from './util/click-in-view';
  */
 describe('the 2005 and 2006 agility shortcuts', () => {
     let scene: Scene;
-    let player: PlayerChannel;
-    let time: Lockstep;
-    const self = () => scene.world.findPlayer(scene.username)!;
-    const xp = () => self().skills.agility.exp;
-    const where = () => `${self().position.x},${self().position.y},${self().position.level}`;
-
-    const put = async (x: number, y: number, level: number) => {
-        self().teleport(new Position(x, y, level));
-        for (let tick = 0; tick < 12; tick++) {
-            await time.advance(1);
-            const seen = (await player.look(0)).self;
-            if (seen.position.x === x && seen.position.y === y && seen.level === level) {
-                break;
-            }
-        }
-        await time.advance(2);
-    };
-
-    /** From `from`, uses the object at `tile` and waits for the player at `to`; the XP it paid. */
-    const shortcut = async (
-        from: [number, number, number?],
-        objectId: number,
-        tile: [number, number],
-        option: string,
-        to: [number, number, number?],
-    ) => {
-        await put(from[0], from[1], from[2] ?? 0);
-        const object = (await player.look(15)).entities.find(
-            e => e.type === 'object' && e.id === objectId && e.at.x === tile[0] && e.at.y === tile[1],
-        );
-        if (!object) {
-            throw new Error(`no object ${objectId} at ${tile.join(',')} in view from ${where()}`);
-        }
-        const before = xp();
-        await clickInView(player, time, object.ref, option);
-        const landing = `${to[0]},${to[1]},${to[2] ?? 0}`;
-        for (let tick = 0; tick < 25 && where() !== landing; tick++) {
-            await time.advance(1);
-        }
-        expect([where(), objectId]).toEqual([landing, objectId]);
-        await time.advance(6);
-        return xp() - before;
-    };
+    let shortcut: ReturnType<typeof shortcutUser>['shortcut'];
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 95 });
         scene.placePlayer({ at: { x: 3240, y: 3337 }, skills: { agility: 99, hitpoints: 99 } });
-        ({ player, time } = await scene.begin());
+        const { player, time } = await scene.begin();
+        ({ shortcut } = shortcutUser(scene, player, time));
         await time.advance(2);
     }, 180_000);
 
@@ -103,5 +59,25 @@ describe('the 2005 and 2006 agility shortcuts', () => {
 
     it("climbs over Cairn Isle's rock slide", async () => {
         expect(await shortcut([2795, 2979], 2231, [2794, 2979], 'Climb', [2791, 2979])).toBe(0);
+    });
+
+    it("squeezes through the Salve's north railing", async () => {
+        expect(await shortcut([3425, 3483], 9337, [3425, 3484], 'Squeeze-through', [3425, 3484])).toBe(0);
+    });
+
+    it("climbs up the Salve's rocks", async () => {
+        expect(await shortcut([3424, 3476], 9335, [3425, 3476], 'Climb', [3427, 3477])).toBe(0);
+    });
+
+    it("climbs back down the Salve's rocks", async () => {
+        expect(await shortcut([3427, 3477], 9336, [3426, 3477], 'Climb', [3424, 3476])).toBe(0);
+    });
+
+    it("squeezes out through the Salve's south railing", async () => {
+        expect(await shortcut([3424, 3476], 9334, [3424, 3476], 'Squeeze-through', [3423, 3476])).toBe(0);
+    });
+
+    it("jumps down Port Phasmatys' weathered wall", async () => {
+        expect(await shortcut([3670, 9888, 3], 9308, [3670, 9888], 'Jump-down', [3671, 9888, 2])).toBe(0);
     });
 });
