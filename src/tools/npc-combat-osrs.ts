@@ -349,6 +349,8 @@ const CAPTURED: Record<string, CapturedNpc> = {
             },
         ],
         defend: 424,
+        // His shot's sound is the crossbow's, 2695 (recorded, plans/server/review/combat-npcs.md NF-BB-5)
+        sounds: { attack: 2695 },
     },
     // cap3279, 1461, 1463, 801: launch 275 at its feet, rock 276 flat (slope 8, offset 128), 46+1 per tile
     'thrower troll': {
@@ -622,11 +624,26 @@ const CAPTURED: Record<string, CapturedNpc> = {
     // Research's SLAYER-2006.md: the wall beast once out of its hole (1827), its claw 1802, defend 1803, death 1804, the
     // swipe 897; the hole and its grab (1806 start, 1805 foiled by the spiny helmet, 1800/1801 appear and go) are
     // wall-beast.plugin.ts's. The wiki gives it melee only, and no NPC has its look to borrow
-    'wall beast': { attacks: [melee('crush', 1802)], defend: 1803, death: 1804, sounds: { attack: 897 }, always: true },
+    // Its sounds: wall_beast_attack, _hit, _death (Jagex's names; plans/server/review/combat-npcs.md NF-WB-8); the swipe
+    // (897) is the grab's, wall-beast.plugin.ts's
+    'wall beast': {
+        attacks: [melee('crush', 1802)],
+        defend: 1803,
+        death: 1804,
+        sounds: { attack: 893, defend: 896, death: 894 },
+        always: true,
+    },
     // The Barrows tunnels' bloodworm (2031, OSRS 1678): its sequences by their Jagex names, the same ids as ours (stand
     // 2071 bloodworm_ready, walk 2069), attack 2070, block 2072, death 2073, all on its own skeleton. The wiki gives a
-    // stab only; no sound has its name, so it has none. 2004scape predates Barrows
-    bloodworm: { attacks: [melee('stab', 2070)], defend: 2072, death: 2073, always: true },
+    // stab only. Its sounds are named leech_* (recorded). 2004scape predates Barrows
+    bloodworm: {
+        attacks: [melee('stab', 2070)],
+        defend: 2072,
+        death: 2073,
+        // leech_suck in its attack tick (recorded, cap #3276), leech_hit, leech_death (plans/server/review/combat-npcs.md NF-BW-5)
+        sounds: { attack: 604, defend: 603, death: 602 },
+        always: true,
+    },
     // Section 5: drafts from Jagex data, no recording existing. Sequence and spot anim ids are Jagex's names'
     // (gamevals 2327) where our cache has the same id and the animation fits our model; styles, max hits and speeds are
     // the wiki's. GUESS marks what is borrowed. Thrown flights use the thrown-weapon profile (a guess: no projectile

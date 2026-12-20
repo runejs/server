@@ -698,11 +698,7 @@
             ],
             "aggressive": true,
             "aggression_radius": 1,
-            "sounds": {
-                "attack": 2566,
-                "defend": 516,
-                "death": 512
-            }
+            "sounds": { "attack": 2695, "defend": 516, "death": 512 }
         },
         "block_walk": "none",
         "drop_table": [],
@@ -877,6 +873,7 @@
             "death": 2073
         },
         "combat": {
+            "sounds": { "attack": 604, "defend": 603, "death": 602 },
             "type": "melee",
             "attack_type": "stab",
             "attack_range": 1,

@@ -26254,9 +26254,7 @@
             ],
             "aggressive": true,
             "aggression_radius": 1,
-            "sounds": {
-                "attack": 897
-            },
+            "sounds": { "attack": 893, "defend": 896, "death": 894 },
             "death_ticks": 1,
             "max_range": 0
         },
