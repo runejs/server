@@ -7157,8 +7157,9 @@
         "defensive_stats": {
             "stab": 50,
             "slash": 50,
-            "crush": 0,
-            "magic": 50
+            "crush": 100,
+            "magic": 50,
+            "ranged": 10
         },
         "animations": {
             "defend": 2182,
@@ -7166,12 +7167,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush",
+            "attack_type": "slash",
             "attack_range": 1,
             "attacks": [
                 {
                     "type": "melee",
-                    "attack_type": "crush",
+                    "attack_type": "slash",
                     "animation": 2181,
                     "attack_range": 1,
                     "weight": 1,
@@ -7181,7 +7182,9 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 232
+                "attack": 232,
+                "defend": 231,
+                "death": 230
             }
         },
         "drop_table": [
@@ -7337,8 +7340,9 @@
         "defensive_stats": {
             "stab": 70,
             "slash": 70,
-            "crush": 0,
-            "magic": 150
+            "crush": 70,
+            "magic": 150,
+            "ranged": 70
         },
         "animations": {
             "defend": 2188,
@@ -7353,6 +7357,7 @@
                     "type": "melee",
                     "attack_type": "stab",
                     "animation": 2187,
+                    "sound": 236,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 11
@@ -7361,6 +7366,7 @@
                     "type": "ranged",
                     "attack_type": "ranged",
                     "animation": 2186,
+                    "sound": 239,
                     "attack_range": 7,
                     "projectile": {
                         "travel": 407
@@ -7370,7 +7376,11 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "defend": 238,
+                "death": 237
+            }
         },
         "drop_table": [
             {
@@ -7525,8 +7535,9 @@
         "defensive_stats": {
             "stab": 75,
             "slash": 75,
-            "crush": 0,
-            "magic": 75
+            "crush": 10,
+            "magic": 75,
+            "ranged": 75
         },
         "animations": {
             "defend": 2193,
@@ -7549,7 +7560,9 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 233
+                "attack": 233,
+                "defend": 235,
+                "death": 234
             }
         }
     },

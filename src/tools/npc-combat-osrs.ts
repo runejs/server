@@ -160,6 +160,8 @@ interface CapturedAttack {
     };
     impact?: number;
     impact_height?: number;
+    // The sound the target hears as this attack is made, over the NPC's own attack sound (the abyssal guardian's ranged)
+    sound?: number;
 }
 
 interface CapturedNpc {
@@ -788,8 +790,21 @@ const CAPTURED: Record<string, CapturedNpc> = {
         always: true,
     },
     lizard: { attacks: [melee('crush', 2776)], defend: 2777, death: 2778, sounds: { attack: 605, defend: 607, death: 606 }, always: true },
-    'abyssal leech': { attacks: [melee('crush', 2181)], defend: 2182, death: 2183, sounds: { attack: 232 }, always: true },
-    'abyssal walker': { attacks: [melee('crush', 2192)], defend: 2193, death: 2194, sounds: { attack: 233 }, always: true },
+    // The leech slashes (the wiki); their hit and death sounds by Jagex's names (abyssal_leech_*, abyssal_walker_*)
+    'abyssal leech': {
+        attacks: [melee('slash', 2181)],
+        defend: 2182,
+        death: 2183,
+        sounds: { attack: 232, defend: 231, death: 230 },
+        always: true,
+    },
+    'abyssal walker': {
+        attacks: [melee('crush', 2192)],
+        defend: 2193,
+        death: 2194,
+        sounds: { attack: 233, defend: 235, death: 234 },
+        always: true,
+    },
     // The cockatrice and the basilisk, LC 377 skill_slayer (#148), slayer_monsters.npc: their melee at a player with a
     // mirror shield (the wiki's styles and max hits), and their gaze at one without, from up to 5 tiles (attackrange=5),
     // which slayer.plugin.ts makes the turn; the gaze's flight is LC's player_projectile call, marked "TODO: recheck
@@ -822,14 +837,16 @@ const CAPTURED: Record<string, CapturedNpc> = {
     // abyssal_pyramid_ready) and walk (2184), all on its skeleton (framemap 10): melee 2187, ranged 2186, block 2188,
     // death 2189. Its missile is spot anim 407 pyramid_attack, model 7463 beside the guardian's own 7462; flown with no
     // launch graphic (GUESS: none has its name). The wiki's stab and ranged, max 11 both, every 4 ticks; equal weights
-    // and a reach of 7 (GUESS). No sound has its name. Research's only recordings (r226) are not ported
+    // and a reach of 7 (GUESS). Its sounds are Jagex's fourface_*: 236 its blow, 239 its missile, 238 hit, 237 death.
+    // Research's only recordings (r226) are not ported
     'abyssal guardian': {
         attacks: [
-            melee('stab', 2187),
-            { style: 'ranged', attack_type: 'ranged', animation: 2186, attack_range: 7, projectile: { travel: 407 } },
+            { ...melee('stab', 2187), sound: 236 },
+            { style: 'ranged', attack_type: 'ranged', animation: 2186, attack_range: 7, projectile: { travel: 407 }, sound: 239 },
         ],
         defend: 2188,
         death: 2189,
+        sounds: { defend: 238, death: 237 },
         always: true,
     },
     'hobgoblin champion': {
