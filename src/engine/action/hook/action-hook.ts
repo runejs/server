@@ -27,7 +27,17 @@ export interface ActionHook<A = any, H = any> {
     questRequirement?: QuestRequirement;
     // [optional] The action function to be performed
     handler?: H;
+    /**
+     * The hook may hand the action on: if its handler returns (or resolves to) {@link PASS}, the next matching hook
+     * answers instead, in the pipeline's order (quest-gated first, then by descending `priority`). A spade's dig at
+     * one quest's spot, say, passes every other dig to whoever digs elsewhere. For NPC clicks, see that pipe's own
+     * note: there hooks that may pass answer in turn while the rest run alongside.
+     */
+    mayPass?: boolean;
 }
+
+/** What a handler of a hook declared `mayPass` returns to let the next matching hook answer the action instead. */
+export const PASS = 'pass' as const;
 
 /**
  * Fetches the list of all discovered action hooks of the specified type.

@@ -17,13 +17,15 @@ jest.mock('./core/combat-state', () => ({
 const died: unknown[] = [];
 jest.mock('./core/death', () => ({ die: (npc: unknown) => died.push(npc) }));
 jest.mock('./core/attack-rules', () => ({ setAttackRule: () => undefined }));
-jest.mock('./core/effects', () => ({ drainCurrentStat: () => undefined, setStat: () => undefined }));
-jest.mock('./core/hits', () => ({ queueHit: () => undefined }));
-jest.mock('./core/npc-attacks', () => ({ npcAttacksOf: () => [] }));
+jest.mock('./core/effects', () => ({ baseLevelOf: () => 1, drainCurrentStat: () => undefined, setStat: () => undefined }));
+jest.mock('./core/hits', () => ({ dealDamage: () => undefined, queueHit: () => undefined }));
+jest.mock('./core/npc-attacks', () => ({ npcAttacksOf: () => [], setNpcAttackRule: () => undefined }));
+jest.mock('./core/projectiles', () => ({ fireProjectile: () => 0, flightDistance: () => 1 }));
+jest.mock('./prayer/prayers', () => ({ protectsFrom: () => false }));
 
 import type { CombatModifierAction } from '@engine/action/pipe/combat-modifier.action';
 import type { Actor } from '@engine/world/actor/actor';
-import { gargoyleStands, leafBladed, rockHammer } from './slayer.plugin';
+import { finishWithItem, leafBladed, standsAtAHitpoint } from './slayer.plugin';
 
 const player = (main?: number, quiver?: number) =>
     ({
@@ -31,8 +33,8 @@ const player = (main?: number, quiver?: number) =>
         getEquippedItem: (slot: string) =>
             slot === 'main_hand' && main ? { itemId: main } : slot === 'quiver' && quiver ? { itemId: quiver } : null,
     }) as unknown as Actor;
-const npc = (key: string) => ({ type: 'npc', key, playAnimation: jest.fn() }) as unknown as Actor;
-const roll = (attacker: Actor, defender: Actor, combatType: CombatModifierAction['combatType']): number[] => {
+const npc = (key: string) => ({ type: 'npc', key, playAnimation: jest.fn(), changeType: jest.fn() }) as unknown as Actor;
+const roll = (attacker: Actor, defender: Actor, combatType: CombatModifierAction['combatType'], spell?: string): number[] => {
     const action = {
         stage: 'damage',
         combatType,
@@ -41,16 +43,19 @@ const roll = (attacker: Actor, defender: Actor, combatType: CombatModifierAction
         defender,
         multipliers: [],
         bonuses: [],
+        spell,
     } as CombatModifierAction;
     leafBladed(action);
     return action.multipliers;
 };
 
 describe('turoth and kurask', () => {
-    it('take harm from the leaf-bladed spear, broad arrows and the Slayer staff, and from nothing else', () => {
+    it('take harm from the leaf-bladed spear, broad arrows and Magic Dart, and from nothing else', () => {
         expect(roll(player(4158), npc('rs:turoth'), 'melee')).toEqual([]);
         expect(roll(player(undefined, 4160), npc('rs:kurask:1609'), 'ranged')).toEqual([]);
-        expect(roll(player(4170), npc('rs:turoth'), 'magic')).toEqual([]);
+        expect(roll(player(4170), npc('rs:turoth'), 'magic', 'rs:magic_dart')).toEqual([]);
+        // Another spell, though cast with the Slayer staff
+        expect(roll(player(4170), npc('rs:turoth'), 'magic', 'rs:fire_bolt')).toEqual([0]);
         expect(roll(player(1281), npc('rs:turoth'), 'melee')).toEqual([0]);
         expect(roll(player(4158), npc('rs:turoth'), 'ranged')).toEqual([0]);
     });
@@ -68,25 +73,30 @@ describe('a gargoyle', () => {
 
     it('is spared at a hitpoint by a blow that would kill it', () => {
         const spare = jest.fn();
-        gargoyleStands({ npc: npc('rs:gargoyle') as never, killer: null, spare });
+        standsAtAHitpoint({ npc: npc('rs:gargoyle') as never, killer: null, spare });
         expect(spare).toHaveBeenCalled();
         expect(setTo).toEqual([1]);
     });
 
-    it('cracks apart under the rock hammer at 10 hitpoints or fewer, and then may die', () => {
+    it('cracks apart under the rock hammer at 8 hitpoints or fewer (recorded), broken, and then may die', () => {
         const sendMessage = jest.fn();
+        const player = { sendMessage, playAnimation: jest.fn(), playSound: jest.fn() };
         const gargoyle = npc('rs:gargoyle');
-        hitpoints = 11;
-        rockHammer({ player: { sendMessage }, npc: gargoyle } as never);
+        hitpoints = 9;
+        finishWithItem({ player, npc: gargoyle } as never);
         expect(sendMessage).toHaveBeenLastCalledWith("The gargoyle isn't weak enough to be harmed by the hammer.");
         expect(died).toEqual([]);
-        hitpoints = 10;
-        rockHammer({ player: { sendMessage }, npc: gargoyle } as never);
+        // The pound and its sound, early or not
+        expect(player.playAnimation).toHaveBeenLastCalledWith(401);
+        expect(player.playSound).toHaveBeenLastCalledWith(2567);
+        hitpoints = 8;
+        finishWithItem({ player, npc: gargoyle } as never);
         expect(sendMessage).toHaveBeenLastCalledWith('The gargoyle cracks apart.');
+        expect((gargoyle as unknown as { changeType: jest.Mock }).changeType).toHaveBeenCalledWith('rs:gargoyle:1611');
         expect(died).toEqual([gargoyle]);
         // Hammered, its death is no longer spared
         const spare = jest.fn();
-        gargoyleStands({ npc: gargoyle as never, killer: null, spare });
+        standsAtAHitpoint({ npc: gargoyle as never, killer: null, spare });
         expect(spare).not.toHaveBeenCalled();
     });
 });

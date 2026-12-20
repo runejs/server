@@ -31,7 +31,7 @@ const say = (player: Player, mood: Emote, line: string): Promise<boolean> => dia
 const DIG_ANIMATION = 830;
 /** human_pickpocket: a hand in the fountain, or the food poured in. */
 const FOUNTAIN_ANIMATION = 881;
-const FISH_SWIM_SOUND = 2601;
+const FISH_SWIM_SOUND = 'rs:sound/fish_swim';
 /** 2009scape locks the player for the dig. */
 const DIG_TICKS = 3;
 

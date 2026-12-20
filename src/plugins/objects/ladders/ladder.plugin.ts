@@ -29,6 +29,9 @@ const LANDINGS: { id: number; at: [x: number, y: number, level: number]; to: [x:
     // middle floor's ladder (16557) having no option; both ends land east of the ladder, open on both floors
     { id: 16450, at: [2954, 3497, 0], to: [2955, 3497, 2] },
     { id: 16556, at: [2954, 3497, 2], to: [2955, 3497, 0] },
+    // The Black Knights' Fortress: down from the top floor into the knights' hall, beside the ladder rather than in
+    // the room below it (2004scape's loc_1746 at 2_47_54_17_57)
+    { id: 17149, at: [3025, 3513, 2], to: [3025, 3514, 1] },
 ];
 
 const landingAt = (id: number, at: Position): Position | null => {
@@ -111,6 +114,11 @@ const SCRIPT_ARRIVE_DELAYED_IDS = [
     'rs:object/12964',
     'rs:object/12965',
     'rs:object/12966',
+    // The Black Knights' Fortress's ladders, which the 435 cache numbers anew (2004scape's 1746, 1747 and 1750 there).
+    // The one down into the knights' meeting (17160) is the quest's, which sets the knights on the player.
+    'rs:object/17148',
+    'rs:object/17149',
+    'rs:object/17159',
 ];
 
 /**

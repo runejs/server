@@ -48,8 +48,8 @@ const CHEST_OPEN_TICKS = 300;
 /** human_openchest and human_closechest; chest_open and chest_close by their 435 ids. */
 const OPEN_ANIMATION = 536;
 const CLOSE_ANIMATION = 535;
-const CHEST_OPEN_SOUND = 52;
-const CHEST_CLOSE_SOUND = 51;
+const CHEST_OPEN_SOUND = 'rs:sound/chest_open';
+const CHEST_CLOSE_SOUND = 'rs:sound/chest_close';
 
 /** Where the ladder up from the hideout lands (377's 0_50_52_44_54), and its reach-up animation. */
 const LADDER_TOP = new Position(3244, 3382, 0);

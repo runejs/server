@@ -234,6 +234,7 @@ export const WorldStep = z.union([
 
 export const Step = z.union([ActorStep, WorldStep]);
 export type Step = z.infer<typeof Step>;
+export type Shake = z.infer<typeof Shake>;
 export type ActorStep = z.infer<typeof ActorStep>;
 export type WorldStep = z.infer<typeof WorldStep>;
 
