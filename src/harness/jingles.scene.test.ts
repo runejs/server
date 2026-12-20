@@ -52,6 +52,8 @@ describe('jingles', () => {
         await step('magic 3', () => raiseTo(actor, Skill.MAGIC, 3));
         await step('magic 4', () => raiseTo(actor, Skill.MAGIC, 4));
         await step('agility 2', () => raiseTo(actor, Skill.AGILITY, 2));
+        // Construction's second jingle has no 2006 unlock levels: 40 plays its first
+        await step('construction 40', () => raiseTo(actor, Skill.CONSTRUCTION, 40));
         await step('quest complete', () => {
             actor.setQuestProgress('rs:cooks_assistant', 1);
             actor.setQuestProgress('rs:cooks_assistant', 'complete');
@@ -69,6 +71,7 @@ describe('jingles', () => {
         ['magic 3', 52],
         ['magic 4', 51],
         ['agility 2', 28],
+        ['construction 40', 31],
     ])('plays one jingle on %s: %i', (step, id) => {
         expect(heard[step]).toEqual([id]);
     });
