@@ -208,6 +208,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:kalphite_queen",
+        "spawn_x": 3474,
+        "spawn_y": 9496,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:kalphite_guardian:1157",
         "spawn_x": 3495,
         "spawn_y": 9489,

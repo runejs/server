@@ -13115,7 +13115,82 @@
             "options": [null, "Attack", null, null, null],
             "head_icon": 6
         },
-        "block_walk": "none"
+        "block_walk": "none",
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 255,
+            "attack": 300,
+            "strength": 300,
+            "defence": 300,
+            "ranged": 1,
+            "magic": 150
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 50,
+            "slash": 50,
+            "crush": 10,
+            "magic": 100,
+            "ranged": 100
+        },
+        "animations": {
+            "defend": 1186,
+            "death": 1190
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "attack_range": 15,
+            "max_range": 25,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 1184,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 31
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 1185,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 31
+                },
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 1251,
+                    "attack_range": 15,
+                    "weight": 2,
+                    "max_hit": 31
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 1172,
+                    "attack_range": 15,
+                    "weight": 2,
+                    "max_hit": 31
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 15,
+            "hunts_any_level": true,
+            "projectile_origin": "centre",
+            "sounds": {
+                "attack": 563,
+                "defend": 565,
+                "death": 564
+            }
+        }
     },
     "rs:kalphite_queen:1159": {
         "cache": {
@@ -13145,7 +13220,82 @@
             "scale_y": 256,
             "head_icon": 0
         },
-        "block_walk": "none"
+        "block_walk": "none",
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 255,
+            "attack": 300,
+            "strength": 300,
+            "defence": 300,
+            "ranged": 1,
+            "magic": 150
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 100,
+            "slash": 100,
+            "crush": 100,
+            "magic": 10,
+            "ranged": 10
+        },
+        "animations": {
+            "defend": 1179,
+            "death": 1182
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "attack_range": 10,
+            "max_range": 25,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 1177,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 31
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 1178,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 31
+                },
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 1250,
+                    "attack_range": 10,
+                    "weight": 2,
+                    "max_hit": 31
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 1170,
+                    "attack_range": 10,
+                    "weight": 2,
+                    "max_hit": 31
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 10,
+            "hunts_any_level": true,
+            "projectile_origin": "centre",
+            "sounds": {
+                "attack": 551,
+                "defend": 554,
+                "death": 553
+            }
+        }
     },
     "rs:kalphite_larva": {
         "cache": {

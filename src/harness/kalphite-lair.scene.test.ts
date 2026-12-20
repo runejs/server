@@ -57,6 +57,7 @@ describe('the Kalphite Hive and Lair', () => {
             'rs:kalphite_guardian:1157@0': 2,
             'rs:kalphite_larva@2': 4,
             'rs:kalphite_larva@0': 6,
+            'rs:kalphite_queen@0': 1,
         });
     });
 });
