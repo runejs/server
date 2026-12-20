@@ -21,6 +21,9 @@ describe('the song registry', () => {
     it("names the game's jingles by id", () => {
         const registry = new SongRegistry(gameSongs, [], 'music', 'cache');
         expect(registry.find('rs:jingle_12')).toMatchObject({ id: 12, archive: 'jingle' });
+        // A song no region names, by its id; one a region names, the same song under either key
+        expect(registry.find('rs:song_196')).toMatchObject({ id: 196, archive: 'song' });
+        expect(registry.find('rs:song_74')).toEqual(registry.find('rs:lightwalk'));
     });
 
     it('takes added songs by key and refuses clashes', () => {

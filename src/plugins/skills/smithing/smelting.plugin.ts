@@ -5,6 +5,7 @@ import type {
     objectInteractionActionHandler,
 } from '@engine/action/pipe/object-interaction.action';
 import { findItem, widgets } from '@engine/config/config-handler';
+import { questMap } from '@engine/plugins/loader';
 import { colors } from '@engine/util/colors';
 import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
@@ -14,7 +15,7 @@ import { objectIds } from '@engine/world/config/object-ids';
 import { soundIds } from '@engine/world/config/sound-ids';
 import { widgetButtonIds, widgetItems } from '@plugins/skills/smithing/smelting-constants';
 import { take } from 'rxjs/operators';
-import type { Smeltable } from './smelting-types';
+import type { Bar, Smeltable } from './smelting-types';
 
 /**
  * One bar every three ticks.
@@ -28,6 +29,14 @@ const hasMaterials = (player: Player, smeltable: Smeltable): boolean =>
     });
 
 /**
+ * Whether the player has the quest a bar needs behind them. Only blurite has one: the 2006 skill guide has it
+ * "(after Knight's Sword quest)", so it is smelted once The Knight's Sword is complete, not before and not during
+ * (when Thurgo wants the ore whole).
+ */
+export const questAllows = (player: Player, bar: Bar): boolean =>
+    !bar.quest || player.quests.some(quest => quest.questId === bar.quest && quest.complete);
+
+/**
  * Bar after bar, three ticks apart, until the asked-for amount is made, the ore runs out, or something interrupts
  * the player.
  */
@@ -36,6 +45,14 @@ export const smelt = async (player: Player, smeltable: Smeltable, amount: number
     const barItem = findItem(bar.barId);
     if (!barItem) {
         player.sendMessage(`Could not find item with id ${bar.barId}. Please tell a dev.`);
+        return;
+    }
+
+    if (!questAllows(player, bar)) {
+        player.sendMessage(
+            `You need to complete ${questMap[bar.quest!]?.name ?? 'a quest'} to smelt ${barItem.name.toLowerCase()}s.`,
+            true,
+        );
         return;
     }
 
@@ -83,18 +100,12 @@ const loadSmeltingInterface = (details: ObjectInteractionAction) => {
     // Send the items to the widget.
     widgetItems.forEach(item => {
         details.player.outgoingPackets.setItemOnWidget(widgets.furnace.widgetId, item.slot.modelId, item.bar.barId, 125);
-        if (!details.player.skills.hasLevel(Skill.SMITHING, item.bar.requiredLevel)) {
-            details.player.modifyWidget(widgets.furnace.widgetId, { childId: item.slot.titleId, textColor: colors.red });
-        } else {
-            details.player.modifyWidget(widgets.furnace.widgetId, { childId: item.slot.titleId, textColor: colors.black });
-        }
-
-        // TODO (Jameskmonger) I don't think that this logic is correct.. it targets all items, not just those related to the quest.
-        // Check if the player has completed 'The Knight's Sword' quest, even if the level is okay.
-        const barQuest = item.bar.quest ? details.player.quests.find(quest => quest.questId === item.bar.quest) : undefined;
-        if (Boolean(item.bar.quest) && (!barQuest || barQuest.complete)) {
-            details.player.modifyWidget(widgets.furnace.widgetId, { childId: item.slot.titleId, textColor: colors.red });
-        }
+        // Red for a bar the player cannot smelt yet: the level, or the quest it needs
+        const canSmelt = details.player.skills.hasLevel(Skill.SMITHING, item.bar.requiredLevel) && questAllows(details.player, item.bar);
+        details.player.modifyWidget(widgets.furnace.widgetId, {
+            childId: item.slot.titleId,
+            textColor: canSmelt ? colors.black : colors.red,
+        });
     });
 };
 
@@ -106,13 +117,6 @@ export const buttonClicked: buttonActionHandler = details => {
     }
 
     const smeltable = widgetButtonIds.get(details.buttonId);
-
-    // TODO (Jameskmonger) check for quest-specific items, e.g. the knights sword
-    // const theKnightsSwordQuest: PlayerQuest = details.player.quests.find(quest => quest.questId === 'rs:the_knights_sword');
-    // if (bar.quest !== undefined && (theKnightsSwordQuest == undefined || theKnightsSwordQuest.complete)) {
-    //     details.player.sendMessage(`You need to complete The Knight's Sword quest first.`, true);
-    //     return;
-    // }
 
     if (!smeltable) {
         details.player.sendMessage(`Could not find smeltable for button id ${details.buttonId}. Please tell a dev.`);

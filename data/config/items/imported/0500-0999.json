@@ -5204,7 +5204,8 @@
                 "rotation_x": 256,
                 "rotation_y": 152
             }
-        }
+        },
+        "tradable": false
     },
     "rs:key:758": {
         "cache": {

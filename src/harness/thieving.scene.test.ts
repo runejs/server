@@ -1,0 +1,168 @@
+import { gameId } from '@engine/config/config-handler';
+import type { Npc } from '@engine/world/actor/npc';
+import { hasLineOfSight } from '@engine/world/map/line-of-sight';
+import { Position } from '@engine/world/position';
+import { inCombat } from '@plugins/combat/core/combat-state';
+import type { PlayerChannel } from './player';
+import { Scene } from './scene';
+import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
+
+/**
+ * Thieving as a player does it: a man's pocket, a pocket too hard yet, Ardougne's baker's stalls with and without a
+ * guard watching, and the ten-coin chest's trap.
+ */
+describe('thieving', () => {
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+    let man: Npc;
+    let hero: Npc;
+    let guard: Npc;
+    const self = () => scene.world.findPlayer(scene.username)!;
+    const count = (key: string) =>
+        self()
+            .inventory.items.filter(item => item?.itemId === gameId(key))
+            .reduce((sum, item) => sum + (item?.amount ?? 0), 0);
+    const xp = () => self().skills.thieving.exp;
+    const chat = async () => (await player.look(1)).chat.map(line => line.text);
+    const dialogueText = async () =>
+        Object.values((await player.interfaces()).widgets)
+            .flat()
+            .map(widget => (widget as { text?: string }).text ?? '')
+            .join(' ');
+
+    const put = async (x: number, y: number) => {
+        self().teleport(new Position(x, y, 0));
+        for (let tick = 0; tick < 12; tick++) {
+            await time.advance(1);
+            const seen = (await player.look(0)).self;
+            if (seen.position.x === x && seen.position.y === y) {
+                break;
+            }
+        }
+        await time.advance(2);
+    };
+
+    const clickNpc = async (npc: Npc, option: string) => {
+        const seen = (await player.look(10)).entities.find(entity => entity.type === 'npc' && entity.index === npc.worldIndex)!;
+        await clickInView(player, time, seen.ref, option);
+    };
+
+    const clickObject = async (id: number, x: number, y: number, option: string) => {
+        const seen = (await player.look(10)).entities.find(
+            entity => entity.type === 'object' && entity.id === id && entity.at.x === x && entity.at.y === y,
+        );
+        if (!seen) {
+            throw new Error(`no object ${id} at ${x},${y}`);
+        }
+        await clickInView(player, time, seen.ref, option);
+    };
+
+    const objectAt = async (x: number, y: number) =>
+        (await player.look(10)).entities
+            .filter(entity => entity.type === 'object' && entity.at.x === x && entity.at.y === y)
+            .map(entity => entity.id);
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 81 });
+        man = await scene.spawnNpc('rs:man', { x: 3222, y: 3221 }, 'SOUTH');
+        hero = await scene.spawnNpc('rs:hero', { x: 3224, y: 3221 }, 'SOUTH');
+        guard = await scene.spawnNpc('rs:guard:2', { x: 2655, y: 3313 }, 'SOUTH');
+        scene.placePlayer({ at: { x: 3222, y: 3219 }, skills: { thieving: 13, hitpoints: 99 } });
+        ({ player, time } = await scene.begin());
+        await time.advance(2);
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it("picks a man's pocket for three coins, and is stunned when caught", async () => {
+        const before = xp();
+        let stunned = false;
+        for (let attempt = 0; attempt < 12 && count('rs:coins') < 6; attempt++) {
+            await clickNpc(man, 'Pickpocket');
+            await time.advance(4);
+            if ((await chat()).includes("You've been stunned!")) {
+                stunned = true;
+                await time.advance(8);
+            }
+        }
+        expect(count('rs:coins')).toBeGreaterThanOrEqual(6);
+        expect(count('rs:coins') % 3).toBe(0);
+        expect(xp() - before).toBeCloseTo((count('rs:coins') / 3) * 8);
+        expect(await chat()).toContain("You pick the man's pocket.");
+        // Caught or not in these tries, the roll is the pocket's; a catch says so
+        if (stunned) {
+            expect(await chat()).toContain("You fail to pick the man's pocket.");
+        }
+    });
+
+    it("will not try a hero's pocket under level 80", async () => {
+        await clickNpc(hero, 'Pickpocket');
+        await time.advance(3);
+        expect(await dialogueText()).toContain("You need level 80 thieving to pick the hero's pocket.");
+    });
+
+    it("steals from the baker's stall, which stands bare a while", async () => {
+        await put(2669, 3310);
+        const before = xp();
+        await clickObject(2561, 2667, 3310, 'Steal-from');
+        await time.advance(4);
+        expect(count('rs:cake:0') + count('rs:bread') + count('rs:chocolate_cake:2')).toBe(1);
+        expect(xp() - before).toBeCloseTo(16);
+        expect(await objectAt(2667, 3310)).toContain(634);
+        await time.advance(10);
+        expect(await objectAt(2667, 3310)).toContain(2561);
+    });
+
+    it('is stopped by a guard who sees a hand on the stall', async () => {
+        await put(2669, 3310);
+        // Somewhere in the market within five tiles that sees where the thief stands
+        const watchPost = [
+            [2671, 3310],
+            [2671, 3308],
+            [2669, 3307],
+            [2672, 3311],
+            [2670, 3313],
+        ]
+            .map(([x, y]) => new Position(x, y, 0))
+            .find(tile => hasLineOfSight(tile, self().position));
+        guard.teleport(watchPost!);
+        await time.advance(10);
+        const before = xp();
+        await clickObject(2561, 2667, 3310, 'Steal-from');
+        let said: string | null | undefined = null;
+        for (let tick = 0; tick < 6 && !said; tick++) {
+            await time.advance(1);
+            said = (await player.look(10)).entities.find(entity => entity.type === 'npc' && entity.index === guard.worldIndex)?.chat;
+        }
+        expect(said).toBe('Hey! Get your hands off there!');
+        expect(xp()).toBe(before);
+        // And it comes for the thief
+        await time.advance(8);
+        expect(inCombat(guard) || inCombat(self())).toBe(true);
+        guard.teleport(new Position(2655, 3313, 0));
+    });
+
+    it("disarms the ten-coin chest's trap and takes the coins; opening it unsearched springs the trap", async () => {
+        self().skills.setLevel('thieving', 13);
+        await put(2673, 3308);
+        const coins = count('rs:coins');
+        await clickObject(2566, 2673, 3307, 'Search for traps');
+        await time.advance(12);
+        expect(count('rs:coins') - coins).toBe(10);
+        expect(await chat()).toEqual(expect.arrayContaining(['You disable the trap.', 'You find treasure inside!']));
+        expect(await objectAt(2673, 3307)).toContain(2572);
+
+        // Stocked again, and opened without a search: 12% of the hitpoints the player has now, and three
+        await time.advance(16);
+        expect(await objectAt(2673, 3307)).toContain(2566);
+        const hitpoints = self().skills.hitpoints.level;
+        await clickObject(2566, 2673, 3307, 'Open');
+        await time.advance(6);
+        expect((await chat()).slice(-4)).toContain('You have activated a trap on the chest.');
+        expect(self().skills.hitpoints.level).toBe(hitpoints - (Math.floor((hitpoints * 12) / 100) + 3));
+    });
+});

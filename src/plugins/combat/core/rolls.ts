@@ -20,6 +20,7 @@ const modifier = async (
     attacker: Actor,
     defender: Actor,
     throughDefence?: boolean,
+    spell?: string,
 ): Promise<{ apply: (value: number) => number; throughDefence?: boolean }> => {
     const action: CombatModifierAction = {
         stage,
@@ -30,6 +31,7 @@ const modifier = async (
         multipliers: [],
         bonuses: [],
         throughDefence,
+        spell,
     };
     await attacker.actionPipeline.call('combat_modifier', action);
     const multiplier = product(action.multipliers);
@@ -159,6 +161,8 @@ export const playerRangedRoll = (player: Player): MeleeRoll => {
 export interface SwingOptions {
     // The swing cannot miss: a special such as Powershot. The damage is still rolled
     guaranteed?: boolean;
+    // The spell cast, by key, which every stage's hooks are told
+    spell?: string;
 }
 
 export const resolveSwing = async (
@@ -169,20 +173,20 @@ export const resolveSwing = async (
     delay = 0,
     options: SwingOptions = {},
 ): Promise<PendingHit> => {
-    const aimed = await modifier('accuracy', combatType, swing.attackType, attacker, defender);
+    const aimed = await modifier('accuracy', combatType, swing.attackType, attacker, defender, undefined, options.spell);
     // A swing that goes through defence (Verac's) says so to the stages after
     const through = aimed.throughDefence === true;
     const accuracy = aimed.apply(swing.attackRoll);
-    const defence = (await modifier('defence', combatType, swing.attackType, attacker, defender, through)).apply(
+    const defence = (await modifier('defence', combatType, swing.attackType, attacker, defender, through, options.spell)).apply(
         defenceRoll(defender, swing.attackType),
     );
-    const max = (await modifier('maxHit', combatType, swing.attackType, attacker, defender, through)).apply(swing.maxHit);
+    const max = (await modifier('maxHit', combatType, swing.attackType, attacker, defender, through, options.spell)).apply(swing.maxHit);
 
     let damage = 0;
     // The game rolls both sides and compares, which is where the hit chance formula comes from
     const accurate = options.guaranteed || through || randomBetween(0, accuracy) > randomBetween(0, defence);
     if (accurate) {
-        damage = (await modifier('damage', combatType, swing.attackType, attacker, defender, through)).apply(
+        damage = (await modifier('damage', combatType, swing.attackType, attacker, defender, through, options.spell)).apply(
             randomBetween(Math.min(swing.minHit ?? 0, max), max),
         );
     }

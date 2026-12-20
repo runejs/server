@@ -38,5 +38,13 @@
         "spawn_level": 1,
         "movement_radius": 8,
         "face": "SOUTH"
+    },
+    {
+        "npc": "rs:kardia",
+        "spawn_x": 2155,
+        "spawn_y": 4566,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
     }
 ]

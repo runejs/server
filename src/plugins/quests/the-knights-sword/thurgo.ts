@@ -1,0 +1,191 @@
+import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
+import type { Player } from '@engine/world/actor/player/player';
+import { Mood } from '@plugins/quests/mesanim';
+import { type GoTo, type Parts, converse } from '@plugins/quests/conversation';
+import {
+    BLURITE_ORE,
+    BLURITE_SWORD,
+    IRON_BAR,
+    IRON_BARS_NEEDED,
+    PORTRAIT,
+    REDBERRY_PIE,
+    Stage,
+    carries,
+    setStage,
+    stageOf,
+} from './stages';
+
+/**
+ * Thurgo, the Imcando dwarf on the cliffs south of Port Sarim: 2004scape's thurgo.rs2 and quest_squire.rs2. He talks
+ * once Reldo has told of him, takes a redberry pie for his trust, studies the portrait, and makes the sword from a
+ * blurite ore and two iron bars.
+ */
+
+type Label = 'inquire' | 'whoWants' | 'prePie' | 'pie';
+
+/** What the player brings Thurgo for the sword (@thurgo_check_blurite). */
+export type Materials = 'all' | 'noBars' | 'noOre' | 'none';
+
+export const materialsFor = (ores: number, bars: number): Materials => {
+    const hasOre = ores >= 1;
+    const hasBars = bars >= IRON_BARS_NEEDED;
+    if (hasOre && hasBars) {
+        return 'all';
+    }
+    if (hasOre) {
+        return 'noBars';
+    }
+    return hasBars ? 'noOre' : 'none';
+};
+
+const pieParts = (player: Player): Parts<Label> => ({
+    inquire: (goTo: GoTo<Label>): DialogueTree => [
+        options => [`Hello. Are you an Imcando dwarf?`, [goTo('whoWants')], `Would you like a redberry pie?`, [goTo('pie')]],
+    ],
+    whoWants: (goTo: GoTo<Label>): DialogueTree => [
+        player => [Mood.quiz, `Hello. Are you an Imcando dwarf?`],
+        thurgo => [Mood.angry, `Maybe. Who wants to know?`],
+        ...(carries(player, REDBERRY_PIE)
+            ? [options => [`Would you like some redberry pie?`, [goTo('pie')], `Can you make me a special sword?`, [goTo('prePie')]]]
+            : [goTo('prePie')]),
+    ],
+    prePie: (): DialogueTree => [
+        player => [Mood.quiz, `Can you make me a special sword?`],
+        thurgo => [Mood.angry, `No, I don't do that anymore. I'm getting old.`],
+    ],
+    pie: (): DialogueTree => [
+        player => [Mood.quiz, `Would you like a redberry pie?`],
+        text => `You see Thurgo's eyes light up.`,
+        thurgo => [Mood.happy, `I'd never say no to a redberry pie! They're GREAT stuff!`],
+        text => `You hand over the pie. Thurgo eats the pie. Thurgo pats his stomach.`,
+        execute(() => {
+            if (player.removeFirstItem(REDBERRY_PIE) !== -1) {
+                setStage(player, Stage.givenPie);
+            }
+        }),
+        thurgo => [Mood.happy, `By Guthix! THAT was good pie! Anyone who makes pie like THAT has got to be alright!`],
+    ],
+});
+
+const postPie = (player: Player): DialogueTree => [
+    player => [Mood.quiz, `Can you make me a special sword?`],
+    thurgo => [Mood.neutral, `Well, after bringing me my favorite food I guess I should give it a go. What sort of sword is it?`],
+    player => [
+        Mood.neutral,
+        `I need you to make a sword for one of Falador's knights. He had one which was passed down through five generations, but his squire has lost it. So we need an identical one to replace it.`,
+    ],
+    thurgo => [Mood.neutral, `A Knight's sword eh? Well I'd need to know exactly how it looked before I could make a new one.`],
+    thurgo => [
+        Mood.neutral,
+        `All the Faladian knights used to have swords with unique designs according to their position. Could you bring me a picture or something?`,
+    ],
+    player => [Mood.neutral, `I'll go and ask his squire and see if I can find one.`],
+    execute(() => setStage(player, Stage.spokenThurgo)),
+];
+
+/** @thurgo_check_blurite: the sword made from what the player brought, or what is still missing. */
+const checkMaterials = (player: Player): DialogueTree => {
+    const materials = materialsFor(player.inventory.amount(BLURITE_ORE), player.inventory.amount(IRON_BAR));
+    const askLine: DialogueTree = [thurgo => [Mood.quiz, `How are you doing finding those sword materials?`]];
+    if (materials === 'all') {
+        return [
+            ...askLine,
+            player => [Mood.neutral, `I have them right here.`],
+            text => `You give the blurite ore and two iron bars to Thurgo. Thurgo starts to make the sword. Thurgo hands you a sword.`,
+            execute(() => {
+                // Still all there once the box is closed: the dialogue waited on the player
+                if (materialsFor(player.inventory.amount(BLURITE_ORE), player.inventory.amount(IRON_BAR)) !== 'all') {
+                    return;
+                }
+                player.removeFirstItem(BLURITE_ORE);
+                for (let bar = 0; bar < IRON_BARS_NEEDED; bar++) {
+                    player.removeFirstItem(IRON_BAR);
+                }
+                // Three items out make room for the one in
+                player.giveItem(BLURITE_SWORD);
+            }),
+            player => [Mood.happy, `Thank you very much!`],
+            thurgo => [Mood.happy, `Just remember to call in with more pie some time!`],
+        ];
+    }
+    if (materials === 'none') {
+        return [
+            ...askLine,
+            player => [Mood.sad, `I don't have any of them yet...`],
+            thurgo => [Mood.neutral, `Well, come back when you do. Remember: I need a blurite ore and two iron bars.`],
+        ];
+    }
+    return [
+        ...askLine,
+        materials === 'noBars'
+            ? player => [Mood.sad, `I don't have enough iron bars...`]
+            : player => [Mood.sad, `I don't have any blurite ore yet...`],
+        thurgo => [Mood.neutral, `Better go get some then, huh?`],
+    ];
+};
+
+/** @thurgo_about_sword: from the picture asked for on. */
+const aboutSword = (player: Player, stage: number | 'complete'): DialogueTree => {
+    const opening: DialogueTree = [player => [Mood.neutral, `About that sword...`]];
+    if (stage === 'complete' || carries(player, BLURITE_SWORD)) {
+        return [
+            ...opening,
+            player => [Mood.neutral, `Thanks for all your help in getting it for me!`],
+            thurgo => [Mood.happy, `No worries mate.`],
+        ];
+    }
+    if (stage === Stage.lookingPortrait && carries(player, PORTRAIT)) {
+        return [
+            ...opening,
+            player => [Mood.neutral, `I have found a picture of the sword I would like you to make.`],
+            text => `You give the portrait to Thurgo. Thurgo studies the portrait.`,
+            thurgo => [Mood.neutral, `Ok. You'll need to get me some stuff in order for me to make this.`],
+            thurgo => [
+                Mood.neutral,
+                `I'll need two iron bars to make the sword to start with. I'll also need an ore called blurite. It's useless for making actual weapons for fighting with, but I'll need some as decoration for the hilt.`,
+            ],
+            thurgo => [Mood.neutral, `It is fairly rare sort of ore... The only place I know where to get it is under this cliff here...`],
+            thurgo => [Mood.sad, `But it is guarded by a very powerful ice giant.`],
+            thurgo => [
+                Mood.neutral,
+                `Most of the rocks in that cliff are pretty useless, and don't contain much of anything, but there's DEFINITELY some blurite in there.`,
+            ],
+            thurgo => [Mood.neutral, `You'll need a little bit of mining experience to be able to find it.`],
+            player => [Mood.neutral, `Ok. I'll go and find them then.`],
+            execute(() => {
+                if (player.removeFirstItem(PORTRAIT) !== -1) {
+                    setStage(player, Stage.lookingBlurite);
+                }
+            }),
+        ];
+    }
+    if (stage === Stage.lookingBlurite) {
+        return [...opening, ...checkMaterials(player)];
+    }
+    return [
+        ...opening,
+        thurgo => [Mood.quiz, `Have you got a picture of the sword for me yet?`],
+        player => [Mood.sad, `Sorry, not yet.`],
+        thurgo => [Mood.neutral, `Well, come back when you do.`],
+    ];
+};
+
+export const talkToThurgo: npcInteractionActionHandler = async ({ player, npc }) => {
+    const participants = [player, { npc, key: 'thurgo' }];
+    const stage = stageOf(player);
+    if (stage === Stage.spokenReldo) {
+        // Asked whether he would like a pie only by a player who has one
+        await converse(participants, pieParts(player), carries(player, REDBERRY_PIE) ? 'inquire' : 'whoWants');
+        return;
+    }
+    if (stage === Stage.givenPie) {
+        await dialogue(participants, postPie(player));
+        return;
+    }
+    if (stage === 'complete' || stage >= Stage.spokenThurgo) {
+        await dialogue(participants, aboutSword(player, stage));
+        return;
+    }
+    await dialogue(participants, [text => `Thurgo doesn't appear to be interested in talking.`]);
+};

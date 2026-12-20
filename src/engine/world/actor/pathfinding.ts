@@ -449,6 +449,7 @@ export class Pathfinding {
         // A bridge is mapped a level above where it is walked; the top level (3) has nothing above it
         const cornerPosition: Position = new Position(cornerX, cornerY, Math.min(origin.level + 1, TOP_LEVEL));
         let cornerChunk: Chunk = activeWorld.chunkManager.getChunkForWorldPosition(cornerPosition);
+        // Reading a level 4 threw for any actor stepping diagonally on a top floor (Falador castle's White Knights)
         const tileAbove: Tile | null = origin.level < TOP_LEVEL ? activeWorld.chunkManager.getTile(cornerPosition) : null;
         if (!tileAbove?.bridge) {
             cornerPosition.level = origin.level;

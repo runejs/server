@@ -8,16 +8,21 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { isPlayer } from '@engine/world/actor/util';
 import { IN_COMBAT_TICKS } from '@plugins/combat/core/combat-state';
+import {
+    fightingTooLately,
+    isStunned,
+    mesbox,
+    pickpocketSucceeds,
+    pocketOf,
+    robPocket,
+    stun,
+    thievingLevel,
+} from '@plugins/skills/thieving/thieving';
 import { worldClock } from '@plugins/world/world-clock.plugin';
 import { GUARD_SHEETS, RECRUIT, VETERAN } from './guards.characters';
 import { EMOTE } from './guards.topics';
 
 const npcs = [VETERAN, RECRUIT];
-
-/**
- * The player's pickpocket animation, as the client names it.
- */
-const PICKPOCKET_ANIMATION = 881;
 
 /**
  * A stream of rolls for one guard, from the world's seed and the guard's post, so that a seeded world replays the
@@ -89,22 +94,34 @@ const remember = (npc: Npc, mark: string, witnessMark: string): void => {
 };
 
 /**
- * Whether a hand in a guard's pocket comes out with anything.
- *
- * TODO thieving: guards take level 40 and pay 30 coins with 46.8 experience; failure stuns for five ticks and
- *      deals two damage. Until the skill exists every attempt is caught, so nothing is ever taken and the
- *      `robbed` topic and the purse beats wait for it.
- */
-const pickpocketSucceeds = (_player: Player, _npc: Npc): boolean => false;
-
-/**
- * A hand in a guard's pocket. Caught, the guard stops what it was doing, rounds on the thief and says so, and holds
- * them a moment; the other guard may have seen. Successful, the guard notices nothing until its purse is missed.
+ * A hand in a guard's pocket, rolled and paid as the Thieving skill does it (the guard's pocket: level 40). Caught,
+ * the guard stops what it was doing, rounds on the thief and says so, and the thief is stunned as any caught thief
+ * is; the other guard may have seen. Successful, the guard notices nothing until its purse is missed.
  */
 const pickpocket: npcInteractionActionHandler = async ({ player, npc }) => {
-    if (pickpocketSucceeds(player, npc)) {
-        player.playAnimation(PICKPOCKET_ANIMATION);
-        player.sendMessage("You pick the guard's pocket.");
+    const pocket = pocketOf(npc.key);
+    if (!pocket) {
+        return;
+    }
+    if (thievingLevel(player) < pocket.level) {
+        mesbox(player, `You need level ${pocket.level} thieving to pick the ${pocket.pocket}.`);
+        return;
+    }
+    if (fightingTooLately(player)) {
+        player.sendMessage("You can't pickpocket during combat.");
+        return;
+    }
+    if (isStunned(player)) {
+        return;
+    }
+    player.sendMessage(`You attempt to pick the ${pocket.pocket}.`);
+    try {
+        await player.tickQueue.requestTicks({ ticks: 1 });
+    } catch {
+        return;
+    }
+    if (pickpocketSucceeds(player, pocket)) {
+        robPocket(player, pocket);
         remember(npc, 'robbed', 'sawThief');
         return;
     }
@@ -114,11 +131,18 @@ const pickpocket: npcInteractionActionHandler = async ({ player, npc }) => {
     npc.face(player, false);
     say(npc, CAUGHT_LINES);
     npc.playAnimation(EMOTE.angry);
-    player.sendMessage('The guard catches your hand.');
-    player.delayManager.applyDelay(CAUGHT_TICKS);
     remember(npc, 'caught', 'sawThief');
 
     try {
+        await stun(
+            player,
+            npc,
+            pocket,
+            async ticks => {
+                await player.tickQueue.requestTicks({ ticks });
+            },
+            { quiet: true },
+        );
         await npc.tickQueue.requestTicks({ ticks: CAUGHT_TICKS });
     } catch {
         return;

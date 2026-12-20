@@ -77,13 +77,6 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:delrith",
-        "spawn_x": 3229,
-        "spawn_y": 3370,
-        "movement_radius": 2,
-        "face": "SOUTH"
-    },
-    {
         "npc": "rs:sheep",
         "spawn_x": 3230,
         "spawn_y": 3346,

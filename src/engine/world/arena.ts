@@ -26,6 +26,8 @@ export interface Arena {
     readonly returnPosition: Position;
     /** The NPC that keeps what the player loses dying here, until they ask for it; none means a death costs nothing. */
     readonly keeper: string | null;
+    /** What a death here costs, when no keeper takes it: nothing (`free`), or what any death costs (`ordinary`). */
+    readonly death: ArenaDeath;
     /** The player is dying here: the respawn's teleport that follows closes the arena as a death. */
     markDying(): void;
     /** Calls the listener once, when the arena closes, with the reason. */
@@ -37,6 +39,13 @@ export interface Arena {
 }
 
 export type ArenaCloseReason = 'closed' | 'teleport' | 'death' | 'walked-out' | 'logout';
+
+/**
+ * What dying in an arena costs: `free`, nothing (a saga's boss); `ordinary`, what dying anywhere costs (a classic
+ * quest's fight, as in 2006): the kept items stay, the rest fall in the shared world on the tile of the death, and the
+ * player comes back where any death brings them.
+ */
+export type ArenaDeath = 'free' | 'ordinary';
 
 export interface ArenaOptions {
     /** The middle of the copy. The player is moved to this tile inside it. */
@@ -50,6 +59,8 @@ export interface ArenaOptions {
      * to it. Without one, a death here costs nothing. Either way the player comes back where the arena opened.
      */
     keeper?: string;
+    /** What a death here costs when there is no keeper: free unless said. */
+    death?: ArenaDeath;
 }
 
 const CHUNK = 8;
@@ -58,6 +69,7 @@ class PrivateArena implements Arena {
     public readonly instance: WorldInstance;
     public readonly bounds: Area;
     public readonly keeper: string | null;
+    public readonly death: ArenaDeath;
     private readonly start: Position;
     private readonly walked: Subscription;
     private readonly listeners: Array<(reason: ArenaCloseReason) => void> = [];
@@ -73,6 +85,7 @@ class PrivateArena implements Arena {
         const around = options.around;
         this.start = player.position.copy();
         this.keeper = options.keeper ?? null;
+        this.death = options.death ?? 'free';
         this.instance = new WorldInstance(`arena:${player.username}:${v4()}`);
         const chunkX = around.x >> 3;
         const chunkY = around.y >> 3;

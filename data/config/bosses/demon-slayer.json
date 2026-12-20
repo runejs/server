@@ -1,0 +1,21 @@
+{
+    "boss:delrith": {
+        "npc": "rs:delrith",
+        "name": "Delrith",
+        "spawn": {
+            "dx": 0,
+            "dy": -1
+        },
+        "arena": {
+            "radiusChunks": 1,
+            "sealed": false,
+            "hold": false
+        },
+        "phases": [
+            {
+                "from": 100
+            }
+        ],
+        "death": "ordinary"
+    }
+}

@@ -13,6 +13,7 @@ import { type Arena, type ArenaCloseReason, openArena } from '@engine/world/aren
 import { type Direction, directionData } from '@engine/world/direction';
 import type { WorldInstance } from '@engine/world/instances';
 import type { WorldItem } from '@engine/world/items/world-item';
+import { areaContains } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
 import type { LandscapeObject } from '@runejs/filestore';
 import { projectileLockOn } from '@engine/world/actor/util';
@@ -396,7 +397,8 @@ class CutsceneRun {
      */
     private async speak(lines: DialogueLine[]): Promise<void> {
         for (const line of lines) {
-            const speaker = line.actor ? this.actors.get(line.actor) : undefined;
+            // An actor on stage speaks with their own face; a narrator off stage by their config's
+            const speaker = line.actor ? this.actors.get(line.actor) : line.npc;
             const participants = speaker ? [this.player, { npc: speaker, key: 'npc' }] : [this.player];
             let shown: boolean;
             try {
@@ -520,12 +522,20 @@ class CutsceneRun {
         return new Position(tile.x, tile.y, tile.level ?? this.level);
     }
 
+    /**
+     * Whether a move of the player stays in the arena they are in, which then does not count it as leaving: the stage's
+     * own copy, or an arena they were already in (a shared stage inside a boss's arena: an opening before the fight).
+     */
+    private withinArena(to: Position): boolean {
+        const around = this.player.arena;
+        return this.arena !== null || (around !== null && areaContains(around.bounds, to));
+    }
+
     private place(actor: Actor, tile: Tile): void {
         const to = this.position(tile);
         if (actor === this.player) {
-            // Within the stage's copy, a move the arena does not count as leaving; and no region reload, which would
-            // drop the client's cutscene camera, the stage's objects and its spot animations
-            this.player.jumpTo(to, this.arena !== null);
+            // No region reload, which would drop the client's cutscene camera, the stage's objects and its spot animations
+            this.player.jumpTo(to, this.withinArena(to));
         } else {
             actor.teleport(to);
         }
@@ -584,14 +594,15 @@ class CutsceneRun {
             const end = this.cutscene.end ?? 'return';
             if (end === 'stay') {
                 if (!player.position.equals(last)) {
-                    player.teleport(last);
+                    player.teleport(last, true, this.withinArena(last));
                 }
             } else if (end === 'return') {
                 if (!this.arena) {
-                    player.teleport(this.start);
+                    player.teleport(this.start, true, this.withinArena(this.start));
                 }
             } else {
-                player.teleport(this.position(end.at));
+                const at = this.position(end.at);
+                player.teleport(at, true, this.withinArena(at));
             }
         }
 

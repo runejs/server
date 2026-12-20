@@ -2,13 +2,15 @@ import type { buttonActionHandler } from '@engine/action/pipe/button.action';
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { widgets } from '@engine/config/config-handler';
-import { Emote, dialogue, execute } from '@engine/world/actor/dialogue';
+import { dialogue, execute } from '@engine/world/actor/dialogue';
+import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { objectIds } from '@engine/world/config/object-ids';
 import { widgetScripts } from '@engine/world/config/widget';
 import type { Item } from '@engine/world/items/item';
 import { cleanData, fromNote, sameData, toNote } from '@engine/world/items/item';
 import type { ItemContainer } from '@engine/world/items/item-container';
+import { Mood } from '@plugins/quests/mesanim';
 import { logger } from '@runejs/common';
 
 const buttonIds: number[] = [
@@ -311,50 +313,113 @@ export const btnAction: buttonActionHandler = details => {
     player.settings[config.setting] = config.value;
 };
 
-const useBankBoothAction: objectInteractionActionHandler = async details => {
-    const { player } = details;
-
-    let openBank = false;
-    let openPin = false;
+/**
+ * A banker's welcome, at a booth or face to face: Lost City 377's talk_to_banker, which names the Bank of RuneScape
+ * as it was called then (OSRS has since renamed it the Bank of Gielinor and added collecting items and buying space).
+ */
+const bankerTalk = async (player: Player, banker: { npc: Npc | string; key: 'banker' }): Promise<'bank' | 'pin' | null> => {
+    let choice: 'bank' | 'pin' | null = null;
     await dialogue(
-        [player, { npc: 'rs:generic_banker', key: 'banker' }],
+        [player, banker],
         [
-            banker => [Emote.HAPPY, `Good day, how can I help you?`],
+            banker => [Mood.quiz, `Good day, how may I help you?`],
             options => [
-                `I'd Like to access my bank account, please.`,
+                `I'd like to access my bank account, please.`,
                 [
+                    player => [Mood.quiz, `I'd like to access my bank account, please.`],
                     execute(() => {
-                        openBank = true;
+                        choice = 'bank';
                     }),
                 ],
                 `I'd like to check my PIN settings.`,
                 [
                     execute(() => {
-                        openPin = true;
+                        choice = 'pin';
                     }),
                 ],
                 `What is this place?`,
                 [
-                    player => [Emote.WONDERING, `What is this place?`],
-                    banker => [Emote.HAPPY, `This is a branch of the Bank of Gielinor. We have branches in many towns.`],
-                    player => [Emote.WONDERING, `And what do you do?`],
-                    banker => [Emote.GENERIC, `We will look after your items and money for you.`],
-                    banker => [Emote.GENERIC, `Leave your valuables with us if you want to keep them safe.`],
+                    player => [Mood.neutral, `What is this place?`],
+                    banker => [Mood.happy, `This is a branch of the Bank of RuneScape. We have branches in many towns.`],
+                    options => [
+                        `And what do you do?`,
+                        [
+                            player => [Mood.quiz, `And what do you do?`],
+                            banker => [
+                                Mood.happy,
+                                `We will look after your items and money for you. Leave your valuables with us if you want to keep them safe.`,
+                            ],
+                        ],
+                        `Didn't you used to be called the Bank of Varrock?`,
+                        [
+                            player => [Mood.quiz, `Didn't you used to be called the Bank of Varrock?`],
+                            banker => [
+                                Mood.neutral,
+                                `Yes we did, but people kept on coming into our branches outside of Varrock and telling us that our signs were wrong. They acted as if we didn't know what town we were in or something.`,
+                            ],
+                        ],
+                    ],
                 ],
             ],
         ],
     );
+    return choice;
+};
 
-    if (openBank) {
+const useBankBoothAction: objectInteractionActionHandler = async details => {
+    const choice = await bankerTalk(details.player, { npc: 'rs:generic_banker', key: 'banker' });
+    if (choice === 'bank') {
         openBankInterface(details as any);
-    } else if (openPin) {
+    } else if (choice === 'pin') {
         openPinSettings(details);
     }
 };
 
+/** Talk-to on a banker: the same welcome, from the banker. */
+const talkToBanker = async ({ player, npc }: { player: Player; npc: Npc }): Promise<void> => {
+    const choice = await bankerTalk(player, { npc, key: 'banker' });
+    if (choice === 'bank') {
+        openBankInterface({ player } as Parameters<typeof openBankInterface>[0]);
+    } else if (choice === 'pin') {
+        openPinSettings({ player } as Parameters<typeof openPinSettings>[0]);
+    }
+};
+
+/** Every Banker the cache gives Talk-to, by id. */
+const BANKERS = [
+    'rs:banker',
+    'rs:banker:495',
+    'rs:banker:496',
+    'rs:banker:497',
+    'rs:banker:498',
+    'rs:banker:499',
+    'rs:banker:953',
+    'rs:banker:1036',
+    'rs:banker:1360',
+    'rs:banker:2163',
+    'rs:banker:2164',
+    'rs:banker:2354',
+    'rs:banker:2355',
+    'rs:banker:2568',
+    'rs:banker:2569',
+    'rs:banker:2570',
+    'rs:banker:3198',
+    'rs:banker:3199',
+];
+
 export default {
     pluginId: 'rs:banking',
     hooks: [
+        // The bankers' Talk-to, heard after any quest that speaks through one
+        {
+            type: 'npc_interaction',
+            npcs: BANKERS,
+            options: 'talk-to',
+            walkTo: true,
+            priority: -20,
+            mayPass: true,
+            handler: talkToBanker,
+        },
         // Any NPC that offers Bank (the bankers, Fadli, Arnold Lydspor) opens it: nothing answered that option before
         {
             type: 'npc_interaction',

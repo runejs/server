@@ -6,7 +6,7 @@ import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Hold } from '@engine/world/actor/player/lock';
 import type { Player } from '@engine/world/actor/player/player';
-import { type Arena, openArena } from '@engine/world/arena';
+import { type Arena, type ArenaCloseReason, openArena } from '@engine/world/arena';
 import { areaContains } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
 import type { MusicHold } from '@engine/world/sound/player-music';
@@ -39,6 +39,11 @@ export interface BossFightOptions {
     around?: Position;
     /** Fade out before the arena and in after it, and the same on the way back. True when absent. */
     fade?: boolean;
+    /**
+     * Runs in the open arena, the player held in it, before the boss appears: an opening cutscene (Delrith summoned at
+     * the stone circle). The boss spawns, and the fight starts, when it settles.
+     */
+    before?: (arena: Arena) => Promise<void>;
 }
 
 // What a held player is told when they try to leave a boss's arena, unless the boss says otherwise
@@ -243,6 +248,14 @@ class Fight implements BossFight {
         dealDamage(target, { damage, source: boss, delay: flightTicks(landing) });
     }
 
+    /** The arena closed before the boss came out (during the opening): the fight is over before it began. */
+    public closedBeforeStart(reason: ArenaCloseReason): void {
+        if (this.boss.exists) {
+            this.boss.despawn();
+        }
+        this.end(reason === 'death' ? 'died' : 'left');
+    }
+
     private end(outcome: BossOutcome): void {
         this.over = true;
         this.generation++;
@@ -385,16 +398,35 @@ export const startBossFight = async (player: Player, id: string, options: BossFi
         radiusChunks: definition.arena.radiusChunks,
         sealed: definition.arena.sealed,
         keeper: definition.keeper,
+        death: definition.death,
     });
     // Held in the arena until the fight is over: no walking, teleporting or logging out of it
     const hold = definition.arena.hold
         ? player.lock.hold('encounter', { bounds: arena.bounds, message: definition.holdMessage ?? HOLD_MESSAGE })
         : null;
+    if (fade) {
+        // The opening plays in the light; the fight then starts without a second fade
+        if (options.before) {
+            await fadeIn(player);
+        }
+    }
+    // A death or logout in the opening closes the arena before the fight exists to hear it
+    let closedEarly: ArenaCloseReason | null = null;
+    arena.onClose(reason => {
+        closedEarly ??= reason;
+    });
+    if (options.before) {
+        await options.before(arena);
+    }
     const at = new Position(around.x + definition.spawn.dx, around.y + definition.spawn.dy, around.level);
     const boss = await activeWorld.spawnNpc(definition.npc, at, 'WEST', 0, arena.instance, { respawn: false });
     const fight = new Fight(id, definition, player, arena, boss, fade, hold, music);
     fights.set(boss.uuid, fight);
-    if (fade) {
+    if (closedEarly) {
+        fight.closedBeforeStart(closedEarly);
+        return fight;
+    }
+    if (fade && !options.before) {
         await fadeIn(player);
     }
     fight.enter(0);

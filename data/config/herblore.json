@@ -1,0 +1,490 @@
+{
+    "___source": "Lost City 377's skill_herblore (2004 behaviour carried over, ranked with 2004scape): identifying (the 435 cache's herbs are 'Herb' with Identify), the brews (unfinished and finished potions: ingredient, solvent, product, level, whole XP, message), grinding with a pestle and mortar, emptying vials.",
+    "identify": [
+        {
+            "herb": "rs:grimy_guam",
+            "identified": "rs:guam_leaf",
+            "level": 3,
+            "xp": 2.5,
+            "message": "This herb is a Guam Leaf."
+        },
+        {
+            "herb": "rs:grimy_marrentill",
+            "identified": "rs:marrentill",
+            "level": 5,
+            "xp": 3.8,
+            "message": "This herb is a Marrentill."
+        },
+        {
+            "herb": "rs:grimy_tarromin",
+            "identified": "rs:tarromin",
+            "level": 11,
+            "xp": 5.0,
+            "message": "This herb is a Tarromin."
+        },
+        {
+            "herb": "rs:grimy_harralander",
+            "identified": "rs:harralander",
+            "level": 20,
+            "xp": 6.3,
+            "message": "This herb is a Harralander."
+        },
+        {
+            "herb": "rs:grimy_ranarr",
+            "identified": "rs:ranarr_weed",
+            "level": 25,
+            "xp": 7.5,
+            "message": "This herb is a Ranarr Weed."
+        },
+        {
+            "herb": "rs:grimy_irit",
+            "identified": "rs:irit_leaf",
+            "level": 40,
+            "xp": 8.8,
+            "message": "This herb is an Irit Leaf."
+        },
+        {
+            "herb": "rs:grimy_avantoe",
+            "identified": "rs:avantoe",
+            "level": 48,
+            "xp": 10.0,
+            "message": "This herb is an Avantoe."
+        },
+        {
+            "herb": "rs:grimy_kwuarm",
+            "identified": "rs:kwuarm",
+            "level": 54,
+            "xp": 11.3,
+            "message": "This herb is a Kwuarm."
+        },
+        {
+            "herb": "rs:grimy_cadantine",
+            "identified": "rs:cadantine",
+            "level": 65,
+            "xp": 12.5,
+            "message": "This herb is a Cadantine."
+        },
+        {
+            "herb": "rs:grimy_lantadyme",
+            "identified": "rs:lantadyme",
+            "level": 67,
+            "xp": 13.1,
+            "message": "This herb is a Lantadyme."
+        },
+        {
+            "herb": "rs:grimy_dwarf_weed",
+            "identified": "rs:dwarf_weed",
+            "level": 70,
+            "xp": 13.8,
+            "message": "This herb is a Dwarf Weed."
+        },
+        {
+            "herb": "rs:grimy_torstol",
+            "identified": "rs:torstol",
+            "level": 75,
+            "xp": 15.0,
+            "message": "This herb is a Torstol."
+        },
+        {
+            "herb": "rs:herb",
+            "identified": "rs:snake_weed",
+            "level": 3,
+            "xp": 2.5,
+            "message": "You identify the herb. It is Snake Weed."
+        },
+        {
+            "herb": "rs:herb:1527",
+            "identified": "rs:ardrigal",
+            "level": 3,
+            "xp": 2.5,
+            "message": "You identify the herb. It is Ardrigal."
+        },
+        {
+            "herb": "rs:herb:1529",
+            "identified": "rs:sito_foil",
+            "level": 3,
+            "xp": 2.5,
+            "message": "You identify the herb. It is Sito Foil."
+        },
+        {
+            "herb": "rs:herb:1531",
+            "identified": "rs:volencia_moss",
+            "level": 3,
+            "xp": 2.5,
+            "message": "You identify the herb. It is Volencia Moss."
+        },
+        {
+            "herb": "rs:herb:1533",
+            "identified": "rs:rogues_purse",
+            "level": 3,
+            "xp": 2.5,
+            "message": "You identify the herb. It is Rogues Purse."
+        },
+        {
+            "herb": "rs:grimy_toadflax",
+            "identified": "rs:toadflax",
+            "level": 30,
+            "xp": 8.0,
+            "message": "This herb is a Toadflax."
+        },
+        {
+            "herb": "rs:grimy_snapdragon",
+            "identified": "rs:snapdragon",
+            "level": 59,
+            "xp": 11.8,
+            "message": "This herb is a Snapdragon."
+        }
+    ],
+    "brews": [
+        {
+            "name": "unf_guam_potion",
+            "ingredient": "rs:guam_leaf",
+            "solvent": "rs:vial:water",
+            "product": "rs:unfinished_potion",
+            "level": 3,
+            "xp": 0.0,
+            "message": "You put the Guam Leaf into the vial of water."
+        },
+        {
+            "name": "unf_marrentill_potion",
+            "ingredient": "rs:marrentill",
+            "solvent": "rs:vial:water",
+            "product": "rs:unfinished_potion:93",
+            "level": 5,
+            "xp": 0.0,
+            "message": "You put the Marrentill into the vial of water."
+        },
+        {
+            "name": "unf_tarromin_potion",
+            "ingredient": "rs:tarromin",
+            "solvent": "rs:vial:water",
+            "product": "rs:unfinished_potion:95",
+            "level": 12,
+            "xp": 0.0,
+            "message": "You put the Tarromin into the vial of water."
+        },
+        {
+            "name": "unf_harralander_potion",
+            "ingredient": "rs:harralander",
+            "solvent": "rs:vial:water",
+            "product": "rs:unfinished_potion:97",
+            "level": 22,
+            "xp": 0.0,
+            "message": "You put the Harralander into the vial of water."
+        },
+        {
+            "name": "unf_ranarr_potion",
+            "ingredient": "rs:ranarr_weed",
+            "solvent": "rs:vial:water",
+            "product": "rs:unfinished_potion:99",
+            "level": 30,
+            "xp": 0.0,
+            "message": "You put the Ranarr Weed into the vial of water."
+        },
+        {
+            "name": "unf_irit_potion",
+            "ingredient": "rs:irit_leaf",
+            "solvent": "rs:vial:water",
+            "product": "rs:unfinished_potion:101",
+            "level": 45,
+            "xp": 0.0,
+            "message": "You put the Irit Leaf into the vial of water."
+        },
+        {
+            "name": "unf_avantoe_potion",
+            "ingredient": "rs:avantoe",
+            "solvent": "rs:vial:water",
+            "product": "rs:unfinished_potion:103",
+            "level": 50,
+            "xp": 0.0,
+            "message": "You put the Avantoe into the vial of water."
+        },
+        {
+            "name": "unf_kwuarm_potion",
+            "ingredient": "rs:kwuarm",
+            "solvent": "rs:vial:water",
+            "product": "rs:unfinished_potion:105",
+            "level": 55,
+            "xp": 0.0,
+            "message": "You put the Kwuarm into the vial of water."
+        },
+        {
+            "name": "unf_cadantine_potion",
+            "ingredient": "rs:cadantine",
+            "solvent": "rs:vial:water",
+            "product": "rs:unfinished_potion:107",
+            "level": 66,
+            "xp": 0.0,
+            "message": "You put the Cadantine into the vial of water."
+        },
+        {
+            "name": "unf_lantadyme_potion",
+            "ingredient": "rs:lantadyme",
+            "solvent": "rs:vial:water",
+            "product": "rs:unfinished_potion:2483",
+            "level": 69,
+            "xp": 0.0,
+            "message": "You put the Lantadyme into the vial of water."
+        },
+        {
+            "name": "unf_dwarf_weed_potion",
+            "ingredient": "rs:dwarf_weed",
+            "solvent": "rs:vial:water",
+            "product": "rs:unfinished_potion:109",
+            "level": 72,
+            "xp": 0.0,
+            "message": "You put the Dwarf Weed into the vial of water."
+        },
+        {
+            "name": "unf_torstol_potion",
+            "ingredient": "rs:torstol",
+            "solvent": "rs:vial:water",
+            "product": "rs:unfinished_potion:111",
+            "level": 78,
+            "xp": 0.0,
+            "message": "You put the Torstol into the vial of water."
+        },
+        {
+            "name": "3dose1attack",
+            "ingredient": "rs:eye_of_newt",
+            "solvent": "rs:unfinished_potion",
+            "product": "rs:attack_potion_3",
+            "level": 3,
+            "xp": 25.0,
+            "message": "You mix the eye of newt into your potion."
+        },
+        {
+            "name": "3dose2attack",
+            "ingredient": "rs:eye_of_newt",
+            "solvent": "rs:unfinished_potion:101",
+            "product": "rs:super_attack_3",
+            "level": 45,
+            "xp": 100.0,
+            "message": "You mix the eye of newt into your potion."
+        },
+        {
+            "name": "3dose1restore",
+            "ingredient": "rs:red_spiders_eggs",
+            "solvent": "rs:unfinished_potion:97",
+            "product": "rs:restore_potion_3",
+            "level": 22,
+            "xp": 62.5,
+            "message": "You mix the red spiders' eggs into your potion."
+        },
+        {
+            "name": "3dose1strength",
+            "ingredient": "rs:limpwurt_root",
+            "solvent": "rs:unfinished_potion:95",
+            "product": "rs:strength_potion_3",
+            "level": 12,
+            "xp": 50.0,
+            "message": "You mix the limpwurt root into your potion."
+        },
+        {
+            "name": "3dose2strength",
+            "ingredient": "rs:limpwurt_root",
+            "solvent": "rs:unfinished_potion:105",
+            "product": "rs:super_strength_3",
+            "level": 55,
+            "xp": 125.0,
+            "message": "You mix the limpwurt root into your potion."
+        },
+        {
+            "name": "3doseprayerrestore",
+            "ingredient": "rs:snape_grass",
+            "solvent": "rs:unfinished_potion:99",
+            "product": "rs:prayer_potion_3",
+            "level": 38,
+            "xp": 87.5,
+            "message": "You mix the snape grass into your potion."
+        },
+        {
+            "name": "3dosefisherspotion",
+            "ingredient": "rs:snape_grass",
+            "solvent": "rs:unfinished_potion:103",
+            "product": "rs:fishing_potion_3",
+            "level": 50,
+            "xp": 112.5,
+            "message": "You mix the snape grass into your potion."
+        },
+        {
+            "name": "3doseantipoison",
+            "ingredient": "rs:unicorn_horn_dust",
+            "solvent": "rs:unfinished_potion:93",
+            "product": "rs:antipoison_3",
+            "level": 5,
+            "xp": 37.5,
+            "message": "You mix the unicorn horn dust into your potion."
+        },
+        {
+            "name": "3dose2antipoison",
+            "ingredient": "rs:unicorn_horn_dust",
+            "solvent": "rs:unfinished_potion:101",
+            "product": "rs:superantipoison_3",
+            "level": 48,
+            "xp": 106.3,
+            "message": "You mix the unicorn horn dust into your potion."
+        },
+        {
+            "name": "3dose1defense",
+            "ingredient": "rs:white_berries",
+            "solvent": "rs:unfinished_potion:99",
+            "product": "rs:defence_potion_3",
+            "level": 30,
+            "xp": 75.0,
+            "message": "You mix the white berries into your potion."
+        },
+        {
+            "name": "3dose2defense",
+            "ingredient": "rs:white_berries",
+            "solvent": "rs:unfinished_potion:107",
+            "product": "rs:super_defence_3",
+            "level": 66,
+            "xp": 150.0,
+            "message": "You mix the white berries into your potion."
+        },
+        {
+            "name": "weapon_poison",
+            "ingredient": "rs:dragon_scale_dust",
+            "solvent": "rs:unfinished_potion:105",
+            "product": "rs:weapon_poison",
+            "level": 60,
+            "xp": 127.5,
+            "message": "You mix the dragon scale dust into your potion."
+        },
+        {
+            "name": "3dose1antidragon",
+            "ingredient": "rs:dragon_scale_dust",
+            "solvent": "rs:unfinished_potion:2483",
+            "product": "rs:antifire_potion_3",
+            "level": 69,
+            "xp": 157.5,
+            "message": "You mix the dragon scale dust into your potion."
+        },
+        {
+            "name": "3doserangerspotion",
+            "ingredient": "rs:wine_of_zamorak",
+            "solvent": "rs:unfinished_potion:109",
+            "product": "rs:ranging_potion_3",
+            "level": 72,
+            "xp": 162.5,
+            "message": "You mix the wine of zamorak into your potion."
+        },
+        {
+            "name": "3dosepotionofzamorak",
+            "ingredient": "rs:jangerberries",
+            "solvent": "rs:unfinished_potion:111",
+            "product": "rs:zamorak_brew_3",
+            "level": 78,
+            "xp": 175.0,
+            "message": "You mix the jangerberries into your potion."
+        },
+        {
+            "name": "blamish_oil",
+            "ingredient": "rs:blamish_snail_slime",
+            "solvent": "rs:unfinished_potion:97",
+            "product": "rs:blamish_oil",
+            "level": 25,
+            "xp": 80.0,
+            "message": "You mix the slime into your potion."
+        },
+        {
+            "name": "snakeweed_mixture",
+            "ingredient": "rs:snake_weed",
+            "solvent": "rs:vial:water",
+            "product": "rs:snakeweed_mixture",
+            "level": 0,
+            "xp": 0.0,
+            "message": "You mix the snake weed into the vial of water."
+        },
+        {
+            "name": "ardrigal_mixture",
+            "ingredient": "rs:ardrigal",
+            "solvent": "rs:vial:water",
+            "product": "rs:ardrigal_mixture",
+            "level": 0,
+            "xp": 0.0,
+            "message": "You mix the Ardrigal into the water."
+        },
+        {
+            "name": "unf_toadflax_potion",
+            "ingredient": "rs:toadflax",
+            "solvent": "rs:vial:water",
+            "product": "rs:unfinished_potion:3002",
+            "level": 34,
+            "xp": 0.0,
+            "message": "You put the Toadflax into the vial of water."
+        },
+        {
+            "name": "unf_snapdragon_potion",
+            "ingredient": "rs:snapdragon",
+            "solvent": "rs:vial:water",
+            "product": "rs:unfinished_potion:3004",
+            "level": 63,
+            "xp": 0.0,
+            "message": "You put the Snapdragon into the vial of water."
+        },
+        {
+            "name": "3dose1agility",
+            "ingredient": "rs:toads_legs",
+            "solvent": "rs:unfinished_potion:3002",
+            "product": "rs:agility_potion_3",
+            "level": 34,
+            "xp": 80.0,
+            "message": "You mix the toad legs into your potion."
+        },
+        {
+            "name": "3dose2restore",
+            "ingredient": "rs:red_spiders_eggs",
+            "solvent": "rs:unfinished_potion:3004",
+            "product": "rs:super_restore_3",
+            "level": 63,
+            "xp": 142.5,
+            "message": "You mix the eggs into your potion."
+        },
+        {
+            "name": "3dose1energy",
+            "ingredient": "rs:chocolate_dust",
+            "solvent": "rs:unfinished_potion:97",
+            "product": "rs:energy_potion_3",
+            "level": 26,
+            "xp": 67.5,
+            "message": "You mix the chocolate dust into your potion."
+        },
+        {
+            "name": "3dose2energy",
+            "ingredient": "rs:mort_myre_fungi",
+            "solvent": "rs:unfinished_potion:103",
+            "product": "rs:super_energy_3",
+            "level": 52,
+            "xp": 117.5,
+            "message": "You mix the Mort myre fungi into your potion."
+        },
+        {
+            "name": "3dose1magic",
+            "ingredient": "rs:potato_cactus",
+            "solvent": "rs:unfinished_potion:2483",
+            "product": "rs:magic_potion_3",
+            "level": 76,
+            "xp": 172.5,
+            "message": "You mix the potato cactus into your potion."
+        }
+    ],
+    "grind": [
+        {
+            "item": "rs:unicorn_horn",
+            "product": "rs:unicorn_horn_dust",
+            "message": "You grind the unicorn horn to dust."
+        },
+        {
+            "item": "rs:blue_dragon_scale",
+            "product": "rs:dragon_scale_dust",
+            "message": "You grind down the blue dragon scale."
+        }
+    ],
+    "animations": {
+        "mix": 363,
+        "grind": 364
+    },
+    "sound": "rs:sound/grind"
+}
