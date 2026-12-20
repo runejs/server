@@ -424,7 +424,7 @@ export const combinationRunes: Map<string, RunecraftingCombinationRune> = new Ma
         {
             altar: [altars.get('air'), altars.get('water')],
             id: 4695,
-            level: 7,
+            level: 6,
             talisman: [talismans.get('air'), talismans.get('water')],
             tiara: [tiaras.get('air'), tiaras.get('water')],
             runes: [runes.get('air'), runes.get('water')],
@@ -472,7 +472,7 @@ export const combinationRunes: Map<string, RunecraftingCombinationRune> = new Ma
         {
             id: 4694,
             level: 19,
-            xp: [9.5, 10.0],
+            xp: [9.3, 10.0],
             altar: [altars.get('water'), altars.get('fire')],
             talisman: [talismans.get('water'), talismans.get('fire')],
             runes: [runes.get('water'), runes.get('fire')],
