@@ -41,13 +41,42 @@ describe('cutscene data', () => {
         ).toBe(false);
     });
 
+    it("takes RuneScript's own numbers: a snap's rates, a forced walk, a projectile's cycles, slope and offset", () => {
+        const cutscene = parse({
+            steps: [
+                // cam_moveto(..., 100, 232): at once, the rates kept (Lost City quest_ikov ikov_dungeon.rs2:187)
+                { at: 0, camera: { moveTo: { x: 2754, y: 3494, height: 1000 }, speed: { base: 100, scale: 232 } } },
+                { at: 0, actor: 'player', walk: [{ x: 2756, y: 3497 }], ticks: 2, forced: true },
+                {
+                    at: 1,
+                    projectile: {
+                        from: 'knight',
+                        to: 'player',
+                        gfx: 1,
+                        startHeight: 31,
+                        endHeight: 31,
+                        delay: 76,
+                        duration: 130,
+                        slope: 32,
+                        offset: 128,
+                    },
+                },
+            ],
+        });
+        expect(cutsceneProblems(cutscene)).toEqual([]);
+    });
+
     it('rejects shapes the runner cannot play', () => {
         const bad = [
             { steps: [{ at: 0, actor: 'knight' }] },
             { steps: [{ at: 0, actor: 'knight', walk: [{ x: 1, y: 1 }], run: [{ x: 1, y: 1 }] }] },
             { steps: [{ at: 0, actor: 'knight', say: 'Hi', ticks: 3 }] },
             { steps: [{ at: 0, camera: {} }] },
-            { steps: [{ at: 0, camera: { moveTo: { x: 1, y: 1, height: 100 }, speed: { base: 2, scale: 100 } } }] },
+            { steps: [{ at: 0, camera: { moveTo: { x: 1, y: 1, height: 100 }, speed: { base: 2, scale: 256 } } }] },
+            { steps: [{ at: 0, actor: 'knight', say: 'Hi', forced: true }] },
+            { steps: [{ at: 0, projectile: { from: 'knight', to: 'player', gfx: 1, ticks: 2, duration: 60 } }] },
+            { steps: [{ at: 0, projectile: { from: 'knight', to: 'player', gfx: 1, delay: 60, duration: 60 } }] },
+            { steps: [{ at: 0, projectile: { from: 'knight', to: 'player', gfx: 1, slope: 256 } }] },
             { steps: [{ at: 0, dialogue: [{ who: 'npc', text: 'Who speaks?' }] }] },
             { steps: [{ at: 0, shake: { axis: 'roll', jitter: 1, amplitude: 1, frequency: 1 } }] },
             { steps: [{ at: 201, message: 'Too late.' }] },
@@ -66,7 +95,7 @@ describe('cutscene data', () => {
                 { at: 2, actor: 'knight', despawn: true },
                 { at: 3, actor: 'knight', say: 'Gone.' },
                 { at: 4, dialogue: [{ who: 'npc', actor: 'player', text: 'Not an NPC.' }] },
-                { at: 5, actor: 'player', transform: 'rs:goblin' },
+                { at: 5, actor: 'player', despawn: true },
             ],
         });
         const problems = cutsceneProblems(cutscene);
@@ -75,8 +104,31 @@ describe('cutscene data', () => {
             'steps.1: merlin enters on tick 5, after this step',
             'steps.3: knight has already left the stage',
             'steps.4.dialogue.0: player is not an actor on stage',
-            'steps.5: the player cannot be transformed or taken off the stage',
+            'steps.5: the player cannot be taken off the stage',
         ]);
+    });
+
+    it("lets the player take an NPC's look, as the vision plays them as Wally", () => {
+        expect(cutsceneProblems(parse({ steps: [{ at: 0, actor: 'player', transform: 'rs:goblin' }] }))).toEqual([]);
+    });
+
+    it('goes on past a line without continue only at the end of its step', () => {
+        const cutscene = parse({
+            steps: [
+                { at: 0, dialogue: [{ who: 'text', text: 'Held.', continue: false }] },
+                {
+                    at: 1,
+                    dialogue: [
+                        { who: 'text', text: 'Held too soon.', continue: false },
+                        { who: 'text', text: 'Clicked.' },
+                    ],
+                },
+            ],
+        });
+        expect(cutsceneProblems(cutscene)).toEqual([
+            'steps.1.dialogue.0: a line without continue is the last of its step: the cutscene goes on past it',
+        ]);
+        expect(Cutscene.safeParse({ ...base, steps: [{ at: 0, dialogue: [{ who: 'text', name: 'A', text: 'B' }] }] }).success).toBe(false);
     });
 
     it('moves only the player exactly, and one way of moving at a time', () => {

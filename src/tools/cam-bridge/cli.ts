@@ -2,7 +2,7 @@ import { execFileSync } from 'child_process';
 import { readFileSync, readdirSync, statSync } from 'fs';
 import { basename, dirname, join, relative } from 'path';
 import type { Tile } from '@engine/world/actor/player/cutscene/schema';
-import { cameraBlocks, convertBlock, renderSkeleton } from './convert';
+import { convertAll, convertBlock, renderSkeleton } from './convert';
 
 /**
  * The camera bridge: a RuneScript block's camera work as the start of one of our cutscenes.
@@ -87,16 +87,21 @@ const all = (dir: string): void => {
     let unresolved = 0;
     for (const file of scripts(dir)) {
         const source = readFileSync(file, 'utf8');
-        for (const header of cameraBlocks(source)) {
-            const conversion = convertBlock(source, header.split(',').slice(1).join(','))!;
+        // Each block by its trigger and name: two blocks can share a name (label,x and walktrigger,x)
+        for (const conversion of convertAll(source)) {
             const camera = conversion.entries.filter(entry => entry.kind === 'camera').length;
             calls += camera;
             unresolved += conversion.unresolved.length;
             const missing = conversion.unresolved.map(line => `\`${line}\``).join('<br>');
-            console.log(`| ${relative(dir, file)} | ${header} | ${conversion.length} | ${camera} | ${missing} |`);
+            // A block with a wait the bridge could not count runs longer than it says
+            const ticks = conversion.short === null ? `${conversion.length}` : `${conversion.length}+`;
+            const header = /^\[([^\]]+)\]/.exec(conversion.block)?.[1] ?? conversion.block;
+            console.log(`| ${relative(dir, file)} | ${header} | ${ticks} | ${camera} | ${missing} |`);
         }
     }
-    console.log(`\n${calls} camera calls laid out; ${unresolved} with a coordinate only the running game knows.`);
+    console.log(
+        `\n${calls} camera calls laid out; ${unresolved} lines for the porter to work out (a coordinate or a wait only the running game knows, or a condition). "+" marks a block longer than its count.`,
+    );
 };
 
 const args = process.argv.slice(2);
