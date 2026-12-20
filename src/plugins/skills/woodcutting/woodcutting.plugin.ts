@@ -51,8 +51,6 @@ const stillStanding = (player: Player, tree: LandscapeObject): boolean => {
     return !mods.hiddenObjects.some(hidden => hidden.objectId === tree.objectId);
 };
 
-const chopSound = (): number => WOODCUTTING_SOUNDS.CHOP[Math.floor(random() * WOODCUTTING_SOUNDS.CHOP.length)];
-
 /**
  * A nest lands at the player's feet, theirs alone for a while as any drop is.
  */
@@ -87,7 +85,7 @@ const chop = async (player: Player, tree: LandscapeObject, treeData: Tree, axe: 
         }
 
         player.playAnimation(axe.animationId);
-        player.playSound(chopSound());
+        player.playSound(WOODCUTTING_SOUNDS.CHOP);
 
         try {
             await player.tickQueue.requestTicks({ ticks: CHOP_CYCLE_TICKS, type: QueueType.WEAK });

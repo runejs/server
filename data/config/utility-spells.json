@@ -1,5 +1,5 @@
 {
-    "___source": "Lost City 377's magic_spells.dbrow (levels, runes, whole XP, what each spell turns into what with its animation, graphic and sound, the obelisks, the messages), its alchemy/superheat/telegrab/convert_bones/charge_orb scripts for the rest; the buttons are widget 192's children as the 435 cache names them (spellName). Enchant level 6 is not in Lost City: its level, runes and XP are the OSRS wiki's and its animation, graphic and sound level 5's, a stand-in. Superheat's ores and bars are Lost City 377's smeltsto and smelting structs (superheat.rs2): copper or tin to bronze, iron to iron (steel with more than one coal and Smithing 30), perfect gold to its bar, gauntlets of goldsmithing 2.5x on gold. Every cast holds the caster p_delay(n): alchemy low 1, high 3, superheat and enchant 1, orbs and bones 2 (Lost City; recorded 3 and 5 ticks between alchemy casts).",
+    "___source": "Lost City 377's magic_spells.dbrow (levels, runes, whole XP, what each spell turns into what with its animation, graphic and sound, the obelisks, the messages), its alchemy/superheat/telegrab/convert_bones/charge_orb scripts for the rest; the buttons are widget 192's children as the 435 cache names them (spellName). Enchant level 6 is not in Lost City: its level, runes and XP are the OSRS wiki's and its look OSRS's (below). Superheat's ores and bars are Lost City 377's smeltsto and smelting structs (superheat.rs2): copper or tin to bronze, iron to iron (steel with more than one coal and Smithing 30), perfect gold to its bar, gauntlets of goldsmithing 2.5x on gold. Every cast holds the caster p_delay(n): alchemy low 1, high 3, superheat and enchant 1, orbs and bones 2 (Lost City; recorded 3 and 5 ticks between alchemy casts). Lvl-6 (button 549 in the 435's spellbook, named Enchant Lvl-6 Jewelry there): the onyx ring 931 and 238 with enchant_onyx_ring (144), the onyx amulet 721 human_enchantamuletlvl3 and 452 enchant_amulet2_lvl6 with enchant_onyx_amulet (143), the OSRS look by Jagex's names, all in the 435 cache.",
     "widget": 192,
     "presentation": {
         "lowAlchemy": {
@@ -422,14 +422,14 @@
                     "to": "rs:ring_of_stone",
                     "animation": 931,
                     "graphic": 238,
-                    "sound": "rs:sound/enchant_dragon_ring"
+                    "sound": "rs:sound/enchant_onyx_ring"
                 },
                 {
                     "from": "rs:onyx_amulet:6581",
                     "to": "rs:amulet_of_fury",
-                    "animation": 720,
-                    "graphic": 154,
-                    "sound": "rs:sound/enchant_dragon_amulet"
+                    "animation": 721,
+                    "graphic": 452,
+                    "sound": "rs:sound/enchant_onyx_amulet"
                 }
             ],
             "wrongItem": "This spell can only be cast on onyx rings and amulets."
