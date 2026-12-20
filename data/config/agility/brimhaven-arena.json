@@ -1,0 +1,92 @@
+{
+    "___source": "Lost City 377 (May 2006), content-377 scripts/minigames/game_agilityarena: the entry fee, the flashing arrow moving to one of the 24 ticket pillars every 100 ticks, tickets for tagging pillars in a row, the exchange's prices and XP (agilityarena_tickettrader.rs2), the ladders' landings. The 435 cache's own numbers where its interfaces were renumbered after 377: the exchange is widget 6, the overlay widget 5, whose lights read varp 309. Cap'n Izzy's tile is 377's map's; Jackie's 2009scape's (377 does not place her).",
+    "fee": 200,
+    "pillarMoveTicks": 100,
+    "pillars": [
+        [2761, 9546, 3],
+        [2772, 9546, 3],
+        [2783, 9546, 3],
+        [2794, 9546, 3],
+        [2805, 9546, 3],
+        [2761, 9557, 3],
+        [2772, 9557, 3],
+        [2783, 9557, 3],
+        [2794, 9557, 3],
+        [2805, 9557, 3],
+        [2761, 9568, 3],
+        [2772, 9568, 3],
+        [2783, 9568, 3],
+        [2794, 9568, 3],
+        [2805, 9568, 3],
+        [2761, 9579, 3],
+        [2772, 9579, 3],
+        [2783, 9579, 3],
+        [2794, 9579, 3],
+        [2805, 9579, 3],
+        [2761, 9590, 3],
+        [2772, 9590, 3],
+        [2783, 9590, 3],
+        [2794, 9590, 3]
+    ],
+    "down": [2805, 9590, 3],
+    "up": [2808, 3193, 0],
+    "arena": {
+        "x": 2752,
+        "y": 9536,
+        "w": 64,
+        "h": 64,
+        "level": 3
+    },
+    "exchange": {
+        "Buy for 1 ticket": {
+            "tickets": 1,
+            "xp": 240
+        },
+        "Buy for 10 tickets": {
+            "tickets": 10,
+            "xp": 2480
+        },
+        "Buy for 25 tickets": {
+            "tickets": 25,
+            "xp": 6500
+        },
+        "Buy for 100 tickets": {
+            "tickets": 100,
+            "xp": 28000
+        },
+        "Buy for 1000 tickets": {
+            "tickets": 1000,
+            "xp": 320000
+        },
+        "Buy for 3 tickets": {
+            "tickets": 3,
+            "item": "rs:toadflax"
+        },
+        "Buy for 10 tickets item": {
+            "tickets": 10,
+            "item": "rs:snapdragon"
+        },
+        "Buy for 800 tickets": {
+            "tickets": 800,
+            "item": "rs:pirate_s_hook"
+        }
+    },
+    "buttons": {
+        "93": "Buy for 1 ticket",
+        "94": "Buy for 1 ticket",
+        "95": "Buy for 10 tickets",
+        "101": "Buy for 10 tickets",
+        "96": "Buy for 25 tickets",
+        "102": "Buy for 25 tickets",
+        "97": "Buy for 100 tickets",
+        "103": "Buy for 100 tickets",
+        "98": "Buy for 1000 tickets",
+        "104": "Buy for 1000 tickets",
+        "89": "Buy for 3 tickets",
+        "91": "Buy for 3 tickets",
+        "99": "Buy for 10 tickets item",
+        "100": "Buy for 10 tickets item",
+        "88": "Buy for 800 tickets",
+        "92": "Buy for 800 tickets"
+    }
+}

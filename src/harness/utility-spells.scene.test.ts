@@ -1,0 +1,135 @@
+import { gameId } from '@engine/config/item-keys';
+import { Position } from '@engine/world/position';
+import type { PlayerChannel } from './player';
+import { Scene } from './scene';
+import type { Lockstep } from './time';
+
+const SPELLBOOK = 192;
+const MAGIC_TAB = 6;
+const INVENTORY_TAB = 3;
+
+/**
+ * The standard spellbook's spells that are not for fighting, cast as a player casts them: the spell picked on the
+ * magic tab, then the item it is cast on (or, for Bones to Bananas, the spell alone).
+ */
+describe('the spells that are not for fighting', () => {
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+    const self = () => scene.world.findPlayer(scene.username)!;
+    const count = (key: string) =>
+        self()
+            .inventory.items.filter(item => item?.itemId === gameId(key))
+            .reduce((sum, item) => sum + (item?.amount ?? 0), 0);
+
+    const give = (items: Record<string, number>) => {
+        self().inventory.clear();
+        for (const [key, amount] of Object.entries(items)) {
+            const details = { itemId: gameId(key), amount };
+            if (amount > 1 && !key.endsWith('_rune') && key !== 'rs:coins') {
+                for (let each = 0; each < amount; each++) {
+                    self().giveItem(gameId(key));
+                }
+            } else {
+                self().giveItem(details);
+            }
+        }
+    };
+
+    /** Picks the spell on the magic tab and, given an item, casts it on that item. */
+    const castOn = async (button: number, itemKey?: string) => {
+        await player.openTab(MAGIC_TAB);
+        await time.advance(1);
+        await player.click(`widget:${(SPELLBOOK << 16) | button}`);
+        await time.advance(1);
+        if (itemKey) {
+            await player.openTab(INVENTORY_TAB);
+            await time.advance(1);
+            const slot = self().inventory.findIndex(gameId(itemKey));
+            const menu = await player.menuFor(`item:${slot}`);
+            const row = menu.menu.find(each => each.option.startsWith('Cast'))!;
+            await player.click(`item:${slot}`, row.option);
+        }
+        await time.advance(6);
+    };
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 33 });
+        scene.placePlayer({ at: { x: 3222, y: 3218 }, skills: { magic: 99, smithing: 99 } });
+        ({ player, time } = await scene.begin());
+        await time.advance(2);
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('turns an item into six tenths of its value with High Level Alchemy', async () => {
+        give({ 'rs:nature_rune': 5, 'rs:fire_rune': 20, 'rs:steel_platebody': 1 });
+        const before = self().skills.magic.exp;
+        await castOn(26, 'rs:steel_platebody');
+        expect(count('rs:steel_platebody')).toBe(0);
+        expect(count('rs:coins')).toBe(1200);
+        expect(count('rs:nature_rune')).toBe(4);
+        expect(count('rs:fire_rune')).toBe(15);
+        expect(self().skills.magic.exp - before).toBeCloseTo(65);
+    });
+
+    it('enchants a sapphire ring into a ring of recoil', async () => {
+        give({ 'rs:water_rune': 2, 'rs:cosmic_rune': 2, 'rs:sapphire_ring': 1 });
+        await castOn(3, 'rs:sapphire_ring');
+        expect(count('rs:ring_of_recoil')).toBe(1);
+        expect(count('rs:sapphire_ring')).toBe(0);
+    });
+
+    it('superheats iron ore with coal into a steel bar', async () => {
+        give({ 'rs:nature_rune': 2, 'rs:fire_rune': 8, 'rs:iron_ore': 1, 'rs:coal': 2 });
+        const smithing = self().skills.smithing.exp;
+        await castOn(21, 'rs:iron_ore');
+        expect(count('rs:steel_bar')).toBe(1);
+        expect(count('rs:coal')).toBe(0);
+        expect(self().skills.smithing.exp - smithing).toBeCloseTo(17.5);
+    });
+
+    it('turns every bone held into a banana', async () => {
+        give({ 'rs:earth_rune': 2, 'rs:water_rune': 2, 'rs:nature_rune': 1, 'rs:bones': 3 });
+        await castOn(7);
+        expect(count('rs:banana')).toBe(3);
+        expect(count('rs:bones')).toBe(0);
+    });
+
+    it('grabs an item off the ground from a distance', async () => {
+        give({ 'rs:air_rune': 1, 'rs:law_rune': 1 });
+        const spot = new Position(3222, 3222, 0);
+        self().instance.spawnWorldItem(gameId('rs:bronze_dagger'), spot, { expires: 500 });
+        await time.advance(2);
+        await player.openTab(MAGIC_TAB);
+        await time.advance(1);
+        await player.click(`widget:${(SPELLBOOK << 16) | 16}`);
+        await time.advance(1);
+        const ground = (await player.look(8)).groundItems.find(item => item.id === gameId('rs:bronze_dagger'))!;
+        const row = (await player.menuFor(ground.ref)).menu.find(each => each.option.startsWith('Cast'))!;
+        await player.click(ground.ref, row.option);
+        await time.advance(8);
+        expect(count('rs:bronze_dagger')).toBe(1);
+        // Fetched by the spell, not picked up: the player never stood on it
+        expect(self().position.equals(spot)).toBe(false);
+    });
+
+    it('charges an orb at the water obelisk', async () => {
+        give({ 'rs:water_rune': 30, 'rs:cosmic_rune': 3, 'rs:unpowered_orb': 1 });
+        self().teleport(new Position(2843, 3424, 0));
+        await time.advance(6);
+        await player.openTab(MAGIC_TAB);
+        await time.advance(1);
+        await player.click(`widget:${(SPELLBOOK << 16) | 27}`);
+        await time.advance(1);
+        const obelisk = (await player.look(8)).entities.find(entity => entity.type === 'object' && entity.id === 2151)!;
+        const row = (await player.menuFor(obelisk.ref)).menu.find(each => each.option.startsWith('Cast'))!;
+        await player.click(obelisk.ref, row.option);
+        await time.advance(8);
+        expect(count('rs:water_orb')).toBe(1);
+        expect(count('rs:unpowered_orb')).toBe(0);
+        expect(count('rs:water_rune')).toBe(0);
+    });
+});

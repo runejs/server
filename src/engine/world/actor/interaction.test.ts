@@ -93,20 +93,6 @@ function createInteractionHarness() {
         resetDirections: () => {
             Object.assign(actor, { walkDirection: -1, runDirection: -1 });
         },
-        // No turn left in the planned steps, as the real queue decides it
-        onLastLeg: () => {
-            let from: { x: number; y: number } = actor.position;
-            let way: string | null = null;
-            for (const step of steps) {
-                const next = `${Math.sign(step.x - from.x)},${Math.sign(step.y - from.y)}`;
-                if (way !== null && next !== way) {
-                    return false;
-                }
-                way = next;
-                from = step;
-            }
-            return true;
-        },
         valid: false,
     });
 
@@ -340,32 +326,28 @@ describe('an interaction', () => {
     });
 
     describe('with another actor as the target', () => {
+        it('should route to a tile beside them, square on', () => {
+            const other = { size: 1, position: new Position(3200, 3204, 0) } as Actor;
+            harness.start({ target: { kind: 'actor', actor: other } });
+
+            expect(harness.walkToReach).toHaveBeenCalledTimes(1);
+            expect(harness.steps).toEqual([new Position(3200, 3203, 0)]);
+        });
+
         it('should walk again when the route runs out short of them', async () => {
-            const other = { position: new Position(3200, 3204, 0) } as Actor;
+            const other = { size: 1, position: new Position(3200, 3204, 0) } as Actor;
             harness.start({ target: { kind: 'actor', actor: other } });
             harness.steps.splice(0, harness.steps.length, new Position(3200, 3201, 0));
 
             await harness.advance(2);
 
-            expect(harness.walkTo).toHaveBeenCalledTimes(2);
+            expect(harness.walkToReach).toHaveBeenCalledTimes(2);
         });
 
-        it('should route again the tick they move when on the last leg of its route', async () => {
-            const other = { position: new Position(3200, 3204, 0) } as Actor;
-            harness.start({ target: { kind: 'actor', actor: other } });
-
-            await harness.advance(1);
-            other.position = new Position(3200, 3206, 0);
-            await harness.advance(1);
-
-            expect(harness.walkTo).toHaveBeenCalledTimes(2);
-            expect(harness.walkTo).toHaveBeenLastCalledWith(new Position(3200, 3206, 0), expect.anything());
-        });
-
-        it('should walk on along a route with a turn still ahead when they move, as 2004Scape does', async () => {
-            const other = { position: new Position(3203, 3204, 0) } as Actor;
-            // North two, then east: a turn ahead
-            harness.walkTo.mockImplementationOnce(() => {
+        it('should route again the tick they move, even with a turn still ahead, as the OSRS captures show', async () => {
+            const other = { size: 1, position: new Position(3203, 3204, 0) } as Actor;
+            // North two, then east: a turn ahead, which 2004Scape would walk on to before planning again
+            harness.walkToReach.mockImplementationOnce(() => {
                 harness.steps.length = 0;
                 harness.steps.push(
                     new Position(3200, 3201, 0),
@@ -373,6 +355,7 @@ describe('an interaction', () => {
                     new Position(3201, 3203, 0),
                     new Position(3202, 3203, 0),
                 );
+                return true;
             });
             harness.start({ target: { kind: 'actor', actor: other } });
 
@@ -380,19 +363,27 @@ describe('an interaction', () => {
             other.position = new Position(3196, 3204, 0);
             await harness.advance(1);
 
-            expect(harness.walkTo).toHaveBeenCalledTimes(1);
-            expect(harness.actor.position).toEqual(new Position(3200, 3202, 0));
+            expect(harness.walkToReach).toHaveBeenCalledTimes(2);
+        });
+
+        it('should not route again while they stand still', async () => {
+            const other = { size: 1, position: new Position(3200, 3206, 0) } as Actor;
+            harness.start({ target: { kind: 'actor', actor: other } });
+
+            await harness.advance(2);
+
+            expect(harness.walkToReach).toHaveBeenCalledTimes(1);
         });
 
         it('should route to an approach tile when given one, rather than to the actor', () => {
-            const other = { position: new Position(3200, 3204, 0) } as Actor;
+            const other = { size: 1, position: new Position(3200, 3204, 0) } as Actor;
             harness.start({ target: { kind: 'actor', actor: other }, approach: () => [new Position(3200, 3203, 0)] });
 
             expect(harness.walkTo).toHaveBeenCalledWith(new Position(3200, 3203, 0), expect.anything());
         });
 
         it('should face them on arrival', async () => {
-            const other = { position: new Position(3201, 3200, 0) } as Actor;
+            const other = { size: 1, position: new Position(3201, 3200, 0) } as Actor;
             harness.start({ target: { kind: 'actor', actor: other } });
 
             await harness.advance(1);

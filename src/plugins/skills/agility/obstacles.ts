@@ -19,6 +19,32 @@ export const LOG_BALANCE = scriptedStance(763, 762);
 /** The climbing gait over rocks (human_climbing_ready, human_climbing). */
 export const CLIMBING = scriptedStance(738, 737);
 
+/**
+ * Agility's sounds, as Lost City's 377 scripts play them (sound_synth). The numbers are the 435 cache's own: each matched
+ * byte for byte against Lost City's named .synth files, and the same as OSRS's gamevals.
+ */
+export const Sound = {
+    LOG_BALANCE: 2470,
+    TIGHTROPE: 2495,
+    SQUEEZE_IN: 2489,
+    SWING_ACROSS: 2494,
+    BALANCING_LEDGE: 2451,
+    CLIMB_WALL: 2453,
+    JUMP_NO_LAND: 2467,
+    SIZZLE: 2412,
+    CLIMBING_LOOP: 2454,
+    STUMBLE_LOOP: 2493,
+    DOOR_OPEN: 62,
+    WATERSPLASH: 2496,
+    HUMAN_HIT: 514,
+    FEMALE_HIT: 508,
+    MONKEYBARS_ON: 2474,
+    MONKEYBARS_LOOP: 2466,
+    MONKEYBARS_OFF: 2473,
+    POOL_PLOP: 1658,
+    CLIMB_UNDER: 2452,
+} as const;
+
 /** The stumble a player gives as they lose their footing (human_walk_logbalance_stumble). */
 const STUMBLE = 764;
 
@@ -63,15 +89,15 @@ export const climb = async (player: Player, xp: number, to: Position): Promise<v
 };
 
 /**
- * 2004Scape's `~forcemove`: walks the player `dx`, `dy` tiles, a tile a tick, whatever the map says about the tiles
- * between, in whatever stance they have on. Resolves as they land on the last tile.
+ * 2004Scape's `~forcemove`: walks the player `dx`, `dy` tiles, a tile a tick (two at a run), whatever the map says
+ * about the tiles between, in whatever stance they have on. Resolves as they land on the last tile.
  */
-export const walkOver = async (player: Player, dx: number, dy: number): Promise<void> => {
+export const walkOver = async (player: Player, dx: number, dy: number, speed: 'walk' | 'run' = 'walk'): Promise<void> => {
     const steps = Math.max(Math.abs(dx), Math.abs(dy));
     const queue = player.walkingQueue;
     queue.clear();
     queue.valid = true;
-    queue.speed = 'walk';
+    queue.speed = speed;
     queue.forced = true;
     const start = player.position;
     // A tile a step towards the end on each axis still short of it, as `~agility_walk` steps
@@ -144,10 +170,12 @@ export const glide = async (
  */
 export const stumbleAndFall = async (player: Player, face: Position, landing: Position, damage: number, message: string): Promise<void> => {
     player.playAnimation(STUMBLE);
+    player.playSound(Sound.STUMBLE_LOOP, 10);
     player.face(face, false, false, false);
     await pDelay(1);
     player.teleport(landing);
     dealDamage(player, { damage });
+    player.playSound(player.appearance.gender === 0 ? Sound.HUMAN_HIT : Sound.FEMALE_HIT, 1, 20);
     player.sendMessage(message);
     await pDelay(0);
 };

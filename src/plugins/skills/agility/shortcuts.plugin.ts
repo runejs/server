@@ -10,15 +10,16 @@ import * as data from '../../../../data/config/agility/shortcuts.json';
 import {
     Glide,
     LOG_BALANCE,
+    Sound,
     climb,
     fall,
     fallDamage,
-    forceWalk,
     glide,
     keepsFooting,
     onObstacle,
     pDelay,
     stumbleAndFall,
+    tick,
     walkOver,
     walkOverTo,
 } from './obstacles';
@@ -35,6 +36,10 @@ const ROPE_ANIMATION = 497;
 const PIPE_SQUEEZE = 749;
 const CRUMBLED_WALL = 840;
 const STILE = 839;
+/** The underwall tunnel (OSRS's agilty_shortcut_enter_hole, tunnel_walk, exit_hole: in the 435 cache). */
+const TUNNEL_ENTER = 2589;
+const TUNNEL_WALK = 2590;
+const TUNNEL_EXIT = 2591;
 const STEPPING_STONE_JUMP = 769;
 const WOBBLE_AND_FALL_LEFT = 770;
 const WOBBLE_AND_FALL_RIGHT = 771;
@@ -72,20 +77,18 @@ const inUse = (player: Player, what: string, ticks: number): boolean => {
     return false;
 };
 
-/** Falador's crumbling wall by the west bank, crossed either way (2004Scape's crumbling-wall climb). */
+/** Falador's crumbling wall by the west bank, crossed either way since September 2005 (Lost City 377's script). */
 const faladorWall = ({ player, position }: ObjectInteractionAction) => {
-    if (tooLow(player, data.faladorWall.level, `You need an Agility level of ${data.faladorWall.level} to climb this.`)) {
+    if (tooLow(player, data.faladorWall.level, `You need an Agility level of ${data.faladorWall.level} to climb the wall.`)) {
         return;
     }
     return onObstacle(player, async () => {
-        player.sendMessage('You climb the low wall...');
-        const east = player.position.x > position.x;
-        const start = new Position(position.x + (east ? 1 : -1), position.y, position.level);
-        await pDelay(0);
-        await walkOverTo(player, start);
-        const end = new Position(start.x + (east ? -2 : 2), start.y, start.level);
-        await glide(player, CRUMBLED_WALL, 30, end, 30, 100, east ? Glide.WEST : Glide.EAST, 2);
+        const west = player.position.x > position.x;
+        const end = new Position(position.x + (west ? -1 : 1), position.y, position.level);
+        await glide(player, CRUMBLED_WALL, 20, end, 45, 70, west ? Glide.WEST : Glide.EAST, 0);
         player.skills.addExp('agility', data.faladorWall.xp);
+        player.playSound(Sound.CLIMB_WALL);
+        player.sendMessage('You climb over the wall.');
     });
 };
 
@@ -116,6 +119,7 @@ const yanilleRocks = ({ player, position }: ObjectInteractionAction) => {
     }
     player.teleport(new Position(position.x, position.y + 3, position.level));
     player.skills.addExp('agility', data.yanilleRocks.xp);
+    player.playSound(Sound.CLIMB_WALL);
     player.sendMessage('You climb over the wall.');
 };
 
@@ -125,11 +129,18 @@ const coalTrucksLog = ({ player, position }: ObjectInteractionAction) => {
         return;
     }
     return onObstacle(player, async () => {
-        const across = player.position.x < 2602 ? 5 : -5;
-        player.teleport(new Position(position.x - across / 5, position.y, player.position.level));
+        const way = player.position.x < 2602 ? 1 : -1;
+        player.teleport(new Position(position.x - way, position.y, player.position.level));
         await pDelay(0);
         player.sendMessage('You walk carefully across the slippery log...');
-        await forceWalk(player, across, 0, LOG_BALANCE, data.coalTrucksLog.xp);
+        player.overrideStance(LOG_BALANCE);
+        await walkOver(player, way, 0);
+        player.playSound(Sound.LOG_BALANCE, 2);
+        await walkOver(player, 3 * way, 0);
+        player.playSound(Sound.LOG_BALANCE, 1);
+        await walkOver(player, way, 0);
+        player.overrideStance(null);
+        player.skills.addExp('agility', data.coalTrucksLog.xp);
         player.sendMessage('...You make it safely to the other side.');
     });
 };
@@ -154,6 +165,7 @@ const shiloLog = ({ player }: ObjectInteractionAction) =>
             player.playAnimation({ id: STUMBLE, delay: 5 });
             player.face(new Position(player.position.x, player.position.y + 2, level), false, false, false);
             await pDelay(0);
+            player.playSound(Sound.POOL_PLOP);
             player.exactMove(new Position(2908, 3050, 0), 9, Glide.NORTH, false, 6);
             player.overrideStance(SWIMMING);
             await pDelay(0);
@@ -209,6 +221,7 @@ const ropeswing =
             player.instance.animateGameObject(object, ROPE_ANIMATION);
             await glide(player, ROPESWING, 20, at(swing.end), 45, 70, swing.direction, 0);
             player.sendMessage('You skillfully swing across.');
+            player.playSound(Sound.SWING_ACROSS);
             player.skills.addExp('agility', data.ropeswings.xp);
         });
     };
@@ -232,7 +245,9 @@ const monkeybars =
             player.face(new Position(start.x, start.y + way, start.level), false, false, false);
             player.overrideStance(MONKEYBARS);
             player.playAnimation(MONKEYBARS_ON);
+            player.playSound(Sound.MONKEYBARS_ON);
             await pDelay(0);
+            player.playSound(Sound.MONKEYBARS_LOOP, 4, 40);
             await walkOver(player, 0, way);
             await pDelay(0);
             if (!keepsFooting(player, bars.lowFail, bars.highFail)) {
@@ -245,10 +260,12 @@ const monkeybars =
             }
             player.teleport(new Position(player.position.x, player.position.y + 3 * way, player.position.level));
             await pDelay(0);
+            player.playSound(Sound.MONKEYBARS_LOOP, 3);
             await walkOver(player, 0, way);
             player.overrideStance(null);
             player.skills.addExp('agility', data.monkeybars.xp);
             player.playAnimation(MONKEYBARS_OFF);
+            player.playSound(Sound.MONKEYBARS_OFF);
             await pDelay(0);
         });
     };
@@ -269,6 +286,7 @@ const karamjaStone = ({ player, position }: ObjectInteractionAction) => {
         const way = south ? -1 : 1;
         const direction = south ? Glide.SOUTH : Glide.NORTH;
         player.sendMessage('You attempt to balance on the stepping stone.');
+        player.playSound(Sound.JUMP_NO_LAND, 1, 20);
         const { x, y, level } = player.position;
         await glide(player, STEPPING_STONE_JUMP, 20, new Position(x, y + way, level), 48, 60, direction, 2);
         if (!keepsFooting(player, 140, 250)) {
@@ -277,6 +295,7 @@ const karamjaStone = ({ player, position }: ObjectInteractionAction) => {
             player.overrideStance(DROWNING);
             const swept = new Position(2928, 2949, 0);
             await glide(player, south ? WOBBLE_AND_FALL_LEFT : WOBBLE_AND_FALL_RIGHT, 30, swept, 52, 100, direction, 1);
+            player.playSound(Sound.POOL_PLOP);
             player.teleport(new Position(swept.x + 2, swept.y, swept.level));
             await pDelay(0);
             await pDelay(0);
@@ -389,6 +408,34 @@ const rubbleDown = ({ player }: ObjectInteractionAction) => {
     player.teleport(new Position(2616, 9571, 0));
 };
 
+/**
+ * The underwall tunnels of September 2005, under Falador's south wall (26), the Varrock-Edgeville wall (21) and
+ * Yanille's (16), where Lost City 377 and the 2006 map have them. The crossing is OSRS's, recorded (rune-js-research, research/MOVEMENT.md):
+ * two ticks after arriving the player drops onto the tunnel's mouth, the next tick comes up at the far mouth, and the
+ * tick after steps off it.
+ */
+const tunnel =
+    (level: number, mouth: Position, farMouth: Position, exit: Position, direction: number) =>
+    ({ player }: ObjectInteractionAction) => {
+        if (player.skills.getLevel('agility') < level) {
+            player.sendMessage(`You need an agility level of ${level} to attempt to climb under this wall.`);
+            return;
+        }
+        return onObstacle(player, async () => {
+            const facing = direction as 0 | 1 | 2 | 3;
+            await pDelay(1);
+            player.playAnimation(TUNNEL_ENTER);
+            player.playSound(Sound.CLIMB_UNDER);
+            player.exactMove(mouth, 30, facing);
+            await tick();
+            player.playAnimation(TUNNEL_WALK);
+            player.exactMove(farMouth, 30, facing);
+            await tick();
+            player.playAnimation(TUNNEL_EXIT);
+            player.exactMove(exit, 30, facing);
+        });
+    };
+
 const hook = (objectIds: string | string[], options: string, handler: (action: ObjectInteractionAction) => unknown) => ({
     type: 'object_interaction',
     objectIds,
@@ -411,6 +458,12 @@ export default {
         hook('rs:object/2303', 'walk-across', yanilleLedge),
         hook('rs:object/2317', 'climb-up', rubbleUp),
         hook('rs:object/2318', 'climb-down', rubbleDown),
+        hook('rs:object/9309', 'climb-into', tunnel(26, at([2948, 3310]), at([2948, 3312]), at([2948, 3313]), Glide.NORTH)),
+        hook('rs:object/9310', 'climb-into', tunnel(26, at([2948, 3312]), at([2948, 3310]), at([2948, 3309]), Glide.SOUTH)),
+        hook('rs:object/9311', 'climb-into', tunnel(21, at([3189, 3493]), at([3192, 3493]), at([3193, 3493]), Glide.EAST)),
+        hook('rs:object/9312', 'climb-into', tunnel(21, at([3192, 3493]), at([3189, 3493]), at([3188, 3493]), Glide.WEST)),
+        hook('rs:object/9302', 'climb-into', tunnel(16, at([2575, 3111]), at([2575, 3108]), at([2575, 3107]), Glide.SOUTH)),
+        hook('rs:object/9301', 'climb-under', tunnel(16, at([2575, 3108]), at([2575, 3111]), at([2575, 3112]), Glide.NORTH)),
         ...data.ropeswings.swings.map(swing => hook(swing.object, 'swing-on', ropeswing(swing))),
         ...data.monkeybars.bars.map(bars => hook(bars.object, 'swing across', monkeybars(bars))),
     ],

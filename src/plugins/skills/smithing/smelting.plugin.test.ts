@@ -1,5 +1,5 @@
 import { createPlayerHarness } from '@engine/world/actor/player/utils/_testing';
-import { SMELT_CYCLE_TICKS, smelt } from './smelting.plugin';
+import { SMELT_CYCLE_TICKS, questAllows, smelt } from './smelting.plugin';
 import type { Smeltable } from './smelting-types';
 import { gameId } from '@engine/config/item-keys';
 
@@ -90,5 +90,41 @@ describe('smelting bronze', () => {
         it('says the ore has run out', () => {
             expect(smelter.player.sendMessage).toHaveBeenCalledWith("You don't have enough bronze bar.", true);
         });
+    });
+});
+
+describe('a bar behind a quest', () => {
+    const QUEST = 'rs:the_knights_sword';
+    // Bronze's ore and bar, behind a quest as blurite is: the mocked bar name is bronze's either way
+    const GATED: Smeltable = { ...BRONZE, bar: { ...BRONZE.bar, quest: QUEST } };
+    const withQuests = (smelter: ReturnType<typeof createSmelter>, quests: { questId: string; complete: boolean }[]) =>
+        Object.assign(smelter.player, { quests });
+
+    it('is allowed with no quest at all, whatever the player has done', () => {
+        const smelter = createSmelter(1);
+        expect(questAllows(withQuests(smelter, []), BRONZE.bar)).toBe(true);
+    });
+
+    it('is refused before the quest, and while it is under way', () => {
+        const smelter = createSmelter(1);
+        expect(questAllows(withQuests(smelter, []), GATED.bar)).toBe(false);
+        expect(questAllows(withQuests(smelter, [{ questId: QUEST, complete: false }]), GATED.bar)).toBe(false);
+    });
+
+    it('is allowed once the quest is complete', () => {
+        const smelter = createSmelter(1);
+        expect(questAllows(withQuests(smelter, [{ questId: QUEST, complete: true }]), GATED.bar)).toBe(true);
+    });
+
+    it('is not smelted, the ore kept, until the quest is complete', async () => {
+        const smelter = createSmelter(1);
+        withQuests(smelter, [{ questId: QUEST, complete: false }]);
+        await smelt(smelter.player, GATED, 1);
+        expect(smelter.bars()).toBe(0);
+        expect(smelter.player.sendMessage).toHaveBeenCalledWith(expect.stringMatching(/^You need to complete /), true);
+
+        withQuests(smelter, [{ questId: QUEST, complete: true }]);
+        await smelt(smelter.player, GATED, 1);
+        expect(smelter.bars()).toBe(1);
     });
 });

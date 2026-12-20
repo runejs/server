@@ -1,0 +1,647 @@
+{
+    "___source": "Lost City 377's skill_thieving (2004 behaviour carried over, ranked with 2004scape): levels, whole XP, stat_random rates, stun ticks and damage, loot tables (weights out of 128 rolled from the last row up, as its *_check_for_reward), stall owners and guards, respawn ticks, chests' loot and teleports. Ids through its packs, which are our 435 ids.",
+    "pickpocket": [
+        {
+            "npcs": [
+                "rs:man",
+                "rs:man:0",
+                "rs:man:1",
+                "rs:man:16",
+                "rs:man:24",
+                "rs:drunken_man",
+                "rs:man:3223",
+                "rs:man:3224",
+                "rs:man:3225"
+            ],
+            "level": 1,
+            "xp": 8.0,
+            "stunTicks": 8,
+            "stunDamage": 1,
+            "low": 180,
+            "high": 240,
+            "loot": [
+                {
+                    "item": "rs:coins",
+                    "min": 3,
+                    "max": 3,
+                    "weight": 128
+                }
+            ],
+            "pocket": "man's pocket"
+        },
+        {
+            "npcs": ["rs:woman", "rs:woman:5", "rs:woman:6", "rs:woman:25", "rs:woman:3226", "rs:woman:3227"],
+            "level": 1,
+            "xp": 8.0,
+            "stunTicks": 8,
+            "stunDamage": 1,
+            "low": 180,
+            "high": 240,
+            "loot": [
+                {
+                    "item": "rs:coins",
+                    "min": 3,
+                    "max": 3,
+                    "weight": 128
+                }
+            ],
+            "pocket": "woman's pocket"
+        },
+        {
+            "npcs": ["rs:farmer"],
+            "level": 10,
+            "xp": 14.5,
+            "stunTicks": 8,
+            "stunDamage": 1,
+            "low": 150,
+            "high": 240,
+            "loot": [
+                {
+                    "item": "rs:coins",
+                    "min": 9,
+                    "max": 9,
+                    "weight": 123
+                }
+            ],
+            "pocket": "farmer's pocket"
+        },
+        {
+            "npcs": ["rs:warrior_woman", "rs:al_kharid_warrior"],
+            "level": 25,
+            "xp": 26.0,
+            "stunTicks": 8,
+            "stunDamage": 2,
+            "low": 100,
+            "high": 240,
+            "loot": [
+                {
+                    "item": "rs:coins",
+                    "min": 18,
+                    "max": 18,
+                    "weight": 128
+                }
+            ],
+            "pocket": "warrior's pocket"
+        },
+        {
+            "npcs": ["rs:rogue"],
+            "level": 32,
+            "xp": 36.5,
+            "stunTicks": 8,
+            "stunDamage": 2,
+            "low": 74,
+            "high": 240,
+            "loot": [
+                {
+                    "item": "rs:coins",
+                    "min": 25,
+                    "max": 40,
+                    "weight": 108
+                },
+                {
+                    "item": "rs:air_rune",
+                    "min": 8,
+                    "max": 8,
+                    "weight": 8
+                },
+                {
+                    "item": "rs:wine",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 6
+                },
+                {
+                    "item": "rs:lockpick",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 5
+                },
+                {
+                    "item": "rs:iron_dagger:p",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 1
+                }
+            ],
+            "pocket": "rogue's pocket"
+        },
+        {
+            "npcs": [
+                "rs:guard:0",
+                "rs:guard:1",
+                "rs:guard:2",
+                "rs:guard:3228",
+                "rs:guard:3229",
+                "rs:guard:3230",
+                "rs:guard:3231",
+                "rs:guard:3232",
+                "rs:guard:3233"
+            ],
+            "level": 40,
+            "xp": 46.8,
+            "stunTicks": 8,
+            "stunDamage": 2,
+            "low": 50,
+            "high": 240,
+            "loot": [
+                {
+                    "item": "rs:coins",
+                    "min": 30,
+                    "max": 30,
+                    "weight": 128
+                }
+            ],
+            "pocket": "guard's pocket"
+        },
+        {
+            "npcs": ["rs:knight:0", "rs:knight:1"],
+            "level": 55,
+            "xp": 84.3,
+            "stunTicks": 8,
+            "stunDamage": 3,
+            "low": 50,
+            "high": 240,
+            "loot": [
+                {
+                    "item": "rs:coins",
+                    "min": 50,
+                    "max": 50,
+                    "weight": 128
+                }
+            ],
+            "pocket": "knight's pocket"
+        },
+        {
+            "npcs": ["rs:watchman"],
+            "level": 65,
+            "xp": 137.5,
+            "stunTicks": 8,
+            "stunDamage": 3,
+            "low": 15,
+            "high": 160,
+            "loot": [
+                {
+                    "item": "rs:coins",
+                    "min": 60,
+                    "max": 60,
+                    "weight": 128
+                },
+                {
+                    "item": "rs:bread",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 128
+                }
+            ],
+            "pocket": "watchman's pocket"
+        },
+        {
+            "npcs": ["rs:paladin"],
+            "level": 70,
+            "xp": 151.8,
+            "stunTicks": 8,
+            "stunDamage": 3,
+            "low": 50,
+            "high": 150,
+            "loot": [
+                {
+                    "item": "rs:coins",
+                    "min": 80,
+                    "max": 80,
+                    "weight": 128
+                },
+                {
+                    "item": "rs:chaos_rune",
+                    "min": 2,
+                    "max": 2,
+                    "weight": 128
+                }
+            ],
+            "pocket": "paladin's pocket"
+        },
+        {
+            "npcs": [
+                "rs:gnome",
+                "rs:gnome:67",
+                "rs:gnome:68",
+                "rs:gnome_child",
+                "rs:gnome_child:160",
+                "rs:gnome_child:161",
+                "rs:gnome_woman",
+                "rs:gnome_woman:169"
+            ],
+            "level": 75,
+            "xp": 198.3,
+            "stunTicks": 8,
+            "stunDamage": 1,
+            "low": 8,
+            "high": 120,
+            "loot": [
+                {
+                    "item": "rs:king_worm",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 55
+                },
+                {
+                    "item": "rs:coins",
+                    "min": 300,
+                    "max": 300,
+                    "weight": 30
+                },
+                {
+                    "item": "rs:swamp_toad",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 28
+                },
+                {
+                    "item": "rs:gold_ore",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 8
+                },
+                {
+                    "item": "rs:earth_rune",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 5
+                },
+                {
+                    "item": "rs:fire_orb",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 2
+                }
+            ],
+            "pocket": "gnome's pocket"
+        },
+        {
+            "npcs": ["rs:hero"],
+            "level": 80,
+            "xp": 273.3,
+            "stunTicks": 10,
+            "stunDamage": 4,
+            "low": 6,
+            "high": 100,
+            "loot": [
+                {
+                    "item": "rs:coins",
+                    "min": 200,
+                    "max": 300,
+                    "weight": 105
+                },
+                {
+                    "item": "rs:death_rune",
+                    "min": 2,
+                    "max": 2,
+                    "weight": 8
+                },
+                {
+                    "item": "rs:wine",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 6
+                },
+                {
+                    "item": "rs:blood_rune",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 5
+                },
+                {
+                    "item": "rs:fire_orb",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 2
+                },
+                {
+                    "item": "rs:diamond",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 1
+                },
+                {
+                    "item": "rs:gold_ore",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 1
+                }
+            ],
+            "pocket": "hero's pocket"
+        }
+    ],
+    "stalls": [
+        {
+            "object": "rs:object/2561",
+            "owner": "rs:baker",
+            "guards": ["rs:guard:2"],
+            "level": 5,
+            "xp": 16.0,
+            "respawnTicks": 8,
+            "loot": [
+                {
+                    "item": "rs:cake:0",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 13,
+                    "message": "a cake"
+                },
+                {
+                    "item": "rs:bread",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 5,
+                    "message": "some bread"
+                },
+                {
+                    "item": "rs:chocolate_cake:2",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 2,
+                    "message": "a chocolate slice"
+                }
+            ],
+            "lootTotal": 20,
+            "stall": "baker's stall",
+            "what": null
+        },
+        {
+            "object": "rs:object/635",
+            "owner": "rs:tea_seller",
+            "guards": [],
+            "level": 5,
+            "xp": 16.0,
+            "respawnTicks": 16,
+            "loot": [
+                {
+                    "item": "rs:cup_of_tea:1978",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 128,
+                    "message": "a cup of tea"
+                }
+            ],
+            "lootTotal": 128,
+            "stall": "tea stall",
+            "what": "a cup of tea"
+        },
+        {
+            "object": "rs:object/2560",
+            "owner": "rs:silk_merchant",
+            "guards": ["rs:guard:2", "rs:knight:0", "rs:knight:1"],
+            "level": 20,
+            "xp": 24.0,
+            "respawnTicks": 16,
+            "loot": [
+                {
+                    "item": "rs:silk",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 128,
+                    "message": "a piece of silk"
+                }
+            ],
+            "lootTotal": 128,
+            "stall": "silk stall",
+            "what": "some silk"
+        },
+        {
+            "object": "rs:object/2563",
+            "owner": "rs:fur_trader",
+            "guards": ["rs:guard:2", "rs:knight:0", "rs:knight:1"],
+            "level": 35,
+            "xp": 36.0,
+            "respawnTicks": 32,
+            "loot": [
+                {
+                    "item": "rs:grey_wolf_fur",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 128,
+                    "message": "a piece of fur"
+                }
+            ],
+            "lootTotal": 128,
+            "stall": "fur stall",
+            "what": "some fur"
+        },
+        {
+            "object": "rs:object/2565",
+            "owner": "rs:silver_merchant",
+            "guards": ["rs:guard:2", "rs:knight:0", "rs:knight:1", "rs:paladin", "rs:paladin:365"],
+            "level": 50,
+            "xp": 54.0,
+            "respawnTicks": 100,
+            "loot": [
+                {
+                    "item": "rs:silver_ore",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 128,
+                    "message": "some silver"
+                }
+            ],
+            "lootTotal": 128,
+            "stall": "silver stall",
+            "what": "some silver"
+        },
+        {
+            "object": "rs:object/2564",
+            "owner": "rs:spice_seller",
+            "guards": ["rs:guard:2", "rs:knight:0", "rs:knight:1", "rs:paladin", "rs:paladin:365"],
+            "level": 65,
+            "xp": 81.0,
+            "respawnTicks": 166,
+            "loot": [
+                {
+                    "item": "rs:spice",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 128,
+                    "message": "some spice"
+                }
+            ],
+            "lootTotal": 128,
+            "stall": "spice stall",
+            "what": "some spice"
+        },
+        {
+            "object": "rs:object/2562",
+            "owner": "rs:gem_merchant",
+            "guards": ["rs:guard:2", "rs:knight:0", "rs:knight:1", "rs:paladin", "rs:paladin:365"],
+            "level": 75,
+            "xp": 160.0,
+            "respawnTicks": 600,
+            "loot": [
+                {
+                    "item": "rs:uncut_sapphire",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 105,
+                    "message": "an uncut sapphire"
+                },
+                {
+                    "item": "rs:uncut_emerald",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 17,
+                    "message": "an uncut emerald"
+                },
+                {
+                    "item": "rs:uncut_ruby",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 5,
+                    "message": "an uncut ruby"
+                },
+                {
+                    "item": "rs:uncut_diamond",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 1,
+                    "message": "an uncut diamond"
+                }
+            ],
+            "lootTotal": 128,
+            "stall": "gem stall",
+            "what": "a gem"
+        }
+    ],
+    "chests": [
+        {
+            "object": "rs:object/2566",
+            "level": 13,
+            "xp": 7.8,
+            "respawnTicks": 15,
+            "loot": [
+                {
+                    "item": "rs:coins",
+                    "min": 10,
+                    "max": 10,
+                    "weight": 128
+                }
+            ],
+            "teleport": null,
+            "lockpick": false
+        },
+        {
+            "object": "rs:object/2567",
+            "level": 28,
+            "xp": 25.0,
+            "respawnTicks": 30,
+            "loot": [
+                {
+                    "item": "rs:nature_rune",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 128
+                },
+                {
+                    "item": "rs:coins",
+                    "min": 3,
+                    "max": 3,
+                    "weight": 128
+                }
+            ],
+            "teleport": null,
+            "lockpick": false
+        },
+        {
+            "object": "rs:object/2568",
+            "level": 43,
+            "xp": 125.0,
+            "respawnTicks": 150,
+            "loot": [
+                {
+                    "item": "rs:coins",
+                    "min": 50,
+                    "max": 50,
+                    "weight": 128
+                }
+            ],
+            "teleport": null,
+            "lockpick": false
+        },
+        {
+            "object": "rs:object/2573",
+            "level": 47,
+            "xp": 150.0,
+            "respawnTicks": 250,
+            "loot": [
+                {
+                    "item": "rs:steel_arrowtips",
+                    "min": 5,
+                    "max": 5,
+                    "weight": 128
+                },
+                {
+                    "item": "rs:coins",
+                    "min": 20,
+                    "max": 20,
+                    "weight": 128
+                }
+            ],
+            "teleport": null,
+            "lockpick": true
+        },
+        {
+            "object": "rs:object/2569",
+            "level": 59,
+            "xp": 250.0,
+            "respawnTicks": 400,
+            "loot": [
+                {
+                    "item": "rs:blood_rune",
+                    "min": 2,
+                    "max": 2,
+                    "weight": 128
+                },
+                {
+                    "item": "rs:coins",
+                    "min": 500,
+                    "max": 500,
+                    "weight": 128
+                }
+            ],
+            "teleport": [2584, 3337, 0],
+            "lockpick": false
+        },
+        {
+            "object": "rs:object/2570",
+            "level": 72,
+            "xp": 500.0,
+            "respawnTicks": 800,
+            "loot": [
+                {
+                    "item": "rs:coins",
+                    "min": 1000,
+                    "max": 1000,
+                    "weight": 128
+                },
+                {
+                    "item": "rs:raw_shark",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 128
+                },
+                {
+                    "item": "rs:adamantite_ore",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 128
+                },
+                {
+                    "item": "rs:uncut_sapphire",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 128
+                }
+            ],
+            "teleport": [2696, 3281, 0],
+            "lockpick": false
+        }
+    ],
+    "lootedChest": "rs:object/2572",
+    "openChest": "rs:object/2574"
+}

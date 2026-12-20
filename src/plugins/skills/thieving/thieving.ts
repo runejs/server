@@ -1,0 +1,122 @@
+import { gameId } from '@engine/config/config-handler';
+import { randomBetween } from '@engine/util/rng';
+import type { Npc } from '@engine/world/actor/npc';
+import type { Player } from '@engine/world/actor/player/player';
+import { statRandom } from '@engine/world/skill-util/stat-random';
+import { blockAnimationFor } from '@plugins/combat/core/attack-styles';
+import { inCombat } from '@plugins/combat/core/combat-state';
+import { dealDamage } from '@plugins/combat/core/hits';
+import { npcAttacksOf } from '@plugins/combat/core/npc-attacks';
+import * as data from '../../../../data/config/thieving.json';
+
+/**
+ * Thieving's shared parts (data/config/thieving.json, from Lost City 377's 2004 scripts): whose pockets there are,
+ * the rolls, the loot and the stun. Content with its own NPCs (the Falador guards) uses these for the roll and the
+ * reward and keeps its own way of being caught.
+ */
+
+export type Pocket = (typeof data.pickpocket)[number];
+export type Loot = { item: string; min: number; max: number; weight: number; message?: string };
+
+export const Seq = { PICKPOCKET: 881, STEAL: 832, SEARCH_CHEST: 537, OPEN_CHEST: 536 };
+export const STUNNED_GRAPHIC = { id: 245, height: 124 };
+export const ThievingSound = {
+    PICK: 'rs:sound/pick',
+    STUNNED: 'rs:sound/stunned',
+    LOCKED: 'rs:sound/locked',
+    LEVER: 'rs:sound/lever',
+    CHEST_OPEN: 'rs:sound/chest_open',
+};
+
+const pockets = new Map<string, Pocket>(data.pickpocket.flatMap(pocket => pocket.npcs.map(npc => [npc, pocket] as const)));
+
+/** The pocket an NPC has, or none. */
+export const pocketOf = (npcKey: string): Pocket | undefined => pockets.get(npcKey);
+
+export const thievingLevel = (player: Player): number => player.skills.getLevel('thieving');
+
+/** Whether the hand comes out with something (2004Scape's stat_random on the pocket's chance). */
+export const pickpocketSucceeds = (player: Player, pocket: Pocket): boolean => statRandom(thievingLevel(player), pocket.low, pocket.high);
+
+/**
+ * 2004Scape's *_check_for_reward: from the last row up, each row rolled out of what is left of the total, so the
+ * rare rows go first and a roll can pay more than one row.
+ */
+export const rollEach = (player: Player, loot: Loot[], total = 128): void => {
+    let left = total;
+    for (let row = loot.length - 1; row >= 0; row--) {
+        const { item, min, max, weight } = loot[row];
+        const roll = randomBetween(0, left - 1);
+        left -= weight;
+        if (roll >= left) {
+            player.giveItem({ itemId: gameId(item), amount: randomBetween(min, max) });
+        }
+    }
+};
+
+/** The same, stopping at the first row paid, as a stall pays one thing: that row. */
+export const rollOne = (loot: Loot[], total: number): Loot | null => {
+    let left = total;
+    for (let row = loot.length - 1; row >= 0; row--) {
+        const roll = randomBetween(0, left - 1);
+        left -= loot[row].weight;
+        if (roll >= left) {
+            return loot[row];
+        }
+    }
+    return null;
+};
+
+/** A picked pocket: its loot, the animation, the XP and the message. */
+export const robPocket = (player: Player, pocket: Pocket): void => {
+    rollEach(player, pocket.loot);
+    player.playAnimation(Seq.PICKPOCKET);
+    player.skills.addExp('thieving', pocket.xp);
+    player.playSound(ThievingSound.PICK);
+    player.sendMessage(`You pick the ${pocket.pocket}.`);
+};
+
+/** Whether the player has fought too lately to pickpocket (2004Scape: within eight ticks of combat). */
+export const fightingTooLately = (player: Player): boolean => inCombat(player);
+
+const stunnedUntil = new WeakMap<Player, number>();
+
+/** Whether the player is still seeing birds. */
+export const isStunned = (player: Player): boolean => (stunnedUntil.get(player) ?? Number.NEGATIVE_INFINITY) > player.tickQueue.currentTick;
+
+/**
+ * Caught: the NPC rounds on the thief, the birds go round, the hit lands and the player can do nothing for the
+ * pocket's stun (2004Scape's fail_pick_pocket). Resolves when the hit has landed.
+ */
+export const stun = async (
+    player: Player,
+    npc: Npc,
+    pocket: Pocket,
+    wait: (ticks: number) => Promise<void>,
+    { quiet = false }: { quiet?: boolean } = {},
+): Promise<void> => {
+    // Content with its own lines for being caught has the NPC say those instead
+    if (!quiet) {
+        npc.say("What do you think you're doing?");
+        npc.face(player, false);
+    }
+    player.sendMessage(`You fail to pick the ${pocket.pocket}.`);
+    await wait(1);
+    player.playGraphics(STUNNED_GRAPHIC);
+    player.playAnimation(blockAnimationFor(player));
+    const attack = npcAttacksOf(npc)[0];
+    if (attack?.animation !== undefined) {
+        npc.playAnimation(attack.animation);
+    }
+    player.playSound(ThievingSound.STUNNED);
+    await wait(1);
+    dealDamage(player, { damage: pocket.stunDamage });
+    player.sendMessage("You've been stunned!");
+    stunnedUntil.set(player, player.tickQueue.currentTick + pocket.stunTicks);
+    player.delayManager.applyDelay(pocket.stunTicks);
+};
+
+/** A message box, as 2004Scape's ~mesbox. */
+export const mesbox = (player: Player, text: string): void => {
+    void player.sendMessage(text, true);
+};

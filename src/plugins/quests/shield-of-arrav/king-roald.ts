@@ -1,0 +1,113 @@
+import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.action';
+import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { gameId } from '@engine/config/item-keys';
+import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
+import type { Npc } from '@engine/world/actor/npc';
+import type { Player } from '@engine/world/actor/player/player';
+import { Mood } from '@plugins/quests/mesanim';
+import { takeItems } from '@plugins/travel/fare';
+import {
+    BLACK_ARM_HALF,
+    CERTIFICATE,
+    COINS,
+    PHOENIX_HALF,
+    carried,
+    completeQuest,
+    giveOrDrop,
+    isBlackArm,
+    isComplete,
+    isPhoenix,
+} from './stages';
+
+/**
+ * King Roald in Varrock's palace: 377's king_roald.rs2. He pays half the old bounty for the shield, 600 coins, to each
+ * gang member who shows the curator's certificate, once. His Priest in Peril lines, which 377 has him open with for
+ * anyone who has not finished it, are left out while that quest is not built.
+ */
+
+/** Half the 1200-coin bounty: the king's own words. */
+export const REWARD_COINS = 600;
+
+/** Whether the certificate can be claimed on: by a gang member who has not claimed yet. */
+export type Claim = 'notYours' | 'claimed' | 'paid';
+
+export const claimFor = (gangMember: boolean, complete: boolean): Claim => {
+    if (!gangMember) {
+        return 'notYours';
+    }
+    return complete ? 'claimed' : 'paid';
+};
+
+const tree = (player: Player): DialogueTree => {
+    const greeting: DialogueTree = [player => [Mood.happy, `Greetings, your majesty.`]];
+    if (carried(player, CERTIFICATE) > 0) {
+        const claim: DialogueTree = [
+            ...greeting,
+            player => [Mood.happy, `Your majesty. I have come to claim the reward for the return of the Shield Of Arrav.`],
+        ];
+        // A Phoenix or a Black Arm, finished or not: complete players are still in their gang
+        const outcome = claimFor(isPhoenix(player) || isBlackArm(player), isComplete(player));
+        if (outcome === 'notYours') {
+            return [
+                ...claim,
+                king => [
+                    Mood.confused,
+                    `The name on this certificate isn't yours! I can't give you the reward unless you do the quest yourself!`,
+                ],
+            ];
+        }
+        if (outcome === 'claimed') {
+            return [
+                ...claim,
+                king => [Mood.confused, `You have already claimed the reward. You can't claim it twice!`],
+                text => `Why don't you give this certificate to the person who helped you get the shield?`,
+            ];
+        }
+        return [
+            ...claim,
+            item => [CERTIFICATE, `You show the certificate to the king.`],
+            king => [Mood.happy, `My goodness! This claim is for the reward offered by my father many years ago!`],
+            king => [Mood.happy, `I never thought I'd see anyone claim this reward!`],
+            king => [
+                Mood.happy,
+                `I see you are claiming half the reward, so I will give you half of the bounty. That comes to exactly 600 gold coins!`,
+            ],
+            item => [COINS, `You hand over a certificate. The king gives you 600 gold coins.`],
+            execute(() => completeQuest(player)),
+        ];
+    }
+    if (carried(player, PHOENIX_HALF) > 0 && carried(player, BLACK_ARM_HALF) > 0) {
+        return [
+            ...greeting,
+            player => [Mood.happy, `Your majesty, I have recovered the Shield Of Arrav; I would like to claim the reward.`],
+            king => [Mood.neutral, `The Shield of Arrav, eh? Yes, I do recall my father, King Roald, put a reward out for that.`],
+            king => [Mood.neutral, `Very well.`],
+            king => [
+                Mood.neutral,
+                `If you get the authenticity of the shield verified by the curator at the museum and then return here with authentication, I will grant you your reward.`,
+            ],
+        ];
+    }
+    return [
+        ...greeting,
+        king => [Mood.neutral, `Do you have anything of importance to say?`],
+        player => [Mood.neutral, `...Not really.`],
+        king => [Mood.neutral, `You will have to excuse me, then. I am very busy as I have a kingdom to run!`],
+    ];
+};
+
+const talk = (player: Player, npc: Npc): Promise<boolean> => dialogue([player, { npc, key: 'king' }], tree(player));
+
+export const talkToKingRoald: npcInteractionActionHandler = async ({ player, npc }) => {
+    await talk(player, npc);
+};
+
+export const certificateOnKingRoald: itemOnNpcActionHandler = async ({ player, npc }) => {
+    await talk(player, npc);
+};
+
+/** The reward on completion (377's queue): one certificate handed over, 600 coins. */
+export const payReward = (player: Player): void => {
+    takeItems(player, gameId(CERTIFICATE), 1);
+    giveOrDrop(player, COINS, REWARD_COINS);
+};

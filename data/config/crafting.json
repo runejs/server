@@ -1,0 +1,629 @@
+{
+    "___source": "Lost City 377's skill_crafting (2004 behaviour carried over, ranked with 2004scape): gem cutting (levels, whole XP, the semi-precious gems' slip rates), battlestaves, stringing amulets (4 XP each), pottery (soft clay, the wheel and the oven, the oven's stat_random(180, 800)). The wheel's plant pot and pot lid (2005-06) are in its data but not its 2004 menu; they are offered here. Gem cutting repeats at the pace of an OSRS recording (7 ticks); a stand-in, since that recording is from a modern world. Leather (screen 154, Make 10/5/1) and glassblowing (screen 137, Make X/10/5/1) are the 435's own screens; the rows, levels and XP Lost City's, its unused weakqueue's three ticks between pieces (OSRS's pace).",
+    "gems": [
+        {
+            "uncut": "rs:uncut_diamond",
+            "cut": "rs:diamond",
+            "level": 43,
+            "xp": 107.5,
+            "animation": 886
+        },
+        {
+            "uncut": "rs:uncut_emerald",
+            "cut": "rs:emerald",
+            "level": 27,
+            "xp": 67.5,
+            "animation": 889
+        },
+        {
+            "uncut": "rs:uncut_ruby",
+            "cut": "rs:ruby",
+            "level": 34,
+            "xp": 85.0,
+            "animation": 887
+        },
+        {
+            "uncut": "rs:uncut_sapphire",
+            "cut": "rs:sapphire",
+            "level": 20,
+            "xp": 50.0,
+            "animation": 888
+        },
+        {
+            "uncut": "rs:uncut_opal",
+            "cut": "rs:opal",
+            "level": 1,
+            "xp": 15.0,
+            "animation": 890,
+            "slip": {
+                "low": 128,
+                "high": 250
+            }
+        },
+        {
+            "uncut": "rs:uncut_red_topaz",
+            "cut": "rs:red_topaz",
+            "level": 16,
+            "xp": 25.0,
+            "animation": 892,
+            "slip": {
+                "low": 100,
+                "high": 245
+            },
+            "name": "Red Topaz",
+            "plural": "red topaz"
+        },
+        {
+            "uncut": "rs:uncut_jade",
+            "cut": "rs:jade",
+            "level": 13,
+            "xp": 20.0,
+            "animation": 891,
+            "slip": {
+                "low": 90,
+                "high": 240
+            }
+        },
+        {
+            "uncut": "rs:uncut_dragonstone",
+            "cut": "rs:dragonstone",
+            "level": 55,
+            "xp": 137.5,
+            "animation": 885
+        },
+        {
+            "uncut": "rs:uncut_onyx",
+            "cut": "rs:onyx",
+            "level": 67,
+            "xp": 167.5,
+            "animation": 2717
+        }
+    ],
+    "battlestaves": [
+        {
+            "orb": "rs:fire_orb",
+            "staff": "rs:fire_battlestaff",
+            "level": 62,
+            "xp": 125.0
+        },
+        {
+            "orb": "rs:water_orb",
+            "staff": "rs:water_battlestaff",
+            "level": 54,
+            "xp": 100.0
+        },
+        {
+            "orb": "rs:air_orb",
+            "staff": "rs:air_battlestaff",
+            "level": 66,
+            "xp": 137.5
+        },
+        {
+            "orb": "rs:earth_orb",
+            "staff": "rs:earth_battlestaff",
+            "level": 58,
+            "xp": 112.5
+        }
+    ],
+    "stringing": [
+        {
+            "unstrung": "rs:gold_amulet",
+            "strung": "rs:gold_amulet:1692",
+            "name": "amulet"
+        },
+        {
+            "unstrung": "rs:sapphire_amulet",
+            "strung": "rs:sapphire_amulet:1694",
+            "name": "amulet"
+        },
+        {
+            "unstrung": "rs:emerald_amulet",
+            "strung": "rs:emerald_amulet:1696",
+            "name": "amulet"
+        },
+        {
+            "unstrung": "rs:ruby_amulet",
+            "strung": "rs:ruby_amulet:1698",
+            "name": "amulet"
+        },
+        {
+            "unstrung": "rs:diamond_amulet",
+            "strung": "rs:diamond_amulet:1700",
+            "name": "amulet"
+        },
+        {
+            "unstrung": "rs:dragonstone_ammy",
+            "strung": "rs:dragonstone_ammy:1702",
+            "name": "amulet"
+        },
+        {
+            "unstrung": "rs:onyx_amulet:6579",
+            "strung": "rs:onyx_amulet:6581",
+            "name": "amulet"
+        },
+        {
+            "unstrung": "rs:unstrung_symbol",
+            "strung": "rs:unblessed_symbol",
+            "name": "holy symbol"
+        },
+        {
+            "unstrung": "rs:unstrung_emblem",
+            "strung": "rs:unpowered_symbol",
+            "name": "unholy symbol"
+        }
+    ],
+    "pottery": [
+        {
+            "unfired": "rs:unfired_pot",
+            "fired": "rs:pot",
+            "level": 1,
+            "makeXp": 6.3,
+            "fireXp": 6.3
+        },
+        {
+            "unfired": "rs:unfired_pie_dish",
+            "fired": "rs:pie_dish",
+            "level": 7,
+            "makeXp": 15.0,
+            "fireXp": 10.0
+        },
+        {
+            "unfired": "rs:unfired_bowl",
+            "fired": "rs:bowl",
+            "level": 8,
+            "makeXp": 18.0,
+            "fireXp": 15.0
+        },
+        {
+            "unfired": "rs:unfired_plant_pot",
+            "fired": "rs:plant_pot",
+            "level": 19,
+            "makeXp": 20.0,
+            "fireXp": 17.5
+        },
+        {
+            "unfired": "rs:unfired_pot_lid",
+            "fired": "rs:pot_lid",
+            "level": 25,
+            "makeXp": 20.0,
+            "fireXp": 20.0
+        }
+    ],
+    "wheels": ["rs:object/2642", "rs:object/4310"],
+    "ovens": ["rs:object/2643", "rs:object/4308", "rs:object/11601"],
+    "animations": {
+        "wheel": 883,
+        "oven": 899
+    },
+    "sounds": {
+        "chisel": "rs:sound/chisel",
+        "pottery": "rs:sound/pottery",
+        "furnace": "rs:sound/furnace"
+    },
+    "oven": {
+        "low": 180,
+        "high": 800
+    },
+    "gemCutTicks": 7,
+    "leather": {
+        "screen": 154,
+        "items": [
+            "rs:leather_body",
+            "rs:leather_gloves",
+            "rs:leather_boots",
+            "rs:leather_vambraces",
+            "rs:leather_chaps",
+            "rs:coif",
+            "rs:leather_cowl"
+        ],
+        "links": {
+            "first": 110,
+            "perItem": 3,
+            "amounts": [10, 5, 1]
+        },
+        "rows": [
+            {
+                "product": "rs:leather_gloves",
+                "level": 1,
+                "xp": 13.8,
+                "name": "a pair of Leather Gloves",
+                "leather": "rs:leather",
+                "count": 1
+            },
+            {
+                "product": "rs:leather_boots",
+                "level": 7,
+                "xp": 16.3,
+                "name": "a pair of Leather Boots",
+                "leather": "rs:leather",
+                "count": 1
+            },
+            {
+                "product": "rs:leather_vambraces",
+                "level": 11,
+                "xp": 22.0,
+                "name": "a pair of Leather Vambraces",
+                "leather": "rs:leather",
+                "count": 1
+            },
+            {
+                "product": "rs:green_d_hide_vamb",
+                "level": 57,
+                "xp": 62.0,
+                "name": "a pair of green Dragonhide Vambraces",
+                "leather": "rs:green_d_leather",
+                "count": 1
+            },
+            {
+                "product": "rs:leather_chaps",
+                "level": 18,
+                "xp": 27.0,
+                "name": "some Leather Chaps",
+                "leather": "rs:leather",
+                "count": 1
+            },
+            {
+                "product": "rs:green_d_hide_chaps",
+                "level": 60,
+                "xp": 124.0,
+                "name": "a pair of green Dragonhide Chaps",
+                "leather": "rs:green_d_leather",
+                "count": 2
+            },
+            {
+                "product": "rs:leather_body",
+                "level": 14,
+                "xp": 25.0,
+                "name": "a Leather Body",
+                "leather": "rs:leather",
+                "count": 1
+            },
+            {
+                "product": "rs:hardleather_body",
+                "level": 28,
+                "xp": 35.0,
+                "name": "a Hard Leather Body",
+                "leather": "rs:hard_leather",
+                "count": 1
+            },
+            {
+                "product": "rs:green_d_hide_body",
+                "level": 63,
+                "xp": 186.0,
+                "name": "a green Dragonhide Body",
+                "leather": "rs:green_d_leather",
+                "count": 3
+            },
+            {
+                "product": "rs:leather_cowl",
+                "level": 9,
+                "xp": 18.5,
+                "name": "a Leather Cowl",
+                "leather": "rs:leather",
+                "count": 1
+            },
+            {
+                "product": "rs:coif",
+                "level": 38,
+                "xp": 37.0,
+                "name": "a Coif",
+                "leather": "rs:leather",
+                "count": 1
+            },
+            {
+                "product": "rs:blue_d_hide_vamb",
+                "level": 66,
+                "xp": 70.0,
+                "name": "a pair of blue Dragonhide Vambraces",
+                "leather": "rs:blue_d_leather",
+                "count": 1
+            },
+            {
+                "product": "rs:red_d_hide_vamb",
+                "level": 73,
+                "xp": 78.0,
+                "name": "a pair of red Dragonhide Vambraces",
+                "leather": "rs:red_dragon_leather",
+                "count": 1
+            },
+            {
+                "product": "rs:black_d_hide_vamb",
+                "level": 79,
+                "xp": 86.0,
+                "name": "a pair of black Dragonhide Vambraces",
+                "leather": "rs:black_d_leather",
+                "count": 1
+            },
+            {
+                "product": "rs:blue_d_hide_chaps",
+                "level": 68,
+                "xp": 140.0,
+                "name": "a pair of blue Dragonhide Chaps",
+                "leather": "rs:blue_d_leather",
+                "count": 2
+            },
+            {
+                "product": "rs:red_d_hide_chaps",
+                "level": 75,
+                "xp": 156.0,
+                "name": "a pair of red Dragonhide Chaps",
+                "leather": "rs:red_dragon_leather",
+                "count": 2
+            },
+            {
+                "product": "rs:black_d_hide_chaps",
+                "level": 82,
+                "xp": 172.0,
+                "name": "a pair of black Dragonhide Chaps",
+                "leather": "rs:black_d_leather",
+                "count": 2
+            },
+            {
+                "product": "rs:blue_d_hide_body",
+                "level": 71,
+                "xp": 210.0,
+                "name": "a blue Dragonhide Body",
+                "leather": "rs:blue_d_leather",
+                "count": 3
+            },
+            {
+                "product": "rs:red_d_hide_body",
+                "level": 77,
+                "xp": 234.0,
+                "name": "a red Dragonhide Body",
+                "leather": "rs:red_dragon_leather",
+                "count": 3
+            },
+            {
+                "product": "rs:black_d_hide_body",
+                "level": 84,
+                "xp": 258.0,
+                "name": "a black Dragonhide Body",
+                "leather": "rs:black_d_leather",
+                "count": 3
+            }
+        ],
+        "threadEvery": 5,
+        "ticks": 3,
+        "animation": 1249
+    },
+    "glass": {
+        "screen": 137,
+        "items": [
+            {
+                "product": "rs:vial",
+                "level": 33,
+                "xp": 35.0,
+                "name": "a vial"
+            },
+            {
+                "product": "rs:unpowered_orb",
+                "level": 46,
+                "xp": 52.5,
+                "name": "an orb"
+            },
+            {
+                "product": "rs:beer_glass",
+                "level": 1,
+                "xp": 17.5,
+                "name": "a beer glass"
+            },
+            {
+                "product": "rs:candle_lanterns",
+                "level": 4,
+                "xp": 19.5,
+                "name": "a candle lantern"
+            },
+            {
+                "product": "rs:oil_lamp:4525",
+                "level": 12,
+                "xp": 25.0,
+                "name": "an oil lamp"
+            },
+            {
+                "product": "rs:lantern_lens",
+                "level": 49,
+                "xp": 55.0,
+                "name": "a bullseye lantern lens"
+            },
+            {
+                "product": "rs:fishbowl",
+                "level": 42,
+                "xp": 62.5,
+                "name": "a fishbowl"
+            }
+        ],
+        "links": {
+            "first": 9,
+            "perItem": 4,
+            "amounts": ["X", 10, 5, 1]
+        },
+        "ticks": 3,
+        "animation": 884,
+        "molten": {
+            "xp": 20,
+            "animation": 899
+        }
+    },
+    "jewellery": {
+        "screen": 446,
+        "rows": [
+            {
+                "kind": "ring",
+                "mould": "rs:ring_mould",
+                "items": [
+                    {
+                        "product": "rs:gold_ring",
+                        "gem": null,
+                        "level": 5,
+                        "xp": 15.0
+                    },
+                    {
+                        "product": "rs:sapphire_ring",
+                        "gem": "rs:sapphire",
+                        "level": 20,
+                        "xp": 40.0
+                    },
+                    {
+                        "product": "rs:emerald_ring",
+                        "gem": "rs:emerald",
+                        "level": 27,
+                        "xp": 55.0
+                    },
+                    {
+                        "product": "rs:ruby_ring",
+                        "gem": "rs:ruby",
+                        "level": 34,
+                        "xp": 70.0
+                    },
+                    {
+                        "product": "rs:diamond_ring",
+                        "gem": "rs:diamond",
+                        "level": 43,
+                        "xp": 85.0
+                    },
+                    {
+                        "product": "rs:dragonstone_ring",
+                        "gem": "rs:dragonstone",
+                        "level": 55,
+                        "xp": 100.0
+                    },
+                    {
+                        "product": "rs:onyx_ring:6575",
+                        "gem": "rs:onyx",
+                        "level": 67,
+                        "xp": 115.0
+                    }
+                ],
+                "models": {
+                    "first": 70,
+                    "step": 6
+                },
+                "links": {
+                    "first": 72,
+                    "step": 6
+                },
+                "mouldText": 67,
+                "placeholder": "rs:unnamed_1647"
+            },
+            {
+                "kind": "necklace",
+                "mould": "rs:necklace_mould",
+                "items": [
+                    {
+                        "product": "rs:gold_necklace",
+                        "gem": null,
+                        "level": 6,
+                        "xp": 20.0
+                    },
+                    {
+                        "product": "rs:sapphire_necklace",
+                        "gem": "rs:sapphire",
+                        "level": 22,
+                        "xp": 55.0
+                    },
+                    {
+                        "product": "rs:emerald_necklace",
+                        "gem": "rs:emerald",
+                        "level": 29,
+                        "xp": 60.0
+                    },
+                    {
+                        "product": "rs:ruby_necklace",
+                        "gem": "rs:ruby",
+                        "level": 40,
+                        "xp": 75.0
+                    },
+                    {
+                        "product": "rs:diamond_necklace",
+                        "gem": "rs:diamond",
+                        "level": 56,
+                        "xp": 90.0
+                    },
+                    {
+                        "product": "rs:dragon_necklace",
+                        "gem": "rs:dragonstone",
+                        "level": 72,
+                        "xp": 105.0
+                    },
+                    {
+                        "product": "rs:onyx_necklace:6577",
+                        "gem": "rs:onyx",
+                        "level": 82,
+                        "xp": 120.0
+                    }
+                ],
+                "models": {
+                    "first": 117,
+                    "step": 6
+                },
+                "links": {
+                    "first": 119,
+                    "step": 6
+                },
+                "mouldText": 114,
+                "placeholder": "rs:unnamed_1666"
+            },
+            {
+                "kind": "amulet",
+                "mould": "rs:amulet_mould",
+                "items": [
+                    {
+                        "product": "rs:gold_amulet",
+                        "gem": null,
+                        "level": 8,
+                        "xp": 30.0
+                    },
+                    {
+                        "product": "rs:sapphire_amulet",
+                        "gem": "rs:sapphire",
+                        "level": 24,
+                        "xp": 65.0
+                    },
+                    {
+                        "product": "rs:emerald_amulet",
+                        "gem": "rs:emerald",
+                        "level": 31,
+                        "xp": 70.0
+                    },
+                    {
+                        "product": "rs:ruby_amulet",
+                        "gem": "rs:ruby",
+                        "level": 50,
+                        "xp": 85.0
+                    },
+                    {
+                        "product": "rs:diamond_amulet",
+                        "gem": "rs:diamond",
+                        "level": 70,
+                        "xp": 100.0
+                    },
+                    {
+                        "product": "rs:dragonstone_ammy",
+                        "gem": "rs:dragonstone",
+                        "level": 80,
+                        "xp": 150.0
+                    },
+                    {
+                        "product": "rs:onyx_amulet:6579",
+                        "gem": "rs:onyx",
+                        "level": 90,
+                        "xp": 165.0
+                    }
+                ],
+                "models": {
+                    "first": 164,
+                    "step": 6
+                },
+                "links": {
+                    "first": 166,
+                    "step": 6
+                },
+                "mouldText": 161,
+                "placeholder": "rs:unnamed_1685"
+            }
+        ],
+        "amounts": ["X", 10, 5, 1],
+        "ticks": 3
+    }
+}

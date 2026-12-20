@@ -171,9 +171,12 @@ is trusted:
 Swing sounds are read: the weapon style's table in `combat-styles.json` carries one per attack type (the
 2004scape `stab_sound`, `slash_sound`, `crush_sound` and `rangeattack_sound` params by weapon family), so most
 weapons need nothing. A weapon whose sound differs from its family's, a longbow (183) against a shortbow (191),
-writes `weapon_info.attack_sound` with the sound id from the OSRS wiki's "List of sound IDs", which carries
-Jagex's names (`2700: longbow`, `2699: javelin`); the 435 cache uses that numbering, not 2004scape's
-`synth.pack`, whose 0 to 434 are the 2004 order. Anything numbered 3239 or above is newer than this cache.
+writes `weapon_info.attack_sound` by Jagex's name, `"attack_sound": "rs:sound/longbow"` (the names are in
+`data/config/registry/sound-names.json`, from the 435's own numbering, which the OSRS wiki's "List of sound IDs" also
+uses: `2700: longbow`, `2699: javelin`; not 2004scape's or Lost City's `synth.pack`, which number their own builds). New
+content names sounds so, not by number; `npm run sounds:audit` lists every number still written, with its name. A
+number still works for the 435's own. Anything numbered 3239 or above is newer than this cache: a mod brings it under its
+own key.
 
 ## Fields to write now for later
 
@@ -190,7 +193,7 @@ item is finished when the feature lands.
 | `weapon_info.autocast` | magic staffs | `true` on staffs that can autocast |
 | `metadata.rune_substitute` | elemental staffs | `"air"`, `"water"`, `"earth"`, `"fire"`, or a list |
 | `weapon_info.special_attack` | weapons with a special | `{ "energy": 25, "key": "rs:dragon_dagger" }`; the key names the plugin that implements it |
-| `weapon_info.attack_sound` | weapons whose swing differs from their family's, read | The synth id of the swing; absent, the weapon style's sound for the attack type plays |
+| `weapon_info.attack_sound` | weapons whose swing differs from their family's, read | The swing's sound, `rs:sound/<name>` (a number still works); absent, the weapon style's sound for the attack type plays |
 | `metadata.poison` | poisoned weapons and ammunition, read | `{ "damage": 4 }` for p, 5 for p+, 6 for p++, as a `variations` entry on the base weapon. The first poison hit is that damage; the poison's severity is five times it and falls by one a hit. A blade poisons one hit in four, an arrow one in eight and fourteen weaker |
 | `weight` | run energy | Already in the schema; fill it |
 

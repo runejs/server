@@ -17,6 +17,7 @@ import {
     GONE_BY_2006,
     HELD,
     type IdClass,
+    LEFT_TO_CONTENT,
     classifyId,
     exclusionOf,
     placedBy2006,
@@ -199,6 +200,9 @@ const main = async (): Promise<void> => {
             handSpawnAnywhere: handIds.has(placement.id),
             placementsOfType: placementsOfType.get(placement.id) ?? 0,
             goneBy2006: GONE_BY_2006.find(gone => gone.id === placement.id && gone.square === placement.square)?.source,
+            leftToContent: LEFT_TO_CONTENT.find(
+                ({ id, at }) => id === placement.id && at.x === placement.x && at.y === placement.y && at.level === placement.level,
+            )?.content,
             held: HELD.find(({ from, to }) => placement.x >= from.x && placement.x <= to.x && placement.y >= from.y && placement.y <= to.y)
                 ?.reason,
         });
@@ -263,7 +267,9 @@ const reasonOf = (exclusion: Exclusion): string =>
           ? `gone by 2006 (${exclusion.source})`
           : exclusion.reason === 'held'
             ? `held (${exclusion.why})`
-            : exclusion.reason;
+            : exclusion.reason === 'content'
+              ? `spawned by content (${exclusion.content})`
+              : exclusion.reason;
 
 const summarise = (rows: Row[], imported: number): string => {
     const counts = new Map<string, number>();

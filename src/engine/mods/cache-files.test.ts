@@ -1,3 +1,4 @@
+import { Js5Store } from '@engine/cache/js5';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
@@ -22,6 +23,7 @@ describe("a mod's raw cache files", () => {
         varbits: new KindRegistry('varbits'),
         varps: new KindRegistry('varps'),
         spotanims: new KindRegistry('spotanims'),
+        sounds: new KindRegistry('sounds'),
     });
 
     beforeEach(() => {
@@ -77,6 +79,34 @@ describe("a mod's raw cache files", () => {
         ]);
         expect(walk.frameSounds).toEqual([0x010203]);
         expect(numbered.bytes.gwd).toBeGreaterThan(0);
+    });
+
+    it("number its sounds past the 435s, its sequences' frame sounds with them, and refuse a sound the client cannot read", () => {
+        const cache = join(dir, 'gwd', 'cache');
+        mkdirSync(join(cache, 'sounds'), { recursive: true });
+        // The gong, one of the 435's own sounds, as a stand-in for a sound the 435 lacks
+        const sound = Js5Store.open('cache').groupFiles(4, 71).get(0)!;
+        writeFileSync(join(cache, 'sounds', 'general_graardor_smash.dat'), sound);
+        // The walk names the mod's sound by its source's 3889 (loops and radius 0x45), and a 435 sound, 258
+        const walk = Object.assign(new SequenceDefinition(), {
+            gameId: 7016,
+            frames: [{ length: 4, frame: 1124 * 65536 }],
+            frameSounds: [(3889 << 8) | 0x45, 0, 0x010203],
+        });
+        writeFileSync(join(cache, 'sequences', 'general_graardor_walk.dat'), encodeSequenceFile(walk, 'newer'));
+        const numbers = JSON.parse(readFileSync(join(cache, 'numbers.json'), 'utf8'));
+        writeFileSync(join(cache, 'numbers.json'), JSON.stringify({ ...numbers, sounds: { general_graardor_smash: 3889 } }));
+
+        const kinds = registries();
+        const numbered = numberModCacheFiles([readModCacheFiles(mod())!], kinds);
+        expect([...numbered.sounds]).toEqual([[3239, sound]]);
+        expect(kinds.sounds.idOf('gwd:general_graardor_smash')).toBe(3239);
+        expect(numbered.sequences.get(5108)!.frameSounds).toEqual([(3239 << 8) | 0x45, 0, 0x010203]);
+
+        writeFileSync(join(cache, 'sounds', 'general_graardor_smash.dat'), sound.subarray(0, sound.length - 1));
+        expect(() => readModCacheFiles(mod())).toThrow(
+            /gwd's sounds\/general_graardor_smash.dat is not a sound the client can read: it is cut short/,
+        );
     });
 
     it('is nothing for a mod without a cache folder', () => {
