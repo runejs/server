@@ -156,3 +156,80 @@ describe.each([
         }
     });
 });
+
+/**
+ * A rockslug and a lizard no blow kills (slayer.plugin.ts, LC 377 rockslug.rs2 and desert_lizard.rs2): struck down,
+ * a rockslug stays at a hitpoint; salt or icy water too early is refused and used up all the same; at 4 or fewer it
+ * finishes them.
+ */
+describe('a rockslug struck at its last hitpoint', () => {
+    let scene: Scene;
+    let left: { key: string; hitpoints: number }[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 311 });
+        scene.placePlayer({ at: AT, skills: { attack: 99, strength: 99, hitpoints: 99, slayer: 99 } });
+        const slug = await scene.spawnNpc('rs:rockslug', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
+        const { player, time } = await scene.begin();
+        setHitpoints(slug as Npc, 1);
+        const target = (await player.look(3)).entities.find(entity => entity.type === 'npc' && entity.name === 'Rockslug')!;
+        await player.click(target.ref, 'Attack');
+        await time.advance(12);
+        left = scene
+            .truth()
+            .npcs.filter(n => n.key === 'rs:rockslug')
+            .map(n => ({ key: n.key, hitpoints: n.hitpoints }));
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('stays, at a hitpoint', () => {
+        expect(left).toEqual([{ key: 'rs:rockslug', hitpoints: 1 }]);
+    });
+});
+
+describe.each([
+    ['salt on a rockslug not yet weak enough', 'rs:rockslug', 'Rockslug', 'rs:bag_of_salt', 10, false],
+    ['salt on a weak rockslug', 'rs:rockslug', 'Rockslug', 'rs:bag_of_salt', 3, true],
+    ['icy water on a weak desert lizard', 'rs:desert_lizard', 'Desert Lizard', 'rs:ice_cooler', 3, true],
+])('%s', (_name, key, name, item, hitpoints, finishes) => {
+    let scene: Scene;
+    let said: string[];
+    let after: string[];
+    let itemsLeft: number;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 313 });
+        const itemId = findItem(item)!.gameId;
+        scene.placePlayer({ at: AT, skills: { hitpoints: 99, slayer: 99 }, inventory: [{ itemId, amount: 1 }] });
+        const npc = await scene.spawnNpc(key, { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
+        const { player, time } = await scene.begin();
+        setHitpoints(npc as Npc, hitpoints);
+        await player.openTab(3);
+        await time.advance(1);
+        await player.click('item:0', 'Use');
+        await time.advance(1);
+        const target = (await player.look(4)).entities.find(entity => entity.type === 'npc' && entity.name === name)!;
+        const row = (await player.menuFor(target.ref)).menu.find(each => each.option.startsWith('Use'))!;
+        await player.click(target.ref, row.option);
+        const seen = (await time.advance(8)).observations;
+        said = seen.filter(o => o.type === 'message.ReceiveChatboxMessage').map(o => String(o.message));
+        after = scene
+            .truth()
+            .npcs.filter(n => n.key === key)
+            .map(n => n.key);
+        itemsLeft = scene.world.findPlayer(scene.username)!.inventory.amount(itemId);
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it(finishes ? 'finishes it, and is used up' : 'is refused, and used up all the same', () => {
+        expect(itemsLeft).toBe(0);
+        expect(said.some(line => (finishes ? /shrivels up and dies|shudders and collapses/ : /isn't weak enough/).test(line))).toBe(true);
+        expect(after).toEqual(finishes ? [] : [key]);
+    });
+});

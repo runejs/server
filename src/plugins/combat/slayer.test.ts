@@ -25,7 +25,7 @@ jest.mock('./prayer/prayers', () => ({ protectsFrom: () => false }));
 
 import type { CombatModifierAction } from '@engine/action/pipe/combat-modifier.action';
 import type { Actor } from '@engine/world/actor/actor';
-import { gargoyleStands, leafBladed, rockHammer } from './slayer.plugin';
+import { finishWithItem, leafBladed, standsAtAHitpoint } from './slayer.plugin';
 
 const player = (main?: number, quiver?: number) =>
     ({
@@ -73,7 +73,7 @@ describe('a gargoyle', () => {
 
     it('is spared at a hitpoint by a blow that would kill it', () => {
         const spare = jest.fn();
-        gargoyleStands({ npc: npc('rs:gargoyle') as never, killer: null, spare });
+        standsAtAHitpoint({ npc: npc('rs:gargoyle') as never, killer: null, spare });
         expect(spare).toHaveBeenCalled();
         expect(setTo).toEqual([1]);
     });
@@ -83,20 +83,20 @@ describe('a gargoyle', () => {
         const player = { sendMessage, playAnimation: jest.fn(), playSound: jest.fn() };
         const gargoyle = npc('rs:gargoyle');
         hitpoints = 11;
-        rockHammer({ player, npc: gargoyle } as never);
+        finishWithItem({ player, npc: gargoyle } as never);
         expect(sendMessage).toHaveBeenLastCalledWith("The gargoyle isn't weak enough to be harmed by the hammer.");
         expect(died).toEqual([]);
         // The pound and its sound, early or not
         expect(player.playAnimation).toHaveBeenLastCalledWith(401);
         expect(player.playSound).toHaveBeenLastCalledWith(2567);
         hitpoints = 10;
-        rockHammer({ player, npc: gargoyle } as never);
+        finishWithItem({ player, npc: gargoyle } as never);
         expect(sendMessage).toHaveBeenLastCalledWith('The gargoyle cracks apart.');
         expect((gargoyle as unknown as { changeType: jest.Mock }).changeType).toHaveBeenCalledWith('rs:gargoyle:1611');
         expect(died).toEqual([gargoyle]);
         // Hammered, its death is no longer spared
         const spare = jest.fn();
-        gargoyleStands({ npc: gargoyle as never, killer: null, spare });
+        standsAtAHitpoint({ npc: gargoyle as never, killer: null, spare });
         expect(spare).not.toHaveBeenCalled();
     });
 });

@@ -3,14 +3,14 @@ import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.act
 import type { npcAttackActionHandler } from '@engine/action/pipe/npc-attack.action';
 import type { npcDefeatActionHandler } from '@engine/action/pipe/npc-defeat.action';
 import { findItem } from '@engine/config/config-handler';
-import type { ContentPlugin } from '@engine/plugins/plugin.types';
+import type { ContentPlugin, PluginHook } from '@engine/plugins/plugin.types';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import table from '../../../data/config/slayer.json';
 import { setAttackRule } from './core/attack-rules';
-import { hitpointsOf, setHitpoints } from './core/combat-state';
+import { combatStateOf, hitpointsOf, setHitpoints } from './core/combat-state';
 import { die } from './core/death';
 import { baseLevelOf, drainCurrentStat, setStat } from './core/effects';
 import { dealDamage, queueHit } from './core/hits';
@@ -122,37 +122,112 @@ export const leafBladed: combatModifierActionHandler = ({ attacker, defender, co
 };
 
 /**
- * A gargoyle never dies to a blow: it stays standing at a hitpoint, and is finished with the rock hammer at 10 or
- * fewer (the 2007 wiki, OSRS's rock hammer page and 2009scape; OSRS's gargoyle page and LC 377 skill_slayer (#148),
- * gargoyle.rs2:8, say 8: the coordinator kept 10, the nearest dated source, until a capture says). Recorded: "The gargoyle cracks
- * apart." (OSRS, 499 times); too early, 2009scape's line (community). LC's gargoyle.rs2: every use of the hammer, early
- * or not, pounds (401) with warhammer_crush (2567); the crack turns it into the broken gargoyle (1611), which dies with
- * its own gargoyle_boom (1520, on the broken model's skeleton, not the whole gargoyle's).
+ * Slayer monsters no blow kills, finished with an item once weak enough (LC 377 skill_slayer (#148): gargoyle.rs2,
+ * rockslug.rs2, desert_lizard.rs2). A blow that would kill one leaves it standing at a hitpoint (a rockslug stops
+ * fighting, too); the item used on it at that many hitpoints or fewer finishes it, and used earlier the player is told
+ * so. Using it shows the same either way, and salt and icy water are used up either way.
+ * - Gargoyle, the rock hammer at 10 or fewer (the 2007 wiki, OSRS's rock hammer page and 2009scape; OSRS's gargoyle
+ *   page and LC's gargoyle.rs2:8 say 8: the coordinator kept 10, the nearest dated source, until a capture says).
+ *   "The gargoyle cracks apart." is recorded (OSRS, 499 times); the line too early is 2009scape's and LC's. The player
+ *   pounds (401) with warhammer_crush (2567); the crack turns it into the broken gargoyle (1611), which dies with its
+ *   own gargoyle_boom (1520, on the broken model's skeleton, not the whole gargoyle's).
+ * - Rockslug, a bag of salt at 4 or fewer: the player sprinkles (1574) with the salt over them (327, at 92) and
+ *   sprinkle_salt (2719).
+ * - Lizards, the ice cooler (LC's slayer_icy_water) at 4 or fewer: the player throws (2779) and the water splashes on
+ *   the lizard (456), with slayer_throwbucket (2716).
  */
-const GARGOYLES = keysOf('rs:gargoyle');
-const HAMMER_AT = 10;
-const BROKEN = 'rs:gargoyle:1611';
-const POUND = 401;
-const WARHAMMER_CRUSH = 2567;
-// Gargoyles the rock hammer has finished, which then may die
-const hammered = new WeakSet<Npc>();
-export const gargoyleStands: npcDefeatActionHandler = ({ npc, spare }) => {
-    if (hammered.has(npc)) {
+interface Finisher {
+    item: string;
+    at: number;
+    usedUp: boolean;
+    tooEarly: string;
+    finished: string;
+    playerAnimation: number;
+    sound: number;
+    playerGraphic?: { id: number; height: number };
+    npcGraphic?: { id: number; height: number; delay: number };
+    // What it turns into as it dies
+    broken?: string;
+    // Spared, it stops fighting
+    standsDown?: boolean;
+}
+const FINISHERS: [string[], Finisher][] = [
+    [
+        keysOf('rs:gargoyle'),
+        {
+            item: 'rs:rock_hammer',
+            at: 10,
+            usedUp: false,
+            tooEarly: "The gargoyle isn't weak enough to be harmed by the hammer.",
+            finished: 'The gargoyle cracks apart.',
+            playerAnimation: 401,
+            sound: 2567,
+            broken: 'rs:gargoyle:1611',
+        },
+    ],
+    [
+        keysOf('rs:rockslug'),
+        {
+            item: 'rs:bag_of_salt',
+            at: 4,
+            usedUp: true,
+            tooEarly: "The rockslug isn't weak enough to be affected by the salt.",
+            finished: 'The rockslug shrivels up and dies.',
+            playerAnimation: 1574,
+            sound: 2719,
+            playerGraphic: { id: 327, height: 92 },
+            standsDown: true,
+        },
+    ],
+    [
+        [...keysOf('rs:desert_lizard'), ...keysOf('rs:small_lizard'), ...keysOf('rs:lizard')],
+        {
+            item: 'rs:ice_cooler',
+            at: 4,
+            usedUp: true,
+            tooEarly: "The lizard isn't weak enough to be affected by the icy water.",
+            finished: 'The lizard shudders and collapses from the freezing water.',
+            playerAnimation: 2779,
+            sound: 2716,
+            npcGraphic: { id: 456, height: 0, delay: 1 },
+        },
+    ],
+];
+const finisherOf = (npc: Npc): Finisher | undefined => FINISHERS.find(([keys]) => keys.includes(npc.key))?.[1];
+// Those an item has finished, which then may die
+const finished = new WeakSet<Npc>();
+export const standsAtAHitpoint: npcDefeatActionHandler = ({ npc, spare }) => {
+    if (finished.has(npc)) {
         return;
     }
     spare();
     setHitpoints(npc, 1);
+    if (finisherOf(npc)?.standsDown) {
+        combatStateOf(npc).target = null;
+    }
 };
-export const rockHammer: itemOnNpcActionHandler = ({ player, npc }) => {
-    player.playAnimation(POUND);
-    player.playSound(WARHAMMER_CRUSH);
-    if (hitpointsOf(npc) > HAMMER_AT) {
-        player.sendMessage("The gargoyle isn't weak enough to be harmed by the hammer.");
+export const finishWithItem: itemOnNpcActionHandler = ({ player, npc }) => {
+    const finisher = finisherOf(npc);
+    if (!finisher) {
         return;
     }
-    player.sendMessage('The gargoyle cracks apart.');
-    hammered.add(npc);
-    npc.changeType(BROKEN);
+    if (finisher.usedUp && player.removeFirstItem(finisher.item) === -1) {
+        return;
+    }
+    player.playAnimation(finisher.playerAnimation);
+    player.playSound(finisher.sound);
+    if (finisher.playerGraphic) player.playGraphics({ id: finisher.playerGraphic.id, delay: 0, height: finisher.playerGraphic.height });
+    if (finisher.npcGraphic)
+        npc.playGraphics({ id: finisher.npcGraphic.id, delay: finisher.npcGraphic.delay, height: finisher.npcGraphic.height });
+    if (hitpointsOf(npc) > finisher.at) {
+        player.sendMessage(finisher.tooEarly);
+        return;
+    }
+    player.sendMessage(finisher.finished);
+    finished.add(npc);
+    if (finisher.broken) {
+        npc.changeType(finisher.broken);
+    }
     void die(npc, player);
 };
 
@@ -241,8 +316,10 @@ const plugin: ContentPlugin = {
         { type: 'npc_attack', npcs: SPECTERS, handler: specterTurn },
         { type: 'combat_modifier', stages: ['accuracy', 'maxHit'], combatTypes: 'magic', handler: specterThroughPrayer },
         { type: 'combat_modifier', stages: 'damage', handler: leafBladed },
-        { type: 'npc_defeat', npcs: GARGOYLES, handler: gargoyleStands },
-        { type: 'item_on_npc', npcs: GARGOYLES, itemIds: 'rs:rock_hammer', walkTo: true, handler: rockHammer },
+        ...FINISHERS.flatMap(([keys, finisher]): PluginHook[] => [
+            { type: 'npc_defeat', npcs: keys, handler: standsAtAHitpoint },
+            { type: 'item_on_npc', npcs: keys, itemIds: finisher.item, walkTo: true, handler: finishWithItem },
+        ]),
     ],
 };
 
