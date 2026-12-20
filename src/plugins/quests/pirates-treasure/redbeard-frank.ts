@@ -107,3 +107,22 @@ export const rumOnFrank: itemOnNpcActionHandler = async ({ player, npc }) => {
     }
     await dialogue(participants(player, npc), [frank => [Mood.happy, `Thanks fer the thought, but I still have to finish this bottle.`]]);
 };
+
+/**
+ * Hector's casket shown to Frank after the quest (OSRS transcript, "Using the chest on Redbeard Frank after the
+ * quest"). No source gives these lines' chathead moods.
+ */
+export const casketOnFrank: itemOnNpcActionHandler = ({ player, npc }) => {
+    if (stageOf(player) !== 'complete') {
+        player.sendMessage('Nothing interesting happens.');
+        return;
+    }
+    dialogue(
+        [player, { npc, key: 'frank' }],
+        [
+            player => [Mood.neutral, `I have the treasure, would you like a share?`],
+            frank => [Mood.neutral, `No ${player.appearance.gender === 0 ? 'lad' : 'lass'}, you got it fair and square.`],
+            frank => [Mood.neutral, `You enjoy it. It's what Hector would have wanted.`],
+        ],
+    );
+};
