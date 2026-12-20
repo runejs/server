@@ -22,7 +22,7 @@ const BOSS = 'rs:agility_boss';
 const TRAINERS = ['rs:agility_trainer', 'rs:agility_trainer:1664'];
 const STICK = 'rs:stick';
 /** Animations and sounds, as recorded (the 435 cache's numbers, OSRS's names). */
-const Seq = { JUMP_STONES: 1604, JUMP_HURDLE: 1603, PIPE: 749, THROW_STICK: 6547, ZIPLINE_BITE: 1601, ZIPLINE_SLIDE: 1602 };
+const Seq = { JUMP_STONES: 1604, JUMP_HURDLE: 1603, PIPE: 749, THROW_STICK: 1619, ZIPLINE_BITE: 1601, ZIPLINE_SLIDE: 1602 };
 const WolfSound = { JUMP: 2461, HURDLE: 1936, BITE: 1933, SLIDE_START: 1934, SLIDE_END: 1935 };
 /** Stepping stones are jumped to from the stone before, two tiles off over the water. */
 const STONE_REACH = 2;
