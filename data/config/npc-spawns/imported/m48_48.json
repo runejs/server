@@ -35,6 +35,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:runescape_guide",
+        "spawn_x": 3094,
+        "spawn_y": 3107,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:butterfly:155",
         "spawn_x": 3097,
         "spawn_y": 3085,

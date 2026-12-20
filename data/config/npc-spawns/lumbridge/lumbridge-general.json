@@ -40,11 +40,5 @@
         "spawn_x": 3210,
         "spawn_y": 3215,
         "movement_radius": 4
-    },
-    {
-        "npc": "rs:runescape_guide",
-        "spawn_x": 3230,
-        "spawn_y": 3238,
-        "movement_radius": 1
     }
 ]
