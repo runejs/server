@@ -39,6 +39,21 @@ function getStylingType(tag: string) {
     }
 }
 
+/** The colour and decoration tags still open at the end of a line's text, outermost first. */
+const openTagsIn = (line: string): { colors: string[]; decorations: string[] } => {
+    const colors: string[] = [];
+    const decorations: string[] = [];
+    for (const [, tag] of line.matchAll(/<([^<>]*)>/g)) {
+        const open = getStylingType(tag) === TextDecoration.Decoration ? decorations : colors;
+        if (tag.startsWith('/')) {
+            open.pop();
+        } else {
+            open.push(tag);
+        }
+    }
+    return { colors, decorations };
+};
+
 // Thank you to the Apollo team for these values. :)
 const charWidths = [
     3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 7, 14, 9, 12, 12, 4, 5, 5, 10, 8,
@@ -116,23 +131,20 @@ export function wrapText(text: string, maxWidth: number, font?: number | string)
         }
 
         if (currentWidth >= maxWidth) {
-            let lastSpace = currentLine.lastIndexOf(' ');
-            const lastTag = currentLine.lastIndexOf('<');
-            if (lastTag > lastSpace && char !== '\n') {
-                lastSpace = lastTag;
-                const type = getStylingType(currentLine.substring(lastTag + 1));
-                if (type === TextDecoration.Decoration) {
-                    decorationQueue.pop();
-                } else {
-                    colorQueue.pop();
-                }
-            }
+            // Break at the last space, the whole word moving on; the tags still open at the break are worked out from
+            // the text the line keeps. (Breaking at a tag after the last space, as this once did, popped a colour that
+            // a closing </col> had popped already, so a red name followed by a full stop started the next line with
+            // an unmatched </col>, on which the client's text drawing threw and stopped drawing.)
+            const breakAt = char !== '\n' ? currentLine.lastIndexOf(' ') : -1;
             let lineToPush = currentLine;
             let remainder = '';
-            if (lastSpace != -1 && char != '\n') {
-                lineToPush = lineToPush.substring(0, lastSpace);
-                remainder = currentLine.substring(lastSpace);
+            if (breakAt !== -1) {
+                lineToPush = currentLine.substring(0, breakAt);
+                remainder = currentLine.substring(breakAt);
             }
+            const open = openTagsIn(lineToPush);
+            colorQueue.splice(0, colorQueue.length, ...open.colors);
+            decorationQueue.splice(0, decorationQueue.length, ...open.decorations);
 
             decorationQueue
                 .slice(0)
