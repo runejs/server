@@ -172,6 +172,12 @@ export const STAIRCASES: Staircase[] = [
     { id: 11499, at: [3108, 3364, 1], to: [3108, 3361, 0], where: 'Draynor Manor - level 1' },
     { id: 11511, at: [3104, 3362, 1], to: [3105, 3364, 2], where: 'Draynor Manor - level 1, spiral' },
     { id: 9584, at: [3105, 3363, 2], to: [3106, 3363, 1], where: 'Draynor Manor - level 2, spiral' },
+    // Five more the 435 map has, landed where Lost City 377's stairs.rs2 lands them (2004scape's has none of them)
+    { id: 1722, at: [2914, 3539, 0], to: [2914, 3542, 1], where: 'Burthorpe pub - level 0' },
+    { id: 1723, at: [2914, 3540, 1], to: [2914, 3538, 0], where: 'Burthorpe pub - level 1' },
+    { id: 9584, at: [2932, 3282, 1], to: [2932, 3281, 0], where: 'Crafting Guild - level 1' },
+    { id: 9584, at: [3024, 3261, 1], to: [3025, 3261, 0], where: 'Port Sarim - level 1' },
+    { id: 9584, at: [3026, 3248, 1], to: [3025, 3248, 0], where: 'Port Sarim - level 1' },
     // The manor's stairs to the vampire's crypt and back (2004Scape's cryptstairsdown and cryptstairsup), walked rather
     // than climbed, and without a word
     { id: 2616, at: [3115, 3357, 0], to: [3077, 9771, 0], where: 'Draynor Manor - to the basement' },
