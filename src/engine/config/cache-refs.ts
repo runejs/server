@@ -30,12 +30,28 @@ export const nativeRefsOnly: RefResolver = (kind, ref, where) => {
     return nativeNumber(kind, ref, where);
 };
 
-/** Numbers and keys, keys through the kinds' registries (which number every mod's raw files at boot). */
+/**
+ * Numbers and keys, keys through the kinds' registries (which number every mod's raw files at boot). A kind with Jagex's
+ * names for the 435's own (sounds: sound-names.ts) also takes `rs:<kind>/<name>`: `rs:sound/goblin_attack` is 469.
+ */
 export const kindRefResolver =
-    (registries: Record<RefKind, KindRegistry>): RefResolver =>
+    (
+        registries: Record<RefKind, KindRegistry>,
+        nativeNames: Partial<Record<RefKind, { idOf(name: string): number | undefined }>> = {},
+    ): RefResolver =>
     (kind, ref, where) => {
         if (typeof ref === 'number') {
             return nativeNumber(kind, ref, where);
+        }
+        const named = ref.startsWith(CACHE_KINDS[kind].prefix) ? ref.slice(CACHE_KINDS[kind].prefix.length) : undefined;
+        if (named !== undefined && !/^\d+$/.test(named)) {
+            const id = nativeNames[kind]?.idOf(named);
+            if (id === undefined) {
+                throw new Error(
+                    `${where} names ${ref}, but no 435 ${singular(kind)} is called ${named}${nativeNames[kind] ? '' : ' (that kind has no names)'}.`,
+                );
+            }
+            return id;
         }
         const id = registries[kind].resolve(ref);
         if (id === undefined || Number.isNaN(id) || (ref.startsWith(CACHE_KINDS[kind].prefix) && id >= CACHE_KINDS[kind].native)) {
