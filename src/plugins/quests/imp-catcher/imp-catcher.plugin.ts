@@ -1,8 +1,8 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import type { QuestJournalHandler } from '@engine/config/quest-config';
 import { gameId } from '@engine/config/item-keys';
-import { objectId } from '@engine/config/config-handler';
 import { activeWorld } from '@engine/world';
+import { schedule } from '@engine/world/task';
 import type { DialogueTree } from '@engine/world/actor/dialogue';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
@@ -11,30 +11,21 @@ import { Quest } from '@engine/world/actor/player/quest';
 import { Position } from '@engine/world/position';
 import { QUEST_COMPLETE, done, journal, red } from '@plugins/quests/journal-text';
 import { Mood } from '@plugins/quests/mesanim';
+import { logger } from '@runejs/common';
 
 /**
  * Imp Catcher as reworked on 4 July 2006. Stages are 2004scape's `imp` varp (0, 1, then complete); the dialogue is the
  * OSRS wiki's transcript of the rework (Grayzag "enlisted an army" where 2004scape had him summon one), without its
  * later "Start the quest?" box and all-beads-already shortcut, and with 2004scape's moods. 2009scape has the journal.
- *
- * The rework's ending: Mizgog lays the four beads on his magic table and casts a spell on them (the transcript's stage
- * direction, jingle 133 "Mizgog's Beads"). The 435 cache has its pieces under Jagex's names: the table before and after
- * (locs 16169 and 16170; 16169 stands beside him), the wizard's spell (seq 4286, qip_imp_catcher_spell) and its
- * graphic (spot anim 714, qip_imp_catcher_spotanim). How long each takes is not recorded; the beats here are a tick
- * or two apart.
+ * The rework's ending: Mizgog working over his table with the beads (castOverTheBeads).
  */
 export const QUEST_ID = 'rs:imp_catcher';
 const STARTED = 1;
 const BEADS = ['rs:black_bead', 'rs:white_bead', 'rs:yellow_bead', 'rs:red_bead'];
 const AMULET = 'rs:amulet_of_accuracy';
 
-const MAGIC_TABLE_AT = new Position(3102, 3163, 2);
-const TABLE_WITH_BEADS = 'rs:object/16170';
-const SPELL_ANIMATION = 4286;
-const SPELL_GRAPHIC = 714;
-const BEADS_JINGLE = 'rs:jingle_133';
-/** How long the beads stay on the table for the player who brought them. */
-const BEADS_ON_TABLE_TICKS = 10;
+/** How long the beads stay on the table afterwards, for the player who brought them (2009scape's ImpCatcher.finish). */
+const BEADS_ON_TABLE_TICKS = 80;
 
 const beadsCarried = (player: Player): number => BEADS.filter(bead => player.inventory.has(gameId(bead))).length;
 
@@ -90,21 +81,60 @@ const giveMeAQuest = (player: Player): DialogueTree => [
     ],
 ];
 
-/** The beads on the table and the spell over them, then the amulet; completion follows. */
+/** Mizgog's magic table, without the beads (16169) and with them (16170), on his floor of the Wizards' Tower. */
+const TABLE_BEFORE = 16169;
+const TABLE_AFTER = 16170;
+const TABLE_POSITION = new Position(3102, 3163, 2);
+/** qip_imp_catcher_wizard: Mizgog over his table (2009scape plays it here). */
+const WORKING_OVER_THE_TABLE = 4285;
+/** qip_imp_catcher_spotanim, over the beads; it carries its own seq, 4286. */
+const SPELL_OVER_THE_BEADS = 714;
+/** "Mizgog's Beads", the ending's jingle (Jagex's mizgog_cutscene; the OSRS quest page). */
+const BEADS_JINGLE = 'rs:jingle_133';
+const PLACE_BEADS = 'rs:sound/mizgog_placebeads';
+const BEADS_SPELL = 'rs:sound/mizgog_beads';
+/** 2009scape: the player held 7 ticks; the quest done 3 ticks after the beads are taken. */
+const HELD_TICKS = 7;
+const UNTIL_DONE_TICKS = 3;
+
+/**
+ * The ending added on 4 July 2006 ("Wizard Mizgog places the four beads on the table and casts a spell on them", the
+ * OSRS transcript; "Mizgog's Beads" plays through it, the OSRS quest page), as 2009scape plays it with the real Mizgog:
+ * the beads taken, the player held 7 ticks, Mizgog turned to his table working over it (4285), and 3 ticks later the
+ * quest complete with the beads on his table for 80 ticks. The cache's own sounds, jingle and spell over the beads go
+ * where 2009scape's beats put the placing and the casting. No source gives a camera, a fade, the spell's height or
+ * any other tick, so there are none.
+ */
 const castOverTheBeads = async (player: Player, mizgog: Npc): Promise<void> => {
-    mizgog.face(MAGIC_TABLE_AT);
-    const table = activeWorld.findObjectAtLocation(player, objectId('rs:object/16169')!, MAGIC_TABLE_AT).object;
-    if (table) {
-        void player.personalInstance.replaceGameObject(objectId(TABLE_WITH_BEADS)!, table, BEADS_ON_TABLE_TICKS);
+    const table = activeWorld.findObjectAtLocation(player, TABLE_BEFORE, TABLE_POSITION).object;
+    if (!table || beadsCarried(player) !== BEADS.length) {
+        return;
     }
-    player.music.jingle(BEADS_JINGLE);
-    await activeWorld.ticks(1);
-    mizgog.playAnimation(SPELL_ANIMATION);
-    mizgog.playGraphics({ id: SPELL_GRAPHIC, height: 0, delay: 0 });
-    await activeWorld.ticks(3);
-    mizgog.face(player);
-    player.giveItem(AMULET);
-    player.sendMessage('The wizard hands you an amulet.');
+    BEADS.forEach(bead => player.removeFirstItem(gameId(bead)));
+    const held = player.lock.hold('cutscene');
+    let gone = false;
+    held.onBroken(() => {
+        gone = true;
+    });
+    try {
+        mizgog.face(TABLE_POSITION);
+        mizgog.playAnimation(WORKING_OVER_THE_TABLE);
+        player.music.jingle(BEADS_JINGLE);
+        player.playSound(PLACE_BEADS);
+        await schedule(UNTIL_DONE_TICKS);
+        if (gone) {
+            return;
+        }
+        void player.personalInstance.replaceGameObject(TABLE_AFTER, table, BEADS_ON_TABLE_TICKS);
+        player.outgoingPackets.sendStationaryGraphic(TABLE_POSITION, SPELL_OVER_THE_BEADS);
+        player.playSound(BEADS_SPELL);
+        player.sendMessage('The wizard hands you an amulet.');
+        player.giveItem(AMULET);
+        player.setQuestProgress(QUEST_ID, 'complete');
+        await schedule(HELD_TICKS - UNTIL_DONE_TICKS);
+    } finally {
+        held.release();
+    }
 };
 
 const findingBeads = (player: Player): { tree: DialogueTree; handsOver: () => boolean } => {
@@ -120,11 +150,9 @@ const findingBeads = (player: Player): { tree: DialogueTree; handsOver: () => bo
                     Mood.happy,
                     `Give them here and I'll check that they really are MY beads, before I give you your reward. You'll like it, it's an amulet of accuracy.`,
                 ],
+                // The beads go once the box has closed
                 execute(() => {
-                    if (beadsCarried(player) === BEADS.length) {
-                        BEADS.forEach(bead => player.removeFirstItem(gameId(bead)));
-                        handedOver = true;
-                    }
+                    handedOver = beadsCarried(player) === BEADS.length;
                 }),
                 text => `You give four coloured beads to Wizard Mizgog.`,
             ],
@@ -180,7 +208,6 @@ const talkToMizgog: npcInteractionActionHandler = async ({ player, npc }) => {
         await dialogue([player, { npc, key: 'mizgog' }], tree);
         if (handsOver()) {
             await castOverTheBeads(player, npc);
-            player.setQuestProgress(QUEST_ID, 'complete');
         }
         return;
     }
@@ -248,11 +275,11 @@ export default {
             journalHandler: IMP_CATCHER_JOURNAL,
             onComplete: {
                 questCompleteWidget: {
-                    rewardText: ['875 Magic XP', 'Amulet of accuracy'],
+                    rewardText: ['875 Magic XP', 'Amulet of Accuracy'],
                     itemId: gameId(AMULET),
                     modelZoom: 200,
                 },
-                // 2004scape's imp_quest_complete: stat_advance(magic, 8750); the amulet came in the set piece
+                // 2004scape's imp_quest_complete: stat_advance(magic, 8750); the amulet came after the cutscene
                 giveRewards: (player: Player): void => player.skills.magic.addExp(875),
             },
         }),
