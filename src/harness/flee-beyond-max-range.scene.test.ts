@@ -1,5 +1,6 @@
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
+import { combatStateOf } from '@plugins/combat/core/combat-state';
 import { isRetreating } from '@plugins/combat/core/retreat';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -132,5 +133,68 @@ describe('a goblin hit by a player within its max range', () => {
         expect(everRetreated).toBe(false);
         expect(closest).toBeLessThan(firstDistance);
         expect(closest).toBeLessThanOrEqual(1);
+    });
+});
+
+/**
+ * The capture's whole sequence (cap1534): the Outlaw, hit from 8 off its spawn, fled; the player stepped to 7 and hit
+ * it again, and it turned on them; the player stepped back to 8, and it let them go. A goblin's leash is 3 (max range
+ * 2, and one more for a melee NPC), so here at 4 and 3: the flee and the chase on either side of the leash's edge.
+ */
+describe('a goblin fleeing, hit again from within its range', () => {
+    /** Four tiles south of its spawn, just beyond its leash; three, at its edge. */
+    const BEYOND = { x: SPAWN.x, y: SPAWN.y - 4 };
+    const WITHIN = { x: SPAWN.x, y: SPAWN.y - 3 };
+    let fled = false;
+    let fledAway = false;
+    let turnedBack = false;
+    let closest = Number.POSITIVE_INFINITY;
+    let targetAfterLeaving: unknown = 'unset';
+
+    beforeAll(async () => {
+        const { scene, player, time, goblin, me } = await setUp(101, BEYOND, false);
+        try {
+            const distance = () => Math.max(Math.abs(goblin.position.x - me.position.x), Math.abs(goblin.position.y - me.position.y));
+            await castAt(player, time, goblin);
+            for (let tick = 0; tick < 8; tick++) {
+                await time.advance(1);
+                fled ||= isRetreating(goblin);
+            }
+            fledAway = goblin.position.y > SPAWN.y;
+
+            await player.walkTo(WITHIN.x, WITHIN.y);
+            for (let tick = 0; tick < 10 && (me.position.x !== WITHIN.x || me.position.y !== WITHIN.y); tick++) {
+                await time.advance(1);
+            }
+            await castAt(player, time, goblin);
+            for (let tick = 0; tick < 12; tick++) {
+                await time.advance(1);
+                turnedBack ||= combatStateOf(goblin).target === me && !isRetreating(goblin);
+                closest = Math.min(closest, distance());
+            }
+
+            await player.walkTo(BEYOND.x, BEYOND.y);
+            for (let tick = 0; tick < 10 && (me.position.x !== BEYOND.x || me.position.y !== BEYOND.y); tick++) {
+                await time.advance(1);
+            }
+            await time.advance(3);
+            targetAfterLeaving = combatStateOf(goblin).target;
+        } finally {
+            await scene.destroy();
+        }
+    }, 240_000);
+
+    it('flees the first hit, from beyond its leash', () => {
+        expect(fled).toBe(true);
+        expect(fledAway).toBe(true);
+    });
+
+    it('turns on the player who hits it again from within, and comes at them', () => {
+        expect(turnedBack).toBe(true);
+        expect(closest).toBeLessThanOrEqual(1);
+    });
+
+    it('lets them go once they step back beyond its leash', () => {
+        expect(targetAfterLeaving).toBeNull();
     });
 });
