@@ -4,6 +4,8 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { findNpc } from '@engine/config/config-handler';
+import type { UnhandledEntry } from '@engine/action/unhandled';
+import { handleAdminRequest } from '@server/admin/admin-server';
 
 /**
  * An NPC spawned into one player's personal instance is that player's alone: the owner sees it, talks to it and
@@ -88,9 +90,14 @@ describe('an NPC for one player', () => {
         expect(otherHeard).not.toContain(SHOUT);
     });
 
-    it('answers its owner as the NPC its config key names', () => {
-        // No plugin talks for Sir Tristram (Gawain is in a quest's cast): the fallback answers by the NPC's own name
-        expect(talk).toContain('Sir Tristram is not interested in talking.');
+    it('answers its owner as the NPC its config key names', async () => {
+        // No plugin talks for Sir Tristram (Gawain is in a quest's cast): the game's answer for an option with no
+        // script, and the catalogue records it against Sir Tristram's key
+        expect(talk).toContain('Nothing interesting happens.');
+        const catalogue = (await handleAdminRequest({ op: 'unhandled_actions' })) as UnhandledEntry[];
+        expect(catalogue).toEqual(
+            expect.arrayContaining([expect.objectContaining({ kind: 'npc', target: 'rs:sir_tristram', option: 'talk-to' })]),
+        );
     });
 
     it('leaves when its owner logs out', () => {

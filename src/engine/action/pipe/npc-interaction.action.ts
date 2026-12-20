@@ -96,10 +96,10 @@ const npcInteractionActionPipe = (
     }
 
     if (matchingHooks.length === 0) {
-        // Not every NPC has something to say: the player gets an ordinary game answer, the server log the details.
-        player.outgoingPackets.chatboxMessage(
-            option === 'talk-to' ? `${morphedNpc?.name || npc.name} is not interested in talking.` : 'Nothing interesting happens.',
-        );
+        // Not every NPC has something to say: the player gets the game's answer for an option with no script, the server
+        // log the details. Lost City 377's engine (Player.ts, its default op) and 2004scape send "Nothing interesting
+        // happens." for any of them, Talk-to included; an NPC that refused to talk in 2006 was scripted to say so.
+        player.outgoingPackets.chatboxMessage('Nothing interesting happens.');
         reportUnhandled(player, {
             kind: 'npc',
             target: morphedNpc?.key || npc.key,
