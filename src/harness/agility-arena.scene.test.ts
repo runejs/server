@@ -33,9 +33,17 @@ describe("Brimhaven's Agility Arena", () => {
         return found.ref;
     };
     const npc = async (name: string) => (await player.look(10)).entities.find(e => e.type === 'npc' && e.name === name)!.ref;
+    /** Puts the player on a tile and waits for the client to draw them there (a new region takes it a while). */
     const put = async (x: number, y: number, level: number) => {
         self().teleport(new Position(x, y, level));
-        await time.advance(3);
+        for (let tick = 0; tick < 12; tick++) {
+            await time.advance(1);
+            const seen = (await player.look(0)).self;
+            if (seen.position.x === x && seen.position.y === y && seen.level === level) {
+                break;
+            }
+        }
+        await time.advance(2);
     };
 
     beforeAll(async () => {
@@ -117,5 +125,66 @@ describe("Brimhaven's Agility Arena", () => {
         await time.advance(2);
         expect(self().skills.agility.exp - before).toBeCloseTo(240);
         expect(tickets()).toBe(0);
+    });
+
+    describe('the obstacles between the platforms', () => {
+        const xp = () => self().skills.agility.exp;
+        /** From `from`, uses the object at `tile` and waits for the player at `to`; the XP it paid. */
+        const cross = async (
+            from: [number, number, number],
+            objectId: number,
+            tile: [number, number],
+            option: string,
+            to: [number, number, number],
+        ) => {
+            await put(...from);
+            const before = xp();
+            await clickInView(player, time, await object(objectId, tile[0], tile[1]), option);
+            for (let tick = 0; tick < 30 && where() !== to.join(','); tick++) {
+                await time.advance(1);
+            }
+            expect([where(), objectId]).toEqual([to.join(','), objectId]);
+            await time.advance(6);
+            return xp() - before;
+        };
+
+        beforeAll(async () => {
+            // Jackie's exchange is still open from before: close it, as a player would
+            self().interfaceState.closeAllSlots();
+            self().skills.setLevel('agility', 99);
+            await time.advance(2);
+        });
+
+        it('walks a balancing rope north', async () => {
+            expect(await cross([2772, 9558, 3], 3551, [2772, 9559], 'Walk-on', [2772, 9566, 3])).toBeCloseTo(10);
+        });
+
+        it('climbs a low wall', async () => {
+            expect(await cross([2783, 9561, 3], 3565, [2783, 9562], 'Climb-over', [2783, 9564, 3])).toBeCloseTo(8);
+        });
+
+        it('swings across monkey bars', async () => {
+            expect(await cross([2772, 9569, 3], 3564, [2771, 9570], 'Swing-across', [2772, 9578, 3])).toBeCloseTo(14);
+        });
+
+        it('walks a log north', async () => {
+            expect(await cross([2805, 9553, 3], 3553, [2805, 9554], 'Walk-on', [2805, 9560, 3])).toBeCloseTo(12);
+        });
+
+        it('edges along a ledge east', async () => {
+            expect(await cross([2763, 9546, 3], 3559, [2764, 9546], 'Walk-across', [2770, 9546, 3])).toBeCloseTo(16);
+        });
+
+        it('jumps from pillar top to pillar top', async () => {
+            expect(await cross([2761, 9548, 3], 3578, [2761, 9549], 'Jump-on', [2761, 9554, 3])).toBeCloseTo(18);
+        });
+
+        it('swings on a rope', async () => {
+            expect(await cross([2806, 9588, 3], 3566, [2806, 9585], 'Swing-on', [2806, 9582, 3])).toBeCloseTo(20);
+        });
+
+        it('climbs a rope up from the floor below', async () => {
+            expect(await cross([2760, 9558, 0], 3610, [2760, 9557], 'Climb', [2760, 9557, 3])).toBe(0);
+        });
     });
 });
