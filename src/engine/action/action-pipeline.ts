@@ -21,6 +21,8 @@ export type ActionType =
     | 'move_item'
     | 'spawned_item_interaction'
     | 'magic_on_item'
+    | 'magic_on_world_item'
+    | 'magic_on_object'
     | 'magic_on_player'
     | 'magic_on_npc'
     | 'player_init'
