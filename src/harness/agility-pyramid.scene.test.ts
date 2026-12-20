@@ -1,0 +1,153 @@
+import { findItem } from '@engine/config/config-handler';
+import { Position } from '@engine/world/position';
+import type { PlayerChannel } from './player';
+import { Scene } from './scene';
+import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
+
+const id = (key: string) => findItem(key)!.gameId;
+
+type Lap =
+    | {
+          click: number;
+          at: [number, number, number];
+          option: string;
+          from: [number, number, number];
+          to: [number, number, number];
+          xp: number;
+      }
+    | { stone: [number, number, number]; behind: [number, number]; to: [number, number]; xp: number };
+
+/** One lap as OSRS recorded it (rune-js-research, research/MOVEMENT.md), in order. */
+const LAP: Lap[] = [
+    { click: 10857, at: [3354, 2831, 0], option: 'Climb-up', from: [3355, 2830, 0], to: [3355, 2833, 1], xp: 0 },
+    { stone: [3355, 2841, 1], behind: [3355, 2840], to: [3355, 2843], xp: 12 },
+    { click: 10865, at: [3354, 2849, 1], option: 'Climb-over', from: [3355, 2848, 1], to: [3355, 2850, 1], xp: 8 },
+    { click: 10860, at: [3364, 2851, 1], option: 'Cross', from: [3363, 2851, 1], to: [3368, 2851, 1], xp: 52 },
+    { click: 10868, at: [3375, 2845, 1], option: 'Cross', from: [3375, 2845, 1], to: [3375, 2840, 1], xp: 56.4 },
+    { stone: [3375, 2836, 1], behind: [3375, 2837], to: [3375, 2834], xp: 12 },
+    { click: 10882, at: [3370, 2831, 1], option: 'Cross', from: [3372, 2832, 1], to: [3367, 2832, 1], xp: 56.4 },
+    { click: 10886, at: [3362, 2831, 1], option: 'Cross', from: [3363, 2832, 1], to: [3359, 2832, 1], xp: 52 },
+    { click: 10857, at: [3356, 2833, 1], option: 'Climb-up', from: [3357, 2832, 1], to: [3356, 2835, 2], xp: 0 },
+    { click: 10884, at: [3356, 2837, 2], option: 'Cross', from: [3357, 2836, 2], to: [3357, 2841, 2], xp: 56.4 },
+    { click: 10859, at: [3356, 2847, 2], option: 'Jump', from: [3357, 2846, 2], to: [3357, 2849, 2], xp: 22 },
+    { click: 10861, at: [3360, 2849, 2], option: 'Cross', from: [3359, 2849, 2], to: [3364, 2849, 2], xp: 56.4 },
+    { stone: [3368, 2849, 2], behind: [3367, 2849], to: [3370, 2849], xp: 12 },
+    { click: 10860, at: [3372, 2839, 2], option: 'Cross', from: [3372, 2840, 2], to: [3372, 2836, 2], xp: 52 },
+    { click: 10865, at: [3370, 2833, 2], option: 'Climb-over', from: [3371, 2834, 2], to: [3369, 2834, 2], xp: 8 },
+    { click: 10859, at: [3364, 2833, 2], option: 'Jump', from: [3366, 2834, 2], to: [3363, 2834, 2], xp: 22 },
+    { click: 10857, at: [3358, 2835, 2], option: 'Climb-up', from: [3359, 2834, 2], to: [3358, 2837, 3], xp: 0 },
+    { click: 10865, at: [3358, 2839, 3], option: 'Climb-over', from: [3358, 2838, 3], to: [3358, 2840, 3], xp: 8 },
+    { click: 10888, at: [3358, 2843, 3], option: 'Cross', from: [3359, 2843, 3], to: [3359, 2847, 3], xp: 52 },
+    { click: 10859, at: [3370, 2841, 3], option: 'Jump', from: [3370, 2843, 3], to: [3370, 2840, 3], xp: 22 },
+    { click: 10868, at: [3370, 2835, 3], option: 'Cross', from: [3370, 2835, 3], to: [3365, 2835, 3], xp: 56.4 },
+    { click: 10857, at: [3360, 2837, 3], option: 'Climb-up', from: [3361, 2836, 3], to: [3041, 4695, 2], xp: 0 },
+    { click: 10859, at: [3040, 4697, 2], option: 'Jump', from: [3041, 4696, 2], to: [3041, 4699, 2], xp: 22 },
+    { click: 10865, at: [3042, 4701, 2], option: 'Climb-over', from: [3041, 4701, 2], to: [3043, 4701, 2], xp: 8 },
+    { stone: [3048, 4700, 2], behind: [3048, 4701], to: [3048, 4698], xp: 12 },
+    { click: 10859, at: [3048, 4695, 2], option: 'Jump', from: [3048, 4697, 2], to: [3048, 4694, 2], xp: 22 },
+    { click: 10865, at: [3047, 4693, 2], option: 'Climb-over', from: [3048, 4694, 2], to: [3046, 4694, 2], xp: 8 },
+    { click: 10857, at: [3042, 4695, 2], option: 'Climb-up', from: [3043, 4694, 2], to: [3043, 4697, 3], xp: 0 },
+];
+
+/**
+ * The Agility Pyramid: a lap as OSRS recorded it, each obstacle's landing and XP, the pyramid top at the summit, the
+ * passage down with the lap's 300, and Simon Templeton's 1,000 coins for the top.
+ */
+describe('the Agility Pyramid', () => {
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+    const self = () => scene.world.findPlayer(scene.username)!;
+    const xp = () => self().skills.agility.exp;
+    const where = () => `${self().position.x},${self().position.y},${self().position.level}`;
+    const waitAt = async (to: string, ticks = 25) => {
+        for (let tick = 0; tick < ticks && where() !== to; tick++) {
+            await time.advance(1);
+        }
+    };
+    const put = async (x: number, y: number, level: number) => {
+        self().teleport(new Position(x, y, level));
+        await time.advance(3);
+    };
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 89 });
+        scene.placePlayer({ at: { x: 3355, y: 2829 }, skills: { agility: 99, hitpoints: 99 } });
+        ({ player, time } = await scene.begin());
+        await time.advance(2);
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('runs a lap from the ground to the summit, each obstacle landing where OSRS does', async () => {
+        for (const step of LAP) {
+            const before = xp();
+            if ('stone' in step) {
+                const [x, y, level] = step.stone;
+                await put(step.behind[0], step.behind[1], level);
+                await player.walkTo(x, y);
+                await waitAt(`${step.to[0]},${step.to[1]},${level}`);
+                expect([where(), JSON.stringify(step)]).toEqual([`${step.to[0]},${step.to[1]},${level}`, JSON.stringify(step)]);
+            } else {
+                await put(...step.from);
+                const object = (await player.look(15)).entities.find(
+                    entity =>
+                        entity.type === 'object' && entity.id === step.click && entity.at.x === step.at[0] && entity.at.y === step.at[1],
+                );
+                if (!object) {
+                    throw new Error(`no object ${step.click} at ${step.at.join(',')} in view from ${where()}`);
+                }
+                await clickInView(player, time, object.ref, step.option);
+                await waitAt(step.to.join(','));
+                expect([where(), step.click, step.at.join(',')]).toEqual([step.to.join(','), step.click, step.at.join(',')]);
+            }
+            // Each obstacle pays as it finishes, a few ticks after the landing
+            await time.advance(6);
+            expect([xp() - before, JSON.stringify(step)]).toEqual([expect.closeTo(step.xp, 1), JSON.stringify(step)]);
+        }
+    });
+
+    it('finds a pyramid top at the summit, and passes down to the base for the lap bonus', async () => {
+        const rocks = (await player.look(5)).entities.find(entity => entity.type === 'object' && entity.id === 10851)!;
+        await clickInView(player, time, rocks.ref, 'Climb');
+        for (let tick = 0; tick < 6 && !self().inventory.has(id('rs:pyramid_top')); tick++) {
+            await time.advance(1);
+        }
+        expect(self().inventory.has(id('rs:pyramid_top'))).toBe(true);
+        self().interfaceState.closeAllSlots();
+        await put(3045, 4696, 3);
+        const before = xp();
+        const door = (await player.look(5)).entities.find(entity => entity.type === 'object' && entity.id === 10855)!;
+        await clickInView(player, time, door.ref, 'Enter');
+        await waitAt('3364,2830,0', 10);
+        expect(where()).toBe('3364,2830,0');
+        expect(xp() - before).toBeCloseTo(300);
+    });
+
+    it('slides the moving block on the first level out two tiles and back, every 15 ticks', async () => {
+        const { activeWorld } = await import('@engine/world');
+        const block = activeWorld.npcList.find(npc => npc?.key === 'rs:pyramid_block')!;
+        expect(block).toBeDefined();
+        const seen = new Set<number>();
+        for (let tick = 0; tick < 16; tick++) {
+            await time.advance(1);
+            seen.add(block.position.x);
+        }
+        expect([...seen].sort()).toEqual([3372, 3373, 3374]);
+    });
+
+    it('sells the pyramid top to Simon Templeton for 1,000 coins', async () => {
+        await put(3346, 2827, 0);
+        const simon = (await player.look(8)).entities.find(entity => entity.type === 'npc' && entity.name === 'Simon Templeton');
+        expect(simon).toBeDefined();
+        await clickInView(player, time, simon!.ref, 'Talk-to');
+        for (let tick = 0; tick < 10 && self().inventory.has(id('rs:pyramid_top')); tick++) {
+            await time.advance(1);
+        }
+        expect(self().inventory.has(id('rs:pyramid_top'))).toBe(false);
+        expect(self().inventory.amount(id('rs:coins'))).toBe(1000);
+    });
+});

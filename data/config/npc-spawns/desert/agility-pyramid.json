@@ -1,0 +1,25 @@
+[
+    {
+        "npc": "rs:simon_templeton",
+        "spawn_x": 3344,
+        "spawn_y": 2827,
+        "movement_radius": 1,
+        "face": "WEST"
+    },
+    {
+        "npc": "rs:pyramid_block",
+        "spawn_x": 3372,
+        "spawn_y": 2847,
+        "spawn_level": 1,
+        "movement_radius": 0,
+        "face": "EAST"
+    },
+    {
+        "npc": "rs:pyramid_block:3125",
+        "spawn_x": 3366,
+        "spawn_y": 2845,
+        "spawn_level": 3,
+        "movement_radius": 0,
+        "face": "NORTH"
+    }
+]

@@ -1,0 +1,278 @@
+import type { AreaEnterAction } from '@engine/action/pipe/area-enter.action';
+import type { NpcInteractionAction } from '@engine/action/pipe/npc-interaction.action';
+import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
+import { widgets } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
+import { activeWorld } from '@engine/world';
+import { Emote, dialogue } from '@engine/world/actor/dialogue';
+import type { Npc } from '@engine/world/actor/npc';
+import type { Player } from '@engine/world/actor/player/player';
+import { scriptedStance } from '@engine/world/actor/player/sync/stance';
+import { Position } from '@engine/world/position';
+import * as data from '../../../../data/config/agility/agility-pyramid.json';
+import { Glide, LOG_BALANCE, onObstacle, pDelay, tick, walkOverTo } from './obstacles';
+
+/**
+ * The Agility Pyramid (30, released 16 January 2006), as OSRS was recorded running a lap (rune-js-research,
+ * research/MOVEMENT.md): steps up four levels, the last into the upper area the map keeps apart, low walls, ledges,
+ * planks, gaps to cross and to jump, stone blocks that slide a player on, and the moving blocks; at the top, a pyramid
+ * top to take and a passage down. Simon Templeton buys the tops at the 2006 price. Fail rolls are not implemented: no
+ * rates are known and no fail was recorded.
+ */
+
+type Kind = 'lowWall' | 'ledge' | 'plank' | 'gapCross' | 'gapJump';
+interface Obstacle {
+    kind: Kind;
+    from: number[];
+    to: number[];
+}
+
+const PYRAMID_TOP = 'rs:pyramid_top';
+const COINS = 'rs:coins';
+/** Set while the player has this lap's pyramid top, cleared by the passage down. */
+const TOP_TAKEN = 'agility:pyramid_top_taken';
+
+/** Animations and gaits (OSRS's, recorded; 2004Scape's names where it has them). */
+const LOW_WALL = 840;
+const LEDGE_ON = 753;
+const LEDGE_OFF = 759;
+const SIDESTEP = scriptedStance(757, 756, 757);
+const GAP_ON = 3057;
+const GAP_OFF = 3058;
+const GAP_HANG = scriptedStance(3060, 3060);
+const GAP_JUMP = 3067;
+const STONE_BLOCK = 1115;
+const TOP_CLIMB = 3063;
+
+const key = (x: number, y: number, level: number) => `${x},${y},${level}`;
+const tile = (at: number[], level: number) => new Position(at[0], at[1], at[2] ?? level);
+
+/** The glide direction from one tile to the next along a line. */
+const towards = (from: Position, to: Position): number => {
+    if (to.y > from.y) {
+        return Glide.NORTH;
+    }
+    if (to.y < from.y) {
+        return Glide.SOUTH;
+    }
+    return to.x > from.x ? Glide.EAST : Glide.WEST;
+};
+
+const pay = (player: Player, kind: keyof typeof data.xp): void => player.skills.addExp('agility', data.xp[kind]);
+
+/** A low wall: over it two ticks after arriving, on the far side three ticks later. */
+const lowWall = async (player: Player, to: Position): Promise<void> => {
+    await pDelay(1);
+    player.sendMessage('You climb the low wall...');
+    player.playAnimation({ id: LOW_WALL, delay: 30 });
+    player.exactMove(to, 100, towards(player.position, to) as 0 | 1 | 2 | 3, false, 30);
+    await pDelay(2);
+    player.sendMessage('... and make it over.');
+    pay(player, 'lowWall');
+};
+
+/** A ledge: sidestepped a tile a tick, and done two ticks after the last. */
+const ledge = async (player: Player, to: Position): Promise<void> => {
+    await pDelay(0);
+    player.sendMessage('You put your foot on the ledge and try to edge across...');
+    player.playAnimation(LEDGE_ON);
+    player.overrideStance(SIDESTEP);
+    await walkOverTo(player, to);
+    await pDelay(1);
+    player.sendMessage('You skillfully edge across the gap.');
+    player.playAnimation(LEDGE_OFF);
+    player.overrideStance(null);
+    pay(player, 'ledge');
+};
+
+/** A plank: walked in the log-balance gait two ticks after arriving, done the tick after the last step. */
+const plank = async (player: Player, to: Position): Promise<void> => {
+    await pDelay(1);
+    player.sendMessage('You walk carefully across the slippery plank...');
+    player.overrideStance(LOG_BALANCE);
+    await walkOverTo(player, to);
+    await tick();
+    player.overrideStance(null);
+    pay(player, 'plank');
+};
+
+/** A gap crossed hanging by the hands from the wall. */
+const gapCross = async (player: Player, to: Position): Promise<void> => {
+    await pDelay(0);
+    player.playAnimation(GAP_ON);
+    player.overrideStance(GAP_HANG);
+    await walkOverTo(player, to);
+    player.playAnimation(GAP_OFF);
+    player.overrideStance(null);
+    pay(player, 'gapCross');
+};
+
+/** A gap jumped: three tiles in one leap, the XP three ticks on. */
+const gapJump = async (player: Player, to: Position): Promise<void> => {
+    player.sendMessage('You jump the gap...');
+    player.playAnimation({ id: GAP_JUMP, delay: 20 });
+    player.exactMove(to, 85, towards(player.position, to) as 0 | 1 | 2 | 3, false, 53);
+    await pDelay(2);
+    pay(player, 'gapJump');
+};
+
+const CROSSINGS: Record<Kind, (player: Player, to: Position) => Promise<void>> = { lowWall, ledge, plank, gapCross, gapJump };
+
+/** An obstacle the route names by its tile: from the tile the lap reaches it on, across. */
+const obstacle = ({ player, position }: ObjectInteractionAction) => {
+    const found = (data.obstacles as Record<string, Obstacle>)[key(position.x, position.y, position.level)];
+    if (!found) {
+        return;
+    }
+    return onObstacle(player, async () => {
+        const from = tile(found.from, position.level);
+        if (!player.position.equals(from)) {
+            await walkOverTo(player, from);
+        }
+        await CROSSINGS[found.kind](player, tile(found.to, position.level));
+    });
+};
+
+/** The steps up a level, the last of them into the upper area; the ground floor's only at 30 Agility. */
+const stepsUp = ({ player, position }: ObjectInteractionAction) => {
+    const steps = (data.steps as Record<string, { from: number[]; to: number[] }>)[key(position.x, position.y, position.level)];
+    if (!steps) {
+        return;
+    }
+    if (position.level === 0 && player.skills.getLevel('agility') < data.level) {
+        void dialogue([player], [text => `You need an Agility level of ${data.level} to climb the pyramid.`]);
+        return;
+    }
+    return onObstacle(player, async () => {
+        await pDelay(1);
+        player.teleport(tile(steps.to, position.level));
+    });
+};
+
+const stepsDown = ({ player, position }: ObjectInteractionAction) => {
+    const to = (data.downSteps as Record<string, number[]>)[key(position.x, position.y, position.level)];
+    if (to) {
+        player.teleport(tile(to, position.level));
+    }
+};
+
+/** The rocks at the top: a pyramid top for each lap. */
+const topRocks = ({ player }: ObjectInteractionAction) => {
+    if (player.savedMetadata[TOP_TAKEN]) {
+        return;
+    }
+    return onObstacle(player, async () => {
+        player.playAnimation(TOP_CLIMB);
+        await tick();
+        player.savedMetadata[TOP_TAKEN] = true;
+        player.giveItem(gameId(PYRAMID_TOP));
+        await dialogue([player], [item => [gameId(PYRAMID_TOP), 'You find a golden pyramid!']]);
+    });
+};
+
+/** The passage down to the base: the lap's bonus when the top was taken on it. */
+const doorway = ({ player }: ObjectInteractionAction) =>
+    onObstacle(player, async () => {
+        player.sendMessage('You climb down the steep passage. It leads to the base of the pyramid.');
+        await pDelay(2);
+        player.teleport(tile(data.base, 0));
+        if (player.savedMetadata[TOP_TAKEN]) {
+            player.skills.addExp('agility', data.topXp);
+            delete player.savedMetadata[TOP_TAKEN];
+        }
+    });
+
+/** A stone block: stepped on going the lap's way, it slides the player two tiles on. */
+const stoneBlocks = Object.entries(data.stoneBlocks).map(([at, landing]) => {
+    const [x, y, level] = at.split(',').map(Number);
+    return { trigger: new Position(x, y, level), landing: new Position(landing[0], landing[1], level) };
+});
+
+const stoneBlock = ({ player, to, teleporting }: AreaEnterAction) => {
+    const block = stoneBlocks.find(candidate => candidate.trigger.equals(to));
+    if (!block || teleporting || player.lock.has('cutscene')) {
+        return;
+    }
+    return onObstacle(player, async () => {
+        player.playAnimation(STONE_BLOCK);
+        player.exactMove(block.landing, 30, towards(block.trigger, block.landing) as 0 | 1 | 2 | 3, false, 10);
+        await tick();
+        pay(player, 'stoneBlock');
+    });
+};
+
+/** The moving blocks slide out two tiles and back, a tile a tick, every so many ticks, for as long as they stand. */
+const slide = async (npc: Npc): Promise<void> => {
+    const motion = (data.blocks as Record<string, { out: number[]; period: number }>)[npc.key];
+    if (!motion) {
+        return;
+    }
+    const home = npc.position;
+    const [dx, dy] = motion.out;
+    const stepTo = (x: number, y: number) => {
+        npc.walkingQueue.clear();
+        npc.walkingQueue.valid = true;
+        npc.walkingQueue.forced = true;
+        npc.walkingQueue.add(x, y);
+    };
+    while (npc.exists) {
+        stepTo(home.x + Math.sign(dx), home.y + Math.sign(dy));
+        await tick();
+        stepTo(home.x + dx, home.y + dy);
+        await activeWorld.ticks(3);
+        stepTo(home.x + Math.sign(dx), home.y + Math.sign(dy));
+        await tick();
+        stepTo(home.x, home.y);
+        await activeWorld.ticks(motion.period - 5);
+    }
+};
+
+/** Simon Templeton buys the pyramid tops: 1,000 coins each in 2006. */
+const simon = async ({ player, npc }: NpcInteractionAction): Promise<void> => {
+    const tops = player.inventory.items.filter(item => item?.itemId === gameId(PYRAMID_TOP)).length;
+    const simonSays = { npc, key: 'simon' };
+    if (tops === 0) {
+        await dialogue(
+            [player, simonSays],
+            [simon => [Emote.GENERIC, `I'll give you ${data.coinsPerTop} coins for every artefact you get for me.`]],
+        );
+        return;
+    }
+    for (let taken = 0; taken < tops; taken++) {
+        player.inventory.removeFirst(gameId(PYRAMID_TOP), false);
+    }
+    player.giveItem({ itemId: gameId(COINS), amount: tops * data.coinsPerTop });
+    player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
+    await dialogue([player], [text => `You hand over the artefact(s) and Simon hands you ${tops * data.coinsPerTop} coins.`]);
+};
+
+const hook = (objectIds: string | string[], options: string, handler: (action: ObjectInteractionAction) => unknown) => ({
+    type: 'object_interaction',
+    objectIds,
+    options,
+    walkTo: true,
+    arriveDelay: false,
+    handler,
+});
+
+export default {
+    pluginId: 'rs:agility_pyramid',
+    hooks: [
+        hook(['rs:object/10865'], 'climb-over', obstacle),
+        hook(['rs:object/10860', 'rs:object/10886', 'rs:object/10888'], 'cross', obstacle),
+        hook(['rs:object/10868'], 'cross', obstacle),
+        hook(['rs:object/10882', 'rs:object/10884', 'rs:object/10861'], 'cross', obstacle),
+        hook(['rs:object/10859'], 'jump', obstacle),
+        hook(['rs:object/10857'], 'climb-up', stepsUp),
+        hook(['rs:object/10858'], 'climb-down', stepsDown),
+        hook(['rs:object/10851'], 'climb', topRocks),
+        hook(['rs:object/10855', 'rs:object/10856'], 'enter', doorway),
+        {
+            type: 'area_enter',
+            areas: stoneBlocks.map(({ trigger }) => ({ x: trigger.x, y: trigger.y, w: 1, h: 1, level: trigger.level })),
+            handler: stoneBlock,
+        },
+        { type: 'npc_init', npcs: ['rs:pyramid_block', 'rs:pyramid_block:3125'], handler: ({ npc }: { npc: Npc }) => void slide(npc) },
+        { type: 'npc_interaction', npcs: 'rs:simon_templeton', options: 'talk-to', walkTo: true, handler: simon },
+    ],
+};
