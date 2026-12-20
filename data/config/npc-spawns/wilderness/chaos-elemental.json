@@ -1,0 +1,9 @@
+[
+    {
+        "npc": "rs:chaos_elemental",
+        "spawn_x": 3261,
+        "spawn_y": 3927,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

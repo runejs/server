@@ -8548,7 +8548,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 14,
+        "respawn_time": 250,
         "skills": {
             "hitpoints": 250,
             "attack": 270,
@@ -8566,9 +8566,12 @@
             "stab": 70,
             "slash": 70,
             "crush": 70,
-            "magic": 70
+            "magic": 70,
+            "ranged": 70
         },
-        "animations": {},
+        "animations": {
+            "death": 3147
+        },
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -8600,7 +8603,11 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "defend": 351,
+                "death": 347
+            }
         },
         "block_walk": "none"
     },
