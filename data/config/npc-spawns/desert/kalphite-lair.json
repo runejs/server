@@ -16,6 +16,38 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:kalphite_larva",
+        "spawn_x": 3467,
+        "spawn_y": 9485,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:kalphite_larva",
+        "spawn_x": 3467,
+        "spawn_y": 9503,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:kalphite_larva",
+        "spawn_x": 3486,
+        "spawn_y": 9500,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:kalphite_larva",
+        "spawn_x": 3505,
+        "spawn_y": 9524,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:kalphite_soldier",
         "spawn_x": 3463,
         "spawn_y": 9481,
@@ -186,6 +218,48 @@
         "npc": "rs:kalphite_guardian:1157",
         "spawn_x": 3496,
         "spawn_y": 9502,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:kalphite_larva",
+        "spawn_x": 3472,
+        "spawn_y": 9490,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:kalphite_larva",
+        "spawn_x": 3475,
+        "spawn_y": 9504,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:kalphite_larva",
+        "spawn_x": 3484,
+        "spawn_y": 9510,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:kalphite_larva",
+        "spawn_x": 3491,
+        "spawn_y": 9498,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:kalphite_larva",
+        "spawn_x": 3493,
+        "spawn_y": 9492,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:kalphite_larva",
+        "spawn_x": 3495,
+        "spawn_y": 9508,
         "movement_radius": 5,
         "face": "SOUTH"
     }

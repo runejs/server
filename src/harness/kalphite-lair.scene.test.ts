@@ -33,12 +33,14 @@ describe('the Kalphite Hive and Lair', () => {
         await scene.destroy();
     });
 
-    it('holds its workers, soldiers and guardians', () => {
+    it('holds its workers, soldiers, guardians and larvae', () => {
         expect(counts).toEqual({
             'rs:kalphite_worker@2': 13,
             'rs:kalphite_soldier@2': 7,
             'rs:kalphite_guardian@2': 2,
             'rs:kalphite_guardian:1157@0': 2,
+            'rs:kalphite_larva@2': 4,
+            'rs:kalphite_larva@0': 6,
         });
     });
 });
@@ -95,6 +97,35 @@ describe('a soldier beside a weak player', () => {
     it('attacks unprovoked and poisons', () => {
         expect(struck).toBe(true);
         expect(poison).toBeGreaterThan(0);
+    });
+});
+
+/** A larva runs from a player it sees within five tiles (LC 377's playerescape). */
+describe('a larva near a player', () => {
+    let scene: Scene;
+    let before: number;
+    let after: number;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 541 });
+        scene.placePlayer({ at: AT });
+        const larva = await scene.spawnNpc('rs:kalphite_larva', { x: AT.x + 3, y: AT.y }, 'WEST', { respawn: false });
+        const { time } = await scene.begin();
+        const gap = () => Math.max(Math.abs(larva.position.x - AT.x), Math.abs(larva.position.y - AT.y));
+        before = gap();
+        await time.advance(10);
+        after = gap();
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('runs from them', () => {
+        // Spawned three tiles off; it may have run a step by the time the scene begins
+        expect(after).toBeGreaterThan(before);
+        // As far as its reach from home lets it (spawned with no wander: two tiles beyond its spawn)
+        expect(after).toBeGreaterThanOrEqual(5);
     });
 });
 
