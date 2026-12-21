@@ -79,8 +79,8 @@ export const canBuildNewRoom = (player: Player): Coords | null => {
         }
     }
 
+    // The 2006 refusal here is not known (review construction N-C11): none is invented
     if (buildX === currentRoom.x && buildY === currentRoom.y) {
-        player.sendMessage(`You can not build there.`);
         return null;
     }
 
@@ -92,8 +92,8 @@ export const canBuildNewRoom = (player: Player): Coords | null => {
     const rooms = playerCustomMap.chunks as Room[][][];
     const existingRoom = rooms[player.position.level][buildX][buildY];
 
+    // 2006 asked whether to remove the room there (review construction CN-27); until that is built, nothing happens
     if (existingRoom && existingRoom.type !== 'empty_grass' && existingRoom.type !== 'empty') {
-        player.sendMessage(`${existingRoom.type} already exists there`); // @TODO
         return null;
     }
 
@@ -122,6 +122,7 @@ export const roomBuilderWidgetHandler: buttonActionHandler = async ({ player, bu
     }
 
     const createdRoom = new Room(chosenRoomType, newRoomOriention(player));
+    const previous = playerCustomMap.chunks[newRoomCoords.level][newRoomCoords.x][newRoomCoords.y];
     playerCustomMap.chunks[newRoomCoords.level][newRoomCoords.x][newRoomCoords.y] = createdRoom;
 
     player.interfaceState.closeAllSlots();
@@ -131,16 +132,9 @@ export const roomBuilderWidgetHandler: buttonActionHandler = async ({ player, bu
     await dialogue(
         [player],
         [
+            // The 2006 choices (review construction CN-26): turn the room either way, build it, or leave it unbuilt
             (options, tag_Home) => [
-                'Rotate Counter-Clockwise',
-                [
-                    execute(() => {
-                        createdRoom.orientation = createdRoom.orientation > 0 ? createdRoom.orientation - 1 : 3;
-                        openHouse(player);
-                    }),
-                    goto('tag_Home'),
-                ],
-                'Rotate Clockwise',
+                'Rotate clockwise',
                 [
                     execute(() => {
                         createdRoom.orientation = createdRoom.orientation < 3 ? createdRoom.orientation + 1 : 0;
@@ -148,8 +142,23 @@ export const roomBuilderWidgetHandler: buttonActionHandler = async ({ player, bu
                     }),
                     goto('tag_Home'),
                 ],
-                'Accept',
+                'Rotate anticlockwise',
+                [
+                    execute(() => {
+                        createdRoom.orientation = createdRoom.orientation > 0 ? createdRoom.orientation - 1 : 3;
+                        openHouse(player);
+                    }),
+                    goto('tag_Home'),
+                ],
+                'Build',
                 [execute(() => {})],
+                'Cancel',
+                [
+                    execute(() => {
+                        playerCustomMap.chunks[newRoomCoords.level][newRoomCoords.x][newRoomCoords.y] = previous;
+                        openHouse(player);
+                    }),
+                ],
             ],
         ],
     );

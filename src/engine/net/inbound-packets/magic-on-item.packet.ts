@@ -33,6 +33,10 @@ const magicOnItemPacket = (player: Player, packet: PacketData) => {
     if (!item || item.itemId !== itemId) {
         return;
     }
+    // A delayed player's click is dropped, as 2004Scape's handlers drop an op while the player is delayed
+    if (player.delayManager.isDelayed()) {
+        return;
+    }
     player.interrupt('item');
     player.actionPipeline.call('magic_on_item', player, item, slot, spell >>> 16, spell & 0xffff);
 };
@@ -51,6 +55,10 @@ const magicOnWorldItemPacket = (player: Player, packet: PacketData) => {
     if (!worldItem) {
         return;
     }
+    // A delayed player's click is dropped, as 2004Scape's handlers drop an op while the player is delayed
+    if (player.delayManager.isDelayed()) {
+        return;
+    }
     player.interrupt('item');
     player.actionPipeline.call('magic_on_world_item', player, worldItem, spell >>> 16, spell & 0xffff);
 };
@@ -67,6 +75,10 @@ const magicOnObjectPacket = (player: Player, packet: PacketData) => {
     const position = new Position(x, y, player.position.level);
     const { object } = activeWorld.findObjectAtLocation(player, objectId, position);
     if (!object) {
+        return;
+    }
+    // A delayed player's click is dropped, as 2004Scape's handlers drop an op while the player is delayed
+    if (player.delayManager.isDelayed()) {
         return;
     }
     player.interrupt('item');

@@ -17,14 +17,28 @@ export const itemNumber = (ref: ItemRef): number | undefined => (typeof ref === 
 /** An object reference's number now, or undefined for a key no object has. */
 export const objectNumber = (ref: ObjectRef): number | undefined => (typeof ref === 'number' ? ref : objectId(ref));
 
-/** The numbers a hook's item references name now: resolved at every match, as a key's number may change live. */
-export const itemNumbers = (refs: ItemRef | ItemRef[] | undefined): number[] =>
-    list(refs)
-        .map(itemNumber)
-        .filter((id): id is number => id !== undefined);
+/**
+ * The numbers a hook's item references name now: resolved at every match, as a key's number may change live.
+ * A hook that names no items applies to any item: undefined, which the hook filters let through (an empty list
+ * would let nothing through).
+ */
+export function itemNumbers(refs: ItemRef | ItemRef[]): number[];
+export function itemNumbers(refs: ItemRef | ItemRef[] | undefined): number[] | undefined;
+export function itemNumbers(refs: ItemRef | ItemRef[] | undefined): number[] | undefined {
+    return refs === undefined
+        ? undefined
+        : list(refs)
+              .map(itemNumber)
+              .filter((id): id is number => id !== undefined);
+}
 
-/** The numbers a hook's object references name now. */
-export const objectNumbers = (refs: ObjectRef | ObjectRef[] | undefined): number[] =>
-    list(refs)
-        .map(objectNumber)
-        .filter((id): id is number => id !== undefined);
+/** The numbers a hook's object references name now; undefined, any object, for a hook that names none. */
+export function objectNumbers(refs: ObjectRef | ObjectRef[]): number[];
+export function objectNumbers(refs: ObjectRef | ObjectRef[] | undefined): number[] | undefined;
+export function objectNumbers(refs: ObjectRef | ObjectRef[] | undefined): number[] | undefined {
+    return refs === undefined
+        ? undefined
+        : list(refs)
+              .map(objectNumber)
+              .filter((id): id is number => id !== undefined);
+}

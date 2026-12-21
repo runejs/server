@@ -1,5 +1,5 @@
 {
-    "sources": "Jagex's names for the 435's sound effects (archive 4), in lower case, by id: gamevals' sound list (OSRS cache 2807, Jagex's id space) compared with Lost City 377's synth files by their bytes (Lost City's synth.pack numbers its own build, not Jagex's ids). 'names' holds every id both agree on, and every id Lost City names nothing real, whose name is gamevals' alone ('gamevals_only': OSRS's current names, which a later update may have given an old sound). 'review' holds the ids the two name differently: unnamed until someone decides. 'unkeyable' holds names a key cannot spell (a space, a sharp), unnamed rather than rewritten. Written by src/tools/sounds/names.ts; do not edit by hand.",
+    "sources": "Jagex's names for the 435's sound effects (archive 4), in lower case, by id: gamevals' sound list (OSRS cache 2807, Jagex's id space) compared with Lost City 377's synth files by their bytes (Lost City's synth.pack numbers its own build, not Jagex's ids). 'names' holds every id both agree on, and every id Lost City names nothing real, whose name is gamevals' alone ('gamevals_only': OSRS's current names, which a later update may have given an old sound). 'review' holds the ids the two name differently, and the ids gamevals names with a name Lost City gives to other bytes: unnamed until someone decides. 'unkeyable' holds names a key cannot spell (a space, a sharp), unnamed rather than rewritten. Written by src/tools/sounds/names.ts; do not edit by hand.",
     "names": {
         "eyeglo_battle_fighting_1": 0,
         "eyeglo_aspidistra": 1,
@@ -1966,7 +1966,6 @@
         "brassclash": 1973,
         "dragon_shield": 1974,
         "swordclash3": 1975,
-        "brassclash2": 1976,
         "swordclash2": 1977,
         "swordclash6": 1978,
         "wood_armour3": 1980,
@@ -2764,7 +2763,6 @@
         "steel_mail_3": 2774,
         "steel_mail_4": 2775,
         "steel_mail_5": 2776,
-        "steel_2": 2777,
         "steel_3": 2778,
         "steel_4": 2779,
         "steel_5": 2780,
@@ -2836,7 +2834,6 @@
         "stone_armour4": 2846,
         "stone_armour5": 2847,
         "brassclash_1": 2848,
-        "brassclash_2": 2849,
         "brassclash_3": 2850,
         "brassclash_4": 2851,
         "brassclash_5": 2852,
@@ -3027,7 +3024,6 @@
         "woodchop1": 3037,
         "woodchop2": 3038,
         "woodchop3": 3039,
-        "woodchop4": 3040,
         "woodchop5": 3041,
         "woodchop6": 3042,
         "troll_champion_sword_attack": 3043,
@@ -3209,9 +3205,7 @@
         "tt_up_stairs": 3219,
         "mine1": 3220,
         "mine2": 3221,
-        "mine3": 3222,
         "mine4": 3223,
-        "mine5": 3224,
         "mine6": 3225,
         "skill_light_candle": 3226,
         "equip_halloween_pumpkin": 3227,
@@ -3317,7 +3311,6 @@
         1971,
         1972,
         1975,
-        1976,
         1978,
         1980,
         1981,
@@ -3456,7 +3449,6 @@
         2774,
         2775,
         2776,
-        2777,
         2778,
         2779,
         2780,
@@ -3528,7 +3520,6 @@
         2846,
         2847,
         2848,
-        2849,
         2850,
         2851,
         2852,
@@ -3717,7 +3708,6 @@
         3036,
         3038,
         3039,
-        3040,
         3041,
         3042,
         3043,
@@ -3897,9 +3887,7 @@
         3219,
         3220,
         3221,
-        3222,
         3223,
-        3224,
         3225,
         3226,
         3227,
@@ -3917,6 +3905,11 @@
     ],
     "review": [
         {
+            "id": 1976,
+            "gamevals": "brassclash2",
+            "lost_city": []
+        },
+        {
             "id": 1979,
             "gamevals": "blade4",
             "lost_city": [
@@ -3929,6 +3922,31 @@
             "lost_city": [
                 "brassclash2"
             ]
+        },
+        {
+            "id": 2777,
+            "gamevals": "steel_2",
+            "lost_city": []
+        },
+        {
+            "id": 2849,
+            "gamevals": "brassclash_2",
+            "lost_city": []
+        },
+        {
+            "id": 3040,
+            "gamevals": "woodchop4",
+            "lost_city": []
+        },
+        {
+            "id": 3222,
+            "gamevals": "mine3",
+            "lost_city": []
+        },
+        {
+            "id": 3224,
+            "gamevals": "mine5",
+            "lost_city": []
         }
     ],
     "unkeyable": [

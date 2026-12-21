@@ -285,7 +285,7 @@ export const runes: Map<string, RunecraftingRune> = new Map<string, Runecrafting
         {
             id: 558,
             xp: 5.5,
-            level: 1,
+            level: 2,
             essence: [gameId('rs:pure_essence'), gameId('rs:rune_essence')],
             altar: altars.get('mind'),
             talisman: talismans.get('mind'),
