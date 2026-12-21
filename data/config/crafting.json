@@ -1,5 +1,5 @@
 {
-    "___source": "Lost City 377's skill_crafting (2004 behaviour carried over, ranked with 2004scape): gem cutting (levels, whole XP, the semi-precious gems' slip rates), battlestaves, stringing amulets (4 XP each), pottery (soft clay, the wheel and the oven, the oven's stat_random(180, 800)). The wheel's plant pot and pot lid (2005-06) are in its data but not its 2004 menu; they are offered here. Gem cutting repeats at the pace of an OSRS recording (7 ticks); a stand-in, since that recording is from a modern world. Leather (screen 154, Make 10/5/1) and glassblowing (screen 137, Make X/10/5/1) are the 435's own screens; the rows, levels and XP Lost City's, its unused weakqueue's three ticks between pieces (OSRS's pace). Studded leather is Lost City's (studded.struct); snakeskin (Tai Bwo Wannai Clean-Up, Aug 2005) and the silver casting screen's pieces past the symbols and sickle (438, in the 435 cache) take their levels, XP and counts from the OSRS wiki.",
+    "___source": "Lost City 377's skill_crafting (2004 behaviour carried over, ranked with 2004scape): gem cutting (levels, whole XP, the semi-precious gems' slip rates), battlestaves, stringing amulets (4 XP each), pottery (soft clay, the wheel and the oven, the oven's stat_random(180, 800)). The wheel's plant pot and pot lid (2005-06) are in its data but not its 2004 menu; they are offered here. Gem cutting: a cut every 2 ticks, the first a tick after the choice (OSRS recordings r227/cap1875, agility/cap1102). Leather (screen 154, Make 10/5/1) and glassblowing (screen 137, Make X/10/5/1) are the 435's own screens; the rows, levels and XP Lost City's, its unused weakqueue's three ticks between pieces (OSRS's pace). Studded leather is Lost City's (studded.struct); snakeskin (Tai Bwo Wannai Clean-Up, Aug 2005) and the silver casting screen's pieces past the symbols and sickle (438, in the 435 cache) take their levels, XP and counts from the OSRS wiki. Glass, leather, dragonhide and the wheel run at the recorded rhythm (batch.ts); glassblowing plays glassblowing (2724, delay 10) with each animation; the made-piece lines are the recorded lower-case ones (\"You make a leather body.\", \"a pair of leather chaps\", \"a lantern lens\"; the other chaps by the leather chaps), and the used-up reel comes after the piece's line.",
     "gems": [
         {
             "uncut": "rs:uncut_diamond",
@@ -198,13 +198,14 @@
     "sounds": {
         "chisel": "rs:sound/chisel",
         "pottery": "rs:sound/pottery",
-        "furnace": "rs:sound/furnace"
+        "furnace": "rs:sound/furnace",
+        "glassblowing": "rs:sound/glassblowing"
     },
     "oven": {
         "low": 180,
         "high": 800
     },
-    "gemCutTicks": 7,
+    "gemCutTicks": 2,
     "leather": {
         "screen": 154,
         "items": [
@@ -226,7 +227,7 @@
                 "product": "rs:leather_gloves",
                 "level": 1,
                 "xp": 13.8,
-                "name": "a pair of Leather Gloves",
+                "name": "a pair of leather gloves",
                 "leather": "rs:leather",
                 "count": 1
             },
@@ -234,7 +235,7 @@
                 "product": "rs:leather_boots",
                 "level": 7,
                 "xp": 16.3,
-                "name": "a pair of Leather Boots",
+                "name": "a pair of leather boots",
                 "leather": "rs:leather",
                 "count": 1
             },
@@ -242,7 +243,7 @@
                 "product": "rs:leather_vambraces",
                 "level": 11,
                 "xp": 22.0,
-                "name": "a pair of Leather Vambraces",
+                "name": "a pair of leather vambraces",
                 "leather": "rs:leather",
                 "count": 1
             },
@@ -250,7 +251,7 @@
                 "product": "rs:green_d_hide_vamb",
                 "level": 57,
                 "xp": 62.0,
-                "name": "a pair of green Dragonhide Vambraces",
+                "name": "a pair of green dragonhide vambraces",
                 "leather": "rs:green_d_leather",
                 "count": 1
             },
@@ -258,7 +259,7 @@
                 "product": "rs:leather_chaps",
                 "level": 18,
                 "xp": 27.0,
-                "name": "some Leather Chaps",
+                "name": "a pair of leather chaps",
                 "leather": "rs:leather",
                 "count": 1
             },
@@ -266,7 +267,7 @@
                 "product": "rs:green_d_hide_chaps",
                 "level": 60,
                 "xp": 124.0,
-                "name": "a pair of green Dragonhide Chaps",
+                "name": "a pair of green dragonhide chaps",
                 "leather": "rs:green_d_leather",
                 "count": 2
             },
@@ -274,7 +275,7 @@
                 "product": "rs:leather_body",
                 "level": 14,
                 "xp": 25.0,
-                "name": "a Leather Body",
+                "name": "a leather body",
                 "leather": "rs:leather",
                 "count": 1
             },
@@ -282,7 +283,7 @@
                 "product": "rs:hardleather_body",
                 "level": 28,
                 "xp": 35.0,
-                "name": "a Hard Leather Body",
+                "name": "a hard leather body",
                 "leather": "rs:hard_leather",
                 "count": 1
             },
@@ -290,7 +291,7 @@
                 "product": "rs:green_d_hide_body",
                 "level": 63,
                 "xp": 186.0,
-                "name": "a green Dragonhide Body",
+                "name": "a green dragonhide body",
                 "leather": "rs:green_d_leather",
                 "count": 3
             },
@@ -298,7 +299,7 @@
                 "product": "rs:leather_cowl",
                 "level": 9,
                 "xp": 18.5,
-                "name": "a Leather Cowl",
+                "name": "a leather cowl",
                 "leather": "rs:leather",
                 "count": 1
             },
@@ -306,7 +307,7 @@
                 "product": "rs:coif",
                 "level": 38,
                 "xp": 37.0,
-                "name": "a Coif",
+                "name": "a coif",
                 "leather": "rs:leather",
                 "count": 1
             },
@@ -314,7 +315,7 @@
                 "product": "rs:blue_d_hide_vamb",
                 "level": 66,
                 "xp": 70.0,
-                "name": "a pair of blue Dragonhide Vambraces",
+                "name": "a pair of blue dragonhide vambraces",
                 "leather": "rs:blue_d_leather",
                 "count": 1
             },
@@ -322,7 +323,7 @@
                 "product": "rs:red_d_hide_vamb",
                 "level": 73,
                 "xp": 78.0,
-                "name": "a pair of red Dragonhide Vambraces",
+                "name": "a pair of red dragonhide vambraces",
                 "leather": "rs:red_dragon_leather",
                 "count": 1
             },
@@ -330,7 +331,7 @@
                 "product": "rs:black_d_hide_vamb",
                 "level": 79,
                 "xp": 86.0,
-                "name": "a pair of black Dragonhide Vambraces",
+                "name": "a pair of black dragonhide vambraces",
                 "leather": "rs:black_d_leather",
                 "count": 1
             },
@@ -338,7 +339,7 @@
                 "product": "rs:blue_d_hide_chaps",
                 "level": 68,
                 "xp": 140.0,
-                "name": "a pair of blue Dragonhide Chaps",
+                "name": "a pair of blue dragonhide chaps",
                 "leather": "rs:blue_d_leather",
                 "count": 2
             },
@@ -346,7 +347,7 @@
                 "product": "rs:red_d_hide_chaps",
                 "level": 75,
                 "xp": 156.0,
-                "name": "a pair of red Dragonhide Chaps",
+                "name": "a pair of red dragonhide chaps",
                 "leather": "rs:red_dragon_leather",
                 "count": 2
             },
@@ -354,7 +355,7 @@
                 "product": "rs:black_d_hide_chaps",
                 "level": 82,
                 "xp": 172.0,
-                "name": "a pair of black Dragonhide Chaps",
+                "name": "a pair of black dragonhide chaps",
                 "leather": "rs:black_d_leather",
                 "count": 2
             },
@@ -362,7 +363,7 @@
                 "product": "rs:blue_d_hide_body",
                 "level": 71,
                 "xp": 210.0,
-                "name": "a blue Dragonhide Body",
+                "name": "a blue dragonhide body",
                 "leather": "rs:blue_d_leather",
                 "count": 3
             },
@@ -370,7 +371,7 @@
                 "product": "rs:red_d_hide_body",
                 "level": 77,
                 "xp": 234.0,
-                "name": "a red Dragonhide Body",
+                "name": "a red dragonhide body",
                 "leather": "rs:red_dragon_leather",
                 "count": 3
             },
@@ -378,7 +379,7 @@
                 "product": "rs:black_d_hide_body",
                 "level": 84,
                 "xp": 258.0,
-                "name": "a black Dragonhide Body",
+                "name": "a black dragonhide body",
                 "leather": "rs:black_d_leather",
                 "count": 3
             },
@@ -410,7 +411,7 @@
                 "product": "rs:snakeskin_chaps",
                 "level": 51,
                 "xp": 50,
-                "name": "some snakeskin chaps",
+                "name": "a pair of snakeskin chaps",
                 "leather": "rs:snakeskin",
                 "count": 12
             },
@@ -464,7 +465,7 @@
                 "product": "rs:lantern_lens",
                 "level": 49,
                 "xp": 55.0,
-                "name": "a bullseye lantern lens"
+                "name": "a lantern lens"
             },
             {
                 "product": "rs:fishbowl",
@@ -483,6 +484,10 @@
         "molten": {
             "xp": 20,
             "animation": 899
+        },
+        "sound": {
+            "key": "rs:sound/glassblowing",
+            "delay": 10
         }
     },
     "jewellery": {

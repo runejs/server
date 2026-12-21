@@ -18,7 +18,6 @@ import {
     soundId,
     musicRegions,
     newPlayerKit,
-    npcIdMap,
     widgets,
 } from '@engine/config/config-handler';
 import type { EquipmentSlot, ItemDetails } from '@engine/config/item-config';
@@ -205,6 +204,7 @@ export class Player extends Actor {
     private _outCipher: Isaac;
     private _linkDead = false;
     private readonly logoutListeners = new Set<() => void>();
+    private readonly sidebarWidgets = new Map<SidebarTab, number | null>();
     private readonly _outgoingPackets: OutboundPacketHandler;
     private readonly _equipment: ItemContainer;
     private _rights: Rights;
@@ -885,11 +885,20 @@ export class Player extends Actor {
     }
 
     /**
+     * What a side tab holds, as content last set it: what a cutscene that hid the tabs puts back. The login's tabs, the
+     * combat tab's attack styles and the spellbook all go through {@link setSidebarWidget}.
+     */
+    public sidebarWidget(sidebarId: SidebarTab): number | null {
+        return this.sidebarWidgets.get(sidebarId) ?? null;
+    }
+
+    /**
      * Sets the player's specified sidebar widget to the given widget id.
      * @param sidebarId The sidebar to change.
      * @param widgetId The widget to insert into the sidebar.
      */
     public setSidebarWidget(sidebarId: SidebarTab, widgetId: number | null): void {
+        this.sidebarWidgets.set(sidebarId, widgetId || null);
         this.outgoingPackets.sendTabWidget(sidebarId, widgetId || null);
 
         if (widgetId === widgets.questTab) {
@@ -1475,7 +1484,8 @@ export class Player extends Actor {
         if (typeof npc !== 'number') {
             if (typeof npc === 'string') {
                 if (npc.indexOf(':') !== -1) {
-                    npc = npcIdMap[npc];
+                    // A config key (npcIdMap goes the other way, from id to key)
+                    npc = findNpc(npc)?.gameId as number;
                 } else {
                     npc = parseInt(npc, 10);
                 }

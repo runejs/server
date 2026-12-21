@@ -9,6 +9,7 @@ import { QueueType } from '@engine/world/actor/tick-queue';
 import { objectIds } from '@engine/world/config/object-ids';
 import { take } from 'rxjs/operators';
 import * as data from '../../../../data/config/crafting.json';
+import { makeInBatches } from './batch';
 
 /**
  * Crafting's leather and glass (data/config/crafting.json, from Lost City 377, on the 435's own screens): a needle on
@@ -48,8 +49,8 @@ const takeOne = (player: Player, itemId: number): void => {
     }
 };
 
-/** One piece of leather work, or false when it cannot be made (the level, the leather, the thread). */
-const sewOnce = (player: Player, row: LeatherRow): boolean => {
+/** Whether a piece of leather work can be made, saying why not (the level, the leather, the thread). */
+const canSew = (player: Player, row: LeatherRow): boolean => {
     if (level(player) < row.level) {
         void player.sendMessage(`You need a Crafting level of ${row.level} to make ${row.name}.`, true);
         return false;
@@ -58,39 +59,37 @@ const sewOnce = (player: Player, row: LeatherRow): boolean => {
         player.sendMessage(`You don't have enough leather to make ${row.name}.`);
         return false;
     }
-    if (!hasThread(player)) {
+    return hasThread(player);
+};
+
+/** One piece sewn; every fifth uses up a reel of thread, said after the piece (recorded, r235/cap3333 t1635). */
+const sew = (player: Player, row: LeatherRow): boolean => {
+    if (player.inventory.amount(gameId(row.leather)) < row.count || !player.inventory.has(gameId('rs:thread'))) {
         return false;
-    }
-    const used = (threadUsed.get(player) ?? 0) + 1;
-    if (used >= data.leather.threadEvery) {
-        takeOne(player, gameId('rs:thread'));
-        player.sendMessage('You use up one of your reels of Thread.');
-        threadUsed.set(player, 0);
-    } else {
-        threadUsed.set(player, used);
     }
     for (let each = 0; each < row.count; each++) {
         player.removeFirstItem(gameId(row.leather));
     }
     player.giveItem(row.product);
-    player.playAnimation(data.leather.animation);
     player.skills.addExp('crafting', row.xp);
     player.sendMessage(`You make ${row.name}.`);
+    const used = (threadUsed.get(player) ?? 0) + 1;
+    if (used >= data.leather.threadEvery) {
+        takeOne(player, gameId('rs:thread'));
+        player.sendMessage('You use up one of your reels of thread.');
+        threadUsed.set(player, 0);
+    } else {
+        threadUsed.set(player, used);
+    }
     return true;
 };
 
-const sewMany = async (player: Player, row: LeatherRow, amount: number): Promise<void> => {
-    for (let made = 0; made < amount; made++) {
-        try {
-            await wait(player, made === 0 ? 1 : data.leather.ticks);
-        } catch {
-            return;
-        }
-        if (!sewOnce(player, row)) {
-            return;
-        }
-    }
-};
+const sewMany = (player: Player, row: LeatherRow, amount: number): Promise<void> =>
+    makeInBatches(player, amount, {
+        ready: () => canSew(player, row),
+        start: () => player.playAnimation(data.leather.animation),
+        make: () => sew(player, row),
+    });
 
 const rowFor = (product: string): LeatherRow | undefined => data.leather.rows.find(row => row.product === product);
 
@@ -137,11 +136,11 @@ const needleOnDragonLeather = async ({ player, usedItem, usedWithItem }: ItemOnI
     await sewMany(player, row, chosen.amount);
 };
 
-/** A needle on hard leather: a hard leather body, one at a time. */
+/** A needle on hard leather: a hard leather body, one at a time (Lost City's craft_leather, as the rest). */
 const needleOnHardLeather = ({ player }: ItemOnItemAction): void => {
     const row = data.leather.rows.find(each => each.leather === 'rs:hard_leather');
     if (row) {
-        sewOnce(player, row);
+        void sewMany(player, row, 1);
     }
 };
 
@@ -160,17 +159,20 @@ const askHowMany = (player: Player): Promise<number> =>
         player.outgoingPackets.showNumberInputDialogue();
     });
 
-const blowOnce = (player: Player, piece: GlassPiece): boolean => {
+const canBlow = (player: Player, piece: GlassPiece): boolean => {
     if (level(player) < piece.level) {
         player.sendMessage(`You need level ${piece.level} Crafting to make ${piece.name}.`);
         return false;
     }
+    return player.inventory.has(gameId('rs:molten_glass'));
+};
+
+const blow = (player: Player, piece: GlassPiece): boolean => {
     if (!player.inventory.has(gameId('rs:molten_glass'))) {
         return false;
     }
     player.removeFirstItem(gameId('rs:molten_glass'));
     player.giveItem(piece.product);
-    player.playAnimation(data.glass.animation);
     player.skills.addExp('crafting', piece.xp);
     player.sendMessage(`You make ${piece.name}.`);
     return true;
@@ -196,16 +198,14 @@ const glassLink = async ({ player, childId }: { player: Player; childId: number 
     } catch {
         return;
     }
-    for (let made = 0; made < amount; made++) {
-        try {
-            await wait(player, made === 0 ? 1 : data.glass.ticks);
-        } catch {
-            return;
-        }
-        if (!blowOnce(player, piece)) {
-            return;
-        }
-    }
+    await makeInBatches(player, amount, {
+        ready: () => canBlow(player, piece),
+        start: () => {
+            player.playAnimation(data.glass.animation);
+            player.playSound(data.glass.sound.key, 1, data.glass.sound.delay);
+        },
+        make: () => blow(player, piece),
+    });
 };
 
 /** Soda ash and a bucket of sand into molten glass at a furnace, the bucket kept. */
