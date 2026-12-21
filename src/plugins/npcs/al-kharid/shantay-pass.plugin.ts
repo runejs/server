@@ -36,6 +36,8 @@ const THROUGH_GATE = 3;
 const CELL_DOOR_OPEN = 1541;
 const CELL_DOOR_SOUND = 'rs:sound/grate_open';
 
+// UNVERIFIED (MF-5): the poster's words here and below are Lost City 377's, which cites a 2006 video and a page of April
+// 2006 that nobody here has read. Either would settle them.
 const POSTER =
     'The Desert is a VERY Dangerous place. Do not enter if\nyou are scared of dying. Beware of high temperatures,\nsand storms, robbers, and slavers.';
 
@@ -83,6 +85,7 @@ const showPass = async (player: Player, guard: Npc): Promise<void> => {
     const participants = [player, { npc: guard, key: 'guard' }];
     const pass = gameId(PASS);
     if (!player.inventory.has(pass)) {
+        // UNVERIFIED (MF-2): OSRS's words, from the wiki's transcript; Lost City 377 has others. A 2005-07 video would settle it
         await dialogue(participants, [
             guard => [
                 Mood.neutral,
@@ -124,6 +127,7 @@ const talkToGuard: npcInteractionActionHandler = async ({ player, npc }) => {
             options => [
                 "I'd like to go into the desert please.",
                 [player => [Mood.neutral, "I'd like to go into the desert please."], execute(() => (wantsIn = true))],
+                // UNVERIFIED (MF-2): his goodbye is OSRS's, from the wiki's transcript; Lost City 377 lacks it
                 'Nothing thanks.',
                 [player => [Mood.neutral, 'Nothing thanks.'], guard => [Mood.neutral, 'Okay then, have a nice day.']],
             ],
@@ -168,6 +172,7 @@ const openCellDoor: objectInteractionActionHandler = async ({ player, object }) 
         return;
     }
     if (shantay) {
+        // UNVERIFIED (MF-3): both messages are OSRS's, from the wiki's transcript; Lost City 377 has neither
         player.sendMessage('This door is locked.');
         player.sendMessage('Shantay saunters over to talk with you.');
         await askForFine(player, shantay, 'If you want to be let out, you have to pay a fine of five gold. Do you want to pay now?');

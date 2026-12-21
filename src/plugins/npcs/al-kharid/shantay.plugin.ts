@@ -78,6 +78,8 @@ const buyPass = async (player: Player, npc: Npc, said = true): Promise<void> => 
     await dialogue([player], [item => [gameId(PASS), 'You purchase a Shantay Pass.']]);
 };
 
+// UNVERIFIED (MF-4): what he says before Port Sarim, here and in refuseBank, is OSRS's, from the wiki's transcript; Lost City
+// 377 words it differently. A 2005-07 video would settle it.
 /** Off to Port Sarim's prison, with his parting words (the OSRS transcript's; they are said on every way there but one). */
 const transport = async (player: Player, npc: Npc): Promise<void> => {
     const heard = await dialogue(
@@ -390,7 +392,8 @@ const seeShop = async (player: Player, npc: Npc): Promise<void> => {
 };
 
 const talk: npcInteractionActionHandler = async ({ player, npc }) => {
-    // Now and then a scrumpled paper falls from his pocket (2004scape's guess from OSRS: about one talk in a hundred)
+    // UNVERIFIED (MF-6): the scrumpled paper, and 1 talk in 100, are Lost City 377's own "guess based on osrs"; the OSRS
+    // wiki has 1/128, with the talk open ten ticks. Whether 2006 had it is not known
     if (randomBetween(0, 99) === 0) {
         player.sendMessage("Something drops out of Shantay's pocket onto the floor.");
         player.sendMessage('It looks like a piece of paper.');
