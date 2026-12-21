@@ -11,8 +11,8 @@ import { Skill } from '@engine/world/actor/skills';
  * at a time. Medium, large and giant pouches wear as they are filled, by 0 to 3 for each essence, and hold less as
  * they wear, taking on their degraded look, until they crumble: the thresholds are OSRS's own (its client scripts
  * 3670, 3671 and 3695, as Lost City 377's rcu_essence_pouches cites), the only ones known; whether 2006 wore them at
- * the same rate is not recorded. The lines are Lost City 377's; no recording has them. What a pouch holds and its wear
- * are kept with the player.
+ * the same rate is not recorded. The lines are Lost City 377's, and which of them anything else bears out is in
+ * plans/server/review/operator-rulings.md. What a pouch holds and its wear are kept with the player.
  */
 
 interface Pouch {

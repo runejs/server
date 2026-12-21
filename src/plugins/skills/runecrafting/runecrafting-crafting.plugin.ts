@@ -135,8 +135,8 @@ const useBindingNecklace = (player: Player): void => {
 
 /**
  * A tiara and the altar's own talisman, either used on the altar, become its tiara, for the tiara's XP (OSRS wiki:
- * Tiara). The lines are Lost City 377's (runecraft_tiaras.rs2); no recording has them. Anything else used on an
- * altar does nothing.
+ * Tiara). The lines are Lost City 377's (runecraft_tiaras.rs2); what else bears them out is in
+ * plans/server/review/operator-rulings.md. Anything else used on an altar does nothing.
  */
 const bindTiara = (player: Player, objectId: number, itemId: number): void => {
     const rune = getEntityByAttr(runes, 'altar.craftingId', objectId);
