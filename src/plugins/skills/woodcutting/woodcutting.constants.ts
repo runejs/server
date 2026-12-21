@@ -1,5 +1,5 @@
-import { soundIds } from '@engine/world/config/sound-ids';
 import { gameId } from '@engine/config/item-keys';
+import { soundIds } from '@engine/world/config/sound-ids';
 
 /**
  * Woodcutting as it stood in late 2006 (revision 435): the axes, the trees and the numbers that tie them together.
@@ -51,9 +51,13 @@ export const CHOP_CYCLE_TICKS = 4;
 /** Odds out of 256 that a successful swing also shakes a nest loose. */
 export const NEST_CHANCE = 1 / 256;
 
+/**
+ * Lost City 377's woodcut.rs2: woodchop1 with every swing and tree_fall as the tree comes down (by their bytes our
+ * 3037 and 2734; tree_fall is also recorded as a tree falls in OSRS).
+ */
 export const WOODCUTTING_SOUNDS = {
-    CHOP: soundIds.axeSwing,
-    TREE_FALLS: soundIds.oreDepeleted,
+    CHOP: 'rs:sound/woodchop1',
+    TREE_FALLS: 'rs:sound/tree_fall',
 };
 
 const AXE_SPEED = { BRONZE: 4, IRON: 6, STEEL: 8, BLACK: 9, MITHRIL: 10, ADAMANT: 12, RUNE: 14, DRAGON: 15 } as const;

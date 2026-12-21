@@ -42,11 +42,6 @@
                     "level": 25
                 },
                 {
-                    "item": "rs:league_hall",
-                    "text": "Leauge hall",
-                    "level": 27
-                },
-                {
                     "item": "rs:games_room",
                     "text": "Games room",
                     "level": 30
@@ -60,11 +55,6 @@
                     "item": "rs:hall_quest_trophies",
                     "text": "Hall (quest trophies)",
                     "level": 35
-                },
-                {
-                    "item": "rs:menagerie",
-                    "text": "Menagerie",
-                    "level": 37
                 },
                 {
                     "item": "rs:study",
@@ -102,11 +92,6 @@
                     "level": 65
                 },
                 {
-                    "item": "rs:superior_garden",
-                    "text": "Superior garden",
-                    "level": 65
-                },
-                {
                     "item": "rs:dungeon",
                     "text": "Dungeon",
                     "level": 70
@@ -115,16 +100,6 @@
                     "item": "rs:treasure_room",
                     "text": "Treasure room",
                     "level": 75
-                },
-                {
-                    "item": "rs:achievement_gallery",
-                    "text": "Achievement Gallery",
-                    "level": 80
-                },
-                {
-                    "item": "rs:league_hall",
-                    "text": "Garden",
-                    "level": 1
                 }
             ]
         },
@@ -480,16 +455,6 @@
                     "item": "rs:skeleton_throne",
                     "text": "Skeleton throne",
                     "level": 88
-                },
-                {
-                    "item": "rs:crystal_throne",
-                    "text": "Crystal throne",
-                    "level": 95
-                },
-                {
-                    "item": "rs:demonic_throne",
-                    "text": "Demonic throne",
-                    "level": 99
                 }
             ]
         },
@@ -772,11 +737,6 @@
                     "level": 80
                 },
                 {
-                    "item": "rs:basic_jewellery_box",
-                    "text": "Basic jewellery box",
-                    "level": 81
-                },
-                {
                     "item": "rs:gilded_mahogany_cape_rack",
                     "text": "Gilded mahogany cape rack",
                     "level": 81
@@ -790,11 +750,6 @@
                     "item": "rs:mahogany_treasure_chest",
                     "text": "Mahogany treasure chest",
                     "level": 84
-                },
-                {
-                    "item": "rs:fancy_jewellery_box",
-                    "text": "Fancy jewellery box",
-                    "level": 86
                 },
                 {
                     "item": "rs:mahogany_toy_box",
@@ -1032,16 +987,6 @@
                     "level": 27
                 },
                 {
-                    "item": "rug_league_hall",
-                    "text": "Rug (league hall)",
-                    "level": 28
-                },
-                {
-                    "item": "rs:trailblazer_rug",
-                    "text": "Trailblazer rug",
-                    "level": 28
-                },
-                {
                     "item": "rs:suit_of_armour",
                     "text": "Suit of armour",
                     "level": 28
@@ -1050,16 +995,6 @@
                     "item": "rs:banner_stand",
                     "text": "Banner stand",
                     "level": 30
-                },
-                {
-                    "item": "rs:league_statue",
-                    "text": "League statue",
-                    "level": 32
-                },
-                {
-                    "item": "rs:trailblazer_globe",
-                    "text": "Trailblazer globe",
-                    "level": 32
                 },
                 {
                     "item": "rs:oak_outfit_stand",
@@ -1160,11 +1095,6 @@
                     "item": "rs:medium_slayer_monster_head",
                     "text": "Medium Slayer monster head",
                     "level": 58
-                },
-                {
-                    "item": "rs:opulent_rug_league_hall",
-                    "text": "Opulent rug league hall",
-                    "level": 65
                 },
                 {
                     "item": "rs:large_landscape",
@@ -1337,11 +1267,6 @@
                     "level": 59
                 },
                 {
-                    "item": "rs:simple_pet_arena",
-                    "text": "Simple pet arena",
-                    "level": 63
-                },
-                {
                     "item": "rs:ranging pedestals",
                     "text": "Ranging pedestals",
                     "level": 71
@@ -1427,11 +1352,6 @@
                     "level": 30
                 },
                 {
-                    "item": "rs:tip_jar",
-                    "text": "Tip jar",
-                    "level": 40
-                },
-                {
                     "item": "rs:maple_tree",
                     "text": "Maple tree",
                     "level": 45
@@ -1445,11 +1365,6 @@
                     "item": "rs:thorny_hedge",
                     "text": "Thorny hedge",
                     "level": 56
-                },
-                {
-                    "item": "rs:desert_pet_habitat",
-                    "text": "Desert_pet_habitat",
-                    "level": 57
                 },
                 {
                     "item": "rs:wooden_fence",
@@ -1557,11 +1472,6 @@
                     "level": 75
                 },
                 {
-                    "item": "rs:spirit_tree",
-                    "text": "Spirit tree",
-                    "level": 75
-                },
-                {
                     "item": "rs:large_fountain",
                     "text": "Large fountain",
                     "level": 75
@@ -1620,11 +1530,6 @@
                     "item": "rs:posh_fountain",
                     "text": "Posh fountain",
                     "level": 81
-                },
-                {
-                    "item": "rs:fairy_ring",
-                    "text": "Fairy ring",
-                    "level": 85
                 },
                 {
                     "item": "rs:marble_garden_bench",
@@ -1997,29 +1902,14 @@
             "name": "Other",
             "lines": [
                 {
-                    "item": "rs:cup_of_tea",
-                    "text": "Mahogany Homes (beginner)",
-                    "level": 1
-                },
-                {
                     "item": "rs:cat_blanket",
                     "text": "Cat blanket",
                     "level": 5
                 },
                 {
-                    "item": "rs:stash_units",
-                    "text": "STASH units (beginner)",
-                    "level": 12
-                },
-                {
                     "item": "rs:cat_basket",
                     "text": "Cat basket",
                     "level": 19
-                },
-                {
-                    "item": "rs:mahogany_homes",
-                    "text": "Mahogany Homes(novice)",
-                    "level": 20
                 },
                 {
                     "item": "rs:rope_bell_pull",
@@ -2029,11 +1919,6 @@
                 {
                     "item": "rs:oak_staircase",
                     "text": "Oak staircase",
-                    "level": 27
-                },
-                {
-                    "item": "rs:stash_units_easy",
-                    "text": "STASH units (easy)",
                     "level": 27
                 },
                 {
@@ -2052,11 +1937,6 @@
                     "level": 42
                 },
                 {
-                    "item": "rs:stash_units_medium",
-                    "text": "STASH units (medium)",
-                    "level": 42
-                },
-                {
                     "item": "rs:teak_staircase",
                     "text": "Teak staircase",
                     "level": 48
@@ -2067,24 +1947,9 @@
                     "level": 50
                 },
                 {
-                    "item": "rs:cup_of_tea",
-                    "text": "Mahogany Homes (adept)",
-                    "level": 50
-                },
-                {
                     "item": "rs:elemental_sphere",
                     "text": "Elemental sphere",
                     "level": 54
-                },
-                {
-                    "item": "rs:stash_units_hard",
-                    "text": "STASH units (hard)",
-                    "level": 50
-                },
-                {
-                    "item": "rs:hallowed_sepulchre",
-                    "text": "Hallowed Sepulchre - Repair bridge",
-                    "level": 56
                 },
                 {
                     "item": "rs:gilded_teak_bell_pull",
@@ -2122,11 +1987,6 @@
                     "level": 68
                 },
                 {
-                    "item": "rs:stash_units_elite",
-                    "text": "STASH units (Elite)",
-                    "level": 77
-                },
-                {
                     "item": "rs:teak_oubliette_ladder",
                     "text": "Teak oubliette ladder",
                     "level": 78
@@ -2159,11 +2019,6 @@
                 {
                     "item": "rs:mahogany_lever",
                     "text": "Mahogany lever",
-                    "level": 88
-                },
-                {
-                    "item": "rs:stash_units_master",
-                    "text": "STASH units (master)",
                     "level": 88
                 },
                 {
@@ -2207,11 +2062,6 @@
             "name": "House Size",
             "lines": [
                 {
-                    "item": "rs:hammer",
-                    "text": "Maximum rooms: 24",
-                    "level": 1
-                },
-                {
                     "item": "rs:saw",
                     "text": "Maximum dimensions: 3x3",
                     "level": 1
@@ -2232,59 +2082,9 @@
                     "level": 45
                 },
                 {
-                    "item": "rs:hammer",
-                    "text": "Maximum rooms: 25",
-                    "level": 50
-                },
-                {
-                    "item": "rs:hammer",
-                    "text": "Maximum rooms: 26",
-                    "level": 56
-                },
-                {
                     "item": "rs:saw",
                     "text": "Maximum dimensions: 7x7",
                     "level": 60
-                },
-                {
-                    "item": "rs:hammer",
-                    "text": "Maximum rooms: 27",
-                    "level": 62
-                },
-                {
-                    "item": "rs:hammer",
-                    "text": "Maximum rooms: 28",
-                    "level": 68
-                },
-                {
-                    "item": "rs:hammer",
-                    "text": "Maximum rooms: 29",
-                    "level": 74
-                },
-                {
-                    "item": "rs:hammer",
-                    "text": "Maximum rooms: 30",
-                    "level": 80
-                },
-                {
-                    "item": "rs:hammer",
-                    "text": "Maximum rooms: 31",
-                    "level": 86
-                },
-                {
-                    "item": "rs:hammer",
-                    "text": "Maximum rooms: 32",
-                    "level": 92
-                },
-                {
-                    "item": "rs:hammer",
-                    "text": "Maximum rooms: 33",
-                    "level": 96
-                },
-                {
-                    "item": "rs:hammer",
-                    "text": "Maximum rooms: 34",
-                    "level": 99
                 }
             ]
         }

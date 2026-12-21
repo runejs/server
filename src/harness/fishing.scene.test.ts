@@ -109,7 +109,17 @@ describe('fishing', () => {
         scene = await Scene.create({ seed: 77, leaveOutNpcSpawns: [] });
         // A monkfish spot by Rimmington for the test, the world spawning Piscatoris's only with the 2006 spawns
         await scene.spawnNpc('rs:fishing_spot:3848', { x: 2996, y: 3157 }, 'SOUTH');
-        scene.placePlayer({ at: { x: 2988, y: 3176 }, skills: { fishing: 20 }, quests: { 'rs:swan_song': 1 } });
+        // Likewise a karambwan spot and a Mort Myre eel spot, by the same water
+        await scene.spawnNpc('rs:fishing_spot:1176', { x: 2996, y: 3155 }, 'SOUTH');
+        await scene.spawnNpc('rs:fishing_spot:1236', { x: 2996, y: 3156 }, 'SOUTH');
+        await scene.spawnNpc('rs:master_fisher', { x: 2990, y: 3176 }, 'SOUTH');
+        // A Lava Maze lava loc on open ground, where the test can stand by it
+        scene.spawnObject({ id: 2630, at: { x: 3219, y: 3219 } });
+        scene.placePlayer({
+            at: { x: 2988, y: 3176 },
+            skills: { fishing: 20 },
+            quests: { 'rs:swan_song': 1, 'rs:tai_bwo_wannai_trio': 'complete' },
+        });
         ({ player, time } = await scene.begin());
         await time.advance(2);
     }, 180_000);
@@ -217,5 +227,62 @@ describe('fishing', () => {
         expect(count(gameId('rs:oyster'))).toBe(0);
         expect(count(gameId('rs:oyster_pearl')) + count(gameId('rs:empty_oyster'))).toBe(1);
         expect(self().inventory.items.filter(Boolean).length).toBe(2);
+    });
+
+    it('tells a fisher under 68 the guild is for the top fishers', async () => {
+        self().skills.setLevel('fishing', 20);
+        await put(2988, 3176);
+        const fisher = (await player.look(6)).entities.find(entity => entity.type === 'npc' && entity.id === 308)!;
+        await clickInView(player, time, fisher.ref, 'Talk-to');
+        await until(() => false, 4);
+        expect(await dialogueText()).toContain("Hello, I'm afraid only the top fishers are allowed to use our premier fishing facilities.");
+        self().interfaceState.closeAllSlots();
+    });
+
+    it('spends the loaded vessel on one try at a karambwan spot, and reloads it with karambwanji', async () => {
+        self().skills.setLevel('fishing', 99);
+        give(3159, 3150);
+        await put(2998, 3155);
+        await fishAt(1176, 'Fish');
+        await until(() => count(3157) === 1, 30);
+        // One try: the vessel comes back empty, caught or snatched (105 XP for a catch, 2006)
+        expect(count(3159)).toBe(0);
+        expect(count(3157)).toBe(1);
+        const lines = await chat();
+        expect(
+            count(3142) === 1
+                ? lines.includes('You catch a karambwan.')
+                : lines.includes('A Karambwan deftly snatches the Karambwanji from your vessel!'),
+        ).toBe(true);
+        // Karambwanji on the empty vessel loads it again
+        await player.openTab(3);
+        await time.advance(1);
+        await player.click(`item:${self().inventory.findIndex(3150)}`, 'Use');
+        await time.advance(1);
+        const target = `item:${self().inventory.findIndex(3157)}`;
+        await player.click(target, (await player.menuFor(target)).menu.find(each => each.option.startsWith('Use'))!.option);
+        await time.advance(2);
+        expect(count(3159)).toBe(1);
+        expect(count(3150)).toBe(0);
+    });
+
+    it('baits slimy eels at a Mort Myre spot', async () => {
+        give(FISHING_ROD, BAIT);
+        self().inventory.set(self().inventory.findIndex(BAIT), { itemId: BAIT, amount: 50 });
+        await put(2998, 3156);
+        await fishAt(1236, 'Bait');
+        await until(() => count(3379) >= 1, 120);
+        expect(count(3379)).toBeGreaterThanOrEqual(1);
+        expect(await chat()).toContain('You catch a slimy swamp eel.');
+    });
+
+    it("baits lava eels at the lava loc, as at Taverley's spot", async () => {
+        self().skills.setLevel('fishing', 99);
+        give(1585, BAIT);
+        self().inventory.set(self().inventory.findIndex(BAIT), { itemId: BAIT, amount: 50 });
+        await put(3221, 3219);
+        await clickInView(player, time, 'object:2630@3219,3219', 'Bait');
+        await until(() => count(2148) >= 1, 120);
+        expect(count(2148)).toBeGreaterThanOrEqual(1);
     });
 });
