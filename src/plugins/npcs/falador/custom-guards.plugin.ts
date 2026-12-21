@@ -20,7 +20,6 @@ import {
 } from '@plugins/skills/thieving/thieving';
 import { worldClock } from '@plugins/world/world-clock.plugin';
 import { GUARD_SHEETS, RECRUIT, VETERAN } from './guards.characters';
-import { EMOTE } from './guards.topics';
 
 const npcs = [VETERAN, RECRUIT];
 
@@ -53,19 +52,9 @@ const guardInitAction: npcInitActionHandler = ({ npc }) => {
 };
 
 /**
- * How long a guard glares at a would-be thief before going back to its business, and how long the thief is held.
- */
-const CAUGHT_TICKS = 3;
-
-/**
  * How far away another guard can be and still see what happened.
  */
 const WITNESS_TILES = 6;
-
-const CAUGHT_LINES: Record<string, string[]> = {
-    [VETERAN]: ['Oi! Hands off.', "What do you think you're doing?", 'Not today, thief.'],
-    [RECRUIT]: ['Hey! I saw that!', 'Sir! Sir! A thief!', "Er... please don't."],
-};
 
 const ATTACKED_LINES: Record<string, string[]> = {
     [VETERAN]: ['Steady on!', "You'll regret that.", 'Guards! ...Oh. That is me.'],
@@ -95,8 +84,10 @@ const remember = (npc: Npc, mark: string, witnessMark: string): void => {
 
 /**
  * A hand in a guard's pocket, rolled and paid as the Thieving skill does it (the guard's pocket: level 40). Caught,
- * the guard stops what it was doing, rounds on the thief and says so, and the thief is stunned as any caught thief
- * is; the other guard may have seen. Successful, the guard notices nothing until its purse is missed.
+ * the thief gets 2006's reaction and nothing more (the operator's ruling, review thieving #2): "What do you think
+ * you're doing?" and the stun, as Lost City's thieving.rs2 has it. What the guards make of it afterwards, the marks
+ * their sheets talk about, is this content's own, layered on top. Successful, the guard notices nothing until its
+ * purse is missed.
  */
 const pickpocket: npcInteractionActionHandler = async ({ player, npc }) => {
     const pocket = pocketOf(npc.key);
@@ -120,32 +111,26 @@ const pickpocket: npcInteractionActionHandler = async ({ player, npc }) => {
     } catch {
         return;
     }
+    if (!npc.exists || npc.skills.hitpoints.level <= 0) {
+        player.sendMessage("Too late, they're dead.");
+        return;
+    }
     if (pickpocketSucceeds(player, pocket)) {
         robPocket(player, pocket);
         remember(npc, 'robbed', 'sawThief');
         return;
     }
 
+    // The ambient sheet waits while the guard deals with the thief, as any caught NPC does
     const runner = ambientOf(npc);
     runner?.pause();
-    npc.face(player, false);
-    say(npc, CAUGHT_LINES);
-    npc.playAnimation(EMOTE.angry);
     remember(npc, 'caught', 'sawThief');
-
     try {
-        await stun(
-            player,
-            npc,
-            pocket,
-            async ticks => {
-                await player.tickQueue.requestTicks({ ticks });
-            },
-            { quiet: true },
-        );
-        await npc.tickQueue.requestTicks({ ticks: CAUGHT_TICKS });
+        await stun(player, npc, pocket, async ticks => {
+            await player.tickQueue.requestTicks({ ticks });
+        });
     } catch {
-        return;
+        // The player left mid-stun
     } finally {
         runner?.resume();
     }

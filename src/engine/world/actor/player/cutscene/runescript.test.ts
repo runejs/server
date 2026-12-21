@@ -17,6 +17,13 @@ describe("RuneScript's camera commands as cutscene steps", () => {
         expect(camLookAt(0, '0_40_49_43_17', 200, 0, 100)).toEqual({ at: 0, camera: { lookAt: { x: 2603, y: 3153, height: 200 } } });
     });
 
+    it('keeps the rates of a snap, which the client turns by afterwards (Ikov: 100, 232)', () => {
+        const snap = camMoveTo(0, '0_41_154_17_12', 1000, 100, 232);
+        expect(snap).toEqual({ at: 0, camera: { moveTo: { x: 2641, y: 9868, height: 1000 }, speed: { base: 100, scale: 232 } } });
+        expect(Step.safeParse(snap).success).toBe(true);
+        expect(camLookAt(0, '0_41_154_22_14', 50, 0, 232)).toMatchObject({ camera: { speed: { base: 0, scale: 232 } } });
+    });
+
     it("keeps cam_shake's numbers, the axis by the client's order", () => {
         expect(camShake(3, 4, 0, 30, 2)).toEqual({ at: 3, shake: { axis: 'pitch', jitter: 0, amplitude: 30, frequency: 2 } });
         expect(() => camShake(0, 5, 0, 0, 0)).toThrow();

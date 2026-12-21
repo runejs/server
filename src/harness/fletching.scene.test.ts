@@ -77,8 +77,12 @@ describe('fletching', () => {
 
     it('cuts arrow shafts with Make 1', async () => {
         await useOn('rs:knife', 'rs:logs');
+        const sounds = jest.spyOn(self().outgoingPackets, 'playSound');
         await player.click(`widget:${(304 << 16) | 8}`);
         await time.advance(4);
+        // Cutting logs is silent (OSRS sends no sound, nor does Lost City's cut_logs.rs2)
+        expect(sounds).not.toHaveBeenCalled();
+        sounds.mockRestore();
         expect(count('rs:arrow_shaft')).toBe(15);
         expect(count('rs:logs')).toBe(0);
     });

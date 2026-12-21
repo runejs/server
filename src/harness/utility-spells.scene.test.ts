@@ -191,4 +191,27 @@ describe('the spells that are not for fighting', () => {
         }
         expect(held).toBe(5);
     });
+
+    it("enchants an onyx amulet with Lvl-6's own look", async () => {
+        give({ 'rs:earth_rune': 20, 'rs:fire_rune': 20, 'rs:cosmic_rune': 1, 'rs:onyx_amulet:6581': 1 });
+        const animation = jest.spyOn(self(), 'playAnimation');
+        const graphic = jest.spyOn(self(), 'playGraphics');
+        const sound = jest.spyOn(self().outgoingPackets, 'playSound');
+        try {
+            // Lvl-6 (549) sits below the spellbook's fold, which the harness client cannot scroll to: the cast goes to
+            // the server as the packet hands it on
+            const slot = self().inventory.findIndex(gameId('rs:onyx_amulet:6581'));
+            self().actionPipeline.call('magic_on_item', self(), self().inventory.items[slot]!, slot, SPELLBOOK, 549);
+            await time.advance(2);
+            expect(count('rs:amulet_of_fury')).toBe(1);
+            // human_enchantamuletlvl3, enchant_amulet2_lvl6 at 92, enchant_onyx_amulet
+            expect(animation).toHaveBeenCalledWith(721);
+            expect(graphic).toHaveBeenCalledWith(expect.objectContaining({ id: 452, height: 92 }));
+            expect(sound.mock.calls.map(([id]) => id)).toContain(143);
+        } finally {
+            animation.mockRestore();
+            graphic.mockRestore();
+            sound.mockRestore();
+        }
+    });
 });
