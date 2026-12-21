@@ -111,7 +111,7 @@ export const tiaras: Map<string, RunecraftingTiara> = new Map<string, Runecrafti
         'chaos',
         {
             id: gameId('rs:chaos_tiara'),
-            config: 128,
+            config: 512,
             level: 1,
             xp: 42.5,
             recipe: { ingredients: [gameId('rs:chaos_talisman'), gameId('rs:tiara')] },
@@ -121,7 +121,7 @@ export const tiaras: Map<string, RunecraftingTiara> = new Map<string, Runecrafti
         'law',
         {
             id: gameId('rs:law_tiara'),
-            config: 512,
+            config: 128,
             level: 1,
             xp: 47.5,
             recipe: { ingredients: [gameId('rs:law_talisman'), gameId('rs:tiara')] },
@@ -154,105 +154,131 @@ export const talismans: Map<string, RunecraftingTalisman> = new Map<string, Rune
     ['elemental', { id: gameId('rs:elemental_talisman') }],
 ]);
 
+/**
+ * Where the Chaos altar's portal puts a player: Lost City 377's runecraft.dbrow lists these tiles around the ruins
+ * (3060,3585 twice), one taken at random.
+ */
+const CHAOS_EXITS = [
+    new Position(3060, 3585, 0),
+    new Position(3060, 3585, 0),
+    new Position(3063, 3587, 0),
+    new Position(3066, 3591, 0),
+    new Position(3063, 3596, 0),
+    new Position(3060, 3597, 0),
+    new Position(3056, 3594, 0),
+    new Position(3055, 3591, 0),
+    new Position(3055, 3588, 0),
+];
+
 export const altars: Map<string, RunecraftingAltar> = new Map<string, RunecraftingAltar>([
     [
         'air',
         {
             entranceId: 2452,
+            ruins: new Position(2985, 3292, 0),
             craftingId: 2478,
             portalId: 2465,
-            entrance: new Position(2841, 4829, 0),
-            exit: new Position(2983, 3292, 0),
+            entrances: [new Position(2841, 4830, 0)],
+            exits: [new Position(2983, 3288, 0)],
         },
     ],
     [
         'mind',
         {
             entranceId: 2453,
+            ruins: new Position(2982, 3514, 0),
             craftingId: 2479,
             portalId: 2466,
-            entrance: new Position(2793, 4828, 0),
-            exit: new Position(2980, 3514, 0),
+            entrances: [new Position(2793, 4829, 0)],
+            exits: [new Position(2980, 3511, 0)],
         },
     ],
     [
         'water',
         {
             entranceId: 2454,
+            ruins: new Position(3185, 3165, 0),
             craftingId: 2480,
             portalId: 2467,
-            entrance: new Position(2726, 4832, 0),
-            exit: new Position(3187, 3166, 0),
+            entrances: [new Position(2725, 4832, 0)],
+            exits: [new Position(3182, 3162, 0)],
         },
     ],
     [
         'earth',
         {
             entranceId: 2455,
+            ruins: new Position(3306, 3474, 0),
             craftingId: 2481,
             portalId: 2468,
-            entrance: new Position(2655, 4830, 0),
-            exit: new Position(3304, 3474, 0),
+            entrances: [new Position(2657, 4830, 0)],
+            exits: [new Position(3303, 3477, 0)],
         },
     ],
     [
         'fire',
         {
             entranceId: 2456,
+            ruins: new Position(3313, 3255, 0),
             craftingId: 2482,
             portalId: 2469,
-            entrance: new Position(2574, 4849, 0),
-            exit: new Position(3311, 3256, 0),
+            entrances: [new Position(2576, 4848, 0)],
+            exits: [new Position(3310, 3252, 0)],
         },
     ],
     [
         'body',
         {
             entranceId: 2457,
+            ruins: new Position(3053, 3445, 0),
             craftingId: 2483,
             portalId: 2470,
-            entrance: new Position(2524, 4825, 0),
-            exit: new Position(3051, 3445, 0),
+            entrances: [new Position(2523, 4838, 0)],
+            exits: [new Position(3050, 3442, 0)],
         },
     ],
     [
         'cosmic',
         {
             entranceId: 2458,
+            ruins: new Position(3176, 9497, 0),
             craftingId: 2484,
             portalId: 2471,
-            entrance: new Position(2142, 4813, 0),
-            exit: new Position(2408, 4379, 0),
+            entrances: [new Position(2142, 4813, 0), new Position(2162, 4833, 0), new Position(2142, 4853, 0), new Position(2122, 4833, 0)],
+            exits: [new Position(2406, 4380, 0)],
         },
     ],
     [
         'law',
         {
             entranceId: 2459,
+            ruins: new Position(2858, 3381, 0),
             craftingId: 2485,
             portalId: 2472,
-            entrance: new Position(2464, 4818, 0),
-            exit: new Position(2858, 3379, 0),
+            entrances: [new Position(2464, 4819, 0)],
+            exits: [new Position(2858, 3378, 0)],
         },
     ],
     [
         'nature',
         {
             entranceId: 2460,
+            ruins: new Position(2869, 3019, 0),
             craftingId: 2486,
             portalId: 2473,
-            entrance: new Position(2400, 4835, 0),
-            exit: new Position(2867, 3019, 0),
+            entrances: [new Position(2400, 4835, 0)],
+            exits: [new Position(2865, 3022, 0)],
         },
     ],
     [
         'chaos',
         {
             entranceId: 2461,
+            ruins: new Position(3060, 3591, 0),
             craftingId: 2487,
             portalId: 2474,
-            entrance: new Position(2268, 4842, 0),
-            exit: new Position(3058, 3591, 0),
+            entrances: [new Position(2275, 4847, 3)],
+            exits: CHAOS_EXITS,
         },
     ],
     [
@@ -261,8 +287,17 @@ export const altars: Map<string, RunecraftingAltar> = new Map<string, Runecrafti
             entranceId: 2462,
             craftingId: 2488,
             portalId: 2475,
-            entrance: new Position(2208, 4830, 0),
-            exit: new Position(3222, 3222, 0),
+            entrances: [new Position(2208, 4829, 0)],
+            exits: [new Position(1862, 4639, 0)],
+        },
+    ],
+    [
+        // On Lunar Isle, with no ruins, talisman or portal (OSRS wiki: Astral Altar, 24 July 2006); the 435's object 17010
+        'astral',
+        {
+            craftingId: 17010,
+            entrances: [],
+            exits: [],
         },
     ],
 ]);
@@ -400,6 +435,16 @@ export const runes: Map<string, RunecraftingRune> = new Map<string, Runecrafting
             tiara: tiaras.get('death'),
         } as RunecraftingRune,
     ],
+    [
+        'astral',
+        {
+            id: gameId('rs:astral_rune'),
+            xp: 8.7,
+            level: 40,
+            essence: [gameId('rs:pure_essence')],
+            altar: altars.get('astral'),
+        } as RunecraftingRune,
+    ],
 ]);
 
 export const combinationRunes: Map<string, RunecraftingCombinationRune> = new Map<string, RunecraftingCombinationRune>([
@@ -408,7 +453,7 @@ export const combinationRunes: Map<string, RunecraftingCombinationRune> = new Ma
         {
             altar: [altars.get('air'), altars.get('water')],
             id: 4695,
-            level: 7,
+            level: 6,
             talisman: [talismans.get('air'), talismans.get('water')],
             tiara: [tiaras.get('air'), tiaras.get('water')],
             runes: [runes.get('air'), runes.get('water')],
@@ -456,7 +501,7 @@ export const combinationRunes: Map<string, RunecraftingCombinationRune> = new Ma
         {
             id: 4694,
             level: 19,
-            xp: [9.5, 10.0],
+            xp: [9.3, 10.0],
             altar: [altars.get('water'), altars.get('fire')],
             talisman: [talismans.get('water'), talismans.get('fire')],
             runes: [runes.get('water'), runes.get('fire')],
@@ -533,6 +578,9 @@ export function runeMultiplier(runeId: number, level: number): number {
             return Math.floor(level / 74.0) + 1;
         case 561:
             return Math.floor(level / 91.0) + 1;
+        case 9075:
+            // Astral: two each from level 82 (OSRS wiki: Runecraft)
+            return Math.floor(level / 82.0) + 1;
         case 563:
             return 1.0;
         case 560:
