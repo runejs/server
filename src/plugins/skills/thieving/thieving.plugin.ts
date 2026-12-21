@@ -12,6 +12,7 @@ import { inCombat } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import * as data from '../../../../data/config/thieving.json';
+import { rememberStallTheft } from './stall-memory';
 import {
     type Loot,
     Seq,
@@ -136,6 +137,8 @@ const stealFromStall = async ({ player, object }: ObjectInteractionAction): Prom
     } catch {
         return;
     }
+    // The owner remembers it (Lost City sets the stall's timer before the reward)
+    rememberStallTheft(player, stall.object);
     const loot = rollOne(stall.loot as Loot[], stall.lootTotal);
     if (loot) {
         player.giveItem({ itemId: gameId(loot.item), amount: loot.min });
