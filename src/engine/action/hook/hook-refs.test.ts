@@ -1,3 +1,4 @@
+import { advancedNumberHookFilter } from '@engine/action/hook/hook-filters';
 import { existsSync, readFileSync, readdirSync, statSync } from 'fs';
 import { join, relative } from 'path';
 import { itemNumbers, objectNumbers } from './hook-refs';
@@ -114,6 +115,15 @@ describe('hook references', () => {
         expect(itemNumbers(['rs:bucket', 'rs:nothing'])).toEqual([1925]);
         expect(itemNumbers('rs:bucket')).toEqual([1925]);
         expect(objectNumbers(['rs:object/1530', 'gwd:big_door_3'])).toEqual([1530, 19200]);
-        expect(objectNumbers(undefined)).toEqual([]);
+        // A hook that names none applies to any: undefined, which the hook filters let through
+        expect(objectNumbers(undefined)).toBeUndefined();
+        expect(itemNumbers(undefined)).toBeUndefined();
+    });
+
+    it('let a hook that names no items or objects match any', () => {
+        expect(advancedNumberHookFilter(itemNumbers(undefined), 1925)).toBe(true);
+        expect(advancedNumberHookFilter(objectNumbers(undefined), 1530)).toBe(true);
+        expect(advancedNumberHookFilter(itemNumbers('rs:bucket'), 1925)).toBe(true);
+        expect(advancedNumberHookFilter(itemNumbers('rs:bucket'), 1926)).toBe(false);
     });
 });

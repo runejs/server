@@ -1,216 +1,262 @@
 import type { ItemInteractionActionHook } from '@engine/action/pipe/item-interaction.action';
 import type { ItemOnObjectActionHook, itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
-import { widgets } from '@engine/config/config-handler';
-import { gameId } from '@engine/config/item-keys';
 import { findItem } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
+import { Emote, dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
 import { QueueType } from '@engine/world/actor/tick-queue';
+import { ItemContainer } from '@engine/world/items/item-container';
 import { Position } from '@engine/world/position';
-import { anvilIds, bars, smithables, widgetItems } from '@plugins/skills/smithing/forging-constants';
+import {
+    ANVIL_WIDGET,
+    type Metal,
+    anvilIds,
+    barMetals,
+    furnaceBars,
+    metalDetails,
+    screenContainers,
+    screenLayers,
+    smithable,
+    smithables,
+} from '@plugins/skills/smithing/forging-constants';
 import type { Smithable } from '@plugins/skills/smithing/forging-types';
-import { logger } from '@runejs/common';
+import { waitFromScript } from '@plugins/skills/smithing/script-wait';
+
+/** `human_smithing`, and the anvil_4 synth Lost City 377 plays with it (the 435's seqs carry no frame sounds). */
+export const HAMMER_ANIMATION = 898;
+export const ANVIL_SOUND = 2721;
 
 /**
- * Get the item ids of all the smithable items, as a flat array.
- *
- * @param input A two-dimensional map of smithables, keyed by type and then by item id.
- *              e.g. smithables.get('dagger').get('bronze')
- * @returns A flat array of item ids, e.g. [ bronze_dagger_id, iron_dagger_id, ...]
- * @remarks This is used to check if the player has the correct item in their inventory.
+ * The hammer swings on the choice, the first item comes three ticks later, and one every five after that, the
+ * animation starting again with each item that has another to follow (OSRS cap1102 t4485→4488, 4493, 4498…,
+ * cap801 t580→583). Lost City 377 has the first item at two ticks, citing an old video: the OSRS captures are the
+ * higher source, and the 2006 spacing of the first item awaits one of its own (review NS-SM-9).
  */
-/**
- * One item every four ticks, with the hammer animation each time.
- */
-export const FORGE_CYCLE_TICKS = 4;
-const HAMMER_ANIMATION = 898;
+export const FORGE_FIRST_TICKS = 3;
+export const FORGE_CYCLE_TICKS = 5;
+/** The restarted swing's delay in client cycles, as the OSRS captures send it with each item. */
+const RESTART_DELAY = 15;
 
-const hasIngredients = (player: Player, smithable: Smithable): boolean =>
-    smithable.ingredient.amount <= player.inventory.findAll(smithable.ingredient.itemId).length;
+/** Varps screen 312's label scripts read: bars held, the shifted level, darts learned (Lost City 377's names). */
+const SMITHBARS_VARP = 210;
+const MODIFIED_SMITH_VARP = 211;
+const DARTS_LEARNED_VARP = 261;
+
+const TOURIST_TRAP = 'rs:tourist_trap';
+const DEATH_PLATEAU = 'rs:death_plateau';
+
+const completed = (player: Player, questId: string): boolean => player.quests.some(quest => quest.questId === questId && quest.complete);
+
+/** Darts are taught in The Tourist Trap; claws are on the screen once Death Plateau is done (Lost City 377). */
+const learnedDarts = (player: Player): boolean => completed(player, TOURIST_TRAP);
+const knowsClaws = (player: Player): boolean => completed(player, DEATH_PLATEAU);
+
+const barsHeld = (player: Player, smithable: Smithable): number => player.inventory.findAll(smithable.ingredient.itemId).length;
+
+const barName = (smithable: Smithable): string => `${(findItem(smithable.ingredient.itemId)?.name ?? 'bar').toLowerCase()}s`;
+
+/** Swings the hammer with the anvil's sound. */
+const swing = (player: Player, delay = 0): void => {
+    player.playAnimation({ id: HAMMER_ANIMATION, delay });
+    player.outgoingPackets.playSound(ANVIL_SOUND);
+};
 
 /**
- * Item after item, four ticks apart, until the asked-for amount is made, the bars run out, or something
- * interrupts the player.
+ * Item after item until the asked-for amount is made, the bars run out ("You don't have enough iron bars to make
+ * any more."), or something interrupts the player. Lost City 377's smithing_anvil, on the OSRS spacing.
  */
 export const forge = async (player: Player, smithable: Smithable, amount: number): Promise<void> => {
+    swing(player);
     for (let forged = 0; forged < amount; forged++) {
-        if (!hasIngredients(player, smithable)) {
-            break;
+        try {
+            // The first item's wait counts from the tick the link was played in
+            await (forged === 0
+                ? waitFromScript(player, FORGE_FIRST_TICKS)
+                : player.tickQueue.requestTicks({ ticks: FORGE_CYCLE_TICKS, type: QueueType.WEAK }));
+        } catch {
+            return;
         }
-
-        player.playAnimation(HAMMER_ANIMATION);
+        if (barsHeld(player, smithable) < smithable.ingredient.amount) {
+            return;
+        }
 
         for (let i = 0; i < smithable.ingredient.amount; i++) {
-            player.inventory.removeFirst(smithable.ingredient.itemId);
+            player.removeFirstItem(smithable.ingredient.itemId);
         }
-
-        player.inventory.add({ itemId: smithable.item.itemId, amount: smithable.item.amount });
-        player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
+        player.giveItem({ itemId: smithable.item.itemId, amount: smithable.item.amount });
         player.skills.addExp(Skill.SMITHING, smithable.experience);
-
-        if (forged + 1 < amount) {
-            try {
-                await player.tickQueue.requestTicks({ ticks: FORGE_CYCLE_TICKS, type: QueueType.WEAK });
-            } catch {
-                break;
-            }
+        if (smithable.made) {
+            player.sendMessage(`You hammer the ${smithable.metal} and make ${smithable.made}.`);
         }
-    }
-};
 
-const mapSmithableItemIdsToFlatArray = (input: Map<string, Map<string, Smithable>>) => {
-    const result: number[] = [];
-    input.forEach(type => {
-        type.forEach(smithable => {
-            result.push(smithable.item.itemId);
-        });
-    });
-    return result;
+        if (forged + 1 >= amount) {
+            return;
+        }
+        // Said where the next swing would start: Lost City has it three ticks after the item, where its own next
+        // swing starts; its tick on the OSRS spacing awaits a source
+        if (barsHeld(player, smithable) < smithable.ingredient.amount) {
+            void player.sendMessage(`You don't have enough ${barName(smithable)} to make any more.`, true);
+            return;
+        }
+        swing(player, RESTART_DELAY);
+    }
 };
 
 /**
- * Flatten a two-dimensional map of Smithables into an array.
- *
- * TODO (Jameskmonger): this should not be done at runtime! At startup would be one thing,
- *                  but this happens in the `canActivate` method.
- *
- * @param input A two-dimensional map of smithables, keyed by type and then by item id.
- *              e.g. smithables.get('dagger').get('bronze')
- * @returns A flat array of item ids, e.g. [ bronze_dagger_id, iron_dagger_id, ...]
- * @remarks This is used to check if the player has the correct item in their inventory.
+ * The checks of a make link, in Lost City 377's order (attempt_smithing): darts before The Tourist Trap, then the
+ * bars, then the level, each a mesbox. Returns whether the player may start.
  */
-const mapSmithablesToFlatArray = (input: Map<string, Map<string, Smithable>>) => {
-    const results: Smithable[] = [];
-    input.forEach(values => {
-        values.forEach(value => {
-            results.push(value);
-        });
-    });
-    return results;
-};
-
-/**
- * Lookup a smithable from just an item id.
- * @param itemId
- */
-const findSmithableByItemId = (itemId: number): Smithable | null => {
-    return (
-        mapSmithablesToFlatArray(smithables).find(smithable => {
-            return smithable.item.itemId === itemId;
-        }) || null
-    );
-};
-
-/**
- * Check if the player is able to forge an item.
- */
-const canForge = (player: Player, smithable: Smithable): boolean => {
-    // In case the smithable doesn't exist.
-    if (!smithable) {
+export const canForge = (player: Player, smithable: Smithable): boolean => {
+    if (smithable.gate === 'darts' && !learnedDarts(player)) {
+        void player.sendMessage("You're not sure how to make darts yet.", true);
         return false;
     }
-
-    // Check if the player has the level required.
-    if (smithable.level > player.skills.getLevel(Skill.SMITHING)) {
-        const item = findItem(smithable.item.itemId);
-
-        if (!item) {
-            logger.error(`Could not find smithable item with id ${smithable.item.itemId}`);
-            return false;
+    // Claws are not on the screen until Death Plateau is done
+    if (smithable.gate === 'claws' && !knowsClaws(player)) {
+        return false;
+    }
+    if (barsHeld(player, smithable) < smithable.ingredient.amount) {
+        if (smithable.made) {
+            void player.sendMessage(`You don't have enough ${barName(smithable)} to make ${smithable.made}.`, true);
         }
-
-        player.sendMessage(`You have to be at least level ${smithable.level} to smith ${item.name}s.`, true);
         return false;
     }
-
-    // Check if the player has sufficient materials.
-    if (!hasMaterials(player, smithable)) {
-        const ingredient = findItem(smithable.ingredient.itemId);
-
-        if (!ingredient) {
-            logger.error(`Could not find smithable ingredient with id ${smithable.ingredient.itemId}`);
-            return false;
+    if (!player.skills.hasLevel(Skill.SMITHING, smithable.level)) {
+        if (smithable.levelFailure) {
+            void player.sendMessage(`You need a Smithing level of ${smithable.level} to make ${smithable.levelFailure}.`, true);
         }
-
-        player.sendMessage(`You don't have enough ${ingredient.name}s.`, true);
         return false;
     }
-
-    player.interfaceState.closeAllSlots();
-
     return true;
 };
 
-/**
- * Checks if the player has enough materials
- * @param player
- * @param smithable
- */
-const hasMaterials = (player: Player, smithable: Smithable) => {
-    return smithable.ingredient.amount <= player.inventory.findAll(smithable.ingredient.itemId).length;
-};
+/** Whether a product is on the screen for this player and bar. */
+const shown = (player: Player, product: string, metal: Metal): boolean =>
+    smithable(product, metal) !== null && (product !== 'claws' || knowsClaws(player));
 
 /**
- * Opens the forging interface, and loads the items.
- * @param details
+ * A bar on an anvil: the level the bar is worked from, then a hammer (Lost City 377's smithing_anvil_interface), then
+ * screen 312 with this bar's products, its labels coloured by the varps its scripts read.
  */
-const openForgingInterface: itemOnObjectActionHandler = details => {
-    const { player, item, object } = details;
-    const amountInInventory = player.inventory.findAll(item).length;
-
+export const openForgingInterface: itemOnObjectActionHandler = ({ player, item, object }) => {
     player.face(new Position(object.x, object.y));
 
-    // The player does not have a hammer.
-    if (!player.inventory.has(gameId('rs:hammer'))) {
-        player.sendMessage(`You need a hammer to work the metal with.`, true);
+    const metal = barMetals.get(item.itemId);
+    if (!metal) {
+        return;
+    }
+    const details = metalDetails[metal];
+    const level = player.skills.getLevel(Skill.SMITHING);
+
+    if (level < details.level) {
+        const name = (findItem(item.itemId)?.name ?? 'bar').toLowerCase();
+        void player.sendMessage(`You need a Smithing level of at least ${details.level} to work ${name}s.`, true);
+        return;
+    }
+    // Lost City's wording; OSRS has "You need a hammer in order to smith here." and 2006's awaits a source (NS-SM-6)
+    if (!player.hasItemInInventory(gameId('rs:hammer'))) {
+        void player.sendMessage('You need a hammer to work the metal with.', true);
         return;
     }
 
-    const barLevel = bars.get(item.itemId);
+    player.outgoingPackets.updateClientConfig(SMITHBARS_VARP, player.inventory.findAll(item.itemId).length);
+    player.outgoingPackets.updateClientConfig(MODIFIED_SMITH_VARP, details.modifiedLevel(level));
+    player.outgoingPackets.updateClientConfig(DARTS_LEARNED_VARP, learnedDarts(player) ? 1 : 0);
+    // Varp 262 lights the oil lantern frame's label; what set it in 2006 awaits a source
 
-    if (barLevel === undefined) {
-        logger.warn(`Could not find bar level for item id ${item.itemId}`);
+    player.interfaceState.openWidget(ANVIL_WIDGET, { slot: 'screen' });
+
+    for (const { containerId, size, slots } of screenContainers) {
+        const container = new ItemContainer(size);
+        container.setAll(
+            slots.map(product => (product && shown(player, product, metal) ? smithable(product, metal)!.item : null)),
+            false,
+        );
+        player.outgoingPackets.sendUpdateAllWidgetItems({ widgetId: ANVIL_WIDGET, containerId }, container);
+    }
+    for (const { layerId, product } of screenLayers) {
+        player.outgoingPackets.toggleWidgetVisibility(ANVIL_WIDGET, layerId, !shown(player, product, metal));
+    }
+};
+
+/** Make, Make 5, Make 10 on an item box; the fifth column's are "Make set", "Make 5 sets", "Make 10 sets". */
+const amounts: Record<string, number> = {
+    make: 1,
+    'make-set': 1,
+    'make-5': 5,
+    'make-5-sets': 5,
+    'make-10': 10,
+    'make-10-sets': 10,
+};
+
+const makeLink = ({ player, itemId, option }: { player: Player; itemId: number; option: string }): void => {
+    if (!player.interfaceState.findWidget(ANVIL_WIDGET)) {
         return;
     }
-
-    const bar = findItem(item.itemId);
-
-    if (barLevel === undefined || !bar) {
-        logger.error(`Could not find bar with id ${item.itemId}`);
+    const smithable = smithables.get(itemId);
+    const amount = amounts[option];
+    if (!smithable || !amount) {
         return;
     }
-
-    if (barLevel > player.skills.getLevel(Skill.SMITHING)) {
-        player.sendMessage(`You have to be at least level ${barLevel} to smith ${bar.name}s.`, true);
+    player.interfaceState.closeAllSlots();
+    if (!canForge(player, smithable)) {
         return;
     }
+    void forge(player, smithable, amount);
+};
 
-    player.outgoingPackets.updateClientConfig(210, amountInInventory);
-    player.outgoingPackets.updateClientConfig(211, player.skills.getLevel(Skill.SMITHING));
+/** Silver and gold bars on an anvil (Lost City 377, after a 2005 forum quote). */
+const furnaceBarOnAnvil: itemOnObjectActionHandler = ({ player }) => {
+    void dialogue([player], [player => [Emote.GENERIC, 'Perhaps I should use this in a furnace instead.']]);
+};
 
-    details.player.interfaceState.openWidget(widgets.anvil.widgetId, {
-        slot: 'screen',
-    });
+/** Dragon square shield: the two halves, Smithing 60 and a hammer (Lost City 377's make_dragon_sq). */
+export const DRAGON_SQUARE_LEVEL = 60;
+export const DRAGON_SQUARE_XP = 75;
+/** Lost City's `p_delay(6)` between the two mesboxes, after a video. */
+export const DRAGON_SQUARE_P_DELAY = 6;
 
-    const barWidgetItems = widgetItems.get(item.itemId);
-
-    if (barWidgetItems === undefined) {
-        logger.warn(`Could not find bar widget items for item id ${item.itemId}`);
+export const repairDragonSquare: itemOnObjectActionHandler = async ({ player, object }) => {
+    player.face(new Position(object.x, object.y));
+    const left = gameId('rs:shield_left_half');
+    const right = gameId('rs:shield_right_half');
+    if (!player.hasItemInInventory(left) || !player.hasItemInInventory(right)) {
+        void player.sendMessage('You need to find the other half of this shield in order to repair it.', true);
         return;
     }
-
-    barWidgetItems.forEach((items, containerId) => {
-        items.forEach((smithable, index) => {
-            player.outgoingPackets.sendUpdateSingleWidgetItem(
-                {
-                    widgetId: widgets.anvil.widgetId,
-                    containerId: containerId,
-                },
-                index,
-                smithable.item,
-            );
-        });
-    });
+    if (!player.skills.hasLevel(Skill.SMITHING, DRAGON_SQUARE_LEVEL)) {
+        void player.sendMessage(`You need a Smithing level of at least ${DRAGON_SQUARE_LEVEL} to repair this shield.`, true);
+        return;
+    }
+    if (!player.hasItemInInventory(gameId('rs:hammer'))) {
+        void player.sendMessage("You'll need a hammer if you want to attempt to repair this shield.", true);
+        return;
+    }
+    if (
+        !(await player.sendMessage(
+            "You set to work trying to fix the ancient shield. It's seen some heavy action and needs some serious work doing to it.",
+            true,
+        ))
+    ) {
+        return;
+    }
+    player.interfaceState.closeAllSlots();
+    swing(player);
+    await player.delayManager.scriptDelay(DRAGON_SQUARE_P_DELAY);
+    if (
+        !(await player.sendMessage(
+            "Even for an experienced armourer it is not an easy task, but eventually it is ready. You have restored the dragon square shield to it's former glory.",
+            true,
+        ))
+    ) {
+        return;
+    }
+    if (player.removeFirstItem(left) === -1 || player.removeFirstItem(right) === -1) {
+        return;
+    }
+    player.giveItem(gameId('rs:dragon_sq_shield'));
+    player.skills.addExp(Skill.SMITHING, DRAGON_SQUARE_XP);
 };
 
 export default {
@@ -218,47 +264,32 @@ export default {
     hooks: [
         {
             type: 'item_on_object',
-            itemIds: [...bars.keys()],
+            itemIds: [...barMetals.keys()],
             objectIds: anvilIds,
             walkTo: true,
-
             cancelOtherActions: true,
             handler: openForgingInterface,
         } as ItemOnObjectActionHook,
         {
+            type: 'item_on_object',
+            itemIds: furnaceBars,
+            objectIds: anvilIds,
+            walkTo: true,
+            handler: furnaceBarOnAnvil,
+        } as ItemOnObjectActionHook,
+        {
+            type: 'item_on_object',
+            itemIds: ['rs:shield_left_half', 'rs:shield_right_half'],
+            objectIds: anvilIds,
+            walkTo: true,
+            handler: repairDragonSquare,
+        } as ItemOnObjectActionHook,
+        {
             type: 'item_interaction',
-            itemIds: [...mapSmithableItemIdsToFlatArray(smithables)],
-            options: ['make', 'make-5', 'make-10'],
+            widgets: screenContainers.map(({ containerId }) => ({ widgetId: ANVIL_WIDGET, containerId })),
+            itemIds: [...smithables.keys()],
             cancelOtherActions: true,
-            handler: ({ player, itemId, option }) => {
-                const smithable = findSmithableByItemId(itemId);
-
-                if (!smithable) {
-                    logger.error(`Could not find smithable with item id ${itemId}`);
-                    player.sendMessage('Could not find smithable, please tell a dev.');
-                    return;
-                }
-
-                let wantedAmount = 0;
-
-                switch (option) {
-                    case 'make':
-                        wantedAmount = 1;
-                        break;
-                    case 'make-5':
-                        wantedAmount = 5;
-                        break;
-                    case 'make-10':
-                        wantedAmount = 10;
-                        break;
-                }
-
-                if (!canForge(player, smithable)) {
-                    return;
-                }
-
-                forge(player, smithable, wantedAmount);
-            },
+            handler: makeLink,
         } as ItemInteractionActionHook,
     ],
 };

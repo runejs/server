@@ -1,32 +1,43 @@
 import type { ButtonActionHook, buttonActionHandler } from '@engine/action/pipe/button.action';
-import type {
-    ObjectInteractionAction,
-    ObjectInteractionActionHook,
-    objectInteractionActionHandler,
-} from '@engine/action/pipe/object-interaction.action';
-import { findItem, widgets } from '@engine/config/config-handler';
+import type { ItemOnObjectActionHook, itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
+import type { ObjectInteractionActionHook, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { widgets } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import { questMap } from '@engine/plugins/loader';
+import { random } from '@engine/util/rng';
 import { colors } from '@engine/util/colors';
 import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { animationIds } from '@engine/world/config/animation-ids';
-import { objectIds } from '@engine/world/config/object-ids';
 import { soundIds } from '@engine/world/config/sound-ids';
-import { widgetButtonIds, widgetItems } from '@plugins/skills/smithing/smelting-constants';
+import { GOLD, IRON, furnaceIds, widgetButtonIds, widgetItems } from '@plugins/skills/smithing/smelting-constants';
 import { take } from 'rxjs/operators';
+import { waitFromScript } from './script-wait';
 import type { Bar, Smeltable } from './smelting-types';
 
 /**
- * One bar every three ticks.
+ * The ores go in with the furnace animation, its sound and a message; four ticks later the bar comes out with the
+ * animation again and a second message; the next bar's ores go in the tick after. So a bar every five ticks:
+ * cap75 t16722/16726/16727/16731/16732/16736, cap572 t395/399, cap1104 t25077/25081, and Lost City 377's
+ * `p_delay(3)` for the first bar.
  */
-export const SMELT_CYCLE_TICKS = 3;
+export const SMELT_PRODUCT_TICKS = 4;
+export const SMELT_NEXT_TICKS = 1;
 
-const hasMaterials = (player: Player, smeltable: Smeltable): boolean =>
-    smeltable.bar.ingredients.every(item => {
-        const itemIndex = player.inventory.findIndex(item);
-        return itemIndex !== -1 && player.inventory.amountInStack(itemIndex) >= item.amount;
-    });
+/** Ring of forging: an iron bar never fails while it is worn, and it melts after 140 (Lost City 377, OSRS wiki). */
+export const RING_OF_FORGING_CHARGES = 140;
+const RING_OF_FORGING = gameId('rs:ring_of_forging');
+const RING_OF_FORGING_USED = 'ringOfForging';
+
+/** Goldsmith gauntlets: a gold bar gives 56.2 instead of 22.5 while they are worn (OSRS wiki 2023, Lost City ×2.5). */
+export const GOLDSMITH_GAUNTLETS_GOLD_XP = 56.2;
+const GOLDSMITH_GAUNTLETS = gameId('rs:goldsmith_gauntlet');
+
+const wears = (player: Player, slot: 'ring' | 'hands', itemId: number): boolean => player.getEquippedItem(slot)?.itemId === itemId;
+
+const hasMaterials = (player: Player, bar: Bar): boolean =>
+    bar.ingredients.every(item => player.inventory.findAll(item.itemId).length >= item.amount);
 
 /**
  * Whether the player has the quest a bar needs behind them. Only blurite has one: the 2006 skill guide has it
@@ -37,75 +48,134 @@ export const questAllows = (player: Player, bar: Bar): boolean =>
     !bar.quest || player.quests.some(quest => quest.questId === bar.quest && quest.complete);
 
 /**
- * Bar after bar, three ticks apart, until the asked-for amount is made, the ore runs out, or something interrupts
- * the player.
+ * A worn ring of forging takes the iron bar's chance away and spends a charge; the last charge melts it. Lost City
+ * 377's lose_charge_ring_of_forging, the charges counted on the player.
+ */
+const spendRingOfForging = (player: Player): void => {
+    const used =
+        (typeof player.savedMetadata[RING_OF_FORGING_USED] === 'number' ? (player.savedMetadata[RING_OF_FORGING_USED] as number) : 0) + 1;
+    if (used < RING_OF_FORGING_CHARGES) {
+        player.savedMetadata[RING_OF_FORGING_USED] = used;
+        return;
+    }
+    player.savedMetadata[RING_OF_FORGING_USED] = 0;
+    player.equipment.remove(player.equipment.items.findIndex(item => item?.itemId === RING_OF_FORGING));
+    player.equipmentChanged();
+    player.sendMessage('Your Ring of Forging has melted.');
+};
+
+/**
+ * The ores out and the bar in: iron fails half the time without a ring of forging ("The ore is too impure and you
+ * fail to refine it.", the ore lost and no experience), as the OSRS wiki and Lost City 377 have it.
+ */
+const retrieveBar = (player: Player, bar: Bar): void => {
+    for (const item of bar.ingredients) {
+        for (let i = 0; i < item.amount; i++) {
+            player.removeFirstItem(item.itemId);
+        }
+    }
+
+    if (bar === IRON) {
+        if (wears(player, 'ring', RING_OF_FORGING)) {
+            spendRingOfForging(player);
+        } else if (random() < 0.5) {
+            player.sendMessage('The ore is too impure and you fail to refine it.');
+            return;
+        }
+    }
+
+    const experience = bar === GOLD && wears(player, 'hands', GOLDSMITH_GAUNTLETS) ? GOLDSMITH_GAUNTLETS_GOLD_XP : bar.experience;
+    player.skills.addExp(Skill.SMITHING, experience);
+    player.giveItem(bar.barId);
+    if (bar.productMessage) {
+        player.sendMessage(bar.productMessage);
+    }
+};
+
+/**
+ * Bar after bar, five ticks apart, until the asked-for amount is made, the ore runs out, or something interrupts
+ * the player. The first bar refuses with a mesbox: the level first, then the ores (Lost City 377's smelt_ore).
  */
 export const smelt = async (player: Player, smeltable: Smeltable, amount: number): Promise<void> => {
     const { bar } = smeltable;
-    const barItem = findItem(bar.barId);
-    if (!barItem) {
-        player.sendMessage(`Could not find item with id ${bar.barId}. Please tell a dev.`);
-        return;
-    }
 
     if (!questAllows(player, bar)) {
-        player.sendMessage(
-            `You need to complete ${questMap[bar.quest!]?.name ?? 'a quest'} to smelt ${barItem.name.toLowerCase()}s.`,
-            true,
-        );
+        // Awaiting a source (review NS-SM-2): the wording of this refusal is our own
+        void player.sendMessage(`You need to complete ${questMap[bar.quest!]?.name ?? 'a quest'} to smelt blurite bars.`, true);
         return;
     }
 
     for (let smelted = 0; smelted < amount; smelted++) {
-        if (!hasMaterials(player, smeltable)) {
-            player.sendMessage(`You don't have enough ${barItem.name.toLowerCase()}.`, true);
-            break;
-        }
-
         if (!player.skills.hasLevel(Skill.SMITHING, bar.requiredLevel)) {
-            player.sendMessage(`You need a smithing level of ${bar.requiredLevel} to smelt ${barItem.name.toLowerCase()}s.`, true);
-            break;
-        }
-
-        for (const item of bar.ingredients) {
-            for (let i = 0; i < item.amount; i++) {
-                player.removeFirstItem(item.itemId);
+            if (bar.levelFailure) {
+                void player.sendMessage(bar.levelFailure, true);
             }
+            return;
         }
 
-        player.giveItem(bar.barId);
-        player.skills.addExp(Skill.SMITHING, bar.experience);
+        if (!hasMaterials(player, bar)) {
+            // A batch that runs out of ore stops without a word, and a one-ore bar's refusal awaits a source
+            // (Lost City has none; review SM-8)
+            if (smelted === 0 && bar.processFailure) {
+                void player.sendMessage(bar.processFailure, true);
+            }
+            return;
+        }
+
         player.playAnimation(animationIds.smelting);
         player.outgoingPackets.playSound(soundIds.smelting);
+        if (bar.processMessage) {
+            player.sendMessage(bar.processMessage);
+        }
+
+        try {
+            // The first bar's wait counts from the tick the link was played in
+            await (smelted === 0
+                ? waitFromScript(player, SMELT_PRODUCT_TICKS)
+                : player.tickQueue.requestTicks({ ticks: SMELT_PRODUCT_TICKS, type: QueueType.WEAK }));
+        } catch {
+            return;
+        }
+
+        if (!hasMaterials(player, bar)) {
+            return;
+        }
+        // The animation starts again as the bar comes out, failed or not (cap75 t16726, cap1102 t4236)
+        player.playAnimation(animationIds.smelting);
+        retrieveBar(player, bar);
 
         if (smelted + 1 < amount) {
             try {
-                await player.tickQueue.requestTicks({ ticks: SMELT_CYCLE_TICKS, type: QueueType.WEAK });
+                await player.tickQueue.requestTicks({ ticks: SMELT_NEXT_TICKS, type: QueueType.WEAK });
             } catch {
-                break;
+                return;
             }
         }
     }
 };
 
-export const openSmeltingInterface: objectInteractionActionHandler = details => {
-    details.player.interfaceState.openWidget(widgets.furnace.widgetId, {
+export const openSmeltingInterface: objectInteractionActionHandler = ({ player }) => {
+    player.interfaceState.openWidget(widgets.furnace.widgetId, {
         slot: 'chatbox',
     });
-    loadSmeltingInterface(details);
+    loadSmeltingInterface(player);
 };
 
-// We need to tell the widget what the bars actually look like.
-const loadSmeltingInterface = (details: ObjectInteractionAction) => {
-    // Send the items to the widget.
+/**
+ * Each bar's model: the cache gives all nine the plain bar model (2408) without its metal's colours. Every title but
+ * blurite's is coloured by the cache's own script (red until the Smithing level passes the bar's); blurite's has none,
+ * so it is coloured here by its level and quest (what the 2006 server sent for it awaits a source, NS-SM-2).
+ */
+const loadSmeltingInterface = (player: Player): void => {
     widgetItems.forEach(item => {
-        details.player.outgoingPackets.setItemOnWidget(widgets.furnace.widgetId, item.slot.modelId, item.bar.barId, 125);
-        // Red for a bar the player cannot smelt yet: the level, or the quest it needs
-        const canSmelt = details.player.skills.hasLevel(Skill.SMITHING, item.bar.requiredLevel) && questAllows(details.player, item.bar);
-        details.player.modifyWidget(widgets.furnace.widgetId, {
-            childId: item.slot.titleId,
-            textColor: canSmelt ? colors.black : colors.red,
-        });
+        player.outgoingPackets.setItemOnWidget(widgets.furnace.widgetId, item.slot.modelId, item.bar.barId, 125);
+        if (item.bar.quest) {
+            const canSmelt = player.skills.hasLevel(Skill.SMITHING, item.bar.requiredLevel) && questAllows(player, item.bar);
+            player.modifyWidget(widgets.furnace.widgetId, {
+                childId: item.slot.titleId,
+                textColor: canSmelt ? colors.black : colors.red,
+            });
+        }
     });
 };
 
@@ -117,16 +187,14 @@ export const buttonClicked: buttonActionHandler = details => {
     }
 
     const smeltable = widgetButtonIds.get(details.buttonId);
-
     if (!smeltable) {
-        details.player.sendMessage(`Could not find smeltable for button id ${details.buttonId}. Please tell a dev.`);
         return;
     }
 
     details.player.interfaceState.closeAllSlots();
 
     if (!smeltable.takesInput) {
-        smelt(details.player, smeltable, smeltable.count);
+        void smelt(details.player, smeltable, smeltable.count);
         return;
     }
 
@@ -134,7 +202,7 @@ export const buttonClicked: buttonActionHandler = details => {
         interruptedSubscription.unsubscribe();
         numericInputSubscription.unsubscribe();
 
-        smelt(details.player, smeltable, number);
+        void smelt(details.player, smeltable, number);
     });
 
     const interruptedSubscription = details.player.interrupted$.pipe(take(1)).subscribe(() => {
@@ -144,12 +212,64 @@ export const buttonClicked: buttonActionHandler = details => {
     details.player.outgoingPackets.showNumberInputDialogue();
 };
 
+/** Cannonballs: Smithing 35 and an ammo mould (Lost City 377's smelt_cannonballs, its OSRS refusals). */
+export const CANNONBALL_LEVEL = 35;
+/** 22 Jun 2005: "The experience received when smelting cannonballs was reduced from 37.5 to 25.6 xp." (RS wiki). */
+export const CANNONBALL_XP = 25.6;
+/**
+ * The `p_delay`s between the four steps of a casting, as Lost City 377 has them (T, T+5, T+6, T+9, the player held
+ * throughout). Lost City notes the first is two ticks shorter in OSRS; the 2006 spacing awaits a source (review
+ * NS-SM-4), as does whether a casting repeats.
+ */
+export const CANNONBALL_P_DELAYS = [4, 0, 2] as const;
+const PICK_UP_ANIMATION = 827;
+
+/**
+ * A steel bar used on a furnace with an ammo mould held: the bar heated, poured, cooled and four cannonballs taken
+ * from the mould.
+ */
+export const smeltCannonballs: itemOnObjectActionHandler = async ({ player }) => {
+    if (!player.skills.hasLevel(Skill.SMITHING, CANNONBALL_LEVEL)) {
+        player.sendMessage(`You need a Smithing level of ${CANNONBALL_LEVEL} to make cannonballs.`);
+        return;
+    }
+    if (!player.hasItemInInventory(gameId('rs:ammo_mould'))) {
+        player.sendMessage('You need a cannonball mould to make cannonballs.');
+        return;
+    }
+    if (!player.hasItemInInventory(gameId('rs:steel_bar'))) {
+        return;
+    }
+
+    player.sendMessage('You heat the steel bar into a liquid state.');
+    player.playAnimation(animationIds.smelting);
+    player.outgoingPackets.playSound(soundIds.smelting);
+    await player.delayManager.scriptDelay(CANNONBALL_P_DELAYS[0]);
+    player.sendMessage('You pour the molten metal into your cannonball mould.');
+    player.playAnimation(PICK_UP_ANIMATION);
+    await player.delayManager.scriptDelay(CANNONBALL_P_DELAYS[1]);
+    player.sendMessage('The molten metal cools slowly to form 4 cannonballs.');
+    await player.delayManager.scriptDelay(CANNONBALL_P_DELAYS[2]);
+    player.playAnimation(PICK_UP_ANIMATION);
+    player.sendMessage('You remove the cannonballs from the mould.');
+    if (player.removeFirstItem(gameId('rs:steel_bar')) === -1) {
+        return;
+    }
+    player.giveItem({ itemId: gameId('rs:cannonball'), amount: 4 });
+    player.skills.addExp(Skill.SMITHING, CANNONBALL_XP);
+};
+
+/** Elemental ore on any other furnace (Lost City 377's furnace use). */
+const elementalOre: itemOnObjectActionHandler = ({ player }) => {
+    player.sendMessage('This furnace is not hot enough to smelt elemental ore.');
+};
+
 export default {
     pluginId: 'rs:smelting',
     hooks: [
         {
             type: 'object_interaction',
-            objectIds: [objectIds.furnace, 'rs:object/11666'],
+            objectIds: furnaceIds,
             options: ['smelt'],
             walkTo: true,
             handler: openSmeltingInterface,
@@ -160,5 +280,19 @@ export default {
             buttonIds: Array.from(widgetButtonIds.keys()),
             handler: buttonClicked,
         } as ButtonActionHook,
+        {
+            type: 'item_on_object',
+            objectIds: furnaceIds,
+            itemIds: 'rs:steel_bar',
+            walkTo: true,
+            handler: smeltCannonballs,
+        } as ItemOnObjectActionHook,
+        {
+            type: 'item_on_object',
+            objectIds: furnaceIds,
+            itemIds: 'rs:elemental_ore',
+            walkTo: true,
+            handler: elementalOre,
+        } as ItemOnObjectActionHook,
     ],
 };
