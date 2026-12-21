@@ -40,6 +40,8 @@ describe('woodcutting', () => {
      */
     const AXE_FOR_TREE: Record<string, number> = {
         Tree: AXE_ITEM.bronze,
+        // The burnt dead tree, for its charcoal
+        'Dead tree': AXE_ITEM.bronze,
         'Achey Tree': AXE_ITEM.iron,
         Oak: AXE_ITEM.black,
         Willow: AXE_ITEM.mithril,
@@ -103,7 +105,16 @@ describe('woodcutting', () => {
                 await player.camera('up', 45);
             }
 
-            found = PlayerChannel.find(await player.look(), tree.name);
+            // The tree spawned for the scene, where the map has others of its name nearby (dead trees)
+            const seen = await player.look();
+            found =
+                seen.entities.find(
+                    entity =>
+                        entity.type === 'object' &&
+                        entity.id === firstObject(tree) &&
+                        entity.at.x === TREE_AT.x &&
+                        entity.at.y === TREE_AT.y,
+                ) ?? PlayerChannel.find(seen, tree.name);
             click = await player.click(found!.ref, chopOption(tree));
             swing = await time.until({
                 observation: 'message.ReceiveChatboxMessage',
@@ -667,7 +678,8 @@ describe('woodcutting', () => {
             expect(refusal?.message).toContain('"Chop" not offered');
         });
 
-        it('is told by the game that it has no axe', () => {
+        it('is told by the game that it has no axe, in both lines', () => {
+            expect(chat).toContain('You need an axe to chop down this tree.');
             expect(chat).toContain('You do not have an axe which you have the woodcutting level to use.');
         });
     });

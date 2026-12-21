@@ -1,0 +1,170 @@
+{
+    "___source": "Firemaking as Lost City 377's skill_firemaking (2004 behaviour carried over) where OSRS is silent, the OSRS recordings where they show it (review firemaking checklist FM-1..FM-21): a log is lit where no interactive loc stands, the tile is open and it lies in no bank (bankZones: Lost City's bank_zones.dbrow, from and to inclusive, levels between). The first attempt animates 733 with tinderbox_strike and 'You attempt to light the logs.'; stat_random(firemaking, 64, 512) three ticks on, then every four; on success the player steps west, east, south or north, and a tick on the fire 2732 burns 100-199 ticks with 'The fire catches and the logs begin to burn.' and fire_lit; ashes stay 100 ticks after. The roll and its pace are Lost City's only (review NS-FM-4, with research).",
+    "bankZones": [
+        {
+            "place": "varrock east bank",
+            "from": [3253, 3425, 0],
+            "to": [3253, 3427, 0]
+        },
+        {
+            "place": "varrock east bank",
+            "from": [3250, 3416, 0],
+            "to": [3257, 3424, 1]
+        },
+        {
+            "place": "varrock west bank",
+            "from": [3180, 3433, 0],
+            "to": [3190, 3447, 1]
+        },
+        {
+            "place": "al kharid bank",
+            "from": [3265, 3161, 0],
+            "to": [3272, 3173, 0]
+        },
+        {
+            "place": "draynor bank",
+            "from": [3088, 3240, 0],
+            "to": [3097, 3246, 0]
+        },
+        {
+            "place": "falador east bank",
+            "from": [3011, 3357, 0],
+            "to": [3014, 3358, 0]
+        },
+        {
+            "place": "falador east bank",
+            "from": [3009, 3353, 0],
+            "to": [3021, 3356, 0]
+        },
+        {
+            "place": "falador west bank",
+            "from": [2945, 3366, 0],
+            "to": [2947, 3373, 0]
+        },
+        {
+            "place": "falador west bank",
+            "from": [2948, 3366, 0],
+            "to": [2949, 3369, 0]
+        },
+        {
+            "place": "out of bounds falador west bank",
+            "from": [2946, 3362, 0],
+            "to": [2948, 3365, 0]
+        },
+        {
+            "place": "out of bounds falador west bank",
+            "from": [2945, 3359, 0],
+            "to": [2948, 3361, 0]
+        },
+        {
+            "place": "upstairs falador west bank",
+            "from": [2945, 3362, 1],
+            "to": [2949, 3369, 1]
+        },
+        {
+            "place": "edgeville bank",
+            "from": [3091, 3488, 0],
+            "to": [3098, 3499, 0]
+        },
+        {
+            "place": "seers bank",
+            "from": [2721, 3490, 0],
+            "to": [2730, 3497, 1]
+        },
+        {
+            "place": "seers bank",
+            "from": [2724, 3487, 0],
+            "to": [2727, 3489, 0]
+        },
+        {
+            "place": "catherby bank",
+            "from": [2806, 3438, 0],
+            "to": [2812, 3445, 0]
+        },
+        {
+            "place": "yanille bank",
+            "from": [2609, 3088, 0],
+            "to": [2616, 3097, 0]
+        },
+        {
+            "place": "ardougne west bank",
+            "from": [2612, 3335, 0],
+            "to": [2614, 3335, 0]
+        },
+        {
+            "place": "ardougne west bank",
+            "from": [2619, 3335, 0],
+            "to": [2621, 3335, 0]
+        },
+        {
+            "place": "ardougne west bank",
+            "from": [2612, 3330, 0],
+            "to": [2621, 3334, 0]
+        },
+        {
+            "place": "ardougne east bank",
+            "from": [2649, 3280, 0],
+            "to": [2658, 3287, 2]
+        },
+        {
+            "place": "shilo village bank",
+            "from": [2843, 2952, 0],
+            "to": [2845, 2955, 0]
+        },
+        {
+            "place": "shilo village bank",
+            "from": [2846, 2953, 0],
+            "to": [2858, 2955, 0]
+        },
+        {
+            "place": "shilo village bank",
+            "from": [2859, 2952, 0],
+            "to": [2861, 2955, 0]
+        },
+        {
+            "place": "shilo village bank",
+            "from": [2850, 2951, 0],
+            "to": [2854, 2957, 0]
+        },
+        {
+            "place": "shilo village bank",
+            "from": [2843, 2951, 1],
+            "to": [2861, 2957, 1]
+        },
+        {
+            "place": "gnome stronghold bank",
+            "from": [2443, 3415, 1],
+            "to": [2448, 3434, 1]
+        },
+        {
+            "place": "gnome stronghold tree banks",
+            "from": [2440, 3416, 1],
+            "to": [2453, 3496, 1]
+        },
+        {
+            "place": "mage arena bank",
+            "from": [2529, 4711, 0],
+            "to": [2546, 4723, 0]
+        },
+        {
+            "place": "shantay pass bank",
+            "from": [3308, 3119, 0],
+            "to": [3309, 3121, 0]
+        },
+        {
+            "place": "fishing guild bank",
+            "from": [2586, 3418, 0],
+            "to": [2587, 3422, 0]
+        },
+        {
+            "place": "zanaris",
+            "from": [3148, 9573, 0],
+            "to": [3155, 9582, 0]
+        },
+        {
+            "place": "duel arena bank",
+            "from": [3380, 3267, 0],
+            "to": [3384, 3271, 0]
+        }
+    ]
+}
