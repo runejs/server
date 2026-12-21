@@ -33,6 +33,7 @@ describe('a cutscene', () => {
     const DOORWAY = { x: 2758, y: 3503 };
     const SHOUT = 'The Grail. Now.';
     const LINE = 'You are no knight of mine.';
+    const AFTER_CLICK = 'Begone!';
 
     const cutscene = Cutscene.parse({
         id: 'harness_knight',
@@ -55,6 +56,9 @@ describe('a cutscene', () => {
             { at: 9, groundItem: { add: { item: 'rs:holy_grail', at: { x: 2757, y: 3500 } } } },
             { at: 10, actor: 'player', say: 'Never.', face: 'knight' },
             { at: 11, dialogue: [{ who: 'npc', actor: 'merlin', emote: 'ANGRY', text: LINE }] },
+            // On the dialogue's tick, after it: played on the click's own tick, as a script resumes on it (Lost City
+            // engine-377 network/game/client/handler/ResumePauseButtonHandler.ts:7-12)
+            { at: 11, actor: 'player', say: AFTER_CLICK },
             { at: 12, actor: 'knight', run: [{ x: 2758, y: 3506 }], ticks: 3 },
             { at: 12, groundItem: { remove: { item: 'rs:holy_grail', at: { x: 2757, y: 3500 } } } },
             { at: 13, object: { remove: { id: TABLE, at: { x: 2756, y: 3501 } } } },
@@ -148,7 +152,26 @@ describe('a cutscene', () => {
         }
         seen.clockHeldByDialogue = clock === clockAtDialogue;
         seen.knightStillDuringDialogue = await knightTile(player);
+        seen.saidBeforeClick = (await player.look(0)).chat.some(line => line.text === AFTER_CLICK);
+        // The world tick the click closes the chatbox on, and the tick and cutscene clock the next step plays on
+        let closedOn = -1;
+        const closing = owner.interfaceState.closed.subscribe(() => {
+            if (closedOn === -1) {
+                closedOn = scene.world.currentTick;
+            }
+        });
+        const overhead = owner.overhead.bind(owner);
+        let saidOn: { tick: number; clock: number } | null = null;
+        const saying = jest.spyOn(owner, 'overhead').mockImplementation((text: string) => {
+            saidOn ??= { tick: scene.world.currentTick, clock };
+            overhead(text);
+        });
         await chat.click('Click here to continue');
+        await step('Merlin is gone from the chatbox and the player says "Begone!"');
+        closing.unsubscribe();
+        saying.mockRestore();
+        seen.afterClick = { closedOn, saidOn };
+        seen.saidAfterClick = (await player.look(0)).chat.some(line => line.text === AFTER_CLICK);
 
         await untilClock(14, () => 'the knight runs back north; the table and the grail are gone');
         const after = await player.look(8);
@@ -233,6 +256,14 @@ describe('a cutscene', () => {
     it('stops its clock while a dialogue waits', () => {
         expect(seen.clockHeldByDialogue).toBe(true);
         expect(seen.knightStillDuringDialogue).toEqual({ x: 2758, y: 3501 });
+    });
+
+    it("plays the dialogue tick's later steps on the click's own tick, not a tick after", () => {
+        expect(seen.saidBeforeClick).toBe(false);
+        const { closedOn, saidOn } = seen.afterClick as { closedOn: number; saidOn: { tick: number; clock: number } | null };
+        expect(closedOn).toBeGreaterThan(0);
+        expect(saidOn).toEqual({ tick: closedOn, clock: 11 });
+        expect(seen.saidAfterClick).toBe(true);
     });
 
     it('is seen by nobody else', () => {

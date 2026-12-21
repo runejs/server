@@ -20,8 +20,6 @@ export interface Food {
     lumbridge?: CookingOdds;
     gauntlets?: CookingOdds;
     messages?: {
-        cookingFire?: string | null;
-        cookingRange?: string | null;
         cooked?: string | null;
         burnt?: string | null;
         notOnFire?: string;
@@ -95,12 +93,19 @@ export const cookingRefusal = (food: Food, source: CookingSource, level: number,
         return "You can't cook that.";
     }
     if (level < (food.level ?? 1)) {
-        return `You need a Cooking level of ${food.level} to cook ${cookedName.toLowerCase()}.`;
+        // Recorded: 'You need a Cooking level of 80 to cook a shark.' (r224_234/cap3270)
+        return `You need a Cooking level of ${food.level} to cook ${withArticle(cookedName.toLowerCase())}.`;
     }
     return null;
 };
 
-/** The lines a food is cooked with: as it goes on, and after (null for none). */
+/** 'a shark', 'an anchovy', 'some shrimps': the article the cooking lines put before a food. */
+const withArticle = (name: string): string => (name.endsWith('s') ? `some ${name}` : /^[aeiou]/.test(name) ? `an ${name}` : `a ${name}`);
+
+/**
+ * The lines a food is cooked with: none as it goes on (the recordings show only the result), and after it the
+ * food's own line or 'You successfully cook a shark.' / 'You accidentally burn the shark.' (cap559, cap1102).
+ */
 export const cookingLines = (
     food: Food,
     source: CookingSource,
@@ -109,11 +114,8 @@ export const cookingLines = (
     const name = cookedName.toLowerCase();
     const pick = (line: string | null | undefined, fallback: string): string | null => (line === undefined ? fallback : line);
     return {
-        cooking:
-            source === 'fire'
-                ? pick(food.messages?.cookingFire, `You cook the ${name} on the fire...`)
-                : pick(food.messages?.cookingRange, `You put the ${name} on the stove.`),
-        cooked: pick(food.messages?.cooked, `The ${name} is now nicely cooked.`),
+        cooking: null,
+        cooked: pick(food.messages?.cooked, `You successfully cook ${withArticle(name)}.`),
         burnt: pick(food.messages?.burnt, `You accidentally burn the ${name}.`),
     };
 };

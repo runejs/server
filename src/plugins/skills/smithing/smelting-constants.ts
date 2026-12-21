@@ -2,6 +2,18 @@ import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { Bar, Smeltable } from '@plugins/skills/smithing/smelting-types';
 
+/**
+ * Every loc the 435 cache gives a "Smelt" option: Furnace 2781, 4304, 4305, 6189, 11010, 11666, 12100, 12809, 18497,
+ * the Lava forge 9390 and the Small furnace 14921.
+ */
+export const furnaceIds: number[] = [2781, 4304, 4305, 6189, 9390, 11010, 11666, 12100, 12809, 14921, 18497];
+
+/*
+ * Levels, ores and experience from the OSRS wiki's Smithing table (rev. 14 Mar 2023) and Lost City 377's
+ * smelting.struct, which agree; the messages are Lost City's, and the OSRS captures (cap75, cap572, cap1104) say the
+ * same where they have them.
+ */
+
 const BRONZE: Bar = {
     barId: gameId('rs:bronze_bar'),
     requiredLevel: 1,
@@ -10,8 +22,16 @@ const BRONZE: Bar = {
         { itemId: gameId('rs:copper_ore'), amount: 1 },
         { itemId: gameId('rs:tin_ore'), amount: 1 },
     ],
+    levelFailure: 'You need a Smithing level of 1 to smelt a bronze bar.',
+    processFailure: 'You need at least 1 Copper ore and 1 Tin ore to smelt a bronze bar.',
+    processMessage: 'You smelt the copper and tin together in the furnace.',
+    productMessage: 'You retrieve a bar of bronze.',
 };
 
+/**
+ * Blurite was released on 31 Jul 2006 with The Knight's Sword's rework. Its level (8 by the 2006 skill guide, 13 by
+ * the OSRS wiki) and every message of it await a source (review NS-SM-2), as does the refusal before the quest.
+ */
 const BLURITE: Bar = {
     barId: gameId('rs:blurite_bar'),
     quest: 'rs:the_knights_sword',
@@ -20,18 +40,24 @@ const BLURITE: Bar = {
     ingredients: [{ itemId: gameId('rs:blurite_ore'), amount: 1 }],
 };
 
-const IRON: Bar = {
+export const IRON: Bar = {
     barId: gameId('rs:iron_bar'),
     requiredLevel: 15,
     experience: 12.5,
     ingredients: [{ itemId: gameId('rs:iron_ore'), amount: 1 }],
+    levelFailure: 'You need a Smithing level of 15 to smelt an iron bar.',
+    processMessage: 'You smelt the iron in the furnace.',
+    productMessage: 'You retrieve a bar of iron.',
 };
 
 const SILVER: Bar = {
     barId: gameId('rs:silver_bar'),
     requiredLevel: 20,
-    experience: 13.6,
+    experience: 13.7,
     ingredients: [{ itemId: gameId('rs:silver_ore'), amount: 1 }],
+    levelFailure: 'You need a Smithing level of 20 to smelt a silver bar.',
+    processMessage: 'You place a lump of silver in the furnace.',
+    productMessage: 'You retrieve a bar of silver from the furnace.',
 };
 
 const STEEL: Bar = {
@@ -42,13 +68,20 @@ const STEEL: Bar = {
         { itemId: gameId('rs:iron_ore'), amount: 1 },
         { itemId: gameId('rs:coal'), amount: 2 },
     ],
+    levelFailure: 'You need a Smithing level of 30 to smelt a steel bar.',
+    processFailure: 'You need at least 1 Iron ore and 2 Coal to smelt a steel bar.',
+    processMessage: 'You place the iron and two heaps of coal into the furnace.',
+    productMessage: 'You retrieve a bar of steel.',
 };
 
-const GOLD: Bar = {
+export const GOLD: Bar = {
     barId: gameId('rs:gold_bar'),
     requiredLevel: 40,
     experience: 22.5,
     ingredients: [{ itemId: gameId('rs:gold_ore'), amount: 1 }],
+    levelFailure: 'You need a Smithing level of 40 to smelt a gold bar.',
+    processMessage: 'You place a lump of gold in the furnace.',
+    productMessage: 'You retrieve a bar of gold from the furnace.',
 };
 
 const MITHRIL: Bar = {
@@ -59,6 +92,10 @@ const MITHRIL: Bar = {
         { itemId: gameId('rs:mithril_ore'), amount: 1 },
         { itemId: gameId('rs:coal'), amount: 4 },
     ],
+    levelFailure: 'You need a Smithing level of 50 to smelt a mithril bar.',
+    processFailure: 'You need at least 1 Mithril ore and 4 Coal to smelt a mithril bar.',
+    processMessage: 'You place the mithril and four heaps of coal into the furnace.',
+    productMessage: 'You retrieve a bar of mithril.',
 };
 
 const ADAMANTITE: Bar = {
@@ -69,9 +106,13 @@ const ADAMANTITE: Bar = {
         { itemId: gameId('rs:adamantite_ore'), amount: 1 },
         { itemId: gameId('rs:coal'), amount: 6 },
     ],
+    levelFailure: 'You need a Smithing level of 70 to smelt an adamantite bar.',
+    processFailure: 'You need at least 1 Adamantite ore and 6 Coal to smelt an adamantite bar.',
+    processMessage: 'You place the adamantite and six heaps of coal into the furnace.',
+    productMessage: 'You retrieve a bar of adamantite.',
 };
 
-const RUNEITE: Bar = {
+const RUNITE: Bar = {
     barId: gameId('rs:runite_bar'),
     requiredLevel: 85,
     experience: 50,
@@ -79,57 +120,34 @@ const RUNEITE: Bar = {
         { itemId: gameId('rs:runite_ore'), amount: 1 },
         { itemId: gameId('rs:coal'), amount: 8 },
     ],
+    levelFailure: 'You need a Smithing level of 85 to smelt a runite bar.',
+    processFailure: 'You need at least 1 Runite ore and 8 Coal to smelt a runite bar.',
+    processMessage: 'You place the runite and eight heaps of coal into the furnace.',
+    productMessage: 'You retrieve a bar of runite.',
 };
 
-export const widgetItems = [
-    { slot: widgets.furnace.slots.slot1, bar: BLURITE },
-    { slot: widgets.furnace.slots.slot2, bar: IRON },
-    { slot: widgets.furnace.slots.slot3, bar: SILVER },
-    { slot: widgets.furnace.slots.slot4, bar: STEEL },
-    { slot: widgets.furnace.slots.slot5, bar: GOLD },
-    { slot: widgets.furnace.slots.slot6, bar: MITHRIL },
-    { slot: widgets.furnace.slots.slot7, bar: ADAMANTITE },
-    { slot: widgets.furnace.slots.slot8, bar: RUNEITE },
-];
+/**
+ * Screen 311's nine bars in its own order, each with its model child and its title, the last of its four links.
+ */
+export const smeltingBars: Bar[] = [BRONZE, BLURITE, IRON, SILVER, STEEL, GOLD, MITHRIL, ADAMANTITE, RUNITE];
+
+export const widgetItems = smeltingBars.map((bar, index) => ({
+    slot: widgets.furnace.slots[`slot${index}` as keyof typeof widgets.furnace.slots],
+    bar,
+}));
 
 /**
- * Defines the widget button ids.
+ * Screen 311's links, four to a bar from child 13: "Smelt X", "Smelt 10", "Smelt 5", "Smelt 1" (the cache's
+ * own option texts).
  */
-export const widgetButtonIds: Map<number, Smeltable> = new Map<number, Smeltable>([
-    [16, { takesInput: false, count: 1, bar: BRONZE }],
-    [15, { takesInput: false, count: 5, bar: BRONZE }],
-    [14, { takesInput: false, count: 10, bar: BRONZE }],
-    [13, { takesInput: true, count: 0, bar: BRONZE }],
-    [20, { takesInput: false, count: 1, bar: BLURITE }],
-    [19, { takesInput: false, count: 5, bar: BLURITE }],
-    [18, { takesInput: false, count: 10, bar: BLURITE }],
-    [17, { takesInput: true, count: 0, bar: BLURITE }],
-    [24, { takesInput: false, count: 1, bar: IRON }],
-    [23, { takesInput: false, count: 5, bar: IRON }],
-    [22, { takesInput: false, count: 10, bar: IRON }],
-    [21, { takesInput: true, count: 0, bar: IRON }],
-    [28, { takesInput: false, count: 1, bar: SILVER }],
-    [27, { takesInput: false, count: 5, bar: SILVER }],
-    [26, { takesInput: false, count: 10, bar: SILVER }],
-    [25, { takesInput: true, count: 0, bar: SILVER }],
-    [32, { takesInput: false, count: 1, bar: STEEL }],
-    [31, { takesInput: false, count: 5, bar: STEEL }],
-    [30, { takesInput: false, count: 10, bar: STEEL }],
-    [29, { takesInput: true, count: 0, bar: STEEL }],
-    [36, { takesInput: false, count: 1, bar: GOLD }],
-    [35, { takesInput: false, count: 5, bar: GOLD }],
-    [34, { takesInput: false, count: 10, bar: GOLD }],
-    [33, { takesInput: true, count: 0, bar: GOLD }],
-    [40, { takesInput: false, count: 1, bar: MITHRIL }],
-    [39, { takesInput: false, count: 5, bar: MITHRIL }],
-    [38, { takesInput: false, count: 10, bar: MITHRIL }],
-    [37, { takesInput: true, count: 0, bar: MITHRIL }],
-    [44, { takesInput: false, count: 1, bar: ADAMANTITE }],
-    [43, { takesInput: false, count: 5, bar: ADAMANTITE }],
-    [42, { takesInput: false, count: 10, bar: ADAMANTITE }],
-    [41, { takesInput: true, count: 0, bar: ADAMANTITE }],
-    [48, { takesInput: false, count: 1, bar: RUNEITE }],
-    [47, { takesInput: false, count: 5, bar: RUNEITE }],
-    [46, { takesInput: false, count: 10, bar: RUNEITE }],
-    [45, { takesInput: true, count: 0, bar: RUNEITE }],
-]);
+export const widgetButtonIds: Map<number, Smeltable> = new Map<number, Smeltable>(
+    smeltingBars.flatMap((bar, index): [number, Smeltable][] => {
+        const first = 13 + index * 4;
+        return [
+            [first, { takesInput: true, count: 0, bar }],
+            [first + 1, { takesInput: false, count: 10, bar }],
+            [first + 2, { takesInput: false, count: 5, bar }],
+            [first + 3, { takesInput: false, count: 1, bar }],
+        ];
+    }),
+);
