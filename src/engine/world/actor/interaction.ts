@@ -43,6 +43,11 @@ export interface InteractionRequest {
      */
     distance?: number;
     /**
+     * For an object: reached anywhere within this many tiles of its footprint, a wall or the object's own sides
+     * notwithstanding, and walked towards until then (2004Scape's ap-ops with p_aprange: lava fished from beside it).
+     */
+    approachRange?: number;
+    /**
      * Decides reach instead of `distance`: melee wants orthogonal adjacency, ranged a line of sight.
      */
     reach?: (actor: Actor, target: InteractionTarget) => boolean;
@@ -348,6 +353,12 @@ export class Interaction {
             return reach(this.actor, target);
         }
         if (target.kind === 'object') {
+            if (current.approachRange !== undefined) {
+                return (
+                    this.actor.position.level === target.position.level &&
+                    this.actor.position.withinInteractionDistance(target.object, current.approachRange)
+                );
+            }
             if (distance === 1) {
                 return this.reachesObject(target.object, target.position.level);
             }
@@ -495,6 +506,16 @@ export class Interaction {
         }
 
         this.actor.walkingQueue.clear();
+        if (target.kind === 'object' && current.approachRange !== undefined) {
+            // To the nearest tile within the range, as the game walks a player towards an ap-op's target
+            const range = current.approachRange;
+            const at = (x: number, y: number) => new Position(x, y, target.position.level);
+            this.actor.pathfinding.walkToReach(
+                (x, y) => at(x, y).withinInteractionDistance(target.object, range),
+                Math.max(OBJECT_SEARCH_RADIUS, searchRadius),
+            );
+            return;
+        }
         if (target.kind === 'object' && current.distance === 1) {
             // To the nearest tile the object is used from, as the game routes a click on it
             const { object } = target;
