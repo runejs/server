@@ -1,4 +1,5 @@
 import { gameId } from '@engine/config/item-keys';
+import { forbiddenOnEntrana } from '../plugins/travel/entrana-search';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -41,6 +42,48 @@ describe('the ship to Entrana', () => {
         await scene.destroy();
     });
 
+    const refused = (key: string) => forbiddenOnEntrana(gameId(key));
+
+    it('refuses weapons, armour and cannon parts', () => {
+        const forbidden = [
+            'rs:bronze_sword',
+            'rs:abyssal_whip',
+            'rs:rune_halberd',
+            'rs:bronze_dart',
+            'rs:rune_javelin',
+            'rs:oak_blackjack',
+            'rs:saradomin_banner',
+            'rs:leather_body',
+            'rs:mystic_hat',
+            'rs:ahrims_hood',
+            'rs:rune_boots',
+            'rs:gloves:7462',
+            'rs:cannon_base',
+        ];
+        expect(forbidden.filter(key => !refused(key))).toEqual([]);
+    });
+
+    it('lets robes, plain clothing, jewellery, ammunition and the named exceptions through', () => {
+        const allowed = [
+            'rs:monk_s_robe',
+            'rs:monk_s_robe:544',
+            'rs:priest_gown',
+            'rs:zamorak_robe:1035',
+            'rs:red_partyhat',
+            'rs:holy_book',
+            'rs:damaged_book',
+            'rs:leather_gloves',
+            'rs:cape:1019',
+            'rs:team_50_cape',
+            'rs:gloves',
+            'rs:gloves:2912',
+            'rs:amulet_of_glory',
+            'rs:bronze_arrow',
+            'rs:coins',
+        ];
+        expect(allowed.filter(refused)).toEqual([]);
+    });
+
     it('turns back a player carrying a weapon, after the search', async () => {
         await talkTo(player, MONK);
         const said = await new Conversation(player, time).through(["Yes, okay, I'm ready to go."]);
@@ -49,8 +92,9 @@ describe('the ship to Entrana', () => {
         expect(self().position.level).toBe(0);
     });
 
-    it('takes a player without one over to Entrana, where they walk ashore', async () => {
+    it('takes a player in robes over to Entrana, where they walk ashore', async () => {
         self().inventory.clear();
+        self().inventory.add(gameId('rs:monk_s_robe'));
         await talkTo(player, MONK);
         const chat = new Conversation(player, time);
         await chat.through(["Yes, okay, I'm ready to go."]);
