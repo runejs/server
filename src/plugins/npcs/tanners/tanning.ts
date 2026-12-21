@@ -16,19 +16,26 @@ interface Tanning {
     leather: string;
     /** As the screen names it. */
     name: string;
-    /** As the coins' refusal names it. */
-    paysFor: string;
+    /** What he says to a player without the hides, and what the coins' refusals call the leather; nothing known for snakes. */
+    none?: string;
+    paysFor?: string;
 }
 
+const NO_COWHIDES = "You don't have any cowhides to tan.";
+/** Lost City's hard leather line drops the s; its cowhide and coins lines are marked there as OSRS's. */
+const NO_HARD_COWHIDES = "You don't have any cowhide to tan.";
+// UNVERIFIED (MF-9): Lost City 377's own guess for dragonhides. A snake hide has no line in any source, so none is said.
+const NO_DRAGONHIDES = "You don't have any dragonhides to tan.";
+
 const TANNINGS: readonly Tanning[] = [
-    { hide: 'rs:cowhide', leather: 'rs:leather', name: 'Soft leather', paysFor: 'soft leather' },
-    { hide: 'rs:cowhide', leather: 'rs:hard_leather', name: 'Hard leather', paysFor: 'hard leather' },
-    { hide: 'rs:snake_hide:7801', leather: 'rs:snakeskin', name: 'Snakeskin', paysFor: 'snakeskin' },
-    { hide: 'rs:snake_hide', leather: 'rs:snakeskin', name: 'Snakeskin', paysFor: 'snakeskin' },
-    { hide: 'rs:green_dragonhide', leather: 'rs:green_d_leather', name: "Green d'hide", paysFor: 'dragon leather' },
-    { hide: 'rs:blue_dragonhide', leather: 'rs:blue_d_leather', name: "Blue d'hide", paysFor: 'dragon leather' },
-    { hide: 'rs:red_dragonhide', leather: 'rs:red_dragon_leather', name: "Red d'hide", paysFor: 'dragon leather' },
-    { hide: 'rs:black_dragonhide', leather: 'rs:black_d_leather', name: "Black d'hide", paysFor: 'dragon leather' },
+    { hide: 'rs:cowhide', leather: 'rs:leather', name: 'Soft leather', none: NO_COWHIDES, paysFor: 'soft leather' },
+    { hide: 'rs:cowhide', leather: 'rs:hard_leather', name: 'Hard leather', none: NO_HARD_COWHIDES, paysFor: 'hard leather' },
+    { hide: 'rs:snake_hide:7801', leather: 'rs:snakeskin', name: 'Snakeskin' },
+    { hide: 'rs:snake_hide', leather: 'rs:snakeskin', name: 'Snakeskin' },
+    { hide: 'rs:green_dragonhide', leather: 'rs:green_d_leather', name: "Green d'hide", none: NO_DRAGONHIDES, paysFor: 'dragon leather' },
+    { hide: 'rs:blue_dragonhide', leather: 'rs:blue_d_leather', name: "Blue d'hide", none: NO_DRAGONHIDES, paysFor: 'dragon leather' },
+    { hide: 'rs:red_dragonhide', leather: 'rs:red_dragon_leather', name: "Red d'hide", none: NO_DRAGONHIDES, paysFor: 'dragon leather' },
+    { hide: 'rs:black_dragonhide', leather: 'rs:black_d_leather', name: "Black d'hide", none: NO_DRAGONHIDES, paysFor: 'dragon leather' },
 ];
 
 export const HIDES: readonly string[] = [...new Set(TANNINGS.map(tanning => tanning.hide))];
@@ -65,6 +72,7 @@ export const openTanning = (player: Player, prices: Prices): void => {
     pricesAt.set(player, prices);
     const coins = held(player, COINS);
     TANNINGS.forEach(({ hide, name }, index) => {
+        // UNVERIFIED (MF-10): red for a hide carried without the coins for it. The wiki's image shows only hides had or not
         const colour = held(player, hide) > 0 && coins >= prices[index] ? CAN : CANNOT;
         player.outgoingPackets.setItemOnWidget(TANNING_SCREEN, PICTURES + index, gameId(hide), PICTURE_ZOOM);
         player.outgoingPackets.updateWidgetString(TANNING_SCREEN, NAMES + index, name);
@@ -95,7 +103,9 @@ export const tan = async (player: Player, buttonId: number): Promise<void> => {
     const hideName = findItem(hide)!.name.toLowerCase();
     const wanted = Math.min(asked, player.inventory.amount(hide));
     if (wanted < 1) {
-        player.sendMessage(`You don't have any ${hideName}s to tan.`);
+        if (tanning.none) {
+            player.sendMessage(tanning.none);
+        }
         return;
     }
     const price = prices[index];
@@ -103,7 +113,9 @@ export const tan = async (player: Player, buttonId: number): Promise<void> => {
     const coins = player.inventory.items[purse]?.amount ?? 0;
     const count = Math.min(wanted, Math.floor(coins / price));
     if (count < 1) {
-        player.sendMessage(`You haven't got enough coins to pay for ${tanning.paysFor}.`);
+        if (tanning.paysFor) {
+            player.sendMessage(`You haven't got enough coins to pay for ${tanning.paysFor}.`);
+        }
         return;
     }
     const left = coins - count * price;
@@ -112,7 +124,7 @@ export const tan = async (player: Player, buttonId: number): Promise<void> => {
         player.inventory.set(slot, { itemId: gameId(tanning.leather), amount: 1 });
     }
     player.sendMessage(count === 1 ? `The tanner tans your ${hideName}.` : `The tanner tans ${count} ${hideName}s for you.`);
-    if (count < wanted) {
+    if (count < wanted && tanning.paysFor) {
         player.sendMessage(`You haven't got enough coins to pay for more ${tanning.paysFor}.`);
     }
 };

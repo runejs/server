@@ -11,7 +11,7 @@ import { Conversation } from './util/conversation';
 describe('the tanners', () => {
     const SCREEN = 324;
     const [TAN_ALL, TAN_X, TAN_5, TAN_1] = [124, 132, 140, 148];
-    const [SOFT, HARD, BLACK] = [0, 1, 7];
+    const [SOFT, HARD, SNAKE, BLACK] = [0, 1, 3, 7];
     const SAY = 'What would you like to say?';
     let scene: Scene;
     let player: PlayerChannel;
@@ -148,6 +148,21 @@ describe('the tanners', () => {
         await player.click(button(TAN_1, HARD));
         await time.advance(2);
         expect(said()).toEqual(["You haven't got enough coins to pay for hard leather."]);
+
+        // No hides of the kind: Lost City's lines, and none for a snake hide, which no source has a line for
+        await carry({ 'rs:coins': 50 });
+        for (const [hide, line] of [
+            [HARD, ["You don't have any cowhide to tan."]],
+            [BLACK, ["You don't have any dragonhides to tan."]],
+            [SNAKE, []],
+        ] as const) {
+            messages.mockClear();
+            await player.click(npcs.tanner, 'Trade');
+            await screenTexts();
+            await player.click(button(TAN_ALL, hide));
+            await time.advance(2);
+            expect(said()).toEqual(line);
+        }
 
         await carry({ 'rs:coins': 50, 'rs:cowhide': 6 });
         await player.click(npcs.tanner, 'Trade');
