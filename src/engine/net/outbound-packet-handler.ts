@@ -116,10 +116,13 @@ export class OutboundPacketHandler {
         id: number,
         startHeight: number,
         endHeight: number,
+        // The client cycle it lands on and the cycle it sets off, both counted from now (RuneScript's duration and
+        // delay; client CreateProjectileMessageHandler.java:23)
         speed: number,
         lockon: number,
         delay: number,
-        // The arc's slope and how far along its line the projectile starts: a spell's unless given
+        // The arc's slope and how far along its line the projectile starts (RuneScript's peak and arc): a spell's
+        // unless given
         slope = 16,
         startOffset = 64,
     ) {
