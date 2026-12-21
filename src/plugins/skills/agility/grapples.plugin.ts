@@ -86,7 +86,7 @@ const climbWall =
 /**
  * Down off a wall top (Jump): Falador's recorded jump (17052, #349): the jump (2586) and its sound a tick after, and
  * the next tick the player on the ground beyond the wall, landing (2588). Falador's other wall top (17051) and
- * Yanille's (17048) are not recorded: they take Falador's jump, a stand-in in FIDELITY-AUDIT.
+ * Yanille's (17048) are not recorded: they take Falador's jump, a stand-in.
  */
 const jumpDown = async ({ player, position }: ObjectInteractionAction) =>
     onObstacle(player, async () => {
