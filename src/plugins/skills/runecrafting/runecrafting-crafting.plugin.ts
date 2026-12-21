@@ -1,8 +1,9 @@
 import type { ItemOnObjectAction, itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
 import type { ObjectInteractionAction, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { findItem, widgets } from '@engine/config/config-handler';
+import { equipmentIndex } from '@engine/config/item-config';
 import { gameId } from '@engine/config/item-keys';
-import { randomBetween } from '@engine/util/num';
+import { randomBetween } from '@engine/util/rng';
 /**
  * @Author NickNick
  */
@@ -88,15 +89,80 @@ const craftRune = (player: Player, objectId: number): void => {
 
 const craftRuneAtAltar: objectInteractionActionHandler = ({ player, object }: ObjectInteractionAction) => craftRune(player, object.objectId);
 
-function getCombinationRuneByAltar(itemId: number, objectId: number): RunecraftingCombinationRune | undefined {
-    for (const combinationRune of combinationRunes.values()) {
-        const altarIndex = combinationRune.altar.findIndex(altar => altar.craftingId === objectId);
-        if (altarIndex > -1 && combinationRune.talisman[altarIndex ^ 1].id === itemId) {
-            return combinationRune;
+/**
+ * The combination rune an altar binds from what is used on it: the other element's rune or talisman (OSRS wiki:
+ * Runecraft, combination runes; OSRS recordings 1858 and 1757 show both used), with the altar's index in the rune's pair.
+ */
+const combinationFor = (itemId: number, objectId: number): { rune: RunecraftingCombinationRune; here: number } | null => {
+    for (const rune of combinationRunes.values()) {
+        const here = rune.altar.findIndex(altar => altar.craftingId === objectId);
+        if (here > -1 && (rune.talisman[here ^ 1].id === itemId || rune.runes[here ^ 1].id === itemId)) {
+            return { rune, here };
         }
     }
-    return undefined;
-}
+    return null;
+};
+
+/** How OSRS's lines name an item: "lava runes", "a fire talisman" (recordings 1858, 1757). */
+const plural = (itemId: number): string => `${(findItem(itemId)?.name ?? '').toLowerCase()}s`;
+const withArticle = (itemId: number): string => {
+    const name = (findItem(itemId)?.name ?? '').toLowerCase();
+    return `${/^[aeiou]/.test(name) ? 'an' : 'a'} ${name}`;
+};
+
+/**
+ * A Binding necklace binds every rune of a combination craft and lasts 16 crafts, then crumbles with "Your Binding
+ * necklace has disintegrated." (OSRS wiki: Binding necklace; Lost City 377's runecraft_combo_runes and its
+ * binding_necklace_max_charges). The crafts left on the one worn are kept with the player.
+ */
+const BINDING_NECKLACE_CRAFTS = 16;
+const NECKLACE_KEY = 'bindingNecklaceCrafts';
+
+const wearsBindingNecklace = (player: Player): boolean => player.getEquippedItem('neck')?.itemId === gameId('rs:binding_necklace');
+
+const useBindingNecklace = (player: Player): void => {
+    const left = (player.savedMetadata[NECKLACE_KEY] as number | undefined) ?? BINDING_NECKLACE_CRAFTS;
+    if (left <= 1) {
+        // It crumbles where it is worn, into nothing
+        player.equipment.remove(equipmentIndex('neck'));
+        player.equipmentChanged();
+        player.savedMetadata[NECKLACE_KEY] = BINDING_NECKLACE_CRAFTS;
+        player.sendMessage('Your Binding necklace has disintegrated.');
+        return;
+    }
+    player.savedMetadata[NECKLACE_KEY] = left - 1;
+};
+
+/**
+ * A tiara and the altar's own talisman, either used on the altar, become its tiara, for the tiara's XP (OSRS wiki:
+ * Tiara). The lines are Lost City 377's (runecraft_tiaras.rs2); no recording has them. Anything else used on an
+ * altar does nothing.
+ */
+const bindTiara = (player: Player, objectId: number, itemId: number): void => {
+    const rune = getEntityByAttr(runes, 'altar.craftingId', objectId);
+    const talisman = rune?.talisman?.id;
+    const tiara = rune?.tiara;
+    const plain = gameId('rs:tiara');
+    if (!rune || talisman === undefined || !tiara || (itemId !== plain && itemId !== talisman)) {
+        player.sendMessage('Nothing interesting happens.');
+        return;
+    }
+    if (itemId === plain && player.inventory.findIndex(talisman) < 0) {
+        const name = findItem(talisman)?.name ?? '';
+        player.sendMessage(`You need ${/^[AEIOU]/.test(name) ? 'an' : 'a'} ${name} to bind a Tiara here.`);
+        return;
+    }
+    if (player.inventory.findIndex(plain) < 0) {
+        player.sendMessage('You need a Tiara to bind your talisman.');
+        return;
+    }
+    player.inventory.removeFirst(talisman);
+    player.inventory.removeFirst(plain);
+    player.inventory.add({ itemId: tiara.id, amount: 1 });
+    player.skills.addExp(Skill.RUNECRAFTING, tiara.xp);
+    player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
+    player.sendMessage('You bind the power of the talisman into your Tiara.');
+};
 
 const craftCombinationRune: itemOnObjectActionHandler = (details: ItemOnObjectAction) => {
     const { player, object, item } = details;
@@ -105,64 +171,81 @@ const craftCombinationRune: itemOnObjectActionHandler = (details: ItemOnObjectAc
         craftRune(player, object.objectId);
         return;
     }
-    const rune = getCombinationRuneByAltar(item.itemId, object.objectId);
-    if (!rune) {
-        player.sendMessage('Nothing interesting happens.');
+    const found = combinationFor(item.itemId, object.objectId);
+    if (!found) {
+        bindTiara(player, object.objectId, item.itemId);
+        return;
+    }
+    const { rune, here } = found;
+    const runeNeeded = rune.runes[here ^ 1].id;
+    const talismanNeeded = rune.talisman[here ^ 1].id;
+    const made = plural(rune.id);
+
+    // Lost City 377's wording, in the recordings' way of naming the runes: the level line is not recorded
+    if (player.skills.get(Skill.RUNECRAFTING).level < rune.level) {
+        player.sendMessage(`You need a Runecrafting level of ${rune.level} to bind ${made}.`);
+        return;
+    }
+    const pure = gameId('rs:pure_essence');
+    const essence = player.inventory.findAll(pure).length;
+    const runeSlot = player.inventory.findIndex(runeNeeded);
+    const runesHeld = runeSlot < 0 ? 0 : player.inventory.amountInStack(runeSlot);
+    const talismanSlot = player.inventory.findIndex(talismanNeeded);
+    // What is missing, as Lost City 377 checks it. The talisman's line is recorded (1757); the rune's and the
+    // essence's are not, and are worded as it is
+    let missing: string | null = null;
+    if (talismanSlot < 0) {
+        missing = withArticle(talismanNeeded);
+    } else if (runesHeld <= 0) {
+        missing = plural(runeNeeded);
+    } else if (essence <= 0) {
+        missing = 'pure essence';
+    }
+    if (missing) {
+        player.sendMessage(`You need ${missing} to bind ${made}.`);
         return;
     }
 
-    const altarIndex = rune.altar.findIndex(altar => object.objectId === altar.craftingId);
-    const shouldBreakTalisman = randomBetween(0, 1) === 1;
-    const requiredRunesIndex = player.inventory.findIndex(rune.runes[altarIndex ^ 1].id);
-    if (requiredRunesIndex < 0) {
-        player.sendMessage(`You don't have any runes to bind.`);
-        return;
+    const toCraft = Math.min(essence, runesHeld);
+    const bound = wearsBindingNecklace(player);
+    if (bound) {
+        useBindingNecklace(player);
     }
-    const runeDetails = findItem(rune.id);
-
-    if (!runeDetails) {
-        logger.warn(`Could not find rune details for rune id ${rune.id}`);
-        return;
-    }
-
-    const level = player.skills.get(Skill.RUNECRAFTING).level;
-    if (level < rune.level) {
-        player.sendMessage(`You need a runecrafting level of ${rune.level} to craft ${runeDetails.name}.`);
-        return;
-    }
-
-    const essenceAvailable = player.inventory.findAll(gameId('rs:pure_essence')).length;
-    const requiredRunesAvailable = player.inventory.amountInStack(requiredRunesIndex);
-    if (essenceAvailable > 0 && requiredRunesIndex > 0) {
-        const amountToCraft = Math.min(essenceAvailable, requiredRunesAvailable);
-
-        // Remove runes from inventory
-        if (amountToCraft === requiredRunesAvailable) {
-            player.inventory.remove(requiredRunesIndex, false);
-        } else {
-            player.inventory.set(requiredRunesIndex, {
-                itemId: rune.runes[altarIndex ^ 1].id,
-                amount: requiredRunesAvailable - amountToCraft,
-            });
+    // Without the necklace each rune binds one time in two (OSRS wiki: Runecraft)
+    let crafted = 0;
+    for (let i = 0; i < toCraft; i++) {
+        if (bound || randomBetween(0, 1) === 1) {
+            crafted++;
         }
-        // Remove essence from inventory.
-        for (let i = 0; i < amountToCraft; i++) {
-            player.inventory.removeFirst(gameId('rs:pure_essence'));
-        }
-        // Add crafted runes to inventory.
-        player.inventory.add({ itemId: rune.id, amount: amountToCraft });
-        // Add experience
-        player.skills.addExp(Skill.RUNECRAFTING, rune.xp[altarIndex] * essenceAvailable);
-        if (shouldBreakTalisman) {
-            player.inventory.removeFirst(item.itemId);
-        }
-        // Update widget items.
-        player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
-        player.sendMessage(`You craft some ${runeDetails.name}.`);
-        return;
     }
-    //
-    player.sendMessage(`You do not have any pure essence to bind.`);
+
+    // Seen on every craft, whether it binds or fails (recording 1858)
+    player.playAnimation(CRAFT_ANIMATION);
+    player.playGraphics(CRAFT_GRAPHIC);
+    player.playSound(CRAFT_SOUND);
+
+    for (let i = 0; i < toCraft; i++) {
+        player.inventory.removeFirst(pure);
+    }
+    if (toCraft === runesHeld) {
+        player.inventory.remove(runeSlot, false);
+    } else {
+        player.inventory.set(runeSlot, { itemId: runeNeeded, amount: runesHeld - toCraft });
+    }
+    // One talisman a craft (OSRS wiki: Runecraft)
+    player.inventory.remove(talismanSlot, false);
+    if (crafted > 0) {
+        player.inventory.add({ itemId: rune.id, amount: crafted });
+        player.skills.addExp(Skill.RUNECRAFTING, rune.xp[here] * crafted);
+    }
+    player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
+    if (crafted === toCraft) {
+        player.sendMessage(`You bind the temple's power into ${made}.`);
+    } else if (crafted === 0) {
+        player.sendMessage('You fail to bind the runes.');
+    } else {
+        player.sendMessage(`You partially succeed to bind the temple's power into ${made}.`);
+    }
 };
 
 export default {

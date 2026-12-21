@@ -72,9 +72,10 @@ describe('cooking on fires and ranges', () => {
         expect(held('rs:shrimps')).toBe(1);
         expect(self().skills.get(Skill.COOKING).exp - before).toBe(30);
         expect(seen.some(observation => observation.type === 'self.animation' && observation.id === 897)).toBe(true);
-        expect(await chat(player)).toEqual(
-            expect.arrayContaining(['You cook the shrimps on the fire...', 'The shrimps are now nicely cooked.']),
-        );
+        // Only the result is said, as recorded (cap559, cap1102)
+        const lines = await chat(player);
+        expect(lines).toContain('You successfully cook some shrimps.');
+        expect(lines.filter(line => /on the fire|on the stove|nicely cooked/.test(line))).toEqual([]);
     });
 
     it('refuses bread dough on a fire: it needs an oven', async () => {
@@ -93,14 +94,14 @@ describe('cooking on fires and ranges', () => {
         }
         expect(held('rs:cooked_meat')).toBe(0);
         expect(held('rs:burnt_meat')).toBe(1);
-        expect(await chat(player)).toContain('You burn the meat.');
+        expect(await chat(player)).toContain('You deliberately burn the nicely cooked meat.');
     });
 
     it('refuses a swordfish to a cook below level 45', async () => {
         self().skills.setLevel(Skill.COOKING, 44);
         await useOn(player, time, self().inventory.findIndex(id('rs:raw_swordfish')), fire);
         await time.advance(3);
-        expect(await chatbox(player)).toEqual(expect.arrayContaining(['You need a Cooking level of 45 to cook swordfish.']));
+        expect(await chatbox(player)).toEqual(expect.arrayContaining(['You need a Cooking level of 45 to cook a swordfish.']));
         expect(held('rs:raw_swordfish')).toBe(1);
     });
 

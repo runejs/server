@@ -347,13 +347,23 @@ export class World {
      * @param sound The sound effect: the 435's by number, a mod's by key.
      * @param plays How many times it plays back to back (the client has no volume for it): once by default.
      * @param distance The distance which the sound should reach, in tiles each way.
+     * @param radius How far from the tile the client hears it, falling off to nothing (the packet's radius): 5 unless given.
+     * @param delay The client cycles before it plays.
      */
-    public playLocationSound(position: Position, instanceId: string, sound: CacheRef, plays: number = 1, distance: number = 10): void {
+    public playLocationSound(
+        position: Position,
+        instanceId: string,
+        sound: CacheRef,
+        plays: number = 1,
+        distance: number = 10,
+        radius: number = 5,
+        delay: number = 0,
+    ): void {
         const id = soundId(sound);
         // findNearbyPlayers takes a square's side: this many tiles each way is twice it and one
         this.findNearbyPlayers(position, distance * 2 + 1, instanceId).forEach(player => {
             player.outgoingPackets.updateReferencePosition(position);
-            player.outgoingPackets.playSoundAtPosition(id, position.x, position.y, plays);
+            player.outgoingPackets.playSoundAtPosition(id, position.x, position.y, plays, radius, delay);
         });
     }
 
