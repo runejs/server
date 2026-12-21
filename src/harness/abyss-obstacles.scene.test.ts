@@ -14,8 +14,8 @@ import type { Lockstep } from './time';
  * The Abyss's outer ring (OSRS wiki: Abyss): an obstacle is got past level + 1 times in a hundred, for 25 experience in
  * its skill, onto the inner ring; the rock takes a pickaxe, the tendrils an axe, the boil a tinderbox; the passage is
  * free and the blockage never opens. The 435's object 7142 is each of them in turn as the layout (varbit 625) goes from
- * 0 to 6, and the varbit's values from 12 show it giving way. Nothing hurts a player while they are getting past. What the game says and how the player moves at the eyes and
- * the gap have no source, so nothing is said.
+ * 0 to 6, and the varbit's values from 12 show it giving way. Nothing hurts a player while they are getting past. The gap is as OSRS recording 1636 has it,
+ * tick by tick; the other obstacles' lines are the ones the operator allowed (operator-rulings.md, RC-19).
  */
 const id = (key: string): number => findItem(key)!.gameId;
 const BEFORE_THE_OBSTACLE = new Position(3042, 4810, 0);
@@ -63,22 +63,39 @@ describe('the Abyss, outer ring', () => {
         await player.click(ref, option);
         const seen: Observation[] = [];
         const layouts: number[] = [];
-        for (let tick = 0; tick < 8 && at().y !== INNER.y; tick++) {
+        for (let tick = 0; tick < 14 && at().y !== INNER.y; tick++) {
             seen.push(...(await time.advance(1)).observations);
             layouts.push(layoutIn((await player.varp(491)).value));
         }
         return { seen, layouts };
     };
-    const chat = (seen: Observation[]) => seen.filter(o => o.type === 'message.ReceiveChatboxMessage');
+    const said = (seen: Observation[]) => seen.filter(o => o.type === 'message.ReceiveChatboxMessage').map(o => String(o.message));
     const animations = (seen: Observation[]) => seen.filter(o => o.type === 'self.animation').map(o => o.id);
 
     it.each([
-        [1, 'Rock', 'Mine', ['rs:rune_pickaxe'], Skill.MINING, 624, 12],
-        [2, 'Tendrils', 'Chop', ['rs:rune_axe'], Skill.WOODCUTTING, 867, 14],
-        [3, 'Boil', 'Burn-down', ['rs:tinderbox'], Skill.FIREMAKING, 733, 16],
-        [4, 'Eyes', 'Distract', [], Skill.THIEVING, null, 18],
-        [5, 'Gap', 'Squeeze-through', [], Skill.AGILITY, null, null],
-    ] as const)('layout %i: the %s lets a player at 99 through for 25 experience', async (layout, name, option, carried, skill, animation, givesWay) => {
+        [
+            1,
+            'Rock',
+            'Mine',
+            ['rs:rune_pickaxe'],
+            Skill.MINING,
+            624,
+            12,
+            ['You attempt to mine your way through...', '...and manage to break through the rock.'],
+        ],
+        [2, 'Tendrils', 'Chop', ['rs:rune_axe'], Skill.WOODCUTTING, 867, 14, ['You attempt to chop your way through...']],
+        [3, 'Boil', 'Burn-down', ['rs:tinderbox'], Skill.FIREMAKING, 733, 16, ['...and manage to burn it down and get past.']],
+        [
+            4,
+            'Eyes',
+            'Distract',
+            [],
+            Skill.THIEVING,
+            null,
+            18,
+            ['You use your thieving skills to misdirect the eyes...', "...and sneak past while they're not looking."],
+        ],
+    ] as const)('layout %i: the %s lets a player at 99 through for 25 experience', async (layout, name, option, carried, skill, animation, givesWay, lines) => {
         const obstacle = await face(layout, name, [...carried]);
         const before = self().skills.get(skill).exp;
         const { seen, layouts } = await attempt(obstacle.ref, option);
@@ -87,13 +104,11 @@ describe('the Abyss, outer ring', () => {
         if (animation !== null) {
             expect(animations(seen)).toContain(animation);
         }
-        if (givesWay !== null) {
-            expect(layouts).toContain(givesWay);
-        }
+        expect(layouts).toContain(givesWay);
         // Past it, the ring is as it was
         await time.advance(1);
         expect(layoutIn((await player.varp(491)).value)).toBe(layout);
-        expect(chat(seen)).toEqual([]);
+        expect(said(seen)).toEqual(lines);
     });
 
     it.each([
@@ -105,6 +120,34 @@ describe('the Abyss, outer ring', () => {
         const { seen } = await attempt(obstacle.ref, option);
         expect(at().y).toBeLessThan(4813);
         TOOL_ANIMATIONS.forEach(animation => expect(animations(seen)).not.toContain(animation));
+    });
+
+    it('squeezes a player through the gap as recorded: the line, a kneel at 4, through at 8, the experience at 9', async () => {
+        const gap = await face(5, 'Gap');
+        const before = self().skills.get(Skill.AGILITY).exp;
+        await player.click(gap.ref, 'Squeeze-through');
+        const ticks: { said: string[]; animations: unknown[]; sounds: Observation[]; y: number; exp: number }[] = [];
+        for (let tick = 0; tick < 16; tick++) {
+            const { observations } = await time.advance(1);
+            ticks.push({
+                said: said(observations),
+                animations: animations(observations),
+                sounds: observations.filter(o => o.type === 'message.PlaySound'),
+                y: at().y,
+                exp: self().skills.get(Skill.AGILITY).exp - before,
+            });
+        }
+        const begins = ticks.findIndex(tick => tick.said.includes('You attempt to squeeze through the narrow gap...'));
+        expect(begins).toBeGreaterThanOrEqual(0);
+        expect(ticks[begins + 4].animations).toContain(1331);
+        expect(ticks[begins + 7].y).not.toBe(INNER.y);
+        const through = ticks[begins + 8];
+        expect(through.said).toContain('...and you manage to crawl through.');
+        expect(through.y).toBe(INNER.y);
+        expect(through.animations).toContain(844);
+        expect(through.sounds).toContainEqual(expect.objectContaining({ soundId: 2709, volume: 4 }));
+        expect(through.exp).toBe(0);
+        expect(ticks[begins + 9].exp).toBeCloseTo(25, 5);
     });
 
     it('lets a player through the passage at once, and offers nothing at the blockage', async () => {

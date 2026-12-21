@@ -6,8 +6,9 @@ import type { Lockstep } from './time';
 
 /**
  * Into the Abyss by the Mage of Zamorak in the Wilderness north of Edgeville (OSRS wiki: Mage of Zamorak, 3107 3555). He
- * offers Teleport only once varp 492, the miniquest's, is 4 (the 435's NPC 2257). The player lands in front of the
- * blockage of one of twelve layouts, with no prayer left, skulled for ten minutes (RuneScape wiki, August 2007), and
+ * offers Teleport only once varp 492, the miniquest's, is 4 (the 435's NPC 2257). OSRS recordings 1636 and 1693 have the
+ * teleport tick by tick: he casts, two ticks later it takes hold of the player, and three after that they are gone. The
+ * player lands by the blockage of one of twelve layouts, with no prayer left, skulled for ten minutes (RuneScape wiki, August 2007), and
  * finds the same layout after logging out and in.
  */
 const MINIQUEST = 492;
@@ -42,18 +43,26 @@ describe('the Mage of Zamorak in the Wilderness', () => {
         const him = await mage();
         expect(him.options).toContain('Teleport');
         await player.click(him.ref, 'Teleport');
-        const seen: Observation[] = [];
-        for (let tick = 0; tick < 15 && self().position.y < 4800; tick++) {
-            seen.push(...(await time.advance(1)).observations);
+        const ticks: Observation[][] = [];
+        for (let tick = 0; tick < 20 && self().position.y < 4800; tick++) {
+            ticks.push((await time.advance(1)).observations);
         }
-        expect(seen.filter(o => o.type === 'npc.chat').map(o => o.text)).toContain('Veniens! Sallakar! Rinnesset!');
         expect(self().position.y).toBeGreaterThan(4800);
+        const casts = ticks.findIndex(seen => seen.some(o => o.type === 'npc.chat' && o.text === 'Veniens! Sallakar! Rinnesset!'));
+        expect(casts).toBeGreaterThanOrEqual(0);
+        expect(ticks[casts]).toContainEqual(expect.objectContaining({ type: 'npc.animation', animation: 1818 }));
+        expect(ticks[casts]).toContainEqual(expect.objectContaining({ type: 'message.PlaySound', soundId: 199, volume: 1 }));
+        expect(ticks[casts + 2]).toContainEqual(expect.objectContaining({ type: 'self.animation', id: 1816 }));
+        expect(ticks[casts + 2]).toContainEqual(expect.objectContaining({ type: 'self.graphic', id: 342, height: 92 }));
+        expect(ticks[casts + 2]).toContainEqual(expect.objectContaining({ type: 'message.PlaySound', soundId: 200, volume: 1 }));
+        // In the Abyss on the tick the loop ended: five after the cast
+        expect(ticks.length - 1).toBe(casts + 5);
         expect(self().skills.prayer.level).toBe(0);
         expect(self().savedMetadata.skullTicks).toBeGreaterThan(990);
         expect(self().savedMetadata.skullTicks).toBeLessThanOrEqual(1000);
 
         await time.advance(2);
-        const nearby = (await player.look(4)).entities;
+        const nearby = (await player.look(7)).entities;
         expect(nearby.map(e => e.name)).toContain('Blockage');
         expect(layoutIn((await player.varp(491)).value)).toBe(self().savedMetadata.abyssLayout);
         // The skull hangs over them (the client's skull icon 0)
@@ -65,7 +74,7 @@ describe('the Mage of Zamorak in the Wilderness', () => {
         self().teleport(new Position(3107, 3553, 0));
         await time.advance(3);
         await player.click((await mage()).ref, 'Teleport');
-        for (let tick = 0; tick < 15 && self().position.y < 4800; tick++) {
+        for (let tick = 0; tick < 20 && self().position.y < 4800; tick++) {
             await time.advance(1);
         }
         expect(self().position.y).toBeGreaterThan(4800);
