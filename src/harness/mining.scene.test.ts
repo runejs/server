@@ -1,25 +1,22 @@
-import { findItem } from '@engine/config/config-handler';
-import { objectIds } from '@engine/world/config/object-ids';
-import { soundIds } from '@engine/world/config/sound-ids';
-import { MINE_CYCLE_TICKS } from '@plugins/skills/mining/mining.plugin';
+import { findItem, soundId } from '@engine/config/config-handler';
+import { MINING_MESSAGES, MINING_SOUNDS } from '@plugins/skills/mining/mining.constants';
 import type { Observation, Until } from './clock';
 import { type Look, PlayerChannel } from './player';
 import { Scene } from './scene';
 
 /**
- * Mining a copper rock as a player meets it: walking up, the pick swinging every three ticks, the ore arriving,
- * the rock mined out, and the player free to walk away.
+ * Mining a copper rock as a player meets it: walking up, the pick swinging, the ore arriving, the rock mined out, and
+ * the player free to walk away. The pace per pickaxe, the sounds and the refusals are in mining-review.scene.test.ts.
  */
 describe('mining a copper rock', () => {
     const SEED = 4242;
     const PLAYER_AT = { x: 3222, y: 3218 };
     const ROCK_AT = { x: 3222, y: 3220 };
-    const COPPER = objectIds.default.copper[0];
+    const COPPER = { default: 2090, empty: 450 };
     const BRONZE_PICKAXE = 1265;
 
     const ofType = (observations: Observation[], type: string): Observation[] => observations.filter(o => o.type === type);
     const tickOf = (observation: Observation | undefined): number => Number(observation?.tick);
-    const consecutiveDiffs = (ticks: number[]): number[] => ticks.slice(1).map((tick, i) => tick - ticks[i]);
 
     let scene: Scene;
     let rock: ReturnType<typeof PlayerChannel.find>;
@@ -63,17 +60,8 @@ describe('mining a copper rock', () => {
     // mining_firstswing queues itself again before the first swing (p_oploc(1)), as woodcutting does
     it('swings the pick two ticks after arriving', () => {
         const arrival = tickOf(ofType(ore.observations, 'self.moved')[0]);
-        const firstSwing = tickOf(ofType(ore.observations, 'message.PlaySound').find(o => Number(o.soundId) === soundIds.pickaxeSwing));
+        const firstSwing = tickOf(ofType(ore.observations, 'message.ReceiveChatboxMessage').find(o => o.message === MINING_MESSAGES.SWING));
         expect(firstSwing).toBe(arrival + 2);
-    });
-
-    it('swings every three ticks until the ore comes', () => {
-        const oreTick = tickOf(ofType(ore.observations, 'inventory.gained')[0]);
-        const swings = ore.observations
-            .filter(o => o.type === 'message.PlaySound' && Number(o.soundId) === soundIds.pickaxeSwing && Number(o.tick) <= oreTick)
-            .map(tickOf);
-        expect(swings.length).toBeGreaterThanOrEqual(1);
-        expect(consecutiveDiffs(swings)).toEqual(new Array(swings.length - 1).fill(MINE_CYCLE_TICKS));
     });
 
     it('gets the ore', () => {
@@ -92,7 +80,7 @@ describe('mining a copper rock', () => {
 
     it('mines the rock out, with the sound of it', () => {
         expect(afterwards.entities.some(entity => entity.id === COPPER.empty)).toBe(true);
-        expect(ofType(ore.observations, 'message.PlaySound').map(o => Number(o.soundId))).toContain(soundIds.oreDepeleted);
+        expect(ofType(ore.observations, 'message.PlaySound').map(o => Number(o.soundId))).toContain(soundId(MINING_SOUNDS.ORE));
     });
 
     it('is free to walk away', () => {

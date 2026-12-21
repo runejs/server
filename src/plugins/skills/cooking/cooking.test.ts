@@ -39,19 +39,45 @@ describe('cooking', () => {
         expect(cookingRefusal(food('rs:bread_dough'), 'fire', 99, 'Bread')).toBe('You need a proper oven to cook that.');
         expect(cookingRefusal(food('rs:bread_dough'), 'range', 1, 'Bread')).toBeNull();
         expect(cookingRefusal(food('rs:raw_oomlie'), 'fire', 99, '')).toMatch(/far too delicate/);
-        expect(cookingRefusal(food('rs:raw_swordfish'), 'fire', 44, 'Swordfish')).toBe('You need a Cooking level of 45 to cook swordfish.');
+        // Recorded: 'You need a Cooking level of 80 to cook a shark.'
+        expect(cookingRefusal(food('rs:raw_swordfish'), 'fire', 44, 'Swordfish')).toBe(
+            'You need a Cooking level of 45 to cook a swordfish.',
+        );
         expect(cookingRefusal(food('rs:raw_swordfish'), 'fire', 45, 'Swordfish')).toBeNull();
     });
 
-    it('says what 2004scape says, and its defaults where a food has none', () => {
+    it("says only the result, as recorded, with each food's own line where it has one", () => {
         expect(cookingLines(food('rs:raw_shrimp'), 'fire', 'Shrimps')).toEqual({
-            cooking: 'You cook the shrimps on the fire...',
-            cooked: 'The shrimps are now nicely cooked.',
+            cooking: null,
+            cooked: 'You successfully cook some shrimps.',
             burnt: 'You accidentally burn the shrimps.',
         });
-        expect(cookingLines(food('rs:raw_beef'), 'range', 'Cooked meat').cooking).toBe('You cook the meat on the stove...');
-        expect(cookingLines(food('rs:raw_trout'), 'range', 'Trout').cooking).toBe('You put the trout on the stove.');
+        expect(cookingLines(food('rs:raw_trout'), 'range', 'Trout')).toEqual({
+            cooking: null,
+            cooked: 'You successfully cook a trout.',
+            burnt: 'You accidentally burn the trout.',
+        });
+        expect(cookingLines(food('rs:raw_tuna'), 'fire', 'Tuna').cooked).toBe('You manage to cook a tuna.');
+        expect(cookingLines(food('rs:raw_beef'), 'range', 'Cooked meat').cooked).toBe('You cook a piece of beef.');
+        expect(cookingLines(food('rs:cooked_meat'), 'fire', 'Burnt meat').cooked).toBe('You deliberately burn the nicely cooked meat.');
+        expect(cookingLines(food('rs:uncooked_berry_pie'), 'range', 'Redberry pie').cooked).toBe(
+            'You successfully bake a delicious redberry pie.',
+        );
         expect(cookingLines(food('rs:seaweed'), 'fire', 'Soda ash').burnt).toBeNull();
+    });
+
+    it('gives the bakes and stews their 2006 XP', () => {
+        expect(
+            [
+                'rs:uncooked_stew',
+                'rs:uncooked_curry',
+                'rs:uncooked_berry_pie',
+                'rs:uncooked_meat_pie',
+                'rs:uncooked_apple_pie',
+                'rs:uncooked_pizza',
+                'rs:uncooked_cake',
+            ].map(key => food(key).experience),
+        ).toEqual([117, 280, 78, 110, 130, 143, 180]);
     });
 
     it('names only items the game has', async () => {

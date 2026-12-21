@@ -1,3 +1,4 @@
+import type { CacheRef } from '@engine/config/cache-refs';
 import { activeWorld } from '@engine/world';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
@@ -14,6 +15,13 @@ import { fightOf } from './boss-fight';
 export interface WeakenedStep {
     /** The NPC the boss becomes while weakened (Weakened Delrith, who has no Attack). */
     into: string;
+    /** A sound the player hears as the boss weakens (Delrith's portal opening). */
+    sound?: CacheRef;
+    /**
+     * How many ticks the boss stays weakened before it is itself again, at full hitpoints and fighting on, unless the
+     * player has finished it by then. For ever when absent.
+     */
+    lasts?: number;
     /**
      * Asks the player for the answer: true when right, false when wrong, null when they did not answer (the chatbox
      * closed: walked off, or a hit closed it). Unanswered, the boss stays weakened and may be asked again.
@@ -21,8 +29,19 @@ export interface WeakenedStep {
     ask: (player: Player) => Promise<boolean | null>;
     /** A wrong answer: the boss's animation and the box the player reads as it rises again. */
     wrong: { animation?: number; message: string };
-    /** The right answer: the boss's animation, the boxes the player reads, and the ticks before it is gone. */
-    right: { animation?: number; messages: string[]; ticks: number };
+    /**
+     * The right answer: the boss's animation and sound (after `delay` client cycles), the boxes the player reads, and
+     * the ticks before it is gone. A `held` first box has no "Click here to continue": the game times it, and the
+     * next box replaces it. `gone` plays as the boss is taken away, before the boxes after the first.
+     */
+    right: {
+        animation?: number;
+        sound?: { id: CacheRef; delay?: number };
+        messages: string[];
+        held?: boolean;
+        ticks: number;
+        gone?: (npc: Npc, player: Player) => void;
+    };
 }
 
 interface Weakened {
@@ -38,7 +57,8 @@ const weakened = new WeakMap<Npc, Weakened>();
 export const isWeakened = (npc: Npc): boolean => weakened.has(npc);
 
 // The dialogue engine takes a line's kind from its function's parameter name: `text` is a plain box
-const box = (player: Player, message: string): Promise<boolean> => dialogue([player], [(text: unknown) => message]);
+const box = (player: Player, message: string, held = false): Promise<boolean> =>
+    dialogue([player], [(text: unknown) => message], held ? { held: true } : undefined);
 
 /**
  * Weakens a boss brought to nothing: nobody fights it, it becomes its weakened form, and the player is asked at once.
@@ -52,8 +72,25 @@ export const weaken = (npc: Npc, player: Player, step: WeakenedStep): void => {
     }
     const boss = npc.key;
     npc.changeType(step.into);
-    weakened.set(npc, { player, boss, step, asking: false });
+    if (step.sound !== undefined) {
+        player.playSound(step.sound);
+    }
+    const state: Weakened = { player, boss, step, asking: false };
+    weakened.set(npc, state);
+    if (step.lasts !== undefined) {
+        void wearOff(npc, state, step.lasts);
+    }
     void askAgain(npc, player);
+};
+
+/** Left weakened too long, the boss is itself again: an answer still being given then is too late. */
+const wearOff = async (npc: Npc, state: Weakened, ticks: number): Promise<void> => {
+    await activeWorld.ticks(ticks);
+    if (weakened.get(npc) !== state || !npc.exists) {
+        return;
+    }
+    weakened.delete(npc);
+    rise(npc, state);
 };
 
 /**
@@ -86,10 +123,26 @@ export const askAgain = async (npc: Npc, player: Player): Promise<void> => {
 // How long a restored boss waits before it fights again, unless the box saying so is read sooner: a hit closes the box
 const RISES_AFTER_TICKS = 5;
 
-const restore = async (npc: Npc, { player, boss, step }: Weakened): Promise<void> => {
+/** The boss itself again, at full hitpoints. */
+const healed = (npc: Npc, boss: string): void => {
     npc.changeType(boss);
     combatStateOf(npc).maxHitpoints = npc.skills.hitpoints.level;
     setHitpoints(npc, maxHitpointsOf(npc));
+};
+
+/** The boss fights on: set on the player, its phases started over from the first, as from a fresh boss. */
+const fightOn = (npc: Npc, player: Player): void => {
+    turnOn(npc, player);
+    fightOf(npc)?.enter(0);
+};
+
+const rise = (npc: Npc, { player, boss }: Weakened): void => {
+    healed(npc, boss);
+    fightOn(npc, player);
+};
+
+const restore = async (npc: Npc, { player, boss, step }: Weakened): Promise<void> => {
+    healed(npc, boss);
     if (step.wrong.animation !== undefined) {
         npc.playAnimation(step.wrong.animation);
     }
@@ -97,24 +150,27 @@ const restore = async (npc: Npc, { player, boss, step }: Weakened): Promise<void
     if (!npc.exists) {
         return;
     }
-    turnOn(npc, player);
-    // The fight's phases start over from the first, as from a fresh boss
-    fightOf(npc)?.enter(0);
+    fightOn(npc, player);
 };
 
 const finish = async (npc: Npc, { player, step }: Weakened): Promise<void> => {
-    if (step.right.animation !== undefined) {
-        npc.playAnimation(step.right.animation);
+    const { right } = step;
+    if (right.animation !== undefined) {
+        npc.playAnimation(right.animation);
     }
-    const [first, ...rest] = step.right.messages;
+    if (right.sound) {
+        player.playSound(right.sound.id, 1, right.sound.delay ?? 0);
+    }
+    const [first, ...rest] = right.messages;
     if (first) {
-        void box(player, first);
+        void box(player, first, right.held);
     }
-    await activeWorld.ticks(step.right.ticks);
+    await activeWorld.ticks(right.ticks);
     const fight = fightOf(npc);
     if (npc.exists) {
         npc.despawn();
     }
+    right.gone?.(npc, player);
     for (const message of rest) {
         await box(player, message);
     }

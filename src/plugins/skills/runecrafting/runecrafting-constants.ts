@@ -111,7 +111,7 @@ export const tiaras: Map<string, RunecraftingTiara> = new Map<string, Runecrafti
         'chaos',
         {
             id: gameId('rs:chaos_tiara'),
-            config: 128,
+            config: 512,
             level: 1,
             xp: 42.5,
             recipe: { ingredients: [gameId('rs:chaos_talisman'), gameId('rs:tiara')] },
@@ -121,7 +121,7 @@ export const tiaras: Map<string, RunecraftingTiara> = new Map<string, Runecrafti
         'law',
         {
             id: gameId('rs:law_tiara'),
-            config: 512,
+            config: 128,
             level: 1,
             xp: 47.5,
             recipe: { ingredients: [gameId('rs:law_talisman'), gameId('rs:tiara')] },
@@ -154,6 +154,22 @@ export const talismans: Map<string, RunecraftingTalisman> = new Map<string, Rune
     ['elemental', { id: gameId('rs:elemental_talisman') }],
 ]);
 
+/**
+ * Where the Chaos altar's portal puts a player: Lost City 377's runecraft.dbrow lists these tiles around the ruins
+ * (3060,3585 twice), one taken at random.
+ */
+const CHAOS_EXITS = [
+    new Position(3060, 3585, 0),
+    new Position(3060, 3585, 0),
+    new Position(3063, 3587, 0),
+    new Position(3066, 3591, 0),
+    new Position(3063, 3596, 0),
+    new Position(3060, 3597, 0),
+    new Position(3056, 3594, 0),
+    new Position(3055, 3591, 0),
+    new Position(3055, 3588, 0),
+];
+
 export const altars: Map<string, RunecraftingAltar> = new Map<string, RunecraftingAltar>([
     [
         'air',
@@ -161,8 +177,8 @@ export const altars: Map<string, RunecraftingAltar> = new Map<string, Runecrafti
             entranceId: 2452,
             craftingId: 2478,
             portalId: 2465,
-            entrance: new Position(2841, 4829, 0),
-            exit: new Position(2983, 3292, 0),
+            entrances: [new Position(2841, 4830, 0)],
+            exits: [new Position(2983, 3288, 0)],
         },
     ],
     [
@@ -171,8 +187,8 @@ export const altars: Map<string, RunecraftingAltar> = new Map<string, Runecrafti
             entranceId: 2453,
             craftingId: 2479,
             portalId: 2466,
-            entrance: new Position(2793, 4828, 0),
-            exit: new Position(2980, 3514, 0),
+            entrances: [new Position(2793, 4829, 0)],
+            exits: [new Position(2980, 3511, 0)],
         },
     ],
     [
@@ -181,8 +197,8 @@ export const altars: Map<string, RunecraftingAltar> = new Map<string, Runecrafti
             entranceId: 2454,
             craftingId: 2480,
             portalId: 2467,
-            entrance: new Position(2726, 4832, 0),
-            exit: new Position(3187, 3166, 0),
+            entrances: [new Position(2725, 4832, 0)],
+            exits: [new Position(3182, 3162, 0)],
         },
     ],
     [
@@ -191,8 +207,8 @@ export const altars: Map<string, RunecraftingAltar> = new Map<string, Runecrafti
             entranceId: 2455,
             craftingId: 2481,
             portalId: 2468,
-            entrance: new Position(2655, 4830, 0),
-            exit: new Position(3304, 3474, 0),
+            entrances: [new Position(2657, 4830, 0)],
+            exits: [new Position(3303, 3477, 0)],
         },
     ],
     [
@@ -201,8 +217,8 @@ export const altars: Map<string, RunecraftingAltar> = new Map<string, Runecrafti
             entranceId: 2456,
             craftingId: 2482,
             portalId: 2469,
-            entrance: new Position(2574, 4849, 0),
-            exit: new Position(3311, 3256, 0),
+            entrances: [new Position(2576, 4848, 0)],
+            exits: [new Position(3310, 3252, 0)],
         },
     ],
     [
@@ -211,8 +227,8 @@ export const altars: Map<string, RunecraftingAltar> = new Map<string, Runecrafti
             entranceId: 2457,
             craftingId: 2483,
             portalId: 2470,
-            entrance: new Position(2524, 4825, 0),
-            exit: new Position(3051, 3445, 0),
+            entrances: [new Position(2523, 4838, 0)],
+            exits: [new Position(3050, 3442, 0)],
         },
     ],
     [
@@ -221,8 +237,8 @@ export const altars: Map<string, RunecraftingAltar> = new Map<string, Runecrafti
             entranceId: 2458,
             craftingId: 2484,
             portalId: 2471,
-            entrance: new Position(2142, 4813, 0),
-            exit: new Position(2408, 4379, 0),
+            entrances: [new Position(2142, 4813, 0), new Position(2162, 4833, 0), new Position(2142, 4853, 0), new Position(2122, 4833, 0)],
+            exits: [new Position(2406, 4380, 0)],
         },
     ],
     [
@@ -231,8 +247,8 @@ export const altars: Map<string, RunecraftingAltar> = new Map<string, Runecrafti
             entranceId: 2459,
             craftingId: 2485,
             portalId: 2472,
-            entrance: new Position(2464, 4818, 0),
-            exit: new Position(2858, 3379, 0),
+            entrances: [new Position(2464, 4819, 0)],
+            exits: [new Position(2858, 3378, 0)],
         },
     ],
     [
@@ -241,8 +257,8 @@ export const altars: Map<string, RunecraftingAltar> = new Map<string, Runecrafti
             entranceId: 2460,
             craftingId: 2486,
             portalId: 2473,
-            entrance: new Position(2400, 4835, 0),
-            exit: new Position(2867, 3019, 0),
+            entrances: [new Position(2400, 4835, 0)],
+            exits: [new Position(2865, 3022, 0)],
         },
     ],
     [
@@ -251,8 +267,8 @@ export const altars: Map<string, RunecraftingAltar> = new Map<string, Runecrafti
             entranceId: 2461,
             craftingId: 2487,
             portalId: 2474,
-            entrance: new Position(2268, 4842, 0),
-            exit: new Position(3058, 3591, 0),
+            entrances: [new Position(2275, 4847, 3)],
+            exits: CHAOS_EXITS,
         },
     ],
     [
@@ -261,8 +277,8 @@ export const altars: Map<string, RunecraftingAltar> = new Map<string, Runecrafti
             entranceId: 2462,
             craftingId: 2488,
             portalId: 2475,
-            entrance: new Position(2208, 4830, 0),
-            exit: new Position(3222, 3222, 0),
+            entrances: [new Position(2208, 4829, 0)],
+            exits: [new Position(1862, 4639, 0)],
         },
     ],
 ]);
@@ -285,7 +301,7 @@ export const runes: Map<string, RunecraftingRune> = new Map<string, Runecrafting
         {
             id: 558,
             xp: 5.5,
-            level: 1,
+            level: 2,
             essence: [gameId('rs:pure_essence'), gameId('rs:rune_essence')],
             altar: altars.get('mind'),
             talisman: talismans.get('mind'),
