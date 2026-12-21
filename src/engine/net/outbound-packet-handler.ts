@@ -584,6 +584,13 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
+    /** Makes a sidebar tab the open one (the 435's SET_CURRENT_TAB, opcode 6: the tab's index as a byte). */
+    public setCurrentTab(tabIndex: SidebarTab): void {
+        const packet = new Packet(6);
+        packet.put(tabIndex);
+        this.queue(packet);
+    }
+
     public blinkTabIcon(tabIndex: number): void {
         const packet = new Packet(88);
         packet.put(tabIndex);

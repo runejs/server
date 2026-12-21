@@ -6,10 +6,9 @@ import { findItem, widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { activeWorld } from '@engine/world';
-import type { Player } from '@engine/world/actor/player/player';
+import { type Player, SidebarTab } from '@engine/world/actor/player/player';
 import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import { type CombatSpell, canCast, consumeRunes } from '@plugins/combat/core/spells';
-import { widgetButtonIds } from '@plugins/skills/smithing/smelting-constants';
 import * as data from '../../../../data/config/utility-spells.json';
 
 /**
@@ -70,13 +69,21 @@ const cast = (player: Player, spell: UtilitySpell, animation: number, graphic: n
     castLook(player, animation, graphic, sound);
 };
 
+/**
+ * Back to the spellbook, the open interface closed: Lost City's if_settabactive(^tab_magic) at the start of the
+ * cast ("osrs sets tab back no matter what") and its if_close.
+ */
 const backToSpellbook = (player: Player): void => {
     player.interfaceState.closeAllSlots();
+    player.outgoingPackets.setCurrentTab(SidebarTab.MAGIC);
 };
 
-/** A spell's delay before the next cast, as 2004Scape's p_delay(n): n + 1 ticks. */
+/**
+ * The cast's p_delay(n): the caster is held, and a click while held is dropped. From a click (between ticks) that is
+ * n + 2 ticks to the next cast: 3 for p_delay(1), 5 for High Alchemy's p_delay(3), as recorded.
+ */
 const pause = (player: Player, pDelay: number): void => {
-    player.delayManager.applyDelay(pDelay + 1);
+    void player.delayManager.scriptDelay(pDelay);
 };
 
 const keyOf = (itemId: number): string => findItem(itemId)?.key ?? '';
@@ -120,6 +127,7 @@ const alchemy =
 const enchant =
     (spell: UtilitySpell) =>
     ({ player, item, itemSlot }: MagicOnItemAction): void => {
+        backToSpellbook(player);
         if (!canCast(player, asCast(spell))) {
             return;
         }
@@ -145,10 +153,11 @@ const enchant =
         pause(player, 1);
     };
 
-/** The bars by the ore that goes into them, from Smithing's furnace table. */
-const barsByOre = new Map([...widgetButtonIds.values()].map(smeltable => [smeltable.bar.ingredients[0].itemId, smeltable.bar] as const));
+type SuperheatBar = { level: number; xp: number; ingredients: [string, number][]; missing?: string };
+const superheatBars = show.superheat.bars as unknown as Record<string, SuperheatBar>;
+const smeltsTo = show.superheat.smeltsTo as Record<string, string>;
 
-/** Superheat Item: an ore, with its coal, into a bar on the spot, with the Smithing XP of smelting it. */
+/** Superheat Item (Lost City 377's superheat.rs2): an ore, with its coal, into a bar on the spot, with the Smithing XP. */
 const superheat =
     (spell: UtilitySpell) =>
     ({ player, item }: MagicOnItemAction): void => {
@@ -156,43 +165,51 @@ const superheat =
         if (!canCast(player, asCast(spell))) {
             return;
         }
-        let bar = barsByOre.get(item.itemId);
-        if (!bar) {
+        const ore = keyOf(item.itemId);
+        if (ore === show.superheat.elementalOre.item) {
+            player.sendMessage(show.superheat.elementalOre.message);
+            return;
+        }
+        let barKey = smeltsTo[ore];
+        if (!barKey) {
             player.playSound(show.superheat.failSound);
             player.playGraphics({ id: show.superheat.failGraphic, height: CAST_HEIGHT });
             player.sendMessage('You need to cast superheat item on ore.');
             return;
         }
-        // Iron with coal to hand, and the level for it, goes to steel
-        const steel = [...barsByOre.values()].find(each => each.barId === gameId('rs:steel_bar'));
+        // Iron with more than one coal to hand, and Smithing 30, goes to steel
+        const { steel } = show.superheat;
         if (
-            item.itemId === gameId('rs:iron_ore') &&
-            steel &&
-            player.inventory.amount(gameId('rs:coal')) > 1 &&
-            player.skills.getLevel('smithing') >= 30
+            ore === 'rs:iron_ore' &&
+            player.inventory.amount(gameId('rs:coal')) > steel.coalMoreThan &&
+            player.skills.getLevel('smithing') >= steel.level
         ) {
-            bar = steel;
+            barKey = 'rs:steel_bar';
         }
-        const barName = findItem(bar.barId)?.name ?? 'bar';
-        if (player.skills.getLevel('smithing') < bar.requiredLevel) {
-            player.sendMessage(
-                `You need a smithing level of at least ${bar.requiredLevel} to smelt ${barName.replace(/ bar$/, '').toLowerCase()}.`,
-            );
+        const bar = superheatBars[barKey];
+        // The bar's name without " bar", as the game names it: "Mithril"
+        const metal = (findItem(barKey)?.name ?? '').replace(/ bar$/, '');
+        if (player.skills.getLevel('smithing') < bar.level) {
+            player.sendMessage(`You need a smithing level of at least ${bar.level} to smelt ${metal}.`);
             return;
         }
-        if (bar.ingredients.some(ingredient => player.inventory.amount(ingredient.itemId) < ingredient.amount)) {
-            const missingOre = show.superheat.missingOre as Record<string, string>;
-            player.sendMessage(missingOre[findItem(bar.barId)?.key ?? ''] ?? `You don't have the ores to make a ${barName.toLowerCase()}.`);
+        if (bar.ingredients.some(([key, count]) => player.inventory.amount(gameId(key)) < count)) {
+            if (bar.missing) {
+                player.sendMessage(bar.missing);
+            }
             return;
         }
         cast(player, spell, show.superheat.animation, show.superheat.graphic, show.superheat.sound);
-        for (const ingredient of bar.ingredients) {
-            for (let taken = 0; taken < ingredient.amount; taken++) {
-                player.removeFirstItem(ingredient.itemId);
+        const { goldsmithing } = show.superheat;
+        const xp =
+            barKey === goldsmithing.bar && player.isItemEquipped(gameId(goldsmithing.gauntlets)) ? bar.xp * goldsmithing.times : bar.xp;
+        player.skills.addExp('smithing', xp);
+        for (const [key, count] of bar.ingredients) {
+            for (let taken = 0; taken < count; taken++) {
+                player.removeFirstItem(gameId(key));
             }
         }
-        player.giveItem(bar.barId);
-        player.skills.addExp('smithing', bar.experience);
+        player.giveItem(barKey);
         pause(player, 1);
     };
 
