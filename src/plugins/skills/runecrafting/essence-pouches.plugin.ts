@@ -11,8 +11,8 @@ import { Skill } from '@engine/world/actor/skills';
  * at a time. Medium, large and giant pouches wear as they are filled, by 0 to 3 for each essence, and hold less as
  * they wear, taking on their degraded look, until they crumble: the thresholds are OSRS's own (its client scripts
  * 3670, 3671 and 3695, as Lost City 377's rcu_essence_pouches cites), the only ones known; whether 2006 wore them at
- * the same rate is not recorded. The lines are Lost City 377's, and which of them anything else bears out is in
- * plans/server/review/operator-rulings.md. What a pouch holds and its wear are kept with the player.
+ * the same rate is not recorded. The lines are OSRS's as its recordings have them (566, 1837,
+ * 1840, 1850), but for the ones marked. What a pouch holds and its wear are kept with the player.
  */
 
 interface Pouch {
@@ -103,10 +103,11 @@ const fill = ({ player, itemId, itemSlot }: ItemInteractionAction): void => {
         return;
     }
     if (player.skills.get(Skill.RUNECRAFTING).level < pouch.level) {
-        player.sendMessage(`You need level ${pouch.level} Runecraft to fill a ${pouch.size} pouch.`);
+        // What the player is told is not known (operator-rulings.md, RC-11): nothing is said
         return;
     }
     if (held.essence !== null && held.count > 0 && held.essence !== essence) {
+        // UNVERIFIED (RC-6): recorded for pure essence (OSRS 1840); "normal" is Lost City 377's. A recording would settle it
         player.sendMessage(`The pouch contains ${held.essence} essence, so you can fill it only with more ${held.essence} essence.`);
         return;
     }
@@ -126,6 +127,7 @@ const fill = ({ player, itemId, itemSlot }: ItemInteractionAction): void => {
         player.inventory.remove(itemSlot);
         Object.assign(held, { count: 0, essence: null, wear: 0 });
         refresh(player);
+        // UNVERIFIED (RC-8): Lost City 377's and 2009scape's, unsourced. A recording or a 2005-07 video would settle it
         player.sendMessage('Your pouch has decayed beyond any further use.');
         return;
     }
@@ -143,6 +145,7 @@ const fill = ({ player, itemId, itemSlot }: ItemInteractionAction): void => {
     held.essence = essence;
     refresh(player);
     if (held.count >= after) {
+        // UNVERIFIED (RC-2): Lost City 377's; 2009scape names a video (youtube wbYtRwODKTo) that nobody here has watched
         player.sendMessage('Your pouch is full.');
     }
 };
@@ -166,6 +169,7 @@ const empty = ({ player, itemId }: ItemInteractionAction): void => {
     refresh(player);
     if (held.count === 0) {
         held.essence = null;
+        // UNVERIFIED (RC-3): as RC-2, and the same video
         player.sendMessage('Your pouch has no essence left in it.');
     }
 };

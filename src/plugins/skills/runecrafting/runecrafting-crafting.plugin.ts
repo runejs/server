@@ -73,6 +73,8 @@ const craftRune = (player: Player, objectId: number): void => {
     if (!essence) {
         // Lost City 377's mesboxes, which name the essence the altar takes
         const pureOnly = !rune.essence.includes(gameId('rs:rune_essence'));
+        // UNVERIFIED (RC-15): recorded for pure essence (OSRS 1636, 1840, 1850); "rune" is Lost City 377's. A recording at
+        // one of the first six altars would settle it
         void player.sendMessage(`You do not have any ${pureOnly ? 'pure' : 'rune'} essences to bind.`, true);
         return;
     }
@@ -112,8 +114,7 @@ const withArticle = (itemId: number): string => {
 
 /**
  * A Binding necklace binds every rune of a combination craft and lasts 15 crafts, then crumbles (OSRS wiki: Binding
- * necklace; its sixteenth came on 24 March 2016). "Your Binding necklace has disintegrated." is Lost City 377's line;
- * the wiki has the message but not its words. The crafts left on the one worn are kept with the player.
+ * necklace; its sixteenth came on 24 March 2016). The crafts left on the one worn are kept with the player.
  */
 const BINDING_NECKLACE_CRAFTS = 15;
 const NECKLACE_KEY = 'bindingNecklaceCrafts';
@@ -127,6 +128,7 @@ const useBindingNecklace = (player: Player): void => {
         player.equipment.remove(equipmentIndex('neck'));
         player.equipmentChanged();
         player.savedMetadata[NECKLACE_KEY] = BINDING_NECKLACE_CRAFTS;
+        // UNVERIFIED (RC-18): Lost City 377's words; the wiki has the message without them. A recording would settle it
         player.sendMessage('Your Binding necklace has disintegrated.');
         return;
     }
@@ -135,8 +137,7 @@ const useBindingNecklace = (player: Player): void => {
 
 /**
  * A tiara and the altar's own talisman, either used on the altar, become its tiara, for the tiara's XP (OSRS wiki:
- * Tiara). The lines are Lost City 377's (runecraft_tiaras.rs2); what else bears them out is in
- * plans/server/review/operator-rulings.md. Anything else used on an altar does nothing.
+ * Tiara). The binding line is OSRS's (recording 1636). Anything else used on an altar does nothing.
  */
 const bindTiara = (player: Player, objectId: number, itemId: number): void => {
     const rune = getEntityByAttr(runes, 'altar.craftingId', objectId);
@@ -149,6 +150,7 @@ const bindTiara = (player: Player, objectId: number, itemId: number): void => {
     }
     if (itemId === plain && player.inventory.findIndex(talisman) < 0) {
         const name = findItem(talisman)?.name ?? '';
+        // UNVERIFIED (RC-13): this and the next are Lost City 377's, unsourced. A recording would settle them
         player.sendMessage(`You need ${/^[AEIOU]/.test(name) ? 'an' : 'a'} ${name} to bind a Tiara here.`);
         return;
     }
@@ -183,6 +185,7 @@ const craftCombinationRune: itemOnObjectActionHandler = (details: ItemOnObjectAc
 
     // Lost City 377's wording, in the recordings' way of naming the runes: the level line is not recorded
     if (player.skills.get(Skill.RUNECRAFTING).level < rune.level) {
+        // UNVERIFIED (RC-16): Lost City 377's, naming the rune as the recorded lines do. A recording would settle it
         player.sendMessage(`You need a Runecrafting level of ${rune.level} to bind ${made}.`);
         return;
     }
@@ -202,6 +205,7 @@ const craftCombinationRune: itemOnObjectActionHandler = (details: ItemOnObjectAc
         missing = 'pure essence';
     }
     if (missing) {
+        // UNVERIFIED (RC-17): recorded for the talisman (OSRS 1757); the rune's and the essence's follow it
         player.sendMessage(`You need ${missing} to bind ${made}.`);
         return;
     }

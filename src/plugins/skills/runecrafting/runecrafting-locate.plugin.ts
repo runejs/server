@@ -10,8 +10,7 @@ import type { RunecraftingRune } from '@plugins/skills/runecrafting/runecrafting
  * like, towards its ruins (OSRS recording stats/83). How the direction is judged, and the lines for the temple itself,
  * for underground and for the Cosmic talisman in the Lost City's shed, are 2004scape's (runecraft.rs2; Lost City 289 and
  * 377 have them too). The elemental talisman points to the nearest of the four elements' ruins, and the wiki quotes its
- * line for a tie (OSRS wiki: Elemental talisman). The Death talisman's line is Lost City 377's alone, unsourced
- * (plans/server/review/operator-rulings.md).
+ * line for a tie (OSRS wiki: Elemental talisman). The Death talisman's line is marked below.
  */
 
 /** The Lost City's shed, where the Cosmic talisman stirs, and Zanaris, where it points to its own ruins. */
@@ -53,6 +52,7 @@ const locate = ({ player, itemId }: ItemInteractionAction): void => {
     const here = player.position;
 
     if (itemId === gameId('rs:death_talisman')) {
+        // UNVERIFIED (RC-14): recorded for the Blood talisman (OSRS 1636), whose altar is underground too, not for Death
         player.sendMessage("The talisman doesn't seem to work. Maybe the ruins are deep underground.");
         return;
     }
