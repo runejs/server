@@ -1,12 +1,13 @@
 import { openHouse } from '@plugins/skills/construction/house';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
+import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 
 /**
  * A room's door hotspot in the player's house opens the room builder two ticks after the player walks up to it, as
  * the build options of OSRS's house do (+2 in 96 of 96 recordings, rune-js-research's ARRIVE-TIMING.md; the house is
- * February 2006 content, after 2004Scape, so OSRS is the reference): the engine uses scenery no sooner than the tick
+ * 31 May 2006 content, after 2004Scape, so OSRS is the reference): the engine uses scenery no sooner than the tick
  * after the last step, and the script waits the arrive delay as well.
  */
 describe('building at a door hotspot in the house', () => {
@@ -61,5 +62,29 @@ describe('building at a door hotspot in the house', () => {
 
     it('opens the room builder two ticks after the player walks up', () => {
         expect(shownBeside).toBe(2);
+    });
+
+    it('greets the player with no invented line on entering', async () => {
+        expect((await player.look(1)).chat.map(line => line.text)).not.toContain('Welcome home.');
+    });
+
+    it('offers the 2006 choices for a room, and Cancel leaves the spot as it was', async () => {
+        const self = scene.world.findPlayer(scene.username)!;
+        const rooms = () => JSON.stringify(self.metadata.customMap?.chunks);
+        const before = rooms();
+        // The parlour, first in the room menu
+        await player.click(`widget:${(ROOM_BUILDER << 16) | 160}`);
+        let options: string[] = [];
+        for (let tick = 0; tick < 10 && !options.includes('Cancel'); tick++) {
+            await time.advance(1);
+            options = Object.values((await player.interfaces()).widgets)
+                .flat()
+                .map(widget => (widget as { text?: string }).text ?? '')
+                .filter(Boolean);
+        }
+        expect(options).toEqual(expect.arrayContaining(['Rotate clockwise', 'Rotate anticlockwise', 'Build', 'Cancel']));
+        expect(options).not.toContain('Accept');
+        await talkThrough(player, time, ['Cancel']);
+        expect(rooms()).toBe(before);
     });
 });

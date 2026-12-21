@@ -40,14 +40,17 @@ export const CameraTarget = z.strictObject({
 
 /**
  * The client moves the camera `base` units plus `scale` thousandths of the distance left, every 20 ms (30 times a
- * tick). Absent, the camera is there at once. A scale of 100 or more is also at once, so a moving camera keeps it
- * under 100. The client divides in whole units, so base 0 stops 1000/scale units short of the target and a small move
- * never starts: the slowest move that arrives is base 1 (thirty units a tick), and base 1 with a scale of 20 to 50
- * eases out and arrives. Larger bases are fast: base 2 turns about ten degrees a tick.
+ * tick). Absent, the camera is there at once (base 0, scale 100). A scale of 100 or more is also at once, and the
+ * client keeps both rates all the same: every cycle after, it turns the camera by them to keep it on its look target
+ * (client Game.java:1158-1260, CutsceneCameraMoveToMessageHandler.java), so a snap's rates show when the camera or its
+ * target moves later. RuneScript sends them as written (Lost City's CAM_MOVETO), and recordings snap with rates such
+ * as 232 and 0. The client divides in whole units, so base 0 stops 1000/scale units short of the target and a small
+ * move never starts: the slowest move that arrives is base 1 (thirty units a tick), and base 1 with a scale of 20 to
+ * 50 eases out and arrives. Larger bases are fast: base 2 turns about ten degrees a tick.
  */
 export const CameraSpeed = z.strictObject({
     base: Byte,
-    scale: z.int().min(0).max(99),
+    scale: Byte,
 });
 
 export const CameraStep = z.union([
@@ -78,8 +81,17 @@ export const ActorStep = z
         /** Walk (or run) through these tiles in turn, in straight lines between them. */
         walk: z.array(Tile).min(1).max(16).optional(),
         run: z.array(Tile).min(1).max(16).optional(),
-        /** How many ticks the walk may take; the actor is put on the last tile when they run out. */
+        /**
+         * How many ticks the walk may take; the actor is put on the last tile when they run out, unless the walk is
+         * forced.
+         */
         ticks: z.int().min(1).max(MAX_CUTSCENE_TICKS).optional(),
+        /**
+         * The walk takes every step as given, through walls and over tiles the map refuses, and is never snapped to
+         * its end: Lost City's `~forcemove`, which steps the player a tile a tick and "doesnt respect clipping"
+         * (content-377 skill_agility/scripts/agility.rs2:18-43, 123-128).
+         */
+        forced: z.literal(true).optional(),
         /** Turn to a tile or to another actor (or the player). */
         face: z.union([Tile, ActorRef]).optional(),
         /** An animation (sequence) id; null stops the one playing. */
@@ -94,7 +106,10 @@ export const ActorStep = z
             .optional(),
         /** Words over the actor's head. */
         say: z.string().min(1).max(80).optional(),
-        /** An NPC actor becomes another NPC (by config key) where it stands. */
+        /**
+         * An NPC actor becomes another NPC (by config key) where it stands; the player takes an NPC's look (the
+         * appearance's NPC form) until the cutscene ends: Aris's vision plays the player as Wally.
+         */
         transform: ConfigKey.optional(),
         /** Put the actor on a tile at once. */
         teleport: Tile.optional(),
@@ -134,6 +149,10 @@ export const ActorStep = z
     .refine(step => step.ticks === undefined || step.walk !== undefined || step.run !== undefined, {
         message: 'ticks is the budget of a walk or run',
         path: ['ticks'],
+    })
+    .refine(step => step.forced === undefined || step.walk !== undefined || step.run !== undefined, {
+        message: 'forced is a kind of walk or run',
+        path: ['forced'],
     });
 
 export const DialogueLine = z
@@ -143,7 +162,14 @@ export const DialogueLine = z
         actor: ActorRef.optional(),
         npc: ConfigKey.optional(),
         emote: z.enum(Emote).optional(),
+        /** The name over an npc line's head: the speaker's own when absent ("Dark wizards" for a chorus). */
+        name: z.string().min(1).max(40).optional(),
         text: z.string().min(1).max(400),
+        /**
+         * False: the line shows without "Click here to continue" and the cutscene goes on at once; it stays in the
+         * chatbox until the next dialogue replaces it, as the game times a line of its own. The last line of its step.
+         */
+        continue: z.literal(false).optional(),
     })
     .refine(line => (line.who === 'npc') === (line.actor !== undefined || line.npc !== undefined), {
         message: 'an npc line names who speaks it, an actor or an npc, and only npc lines do',
@@ -152,6 +178,10 @@ export const DialogueLine = z
     .refine(line => line.actor === undefined || line.npc === undefined, {
         message: 'an npc line is spoken by an actor on stage or by an npc off stage, not both',
         path: ['npc'],
+    })
+    .refine(line => line.name === undefined || line.who === 'npc', {
+        message: 'only an npc line has a name over its head',
+        path: ['name'],
     });
 
 export const ObjectChange = z.union([
@@ -204,21 +234,53 @@ export const WorldStep = z.union([
     }),
     z.strictObject({
         at: Tick,
-        sound: z.strictObject({ id: z.int().min(0).max(65535), volume: z.int().min(1).max(10).optional() }),
+        /** A sound effect for the player, after `delay` client cycles of 20 ms (none when absent). */
+        sound: z.strictObject({ id: z.int().min(0).max(65535), delay: z.int().min(0).max(65535).optional() }),
     }),
     z.strictObject({
         at: Tick,
-        /** A spell, an arrow or a thrown thing flying from a tile or actor to another, locked on to an actor target. */
-        projectile: z.strictObject({
-            from: z.union([Tile, ActorRef]),
-            to: z.union([Tile, ActorRef]),
-            gfx: z.int().min(0).max(65534),
-            /** How long it flies; one tick when absent. */
-            ticks: z.int().min(1).max(10).optional(),
-            /** Heights above the ground at each end, in units of 4. */
-            startHeight: Byte.optional(),
-            endHeight: Byte.optional(),
-        }),
+        /**
+         * A spell, an arrow or a thrown thing flying from a tile or actor to another, locked on to an actor target.
+         * `delay`, `duration`, `slope` and `offset` are the packet's own numbers, as RuneScript's
+         * `projanim_map(from, to, spotanim, srcHeight, dstHeight, delay, duration, peak, arc)` gives them per call
+         * (Lost City content-377 engine.rs2:70-74, skill_combat/scripts/projectile.rs2:25-29).
+         */
+        projectile: z
+            .strictObject({
+                from: z.union([Tile, ActorRef]),
+                to: z.union([Tile, ActorRef]),
+                gfx: z.int().min(0).max(65534),
+                /** How long it flies, in ticks after its delay; one tick when absent. Not with `duration`. */
+                ticks: z.int().min(1).max(10).optional(),
+                /** Heights above the ground at each end, in units of 4. */
+                startHeight: Byte.optional(),
+                endHeight: Byte.optional(),
+                /** Client cycles (20 ms, 30 a tick) before it sets off; 0 when absent. */
+                delay: z.int().min(0).max(65535).optional(),
+                /**
+                 * The client cycle it lands on, counted from when it is sent with its delay included, as RuneScript's
+                 * duration; when absent, `delay` plus `ticks` of 30 cycles.
+                 */
+                duration: z.int().min(1).max(65535).optional(),
+                /**
+                 * The arc's slope, 16 (a spell's) when absent; 0 flies flat. RuneScript's peak: the angle it sets off
+                 * at, in 256ths of a turn (client Projectile.java:101).
+                 */
+                slope: Byte.optional(),
+                /**
+                 * How far along its line it starts, 64 when absent. RuneScript's arc: world units (128 a tile) from
+                 * the start tile toward the target (client Projectile.java:92-93).
+                 */
+                offset: Byte.optional(),
+            })
+            .refine(projectile => projectile.duration === undefined || projectile.ticks === undefined, {
+                message: 'a projectile flies for ticks or until its duration, not both',
+                path: ['duration'],
+            })
+            .refine(projectile => projectile.duration === undefined || projectile.duration > (projectile.delay ?? 0), {
+                message: "a projectile's duration counts from when it is sent and includes its delay: it is longer",
+                path: ['duration'],
+            }),
     }),
     /** A jingle over the music: a key (rs:jingle_<id> for the game's own) or the jingle archive's id. */
     z.strictObject({ at: Tick, jingle: z.union([z.int().min(0).max(65535), SongKeySchema]) }),

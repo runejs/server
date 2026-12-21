@@ -116,10 +116,13 @@ export class OutboundPacketHandler {
         id: number,
         startHeight: number,
         endHeight: number,
+        // The client cycle it lands on and the cycle it sets off, both counted from now (RuneScript's duration and
+        // delay; client CreateProjectileMessageHandler.java:23)
         speed: number,
         lockon: number,
         delay: number,
-        // The arc's slope and how far along its line the projectile starts: a spell's unless given
+        // The arc's slope and how far along its line the projectile starts (RuneScript's peak and arc): a spell's
+        // unless given
         slope = 16,
         startOffset = 64,
     ) {
@@ -581,6 +584,13 @@ export class OutboundPacketHandler {
         packet.put(widgetId === null || widgetId === -1 ? 65535 : widgetId, 'SHORT');
         packet.put(tabIndex);
 
+        this.queue(packet);
+    }
+
+    /** Makes a sidebar tab the open one (the 435's SET_CURRENT_TAB, opcode 6: the tab's index as a byte). */
+    public setCurrentTab(tabIndex: SidebarTab): void {
+        const packet = new Packet(6);
+        packet.put(tabIndex);
         this.queue(packet);
     }
 

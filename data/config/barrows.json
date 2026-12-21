@@ -354,6 +354,10 @@
             "secondFirst": 6735,
             "secondLast": 6750
         },
+        "openLeaves": {
+            "right": 6713,
+            "left": 6732
+        },
         "chest": {
             "loc": 10284,
             "bit": 16
@@ -363,7 +367,7 @@
             "y": 9692,
             "level": 0
         },
-        "notes": "Rooms, ladders, doors (varbits 469-484 = bits 10-25 of varp 452: 0 shows Door [Open], 1 a door without it), chest (varbit 1394 = bit 16 of varp 453) [435]; ladder landings two tiles west of the ladder [OSRS run]; the hidden brother's tile assumed.",
+        "notes": "Rooms, ladders, doors (varbits 469-484 = bits 10-25 of varp 452: 0 shows Door [Open], 1 a door without it; the first set right leaves, the second left, each swinging to the set's inactive door, 6713 or 6732, as OSRS's barrows_door_*_r/_l swing to barrows_door_inactive_r/_l), chest (varbit 1394 = bit 16 of varp 453) [435]; ladder landings two tiles west of the ladder [OSRS run]; the hidden brother's tile assumed.",
         "firstDoorVarbit": 469
     },
     "kills": {
@@ -384,8 +388,8 @@
         "puzzleLocked": "The door is locked with a strange puzzle.",
         "puzzleSolved": "You hear the doors' locking mechanism grind open.",
         "puzzleWrong": "You got the puzzle wrong! You can hear the catacombs moving around you.",
-        "collapse": "The cave begins to collapse!",
-        "notes": "All [OSRS] (the run and the wiki) but puzzleWrong and collapse, which no source records (assumed)."
+        "prayerDrained": "<col=ff3045>Your prayers have been drained!</col>",
+        "notes": "All [OSRS] (the run and the wiki) but puzzleWrong, which no source records (assumed). prayerDrained's red is the run's (cap3275 30604); no 2006 source has its colour."
     },
     "puzzle": {
         "widget": 25,
@@ -399,31 +403,43 @@
         "base": 8,
         "perBrother": 1,
         "intervalTicks": 30,
-        "notes": "8 + brothers killed [2006 and OSRS]; every 30 ticks as measured in the OSRS run; the 2006 guides say 'every 15 seconds' and 'ten seconds or so'."
+        "notes": "8 + brothers killed [2006 and OSRS]; every 30 ticks as measured in the OSRS run; the 2006 guides say 'every 15 seconds' and 'ten seconds or so'. To be measured again: the run's 'Your prayers have been drained!' messages are 58-65 ticks apart (cap3275 30604, 30662, 30727, 30791, 30855), and its decode has no prayer stat lines to tell whether each message is one drain."
     },
     "doorSpawns": {
         "outOf": 128,
         "brother": 12,
         "npcs": [
             {
-                "npc": "rs:skeleton:2036",
-                "weight": 26
-            },
-            {
-                "npc": "rs:skeleton:2037",
-                "weight": 26
-            },
-            {
                 "npc": "rs:bloodworm",
-                "weight": 32
+                "weight": 28
             },
             {
                 "npc": "rs:crypt_rat",
-                "weight": 32
+                "weight": 25
+            },
+            {
+                "npc": "rs:giant_crypt_rat",
+                "weight": 5
+            },
+            {
+                "npc": "rs:crypt_spider",
+                "weight": 5
+            },
+            {
+                "npc": "rs:giant_crypt_spider",
+                "weight": 6
+            },
+            {
+                "npc": "rs:skeleton:2036",
+                "weight": 24
+            },
+            {
+                "npc": "rs:skeleton:2037",
+                "weight": 23
             }
         ],
         "roomLimit": 11,
-        "notes": "A door opened may bring out a monster or a brother not yet killed [2006]; the odds and the limit [OSRS]. The two skeletons split OSRS's 52."
+        "notes": "A door opened may bring out a monster or a brother not yet killed [2006]; the brother's 12 of 128 and the limit [OSRS]. The kinds are the 2007 wikia page's (bloodworms, skeletons, crypt rats, crypt spiders, giant crypt rats, giant crypt spiders) and the OSRS runs'. No source gives the monsters' weights (unsourced): the 116 are split by how often each kind was seen in two OSRS runs (NPC_ADD counts in cap3275 and agility/cap3276: bloodworms 286, crypt rats 250, giant crypt rats 46, crypt spiders 52, giant crypt spiders 59, skeletons 482), which counts a monster again each time it comes into view. OSRS's three giant crypt rats and four skeletons are one giant crypt rat (2033) and two skeletons (2036, 2037) in the 435 cache."
     },
     "chest": {
         "maxRolls": 7,
@@ -485,12 +501,6 @@
             }
         ],
         "jingle": "rs:jingle_77",
-        "notes": "Rolls 1 + brothers killed, each a Barrows item of a killed brother at 1/(450 - 58N), never twice, else the table by reward potential (levels killed, at most 1000, + 2 per brother) [OSRS, from the 2007 code; 2006: 'one reward per brother', the same items and about these amounts]. Into the inventory, the floor when full [2006]."
-    },
-    "collapse": {
-        "everyTicks": 10,
-        "minDamage": 1,
-        "maxDamage": 5,
-        "notes": "The tunnels shake and collapse once the chest is looted [2006]; how often and how hard is recorded nowhere for 2006 or OSRS (assumed)."
+        "notes": "Rolls 1 + brothers killed, each a Barrows item of a killed brother at 1/(450 - 58N), never twice, else the table by reward potential (levels killed, at most 1000, + 2 per brother) [OSRS, from the 2007 code; 2006: 'one reward per brother', the same items and about these amounts]. Into the inventory, the floor when full [2006]. Looted: the jingle, the camera shaking at random by 5 and the kill-count overlay closed [OSRS, cap3275 31105]. The tunnels' collapse after looting [2006 guides] is not played: no source records its message, damage, interval or sounds (needs-source NS4)."
     }
 }
