@@ -18,6 +18,8 @@ import { PLANK_SCREEN, PLANK_TYPES, type PlankType } from './sawmill.constants';
  * Transcript:Sawmill operator.
  */
 
+// UNVERIFIED (MF-8): his lines other than those two recorded are OSRS's, from the wiki's transcript; RuneScape's text before
+// 2017 differs, and could be 2006's. A 2006-07 video would settle it.
 const OPERATOR = 'rs:sawmill_operator';
 const COINS = 'rs:coins';
 
