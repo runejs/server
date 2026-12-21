@@ -64,8 +64,6 @@ export const openHouse = (player: Player): void => {
             }
         }
     }
-
-    player.sendMessage(`Welcome home.`);
 };
 
 export class House {

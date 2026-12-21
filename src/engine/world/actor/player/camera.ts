@@ -13,13 +13,15 @@ export interface CameraTarget {
 
 /**
  * How the client moves the camera to a new target, every 20 ms client cycle: `base` world units, plus `scale`
- * thousandths of the distance still to go. A scale of 100 or more puts it there at once.
+ * thousandths of the distance still to go. A scale of 100 or more puts it there at once; the client keeps both rates
+ * either way and turns by them every cycle after (client Game.java:1158-1260), so they are sent as given.
  */
 export interface CameraSpeed {
     base: number;
     scale: number;
 }
 
+/** At once, with no rates for the turns after: what a step without a speed sends. */
 export const SNAP: CameraSpeed = { base: 0, scale: 100 };
 
 /** What a camera shake moves, as the client numbers it. */

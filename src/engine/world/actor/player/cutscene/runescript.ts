@@ -8,7 +8,9 @@ type ShakeAxis = Shake['axis'];
  *
  * - `cam_moveto(coord, height, rate, rate2)` and `cam_lookat(coord, height, rate, rate2)`: the server sends the tile
  *   (local to the loaded region), the height and the two rates, which the client reads as our `speed`'s `base` and
- *   `scale` (engine-377's CAM_MOVETO and CAM_LOOKAT). A `rate2` of 100 or more is at once: no speed.
+ *   `scale` (engine-377's CAM_MOVETO and CAM_LOOKAT). A `rate2` of 100 or more is at once, and the client keeps
+ *   both rates for the turns after (client Game.java:1158-1260), so they are kept too; only 0 and 100, what a step
+ *   without a speed sends, is left out.
  * - `cam_shake(axis, random, amplitude, rate)`: CAM_SHAKE's type, jitter, amplitude and frequency.
  * - `cam_reset`: the player's own camera back.
  */
@@ -26,8 +28,11 @@ export const rsCoord = (literal: string): Tile => {
     return { x: mx * 64 + lx, y: mz * 64 + lz, level };
 };
 
-/** The client's camera rates: `rate2` of 100 or more moves at once, which a step says by having no speed. */
-const speed = (rate: number, rate2: number) => (rate2 >= 100 ? {} : { speed: { base: rate, scale: rate2 } });
+/**
+ * The client's camera rates. A `rate2` of 100 or more moves at once with the rates kept; a step without a speed sends
+ * 0 and 100, so those are left out.
+ */
+const speed = (rate: number, rate2: number) => (rate === 0 && rate2 === 100 ? {} : { speed: { base: rate, scale: rate2 } });
 
 const target = (coord: string | Tile, height: number) => {
     const tile = typeof coord === 'string' ? rsCoord(coord) : coord;
