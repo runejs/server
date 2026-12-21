@@ -303,6 +303,11 @@ const chargeOrb =
 const bonesToBananas =
     (spell: UtilitySpell): buttonActionHandler =>
     ({ player }) => {
+        // Bones to Peaches is bought at the Mage Training Arena (not built): until then nothing, its 2006 line unknown
+        const unlock = (spell as UtilitySpell & { unlock?: string }).unlock;
+        if (unlock && !player.savedMetadata[unlock]) {
+            return;
+        }
         if (!canCast(player, asCast(spell))) {
             return;
         }
@@ -318,6 +323,63 @@ const bonesToBananas =
         }
         cast(player, spell, convert.animation, convert.graphic, convert.sound);
         pause(player, 2);
+    };
+
+type BoltEnchantment = (typeof data.enchantBolts.bolts)[number];
+const bolts = data.enchantBolts;
+
+/** The spell as combat's rune check reads one, for a bolt's enchantment. */
+const boltSpell = (bolt: BoltEnchantment): UtilitySpell => ({
+    key: `rs:enchant_bolt_${bolt.name}`,
+    button: bolts.spellButton,
+    level: bolt.level,
+    runes: Object.fromEntries(Object.entries(bolt.runes).filter((entry): entry is [string, number] => entry[1] !== undefined)),
+    experience: bolt.experience,
+});
+
+/** Enchant Crossbow Bolt: its screen (432), every bolt listed with its level (the 435's). */
+const openBoltEnchanting: buttonActionHandler = ({ player }) => {
+    player.interfaceState.openWidget(bolts.screen, { slot: 'screen' });
+};
+
+/**
+ * A bolt on the screen: up to ten of them enchanted for the runes, 4462, 759 at the feet, enchanted_tipping and
+ * 'The magic of the runes coaxes out the true nature of the gem tips.' (recorded), three ticks to the next cast.
+ */
+const enchantBolts =
+    (bolt: BoltEnchantment): buttonActionHandler =>
+    ({ player }) => {
+        if (player.delayManager.isDelayed()) {
+            return;
+        }
+        const spell = boltSpell(bolt);
+        if (!canCast(player, asCast(spell))) {
+            return;
+        }
+        const from = gameId(bolt.from);
+        const held = player.inventory.amount(from);
+        if (held < 1) {
+            return;
+        }
+        const count = Math.min(held, bolts.perCast);
+        consumeRunes(player, asCast(spell));
+        let left = count;
+        for (const slot of player.inventory.findAll(from)) {
+            const stack = player.inventory.items[slot]!;
+            const taken = Math.min(stack.amount, left);
+            player.inventory.set(slot, stack.amount > taken ? { itemId: from, amount: stack.amount - taken } : null);
+            left -= taken;
+            if (left === 0) {
+                break;
+            }
+        }
+        player.giveItem({ itemId: gameId(bolt.to), amount: count });
+        player.skills.addExp('magic', bolt.experience);
+        player.playAnimation(bolts.animation);
+        player.playGraphics({ id: bolts.graphic, delay: 0, height: bolts.graphicHeight });
+        player.playSound(bolts.sound);
+        player.sendMessage(bolts.message);
+        pause(player, bolts.pDelay);
     };
 
 const on = (spell: UtilitySpell, handler: (action: MagicOnItemAction) => void) => ({
@@ -362,5 +424,13 @@ export default {
             buttonIds: [spells['rs:bones_to_bananas'].button],
             handler: bonesToBananas(spells['rs:bones_to_bananas']),
         },
+        {
+            type: 'button',
+            widgetId: SPELLBOOK,
+            buttonIds: [spells['rs:bones_to_peaches'].button],
+            handler: bonesToBananas(spells['rs:bones_to_peaches']),
+        },
+        { type: 'button', widgetId: SPELLBOOK, buttonIds: [bolts.spellButton], handler: openBoltEnchanting },
+        ...bolts.bolts.map(bolt => ({ type: 'button', widgetId: bolts.screen, buttonIds: [bolt.button], handler: enchantBolts(bolt) })),
     ],
 } as ContentPlugin;
