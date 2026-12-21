@@ -1,5 +1,5 @@
 {
-    "___source": "Lost City 377's skill_fletching (2004 behaviour carried over, ranked with 2004scape): the logs, what each cuts into at what level and XP, the stringing, arrowheads and dart tips, whole XP. The make-1/5/10/X chatbox (303/304) is the 435 cache's; arrows and darts go a set at a time per use, as Lost City and OSRS before its 2018 rework have them. Bolts, gem bolt tips and tipped bolts (Crossbows, 31 July 2006, after Lost City) are the OSRS wiki's levels, XP (per bolt) and counts, by item id; ogre arrows (Big Chompy Bird Hunting) are Lost City's ogre_arrows.rs2.",
+    "___source": "Lost City 377's skill_fletching (2004 behaviour carried over, ranked with 2004scape): the logs, what each cuts into at what level and XP, the stringing, arrowheads and dart tips, whole XP. The make-1/5/10/X chatbox (303/304) is the 435 cache's; arrows and darts go a set at a time per use, as Lost City and OSRS before its 2018 rework have them. Bolts, gem bolt tips and tipped bolts (Crossbows, 31 July 2006, after Lost City) are the OSRS wiki's levels, XP (per bolt) and counts, by item id; ogre arrows (Big Chompy Bird Hunting) are Lost City's ogre_arrows.rs2. Crossbows (31 Jul 2006; review fletching #1-#3, the OSRS wiki's levels and XP, the recordings): a knife on logs offers a stock too ('You carefully cut the wood into a crossbow stock.'), teak and mahogany only a stock; a stock on its limbs, with a hammer held, makes the unstrung crossbow with its own animation (4436-4442) and fletch_crossbow, 'You attach the stock to the limbs and create an unstrung crossbow.'; a crossbow string on it strings it. Open with research, not guessed: the no-hammer line and the stringing line (review N9), the stringing animation (N8: OSRS's are not in the 435), and the mith grapple's unfinished id (N14).",
     "logs": [
         {
             "log": "rs:logs",
@@ -13,6 +13,11 @@
                 "item": "rs:longbow_u",
                 "level": 10,
                 "xp": 10.0
+            },
+            "stock": {
+                "item": "rs:wooden_stock",
+                "level": 9,
+                "xp": 6
             }
         },
         {
@@ -27,6 +32,11 @@
                 "item": "rs:oak_longbow_u",
                 "level": 25,
                 "xp": 25.0
+            },
+            "stock": {
+                "item": "rs:oak_stock",
+                "level": 24,
+                "xp": 16
             }
         },
         {
@@ -41,6 +51,20 @@
                 "item": "rs:willow_longbow_u",
                 "level": 40,
                 "xp": 41.5
+            },
+            "stock": {
+                "item": "rs:willow_stock",
+                "level": 39,
+                "xp": 22
+            }
+        },
+        {
+            "log": "rs:teak_logs",
+            "shafts": 0,
+            "stock": {
+                "item": "rs:teak_stock",
+                "level": 46,
+                "xp": 27
             }
         },
         {
@@ -55,6 +79,20 @@
                 "item": "rs:maple_longbow_u",
                 "level": 55,
                 "xp": 58.3
+            },
+            "stock": {
+                "item": "rs:maple_stock",
+                "level": 54,
+                "xp": 32
+            }
+        },
+        {
+            "log": "rs:mahogany_logs",
+            "shafts": 0,
+            "stock": {
+                "item": "rs:mahogany_stock",
+                "level": 61,
+                "xp": 41
             }
         },
         {
@@ -69,6 +107,11 @@
                 "item": "rs:yew_longbow_u",
                 "level": 70,
                 "xp": 75.0
+            },
+            "stock": {
+                "item": "rs:yew_stock",
+                "level": 69,
+                "xp": 50
             }
         },
         {
@@ -271,7 +314,8 @@
     "animation": 1248,
     "sounds": {
         "fletch": "rs:sound/fletch",
-        "string": "rs:sound/string_bow"
+        "string": "rs:sound/string_bow",
+        "fletchCrossbow": "rs:sound/fletch_crossbow"
     },
     "cutTicks": 3,
     "bolts": [
@@ -512,5 +556,107 @@
             "most": 6,
             "xpEach": 1
         }
-    }
+    },
+    "limbs": [
+        {
+            "stock": "rs:wooden_stock",
+            "limbs": "rs:bronze_limbs",
+            "product": "rs:bronze_c_bow_u",
+            "level": 9,
+            "xp": 12,
+            "animation": 4436
+        },
+        {
+            "stock": "rs:oak_stock",
+            "limbs": "rs:blurite_limbs",
+            "product": "rs:blurite_c_bow_u",
+            "level": 24,
+            "xp": 32,
+            "animation": 4437
+        },
+        {
+            "stock": "rs:willow_stock",
+            "limbs": "rs:iron_limbs",
+            "product": "rs:iron_c_bow_u",
+            "level": 39,
+            "xp": 44,
+            "animation": 4438
+        },
+        {
+            "stock": "rs:teak_stock",
+            "limbs": "rs:steel_limbs",
+            "product": "rs:steel_c_bow_u",
+            "level": 46,
+            "xp": 54,
+            "animation": 4439
+        },
+        {
+            "stock": "rs:maple_stock",
+            "limbs": "rs:mithril_limbs",
+            "product": "rs:mithril_c_bow_u",
+            "level": 54,
+            "xp": 64,
+            "animation": 4440
+        },
+        {
+            "stock": "rs:mahogany_stock",
+            "limbs": "rs:adamantite_limbs",
+            "product": "rs:adamant_c_bow_u",
+            "level": 61,
+            "xp": 82,
+            "animation": 4441
+        },
+        {
+            "stock": "rs:yew_stock",
+            "limbs": "rs:runite_limbs",
+            "product": "rs:runite_c_bow_u",
+            "level": 69,
+            "xp": 100,
+            "animation": 4442
+        }
+    ],
+    "crossbowStringing": [
+        {
+            "item": "rs:bronze_c_bow_u",
+            "product": "rs:bronze_crossbow",
+            "level": 9,
+            "xp": 6
+        },
+        {
+            "item": "rs:blurite_c_bow_u",
+            "product": "rs:blurite_c_bow",
+            "level": 24,
+            "xp": 16
+        },
+        {
+            "item": "rs:iron_c_bow_u",
+            "product": "rs:iron_crossbow",
+            "level": 39,
+            "xp": 22
+        },
+        {
+            "item": "rs:steel_c_bow_u",
+            "product": "rs:steel_crossbow",
+            "level": 46,
+            "xp": 27
+        },
+        {
+            "item": "rs:mithril_c_bow_u",
+            "product": "rs:mithril_crossbow",
+            "level": 54,
+            "xp": 32
+        },
+        {
+            "item": "rs:adamant_c_bow_u",
+            "product": "rs:adamant_crossbow",
+            "level": 61,
+            "xp": 41
+        },
+        {
+            "item": "rs:runite_c_bow_u",
+            "product": "rs:rune_crossbow",
+            "level": 69,
+            "xp": 50
+        }
+    ]
 }
