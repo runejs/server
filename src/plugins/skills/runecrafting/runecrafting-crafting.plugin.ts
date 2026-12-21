@@ -111,11 +111,11 @@ const withArticle = (itemId: number): string => {
 };
 
 /**
- * A Binding necklace binds every rune of a combination craft and lasts 16 crafts, then crumbles with "Your Binding
- * necklace has disintegrated." (OSRS wiki: Binding necklace; Lost City 377's runecraft_combo_runes and its
- * binding_necklace_max_charges). The crafts left on the one worn are kept with the player.
+ * A Binding necklace binds every rune of a combination craft and lasts 15 crafts, then crumbles (OSRS wiki: Binding
+ * necklace; its sixteenth came on 24 March 2016). "Your Binding necklace has disintegrated." is Lost City 377's line;
+ * the wiki has the message but not its words. The crafts left on the one worn are kept with the player.
  */
-const BINDING_NECKLACE_CRAFTS = 16;
+const BINDING_NECKLACE_CRAFTS = 15;
 const NECKLACE_KEY = 'bindingNecklaceCrafts';
 
 const wearsBindingNecklace = (player: Player): boolean => player.getEquippedItem('neck')?.itemId === gameId('rs:binding_necklace');

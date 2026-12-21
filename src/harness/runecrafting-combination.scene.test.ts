@@ -9,7 +9,7 @@ import type { Lockstep } from './time';
 /**
  * Combination runes, as OSRS recordings 1858 and 1757 show them and the OSRS wiki (Runecraft, Binding necklace) gives
  * their rules: the other element's talisman or rune used on an altar, with pure essence; one talisman a craft; each
- * rune binds one time in two, every one while a Binding necklace is worn (16 crafts, then it crumbles); XP only for
+ * rune binds one time in two, every one while a Binding necklace is worn (15 crafts, then it crumbles: it had no sixteenth before 24 March 2016); XP only for
  * runes made; the animation, graphic and sound whether it binds or not; "You bind the temple's power into lava
  * runes.", "You partially succeed to bind the temple's power into mud runes.", "You fail to bind the runes." and
  * "You need a fire talisman to bind lava runes." as recorded. Mist runes need level 6, and steam runes made at the
@@ -86,10 +86,10 @@ describe('combination runes', () => {
         expect(ofType(seen, 'self.animation').map(o => o.id)).toContain(791);
         expect(ofType(seen, 'self.graphic')).toContainEqual(expect.objectContaining({ id: 186, height: 92 }));
         expect(ofType(seen, 'message.PlaySound')).toContainEqual(expect.objectContaining({ soundId: 2710, volume: 1 }));
-        expect(self().savedMetadata.bindingNecklaceCrafts).toBe(15);
+        expect(self().savedMetadata.bindingNecklaceCrafts).toBe(14);
     });
 
-    it('crumbles the necklace on its sixteenth craft', async () => {
+    it('crumbles the necklace on its fifteenth craft', async () => {
         self().savedMetadata.bindingNecklaceCrafts = 1;
         carry([{ key: 'rs:earth_rune', amount: 10 }, { key: 'rs:earth_talisman' }, { key: 'rs:pure_essence', amount: 3 }]);
         const seen = await useOnAltar('rs:earth_rune');
