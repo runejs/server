@@ -3,6 +3,8 @@ import type { Npc } from '@engine/world/actor/npc';
 import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import { Position } from '@engine/world/position';
 import { inCombat } from '@plugins/combat/core/combat-state';
+import { standDown } from '@plugins/combat/core/turn-on';
+import { stallOwnerCatchesThief, stoleFromStallLately } from '@plugins/skills/thieving/stall-memory';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -19,6 +21,7 @@ describe('thieving', () => {
     let man: Npc;
     let hero: Npc;
     let guard: Npc;
+    let baker: Npc;
     const self = () => scene.world.findPlayer(scene.username)!;
     const count = (key: string) =>
         self()
@@ -69,6 +72,7 @@ describe('thieving', () => {
         man = await scene.spawnNpc('rs:man', { x: 3222, y: 3221 }, 'SOUTH');
         hero = await scene.spawnNpc('rs:hero', { x: 3224, y: 3221 }, 'SOUTH');
         guard = await scene.spawnNpc('rs:guard:2', { x: 2655, y: 3313 }, 'SOUTH');
+        baker = await scene.spawnNpc('rs:baker', { x: 2667, y: 3312 }, 'SOUTH');
         scene.placePlayer({ at: { x: 3222, y: 3219 }, skills: { thieving: 13, hitpoints: 99 } });
         ({ player, time } = await scene.begin());
         await time.advance(2);
@@ -201,5 +205,48 @@ describe('thieving', () => {
         await clickObject(2557, 3190, 3957, 'Pick-lock');
         await time.advance(2);
         expect(await chat()).toContain('You need a lockpick for this lock.');
+    });
+    it('is remembered by the baker, who calls the guards on the thief', async () => {
+        // The baker's stall was robbed in the test before
+        expect(stoleFromStallLately(self(), 'rs:baker')).toBe(true);
+        expect(stoleFromStallLately(self(), 'rs:silk_merchant')).toBe(false);
+        // The thief back by the baker's stall, a guard by the baker who sees them and is not already on them (the
+        // guard of the test before still is)
+        standDown(guard, self());
+        await put(2669, 3310);
+        const post = [
+            [2671, 3310],
+            [2671, 3308],
+            [2669, 3307],
+            [2670, 3313],
+        ]
+            .map(([x, y]) => new Position(x, y, 0))
+            .find(tile => hasLineOfSight(tile, self().position) && tile.withinInteractionDistance(baker.position, 5));
+        guard.teleport(post!);
+        await time.advance(4);
+        const said: [number, string][] = [];
+        const say = jest.spyOn(baker, 'say').mockImplementation(line => {
+            said.push([scene.world.currentTick, line]);
+        });
+        try {
+            // What the baker's Talk-to and Trade ask first (rune-js-music's town talk)
+            const caught = stallOwnerCatchesThief(self(), baker);
+            for (let tick = 0; tick < 4 && said.length < 2; tick++) {
+                await time.advance(1);
+            }
+            expect(await caught).toBe(true);
+        } finally {
+            say.mockRestore();
+        }
+        expect(said.map(([, line]) => line)).toEqual(["You're the one who stole something from me!", 'Guards guards!']);
+        expect(said[1][0] - said[0][0]).toBe(2);
+        // And the guard comes for the thief
+        await time.advance(6);
+        expect(inCombat(guard) || inCombat(self())).toBe(true);
+        // The fight ended and the guard sent home: the next test puts it where it watches
+        standDown(guard, self());
+        guard.teleport(new Position(2655, 3313, 0));
+        self().skills.setHitpoints(self().skills.hitpoints.levelForExp);
+        await time.advance(12);
     });
 });
