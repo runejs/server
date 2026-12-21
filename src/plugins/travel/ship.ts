@@ -8,8 +8,7 @@ import { showSpellbook } from '@plugins/combat/core/spellbook';
 /**
  * A voyage on a ship, as 2004Scape's `~set_sail` (interface_boat/scripts/sail.rs2) has it: the ship's journey opens
  * over the game with the ship sailing its route on the map, the sailing jingle plays, and every side tab but the
- * friends and ignore lists is put away. The player is held p_delay(7), eight ticks, then arrives on the ship's deck
- * and is told so.
+ * friends and ignore lists is put away. The player is held nine ticks, then arrives on the ship's deck and is told so.
  */
 
 /** The ship journey: a map with a ship for each route, drawn while varp {@link JOURNEY_VARP} names its route. */
@@ -26,6 +25,7 @@ const TABS_LEFT_OPEN: ReadonlySet<number> = new Set([tabIndex.friends, tabIndex.
 export const Route = {
     PORT_SARIM_TO_KARAMJA: 5,
     KARAMJA_TO_PORT_SARIM: 6,
+    BRIMHAVEN_TO_ARDOUGNE: 8,
 } as const;
 
 export interface Voyage {
@@ -36,8 +36,11 @@ export interface Voyage {
     destination: Position;
 }
 
-/** p_delay(7): the ship is at sea until eight ticks after the fare is paid. */
-const VOYAGE_DELAY = 7;
+/**
+ * The ship is at sea until nine ticks after the fare is paid, as OSRS records it twice (cap1434: paid at 2541 and
+ * 3719, arrived at 2550 and 3728); Lost City's p_delay(7) would be eight.
+ */
+const VOYAGE_DELAY = 8;
 
 /** Puts the side tabs away, or back as the player had them: their attack styles and their own spellbook. */
 const showTabs = (player: Player, shown: boolean): void => {
@@ -85,4 +88,10 @@ export const TO_PORT_SARIM: Voyage = {
     place: 'Port Sarim',
     route: Route.KARAMJA_TO_PORT_SARIM,
     destination: new Position(3032, 3217, 1),
+};
+/** The customs officers' voyage from Brimhaven, to Ardougne (Lost City 377's customs_officer.rs2: 1_41_51_59_4). */
+export const TO_ARDOUGNE: Voyage = {
+    place: 'Ardougne',
+    route: Route.BRIMHAVEN_TO_ARDOUGNE,
+    destination: new Position(2683, 3268, 1),
 };
