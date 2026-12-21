@@ -58,7 +58,7 @@ const climbDown = async ({ player }: ObjectInteractionAction): Promise<void> => 
                 [player, { npc: guard, key: 'werewolf' }],
                 [
                     werewolf => [
-                        Emote.NONE,
+                        Emote.GENERIC,
                         "You can't go down there, human. If it wasn't my duty to guard this trapdoor, I would be relieving you of the burden of your life right now.",
                     ],
                 ],
@@ -71,7 +71,7 @@ const climbDown = async ({ player }: ObjectInteractionAction): Promise<void> => 
             [player, { npc: guard, key: 'werewolf' }],
             [
                 werewolf => [
-                    Emote.NONE,
+                    Emote.GENERIC,
                     'Good luck down there, my friend. Remember, to the west is the main agility course, while to the east is a skullball course.',
                 ],
             ],
@@ -84,8 +84,8 @@ const climbDown = async ({ player }: ObjectInteractionAction): Promise<void> => 
 
 /**
  * The trapdoor's guard, as recorded: close-mouthed to a human (R1149), welcoming to a werewolf (R366), the player's
- * head as recorded. The guard's head is shown still: OSRS animates it with werewolf heads' animations (6550-6552)
- * far past the 435 cache's, and no source gives the ones it had in 2006 (a stand-in, in FIDELITY-AUDIT).
+ * head as recorded. The guard's head (model 5188) takes the human chat animations (research NS-56): OSRS's angry,
+ * neutral and sad werewolf heads (6550-6552, past the 435 cache's) as the human angry, neutral and sad ones.
  */
 const talkToGuard = async ({ player, npc }: NpcInteractionAction): Promise<void> => {
     const guard = { npc, key: 'werewolf' };
@@ -94,16 +94,16 @@ const talkToGuard = async ({ player, npc }: NpcInteractionAction): Promise<void>
             [player, guard],
             [
                 player => [Emote.POMPOUS, "What's beneath the trapdoor?"],
-                werewolf => [Emote.NONE, "That's none of your business, human, and I'll never tell."],
+                werewolf => [Emote.ANGRY, "That's none of your business, human, and I'll never tell."],
                 player => [Emote.POMPOUS, "Oh, come on - I'm only curious."],
                 werewolf => [
-                    Emote.NONE,
+                    Emote.GENERIC,
                     "If it wasn't my duty to stand here and guard our agility course from the likes of you, I would be relieving you of your life right now.",
                 ],
                 player => [Emote.GENERIC, "So it's an agility course, then?"],
-                werewolf => [Emote.NONE, "No ... yes ... oh blast - you didn't hear me say anything, right?"],
+                werewolf => [Emote.SAD, "No ... yes ... oh blast - you didn't hear me say anything, right?"],
                 player => [Emote.GENERIC, 'No problem. Can I come in?'],
-                werewolf => [Emote.NONE, "No, human - it's werewolves only."],
+                werewolf => [Emote.SAD, "No, human - it's werewolves only."],
             ],
         );
         return;
@@ -112,11 +112,11 @@ const talkToGuard = async ({ player, npc }: NpcInteractionAction): Promise<void>
         [player, guard],
         [
             player => [Emote.POMPOUS, "What's beneath the trapdoor?"],
-            werewolf => [Emote.NONE, "It's an agility course designed for lycanthropes like ourselves, my friend."],
+            werewolf => [Emote.GENERIC, "It's an agility course designed for lycanthropes like ourselves, my friend."],
             player => [Emote.GENERIC, 'Can I come in and use it?'],
             // Jagex's own "and and"
             werewolf => [
-                Emote.NONE,
+                Emote.GENERIC,
                 'Certainly. The cavern contains two courses - on the west side is a Level 60 Agility Course, and and the east side is a Level 25 Skullball Course.',
             ],
         ],

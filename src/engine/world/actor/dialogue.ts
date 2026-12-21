@@ -32,8 +32,6 @@ export enum Emote {
     SINGLE_WORD = 'SINGLE_WORD',
     EVIL_STARE = 'EVIL_STARE',
     LAUGH_EVIL = 'LAUGH_EVIL',
-    /** A head shown still: for a speaker whose head animation in 2006 no source gives. */
-    NONE = 'NONE',
 }
 
 // A big thanks to Dust R I P for all these emotes!
@@ -94,7 +92,6 @@ enum EmoteAnimation {
     LAUGH_3LINE = 607,
     LAUGH_4LINE = 608,
     LAUGH_EVIL = 609,
-    NONE = -1,
     SAD_1LINE = 610,
     SAD_2LINE = 611,
     SAD_3LINE = 612,
@@ -109,7 +106,7 @@ enum EmoteAnimation {
     EASTER_BUNNY_4LINE = 1827,
 }
 
-const nonLineEmotes = [Emote.BLANK_STARE, Emote.SINGLE_WORD, Emote.EVIL_STARE, Emote.LAUGH_EVIL, Emote.NONE];
+const nonLineEmotes = [Emote.BLANK_STARE, Emote.SINGLE_WORD, Emote.EVIL_STARE, Emote.LAUGH_EVIL];
 const playerWidgetIds = [64, 65, 66, 67];
 const npcWidgetIds = [241, 242, 243, 244];
 const optionWidgetIds = [228, 230, 232, 234, 235];
