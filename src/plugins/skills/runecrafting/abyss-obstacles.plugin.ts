@@ -6,6 +6,7 @@ import { soundIds } from '@engine/world/config/sound-ids';
 import { Position } from '@engine/world/position';
 import { randomBetween } from '@engine/util/rng';
 import { getVarbitMorphIndex, setVarbit } from '@engine/util/varbits';
+import { onObstacle } from '@plugins/skills/agility/obstacles';
 import { MINING_SOUNDS } from '@plugins/skills/mining/mining.constants';
 import { bestPickaxe } from '@plugins/skills/mining/pickaxes';
 import { bestAxe } from '@plugins/skills/woodcutting/axes';
@@ -99,12 +100,7 @@ const OBSTACLES: Record<string, Obstacle> = {
 /** Whether an attempt at this level gets past: level + 1 times in a hundred, so always from 99. */
 export const succeeds = (level: number): boolean => randomBetween(1, 100) <= level + 1;
 
-const tryObstacle: objectInteractionActionHandler = async ({ player, object, option }) => {
-    const inner = INNER_TILES[`rs:object/${object.objectId}`];
-    const obstacle = OBSTACLES[option];
-    if (!obstacle || (obstacle.attempt && !obstacle.attempt(player))) {
-        return;
-    }
+const getPast = async (player: Player, obstacle: Obstacle, inner: Position): Promise<void> => {
     await player.delayManager.applyDelay(1);
     if (!succeeds(player.skills.getLevel(obstacle.skill))) {
         player.stopAnimation();
@@ -124,6 +120,16 @@ const tryObstacle: objectInteractionActionHandler = async ({ player, object, opt
     setVarbit(player, LAYOUT, layout);
     player.teleport(inner);
     player.skills.addExp(obstacle.skill, PASS_EXPERIENCE);
+};
+
+const tryObstacle: objectInteractionActionHandler = async ({ player, object, option }) => {
+    const inner = INNER_TILES[`rs:object/${object.objectId}`];
+    const obstacle = OBSTACLES[option];
+    if (!obstacle || (obstacle.attempt && !obstacle.attempt(player))) {
+        return;
+    }
+    // Nothing hurts a player while they are getting past (OSRS wiki: Abyss), so nothing may attack them until it is over
+    await onObstacle(player, () => getPast(player, obstacle, inner));
 };
 
 const goThrough: objectInteractionActionHandler = ({ player, object }) => player.teleport(INNER_TILES[`rs:object/${object.objectId}`]);
