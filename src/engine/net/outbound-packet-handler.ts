@@ -564,11 +564,15 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
+    /**
+     * Moves a widget's child from where its interface lays it (RuneScript's if_setposition). The client reads x, then
+     * y; they were written the other way round, so every move went sideways by what was meant to be its height.
+     */
     public moveWidgetChild(widgetId: number, childId: number, offsetX: number, offsetY: number): void {
         const packet = new Packet(3);
         packet.put((widgetId << 16) | childId, 'INT');
-        packet.put(offsetY, 'SHORT', 'LITTLE_ENDIAN');
         packet.put(offsetX, 'SHORT', 'LITTLE_ENDIAN');
+        packet.put(offsetY, 'SHORT', 'LITTLE_ENDIAN');
 
         this.queue(packet);
     }
