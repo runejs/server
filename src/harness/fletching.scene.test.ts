@@ -155,4 +155,25 @@ describe('fletching', () => {
         await useOn('rs:wolfbone_arrowtips', 'rs:flighted_ogre_arrow');
         expect(count('rs:ogre_arrow')).toBeGreaterThanOrEqual(2);
     });
+
+    it('cuts opal tips with the opal-cutting animation and the chisel, and tips bronze bolts with barbs', async () => {
+        give([
+            ['rs:chisel', 1],
+            ['rs:opal', 1],
+            ['rs:barb_bolttips', 10, true],
+            ['rs:bronze_bolt', 10, true],
+        ]);
+        const animation = jest.spyOn(self(), 'playAnimation');
+        const sound = jest.spyOn(self().outgoingPackets, 'playSound');
+        try {
+            await useOn('rs:chisel', 'rs:opal');
+            expect(animation).toHaveBeenCalledWith(890);
+            expect(sound.mock.calls.map(([id]) => id)).toContain(2586);
+        } finally {
+            animation.mockRestore();
+            sound.mockRestore();
+        }
+        await useOn('rs:barb_bolttips', 'rs:bronze_bolt');
+        expect(count('rs:barbed_bolts')).toBe(10);
+    });
 });
