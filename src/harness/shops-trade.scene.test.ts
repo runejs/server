@@ -2,8 +2,9 @@ import type { ItemInteractionAction } from '@engine/action/pipe/item-interaction
 import { findItem, findShop } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { Shop } from '@engine/config/shop-config';
+import { handler as buyHandler } from '@plugins/items/shopping/buy-from-shop.plugin';
 import { shopPurchaseValueHandler, shopSellValueHandler } from '@plugins/items/shopping/item-value.plugin';
-import { buyFromShop, sellToShop } from '@plugins/items/shopping/shop-trade';
+import { handler as sellHandler } from '@plugins/items/shopping/sell-to-shop.plugin';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 
@@ -47,6 +48,28 @@ describe('trading with a shop', () => {
         await time.advance(1);
         messages.mockClear();
     };
+
+    /** A Buy-n on the shop's slot, as the stock's buttons send it. */
+    const buyFromShop = (_player: unknown, shop: Shop, slot: number, itemId: number, amount: number) =>
+        buyHandler({
+            player: self(),
+            itemId,
+            itemSlot: slot,
+            widgetId: 300,
+            containerId: 75,
+            option: `buy-${amount}`,
+        } as unknown as ItemInteractionAction);
+    /** A Sell-n on the player's first slot holding the item, as the side inventory's buttons send it. */
+    const sellToShop = (_player: unknown, _shop: Shop, itemId: number, amount: number) =>
+        sellHandler({
+            player: self(),
+            itemId,
+            itemSlot: self().inventory.findIndex(itemId),
+            widgetId: 301,
+            containerId: 0,
+            option: `sell-${amount}`,
+            itemDetails: findItem(itemId)!,
+        } as unknown as ItemInteractionAction);
 
     const value = (handler: typeof shopSellValueHandler, details: Partial<ItemInteractionAction>) =>
         handler({ player: self(), ...details } as ItemInteractionAction);
