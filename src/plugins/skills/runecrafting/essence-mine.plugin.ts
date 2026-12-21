@@ -87,21 +87,29 @@ const wait = async (player: Player, ticks: number): Promise<boolean> => {
 };
 
 /**
- * A wizard teleports the player into the essence mine: the incantation, the curse cast and flying to them, four ticks
- * (Lost City 377's p_delay(4); the recordings show other players cast on, not when they land), then one of the mine's
- * landing spots. `exit` is where the mine's portals send them back to.
+ * A wizard's curse cast on the player, as the recordings show the essence mine's: the incantation, `curse_casting` on
+ * the wizard, the curse flying to the player and landing, the two area sounds; then four ticks (Lost City 377's
+ * p_delay(4); the recordings show other players cast on, not when they land). False if the wait was cut short.
  */
-export const teleportToEssenceMine = async (player: Player, wizard: Npc, exit: Position): Promise<void> => {
+export const castCurseTeleport = async (player: Player, wizard: Npc, incantation: string): Promise<boolean> => {
     player.interfaceState.closeAllSlots();
-    player.savedMetadata[EXIT_KEY] = { x: exit.x, y: exit.y, level: exit.level };
-    wizard.say(INCANTATION);
+    wizard.say(incantation);
     wizard.playGraphics({ id: CASTING, height: 92 });
     const instance = player.instance.instanceId;
     activeWorld.playLocationSound(wizard.position, instance, CAST_SOUND, 1, CURSE_SOUND_RADIUS, CURSE_SOUND_RADIUS);
     activeWorld.playLocationSound(player.position, instance, HIT_SOUND, 1, CURSE_SOUND_RADIUS, CURSE_SOUND_RADIUS, IMPACT_DELAY);
     fireProjectile(wizard, player, TRAVEL, flightDistance(wizard, player), CURSE_TRAVEL);
     player.playGraphics({ id: IMPACT, height: 124, delay: IMPACT_DELAY });
-    if (!(await wait(player, TELEPORT_TICKS))) {
+    return wait(player, TELEPORT_TICKS);
+};
+
+/**
+ * A wizard teleports the player into the essence mine, to one of its landing spots. `exit` is where the mine's
+ * portals send them back to.
+ */
+export const teleportToEssenceMine = async (player: Player, wizard: Npc, exit: Position): Promise<void> => {
+    player.savedMetadata[EXIT_KEY] = { x: exit.x, y: exit.y, level: exit.level };
+    if (!(await castCurseTeleport(player, wizard, INCANTATION))) {
         return;
     }
     const [x, y] = LANDINGS[randomBetween(0, LANDINGS.length - 1)];

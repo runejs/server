@@ -28,28 +28,17 @@ const enterAltar: itemOnObjectActionHandler = (details: ItemOnObjectAction) => {
         return;
     }
 
-    if (item.itemId === gameId('rs:elemental_talisman')) {
-        if (
-            rune.talisman.id === gameId('rs:air_talisman') ||
-            rune.talisman.id === gameId('rs:water_talisman') ||
-            rune.talisman.id === gameId('rs:earth_talisman') ||
-            rune.talisman.id === gameId('rs:fire_talisman')
-        ) {
-            void finishEnterAltar(player, item, altar);
-            return;
-        }
-    }
-
-    // Wrong talisman.
-    if (item.itemId !== rune.talisman.id) {
+    // Every ruins has its talisman; the elemental talisman also opens the four elements' (OSRS wiki: Elemental talisman)
+    const talismanId = rune.talisman?.id;
+    const elemental = [gameId('rs:air_talisman'), gameId('rs:water_talisman'), gameId('rs:earth_talisman'), gameId('rs:fire_talisman')];
+    const fits =
+        item.itemId === talismanId ||
+        (item.itemId === gameId('rs:elemental_talisman') && talismanId !== undefined && elemental.includes(talismanId));
+    if (!fits) {
         player.sendMessage('Nothing interesting happens.');
         return;
     }
-
-    // Correct talisman.
-    if (item.itemId === rune.talisman.id) {
-        void finishEnterAltar(player, item, altar);
-    }
+    void finishEnterAltar(player, item, altar);
 };
 
 /** A ruins or portal teleport's sound: teleport_all, once (OSRS recordings 90, 1858 and 1549). */

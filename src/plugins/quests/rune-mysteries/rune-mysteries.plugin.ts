@@ -8,6 +8,7 @@ import { talkToDuke } from './duke-horacio';
 import { ESSENCE_MINE_EXITS, teleportToEssenceMine } from '@plugins/skills/runecrafting/essence-mine.plugin';
 import { RUNE_MYSTERIES_JOURNAL } from './journal';
 import { notesOnSedridor, talkToSedridor } from './sedridor';
+import { talkToCromperty, talkToDistentor } from './wizards';
 import { QUEST_ID } from './stages';
 
 /**
@@ -51,6 +52,8 @@ export default {
         { type: 'npc_interaction', npcs: 'rs:aubury', options: 'talk-to', walkTo: true, handler: talkToAubury },
         { type: 'npc_interaction', npcs: 'rs:aubury', options: 'trade', walkTo: true, handler: tradeWithAubury },
         { type: 'npc_interaction', npcs: 'rs:aubury', options: 'teleport', walkTo: true, handler: teleportOption('aubury') },
+        { type: 'npc_interaction', npcs: 'rs:wizard_distentor', options: 'talk-to', walkTo: true, handler: talkToDistentor },
+        { type: 'npc_interaction', npcs: 'rs:wizard_cromperty', options: 'talk-to', walkTo: true, handler: talkToCromperty },
         { type: 'npc_interaction', npcs: 'rs:wizard_distentor', options: 'teleport', walkTo: true, handler: teleportOption('distentor') },
         { type: 'npc_interaction', npcs: 'rs:wizard_cromperty', options: 'teleport', walkTo: true, handler: teleportOption('cromperty') },
         { type: 'npc_interaction', npcs: 'rs:brimstail', options: 'teleport', walkTo: true, handler: teleportOption('brimstail') },

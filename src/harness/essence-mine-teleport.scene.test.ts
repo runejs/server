@@ -2,6 +2,7 @@ import { Position } from '@engine/world/position';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
+import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 
 /**
@@ -10,7 +11,8 @@ import type { Lockstep } from './time';
  * animation, area sound 127 at the wizard and 126 at the player 100 cycles on, each heard 10 tiles away, and graphic
  * 110 on the player at that delay. The portal's sound 200 plays once. Wizard Distentor and Wizard Cromperty have
  * a Teleport option in the 435 cache too, and it works once Rune Mysteries is done (Brimstail's is hooked as well,
- * but nothing spawns him yet).
+ * but nothing spawns him yet). Their Talk-to asks too (2004scape's wizard_distentor and wizard_cromperty), and
+ * Cromperty's teleportation block sends a player to the RPDT's depot in East Ardougne.
  */
 const ESSENCE_MINE = { minX: 2880, maxX: 2943, minY: 4800, maxY: 4863 };
 const inMine = (p: { x: number; y: number }) =>
@@ -92,5 +94,33 @@ describe('the essence mine teleport', () => {
         await time.advance(3);
         await teleportedBy(name);
         expect(inMine(at())).toBe(true);
+    });
+
+    it.each([
+        ['Wizard Distentor', { x: 2594, y: 3087 }],
+        ['Wizard Cromperty', { x: 2683, y: 3324 }],
+    ])('takes the player in when %s is asked', async (name, near) => {
+        self().teleport(new Position(near.x, near.y, 0));
+        await time.advance(3);
+        const wizard = (await player.look(8)).entities.find(e => e.type === 'npc' && e.name === name)!;
+        await player.click(wizard.ref, 'Talk-to');
+        await talkThrough(player, time, ['Can you teleport me to the Rune Essence?'], 60);
+        for (let tick = 0; tick < 10 && !inMine(at()); tick++) {
+            await time.advance(1);
+        }
+        expect(inMine(at())).toBe(true);
+    });
+
+    it("sends the player to the RPDT's depot through Cromperty's teleportation block", async () => {
+        self().teleport(new Position(2683, 3324, 0));
+        await time.advance(3);
+        const wizard = (await player.look(8)).entities.find(e => e.type === 'npc' && e.name === 'Wizard Cromperty')!;
+        await player.click(wizard.ref, 'Talk-to');
+        const said = await talkThrough(player, time, ['So what have you invented?', 'Can I be teleported please?', 'Yes, that sounds good. Teleport me!'], 80);
+        expect(said).toContain('teleportation block');
+        for (let tick = 0; tick < 10 && at().x !== 2649; tick++) {
+            await time.advance(1);
+        }
+        expect(at()).toEqual({ x: 2649, y: 3271 });
     });
 });
