@@ -22,7 +22,7 @@ import {
  * cache's ids, they run from end to end as OSRS's transports have them (the Shortest Path data, by Jagex's names), at
  * the OSRS wiki's levels, XP and slip rates (Mod Ash's, research NS-49..58), each with the move of the recorded
  * shortcut most like it. A slip is shown by its hurt alone: no source gives its message or animation. Where no source
- * gives the hurt either (Taverley's floor), it is this file's stand-in, in FIDELITY-AUDIT.
+ * gives the hurt either (Taverley's floor), it is this file's stand-in.
  */
 
 type Move =
