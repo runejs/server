@@ -2,13 +2,13 @@ import type { buttonActionHandler } from '@engine/action/pipe/button.action';
 import type { equipmentChangeActionHandler } from '@engine/action/pipe/equipment-change.action';
 import type { playerInitActionHandler } from '@engine/action/pipe/player-init.action';
 import { findItem, onItemChanged } from '@engine/config/config-handler';
-import { activeWorld } from '@engine/world';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { setVarbit } from '@engine/util/varbits';
+import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { SidebarTab } from '@engine/world/actor/player/player';
 import { widgetScripts } from '@engine/world/config/widget';
-import { serverConfig } from '@server/game/game-server';
+import { inTutorial } from '@plugins/tutorial-island/progress';
 import { attackStyleTables, selectStyle, selectedStyle } from './core/attack-styles';
 import { AUTOCAST_VARBIT, STAFF_SPELL_TEXT, autocastListFor, autocastSpellOf, clearAutocast } from './core/autocast';
 import { showSpecialBar, toggleSpecial } from './core/specials';
@@ -46,7 +46,7 @@ onItemChanged(item => {
         if (player?.getEquippedItem('main_hand')?.itemId !== item.gameId) {
             continue;
         }
-        if (!serverConfig.tutorialEnabled || player.savedMetadata.tutorialComplete) {
+        if (!inTutorial(player)) {
             showAttackStyleTab(player);
         }
     }
@@ -57,7 +57,7 @@ const sendAutoRetaliate = (player: Player): void => {
 };
 
 const onLogin: playerInitActionHandler = ({ player }) => {
-    if (!serverConfig.tutorialEnabled || player.savedMetadata.tutorialComplete) {
+    if (!inTutorial(player)) {
         showAttackStyleTab(player);
     }
 };
