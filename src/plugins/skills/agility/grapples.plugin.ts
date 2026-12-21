@@ -1,63 +1,20 @@
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
-import { findItem } from '@engine/config/config-handler';
-import { gameId } from '@engine/config/item-keys';
 import { setDarkness } from '@engine/interface/fade';
 import { activeWorld } from '@engine/world';
-import { dialogue } from '@engine/world/actor/dialogue';
-import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { GRAPPLING_SOUND, type GrappleLevels, mayGrapple, untieGrapple } from './grapple-gear';
 import { onObstacle, pDelay, tick } from './obstacles';
 
 /**
- * The crossbow grapple shortcuts of 2006, as OSRS records them (research/MOVEMENT.md "Crossbow grapple shortcuts,
+ * The crossbow grapple walls of 2006, as OSRS records them (research/MOVEMENT.md "Crossbow grapple shortcuts,
  * recorded (r230, 2025)", needs-source NS-49, NS-54, NS-69): a crossbow worn and a mithril grapple in the ammo slot,
  * each shortcut's own Agility, Ranged and Strength (Jagex's Knowledge Base, Oct 2006), no XP for any. The grapple is
  * fired three ticks after the player reaches the spot, with crossbow_grappling.
  */
 
-const GRAPPLE = 'rs:mith_grapple:9419';
-const Sound = { GRAPPLING: 2928, WALL_JUMP: 2462 } as const;
+const Sound = { WALL_JUMP: 2462 } as const;
 const Seq = { FIRE_AND_CLIMB: 4455, WALL_JUMP_DOWN: 2586, WALL_LAND: 2588 } as const;
 const GRAPPLE_SPOT = { id: 760, height: 92, delay: 0 } as const;
-
-interface Requirement {
-    agility: number;
-    ranged: number;
-    strength: number;
-}
-
-/**
- * Whether the player may grapple: a crossbow worn (OSRS takes any; 2009scape only some, and no 2006 text says), the
- * grapple in the ammo slot, and the shortcut's levels. Each refusal in OSRS's words, the levels in 2009scape's.
- */
-const mayGrapple = async (player: Player, needs: Requirement): Promise<boolean> => {
-    const weapon = player.getEquippedItem('main_hand') ?? player.getEquippedItem('2h');
-    const crossbow = !!weapon && (findItem(weapon.itemId)?.groups ?? []).includes('crossbow');
-    if (!crossbow) {
-        player.sendMessage('You need a crossbow equipped to do that.');
-        return false;
-    }
-    if (player.getEquippedItem('quiver')?.itemId !== gameId(GRAPPLE)) {
-        player.sendMessage('You need a mithril grapple tipped bolt with a rope to do that.');
-        return false;
-    }
-    const { skills } = player;
-    if (
-        skills.getLevel('agility') < needs.agility ||
-        skills.getLevel('ranged') < needs.ranged ||
-        skills.getLevel('strength') < needs.strength
-    ) {
-        await dialogue(
-            [player],
-            [
-                text =>
-                    `You need at least ${needs.agility} Agility, ${needs.ranged} Ranged,\nand ${needs.strength} Strength to use this shortcut.`,
-            ],
-        );
-        return false;
-    }
-    return true;
-};
 
 /** The darkness of the climb's fade, a tick at a time from its start (the 435 cache's black overlays). */
 const CLIMB_DARKNESS = [1, 3, 4, 1, 0] as const;
@@ -76,7 +33,7 @@ interface WallClimb {
  * The walls: Falador's (11 Agility, 19 Ranged, 37 Strength; recorded up both ways), Yanille's (39, 21, 38; recorded
  * three times, landing on the far wall-top tile).
  */
-const WALLS: { needs: Requirement; climbs: WallClimb[] }[] = [
+const WALLS: { needs: GrappleLevels; climbs: WallClimb[] }[] = [
     {
         needs: { agility: 11, ranged: 19, strength: 37 },
         climbs: [
@@ -99,7 +56,7 @@ const WALLS: { needs: Requirement; climbs: WallClimb[] }[] = [
  * ticks later the view fades out, the player is put on the wall top two ticks on, and the view is clear two after.
  */
 const climbWall =
-    (needs: Requirement, climb: WallClimb) =>
+    (needs: GrappleLevels, climb: WallClimb) =>
     async ({ player }: ObjectInteractionAction) => {
         if (!(await mayGrapple(player, needs))) {
             return;
@@ -110,13 +67,14 @@ const climbWall =
             await pDelay(1);
             player.playAnimation({ id: Seq.FIRE_AND_CLIMB, delay: fromTheSpot ? 30 : 0 });
             player.playGraphics({ ...GRAPPLE_SPOT });
-            player.playSound(Sound.GRAPPLING);
+            player.playSound(GRAPPLING_SOUND);
             await activeWorld.ticks(8);
             for (const [step, darkness] of CLIMB_DARKNESS.entries()) {
                 setDarkness(player, darkness);
                 if (step === CLIMB_TELEPORT) {
                     player.playAnimation(-1);
                     player.teleport(new Position(climb.top[0], climb.top[1], 1));
+                    untieGrapple(player);
                 }
                 if (step < CLIMB_DARKNESS.length - 1) {
                     await activeWorld.ticks(1);

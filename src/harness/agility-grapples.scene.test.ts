@@ -44,10 +44,13 @@ describe('the crossbow grapple walls', () => {
             return { tick, observations };
         };
         user = shortcutUser(scene, player, time);
+        // The grapple holds throughout: it breaks one use in 25
+        jest.spyOn(Math, 'random').mockReturnValue(0.5);
         await time.advance(2);
     }, 180_000);
 
     afterAll(async () => {
+        jest.restoreAllMocks();
         await scene.destroy();
     });
 
