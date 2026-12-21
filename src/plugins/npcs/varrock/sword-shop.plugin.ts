@@ -20,6 +20,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
                 `Yes, please!`,
                 [execute(() => (shop = true))],
                 `No, I'm okay for swords right now.`,
+                // UNVERIFIED (NS-27): the happy face is 2009scape's. A 2005-07 video or an OSRS recording of it would settle it.
                 [player => [Mood.neutral, `No, I'm okay for swords right now.`], keeper => [Mood.happy, `Come back if you need any.`]],
             ],
         ],

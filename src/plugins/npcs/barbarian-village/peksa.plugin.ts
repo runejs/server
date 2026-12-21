@@ -20,6 +20,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
                 `I could be, yes.`,
                 [execute(() => (shop = true))],
                 `No, I'll pass on that.`,
+                // UNVERIFIED (MT-1): no source has a face for this line; it is neutral. A recording would settle it.
                 [player => [Mood.neutral, `No, I'll pass on that.`], peksa => [Mood.neutral, `Well, come back if you change your mind.`]],
             ],
         ],
