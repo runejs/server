@@ -22,11 +22,14 @@ export interface RunecraftingTalisman {
 }
 
 export interface RunecraftingAltar {
+    /** The mysterious ruins outside, a talisman used on them */
     entranceId: number;
     craftingId: number;
     portalId: number;
-    entrance: Position;
-    exit: Position;
+    /** Where the ruins put a player: one of these, at random */
+    entrances: Position[];
+    /** Where the exit portal puts a player: one of these, at random */
+    exits: Position[];
 }
 
 export interface RunecraftingRune {
