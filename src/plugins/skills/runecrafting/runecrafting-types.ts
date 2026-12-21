@@ -22,10 +22,12 @@ export interface RunecraftingTalisman {
 }
 
 export interface RunecraftingAltar {
-    /** The mysterious ruins outside, a talisman used on them */
-    entranceId: number;
+    /** The mysterious ruins outside, a talisman used on them; none for an altar without ruins (the Astral altar) */
+    entranceId?: number;
+    /** The ruins' tile, which a talisman's Locate points to (Lost City 377's altar_coord); none for the Death altar's */
+    ruins?: Position;
     craftingId: number;
-    portalId: number;
+    portalId?: number;
     /** Where the ruins put a player: one of these, at random */
     entrances: Position[];
     /** Where the exit portal puts a player: one of these, at random */
@@ -38,8 +40,8 @@ export interface RunecraftingRune {
     level: number;
     essence: number[];
     altar: RunecraftingAltar;
-    tiara: RunecraftingTiara;
-    talisman: RunecraftingTalisman;
+    tiara?: RunecraftingTiara;
+    talisman?: RunecraftingTalisman;
 }
 export interface RunecraftingCombinationRune {
     id: number;
