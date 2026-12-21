@@ -7,7 +7,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { isBoundForCrandor, paysFareToKaramja, worksAtThePlantation } from '@plugins/quests/f2p-quest-states';
 import { coinsHeld, payCoins, takeItems } from './fare';
-import { TO_ARDOUGNE, TO_KARAMJA, TO_PORT_SARIM, type Voyage, setSail } from './ship';
+import { type Gangplank, TO_ARDOUGNE, TO_KARAMJA, TO_PORT_SARIM, type Voyage, gangplankHooks, setSail } from './ship';
 
 /**
  * The ship between Port Sarim and Musa Point on Karamja, as 2004Scape has it: Port Sarim's sailors take 30 coins for
@@ -235,17 +235,7 @@ const talkToCustomsOfficer: npcInteractionActionHandler = async ({ player, npc: 
     }
 };
 
-/**
- * The gangplanks: across onto the plank, then a tick later onto the deck a level up (or the quay a level down), two
- * tiles on in the plank's direction, as `_gangplank_board` and `_gangplank_disembark` move the player.
- */
-interface Gangplank {
-    object: string;
-    boarding: boolean;
-    /** The plank's message as the player boards. */
-    message?: string;
-}
-
+/** The ships' gangplanks, as Lost City 377's gangplank.rs2 moves the player over them (ship.ts). */
 const GANGPLANKS: Gangplank[] = [
     // At Port Sarim: the ship to Karamja
     { object: 'rs:object/2083', boarding: true, message: 'You must speak to one of the sailors before it will set sail.' },
@@ -259,41 +249,6 @@ const GANGPLANKS: Gangplank[] = [
     { object: 'rs:object/2087', boarding: true, message: 'You must speak to the Customs Officer before it will set sail.' },
     { object: 'rs:object/2088', boarding: false },
 ];
-
-/** ~gangplank_dir_mod: west and north planks lead one way, east and south the other. */
-const directionOf = (orientation: number): number => (orientation === 0 || orientation === 1 ? 1 : -1);
-
-const cross =
-    (plank: Gangplank): objectInteractionActionHandler =>
-    async ({ player, object }) => {
-        const way = directionOf(object.orientation) * (plank.boarding ? 1 : -1);
-        const alongX = object.orientation === 0 || object.orientation === 2;
-        // Boarding steps +x for a west plank and -y for a north one
-        const [dx, dy] = alongX ? [way, 0] : [0, -way];
-        const levels = plank.boarding ? 1 : -1;
-        const { x, y, level } = player.position;
-        if (plank.boarding) {
-            player.teleport(new Position(x + dx, y + dy, level));
-        } else {
-            // Off the ship the player walks onto the plank, as OSRS records it (cap1434 t2556); on, Lost City's step
-            const queue = player.walkingQueue;
-            queue.clear();
-            queue.valid = true;
-            queue.add(x + dx, y + dy);
-        }
-        try {
-            await player.delayManager.scriptDelay(0);
-        } catch {
-            return;
-        }
-        player.teleport(new Position(x + 3 * dx, y + 3 * dy, level + levels));
-        if (plank.boarding) {
-            player.sendMessage('You board the ship.');
-            if (plank.message) {
-                player.sendMessage(plank.message);
-            }
-        }
-    };
 
 export default {
     pluginId: 'rs:karamja_ship',
@@ -314,12 +269,6 @@ export default {
             walkTo: true,
             handler: payFareTo(officersVoyage, talkToCustomsOfficer, true),
         },
-        ...GANGPLANKS.map(plank => ({
-            type: 'object_interaction',
-            objectIds: plank.object,
-            options: 'cross',
-            walkTo: true,
-            handler: cross(plank),
-        })),
+        ...gangplankHooks(GANGPLANKS),
     ],
 };

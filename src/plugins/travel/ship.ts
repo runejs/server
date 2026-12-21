@@ -1,3 +1,4 @@
+import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { tabIndex } from '@engine/interface/interface-state';
 import { dialogue } from '@engine/world/actor/dialogue';
 import { type Player, defaultPlayerTabWidgets } from '@engine/world/actor/player/player';
@@ -23,6 +24,8 @@ const TABS_LEFT_OPEN: ReadonlySet<number> = new Set([tabIndex.friends, tabIndex.
 
 /** The routes the ship journey draws (2004Scape's sail.constant). */
 export const Route = {
+    PORT_SARIM_TO_ENTRANA: 1,
+    ENTRANA_TO_PORT_SARIM: 2,
     PORT_SARIM_TO_KARAMJA: 5,
     KARAMJA_TO_PORT_SARIM: 6,
     BRIMHAVEN_TO_ARDOUGNE: 8,
@@ -34,6 +37,8 @@ export interface Voyage {
     route: number;
     /** The tile on the ship's deck the player arrives on. */
     destination: Position;
+    /** The script's p_delay at sea, if not the Karamja boats' recorded nine ticks (p_delay(8)). */
+    delay?: number;
 }
 
 /**
@@ -71,7 +76,7 @@ export const setSail = async (player: Player, voyage: Voyage, boarding: string):
     showTabs(player, false);
     player.sendMessage(boarding);
     try {
-        await player.delayManager.scriptDelay(VOYAGE_DELAY);
+        await player.delayManager.scriptDelay(voyage.delay ?? VOYAGE_DELAY);
     } catch {
         // The player left the world at sea; they log back in where they boarded
         return;
@@ -95,3 +100,65 @@ export const TO_ARDOUGNE: Voyage = {
     route: Route.BRIMHAVEN_TO_ARDOUGNE,
     destination: new Position(2683, 3268, 1),
 };
+
+/**
+ * A ship's gangplank: whether it takes the player on board or off, the plank's own line as they board, and whether
+ * boarding says "You board the ship." (Lost City 377's gangplank.rs2 leaves it out for the Entrana ships).
+ */
+export interface Gangplank {
+    object: string;
+    boarding: boolean;
+    message?: string;
+    quiet?: boolean;
+}
+
+/** ~gangplank_dir_mod: west and north planks lead one way, east and south the other. */
+const directionOf = (orientation: number): number => (orientation === 0 || orientation === 1 ? 1 : -1);
+
+/**
+ * Across a gangplank, as Lost City 377's _gangplank_board and _gangplank_disembark move the player: onto the plank,
+ * and a tick later onto the deck a level up (or the quay a level down), two tiles on in the plank's direction. Off
+ * the ship the step onto the plank is a walk, as OSRS records it (cap1434 t2556); on, Lost City's step.
+ */
+const cross =
+    (plank: Gangplank): objectInteractionActionHandler =>
+    async ({ player, object }) => {
+        const way = directionOf(object.orientation) * (plank.boarding ? 1 : -1);
+        const alongX = object.orientation === 0 || object.orientation === 2;
+        // Boarding steps +x for a west plank and -y for a north one
+        const [dx, dy] = alongX ? [way, 0] : [0, -way];
+        const levels = plank.boarding ? 1 : -1;
+        const { x, y, level } = player.position;
+        if (plank.boarding) {
+            player.teleport(new Position(x + dx, y + dy, level));
+        } else {
+            const queue = player.walkingQueue;
+            queue.clear();
+            queue.valid = true;
+            queue.add(x + dx, y + dy);
+        }
+        try {
+            await player.delayManager.scriptDelay(0);
+        } catch {
+            return;
+        }
+        player.teleport(new Position(x + 3 * dx, y + 3 * dy, level + levels));
+        if (plank.boarding) {
+            if (!plank.quiet) {
+                player.sendMessage('You board the ship.');
+            }
+            if (plank.message) {
+                player.sendMessage(plank.message);
+            }
+        }
+    };
+
+/** The hooks for a ship's gangplanks. */
+export const gangplankHooks = (planks: readonly Gangplank[]) =>
+    planks.map(plank => ({
+        type: 'object_interaction',
+        objectIds: plank.object,
+        options: 'cross',
+        walkTo: true,
+        handler: cross(plank),
+    }));
