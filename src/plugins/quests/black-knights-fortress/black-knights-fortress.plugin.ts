@@ -1,12 +1,17 @@
+import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { Quest } from '@engine/world/actor/player/quest';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
 import { climbDownIntoMeeting, frontDoor, openHallDoor, pushWall } from './fortress';
 import { openEntrance, openMeetingDoor, talkToFortressGuard } from './fortress-guard';
+import { readDossier } from './dossier';
 import { BLACK_KNIGHTS_FORTRESS_JOURNAL } from './journal';
-import { cabbageDownHole, listenAtGrill } from './potion';
+import { listenAtGrill, useOnHole } from './potion';
 import { talkToSirAmik } from './sir-amik';
-import { CABBAGE, COINS, DRAYNOR_CABBAGE, FORTRESS_GUARD, QUEST_ID, SIR_AMIK, payReward } from './stages';
+import { BROKEN_CAULDRON, FORTRESS_GUARD, QUEST_ID, SIR_AMIK, blackKnightsFortressVarps, payReward } from './stages';
+
+/** 2009scape's finish: the Broken cauldron at zoom 230, and the coins in its words. */
+const SCROLL_ZOOM = 230;
 
 export default {
     pluginId: 'rs:black_knights_fortress_quest',
@@ -17,9 +22,9 @@ export default {
             name: "Black Knights' Fortress",
             points: 3,
             journalHandler: BLACK_KNIGHTS_FORTRESS_JOURNAL,
+            varps: blackKnightsFortressVarps,
             onComplete: {
-                // 2004scape's send_quest_complete: coins on the scroll at zoom 250; the reward line is Lost City 377's
-                questCompleteWidget: { rewardText: ['2,500 Coins'], itemId: gameId(COINS), modelZoom: 250 },
+                questCompleteWidget: { rewardText: ['2500 Coins'], itemId: gameId(BROKEN_CAULDRON), modelZoom: SCROLL_ZOOM },
                 giveRewards: payReward,
             },
         }),
@@ -43,11 +48,15 @@ export default {
             handler: climbDownIntoMeeting,
         },
         {
-            type: 'item_on_object',
-            objectIds: 'rs:object/2336',
-            itemIds: [CABBAGE, DRAYNOR_CABBAGE],
-            walkTo: true,
-            handler: cabbageDownHole,
+            type: 'item_interaction',
+            widgets: widgets.inventory,
+            itemIds: 'rs:dossier',
+            options: 'read',
+            handler: readDossier,
+            cancelOtherActions: false,
         },
+        // Every item: the hole has a line for whatever is used on it
+        // No items named: whatever is used on the hole
+        { type: 'item_on_object', objectIds: 'rs:object/2336', walkTo: true, handler: useOnHole },
     ],
 };

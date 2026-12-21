@@ -10,9 +10,11 @@ import { FORTRESS_DOOR_LEAF, THE_MEETING, knightsAttack } from './fortress';
 import { FORTRESS_GUARD, npcsNear, wearsDisguise } from './stages';
 
 /**
- * The fortress guards: 2004scape's fortress_guard.rs2 for Talk-to, and quest_blackknight.rs2's two doors they keep, the
- * guards' entrance (bkfortressdoor1, 2337) that lets in only a player in their uniform, and the door to the Black
- * Knights' meeting (bkfortressdoor2, 2338) that a guard warns the player off.
+ * The fortress guards as the 2006 rework has them: the OSRS wiki's transcript of the quest for the lines, with
+ * 2009scape's FortressGuardDialogue for the player's "How can you tell?" and the moods; 2004scape's fortress_guard.rs2
+ * and quest_blackknight.rs2 for the two doors they keep, the guards' entrance (bkfortressdoor1, 2337) that lets in only
+ * a player in their uniform, and the door to the Black Knights' meeting (bkfortressdoor2, 2338) that a guard warns the
+ * player off.
  */
 
 /** 2004scape looks for a guard within 5 of 0_47_54_8_56, just outside the entrance. */
@@ -21,43 +23,49 @@ const ENTRANCE_WATCH = 5;
 /** And for one within 10 of the player at the meeting's door. */
 const MEETING_DOOR_WATCH = 10;
 
+/** "Yes, but I work here!", from the door's menu or as the player's answer to "Get lost.". */
+const notAGuard: DialogueTree = [
+    player => [Mood.sad, `Yes, but I work here!`],
+    guard => [Mood.neutral, `Well, this is the guards' entrance. I might be new here but I can tell you're not a guard.`],
+    player => [Mood.quiz, `How can you tell?`],
+    guard => [Mood.angry, `You're not even wearing proper guards uniform!`],
+    options => [
+        `Oh pleeeaaase let me in!`,
+        [player => [Mood.sad, `Oh pleeeaaase let me in!`], guard => [Mood.angry, `Go away. You're getting annoying.`]],
+        `So what is this uniform?`,
+        [
+            player => [Mood.quiz, `So what is this uniform?`],
+            guard => [Mood.neutral, `Well you can see me wearing it. It's an iron chainbody and a medium bronze helm.`],
+            player => [Mood.quiz, `Hmmm... I wonder if I can make that or get some in the local towns....`],
+            guard => [Mood.quiz, `What was that you muttered?`],
+            player => [Mood.shifty, `Oh, nothing important!`],
+        ],
+    ],
+];
+
 export const talkToFortressGuard: npcInteractionActionHandler = async ({ player, npc }) => {
     const tree: DialogueTree = wearsDisguise(player)
-        ? [guard => [Mood.angry, `Hey! Get back on duty!`], player => [Mood.confused, `Uh...`]]
-        : [guard => [Mood.angry, `Get lost. This is private property.`]];
+        ? [guard => [Mood.angry, `Hey! Get back on duty!`], player => [Mood.shifty, `Uh...`]]
+        : [guard => [Mood.angry, `Get lost. This is private property.`], ...notAGuard];
     await dialogue([player, { npc, key: 'guard' }], tree);
 };
 
-/** 2004scape's blackknight_entrance_fortressguard. */
+/** The guard at the entrance to a player out of uniform. */
 const turnedAway = (player: Player, guard: Npc): Promise<boolean> =>
     dialogue(
         [player, { npc: guard, key: 'guard' }],
         [
-            guard => [Mood.angry, `Hey, you can't come in here! This is a high security military installation.`],
+            guard => [Mood.angry, `Hey! You can't come in here! This is a high security military installation!`],
             options => [
                 `Yes, but I work here!`,
-                [
-                    player => [Mood.angry, `Yes, but I work here!`],
-                    guard => [
-                        Mood.angry,
-                        `Well this the guards entrance. I might be new here but I can tell you're not a guard. You're not even wearing proper guards uniform!`,
-                    ],
-                    options => [
-                        `Pleaassee let me in!`,
-                        [player => [Mood.sad, `Pleaassee let me in!`], guard => [Mood.angry, `Go away, you're getting annoying.`]],
-                        `So what is this uniform?`,
-                        [
-                            player => [Mood.neutral, `So what is this uniform?`],
-                            guard => [Mood.confused, `Well you can see me wearing it. It's iron chain mail and a medium bronze helmet.`],
-                        ],
-                    ],
-                ],
-                `Oh sorry.`,
-                [player => [Mood.neutral, `Oh sorry.`], guard => [Mood.angry, `Don't let it happen again.`]],
+                notAGuard,
+                `Oh, sorry.`,
+                [player => [Mood.sad, `Oh, sorry.`], guard => [Mood.neutral, `Don't let it happen again.`]],
                 `So who does it belong to?`,
                 [
-                    player => [Mood.neutral, `So who does it belong to?`],
-                    guard => [Mood.angry, `This fortress belongs to the order of Black Knights known as the Kinshra.`],
+                    player => [Mood.quiz, `So who does it belong to?`],
+                    guard => [Mood.neutral, `This fortress belongs to the order of Black Knights known as the Kinshra.`],
+                    player => [Mood.happy, `Oh. Okay, thanks.`],
                 ],
             ],
         ],
@@ -100,11 +108,11 @@ export const openMeetingDoor: objectInteractionActionHandler = async ({ player, 
         [
             guard => [
                 Mood.neutral,
-                `I wouldn't go in there if I woz you. Those Black Knights are in an important meeting; They said they'd kill anyone who went in there!`,
+                `I wouldn't go in there if I were you. Those Black Knights are in an important meeting. They said they'd kill anyone who went in there!`,
             ],
             options => [
-                `Ok I won't.`,
-                [player => [Mood.neutral, `Ok I won't.`]],
+                `Okay, I won't.`,
+                [player => [Mood.neutral, `Okay, I won't.`], guard => [Mood.neutral, `Wise move.`]],
                 `I don't care. I'm going in anyway.`,
                 [player => [Mood.neutral, `I don't care. I'm going in anyway.`], execute(() => (goingIn = true))],
             ],
