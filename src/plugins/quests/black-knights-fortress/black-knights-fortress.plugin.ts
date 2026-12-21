@@ -24,7 +24,12 @@ export default {
             journalHandler: BLACK_KNIGHTS_FORTRESS_JOURNAL,
             varps: blackKnightsFortressVarps,
             onComplete: {
-                questCompleteWidget: { rewardText: ['2500 Coins'], itemId: gameId(BROKEN_CAULDRON), modelZoom: SCROLL_ZOOM },
+                questCompleteWidget: {
+                    title: `You have completed Black Knights' Fortress!`,
+                    rewardText: ['2500 Coins'],
+                    itemId: gameId(BROKEN_CAULDRON),
+                    modelZoom: SCROLL_ZOOM,
+                },
                 giveRewards: payReward,
             },
         }),

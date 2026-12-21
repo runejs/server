@@ -243,7 +243,7 @@ describe("The Knight's Sword", () => {
         const open = server().interfaceState;
         expect([open.getWidget('screen')?.widgetId, open.getWidget('chatbox')?.widgetId]).toEqual([QUEST_SCROLL, SMITHING_LEVEL_UP]);
         const scroll = ((await player.interfaces()).widgets.screen ?? []).map(widget => widget.text ?? '');
-        expect(scroll).toContain("You have completed The Knight's Sword!");
+        expect(scroll).toContain("You have completed the Knight's Sword Quest!");
         expect(chat).toContain('Congratulations! Quest complete!');
         time.advance = advance;
         open.closeAllSlots();

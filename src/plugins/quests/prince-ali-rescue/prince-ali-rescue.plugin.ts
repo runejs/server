@@ -45,7 +45,7 @@ export default {
             journalHandler: PRINCE_ALI_RESCUE_JOURNAL,
             onComplete: {
                 // 2004scape's scroll shows coins at zoom 250; the reward line is 2009scape's
-                questCompleteWidget: { rewardText: ['700 Coins'], itemId: gameId(COINS), modelZoom: 250 },
+                questCompleteWidget: { rewardText: ['700 coins'], itemId: gameId(COINS), modelZoom: 250 },
                 giveRewards: payReward,
             },
         }),

@@ -333,12 +333,10 @@ export default {
             journalHandler,
             onComplete: {
                 questCompleteWidget: {
-                    // The 2006 scroll's wording is unrecorded; the reward itself is the OSRS wiki's (permission to use the range)
-                    rewardText: ['300 Cooking XP', "Access to the Cook's range"],
+                    // The use of the range, a reward too, is not on the scroll (a screenshot of early 2007)
+                    rewardText: ['300 Cooking XP'],
                     itemId: gameId('rs:cake:0'),
                     modelZoom: 240,
-                    modelRotationX: 180,
-                    modelRotationY: 180,
                 },
                 giveRewards: (player: Player): void => player.skills.cooking.addExp(300),
             },

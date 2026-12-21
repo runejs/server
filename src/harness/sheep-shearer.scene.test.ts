@@ -231,7 +231,7 @@ describe('Sheep Shearer', () => {
 
         it('completes the quest: the scroll, 60 coins and 150 Crafting experience', () => {
             expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
-            expect(scroll).toContain('You have completed Sheep Shearer!');
+            expect(scroll).toContain('You have completed the Sheep Shearer Quest!');
             expect(coins).toBe(60);
             expect(server().skills.crafting.exp - craftingBefore).toBe(150);
         });

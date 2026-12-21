@@ -190,7 +190,7 @@ describe('playing The Unholy Grail', () => {
         await time.advance(1);
         const scroll = (await player.interfaces()).widgets.screen ?? [];
         const scrollText = scroll.map(widget => widget.text ?? '');
-        expect(scrollText).toContain('You have completed The Unholy Grail!');
+        expect(scrollText).toContain('You have completed the Unholy Grail Quest!');
         expect(scrollText.filter(text => text === '3 Quest Points')).toHaveLength(1);
         // The close button is drawn only while hovered; clicking it is what reveals it.
         await player.click(`widget:${(QUEST_REWARD << 16) | QUEST_REWARD_CLOSE}`, 'Close');

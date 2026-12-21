@@ -390,14 +390,7 @@ describe("Pirate's Treasure", () => {
         await time.until({ observation: 'message.ShowScreenWidget', maxTicks: 4 });
         expect(quest()).toMatchObject({ progress: 'complete', complete: true });
         expect(await screenText()).toEqual(
-            expect.arrayContaining([
-                "You have completed Pirate's Treasure!",
-                "One-Eyed Hector's Treasure",
-                'Chest',
-                'You can also use the Pay-',
-                'fare option to go to and from',
-                'Karamja',
-            ]),
+            expect.arrayContaining(["You have completed the Pirate's Treasure Quest!", "One-Eyed Hector's Treasure", 'Chest']),
         );
         // The scroll draws the casket as the item
         const drawn = ((await player.interfaces()).widgets.screen ?? []).find(widget => widget.id === ((QUEST_SCROLL << 16) | 3));

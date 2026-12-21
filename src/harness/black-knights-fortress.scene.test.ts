@@ -410,6 +410,8 @@ describe("Black Knights' Fortress", () => {
         // The Ruined Potion jingle (5), as the scene's camera takes over
         const jingle = ofType(seen, 'message.PlayQuickSong', 'songId');
         expect(jingle.map(shown => shown.id)).toEqual([5]);
+        // The area's music stops under it: the song "silence" (147), as recorded
+        expect(ofType(seen, 'message.PlaySong', 'songId')).toContainEqual({ tick: jingle[0].tick, id: 147 });
         expect(seen.some(o => o.type.startsWith('message.Cutscene') && o.tick === jingle[0].tick)).toBe(true);
         // The witch cries and the captain panics
         const npcAnims = seen.filter(o => o.type === 'npc.animation').map(o => Number(o.animation));

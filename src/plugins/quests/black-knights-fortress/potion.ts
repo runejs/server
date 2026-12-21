@@ -107,8 +107,9 @@ export const listenAtGrill: objectInteractionActionHandler = async ({ player }) 
  * (bkfortress_cauldron_cabbage_bubbles 773) on the cauldron a hundred cycles on, and BK_cabbage_land; five, the
  * cauldron sabotaged (varbit 2494), "My potion!" and her emote_cry (860); one, the captain's line and his
  * emote_panic (2105), and the cat's "Meow!" with cat_attack. The 435's projectile heights are in fours (130 is 32,
- * 500 is 125, 50 is 12). Not built: the recording's song "silence" over the scene and "Knightmare" after it, which the
- * 435's songs are not checked to have.
+ * 500 is 125, 50 is 12). The recording holds the song "silence" under the jingle, as here, and starts "Knightmare"
+ * after the scene: that song came out on 24 July 2007 with King's Ransom and is not in the 435, so the area's own song
+ * comes back.
  */
 const THROWING = 4553;
 const CABBAGE_THROWN = 771;
@@ -121,6 +122,8 @@ const CAULDRON = { x: 3031, y: 3507, level: 0 };
 const HOLE = { x: 3031, y: 3507, level: 1 };
 const VANTAGE = { x: 3017, y: 3497 };
 const RUINED_POTION = 'rs:jingle_5';
+/** The song "silence" (147 in the 435's archive 6, by its name's hash): the area's music stops under the jingle. */
+const SILENCE = 'rs:song_147';
 /** The tick the cauldron turns: the "My potion!" beat. */
 const RUINS = 24;
 
@@ -175,6 +178,7 @@ export const cabbageScene = (): Cutscene =>
                     speed: { base: 100, scale: 100 },
                 },
             },
+            { at: 0, song: SILENCE },
             { at: 0, jingle: RUINED_POTION },
             {
                 at: 13,

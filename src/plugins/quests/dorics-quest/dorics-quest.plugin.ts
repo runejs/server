@@ -259,7 +259,8 @@ export default {
             journalHandler: DORICS_QUEST_JOURNAL,
             onComplete: {
                 questCompleteWidget: {
-                    rewardText: ['1300 Mining XP', '180 coins', "Use of Doric's anvils"],
+                    title: `You have completed Doric's Quest!`,
+                    rewardText: ['1300 Mining XP', '180 coins', "Use of Doric's Anvils"],
                     itemId: gameId('rs:steel_pickaxe'),
                     modelZoom: 250,
                 },

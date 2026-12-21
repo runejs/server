@@ -40,7 +40,7 @@ import { activeWorld } from '@engine/world';
 import { isConversationBox } from '@engine/world/actor/dialogue';
 import type { Appearance, PlayerSettings } from '@engine/world/actor/player/player-data';
 import { defaultAppearance, defaultSettings, loadPlayerSave, playerExists, savePlayerData } from '@engine/world/actor/player/player-data';
-import { type Quest, meetsQuestRequirement, questPointsFor } from '@engine/world/actor/player/quest';
+import { type Quest, meetsQuestRequirement, questPointsFor, questScrollPoints, questScrollTitle } from '@engine/world/actor/player/quest';
 import { UNMAPPED, readSaveItems } from '@engine/world/actor/player/saved-items';
 import type { Arena, PrivateArena } from '@engine/world/arena';
 import type { PlayerWidget } from '@engine/world/config/widget';
@@ -835,11 +835,8 @@ export class Player extends Actor {
             return;
         }
 
-        this.modifyWidget(widgets.questReward, { childId: 2, text: `You have completed ${questData.name}!` });
-        this.modifyWidget(widgets.questReward, {
-            childId: 8,
-            text: `${questData.points} Quest Point${questData.points > 1 ? 's' : ''}`,
-        });
+        this.modifyWidget(widgets.questReward, { childId: 2, text: questScrollTitle(questData) });
+        this.modifyWidget(widgets.questReward, { childId: 8, text: questScrollPoints(questData) });
         const rewardText = scroll.rewardText ?? [];
         for (let i = 0; i < 5; i++) {
             this.modifyWidget(widgets.questReward, { childId: 9 + i, text: rewardText[i] ?? '' });
