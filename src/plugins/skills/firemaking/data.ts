@@ -9,6 +9,11 @@ export const FIREMAKING_LOGS: Burnable[] = [
         experienceGained: 40,
     },
     {
+        logItem: findItem('rs:achey_logs')!,
+        requiredLevel: 1,
+        experienceGained: 40,
+    },
+    {
         logItem: findItem('rs:oak_logs')!,
         requiredLevel: 15,
         experienceGained: 60,

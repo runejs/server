@@ -54,7 +54,6 @@ describe('an afternoon at the gate', () => {
     const animations = (observations: Observation[]) => observations.filter(o => o.type === 'npc.animation');
     const transcript = (observations: Observation[]) => chat(observations).map(o => `${o.tick} ${o.id}: ${o.text}`);
 
-    const CAUGHT_LINES = ['Oi! Hands off.', "What do you think you're doing?", 'Not today, thief.'];
     const RECRUIT_ATTACKED_LINES = ['Help! Sir! Help!', 'I am not paid enough for this.', 'Ow! I mean, halt!'];
 
     describe('watched for twenty minutes', () => {
@@ -126,12 +125,16 @@ describe('an afternoon at the gate', () => {
             expect(animations(watched).some(o => o.id === RECRUIT_ID && o.animation === EMOTE.salute)).toBe(true);
         });
 
-        it('has the veteran round on a player who tries its pockets', () => {
+        it("gives a caught pickpocket 2006's reaction, and nothing invented", () => {
             const said = chat(caught)
                 .filter(o => o.id === VETERAN_ID)
                 .map(o => String(o.text));
-            expect(said.some(line => CAUGHT_LINES.includes(line))).toBe(true);
-            expect(animations(caught).some(o => o.id === VETERAN_ID && o.animation === EMOTE.angry)).toBe(true);
+            // The operator's ruling (review thieving #2): the one line, the stun, no angry emote
+            expect(said).toContain("What do you think you're doing?");
+            // Its ambient lines may come as the player walks up; the invented catch lines may not
+            const invented = ['Oi! Hands off.', 'Not today, thief.', 'Hey! I saw that!', 'Sir! Sir! A thief!', "Er... please don't."];
+            expect(said.filter(line => invented.includes(line))).toEqual([]);
+            expect(animations(caught).some(o => o.id === VETERAN_ID && o.animation === EMOTE.angry)).toBe(false);
             expect(caughtChat).toEqual(expect.arrayContaining(["You fail to pick the guard's pocket.", "You've been stunned!"]));
         });
 
