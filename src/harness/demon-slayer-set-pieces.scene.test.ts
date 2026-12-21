@@ -235,11 +235,11 @@ describe("Gypsy Aris's vision", () => {
             ],
             sameCamera,
         );
-        // The sway's height (axis 1), faster with the question, stopped on the boast; the recording's yaw sway (axis 3)
-        // is left out until the client takes a yaw shake (aris-vision.ts), and nothing sends one
+        // The sway's height (axis 1), faster with the question, stopped on the boast; its yaw (axis 3) stilled with the
+        // cry, quick and small with the question, stopped on the boast (cap1723 t10414, 10417, 10425, 10436)
         seen.shakes = {
             height: inOrder(sent.shakes, [shake(1, 0, 10, 10), shake(1, 0, 10, 5), shake(1, 0, 0, 0)], sameShake),
-            yaw: sent.shakes.some(sent => sent.axis === 3),
+            yaw: inOrder(sent.shakes, [shake(3, 0, 90, 1), shake(3, 0, 0, 0), shake(3, 0, 2, 50), shake(3, 0, 0, 0)], sameShake),
         };
         seen.sounds = {
             rumbling: sent.sounds.filter(sound => sound.id === 1678).length,
@@ -293,7 +293,7 @@ describe("Gypsy Aris's vision", () => {
 
     it('moves the camera as recorded, swaying it, and plays the rumbling, the sword, Silverlight and the jingle', () => {
         expect(seen.camera).toBe(true);
-        expect(seen.shakes).toEqual({ height: true, yaw: false });
+        expect(seen.shakes).toEqual({ height: true, yaw: true });
         expect(seen.sounds).toEqual({ rumbling: 4, sword: true, silverlight: true, jingle: true });
     });
 
