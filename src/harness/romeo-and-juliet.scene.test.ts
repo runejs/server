@@ -20,6 +20,7 @@ describe('Romeo & Juliet', () => {
     const BESIDE_ROMEO = { x: 3211, y: 3422, level: 0 };
     const BESIDE_LAWRENCE = { x: 3254, y: 3477, level: 0 };
     const BESIDE_APOTHECARY = { x: 3195, y: 3406, level: 0 };
+    const OUTSIDE_THE_APOTHECARYS = { x: 3195, y: 3398, level: 0 };
 
     let scene: Scene;
     let player: PlayerChannel;
@@ -221,6 +222,7 @@ describe('Romeo & Juliet', () => {
     }, 120_000);
 
     it('warns the player off the potion when they look at it or would drink it', async () => {
+        await goTo(OUTSIDE_THE_APOTHECARYS);
         await player.openTab(INVENTORY_TAB);
         await time.advance(1);
         const slot = `item:${server().inventory.findIndex(id('rs:cadava_potion'))}`;
@@ -242,6 +244,36 @@ describe('Romeo & Juliet', () => {
         ).toBe(true);
         expect(server().inventory.has(id('rs:cadava_potion'))).toBe(true);
     }, 120_000);
+
+    it('passes out on the potion in the Apothecary’s shop, and gets another', async () => {
+        await goTo(BESIDE_APOTHECARY);
+        await player.openTab(INVENTORY_TAB);
+        await time.advance(1);
+        const potion = () => `item:${server().inventory.findIndex(id('rs:cadava_potion'))}`;
+        await player.click(potion(), 'Drink');
+        const refused = await talkThrough(player, time, ["No, I'm having second thoughts now."], 20);
+        expect(refused).toContain('Are you sure you wish to drink this Cadava Potion?');
+        expect(server().inventory.has(id('rs:cadava_potion'))).toBe(true);
+
+        const from = observed.length;
+        await player.click(potion(), 'Drink');
+        let said = await talkThrough(player, time, ["Yes, I'll drink it all down."], 60);
+        // The chatbox is empty while the player drinks
+        await time.advance(2);
+        said += ` ${await talkThrough(player, time, [], 60)}`;
+        expect(saidInBox(said, "In defiance of Father Lawrence's warnings, you drink the entire contents of the potion.")).toBe(true);
+        expect(said).toContain('Some time later.....');
+        expect(said).toContain("Blimey... you've been out for hours!");
+        const messages = observedSince(from).filter(each => each.type === 'message.ReceiveChatboxMessage');
+        expect(messages.map(each => String(each.message))).toContain('Oh dear...you are nearly dead.');
+        expect(server().inventory.has(id('rs:cadava_potion'))).toBe(false);
+        expect(stage()).toBe(50);
+
+        server().giveItem(id('rs:cadava_berries'));
+        await time.advance(1);
+        expect(await talkTo('Apothecary')).toContain('The Apothecary gives you a Cadava potion.');
+        expect(server().inventory.has(id('rs:cadava_potion'))).toBe(true);
+    }, 180_000);
 
     it('shows the potion in the journal', async () => {
         const journal = await readJournal(player, time, 'Romeo & Juliet');

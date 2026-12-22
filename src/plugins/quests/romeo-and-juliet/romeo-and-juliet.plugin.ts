@@ -1,46 +1,16 @@
-import type { QuestVarps } from '@engine/config/quest-config';
-import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
-import { dialogue } from '@engine/world/actor/dialogue';
+import type { QuestVarps } from '@engine/config/quest-config';
 import { Quest } from '@engine/world/actor/player/quest';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
 import { talkToApothecary } from './apothecary';
+import { drinkCadavaPotion, lookAtCadavaPotion } from './cadava-potion';
 import { talkToFatherLawrence } from './father-lawrence';
 import { ROMEO_AND_JULIET_JOURNAL } from './journal';
 import { talkToJuliet } from './juliet';
 import { talkToDraul, talkToPhillipa } from './juliets-house';
 import { talkToRomeo } from './romeo';
 import { CADAVA_POTION, JULIETS, QUEST_ID, Stage } from './stages';
-
-/**
- * The potion is for Juliet, not for drinking: the OSRS transcript's boxes, shown as 2009scape's CadavaPotionListener
- * shows them, beside the potion. Drinking it inside the Apothecary's (the transcript's own branch) is not built: there
- * too this box answers.
- */
-const drinkCadavaPotion: itemInteractionActionHandler = ({ player }) => {
-    dialogue(
-        [player],
-        [
-            item => [
-                CADAVA_POTION,
-                `You dare not drink this outside of the apothecary's establishment. At least there the apothecary may be able to help you if you need assistance.`,
-            ],
-        ],
-    );
-};
-
-const lookAtCadavaPotion: itemInteractionActionHandler = ({ player }) => {
-    dialogue(
-        [player],
-        [
-            item => [
-                CADAVA_POTION,
-                `This looks very colourful, but you remember what Father Lawrence told you about it, probably best not to drink it.`,
-            ],
-        ],
-    );
-};
 
 /**
  * The 2006 world's Juliet is 3323, shown as Juliet (637) or not at all by varbit 1838 (0 and 2 show her, 1 hides
