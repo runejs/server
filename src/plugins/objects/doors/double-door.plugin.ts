@@ -47,6 +47,21 @@ const doubleDoors = [
         closed: [11621, 11620],
         open: [11625, 11624],
     },
+    {
+        closed: [1508, 1506],
+        open: [1511, 1507],
+    },
+    {
+        // The Dark Knights' Fortress's, and the Goblin Village's
+        // UNVERIFIED (CW-28): their sound, and that of the village's single doors, the ordinary door's, as no recording or script
+        // of theirs is known. A recording of one opening would settle it
+        closed: [14751, 14752],
+        open: [14753, 14754],
+    },
+    {
+        closed: [12446, 12448],
+        open: [12447, 12449],
+    },
 ];
 
 const closingDelta = {
@@ -168,6 +183,18 @@ export default {
                 'rs:object/11721',
                 'rs:object/11722',
                 'rs:object/11723',
+                'rs:object/1506',
+                'rs:object/1507',
+                'rs:object/1508',
+                'rs:object/1511',
+                'rs:object/12446',
+                'rs:object/12447',
+                'rs:object/12448',
+                'rs:object/12449',
+                'rs:object/14751',
+                'rs:object/14752',
+                'rs:object/14753',
+                'rs:object/14754',
                 'rs:object/11620',
                 'rs:object/11621',
                 'rs:object/11624',
