@@ -33707,7 +33707,9 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Mummy (Ancient Pyramid)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 103; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Mummy (Ancient Pyramid)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 103; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails",
+        "respawn_time": 25,
+        "___unverified": "UNVERIFIED (CB-28): no source has its respawn time; 25 ticks, the server's own default. A recording of one killed would settle it"
     },
     "rs:mummy:1962": {
         "cache": {
@@ -34041,7 +34043,9 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Mummy (Ancient Pyramid)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 103; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Mummy (Ancient Pyramid)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 103; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails",
+        "respawn_time": 25,
+        "___unverified": "UNVERIFIED (CB-28): no source has its respawn time; 25 ticks, the server's own default. A recording of one killed would settle it"
     },
     "rs:mummy:1963": {
         "cache": {
@@ -34375,7 +34379,9 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Mummy (Ancient Pyramid)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 103; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Mummy (Ancient Pyramid)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 103; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails",
+        "respawn_time": 25,
+        "___unverified": "UNVERIFIED (CB-28): no source has its respawn time; 25 ticks, the server's own default. A recording of one killed would settle it"
     },
     "rs:mummy:1964": {
         "cache": {
@@ -34710,7 +34716,9 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Mummy (Ancient Pyramid)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 103; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Mummy (Ancient Pyramid)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 103; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails",
+        "respawn_time": 25,
+        "___unverified": "UNVERIFIED (CB-28): no source has its respawn time; 25 ticks, the server's own default. A recording of one killed would settle it"
     },
     "rs:mummy:1965": {
         "cache": {
@@ -36988,7 +36996,11 @@
                 "death": 843
             }
         },
-        "___unverified": "UNVERIFIED (CB-21): its blow (1019). Its skeleton's five sequences are a stand, a walk, a swelling, a swollen stand and a death, and the swelling is the only one a blow could be. A video of 2006-07 would settle it"
+        "___unverified": "UNVERIFIED (CB-21): its blow (1019). Its skeleton's five sequences are a stand, a walk, a swelling, a swollen stand and a death, and the swelling is the only one a blow could be. A video of 2006-07 would settle it",
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) lists nothing",
+            "blockAnimation": "its skeleton has a stand, a walk, a swelling, a swollen stand and a death (CB-21)"
+        }
     },
     "rs:plagued_cow": {
         "cache": {

@@ -35,11 +35,11 @@ describe('whose word a value is', () => {
 
 describe('a monster', () => {
     const melee = { type: 'melee', attackType: 'crush', attackRange: 1, weight: 1 };
-    const read = (details: Record<string, unknown>): Monster => {
+    const read = (details: Record<string, unknown>, own: Record<string, unknown> = {}): Monster => {
         const definition = { gameId: 5, name: 'Rat', combatLevel: 2, options: [null, 'Attack'] };
         jest.spyOn(configHandler, 'findNpc').mockReturnValue({ ...definition, ...details } as never);
         jest.spyOn(configHandler, 'npcDefinition').mockReturnValue(definition as never);
-        return monsterOf('rs:rat', new Origins([]), 'Eek!')!;
+        return monsterOf('rs:rat', new Origins([{ 'rs:rat': own }]), id => (id === 5 ? 'Eek!' : null))!;
     };
 
     afterEach(() => {
@@ -67,6 +67,27 @@ describe('a monster', () => {
         expect(archer.values.attackAnimation).toEqual({ is: '7', from: 'attacks' });
         expect(archer.values.attackSound).toEqual({ is: '8', from: 'attacks' });
         expect(archer.values.maxHit).toEqual({ is: '3', from: 'worked out' });
+    });
+
+    it('does not lack what its config says it has none of, and why', () => {
+        const rat = read({ combat: { attacks: [melee] } }, { ___nothing: { drops: 'the sources list nothing' } });
+        expect(rat.values.drops).toEqual({ is: 'none', from: 'the sources list nothing' });
+        expect(missingOf(rat)).not.toContain('drops');
+        expect(missingOf(rat)).toContain('respawn');
+    });
+
+    it('has the attack sounds of the spells it casts', () => {
+        const mage = read({ combat: { attacks: [{ ...melee, type: 'magic', spell: 'rs:fire_strike' }] } });
+        expect(mage.values.attackSound).toEqual({ is: '160', from: 'attacks' });
+    });
+
+    it('says what the form that offers the fight says', () => {
+        const shell = { gameId: 4, name: null, options: [], childrenIds: [5] };
+        const child = { gameId: 5, name: 'Rat', combatLevel: 2, options: [null, 'Attack'] };
+        jest.spyOn(configHandler, 'findNpc').mockReturnValue(shell as never);
+        jest.spyOn(configHandler, 'npcDefinition').mockImplementation(id => (id === 5 ? child : shell) as never);
+        const monster = monsterOf('rs:rat', new Origins([]), id => (id === 5 ? 'Eek!' : null))!;
+        expect(monster.values.examine).toEqual({ is: 'Eek!', from: 'own' });
     });
 
     it('that offers Attack without a combat config cannot fight', () => {

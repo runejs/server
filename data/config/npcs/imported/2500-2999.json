@@ -11426,6 +11426,9 @@
                 "defend": 751,
                 "death": 750
             }
+        },
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) lists nothing"
         }
     },
     "rs:dark_beast": {

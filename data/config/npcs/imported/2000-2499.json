@@ -1432,7 +1432,9 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Skeleton (Barrows)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 77; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Skeleton (Barrows)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 77; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "respawn_time": 25,
+        "___unverified": "UNVERIFIED (CB-28): no source has its respawn time; 25 ticks, the server's own default. A recording of one killed would settle it"
     },
     "rs:skeleton:2037": {
         "cache": {
@@ -1500,7 +1502,9 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Skeleton (Barrows)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 77; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Skeleton (Barrows)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 77; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "respawn_time": 25,
+        "___unverified": "UNVERIFIED (CB-28): no source has its respawn time; 25 ticks, the server's own default. A recording of one killed would settle it"
     },
     "rs:grish": {
         "cache": {
@@ -3499,7 +3503,9 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Cave goblin miner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Cave goblin skull left out: it drops only for Rag and Bone Man"
+        "drop_source": "OSRS wiki \"Cave goblin miner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Cave goblin skull left out: it drops only for Rag and Bone Man",
+        "respawn_time": 50,
+        "___unverified": "UNVERIFIED (CB-28): its respawn time is the other miners'. A recording of one killed would settle it"
     },
     "rs:cave_goblin_miner:2076": {
         "cache": {
@@ -3592,7 +3598,9 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Cave goblin miner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Cave goblin skull left out: it drops only for Rag and Bone Man"
+        "drop_source": "OSRS wiki \"Cave goblin miner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Cave goblin skull left out: it drops only for Rag and Bone Man",
+        "respawn_time": 50,
+        "___unverified": "UNVERIFIED (CB-28): its respawn time is the other miners'. A recording of one killed would settle it"
     },
     "rs:cave_goblin_miner:2077": {
         "cache": {
@@ -3685,7 +3693,9 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Cave goblin miner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Cave goblin skull left out: it drops only for Rag and Bone Man"
+        "drop_source": "OSRS wiki \"Cave goblin miner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Cave goblin skull left out: it drops only for Rag and Bone Man",
+        "respawn_time": 50,
+        "___unverified": "UNVERIFIED (CB-28): its respawn time is the other miners'. A recording of one killed would settle it"
     },
     "rs:cave_goblin_miner:2078": {
         "cache": {
@@ -3778,7 +3788,9 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Cave goblin miner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Cave goblin skull left out: it drops only for Rag and Bone Man"
+        "drop_source": "OSRS wiki \"Cave goblin miner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Cave goblin skull left out: it drops only for Rag and Bone Man",
+        "respawn_time": 50,
+        "___unverified": "UNVERIFIED (CB-28): its respawn time is the other miners'. A recording of one killed would settle it"
     },
     "rs:unnamed_2079": {
         "cache": {
@@ -14639,7 +14651,9 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Mourner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 108; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Bloody mourner top left out: Mourning's End Part I's; its Mourner letter left out: Mourning's End Part I's"
+        "drop_source": "OSRS wiki \"Mourner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 108; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Bloody mourner top left out: Mourning's End Part I's; its Mourner letter left out: Mourning's End Part I's",
+        "respawn_time": 25,
+        "___unverified": "UNVERIFIED (CB-28): no source has its respawn time; 25 ticks, the server's own default. A recording of one killed would settle it"
     },
     "rs:mourner:2374": {
         "cache": {
