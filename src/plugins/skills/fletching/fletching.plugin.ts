@@ -288,8 +288,8 @@ const ogreArrows = ({ player }: ItemOnItemAction): void => {
 
 /**
  * A stock on its limbs, a hammer held: the unstrung crossbow, with the pair's own animation and fletch_crossbow, a tick
- * after the use (recorded, r227/cap89). Without a hammer nothing is made; the 2006 line for it is not known (review
- * fletching N9), so none is said.
+ * after the use (recorded, r227/cap89). Without a hammer nothing is made.
+ * UNVERIFIED (MF-13): nothing is said then either; no source has the line. A 2006-07 video would settle it.
  */
 const attachLimbs =
     (limbs: (typeof data.limbs)[number]) =>
@@ -322,8 +322,9 @@ const attachLimbs =
     };
 
 /**
- * A crossbow string on an unstrung crossbow strings it. Its 2006 line and animation are not known (review fletching
- * N8, N9: OSRS's stringing animations are not in the 435), so it is made without either.
+ * A crossbow string on an unstrung crossbow strings it.
+ * UNVERIFIED (MF-14): in silence and without an animation; OSRS's are not in the 435, and no source has a line. A 2006-07
+ * video would settle both.
  */
 const stringCrossbow =
     (bow: (typeof data.crossbowStringing)[number]) =>
