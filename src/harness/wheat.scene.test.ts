@@ -16,6 +16,7 @@ describe('picking wheat', () => {
     let gained: Awaited<ReturnType<Awaited<ReturnType<Scene['begin']>>['time']['until']>>;
     let chat: string[];
     let serverInventory: Array<{ itemId: number; amount: number } | null>;
+    let pickedAt: { x: number; y: number };
     let before: { x: number; y: number };
     let after: { x: number; y: number };
 
@@ -32,7 +33,10 @@ describe('picking wheat', () => {
         chat = (await player.look(0)).chat.map(line => line.text);
         serverInventory = scene.truth().player.inventory;
 
-        before = (await player.look(0)).self.position;
+        const { x, y } = scene.world.findPlayer(scene.username)!.position;
+        pickedAt = { x, y };
+        const seen = (await player.look(0)).self.position;
+        before = { x: seen.x, y: seen.y };
         await player.walkTo(before.x, before.y - 1);
         await begun.time.advance(3);
         after = (await player.look(0)).self.position;
@@ -48,6 +52,11 @@ describe('picking wheat', () => {
 
     it('receives grain within a few ticks', () => {
         expect(gained.matched).toBe(true);
+    });
+
+    it('stands on the tile the wheat was on, on the client and the server alike', () => {
+        expect(wheatRef).toBe(`object:313@${before.x},${before.y}`);
+        expect(pickedAt).toEqual(before);
     });
 
     it('is told what it picked', () => {

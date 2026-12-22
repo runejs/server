@@ -4,6 +4,7 @@ import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { randomBetween } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
+import { Position } from '@engine/world/position';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 
@@ -39,6 +40,8 @@ const wearsGloves = (player: Player): boolean => {
 };
 
 export const pickNettles: objectInteractionActionHandler = async ({ player, object }) => {
+    // Onto the nettles, picked or not (OSRS wiki; with the animation, cap3299 t17245)
+    player.walkingQueue.stepOnto(new Position(object.x, object.y, object.level));
     if (player.inventory.isFull()) {
         player.sendMessage("You can't carry any more nettles.");
         return;

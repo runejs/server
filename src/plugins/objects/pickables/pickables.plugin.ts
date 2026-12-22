@@ -1,6 +1,7 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { gameId } from '@engine/config/item-keys';
 import { random } from '@engine/util/rng';
+import { Position } from '@engine/world/position';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { logger } from '@runejs/common';
 
@@ -40,14 +41,19 @@ export const action: objectInteractionActionHandler = async ({ player, objectCon
         logger.warn(`No crop to pick from object ${object.objectId}, ${objectConfig.name}`);
         return;
     }
+    // Everything but flax is picked standing on it, or found too much to carry there (Lost City's `pickup_loc_floor`;
+    // the step comes with the animation, OSRS cap1718 t1993, cap75 t21281)
+    const stepOnto = () => objectConfig.name !== 'Flax' && player.walkingQueue.stepOnto(new Position(object.x, object.y, object.level));
     if (player.inventory.isFull()) {
         player.sendMessage(crop.noRoom);
+        stepOnto();
         return;
     }
 
     const fromManor = object.objectId === MANOR_CABBAGE;
 
     player.playAnimation(PICK_ANIMATION);
+    stepOnto();
     await player.delayManager.applyDelay(PICK_TICKS);
 
     player.sendMessage(crop.picked);

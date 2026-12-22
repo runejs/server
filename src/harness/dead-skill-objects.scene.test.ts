@@ -1,4 +1,5 @@
 import { gameId } from '@engine/config/item-keys';
+import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -48,6 +49,9 @@ describe('skill objects that did nothing', () => {
         pack();
         await click(1181, 'Pick', 5);
         expect(count('rs:nettles')).toBe(1);
+        expect((await player.look(0)).self.position).toMatchObject(at);
+        self().teleport(new Position(AT.x, AT.y, 0));
+        await time.advance(2);
         expect(await chat()).toContain('You pick a handful of nettles.');
     });
 
@@ -55,6 +59,8 @@ describe('skill objects that did nothing', () => {
         pack();
         await click(11494, 'Pick', 4);
         expect([count('rs:cabbage:1967'), count('rs:cabbage')]).toEqual([1, 0]);
+        self().teleport(new Position(AT.x, AT.y, 0));
+        await time.advance(2);
     });
 
     it('a dummy teaches a beginner five Attack experience a hit', async () => {
