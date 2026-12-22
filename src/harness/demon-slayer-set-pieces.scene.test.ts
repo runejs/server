@@ -1,13 +1,15 @@
 import { tabIndex } from '@engine/interface/interface-state';
+import { getVarbitMorphIndex } from '@engine/util/varbits';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { directionData } from '@engine/world/direction';
 import { Position } from '@engine/world/position';
 import { hitpointsOf, maxHitpointsOf } from '@plugins/combat/core/combat-state';
 import { combatStateOf } from '@plugins/combat/core/combat-state';
 import { PLAYER_RESPAWN } from '@plugins/combat/core/death';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { incantationOf, playArisVision, startDelrithEncounter } from '@plugins/quests/demon-slayer/set-pieces/api';
-import { directionData } from '@engine/world/direction';
+import { SUMMONING_SEEN_VARBIT, WIZARDS_KILLED_VARBIT } from '@plugins/quests/demon-slayer/stages';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -722,8 +724,17 @@ describe('the stone circle cut short', () => {
         let second: string | null = null;
         void startDelrithEncounter(owner()).then(result => (second = result));
         await readThrough(new Conversation(player, time), time, delrithInFight, [], 120);
+        // The first wizard falls before the player does
+        owner().skills.setLevel('hitpoints', 200);
+        const wizard = scene.world.npcList.find(
+            npc => npc?.key === 'rs:dark_wizard:4658' && npc.instanceId === owner().instance.instanceId,
+        )!;
+        dealDamage(wizard, { damage: 99, source: owner() });
+        for (let tick = 0; tick < 10 && wizard.exists; tick++) {
+            await time.advance(1);
+        }
         const { x, y, level } = owner().position;
-        dealDamage(owner(), { damage: 50 });
+        dealDamage(owner(), { damage: 200 });
         for (let tick = 0; tick < 30 && second === null; tick++) {
             await time.advance(1);
         }
@@ -742,7 +753,31 @@ describe('the stone circle cut short', () => {
             dropped: onTheTile.sort(),
             shared: owner().instance.instanceId === scene.world.globalInstance.instanceId,
         };
-    }, 600_000);
+
+        // Back at the circle after a new login: the fight, and no summoning before it
+        await scene.relog(time);
+        owner().teleport(new Position(3229, 3374, 0));
+        await time.advance(3);
+        void startDelrithEncounter(owner());
+        const said: string[] = [];
+        for (let tick = 0; tick < 6; tick++) {
+            const { observations } = await time.advance(1);
+            said.push(...observations.filter(o => o.type === 'npc.chat').map(o => String(o.text ?? o.message)));
+        }
+        const { interfaces } = await player.look(0);
+        const { configs } = owner().metadata;
+        seen.back = {
+            delrith: delrithInFight(),
+            box: interfaces.chatbox,
+            said,
+            others: scene.world.npcList
+                .filter(npc => npc && npc.key !== 'rs:delrith' && npc.instanceId === owner().instance.instanceId)
+                .map(npc => npc!.key)
+                .sort(),
+            table: getVarbitMorphIndex(SUMMONING_SEEN_VARBIT, configs),
+            killed: getVarbitMorphIndex(WIZARDS_KILLED_VARBIT, configs),
+        };
+    }, 900_000);
 
     afterAll(async () => {
         await scene?.destroy();
@@ -750,6 +785,17 @@ describe('the stone circle cut short', () => {
 
     it('settles as left when the player logs out during the summoning, leaving no Delrith behind', () => {
         expect(seen.loggedOut).toEqual({ outcome: 'left', delriths: 0 });
+    });
+
+    it('is not summoned a second time: the fight at once, the table broken, and the wizard killed not there', () => {
+        expect(seen.back).toEqual({
+            delrith: true,
+            box: null,
+            said: [],
+            others: ['rs:dark_wizard:4659', 'rs:dark_wizard:4660', 'rs:denath:4663'],
+            table: 1,
+            killed: 1,
+        });
     });
 
     it('is an ordinary death: Lumbridge, three items kept, the rest on the tile of the death in the shared world', () => {

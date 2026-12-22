@@ -1,3 +1,4 @@
+import type { npcDeathActionHandler } from '@engine/action/pipe/npc-death.action';
 import { activeWorld } from '@engine/world';
 import { Emote, dialogue, execute, titled } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
@@ -12,7 +13,8 @@ import type { LandscapeObject } from '@runejs/filestore';
 import { type BossOutcome, startBossFight } from '../../../bosses/boss-fight';
 import type { WeakenedStep } from '../../../bosses/weakened';
 import { turnOn } from '../../../combat/core/turn-on';
-import { INCANTATION_WORDS, ensureIncantation, incantationOf } from './incantation';
+import { setSummoningSeen, summoningSeen, wizardKilled, wizardsKilled } from '../stages';
+import { DEMON_SLAYER, INCANTATION_WORDS, ensureIncantation, incantationOf } from './incantation';
 
 /**
  * Delrith at the stone circle south of Varrock: the dark wizards summon him, Denath turns from Silverlight, and the
@@ -29,6 +31,13 @@ import { INCANTATION_WORDS, ensureIncantation, incantationOf } from './incantati
  * The fight is a boss fight (`boss:delrith`) whose arena is not sealed: walking out of it leaves it, as 2009scape
  * gives up the fight when the player is more than eight tiles from the middle. The recording enters it and leaves it
  * without a fade (t10110, t10227).
+ *
+ * The summoning plays once: a player who leaves, or dies, comes back to the broken table and the wizards still alive (stages.ts).
+ *
+ * UNVERIFIED (DS-3): how they come back. That it plays once and the dead stay dead are the game's own two varbits and the OSRS
+ * wiki's; nobody has recorded a second walk in. Ours: Delrith whole again, Denath still there, each wizard left where he stood
+ * and the first, if he lives, setting on the player; which wizards died is remembered, where the game has only their number. A
+ * recording or a 2006-07 video of a player returning would settle it.
  */
 export const CIRCLE = { x: 3227, y: 3369 };
 // The stone table: whole (17454 qip_ds_stone_table), exploding (17436), Delrith rising from it (17437), broken (17438)
@@ -230,26 +239,51 @@ export const delrithWeakened: WeakenedStep = {
         held: true,
         ticks: 16,
         gone: (npc, player) => {
+            // The table shows itself whole to one who has no summoning behind them (t10225: the bit goes down with it)
+            setSummoningSeen(player, false);
             placeTable(npc.instance, STONE_TABLE);
             player.playSound(DS_REPLACE_TABLE);
         },
     },
 };
 
+/** The dark wizards of the summoning, who can be killed. */
+const WIZARDS = [
+    { npc: 'rs:dark_wizard:4658', at: WIZARD_1, face: FACING.first },
+    { npc: 'rs:dark_wizard:4659', at: WIZARD_2, face: FACING.second },
+    { npc: 'rs:dark_wizard:4660', at: WIZARD_3, face: FACING.third },
+] as const;
+export const WIZARD_KEYS: string[] = WIZARDS.map(({ npc }) => npc);
+/** Whose fight each wizard of a fight's own belongs to: the same wizards walk the shared world's circle. */
+const fightOfWizard = new WeakMap<Npc, Player>();
+
+/** A wizard has died: one of a fight's own does not come back in it (the count goes up as he is gone, t10155). */
+export const onWizardDeath: npcDeathActionHandler = ({ npc }) => {
+    const player = fightOfWizard.get(npc);
+    if (player) {
+        wizardKilled(player, npc.key);
+    }
+};
+
 /**
  * The fight after the summoning: the broken table stays, and so do the summoning's wizards and Denath, where they
  * stood (the recording's NPCs go on into the fight, t10135-10227). Only the first wizard turns on the player at once,
- * casting; the other two are left to their own aggression, and Denath stands until the fight is over.
+ * casting; the other two are left to their own aggression, and Denath stands until the fight is over. A wizard killed
+ * in an earlier fight is not there.
  */
 const afterSummoning = async (arena: Arena, player: Player): Promise<void> => {
     placeTable(arena.instance, BROKEN_STONE_TABLE);
     const stand = (npc: string, at: { x: number; y: number }, face: Direction): Promise<Npc> =>
         activeWorld.spawnNpc(npc, new Position(at.x, at.y, 0), face, 0, arena.instance, { respawn: false });
-    const first = await stand('rs:dark_wizard:4658', WIZARD_1, FACING.first);
-    await stand('rs:dark_wizard:4659', WIZARD_2, FACING.second);
-    await stand('rs:dark_wizard:4660', WIZARD_3, FACING.third);
+    const dead = wizardsKilled(player.getQuest(DEMON_SLAYER));
+    for (const { npc, at, face } of WIZARDS.filter(wizard => !dead.includes(wizard.npc))) {
+        const wizard = await stand(npc, at, face);
+        fightOfWizard.set(wizard, player);
+        if (npc === WIZARDS[0].npc) {
+            turnOn(wizard, player);
+        }
+    }
     await stand('rs:denath:4663', DENATH, FACING.denath);
-    turnOn(first, player);
 };
 
 /** The quest's end, back in the world: the player on the circle, raising Silverlight with its glint and sound (t10227). */
@@ -261,7 +295,7 @@ const raiseSilverlight = (player: Player): void => {
 };
 
 /**
- * The summoning, then the fight with Delrith and the wizards, in a private copy of the circle. Settles when the fight
+ * The summoning, the first time, then the fight with Delrith and the wizards, in a private copy of the circle. Settles when the fight
  * is over: won (banished, the player raising Silverlight on the circle), died, or left (walked out of the circle or
  * logged out).
  */
@@ -271,10 +305,14 @@ export const startDelrithEncounter = async (player: Player): Promise<BossOutcome
         around: new Position(CIRCLE.x, CIRCLE.y, 0),
         fade: false,
         before: async arena => {
-            const outcome = await playCutscene(player, delrithSummoned);
-            if (outcome === 'finished' && arena.open) {
-                await afterSummoning(arena, player);
+            if (!summoningSeen(player.getQuest(DEMON_SLAYER))) {
+                const outcome = await playCutscene(player, delrithSummoned);
+                if (outcome !== 'finished' || !arena.open) {
+                    return;
+                }
+                setSummoningSeen(player, true);
             }
+            await afterSummoning(arena, player);
         },
     });
     const outcome = await fight.outcome;

@@ -410,6 +410,17 @@ describe('Demon Slayer', () => {
         expect(summoning.join(' ')).toContain('Arise, O mighty Delrith!');
         expect(summoning.join(' ')).toContain('Not Silverlight! Delrith is not ready yet!');
 
+        // Out of the circle and in again: the fight as it was left, and no second summoning
+        expect(await player.look(0)).toMatchObject({ interfaces: { chatbox: null } });
+        await goTo(NORTH_OF_THE_CIRCLE);
+        expect(server().instance.instanceId).toBe(scene.world.globalInstance.instanceId);
+        await player.walkTo(3229, 3372);
+        for (let tick = 0; tick < 12 && !inFight('rs:delrith'); tick++) {
+            await time.advance(1);
+        }
+        expect(inFight('rs:delrith')).toBeDefined();
+        expect((await player.look(0)).interfaces.chatbox).toBeNull();
+
         for (const npc of scene.world.npcList) {
             if (npc && npc.key === 'rs:dark_wizard:4658' && npc.instanceId === server().instance.instanceId) {
                 npc.despawn();

@@ -1,4 +1,5 @@
 import { cutsceneProblems } from '@engine/world/actor/player/cutscene/problems';
+import { SUMMONING_SEEN_VARBIT, WIZARDS_KILLED_VARBIT, demonSlayerVarps, setSummoningSeen, wizardKilled } from '../stages';
 import { arisVision } from './aris-vision';
 import { delrithSummoned } from './delrith';
 import { INCANTATION_WORDS, ensureIncantation, spoken } from './incantation';
@@ -23,6 +24,37 @@ describe("Demon Slayer's incantation", () => {
 
     it('is said a word at a time', () => {
         expect(spoken(['Aber', 'Gabindo', 'Purchai', 'Camerinthum', 'Carlem'])).toBe('Aber... Gabindo... Purchai... Camerinthum... Carlem');
+    });
+});
+
+describe("Demon Slayer's summoning, once seen", () => {
+    it('is kept with the quest in its two varbits, each wizard killed counted once, until the table is whole again', () => {
+        const quest = { progress: 29, complete: false, metadata: {} };
+        const sent: Record<number, number>[] = [];
+        const player = {
+            getQuest: () => quest,
+            inventory: { has: () => false },
+            bank: { has: () => false },
+            sendQuestVarps: () =>
+                sent.push(
+                    Object.fromEntries(
+                        demonSlayerVarps(quest as never, player as never).flatMap(each =>
+                            'varbit' in each ? [[each.varbit, each.value]] : [],
+                        ),
+                    ),
+                ),
+        };
+        setSummoningSeen(player as never, true);
+        wizardKilled(player as never, 'rs:dark_wizard:4658');
+        wizardKilled(player as never, 'rs:dark_wizard:4658');
+        wizardKilled(player as never, 'rs:dark_wizard:4660');
+        setSummoningSeen(player as never, false);
+        expect(sent.map(bits => [bits[SUMMONING_SEEN_VARBIT], bits[WIZARDS_KILLED_VARBIT]])).toEqual([
+            [1, 0],
+            [1, 1],
+            [1, 2],
+            [0, 2],
+        ]);
     });
 });
 
