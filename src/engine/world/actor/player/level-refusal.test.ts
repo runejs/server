@@ -60,6 +60,11 @@ describe('an item above a player’s level', () => {
         expect(levelRefusal(key, levelsOf(key))).toEqual([line]);
     });
 
+    it('is refused for a used piece of Barrows as for a new one, though its levels only come with its family', () => {
+        const used = levelRefusal('rs:torags_hammer_75', levelsOf('rs:torags_hammers'));
+        expect(used).toEqual(levelRefusal('rs:torags_hammers', levelsOf('rs:torags_hammers')));
+    });
+
     it('is never refused for a level of 1, which everybody has', () => {
         const refused = Object.keys(items).filter(key => Object.values(levelsOf(key)).some(level => level > 1));
         expect(refused.length).toBeGreaterThan(500);

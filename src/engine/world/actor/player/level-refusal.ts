@@ -10,7 +10,7 @@ const ORDER = ['magic', 'attack', 'strength', 'ranged', 'prayer', 'defence'];
 const JOINED_ORDER = ['attack', 'strength', 'defence', 'ranged', 'magic'];
 
 /** Barrows' axe, hammers, staff, and the two sets that need a second skill: "a defence level and magic level of 70". */
-const JOINED = /^rs:(dharoks_axe|torags_hammers|ahrims_|karils_(coif|top|leather|skirt))/;
+const JOINED = /^rs:(dharoks_axe|torags_hammer|ahrims_|karils_(coif|top|leather|skirt))/;
 /** "a defence and ranged level of 30". */
 const JOINED_SHORT = /^rs:snakeskin_/;
 
