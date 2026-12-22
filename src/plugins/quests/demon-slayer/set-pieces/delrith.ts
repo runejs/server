@@ -1,5 +1,5 @@
 import { activeWorld } from '@engine/world';
-import { Emote, dialogue, execute } from '@engine/world/actor/dialogue';
+import { Emote, dialogue, execute, titled } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { playCutscene } from '@engine/world/actor/player/cutscene/runner';
@@ -186,9 +186,8 @@ const sayIncantation = async (player: Player): Promise<boolean | null> => {
     for (let place = 0; place < INCANTATION_WORDS.length; place++) {
         let word: string | null = null;
         const choices = INCANTATION_WORDS.flatMap(candidate => [candidate, [execute(() => (word = candidate))]]);
-        // The menu is titled "Select a word" in the recording (t10176); it keeps the default title until the
-        // dialogue's titled() menu is on main
-        const answered = await dialogue([player], [(options: unknown) => choices]);
+        // Each of the five menus is headed "Select a word" (t10176, 10182, 10189, 10198, 10204)
+        const answered = await dialogue([player], [(options: unknown) => titled('Select a word', choices)]);
         if (!answered || word === null) {
             return null;
         }
