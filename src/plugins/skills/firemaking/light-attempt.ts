@@ -60,7 +60,7 @@ export const attemptToLight = async (player: Player, log: WorldItem, burnable: B
             return;
         }
         nextRoll.set(player, activeWorld.currentTick + ROLL_EVERY_TICKS);
-        if (statRandom(player.skills.getLevel('firemaking'), ROLL_LOW, ROLL_HIGH)) {
+        if (burnable.colouredFire !== undefined || statRandom(player.skills.getLevel('firemaking'), ROLL_LOW, ROLL_HIGH)) {
             break;
         }
         strike(player);
@@ -69,5 +69,5 @@ export const attemptToLight = async (player: Player, log: WorldItem, burnable: B
     player.skills.addExp('firemaking', burnable.experienceGained);
     stepOffTheLogs(player);
     await activeWorld.ticks(1);
-    lightFire(player, tile);
+    lightFire(player, tile, burnable.colouredFire);
 };
