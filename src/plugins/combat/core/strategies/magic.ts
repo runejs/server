@@ -110,7 +110,7 @@ const strike = async (caster: Player, target: Actor, spell: CombatSpell): Promis
         if (isNpc(target)) {
             playFightSound([caster], npcSoundsOf(target).defend, landingCycles);
         }
-        applySpellEffects(target, spell);
+        applySpellEffects(caster, target, spell);
         if (spell.teleblock && isPlayer(target)) {
             // It takes as it lands, and follows a target who teleports, as a blow does not (the RuneScape wiki)
             target.tickQueue.requestTicks({ ticks: delay, type: QueueType.SOFT }).then(

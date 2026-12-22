@@ -202,7 +202,7 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
         target.playGraphics({ id: SPLASH_GRAPHIC, delay: landingCycles, height: CAST_HEIGHT });
     } else {
         target.playGraphics({ id: spell.graphics.impact, delay: landingCycles, height: IMPACT_HEIGHT });
-        applySpellEffects(target, spell);
+        applySpellEffects(npc, target, spell);
         if (spell.maxHit === undefined) {
             hit.splat = false;
         }
