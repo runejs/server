@@ -19,6 +19,8 @@ import { type PlayerTruth, playerTruth } from './truth';
 
 export interface SceneOptions {
     seed: number;
+    /** The clients' `dialogueKeys` setting; their default when left out. */
+    dialogueKeys?: boolean;
     /**
      * The hour of the game day the scene starts at, 0 to 24. Defaults to whatever the world's clock says.
      */
@@ -317,6 +319,7 @@ export class Scene {
             music: musicRecording !== undefined,
             // RUNEJS_CLIENT_GPU=1 draws every scene's client with its GPU renderer, to compare it with the software one
             gpu: process.env.RUNEJS_CLIENT_GPU === '1',
+            dialogueKeys: this.options.dialogueKeys,
         });
         return ClientProcess.launch({
             configPath,
