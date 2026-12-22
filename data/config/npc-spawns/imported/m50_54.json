@@ -165,7 +165,8 @@
         "spawn_x": 3253,
         "spawn_y": 3477,
         "movement_radius": 0,
-        "face": "SOUTH"
+        "face": "NORTH",
+        "___unverified": "UNVERIFIED (CQ-3): which way the two sleepers face; Lost City 377's map has their tiles only. A video would settle it."
     },
     {
         "npc": "rs:father_lawrence",
@@ -179,7 +180,8 @@
         "spawn_x": 3256,
         "spawn_y": 3481,
         "movement_radius": 0,
-        "face": "SOUTH"
+        "face": "NORTH",
+        "___unverified": "UNVERIFIED (CQ-3): which way the two sleepers face; Lost City 377's map has their tiles only. A video would settle it."
     },
     {
         "npc": "rs:imp",

@@ -151,6 +151,8 @@ describe('a placement the game moved by 2006', () => {
         expect(placedBy2006({ id: 296, x: 2958, y: 3511, level: 0 })).toMatchObject({ id: 4493, was: 296, x: 2957, y: 3513 });
         // Stopped wandering: a new tile, and the source's wander
         expect(placedBy2006({ id: 286, x: 3110, y: 3367, level: 2 })).toMatchObject({ id: 286, x: 3111, y: 3367, wander: 0 });
+        // Where she was, turned to the lectern
+        expect(placedBy2006({ id: 3326, x: 3256, y: 3481, level: 0 })).toMatchObject({ id: 3326, x: 3256, y: 3481, face: 'NORTH' });
         // Where he was, wandering over all the ground he was recorded on, with what is unproven about it said
         const oldMan = placedBy2006({ id: 2024, x: 3565, y: 3288, level: 0 });
         expect(oldMan).toMatchObject({ id: 2024, x: 3565, y: 3288, unverified: expect.stringMatching(/^UNVERIFIED \(NS-76\)/) });

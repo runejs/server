@@ -1,3 +1,4 @@
+import type { Direction } from '@engine/world/direction';
 /**
  * Whether a source's NPC id (2004scape's, Lost City's) is the same NPC in the 435 cache. Ids were mostly appended between 2004 and 2006, but
  * not only: some were given to other NPCs, some renamed, some became an NPC that shows one of several by a varbit.
@@ -88,6 +89,8 @@ export const MOVED_BY_2006: readonly {
     to: { x: number; y: number; level: number };
     becomes?: number;
     wander?: number;
+    /** Which way it faces, where that is not the import's south. */
+    face?: Direction;
     source: string;
     /** What is not proven about it, carried into the spawn file as its `___unverified` note. */
     unverified?: string;
@@ -129,6 +132,19 @@ export const MOVED_BY_2006: readonly {
         unverified:
             "UNVERIFIED (NS-76): that he roams all the Barrows mounds is OSRS's recordings; no 2006 source gives his tile or range. A 2005-07 video would settle it.",
     },
+    // Father Lawrence's sleeping congregation, on the source's tiles, turned to the lectern
+    ...[
+        { id: 3326, at: { x: 3256, y: 3481, level: 0 } },
+        { id: 3327, at: { x: 3253, y: 3477, level: 0 } },
+    ].map(({ id, at }) => ({
+        id,
+        from: at,
+        to: at,
+        face: 'NORTH' as const,
+        source: "Romeo & Juliet, reworked 7 March 2006: the two asleep in Varrock church's pews, on Lost City 377's tiles",
+        unverified:
+            "UNVERIFIED (CQ-3): which way the two sleepers face; Lost City 377's map has their tiles only. A video would settle it.",
+    })),
 ];
 
 /**
@@ -252,7 +268,7 @@ export const ADDED_BY_2006: readonly {
 /** A placement where the game had it by 2006: moved if MOVED_BY_2006 says so, with the source; as it is otherwise. */
 export const placedBy2006 = <P extends { id: number; x: number; y: number; level: number }>(
     placement: P,
-): P & { movedBy?: string; was?: number; wander?: number; unverified?: string } => {
+): P & { movedBy?: string; was?: number; wander?: number; face?: Direction; unverified?: string } => {
     const move = MOVED_BY_2006.find(
         ({ id, from }) => id === placement.id && from.x === placement.x && from.y === placement.y && from.level === placement.level,
     );
@@ -265,6 +281,7 @@ export const placedBy2006 = <P extends { id: number; x: number; y: number; level
         movedBy: move.source,
         ...(move.becomes !== undefined ? { id: move.becomes, was: placement.id } : {}),
         ...(move.wander !== undefined ? { wander: move.wander } : {}),
+        ...(move.face !== undefined ? { face: move.face } : {}),
         ...(move.unverified !== undefined ? { unverified: move.unverified } : {}),
     };
 };

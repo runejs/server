@@ -6,6 +6,7 @@ import { findNpc, npcIdMap, npcSpawns } from '@engine/config/config-handler';
 import { dataPath } from '@engine/config/data-dir';
 import type { NpcSpawnConfiguration } from '@engine/config/npc-spawn-config';
 import { activateGameWorld } from '@engine/world';
+import type { Direction } from '@engine/world/direction';
 import { Position } from '@engine/world/position';
 import { ManualTickDriver } from '@engine/world/tick-driver';
 import { loadServerConfiguration } from '@server/game/game-server';
@@ -45,7 +46,7 @@ import { type Provenance, placementKey, provenances } from './provenance';
  * - The sourced lists (MOVED, ADDED and GONE_BY_2006, HELD, LEFT_TO_CONTENT) correct the source towards late 2006;
  *   each entry that matches nothing in the source is reported, and an added NPC the source already has is skipped.
  * - Wander ranges are the source's (`wanderrange`, 5 when unset; none for `moverestrict=nomove`); every NPC faces
- *   south. The source's `indoors`/`outdoors` restrictions are not modelled.
+ *   south, but for those MOVED_BY_2006 turns. The source's `indoors`/`outdoors` restrictions are not modelled.
  * - With --report, each placement's provenance (provenance.ts): carried from 2004scape's map (--compare), the
  *   source's own spawn list, or community content, by `git blame` of the source's maps.
  *
@@ -70,7 +71,14 @@ interface HandSpawn {
     level: number;
 }
 
-type SourcedPlacement = Placement & { movedBy?: string; was?: number; addedBy?: string; wander?: number; unverified?: string };
+type SourcedPlacement = Placement & {
+    movedBy?: string;
+    was?: number;
+    addedBy?: string;
+    wander?: number;
+    face?: Direction;
+    unverified?: string;
+};
 
 const readSpawnFiles = (dir: string, skip: string): NpcSpawnConfiguration[] =>
     readdirSync(dir).flatMap(name => {
@@ -275,7 +283,7 @@ const main = async (): Promise<void> => {
     const imported = rows.filter(row => !row.exclusion && row.key);
     const bySquare = new Map<string, NpcSpawnConfiguration[]>();
     for (const row of imported) {
-        const { x, y, level, square, unverified } = row.placement;
+        const { x, y, level, square, face, unverified } = row.placement;
         const spawns = bySquare.get(square) ?? [];
         spawns.push({
             npc: row.key!,
@@ -283,7 +291,7 @@ const main = async (): Promise<void> => {
             spawn_y: y,
             ...(level ? { spawn_level: level } : {}),
             movement_radius: row.wander,
-            face: 'SOUTH',
+            face: face ?? 'SOUTH',
             ...(unverified ? { ___unverified: unverified } : {}),
         });
         bySquare.set(square, spawns);
