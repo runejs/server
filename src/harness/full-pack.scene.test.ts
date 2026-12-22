@@ -2,6 +2,7 @@ import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
+import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 import { atFeet, fillPack } from './util/full-pack';
@@ -15,7 +16,7 @@ const OPAL_BOLTS = 93;
 /**
  * What a player gets with no room for it falls at their feet, as Lost City's engine has it (InvOps.ts INV_ADD), and is
  * never lost: with something used up for it (a spell on a stack), and with nothing used up (a pocket, a sheep).
- * Fletching's own cases are in its scene.
+ * Crops refuse instead, in Lost City's words. Fletching's own cases are in its scene.
  */
 describe('with a full pack', () => {
     let scene: Scene;
@@ -23,6 +24,8 @@ describe('with a full pack', () => {
     let time: Lockstep;
     let man: Npc;
     let sheep: Npc;
+    let tutor: Npc;
+    let chef: Npc;
     const self = () => scene.world.findPlayer(scene.username)!;
     const count = (key: string) => self().inventory.amount(gameId(key));
     const until = async (done: () => boolean | Promise<boolean>, ticks: number) => {
@@ -37,7 +40,11 @@ describe('with a full pack', () => {
         scene = await Scene.create({ seed: 110 });
         man = await scene.spawnNpc('rs:man', { x: 3222, y: 3221 }, 'SOUTH');
         sheep = await scene.spawnNpc('rs:sheep', { x: 3220, y: 3220 }, 'SOUTH');
-        scene.placePlayer({ at: { x: 3222, y: 3219 }, skills: { magic: 99, thieving: 60, hitpoints: 99 } });
+        tutor = await scene.spawnNpc('rs:master_smithing_tutor', { x: 3224, y: 3221 }, 'SOUTH');
+        chef = await scene.spawnNpc('rs:head_chef', { x: 3218, y: 3221 }, 'SOUTH');
+        scene.spawnObject({ id: 313, at: { x: 3224, y: 3217 } });
+        scene.spawnObject({ id: 5581, at: { x: 3219, y: 3217 } });
+        scene.placePlayer({ at: { x: 3222, y: 3219 }, skills: { magic: 99, thieving: 60, hitpoints: 99, cooking: 99 } });
         ({ player, time } = await scene.begin());
         await time.advance(2);
     }, 180_000);
@@ -111,5 +118,40 @@ describe('with a full pack', () => {
         }
         expect(atFeet(self(), 'rs:wool')).toBe(1);
         expect(count('rs:wool')).toBe(0);
+    });
+
+    it('leaves wheat standing, and says there is no carrying more', async () => {
+        fillPack(self());
+        const chat = async () => (await player.look(0)).chat.map(line => line.text);
+        await clickInView(player, time, 'object:313@3224,3217', 'Pick');
+        await until(async () => (await chat()).includes("You can't carry any more grain."), 10);
+        expect(await chat()).toContain("You can't carry any more grain.");
+        expect(count('rs:grain')).toBe(0);
+        expect((await player.look(10)).entities.some(entity => entity.type === 'object' && entity.id === 313 && entity.at.x === 3224)).toBe(
+            true,
+        );
+    });
+
+    it('drops the axe taken from the logs', async () => {
+        fillPack(self());
+        await clickInView(player, time, 'object:5581@3219,3217', 'Take-axe');
+        await until(() => atFeet(self(), 'rs:bronze_axe') > 0, 10);
+        expect(atFeet(self(), 'rs:bronze_axe')).toBe(1);
+    });
+
+    it("drops the smithing tutor's hammer", async () => {
+        fillPack(self());
+        await clickInView(player, time, await npcRef(tutor), 'Talk-to');
+        await talkThrough(player, time, ['How can I train my smithing?', 'Not right now, thank you.']);
+        expect(atFeet(self(), 'rs:hammer')).toBe(1);
+        expect(count('rs:hammer')).toBe(0);
+    });
+
+    it("drops the head chef's spare hood", async () => {
+        fillPack(self(), { 'rs:cooking_cape': 1 });
+        await clickInView(player, time, await npcRef(chef), 'Talk-to');
+        await talkThrough(player, time, ['Yes please.', 'Hood']);
+        expect(atFeet(self(), 'rs:cooking_hood')).toBe(1);
+        expect(count('rs:cooking_hood')).toBe(0);
     });
 });

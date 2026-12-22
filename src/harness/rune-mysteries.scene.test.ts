@@ -4,6 +4,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { readJournal, talkThrough } from './talk';
 import type { Lockstep } from './time';
+import { standBeside } from './util/stand-beside';
 
 /**
  * Rune Mysteries played through the client, as 2004scape's scripts have it: the Duke's talisman, Sedridor's package,
@@ -30,6 +31,15 @@ describe('Rune Mysteries', () => {
         await time.advance(3);
     };
     const talkTo = async (name: string, choices: string[] = []): Promise<string> => {
+        const { x, y, level } = server().position;
+        const near = scene.world.npcList.find(
+            npc =>
+                npc?.name === name &&
+                npc.position.level === level &&
+                Math.abs(npc.position.x - x) < 16 &&
+                Math.abs(npc.position.y - y) < 16,
+        )!;
+        await standBeside(scene, time, near);
         const npc = (await player.look(6)).entities.find(entity => entity.type === 'npc' && entity.name === name)!;
         await player.click(npc.ref, 'Talk-to');
         return talkThrough(player, time, choices, 200);
@@ -105,7 +115,9 @@ describe('Rune Mysteries', () => {
         server().interfaceState.closeAllSlots();
         await goTo(BESIDE_AUBURY);
         await talkTo('Aubury', ['Can you teleport me to the Rune Essence?']);
-        await time.advance(6);
+        for (let tick = 0; tick < 15 && !inTheMine(scene.truth().player.position); tick++) {
+            await time.advance(1);
+        }
         expect(inTheMine(scene.truth().player.position)).toBe(true);
     }, 180_000);
 
