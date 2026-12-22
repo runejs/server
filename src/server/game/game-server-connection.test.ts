@@ -1,10 +1,24 @@
 import type { Socket } from 'net';
+
+/** A clock the tests move by hand: `pass` ends that many ticks, one by one. */
+const mockClock = {
+    currentTick: 0,
+    waiting: [] as { until: number; resolve: () => void }[],
+    ticks: (count: number): Promise<void> =>
+        new Promise(resolve => mockClock.waiting.push({ until: mockClock.currentTick + count, resolve })),
+};
+jest.mock('@engine/world', () => ({
+    get activeWorld() {
+        return mockClock;
+    },
+}));
+
 import { ZERO_TERMINATED } from '@engine/net/client-packet-sizes';
 import { incomingPackets } from '@engine/net/inbound-packet-handler';
 import { PlayerLock } from '@engine/world/actor/player/lock';
 import type { Player } from '@engine/world/actor/player/player';
 import { ByteBuffer } from '@runejs/common';
-import { GameServerConnection } from './game-server-connection';
+import { GameServerConnection, SILENT_TICKS } from './game-server-connection';
 
 /**
  * How the connection cuts the client's byte stream into packets. With a cipher that adds nothing, the opcodes are
@@ -54,5 +68,61 @@ describe('the game connection reading packets', () => {
             { opcode: 246, bytes: [...Buffer.from('move 1 2'), 0] },
             { opcode: 160, bytes: [1] },
         ]);
+    });
+});
+
+/** A client whose network is gone says nothing, and its socket stays open: only the silence tells. */
+describe('a game connection that falls silent', () => {
+    const pass = async (ticks: number): Promise<void> => {
+        for (let i = 0; i < ticks; i++) {
+            mockClock.currentTick++;
+            const due = mockClock.waiting.filter(({ until }) => until <= mockClock.currentTick);
+            mockClock.waiting = mockClock.waiting.filter(({ until }) => until > mockClock.currentTick);
+            due.forEach(({ resolve }) => resolve());
+            await Promise.resolve();
+            await Promise.resolve();
+        }
+    };
+    const open = () => {
+        const socket = { destroyed: false, destroy: jest.fn(() => (socket.destroyed = true)) };
+        const player = { username: 'tester', inCipher: { rand: () => 0 }, lock: new PlayerLock() } as unknown as Player;
+        return { socket, connection: new GameServerConnection(socket as unknown as Socket, player) };
+    };
+
+    beforeEach(() => {
+        mockClock.waiting = [];
+        incomingPackets.set(13, { opcode: 13, size: 0, handler: () => undefined });
+    });
+
+    afterAll(() => {
+        incomingPackets.delete(13);
+    });
+
+    test('is closed after a hundred ticks, and not before', async () => {
+        const { socket } = open();
+        await pass(SILENT_TICKS - 1);
+        expect(socket.destroyed).toBe(false);
+        await pass(1);
+        expect(socket.destroyed).toBe(true);
+    });
+
+    test('stays open as long as the heartbeat comes, and counts from the last one', async () => {
+        const { socket, connection } = open();
+        for (let beat = 0; beat < 5; beat++) {
+            await pass(60);
+            connection.decodeMessage(new ByteBuffer(Buffer.from([13])));
+        }
+        await pass(SILENT_TICKS - 1);
+        expect(socket.destroyed).toBe(false);
+        await pass(1);
+        expect(socket.destroyed).toBe(true);
+    });
+
+    test('one already closed is let go of', async () => {
+        const { socket } = open();
+        socket.destroyed = true;
+        await pass(SILENT_TICKS);
+        expect(socket.destroy).not.toHaveBeenCalled();
+        expect(mockClock.waiting).toEqual([]);
     });
 });

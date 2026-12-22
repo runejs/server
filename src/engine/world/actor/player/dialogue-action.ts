@@ -1,6 +1,6 @@
+import { npcDefinition } from '@engine/config/config-handler';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
-import { npcDefinition } from '@engine/config/config-handler';
 
 export const dialogueWidgetIds = {
     PLAYER: [64, 65, 66, 67],
@@ -130,7 +130,7 @@ export class DialogueAction {
                 this.p.outgoingPackets.updateWidgetString(widgetId, 1, cacheNpc.name || 'Unknown');
             } else if (options.type === 'PLAYER') {
                 this.p.outgoingPackets.setWidgetPlayerHead(widgetId, 0);
-                this.p.outgoingPackets.updateWidgetString(widgetId, 1, this.p.username);
+                this.p.outgoingPackets.updateWidgetString(widgetId, 1, this.p.displayName);
             }
 
             this.p.outgoingPackets.playWidgetAnimation(widgetId, 0, options.emote);

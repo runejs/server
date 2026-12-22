@@ -227,7 +227,7 @@ const talkToGrayzag: npcInteractionActionHandler = ({ player, npc }) => {
         [
             grayzag => [
                 Mood.laugh,
-                `You're a fool, ${player.username}. Do you really think you'll find four imps out of thousands? Good luck. Ha!`,
+                `You're a fool, ${player.displayName}. Do you really think you'll find four imps out of thousands? Good luck. Ha!`,
             ],
         ],
     );

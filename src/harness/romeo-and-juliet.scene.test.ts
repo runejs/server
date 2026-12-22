@@ -137,7 +137,7 @@ describe('Romeo & Juliet', () => {
         await goTo(BESIDE_ROMEO);
         const said = await talkTo('Romeo', ['Ok, thanks.']);
         expect(said).toContain("You hand over Juliet's message to Romeo.");
-        expect(said).toContain(`that you sent ${scene.username} to look for me`);
+        expect(said).toContain(`that you sent ${scene.world.findPlayer(scene.username)!.displayName} to look for me`);
         expect(stage()).toBe(30);
         expect(server().inventory.has(id('rs:message'))).toBe(false);
     }, 180_000);
