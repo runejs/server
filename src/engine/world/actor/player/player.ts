@@ -796,7 +796,7 @@ export class Player extends Actor {
             // Queued before the rewards, so the scroll comes before a level-up they bring (Lost City's
             // send_quest_complete, then stat_advance)
             if (questData.onComplete.questCompleteWidget) {
-                void this.showQuestComplete(questData);
+                void this.showWhenFree(() => this.showQuestComplete(questData));
             }
 
             this.sendQuestVarps(questData);
@@ -807,31 +807,38 @@ export class Player extends Actor {
         }
     }
 
-    /**
-     * The quest's completion as the player sees it, as 2004scape's and Lost City's send_quest_complete play it from a
-     * queued script: once no conversation or screen is open (a quest completed in a conversation's last step shows it
-     * after the conversation closes, not to be closed with it), the quest scroll with its item drawn as the item, a
-     * quest-complete jingle and "Congratulations! Quest complete!".
-     */
     /** Whether one of a conversation's boxes is open in the chatbox (not a level-up's). */
     private conversationOpen(): boolean {
         const chat = this.interfaceState.getWidget('chatbox');
         return chat !== null && isConversationBox(chat.widgetId);
     }
 
-    private async showQuestComplete(questData: Quest): Promise<void> {
-        const scroll = questData.onComplete.questCompleteWidget;
-        if (!scroll) {
-            return;
-        }
-        // The next tick on the player's own queue (in turn with what the rewards queue after it), and on while a
-        // conversation is still open; an open screen holds a queued task back by itself
+    /**
+     * Shows something on the player's next turn with no conversation or screen open: a quest's scroll, a level-up. In
+     * the order asked, each waiting for a screen the one before it opened, as the game's queued scripts do. It is shown
+     * in the same step as the check: the tick queue lets everything due on a tick go at once, so what came second would
+     * otherwise find no screen open yet, and be hidden under the first. Not shown at all to a player who has left.
+     */
+    public async showWhenFree(show: () => void): Promise<void> {
         try {
             do {
                 await this.tickQueue.requestTicks({ ticks: 1 });
-            } while (this.conversationOpen());
+            } while (this.conversationOpen() || this.interfaceState.hasModalOpen());
         } catch {
-            // Gone from the world before it could be shown
+            return;
+        }
+        show();
+    }
+
+    /**
+     * The quest's completion as the player sees it, as 2004scape's and Lost City's send_quest_complete play it from a
+     * queued script: once no conversation or screen is open (a quest completed in a conversation's last step shows it
+     * after the conversation closes, not to be closed with it), the quest scroll with its item drawn as the item, a
+     * quest-complete jingle and "Congratulations! Quest complete!".
+     */
+    private showQuestComplete(questData: Quest): void {
+        const scroll = questData.onComplete.questCompleteWidget;
+        if (!scroll) {
             return;
         }
 
