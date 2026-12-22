@@ -119,15 +119,23 @@ describe("Draynor's market stalls", () => {
         await bring(guard, PARKED.x, PARKED.y);
     });
 
-    it('is remembered by Olivia, who calls the guards instead of trading', async () => {
-        const olivia = people['rs:olivia'];
-        await bring(olivia, 3078, 3246);
-        const cries = heard(olivia);
+    it.each([
+        ['Olivia', 'rs:olivia', 'Trade', "You're the one who stole something from me!"],
+        ['Olivia', 'rs:olivia', 'Talk-to', "You're the one who stole something from me!"],
+        ['Fortunato', 'rs:fortunato', 'Trade', "You're the thief who stole from me!"],
+        ['Fortunato', 'rs:fortunato', 'Talk-to', "You're the thief who stole from me!"],
+    ])('is remembered by %s, who calls the guards (%s, %s)', async (_, key, option, line) => {
+        const owner = people[key];
+        await bring(owner, 3078, 3246);
+        const cries = heard(owner);
         await stand(3079, 3246);
-        const seen = (await player.look(10)).entities.find(({ type, index }) => type === 'npc' && index === olivia.worldIndex)!;
-        await clickInView(player, time, seen.ref, 'Trade');
+        const seen = (await player.look(10)).entities.find(({ type, index }) => type === 'npc' && index === owner.worldIndex)!;
+        await clickInView(player, time, seen.ref, option);
         await time.advance(5);
-        expect(cries.mock.calls.map(([line]) => line)).toEqual(["You're the one who stole something from me!", 'Guards guards!']);
-        expect((await player.look(1)).interfaces.screen ?? null).toBeNull();
+        expect(cries.mock.calls.map(([said]) => said)).toEqual([line, 'Guards guards!']);
+        const { screen, chatbox, dialogue } = (await player.look(1)).interfaces;
+        expect([screen, chatbox, dialogue]).toEqual([null, null, null]);
+        cries.mockRestore();
+        await bring(owner, PARKED.x, PARKED.y);
     });
 });

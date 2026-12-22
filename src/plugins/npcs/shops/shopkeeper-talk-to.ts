@@ -3,6 +3,7 @@ import { findShop } from '@engine/config/config-handler';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { stallOwnerCatchesThief } from '@plugins/skills/thieving/stall-memory';
 import * as data from '../../../../data/config/shopkeepers.json';
 
 type Keeper =
@@ -18,7 +19,7 @@ const shopOf = (keeper: Keeper): string => {
 
 /**
  * A shopkeeper's Talk-to, from what is said: the NPC speaks as `keeper`, and the `shop` step opens the shop they keep
- * (data/config/shopkeepers.json) once the talk is over.
+ * (data/config/shopkeepers.json) once the talk is over. One whose stall the player has robbed calls the guards instead.
  */
 export const shopkeeperTalk = (
     npcs: Keeper,
@@ -32,6 +33,9 @@ export const shopkeeperTalk = (
     priority: -20,
     mayPass: true,
     handler: async ({ player, npc }) => {
+        if (await stallOwnerCatchesThief(player, npc)) {
+            return;
+        }
         let opens = false;
         await dialogue([player, { npc, key: 'keeper' }], talk([execute(() => (opens = true))], player, npc));
         if (opens) {

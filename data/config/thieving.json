@@ -1342,7 +1342,9 @@
         ]
     },
     "stallOwnerAlert": {
+        "___source": "The words are Lost City 377's (stealing.rs2) and the OSRS wiki's transcripts of the owners; Fortunato has a first line of his own (Transcript:Fortunato, rev 15347422).",
         "lines": ["You're the one who stole something from me!", "Guards guards!"],
+        "ownLines": { "rs:fortunato": ["You're the thief who stole from me!", "Guards guards!"] },
         "range": 5,
         "guards": ["rs:guard:2", "rs:knight:0", "rs:knight:1", "rs:paladin", "rs:hero", "rs:market_guard:2236", "rs:market_guard"]
     },
