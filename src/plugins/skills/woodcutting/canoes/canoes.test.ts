@@ -32,10 +32,11 @@ describe('canoes', () => {
     });
 
     it('draws each canoe on the station with its own stages', () => {
-        const stages = CANOE_TYPES.flatMap(canoe => [canoe.floatStage, canoe.paddleStage]);
+        const stages = CANOE_TYPES.flatMap(canoe => [canoe.floatStage, canoe.rollStage, canoe.paddleStage]);
         expect(new Set(stages).size).toBe(stages.length);
         for (const canoe of CANOE_TYPES) {
             expect(canoeTypeForStage(canoe.floatStage)).toBe(canoe);
+            expect(canoeTypeForStage(canoe.rollStage)).toBe(canoe);
             expect(canoeTypeForStage(canoe.paddleStage)).toBe(canoe);
         }
     });

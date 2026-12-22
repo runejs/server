@@ -165,6 +165,12 @@ export const doors: DoorConfig[] = [
         hinge: 'RIGHT',
     },
     {
+        // The Rogues' Den, between the way in and the lobby; swings as recorded (OSRS cap3247)
+        closed: 7259,
+        open: 7260,
+        hinge: 'RIGHT',
+    },
+    {
         // The wrought-iron double gates, Camelot's main gate among them: two leaves, each turning about its own
         // hinge like a double door's (2004Scape's loc_1557 and fencegate_l)
         closed: 1557,
@@ -373,6 +379,8 @@ export default {
                 'rs:object/13002',
                 'rs:object/11470',
                 'rs:object/11471',
+                'rs:object/7259',
+                'rs:object/7260',
                 'rs:object/1512',
                 'rs:object/1515',
                 'rs:object/1513',

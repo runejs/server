@@ -18336,6 +18336,41 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[8741, 6550], [25238, 7566], [8078, 7725], [6798, 6713], [7952, 13072], [7073, 5404]]
+        },
+        "killable": true,
+        "respawn_time": 30,
+        "skills": {
+            "hitpoints": 50,
+            "attack": 40,
+            "strength": 40,
+            "defence": 40,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 3,
+            "attack": 40,
+            "strength": 40
+        },
+        "defensive_stats": {
+            "stab": 50,
+            "slash": 50,
+            "crush": 50,
+            "magic": 50
+        },
+        "animations": {
+            "attack": 390,
+            "defend": 388,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 2500,
+                "defend": 516,
+                "death": 512
+            }
         }
     },
     "rs:warrior:1318": {
