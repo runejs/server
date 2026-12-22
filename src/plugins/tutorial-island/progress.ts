@@ -64,6 +64,22 @@ export const Step = {
     rangeRats: 460,
     combatDone: 470,
     findBank: 500,
+    bankOpened: 510,
+    findAdvisor: 520,
+    adviceHeard: 530,
+    findChapel: 540,
+    openPrayer: 550,
+    prayerOpened: 560,
+    openFriends: 570,
+    openIgnore: 580,
+    ignoreOpened: 590,
+    chapelDone: 600,
+    findMagicInstructor: 610,
+    openMagic: 620,
+    magicOpened: 630,
+    castSpell: 640,
+    spellSplashed: 650,
+    spellLanded: 660,
 } as const;
 
 /**
@@ -86,6 +102,12 @@ export const limitExperience = (player: Player): void => {
 
 export const saveTutorialStep = (player: Player, step: number): void => {
     player.savedMetadata[SAVED] = step;
+    limitExperience(player);
+};
+
+/** The player is out of the tutorial, for good. */
+export const endTutorial = (player: Player): void => {
+    delete player.savedMetadata[SAVED];
     limitExperience(player);
 };
 

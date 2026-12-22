@@ -6,11 +6,13 @@ import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
-import { defaultPlayerTabWidgets } from '@engine/world/actor/player/player';
+import { ACROSS_THE_BOOTH } from '@plugins/objects/bank/bank.plugin';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import { ANVIL_WIDGET, anvilIds, screenContainers, smithables } from '@plugins/skills/smithing/forging-constants';
 import { serverConfig } from '@server/game/game-server';
 import { startsOnTutorialIsland } from '@server/game/game-server-config';
+import { BANKER, BOOTH, talkToFinancialAdvisor, talkToIslandBanker, useIslandBooth } from './bank-and-advisor';
+import { talkToBrotherBrace } from './brother-brace';
 import { DOUGH, EMOTE_BUTTONS, RUN_BUTTON, bakeBread, makeDough, pressRun, tryEmote, useRange } from './chef-tasks';
 import { talkToCombatInstructor } from './combat-instructor';
 import {
@@ -29,8 +31,9 @@ import {
     spareTheLast,
     wieldOnIsland,
 } from './combat-tasks';
-import { RAT, goToTutorialStep, openProgressBar, showTutorialStep, showTutorialTabs } from './instructions';
+import { CHICKEN, RAT, goToTutorialStep, openProgressBar, showAllTabs, showTutorialStep, showTutorialTabs } from './instructions';
 import { climbUp } from './ladders';
+import { HOME_TELEPORT_BUTTON, attackChicken, homeTeleport, talkToMagicInstructor, teachCasting } from './magic-instructor';
 import { FLOUR, WATER, talkToMasterChef } from './master-chef';
 import { talkToMiningInstructor } from './mining-instructor';
 import {
@@ -89,11 +92,7 @@ const onLogin: playerInitActionHandler = ({ player }) => {
         saveTutorialStep(player, Step.start);
     }
     if (!inTutorial(player)) {
-        defaultPlayerTabWidgets().forEach((widgetId, tab) => {
-            if (widgetId !== -1) {
-                player.setSidebarWidget(tab, widgetId);
-            }
-        });
+        showAllTabs(player);
         return;
     }
     limitExperience(player);
@@ -132,6 +131,17 @@ const DOORS: Record<number, objectInteractionActionHandler> = {
     3017: door(Step.findChef, Step.talkToChef),
     3018: door(Step.musicOpened, Step.openEmotes, `You need to finish the Cooking Guide's tasks first.`),
     3019: door(Step.runToGuide, Step.findQuestGuide),
+    3024: door(Step.bankOpened, Step.findAdvisor, `You need to open your bank first.`),
+    3025: door(
+        Step.adviceHeard,
+        Step.findChapel,
+        `You need to talk to the Financial Advisor before you are allowed to proceed through this door.`,
+    ),
+    3026: door(
+        Step.chapelDone,
+        Step.findMagicInstructor,
+        `You need to finish Brother Brace's tasks before you are allowed to proceed through this door.`,
+    ),
 };
 
 /** The instructors speak to those who are in the tutorial, and have nothing to say to anyone else. */
@@ -234,6 +244,46 @@ export default {
             walkTo: true,
             priority: 10,
             handler: pitGate,
+        },
+        { type: 'object_interaction', objectIds: objects([BOOTH]), options: 'use', walkTo: true, ...FIRST, handler: useIslandBooth },
+        {
+            type: 'npc_interaction',
+            npcs: BANKER,
+            options: 'talk-to',
+            walkTo: true,
+            approachRange: ACROSS_THE_BOOTH,
+            ...FIRST,
+            handler: talkToIslandBanker,
+        },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:financial_advisor',
+            options: 'talk-to',
+            walkTo: true,
+            handler: instructor(talkToFinancialAdvisor),
+        },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:brother_brace',
+            options: 'talk-to',
+            walkTo: true,
+            handler: instructor(talkToBrotherBrace),
+        },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:magic_instructor',
+            options: 'talk-to',
+            walkTo: true,
+            handler: instructor(talkToMagicInstructor),
+        },
+        { type: 'npc_interaction', npcs: CHICKEN, options: 'attack', ...FIRST, handler: attackChicken },
+        { type: 'combat_modifier', stages: 'accuracy', combatTypes: 'magic', handler: teachCasting },
+        {
+            type: 'button',
+            widgetId: widgets.standardSpellbookTab,
+            buttonIds: HOME_TELEPORT_BUTTON,
+            ...FIRST,
+            handler: homeTeleport,
         },
         ladder(LADDER_TO_BANK, 'climb-up', leaveCaves),
         ladder(LADDER_FROM_BANK, 'climb-down', returnToCaves),

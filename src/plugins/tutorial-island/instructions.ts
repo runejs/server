@@ -38,12 +38,23 @@ const TAUGHT_TABS = {
     music: { tab: 13, widget: widgets.musicPlayerTab, from: Step.openMusic },
     emotes: { tab: 12, widget: widgets.emotesTab, from: Step.openEmotes },
     worn: { tab: 4, widget: widgets.equipment.widgetId, from: Step.openWorn },
+    prayer: { tab: 5, widget: widgets.prayerTab, from: Step.openPrayer },
+    friends: { tab: 8, widget: widgets.friendsList, from: Step.openFriends },
+    ignores: { tab: 9, widget: widgets.ignoreList, from: Step.openIgnore },
+    magic: { tab: 6, widget: widgets.standardSpellbookTab, from: Step.openMagic },
     // Shown for the weapon in hand, by the combat's own plugin (attack-styles.plugin.ts)
     combat: { tab: 0, widget: null, from: Step.openCombat },
 };
 
 /** The rats of the Combat Instructor's pit. */
 export const RAT = 'rs:giant_rat:950';
+
+/** The chickens in Terrova's cage. */
+export const CHICKEN = 'rs:chicken:951';
+const FINAL_MENU: Instruction = {
+    title: 'Open up your final menu.',
+    lines: ['', `Open up the Magic menu by clicking on the flashing icon next`, `to the Prayer button you just learned about.`],
+};
 
 /** The rocks of the mine under the Quest Guide's house: the grey and the brown. */
 const TIN_ROCKS: Hint = { at: [3076, 9504], side: 'centre', height: 100 };
@@ -583,6 +594,124 @@ const INSTRUCTIONS_BY_STEP: Record<number, Instruction> = {
         ],
         hint: { at: [3122, 3124], side: 'centre', height: 125 },
     },
+    [Step.bankOpened]: {
+        title: 'This is your bank box.',
+        lines: [
+            `You can store stuff here for safekeeping. If you die, anything`,
+            `in your bank will be saved. To deposit something, right click it`,
+            `and select 'store'. Once you've had a good look, close the`,
+            `window and move on through the door indicated.`,
+        ],
+        hint: { at: [3124, 3124], side: 'east', height: 150 },
+    },
+    [Step.findAdvisor]: {
+        title: 'Financial advice.',
+        lines: ['', `The guide here will tell you all about making cash. Just click on`, `him to hear what he's got to say.`],
+        hint: { npc: 'rs:financial_advisor' },
+    },
+    [Step.adviceHeard]: {
+        title: '',
+        lines: ['', `Continue through the next door.`],
+        hint: { at: [3129, 3124], side: 'east', height: 150 },
+    },
+    [Step.findChapel]: {
+        title: 'Prayer.',
+        lines: [
+            `Follow the path to the chapel and enter it.`,
+            `Once inside talk to the monk. He'll tell you all about the Prayer`,
+            `skill.`,
+        ],
+        hint: { npc: 'rs:brother_brace' },
+    },
+    [Step.openPrayer]: {
+        title: 'Your Prayer menu.',
+        lines: ['', `Click on the flashing icon to open the Prayer menu.`],
+        flashes: 'prayer',
+    },
+    [Step.prayerOpened]: {
+        title: '',
+        lines: [`Your Prayer menu.`, '', `Talk with Brother Brace and he'll tell you about prayers.`],
+        hint: { npc: 'rs:brother_brace' },
+    },
+    [Step.openFriends]: {
+        title: '',
+        lines: [`Friends list.`, `You should now see another new icon. Click on the flashing`, `smiling face to open your friends list.`],
+        flashes: 'friends',
+    },
+    [Step.openIgnore]: {
+        title: 'This is your friends list.',
+        lines: [
+            '',
+            `This will be explained by Brother Brace shortly, but first click`,
+            `on the other flashing face to the right of your screen.`,
+        ],
+        flashes: 'ignores',
+    },
+    [Step.ignoreOpened]: {
+        title: 'This is your ignore list.',
+        lines: [
+            `The two lists - friends and ignore - can be very helpful for`,
+            `keeping track of when your friends are online or for blocking`,
+            `messages from people you simply don't like. Speak with`,
+            `Brother Brace and he will tell you more.`,
+        ],
+        hint: { npc: 'rs:brother_brace' },
+    },
+    [Step.chapelDone]: {
+        title: '',
+        lines: [
+            `Your final instructor!`,
+            `You're almost finished on tutorial island. Pass through the`,
+            `door to find the path leading to your final instructor.`,
+        ],
+        hint: { at: [3122, 3102], side: 'north', height: 125 },
+    },
+    [Step.findMagicInstructor]: {
+        title: 'Your final instructor!',
+        lines: [
+            `Just follow the path to the Wizard's house, where you will be`,
+            `shown how to cast spells. Just talk with the mage indicated to`,
+            `find out more.`,
+        ],
+        hint: { npc: 'rs:magic_instructor' },
+    },
+    [Step.openMagic]: { ...FINAL_MENU, flashes: 'magic' },
+    // The box stays up until he has spoken of the spells
+    [Step.magicOpened]: FINAL_MENU,
+    [Step.castSpell]: {
+        title: 'Cast Wind Strike at a chicken.',
+        lines: [
+            `Now you have runes you should see the Wind Strike icon at the`,
+            `top left corner of the Magic interface - second in from the`,
+            `left. Walk over to the caged chickens, click the Wind Strike icon`,
+            `and then select one of the chickens to cast it on. It may take`,
+            // UNVERIFIED (NS-68): below the fold on film. Lost City, from before the rewrite, and 2009scape end the same
+            // sentence so. A video where it is scrolled would settle it.
+            `several tries.`,
+        ],
+        hint: { npc: CHICKEN, nearest: [3139, 3092] },
+    },
+    [Step.spellSplashed]: {
+        title: 'Cast Wind Strike at a chicken.',
+        // UNVERIFIED (NS-68): on film the box scrolls on from here with a sentence that begins "If", which no source has. A
+        // video where it is scrolled would settle it.
+        lines: [
+            `That's it, you cast a spell! Sadly it didn't have any effect this`,
+            `time, but the more you practice, the better you'll get. Repeat`,
+            `this process until you successfully cast the spell. Click the`,
+            `Wind Strike icon again and then select one of the chickens.`,
+        ],
+        hint: { npc: CHICKEN, nearest: [3139, 3092] },
+    },
+    [Step.spellLanded]: {
+        title: 'You have almost completed the tutorial!',
+        lines: [
+            '',
+            `All you need to do now is move on to the mainland. Just speak`,
+            `with Terrova and he'll teleport you to Lumbridge Castle.`,
+        ],
+        hint: { npc: 'rs:magic_instructor' },
+    },
 };
 INSTRUCTIONS_BY_STEP[Step.designedCharacter] = INSTRUCTIONS_BY_STEP[Step.start];
 
@@ -645,6 +774,11 @@ const SEGMENTS_FROM: [step: number, lit: number][] = [
     [Step.combatOpened, 10],
     [Step.rangeRats, 11],
     [Step.findBank, 13],
+    [Step.findAdvisor, 14],
+    [Step.findChapel, 15],
+    [Step.chapelDone, 16],
+    [Step.findMagicInstructor, 17],
+    [Step.magicOpened, 19],
 ];
 
 export const lightSegments = (player: Player, lit: number): void => player.outgoingPackets.updateClientConfig(PROGRESS_VARP, lit + 1);
@@ -710,6 +844,22 @@ export const showTutorialTabs = (player: Player): void => {
         const has = widget !== null && (FIRST_TABS.includes(widget) || taught.some(each => each.tab === tab));
         player.setSidebarWidget(tab, has ? widget : null);
     });
+};
+
+/** Every tab, for one who is not in the tutorial. */
+export const showAllTabs = (player: Player): void => {
+    defaultPlayerTabWidgets().forEach((widget, tab) => {
+        if (widget !== -1) {
+            player.setSidebarWidget(tab, widget);
+        }
+    });
+};
+
+/** Takes the tutorial's boxes, bar and arrow off the screen. */
+export const closeTutorial = (player: Player): void => {
+    player.outgoingPackets.hideHintIcon();
+    player.interfaceState.closeChatOverlayWidget();
+    player.interfaceState.closeScreenOverlayWidget();
 };
 
 /** Moves the player on to a step and shows it. */

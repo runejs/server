@@ -30,6 +30,8 @@ const action: itemInteractionActionHandler = details => {
 
 const allBones: number[] = [
     findItem('rs:bones')?.gameId,
+    // The rats' on Tutorial Island
+    findItem('rs:bones:2530')?.gameId,
     findItem('rs:bones_burnt')?.gameId,
     findItem('rs:bones_wolf')?.gameId,
     findItem('rs:bones_bat')?.gameId,
