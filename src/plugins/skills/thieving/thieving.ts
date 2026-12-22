@@ -9,6 +9,7 @@ import { dealDamage } from '@plugins/combat/core/hits';
 import { npcAttacksOf } from '@plugins/combat/core/npc-attacks';
 import { npcSoundsOf } from '@plugins/combat/core/sounds';
 import * as data from '../../../../data/config/thieving.json';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 
 /**
  * Thieving's shared parts (data/config/thieving.json, from Lost City 377's 2004 scripts): whose pockets there are,
@@ -50,7 +51,7 @@ export const rollEach = (player: Player, loot: Loot[], total = 128): void => {
         const roll = randomBetween(0, left - 1);
         left -= weight;
         if (roll >= left) {
-            player.giveItem({ itemId: gameId(item), amount: randomBetween(min, max) });
+            giveOrDrop(player, { itemId: gameId(item), amount: randomBetween(min, max) });
         }
     }
 };
