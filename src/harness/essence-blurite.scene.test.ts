@@ -10,7 +10,7 @@ const id = (key: string) => findItem(key)!.gameId;
 const ESSENCE_ROCK = 2491;
 const PORTAL = 2492;
 const BLURITE_ROCK = 2110;
-const EMPTY_ROCK = 452;
+const EMPTY_ROCK = 10587;
 
 /**
  * The essence mine for Rune Mysteries: Aubury teleports the player in, the Rune Essence rock yields an unbound rune
