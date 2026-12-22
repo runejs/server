@@ -1,0 +1,50 @@
+[
+    {
+        "item": "rs:bones_monkey_skeleton_gorilla",
+        "spawn_x": 2709,
+        "spawn_y": 9116,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones_monkey_skeleton_gorilla",
+        "spawn_x": 2719,
+        "spawn_y": 9097,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones_monkey_skeleton_gorilla",
+        "spawn_x": 2719,
+        "spawn_y": 9120,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones_monkey_skeleton_gorilla",
+        "spawn_x": 2722,
+        "spawn_y": 9110,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones_monkey_skeleton_gorilla",
+        "spawn_x": 2729,
+        "spawn_y": 9116,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones_monkey_skeleton_gorilla",
+        "spawn_x": 2730,
+        "spawn_y": 9106,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones_monkey_skeleton_gorilla",
+        "spawn_x": 2732,
+        "spawn_y": 9093,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones_monkey_skeleton_gorilla",
+        "spawn_x": 2739,
+        "spawn_y": 9097,
+        "respawn": 100
+    }
+]

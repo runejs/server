@@ -1,0 +1,20 @@
+[
+    {
+        "item": "rs:chaos_rune",
+        "spawn_x": 2761,
+        "spawn_y": 3845,
+        "respawn": 200
+    },
+    {
+        "item": "rs:bones_big",
+        "spawn_x": 2767,
+        "spawn_y": 3855,
+        "respawn": 50
+    },
+    {
+        "item": "rs:uncut_sapphire",
+        "spawn_x": 2788,
+        "spawn_y": 3870,
+        "respawn": 500
+    }
+]

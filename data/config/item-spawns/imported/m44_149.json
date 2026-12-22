@@ -1,0 +1,50 @@
+[
+    {
+        "item": "rs:bones",
+        "spawn_x": 2829,
+        "spawn_y": 9564,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2830,
+        "spawn_y": 9565,
+        "respawn": 100
+    },
+    {
+        "item": "rs:red_spiders_eggs",
+        "spawn_x": 2832,
+        "spawn_y": 9586,
+        "respawn": 100
+    },
+    {
+        "item": "rs:fire_rune",
+        "spawn_x": 2833,
+        "spawn_y": 9561,
+        "respawn": 100
+    },
+    {
+        "item": "rs:fire_rune",
+        "spawn_x": 2836,
+        "spawn_y": 9566,
+        "respawn": 100
+    },
+    {
+        "item": "rs:fire_rune",
+        "spawn_x": 2838,
+        "spawn_y": 9552,
+        "respawn": 100
+    },
+    {
+        "item": "rs:fire_rune",
+        "spawn_x": 2842,
+        "spawn_y": 9552,
+        "respawn": 100
+    },
+    {
+        "item": "rs:fire_rune",
+        "spawn_x": 2843,
+        "spawn_y": 9560,
+        "respawn": 100
+    }
+]

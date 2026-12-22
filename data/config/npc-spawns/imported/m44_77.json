@@ -1,0 +1,34 @@
+[
+    {
+        "npc": "rs:mummy:1961",
+        "spawn_x": 2832,
+        "spawn_y": 4959,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:1962",
+        "spawn_x": 2838,
+        "spawn_y": 4948,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:1963",
+        "spawn_x": 2858,
+        "spawn_y": 4964,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:1964",
+        "spawn_x": 2864,
+        "spawn_y": 4946,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

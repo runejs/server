@@ -1,0 +1,546 @@
+[
+    {
+        "npc": "rs:mudskipper",
+        "spawn_x": 2948,
+        "spawn_y": 9522,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mudskipper",
+        "spawn_x": 2949,
+        "spawn_y": 9525,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mudskipper:3423",
+        "spawn_x": 2949,
+        "spawn_y": 9528,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mudskipper",
+        "spawn_x": 2951,
+        "spawn_y": 9522,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mudskipper:3423",
+        "spawn_x": 2952,
+        "spawn_y": 9525,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mudskipper",
+        "spawn_x": 2952,
+        "spawn_y": 9528,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mudskipper",
+        "spawn_x": 2953,
+        "spawn_y": 9523,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mudskipper",
+        "spawn_x": 2954,
+        "spawn_y": 9530,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3448",
+        "spawn_x": 2957,
+        "spawn_y": 9503,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3445",
+        "spawn_x": 2958,
+        "spawn_y": 9490,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3438",
+        "spawn_x": 2958,
+        "spawn_y": 9500,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3432",
+        "spawn_x": 2959,
+        "spawn_y": 9485,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3433",
+        "spawn_x": 2959,
+        "spawn_y": 9495,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3439",
+        "spawn_x": 2960,
+        "spawn_y": 9500,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3444",
+        "spawn_x": 2962,
+        "spawn_y": 9480,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3438",
+        "spawn_x": 2962,
+        "spawn_y": 9503,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3440",
+        "spawn_x": 2963,
+        "spawn_y": 9488,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3428",
+        "spawn_x": 2963,
+        "spawn_y": 9492,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3435",
+        "spawn_x": 2963,
+        "spawn_y": 9498,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3430",
+        "spawn_x": 2964,
+        "spawn_y": 9485,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3441",
+        "spawn_x": 2964,
+        "spawn_y": 9496,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3441",
+        "spawn_x": 2964,
+        "spawn_y": 9502,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3446",
+        "spawn_x": 2967,
+        "spawn_y": 9498,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3427",
+        "spawn_x": 2968,
+        "spawn_y": 9487,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mogre_guard",
+        "spawn_x": 2968,
+        "spawn_y": 9523,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3437",
+        "spawn_x": 2969,
+        "spawn_y": 9494,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mogre_guard",
+        "spawn_x": 2969,
+        "spawn_y": 9512,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3426",
+        "spawn_x": 2970,
+        "spawn_y": 9492,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3443",
+        "spawn_x": 2971,
+        "spawn_y": 9486,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3439",
+        "spawn_x": 2972,
+        "spawn_y": 9494,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish",
+        "spawn_x": 2972,
+        "spawn_y": 9497,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3446",
+        "spawn_x": 2972,
+        "spawn_y": 9500,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crab:3421",
+        "spawn_x": 2972,
+        "spawn_y": 9516,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crab:3424",
+        "spawn_x": 2972,
+        "spawn_y": 9519,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3447",
+        "spawn_x": 2973,
+        "spawn_y": 9490,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3435",
+        "spawn_x": 2974,
+        "spawn_y": 9492,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3440",
+        "spawn_x": 2975,
+        "spawn_y": 9495,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3436",
+        "spawn_x": 2975,
+        "spawn_y": 9498,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:nung",
+        "spawn_x": 2975,
+        "spawn_y": 9512,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crab:3424",
+        "spawn_x": 2975,
+        "spawn_y": 9518,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3431",
+        "spawn_x": 2976,
+        "spawn_y": 9485,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3429",
+        "spawn_x": 2976,
+        "spawn_y": 9490,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crab:3424",
+        "spawn_x": 2976,
+        "spawn_y": 9516,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crab:3424",
+        "spawn_x": 2977,
+        "spawn_y": 9520,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crab:3424",
+        "spawn_x": 2977,
+        "spawn_y": 9522,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3432",
+        "spawn_x": 2978,
+        "spawn_y": 9481,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3426",
+        "spawn_x": 2978,
+        "spawn_y": 9495,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3442",
+        "spawn_x": 2978,
+        "spawn_y": 9498,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crab:3421",
+        "spawn_x": 2978,
+        "spawn_y": 9518,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3429",
+        "spawn_x": 2980,
+        "spawn_y": 9485,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mogre_guard",
+        "spawn_x": 2980,
+        "spawn_y": 9511,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3445",
+        "spawn_x": 2981,
+        "spawn_y": 9482,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3433",
+        "spawn_x": 2981,
+        "spawn_y": 9493,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crab:3424",
+        "spawn_x": 2981,
+        "spawn_y": 9517,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3431",
+        "spawn_x": 2983,
+        "spawn_y": 9487,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3443",
+        "spawn_x": 2983,
+        "spawn_y": 9490,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish",
+        "spawn_x": 2983,
+        "spawn_y": 9494,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crab:3424",
+        "spawn_x": 2983,
+        "spawn_y": 9519,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3448",
+        "spawn_x": 2984,
+        "spawn_y": 9496,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3427",
+        "spawn_x": 2984,
+        "spawn_y": 9499,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crab:3424",
+        "spawn_x": 2984,
+        "spawn_y": 9516,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3436",
+        "spawn_x": 2986,
+        "spawn_y": 9487,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3434",
+        "spawn_x": 2986,
+        "spawn_y": 9494,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3444",
+        "spawn_x": 2988,
+        "spawn_y": 9492,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3430",
+        "spawn_x": 2988,
+        "spawn_y": 9497,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mogre_guard",
+        "spawn_x": 2990,
+        "spawn_y": 9519,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3442",
+        "spawn_x": 2992,
+        "spawn_y": 9485,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fish:3447",
+        "spawn_x": 2993,
+        "spawn_y": 9498,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

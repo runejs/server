@@ -1,0 +1,32 @@
+[
+    {
+        "item": "rs:orb_of_light:2529",
+        "spawn_x": 2382,
+        "spawn_y": 9668,
+        "respawn": 50
+    },
+    {
+        "item": "rs:orb_of_light:1483",
+        "spawn_x": 2385,
+        "spawn_y": 9685,
+        "respawn": 100
+    },
+    {
+        "item": "rs:orb_of_light:1482",
+        "spawn_x": 2386,
+        "spawn_y": 9677,
+        "respawn": 100
+    },
+    {
+        "item": "rs:orb_of_light:1484",
+        "spawn_x": 2416,
+        "spawn_y": 9698,
+        "respawn": 100
+    },
+    {
+        "item": "rs:old_journal",
+        "spawn_x": 2417,
+        "spawn_y": 9673,
+        "respawn": 100
+    }
+]

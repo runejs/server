@@ -1,0 +1,14 @@
+[
+    {
+        "item": "rs:logs",
+        "spawn_x": 3089,
+        "spawn_y": 3265,
+        "respawn": 100
+    },
+    {
+        "item": "rs:logs",
+        "spawn_x": 3089,
+        "spawn_y": 3266,
+        "respawn": 100
+    }
+]

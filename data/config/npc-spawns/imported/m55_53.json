@@ -1,0 +1,121 @@
+[
+    {
+        "npc": "rs:bruise_blamish_snail",
+        "spawn_x": 3520,
+        "spawn_y": 3407,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghast",
+        "spawn_x": 3523,
+        "spawn_y": 3436,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:myre_blamish_snail",
+        "spawn_x": 3524,
+        "spawn_y": 3413,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghast",
+        "spawn_x": 3526,
+        "spawn_y": 3398,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bark_blamish_snail",
+        "spawn_x": 3530,
+        "spawn_y": 3398,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:myre_blamish_snail",
+        "spawn_x": 3530,
+        "spawn_y": 3441,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghast",
+        "spawn_x": 3531,
+        "spawn_y": 3425,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blood_blamish_snail",
+        "spawn_x": 3531,
+        "spawn_y": 3438,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blood_blamish_snail:1233",
+        "spawn_x": 3534,
+        "spawn_y": 3428,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ochre_blamish_snail",
+        "spawn_x": 3540,
+        "spawn_y": 3430,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:myre_blamish_snail",
+        "spawn_x": 3541,
+        "spawn_y": 3410,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:myre_blamish_snail",
+        "spawn_x": 3544,
+        "spawn_y": 3430,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ochre_blamish_snail:1234",
+        "spawn_x": 3545,
+        "spawn_y": 3440,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghast",
+        "spawn_x": 3548,
+        "spawn_y": 3450,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blood_blamish_snail",
+        "spawn_x": 3558,
+        "spawn_y": 3453,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:myre_blamish_snail",
+        "spawn_x": 3563,
+        "spawn_y": 3438,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghast",
+        "spawn_x": 3563,
+        "spawn_y": 3444,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

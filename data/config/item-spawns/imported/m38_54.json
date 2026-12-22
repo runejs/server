@@ -1,0 +1,16 @@
+[
+    {
+        "item": "rs:cocktail_glass",
+        "spawn_x": 2483,
+        "spawn_y": 3482,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:cocktail_glass",
+        "spawn_x": 2489,
+        "spawn_y": 3489,
+        "spawn_level": 1,
+        "respawn": 100
+    }
+]

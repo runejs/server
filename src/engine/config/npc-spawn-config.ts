@@ -12,6 +12,8 @@ export interface NpcSpawnConfiguration {
     spawn_level?: number;
     movement_radius?: number;
     face?: Direction;
+    /** What about the spawn is not proven, and what would settle it: for readers, the game takes no notice. */
+    ___unverified?: string;
 }
 
 export class NpcSpawn {

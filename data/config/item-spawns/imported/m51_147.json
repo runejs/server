@@ -1,0 +1,14 @@
+[
+    {
+        "item": "rs:bronze_pickaxe",
+        "spawn_x": 3288,
+        "spawn_y": 9431,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_pickaxe",
+        "spawn_x": 3288,
+        "spawn_y": 9442,
+        "respawn": 100
+    }
+]
