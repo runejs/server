@@ -23,7 +23,7 @@ export const MINING_MESSAGES = {
     inventoryFull: (rock: Rock): string => `Your inventory is too full to hold any more ${rock.oreName}.`,
     /** A mesbox. NEEDS-SOURCE (NS-MN-5): OSRS's capital "Mining" over Lost City's "mining". */
     level: (rock: Rock): string => `You need a Mining level of ${rock.level} to mine this rock.`,
-    ore: (rock: Rock): string => `You manage to mine some ${rock.oreName}.`,
+    ore: (rock: Rock): string => `You manage to ${rock.quarried ? 'quarry' : 'mine'} some ${rock.oreName}.`,
 } as const;
 
 /** Prospecting's lines (Lost City's `prospect.rs2`). */

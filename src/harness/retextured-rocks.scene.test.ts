@@ -1,4 +1,5 @@
 import { gameId } from '@engine/config/item-keys';
+import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -49,5 +50,47 @@ describe('the rocks since 2005', () => {
         const { matched } = await time.until({ observation: 'inventory.gained', where: { id: gameId('rs:iron_ore') }, maxTicks: 60 });
         expect(matched).toBe(true);
         expect(held('rs:iron_ore')).toBe(1);
+    });
+
+    it('takes three pieces from a limestone rock, which then stands whole again', async () => {
+        const at = { x: 2977, y: 3243 };
+        await self().instance.spawnGameObject({ objectId: 4027, ...at, level: 0, type: 10, orientation: 0 });
+        await time.advance(1);
+        const shown = async () =>
+            (await player.look(4)).entities
+                .filter(entity => entity.type === 'object' && entity.at.x === at.x && entity.at.y === at.y)
+                .map(entity => entity.id);
+        for (const [stage, next] of [
+            [4027, 4028],
+            [4028, 4029],
+            [4029, 4030],
+        ]) {
+            const before = held('rs:limestone');
+            await player.click(`object:${stage}@${at.x},${at.y}`, 'Mine');
+            for (let tick = 0; tick < 18 && held('rs:limestone') === before; tick++) {
+                await time.advance(1);
+            }
+            expect(held('rs:limestone')).toBe(before + 1);
+            expect(await shown()).toEqual([next]);
+        }
+        await time.advance(10);
+        expect(await shown()).toEqual([4027]);
+        // Nothing left over from the first two stages' waits
+        await time.advance(40);
+        expect(await shown()).toEqual([4027]);
+    });
+
+    it('quarries sandstone', async () => {
+        const rock = { id: 10946, at: { x: 2977, y: 3242 } };
+        self().teleport(new Position(2976, 3242, 0));
+        await self().instance.spawnGameObject({ objectId: rock.id, ...rock.at, level: 0, type: 10, orientation: 0 });
+        await time.advance(2);
+        await player.click(ref(rock), 'Mine');
+        for (let tick = 0; tick < 60 && !(await chat()).includes('You manage to quarry some sandstone.'); tick++) {
+            await time.advance(1);
+        }
+        expect(await chat()).toContain('You manage to quarry some sandstone.');
+        const pieces = ['rs:sandstone_1kg', 'rs:sandstone_2kg', 'rs:sandstone_5kg', 'rs:sandstone_10kg'];
+        expect(pieces.reduce((sum, key) => sum + held(key), 0)).toBe(1);
     });
 });

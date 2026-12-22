@@ -9,8 +9,9 @@
  * 9708-9722 and 11183-11191 alike, but empties them to 4027/4028, which stand in the limestone quarry as rocks of their
  * own.
  *
- * NEEDS-SOURCE (NS-MN-4): the Desert Quarry's sandstone (10946) and granite (10947), limestone (4027-4029) and the Tai Bwo
- * Wannai gem rocks: their odds and lines are unknown, so they are not here.
+ * Sandstone, granite and limestone, which Lost City lacks, are OSRS's: its recordings (3162, 3165) and its wiki.
+ *
+ * NEEDS-SOURCE (NS-MN-4): the Tai Bwo Wannai gem rocks: their odds and lines are unknown, so they are not here.
  */
 
 /** How the rock is mined, after Lost City's labels in `mining.rs2`. */
@@ -42,6 +43,12 @@ export interface Rock {
     odds: readonly [number, number];
     /** Ticks the rock stays empty on an empty world, before {@link respawnTicks} scales it. */
     respawn: number;
+    /** The smaller pieces, rolled for in turn when the one above does not come. */
+    smaller?: ReadonlyArray<Pick<Rock, 'odds' | 'experience'> & { ore: string }>;
+    /** "You manage to quarry some <name>." */
+    quarried?: boolean;
+    /** Ticks until the rock is whole again after a piece from each object, however full the world. */
+    wholeAfter?: ReadonlyMap<number, number>;
 }
 
 /** The empty rocks, Lost City's `rocks1`, `plainrock1_alt`, `rocks2` and `rocks3` (`mining_rock_empty`). */
@@ -169,6 +176,62 @@ export const ROCKS: readonly Rock[] = [
         respawn: 200,
     },
     {
+        // UNVERIFIED (QU-1): the odds, and the ticks until the rock is whole, for this rock and the next two. They are
+        // OSRS's; no source of 2006 has any. So are, by the other rocks' pattern, the lines for a full pack, a level too
+        // low and Prospect, and limestone's for a piece. A video of 2006-07 of the quarry would settle them
+        oreName: 'sandstone',
+        kind: 'fast',
+        objects: new Map([[10946, 10944]]),
+        ore: 'rs:sandstone_10kg',
+        level: 35,
+        experience: 60,
+        odds: [4, 50],
+        respawn: 9,
+        smaller: [
+            { ore: 'rs:sandstone_5kg', experience: 50, odds: [8, 75] },
+            { ore: 'rs:sandstone_2kg', experience: 40, odds: [16, 100] },
+            { ore: 'rs:sandstone_1kg', experience: 30, odds: [25, 200] },
+        ],
+        quarried: true,
+        wholeAfter: new Map([[10946, 9]]),
+    },
+    {
+        oreName: 'granite',
+        kind: 'fast',
+        objects: new Map([[10947, 10945]]),
+        ore: 'rs:granite:5kg',
+        level: 45,
+        experience: 75,
+        odds: [6, 64],
+        respawn: 9,
+        smaller: [
+            { ore: 'rs:granite:2kg', experience: 60, odds: [8, 75] },
+            { ore: 'rs:granite', experience: 50, odds: [16, 100] },
+        ],
+        quarried: true,
+        wholeAfter: new Map([[10947, 9]]),
+    },
+    {
+        // Three pieces to a rock. Level 10 is Tip.It's guide's (October 2006) and OSRS's; other pages of 2006 say 1
+        oreName: 'limestone',
+        kind: 'normal',
+        objects: new Map([
+            [4027, 4028],
+            [4028, 4029],
+            [4029, 4030],
+        ]),
+        ore: 'rs:limestone',
+        level: 10,
+        experience: 26.5,
+        odds: [95, 350],
+        respawn: 9,
+        wholeAfter: new Map([
+            [4027, 39],
+            [4028, 19],
+            [4029, 9],
+        ]),
+    },
+    {
         // The Rune Essence mine's rock. Lost City's `ore_name` is "rune stones"
         oreName: 'rune stones',
         kind: 'essence',
@@ -191,7 +254,8 @@ export const emptyRockIds = (): number[] => [
     ...new Set([
         ...EMPTY_ROCKS,
         ...STANDING_EMPTY,
-        ...ROCKS.flatMap(rock => [...rock.objects.values()].filter((id): id is number => id !== null)),
+        // Not the limestone rock with a piece or two left, which another piece leaves
+        ...ROCKS.flatMap(rock => [...rock.objects.values()].filter((id): id is number => id !== null && !rock.objects.has(id))),
     ]),
 ];
 

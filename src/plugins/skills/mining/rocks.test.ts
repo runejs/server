@@ -70,6 +70,45 @@ describe('the rocks (Lost City 377 mine.dbrow)', () => {
     });
 });
 
+describe('the quarry (OSRS)', () => {
+    it.each([
+        [
+            'sandstone',
+            35,
+            [
+                ['rs:sandstone_10kg', 60],
+                ['rs:sandstone_5kg', 50],
+                ['rs:sandstone_2kg', 40],
+                ['rs:sandstone_1kg', 30],
+            ],
+        ],
+        [
+            'granite',
+            45,
+            [
+                ['rs:granite:5kg', 75],
+                ['rs:granite:2kg', 60],
+                ['rs:granite', 50],
+            ],
+        ],
+        ['limestone', 10, [['rs:limestone', 26.5]]],
+    ])('%s: level %d, its pieces from the biggest', (name, level, pieces) => {
+        const found = rock(name);
+        expect(found.level).toBe(level);
+        expect([found, ...(found.smaller ?? [])].map(piece => [piece.ore, piece.experience])).toEqual(pieces);
+    });
+
+    it('leaves limestone in three stages, none of them empty but the last', () => {
+        expect([...rock('limestone').objects]).toEqual([
+            [4027, 4028],
+            [4028, 4029],
+            [4029, 4030],
+        ]);
+        expect(emptyRockIds()).toEqual(expect.arrayContaining([4030, 10944, 10945]));
+        expect(rockIds().filter(id => emptyRockIds().includes(id))).toEqual([]);
+    });
+});
+
 describe('respawn time (Lost City scale_by_playercount)', () => {
     it('is the base on an empty world', () => {
         expect(respawnTicks(2400, 0)).toBe(2400);
@@ -141,7 +180,6 @@ const SHAPES: Record<number, number> = { 3184: 0, 9528: 0, 3183: 1, 9526: 1, 319
 
 /** Objects with a "Mine" option that stand on the map and are not mined for ore here, and why. */
 const NOT_ORE: Record<string, number[]> = {
-    'Sandstone, granite and limestone: their odds and lines are unknown (NS-MN-4)': [10946, 10947, 4027, 4028, 4029],
     "Lunar Isle's stalagmites and rock, for lunar ore: no source for them yet": [16679, 16680, 16684],
     'Feldip Hills: plain rock for the Recipe for Disaster': [12564],
     "Miscellania's coal, dug by the kingdom's workers": [4676],
