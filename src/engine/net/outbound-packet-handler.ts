@@ -730,6 +730,7 @@ export class OutboundPacketHandler {
     }
 
     public constructMapRegion(mapData: ConstructedRegion): void {
+        this.player.lastMapRegionUpdatePosition = this.player.position;
         const packet = new Packet(23, PacketType.DYNAMIC_LARGE);
 
         packet.put(this.player.position.chunkLocalY, 'short');
@@ -802,7 +803,14 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
+    /**
+     * Sends the map around where the player stands now. From here on, and not from when it was asked for, the client counts
+     * every tile from this map: it moves the objects and ground items it holds over to it, and drops its graphics,
+     * projectiles and sounds. So only sending a map moves {@link Actor.lastMapRegionUpdatePosition}, here and in
+     * {@link constructMapRegion}; what is sent between a teleport and its map is counted from the map before.
+     */
     public updateCurrentMapChunk(): void {
+        this.player.lastMapRegionUpdatePosition = this.player.position;
         const packet = new Packet(166, PacketType.DYNAMIC_LARGE);
         packet.put(this.player.position.chunkLocalY, 'short');
         packet.put(this.player.position.chunkX + 6, 'short', 'le');
