@@ -87,13 +87,19 @@ export class Kitchen {
         return this.wait(2);
     }
 
-    /** Chooses how many of several to cook: a line of "How many would you like to cook?". */
-    public async cookMany(raw: string, amount: 'All' | '5'): Promise<void> {
+    /** Chooses how many of several to cook, a line of "How many would you like to cook?", this many ticks after it opens. */
+    public async cookMany(raw: string, amount: 'All' | '5', after = 1): Promise<void> {
         await this.use(raw, 'range', 0);
-        for (let tick = 0; tick < 5 && (await this.player.look(0)).interfaces.dialogue !== HOW_MANY; tick++) {
+        for (let tick = 0; tick < 5 && !this.asking; tick++) {
             await this.time.advance(1);
         }
+        await this.wait(after - 1);
         await this.player.click(`widget:${(HOW_MANY << 16) | COOK[amount]}`, `Cook ${amount}`);
+    }
+
+    /** Whether a box is open in the chatbox, on the server. */
+    public get asking(): boolean {
+        return this.cook.interfaceState.widgetOpen('chatbox');
     }
 
     /** What the chatbox says over these ticks. */

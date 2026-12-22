@@ -27,10 +27,11 @@ const RANGE_ANIMATION = 896;
 /** `fry`. */
 const FRY_SOUND = 2577;
 /**
- * The ticks before each food of a batch, as OSRS recordings cap559 and cap1102 have them: two from the choice to the
- * first, three to the second (38 of 39), four to every one after (510 of 510).
+ * The ticks before each food of a batch, as the OSRS recordings have them: the first three after the box that asks how
+ * many opened, or at once for a choice made later than that (all 53 measured); three to the second (38 of 39), four to
+ * every one after (510 of 510).
  */
-const FIRST_TICKS = 2;
+const FIRST_TICKS = 3;
 const SECOND_TICKS = 3;
 const NEXT_TICKS = 4;
 
@@ -140,6 +141,7 @@ export const useOnSource: itemOnObjectActionHandler = async ({ player, item, obj
     let amount = 1;
     const held = player.inventory.findAll(item.itemId).length;
     if (held > 1) {
+        const opened = player.tickQueue.currentTick;
         try {
             const raw = findItem(item.itemId)!;
             amount = (await itemSelectionDialogue(player, 'COOKING', [{ itemId: item.itemId, itemName: raw.name }])).amount;
@@ -149,7 +151,8 @@ export const useOnSource: itemOnObjectActionHandler = async ({ player, item, obj
         }
         // All is what is held, so it never runs out; five or a number may
         amount = amount === MAKE_ALL ? held : amount;
-        if (!(await wait(player, FIRST_TICKS))) {
+        const left = opened + FIRST_TICKS - player.tickQueue.currentTick;
+        if (left > 0 && !(await wait(player, left))) {
             return;
         }
     }
