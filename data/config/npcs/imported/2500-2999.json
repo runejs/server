@@ -9199,11 +9199,7 @@
             "attack_type": "crush",
             "aggressive": true,
             "aggression_radius": 1,
-            "sounds": {
-                "attack": 448,
-                "defend": 451,
-                "death": 450
-            }
+            "sounds": { "attack": 244, "defend": 246, "death": 245 }
         },
         "drop_table": [
             {
@@ -13093,7 +13089,8 @@
             "stab": 10,
             "slash": 10,
             "crush": 10,
-            "magic": 255
+            "magic": 255,
+            "ranged": 550
         },
         "animations": {
             "defend": 2852,
@@ -13126,7 +13123,12 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 1624,
+                "defend": 1074,
+                "death": 1073
+            }
         },
         "block_walk": "none",
         "drop_table": [
@@ -13641,7 +13643,8 @@
             "stab": 255,
             "slash": 255,
             "crush": 255,
-            "magic": 255
+            "magic": 255,
+            "ranged": 10
         },
         "animations": {
             "defend": 2852,
@@ -13675,7 +13678,12 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 213,
+                "defend": 1074,
+                "death": 1073
+            }
         },
         "block_walk": "none",
         "drop_table": [
@@ -14176,7 +14184,55 @@
             "ambient": 30,
             "contrast": 30
         },
-        "block_walk": "none"
+        "block_walk": "none",
+        "killable": true,
+        "respawn_time": 150,
+        "skills": {
+            "hitpoints": 255,
+            "attack": 255,
+            "strength": 255,
+            "defence": 255,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 255,
+            "slash": 255,
+            "crush": 255,
+            "magic": 10,
+            "ranged": 255
+        },
+        "animations": {
+            "defend": 2852,
+            "death": 2856
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "slash",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "slash",
+                    "animation": 2853,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 26
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 1075,
+                "defend": 1074,
+                "death": 1073
+            }
+        }
     },
     "rs:wallasalki:2884": {
         "cache": {

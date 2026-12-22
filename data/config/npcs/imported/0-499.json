@@ -25279,13 +25279,13 @@
         "combat": {
             "type": "ranged",
             "attack_type": "ranged",
-            "attack_range": 7,
+            "attack_range": 6,
             "attacks": [
                 {
                     "type": "ranged",
                     "attack_type": "ranged",
                     "animation": 190,
-                    "attack_range": 7,
+                    "attack_range": 6,
                     "projectile": {
                         "launch": 18,
                         "travel": 9,
@@ -25360,13 +25360,13 @@
         "combat": {
             "type": "ranged",
             "attack_type": "ranged",
-            "attack_range": 7,
+            "attack_range": 6,
             "attacks": [
                 {
                     "type": "ranged",
                     "attack_type": "ranged",
                     "animation": 190,
-                    "attack_range": 7,
+                    "attack_range": 6,
                     "projectile": {
                         "launch": 18,
                         "travel": 9,

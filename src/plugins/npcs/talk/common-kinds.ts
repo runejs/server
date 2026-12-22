@@ -69,6 +69,16 @@ export const barbarianTalk = (player: Player, npc: Npc): DialogueTree[] => [
     [npc => [Mood.angry, `Go Away!`], execute(() => turnOn(npc, player))],
 ];
 
+/**
+ * A Tree Gnome Stronghold troop's one exchange, at random (2004scape's and LC 377's gnome_troop.rs2, the same; the OSRS
+ * wiki has the last line in the Stronghold).
+ */
+export const gnomeTroopTalk = (): DialogueTree[] => [
+    [player => [Mood.neutral, `Hello.`], npc => [Mood.angry, `Death to Khazard, and all who serve him.`]],
+    [player => [Mood.neutral, `Hi.`], npc => [Mood.angry, `Draw your sword warrior, and fight along side us.`]],
+    [player => [Mood.neutral, `Hello.`], npc => [Mood.angry, `I can't talk now, can't you see we're trying to win a battle here.`]],
+];
+
 export const gnomeTalk = (): DialogueTree[] => [
     [npc => [Mood.neutral, `Can't stop sorry! Busy, busy, busy!`], text => `The gnome is too busy to talk.`],
     [
@@ -141,4 +151,6 @@ export const gnomeWomanTalk = (player: Player): DialogueTree[] => [
 export const MONKS = ['rs:monk', 'rs:monk:281', 'rs:monk:651', 'rs:monk:803'];
 export const BARBARIANS = ['rs:barbarian'];
 export const GNOMES = ['rs:gnome', 'rs:gnome:67', 'rs:gnome:68'];
+/** The Stronghold's troops (479, and 480 the darker-skinned); the Battlefield's 2247/2248 offer no Talk-to. */
+export const GNOME_TROOPS = ['rs:gnome_troop', 'rs:gnome_troop:480'];
 export const GNOME_WOMEN = ['rs:gnome_woman', 'rs:gnome_woman:169'];

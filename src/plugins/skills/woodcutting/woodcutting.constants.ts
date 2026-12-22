@@ -108,9 +108,9 @@ const NORMAL_TREES: ReadonlyArray<[number, number]> = [
     [1316, 1355],
     [1318, 1355],
     [1319, 1355],
-    [1330, 1357],
-    [1331, 1357],
-    [1332, 1357],
+    [1330, 1355],
+    [1331, 1355],
+    [1332, 1355],
     [3033, 1345],
     [3034, 1345],
     [3879, 3880],
@@ -121,17 +121,16 @@ const NORMAL_TREES: ReadonlyArray<[number, number]> = [
 ];
 
 const DEAD_TREES: ReadonlyArray<[number, number]> = [
-    [1282, 1347],
+    [1282, 1348],
     [1283, 1347],
-    [1284, 1348],
+    [1284, 1345],
     [1285, 1349],
     [1286, 1351],
     [1289, 1353],
     [1290, 1354],
-    [1291, 1351],
+    [1291, 1353],
     [1365, 1352],
     [1383, 1358],
-    [1384, 1359],
     [3035, 1347],
     [5902, 1347],
     [5903, 1351],
@@ -154,6 +153,18 @@ export const TREES: readonly Tree[] = [
         fallChance: FALLS_EVERY_TIME,
     },
     {
+        // Lost City's burnt_tree_table: the burnt dead tree gives charcoal, on the normal trees' chart
+        name: 'Dead tree',
+        objects: withStumps([[1384, 1359]]),
+        tool: 'axe',
+        logs: 'rs:charcoal',
+        level: 1,
+        experience: 25,
+        chance: { low: 64, high: 200 },
+        respawn: { low: 27, high: 45 },
+        fallChance: FALLS_EVERY_TIME,
+    },
+    {
         name: 'Achey Tree',
         objects: withStumps([[2023, 3371]]),
         tool: 'axe',
@@ -166,7 +177,7 @@ export const TREES: readonly Tree[] = [
     },
     {
         name: 'Oak',
-        objects: withStumps([[1281, 1356]]),
+        objects: withStumps([[1281, 1355]]),
         tool: 'axe',
         logs: 'rs:oak_logs',
         level: 15,
@@ -178,7 +189,7 @@ export const TREES: readonly Tree[] = [
     {
         name: 'Willow',
         objects: withStumps([
-            [1308, 7399],
+            [1308, 1344],
             [5551, 5554],
             [5552, 5554],
             [5553, 5554],
@@ -219,7 +230,7 @@ export const TREES: readonly Tree[] = [
     {
         name: 'Maple tree',
         objects: withStumps([
-            [1307, 7400],
+            [1307, 1344],
             [4674, 7400],
         ]),
         tool: 'axe',
@@ -257,7 +268,7 @@ export const TREES: readonly Tree[] = [
     },
     {
         name: 'Yew',
-        objects: withStumps([[1309, 7402]]),
+        objects: withStumps([[1309, 1357]]),
         tool: 'axe',
         logs: 'rs:yew_logs',
         level: 60,
@@ -268,7 +279,7 @@ export const TREES: readonly Tree[] = [
     },
     {
         name: 'Magic tree',
-        objects: withStumps([[1306, 7401]]),
+        objects: withStumps([[1306, 1342]]),
         tool: 'axe',
         logs: 'rs:magic_logs',
         level: 75,

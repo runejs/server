@@ -5002,7 +5002,225 @@
                 "walk": 3108
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "respawn_time": 25,
+        "skills": {
+            "hitpoints": 25,
+            "attack": 54,
+            "strength": 46,
+            "defence": 32,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 10,
+            "slash": 5,
+            "crush": 10,
+            "magic": 5
+        },
+        "animations": {
+            "defend": 3109,
+            "death": 3111
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 3110,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 6
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 2743,
+                "defend": 2745,
+                "death": 2744
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:steel_axe",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_full_helm",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:staff_of_fire",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_chainbody",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_med_helm",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_boots",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "20/128",
+                "amount": 30,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "8/128",
+                "amount": 60,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "5/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "3/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "25/128",
+                "amount": 40,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "20/128",
+                "amount": 160,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "10/128",
+                "amount": 230,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "7/128",
+                "amount": 30,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 490,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:gold_ore",
+                "frequency": "8/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:wine",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/170.67",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/341.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/682.67",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/1820.44",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/2730.67",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/5461.33",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/5461.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/5461.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/87381.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/174762.67",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/233016.89",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Harpie Bug Swarm\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 46; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
     },
     "rs:count_draynor:3154": {
         "cache": {
@@ -8330,7 +8548,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 14,
+        "respawn_time": 250,
         "skills": {
             "hitpoints": 250,
             "attack": 270,
@@ -8348,9 +8566,12 @@
             "stab": 70,
             "slash": 70,
             "crush": 70,
-            "magic": 70
+            "magic": 70,
+            "ranged": 70
         },
-        "animations": {},
+        "animations": {
+            "death": 3147
+        },
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -8382,7 +8603,11 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "defend": 351,
+                "death": 347
+            }
         },
         "block_walk": "none"
     },
@@ -15931,6 +16156,52 @@
             "scale_x": 118,
             "scale_y": 118,
             "render_priority": true
+        },
+        "killable": true,
+        "respawn_time": 56,
+        "skills": {
+            "hitpoints": 200,
+            "attack": 200,
+            "strength": 200,
+            "defence": 200,
+            "ranged": 1,
+            "magic": 200
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 60,
+            "slash": 80,
+            "crush": 100,
+            "magic": 80,
+            "ranged": 60
+        },
+        "animations": {
+            "defend": 3311,
+            "death": 3310
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 3312,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 21
+                }
+            ],
+            "sounds": {
+                "attack": 1642,
+                "defend": 1646,
+                "death": 1645
+            }
         }
     },
     "rs:baby_mole": {
@@ -16068,16 +16339,16 @@
                     "attack_type": "magic",
                     "animation": 3326,
                     "attack_range": 1,
-                    "impact": 576,
+                    "projectile": {
+                        "travel": 576,
+                        "profile": { "start_height": 23, "end_height": 31, "delay": 14, "slope": 0, "length": 10, "offset": 64, "step": 0 }
+                    },
+                    "sound": 1965,
                     "weight": 1,
                     "max_hit": 6
                 }
             ],
-            "sounds": {
-                "attack": 1968,
-                "defend": 1970,
-                "death": 1969
-            }
+            "sounds": { "attack": 1960, "defend": 1962, "death": 1961 }
         },
         "drop_table": [
             {
@@ -16328,7 +16599,11 @@
                     "attack_type": "magic",
                     "animation": 3326,
                     "attack_range": 1,
-                    "impact": 576,
+                    "projectile": {
+                        "travel": 576,
+                        "profile": { "start_height": 23, "end_height": 31, "delay": 14, "slope": 0, "length": 10, "offset": 64, "step": 0 }
+                    },
+                    "sound": 1965,
                     "weight": 1,
                     "max_hit": 10
                 }
