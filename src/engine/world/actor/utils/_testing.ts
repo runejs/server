@@ -25,7 +25,7 @@ export function createMockActor(type: ActorType = 'player') {
     const actor = {
         type,
         size: 1,
-        walkingQueue: { movementEvent, clear: () => undefined, resetDirections: () => undefined },
+        walkingQueue: { movementEvent, clear: () => undefined, resetDirections: () => undefined, stepOnto: jest.fn(() => true) },
         interrupted$: interrupted.asObservable(),
         interrupt: (reason: Interruption) => interrupted.next(reason),
         delayManager: { isDelayed: isDelayedMock },

@@ -95,7 +95,7 @@ describe('the mill', () => {
         });
 
         it('describes the grain sliding down', () => {
-            expect(harness.player.sendMessage).toHaveBeenCalledWith('You operate the hopper. The grain slide down the chute.');
+            expect(harness.player.sendMessage).toHaveBeenCalledWith('You operate the hopper. The grain slides down the chute.');
         });
     });
 

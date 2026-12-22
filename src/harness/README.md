@@ -66,7 +66,8 @@ Interfaces are read from the client's widget model laid out the way its own hit-
 dialogue, a quest journal or a side tab is read the way it is shown. A widget is clicked as `widget:<id>`, an
 inventory slot as `item:<slot>` while the inventory tab is open, and a side tab is opened by clicking its button
 with `openTab(tab)`. `click` without an option takes the entity's first, as a left click does, which is how a
-"Click here to continue" line and a dialogue option are chosen.
+"Click here to continue" line and a dialogue option are chosen. Two slots look alike on screen: a
+conversation is in `chatbox`, while a level's box and "What would you like to make?" are in `dialogue`.
 
 Observations are the client's decoded inbound messages, recorded by a listener on the message handler registry
 under their codec names (`message.ReceiveChatboxMessage`, `message.UpdateSkill`, ...), plus derived observations
@@ -78,6 +79,11 @@ The camera reaches only a few tiles south of the player at its default pitch, an
 what the view shows. `player.camera('left'|'right'|'up'|'down', loops)` turns it by holding an arrow key, as a
 person would, for tall or distant objects. `player.animation(id)` reports whether a sequence exists in the cache
 and its length in cycles and ticks.
+
+Some objects can be used from one side only: a spinning wheel from the south, a pottery oven from the east, before they
+are turned. A scene that puts one down itself should stand the player on that side. From another side the player walks
+round first, and never gets there when the way is blocked. The sides are the cache's (`rendering.face`, read by
+`src/engine/world/map/reach.ts`).
 
 ## Protocol
 

@@ -3,16 +3,18 @@ import { join } from 'path';
 import * as data from '../../../../data/config/slayer-tasks.json';
 import {
     type Assignment,
+    bestMaster,
+    countsFor,
     eligibleAssignments,
     masterByNpc,
-    masterRefusal,
+    masterTakes,
     pickAssignment,
     slayerMaster,
     slayerMasterIds,
     slayerTask,
-    slayerTaskOf,
     taskSlayerLevel,
-    turaelSwaps,
+    taskTitle,
+    turaelReplaces,
 } from './slayer';
 
 const npcKeys = (): Set<string> => {
@@ -41,26 +43,64 @@ describe('slayer', () => {
     });
 
     it('counts a monster for its task by key', () => {
-        expect(slayerTaskOf('rs:goblin')).toBe('goblins');
-        expect(slayerTaskOf('rs:cave_crawler')).toBe('cave_crawlers');
-        expect(slayerTaskOf('rs:lumbridge_castle_cook')).toBeUndefined();
+        expect(countsFor('goblins', 'rs:goblin')).toBe(true);
+        expect(countsFor('cave_crawlers', 'rs:cave_crawler')).toBe(true);
+        expect(countsFor('goblins', 'rs:lumbridge_castle_cook')).toBe(false);
         // The werewolves are Canifis's citizens and their wolf forms (LC 377's slayer_werewolf), not the trapdoor's guard
-        expect(slayerTaskOf('rs:wolfman')).toBe('werewolves');
-        expect(slayerTaskOf('rs:wolfwoman:1035')).toBe('werewolves');
-        expect(slayerTaskOf('rs:man:1024')).toBe('werewolves');
-        expect(slayerTaskOf('rs:werewolf')).toBeUndefined();
+        expect(countsFor('werewolves', 'rs:wolfman')).toBe(true);
+        expect(countsFor('werewolves', 'rs:wolfwoman:1035')).toBe(true);
+        expect(countsFor('werewolves', 'rs:man:1024')).toBe(true);
+        expect(countsFor('werewolves', 'rs:werewolf')).toBe(false);
         // A task's Slayer level is the highest its monsters ask, in rune-js-combat's levels
         expect(taskSlayerLevel(slayerTask('cave_crawlers')!)).toBe(10);
         expect(taskSlayerLevel(slayerTask('goblins')!)).toBe(1);
     });
 
-    it("refuses a player below a master's combat or Slayer level", () => {
-        // In 2006 only Chaeldar and Duradel ask a level
-        expect(masterRefusal(slayerMaster('vannaka')!, 3, 1)).toBeNull();
-        expect(masterRefusal(slayerMaster('chaeldar')!, 69, 1)).toBe('You need a combat level of at least 70 to receive tasks from me.');
-        expect(masterRefusal(slayerMaster('chaeldar')!, 70, 1)).toBeNull();
-        expect(masterRefusal(slayerMaster('duradel')!, 100, 49)).toMatch(/Slayer level of at least 50/);
-        expect(masterRefusal(slayerMaster('turael')!, 3, 1)).toBeNull();
+    it("counts a family's young and its kings, blue baby dragons but no others, and a death wing twice", () => {
+        // Jagex's launch news names the baby blue dragon; 52, 4665 and 4666 are the blue ones by their colours in the cache
+        const baby = (id: number) => countsFor('blue_dragons', `rs:baby_dragon:${id}`);
+        expect([52, 4665, 4666].map(baby)).toEqual([true, true, true]);
+        expect([1589, 4667, 4668].map(baby)).toEqual([false, false, false]);
+        expect(countsFor('black_dragons', 'rs:king_black_dragon')).toBe(true);
+        expect(countsFor('dagannoth', 'rs:dagannoth_rex')).toBe(true);
+        expect(countsFor('bats', 'rs:death_wing') && countsFor('ghosts', 'rs:death_wing')).toBe(true);
+    });
+
+    it("takes on a player at a master's combat and Slayer level, and names the highest who would", () => {
+        const takes = (id: string, combat: number, slayer = 1) => masterTakes(slayerMaster(id)!, combat, slayer);
+        expect([takes('turael', 3), takes('mazchna', 19), takes('mazchna', 20)]).toEqual([true, false, true]);
+        expect([takes('vannaka', 39), takes('vannaka', 40)]).toEqual([false, true]);
+        expect([takes('chaeldar', 69), takes('chaeldar', 70)]).toEqual([false, true]);
+        expect([takes('duradel', 99, 50), takes('duradel', 100, 49), takes('duradel', 100, 50)]).toEqual([false, false, true]);
+        expect([3, 20, 40, 70, 100].map(combat => bestMaster(combat, 1))).toEqual(['turael', 'mazchna', 'vannaka', 'chaeldar', 'chaeldar']);
+        expect(bestMaster(100, 50)).toBe('duradel');
+    });
+
+    it('always has a task for whoever a master takes on', () => {
+        for (const id of slayerMasterIds()) {
+            const master = slayerMaster(id)!;
+            const weakest = {
+                combatLevel: master.combatLevel ?? 3,
+                slayerLevel: master.slayerLevel ?? 1,
+                questDone: (quest?: string) => !quest,
+            };
+            expect(eligibleAssignments(master, weakest)).not.toEqual([]);
+        }
+    });
+
+    it("gives the tasks of late 2006, and none that came to a master's list later", () => {
+        const given = (id: string) => slayerMaster(id)!.assigns.map(each => each.task);
+        expect(given('turael')).not.toContain('icefiends');
+        expect(given('mazchna')).toEqual(expect.arrayContaining(['moss_giants', 'hill_giants', 'cockatrice']));
+        expect(given('vannaka').filter(task => ['abyssal_demons', 'gargoyles', 'nechryael'].includes(task))).toEqual([]);
+        expect(given('chaeldar')).toEqual(expect.arrayContaining(['cave_bugs', 'crawling_hands']));
+        expect(given('duradel').filter(task => ['trolls', 'skeletal_wyverns'].includes(task))).toEqual([]);
+        // tip.it's 32 of October 2006, and the nechryael Jagex gave back to him on the 18th
+        expect(given('duradel')).toHaveLength(33);
+        expect(given('duradel')).toEqual(expect.arrayContaining(['turoth', 'jellies', 'nechryael', 'mogres']));
+        for (const id of slayerMasterIds()) {
+            expect(new Set(given(id)).size).toBe(given(id).length);
+        }
     });
 
     it('assigns only what the player meets the Slayer and combat needs of', () => {
@@ -79,15 +119,15 @@ describe('slayer', () => {
         expect(noQuest).not.toContain('banshees');
     });
 
-    it("swaps only another master's task Turael never sets himself, once", () => {
-        expect(turaelSwaps({ task: 'aberrant_spectres', remaining: 90, master: 'vannaka' })).toBe(true);
-        expect(turaelSwaps({ task: 'aberrant_spectres', remaining: 90, master: 'vannaka', swapped: true })).toBe(false);
-        expect(turaelSwaps({ task: 'goblins', remaining: 20, master: 'mazchna' })).toBe(false);
-        expect(turaelSwaps({ task: 'banshees', remaining: 20, master: 'turael' })).toBe(false);
+    it('has Turael replace only a task he never sets himself', () => {
+        expect(['aberrant_spectres', 'goblins', 'banshees'].map(turaelReplaces)).toEqual([true, false, false]);
     });
 
-    it('has a tip for most tasks, from 2009scape', () => {
-        expect(slayerTask('banshees')?.tip?.join(' ')).toMatch(/earmuffs/);
+    it('has a tip for every task, and names it in capitals when it is set', () => {
+        expect(Object.entries(data.tasks).filter(([, task]) => !task.tip)).toEqual([]);
+        // The sword and the battle-axe came to this tip in May 2018
+        expect(slayerTask('turoth')!.tip).toMatch(/a Leaf-Tipped Spear, Broad Arrows, or a Magic Dart to harm them\.$/);
+        expect(taskTitle(slayerTask('cave_slime')!)).toBe('Cave Slimes');
     });
 
     it('picks by weight, and an amount in the range', () => {
