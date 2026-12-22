@@ -20,7 +20,7 @@ import * as data from '../../../../data/config/fishing.json';
 
 /**
  * Fishing, at the spots of 2006: net and bait at sea, lure and bait in rivers, cage and harpoon, big net and harpoon,
- * and the lava eels. Everything about it is data (data/config/fishing.json, from Lost City 377's 2004 scripts): what a
+ * the lava eels, and the swamps' eels and frog spawn. Everything about it is data (data/config/fishing.json, from Lost City 377's 2004 scripts): what a
  * spot offers, the tool and bait each way needs, the ticks of the cast and of each roll, and the fish.
  */
 
@@ -46,7 +46,7 @@ interface Spot {
 
 const methods = data.methods as Record<string, Method>;
 const tools = data.tools as Record<string, Tool>;
-const fishes = data.fish as Record<string, { level: number; xp: number; low: number; high: number; message: string }>;
+const fishes = data.fish as Record<string, { level: number; xp: number; low: number; high: number; message?: string }>;
 const spots = data.spots as unknown as Spot[];
 const spotsByNpc = new Map<string, Spot>(spots.map(spot => [spot.npc, spot]));
 
@@ -107,7 +107,9 @@ const rollForFish = (player: Player, method: Method): void => {
         }
         player.giveItem(fish);
         player.skills.addExp('fishing', xp);
-        player.sendMessage(message);
+        if (message) {
+            player.sendMessage(message);
+        }
         return;
     }
 };
@@ -132,7 +134,9 @@ const rollWithVessel = (player: Player, method: Method, vessel: Vessel): void =>
     }
     player.giveItem(fish);
     player.skills.addExp('fishing', xp);
-    player.sendMessage(message);
+    if (message) {
+        player.sendMessage(message);
+    }
 };
 
 /** Raw karambwanji on an empty karambwan vessel loads it. */
