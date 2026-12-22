@@ -2,12 +2,13 @@ import { questProgressOf, questStageReached } from '@engine/action/hook/hook-fil
 import type { ItemInteractionAction } from '@engine/action/pipe/item-interaction.action';
 import type { ItemOnItemAction } from '@engine/action/pipe/item-on-item.action';
 import type { ItemOnNpcAction } from '@engine/action/pipe/item-on-npc.action';
+import type { ItemOnObjectAction } from '@engine/action/pipe/item-on-object.action';
 import type { NpcInteractionAction } from '@engine/action/pipe/npc-interaction.action';
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
 import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
-import type { ContentPlugin } from '@engine/plugins/plugin.types';
-import { randomBetween, rollBetween, streamOf } from '@engine/util/rng';
+import type { ContentPlugin, PluginHook } from '@engine/plugins/plugin.types';
+import { random, randomBetween, rollBetween, streamOf } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
@@ -17,6 +18,7 @@ import { Position } from '@engine/world/position';
 import { statRandom } from '@engine/world/skill-util/stat-random';
 import { Mood } from '@plugins/quests/mesanim';
 import * as data from '../../../../data/config/fishing.json';
+import { type BigFish, landed } from './big-fish';
 
 /**
  * Fishing, at the spots of 2006: net and bait at sea, lure and bait in rivers, cage and harpoon, big net and harpoon,
@@ -29,25 +31,36 @@ type Method = (typeof data.methods)[keyof typeof data.methods] & {
     tooLow?: string;
     full?: string;
     fish?: string[];
-    haul?: { item: string; level: number; low: number; high: number; xp: number; message: string }[];
+    haul?: { item: string; level: number; low: number; high: number; xp: number; message: string; big?: BigFish }[];
+    /** One try in this many is followed by another cast, which puts the next try off by a tick. */
+    recastOneIn?: number;
     start: { at: number; message?: string; animation?: number; sound?: string; soundDelay?: number }[];
 };
 type Tool = { missing: string; wrongSpot?: string; bait?: string; noBait?: string };
-interface Spot {
-    kind: string;
-    npc: string;
+interface Water {
     /** Each option's way of fishing, by the option's name. */
     options: Record<string, string | undefined>;
     /** Each tool used on the spot: the way it fishes, or what is said. */
     items: Record<string, string | undefined>;
+    /** Lava: any other tool held over it burns up (data.burnsInLava). */
+    burns?: boolean;
+    /** From how many tiles away it is fished, where that is not from beside it. */
+    reach?: number;
+}
+interface Spot extends Water {
+    kind: string;
+    npc: string;
     /** The stretch of water the spot moves about (data.moves). */
     moves: string;
 }
 
 const methods = data.methods as Record<string, Method>;
 const tools = data.tools as Record<string, Tool>;
-const fishes = data.fish as Record<string, { level: number; xp: number; low: number; high: number; message?: string }>;
+const fishes = data.fish as Record<string, { level: number; xp: number; low: number; high: number; message?: string; big?: BigFish }>;
 const spots = data.spots as unknown as Spot[];
+/** Water and lava fished as scenery: these never move. */
+const fixedSpots = data.fixedSpots as unknown as (Water & { objects: string[] })[];
+const burnsInLava = data.burnsInLava as Record<string, string | undefined>;
 const spotsByNpc = new Map<string, Spot>(spots.map(spot => [spot.npc, spot]));
 
 const level = (player: Player): number => player.skills.getLevel('fishing');
@@ -72,7 +85,8 @@ const ready = (player: Player, method: Method): boolean => {
         player.sendMessage(tool.noBait ?? "You don't have any bait left.", true);
         return false;
     }
-    if (player.inventory.isFull()) {
+    // The last of the bait leaves its slot to the fish it catches
+    if (player.inventory.isFull() && !(tool.bait && player.inventory.amount(gameId(tool.bait)) === 1)) {
         player.sendMessage(method.full ?? data.full, true);
         return false;
     }
@@ -97,15 +111,16 @@ const takeOne = (player: Player, item: string): void => {
 const rollForFish = (player: Player, method: Method): void => {
     const catchable = (method.fish ?? []).filter(fish => fishes[fish].level <= level(player)).reverse();
     for (const fish of catchable) {
-        const { low, high, xp, message } = fishes[fish];
+        const { low, high, xp } = fishes[fish];
         if (!statRandom(level(player), low, high)) {
             continue;
         }
+        const { item, message } = landed({ item: fish, ...fishes[fish] });
         const bait = tools[method.tool].bait;
         if (bait) {
             takeOne(player, bait);
         }
-        player.giveItem(fish);
+        player.giveItem(item);
         player.skills.addExp('fishing', xp);
         if (message) {
             player.sendMessage(message);
@@ -154,15 +169,19 @@ const loadVessel = ({ player, usedItem, usedWithItem }: ItemOnItemAction): void 
 
 /** One cast of the big net: each thing in the sea has its own roll, so a cast can bring up several or none. */
 const rollBigNet = (player: Player, method: Method): void => {
-    for (const { item, level: needed, low, high, xp, message } of method.haul ?? []) {
+    for (const row of method.haul ?? []) {
+        const { level: needed, low, high, xp } = row;
         if (needed > level(player) || !statRandom(level(player), low, high)) {
             continue;
         }
+        const { item, message } = landed(row);
         if (!player.giveItem(item)) {
             return;
         }
         player.skills.addExp('fishing', xp);
-        player.sendMessage(message);
+        if (message) {
+            player.sendMessage(message);
+        }
     }
 };
 
@@ -193,24 +212,34 @@ const fish = (player: Player, spot: Npc, method: Method): Promise<void> | void =
 /** Fishing where `stillThere` says the spot stands, as long as it does. */
 const fishAt = async (player: Player, method: Method, stillThere: () => boolean): Promise<void> => {
     let now = 0;
-    for (const step of method.start) {
-        if (!(await wait(player, step.at - now))) {
-            return;
+    const until = async (tick: number): Promise<boolean> => {
+        const waited = await wait(player, tick - now);
+        now = tick;
+        return waited;
+    };
+    /** Its messages, animation and sound, counted from tick `from`. */
+    const cast = async (from: number): Promise<boolean> => {
+        for (const step of method.start) {
+            if (!(await until(from + step.at))) {
+                return false;
+            }
+            if (step.message) {
+                player.sendMessage(step.message);
+            }
+            if (step.animation !== undefined) {
+                player.playAnimation(step.animation);
+            }
+            if (step.sound) {
+                player.playSound(step.sound, 1, step.soundDelay ?? 0);
+            }
         }
-        now = step.at;
-        if (step.message) {
-            player.sendMessage(step.message);
-        }
-        if (step.animation !== undefined) {
-            player.playAnimation(step.animation);
-        }
-        if (step.sound) {
-            player.playSound(step.sound, 1, step.soundDelay ?? 0);
-        }
+        return true;
+    };
+    if (!(await cast(0))) {
+        return;
     }
     let next = method.firstRoll;
-    while (await wait(player, next - now)) {
-        now = next;
+    while (await until(next)) {
         if (!stillThere() || !ready(player, method)) {
             break;
         }
@@ -226,6 +255,12 @@ const fishAt = async (player: Player, method: Method, stillThere: () => boolean)
             rollForFish(player, method);
         }
         next = now + method.period;
+        if (method.recastOneIn && random() * method.recastOneIn < 1) {
+            next++;
+            if (!(await cast(now))) {
+                return;
+            }
+        }
     }
     player.stopAnimation();
 };
@@ -239,18 +274,38 @@ const onSpotOption = ({ player, npc, option }: NpcInteractionAction) => {
     return fish(player, npc, methods[way]);
 };
 
-/** A tool used on a spot fishes the way it is for, or says what is wrong with it there. */
+/** A tool that is not flame-proof, held over lava (Lost City's burnup_fishing_equipment). */
+const burnUp = async (player: Player, itemId: number, name: string): Promise<void> => {
+    player.playSound('rs:sound/fire_lit');
+    player.removeFirstItem(itemId);
+    await dialogue([player], [(item: unknown) => [itemId, `The ${name} burns up in the lava!`]]);
+};
+
+/** A tool used on a spot burns up, if that is lava, or fishes the way it is for, or says what is wrong with it there. */
+const useTool = (
+    player: Player,
+    itemId: number,
+    water: Water,
+    fishThis: (method: Method) => Promise<void> | void,
+): Promise<void> | void => {
+    const key = findItem(itemId)?.key ?? '';
+    const burnt = water.burns ? burnsInLava[key] : undefined;
+    if (burnt) {
+        return burnUp(player, itemId, burnt);
+    }
+    const answer = water.items[key];
+    if (answer && methods[answer]) {
+        return fishThis(methods[answer]);
+    }
+    player.sendMessage(answer ?? tools[key]?.wrongSpot ?? data.nothingInteresting, Boolean(answer ?? tools[key]?.wrongSpot));
+};
+
 const onToolOnSpot = ({ player, npc, item }: ItemOnNpcAction) => {
     const spot = spotsByNpc.get(npc.key);
     if (!spot) {
         return;
     }
-    const key = findItem(item.itemId)?.key ?? '';
-    const answer = spot.items[key];
-    if (answer && methods[answer]) {
-        return fish(player, npc, methods[answer]);
-    }
-    player.sendMessage(answer ?? tools[key]?.wrongSpot ?? data.nothingInteresting, Boolean(answer ?? tools[key]?.wrongSpot));
+    return useTool(player, item.itemId, spot, method => fish(player, npc, method));
 };
 
 /**
@@ -287,13 +342,12 @@ const wander = async (npc: Npc, moves: number[][]): Promise<void> => {
 
 const movesOf = data.moves as Record<string, number[][]>;
 
-/** The Lava Maze's lava, a fixed loc: baited as the Taverley lava eel spot is (Lost City's lavafish_loc.rs2). */
-const onLavaLoc = ({ player, object, position }: ObjectInteractionAction): Promise<void> | void => {
-    const method = methods[data.lavaLocs.method];
+/** Fishing at scenery: the Lava Maze's lava (Lost City's lavafish_loc.rs2) and the water by Baxtorian Falls (waterfall.rs2). */
+const fishFixed = (player: Player, objectId: number, position: Position, method: Method): Promise<void> | void => {
     if (!ready(player, method)) {
         return;
     }
-    return fishAt(player, method, () => activeWorld.findObjectAtLocation(player, object.objectId, position).object !== null);
+    return fishAt(player, method, () => activeWorld.findObjectAtLocation(player, objectId, position).object !== null);
 };
 
 /** The Master Fisher, at the Fishing Guild (Lost City's fishing_guild.rs2). */
@@ -305,16 +359,12 @@ const masterFisher = async ({ player, npc }: NpcInteractionAction): Promise<void
 /** A casket from the big net, opened: coins, a gem, a talisman or half a key (Lost City's table). */
 const openCasket = ({ player, itemSlot }: ItemInteractionAction): void => {
     player.removeItem(itemSlot);
-    player.playSound(data.casket.sounds.open);
+    player.playSound(data.casket.sound);
     const roll = randomBetween(0, data.casket.outOf - 1);
     const row = data.casket.rows.find(each => roll < each.below)!;
-    if (row.coins) {
-        player.giveItem({ itemId: gameId('rs:coins'), amount: 2 ** randomBetween(1, 6) * 10 });
-    } else {
-        player.giveItem(row.item!);
-    }
-    player.playSound(data.casket.sounds.found);
-    player.sendMessage(row.message);
+    const find = row.item ?? 'rs:coins';
+    player.giveItem(row.coins ? { itemId: gameId(find), amount: 2 ** randomBetween(1, 6) * 10 } : find);
+    void dialogue([player], [(item: unknown) => [gameId(find), row.message]]);
 };
 
 /** An oyster from the big net, opened: a pearl, or an empty shell. */
@@ -327,32 +377,35 @@ const openOyster = ({ player, itemSlot }: ItemInteractionAction): void => {
 export default {
     pluginId: 'rs:fishing',
     hooks: [
-        {
-            type: 'npc_interaction',
-            npcs: spots.map(spot => spot.npc),
-            walkTo: true,
-            handler: onSpotOption,
-        },
-        {
-            type: 'item_on_npc',
-            npcs: spots.map(spot => spot.npc),
-            itemIds: Object.keys(tools),
-            walkTo: true,
-            handler: onToolOnSpot,
-        },
+        ...spots.flatMap(({ npc: npcs, reach: approachRange }): PluginHook[] => [
+            { type: 'npc_interaction', npcs, walkTo: true, approachRange, handler: onSpotOption },
+            { type: 'item_on_npc', npcs, itemIds: Object.keys(tools), walkTo: true, approachRange, handler: onToolOnSpot },
+        ]),
+        ...fixedSpots.flatMap((spot): PluginHook[] => [
+            {
+                type: 'object_interaction',
+                objectIds: spot.objects,
+                options: Object.keys(spot.options),
+                walkTo: true,
+                approachRange: spot.reach,
+                handler: ({ player, object, position, option }: ObjectInteractionAction) =>
+                    fishFixed(player, object.objectId, position, methods[spot.options[option.toLowerCase()]!]),
+            },
+            {
+                type: 'item_on_object',
+                objectIds: spot.objects,
+                itemIds: Object.keys(tools),
+                walkTo: true,
+                approachRange: spot.reach,
+                handler: ({ player, object, position, item }: ItemOnObjectAction) =>
+                    useTool(player, item.itemId, spot, method => fishFixed(player, object.objectId, position, method)),
+            },
+        ]),
         { type: 'item_interaction', itemIds: 'rs:casket', options: 'open', handler: openCasket },
         {
             type: 'item_on_item',
             items: [{ item1: gameId('rs:raw_karambwanji'), item2: gameId('rs:karambwan_vessel') }],
             handler: loadVessel,
-        },
-        {
-            type: 'object_interaction',
-            objectIds: data.lavaLocs.objects,
-            options: data.lavaLocs.option,
-            walkTo: true,
-            approachRange: 1,
-            handler: onLavaLoc,
         },
         { type: 'npc_interaction', npcs: data.masterFisher.npc, options: 'talk-to', walkTo: true, handler: masterFisher },
         { type: 'item_interaction', itemIds: 'rs:oyster', options: 'open', handler: openOyster },
