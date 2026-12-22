@@ -1,8 +1,9 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
+import { showStage } from '../staged-object';
 
 /**
- * Brimhaven's pineapple plants: five pineapples, one a click, each gone for 500 ticks (Lost City 377's
+ * Brimhaven's pineapple plants: five pineapples, one a click, all back 500 ticks after the last pick (Lost City 377's
  * `pineapple_plants.rs2`).
  */
 /** Five pineapples on the plant down to one; the next object after each has one fewer. */
@@ -15,7 +16,7 @@ const pick: objectInteractionActionHandler = ({ player, object }) => {
         player.sendMessage("You don't have enough room in your inventory.");
         return;
     }
-    void player.instance.replaceGameObject(object.objectId + 1, object, REGROW_TICKS);
+    void showStage(player.instance, object, object.objectId + 1, REGROW_TICKS);
     player.giveItem('rs:pineapple');
     player.sendMessage('You pick a pineapple.');
     player.playSound('rs:sound/pick');
