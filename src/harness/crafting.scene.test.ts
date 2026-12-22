@@ -3,6 +3,7 @@ import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
 
 /**
  * Crafting's hand work as a player does it: gems cut with a chisel, an orb on a battlestaff, an amulet strung, clay
@@ -395,5 +396,62 @@ describe('crafting', () => {
             wheelAnimations.mockRestore();
             messages.mockRestore();
         }
+    });
+
+    describe('a chisel on shells and limestone', () => {
+        const level = (value: number) => self().skills.setLevel('crafting', value);
+        afterAll(() => level(60));
+
+        it('makes a snelm of a round shell and a pointed one', async () => {
+            give('rs:chisel', 'rs:blamish_myre_shell', 'rs:blamish_blue_shell:3361');
+            level(15);
+            const before = xp();
+            const seen = await timeline(async () => {
+                await useOn('rs:chisel', 'rs:blamish_myre_shell');
+                await time.advance(2);
+                await useOn('rs:chisel', 'rs:blamish_blue_shell:3361');
+                await time.advance(2);
+            });
+            expect([count('rs:myre_snelm'), count('rs:bruise_blue_snelm:3343')]).toEqual([1, 1]);
+            expect(xp() - before).toBeCloseTo(65);
+            expect(seen.filter(event => event.what === 'anim').map(event => event.detail)).toEqual([1280, 1280]);
+            expect(seen.filter(event => event.what === 'message').map(event => event.detail)).toEqual([
+                'You chisel the shell into a helmet.',
+                'You chisel the shell into a helmet.',
+            ]);
+        });
+
+        it('carves limestone, always at level 40 and never below 12', async () => {
+            give('rs:chisel', 'rs:limestone');
+            level(11);
+            await useOn('rs:chisel', 'rs:limestone');
+            await time.advance(2);
+            expect(count('rs:limestone')).toBe(1);
+
+            give('rs:chisel', 'rs:limestone');
+            level(40);
+            const before = xp();
+            await useOn('rs:chisel', 'rs:limestone');
+            await time.advance(2);
+            expect([count('rs:limestone_brick'), count('rs:limestone')]).toEqual([1, 0]);
+            expect(xp() - before).toBeCloseTo(6);
+        });
+    });
+
+    it("spins at Rellekka's wheel", async () => {
+        // Open ground, all on one floor: the test before may have left the player up in the castle
+        self().teleport(new Position(3222, 3218, 0));
+        await time.advance(2);
+        // A wheel is used from its south side only
+        const wheel = { id: 4309, x: 3222, y: 3219 };
+        await self().instance.spawnGameObject({ objectId: wheel.id, x: wheel.x, y: wheel.y, level: 0, type: 10, orientation: 0 });
+        await time.advance(1);
+        await clickInView(player, time, `object:${wheel.id}@${wheel.x},${wheel.y}`, 'Spin');
+        const screen = async () => (await player.look(0)).interfaces.screen;
+        for (let tick = 0; tick < 10 && (await screen()) !== 459; tick++) {
+            await time.advance(1);
+        }
+        expect(await screen()).toBe(459);
+        self().interfaceState.closeAllSlots();
     });
 });
