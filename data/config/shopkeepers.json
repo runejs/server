@@ -1,5 +1,5 @@
 {
-    "___source": "Lost City 377's shopkeepers (npc params owned_shop, shop_*_multiplier, shop_delta, shop_title) and its generalshop.rs2's general store keepers and assistants, by id; the shops are data/config/shops/lost-city-377.json. Shopkeepers with a trade hook of their own elsewhere are left out. rs:varrock_shop_keeper is our own key for the Varrock general store's keeper (as rs:shop_keeper); it keeps that store.",
+    "___source": "Lost City 377's shopkeepers (npc params owned_shop, shop_*_multiplier, shop_delta, shop_title) and its generalshop.rs2's general store keepers and assistants, by id; the shops are data/config/shops/lost-city-377.json. Shopkeepers with a trade hook of their own elsewhere are left out. rs:varrock_shop_keeper and rs:lumbridge_shop_keeper are our own keys for those towns' keepers (as rs:shop_keeper); each keeps their town's store.",
     "keepers": {
         "rs:nulodion": "rs:shop/mcannonshop",
         "rs:magic_store_owner": "rs:shop/magicguildshop",
@@ -7,6 +7,7 @@
         "rs:obli": "rs:shop/shilojunglestore",
         "rs:fernahei": "rs:shop/shilofishingshop",
         "rs:shop_keeper": "rs:shop/generalshop1",
+        "rs:lumbridge_shop_keeper": "rs:shop/generalshop1",
         "rs:varrock_shop_assistant": "rs:shop/generalshop1",
         "rs:shop_keeper:522": "rs:shop/generalshop2",
         "rs:shop_assistant": "rs:shop/generalshop2",
@@ -266,6 +267,7 @@
     "generalStoreTalk": {
         "happy": [
             "rs:shop_keeper",
+            "rs:lumbridge_shop_keeper",
             "rs:varrock_shop_assistant",
             "rs:shop_keeper:522",
             "rs:shop_assistant",
@@ -282,7 +284,6 @@
             "rs:fairy_shop_keeper",
             "rs:fairy_shop_assistant",
             "rs:varrock_shop_keeper"
-        ],
-        "neutral": ["rs:shop_keeper:555", "rs:dwarf:582"]
+        ]
     }
 }

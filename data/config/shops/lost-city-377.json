@@ -43,7 +43,7 @@
         "general_store": false,
         "shop_sell_rate": 1.0,
         "shop_buy_rate": 0.6,
-        "rate_modifier": 0.01,
+        "rate_modifier": 0.001,
         "stock": [
             {
                 "itemKey": "rs:air_rune",
@@ -130,7 +130,8 @@
                 "amount": 2,
                 "restock": 1000
             }
-        ]
+        ],
+        "___unverified": "UNVERIFIED (MF-65): the price step is the OSRS wiki's 0.1% of value a rune, where Lost City has 1%; Aubury's and Betty's dated prices of April 2007 have 0.1%. A dated price here at two stocks would settle it."
     },
     "rs:shop/gnomeshop": {
         "name": "Bolkoy's Village Shop",
@@ -415,8 +416,14 @@
                 "itemKey": "rs:newcomer_map",
                 "amount": 5,
                 "restock": 100
+            },
+            {
+                "itemKey": "rs:security_book",
+                "amount": 5,
+                "restock": 100
             }
-        ]
+        ],
+        "___unverified": "UNVERIFIED (MF-65): that it sells the security book: the RuneScape wiki has it in general stores on 15 July 2006, but OSRS, which has rebuilt this shop's stock, does not. A picture of its stock after 4 July 2006 would settle it."
     },
     "rs:shop/generalshop2": {
         "name": "Varrock General Store",
@@ -472,6 +479,11 @@
             },
             {
                 "itemKey": "rs:newcomer_map",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:security_book",
                 "amount": 5,
                 "restock": 100
             }
@@ -533,6 +545,11 @@
                 "itemKey": "rs:newcomer_map",
                 "amount": 5,
                 "restock": 100
+            },
+            {
+                "itemKey": "rs:security_book",
+                "amount": 5,
+                "restock": 100
             }
         ]
     },
@@ -590,6 +607,11 @@
             },
             {
                 "itemKey": "rs:newcomer_map",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:security_book",
                 "amount": 5,
                 "restock": 100
             }
@@ -651,6 +673,11 @@
                 "itemKey": "rs:newcomer_map",
                 "amount": 5,
                 "restock": 100
+            },
+            {
+                "itemKey": "rs:security_book",
+                "amount": 5,
+                "restock": 100
             }
         ]
     },
@@ -708,6 +735,11 @@
             },
             {
                 "itemKey": "rs:newcomer_map",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:security_book",
                 "amount": 5,
                 "restock": 100
             }
@@ -1155,6 +1187,16 @@
             {
                 "itemKey": "rs:steel_arrow",
                 "amount": 1000,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:mithril_arrow",
+                "amount": 800,
+                "restock": 15
+            },
+            {
+                "itemKey": "rs:adamant_arrow",
+                "amount": 600,
                 "restock": 20
             },
             {
@@ -3030,7 +3072,7 @@
             },
             {
                 "itemKey": "rs:knife",
-                "amount": 50,
+                "amount": 2,
                 "restock": 100
             }
         ]
@@ -3399,6 +3441,16 @@
             {
                 "itemKey": "rs:gianne_s_cook_book",
                 "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:spider_on_stick:6297",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:spider_on_shaft:6299",
+                "amount": 0,
                 "restock": 100
             }
         ]
@@ -4170,6 +4222,11 @@
                 "restock": 100
             },
             {
+                "itemKey": "rs:premade_c_plus_t_batta",
+                "amount": 3,
+                "restock": 100
+            },
+            {
                 "itemKey": "rs:premade_worm_hole",
                 "amount": 3,
                 "restock": 100
@@ -4709,6 +4766,16 @@
                 "itemKey": "rs:hammer",
                 "amount": 2,
                 "restock": 100
+            },
+            {
+                "itemKey": "rs:sample_bottle",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:knife",
+                "amount": 2,
+                "restock": 100
             }
         ]
     },
@@ -5135,6 +5202,11 @@
                 "restock": 10
             },
             {
+                "itemKey": "rs:bucket",
+                "amount": 100,
+                "restock": 10
+            },
+            {
                 "itemKey": "rs:potato",
                 "amount": 0,
                 "restock": 100
@@ -5266,6 +5338,11 @@
             {
                 "itemKey": "rs:basket",
                 "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:bucket",
+                "amount": 100,
                 "restock": 10
             },
             {
@@ -5403,6 +5480,11 @@
                 "restock": 10
             },
             {
+                "itemKey": "rs:bucket",
+                "amount": 100,
+                "restock": 10
+            },
+            {
                 "itemKey": "rs:potato",
                 "amount": 0,
                 "restock": 100
@@ -5537,6 +5619,11 @@
                 "restock": 10
             },
             {
+                "itemKey": "rs:bucket",
+                "amount": 100,
+                "restock": 10
+            },
+            {
                 "itemKey": "rs:potato",
                 "amount": 0,
                 "restock": 100
@@ -5619,7 +5706,11 @@
         "shop_sell_rate": 1.5,
         "shop_buy_rate": 0.15,
         "rate_modifier": 0.02,
-        "currency": { "item": "rs:tokkul", "one": "TokKul", "many": "TokKul" },
+        "currency": {
+            "item": "rs:tokkul",
+            "one": "TokKul",
+            "many": "TokKul"
+        },
         "stock": [
             {
                 "itemKey": "rs:toktz_xil_ul",
@@ -5669,7 +5760,11 @@
         "shop_sell_rate": 1.5,
         "shop_buy_rate": 0.15,
         "rate_modifier": 0.02,
-        "currency": { "item": "rs:tokkul", "one": "TokKul", "many": "TokKul" },
+        "currency": {
+            "item": "rs:tokkul",
+            "one": "TokKul",
+            "many": "TokKul"
+        },
         "stock": [
             {
                 "itemKey": "rs:tin_ore",

@@ -11,7 +11,7 @@ import * as data from '../../../../data/config/shopkeepers.json';
 
 /**
  * The shops of the world (data/config/shops/lost-city-377.json): Trade on a shopkeeper opens their shop, and the
- * general stores' keepers and assistants ask whether they can help (Lost City 377's generalshop.rs2). Shopkeepers
+ * general stores' keepers and assistants ask whether they can help. Shopkeepers
  * whose own plugin answers Trade are not in the list.
  */
 
@@ -72,24 +72,24 @@ const trade = async ({ player, npc, option }: NpcInteractionAction): Promise<voi
     findShop(shopsByOption[keeper]?.[option] ?? keepers[keeper])?.open(player, titles[keeper]);
 };
 
-/** 2004Scape's generalshop_help: "Can I help you at all?", the shop on a yes. */
+/**
+ * "Can I help you at all?", and the shop at once on a yes: the OSRS wiki's transcripts of the general stores' keepers and
+ * assistants. Port Khazard's alone answers "Take a look." first. The moods are Lost City's generalshop.rs2's.
+ */
 const canIHelp =
-    (mood: (typeof Mood)[keyof typeof Mood]) =>
+    (mood: (typeof Mood)[keyof typeof Mood], { yes = `Yes please. What are you selling?`, takeALook = false } = {}) =>
     async ({ player, npc }: NpcInteractionAction): Promise<void> => {
         let wantsToTrade = false;
+        const opens = execute(() => {
+            wantsToTrade = true;
+        });
         await dialogue(
             [player, { npc, key: 'keeper' }],
             [
                 keeper => [mood, `Can I help you at all?`],
                 options => [
-                    `Yes please. What are you selling?`,
-                    [
-                        player => [Mood.quiz, `Yes please. What are you selling?`],
-                        keeper => [mood, `Take a look.`],
-                        execute(() => {
-                            wantsToTrade = true;
-                        }),
-                    ],
+                    yes,
+                    takeALook ? [player => [Mood.quiz, yes], keeper => [mood, `Take a look.`], opens] : [opens],
                     `No thanks.`,
                     [player => [Mood.neutral, `No thanks.`]],
                 ],
@@ -125,6 +125,7 @@ export default {
             }),
         ),
         talk(data.generalStoreTalk.happy, canIHelp(Mood.happy)),
-        talk(data.generalStoreTalk.neutral, canIHelp(Mood.neutral)),
+        talk(['rs:shop_keeper:555'], canIHelp(Mood.neutral, { takeALook: true })),
+        talk(['rs:dwarf:582'], canIHelp(Mood.neutral, { yes: `Yes please, what are you selling?` })),
     ],
 } as ContentPlugin;

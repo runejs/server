@@ -48,4 +48,18 @@ describe('the shopkeepers', () => {
         expect(shop.rate_modifier).toBeGreaterThanOrEqual(0);
         expect(shop.name).toBeTruthy();
     });
+
+    /** The RuneScape wiki of 8 April 2007: each rune's lowest price there and its highest, once the shop is out. */
+    it.each([
+        ['rs:auburys_rune_shop', 'rs:chaos_rune', 90, 112],
+        ['rs:auburys_rune_shop', 'rs:death_rune', 180, 223],
+        ['rs:bettys_magic_emporium', 'rs:chaos_rune', 90, 112],
+        ['rs:bettys_magic_emporium', 'rs:death_rune', 180, 223],
+    ])("%s asks from %s's value up to what it did in 2007", (key, rune, lowest, highest) => {
+        const { stock, shop_sell_rate, rate_modifier } = shops.get(key)!;
+        const { amount } = stock.find(({ itemKey }) => itemKey === rune)!;
+        const priceAt = (left: number): number => Math.floor(lowest * (shop_sell_rate! + rate_modifier! * (amount - left)));
+        expect(priceAt(amount)).toBe(lowest);
+        expect(Math.abs(priceAt(1) - highest)).toBeLessThanOrEqual(1);
+    });
 });
