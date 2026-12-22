@@ -58,5 +58,15 @@ const talkToMinder: npcInteractionActionHandler = async ({ player, npc }) => {
 
 export default {
     pluginId: 'rs:monkey_minder',
-    hooks: [{ type: 'npc_interaction', npcs: 'rs:monkey_minder', options: 'talk-to', walkTo: true, handler: talkToMinder }],
+    hooks: [
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:monkey_minder',
+            options: 'talk-to',
+            walkTo: true,
+            priority: -20,
+            mayPass: true,
+            handler: talkToMinder,
+        },
+    ],
 };

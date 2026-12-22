@@ -151,6 +151,8 @@ export default {
         npcs,
         options: 'talk-to',
         walkTo: true,
+        priority: -20,
+        mayPass: true,
         ...(npcs === PRISONER ? { approachRange: 2 } : {}),
         handler,
     })),
