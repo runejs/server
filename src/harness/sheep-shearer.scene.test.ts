@@ -47,7 +47,7 @@ describe('Sheep Shearer', () => {
     };
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: SEED, leaveOutNpcSpawns: [] });
+        scene = await Scene.create({ seed: SEED, leaveOutNpcSpawns: [], leaveOutItemSpawns: [] });
         // No shears yet: Fred's lesson sends the player to the pair on his table
         scene.placePlayer({ at: BESIDE_FRED, inventory: Array(5).fill(id('rs:ball_of_wool')) });
         ({ player, time } = await scene.begin());
