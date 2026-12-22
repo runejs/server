@@ -40,12 +40,7 @@ const createThief = (level: number, { full = false } = {}) => {
         playGraphics: jest.fn(),
     });
     /** One of the world's ticks: the player's delays and queue, and what they do in it. */
-    const tick = async (action?: () => void): Promise<void> => {
-        turnClock.tick++;
-        turnClock.inProgress = true;
-        await harness.advance(1, action);
-        turnClock.inProgress = false;
-    };
+    const tick = (action?: () => void): Promise<void> => harness.advance(1, action);
     const does = (option: string, details: object) => {
         const hooks = thieving.hooks as unknown as { options: string | string[]; handler: (action: unknown) => unknown }[];
         const hook = hooks.find(({ options }) => [options].flat().includes(option))!;

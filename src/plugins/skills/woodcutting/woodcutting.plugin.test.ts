@@ -50,16 +50,8 @@ const createWoodcutter = (level = 60) => {
         sendMessage: (text: string) => record('message', text),
         giveItem: (item: string) => record('item', item),
     });
-    const advance = async (ticks: number, duringTick?: () => void): Promise<void> => {
-        for (let i = 0; i < ticks; i++) {
-            turnClock.tick++;
-            turnClock.inProgress = true;
-            await harness.advance(1, i === 0 ? duringTick : undefined);
-            turnClock.inProgress = false;
-        }
-    };
     const click = (objectId: number): Promise<void> =>
-        advance(1, () => {
+        harness.advance(1, () => {
             const object = { objectId, x: 3222, y: 3219, level: 0, type: 10, orientation: 0 } as LandscapeObject;
             const hook = (woodcutting.hooks as unknown as { type: string; handler: (action: unknown) => unknown }[])[0];
             void hook.handler({ player: harness.player, object });
@@ -70,7 +62,7 @@ const createWoodcutter = (level = 60) => {
     };
     const ticksOf = (what: string, value: unknown): number[] =>
         log.filter(entry => entry.what === what && entry.value === value).map(entry => entry.tick);
-    return { ...harness, log, pack, advance, begin, click, ticksOf };
+    return { ...harness, log, pack, begin, click, ticksOf };
 };
 
 const NAMES: Record<string, string> = { 'rs:yew_logs': 'Yew logs', 'rs:logs': 'Logs' };
