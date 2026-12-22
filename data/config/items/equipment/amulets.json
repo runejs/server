@@ -627,7 +627,7 @@
     },
     "rs:amulet_of_accuracy": {
         "extends": "rs:amulet_base",
-        "tradable": false,
+        "tradable": true,
         "examine": "It increases my aim.",
         "weight": 0.01,
         "groups": [
