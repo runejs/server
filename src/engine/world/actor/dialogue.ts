@@ -126,15 +126,15 @@ const itemWidgets = [
     { widgetId: 253, lineChildren: [2, 1, 4] },
     { widgetId: 255, lineChildren: [2, 1, 4, 5] },
 ];
-/**
- * The same with two items, one over the other (Lost City's doubleobjbox): the second model's child follows the lines.
- */
+/** The same with two items, one a little below the other: the second's model is `second`. */
 const twoItemWidgets = [
-    { widgetId: 101, lineChildren: [1], secondItem: 3 },
-    { widgetId: 102, lineChildren: [2, 1], secondItem: 4 },
-    { widgetId: 103, lineChildren: [2, 1, 4], secondItem: 5 },
-    { widgetId: 104, lineChildren: [2, 1, 4, 5], secondItem: 6 },
+    { widgetId: 101, lineChildren: [1], second: 3 },
+    { widgetId: 102, lineChildren: [2, 1], second: 4 },
+    { widgetId: 103, lineChildren: [2, 1, 4], second: 5 },
+    { widgetId: 104, lineChildren: [2, 1, 4, 5], second: 6 },
 ];
+/** How large each of two items is drawn (Lost City 377's doubleobjbox calls: 200). */
+const twoItemDialogueZoom = 200;
 /** How large the item is drawn, in percent of its inventory size. */
 const itemDialogueZoom = 150;
 export const itemDialogueWidgetIds = [...itemWidgets, ...twoItemWidgets].map(widget => widget.widgetId);
@@ -268,7 +268,7 @@ interface TextDialogueAction extends DialogueAction {
 
 interface ItemDialogueAction extends DialogueAction {
     itemId: number;
-    /** A second item, drawn under the first. */
+    /** A second item in the box, for `items => [first, second, text]`. */
     secondItemId?: number;
     lines: string[];
 }
@@ -422,12 +422,12 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
                 parsedDialogueTree.push({ itemId, lines: lines.slice(start, start + 4), tag, type: 'ITEM' } as ItemDialogueAction);
             }
         } else if (dialogueType === 'items') {
-            // Text beside the pictures of two items: `items => ['rs:coins', 'rs:rusty_sword', 'You hand them over.']`.
+            // Text beside a picture of two items, four lines to a box.
 
-            const [first, second, text]: [number | string, number | string, string] = dialogueAction();
-            const [itemId, secondItemId] = [first, second].map(item => (typeof item === 'number' ? item : findItem(item)?.gameId));
+            const [first, second, text]: [string, string, string] = dialogueAction();
+            const [itemId, secondItemId] = [first, second].map(key => findItem(key)?.gameId);
             if (itemId === undefined || secondItemId === undefined) {
-                logger.error(`Item dialogue names an unknown item: ${first}, ${second}`);
+                logger.error(`Item dialogue names an unknown item: ${first} or ${second}`);
                 continue;
             }
 
@@ -609,17 +609,14 @@ async function runDialogueAction(
             tag = undefined;
 
             const { itemId, secondItemId, lines } = dialogueAction as ItemDialogueAction;
-            const widget = (secondItemId === undefined ? itemWidgets : twoItemWidgets)[lines.length - 1];
+            const two = twoItemWidgets[lines.length - 1];
+            const widget = secondItemId === undefined ? itemWidgets[lines.length - 1] : two;
             widgetId = widget.widgetId;
 
-            player.outgoingPackets.setItemOnWidget(widgetId, 0, itemId, itemDialogueZoom);
+            const zoom = secondItemId === undefined ? itemDialogueZoom : twoItemDialogueZoom;
+            player.outgoingPackets.setItemOnWidget(widgetId, 0, itemId, zoom);
             if (secondItemId !== undefined) {
-                player.outgoingPackets.setItemOnWidget(
-                    widgetId,
-                    twoItemWidgets[lines.length - 1].secondItem,
-                    secondItemId,
-                    itemDialogueZoom,
-                );
+                player.outgoingPackets.setItemOnWidget(widgetId, two.second, secondItemId, zoom);
             }
             lines.forEach((line, index) => player.outgoingPackets.updateWidgetString(widgetId, widget.lineChildren[index], line));
         }
