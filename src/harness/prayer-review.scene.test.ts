@@ -6,8 +6,8 @@ import type { Lockstep } from './time';
 
 /**
  * Prayer as the review found 2006 had it (plans/server/review/prayer.md): burying says "You dig a hole in the
- * ground..." on the click and "You bury the bones." a tick later, with no achievement; monkey bones give 5; jogre bones
- * a chef has worked on bury; each prayer makes its own sound as it goes on and `cancel_prayer` as it is clicked off;
+ * ground..." on the click and "You bury the bones." a tick later, with no achievement; a ninja monkey's bones give 16; jogre
+ * bones a chef has worked on bury; each prayer makes its own sound as it goes on and `cancel_prayer` as it is clicked off;
  * an Eye prayer turns off a Strength one; an altar recharges with `prayer_recharge`.
  */
 const AT = { x: 3222, y: 3218 };
@@ -55,8 +55,8 @@ describe('burying bones', () => {
         expect(lines.some(line => /Achievement|Grave Digger/.test(line.text))).toBe(false);
     });
 
-    it('gives bones 4.5, monkey bones 5 and pasty jogre bones 17', () => {
-        expect(xp).toEqual([4.5, 5, 17]);
+    it('gives bones 4.5, the small ninja monkeys 16 and pasty jogre bones 17', () => {
+        expect(xp).toEqual([4.5, 16, 17]);
     });
 });
 
