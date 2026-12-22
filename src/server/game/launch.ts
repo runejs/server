@@ -2,6 +2,7 @@ import { loadPackets } from '@engine/net/inbound-packet-handler';
 import { watchForChanges, watchSource } from '@engine/util/watch';
 import { activateGameWorld } from '@engine/world';
 import { startAdminServer } from '@server/admin/admin-server';
+import { watchForStall } from '@server/game/stall-watch';
 import { openGatewayServer, serverConfig, setupConfig } from '@server/game/game-server';
 
 /**
@@ -24,6 +25,14 @@ export async function launchGameServer(): Promise<void> {
 
     if (serverConfig.adminPort) {
         await startAdminServer(serverConfig.adminPort, serverConfig.adminHost);
+    }
+
+    // Only where something starts the server again: a debugger's breakpoint is a stopped world too
+    if (process.env.RUNEJS_RESTART_WHEN_STOPPED === '1') {
+        watchForStall(
+            () => world.currentTick,
+            () => world.saveOnlinePlayers(),
+        );
     }
 
     watchSource('src/').subscribe(() => world.saveOnlinePlayers());

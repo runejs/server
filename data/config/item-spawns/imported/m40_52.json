@@ -1,0 +1,26 @@
+[
+    {
+        "item": "rs:bucket",
+        "spawn_x": 2564,
+        "spawn_y": 3332,
+        "respawn": 100
+    },
+    {
+        "item": "rs:spade",
+        "spawn_x": 2566,
+        "spawn_y": 3330,
+        "respawn": 100
+    },
+    {
+        "item": "rs:picture",
+        "spawn_x": 2576,
+        "spawn_y": 3334,
+        "respawn": 5
+    },
+    {
+        "item": "rs:cattleprod",
+        "spawn_x": 2604,
+        "spawn_y": 3357,
+        "respawn": 100
+    }
+]

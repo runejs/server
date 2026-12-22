@@ -1,0 +1,394 @@
+[
+    {
+        "npc": "rs:afflicted",
+        "spawn_x": 3466,
+        "spawn_y": 3306,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:afflicted:1258",
+        "spawn_x": 3466,
+        "spawn_y": 3309,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:afflicted:1261",
+        "spawn_x": 3469,
+        "spawn_y": 3308,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:afflicted",
+        "spawn_x": 3471,
+        "spawn_y": 3285,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:afflicted:1262",
+        "spawn_x": 3472,
+        "spawn_y": 3304,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:loar_shadow",
+        "spawn_x": 3474,
+        "spawn_y": 3280,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:afflicted:1261",
+        "spawn_x": 3474,
+        "spawn_y": 3293,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:afflicted:1262",
+        "spawn_x": 3475,
+        "spawn_y": 3274,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:afflicted:1258",
+        "spawn_x": 3476,
+        "spawn_y": 3288,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:afflicted:1262",
+        "spawn_x": 3477,
+        "spawn_y": 3308,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:loar_shadow",
+        "spawn_x": 3478,
+        "spawn_y": 3307,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:loar_shadow",
+        "spawn_x": 3479,
+        "spawn_y": 3283,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:afflicted",
+        "spawn_x": 3479,
+        "spawn_y": 3300,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:loar_shadow",
+        "spawn_x": 3480,
+        "spawn_y": 3271,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:afflicted:1262",
+        "spawn_x": 3481,
+        "spawn_y": 3277,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:afflicted:1258",
+        "spawn_x": 3481,
+        "spawn_y": 3305,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:loar_shadow",
+        "spawn_x": 3482,
+        "spawn_y": 3302,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:loar_shadow",
+        "spawn_x": 3483,
+        "spawn_y": 3283,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:loar_shadow",
+        "spawn_x": 3483,
+        "spawn_y": 3295,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:afflicted:1258",
+        "spawn_x": 3485,
+        "spawn_y": 3271,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:loar_shadow",
+        "spawn_x": 3487,
+        "spawn_y": 3272,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:afflicted:1262",
+        "spawn_x": 3487,
+        "spawn_y": 3277,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:loar_shadow",
+        "spawn_x": 3488,
+        "spawn_y": 3282,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:afflicted:1258",
+        "spawn_x": 3488,
+        "spawn_y": 3284,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:loar_shadow",
+        "spawn_x": 3488,
+        "spawn_y": 3288,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:loar_shadow",
+        "spawn_x": 3489,
+        "spawn_y": 3267,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:afflicted_razmire",
+        "spawn_x": 3489,
+        "spawn_y": 3296,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:loar_shadow",
+        "spawn_x": 3489,
+        "spawn_y": 3302,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:afflicted:1261",
+        "spawn_x": 3491,
+        "spawn_y": 3291,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:loar_shadow",
+        "spawn_x": 3492,
+        "spawn_y": 3285,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:loar_shadow",
+        "spawn_x": 3493,
+        "spawn_y": 3293,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:afflicted:1262",
+        "spawn_x": 3493,
+        "spawn_y": 3299,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:afflicted:1258",
+        "spawn_x": 3495,
+        "spawn_y": 3285,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:afflicted:1261",
+        "spawn_x": 3496,
+        "spawn_y": 3271,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:loar_shadow",
+        "spawn_x": 3496,
+        "spawn_y": 3277,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:afflicted_ulsquire",
+        "spawn_x": 3496,
+        "spawn_y": 3289,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:loar_shadow",
+        "spawn_x": 3496,
+        "spawn_y": 3296,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:afflicted",
+        "spawn_x": 3499,
+        "spawn_y": 3298,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:loar_shadow",
+        "spawn_x": 3500,
+        "spawn_y": 3286,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:loar_shadow",
+        "spawn_x": 3501,
+        "spawn_y": 3294,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:loar_shadow",
+        "spawn_x": 3501,
+        "spawn_y": 3297,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:loar_shadow",
+        "spawn_x": 3501,
+        "spawn_y": 3313,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:loar_shadow",
+        "spawn_x": 3501,
+        "spawn_y": 3321,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:afflicted",
+        "spawn_x": 3502,
+        "spawn_y": 3277,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:afflicted:1261",
+        "spawn_x": 3503,
+        "spawn_y": 3288,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:afflicted:1258",
+        "spawn_x": 3503,
+        "spawn_y": 3302,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:afflicted:1262",
+        "spawn_x": 3504,
+        "spawn_y": 3281,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:loar_shadow",
+        "spawn_x": 3504,
+        "spawn_y": 3299,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:afflicted:1258",
+        "spawn_x": 3506,
+        "spawn_y": 3304,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:loar_shadow",
+        "spawn_x": 3507,
+        "spawn_y": 3301,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:afflicted:1258",
+        "spawn_x": 3509,
+        "spawn_y": 3284,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:afflicted",
+        "spawn_x": 3511,
+        "spawn_y": 3300,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:loar_shadow",
+        "spawn_x": 3513,
+        "spawn_y": 3321,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:afflicted:1262",
+        "spawn_x": 3515,
+        "spawn_y": 3302,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:loar_shadow",
+        "spawn_x": 3516,
+        "spawn_y": 3315,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:afflicted",
+        "spawn_x": 3517,
+        "spawn_y": 3285,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

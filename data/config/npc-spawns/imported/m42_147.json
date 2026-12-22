@@ -1,0 +1,121 @@
+[
+    {
+        "npc": "rs:steel_dragon",
+        "spawn_x": 2702,
+        "spawn_y": 9447,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iron_dragon",
+        "spawn_x": 2704,
+        "spawn_y": 9431,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iron_dragon",
+        "spawn_x": 2704,
+        "spawn_y": 9457,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iron_dragon",
+        "spawn_x": 2705,
+        "spawn_y": 9424,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:steel_dragon",
+        "spawn_x": 2712,
+        "spawn_y": 9435,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iron_dragon",
+        "spawn_x": 2714,
+        "spawn_y": 9420,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iron_dragon",
+        "spawn_x": 2714,
+        "spawn_y": 9449,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iron_dragon",
+        "spawn_x": 2714,
+        "spawn_y": 9460,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iron_dragon",
+        "spawn_x": 2722,
+        "spawn_y": 9424,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:steel_dragon",
+        "spawn_x": 2723,
+        "spawn_y": 9458,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iron_dragon",
+        "spawn_x": 2724,
+        "spawn_y": 9435,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:steel_dragon",
+        "spawn_x": 2726,
+        "spawn_y": 9445,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iron_dragon",
+        "spawn_x": 2730,
+        "spawn_y": 9437,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iron_dragon",
+        "spawn_x": 2732,
+        "spawn_y": 9459,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iron_dragon",
+        "spawn_x": 2736,
+        "spawn_y": 9424,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iron_dragon",
+        "spawn_x": 2738,
+        "spawn_y": 9440,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iron_dragon",
+        "spawn_x": 2739,
+        "spawn_y": 9450,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

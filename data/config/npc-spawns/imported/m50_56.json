@@ -1,0 +1,9 @@
+[
+    {
+        "npc": "rs:simon",
+        "spawn_x": 3237,
+        "spawn_y": 3621,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

@@ -1,6 +1,7 @@
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import { widgets } from '@engine/config/config-handler';
 import { getItemFromContainer } from '@engine/world/items/item-container';
+import { equipSound } from './equip-sounds';
 
 export const handler: itemInteractionActionHandler = details => {
     const { player, itemId, itemSlot, itemDetails } = details;
@@ -19,7 +20,10 @@ export const handler: itemInteractionActionHandler = details => {
         return;
     }
 
-    player.unequipItem(itemDetails.equipmentData?.equipmentSlot);
+    const sound = equipSound(itemDetails);
+    if (player.unequipItem(itemDetails.equipmentData?.equipmentSlot) && sound) {
+        player.playSound(sound);
+    }
 };
 
 export default {

@@ -1,0 +1,32 @@
+[
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3713,
+        "spawn_y": 3492,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3714,
+        "spawn_y": 3498,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bill_teach:3157",
+        "spawn_x": 3713,
+        "spawn_y": 3497,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3715,
+        "spawn_y": 3502,
+        "spawn_level": 1,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    }
+]

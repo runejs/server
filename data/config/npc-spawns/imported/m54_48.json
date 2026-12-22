@@ -1,0 +1,65 @@
+[
+    {
+        "npc": "rs:unnamed_2303",
+        "spawn_x": 3467,
+        "spawn_y": 3109,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2295",
+        "spawn_x": 3467,
+        "spawn_y": 3110,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2920",
+        "spawn_x": 3472,
+        "spawn_y": 3086,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2920",
+        "spawn_x": 3475,
+        "spawn_y": 3100,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2920",
+        "spawn_x": 3482,
+        "spawn_y": 3084,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2901",
+        "spawn_x": 3483,
+        "spawn_y": 3090,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2898",
+        "spawn_x": 3483,
+        "spawn_y": 3093,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1907",
+        "spawn_x": 3488,
+        "spawn_y": 3090,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2920",
+        "spawn_x": 3489,
+        "spawn_y": 3102,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

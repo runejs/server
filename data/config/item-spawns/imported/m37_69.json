@@ -1,0 +1,14 @@
+[
+    {
+        "item": "rs:chocolate_bar",
+        "spawn_x": 2384,
+        "spawn_y": 4440,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bucket",
+        "spawn_x": 2397,
+        "spawn_y": 4461,
+        "respawn": 100
+    }
+]

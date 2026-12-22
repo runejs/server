@@ -1,9 +1,11 @@
+import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { hitpointsOf, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { Mood } from '@plugins/quests/mesanim';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 
 /**
  * The common kinds of NPC that have a conversation of their own: monks, barbarians, gnomes and gnome women. Lines from
@@ -142,7 +144,7 @@ export const gnomeWomanTalk = (player: Player): DialogueTree[] => [
         npc => [Mood.neutral, `Hello traveller. Are you eating properly? You look tired.`],
         player => [Mood.neutral, `I think so.`],
         npc => [Mood.neutral, `Here get this worm down you. It'll do you the world of good.`],
-        execute(() => player.giveItem('rs:king_worm')),
+        execute(() => giveOrDrop(player, { itemId: gameId('rs:king_worm'), amount: 1 })),
         item => ['rs:king_worm', `The gnome gives you a worm.`],
         player => [Mood.neutral, `Thanks!`],
     ],

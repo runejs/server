@@ -1,0 +1,48 @@
+[
+    {
+        "item": "rs:gold_ore",
+        "spawn_x": 3289,
+        "spawn_y": 3926,
+        "respawn": 500
+    },
+    {
+        "item": "rs:gold_ore",
+        "spawn_x": 3290,
+        "spawn_y": 3928,
+        "respawn": 500
+    },
+    {
+        "item": "rs:gold_ore",
+        "spawn_x": 3292,
+        "spawn_y": 3933,
+        "respawn": 500
+    },
+    {
+        "item": "rs:gold_ore",
+        "spawn_x": 3287,
+        "spawn_y": 3932,
+        "spawn_level": 1,
+        "respawn": 500
+    },
+    {
+        "item": "rs:bronze_sq_shield",
+        "spawn_x": 3294,
+        "spawn_y": 3935,
+        "spawn_level": 1,
+        "respawn": 10
+    },
+    {
+        "item": "rs:iron_dagger",
+        "spawn_x": 3279,
+        "spawn_y": 3938,
+        "spawn_level": 3,
+        "respawn": 500
+    },
+    {
+        "item": "rs:gold_ore",
+        "spawn_x": 3283,
+        "spawn_y": 3936,
+        "spawn_level": 3,
+        "respawn": 500
+    }
+]

@@ -1,0 +1,30 @@
+[
+    {
+        "npc": "rs:mine_cart:1546",
+        "spawn_x": 2697,
+        "spawn_y": 4498,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mine_cart:1547",
+        "spawn_x": 2715,
+        "spawn_y": 4516,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mine_cart:1545",
+        "spawn_x": 2727,
+        "spawn_y": 4509,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mine_cart:1548",
+        "spawn_x": 2739,
+        "spawn_y": 4528,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

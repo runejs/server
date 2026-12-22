@@ -1,0 +1,210 @@
+[
+    {
+        "npc": "rs:mummy:1964",
+        "spawn_x": 2761,
+        "spawn_y": 4950,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:1962",
+        "spawn_x": 2762,
+        "spawn_y": 4962,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:1962",
+        "spawn_x": 2763,
+        "spawn_y": 4973,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:1961",
+        "spawn_x": 2764,
+        "spawn_y": 4944,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:1964",
+        "spawn_x": 2765,
+        "spawn_y": 4938,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:1964",
+        "spawn_x": 2770,
+        "spawn_y": 4955,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:1963",
+        "spawn_x": 2771,
+        "spawn_y": 4947,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:1964",
+        "spawn_x": 2772,
+        "spawn_y": 4940,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:1963",
+        "spawn_x": 2775,
+        "spawn_y": 4963,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:1964",
+        "spawn_x": 2777,
+        "spawn_y": 4943,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:1962",
+        "spawn_x": 2780,
+        "spawn_y": 4977,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:1963",
+        "spawn_x": 2781,
+        "spawn_y": 4948,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:1964",
+        "spawn_x": 2782,
+        "spawn_y": 4967,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:1962",
+        "spawn_x": 2787,
+        "spawn_y": 4967,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:1963",
+        "spawn_x": 2792,
+        "spawn_y": 4942,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:1962",
+        "spawn_x": 2796,
+        "spawn_y": 4959,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:1961",
+        "spawn_x": 2796,
+        "spawn_y": 4976,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:1964",
+        "spawn_x": 2797,
+        "spawn_y": 4965,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:1961",
+        "spawn_x": 2798,
+        "spawn_y": 4950,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:1963",
+        "spawn_x": 2798,
+        "spawn_y": 4954,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:1964",
+        "spawn_x": 2799,
+        "spawn_y": 4937,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:1964",
+        "spawn_x": 2799,
+        "spawn_y": 4941,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:1961",
+        "spawn_x": 2806,
+        "spawn_y": 4939,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:1964",
+        "spawn_x": 2807,
+        "spawn_y": 4968,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:1964",
+        "spawn_x": 2808,
+        "spawn_y": 4975,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:1964",
+        "spawn_x": 2809,
+        "spawn_y": 4953,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

@@ -1,0 +1,30 @@
+[
+    {
+        "npc": "rs:zombie",
+        "spawn_x": 3119,
+        "spawn_y": 9647,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:75",
+        "spawn_x": 3122,
+        "spawn_y": 9658,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie",
+        "spawn_x": 3124,
+        "spawn_y": 9651,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:75",
+        "spawn_x": 3124,
+        "spawn_y": 9662,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    }
+]

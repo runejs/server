@@ -1,0 +1,226 @@
+[
+    {
+        "npc": "rs:unnamed_2528",
+        "spawn_x": 2816,
+        "spawn_y": 3083,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull",
+        "spawn_x": 2818,
+        "spawn_y": 3133,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2820,
+        "spawn_y": 3082,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2824,
+        "spawn_y": 3077,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull",
+        "spawn_x": 2824,
+        "spawn_y": 3133,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2826,
+        "spawn_y": 3081,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull",
+        "spawn_x": 2828,
+        "spawn_y": 3132,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull",
+        "spawn_x": 2833,
+        "spawn_y": 3134,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2835,
+        "spawn_y": 3074,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:harpie_bug_swarm",
+        "spawn_x": 2854,
+        "spawn_y": 3106,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2855,
+        "spawn_y": 3085,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2855,
+        "spawn_y": 3089,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2857,
+        "spawn_y": 3085,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2858,
+        "spawn_y": 3083,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2858,
+        "spawn_y": 3092,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:harpie_bug_swarm",
+        "spawn_x": 2859,
+        "spawn_y": 3106,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2861,
+        "spawn_y": 3082,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2861,
+        "spawn_y": 3088,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2862,
+        "spawn_y": 3081,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:harpie_bug_swarm",
+        "spawn_x": 2863,
+        "spawn_y": 3109,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:harpie_bug_swarm",
+        "spawn_x": 2863,
+        "spawn_y": 3115,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2864,
+        "spawn_y": 3084,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2864,
+        "spawn_y": 3088,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2866,
+        "spawn_y": 3081,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2867,
+        "spawn_y": 3086,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:harpie_bug_swarm",
+        "spawn_x": 2867,
+        "spawn_y": 3105,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2868,
+        "spawn_y": 3084,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:harpie_bug_swarm",
+        "spawn_x": 2870,
+        "spawn_y": 3112,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:harpie_bug_swarm",
+        "spawn_x": 2872,
+        "spawn_y": 3117,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:harpie_bug_swarm",
+        "spawn_x": 2873,
+        "spawn_y": 3108,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:harpie_bug_swarm",
+        "spawn_x": 2875,
+        "spawn_y": 3123,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:harpie_bug_swarm",
+        "spawn_x": 2878,
+        "spawn_y": 3114,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

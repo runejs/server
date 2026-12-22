@@ -1,0 +1,80 @@
+[
+    {
+        "item": "rs:plank",
+        "spawn_x": 3148,
+        "spawn_y": 3671,
+        "respawn": 100
+    },
+    {
+        "item": "rs:tile",
+        "spawn_x": 3149,
+        "spawn_y": 3674,
+        "respawn": 100
+    },
+    {
+        "item": "rs:plank",
+        "spawn_x": 3154,
+        "spawn_y": 3659,
+        "respawn": 100
+    },
+    {
+        "item": "rs:plank",
+        "spawn_x": 3154,
+        "spawn_y": 3670,
+        "respawn": 100
+    },
+    {
+        "item": "rs:iron_dagger",
+        "spawn_x": 3156,
+        "spawn_y": 3683,
+        "respawn": 500
+    },
+    {
+        "item": "rs:steel_dagger",
+        "spawn_x": 3158,
+        "spawn_y": 3672,
+        "respawn": 1000
+    },
+    {
+        "item": "rs:tile",
+        "spawn_x": 3165,
+        "spawn_y": 3660,
+        "respawn": 100
+    },
+    {
+        "item": "rs:plank",
+        "spawn_x": 3171,
+        "spawn_y": 3680,
+        "respawn": 100
+    },
+    {
+        "item": "rs:crossbow",
+        "spawn_x": 3174,
+        "spawn_y": 3663,
+        "respawn": 500
+    },
+    {
+        "item": "rs:tile",
+        "spawn_x": 3174,
+        "spawn_y": 3688,
+        "respawn": 100
+    },
+    {
+        "item": "rs:iron_med_helm",
+        "spawn_x": 3178,
+        "spawn_y": 3684,
+        "respawn": 500
+    },
+    {
+        "item": "rs:plank",
+        "spawn_x": 3182,
+        "spawn_y": 3669,
+        "respawn": 100
+    },
+    {
+        "item": "rs:tile",
+        "spawn_x": 3184,
+        "spawn_y": 3672,
+        "respawn": 100
+    }
+]
