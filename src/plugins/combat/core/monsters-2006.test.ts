@@ -41,6 +41,25 @@ describe('the imported monsters', () => {
         expect(combatLevelOf({ hitpoints, attack, strength, defence, ranged: 1, magic: 1, prayer: 1 } as never)).toBe(cache?.combat_level);
     });
 
+    it.each([
+        'rs:nechryael',
+        'rs:death_spawn',
+        'rs:abyssal_demon',
+        'rs:pyrefiend',
+        'rs:pyrefiend:1634',
+        'rs:pyrefiend:1635',
+        'rs:pyrefiend:1636',
+        'rs:bouncer',
+        'rs:chronozon',
+        'rs:holthion',
+        'rs:othainian',
+        'rs:doomion',
+    ])('%s leaves ashes each time, as before 16 June 2021', key => {
+        expect(all[key].drop_table?.filter(({ itemKey }) => itemKey === 'rs:ashes')).toEqual([
+            { itemKey: 'rs:ashes', frequency: 'always', amount: 1 },
+        ]);
+    });
+
     it.each(['rs:ghost:104', 'rs:salarin_the_twisted'])('%s attacks first', key => {
         expect(all[key].combat?.aggressive).toBe(true);
     });

@@ -11067,6 +11067,11 @@
         },
         "drop_table": [
             {
+                "itemKey": "rs:ashes",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
                 "itemKey": "rs:adamant_platelegs",
                 "frequency": "4/116",
                 "amount": 1,
@@ -11765,7 +11770,7 @@
                 "group": "main2"
             }
         ],
-        "drop_source": "OSRS wiki \"Nechryael\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 115; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its main roll made 2 times; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Malicious ashes, Potato cactus seed, Snape grass seed, Brimstone key"
+        "drop_source": "OSRS wiki \"Nechryael\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 115; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its main roll made 2 times; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Brimstone key; plain ashes, which its Malicious ashes replaced on 16 June 2021"
     },
     "rs:death_spawn": {
         "cache": {
@@ -11825,8 +11830,14 @@
             "aggression_radius": 1,
             "ignores_single_way": true
         },
-        "drop_table": [],
-        "drop_source": "OSRS wiki \"Death spawn\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 46; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Fiendish ashes"
+        "drop_table": [
+            {
+                "itemKey": "rs:ashes",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Death spawn\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 46; the herb, gem and rare drop tables flattened into one main roll at their overall rates; plain ashes, which its Fiendish ashes replaced on 16 June 2021"
     },
     "rs:abyssal_demon": {
         "cache": {
@@ -11891,6 +11902,11 @@
             }
         },
         "drop_table": [
+            {
+                "itemKey": "rs:ashes",
+                "frequency": "always",
+                "amount": 1
+            },
             {
                 "itemKey": "rs:black_sword",
                 "frequency": "4/128",
@@ -12252,7 +12268,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Abyssal demon#Standard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 124; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Abyssal ashes, Abyssal dagger, Ensouled abyssal head, Brimstone key"
+        "drop_source": "OSRS wiki \"Abyssal demon#Standard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 124; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Abyssal dagger, Ensouled abyssal head, Brimstone key; plain ashes, which its Abyssal ashes replaced on 16 June 2021"
     },
     "rs:basilisk": {
         "cache": {
@@ -16147,6 +16163,11 @@
         },
         "drop_table": [
             {
+                "itemKey": "rs:ashes",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
                 "itemKey": "rs:steel_axe",
                 "frequency": "4/128",
                 "amount": 1,
@@ -16321,7 +16342,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Pyrefiend\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 43; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Fiendish ashes, Looting bag, Ecumenical key"
+        "drop_source": "OSRS wiki \"Pyrefiend\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 43; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag, Ecumenical key; plain ashes, which its Fiendish ashes replaced on 16 June 2021"
     },
     "rs:pyrefiend:1634": {
         "cache": {
@@ -16388,6 +16409,11 @@
         },
         "drop_table": [
             {
+                "itemKey": "rs:ashes",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
                 "itemKey": "rs:steel_axe",
                 "frequency": "4/128",
                 "amount": 1,
@@ -16562,7 +16588,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Pyrefiend\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 43; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Fiendish ashes, Looting bag, Ecumenical key"
+        "drop_source": "OSRS wiki \"Pyrefiend\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 43; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag, Ecumenical key; plain ashes, which its Fiendish ashes replaced on 16 June 2021"
     },
     "rs:pyrefiend:1635": {
         "cache": {
@@ -16629,6 +16655,11 @@
         },
         "drop_table": [
             {
+                "itemKey": "rs:ashes",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
                 "itemKey": "rs:steel_axe",
                 "frequency": "4/128",
                 "amount": 1,
@@ -16803,7 +16834,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Pyrefiend\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 43; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Fiendish ashes, Looting bag, Ecumenical key"
+        "drop_source": "OSRS wiki \"Pyrefiend\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 43; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag, Ecumenical key; plain ashes, which its Fiendish ashes replaced on 16 June 2021"
     },
     "rs:pyrefiend:1636": {
         "cache": {
@@ -16870,6 +16901,11 @@
         },
         "drop_table": [
             {
+                "itemKey": "rs:ashes",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
                 "itemKey": "rs:steel_axe",
                 "frequency": "4/128",
                 "amount": 1,
@@ -17044,7 +17080,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Pyrefiend\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 43; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Fiendish ashes, Looting bag, Ecumenical key"
+        "drop_source": "OSRS wiki \"Pyrefiend\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 43; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag, Ecumenical key; plain ashes, which its Fiendish ashes replaced on 16 June 2021"
     },
     "rs:jelly": {
         "cache": {

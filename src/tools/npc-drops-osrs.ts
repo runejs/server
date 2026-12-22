@@ -111,6 +111,9 @@ const SECTIONS: Record<string, string> = {
     'rs:bruise_blamish_snail:1235': 'Bruise Blamish Snail#Pointed',
 };
 
+/** The ashes that replaced the demons' plain ones on 16 June 2021 (the change notes of each demon's page). */
+const DEMON_ASHES = /^(vile|fiendish|malicious|abyssal|infernal) ashes$/i;
+
 /** Items the wiki's drops name with a shape its infoboxes leave out, by Jagex's names (shellround_red+black, shellpoint_blue). */
 const SHAPED_ITEMS: Record<string, string> = {
     'blamish myre shell (round)': 'rs:blamish_myre_shell',
@@ -328,6 +331,9 @@ export const importOsrsDrops = (
         idsByName.set(name, [...(idsByName.get(name) ?? []), ...(row.item_id ?? []).map(Number).filter(Number.isFinite)]);
     }
     const itemKey = (name: string, noted: boolean): string | undefined => {
+        if (DEMON_ASHES.test(name)) {
+            return 'rs:ashes';
+        }
         const shaped = SHAPED_ITEMS[name.toLowerCase()];
         if (shaped) {
             return shaped;
@@ -434,6 +440,9 @@ export const importOsrsDrops = (
             if (BONES_ONLY.test(key) && drop.Rarity === 'Always' && item !== 'Bones') {
                 leftOut.add('its outfit left out: in October 2006 it left bones (tip.it)');
                 continue;
+            }
+            if (DEMON_ASHES.test(item)) {
+                leftOut.add(`plain ashes, which its ${item} replaced on 16 June 2021`);
             }
             const frequency = frequencyOf(drop.Rarity);
             if (!frequency) {
