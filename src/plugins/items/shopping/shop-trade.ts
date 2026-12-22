@@ -10,6 +10,13 @@ import type { Player } from '@engine/world/actor/player/player';
  */
 
 const COINS = (): number => gameId('rs:coins');
+/**
+ * What the shop is paid in, and pays in.
+ *
+ * UNVERIFIED (MF-64): "You don't have enough TokKul." follows the recorded "You don't have enough trade sticks."; the other
+ * words of both are recorded in OSRS. A recording of a purchase refused by the TzHaar would settle it.
+ */
+const currencyOf = (shop: Shop): number => gameId(shop.currency.item);
 
 /** The shop the player has open, if its screen is still up. */
 export const openShop = (player: Player): Shop | null => {
@@ -24,13 +31,13 @@ export const openShop = (player: Player): Shop | null => {
 export const unnoted = (item: ItemDetails): ItemDetails =>
     item.bankNoteId !== undefined && item.bankNoteId !== null ? (findItem(item.bankNoteId) ?? item) : item;
 
-const takeCoins = (player: Player, amount: number): void => {
-    const slot = player.inventory.findIndex(COINS());
-    const coins = player.inventory.items[slot];
-    if (!coins) {
+const takePayment = (player: Player, shop: Shop, amount: number): void => {
+    const slot = player.inventory.findIndex(currencyOf(shop));
+    const purse = player.inventory.items[slot];
+    if (!purse) {
         return;
     }
-    player.inventory.set(slot, coins.amount > amount ? { itemId: coins.itemId, amount: coins.amount - amount } : null);
+    player.inventory.set(slot, purse.amount > amount ? { itemId: purse.itemId, amount: purse.amount - amount } : null);
 };
 
 const refresh = (player: Player): void => {
@@ -40,7 +47,7 @@ const refresh = (player: Player): void => {
 
 /**
  * Buys up to `amount` of the shop's slot, one unit at a time at the stock as it falls. It stops at the first unit that
- * cannot be had: 'You don't have enough coins.', 'The shop has run out of stock.' or 'You don't have enough
+ * cannot be had: 'You don't have enough coins.' (or what the shop deals in), 'The shop has run out of stock.' or 'You don't have enough
  * inventory space.' (a unit taking the player's last coins fits in the slot they leave). Units bought are kept.
  */
 export const buyFromShop = (player: Player, shop: Shop, slot: number, itemId: number, amount: number): void => {
@@ -51,12 +58,12 @@ export const buyFromShop = (player: Player, shop: Shop, slot: number, itemId: nu
     }
     const inventory = player.inventory;
     const stock = listed.amount;
-    const coins = inventory.amount(COINS());
+    const purse = inventory.amount(currencyOf(shop));
     let spent = 0;
     for (let unit = 0; unit < amount; unit++) {
         const price = shop.getBuyFromShopPrice(item, stock - unit);
-        if (spent + price > coins) {
-            player.sendMessage("You don't have enough coins.");
+        if (spent + price > purse) {
+            player.sendMessage(`You don't have enough ${shop.currency.many}.`);
             break;
         }
         if (stock - unit <= 0) {
@@ -64,12 +71,12 @@ export const buyFromShop = (player: Player, shop: Shop, slot: number, itemId: nu
             break;
         }
         const fits = inventory.hasSpace() || (item.stackable && inventory.has(itemId));
-        if (!fits && spent + price !== coins) {
+        if (!fits && spent + price !== purse) {
             player.sendMessage("You don't have enough inventory space.");
             break;
         }
         spent += price;
-        takeCoins(player, price);
+        takePayment(player, shop, price);
         inventory.add({ itemId, amount: 1 });
         shop.takeFromSlot(slot, 1);
     }
@@ -77,14 +84,14 @@ export const buyFromShop = (player: Player, shop: Shop, slot: number, itemId: nu
 };
 
 /**
- * Whether the shop will take the item, saying why not: coins never ('You can't sell this item to a shop.'), nor
+ * Whether the shop will take the item, saying why not: coins, and its own currency, never ('You can't sell this item to a shop.'), nor
  * an untradeable item ('You can't sell this item.'), nor what a specialty shop does not deal in ('You can't sell
  * this item to this shop.'). Lost City's can_sell_obj. Its members-item refusal needs a free world, which there is
  * not; its Al Kharid silk refusal has no source (review shops N-list) and is left out.
  */
 export const shopTakes = (player: Player, shop: Shop, item: ItemDetails): boolean => {
     const real = unnoted(item);
-    if (real.gameId === COINS()) {
+    if (real.gameId === COINS() || real.gameId === currencyOf(shop)) {
         player.sendMessage("You can't sell this item to a shop.");
         return false;
     }
@@ -115,7 +122,7 @@ export const sellToShop = (player: Player, shop: Shop, itemId: number, amount: n
     if (selling < 1) {
         return;
     }
-    if (!inventory.has(COINS()) && !inventory.hasSpace() && item.stackable && held > selling) {
+    if (!inventory.has(currencyOf(shop)) && !inventory.hasSpace() && item.stackable && held > selling) {
         player.sendMessage("You don't have enough inventory space.");
         return;
     }
@@ -146,7 +153,7 @@ export const sellToShop = (player: Player, shop: Shop, itemId: number, amount: n
         shop.container.set(shopSlot, { itemId: real.gameId, amount: stock + selling });
     }
     if (earned > 0) {
-        inventory.add({ itemId: COINS(), amount: earned });
+        inventory.add({ itemId: currencyOf(shop), amount: earned });
     }
     refresh(player);
 };

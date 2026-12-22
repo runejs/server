@@ -1,0 +1,471 @@
+{
+    "rs:shop/death_generalshop": {
+        "___source": "stock: Lost City 377's death_generalshop (scripts/areas/area_burthorpe/configs/burthrope.inv:1)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Burthorpe Supplies",
+        "general_store": true,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:pot",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:jug",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:shears",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bucket",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:chisel",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hammer",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:knife",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:empty_cup",
+                "amount": 20,
+                "restock": 50
+            }
+        ]
+    },
+    "rs:shop/magicguildshop2": {
+        "___source": "stock: Lost City 377's magicguildshop2 (scripts/_unpack/727/all.inv:2552)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Magic Guild Store",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.001,
+        "stock": [
+            {
+                "itemKey": "rs:mystic_hat",
+                "amount": 1000,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:mystic_robe_top",
+                "amount": 1000,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:mystic_robe_bottom",
+                "amount": 1000,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:mystic_gloves",
+                "amount": 1000,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:mystic_boots",
+                "amount": 1000,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/darkruneshop_crap": {
+        "___source": "stock: Lost City 377's darkruneshop_crap (scripts/_unpack/727/all.inv:3096); before Enter the Abyss; its name and multipliers: Lost City 377's rcu_zammy_mage1.rs2, whose step of 300 the OSRS wiki has as 30",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Battle Runes.",
+        "general_store": false,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:fire_rune",
+                "amount": 100,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:water_rune",
+                "amount": 100,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:air_rune",
+                "amount": 100,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "amount": 100,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:mind_rune",
+                "amount": 100,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:body_rune",
+                "amount": 100,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "amount": 50,
+                "restock": 25
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "amount": 50,
+                "restock": 50
+            }
+        ]
+    },
+    "rs:shop/darkruneshop_uber": {
+        "___source": "stock: Lost City 377's darkruneshop_uber (scripts/_unpack/727/all.inv:3112); after Enter the Abyss, when the 435 cache shows him as this NPC",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Battle Runes.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.55,
+        "rate_modifier": 0.002,
+        "stock": [
+            {
+                "itemKey": "rs:fire_rune",
+                "amount": 1000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:water_rune",
+                "amount": 1000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:air_rune",
+                "amount": 1000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "amount": 1000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:mind_rune",
+                "amount": 1000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "amount": 500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "amount": 500,
+                "restock": 15
+            }
+        ]
+    },
+    "rs:shop/uglug_nar_shop": {
+        "___source": "stock: Lost City 377's uglug_nar_shop (scripts/_unpack/727/all.inv:2889)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "~ Uglug's stuffsies ~",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:relicym_s_balm_3",
+                "amount": 100,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:achey_logs",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bow_string",
+                "amount": 10,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:raw_chompy",
+                "amount": 0,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:cooked_chompy",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:ogre_coffin_key",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:knife",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bronze_brutal",
+                "amount": 0,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:iron_brutal",
+                "amount": 0,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:steel_brutal",
+                "amount": 0,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:black_brutal",
+                "amount": 0,
+                "restock": 1500
+            },
+            {
+                "itemKey": "rs:mithril_brutal",
+                "amount": 0,
+                "restock": 2000
+            },
+            {
+                "itemKey": "rs:adamant_brutal",
+                "amount": 0,
+                "restock": 3000
+            },
+            {
+                "itemKey": "rs:rune_brutal",
+                "amount": 0,
+                "restock": 4000
+            },
+            {
+                "itemKey": "rs:comp_ogre_bow",
+                "amount": 0,
+                "restock": 2000
+            }
+        ]
+    },
+    "rs:shop/wine_merchant": {
+        "___source": "stock: Lost City 377's wine_merchant (scripts/_unpack/727/all.inv:4509); before Rag and Bone Man, which is not built and brings his vinegar",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Wine Shop.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:wine",
+                "amount": 5,
+                "restock": 1500
+            },
+            {
+                "itemKey": "rs:jug",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bottle_of_wine",
+                "amount": 2,
+                "restock": 1500
+            }
+        ]
+    },
+    "rs:shop/swansong_arnold_shop": {
+        "___source": "stock: the OSRS wiki's Arnold's Eclectic Supplies.",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; so is its stock, for a shop opened after Lost City 377 (2 May 2006). A dated price list or screenshot of 2006 would settle them.",
+        "name": "Arnold's Eclectic Supplies.",
+        "general_store": false,
+        "shop_sell_rate": 1.05,
+        "shop_buy_rate": 0.55,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:small_fishing_net",
+                "amount": 2,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:harpoon",
+                "amount": 2,
+                "restock": 75
+            },
+            {
+                "itemKey": "rs:raw_monkfish",
+                "amount": 1,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:monkfish",
+                "amount": 0,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:bread",
+                "amount": 1,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:pot",
+                "amount": 4,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:bucket_of_milk",
+                "amount": 1,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:needle",
+                "amount": 3,
+                "restock": 60
+            },
+            {
+                "itemKey": "rs:thread",
+                "amount": 15,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:beer",
+                "amount": 10,
+                "restock": 4
+            },
+            {
+                "itemKey": "rs:glassblowing_pipe",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:knife",
+                "amount": 1,
+                "restock": 15
+            }
+        ]
+    },
+    "rs:shop/feud_morrisanes": {
+        "___source": "stock: Lost City 377's feud_morrisanes (scripts/_unpack/727/all.inv:2752); before Rogue Trader, which is not built and brings the rest",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Ali's Discount Wares.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.55,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:pot",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:jug",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:waterskin_3",
+                "amount": 10,
+                "restock": 300
+            },
+            {
+                "itemKey": "rs:desert_shirt",
+                "amount": 3,
+                "restock": 12
+            },
+            {
+                "itemKey": "rs:desert_boots",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bucket",
+                "amount": 19,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:fake_beard",
+                "amount": 11,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:karidian_headpiece",
+                "amount": 12,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:papyrus",
+                "amount": 50,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:knife",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 11,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bronze_pickaxe",
+                "amount": 23,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:raw_chicken",
+                "amount": 15,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/pillory_rottenfruitshop": {
+        "___source": "stock: the OSRS wiki's Pelters' Veg Stall; its name: Lost City 377 and the RuneScape wiki of August 2009",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; so is its stock, for a shop opened after Lost City 377 (2 May 2006). A dated price list or screenshot of 2006 would settle them.",
+        "name": "Pelter's Veg Stall",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.55,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:rotten_tomato",
+                "amount": 2000,
+                "restock": 10
+            }
+        ]
+    }
+}
