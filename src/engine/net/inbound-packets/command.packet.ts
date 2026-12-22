@@ -15,9 +15,8 @@ const commandPacket = (player: Player, packet: PacketData) => {
     const command = args[0];
 
     args.splice(0, 1);
-    if (player.rights !== Rights.ADMIN) {
-        player.sendLogMessage('You need to be an administrator to use commands.', isConsole);
-    } else {
+    // Anyone else sees nothing, as in Lost City; what 2006 said, if anything, is not known
+    if (player.rights === Rights.ADMIN) {
         player.actionPipeline.call('player_command', player, command, isConsole, args);
     }
 };

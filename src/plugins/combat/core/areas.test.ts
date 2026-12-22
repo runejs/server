@@ -1,5 +1,6 @@
+import { areaContains } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
-import { decodeCoord, inMultiwayArea, wildernessLevel } from './areas';
+import { WILDERNESS_AREAS, decodeCoord, inMultiwayArea, inWilderness, wildernessLevel } from './areas';
 
 describe('combat areas', () => {
     it('decodes the map-square coordinate form', () => {
@@ -19,6 +20,19 @@ describe('combat areas', () => {
     it('knows the Edgeville dungeon wilderness on its own baseline', () => {
         expect(wildernessLevel(new Position(3100, 9920, 0))).toBe(1);
         expect(wildernessLevel(new Position(3100, 9935, 0))).toBe(2);
+    });
+
+    it('gives the area hooks the same Wilderness, at every corner and a tile outside it', () => {
+        for (const { x, y, w, h } of WILDERNESS_AREAS) {
+            for (const level of [0, 1, 2, 3]) {
+                for (const tileX of [x - 1, x, x + w - 1, x + w]) {
+                    for (const tileY of [y - 1, y, y + h - 1, y + h]) {
+                        const tile = new Position(tileX, tileY, level);
+                        expect(WILDERNESS_AREAS.some(area => areaContains(area, tile))).toBe(inWilderness(tile));
+                    }
+                }
+            }
+        }
     });
 
     it('marks multi-way zones eight tiles on a side', () => {

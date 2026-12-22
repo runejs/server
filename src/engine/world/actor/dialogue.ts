@@ -941,7 +941,6 @@ const itemSelectionDialogues = {
 export interface SelectableItem {
     itemId: number;
     itemName: string;
-    offset?: number;
     zoom?: number;
 }
 
@@ -969,16 +968,11 @@ export async function itemSelectionDialogue(player: Player, type: 'COOKING' | 'M
     childIds.forEach((childId, index) => {
         const itemInfo = items[index];
 
-        if (itemInfo.offset === undefined) {
-            itemInfo.offset = -12;
-        }
-
         if (itemInfo.zoom === undefined) {
             itemInfo.zoom = 180;
         }
 
         player.outgoingPackets.setItemOnWidget(widgetId, childId, itemInfo.itemId, itemInfo.zoom);
-        player.outgoingPackets.moveWidgetChild(widgetId, childId, 0, itemInfo.offset);
         player.outgoingPackets.updateWidgetString(
             widgetId,
             itemSelectionDialogues[widgetId].text[index],

@@ -258,6 +258,8 @@ export default {
         {
             type: 'object_interaction',
             objectIds: getEntityIds(altars, 'craftingId'),
+            // The Astral altar has a Pray as well, which turns to the Lunar spells (OSRS wiki: Astral Altar); they are not built
+            options: 'craft-rune',
             walkTo: true,
             handler: craftRuneAtAltar,
         },

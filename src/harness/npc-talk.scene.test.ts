@@ -27,6 +27,8 @@ describe('talking to the common people', () => {
     beforeAll(async () => {
         scene = await Scene.create({ seed: 64 });
         npcs.man = await scene.spawnNpc('rs:man', { x: 3220, y: 3222 }, 'SOUTH');
+        npcs.secondMan = await scene.spawnNpc('rs:man:0', { x: 3221, y: 3222 }, 'SOUTH');
+        npcs.thirdMan = await scene.spawnNpc('rs:man:1', { x: 3222, y: 3222 }, 'SOUTH');
         npcs.monk = await scene.spawnNpc('rs:monk:281', { x: 3224, y: 3222 }, 'SOUTH');
         npcs.gnomeWoman = await scene.spawnNpc('rs:gnome_woman', { x: 3220, y: 3214 }, 'NORTH');
         npcs.banker = await scene.spawnNpc('rs:banker:495', { x: 3224, y: 3214 }, 'NORTH');
@@ -75,6 +77,14 @@ describe('talking to the common people', () => {
         // One reply in 23 is a challenge to a fight, and his blows would break off every talk after it
         npcs.man.despawn();
         await time.advance(2);
+    });
+
+    it('has the two other men of the towns, ids 2 and 3, answer too', async () => {
+        for (const man of [npcs.secondMan, npcs.thirdMan]) {
+            const said = await talkTo(man, ['Do you want to trade?']);
+            expect(said).toContain("Hello, how's it going?");
+            expect(said).not.toContain('not interested in talking');
+        }
     });
 
     it('has a monk heal a hurt player', async () => {

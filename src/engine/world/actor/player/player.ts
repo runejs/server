@@ -4,6 +4,7 @@ import { questProgressOf, questStageReached } from '@engine/action/hook/hook-fil
 import type { EquipmentChangeType } from '@engine/action/pipe/equipment-change.action';
 import type { PlayerCommandActionHook } from '@engine/action/pipe/player-command.action';
 import { regionChangeActionFactory } from '@engine/action/pipe/region-change.action';
+import { itemKey, itemName, reportUnhandled } from '@engine/action/unhandled';
 import type { CacheRef } from '@engine/config/cache-refs';
 import {
     findItem,
@@ -81,13 +82,17 @@ const RUN_ENERGY_COST = 67;
 const RUN_ENERGY_RECOVERY = 8;
 const RUN_WEIGHT_CAP_KG = 64;
 
-export const playerOptions: { option: string; index: number; placement: 'TOP' | 'BOTTOM' }[] = [
-    {
-        // The client itself puts Attack on the left click for players of no higher combat level
-        option: 'Attack',
-        index: 1,
-        placement: 'TOP',
-    },
+/** A row in the menu of every other player. The client has five places for them. */
+export interface PlayerOption {
+    option: string;
+    /** Its place, from 0. */
+    index: number;
+    placement: 'TOP' | 'BOTTOM';
+    /** Not there from login: content gives and takes it by where the player is (`showPlayerOption`). */
+    onlyWhenShown?: boolean;
+}
+
+export const playerOptions: PlayerOption[] = [
     {
         option: 'Follow',
         index: 0,
@@ -99,7 +104,7 @@ export const playerOptions: { option: string; index: number; placement: 'TOP' | 
  * Offers another option on players, from content (a plugin's "Trade with"): players logging in from then on are shown
  * it in its place in the menu. A place already taken keeps what it has.
  */
-export const registerPlayerOption = (option: { option: string; index: number; placement: 'TOP' | 'BOTTOM' }): void => {
+export const registerPlayerOption = (option: PlayerOption): void => {
     if (!playerOptions.some(existing => existing.index === option.index)) {
         playerOptions.push(option);
     }
@@ -121,6 +126,12 @@ export const defaultPlayerTabWidgets = () => [
     widgets.emotesTab,
     widgets.musicPlayerTab,
 ];
+
+/**
+ * The songs nobody has to unlock: the 435's music tab (239) has these seven always green, with no varp behind them. Scape
+ * Main, Scape Original, Scape Santa, Scape Scared, Newbie Melody, Ground Scape and HomeScape.
+ */
+const SONGS_FROM_THE_START: readonly number[] = [0, 400, 547, 321, 62, 466, 621];
 
 export enum SidebarTab {
     COMBAT,
@@ -155,6 +166,7 @@ export const LINK_DEAD_TICKS = 100;
 export class Player extends Actor {
     public readonly clientUuid: number;
     public readonly username: string;
+    private readonly shownPlayerOptions = new Set<string>();
     public readonly passwordHash: string;
     public readonly playerUpdateTask: PlayerSyncTask;
     public readonly npcUpdateTask: NpcSyncTask;
@@ -183,7 +195,7 @@ export class Player extends Actor {
     public quests: PlayerQuest[] = [];
     /** The stance a script has put on (a log balance's walk), sent over the weapon's; null when none. */
     public stanceOverride: number[] | null = null;
-    public musicTracks: Array<number> = [0, 400, 547, 321];
+    public musicTracks: Array<number> = [...SONGS_FROM_THE_START];
     public achievements: string[] = [];
     public friendsList: string[] = [];
     public ignoreList: string[] = [];
@@ -344,7 +356,7 @@ export class Player extends Actor {
             });
         }
 
-        for (const playerOption of playerOptions) {
+        for (const playerOption of playerOptions.filter(({ onlyWhenShown }) => !onlyWhenShown)) {
             this.outgoingPackets.updatePlayerOption(playerOption.option, playerOption.index, playerOption.placement);
         }
 
@@ -1139,6 +1151,23 @@ export class Player extends Actor {
         this.updateFlags.appearanceUpdateRequired = true;
     }
 
+    /** Gives the player an option on other players that is not there from login, or takes it away. */
+    public showPlayerOption(option: string, shown: boolean): void {
+        const playerOption = playerOptions.find(({ option: name }) => name === option);
+        if (!playerOption) {
+            throw new Error(`There is no player option "${option}".`);
+        }
+        if (this.shownPlayerOptions.has(option) === shown) {
+            return;
+        }
+        if (shown) {
+            this.shownPlayerOptions.add(option);
+        } else {
+            this.shownPlayerOptions.delete(option);
+        }
+        this.outgoingPackets.updatePlayerOption(shown ? option : null, playerOption.index, playerOption.placement);
+    }
+
     /**
      * Tells the area hooks that the player went from one tile to another: a walk step, a run step or a teleport.
      */
@@ -1390,7 +1419,8 @@ export class Player extends Actor {
         const itemDetails = findItem(itemId);
 
         if (!itemDetails || !itemDetails.equipmentData || !itemDetails.equipmentData.equipmentSlot) {
-            this.sendMessage(`Unable to equip item ${itemId}: Missing equipment data.`);
+            this.sendMessage('Nothing interesting happens.');
+            reportUnhandled(this, { kind: 'item', target: itemKey(itemId), name: itemName(itemId), option: 'equip' });
             return false;
         }
 
@@ -1798,7 +1828,7 @@ export class Player extends Actor {
                 this.quests = playerSave.questList;
             }
             if (playerSave.musicTracks) {
-                this.musicTracks = playerSave.musicTracks;
+                this.musicTracks = [...new Set([...SONGS_FROM_THE_START, ...playerSave.musicTracks])];
             }
             if (playerSave.achievements) {
                 this.achievements = playerSave.achievements;

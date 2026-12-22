@@ -1,5 +1,6 @@
 {
     "___source": "Firemaking as Lost City 377's skill_firemaking (2004 behaviour carried over) where OSRS is silent, the OSRS recordings where they show it (review firemaking checklist FM-1..FM-21): a log is lit where no interactive loc stands, the tile is open and it lies in no bank (bankZones: Lost City's bank_zones.dbrow, from and to inclusive, levels between). The first attempt animates 733 with tinderbox_strike and 'You attempt to light the logs.'; stat_random(firemaking, 64, 512) three ticks on, then every four; on success the player steps west, east, south or north, and a tick on the fire 2732 burns 100-199 ticks with 'The fire catches and the logs begin to burn.' and fire_lit; ashes stay 100 ticks after. The roll and its pace are Lost City's only (review NS-FM-4, with research).",
+    "___unverified": "UNVERIFIED (MF-58): the last nine bankZones are not Lost City's: the 435 map's roofed rooms around the booths of Lumbridge Castle, Canifis, Port Phasmatys, Nardah, Mos Le'Harmless, Keldagrim, the Void Knights' outpost, Lunar Isle and 2131,4906. A recording of a refusal in one of them would settle it.",
     "bankZones": [
         {
             "place": "varrock east bank",
@@ -165,6 +166,42 @@
             "place": "duel arena bank",
             "from": [3380, 3267, 0],
             "to": [3384, 3271, 0]
+        },
+        {
+            "from": [3207, 3215, 2],
+            "to": [3210, 3222, 2]
+        },
+        {
+            "from": [3508, 3474, 0],
+            "to": [3516, 3483, 0]
+        },
+        {
+            "from": [3686, 3461, 0],
+            "to": [3699, 3471, 0]
+        },
+        {
+            "from": [3424, 2887, 0],
+            "to": [3430, 2894, 0]
+        },
+        {
+            "from": [3679, 2980, 0],
+            "to": [3683, 2984, 0]
+        },
+        {
+            "from": [2834, 10204, 0],
+            "to": [2841, 10215, 0]
+        },
+        {
+            "from": [2665, 2651, 0],
+            "to": [2669, 2655, 0]
+        },
+        {
+            "from": [2097, 3917, 0],
+            "to": [2104, 3921, 0]
+        },
+        {
+            "from": [2126, 4902, 0],
+            "to": [2139, 4912, 0]
         }
     ]
 }

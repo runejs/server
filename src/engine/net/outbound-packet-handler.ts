@@ -572,10 +572,7 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
-    /**
-     * Moves a widget's child from where its interface lays it (RuneScript's if_setposition). The client reads x, then
-     * y; they were written the other way round, so every move went sideways by what was meant to be its height.
-     */
+    /** Moves a widget's child this far right and down of where the cache has it, whatever it was moved by before. */
     public moveWidgetChild(widgetId: number, childId: number, offsetX: number, offsetY: number): void {
         const packet = new Packet(3);
         packet.put((widgetId << 16) | childId, 'INT');
@@ -850,9 +847,11 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
-    public updatePlayerOption(option: string, index: number = 0, placement: 'TOP' | 'BOTTOM' = 'BOTTOM'): void {
+    /** Sets the option in one of the five places of other players' menu, or with `null` empties the place. */
+    public updatePlayerOption(option: string | null, index: number = 0, placement: 'TOP' | 'BOTTOM' = 'BOTTOM'): void {
         const packet = new Packet(223, PacketType.DYNAMIC_SMALL);
-        packet.putString(!option ? 'hidden' : option);
+        // The client empties a place on the word "null"
+        packet.putString(option ?? 'null');
         packet.put(placement === 'TOP' ? 1 : 0);
         packet.put(index + 1);
 
