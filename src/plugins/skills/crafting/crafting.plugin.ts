@@ -107,6 +107,7 @@ const WATER = [
     ['rs:bucket_of_water', 'rs:bucket'],
     ['rs:jug_of_water', 'rs:jug'],
 ] as const;
+/** The second line comes two ticks after the first: on film, 27 January 2007 (YouTube, 48JsDRNXWAc at 4:01), as Lost City's. */
 const softenClay =
     (water: string, emptied: string) =>
     async ({ player }: ItemOnItemAction): Promise<void> => {
