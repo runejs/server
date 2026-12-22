@@ -176,4 +176,49 @@ describe('Slayer monsters', () => {
         self().equipment.set(9, { itemId: id('rs:slayer_gloves:6720'), amount: 1 });
         expect(await struckBy('rs:fever_spider')).toBeLessThanOrEqual(4);
     });
+
+    it('breathes ice on a player beside it: a tenth of the harm behind an elemental shield, and now and then it holds them', async () => {
+        const { turnOn } = await import('@plugins/combat/core/turn-on');
+        self().inventory.clear();
+        self().equipment.set(9, null);
+        const at = new Position(self().position.x + 1, self().position.y, 0);
+        const wyvern = await scene.world.spawnNpc('rs:skeletal_wyvern', at, 'WEST', 0, self().instance, { respawn: false });
+        const seen: { tick: number; animation: number }[] = [];
+        const animate = wyvern.playAnimation.bind(wyvern);
+        wyvern.playAnimation = animation => {
+            seen.push({ tick: scene.world.currentTick, animation: Number(typeof animation === 'number' ? animation : animation?.id) });
+            animate(animation);
+        };
+        const graphics = jest.spyOn(self(), 'playGraphics');
+        const freeze = jest.spyOn(self(), 'freeze');
+
+        const breaths = async (count: number): Promise<number[]> => {
+            const taken: number[] = [];
+            for (let tick = 0; tick < 600 && taken.length < count; tick++) {
+                self().skills.setLevel('hitpoints', 80);
+                turnOn(wyvern, self());
+                const before = seen.filter(each => each.animation === 2988).length;
+                await time.advance(1);
+                if (seen.filter(each => each.animation === 2988).length > before) {
+                    self().skills.setLevel('hitpoints', 80);
+                    await time.advance(1);
+                    taken.push(80 - self().skills.hitpoints.level);
+                }
+            }
+            return taken;
+        };
+        const bare = await breaths(16);
+        self().equipment.set(5, { itemId: id('rs:elemental_shield'), amount: 1 });
+        const shielded = await breaths(16);
+        wyvern.despawn();
+
+        expect([bare.length, shielded.length]).toEqual([16, 16]);
+        expect(Math.max(...bare)).toBeGreaterThan(20);
+        expect(Math.max(...bare)).toBeLessThanOrEqual(54);
+        expect(Math.max(...shielded)).toBeLessThanOrEqual(10);
+        // Its impact with every breath, and with no iceball
+        expect(graphics.mock.calls.filter(([graphic]) => typeof graphic === 'object' && graphic.id === 502)).toHaveLength(32);
+        expect(freeze).toHaveBeenCalledWith(11);
+        expect(freeze.mock.calls.length).toBeLessThan(20);
+    });
 });

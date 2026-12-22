@@ -6,7 +6,7 @@ import type { npcAttackActionHandler } from '@engine/action/pipe/npc-attack.acti
 import type { npcDefeatActionHandler } from '@engine/action/pipe/npc-defeat.action';
 import { findItem } from '@engine/config/config-handler';
 import type { ContentPlugin, PluginHook } from '@engine/plugins/plugin.types';
-import { random } from '@engine/util/rng';
+import { random, randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
@@ -529,6 +529,56 @@ const nechryaelTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
     );
 };
 
+/**
+ * A skeletal wyvern's icy breath, recorded 17 times on OSRS (465) at a player beside it and never farther: 2988 with
+ * 501 on the wyvern and 502 on the player that same tick, the damage a tick later, about as often as its bite, its tail
+ * or its iceball. It takes up to 10 behind an elemental or a mind shield (recorded, evenly 0 to 10), 20 under Protect
+ * from Magic; an anti-dragon shield or a potion does nothing (the OSRS wiki). Protect from Melee stops the damage, as it
+ * did, wrongly, until 3 July 2007. Four of the 17 left the player unable to swing, shield and all, and the wiki has the
+ * hold at 6.6 seconds.
+ *
+ * UNVERIFIED (WY-1): one breath in four holds, from those four. UNVERIFIED (WY-2): 54 at most without protection,
+ * 2009scape's; the wiki says "50+". UNVERIFIED (WY-3): its sound, the iceball's, which is recorded. A recording of a
+ * wyvern breathing on the player who records would settle the first and the last.
+ */
+const WYVERNS = keysOf('rs:skeletal_wyvern');
+const ICY_BREATH = 2988;
+const BREATH_GRAPHIC = { id: 501, delay: 1, height: 45 };
+const BREATH_IMPACT = { id: 502, delay: 1, height: 0 };
+const BREATH_SOUND = 586;
+const BREATH_CHANCE = 1 / 4;
+const HOLD_CHANCE = 1 / 4;
+const HOLD_TICKS = 11;
+const ICE_SHIELDS = ['rs:elemental_shield', 'rs:mind_shield'];
+export const icyBreathMaxHit = (player: Player): number => {
+    if (protectsFrom(player, 'melee')) {
+        return 0;
+    }
+    if (ICE_SHIELDS.some(shield => wears(player, shield))) {
+        return 10;
+    }
+    return protectsFrom(player, 'magic') ? 20 : 54;
+};
+const wyvernTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
+    if (!isPlayer(target) || distanceToFootprint(target, npc) > 1 || random() >= BREATH_CHANCE) {
+        return;
+    }
+    replace(() => {
+        npc.playAnimation(ICY_BREATH);
+        npc.playGraphics(BREATH_GRAPHIC);
+        target.playGraphics(BREATH_IMPACT);
+        playFightSound([target], BREATH_SOUND);
+        const damage = randomBetween(0, icyBreathMaxHit(target));
+        queueHit(target, { source: npc, damage, kind: damage > 0 ? 'hit' : 'miss', delay: 1 });
+        if (random() < HOLD_CHANCE) {
+            // Held, a player neither walks nor strikes, but may eat
+            target.freeze(HOLD_TICKS);
+            const state = combatStateOf(target);
+            state.nextAttackTick = Math.max(state.nextAttackTick, target.tickQueue.currentTick + HOLD_TICKS);
+        }
+    });
+};
+
 const plugin: ContentPlugin = {
     pluginId: 'rs:slayer',
     hooks: [
@@ -538,6 +588,7 @@ const plugin: ContentPlugin = {
         { type: 'npc_attack', npcs: DUST_DEVILS, handler: dustDevilTurn },
         { type: 'npc_attack', npcs: FEVER_SPIDERS, handler: feverTurn },
         { type: 'npc_attack', npcs: CAVE_HORRORS, handler: howlTurn },
+        { type: 'npc_attack', npcs: WYVERNS, handler: wyvernTurn },
         {
             type: 'item_on_item',
             items: SPRAYS.slice(1).map(spray => ({ item1: FUNGICIDE, item2: spray })),
