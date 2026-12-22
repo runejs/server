@@ -8,7 +8,6 @@ import { Position } from '@engine/world/position';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { type GoTo, type Parts, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
-import { showLocAs } from '@plugins/quests/personal-locs';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
 import type { LandscapeObject } from '@runejs/filestore';
 import {
@@ -31,22 +30,29 @@ import {
  * the keys?" to "Now go kill that demon!"), with 2009scape's "Gypsy Aris" where OSRS later says "Aris"; the moods
  * 2004scape's sir_prysin.rs2, as are his lines after the quest, which the rework left alone.
  *
- * Silverlight comes out of its case as 2009scape plays it: Prysin at the case (17428, on varbit 2567) opens it
- * (demon_silverlight_open), holds the sword out (qip_ds_presenting_sword_middle, as NPC 4657), and hands it over
+ * Silverlight comes out of its case as OSRS recorded it (capture 1843, t10051-10067): Prysin at the case (17428, on
+ * varbit 2567) opens it (demon_silverlight_open, the case opening after him), holds the sword out (qip_ds_presenting_sword_middle, as NPC 4657), and hands it over
  * (qip_ds_presenting_sword_end) while the player takes it (qip_ds_recieving_silverlight) and the sword glints
- * (spot anim 778, qip_ds_sword_glint_spotanim). The open case is 17426, qip_ds_silverlight_case_open.
+ * (spot anim 778, qip_ds_sword_glint_spotanim).
  */
 const CASE = { objectId: 17428, x: 3204, y: 3469, level: 0, type: 4, orientation: 3 } as LandscapeObject;
-const OPEN_CASE = 17426;
+const CASE_OPENS = 4596;
 /** Where 2009scape stands them: Prysin at the case, the player behind him. */
 const PRYSIN_AT_CASE = new Position(3204, 3469, 0);
 const PLAYER_AT_CASE = new Position(3204, 3470, 0);
 const FACING_CASE = new Position(3204, 3468, 0);
 const OPEN_ANIMATION = 4597;
+const TAKING_ANIMATION = 4598;
+const TURNING_ANIMATION = 4606;
 const PRESENTING_ANIMATION = 4607;
 const PRESENTED_ANIMATION = 4608;
 const RECEIVING_ANIMATION = 4604;
 const GLINT = 778;
+/** He opens the case 19 client cycles into its tick, with its sound. */
+const OPENING_DELAY = 19;
+const UNLOCK_SOUND = 'rs:sound/cupboard_open';
+const CASE_SOUND = 'rs:sound/casket_open';
+const SWORD_SOUND = 'rs:sound/equip_silverlight';
 /** 2004scape's price for another Silverlight, after the quest. */
 const SILVERLIGHT_PRICE = 500;
 
@@ -230,7 +236,7 @@ export const keysReport = (has: { traiborn: boolean; rovin: boolean; drain: bool
 const allKeys = (player: Player): boolean => carries(player, TRAIBORN_KEY) && carries(player, ROVIN_KEY) && carries(player, PRYSIN_KEY);
 
 /**
- * Silverlight out of its case and into the player's hands, 2009scape's ticks: the keys go and the sword comes as
+ * Silverlight out of its case and into the player's hands, the recording's ticks: the keys go and the sword comes as
  * Prysin holds it out, and the case stands empty from then on.
  */
 const presentSilverlight = async (player: Player, npc: Npc): Promise<boolean> => {
@@ -239,10 +245,13 @@ const presentSilverlight = async (player: Player, npc: Npc): Promise<boolean> =>
     player.teleport(PLAYER_AT_CASE);
     npc.face(FACING_CASE);
     player.face(npc);
-    await activeWorld.ticks(1);
-    npc.playAnimation(OPEN_ANIMATION);
-    showLocAs(player, CASE, OPEN_CASE, 7);
-    await activeWorld.ticks(7);
+    await activeWorld.ticks(2);
+    npc.playAnimation({ id: OPEN_ANIMATION, delay: OPENING_DELAY });
+    player.playSound(UNLOCK_SOUND, 1, OPENING_DELAY);
+    await activeWorld.ticks(5);
+    player.personalInstance.animateGameObject(CASE, CASE_OPENS);
+    player.playSound(CASE_SOUND);
+    await activeWorld.ticks(3);
     if (!activeWorld.playerOnline(player) || !allKeys(player)) {
         npc.resumeWandering();
         return false;
@@ -252,16 +261,19 @@ const presentSilverlight = async (player: Player, npc: Npc): Promise<boolean> =>
     }
     player.giveItem(SILVERLIGHT);
     setStage(player, Stage.silverlight);
-    npc.playAnimation(PRESENTING_ANIMATION);
     npc.transformInto(PRYSIN_PRESENTING);
-    await activeWorld.ticks(1);
+    npc.playAnimation(TAKING_ANIMATION);
+    await activeWorld.ticks(3);
     npc.face(player);
+    npc.playAnimation(TURNING_ANIMATION);
+    await activeWorld.ticks(1);
+    npc.playAnimation(PRESENTING_ANIMATION);
     await activeWorld.ticks(1);
     npc.transformInto(PRYSIN);
     npc.playAnimation(PRESENTED_ANIMATION);
     player.playAnimation(RECEIVING_ANIMATION);
     player.playGraphics(GLINT);
-    await activeWorld.ticks(1);
+    player.playSound(SWORD_SOUND);
     npc.resumeWandering();
     return true;
 };
