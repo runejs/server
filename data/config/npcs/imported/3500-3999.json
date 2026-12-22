@@ -2839,7 +2839,8 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Kalphite Soldier\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 85; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Ensouled kalphite head, Brimstone key"
+        "drop_source": "OSRS wiki \"Kalphite Soldier\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 85; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Ensouled kalphite head, Brimstone key; the same items as tip.it's bestiary of late 2006, but for a few it lists and the wiki does not",
+        "respawn_time": 25
     },
     "rs:steel_dragon:3590": {
         "extends": "rs:steel_dragon_base",

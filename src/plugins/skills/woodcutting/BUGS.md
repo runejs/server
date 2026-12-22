@@ -68,7 +68,7 @@ drives the real client. What the old plugin got wrong, and what is fixed:
 - **Searching bird's nests** (`birds-nest.plugin.ts`): the nest is right-clicked in the inventory and "Search" chosen;
   the egg of its colour, a seed or a ring comes out and the nest is left empty in its slot. Nests, eggs, seeds and
   rings are defined in `data/config` (`items/skills/woodcutting.json`, `items/skills/farming.json`,
-  `items/equipment/rings.json`); seed and ring odds are calibrated to the 2006 tables' shape, not sourced exactly.
+  `items/equipment/rings.json`); seed and ring odds are the OSRS wiki's (the seeds' of 2005-2019).
 - **The Varrock sawmill** (`src/plugins/npcs/varrock/sawmill-operator.plugin.ts`): the operator (cache NPC 4250,
   defined in `data/config/npcs/varrock.json`, spawned at the lumber yard) cuts wood, oak, teak and mahogany planks
   for 100, 250, 500 and 1500 coins each, through the "Buy-plank" dialogue, as many as asked, held and affordable.

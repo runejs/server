@@ -2124,6 +2124,10 @@
   examine: "I don't think insect repellent will work..."
 - id: 1157 # Kalphite Guardian, wiki, by name
   examine: "I don't think insect repellent will work..."
+- id: 1158 # Kalphite Queen, 377
+  examine: "I don't think insect repellent will work..."
+- id: 1160 # Kalphite Queen, 377
+  examine: "I don't think insect repellent will work..."
 - id: 1161 # Kalphite Larva, wiki, by name
   examine: "I don't think insect repellent will work..."
 - id: 1162 # Timfraku, wiki, by name
@@ -2298,6 +2302,8 @@
   examine: "One of Rellekka's many citizens."
 - id: 1312 # Jennella, wiki, by name
   examine: "One of Rellekka's many citizens."
+- id: 1317 # Market Guard, 377
+  examine: "Keeps the stalls secure."
 - id: 1319 # Fox, wiki, by name
   examine: "Foxy."
 - id: 1320 # Bunny, wiki, by name

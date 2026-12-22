@@ -304,7 +304,8 @@ const chargeOrb =
 const bonesToBananas =
     (spell: UtilitySpell): buttonActionHandler =>
     ({ player }) => {
-        // Bones to Peaches is bought at the Mage Training Arena (not built): until then nothing, its 2006 line unknown
+        // Bones to Peaches is bought at the Mage Training Arena, which is not built.
+        // UNVERIFIED (MF-17): until it is bought nothing is said; no source has the refusal
         const unlock = (spell as UtilitySpell & { unlock?: string }).unlock;
         if (unlock && !player.savedMetadata[unlock]) {
             return;

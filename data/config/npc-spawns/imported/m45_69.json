@@ -3,70 +3,70 @@
         "npc": "rs:spinolyp:2894",
         "spawn_x": 2897,
         "spawn_y": 4441,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:suspicious_water:2895",
         "spawn_x": 2897,
         "spawn_y": 4446,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:suspicious_water:2893",
         "spawn_x": 2897,
         "spawn_y": 4451,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:spinolyp:2894",
         "spawn_x": 2898,
         "spawn_y": 4455,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:suspicious_water:2895",
         "spawn_x": 2899,
         "spawn_y": 4438,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:spinolyp",
         "spawn_x": 2899,
         "spawn_y": 4458,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:spinolyp:2894",
         "spawn_x": 2901,
         "spawn_y": 4436,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:suspicious_water:2895",
         "spawn_x": 2901,
         "spawn_y": 4461,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:spinolyp",
         "spawn_x": 2904,
         "spawn_y": 4463,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:suspicious_water:2893",
         "spawn_x": 2906,
         "spawn_y": 4433,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -80,14 +80,14 @@
         "npc": "rs:suspicious_water",
         "spawn_x": 2908,
         "spawn_y": 4464,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:spinolyp:2894",
         "spawn_x": 2910,
         "spawn_y": 4433,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -101,7 +101,7 @@
         "npc": "rs:suspicious_water:2895",
         "spawn_x": 2912,
         "spawn_y": 4465,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -115,84 +115,84 @@
         "npc": "rs:suspicious_water:2895",
         "spawn_x": 2915,
         "spawn_y": 4433,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:spinolyp:2894",
         "spawn_x": 2916,
         "spawn_y": 4464,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:suspicious_water:2893",
         "spawn_x": 2918,
         "spawn_y": 4433,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:spinolyp",
         "spawn_x": 2919,
         "spawn_y": 4463,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:suspicious_water",
         "spawn_x": 2922,
         "spawn_y": 4463,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:spinolyp:2896",
         "spawn_x": 2925,
         "spawn_y": 4436,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:spinolyp:2896",
         "spawn_x": 2926,
         "spawn_y": 4459,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:spinolyp",
         "spawn_x": 2928,
         "spawn_y": 4456,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:suspicious_water:2893",
         "spawn_x": 2930,
         "spawn_y": 4440,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:suspicious_water:2895",
         "spawn_x": 2930,
         "spawn_y": 4446,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:suspicious_water:2895",
         "spawn_x": 2930,
         "spawn_y": 4450,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:suspicious_water",
         "spawn_x": 2930,
         "spawn_y": 4453,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     }
 ]

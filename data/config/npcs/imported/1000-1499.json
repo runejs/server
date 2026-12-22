@@ -18621,7 +18621,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Kalphite Worker\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 28; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Ensouled kalphite head, Brimstone key"
+        "drop_source": "OSRS wiki \"Kalphite Worker\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 28; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Ensouled kalphite head, Brimstone key; the same items as tip.it's bestiary of late 2006, but for a few it lists and the wiki does not"
     },
     "rs:kalphite_soldier": {
         "cache": {
@@ -18937,7 +18937,9 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Kalphite Soldier\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 85; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Ensouled kalphite head, Brimstone key"
+        "drop_source": "OSRS wiki \"Kalphite Soldier\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 85; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Ensouled kalphite head, Brimstone key; the same items as tip.it's bestiary of late 2006, but for a few it lists and the wiki does not",
+        "respawn_time": 25,
+        "___unverified": "UNVERIFIED (CB-20): the respawn time is the Kalphite Worker's. A recording of one killed would settle it"
     },
     "rs:kalphite_guardian": {
         "cache": {
@@ -19355,7 +19357,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Kalphite Guardian\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 141; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Ensouled kalphite head, Brimstone key"
+        "drop_source": "OSRS wiki \"Kalphite Guardian\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 141; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Ensouled kalphite head, Brimstone key; the same items as tip.it's bestiary of late 2006, but for a few it lists and the wiki does not"
     },
     "rs:kalphite_worker:1156": {
         "cache": {
@@ -19680,7 +19682,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Kalphite Worker\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 28; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Ensouled kalphite head, Brimstone key"
+        "drop_source": "OSRS wiki \"Kalphite Worker\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 28; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Ensouled kalphite head, Brimstone key; the same items as tip.it's bestiary of late 2006, but for a few it lists and the wiki does not"
     },
     "rs:kalphite_guardian:1157": {
         "cache": {
@@ -20098,10 +20100,10 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Kalphite Guardian\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 141; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Ensouled kalphite head, Brimstone key"
+        "drop_source": "OSRS wiki \"Kalphite Guardian\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 141; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Ensouled kalphite head, Brimstone key; the same items as tip.it's bestiary of late 2006, but for a few it lists and the wiki does not"
     },
     "rs:kalphite_queen": {
-        "___unverified": "UNVERIFIED (NS-61b): the respawn, 50 ticks, is OSRS's. A 2005-07 video of two kills would settle it.",
+        "___unverified": "UNVERIFIED (CB-18): the shares are Lost City's, rounded from that log. A longer log of 2005-07 would settle them",
         "cache": {
             "name": "Kalphite Queen",
             "models": [3850],
@@ -20189,7 +20191,133 @@
                 "defend": 565,
                 "death": 564
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:rune_chainbody",
+                "frequency": "14/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lava_battlestaff",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_warhammer",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_axe",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_spear",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_arrow",
+                "frequency": "10/128",
+                "amount": 500,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_arrow",
+                "frequency": "3/128",
+                "amount": 1,
+                "amountMax": 335,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_arrow",
+                "frequency": "2/128",
+                "amount": 100,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:oyster_pearls:noted",
+                "frequency": "3/128",
+                "amount": 40,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "20/128",
+                "amount": 19,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "14/128",
+                "amount": 75,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "10/128",
+                "amount": 600,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "5/128",
+                "amount": 20,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "3/128",
+                "amount": 30,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:wine_of_zamorak:noted",
+                "frequency": "10/128",
+                "amount": 20,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:amulet_of_power",
+                "frequency": "7/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lobster",
+                "frequency": "2/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "table": "rs:rare_drop_table",
+                "frequency": "7/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_chainbody:3140",
+                "frequency": "1/128",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:kq_head",
+                "frequency": "1/128",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:dragon_2h_sword",
+                "frequency": "1/256",
+                "amount": 1
+            }
+        ],
+        "drop_source": "Lost City 377 \"drop_tables/scripts/kalphite_queen.rs2\", from a log of 201 kills of 2006 (RuneHQ and RuneScape Community, archived April and May 2006), all its items in tip.it's bestiary of 12 October 2006; the rare drop table for its gem table, as the log has javelins and coins only that table gives; the dragon chainbody and the head 1/128 and the dragon 2h sword 1/256 of the OSRS wiki (2014); no treasure trails. tip.it's dragon bones (5) and sharks (4) left out: no source says how often"
     },
     "rs:kalphite_queen:1159": {
         "cache": {
@@ -20294,7 +20422,134 @@
                 "defend": 554,
                 "death": 553
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:rune_chainbody",
+                "frequency": "14/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lava_battlestaff",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_warhammer",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_axe",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_spear",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_arrow",
+                "frequency": "10/128",
+                "amount": 500,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_arrow",
+                "frequency": "3/128",
+                "amount": 1,
+                "amountMax": 335,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_arrow",
+                "frequency": "2/128",
+                "amount": 100,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:oyster_pearls:noted",
+                "frequency": "3/128",
+                "amount": 40,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "20/128",
+                "amount": 19,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "14/128",
+                "amount": 75,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "10/128",
+                "amount": 600,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "5/128",
+                "amount": 20,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "3/128",
+                "amount": 30,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:wine_of_zamorak:noted",
+                "frequency": "10/128",
+                "amount": 20,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:amulet_of_power",
+                "frequency": "7/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lobster",
+                "frequency": "2/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "table": "rs:rare_drop_table",
+                "frequency": "7/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_chainbody:3140",
+                "frequency": "1/128",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:kq_head",
+                "frequency": "1/128",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:dragon_2h_sword",
+                "frequency": "1/256",
+                "amount": 1
+            }
+        ],
+        "drop_source": "Lost City 377 \"drop_tables/scripts/kalphite_queen.rs2\", from a log of 201 kills of 2006 (RuneHQ and RuneScape Community, archived April and May 2006), all its items in tip.it's bestiary of 12 October 2006; the rare drop table for its gem table, as the log has javelins and coins only that table gives; the dragon chainbody and the head 1/128 and the dragon 2h sword 1/256 of the OSRS wiki (2014); no treasure trails. tip.it's dragon bones (5) and sharks (4) left out: no source says how often",
+        "___unverified": "UNVERIFIED (CB-18): the shares are Lost City's, rounded from that log. A longer log of 2005-07 would settle them"
     },
     "rs:kalphite_larva": {
         "cache": {

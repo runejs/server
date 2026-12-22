@@ -8723,7 +8723,160 @@
                 "death": 347
             }
         },
-        "block_walk": "none"
+        "block_walk": "none",
+        "drop_table": [
+            {
+                "itemKey": "rs:dragon_2h_sword",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:air_rune",
+                "frequency": "10/128",
+                "amount": 500,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "10/128",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "10/128",
+                "amount": 100,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "10/128",
+                "amount": 30,
+                "amountMax": 40,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_dart",
+                "frequency": "10/128",
+                "amount": 400,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_arrow",
+                "frequency": "10/128",
+                "amount": 200,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_arrow",
+                "frequency": "11/128",
+                "amount": 500,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "8/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:strange_fruit",
+                "frequency": "13/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:antipoison_4",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:weapon_poison",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "4/128",
+                "amount": 100,
+                "amountMax": 3000,
+                "group": "main"
+            },
+            {
+                "table": "rs:rare_drop_table",
+                "frequency": "8/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "3/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:meat_pizza:0",
+                "frequency": "1/10",
+                "amount": 3,
+                "group": "lesser"
+            },
+            {
+                "itemKey": "rs:bones_babydragon",
+                "frequency": "1/10",
+                "amount": 2,
+                "group": "lesser"
+            },
+            {
+                "itemKey": "rs:bones_bat",
+                "frequency": "1/10",
+                "amount": 5,
+                "group": "lesser"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "1/10",
+                "amount": 3,
+                "group": "lesser"
+            },
+            {
+                "itemKey": "rs:bones",
+                "frequency": "1/10",
+                "amount": 4,
+                "group": "lesser"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/10",
+                "amount": 1,
+                "group": "lesser"
+            },
+            {
+                "itemKey": "rs:super_defence_4",
+                "frequency": "1/10",
+                "amount": 1,
+                "group": "lesser"
+            },
+            {
+                "itemKey": "rs:attack_potion_4",
+                "frequency": "1/10",
+                "amount": 1,
+                "group": "lesser"
+            },
+            {
+                "itemKey": "rs:strength_potion_4",
+                "frequency": "1/10",
+                "amount": 1,
+                "group": "lesser"
+            },
+            {
+                "itemKey": "rs:tuna",
+                "frequency": "1/10",
+                "amount": 5,
+                "group": "lesser"
+            }
+        ],
+        "drop_source": "two lists, one drop from each, as only it had (the RuneScape wiki, January 2008); the items and amounts of tip.it's bestiary of 12 October 2006, at the shares of the OSRS wiki's page of 12 January 2024, before the rework of 7 February 2024",
+        "___unverified": "UNVERIFIED (CB-19): the shares are OSRS's of 2024; the iron arrows have that table's dragon dagger's place, which no page of 2006 or 2008 lists, and one herb falls at a time. A drop log of 2005-07 would settle them"
     },
     "rs:killerwatt": {
         "cache": {
@@ -16889,7 +17042,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Giant Mole\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 230; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Immaculate mole skin, Brimstone key, Long bone, Baby Mole, Curved bone"
+        "drop_source": "OSRS wiki \"Giant Mole\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 230; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Immaculate mole skin, Brimstone key, Long bone, Baby Mole, Curved bone; the same items as tip.it's bestiary of late 2006, but for a few it lists and the wiki does not"
     },
     "rs:baby_mole": {
         "cache": {

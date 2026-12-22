@@ -905,6 +905,7 @@
                     "attack_type": "ranged",
                     "animation": 2075,
                     "attack_range": 8,
+                    "sound_radius": 5,
                     "projectile": {
                         "travel": 27,
                         "profile": {
