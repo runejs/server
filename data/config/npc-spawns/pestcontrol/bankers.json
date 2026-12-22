@@ -4,13 +4,15 @@
         "spawn_x": 2665,
         "spawn_y": 2651,
         "movement_radius": 0,
-        "face": "NORTH"
+        "face": "NORTH",
+        "___unverified": "UNVERIFIED (WS-31): a banker beside Lost City 377's two squires, from a 2021 hand-made list. A 2006 picture or video of the Void Knights' Outpost bank would settle it."
     },
     {
         "npc": "rs:banker",
         "spawn_x": 2667,
         "spawn_y": 2651,
         "movement_radius": 0,
-        "face": "NORTH"
+        "face": "NORTH",
+        "___unverified": "UNVERIFIED (WS-31): a banker beside Lost City 377's two squires, from a 2021 hand-made list. A 2006 picture or video of the Void Knights' Outpost bank would settle it."
     }
 ]

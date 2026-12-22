@@ -3,12 +3,14 @@
         "npc": "rs:master_smithing_tutor",
         "spawn_x": 3187,
         "spawn_y": 3423,
-        "movement_radius": 3
+        "movement_radius": 3,
+        "___unverified": "UNVERIFIED (WS-31): OSRS has the smithing tutor a tile east, at 3188,3423; Lost City 377 (May 2006) has none, and no dated 2006 source gives the tile."
     },
     {
         "npc": "rs:sawmill_operator",
         "spawn_x": 3302,
         "spawn_y": 3492,
-        "movement_radius": 1
+        "movement_radius": 1,
+        "___unverified": "UNVERIFIED (WS-31): OSRS has the operator on this tile; Lost City 377 (May 2006) does not place this NPC, and no dated 2006 source gives the tile."
     }
 ]

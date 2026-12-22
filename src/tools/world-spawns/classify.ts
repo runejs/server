@@ -89,6 +89,8 @@ export const MOVED_BY_2006: readonly {
     becomes?: number;
     wander?: number;
     source: string;
+    /** What is not proven about it, carried into the spawn file as its `___unverified` note. */
+    unverified?: string;
 }[] = [
     {
         id: 458,
@@ -116,6 +118,16 @@ export const MOVED_BY_2006: readonly {
         to: { x: 3111, y: 3367, level: 2 },
         wander: 0,
         source: "Ernest the Chicken, reworked 20 February 2006: Professor Oddenstein stands at his machine (2009scape's npc_spawns.json)",
+    },
+    {
+        // Where the source has him, the middle of the field he roams, with the range the recordings show
+        id: 2024,
+        from: { x: 3565, y: 3288, level: 0 },
+        to: { x: 3565, y: 3288, level: 0 },
+        wander: 13,
+        source: 'the Strange Old Man roams the Barrows mounds: 522 sightings on 128 tiles, x 3553-3577, y 3275-3298, in OSRS recordings 86, 1764, 1885, 3275 and 3276; RuneScape Wiki, 17 September 2007: "can be found digging in the Barrows mounds"',
+        unverified:
+            "UNVERIFIED (NS-76): that he roams all the Barrows mounds is OSRS's recordings; no 2006 source gives his tile or range. A 2005-07 video would settle it.",
     },
 ];
 
@@ -240,7 +252,7 @@ export const ADDED_BY_2006: readonly {
 /** A placement where the game had it by 2006: moved if MOVED_BY_2006 says so, with the source; as it is otherwise. */
 export const placedBy2006 = <P extends { id: number; x: number; y: number; level: number }>(
     placement: P,
-): P & { movedBy?: string; was?: number; wander?: number } => {
+): P & { movedBy?: string; was?: number; wander?: number; unverified?: string } => {
     const move = MOVED_BY_2006.find(
         ({ id, from }) => id === placement.id && from.x === placement.x && from.y === placement.y && from.level === placement.level,
     );
@@ -253,6 +265,7 @@ export const placedBy2006 = <P extends { id: number; x: number; y: number; level
         movedBy: move.source,
         ...(move.becomes !== undefined ? { id: move.becomes, was: placement.id } : {}),
         ...(move.wander !== undefined ? { wander: move.wander } : {}),
+        ...(move.unverified !== undefined ? { unverified: move.unverified } : {}),
     };
 };
 

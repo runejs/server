@@ -66,7 +66,7 @@ interface HandSpawn {
     level: number;
 }
 
-type SourcedPlacement = Placement & { movedBy?: string; was?: number; addedBy?: string; wander?: number };
+type SourcedPlacement = Placement & { movedBy?: string; was?: number; addedBy?: string; wander?: number; unverified?: string };
 
 const readSpawnFiles = (dir: string, skip: string): NpcSpawnConfiguration[] =>
     readdirSync(dir).flatMap(name => {
@@ -271,7 +271,7 @@ const main = async (): Promise<void> => {
     const imported = rows.filter(row => !row.exclusion && row.key);
     const bySquare = new Map<string, NpcSpawnConfiguration[]>();
     for (const row of imported) {
-        const { x, y, level, square } = row.placement;
+        const { x, y, level, square, unverified } = row.placement;
         const spawns = bySquare.get(square) ?? [];
         spawns.push({
             npc: row.key!,
@@ -280,6 +280,7 @@ const main = async (): Promise<void> => {
             ...(level ? { spawn_level: level } : {}),
             movement_radius: row.wander,
             face: 'SOUTH',
+            ...(unverified ? { ___unverified: unverified } : {}),
         });
         bySquare.set(square, spawns);
     }
@@ -417,7 +418,7 @@ const reviewReport = (rows: Row[], summary: string, unused: string[], source: st
         rows.filter(row => row.placement.addedBy),
     );
     add(
-        'imported where the game had moved them by 2006 (MOVED_BY_2006, each with its source)',
+        'imported where, or as widely wandering as, the game had them by 2006 (MOVED_BY_2006, each with its source)',
         rows.filter(row => !row.exclusion && row.placement.movedBy),
     );
     add(
