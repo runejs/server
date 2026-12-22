@@ -11,7 +11,7 @@ import type { Rock } from './rocks';
 const rollLevel = (level: number): number => Math.min(level, 99);
 
 /** One roll for ore at this Mining level: the rock's `stat_random` odds. The pickaxe plays no part in it. */
-export const rollOre = (rock: Rock, level: number): boolean => statRandom(rollLevel(level), rock.odds[0], rock.odds[1]);
+export const rollOre = (rock: Pick<Rock, 'odds'>, level: number): boolean => statRandom(rollLevel(level), rock.odds[0], rock.odds[1]);
 
 /** The gem rock's odds, tripled by a charged amulet of glory on a members' world (`get_ore_gem_rock`). */
 export const gemRockOdds = (rock: Rock, chargedGlory: boolean): [number, number] =>

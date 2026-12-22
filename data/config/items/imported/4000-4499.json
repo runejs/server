@@ -396,6 +396,14 @@
         }
     },
     "rs:monkey_nuts": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 4
+                }
+            }
+        },
         "cache": {
             "name": "Monkey nuts",
             "value": 3,
@@ -418,6 +426,14 @@
         }
     },
     "rs:monkey_bar": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 5
+                }
+            }
+        },
         "cache": {
             "name": "Monkey bar",
             "value": 50,
@@ -7974,6 +7990,14 @@
         }
     },
     "rs:cooked_chicken": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 1
+                }
+            }
+        },
         "cache": {
             "name": "Cooked chicken",
             "value": 4,
@@ -13983,6 +14007,15 @@
         }
     },
     "rs:white_pearl": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "replaced_by": "rs:white_pearl_seed",
+                "skills": {
+                    "hitpoints": 2
+                }
+            }
+        },
         "cache": {
             "name": "White pearl",
             "members": true,

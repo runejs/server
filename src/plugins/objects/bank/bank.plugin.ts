@@ -1,9 +1,10 @@
 import type { buttonActionHandler } from '@engine/action/pipe/button.action';
-import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
+import type { ItemInteractionAction, itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { widgets } from '@engine/config/config-handler';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
+import { amountOptions, withItemAmount } from '@engine/world/actor/player/item-amount';
 import type { Player } from '@engine/world/actor/player/player';
 import { objectIds } from '@engine/world/config/object-ids';
 import { widgetScripts } from '@engine/world/config/widget';
@@ -42,12 +43,17 @@ export const openPinSettings: objectInteractionActionHandler = ({ player }) => {
     });
 };
 
-export const depositItem: itemInteractionActionHandler = details => {
-    // Check if player might be spawning widget client-side
-    if (!details.player.interfaceState.findWidget(widgets.bank.screenWidget.widgetId)) {
-        return;
-    }
+export const depositItem: itemInteractionActionHandler = details =>
+    withItemAmount(details.player, details.option, amount => {
+        // Check if player might be spawning widget client-side
+        if (details.player.interfaceState.findWidget(widgets.bank.screenWidget.widgetId)) {
+            depositToBank(details, amount);
+            updateBankingInterface(details.player);
+        }
+    });
 
+/** Moves up to `amount` of the clicked item from the inventory to the bank: from the bank's screen or a deposit box. */
+export const depositToBank = (details: ItemInteractionAction, amount: number): void => {
     // Check if the player has the item
     if (!details.player.hasItemInInventory(details.itemId)) {
         return;
@@ -59,29 +65,6 @@ export const depositItem: itemInteractionActionHandler = details => {
         itemIdToAdd = fromNoteId;
     }
 
-    let countToRemove: number;
-    switch (details.option) {
-        case 'deposit-1':
-            // Deposit 1
-            countToRemove = 1;
-            break;
-        case 'deposit-5':
-            // Deposit 5
-            countToRemove = 5;
-            break;
-        case 'deposit-10':
-            // Deposit 10
-            countToRemove = 10;
-            break;
-        case 'deposit-all':
-            // Deposit all
-            countToRemove = -1;
-            break;
-        default:
-            // Should never happen
-            throw new Error('Unhandled option in banking plugin: ' + details.option);
-    }
-
     const playerInventory = details.player.inventory;
     const playerBank = details.player.bank;
 
@@ -89,8 +72,7 @@ export const depositItem: itemInteractionActionHandler = details => {
     // the same data; never mixed with others of its id, never noted.
     const clicked = playerInventory.items[details.itemSlot];
     if (clicked?.itemId === details.itemId && cleanData(clicked.data)) {
-        moveSameStacks(playerInventory, playerBank, clicked, countToRemove, details.player);
-        updateBankingInterface(details.player);
+        moveSameStacks(playerInventory, playerBank, clicked, amount, details.player);
         return;
     }
 
@@ -110,9 +92,7 @@ export const depositItem: itemInteractionActionHandler = details => {
 
         itemAmount += item.amount;
     });
-    if (countToRemove === -1 || countToRemove > itemAmount) {
-        countToRemove = itemAmount;
-    }
+    const countToRemove = Math.min(amount, itemAmount);
 
     if (!playerBank.canFit({ itemId: itemIdToAdd, amount: countToRemove }, true)) {
         details.player.sendMessage('Your bank is full.');
@@ -125,10 +105,12 @@ export const depositItem: itemInteractionActionHandler = details => {
     };
 
     playerBank.addStacking(itemToAdd);
-    updateBankingInterface(details.player);
 };
 
-export const withdrawItem: itemInteractionActionHandler = details => {
+export const withdrawItem: itemInteractionActionHandler = details =>
+    withItemAmount(details.player, details.option, amount => withdraw(details, amount));
+
+const withdraw = (details: ItemInteractionAction, amount: number): void => {
     // Check if player might be spawning widget client-side
     if (!details.player.interfaceState.findWidget(widgets.bank.screenWidget.widgetId)) {
         return;
@@ -152,29 +134,6 @@ export const withdrawItem: itemInteractionActionHandler = details => {
         }
     }
 
-    let countToRemove: number;
-    switch (details.option) {
-        case 'withdraw-1':
-            // Withdraw 1
-            countToRemove = 1;
-            break;
-        case 'withdraw-5':
-            // Withdraw 5
-            countToRemove = 5;
-            break;
-        case 'withdraw-10':
-            // Withdraw 10
-            countToRemove = 10;
-            break;
-        case 'withdraw-all':
-            // Withdraw all
-            countToRemove = -1;
-            break;
-        default:
-            // Should never happen
-            throw new Error('Unhandled option in banking plugin: ' + details.option);
-    }
-
     const playerBank = details.player.bank;
     const playerInventory = details.player.inventory;
 
@@ -183,7 +142,7 @@ export const withdrawItem: itemInteractionActionHandler = details => {
         if (details.player.settings.bankWithdrawNoteMode) {
             details.player.sendMessage('This item can not be withdrawn as a note.');
         }
-        moveSameStacks(playerBank, playerInventory, clicked, countToRemove, details.player);
+        moveSameStacks(playerBank, playerInventory, clicked, amount, details.player);
         updateBankingInterface(details.player);
         return;
     }
@@ -197,9 +156,7 @@ export const withdrawItem: itemInteractionActionHandler = details => {
     }
 
     const itemAmount = itemInBank.amount;
-    if (countToRemove === -1 || countToRemove > itemAmount) {
-        countToRemove = itemAmount;
-    }
+    let countToRemove = Math.min(amount, itemAmount);
 
     if (!stackable) {
         const slots = playerInventory.getOpenSlotCount();
@@ -229,11 +186,11 @@ export const withdrawItem: itemInteractionActionHandler = details => {
 };
 
 /**
- * Moves up to `count` (-1: all) of a stack that carries data, and of the stacks carrying the same, from one container
+ * Moves up to `count` of a stack that carries data, and of the stacks carrying the same, from one container
  * to the other. Into the bank they stack; into the pack each takes a slot, as items with data never stack there.
  */
 const moveSameStacks = (from: ItemContainer, to: ItemContainer, like: Item, count: number, player: Player): void => {
-    let left = count === -1 ? Number.MAX_SAFE_INTEGER : count;
+    let left = count;
     const toBank = to === player.bank;
     for (let slot = 0; slot < from.size && left > 0; slot++) {
         const stack = from.items[slot];
@@ -460,13 +417,13 @@ export default {
         {
             type: 'item_interaction',
             widgets: widgets.bank.tabWidget,
-            options: ['deposit-1', 'deposit-5', 'deposit-10', 'deposit-all'],
+            options: amountOptions('deposit'),
             handler: depositItem,
         },
         {
             type: 'item_interaction',
             widgets: widgets.bank.screenWidget,
-            options: ['withdraw-1', 'withdraw-5', 'withdraw-10', 'withdraw-all'],
+            options: amountOptions('withdraw'),
             handler: withdrawItem,
         },
         {
