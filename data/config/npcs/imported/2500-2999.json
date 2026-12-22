@@ -5931,7 +5931,7 @@
             "options": [null, "Attack", null, null, null],
             "colours": [[25238, 6674], [8741, 1569], [6798, 5921], [43072, 4550]]
         },
-        "___unverified": "UNVERIFIED (MF-59): no source has what the prisoners do: they hold no weapon in the 435, so they punch, and they pick no fights. A video of the jail would settle it.",
+        "___unverified": "UNVERIFIED (MF-59): that they punch: they hold no weapon in the 435. A video of the jail would settle it.",
         "killable": true,
         "respawn_time": 100,
         "skills": {
@@ -5958,93 +5958,18 @@
                 "attack": 2566,
                 "defend": 516,
                 "death": 512
-            }
+            },
+            "aggressive": true,
+            "aggression_radius": 5
         },
         "drop_table": [
             {
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:mind_rune",
-                "frequency": "3/128",
-                "amount": 9,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:water_rune",
-                "frequency": "2/128",
-                "amount": 6,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:earth_rune",
-                "frequency": "2/128",
-                "amount": 5,
-                "group": "main"
-            },
-            {
-                "table": "rs:herb_drop_table",
-                "frequency": "13/128",
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "12/128",
-                "amount": 5,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "3/128",
-                "amount": 15,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "1/128",
-                "amount": 25,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rope",
-                "frequency": "40/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:fishing_bait",
-                "frequency": "6/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:copper_ore",
-                "frequency": "2/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:bronze_med_helm",
-                "frequency": "2/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:knife",
-                "frequency": "1/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:cabbage",
-                "frequency": "1/128",
-                "amount": 1,
-                "group": "main"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/mugger.rs2\" [ai_queue3,mugger]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Mugger\": the one in Port Sarim's jail only drops bones"
     },
     "rs:black_knight:2698": {
         "cache": {
@@ -6061,7 +5986,7 @@
             "options": [null, "Attack", null, null, null],
             "colours": [[70, 24], [5532, 10508], [41, 10508], [61, 24], [57, 24]]
         },
-        "___unverified": "UNVERIFIED (MF-59): no source has what the prisoners do: they hold no weapon in the 435, so they punch, and they pick no fights. A video of the jail would settle it.",
+        "___unverified": "UNVERIFIED (MF-59): that they punch: they hold no weapon in the 435. A video of the jail would settle it. Whether he attacks first \"varies\" on the OSRS wiki: here he does not.",
         "extends": "rs:black_knight_base",
         "animations": {
             "attack": 422,
@@ -6080,145 +6005,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:iron_sword",
-                "frequency": "4/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:iron_full_helm",
-                "frequency": "2/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:steel_mace",
-                "frequency": "1/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:mithril_arrow",
-                "frequency": "4/128",
-                "amount": 3,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:body_rune",
-                "frequency": "3/128",
-                "amount": 9,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:chaos_rune",
-                "frequency": "3/128",
-                "amount": 6,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:earth_rune",
-                "frequency": "3/128",
-                "amount": 10,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:death_rune",
-                "frequency": "2/128",
-                "amount": 2,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:law_rune",
-                "frequency": "2/128",
-                "amount": 3,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:cosmic_rune",
-                "frequency": "1/128",
-                "amount": 7,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:mind_rune",
-                "frequency": "1/128",
-                "amount": 2,
-                "group": "main"
-            },
-            {
-                "table": "rs:herb_drop_table",
-                "frequency": "3/128",
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:steel_bar",
-                "frequency": "6/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:tin_ore",
-                "frequency": "1/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:pot_of_flour",
-                "frequency": "1/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "21/128",
-                "amount": 35,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "14/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "11/128",
-                "amount": 6,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "10/128",
-                "amount": 58,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "9/128",
-                "amount": 12,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "2/128",
-                "amount": 80,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:bread",
-                "frequency": "1/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "table": "rs:gem_drop_table",
-                "frequency": "3/128",
-                "group": "main"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/black_knight.rs2\" [ai_queue3,black_knight] → [label,black_knight_drops]; members"
+        "drop_source": "OSRS wiki \"Black Knight\": the one in Port Sarim's jail only drops bones"
     },
     "rs:guard:2699": {
         "cache": {
