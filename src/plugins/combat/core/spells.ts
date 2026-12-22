@@ -8,6 +8,27 @@ import { wieldedWeapon } from './weapons';
 /**
  * A combat spell of the standard spellbook, as `data/config/combat-spells.json` writes it.
  */
+/**
+ * A drain that comes with a hit, by a constant plus a percentage of the target's base level. It waits for the stat to come back
+ * unless `when` says otherwise: `always`, as Saradomin Strike takes its prayer point on every hit (Jagex's Mod Ash, on the OSRS
+ * wiki's page of it), or `at_base`, as Claws of Guthix and Flames of Zamorak did nothing to a boosted level either until the
+ * update of 10 January 2007.
+ *
+ * `monsters` is false when only a player's cast drains: 19 Saradomin Strikes and five Claws of Guthix by monsters (OSRS
+ * recordings 801, 1149, 1768, 1862, 3344 and 4155) lowered nothing, where their Flames did each time Magic had come back (801, 1463).
+ *
+ * `line` is what a player whose stat it lowers is told, in the tick of the cast (801, 1463, 3344). Flames of Zamorak's is on film
+ * in 2006 too (YouTube, NT74s7nJwAo at 7:20, 9 December); Claws of Guthix's is Lost City 377's (claws_of_guthix.rs2).
+ */
+export interface DrainOnHit {
+    skill: SkillName;
+    constant: number;
+    percent: number;
+    when?: 'always' | 'at_base';
+    monsters?: false;
+    line?: string;
+}
+
 export interface CombatSpell {
     key: string;
     name: string;
@@ -35,9 +56,8 @@ export interface CombatSpell {
     drain?: { skill: SkillName; constant: number; percent: number };
     // A binding: how many ticks the target is held for
     freeze?: number;
-    // A god spell's drain on a hit: the stat lowered, as a curse lowers it, but only while it is not already
-    // lowered and without refusing the cast when it is
-    drainOnHit?: { skill: SkillName; constant: number; percent: number };
+    // What a god spell or a Shadow spell lowers on a hit, without refusing the cast when it cannot
+    drainOnHit?: DrainOnHit;
     // The staff it must be cast with, and what the player is told without it
     staff?: { items: string[]; message: string };
     // Only the undead can be struck by it (Crumble Undead)
