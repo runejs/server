@@ -4,6 +4,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { readJournal, talkThrough } from './talk';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
 
 /**
  * Rune Mysteries played through the client, as 2004scape's scripts have it: the Duke's talisman, Sedridor's package,
@@ -31,13 +32,16 @@ describe('Rune Mysteries', () => {
     };
     const talkTo = async (name: string, choices: string[] = []): Promise<string> => {
         const npc = (await player.look(6)).entities.find(entity => entity.type === 'npc' && entity.name === name)!;
-        await player.click(npc.ref, 'Talk-to');
+        // They wander, out of sight at times
+        await clickInView(player, time, npc.ref, 'Talk-to');
         return talkThrough(player, time, choices, 200);
     };
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: SEED, leaveOutNpcSpawns: [] });
-        scene.placePlayer({ at: BESIDE_DUKE });
+        // Strong enough for the mugger south of Aubury's shop (level 6; he goes for nobody over twice that) to leave them alone: he
+        // wanders in, as in 2006, and a hit closes a conversation, as it did then (OSRS recordings, Lost City 377)
+        scene.placePlayer({ at: BESIDE_DUKE, skills: { attack: 20, strength: 20, defence: 20, hitpoints: 20 } });
         ({ player, time } = await scene.begin());
     }, 240_000);
 
