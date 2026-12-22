@@ -11144,7 +11144,7 @@
                     },
                     "impact": 197,
                     "impact_height": 0,
-                    "impact_sound": 132,
+                    "sound": 132,
                     "miss_sound": 227,
                     "max_hit": 18
                 }

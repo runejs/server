@@ -10,6 +10,9 @@ import { Position } from '@engine/world/position';
  * LC names) and used up; a rope on a roped one gets "There's already a rope attached to this entrance." (a 2006
  * video); Climb-down on a roped entrance and Climb-up on the rope below move the player at once, no animation and no
  * arrive delay (a video LC cites).
+ *
+ * UNVERIFIED (CB-10): that the rope stays 200 ticks is Lost City 377's, credited to OSRS. A recording of one tied and
+ * left would settle it.
  */
 const ROPE = findItem('rs:rope')!.gameId;
 const ROPE_STAYS_TICKS = 200;

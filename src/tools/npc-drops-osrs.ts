@@ -22,6 +22,10 @@ import { OSRS_NAMES } from './slayer-levels';
  * without `--hand`, an NPC outside the imported files (a quest's or a boss's, kept as written).
  *
  * Written as four-space JSON; run `npx biome format --write` on the changed files after.
+ *
+ * UNVERIFIED (CB-1): every table this writes is the OSRS wiki's of the day it was fetched, not October 2006's; what a
+ * cache of 2006 lacks is left out, but the rates are today's. Wiki pages of 2005-07 list the items, and would settle
+ * those.
  */
 
 interface DropRow {
@@ -48,6 +52,16 @@ interface ItemRow {
     item_name: string;
     item_id?: string[];
 }
+
+/**
+ * The wiki's page of an NPC that shares its name with others, by our name and level: the wiki tells them apart by a place in
+ * brackets, which our cache does not have. The Rellekka warrior (1318), and Draynor's market guards (2236, and 2571 of the
+ * bank robbery).
+ */
+const PLACED_PAGES: Record<string, string> = {
+    'warrior|48': 'Warrior (Rellekka)',
+    'market guard|20': 'Market Guard (Draynor)',
+};
 
 // How this import's drop_source begins, so a rerun knows its own tables
 const OWN_SOURCE = 'OSRS wiki "';
@@ -307,7 +321,8 @@ export const importOsrsDrops = (
                 return null;
             }
             // By OSRS's spelling where our 2006 cache spells the name otherwise
-            return tableFor(OSRS_NAMES[cache.name.toLowerCase()] ?? cache.name, cache.combat_level, key);
+            const name = cache.name.toLowerCase();
+            return tableFor(PLACED_PAGES[`${name}|${cache.combat_level}`] ?? OSRS_NAMES[name] ?? cache.name, cache.combat_level, key);
         };
         const write = (key: string, target: Record<string, unknown>, found: { drops: DropTable[]; source: string } | null) => {
             if (!found) return;

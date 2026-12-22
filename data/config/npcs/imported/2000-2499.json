@@ -684,6 +684,7 @@
                     "attack_type": "ranged",
                     "animation": 2075,
                     "attack_range": 8,
+                    "sound_radius": 5,
                     "projectile": {
                         "travel": 27,
                         "profile": {
@@ -6137,7 +6138,15 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Market Guard (Draynor)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 20; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:gee": {
         "cache": {

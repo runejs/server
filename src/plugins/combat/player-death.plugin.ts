@@ -15,7 +15,7 @@ import { clearSkull, isSkulled } from './core/skull';
  * rules may keep everything (`dropItems: false`) or take the lost items for content (`onLost`).
  */
 const respawn: playerDeathActionHandler = ({ player, killer, rules }) => {
-    player.sendMessage('Oh dear, you are dead!');
+    player.sendMessage('Oh dear you are dead!');
     const jingle = jingleEvents.death();
     if (jingle) {
         player.music.jingle(jingle);

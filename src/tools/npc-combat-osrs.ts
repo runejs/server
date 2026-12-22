@@ -20,6 +20,7 @@ import { OSRS_NAMES } from './slayer-levels';
  *   defaults for a human (the unarmed punch, its block, the human death). Any other NPC without them is reported and
  *   not written: one that fights without moving would be worse than one that cannot be fought yet.
  * - Aggressive NPCs hunt within one tile, 2004scape's most common hunt range: the wiki does not give one.
+ *   UNVERIFIED (CB-2): that range is ours for every NPC imported here. Recordings of each would settle it.
  * - The bucket lost its one ranged defence when the wiki split it into light, standard and heavy (2024), so a snapshot
  *   from after that has none and every NPC would defend ranged at 0. `--ranged` reads the single value 2006 had from
  *   research's table of the wiki as of September 2021 (research/captures/configs, needs-source NS-62), by OSRS id.
@@ -185,6 +186,8 @@ interface CapturedAttack {
     impact_height?: number;
     // The sound the target hears as this attack is made, over the NPC's own attack sound (the abyssal guardian's ranged)
     sound?: number;
+    // How far around the NPC everyone hears the attack, where that is recorded, in place of the target alone
+    sound_radius?: number;
 }
 
 interface CapturedNpc {
@@ -233,7 +236,8 @@ const BLAMISH_SNAIL: CapturedNpc = {
 
 /**
  * A slayer monster's gaze or screech at a player without the item that protects them (LC 377 skill_slayer, #148): from
- * up to 5 tiles, flying as LC's player_projectile call has it, 32 high at the player (GUESS: LC marks every one TODO).
+ * up to 5 tiles, flying as LC's player_projectile call has it, 32 high at the player.
+ * UNVERIFIED (CB-4): the flight; LC marks every one TODO. A recording would settle it.
  */
 const gaze = (animation: number, travel: number, startHeight: number) =>
     ({
@@ -370,6 +374,8 @@ const CAPTURED: Record<string, CapturedNpc> = {
                 attack_type: 'ranged',
                 animation: 2075,
                 attack_range: 8,
+                // Recorded, 271 shots of 271: heard five tiles around him
+                sound_radius: 5,
                 projectile: {
                     travel: 27,
                     profile: { start_height: 39, end_height: 37, delay: 41, slope: 5, length: 5, offset: 11, step: 5 },
@@ -668,14 +674,17 @@ const CAPTURED: Record<string, CapturedNpc> = {
         attacks: [melee('stab', 2070)],
         defend: 2072,
         death: 2073,
-        // leech_suck in its attack tick (recorded, cap #3276), leech_hit, leech_death (plans/server/review/combat-npcs.md NF-BW-5)
+        // leech_suck in its attack tick (recorded, cap #3276), leech_hit, leech_death
+        // (plans/server/review/combat-npcs.md NF-BW-5)
         sounds: { attack: 604, defend: 603, death: 602 },
         always: true,
     },
     // Section 5: drafts from Jagex data, no recording existing. Sequence and spot anim ids are Jagex's names'
     // (gamevals 2327) where our cache has the same id and the animation fits our model; styles, max hits and speeds are
-    // the wiki's. GUESS marks what is borrowed. Thrown flights use the thrown-weapon profile (a guess: no projectile
-    // timing is known for any of them); weights where an NPC has two ways are equal (a guess) unless said
+    // the wiki's. Thrown flights use the thrown-weapon profile (no projectile timing is known for any of
+    // them); weights where an NPC has two ways are equal unless said.
+    // UNVERIFIED (CB-3): what is borrowed, here and where a champion, the roc or the sea troll queen says so, is ours.
+    // Recordings of them would settle it
     'imp champion': {
         attacks: [
             melee('stab', 2954),
@@ -834,7 +843,7 @@ const CAPTURED: Record<string, CapturedNpc> = {
     // The cockatrice and the basilisk, LC 377 skill_slayer (#148), slayer_monsters.npc: their melee at a player with a
     // mirror shield (the wiki's styles and max hits), and their gaze at one without, from up to 5 tiles (attackrange=5),
     // which slayer.plugin.ts makes the turn; the gaze's flight is LC's player_projectile call, marked "TODO: recheck
-    // this" there (GUESS). Same ids in our cache: cockatrice 1562/1560/1563, zap 75; basilisk 1546/1547/1548, zap 324
+    // this" there: UNVERIFIED (CB-4). Same ids in our cache: cockatrice 1562/1560/1563, zap 75; basilisk 1546/1547/1548, zap 324
     cockatrice: {
         attacks: [melee('stab', 1562), gaze(1562, 75, 23)],
         defend: 1560,
@@ -856,16 +865,18 @@ const CAPTURED: Record<string, CapturedNpc> = {
     // 100 to 146, a projectile's quarter so 25 -> 36; start 41, angle 15, progress 11, 46 + 5 a tile. Sounds by name:
     // arrowlaunch2 2693, gnome_hit 455, gnome_death 454. The wiki's styles, max hits and speeds (the capture's interval
     // of 4 fits all but the archer, which the wiki gives 6, kept); the reach of 6 is 2004scape's and LC 377's; the
-    // gnomes' equal weights GUESS
+    // gnomes' equal weights are ours: UNVERIFIED (CB-6), a longer recording would settle them
     gnome: { attacks: [melee('crush', 191), GNOME_ARROW], defend: 193, death: 196, sounds: GNOME_SOUNDS, always: true },
     'gnome troop': { attacks: [GNOME_ARROW], defend: 193, death: 196, sounds: GNOME_SOUNDS, always: true },
     'gnome archer': { attacks: [GNOME_ARROW], defend: 193, death: 196, sounds: GNOME_SOUNDS, always: true },
     // The Abyss's guardian (ours 2264, OSRS 2585): Jagex's abyssal_pyramid sequences, ours by id from its stand (2185
     // abyssal_pyramid_ready) and walk (2184), all on its skeleton (framemap 10): melee 2187, ranged 2186, block 2188,
     // death 2189. Its missile is spot anim 407 pyramid_attack, model 7463 beside the guardian's own 7462; flown with no
-    // launch graphic (GUESS: none has its name). The wiki's stab and ranged, max 11 both, every 4 ticks; equal weights
-    // and a reach of 7 (GUESS). Its sounds are Jagex's fourface_*: 236 its blow, 239 its missile, 238 hit, 237 death.
-    // Research's only recordings (r226) are not ported
+    // launch graphic (none has its name). The wiki's stab and ranged, max 11 both, every 4 ticks. Which it
+    // uses is world/abyss/guardian.plugin.ts's, so the weights here decide nothing. UNVERIFIED (CB-7): the reach of 7 and
+    // the missile's flight are ours; a recording would settle them. Its
+    // sounds are Jagex's fourface_*: 236 its blow, 239 its missile, 238 hit, 237 death. Research's only recordings
+    // (r226) are not ported
     'abyssal guardian': {
         attacks: [
             { ...melee('stab', 2187), sound: 236 },
@@ -896,7 +907,7 @@ const CAPTURED: Record<string, CapturedNpc> = {
         sounds: { attack: 441 },
     },
     // Remodelled before our build (29 Aug 2006): the updated demon's sequences, not the champions_lesserdemon_* made for
-    // the old model. GUESS: the fireball flies as Ahrim's Fire Wave does
+    // the old model. UNVERIFIED (CB-3): the fireball flies as Ahrim's Fire Wave does
     'lesser demon champion': {
         attacks: [
             melee('slash', 4680),
@@ -916,18 +927,18 @@ const CAPTURED: Record<string, CapturedNpc> = {
         death: 4677,
         sounds: { attack: 396, defend: 402, death: 401 },
     },
-    // GUESS, all of it: no champion sequence exists for our model (a human archer), so a human bow shot (426) and a
+    // UNVERIFIED (CB-3), all of it: no champion sequence exists for our model (a human archer), so a human bow shot (426) and a
     // bronze arrow (10), with a human's block and death
     'skeleton champion': {
         attacks: [{ style: 'ranged', attack_type: 'ranged', animation: 426, attack_range: 7, projectile: { travel: 10 } }],
         defend: 425,
         death: 836,
     },
-    // Mostly the headbutt, sometimes spores (GUESS: three to one, from the wiki's "occasionally"; a needs-source row).
-    // The spores fly (576, recorded r227 #86: 92 -> 124 in OSRS units so 23 -> 31, start 14, end 24 next to the target,
-    // angle 0, progress 64) with zygo_spore_cast_and_fire (1965), set in the configs. Its emerging from
-    // the fungus (3330 with 577/578) is not written. The adolescent (3346) has sounds of its own, 1960/1962/1961, set in
-    // its config (this table is by name, and both sizes share it)
+    // Mostly the headbutt, sometimes spores (three to one: UNVERIFIED (NS-10), from the wiki's "occasionally"; a longer
+    // recording would settle it). The spores fly (576, recorded r227 #86: 92 -> 124 in OSRS units so 23 -> 31, start
+    // 14, end 24 next to the target, angle 0, progress 64) with zygo_spore_cast_and_fire (1965), set in the configs.
+    // Its emerging from the fungus (3330 with 577/578) is not written. The adolescent (3346) has sounds of its own,
+    // 1960/1962/1961, set in its config (this table is by name, and both sizes share it)
     zygomite: {
         attacks: [
             melee('magic', 3326, 3),
@@ -948,8 +959,8 @@ const CAPTURED: Record<string, CapturedNpc> = {
         death: 3327,
         sounds: { attack: 1968, defend: 1970, death: 1969 },
     },
-    // Peck, wing buffet and rock (GUESS: equally). Not written: the buffet's knockback and stun, and the rock's being
-    // dodged (it is aimed at a tile in OSRS; here at the player). GUESS: the rock flies as a thrown weapon does
+    // Peck, wing buffet and rock, equally: UNVERIFIED (CB-3). Not written: the buffet's knockback and stun, and the rock's being
+    // dodged (it is aimed at a tile in OSRS; here at the player). UNVERIFIED (CB-3): the rock flies as a thrown weapon does
     'giant roc': {
         attacks: [
             melee('crush', 5024),
@@ -967,9 +978,10 @@ const CAPTURED: Record<string, CapturedNpc> = {
         death: 5027,
         sounds: { attack: 3195, defend: 3194, death: 3192 },
     },
-    // Her spell "more often" than her blow (GUESS: two to one). No graphics of hers exist and the wiki likens the spell
-    // to Water Wave, so GUESS: Water Wave's (161 cast, 162 flight, 163 impact), flying as Dagannoth Prime's 162 does.
-    // The prayer she drains from one who stands off with a protection prayer on is not written
+    // Her spell "more often" than her blow (two to one: UNVERIFIED (CB-3)). No graphics of hers exist and the wiki
+    // likens the spell to Water Wave, so UNVERIFIED (CB-3): Water Wave's (161 cast, 162 flight, 163 impact), flying as
+    // Dagannoth Prime's 162 does. The prayer she drains from one who stands off with a protection prayer on is not
+    // written
     'sea troll queen': {
         attacks: [
             melee('crush', 3991),

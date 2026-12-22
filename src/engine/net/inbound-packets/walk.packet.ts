@@ -9,9 +9,9 @@ const walkPacket = (player: Player, packet: PacketData) => {
         size -= 14;
     }
 
-    // Held by a binding spell: the game says so on every attempt
+    // Held by a binding spell or the like: the game says so on every attempt
     if (player.isFrozen()) {
-        player.sendMessage('A magical force stops you from moving.');
+        player.sendMessage(player.frozenLine);
         return;
     }
     // Check if player can move and isn't delayed
