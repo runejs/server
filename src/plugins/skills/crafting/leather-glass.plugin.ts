@@ -1,4 +1,5 @@
 import type { ItemOnItemAction, ItemOnItemActionHook } from '@engine/action/pipe/item-on-item.action';
+import { furnacesToUse } from '@plugins/skills/smithing/furnaces';
 import type { ItemOnObjectAction } from '@engine/action/pipe/item-on-object.action';
 import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
@@ -6,7 +7,6 @@ import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { itemSelectionDialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
-import { objectIds } from '@engine/world/config/object-ids';
 import { take } from 'rxjs/operators';
 import * as data from '../../../../data/config/crafting.json';
 import { makeInBatches } from './batch';
@@ -271,7 +271,7 @@ export default {
         },
         {
             type: 'item_on_object',
-            objectIds: [objectIds.furnace, 'rs:object/11666'],
+            objectIds: furnacesToUse,
             itemIds: ['rs:soda_ash', 'rs:bucket_of_sand'],
             walkTo: true,
             handler: smeltGlass,
