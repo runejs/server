@@ -1,0 +1,9 @@
+[
+    {
+        "npc": "rs:jossik:1335",
+        "spawn_x": 2518,
+        "spawn_y": 4633,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    }
+]

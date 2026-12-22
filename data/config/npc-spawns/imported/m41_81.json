@@ -1,0 +1,405 @@
+[
+    {
+        "npc": "rs:storm_cloud:3204",
+        "spawn_x": 2644,
+        "spawn_y": 5199,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud:3204",
+        "spawn_x": 2646,
+        "spawn_y": 5223,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud:3204",
+        "spawn_x": 2647,
+        "spawn_y": 5213,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud:3204",
+        "spawn_x": 2651,
+        "spawn_y": 5203,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud:3204",
+        "spawn_x": 2653,
+        "spawn_y": 5219,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud:3204",
+        "spawn_x": 2655,
+        "spawn_y": 5228,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud:3204",
+        "spawn_x": 2659,
+        "spawn_y": 5208,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud:3204",
+        "spawn_x": 2659,
+        "spawn_y": 5217,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud:3204",
+        "spawn_x": 2662,
+        "spawn_y": 5225,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud:3204",
+        "spawn_x": 2663,
+        "spawn_y": 5200,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud:3204",
+        "spawn_x": 2670,
+        "spawn_y": 5219,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud:3204",
+        "spawn_x": 2671,
+        "spawn_y": 5203,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud:3204",
+        "spawn_x": 2674,
+        "spawn_y": 5214,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:killerwatt:3202",
+        "spawn_x": 2642,
+        "spawn_y": 5202,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:killerwatt:3202",
+        "spawn_x": 2642,
+        "spawn_y": 5212,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud",
+        "spawn_x": 2643,
+        "spawn_y": 5198,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:killerwatt:3202",
+        "spawn_x": 2643,
+        "spawn_y": 5224,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:killerwatt:3202",
+        "spawn_x": 2644,
+        "spawn_y": 5206,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud",
+        "spawn_x": 2645,
+        "spawn_y": 5222,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud",
+        "spawn_x": 2646,
+        "spawn_y": 5212,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:killerwatt:3202",
+        "spawn_x": 2646,
+        "spawn_y": 5226,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:killerwatt:3202",
+        "spawn_x": 2647,
+        "spawn_y": 5198,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:killerwatt:3202",
+        "spawn_x": 2647,
+        "spawn_y": 5219,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud",
+        "spawn_x": 2650,
+        "spawn_y": 5202,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:killerwatt:3202",
+        "spawn_x": 2650,
+        "spawn_y": 5211,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:killerwatt:3202",
+        "spawn_x": 2651,
+        "spawn_y": 5204,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud",
+        "spawn_x": 2652,
+        "spawn_y": 5218,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:killerwatt:3202",
+        "spawn_x": 2652,
+        "spawn_y": 5230,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud",
+        "spawn_x": 2654,
+        "spawn_y": 5227,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:killerwatt:3202",
+        "spawn_x": 2655,
+        "spawn_y": 5225,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:killerwatt:3202",
+        "spawn_x": 2656,
+        "spawn_y": 5210,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:killerwatt:3202",
+        "spawn_x": 2656,
+        "spawn_y": 5218,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:killerwatt:3202",
+        "spawn_x": 2657,
+        "spawn_y": 5229,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud",
+        "spawn_x": 2658,
+        "spawn_y": 5207,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud",
+        "spawn_x": 2658,
+        "spawn_y": 5216,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:killerwatt:3202",
+        "spawn_x": 2660,
+        "spawn_y": 5199,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud",
+        "spawn_x": 2661,
+        "spawn_y": 5224,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud",
+        "spawn_x": 2662,
+        "spawn_y": 5199,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:killerwatt:3202",
+        "spawn_x": 2663,
+        "spawn_y": 5211,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:killerwatt:3202",
+        "spawn_x": 2663,
+        "spawn_y": 5223,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:killerwatt:3202",
+        "spawn_x": 2664,
+        "spawn_y": 5201,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:killerwatt:3202",
+        "spawn_x": 2666,
+        "spawn_y": 5197,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:killerwatt:3202",
+        "spawn_x": 2666,
+        "spawn_y": 5216,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:killerwatt:3202",
+        "spawn_x": 2666,
+        "spawn_y": 5222,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:killerwatt:3202",
+        "spawn_x": 2669,
+        "spawn_y": 5204,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud",
+        "spawn_x": 2669,
+        "spawn_y": 5218,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud",
+        "spawn_x": 2670,
+        "spawn_y": 5202,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:killerwatt:3202",
+        "spawn_x": 2671,
+        "spawn_y": 5226,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:killerwatt:3202",
+        "spawn_x": 2672,
+        "spawn_y": 5211,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:killerwatt:3202",
+        "spawn_x": 2673,
+        "spawn_y": 5201,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:storm_cloud",
+        "spawn_x": 2673,
+        "spawn_y": 5213,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:killerwatt:3202",
+        "spawn_x": 2675,
+        "spawn_y": 5215,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

@@ -1,0 +1,142 @@
+[
+    {
+        "npc": "rs:leech",
+        "spawn_x": 3537,
+        "spawn_y": 3496,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:leech",
+        "spawn_x": 3545,
+        "spawn_y": 3502,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:leech",
+        "spawn_x": 3546,
+        "spawn_y": 3462,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:leech",
+        "spawn_x": 3549,
+        "spawn_y": 3480,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:leech",
+        "spawn_x": 3551,
+        "spawn_y": 3489,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:leech",
+        "spawn_x": 3554,
+        "spawn_y": 3506,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree:1226",
+        "spawn_x": 3556,
+        "spawn_y": 3470,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:leech",
+        "spawn_x": 3560,
+        "spawn_y": 3462,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3565,
+        "spawn_y": 3503,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1221",
+        "spawn_x": 3566,
+        "spawn_y": 3457,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:leech",
+        "spawn_x": 3566,
+        "spawn_y": 3483,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:leech",
+        "spawn_x": 3567,
+        "spawn_y": 3474,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3567,
+        "spawn_y": 3481,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1221",
+        "spawn_x": 3567,
+        "spawn_y": 3504,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree:1226",
+        "spawn_x": 3570,
+        "spawn_y": 3507,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:leech",
+        "spawn_x": 3572,
+        "spawn_y": 3492,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:leech",
+        "spawn_x": 3574,
+        "spawn_y": 3507,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree:1226",
+        "spawn_x": 3577,
+        "spawn_y": 3493,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree:1226",
+        "spawn_x": 3579,
+        "spawn_y": 3477,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3580,
+        "spawn_y": 3491,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    }
+]

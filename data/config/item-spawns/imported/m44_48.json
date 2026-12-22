@@ -1,0 +1,26 @@
+[
+    {
+        "item": "rs:iron_axe",
+        "spawn_x": 2821,
+        "spawn_y": 3086,
+        "respawn": 500
+    },
+    {
+        "item": "rs:iron_axe",
+        "spawn_x": 2822,
+        "spawn_y": 3079,
+        "respawn": 500
+    },
+    {
+        "item": "rs:bronze_axe",
+        "spawn_x": 2825,
+        "spawn_y": 3088,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_axe",
+        "spawn_x": 2826,
+        "spawn_y": 3083,
+        "respawn": 100
+    }
+]

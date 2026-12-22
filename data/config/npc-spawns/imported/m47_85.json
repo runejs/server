@@ -1,0 +1,23 @@
+[
+    {
+        "npc": "rs:big_snake",
+        "spawn_x": 3021,
+        "spawn_y": 5488,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:big_snake",
+        "spawn_x": 3023,
+        "spawn_y": 5486,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:big_snake",
+        "spawn_x": 3025,
+        "spawn_y": 5489,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

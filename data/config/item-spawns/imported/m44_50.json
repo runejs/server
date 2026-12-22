@@ -1,0 +1,32 @@
+[
+    {
+        "item": "rs:plank",
+        "spawn_x": 2847,
+        "spawn_y": 3232,
+        "respawn": 100
+    },
+    {
+        "item": "rs:plank",
+        "spawn_x": 2847,
+        "spawn_y": 3238,
+        "respawn": 100
+    },
+    {
+        "item": "rs:plank",
+        "spawn_x": 2851,
+        "spawn_y": 3239,
+        "respawn": 100
+    },
+    {
+        "item": "rs:plank",
+        "spawn_x": 2856,
+        "spawn_y": 3231,
+        "respawn": 100
+    },
+    {
+        "item": "rs:plank",
+        "spawn_x": 2856,
+        "spawn_y": 3236,
+        "respawn": 100
+    }
+]

@@ -1,0 +1,184 @@
+[
+    {
+        "npc": "rs:imp",
+        "spawn_x": 3073,
+        "spawn_y": 3498,
+        "movement_radius": 27,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 3078,
+        "spawn_y": 3461,
+        "movement_radius": 27,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 3078,
+        "spawn_y": 3499,
+        "movement_radius": 27,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:doris",
+        "spawn_x": 3079,
+        "spawn_y": 3492,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shop_keeper:528",
+        "spawn_x": 3080,
+        "spawn_y": 3511,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shop_assistant:529",
+        "spawn_x": 3081,
+        "spawn_y": 3511,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:0",
+        "spawn_x": 3085,
+        "spawn_y": 3518,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:1",
+        "spawn_x": 3092,
+        "spawn_y": 3510,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man",
+        "spawn_x": 3093,
+        "spawn_y": 3512,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:0",
+        "spawn_x": 3093,
+        "spawn_y": 3518,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker",
+        "spawn_x": 3096,
+        "spawn_y": 3489,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:495",
+        "spawn_x": 3096,
+        "spawn_y": 3491,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:495",
+        "spawn_x": 3096,
+        "spawn_y": 3492,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:1",
+        "spawn_x": 3097,
+        "spawn_y": 3508,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man",
+        "spawn_x": 3097,
+        "spawn_y": 3512,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker",
+        "spawn_x": 3098,
+        "spawn_y": 3492,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:richard",
+        "spawn_x": 3099,
+        "spawn_y": 3519,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man",
+        "spawn_x": 3100,
+        "spawn_y": 3509,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:0",
+        "spawn_x": 3100,
+        "spawn_y": 3511,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:1",
+        "spawn_x": 3101,
+        "spawn_y": 3509,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:0",
+        "spawn_x": 3109,
+        "spawn_y": 3513,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:0",
+        "spawn_x": 3110,
+        "spawn_y": 3515,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:0",
+        "spawn_x": 3114,
+        "spawn_y": 3512,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:0",
+        "spawn_x": 3114,
+        "spawn_y": 3517,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hari",
+        "spawn_x": 3133,
+        "spawn_y": 3509,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:imp",
+        "spawn_x": 3134,
+        "spawn_y": 3487,
+        "movement_radius": 27,
+        "face": "SOUTH"
+    }
+]

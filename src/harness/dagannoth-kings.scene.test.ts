@@ -21,13 +21,13 @@ describe('the Dagannoth Kings', () => {
     let rangedDefence: (number | undefined)[];
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: 571 });
+        scene = await Scene.create({ seed: 571, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at: AT, skills: { attack: 99, strength: 99, defence: 99, hitpoints: 99 } });
         const rex = await scene.spawnNpc('rs:dagannoth_rex', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
         const { time } = await scene.begin();
         const me = scene.world.findPlayer(scene.username)!;
         me.skills.setLevel('hitpoints', 3000);
-        kings = count('rs:dagannoth_');
+        kings = ['supreme', 'prime', 'rex'].reduce((sum, king) => sum + count(`rs:dagannoth_${king}`), 0);
         spinolyps = count('rs:spinolyp');
         rangedDefence = ['rs:dagannoth_supreme', 'rs:dagannoth_prime'].map(
             key => npcDetailsOf(activeWorld.npcList.find(npc => npc?.exists && npc.key === key) as Npc)?.defensiveStats?.ranged,

@@ -1,0 +1,100 @@
+[
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 2576,
+        "spawn_y": 4460,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 2576,
+        "spawn_y": 4462,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:golrie:1682",
+        "spawn_x": 2579,
+        "spawn_y": 4451,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 2579,
+        "spawn_y": 4458,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 2579,
+        "spawn_y": 4461,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 2579,
+        "spawn_y": 4463,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 2581,
+        "spawn_y": 4462,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 2582,
+        "spawn_y": 4461,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:75",
+        "spawn_x": 2603,
+        "spawn_y": 4446,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2605,
+        "spawn_y": 4445,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie",
+        "spawn_x": 2605,
+        "spawn_y": 4449,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2606,
+        "spawn_y": 4437,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2607,
+        "spawn_y": 4444,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie",
+        "spawn_x": 2612,
+        "spawn_y": 4447,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    }
+]

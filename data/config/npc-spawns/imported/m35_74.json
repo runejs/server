@@ -1,0 +1,9 @@
+[
+    {
+        "npc": "rs:saba",
+        "spawn_x": 2270,
+        "spawn_y": 4759,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

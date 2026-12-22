@@ -1,0 +1,184 @@
+[
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 2369,
+        "spawn_y": 3374,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 2372,
+        "spawn_y": 3379,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_spear",
+        "spawn_x": 2373,
+        "spawn_y": 3333,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 2378,
+        "spawn_y": 3367,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 2379,
+        "spawn_y": 3344,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 2379,
+        "spawn_y": 3378,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:elf_warrior:1201",
+        "spawn_x": 2382,
+        "spawn_y": 3334,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_spear",
+        "spawn_x": 2385,
+        "spawn_y": 3339,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 2387,
+        "spawn_y": 3370,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grizzly_bear",
+        "spawn_x": 2387,
+        "spawn_y": 3376,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:elf_warrior:1201",
+        "spawn_x": 2389,
+        "spawn_y": 3334,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_spear",
+        "spawn_x": 2394,
+        "spawn_y": 3334,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 2394,
+        "spawn_y": 3365,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 2395,
+        "spawn_y": 3340,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 2398,
+        "spawn_y": 3330,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grizzly_bear",
+        "spawn_x": 2398,
+        "spawn_y": 3366,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome",
+        "spawn_x": 2399,
+        "spawn_y": 3356,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:67",
+        "spawn_x": 2400,
+        "spawn_y": 3356,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome:68",
+        "spawn_x": 2401,
+        "spawn_y": 3357,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 2402,
+        "spawn_y": 3386,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 2405,
+        "spawn_y": 3381,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 2406,
+        "spawn_y": 3329,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 2407,
+        "spawn_y": 3387,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grizzly_bear",
+        "spawn_x": 2412,
+        "spawn_y": 3378,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 2412,
+        "spawn_y": 3384,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grizzly_bear",
+        "spawn_x": 2419,
+        "spawn_y": 3372,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    }
+]

@@ -1,0 +1,92 @@
+[
+    {
+        "item": "rs:bones",
+        "spawn_x": 2613,
+        "spawn_y": 9441,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2614,
+        "spawn_y": 9417,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2615,
+        "spawn_y": 9415,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2615,
+        "spawn_y": 9438,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2615,
+        "spawn_y": 9442,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2616,
+        "spawn_y": 9443,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2617,
+        "spawn_y": 9416,
+        "respawn": 100
+    },
+    {
+        "item": "rs:shaman_robe",
+        "spawn_x": 2617,
+        "spawn_y": 9437,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2617,
+        "spawn_y": 9440,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2617,
+        "spawn_y": 9446,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2618,
+        "spawn_y": 9416,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2618,
+        "spawn_y": 9417,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2618,
+        "spawn_y": 9420,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2619,
+        "spawn_y": 9418,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2620,
+        "spawn_y": 9418,
+        "respawn": 100
+    }
+]

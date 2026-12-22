@@ -28,10 +28,11 @@ services:
       # Seeded from the image on first creation; from then on the server's canon (deploys do not replace it).
       - quests:/usr/src/app/data/quests/dynamic
       - staging:/usr/src/app/.dq-staging
+    # The game port opens and the world's tick moves on (it asks the admin channel): a stopped world still takes connections.
     healthcheck:
-      test: ["CMD", "node", "-e", "require('net').connect(43594,'127.0.0.1').on('connect',()=>process.exit(0)).on('error',()=>process.exit(1))"]
+      test: ["CMD", "node", "dist/tools/healthcheck.js"]
       interval: 30s
-      timeout: 5s
+      timeout: 15s
       retries: 3
       start_period: 180s
 

@@ -1,0 +1,240 @@
+[
+    {
+        "npc": "rs:pyrefiend",
+        "spawn_x": 3266,
+        "spawn_y": 9399,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 3270,
+        "spawn_y": 9356,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 3270,
+        "spawn_y": 9364,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend",
+        "spawn_x": 3270,
+        "spawn_y": 9380,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 3270,
+        "spawn_y": 9383,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend:1635",
+        "spawn_x": 3271,
+        "spawn_y": 9358,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend",
+        "spawn_x": 3271,
+        "spawn_y": 9387,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend:1635",
+        "spawn_x": 3273,
+        "spawn_y": 9366,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend:1634",
+        "spawn_x": 3274,
+        "spawn_y": 9397,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend:1634",
+        "spawn_x": 3275,
+        "spawn_y": 9389,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend:1635",
+        "spawn_x": 3277,
+        "spawn_y": 9352,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend:1634",
+        "spawn_x": 3279,
+        "spawn_y": 9377,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend:1635",
+        "spawn_x": 3280,
+        "spawn_y": 9368,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 3281,
+        "spawn_y": 9350,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend:1634",
+        "spawn_x": 3283,
+        "spawn_y": 9401,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend:1634",
+        "spawn_x": 3285,
+        "spawn_y": 9381,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 3285,
+        "spawn_y": 9401,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 3287,
+        "spawn_y": 9359,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 3288,
+        "spawn_y": 9360,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend:1634",
+        "spawn_x": 3288,
+        "spawn_y": 9393,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend:1636",
+        "spawn_x": 3289,
+        "spawn_y": 9362,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_giant",
+        "spawn_x": 3294,
+        "spawn_y": 9375,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend:1636",
+        "spawn_x": 3298,
+        "spawn_y": 9379,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend:1636",
+        "spawn_x": 3302,
+        "spawn_y": 9350,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend:1636",
+        "spawn_x": 3302,
+        "spawn_y": 9398,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 3302,
+        "spawn_y": 9400,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_giant",
+        "spawn_x": 3306,
+        "spawn_y": 9400,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 3306,
+        "spawn_y": 9403,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend:1636",
+        "spawn_x": 3316,
+        "spawn_y": 9352,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend:1636",
+        "spawn_x": 3318,
+        "spawn_y": 9403,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 3319,
+        "spawn_y": 9352,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 3320,
+        "spawn_y": 9401,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 3321,
+        "spawn_y": 9354,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 3322,
+        "spawn_y": 9398,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

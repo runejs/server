@@ -1,0 +1,80 @@
+[
+    {
+        "item": "rs:doogle_leaves",
+        "spawn_x": 2734,
+        "spawn_y": 3638,
+        "respawn": 100
+    },
+    {
+        "item": "rs:doogle_leaves",
+        "spawn_x": 2735,
+        "spawn_y": 3636,
+        "respawn": 100
+    },
+    {
+        "item": "rs:doogle_leaves",
+        "spawn_x": 2736,
+        "spawn_y": 3640,
+        "respawn": 100
+    },
+    {
+        "item": "rs:doogle_leaves",
+        "spawn_x": 2736,
+        "spawn_y": 3642,
+        "respawn": 100
+    },
+    {
+        "item": "rs:doogle_leaves",
+        "spawn_x": 2737,
+        "spawn_y": 3637,
+        "respawn": 100
+    },
+    {
+        "item": "rs:doogle_leaves",
+        "spawn_x": 2738,
+        "spawn_y": 3642,
+        "respawn": 100
+    },
+    {
+        "item": "rs:doogle_leaves",
+        "spawn_x": 2739,
+        "spawn_y": 3643,
+        "respawn": 100
+    },
+    {
+        "item": "rs:doogle_leaves",
+        "spawn_x": 2741,
+        "spawn_y": 3639,
+        "respawn": 100
+    },
+    {
+        "item": "rs:doogle_leaves",
+        "spawn_x": 2742,
+        "spawn_y": 3636,
+        "respawn": 100
+    },
+    {
+        "item": "rs:doogle_leaves",
+        "spawn_x": 2742,
+        "spawn_y": 3638,
+        "respawn": 100
+    },
+    {
+        "item": "rs:doogle_leaves",
+        "spawn_x": 2742,
+        "spawn_y": 3641,
+        "respawn": 100
+    },
+    {
+        "item": "rs:doogle_leaves",
+        "spawn_x": 2742,
+        "spawn_y": 3643,
+        "respawn": 100
+    },
+    {
+        "item": "rs:doogle_leaves",
+        "spawn_x": 2744,
+        "spawn_y": 3638,
+        "respawn": 100
+    }
+]

@@ -1,0 +1,23 @@
+[
+    {
+        "npc": "rs:ordan",
+        "spawn_x": 1936,
+        "spawn_y": 4966,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jorzik",
+        "spawn_x": 1939,
+        "spawn_y": 4968,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blast_furnace_foreman",
+        "spawn_x": 1944,
+        "spawn_y": 4958,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

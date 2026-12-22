@@ -1,0 +1,240 @@
+[
+    {
+        "npc": "rs:bandit:1928",
+        "spawn_x": 3157,
+        "spawn_y": 2986,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit:1927",
+        "spawn_x": 3157,
+        "spawn_y": 2989,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit:1926",
+        "spawn_x": 3158,
+        "spawn_y": 2977,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit:1926",
+        "spawn_x": 3158,
+        "spawn_y": 2987,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit:1929",
+        "spawn_x": 3159,
+        "spawn_y": 2977,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit:1926",
+        "spawn_x": 3159,
+        "spawn_y": 2979,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bartender:1921",
+        "spawn_x": 3159,
+        "spawn_y": 2981,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit:1930",
+        "spawn_x": 3161,
+        "spawn_y": 2977,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit:1930",
+        "spawn_x": 3161,
+        "spawn_y": 2981,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit:1930",
+        "spawn_x": 3161,
+        "spawn_y": 2982,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit:1926",
+        "spawn_x": 3161,
+        "spawn_y": 2983,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit:1926",
+        "spawn_x": 3161,
+        "spawn_y": 2986,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2384",
+        "spawn_x": 3162,
+        "spawn_y": 2982,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit:1928",
+        "spawn_x": 3162,
+        "spawn_y": 2987,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit:1927",
+        "spawn_x": 3162,
+        "spawn_y": 2989,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit:1930",
+        "spawn_x": 3163,
+        "spawn_y": 2977,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit:1926",
+        "spawn_x": 3163,
+        "spawn_y": 2980,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit:1926",
+        "spawn_x": 3163,
+        "spawn_y": 2982,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit:1926",
+        "spawn_x": 3163,
+        "spawn_y": 2986,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit:1926",
+        "spawn_x": 3164,
+        "spawn_y": 2978,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit:1926",
+        "spawn_x": 3164,
+        "spawn_y": 2984,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit:1931",
+        "spawn_x": 3165,
+        "spawn_y": 2960,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit:1931",
+        "spawn_x": 3168,
+        "spawn_y": 2989,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit:1931",
+        "spawn_x": 3171,
+        "spawn_y": 2975,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit:1931",
+        "spawn_x": 3173,
+        "spawn_y": 2972,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit:1931",
+        "spawn_x": 3173,
+        "spawn_y": 2981,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit:1931",
+        "spawn_x": 3175,
+        "spawn_y": 2974,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit_shopkeeper",
+        "spawn_x": 3175,
+        "spawn_y": 2988,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit:1931",
+        "spawn_x": 3180,
+        "spawn_y": 2992,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit:1931",
+        "spawn_x": 3183,
+        "spawn_y": 2974,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit:1931",
+        "spawn_x": 3183,
+        "spawn_y": 2975,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1922",
+        "spawn_x": 3185,
+        "spawn_y": 2983,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit:1931",
+        "spawn_x": 3185,
+        "spawn_y": 2985,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bandit:1931",
+        "spawn_x": 3187,
+        "spawn_y": 2984,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

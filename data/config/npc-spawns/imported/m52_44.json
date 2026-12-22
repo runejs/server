@@ -1,0 +1,23 @@
+[
+    {
+        "npc": "rs:vulture:3675",
+        "spawn_x": 3333,
+        "spawn_y": 2864,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vulture:3675",
+        "spawn_x": 3335,
+        "spawn_y": 2860,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vulture:3675",
+        "spawn_x": 3338,
+        "spawn_y": 2864,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

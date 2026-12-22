@@ -1,0 +1,38 @@
+[
+    {
+        "item": "rs:red_spiders_eggs",
+        "spawn_x": 2336,
+        "spawn_y": 3316,
+        "respawn": 100
+    },
+    {
+        "item": "rs:red_spiders_eggs",
+        "spawn_x": 2338,
+        "spawn_y": 3313,
+        "respawn": 100
+    },
+    {
+        "item": "rs:red_spiders_eggs",
+        "spawn_x": 2339,
+        "spawn_y": 3309,
+        "respawn": 100
+    },
+    {
+        "item": "rs:red_spiders_eggs",
+        "spawn_x": 2340,
+        "spawn_y": 3312,
+        "respawn": 100
+    },
+    {
+        "item": "rs:red_spiders_eggs",
+        "spawn_x": 2343,
+        "spawn_y": 3313,
+        "respawn": 100
+    },
+    {
+        "item": "rs:red_spiders_eggs",
+        "spawn_x": 2346,
+        "spawn_y": 3310,
+        "respawn": 100
+    }
+]

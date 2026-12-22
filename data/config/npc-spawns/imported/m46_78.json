@@ -1,0 +1,26 @@
+[
+    {
+        "npc": "rs:rogue_guard:2268",
+        "spawn_x": 2956,
+        "spawn_y": 5008,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rogue_guard",
+        "spawn_x": 2958,
+        "spawn_y": 5003,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rogue_guard:2269",
+        "spawn_x": 2962,
+        "spawn_y": 5008,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

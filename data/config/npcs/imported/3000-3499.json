@@ -8609,7 +8609,160 @@
                 "death": 347
             }
         },
-        "block_walk": "none"
+        "block_walk": "none",
+        "drop_table": [
+            {
+                "itemKey": "rs:dragon_2h_sword",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:air_rune",
+                "frequency": "10/128",
+                "amount": 500,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "10/128",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "10/128",
+                "amount": 100,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "10/128",
+                "amount": 30,
+                "amountMax": 40,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_dart",
+                "frequency": "10/128",
+                "amount": 400,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_arrow",
+                "frequency": "10/128",
+                "amount": 200,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_arrow",
+                "frequency": "11/128",
+                "amount": 500,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "8/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:strange_fruit",
+                "frequency": "13/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:antipoison_4",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:weapon_poison",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "4/128",
+                "amount": 100,
+                "amountMax": 3000,
+                "group": "main"
+            },
+            {
+                "table": "rs:rare_drop_table",
+                "frequency": "8/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "3/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:meat_pizza:0",
+                "frequency": "1/10",
+                "amount": 3,
+                "group": "lesser"
+            },
+            {
+                "itemKey": "rs:bones_babydragon",
+                "frequency": "1/10",
+                "amount": 2,
+                "group": "lesser"
+            },
+            {
+                "itemKey": "rs:bones_bat",
+                "frequency": "1/10",
+                "amount": 5,
+                "group": "lesser"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "1/10",
+                "amount": 3,
+                "group": "lesser"
+            },
+            {
+                "itemKey": "rs:bones",
+                "frequency": "1/10",
+                "amount": 4,
+                "group": "lesser"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/10",
+                "amount": 1,
+                "group": "lesser"
+            },
+            {
+                "itemKey": "rs:super_defence_4",
+                "frequency": "1/10",
+                "amount": 1,
+                "group": "lesser"
+            },
+            {
+                "itemKey": "rs:attack_potion_4",
+                "frequency": "1/10",
+                "amount": 1,
+                "group": "lesser"
+            },
+            {
+                "itemKey": "rs:strength_potion_4",
+                "frequency": "1/10",
+                "amount": 1,
+                "group": "lesser"
+            },
+            {
+                "itemKey": "rs:tuna",
+                "frequency": "1/10",
+                "amount": 5,
+                "group": "lesser"
+            }
+        ],
+        "drop_source": "two lists, one drop from each, as only it had (the RuneScape wiki, January 2008); the items and amounts of tip.it's bestiary of 12 October 2006, at the shares of the OSRS wiki's page of 12 January 2024, before the rework of 7 February 2024",
+        "___unverified": "UNVERIFIED (CB-19): the shares are OSRS's of 2024; the iron arrows have that table's dragon dagger's place, which no page of 2006 or 2008 lists, and one herb falls at a time. A drop log of 2005-07 would settle them"
     },
     "rs:killerwatt": {
         "cache": {
@@ -16204,7 +16357,290 @@
                 "defend": 1646,
                 "death": 1645
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:mole_claw",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:mole_skin",
+                "frequency": "always",
+                "amount": 1,
+                "amountMax": 3
+            },
+            {
+                "itemKey": "rs:adamant_longsword",
+                "frequency": "10/131",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_platebody",
+                "frequency": "9/131",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:amulet_of_strength",
+                "frequency": "7/131",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_axe",
+                "frequency": "2/131",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_battleaxe",
+                "frequency": "1/131",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_med_helm",
+                "frequency": "1/131",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:air_rune",
+                "frequency": "20/131",
+                "amount": 105,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "19/131",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "11/131",
+                "amount": 105,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_arrow",
+                "frequency": "10/131",
+                "amount": 690,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "5/131",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "3/131",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:yew_logs:noted",
+                "frequency": "10/131",
+                "amount": 100,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shark",
+                "frequency": "4/131",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_bar",
+                "frequency": "3/131",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:ranarr_seed",
+                "frequency": "3/131",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore:noted",
+                "frequency": "2/131",
+                "amount": 100,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:oyster_pearls",
+                "frequency": "1/131",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "1/199.62",
+                "amount": 3000,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/79.09",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/193.57",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/193.57",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/158.19",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/316.38",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:runite_bar",
+                "frequency": "1/838.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "1/1397.33",
+                "amount": 67,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_2h_sword",
+                "frequency": "1/1397.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_battleaxe",
+                "frequency": "1/1397.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "1/2096",
+                "amount": 45,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "1/2096",
+                "amount": 45,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_arrow",
+                "frequency": "1/2096",
+                "amount": 150,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_arrow",
+                "frequency": "1/2096",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_javelin",
+                "frequency": "1/2096",
+                "amount": 20,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_sq_shield",
+                "frequency": "1/2096",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragonstone",
+                "frequency": "1/2096",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:silver_ore:noted",
+                "frequency": "1/2096",
+                "amount": 100,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/843.67",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/1265.51",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_kiteshield",
+                "frequency": "1/4192",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_med_helm",
+                "frequency": "1/4192",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/4026.84",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/2531.02",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/8053.67",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/10738.23",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Giant Mole\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 230; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Immaculate mole skin, Brimstone key, Long bone, Baby Mole, Curved bone; the same items as tip.it's bestiary of late 2006, but for a few it lists and the wiki does not"
     },
     "rs:baby_mole": {
         "cache": {
@@ -16343,14 +16779,26 @@
                     "attack_range": 1,
                     "projectile": {
                         "travel": 576,
-                        "profile": { "start_height": 23, "end_height": 31, "delay": 14, "slope": 0, "length": 10, "offset": 64, "step": 0 }
+                        "profile": {
+                            "start_height": 23,
+                            "end_height": 31,
+                            "delay": 14,
+                            "slope": 0,
+                            "length": 10,
+                            "offset": 64,
+                            "step": 0
+                        }
                     },
                     "sound": 1965,
                     "weight": 1,
                     "max_hit": 6
                 }
             ],
-            "sounds": { "attack": 1960, "defend": 1962, "death": 1961 }
+            "sounds": {
+                "attack": 1960,
+                "defend": 1962,
+                "death": 1961
+            }
         },
         "drop_table": [
             {
@@ -16603,7 +17051,15 @@
                     "attack_range": 1,
                     "projectile": {
                         "travel": 576,
-                        "profile": { "start_height": 23, "end_height": 31, "delay": 14, "slope": 0, "length": 10, "offset": 64, "step": 0 }
+                        "profile": {
+                            "start_height": 23,
+                            "end_height": 31,
+                            "delay": 14,
+                            "slope": 0,
+                            "length": 10,
+                            "offset": 64,
+                            "step": 0
+                        }
                     },
                     "sound": 1965,
                     "weight": 1,

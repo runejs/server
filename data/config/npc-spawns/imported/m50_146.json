@@ -1,0 +1,282 @@
+[
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 3205,
+        "spawn_y": 9348,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 3206,
+        "spawn_y": 9361,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 3206,
+        "spawn_y": 9396,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 3209,
+        "spawn_y": 9376,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 3209,
+        "spawn_y": 9394,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 3212,
+        "spawn_y": 9350,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 3212,
+        "spawn_y": 9379,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dust_devil",
+        "spawn_x": 3213,
+        "spawn_y": 9361,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dust_devil",
+        "spawn_x": 3215,
+        "spawn_y": 9355,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dust_devil",
+        "spawn_x": 3217,
+        "spawn_y": 9400,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dust_devil",
+        "spawn_x": 3218,
+        "spawn_y": 9365,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dust_devil",
+        "spawn_x": 3218,
+        "spawn_y": 9373,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dust_devil",
+        "spawn_x": 3220,
+        "spawn_y": 9347,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dust_devil",
+        "spawn_x": 3221,
+        "spawn_y": 9383,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dust_devil",
+        "spawn_x": 3224,
+        "spawn_y": 9396,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dust_devil",
+        "spawn_x": 3226,
+        "spawn_y": 9352,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 3230,
+        "spawn_y": 9355,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 3230,
+        "spawn_y": 9373,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 3231,
+        "spawn_y": 9358,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dust_devil",
+        "spawn_x": 3233,
+        "spawn_y": 9398,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dust_devil",
+        "spawn_x": 3234,
+        "spawn_y": 9364,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dust_devil",
+        "spawn_x": 3236,
+        "spawn_y": 9402,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dust_devil",
+        "spawn_x": 3237,
+        "spawn_y": 9377,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dust_devil",
+        "spawn_x": 3243,
+        "spawn_y": 9383,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_giant",
+        "spawn_x": 3244,
+        "spawn_y": 9356,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_giant",
+        "spawn_x": 3244,
+        "spawn_y": 9369,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dust_devil",
+        "spawn_x": 3245,
+        "spawn_y": 9349,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dust_devil",
+        "spawn_x": 3245,
+        "spawn_y": 9400,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend",
+        "spawn_x": 3248,
+        "spawn_y": 9374,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend",
+        "spawn_x": 3249,
+        "spawn_y": 9355,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dust_devil",
+        "spawn_x": 3250,
+        "spawn_y": 9349,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 3250,
+        "spawn_y": 9402,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_giant",
+        "spawn_x": 3252,
+        "spawn_y": 9359,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_giant",
+        "spawn_x": 3252,
+        "spawn_y": 9370,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend",
+        "spawn_x": 3253,
+        "spawn_y": 9363,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 3257,
+        "spawn_y": 9349,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dust_devil",
+        "spawn_x": 3259,
+        "spawn_y": 9372,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 3259,
+        "spawn_y": 9390,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dust_devil",
+        "spawn_x": 3261,
+        "spawn_y": 9399,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend:1634",
+        "spawn_x": 3263,
+        "spawn_y": 9398,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]
