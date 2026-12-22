@@ -7366,6 +7366,8 @@
   examine: "The Princess of Miscellania."
 - id: 3920 # Runa, wiki, by name
   examine: "The barmaid of the Esoterican Arms."
+- id: 3921 # Halla, wiki, by name (released 22 May 2006)
+  examine: "She owns the clothes shop."
 - id: 3922 # Finn, wiki, by name
   examine: "Runs the general store."
 - id: 3923 # Osvald, wiki, by name
