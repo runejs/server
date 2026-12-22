@@ -89,8 +89,8 @@ describe('after a quest is complete', () => {
         await scene.destroy();
     });
 
-    it('shows the scroll', () => {
-        expect(atCompletion.screen).toBe(QUEST_SCROLL);
+    it('shows the scroll, with no level-up box under it', () => {
+        expect(atCompletion).toEqual({ screen: QUEST_SCROLL, dialogue: null });
     });
 
     it('closes the scroll from its close button, and then shows the level-up box', () => {

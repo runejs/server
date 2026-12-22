@@ -1,4 +1,5 @@
 import { findItem, findNpc } from '@engine/config/config-handler';
+import { Skill } from '@engine/world/actor/skills';
 import { Position } from '@engine/world/position';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
@@ -33,6 +34,12 @@ describe("Pirate's Treasure", () => {
     /** In Hector's old room, the chest in its north-west corner. */
     const BY_HECTORS_CHEST = { x: 3219, y: 3395, level: 1 };
     const CHEST_AT = { x: 3218, y: 3396 };
+    /** The quest scroll; its item is child 3. */
+    const QUEST_SCROLL = 277;
+    /** The spellbook, its Varrock Teleport, and the magic tab. */
+    const SPELLBOOK = 192;
+    const VARROCK_TELEPORT = 12;
+    const MAGIC_TAB = 6;
     const BY_THE_STATUE = { x: 2999, y: 3383, level: 0 };
     const STARTING_COINS = 100;
     const RUNE_SCIMITAR = 1333;
@@ -373,23 +380,66 @@ describe("Pirate's Treasure", () => {
         await time.advance(2);
     }, 180_000);
 
-    it('digs up the treasure once the gardener is beaten, and the quest is done', async () => {
+    it('digs up a little chest of treasure once the gardener is beaten, and the quest is done', async () => {
         // The fight can carry the player off the spot (the gardener wanders or flees): back to it, as a player would
         await goTo(BY_THE_STATUE);
         await itemOption('rs:spade', 'Dig');
-        const said = await messagesUntil('and find a little bag of treasure.', 10);
-        expect(said).toEqual(expect.arrayContaining(['You dig a hole in the ground...', 'and find a little bag of treasure.']));
+        // The 22 May 2006 rework: a chest of treasure, Hector's casket
+        const said = await messagesUntil('and find a little chest of treasure.', 10);
+        expect(said).toEqual(expect.arrayContaining(['You dig a hole in the ground...', 'and find a little chest of treasure.']));
         await time.until({ observation: 'message.ShowScreenWidget', maxTicks: 4 });
         expect(quest()).toMatchObject({ progress: 'complete', complete: true });
-        expect(await screenText()).toEqual(expect.arrayContaining(["You have completed Pirate's Treasure!", "One-Eyed Hector's Treasure"]));
-        expect([held('rs:coins'), held('rs:gold_ring'), held('rs:emerald')]).toEqual([STARTING_COINS + 450, 1, 1]);
+        expect(await screenText()).toEqual(
+            expect.arrayContaining(["You have completed the Pirate's Treasure Quest!", "One-Eyed Hector's Treasure", 'Chest']),
+        );
+        // The scroll draws the casket as the item
+        const drawn = ((await player.interfaces()).widgets.screen ?? []).find(widget => widget.id === ((QUEST_SCROLL << 16) | 3));
+        expect(drawn?.itemId).toBe(id('rs:casket:7956'));
+        expect([held('rs:casket:7956'), held('rs:coins'), held('rs:gold_ring'), held('rs:emerald')]).toEqual([1, STARTING_COINS, 0, 0]);
         expect(server().getQuestPoints()).toBe(2);
+        server().interfaceState.closeAllSlots();
+        await time.advance(1);
         const read = await journal();
         expect(read.text).toContain('QUEST COMPLETE!');
         expect(read.clipped).toEqual([]);
         await itemOption('rs:spade', 'Dig');
         expect(await messagesOver(3)).toContain('It seems a shame to dig up these nice flowers for no reason.');
     }, 180_000);
+
+    it("opens Hector's casket for the treasure, and Frank wants no share", async () => {
+        await itemOption('rs:casket:7956', 'Open');
+        expect(await talkThrough(player, time, [], 10)).toContain("You open the casket, and find One-Eyed Hector's treasure.");
+        expect([held('rs:casket:7956'), held('rs:coins'), held('rs:gold_ring'), held('rs:emerald')]).toEqual([
+            0,
+            STARTING_COINS + 450,
+            1,
+            1,
+        ]);
+        give('rs:casket:7956');
+        await goTo(BY_FRANK);
+        await use('rs:casket:7956');
+        const { npc, row } = await npcInReach('Redbeard Frank', 'Use');
+        await player.click(npc.ref, row.option);
+        const said = await talkThrough(player, time, [], 20);
+        expect(said).toContain('I have the treasure, would you like a share?');
+        expect(said).toContain("You enjoy it. It's what Hector would have wanted.");
+    }, 180_000);
+
+    it('breaks Karamjan rum on a teleport spell', async () => {
+        give('rs:karamjan_rum');
+        give('rs:law_rune');
+        give('rs:air_rune', 3);
+        give('rs:fire_rune');
+        server().skills.setLevel(Skill.MAGIC, 25);
+        await player.openTab(MAGIC_TAB);
+        await time.advance(1);
+        await player.click(`widget:${(SPELLBOOK << 16) | VARROCK_TELEPORT}`);
+        // As 2004scape's and Lost City's p_telejump_safe, on landing
+        expect(await messagesUntil('Your Karamjan rum gets broken and spilled.', 8)).toContain(
+            'Your Karamjan rum gets broken and spilled.',
+        );
+        expect(held('rs:karamjan_rum')).toBe(0);
+    }, 120_000);
 
     it('pays the fare home from Karamja with rum and is not searched, the quest done', async () => {
         // OSRS and 2009scape give the quest's finishers Pay-fare on the Karamja ships; before it, the officer searches

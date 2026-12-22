@@ -39,6 +39,8 @@ export const SPADE = 'rs:spade';
 export const COINS = 'rs:coins';
 export const GOLD_RING = 'rs:gold_ring';
 export const EMERALD = 'rs:emerald';
+/** One-Eyed Hector's casket, the 22 May 2006 rework's treasure (item 7956). */
+export const CASKET = 'rs:casket:7956';
 
 /** Luthas's pay for a full crate. */
 export const CRATE_PAY = 30;

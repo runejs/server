@@ -119,6 +119,7 @@ export const fillCrate: objectInteractionActionHandler = ({ player }) => {
         return;
     }
     if (!player.inventory.has(BANANA)) {
+        // UNVERIFIED (CQ-16): what Fill says without bananas; the game's usual answer.
         player.sendMessage('Nothing interesting happens.');
         return;
     }

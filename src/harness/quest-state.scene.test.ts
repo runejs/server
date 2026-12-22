@@ -67,7 +67,7 @@ describe("a quest's state across a relog", () => {
         questMap[INSTANT_QUEST] = new Quest({
             id: INSTANT_QUEST,
             questTabId: INSTANT_QUEST_LINE,
-            name: 'Instant Quest',
+            name: 'Instant',
             points: 2,
             journalHandler: { complete: 'Done at once.' },
             onComplete: { questCompleteWidget: { rewardText: ['Nothing at all'] } },
@@ -144,7 +144,7 @@ describe("a quest's state across a relog", () => {
         });
 
         it('shows the quest scroll', () => {
-            expect(scroll).toContain('You have completed Instant Quest!');
+            expect(scroll).toContain('You have completed the Instant Quest!');
         });
 
         it("counts its points with Cook's Assistant's", async () => {

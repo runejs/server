@@ -1,12 +1,26 @@
 import { PASS } from '@engine/action/hook/action-hook';
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import { activeWorld } from '@engine/world';
+import { dialogue } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { isDying } from '@plugins/combat/core/combat-state';
 import { turnOn } from '@plugins/combat/core/turn-on';
-import { COINS, EMERALD, GARDENER, GOLD_RING, QUEST_ID, Stage, giveOrDrop, stageOf, stateOf, tilesApart, updateState } from './stages';
+import {
+    CASKET,
+    COINS,
+    EMERALD,
+    GARDENER,
+    GOLD_RING,
+    QUEST_ID,
+    Stage,
+    giveOrDrop,
+    stageOf,
+    stateOf,
+    tilesApart,
+    updateState,
+} from './stages';
 
 /**
  * Digging for the treasure in Falador park, where Saradomin's statue points: 2004scape's spade.rs2 and dig.rs2 for
@@ -91,11 +105,22 @@ const findTreasure = async (player: Player): Promise<void> => {
     if (stageOf(player) !== Stage.readNote) {
         return;
     }
-    player.sendMessage('and find a little bag of treasure.');
+    // The 22 May 2006 rework's ending (OSRS transcript; 2009scape's TreasureDigPlugin and finish): a little chest,
+    // Hector's casket, whose treasure comes out when it is opened
+    player.sendMessage('and find a little chest of treasure.');
+    player.setQuestProgress(QUEST_ID, 'complete');
+    giveOrDrop(player, CASKET);
+};
+
+/** Opening Hector's casket: the treasure inside, in a box (OSRS transcript; 2009scape's rewards). */
+export const openCasket: itemInteractionActionHandler = ({ player, itemSlot }) => {
+    if (player.inventory.remove(itemSlot) === null) {
+        return;
+    }
     giveOrDrop(player, COINS, TREASURE_COINS);
     giveOrDrop(player, GOLD_RING);
     giveOrDrop(player, EMERALD);
-    player.setQuestProgress(QUEST_ID, 'complete');
+    dialogue([player], [text => `You open the casket, and find One-Eyed Hector's treasure.`]);
 };
 
 export const digWithSpade: itemInteractionActionHandler = async ({ player }) => {
