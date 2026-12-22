@@ -35,6 +35,29 @@ const greeting: DialogueTree = [oddenstein => [Mood.neutral, `Be careful in here
 
 const machineOrHouse: DialogueTree = [options => [`What does this machine do?`, whatDoesItDo, `Is this your house?`, isThisYourHouse]];
 
+/**
+ * After the quest his machine has a rift in it, and he answers for that: the OSRS wiki's Transcript:Professor Oddenstein,
+ * which like 2009scape has him wait for the question, without the greeting.
+ */
+// UNVERIFIED (CQ-35): the words, OSRS's alone; that they were there in 2006 follows from the rift, which the 435 cache has
+// and the killerwatts of 20 February 2006 came with. The faces have no source. A film of 2006 would settle both.
+const portalOrHouse: DialogueTree = [
+    options => [
+        `What does the portal machine do?`,
+        [
+            player => [Mood.quiz, `What does the portal machine do?`],
+            oddenstein => [
+                Mood.happy,
+                `Ah, an interesting question! I believe it should create a rift in the very fabric of space! Opening a portal to some, hitherto undiscovered plane that exists parallel to our own.`,
+            ],
+            player => [Mood.confused, `Huh?`],
+            oddenstein => [Mood.neutral, `It's a teleport machine.`],
+        ],
+        `Is this your house?`,
+        isThisYourHouse,
+    ],
+];
+
 const notSoEasy = (player: Player): DialogueTree => [
     oddenstein => [Mood.confused, `Umm... It's not so easy...`],
     oddenstein => [Mood.sad, `My machine is broken, and the house gremlins have run off with some vital bits.`],
@@ -166,7 +189,7 @@ export const talkToOddenstein: npcInteractionActionHandler = async ({ player, np
     const talk = (tree: DialogueTree) => dialogue([player, { npc, key: 'oddenstein' }], tree);
     const stage = stageOf(player);
     if (stage === 'complete') {
-        await talk(machineOrHouse);
+        await talk(portalOrHouse);
     } else if (stage === Stage.notStarted) {
         await talk([...greeting, ...machineOrHouse]);
     } else if (stage === Stage.started) {

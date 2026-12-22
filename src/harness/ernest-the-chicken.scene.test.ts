@@ -463,6 +463,7 @@ describe('Ernest the Chicken', () => {
     }, 120_000);
 
     it('has the professor’s and Veronica’s lines for after', async () => {
+        expect(await talkTo('Professor Oddenstein', ['What does the portal machine do?'])).toContain("It's a teleport machine.");
         expect(await talkTo('Professor Oddenstein', ['Is this your house?'])).toContain(
             'It belongs to the count who lives in the basement.',
         );
