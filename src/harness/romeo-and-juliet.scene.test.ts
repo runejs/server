@@ -334,9 +334,12 @@ describe('Romeo & Juliet', () => {
         expect(await julietHidden()).toBe(1);
         expect(server().inventory.has(id('rs:cadava_potion'))).toBe(false);
         expect(server().position.level).toBe(1);
-        // Draul came through the balcony door the cutscene took away, to the tile north of the player
-        expect(seenAt('npc:Draul Leptoc', { x: 3166, y: 3432, level: 1 })).toBe(true);
+        // In a row along the wall, as filmed: Phillipa, Juliet and the player; Draul opens the door and steps out beside them
         expect(seenAt('npc:Phillipa', { x: 3165, y: 3430, level: 1 })).toBe(true);
+        expect(seenAt('npc:Juliet', { x: 3165, y: 3431, level: 1 })).toBe(true);
+        expect((staged.get('npc:Juliet') ?? []).some(seen => seen.playerX === 3165 && seen.playerY === 3432)).toBe(true);
+        expect(seenAt('npc:Draul Leptoc', { x: 3164, y: 3433, level: 1 })).toBe(true);
+        expect(seenAt('npc:Draul Leptoc', { x: 3165, y: 3433, level: 1 })).toBe(true);
     }, 240_000);
 
     it('takes Romeo to the crypt, where he meets Phillipa, and completes the quest', async () => {
@@ -348,10 +351,10 @@ describe('Romeo & Juliet', () => {
         await time.advance(3);
         // The crypt is the cutscene's own map, with Juliet lying on her tomb as scenery
         expect(seenAt('object:Juliet', { x: 2322, y: 4642, level: 0 })).toBe(true);
-        // Phillipa walked up to Romeo, beside Juliet's body, and stands there when she introduces herself
+        // Phillipa stops two tiles short of Romeo, as filmed, and stands there when she introduces herself
         expect(
             (staged.get('npc:Phillipa') ?? []).some(
-                seen => seen.x === 2324 && seen.y === 4643 && seen.lines.includes("Hi Romeo...I'm Phillipa!"),
+                seen => seen.x === 2325 && seen.y === 4643 && seen.lines.includes("Hi Romeo...I'm Phillipa!"),
             ),
         ).toBe(true);
         expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
