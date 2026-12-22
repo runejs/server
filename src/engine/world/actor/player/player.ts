@@ -39,12 +39,12 @@ import { daysSinceLastLogin } from '@engine/util/time';
 import { getVarbitMorphIndex, setVarbit } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
 import { isConversationBox } from '@engine/world/actor/dialogue';
-import { turnClock } from '@engine/world/actor/tick-queue';
 import type { Appearance, PlayerSettings } from '@engine/world/actor/player/player-data';
 import { defaultAppearance, defaultSettings, loadPlayerSave, playerExists, savePlayerData } from '@engine/world/actor/player/player-data';
 import { PrivateMessaging } from '@engine/world/actor/player/private-messaging';
 import { type Quest, meetsQuestRequirement, questPointsFor, questScrollPoints, questScrollTitle } from '@engine/world/actor/player/quest';
 import { UNMAPPED, readSaveItems } from '@engine/world/actor/player/saved-items';
+import { turnClock } from '@engine/world/actor/tick-queue';
 import type { Arena, PrivateArena } from '@engine/world/arena';
 import type { PlayerWidget } from '@engine/world/config/widget';
 import { widgetScripts } from '@engine/world/config/widget';
@@ -1528,10 +1528,10 @@ export class Player extends Actor {
             { id: 117, text: 'Range', value: this.bonuses.defensive.ranged },
             { id: 119, text: 'Strength', value: this.bonuses.skill.strength },
             { id: 120, text: 'Prayer', value: this.bonuses.skill.prayer },
-        ].forEach(bonus =>
+        ].forEach(({ id, text, value = 0 }) =>
             this.modifyWidget(widgets.equipmentStats.widgetId, {
-                childId: bonus.id,
-                text: `${bonus.text}: ${(bonus.value || 0) > 0 ? `+${bonus.value}` : bonus.value}`,
+                childId: id,
+                text: `${text}: ${value > 0 ? `+${value}` : value}`,
             }),
         );
     }

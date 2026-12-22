@@ -9,8 +9,8 @@ import { activeWorld } from '@engine/world';
 import { type Player, SidebarTab } from '@engine/world/actor/player/player';
 import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import { type CombatSpell, canCast, consumeRunes } from '@plugins/combat/core/spells';
-import * as data from '../../../../data/config/utility-spells.json';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import * as data from '../../../../data/config/utility-spells.json';
 
 /**
  * The standard spellbook's spells that are not for fighting: alchemy, enchanting jewellery, Superheat Item,
@@ -91,10 +91,10 @@ const keyOf = (itemId: number): string => findItem(itemId)?.key ?? '';
 
 /** The runes a spell needs, counted with the one being spent on it (alchemy on the very runes it takes). */
 const enoughLeftWith = (player: Player, spell: UtilitySpell, itemId: number): boolean => {
-    const key = keyOf(itemId);
-    const needed = spell.runes[key];
-    if (needed !== undefined && player.inventory.amount(itemId) - needed < 1) {
-        player.sendMessage(`You do not have enough ${findItem(itemId)?.name.replace(/ rune$/, '')} Runes to cast this spell.`);
+    const rune = findItem(itemId);
+    const needed = rune ? spell.runes[rune.key] : undefined;
+    if (rune && needed !== undefined && player.inventory.amount(itemId) - needed < 1) {
+        player.sendMessage(`You do not have enough ${rune.name.replace(/ rune$/, '')} Runes to cast this spell.`);
         return false;
     }
     return true;
