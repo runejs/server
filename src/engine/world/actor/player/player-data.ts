@@ -171,9 +171,9 @@ export function savePlayerData(player: Player): boolean {
 const TUTORIAL_QUEST_ID = 'tyn:goblin_diplomacy';
 
 /**
- * Brings a save written by an older server up to date. Moves the tutorial's old quest entry into the saved metadata
- * the tutorial now reads (`tutorialProgress`, `tutorialComplete`), keeping whatever is there already, and drops it
- * from the quest list. A save already current comes back unchanged.
+ * Brings a save written by an older server up to date. Moves the mini tutorial's old quest entry into the saved metadata
+ * it had after that (`tutorialProgress`, `tutorialComplete`), keeping whatever is there already, and drops it from the
+ * quest list. Nothing has read either since Tutorial Island replaced it (its own step is `tutorialIslandStep`). A save already current comes back unchanged.
  */
 export function migrateSave(playerSave: PlayerSave): PlayerSave {
     const questList = playerSave.questList ?? [];

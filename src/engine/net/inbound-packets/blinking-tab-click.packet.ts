@@ -5,7 +5,7 @@ const blinkingTabClickPacket = (player: Player, packet: PacketData) => {
     const { buffer } = packet;
     const tabIndex = buffer.get('byte');
 
-    const tabClickEventIndex = player.metadata?.tabClickEvent?.tabIndex || -1;
+    const tabClickEventIndex = player.metadata?.tabClickEvent?.tabIndex ?? -1;
 
     if (tabClickEventIndex === tabIndex) {
         if (player.metadata.tabClickEvent) {
