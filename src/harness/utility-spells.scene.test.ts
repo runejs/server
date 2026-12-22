@@ -3,7 +3,7 @@ import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
-import { atFeet, fillPack } from './util/full-pack';
+import { fillPack } from './util/full-pack';
 
 const SPELLBOOK = 192;
 const MAGIC_TAB = 6;
@@ -113,6 +113,17 @@ describe('the spells that are not for fighting', () => {
         expect(['rs:nature_rune', 'rs:fire_rune', 'rs:research_package', 'rs:pet_kitten'].map(count)).toEqual([2, 10, 1, 1]);
     });
 
+    /** Picks Telekinetic Grab and casts it on the item lying in view. */
+    const grab = async (key: string, ticks = 8) => {
+        await player.openTab(MAGIC_TAB);
+        await time.advance(1);
+        await player.click(`widget:${(SPELLBOOK << 16) | 16}`);
+        await time.advance(1);
+        const ground = (await player.look(18)).groundItems.find(item => item.id === gameId(key))!;
+        await player.click(ground.ref, (await player.menuFor(ground.ref)).menu.find(each => each.option.startsWith('Cast'))!.option);
+        await time.advance(ticks);
+    };
+
     describe('Telekinetic Grab', () => {
         const SPOT = new Position(3222, 3222, 0);
         const onSpot = (key: string) =>
@@ -123,20 +134,10 @@ describe('the spells that are not for fighting', () => {
             self().instance.spawnWorldItem(gameId(key), SPOT, { expires: 500 });
             await time.advance(2);
         };
-        const grab = async (key: string) => {
-            await player.openTab(MAGIC_TAB);
-            await time.advance(1);
-            await player.click(`widget:${(SPELLBOOK << 16) | 16}`);
-            await time.advance(1);
-            const ground = (await player.look(8)).groundItems.find(item => item.id === gameId(key))!;
-            const row = (await player.menuFor(ground.ref)).menu.find(each => each.option.startsWith('Cast'))!;
-            await player.click(ground.ref, row.option);
-        };
-
         it('fetches an item off the ground from a distance, and holds the caster six ticks', async () => {
             give({ 'rs:air_rune': 1, 'rs:law_rune': 1 });
             await lay('rs:bronze_dagger');
-            await grab('rs:bronze_dagger');
+            await grab('rs:bronze_dagger', 0);
             const held: boolean[] = [];
             const had: number[] = [];
             for (let tick = 1; tick <= 8; tick++) {
@@ -150,27 +151,41 @@ describe('the spells that are not for fighting', () => {
             expect(self().position.equals(SPOT)).toBe(false);
         });
 
-        it('lets the item fall at the caster’s feet when the pack fills while it flies', async () => {
+        it('leaves the item lying when the pack fills while the spell flies', async () => {
             give({ 'rs:air_rune': 1, 'rs:law_rune': 1 });
             await lay('rs:bronze_dagger');
-            await grab('rs:bronze_dagger');
-            await time.advance(1);
+            await grab('rs:bronze_dagger', 1);
             fillPack(self());
             await time.advance(6);
-            expect(onSpot('rs:bronze_dagger')).toEqual([]);
-            expect(atFeet(self(), 'rs:bronze_dagger')).toBe(1);
+            expect(count('rs:bronze_dagger')).toBe(0);
+            expect(onSpot('rs:bronze_dagger')).toHaveLength(1);
         });
 
-        it('will not touch a quest’s object, and spends no rune on it', async () => {
+        it('walks up to an item too far to grab, and no nearer than ten tiles', async () => {
             give({ 'rs:air_rune': 1, 'rs:law_rune': 1 });
-            await lay('rs:ghosts_skull');
+            self().teleport(new Position(3222, 3218, 0));
+            const spot = new Position(3235, 3218, 0);
+            self().instance.spawnWorldItem(gameId('rs:iron_dagger'), spot, { expires: 500 });
+            await time.advance(2);
+            await grab('rs:iron_dagger', 14);
+            expect(count('rs:iron_dagger')).toBe(1);
+            expect(self().position.x).toBeGreaterThan(3222);
+            expect(spot.x - self().position.x).toBeGreaterThanOrEqual(8);
+        });
+
+        it("refuses to grab or to alchemise the ghost's skull, the runes kept", async () => {
+            const skull = 'rs:ghosts_skull';
             const said = jest.spyOn(self(), 'sendMessage');
-            await grab('rs:ghosts_skull');
-            await time.advance(6);
-            expect(said).toHaveBeenCalledWith("I can't use Telekinetic Grab on this object.");
+            give({ 'rs:air_rune': 1, 'rs:law_rune': 1, 'rs:nature_rune': 1, 'rs:fire_rune': 5 });
+            self().instance.spawnWorldItem(gameId(skull), new Position(self().position.x + 2, self().position.y, 0), { expires: 500 });
+            await time.advance(2);
+            await grab(skull);
+            expect(said.mock.calls.map(([line]) => line)).toContain("I can't use Telekinetic Grab on this object.");
+            self().giveItem(gameId(skull));
+            await castOn(26, skull);
+            expect(said.mock.calls.map(([line]) => line)).toContain('You cannot use alchemy on that item.');
             said.mockRestore();
-            expect(onSpot('rs:ghosts_skull')).toHaveLength(1);
-            expect(count('rs:law_rune')).toBe(1);
+            expect([count(skull), count('rs:law_rune'), count('rs:nature_rune')]).toEqual([1, 1, 1]);
         });
     });
 

@@ -66,7 +66,7 @@ const magicOnWorldItemPacket = (player: Player, packet: PacketData) => {
 
 /**
  * A spell cast on a piece of scenery (the client's CastMagicOnObject, 10 bytes): the object, its y, the spell's
- * packed button as the client's first middle-endian int, its x. The client walks the player there first.
+ * packed button as the client's first middle-endian int, its x.
  */
 const magicOnObjectPacket = (player: Player, packet: PacketData) => {
     const objectId = packet.buffer.get('short', 'u');

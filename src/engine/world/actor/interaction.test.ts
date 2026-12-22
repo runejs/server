@@ -259,6 +259,30 @@ describe('an interaction', () => {
         });
     });
 
+    describe('with a ground item used from afar', () => {
+        const item = { position: new Position(3200, 3215, 0), removed: false } as WorldItem;
+
+        it('should walk within range and no farther, then act', async () => {
+            const run = harness.start({ target: { kind: 'item', item }, approachRange: 10, arriveDelay: false });
+            expect(run).not.toHaveBeenCalled();
+
+            await harness.advance(2);
+
+            expect(run).toHaveBeenCalledTimes(1);
+            expect(harness.actor.position).toEqual(new Position(3200, 3205, 0));
+        });
+
+        it('should act at once from within range, in sight', async () => {
+            const near = { ...item, position: new Position(3200, 3204, 0) } as WorldItem;
+            const run = harness.start({ target: { kind: 'item', item: near }, approachRange: 10, arriveDelay: false });
+
+            await harness.advance(1);
+
+            expect(run).toHaveBeenCalledTimes(1);
+            expect(harness.actor.position).toEqual(new Position(3200, 3200, 0));
+        });
+    });
+
     describe('with a ground item that is picked up first', () => {
         it('should be dropped without acting', async () => {
             const item = { position: new Position(3200, 3204, 0), removed: false } as WorldItem;

@@ -334,6 +334,10 @@ const attackedWhileHomeTeleporting: combatHitActionHandler = ({ source, target }
  * Casts the home teleport spell (not their player owned home).
  */
 const homeTeleport = async (player: Player): Promise<void> => {
+    // A click while held, or while the spell is being cast, is dropped
+    if (player.delayManager.isDelayed() || homeTeleporting.has(player)) {
+        return;
+    }
     const landing = landingOf(Teleports.Home);
     if (teleportBlocked(player) || tooDeepInTheWilderness(player) || homeTeleportRecharging(player) || heldHere(player, landing)) {
         return;
@@ -341,9 +345,6 @@ const homeTeleport = async (player: Player): Promise<void> => {
     // "This teleport cannot be used to evade combat" (Jagex, on its release), nor within ten seconds of it (RuneScape wiki)
     // UNVERIFIED (MR-20): what the game says to it, so nothing is said. A film of a refusal would settle it
     if (stillInTheFight(player)) {
-        return;
-    }
-    if (homeTeleporting.has(player)) {
         return;
     }
 
@@ -407,12 +408,14 @@ const homeTeleport = async (player: Player): Promise<void> => {
  * Casts a teleport spell: the runes go and the experience comes, the player is held for the cast, then arrives.
  */
 const castTeleport = async (player: Player, spell: Teleports): Promise<void> => {
-    // A Tele Block, or the deep Wilderness, stops the spell before the runes go
-    if (teleportBlocked(player) || tooDeepInTheWilderness(player)) {
-        return;
-    }
     // Dropped without a word, as any click of a player who is held (Lost City's p_finduid)
     if (player.delayManager.isDelayed()) {
+        return;
+    }
+    // Whether or not the spell is then refused (its if_close comes first)
+    player.interfaceState.closeAllSlots();
+    // A Tele Block, or the deep Wilderness, stops the spell before the runes go
+    if (teleportBlocked(player) || tooDeepInTheWilderness(player)) {
         return;
     }
 
@@ -451,8 +454,7 @@ const castTeleport = async (player: Player, spell: Teleports): Promise<void> => 
     player.skills.addExp(Skill.MAGIC, TeleportXP[spell]);
     // First, so that a home teleport this one replaces leaves the new cast's animation alone
     const arrived = depart(player);
-    // Lost City's if_close and p_stopaction: what the player had open or was doing ends with the cast
-    player.interfaceState.closeAllSlots();
+    // Lost City's p_stopaction: what the player was doing ends with the cast
     player.interrupt('interaction');
     player.walkingQueue.clear();
     player.playAnimation(animationIds.teleport);

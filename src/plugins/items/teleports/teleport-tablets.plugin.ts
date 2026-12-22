@@ -94,6 +94,8 @@ const arrive = (player: Player, landing: Position | null): void => {
         openHouse(player);
         return;
     }
+    // UNVERIFIED (MG-4): that a tablet lands as its spell does. Three landings are recorded, one in Falador and two on
+    // Trollheim, each within two tiles of the middle; more would settle it
     player.teleport(landing);
 };
 

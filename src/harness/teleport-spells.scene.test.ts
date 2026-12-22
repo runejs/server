@@ -1,4 +1,4 @@
-import { findQuest, widgets } from '@engine/config/config-handler';
+import { findQuest } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { PlayerQuest } from '@engine/config/quest-config';
 import { questMap } from '@engine/plugins/loader';
@@ -116,6 +116,31 @@ describe('teleport spells', () => {
         },
     );
 
+    it('lands on one tile and another, and gives the experience as it is cast', async () => {
+        const landings = new Set<string>();
+        for (let i = 0; i < 6; i++) {
+            give({ 'rs:law_rune': 1, 'rs:air_rune': 3, 'rs:fire_rune': 1 });
+            const before = self().skills.magic.exp;
+            await cast(VARROCK, 2);
+            expect(self().skills.magic.exp - before).toBeCloseTo(35);
+            await time.advance(4);
+            expect(within(2, 3213, 3424)).toBe(true);
+            landings.add(self().position.key);
+        }
+        expect(landings.size).toBeGreaterThan(1);
+    });
+
+    it('says nothing to a second click while the first is cast', async () => {
+        give({ 'rs:law_rune': 2, 'rs:air_rune': 6, 'rs:fire_rune': 2 });
+        const said = jest.spyOn(self().outgoingPackets, 'chatboxMessage');
+        await cast(VARROCK, 1);
+        await player.click(`widget:${(SPELLBOOK << 16) | VARROCK}`);
+        await time.advance(5);
+        expect(said).not.toHaveBeenCalled();
+        said.mockRestore();
+        expect(held('rs:law_rune')).toBe(1);
+    });
+
     const RUNES = { 'rs:law_rune': 2, 'rs:water_rune': 2, 'rs:fire_rune': 2, 'rs:earth_rune': 2, 'rs:banana': 1 };
 
     describe.each([
@@ -172,25 +197,16 @@ describe('teleport spells', () => {
         },
     );
 
-    it('lands on tiles of its own choosing around Varrock’s square, all within two of the middle', async () => {
-        const tiles = new Set<string>();
-        for (let cast_ = 0; cast_ < 6; cast_++) {
-            give({ 'rs:law_rune': 1, 'rs:air_rune': 3, 'rs:fire_rune': 1 });
-            await cast(VARROCK);
-            expect(within(2, 3213, 3424)).toBe(true);
-            tiles.add(`${self().position.x},${self().position.y}`);
+    it('ends what is open, the spell refused or not', async () => {
+        const close = jest.spyOn(self().interfaceState, 'closeAllSlots');
+        for (const runes of [{ 'rs:law_rune': 1 }, { 'rs:law_rune': 1, 'rs:air_rune': 3, 'rs:fire_rune': 1 }] as Record<string, number>[]) {
+            give(runes);
+            close.mockClear();
+            await cast(VARROCK, 1);
+            expect(close).toHaveBeenCalled();
+            await time.advance(6);
         }
-        expect(tiles.size).toBeGreaterThan(1);
-    });
-
-    it('gives the experience with the cast, and closes what is open', async () => {
-        give({ 'rs:law_rune': 1, 'rs:air_rune': 3, 'rs:fire_rune': 1 });
-        const before = self().skills.magic.exp;
-        self().interfaceState.openWidget(widgets.bank.screenWidget, { slot: 'screen' });
-        await cast(VARROCK, 1);
-        expect(self().skills.magic.exp - before).toBe(35);
-        expect(self().interfaceState.widgetOpen('screen')).toBe(false);
-        await time.advance(6);
+        close.mockRestore();
     });
 
     it('will not start the home teleport within ten seconds of a blow', async () => {
