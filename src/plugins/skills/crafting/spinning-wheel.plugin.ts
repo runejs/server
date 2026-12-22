@@ -162,11 +162,8 @@ export const buttonClicked: buttonActionHandler = async details => {
 
     // Check crafting level requirement
     if (!details.player.skills.hasLevel(Skill.CRAFTING, product.spinnable.requiredLevel)) {
-        const outputName = findItem(product.spinnable.output)?.name || '';
-        details.player.sendMessage(
-            `You need a crafting level of ${product.spinnable.requiredLevel} to craft ${outputName.toLowerCase()}.`,
-            true,
-        );
+        // Lost City 377's spinning.rs2, and recorded in OSRS
+        details.player.sendMessage(`You need level ${product.spinnable.requiredLevel} Crafting to make that.`, true);
         return;
     }
 
