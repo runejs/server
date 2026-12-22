@@ -1,7 +1,7 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
-import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { random } from '@engine/util/rng';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { logger } from '@runejs/common';
 
 const PICK_ANIMATION = 827;
@@ -17,42 +17,35 @@ const PICK_TICKS = 1;
 const REGROW_TICKS = 30;
 const FLAX_DEPLETION_CHANCE = 0.1;
 
-const pickable = (objectName: string | null | undefined): { itemId: number; prefix: string } => {
-    switch (objectName) {
-        case 'Wheat':
-            return { itemId: gameId('rs:grain'), prefix: 'some' };
-        case 'Onion':
-            return { itemId: gameId('rs:onion'), prefix: 'an' };
-        case 'Potato':
-            return { itemId: gameId('rs:potato'), prefix: 'a' };
-        case 'Flax':
-            return { itemId: gameId('rs:flax'), prefix: 'some' };
-        default:
-            return { itemId: gameId('rs:cabbage'), prefix: 'some' };
-    }
+/** What each crop gives, what is said, and what is said with no room for it (Lost City 377's pickables.rs2). */
+const CROPS: Record<string, { item: string; picked: string; noRoom: string }> = {
+    Wheat: { item: 'rs:grain', picked: 'You pick some grain.', noRoom: "You can't carry any more grain." },
+    Onion: { item: 'rs:onion', picked: 'You pick an onion.', noRoom: "You don't have room for this onion." },
+    Potato: { item: 'rs:potato', picked: 'You pick a potato.', noRoom: "You don't have room for this potato." },
+    Cabbage: { item: 'rs:cabbage', picked: 'You pick a cabbage.', noRoom: "You don't have room for this cabbage." },
+    Flax: { item: 'rs:flax', picked: 'You pick some flax.', noRoom: "You can't carry any more flax." },
 };
 
-export const action: objectInteractionActionHandler = async details => {
-    const { player, objectConfig, object, option } = details;
-    const { itemId, prefix } = pickable(objectConfig.name);
-    const pickedItem = findItem(itemId);
-
-    if (!pickedItem) {
-        logger.warn(`Could not find item for pickable with id ${itemId}`);
+export const action: objectInteractionActionHandler = async ({ player, objectConfig, object }) => {
+    const crop = CROPS[objectConfig.name ?? ''];
+    if (!crop) {
+        logger.warn(`No crop to pick from object ${object.objectId}, ${objectConfig.name}`);
+        return;
+    }
+    if (player.inventory.isFull()) {
+        player.sendMessage(crop.noRoom);
         return;
     }
 
     player.playAnimation(PICK_ANIMATION);
     await player.delayManager.applyDelay(PICK_TICKS);
 
-    player.sendMessage(
-        `You ${option} the ${(objectConfig.name || '').toLowerCase()} and receive ${prefix} ${pickedItem.name.toLowerCase()}.`,
-    );
+    player.sendMessage(crop.picked);
     player.playSound(PICK_SOUND);
     if (objectConfig.name !== 'Flax' || random() < FLAX_DEPLETION_CHANCE) {
         player.instance.hideGameObjectTemporarily(object, REGROW_TICKS);
     }
-    player.giveItem(pickedItem.gameId);
+    giveOrDrop(player, { itemId: gameId(crop.item), amount: 1 });
 };
 
 export default {

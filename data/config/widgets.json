@@ -91,6 +91,9 @@
             "containerId": 61,
             "titleText": 60
         },
+        "pinKeypadWidget": {
+            "widgetId": 13
+        },
         "pinSettingsWidget": {
             "widgetId": 14
         },
