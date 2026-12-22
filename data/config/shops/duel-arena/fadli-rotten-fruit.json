@@ -4,6 +4,7 @@
         "name": "Shop of Distaste",
         "shop_sell_rate": 1.0,
         "shop_buy_rate": 0.55,
+        "rate_modifier": 0.01,
         "stock": [
             {
                 "itemKey": "rs:rotten_tomato",
