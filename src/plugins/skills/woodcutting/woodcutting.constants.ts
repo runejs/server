@@ -9,9 +9,9 @@ import { soundIds } from '@engine/world/config/sound-ids';
  * and the item names in the cache; the tree and stump ids are the map objects the client renders. Unit tests read
  * these directly, so they must stay literal.
  *
- * Success is rolled once per swing (see `chance.ts`). Each tree carries the odds a bronze axe has at level 1 (`low`)
- * and at level 99 (`high`), out of 256; every better axe scales both by its `speed`, which is what made the dragon
- * axe's August 2006 buff a real change independent of its level requirement.
+ * Success is rolled every four ticks (see `chance.ts`). Each tree carries every axe's odds at level 1 (`low`) and at level
+ * 99 (`high`), out of 256: Jagex's own numbers, as Lost City 377's trees.dbrow and the OSRS wiki's charts both have them.
+ * The dragon axe's are the wiki's: Lost City has it as good as a rune axe, as it was until 22 August 2006.
  */
 
 export interface Axe {
@@ -20,9 +20,13 @@ export interface Axe {
     /** Woodcutting level needed to swing it. */
     level: number;
     animationId: number;
-    /** Success-rate multiplier relative to bronze, in quarters: 4 is bronze, 15 is dragon's 3.75. */
-    speed: number;
+    metal: AxeMetal;
 }
+
+export type AxeMetal = 'bronze' | 'iron' | 'steel' | 'black' | 'mithril' | 'adamant' | 'rune' | 'dragon';
+
+/** The odds of a log, out of 256, at level 1 and at level 99. */
+export type Odds = { low: number; high: number };
 
 export type Tool = 'axe' | 'machete';
 
@@ -37,15 +41,15 @@ export interface Tree {
     logs: string | null;
     level: number;
     experience: number;
-    /** Odds out of 256 of a log per swing with a bronze axe at level 1 and at level 99. */
-    chance: { low: number; high: number };
-    /** Ticks a stump stands before the tree regrows, chosen uniformly from the range. */
+    /** The odds of a log a roll, by axe. */
+    chance: Record<AxeMetal, Odds>;
+    /** Ticks a stump stands on an empty world, chosen uniformly from the range; a full one shortens it (respawn.ts). */
     respawn: { low: number; high: number };
     /** Probability that the tree falls after yielding a log. Normal trees always fall; the rest one time in eight. */
     fallChance: number;
 }
 
-/** A roll is made every four ticks, the length of the axe swing. */
+/** A roll is made every four ticks, with a swing of the axe. */
 export const CHOP_CYCLE_TICKS = 4;
 
 /** Odds out of 256 that a successful swing also shakes a nest loose. */
@@ -59,8 +63,6 @@ export const WOODCUTTING_SOUNDS = {
     CHOP: 'rs:sound/woodchop1',
     TREE_FALLS: 'rs:sound/tree_fall',
 };
-
-const AXE_SPEED = { BRONZE: 4, IRON: 6, STEEL: 8, BLACK: 9, MITHRIL: 10, ADAMANT: 12, RUNE: 14, DRAGON: 15 } as const;
 
 /**
  * The axe item ids by name, for tests and callers that need one without scanning `AXES`.
@@ -80,17 +82,29 @@ export const AXE_ITEM = {
  * Best first: the first one the player has and can use is the one they swing.
  */
 export const AXES: readonly Axe[] = [
-    { itemId: gameId('rs:dragon_axe'), level: 61, animationId: 2846, speed: AXE_SPEED.DRAGON },
-    { itemId: gameId('rs:rune_axe'), level: 41, animationId: 867, speed: AXE_SPEED.RUNE },
-    { itemId: gameId('rs:adamant_axe'), level: 31, animationId: 869, speed: AXE_SPEED.ADAMANT },
-    { itemId: gameId('rs:mithril_axe'), level: 21, animationId: 871, speed: AXE_SPEED.MITHRIL },
-    { itemId: gameId('rs:black_axe'), level: 11, animationId: 873, speed: AXE_SPEED.BLACK },
-    { itemId: gameId('rs:steel_axe'), level: 6, animationId: 875, speed: AXE_SPEED.STEEL },
-    { itemId: gameId('rs:iron_axe'), level: 1, animationId: 877, speed: AXE_SPEED.IRON },
-    { itemId: gameId('rs:bronze_axe'), level: 1, animationId: 879, speed: AXE_SPEED.BRONZE },
+    { itemId: gameId('rs:dragon_axe'), level: 61, animationId: 2846, metal: 'dragon' },
+    { itemId: gameId('rs:rune_axe'), level: 41, animationId: 867, metal: 'rune' },
+    { itemId: gameId('rs:adamant_axe'), level: 31, animationId: 869, metal: 'adamant' },
+    { itemId: gameId('rs:mithril_axe'), level: 21, animationId: 871, metal: 'mithril' },
+    { itemId: gameId('rs:black_axe'), level: 11, animationId: 873, metal: 'black' },
+    { itemId: gameId('rs:steel_axe'), level: 6, animationId: 875, metal: 'steel' },
+    { itemId: gameId('rs:iron_axe'), level: 1, animationId: 877, metal: 'iron' },
+    { itemId: gameId('rs:bronze_axe'), level: 1, animationId: 879, metal: 'bronze' },
 ];
 
-const ALWAYS = { low: 256, high: 256 };
+type Pair = [low: number, high: number];
+/** A tree's odds for the eight axes, bronze to dragon. */
+const oddsOf = (...pairs: [Pair, Pair, Pair, Pair, Pair, Pair, Pair, Pair]): Record<AxeMetal, Odds> => {
+    const [bronze, iron, steel, black, mithril, adamant, rune, dragon] = pairs.map(([low, high]) => ({ low, high }));
+    return { bronze, iron, steel, black, mithril, adamant, rune, dragon };
+};
+
+const CERTAIN: Pair = [256, 256];
+const ALWAYS = oddsOf(CERTAIN, CERTAIN, CERTAIN, CERTAIN, CERTAIN, CERTAIN, CERTAIN, CERTAIN);
+/** Trees that fall at every log: ordinary, dead and achey ones. */
+const ORDINARY = oddsOf([64, 200], [96, 300], [128, 400], [144, 450], [160, 500], [192, 600], [224, 700], [240, 750]);
+/** How long those stay down: Lost City's 120 + random(80). */
+const ORDINARY_RESPAWN = { low: 120, high: 199 };
 const FALLS_EVERY_TIME = 1;
 const FALLS_ONE_IN_EIGHT = 1 / 8;
 
@@ -150,8 +164,8 @@ export const TREES: readonly Tree[] = [
         logs: 'rs:logs',
         level: 1,
         experience: 25,
-        chance: { low: 64, high: 200 },
-        respawn: { low: 27, high: 45 },
+        chance: ORDINARY,
+        respawn: ORDINARY_RESPAWN,
         fallChance: FALLS_EVERY_TIME,
     },
     {
@@ -162,8 +176,8 @@ export const TREES: readonly Tree[] = [
         logs: 'rs:charcoal',
         level: 1,
         experience: 25,
-        chance: { low: 64, high: 200 },
-        respawn: { low: 27, high: 45 },
+        chance: ORDINARY,
+        respawn: ORDINARY_RESPAWN,
         fallChance: FALLS_EVERY_TIME,
     },
     {
@@ -173,8 +187,8 @@ export const TREES: readonly Tree[] = [
         logs: 'rs:achey_logs',
         level: 1,
         experience: 25,
-        chance: { low: 64, high: 200 },
-        respawn: { low: 27, high: 45 },
+        chance: ORDINARY,
+        respawn: ORDINARY_RESPAWN,
         fallChance: FALLS_EVERY_TIME,
     },
     {
@@ -184,8 +198,8 @@ export const TREES: readonly Tree[] = [
         logs: 'rs:oak_logs',
         level: 15,
         experience: 37.5,
-        chance: { low: 32, high: 100 },
-        respawn: { low: 50, high: 100 },
+        chance: oddsOf([32, 100], [48, 150], [64, 200], [72, 225], [80, 250], [96, 300], [112, 350], [120, 375]),
+        respawn: { low: 30, high: 30 },
         fallChance: FALLS_ONE_IN_EIGHT,
     },
     {
@@ -200,8 +214,8 @@ export const TREES: readonly Tree[] = [
         logs: 'rs:willow_logs',
         level: 30,
         experience: 67.5,
-        chance: { low: 16, high: 50 },
-        respawn: { low: 50, high: 100 },
+        chance: oddsOf([16, 50], [24, 75], [32, 100], [36, 112], [40, 125], [48, 150], [56, 175], [60, 187]),
+        respawn: { low: 30, high: 30 },
         fallChance: FALLS_ONE_IN_EIGHT,
     },
     {
@@ -214,8 +228,8 @@ export const TREES: readonly Tree[] = [
         logs: 'rs:teak_logs',
         level: 35,
         experience: 85,
-        chance: { low: 15, high: 47 },
-        respawn: { low: 100, high: 150 },
+        chance: oddsOf([15, 46], [23, 70], [31, 93], [35, 102], [39, 117], [47, 140], [55, 164], [60, 190]),
+        respawn: { low: 30, high: 30 },
         fallChance: FALLS_ONE_IN_EIGHT,
     },
     {
@@ -239,8 +253,8 @@ export const TREES: readonly Tree[] = [
         logs: 'rs:maple_logs',
         level: 45,
         experience: 100,
-        chance: { low: 8, high: 25 },
-        respawn: { low: 100, high: 200 },
+        chance: oddsOf([8, 25], [12, 37], [16, 50], [18, 56], [20, 62], [24, 75], [28, 87], [30, 93]),
+        respawn: { low: 120, high: 120 },
         fallChance: FALLS_ONE_IN_EIGHT,
     },
     {
@@ -253,8 +267,8 @@ export const TREES: readonly Tree[] = [
         logs: 'rs:bark',
         level: 45,
         experience: 82.5,
-        chance: { low: 8, high: 25 },
-        respawn: { low: 27, high: 45 },
+        chance: oddsOf([18, 26], [28, 40], [36, 54], [42, 57], [46, 68], [59, 81], [64, 94], [67, 101]),
+        respawn: { low: 86, high: 86 },
         fallChance: FALLS_ONE_IN_EIGHT,
     },
     {
@@ -264,8 +278,8 @@ export const TREES: readonly Tree[] = [
         logs: 'rs:mahogany_logs',
         level: 50,
         experience: 125,
-        chance: { low: 8, high: 25 },
-        respawn: { low: 150, high: 250 },
+        chance: oddsOf([8, 25], [12, 38], [16, 50], [18, 54], [20, 63], [25, 75], [29, 88], [34, 94]),
+        respawn: { low: 28, high: 28 },
         fallChance: FALLS_ONE_IN_EIGHT,
     },
     {
@@ -275,8 +289,8 @@ export const TREES: readonly Tree[] = [
         logs: 'rs:yew_logs',
         level: 60,
         experience: 175,
-        chance: { low: 4, high: 12 },
-        respawn: { low: 167, high: 300 },
+        chance: oddsOf([4, 12], [6, 19], [8, 25], [9, 28], [10, 31], [12, 37], [14, 44], [15, 47]),
+        respawn: { low: 200, high: 200 },
         fallChance: FALLS_ONE_IN_EIGHT,
     },
     {
@@ -286,8 +300,8 @@ export const TREES: readonly Tree[] = [
         logs: 'rs:magic_logs',
         level: 75,
         experience: 250,
-        chance: { low: 2, high: 6 },
-        respawn: { low: 200, high: 500 },
+        chance: oddsOf([2, 6], [3, 9], [4, 12], [5, 13], [5, 15], [6, 18], [7, 21], [7, 22]),
+        respawn: { low: 400, high: 400 },
         fallChance: FALLS_ONE_IN_EIGHT,
     },
 ];
@@ -297,6 +311,8 @@ export const MACHETE_ITEM = 975;
 
 // UNVERIFIED (MF-26): which of these are light, medium (20) or dense (35) jungle is not known, so all are light. A 2005-07
 // video of the jungle, or OSRS's ids for it, would settle it.
+// UNVERIFIED (MF-68): how often it is cut through (an ordinary tree's odds with a bronze axe) and how soon it grows back. No
+// source has either.
 /**
  * Karamja jungle, cut with a machete for Woodcutting experience and nothing else. The cache does not say which
  * jungle objects were light, medium or dense, so all of it is treated as light jungle (level 10, 32 xp). Jungle
@@ -315,7 +331,7 @@ const JUNGLE: Tree = {
     logs: null,
     level: 10,
     experience: 32,
-    chance: { low: 64, high: 200 },
+    chance: ORDINARY,
     respawn: { low: 27, high: 45 },
     fallChance: FALLS_EVERY_TIME,
 };
@@ -330,7 +346,7 @@ const JUNGLE_BUSH: Tree = {
     logs: null,
     level: 10,
     experience: 32,
-    chance: { low: 64, high: 200 },
+    chance: ORDINARY,
     respawn: { low: 27, high: 45 },
     fallChance: FALLS_EVERY_TIME,
 };

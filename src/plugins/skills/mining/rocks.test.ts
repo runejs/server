@@ -1,7 +1,8 @@
 import { gameId } from '@engine/config/item-keys';
+import { respawnTicks } from '@engine/world/skill-util/respawn';
 import { Filestore, loadXteaRegionFiles } from '@runejs/filestore';
 import { PICKAXES } from './pickaxes';
-import { CREST_MINE, ROCKS, ROCKS1, ROCKS2, type Rock, emptyRockIds, inCrestMine, respawnTicks, rockFor, rockIds } from './rocks';
+import { CREST_MINE, ROCKS, ROCKS1, ROCKS2, type Rock, emptyRockIds, inCrestMine, rockFor, rockIds } from './rocks';
 
 const rock = (oreName: string): Rock => ROCKS.find(candidate => candidate.oreName === oreName)!;
 

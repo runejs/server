@@ -41,7 +41,7 @@ export interface Rock {
     experience: number;
     /** `stat_random` odds out of 256 at Mining level 1 and at level 99. */
     odds: readonly [number, number];
-    /** Ticks the rock stays empty on an empty world, before {@link respawnTicks} scales it. */
+    /** Ticks the rock stays empty on an empty world, before `respawnTicks` (skill-util/respawn.ts) scales it. */
     respawn: number;
     /** The smaller pieces, rolled for in turn when the one above does not come. */
     smaller?: ReadonlyArray<Pick<Rock, 'odds' | 'experience'> & { ore: string }>;
@@ -262,15 +262,6 @@ export const emptyRockIds = (): number[] => [
 export const isEmptyRock = (objectId: number): boolean => emptyRockIds().includes(objectId);
 
 export const rockIds = (): number[] => ROCKS.flatMap(rock => [...rock.objects.keys()]);
-
-/** The most players `scale_by_playercount` counts. */
-const PLAYER_CAP = 2000;
-
-/**
- * Lost City's `scale_by_playercount`: a respawn shortens as the world fills, to half at 2000 players and beyond,
- * `base * (4000 - players) / 4000` in whole ticks.
- */
-export const respawnTicks = (base: number, players: number): number => Math.floor((base * (4000 - Math.min(players, PLAYER_CAP))) / 4000);
 
 /**
  * Family Crest: the gold rocks in the crest mine under Witchaven are ordinary gold rocks that give perfect gold ore

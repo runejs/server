@@ -6,12 +6,13 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
 import { QueueType, turnClock } from '@engine/world/actor/tick-queue';
 import { objectStillThere } from '@engine/world/map/object-presence';
+import { playersOnline, respawnTicks } from '@engine/world/skill-util/respawn';
 import { showStage, stageStillThere } from '@plugins/objects/staged-object';
 import type { LandscapeObject } from '@runejs/filestore';
 import { rollForGem, rollGemRock, rollGemRockGem, rollMiningGem, rollOre } from './chance';
 import { MINING_MESSAGES, MINING_SOUNDS } from './mining.constants';
 import { type Pickaxe, bestPickaxe } from './pickaxes';
-import { PERFECT_GOLD_ORE, PURE_ESSENCE, type Rock, emptyRockIds, inCrestMine, respawnTicks, rockFor, rockIds } from './rocks';
+import { PERFECT_GOLD_ORE, PURE_ESSENCE, type Rock, emptyRockIds, inCrestMine, rockFor, rockIds } from './rocks';
 
 /**
  * Mining, after Lost City 377's `skill_mining/scripts/mining.rs2` (2004 behaviour), with OSRS's wording where the two
@@ -42,8 +43,6 @@ const wearsChargedGlory = (player: Player): boolean => {
     const neck = player.getEquippedItem('neck');
     return !!neck && CHARGED_GLORIES.includes(neck.itemId);
 };
-
-const playersOnline = (): number => activeWorld?.playerList.filter(Boolean).length ?? 0;
 
 /** A check failed: the animation stops, and a mesbox says why. */
 const refuse = (player: Player, message: string): null => {

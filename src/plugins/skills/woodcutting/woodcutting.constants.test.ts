@@ -40,9 +40,8 @@ describe('the axes', () => {
         expect(new Set(AXES.map(axe => axe.animationId)).size).toBe(AXES.length);
     });
 
-    it('get faster from bronze to dragon', () => {
-        const speeds = [...AXES].reverse().map(axe => axe.speed);
-        expect([...speeds].sort((a, b) => a - b)).toEqual(speeds);
+    it('are each of a metal of their own, for the odds', () => {
+        expect(AXES.map(axe => axe.itemId)).toEqual(AXES.map(axe => AXE_ITEM[axe.metal]));
     });
 
     it('find an axe by item', () => {
@@ -144,6 +143,24 @@ describe('the trees', () => {
 
     it('know nothing of a stump', () => {
         expect(treeFor(1342)).toBeUndefined();
+    });
+});
+
+describe("how long a stump stands (Lost City 377's trees.dbrow respawnrate; review woodcutting WC-F7)", () => {
+    it.each([
+        ['Tree', 120, 199],
+        ['Dead tree', 120, 199],
+        ['Achey Tree', 120, 199],
+        ['Oak', 30, 30],
+        ['Willow', 30, 30],
+        ['Teak', 30, 30],
+        ['Maple tree', 120, 120],
+        ['Hollow tree', 86, 86],
+        ['Mahogany', 28, 28],
+        ['Yew', 200, 200],
+        ['Magic tree', 400, 400],
+    ])('%s: %i to %i ticks on an empty world', (name, low, high) => {
+        expect(TREES.find(tree => tree.name === name)!.respawn).toEqual({ low, high });
     });
 });
 
