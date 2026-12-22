@@ -730,6 +730,9 @@
         }
     },
     "rs:bones:2530": {
+        "metadata": {
+            "prayerBuryXp": 4.5
+        },
         "cache": {
             "name": "Bones",
             "inventory_options": [

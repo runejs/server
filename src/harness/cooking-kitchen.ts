@@ -101,12 +101,18 @@ export class Kitchen {
         return this.wait(2);
     }
 
-    /** Chooses how many of several to cook, a line of "How many would you like to cook?", this many ticks after it opens. */
-    public async cookMany(raw: string, amount: 'All' | '5', after = 1, on = 'range'): Promise<void> {
-        await this.use(raw, on, 0);
-        for (let tick = 0; tick < 5 && !this.asking; tick++) {
+    /** Uses one thing on another, and stops at the tick a box opens: walking round to a range or a churn takes a few. */
+    public async useAndBeAsked(item: string, on: string): Promise<void> {
+        await this.use(item, on, 0);
+        for (let tick = 0; tick < 12 && !this.asking; tick++) {
             await this.time.advance(1);
         }
+        expect(this.asking).toBe(true);
+    }
+
+    /** Chooses how many of several to cook, a line of "How many would you like to cook?", this many ticks after it opens. */
+    public async cookMany(raw: string, amount: 'All' | '5', after = 1, on = 'range'): Promise<void> {
+        await this.useAndBeAsked(raw, on);
         await this.wait(after - 1);
         await this.player.click(`widget:${(HOW_MANY << 16) | COOK[amount]}`, `Cook ${amount}`);
     }

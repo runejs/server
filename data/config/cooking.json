@@ -129,11 +129,12 @@
             }
         },
         "rs:raw_lava_eel": {
-            "___unverified": "UNVERIFIED (CK-43): the experience and never burning are Lost City's; the OSRS wiki gives 30 experience. The line is the recorded one for other fish. A 2005-07 guide would settle the first, a recording or a video the second.",
+            "___source": "Level 53 and 30 experience: tip.it's cooking table, 1 November 2006, and the OSRS wiki.",
+            "___unverified": "UNVERIFIED (CK-43): that it never burns is Lost City's, and the line is the recorded one for other fish. A 2005-07 guide would settle the first, a recording or a video the second.",
             "cooked": "rs:lava_eel",
             "burnt": "rs:lava_eel",
             "level": 53,
-            "experience": 140,
+            "experience": 30,
             "fire": [1, 1]
         },
         "rs:wrapped_oomlie": {

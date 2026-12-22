@@ -10,6 +10,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { scriptedStance } from '@engine/world/actor/player/sync/stance';
 import { Position } from '@engine/world/position';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import * as data from '../../../../data/config/agility/agility-pyramid.json';
 import { Glide, LOG_BALANCE, Sound, onObstacle, pDelay, tick, walkOverTo } from './obstacles';
 
@@ -185,7 +186,9 @@ const topRocks = ({ player }: ObjectInteractionAction) => {
         await tick();
         player.music.jingle(TOP_JINGLE);
         player.savedMetadata[TOP_TAKEN] = true;
-        player.giveItem(gameId(PYRAMID_TOP));
+        // UNVERIFIED (FP-2): with no room it falls at the feet, Lost City's engine rule; it has no script for the pyramid. A
+        // recording of the climb with a full pack would settle it.
+        giveOrDrop(player, { itemId: gameId(PYRAMID_TOP), amount: 1 });
         await dialogue([player], [item => [gameId(PYRAMID_TOP), 'You find a golden pyramid!']]);
     });
 };

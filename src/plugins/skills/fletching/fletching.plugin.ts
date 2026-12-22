@@ -330,6 +330,9 @@ const ogreArrows = ({ player }: ItemOnItemAction): void => {
  * A stock on its limbs, a hammer held: the unstrung crossbow, with the pair's own animation and fletch_crossbow, a tick
  * after the use (recorded, r227/cap89). Without a hammer nothing is made.
  * UNVERIFIED (MF-13): nothing is said then either; no source has the line. A 2006-07 video would settle it.
+ *
+ * UNVERIFIED (N7): one pair a use. OSRS of 2024 attaches one every two ticks in runs (recorded, other players); how a run
+ * starts isn't seen, and nothing says 2006 had them. A video of 2006-07 of limbs attached would settle it.
  */
 const attachLimbs =
     (limbs: (typeof data.limbs)[number]) =>
@@ -382,6 +385,48 @@ const stringCrossbow =
         player.skills.addExp('fletching', bow.xp);
     };
 
+const GRAPPLE = data.grapple;
+
+/** Takes one of an item, off its stack when it has one. */
+const takeOne = (player: Player, key: string): void => {
+    const slot = player.inventory.findIndex(gameId(key));
+    const stack = player.inventory.items[slot];
+    if (stack) {
+        player.inventory.set(slot, stack.amount > 1 ? { itemId: stack.itemId, amount: stack.amount - 1 } : null);
+    }
+};
+
+/**
+ * The mith grapple's two steps, each a tick after the use with fletch and its own line (recorded, OSRS cap801): a grapple tip
+ * on one mithril bolt, then a rope on that.
+ * UNVERIFIED (MF-28): no animation is played; OSRS's for the first step, 8476, is later than the 435 cache.
+ */
+const makeGrapple =
+    ([one, other]: [string, string], product: string, line: string, needs = 0, xp = 0) =>
+    async ({ player }: ItemOnItemAction): Promise<void> => {
+        if (level(player) < needs) {
+            void player.sendMessage(
+                `You need a Fletching level of at least ${needs} to make ${article(nameOf(product).toLowerCase())}.`,
+                true,
+            );
+            return;
+        }
+        try {
+            await player.tickQueue.requestTicks({ ticks: 1, type: QueueType.WEAK });
+        } catch {
+            return;
+        }
+        if (!player.inventory.has(gameId(one)) || !player.inventory.has(gameId(other))) {
+            return;
+        }
+        takeOne(player, one);
+        takeOne(player, other);
+        player.giveItem(gameId(product));
+        player.skills.addExp('fletching', xp);
+        player.playSound(GRAPPLE.sound);
+        player.sendMessage(line);
+    };
+
 const pair = (a: string, b: string) => ({ item1: gameId(a), item2: gameId(b) });
 
 export default {
@@ -421,6 +466,16 @@ export default {
         ...data.boltTips.map(
             tip => ({ type: 'item_on_item', items: [pair('rs:chisel', tip.gem)], handler: boltTips(tip) }) as ItemOnItemActionHook,
         ),
+        {
+            type: 'item_on_item',
+            items: [pair(GRAPPLE.tip, GRAPPLE.bolt)],
+            handler: makeGrapple([GRAPPLE.tip, GRAPPLE.bolt], GRAPPLE.unfinished, GRAPPLE.tipped, GRAPPLE.level, GRAPPLE.xp),
+        } as ItemOnItemActionHook,
+        {
+            type: 'item_on_item',
+            items: [pair(GRAPPLE.rope, GRAPPLE.unfinished)],
+            handler: makeGrapple([GRAPPLE.rope, GRAPPLE.unfinished], GRAPPLE.product, GRAPPLE.roped),
+        } as ItemOnItemActionHook,
         ...data.tippedBolts.map(
             tipped =>
                 ({

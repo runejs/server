@@ -321,7 +321,10 @@ export class Skills extends SkillShortcuts {
                 this.actor.tickQueue.requestTicks({ ticks: 1 }).then(
                     () => {
                         const player = this.actor as Player;
-                        player.sendMessage(`Congratulations, you just advanced a ${achievementDetails.name.toLowerCase()} level.`);
+                        const skillName = achievementDetails.name.toLowerCase();
+                        // "an attack level", "an agility level" (LC 377's levelup.dbrow)
+                        const article = /^[aeiou]/.test(skillName) ? 'an' : 'a';
+                        player.sendMessage(`Congratulations, you just advanced ${article} ${skillName} level.`);
                         // The skill's jingle, or its other one on a level that unlocks something
                         const jingle = jingleEvents.levelUp(Skill[this.getSkillId(skill)]?.toLowerCase() ?? '', finalLevel);
                         if (jingle) {

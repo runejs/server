@@ -28,7 +28,7 @@ describe('cooking with a full pack', () => {
 
     it("drops the churn's product, and keeps the bucket", async () => {
         await kitchen.carry('rs:bucket_of_milk', ...fill(27));
-        await kitchen.use('rs:bucket_of_milk', `object:${CHURN}@${KITCHEN.x - 1},${KITCHEN.y}`, 3);
+        await kitchen.useAndBeAsked('rs:bucket_of_milk', `object:${CHURN}@${KITCHEN.x - 1},${KITCHEN.y}`);
         await kitchen.player.click(`widget:${(THREE << 16) | CREAM}`, 'Make 1');
         await kitchen.wait(14);
         expect(kitchen.held.filter(key => key !== 'rs:pot')).toEqual(['rs:bucket']);

@@ -472,8 +472,7 @@
                     "animation": 1163,
                     "spell": "rs:confuse",
                     "attack_range": 10,
-                    "weight": 8,
-                    "max_hit": 20
+                    "weight": 8
                 },
                 {
                     "type": "magic",
@@ -481,8 +480,7 @@
                     "animation": 1165,
                     "spell": "rs:curse",
                     "attack_range": 10,
-                    "weight": 5,
-                    "max_hit": 20
+                    "weight": 5
                 },
                 {
                     "type": "magic",
@@ -490,8 +488,7 @@
                     "animation": 1164,
                     "spell": "rs:weaken",
                     "attack_range": 10,
-                    "weight": 4,
-                    "max_hit": 20
+                    "weight": 4
                 }
             ],
             "aggressive": true,
@@ -702,7 +699,7 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2566,
+                "attack": 2695,
                 "defend": 516,
                 "death": 512
             }
@@ -880,6 +877,11 @@
             "death": 2073
         },
         "combat": {
+            "sounds": {
+                "attack": 604,
+                "defend": 603,
+                "death": 602
+            },
             "type": "melee",
             "attack_type": "stab",
             "attack_range": 1,
@@ -952,14 +954,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:rat_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Crypt rat\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 43; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Crypt rat\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 43; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Rat bone left out: it drops only for Rag and Bone Man"
     },
     "rs:giant_crypt_rat": {
         "cache": {
@@ -1430,14 +1427,9 @@
                 "frequency": "1/5000",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:zogre_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Skogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 44; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Skogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 44; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Zogre bone left out: it drops only for Rag and Bone Man"
     },
     "rs:zombie:2058": {
         "cache": {
