@@ -32,6 +32,8 @@ const TAUGHT_TABS = {
     settings: { tab: 11, widget: widgets.settingsTab, from: Step.openSettings },
     inventory: { tab: 3, widget: widgets.inventory.widgetId, from: Step.viewInventory },
     skills: { tab: 1, widget: widgets.skillsTab, from: Step.openSkills },
+    music: { tab: 13, widget: widgets.musicPlayerTab, from: Step.openMusic },
+    emotes: { tab: 12, widget: widgets.emotesTab, from: Step.openEmotes },
 };
 
 /**
@@ -148,11 +150,10 @@ const INSTRUCTIONS_BY_STEP: Record<number, Instruction> = {
         hint: { npc: 'rs:survival_expert' },
     },
     [Step.catchShrimp]: {
-        // UNVERIFIED (NS-68): on no still of the rewritten tutorial; Lost City's, from before it. A video would settle it.
         title: 'Catch some Shrimp.',
         lines: [
-            `Click on the fishing spot, indicated by the flashing arrow.`,
-            `Remember you can check your inventory by clicking the`,
+            `Click on the sparkling fishing spot, indicated by the flashing`,
+            `arrow. Remember, you can check your inventory by clicking the`,
             `backpack icon.`,
         ],
         hint: { npc: 'rs:fishing_spot:952', nearest: [3101, 3092] },
@@ -164,6 +165,15 @@ const INSTRUCTIONS_BY_STEP: Record<number, Instruction> = {
             `fire: chop down a tree and then use the tinderbox on the logs.`,
             `If you've lost your axe or tinderbox Brynna will give you`,
             `another.`,
+        ],
+    },
+    [Step.cookOnFire]: {
+        title: 'Cooking your shrimp.',
+        lines: [
+            `Now right click on the shrimp and select the use option. Next,`,
+            `left click on the fire you just lit. If while doing this you look in`,
+            `the top left of the screen, you will see the instruction that`,
+            `you're giving your character.`,
         ],
     },
     [Step.burntShrimp]: {
@@ -194,6 +204,118 @@ const INSTRUCTIONS_BY_STEP: Record<number, Instruction> = {
             `you. This can also be used for navigation.`,
         ],
         hint: { at: [3078, 3084], side: 'east', height: 150 },
+    },
+    [Step.talkToChef]: {
+        title: 'Find your next instructor.',
+        lines: [
+            `Talk to the chef indicated. He will teach you the more advanced`,
+            `aspects of Cooking such as combining ingredients. He will also`,
+            `teach you about your music player menu as well.`,
+        ],
+        hint: { npc: 'rs:master_chef' },
+    },
+    [Step.makeDough]: {
+        title: 'Making dough.',
+        lines: [
+            `This is the base for many of the meals. To make dough we must`,
+            `mix flour and water. First, right click the bucket of water and`,
+            `select use, then left click on the pot of flour.`,
+        ],
+    },
+    [Step.cookDough]: {
+        title: 'Cooking dough.',
+        lines: [
+            `Now you have made dough, you can cook it. To cook the dough,`,
+            `use it with the range shown by the arrow. If you lose your`,
+            `dough, talk to Lev - he will give you more ingredients.`,
+        ],
+        hint: { at: [3075, 3081], side: 'centre', height: 100 },
+    },
+    [Step.openMusic]: {
+        title: 'Cooking dough',
+        lines: [
+            `Well done! Your first loaf of bread. As you gain experience in`,
+            `Cooking, you will be able to make other things like pies, cakes`,
+            `and even kebabs. Now you've got the hang of cooking, let's`,
+            `move on. Click on the flashing icon in the bottom right to see`,
+            // UNVERIFIED (NS-68): below the fold on film. A video of September 2006, before the rewrite, ends the same
+            // sentence so. One of October's where it is scrolled would settle it.
+            `the jukebox.`,
+        ],
+        flashes: 'music',
+    },
+    [Step.musicOpened]: {
+        title: 'The music player.',
+        lines: [
+            `From this interface you can control the music that is played.`,
+            `As you explore the world, more of the tunes will become`,
+            `unlocked. Once you've examined this menu use the next door`,
+            `to continue. If you need a recap on anything covered here,`,
+            // UNVERIFIED (NS-68): below the fold on film. Lost City's box, from before the rewrite, ends the same sentence so.
+            // A video where it is scrolled would settle it.
+            `talk to Lev.`,
+        ],
+        hint: { at: [3072, 3090], side: 'east', height: 150 },
+    },
+    [Step.openEmotes]: {
+        title: 'Emotes.',
+        lines: [
+            '',
+            `Now, how about showing some feelings? You will see a flashing`,
+            `icon in the shape of a person. Click on that to access your`,
+            `emotes.`,
+        ],
+        flashes: 'emotes',
+    },
+    [Step.tryEmote]: {
+        title: 'Emotes.',
+        lines: [
+            '',
+            `For those situations where words don't quite describe how you`,
+            `feel, try an emote. Go ahead, try one out! You might notice`,
+            `that some of the emotes are grey and cannot be used now.`,
+            // UNVERIFIED (NS-68): below the fold on film; 2009scape's end of the same box, of the 2009 game. A video where it
+            // is scrolled would settle it.
+            `Don't worry! As you progress further into the game you'll`,
+            `gain access to all sorts of things.`,
+        ],
+    },
+    [Step.openRunControls]: {
+        title: 'Running.',
+        lines: [
+            `It's only a short distance to the next guide.`,
+            `Why not try running there? Start by opening the player`,
+            `settings; that's the flashing icon of a spanner.`,
+        ],
+        flashes: 'settings',
+    },
+    [Step.turnOnRun]: {
+        title: 'Running.',
+        lines: [
+            `In this menu you will see many options. At the bottom in the`,
+            `middle, is a button with the symbol of a running man. You can`,
+            // UNVERIFIED (NS-68): "select run" is the best reading of a smudge on film. A sharper video would settle it.
+            `turn this button on or off to select run or walk. Give it a go,`,
+            `click on the run button now.`,
+        ],
+    },
+    [Step.runToGuide]: {
+        title: 'Run to the next guide.',
+        lines: [
+            `Now that you have the run button turned on, follow the path`,
+            `until you come to the end. You may notice that the number on`,
+            `the button goes down. This is your run energy. If your run`,
+            `energy reaches zero, you'll stop running. Click on the door to`,
+            // UNVERIFIED (NS-68): below the fold on film. A video of September 2006, before the rewrite, and 2009scape end the
+            // same sentence so. One where it is scrolled would settle it.
+            `pass through it.`,
+        ],
+        hint: { at: [3086, 3126], side: 'south', height: 150 },
+    },
+    [Step.findQuestGuide]: {
+        title: '',
+        lines: [`Talk with the Quest Guide.`, '', `He will tell you all about quests.`],
+        hint: { npc: 'rs:quest_guide' },
     },
 };
 INSTRUCTIONS_BY_STEP[Step.designedCharacter] = INSTRUCTIONS_BY_STEP[Step.start];
@@ -235,8 +357,7 @@ export const showInstruction = (player: Player, title: string, lines: string[]):
 
 /**
  * "Tutorial Island Progress", along the bottom of the game screen (371): twenty segments, each lit once the varp passes
- * its number. How many are lit from each step on is read off the videos' stills, segment by segment: none in the Guide's
- * house, one from his door to the stats, two from the net.
+ * its number. How many are lit from each step on is measured on the videos' stills (research/TUTORIAL-2006.md).
  */
 const PROGRESS_BAR = 371;
 const PROGRESS_VARP = 406;
@@ -245,15 +366,17 @@ const PROGRESS_PROMPT = 24;
 const SEGMENTS_FROM: [step: number, lit: number][] = [
     [Step.movingAround, 1],
     [Step.catchShrimp, 2],
-    // UNVERIFIED (MT-5): the third is lit somewhere between the net (two) and the dough (four), on no still. A video of
-    // October 2006 or later from the shrimp to the chef would settle it.
-    [Step.burntShrimp, 3],
+    [Step.findChef, 3],
+    [Step.openMusic, 4],
+    [Step.openEmotes, 5],
+    // UNVERIFIED (MT-5): seen lit from his first words on, and not before his door. Between the two would settle it.
+    [Step.findQuestGuide, 6],
 ];
 
-const showProgress = (player: Player, step: number): void => {
-    const lit = SEGMENTS_FROM.filter(([from]) => step >= from).pop()?.[1] ?? 0;
-    player.outgoingPackets.updateClientConfig(PROGRESS_VARP, lit + 1);
-};
+export const lightSegments = (player: Player, lit: number): void => player.outgoingPackets.updateClientConfig(PROGRESS_VARP, lit + 1);
+
+const showProgress = (player: Player, step: number): void =>
+    lightSegments(player, SEGMENTS_FROM.filter(([from]) => step >= from).pop()?.[1] ?? 0);
 
 /** Puts the progress bar up, for a player who logs in to the tutorial. */
 export const openProgressBar = (player: Player): void => {

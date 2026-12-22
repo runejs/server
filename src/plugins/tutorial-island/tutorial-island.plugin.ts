@@ -10,7 +10,9 @@ import { defaultPlayerTabWidgets } from '@engine/world/actor/player/player';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import { serverConfig } from '@server/game/game-server';
 import { startsOnTutorialIsland } from '@server/game/game-server-config';
+import { DOUGH, EMOTE_BUTTONS, RUN_BUTTON, bakeBread, makeDough, pressRun, tryEmote, useRange } from './chef-tasks';
 import { goToTutorialStep, openProgressBar, showTutorialStep, showTutorialTabs } from './instructions';
+import { FLOUR, WATER, talkToMasterChef } from './master-chef';
 import { Step, inTutorial, saveTutorialStep, tutorialStep } from './progress';
 import { talkToRunescapeGuide } from './runescape-guide';
 import { AXE, NET, TINDERBOX, talkToSurvivalExpert } from './survival-expert';
@@ -20,6 +22,7 @@ import {
     GATE_RIGHT,
     LOGS,
     OAK,
+    RANGE,
     RAW_SHRIMPS,
     TREES,
     catchShrimp,
@@ -36,7 +39,6 @@ import {
  * the RuneScape Wiki's page of 18 Nov 2006 (plans: server/review/tutorial-island.md). A character made while
  * `newPlayerStart` is `tutorial` starts here with nothing (player.ts), and is in the tutorial until they leave.
  */
-const GUIDE_DOOR = 'rs:object/3014';
 /** The leaf the door swings open to (newbie_door1's next_loc_stage). */
 const DOOR_LEAF = 1535;
 
@@ -68,20 +70,31 @@ const onLogin: playerInitActionHandler = ({ player }) => {
 
 const acceptDesign: buttonActionHandler = ({ player }) => player.interfaceState.closeAllSlots();
 
-/** A door that opens for anyone not in the tutorial, and for a player in it once they reach `from`. */
-const guideDoor: objectInteractionActionHandler = async ({ player, object }) => {
-    const step = tutorialStep(player);
-    if (step !== undefined && step < Step.interactWithScenery) {
-        await dialogue(
-            [player],
-            [text => `You need to talk to the 'RuneScape Guide' before you are allowed to proceed through this door.`],
-        );
-        return;
-    }
-    await walkThroughDoor(player, object, DOOR_LEAF, onDoorAxis(player, object));
-    if (step === Step.interactWithScenery) {
-        goToTutorialStep(player, Step.movingAround);
-    }
+/** A door that opens for anyone not in the tutorial, and for a player in it from step `from` on, whom it moves on to `to`. */
+const door =
+    (from: number, to: number, refusal?: string): objectInteractionActionHandler =>
+    async ({ player, object }) => {
+        const step = tutorialStep(player);
+        if (refusal && step !== undefined && step < from) {
+            await dialogue([player], [text => refusal]);
+            return;
+        }
+        await walkThroughDoor(player, object, DOOR_LEAF, onDoorAxis(player, object));
+        if (step === from) {
+            goToTutorialStep(player, to);
+        }
+    };
+
+/** The Quest Guide's door has no refusal: nobody on any video tries it before running, and Lost City made its own up. */
+const DOORS: Record<number, objectInteractionActionHandler> = {
+    3014: door(
+        Step.interactWithScenery,
+        Step.movingAround,
+        `You need to talk to the 'RuneScape Guide' before you are allowed to proceed through this door.`,
+    ),
+    3017: door(Step.findChef, Step.talkToChef),
+    3018: door(Step.musicOpened, Step.openEmotes, `You need to finish the Cooking Guide's tasks first.`),
+    3019: door(Step.runToGuide, Step.findQuestGuide),
 };
 
 /** The instructors speak to those who are in the tutorial, and have nothing to say to anyone else. */
@@ -109,7 +122,14 @@ export default {
             walkTo: true,
             handler: instructor(talkToRunescapeGuide),
         },
-        { type: 'object_interaction', objectIds: GUIDE_DOOR, options: 'open', walkTo: true, priority: 10, handler: guideDoor },
+        ...Object.entries(DOORS).map(([id, handler]) => ({
+            type: 'object_interaction',
+            objectIds: `rs:object/${id}`,
+            options: 'open',
+            walkTo: true,
+            priority: 10,
+            handler,
+        })),
         {
             type: 'npc_interaction',
             npcs: 'rs:survival_expert',
@@ -139,5 +159,12 @@ export default {
             priority: 10,
             handler: survivalGate,
         },
+        { type: 'npc_interaction', npcs: 'rs:master_chef', options: 'talk-to', walkTo: true, handler: instructor(talkToMasterChef) },
+        { type: 'item_on_item', items: [{ item1: gameId(WATER), item2: gameId(FLOUR) }], handler: makeDough },
+        { type: 'item_on_object', objectIds: objects([RANGE]), itemIds: DOUGH, walkTo: true, ...FIRST, handler: bakeBread },
+        { type: 'item_on_object', objectIds: objects([RANGE]), itemIds: RAW_SHRIMPS, walkTo: true, ...FIRST, handler: cookShrimp },
+        { type: 'object_interaction', objectIds: objects([RANGE]), options: 'use', walkTo: true, ...FIRST, handler: useRange },
+        { type: 'button', widgetId: widgets.emotesTab, buttonIds: EMOTE_BUTTONS, priority: 10, handler: tryEmote },
+        { type: 'button', widgetId: widgets.settingsTab, buttonIds: RUN_BUTTON, priority: 10, handler: pressRun },
     ],
 };

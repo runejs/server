@@ -1,8 +1,9 @@
 import type { Player } from '@engine/world/actor/player/player';
 
 /**
- * The steps of Tutorial Island, by the numbers of the tutorial's varp in Lost City 377's tutorial.constant. A step names
- * what the player has reached; what it shows is instructions.ts's.
+ * The steps of Tutorial Island, by the numbers of the tutorial's varp in Lost City 377's tutorial.constant, and between
+ * them for the steps of October 2006 it lacks. A step names what the player has reached; what it shows is
+ * instructions.ts's.
  */
 export const Step = {
     start: 0,
@@ -18,9 +19,21 @@ export const Step = {
     viewSkills: 60,
     catchShrimp: 70,
     cookShrimp: 80,
+    cookOnFire: 85,
     burntShrimp: 90,
     survivalDone: 120,
     findChef: 130,
+    talkToChef: 140,
+    makeDough: 150,
+    cookDough: 160,
+    openMusic: 170,
+    musicOpened: 180,
+    openEmotes: 190,
+    tryEmote: 191,
+    openRunControls: 192,
+    turnOnRun: 195,
+    runToGuide: 200,
+    findQuestGuide: 220,
 } as const;
 
 /**

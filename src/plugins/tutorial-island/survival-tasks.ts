@@ -1,5 +1,6 @@
 import { PASS } from '@engine/action/hook/action-hook';
 import type { itemOnItemActionHandler } from '@engine/action/pipe/item-on-item.action';
+import type { ItemOnObjectAction } from '@engine/action/pipe/item-on-object.action';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { gameId } from '@engine/config/item-keys';
@@ -25,6 +26,7 @@ import { AXE, NET, TINDERBOX } from './survival-expert';
 export const TREES: Record<number, number> = { 3033: 1345, 3034: 1345, 3036: 1348 };
 export const OAK = 3037;
 export const FIRE = 3038;
+export const RANGE = 3039;
 export const LOGS = 'rs:logs:2511';
 export const RAW_SHRIMPS = 'rs:raw_shrimps';
 
@@ -32,9 +34,12 @@ const CHOP_WITH_BRONZE = 879;
 const CREATE_FIRE = 733;
 const SMALL_NET = 621;
 const COOK_ON_FIRE = 897;
+/** As at the game's other ranges (cooking.plugin.ts). */
+export const COOK_ON_RANGE = 896;
 const CHOP = 'rs:sound/woodchop_4';
 const STRIKE = 'rs:sound/tinderbox_strike';
 const CAST = 'rs:sound/fishing_cast';
+export const FRY = 'rs:sound/fry';
 
 const CHOP_TICKS = 10;
 const TREE_REGROWS_TICKS = 16;
@@ -44,12 +49,12 @@ const ASHES_TICKS = 100;
 const LOGS_LIE_TICKS = 200;
 
 /** A message box. */
-const say = (player: Player, message: string) => dialogue([player], [text => message]);
+export const say = (player: Player, message: string) => dialogue([player], [text => message]);
 
 const him = (player: Player): string => (player.appearance.gender === 0 ? 'he' : 'she');
 
 /** Lost City's p_delay(n): the player can do nothing else until the tick after n more. */
-const wait = (player: Player, n: number): Promise<void> => player.delayManager.scriptDelay(n);
+export const wait = (player: Player, n: number): Promise<void> => player.delayManager.scriptDelay(n);
 
 export const chopTree: objectInteractionActionHandler = async ({ player, object }) => {
     const step = tutorialStep(player);
@@ -149,6 +154,8 @@ export const lightLogs: itemOnItemActionHandler = async ({ player, usedItem, use
     player.face(tile, false);
     if (tutorialStep(player) === Step.buildFire) {
         goToTutorialStep(player, Step.openSkills);
+    } else if (tutorialStep(player) === Step.cookShrimp) {
+        goToTutorialStep(player, Step.cookOnFire);
     } else {
         showTutorialStep(player);
     }
@@ -172,11 +179,9 @@ export const catchShrimp: npcInteractionActionHandler = async ({ player }) => {
     }
     player.playAnimation(SMALL_NET);
     player.playSound(CAST, 1, 15);
-    // UNVERIFIED (NS-68): on no still; Lost City's words, from before the rewrite, under the rewritten boxes' title. A video
-    // of the net being cast would settle it.
     showInstruction(player, 'Please wait.', [
         `This should only take a few seconds.`,
-        `As you gain fishing experience you'll find that there are many`,
+        `As you gain Fishing experience you'll find that there are many`,
         `types of fish and many ways to catch them.`,
     ]);
     await wait(player, 2);
@@ -194,24 +199,28 @@ export const catchShrimp: npcInteractionActionHandler = async ({ player }) => {
     }
 };
 
-/** A shrimp on one of the island's fires: the first burns, the second does not, and then it is as it falls. */
-export const cookShrimp = async ({ player }: { player: Player }): Promise<typeof PASS | undefined> => {
+/** Whether what a player cooks on the island comes off cooked, when no lesson says so: Lost City's odds there. */
+export const cooksByChance = (player: Player): boolean => randomBetween(0, 9) < 3 + player.skills.cooking.levelForExp;
+
+/** A shrimp on one of the island's fires, or on Lev's range: the first burns, the second does not, and then it is as it falls. */
+export const cookShrimp = async ({ player, object }: ItemOnObjectAction): Promise<typeof PASS | undefined> => {
     if (!inTutorial(player)) {
         return PASS;
     }
-    player.playAnimation(COOK_ON_FIRE);
-    player.playSound('rs:sound/fry');
+    player.playAnimation(object.objectId === RANGE ? COOK_ON_RANGE : COOK_ON_FIRE);
+    player.playSound(FRY);
     await wait(player, 2);
     if (player.inventory.removeFirst(RAW_SHRIMPS) === -1) {
         return;
     }
     const step = tutorialStep(player);
-    const cooks = step === Step.burntShrimp || (step !== Step.cookShrimp && randomBetween(0, 9) < 3 + player.skills.cooking.levelForExp);
-    player.giveItem(cooks ? 'rs:shrimps' : 'rs:burnt_fish');
+    const first = step === Step.cookShrimp || step === Step.cookOnFire;
+    const cooks = step === Step.burntShrimp || (!first && cooksByChance(player));
+    player.giveItem(cooks ? 'rs:shrimps' : 'rs:burnt_shrimp');
     if (cooks) {
         tutorialExp(player, 'cooking', 30);
     }
-    if (step === Step.cookShrimp) {
+    if (first) {
         goToTutorialStep(player, Step.burntShrimp);
     } else if (step === Step.burntShrimp) {
         goToTutorialStep(player, Step.survivalDone);

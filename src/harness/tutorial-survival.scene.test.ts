@@ -127,12 +127,15 @@ describe('Tutorial Island: the Survival Expert', () => {
         expect(await progress()).toBe(2);
         await fish();
         expect(await instructions()).toContain('Cooking your shrimp.');
+        await chop();
+        await light();
+        expect(await instructions()).toContain('Now right click on the shrimp');
         await cook();
-        expect([held('rs:burnt_fish'), held('rs:shrimps')]).toEqual([1, 0]);
+        expect([held('rs:burnt_shrimp'), held('rs:shrimps')]).toEqual([1, 0]);
         expect(await instructions()).toContain('You have just burnt your first shrimp.');
         await fish();
         await cook();
-        expect([held('rs:burnt_fish'), held('rs:shrimps')]).toEqual([1, 1]);
+        expect([held('rs:burnt_shrimp'), held('rs:shrimps')]).toEqual([1, 1]);
         expect(await instructions()).toContain("Well done, you've just cooked your first RuneScape meal.");
     });
 
@@ -140,6 +143,7 @@ describe('Tutorial Island: the Survival Expert', () => {
         await clickInView(player, time, (await find('Survival Expert')).ref, 'Talk-to');
         const said = await talkThrough(player, time, ['Cooking.', 'Nothing, thanks.'], 80);
         expect(said).toContain('Yes, the most basic of survival techniques.');
+        expect(said).toContain('What would you like to hear more about?');
     });
 
     it('opens her gate only now', async () => {
@@ -154,5 +158,6 @@ describe('Tutorial Island: the Survival Expert', () => {
         await gate();
         await until(() => self().position.x <= 3089, 20);
         expect(tutorialStep(self())).toBe(Step.findChef);
+        expect(await progress()).toBe(3);
     });
 });

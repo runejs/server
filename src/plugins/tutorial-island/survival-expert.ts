@@ -1,9 +1,10 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
-import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
+import { type DialogueTree, dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
 import { goToTutorialStep, whenTabOpened } from './instructions';
 import { Step, tutorialStep } from './progress';
+import { type Participants, blue, hearAgain } from './recap';
 
 /**
  * Brynna, the Survival Expert, by the pond on Tutorial Island. Her first two lines and her boxes of items are word for
@@ -15,7 +16,6 @@ export const AXE = 'rs:bronze_axe';
 export const TINDERBOX = 'rs:tinderbox';
 export const NET = 'rs:small_fishing_net';
 
-const blue = (text: string): string => `<col=000080>${text}</col>`;
 const has = (player: Player, item: string): boolean => player.inventory.has(item) || player.equipment.has(item);
 
 const AXE_AND_TINDERBOX = items => [TINDERBOX, AXE, `The Survival Guide gives you a ${blue('tinderbox')} and a ${blue('bronze axe')}!`];
@@ -119,20 +119,12 @@ const RECAP: Record<string, DialogueTree> = {
     ],
 };
 
-type Participants = Parameters<typeof dialogue>[0];
-
 /** What the player would like to hear again, all but what they just heard, until they have had enough. */
 const recap = async (participants: Participants): Promise<void> => {
-    let heard: string | null = null;
-    for (;;) {
-        let chosen: string | null = null;
-        const topics = Object.keys(RECAP).filter(topic => topic !== heard);
-        const choices = topics.flatMap(topic => [topic, [...RECAP[topic], execute(() => (chosen = topic))]]);
-        await dialogue(participants, [options => [...choices, ...(heard ? [`Nothing, thanks.`, []] : [])]]);
-        if (!chosen) {
-            return;
-        }
-        heard = chosen;
+    let heard = await hearAgain(participants, RECAP, false);
+    while (heard) {
+        const { [heard]: _, ...rest } = RECAP;
+        heard = await hearAgain(participants, rest, true);
     }
 };
 
