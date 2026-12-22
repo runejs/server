@@ -1,0 +1,82 @@
+[
+    {
+        "npc": "rs:juna",
+        "spawn_x": 3252,
+        "spawn_y": 9517,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:light_creature",
+        "spawn_x": 3224,
+        "spawn_y": 9516,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:light_creature",
+        "spawn_x": 3224,
+        "spawn_y": 9517,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:light_creature",
+        "spawn_x": 3224,
+        "spawn_y": 9518,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:light_creature",
+        "spawn_x": 3225,
+        "spawn_y": 9516,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:light_creature",
+        "spawn_x": 3225,
+        "spawn_y": 9517,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:light_creature",
+        "spawn_x": 3225,
+        "spawn_y": 9518,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:light_creature",
+        "spawn_x": 3226,
+        "spawn_y": 9516,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:light_creature",
+        "spawn_x": 3226,
+        "spawn_y": 9517,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:light_creature",
+        "spawn_x": 3226,
+        "spawn_y": 9518,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

@@ -1,0 +1,9 @@
+[
+    {
+        "npc": "rs:ghost_captain",
+        "spawn_x": 3792,
+        "spawn_y": 3560,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

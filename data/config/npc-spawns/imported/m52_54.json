@@ -1,0 +1,100 @@
+[
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3341,
+        "spawn_y": 3478,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3343,
+        "spawn_y": 3484,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3345,
+        "spawn_y": 3484,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3350,
+        "spawn_y": 3493,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3353,
+        "spawn_y": 3494,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3361,
+        "spawn_y": 3484,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:odd_old_man",
+        "spawn_x": 3361,
+        "spawn_y": 3505,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3364,
+        "spawn_y": 3489,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3370,
+        "spawn_y": 3497,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3379,
+        "spawn_y": 3478,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3379,
+        "spawn_y": 3484,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3387,
+        "spawn_y": 3483,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3388,
+        "spawn_y": 3494,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3389,
+        "spawn_y": 3483,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    }
+]

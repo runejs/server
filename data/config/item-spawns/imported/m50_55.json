@@ -1,0 +1,30 @@
+[
+    {
+        "item": "rs:body_rune",
+        "amount": 2,
+        "spawn_x": 3223,
+        "spawn_y": 3583,
+        "respawn": 100
+    },
+    {
+        "item": "rs:body_rune",
+        "amount": 2,
+        "spawn_x": 3229,
+        "spawn_y": 3566,
+        "respawn": 100
+    },
+    {
+        "item": "rs:body_rune",
+        "amount": 2,
+        "spawn_x": 3232,
+        "spawn_y": 3574,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 2,
+        "spawn_x": 3234,
+        "spawn_y": 3556,
+        "respawn": 100
+    }
+]

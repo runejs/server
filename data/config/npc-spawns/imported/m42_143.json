@@ -1,0 +1,114 @@
+[
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2697,
+        "spawn_y": 9171,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2699,
+        "spawn_y": 9202,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2701,
+        "spawn_y": 9179,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2701,
+        "spawn_y": 9194,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2704,
+        "spawn_y": 9202,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2706,
+        "spawn_y": 9194,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2707,
+        "spawn_y": 9170,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2709,
+        "spawn_y": 9175,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2722,
+        "spawn_y": 9173,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2723,
+        "spawn_y": 9198,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2725,
+        "spawn_y": 9195,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2726,
+        "spawn_y": 9181,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2728,
+        "spawn_y": 9203,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2732,
+        "spawn_y": 9178,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2732,
+        "spawn_y": 9199,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2734,
+        "spawn_y": 9170,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

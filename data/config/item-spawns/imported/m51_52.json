@@ -1,0 +1,38 @@
+[
+    {
+        "item": "rs:cadava_berries",
+        "spawn_x": 3266,
+        "spawn_y": 3361,
+        "respawn": 100
+    },
+    {
+        "item": "rs:redberries",
+        "spawn_x": 3267,
+        "spawn_y": 3371,
+        "respawn": 100
+    },
+    {
+        "item": "rs:redberries",
+        "spawn_x": 3271,
+        "spawn_y": 3366,
+        "respawn": 100
+    },
+    {
+        "item": "rs:cadava_berries",
+        "spawn_x": 3273,
+        "spawn_y": 3375,
+        "respawn": 100
+    },
+    {
+        "item": "rs:cadava_berries",
+        "spawn_x": 3277,
+        "spawn_y": 3370,
+        "respawn": 100
+    },
+    {
+        "item": "rs:redberries",
+        "spawn_x": 3278,
+        "spawn_y": 3374,
+        "respawn": 100
+    }
+]

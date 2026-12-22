@@ -11,7 +11,7 @@ import { ROMEO_AND_JULIET_JOURNAL } from './journal';
 import { talkToJuliet } from './juliet';
 import { talkToDraul, talkToPhillipa } from './juliets-house';
 import { talkToRomeo } from './romeo';
-import { CADAVA_POTION, QUEST_ID, Stage } from './stages';
+import { CADAVA_POTION, JULIETS, QUEST_ID, Stage } from './stages';
 
 /** 2009scape's CadavaPotionListener: the potion is for Juliet, not for drinking. */
 const drinkCadavaPotion: itemInteractionActionHandler = ({ player }) => {
@@ -51,7 +51,7 @@ export default {
     ],
     hooks: [
         ...classicTalkHooks('rs:romeo', QUEST_ID, talkToRomeo),
-        ...classicTalkHooks('rs:juliet', QUEST_ID, talkToJuliet),
+        ...classicTalkHooks(JULIETS, QUEST_ID, talkToJuliet),
         ...classicTalkHooks('rs:father_lawrence', QUEST_ID, talkToFatherLawrence),
         ...classicTalkHooks('rs:apothecary', QUEST_ID, talkToApothecary),
         ...classicTalkHooks('rs:draul_leptoc', QUEST_ID, talkToDraul),

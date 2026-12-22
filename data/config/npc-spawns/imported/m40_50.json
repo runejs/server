@@ -1,0 +1,66 @@
+[
+    {
+        "npc": "rs:brother_kojo",
+        "spawn_x": 2569,
+        "spawn_y": 3249,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:brother_omad",
+        "spawn_x": 2604,
+        "spawn_y": 3209,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk:281",
+        "spawn_x": 2606,
+        "spawn_y": 3217,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk:281",
+        "spawn_x": 2608,
+        "spawn_y": 3209,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:brother_cedric",
+        "spawn_x": 2614,
+        "spawn_y": 3259,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:torrell",
+        "spawn_x": 2617,
+        "spawn_y": 3227,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk:281",
+        "spawn_x": 2618,
+        "spawn_y": 3209,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tool_leprechaun",
+        "spawn_x": 2619,
+        "spawn_y": 3221,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk:281",
+        "spawn_x": 2595,
+        "spawn_y": 3210,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

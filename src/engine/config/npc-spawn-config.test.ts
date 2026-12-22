@@ -25,4 +25,17 @@ describe('NPC spawn files', () => {
             rmSync(dir, { recursive: true, force: true });
         }
     });
+
+    // The loader takes every file's spawns: an NPC two of them have would stand there twice
+    it('never put one NPC on one tile twice between them', async () => {
+        const filesByPlace = new Map<string, Set<string>>();
+        for (const { npcKey, spawnPosition, source } of await loadNpcSpawnConfigurations(join('data', 'config', 'npc-spawns'))) {
+            const place = `${npcKey} at ${spawnPosition.x},${spawnPosition.y},${spawnPosition.level}`;
+            filesByPlace.set(place, (filesByPlace.get(place) ?? new Set()).add(source!));
+        }
+        expect(filesByPlace.size).toBeGreaterThan(5_000);
+        expect(
+            [...filesByPlace].filter(([, files]) => files.size > 1).map(([place, files]) => `${place}: ${[...files].join(', ')}`),
+        ).toEqual([]);
+    });
 });

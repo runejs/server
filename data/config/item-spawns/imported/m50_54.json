@@ -1,0 +1,42 @@
+[
+    {
+        "item": "rs:wooden_shield",
+        "spawn_x": 3204,
+        "spawn_y": 3515,
+        "respawn": 100
+    },
+    {
+        "item": "rs:pie_dish",
+        "spawn_x": 3222,
+        "spawn_y": 3494,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 3,
+        "spawn_x": 3228,
+        "spawn_y": 3504,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 4,
+        "spawn_x": 3232,
+        "spawn_y": 3500,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bucket",
+        "spawn_x": 3221,
+        "spawn_y": 3497,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bucket",
+        "spawn_x": 3222,
+        "spawn_y": 3491,
+        "spawn_level": 1,
+        "respawn": 100
+    }
+]

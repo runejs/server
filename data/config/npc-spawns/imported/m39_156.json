@@ -1,0 +1,156 @@
+[
+    {
+        "npc": "rs:dagannoth:1342",
+        "spawn_x": 2511,
+        "spawn_y": 10020,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth",
+        "spawn_x": 2513,
+        "spawn_y": 10018,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:1340",
+        "spawn_x": 2514,
+        "spawn_y": 10012,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:1342",
+        "spawn_x": 2514,
+        "spawn_y": 10027,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:1341",
+        "spawn_x": 2515,
+        "spawn_y": 10016,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:1339",
+        "spawn_x": 2515,
+        "spawn_y": 10030,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:1339",
+        "spawn_x": 2518,
+        "spawn_y": 10013,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth",
+        "spawn_x": 2518,
+        "spawn_y": 10027,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:1343",
+        "spawn_x": 2519,
+        "spawn_y": 10031,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth",
+        "spawn_x": 2520,
+        "spawn_y": 10018,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:1339",
+        "spawn_x": 2521,
+        "spawn_y": 10015,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:1339",
+        "spawn_x": 2522,
+        "spawn_y": 10023,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth",
+        "spawn_x": 2522,
+        "spawn_y": 10028,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:1341",
+        "spawn_x": 2523,
+        "spawn_y": 10019,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:1340",
+        "spawn_x": 2524,
+        "spawn_y": 10014,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:1339",
+        "spawn_x": 2524,
+        "spawn_y": 10033,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:1340",
+        "spawn_x": 2526,
+        "spawn_y": 10035,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth",
+        "spawn_x": 2527,
+        "spawn_y": 10019,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:1343",
+        "spawn_x": 2527,
+        "spawn_y": 10024,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:1339",
+        "spawn_x": 2532,
+        "spawn_y": 10023,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:1342",
+        "spawn_x": 2534,
+        "spawn_y": 10025,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:1339",
+        "spawn_x": 2535,
+        "spawn_y": 10030,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

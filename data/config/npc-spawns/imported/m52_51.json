@@ -1,0 +1,118 @@
+[
+    {
+        "npc": "rs:jaraah",
+        "spawn_x": 3358,
+        "spawn_y": 3276,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:charmed_warrior",
+        "spawn_x": 3359,
+        "spawn_y": 3304,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:a_abla",
+        "spawn_x": 3362,
+        "spawn_y": 3273,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:entrance_guardian",
+        "spawn_x": 3363,
+        "spawn_y": 3304,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:flying_book:3095",
+        "spawn_x": 3364,
+        "spawn_y": 3308,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:charmed_warrior:3107",
+        "spawn_x": 3364,
+        "spawn_y": 3311,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:flying_book",
+        "spawn_x": 3367,
+        "spawn_y": 3304,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sabreen",
+        "spawn_x": 3368,
+        "spawn_y": 3278,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zahwa",
+        "spawn_x": 3372,
+        "spawn_y": 3279,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:surgeon_general_tafani",
+        "spawn_x": 3373,
+        "spawn_y": 3272,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hamid",
+        "spawn_x": 3375,
+        "spawn_y": 3285,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fadli",
+        "spawn_x": 3383,
+        "spawn_y": 3269,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rewards_guardian",
+        "spawn_x": 3362,
+        "spawn_y": 3318,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:charmed_warrior:3106",
+        "spawn_x": 3363,
+        "spawn_y": 3307,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:charmed_warrior:3105",
+        "spawn_x": 3364,
+        "spawn_y": 3311,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:flying_book:3095",
+        "spawn_x": 3365,
+        "spawn_y": 3318,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

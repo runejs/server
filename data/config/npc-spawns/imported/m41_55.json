@@ -1,0 +1,16 @@
+[
+    {
+        "npc": "rs:tool_leprechaun",
+        "spawn_x": 2663,
+        "spawn_y": 3521,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rhonen",
+        "spawn_x": 2666,
+        "spawn_y": 3530,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

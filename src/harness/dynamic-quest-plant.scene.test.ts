@@ -110,6 +110,15 @@ describe('planting a story and superseding a beat while the server runs', () => 
         // To his tile: the client's pathfinder stops at the nearest one it can reach
         await player.walkTo(standing.at.x, standing.at.y);
         await time.advance(8);
+        // He may stand off the screen's edge or behind something: the camera swings round, as a player turns it
+        for (let turns = 0; turns < 8; turns++) {
+            const menu = await player.menuFor((await lancelot()).ref).catch(() => null);
+            if (menu?.menu.some(row => row.option === 'Talk-to')) {
+                break;
+            }
+            await player.camera('left', 45);
+            await time.advance(1);
+        }
         await player.click((await lancelot()).ref, 'Talk-to');
         const seen = await chat.through(["What's a horse?"]);
         expect(seen).toEqual(expect.arrayContaining(['How large?', "What's a horse?", 'Goodbye.']));

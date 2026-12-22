@@ -1,0 +1,85 @@
+[
+    {
+        "npc": "rs:waydar:1409",
+        "spawn_x": 2670,
+        "spawn_y": 4559,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1474",
+        "spawn_x": 2671,
+        "spawn_y": 4558,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1474",
+        "spawn_x": 2671,
+        "spawn_y": 4559,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1474",
+        "spawn_x": 2671,
+        "spawn_y": 4560,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:g_l_o_caranock:1428",
+        "spawn_x": 2672,
+        "spawn_y": 4559,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1474",
+        "spawn_x": 2677,
+        "spawn_y": 4576,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:waydar:1409",
+        "spawn_x": 2677,
+        "spawn_y": 4578,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:g_l_o_caranock:1428",
+        "spawn_x": 2677,
+        "spawn_y": 4580,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1474",
+        "spawn_x": 2677,
+        "spawn_y": 4582,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:awowogei",
+        "spawn_x": 2678,
+        "spawn_y": 4579,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1474",
+        "spawn_x": 2679,
+        "spawn_y": 4579,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

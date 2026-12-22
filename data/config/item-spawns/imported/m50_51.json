@@ -1,0 +1,20 @@
+[
+    {
+        "item": "rs:bucket",
+        "spawn_x": 3225,
+        "spawn_y": 3294,
+        "respawn": 100
+    },
+    {
+        "item": "rs:egg",
+        "spawn_x": 3226,
+        "spawn_y": 3301,
+        "respawn": 25
+    },
+    {
+        "item": "rs:egg",
+        "spawn_x": 3229,
+        "spawn_y": 3299,
+        "respawn": 25
+    }
+]

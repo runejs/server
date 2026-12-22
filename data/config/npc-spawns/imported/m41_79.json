@@ -1,0 +1,107 @@
+[
+    {
+        "npc": "rs:giant_skeleton",
+        "spawn_x": 2626,
+        "spawn_y": 5065,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_skeleton",
+        "spawn_x": 2627,
+        "spawn_y": 5093,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_skeleton",
+        "spawn_x": 2629,
+        "spawn_y": 5061,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_skeleton",
+        "spawn_x": 2637,
+        "spawn_y": 5099,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_skeleton",
+        "spawn_x": 2638,
+        "spawn_y": 5058,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_skeleton",
+        "spawn_x": 2638,
+        "spawn_y": 5090,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_skeleton",
+        "spawn_x": 2644,
+        "spawn_y": 5090,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_skeleton",
+        "spawn_x": 2651,
+        "spawn_y": 5105,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_skeleton",
+        "spawn_x": 2654,
+        "spawn_y": 5079,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_skeleton",
+        "spawn_x": 2658,
+        "spawn_y": 5082,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_skeleton",
+        "spawn_x": 2663,
+        "spawn_y": 5116,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_skeleton",
+        "spawn_x": 2666,
+        "spawn_y": 5097,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_skeleton",
+        "spawn_x": 2680,
+        "spawn_y": 5074,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_skeleton",
+        "spawn_x": 2683,
+        "spawn_y": 5059,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_skeleton",
+        "spawn_x": 2685,
+        "spawn_y": 5111,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

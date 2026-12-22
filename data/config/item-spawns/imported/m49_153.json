@@ -1,0 +1,81 @@
+[
+    {
+        "item": "rs:coins",
+        "amount": 26,
+        "spawn_x": 3188,
+        "spawn_y": 9819,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 42,
+        "spawn_x": 3188,
+        "spawn_y": 9820,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 35,
+        "spawn_x": 3189,
+        "spawn_y": 9819,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 56,
+        "spawn_x": 3190,
+        "spawn_y": 9819,
+        "respawn": 100
+    },
+    {
+        "item": "rs:brass_necklace",
+        "spawn_x": 3191,
+        "spawn_y": 9820,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 66,
+        "spawn_x": 3191,
+        "spawn_y": 9821,
+        "respawn": 100
+    },
+    {
+        "item": "rs:gold_necklace",
+        "spawn_x": 3192,
+        "spawn_y": 9821,
+        "respawn": 100
+    },
+    {
+        "item": "rs:gold_bar",
+        "spawn_x": 3192,
+        "spawn_y": 9822,
+        "respawn": 1500
+    },
+    {
+        "item": "rs:coins",
+        "amount": 4,
+        "spawn_x": 3195,
+        "spawn_y": 9820,
+        "respawn": 100
+    },
+    {
+        "item": "rs:gold_ore",
+        "spawn_x": 3195,
+        "spawn_y": 9821,
+        "respawn": 500
+    },
+    {
+        "item": "rs:coins",
+        "amount": 3,
+        "spawn_x": 3195,
+        "spawn_y": 9834,
+        "respawn": 100
+    },
+    {
+        "item": "rs:ruby_ring",
+        "spawn_x": 3196,
+        "spawn_y": 9822,
+        "respawn": 500
+    }
+]

@@ -1,0 +1,38 @@
+[
+    {
+        "item": "rs:torso",
+        "spawn_x": 2770,
+        "spawn_y": 3676,
+        "respawn": 100
+    },
+    {
+        "item": "rs:extended_brush:4192",
+        "spawn_x": 2804,
+        "spawn_y": 3660,
+        "respawn": 100
+    },
+    {
+        "item": "rs:extended_brush:4192",
+        "spawn_x": 2809,
+        "spawn_y": 3679,
+        "respawn": 100
+    },
+    {
+        "item": "rs:extended_brush:4192",
+        "spawn_x": 2812,
+        "spawn_y": 3680,
+        "respawn": 100
+    },
+    {
+        "item": "rs:extended_brush:4192",
+        "spawn_x": 2812,
+        "spawn_y": 3687,
+        "respawn": 100
+    },
+    {
+        "item": "rs:torso",
+        "spawn_x": 2813,
+        "spawn_y": 3685,
+        "respawn": 100
+    }
+]

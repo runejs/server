@@ -1,0 +1,184 @@
+[
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2579,
+        "spawn_y": 3908,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2580,
+        "spawn_y": 3910,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2581,
+        "spawn_y": 3912,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2581,
+        "spawn_y": 3915,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2581,
+        "spawn_y": 3916,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2582,
+        "spawn_y": 3908,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2583,
+        "spawn_y": 3916,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2584,
+        "spawn_y": 3907,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2584,
+        "spawn_y": 3910,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2584,
+        "spawn_y": 3913,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2584,
+        "spawn_y": 3914,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2585,
+        "spawn_y": 3918,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2586,
+        "spawn_y": 3908,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2586,
+        "spawn_y": 3911,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2586,
+        "spawn_y": 3916,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2587,
+        "spawn_y": 3913,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2587,
+        "spawn_y": 3917,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2588,
+        "spawn_y": 3907,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2588,
+        "spawn_y": 3910,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2588,
+        "spawn_y": 3915,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2590,
+        "spawn_y": 3911,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2590,
+        "spawn_y": 3914,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2590,
+        "spawn_y": 3917,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2591,
+        "spawn_y": 3908,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2593,
+        "spawn_y": 3909,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2593,
+        "spawn_y": 3911,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    }
+]

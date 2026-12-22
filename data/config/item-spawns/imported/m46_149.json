@@ -1,0 +1,20 @@
+[
+    {
+        "item": "rs:coins",
+        "spawn_x": 2987,
+        "spawn_y": 9583,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "spawn_x": 2988,
+        "spawn_y": 9582,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "spawn_x": 2988,
+        "spawn_y": 9584,
+        "respawn": 100
+    }
+]

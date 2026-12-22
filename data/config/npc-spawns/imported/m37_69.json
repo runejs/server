@@ -1,0 +1,394 @@
+[
+    {
+        "npc": "rs:fairy",
+        "spawn_x": 2373,
+        "spawn_y": 4447,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fairy",
+        "spawn_x": 2375,
+        "spawn_y": 4448,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fairy",
+        "spawn_x": 2376,
+        "spawn_y": 4445,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fairy_shop_assistant",
+        "spawn_x": 2376,
+        "spawn_y": 4447,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fairy",
+        "spawn_x": 2377,
+        "spawn_y": 4450,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fairy_shop_keeper",
+        "spawn_x": 2378,
+        "spawn_y": 4447,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:otherworldly_being",
+        "spawn_x": 2381,
+        "spawn_y": 4425,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fairy",
+        "spawn_x": 2381,
+        "spawn_y": 4459,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:otherworldly_being",
+        "spawn_x": 2382,
+        "spawn_y": 4421,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fairy",
+        "spawn_x": 2382,
+        "spawn_y": 4424,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:otherworldly_being",
+        "spawn_x": 2382,
+        "spawn_y": 4429,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:498",
+        "spawn_x": 2382,
+        "spawn_y": 4457,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fairy",
+        "spawn_x": 2383,
+        "spawn_y": 4455,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:498",
+        "spawn_x": 2385,
+        "spawn_y": 4457,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fairy",
+        "spawn_x": 2385,
+        "spawn_y": 4458,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:498",
+        "spawn_x": 2385,
+        "spawn_y": 4459,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:otherworldly_being",
+        "spawn_x": 2386,
+        "spawn_y": 4419,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fairy",
+        "spawn_x": 2386,
+        "spawn_y": 4431,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fairy_chef",
+        "spawn_x": 2386,
+        "spawn_y": 4439,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:498",
+        "spawn_x": 2386,
+        "spawn_y": 4460,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fairy",
+        "spawn_x": 2388,
+        "spawn_y": 4425,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:otherworldly_being",
+        "spawn_x": 2388,
+        "spawn_y": 4428,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:otherworldly_being",
+        "spawn_x": 2389,
+        "spawn_y": 4422,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fairy",
+        "spawn_x": 2391,
+        "spawn_y": 4453,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fairy",
+        "spawn_x": 2393,
+        "spawn_y": 4447,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fairy",
+        "spawn_x": 2394,
+        "spawn_y": 4440,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:154",
+        "spawn_x": 2394,
+        "spawn_y": 4453,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:154",
+        "spawn_x": 2394,
+        "spawn_y": 4457,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fairy",
+        "spawn_x": 2395,
+        "spawn_y": 4461,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fairy",
+        "spawn_x": 2396,
+        "spawn_y": 4458,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fairy",
+        "spawn_x": 2398,
+        "spawn_y": 4448,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:154",
+        "spawn_x": 2406,
+        "spawn_y": 4447,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fairy",
+        "spawn_x": 2408,
+        "spawn_y": 4445,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep:3310",
+        "spawn_x": 2410,
+        "spawn_y": 4456,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fairy",
+        "spawn_x": 2412,
+        "spawn_y": 4437,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fungi",
+        "spawn_x": 2412,
+        "spawn_y": 4470,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fungi",
+        "spawn_x": 2414,
+        "spawn_y": 4467,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep:3310",
+        "spawn_x": 2415,
+        "spawn_y": 4429,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fairy",
+        "spawn_x": 2415,
+        "spawn_y": 4438,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep:3310",
+        "spawn_x": 2415,
+        "spawn_y": 4451,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2415,
+        "spawn_y": 4466,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fungi",
+        "spawn_x": 2415,
+        "spawn_y": 4475,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep:3310",
+        "spawn_x": 2416,
+        "spawn_y": 4435,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fairy",
+        "spawn_x": 2418,
+        "spawn_y": 4437,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fairy",
+        "spawn_x": 2418,
+        "spawn_y": 4447,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2419,
+        "spawn_y": 4427,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fairy",
+        "spawn_x": 2419,
+        "spawn_y": 4465,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fungi",
+        "spawn_x": 2419,
+        "spawn_y": 4467,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fungi",
+        "spawn_x": 2419,
+        "spawn_y": 4474,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2421,
+        "spawn_y": 4468,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep:3310",
+        "spawn_x": 2423,
+        "spawn_y": 4432,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fairy",
+        "spawn_x": 2423,
+        "spawn_y": 4461,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2426,
+        "spawn_y": 4431,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fairy",
+        "spawn_x": 2426,
+        "spawn_y": 4433,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fairy",
+        "spawn_x": 2427,
+        "spawn_y": 4461,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fairy",
+        "spawn_x": 2431,
+        "spawn_y": 4457,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

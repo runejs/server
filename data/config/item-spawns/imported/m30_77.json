@@ -1,0 +1,14 @@
+[
+    {
+        "item": "rs:spade",
+        "spawn_x": 1951,
+        "spawn_y": 4964,
+        "respawn": 100
+    },
+    {
+        "item": "rs:hammer",
+        "spawn_x": 1953,
+        "spawn_y": 4974,
+        "respawn": 100
+    }
+]

@@ -1,0 +1,16 @@
+[
+    {
+        "npc": "rs:daero",
+        "spawn_x": 2584,
+        "spawn_y": 4514,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:waydar",
+        "spawn_x": 2584,
+        "spawn_y": 4519,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]
