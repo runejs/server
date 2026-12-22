@@ -358,5 +358,15 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
 
 export default {
     pluginId: 'rs:donie_and_gee',
-    hooks: [{ type: 'npc_interaction', npcs: ['rs:donie', 'rs:gee'], options: 'talk-to', walkTo: true, handler: talk }],
+    hooks: [
+        {
+            type: 'npc_interaction',
+            npcs: ['rs:donie', 'rs:gee'],
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talk,
+        },
+    ],
 };

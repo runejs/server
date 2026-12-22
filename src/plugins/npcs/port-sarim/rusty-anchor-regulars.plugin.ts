@@ -151,7 +151,7 @@ const benAndJack: npcInteractionActionHandler = async ({ player, npc }) => {
 export default {
     pluginId: 'rs:rusty_anchor_regulars',
     hooks: [
-        { type: 'npc_interaction', npcs: 'rs:ahab', options: 'talk-to', walkTo: true, handler: ahab },
-        { type: 'npc_interaction', npcs: [BEN, JACK], options: 'talk-to', walkTo: true, handler: benAndJack },
+        { type: 'npc_interaction', npcs: 'rs:ahab', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: ahab },
+        { type: 'npc_interaction', npcs: [BEN, JACK], options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: benAndJack },
     ],
 };

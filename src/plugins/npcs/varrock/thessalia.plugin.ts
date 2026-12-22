@@ -200,7 +200,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
 export default {
     pluginId: 'rs:thessalia',
     hooks: [
-        { type: 'npc_interaction', npcs: THESSALIA, options: 'talk-to', walkTo: true, handler: talk },
+        { type: 'npc_interaction', npcs: THESSALIA, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talk },
         ...Object.values(CATALOGUES).flatMap(({ screen }) => pickerHooks(screen)),
     ],
 };

@@ -259,7 +259,7 @@ const onLogin: playerInitActionHandler = () => followDuels(activeWorld);
 const plugin: ContentPlugin = {
     pluginId: 'rs:kolodion',
     hooks: [
-        { type: 'npc_interaction', npcs: KOLODION, options: 'talk-to', walkTo: true, handler: talkTo },
+        { type: 'npc_interaction', npcs: KOLODION, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talkTo },
         { type: 'npc_defeat', npcs: Object.values(FORMS).map(form => form.key), handler: defeated },
         { type: 'player_init', handler: onLogin },
     ],

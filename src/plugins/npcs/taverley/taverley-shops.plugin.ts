@@ -79,8 +79,8 @@ const helemos: npcInteractionActionHandler = async ({ player, npc }) => {
 export default {
     pluginId: 'rs:taverley_shops',
     hooks: [
-        { type: 'npc_interaction', npcs: 'rs:gaius', options: 'talk-to', walkTo: true, handler: gaius },
-        { type: 'npc_interaction', npcs: 'rs:jatix', options: 'talk-to', walkTo: true, handler: jatix },
-        { type: 'npc_interaction', npcs: 'rs:helemos', options: 'talk-to', walkTo: true, handler: helemos },
+        { type: 'npc_interaction', npcs: 'rs:gaius', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: gaius },
+        { type: 'npc_interaction', npcs: 'rs:jatix', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: jatix },
+        { type: 'npc_interaction', npcs: 'rs:helemos', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: helemos },
     ],
 };

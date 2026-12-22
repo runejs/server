@@ -65,8 +65,24 @@ const talkToDrunk: npcInteractionActionHandler = async ({ player, npc }) => {
 export default {
     pluginId: 'rs:falador_workmen_and_drunk',
     hooks: [
-        { type: 'npc_interaction', npcs: WORKMAN, options: 'talk-to', walkTo: true, handler: talkToWorkman },
-        { type: 'npc_interaction', npcs: 'rs:apprentice_workman', options: 'talk-to', walkTo: true, handler: talkToApprentice },
-        { type: 'npc_interaction', npcs: 'rs:drunken_man', options: 'talk-to', walkTo: true, handler: talkToDrunk },
+        { type: 'npc_interaction', npcs: WORKMAN, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talkToWorkman },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:apprentice_workman',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talkToApprentice,
+        },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:drunken_man',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talkToDrunk,
+        },
     ],
 };

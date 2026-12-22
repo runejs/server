@@ -112,8 +112,32 @@ const youngest: npcInteractionActionHandler = async ({ player, npc }) => {
 export default {
     pluginId: 'rs:master_crafters',
     hooks: [
-        { type: 'npc_interaction', npcs: 'rs:master_crafter', options: 'talk-to', walkTo: true, handler: eldest },
-        { type: 'npc_interaction', npcs: 'rs:master_crafter:2732', options: 'talk-to', walkTo: true, handler: middle },
-        { type: 'npc_interaction', npcs: 'rs:master_crafter:2733', options: 'talk-to', walkTo: true, handler: youngest },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:master_crafter',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: eldest,
+        },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:master_crafter:2732',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: middle,
+        },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:master_crafter:2733',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: youngest,
+        },
     ],
 };

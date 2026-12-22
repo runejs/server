@@ -61,5 +61,15 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
 
 export default {
     pluginId: 'rs:rusty_anchor_bartender',
-    hooks: [{ type: 'npc_interaction', npcs: 'rs:rusty_anchor_bartender', options: 'talk-to', walkTo: true, handler: talk }],
+    hooks: [
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:rusty_anchor_bartender',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talk,
+        },
+    ],
 };

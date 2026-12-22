@@ -129,7 +129,7 @@ const climb: objectInteractionActionHandler = async ({ player }) => {
 export default {
     pluginId: 'rs:edgeville_monastery',
     hooks: [
-        { type: 'npc_interaction', npcs: ABBOT, options: 'talk-to', walkTo: true, handler: talkToAbbot },
+        { type: 'npc_interaction', npcs: ABBOT, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talkToAbbot },
         {
             type: 'object_interaction',
             objectIds: LADDER,

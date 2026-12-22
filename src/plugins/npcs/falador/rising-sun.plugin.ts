@@ -118,7 +118,7 @@ const tipped: itemOnNpcActionHandler = async ({ player, npc }) => {
 export default {
     pluginId: 'rs:rising_sun',
     hooks: [
-        { type: 'npc_interaction', npcs: BARMAIDS, options: 'talk-to', walkTo: true, handler: talk },
+        { type: 'npc_interaction', npcs: BARMAIDS, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talk },
         { type: 'item_on_npc', npcs: BARMAIDS, itemIds: GLASS, walkTo: true, handler: givenGlass },
         { type: 'item_on_npc', npcs: BARMAIDS, itemIds: 'rs:coins', walkTo: true, handler: tipped },
     ],

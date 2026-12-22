@@ -86,7 +86,23 @@ const talk =
 export default {
     pluginId: 'rs:pirate_talk',
     hooks: [
-        { type: 'npc_interaction', npcs: ['rs:pirate', 'rs:pirate:183'], options: 'talk-to', walkTo: true, handler: talk(false) },
-        { type: 'npc_interaction', npcs: 'rs:pirate_guard', options: 'talk-to', walkTo: true, handler: talk(true) },
+        {
+            type: 'npc_interaction',
+            npcs: ['rs:pirate', 'rs:pirate:183'],
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talk(false),
+        },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:pirate_guard',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talk(true),
+        },
     ],
 };

@@ -111,7 +111,7 @@ const talkToHengel: npcInteractionActionHandler = async ({ player, npc }) => {
 export default {
     pluginId: 'rs:anja_and_hengel',
     hooks: [
-        { type: 'npc_interaction', npcs: ANJA, options: 'talk-to', walkTo: true, handler: talkToAnja },
-        { type: 'npc_interaction', npcs: HENGEL, options: 'talk-to', walkTo: true, handler: talkToHengel },
+        { type: 'npc_interaction', npcs: ANJA, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talkToAnja },
+        { type: 'npc_interaction', npcs: HENGEL, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talkToHengel },
     ],
 };

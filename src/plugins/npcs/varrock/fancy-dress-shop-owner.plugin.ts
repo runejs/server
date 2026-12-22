@@ -32,5 +32,15 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
 
 export default {
     pluginId: 'rs:fancy_dress_shop_owner',
-    hooks: [{ type: 'npc_interaction', npcs: 'rs:fancy_dress_shop_owner', options: 'talk-to', walkTo: true, handler: talk }],
+    hooks: [
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:fancy_dress_shop_owner',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talk,
+        },
+    ],
 };
