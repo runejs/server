@@ -12,6 +12,8 @@ export default {
             type: 'npc_interaction',
             npcs: ['rs:black_heather', 'rs:donny_the_lad', 'rs:speedy_keith'],
             options: 'talk-to',
+            priority: -20,
+            mayPass: true,
             walkTo: true,
             handler: ({ player, npc }) => player.sendMessage(`${npc.name} is not interested in talking.`),
         },

@@ -9,6 +9,7 @@ import type { LandscapeObject } from '@runejs/filestore';
 import { bestAxe } from './axes';
 import { rollChop } from './chance';
 import {
+    ALL_TREES,
     AXES,
     type Axe,
     CHOP_CYCLE_TICKS,
@@ -53,15 +54,26 @@ const stillStanding = (player: Player, tree: LandscapeObject): boolean => {
     return !mods.hiddenObjects.some(hidden => hidden.objectId === tree.objectId);
 };
 
+/** An open tile beside the player, or their own when there is none (Lost City's map_findsquare, a tile away). */
+const besidePlayer = (player: Player): Position => {
+    const { x, y, level } = player.position;
+    const open = [-1, 0, 1]
+        .flatMap(dx => [-1, 0, 1].map(dy => new Position(x + dx, y + dy, level)))
+        .filter(tile => !tile.equals(player.position) && player.pathfinding.canMoveTo(player.position, tile));
+    return open.length > 0 ? open[randomBetween(0, open.length - 1)] : player.position;
+};
+
 /**
- * A nest lands at the player's feet, theirs alone for a while as any drop is.
+ * A nest lands beside the player, theirs alone while it lies there. It falls in silence and in plain text: its sound is of
+ * 2017 and its red of 2016 (the OSRS wiki's Bird nest, Changes).
  */
-const dropNest = (player: Player): void => {
-    player.instance.spawnWorldItem(rollBirdsNestType(), player.position, { owner: player, expires: NEST_LIFETIME_TICKS });
+export const dropNest = (player: Player): void => {
+    player.instance.spawnWorldItem(rollBirdsNestType(), besidePlayer(player), { owner: player, expires: NEST_LIFETIME_TICKS });
     player.sendMessage("A bird's nest falls out of the tree.");
 };
 
-const NEST_LIFETIME_TICKS = 200;
+/** Lost City 377's; OSRS made it four times as long in 2022. */
+const NEST_LIFETIME_TICKS = 50;
 
 /**
  * The tree falls: a stump stands in its place until it regrows.
@@ -184,12 +196,13 @@ export default {
             handler: startWoodcutting,
             walkTo: true,
         },
-        {
+        // An axe on a tree and a machete on the jungle: the other way round nothing happens (Lost City's [oplocu,_tree])
+        ...(['axe', 'machete'] as const).map(tool => ({
             type: 'item_on_object',
-            objectIds: treeIds(),
-            itemIds: [...AXES.map(axe => axe.itemId), MACHETE_ITEM],
+            objectIds: ALL_TREES.filter(tree => tree.tool === tool).flatMap(tree => [...tree.objects.keys()]),
+            itemIds: tool === 'axe' ? AXES.map(axe => axe.itemId) : [MACHETE_ITEM],
             handler: startWoodcutting,
             walkTo: true,
-        },
+        })),
     ],
 } as ContentPlugin;

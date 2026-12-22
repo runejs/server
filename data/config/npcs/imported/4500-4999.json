@@ -1026,7 +1026,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -1111,7 +1112,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -2010,7 +2012,8 @@
             "stab": 14,
             "slash": 18,
             "crush": 14,
-            "magic": -4
+            "magic": -4,
+            "ranged": 15
         },
         "animations": {
             "attack": 422,
@@ -2069,7 +2072,8 @@
             "stab": 14,
             "slash": 18,
             "crush": 15,
-            "magic": -4
+            "magic": -4,
+            "ranged": 15
         },
         "animations": {
             "attack": 428,
@@ -2129,7 +2133,8 @@
             "stab": 14,
             "slash": 18,
             "crush": 15,
-            "magic": -4
+            "magic": -4,
+            "ranged": 15
         },
         "animations": {
             "attack": 428,
@@ -2191,7 +2196,8 @@
             "stab": 14,
             "slash": 18,
             "crush": 14,
-            "magic": -4
+            "magic": -4,
+            "ranged": 15
         },
         "animations": {
             "attack": 422,
@@ -6304,7 +6310,8 @@
         },
         "defensive_stats": {
             "slash": 3,
-            "crush": 2
+            "crush": 2,
+            "ranged": 0
         },
         "animations": {
             "attack": 4672,
@@ -6508,7 +6515,8 @@
         },
         "defensive_stats": {
             "slash": 3,
-            "crush": 2
+            "crush": 2,
+            "ranged": 0
         },
         "animations": {
             "attack": 4672,
@@ -6712,7 +6720,8 @@
         },
         "defensive_stats": {
             "slash": 3,
-            "crush": 2
+            "crush": 2,
+            "ranged": 0
         },
         "animations": {
             "attack": 4672,
@@ -6931,7 +6940,9 @@
             "attack": 18,
             "strength": 16
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4652,
             "defend": 4651,
@@ -7129,7 +7140,9 @@
             "attack": 18,
             "strength": 16
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4652,
             "defend": 4651,
@@ -7327,7 +7340,9 @@
             "attack": 18,
             "strength": 16
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4652,
             "defend": 4651,
@@ -7525,7 +7540,9 @@
             "attack": 18,
             "strength": 16
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4652,
             "defend": 4651,
@@ -7723,7 +7740,9 @@
             "attack": 18,
             "strength": 16
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4652,
             "defend": 4651,
@@ -7982,7 +8001,8 @@
             "speed": 4
         },
         "defensive_stats": {
-            "magic": -10
+            "magic": -10,
+            "ranged": 0
         },
         "animations": {
             "attack": 64,
@@ -8151,7 +8171,8 @@
             "speed": 4
         },
         "defensive_stats": {
-            "magic": -10
+            "magic": -10,
+            "ranged": 0
         },
         "animations": {
             "attack": 64,
@@ -8320,7 +8341,8 @@
             "speed": 4
         },
         "defensive_stats": {
-            "magic": -10
+            "magic": -10,
+            "ranged": 0
         },
         "animations": {
             "attack": 64,
@@ -8488,7 +8510,8 @@
             "speed": 4
         },
         "defensive_stats": {
-            "magic": -10
+            "magic": -10,
+            "ranged": 0
         },
         "animations": {
             "attack": 64,
@@ -11719,6 +11742,7 @@
         }
     },
     "rs:giant_lobster:4893": {
+        "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
         "cache": {
             "name": "Giant Lobster",
             "models": [18495],
@@ -11997,7 +12021,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 164,
             "defend": 165,
@@ -12541,7 +12567,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4933,
             "defend": 4934,
@@ -12597,7 +12625,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4933,
             "defend": 4934,
@@ -12653,7 +12683,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4933,
             "defend": 4934,
@@ -12703,7 +12735,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4933,
             "defend": 4934,
@@ -12760,7 +12794,8 @@
             "stab": 10,
             "slash": 10,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 10
         },
         "animations": {
             "attack": 250,
@@ -12816,7 +12851,8 @@
             "stab": 10,
             "slash": 10,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 10
         },
         "animations": {
             "attack": 250,
@@ -12872,7 +12908,8 @@
             "stab": 10,
             "slash": 10,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 10
         },
         "animations": {
             "attack": 250,
@@ -12931,7 +12968,8 @@
             "stab": 10,
             "slash": 10,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 10
         },
         "animations": {
             "attack": 250,
@@ -12990,7 +13028,8 @@
             "stab": 10,
             "slash": 10,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 10
         },
         "animations": {
             "attack": 250,
@@ -13049,7 +13088,8 @@
             "stab": 10,
             "slash": 10,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 10
         },
         "animations": {
             "attack": 250,
@@ -13100,7 +13140,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4933,
             "defend": 4934,
@@ -13150,7 +13192,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4933,
             "defend": 4934,
@@ -13279,14 +13323,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:giant_rat_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Blessed giant rat\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 9; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Blessed giant rat\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 9; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Giant rat bone left out: it drops only for Rag and Bone Man"
     },
     "rs:giant_rat:4942": {
         "cache": {
@@ -14859,7 +14898,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 150
+            "magic": 150,
+            "ranged": 0
         },
         "animations": {
             "defend": 5026,
@@ -15089,7 +15129,8 @@
             "stab": 17,
             "slash": 15,
             "crush": 19,
-            "magic": -3
+            "magic": -3,
+            "ranged": 19
         },
         "animations": {
             "attack": 422,
@@ -15233,7 +15274,8 @@
             "stab": 17,
             "slash": 15,
             "crush": 19,
-            "magic": -3
+            "magic": -3,
+            "ranged": 19
         },
         "animations": {
             "attack": 422,
@@ -15290,7 +15332,8 @@
             "stab": 17,
             "slash": 15,
             "crush": 19,
-            "magic": -3
+            "magic": -3,
+            "ranged": 19
         },
         "animations": {
             "attack": 422,
@@ -15347,7 +15390,8 @@
             "stab": 17,
             "slash": 15,
             "crush": 19,
-            "magic": -3
+            "magic": -3,
+            "ranged": 19
         },
         "animations": {
             "attack": 422,
@@ -15402,7 +15446,8 @@
             "stab": 17,
             "slash": 15,
             "crush": 19,
-            "magic": -3
+            "magic": -3,
+            "ranged": 19
         },
         "animations": {
             "attack": 422,
@@ -15457,7 +15502,8 @@
             "stab": 17,
             "slash": 15,
             "crush": 19,
-            "magic": -3
+            "magic": -3,
+            "ranged": 19
         },
         "animations": {
             "attack": 422,
@@ -15512,7 +15558,8 @@
             "stab": 17,
             "slash": 15,
             "crush": 19,
-            "magic": -3
+            "magic": -3,
+            "ranged": 19
         },
         "animations": {
             "attack": 422,
@@ -15567,7 +15614,8 @@
             "stab": 17,
             "slash": 15,
             "crush": 19,
-            "magic": -3
+            "magic": -3,
+            "ranged": 19
         },
         "animations": {
             "attack": 422,
@@ -15622,7 +15670,8 @@
             "stab": 17,
             "slash": 15,
             "crush": 19,
-            "magic": -3
+            "magic": -3,
+            "ranged": 19
         },
         "animations": {
             "attack": 422,
@@ -15677,7 +15726,8 @@
             "stab": 17,
             "slash": 15,
             "crush": 19,
-            "magic": -3
+            "magic": -3,
+            "ranged": 19
         },
         "animations": {
             "attack": 422,
@@ -15732,7 +15782,8 @@
             "stab": 17,
             "slash": 15,
             "crush": 19,
-            "magic": -3
+            "magic": -3,
+            "ranged": 19
         },
         "animations": {
             "attack": 422,
@@ -15787,7 +15838,8 @@
             "stab": 17,
             "slash": 15,
             "crush": 19,
-            "magic": -3
+            "magic": -3,
+            "ranged": 19
         },
         "animations": {
             "attack": 422,

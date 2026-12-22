@@ -59,5 +59,15 @@ const buy = async (player: Player, participants: Parameters<typeof dialogue>[0],
 
 export default {
     pluginId: 'rs:brimhaven_bartender',
-    hooks: [{ type: 'npc_interaction', npcs: 'rs:bartender:735', options: 'talk-to', walkTo: true, handler: talk }],
+    hooks: [
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:bartender:735',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talk,
+        },
+    ],
 };

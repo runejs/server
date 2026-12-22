@@ -21,6 +21,8 @@ export default {
         const otherPlayer = activeWorld.findActivePlayerByUsername(username);
         if (otherPlayer) {
             otherPlayer.privateMessageReceived(player, messageBytes);
+            // The 435's client writes the sender's own "To ..." line only when the message comes back to it
+            player.outgoingPackets.echoPrivateMessage(username, messageBytes);
         }
     },
 };

@@ -1,5 +1,5 @@
 import type { Player } from '@engine/world/actor/player/player';
-import { flushPromises, playTick } from '@engine/world/actor/utils/_testing';
+import { playTick } from '@engine/world/actor/utils/_testing';
 import { Position } from '@engine/world/position';
 import { createCharacter } from './_testing';
 import { type AmbientProviders, type CharacterSheet, startAmbient } from './runner';
@@ -78,8 +78,7 @@ describe('a background character', () => {
     it('fidgets after its wait at the post, then returns to it', async () => {
         const runner = startAmbient(guard.npc, SHEET, alone());
 
-        // Started between ticks, as at a spawn: its first wait counts from the coming tick
-        await guard.advance(3);
+        await guard.advance(2);
         expect(guard.animations()).toEqual([2111]);
         expect(runner.state).toBe('fidget');
 
@@ -91,7 +90,7 @@ describe('a background character', () => {
         const player = { position: new Position(3201, 3200, 0) } as Player;
         startAmbient(guard.npc, SHEET, alone({ playersNear: () => [player] }));
 
-        await guard.advance(3);
+        await guard.advance(2);
         expect(guard.npc.face).toHaveBeenCalledWith(player, false);
         expect(guard.lines()).toEqual(['Move along.']);
 
@@ -141,7 +140,7 @@ describe('two background characters', () => {
     });
 
     it('strike up a conversation and both take part', async () => {
-        await advance(3);
+        await advance(2);
         expect(a.lines()).toEqual(['Quiet today.']);
 
         await advance(2);

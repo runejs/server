@@ -114,4 +114,18 @@ describe('a request across the turn order', () => {
         // Played in tick 2: the first piece on 4, the next three after
         expect(made).toEqual([4, 7]);
     });
+
+    it("counts an NPC's first turn in the world, whose loops start with it and not from input", async () => {
+        queue = new TickQueue(createMockActor('npc').actor);
+        const hunt = track(queue.requestTicks({ ticks: 1 }));
+        await worldTick(2);
+        expect(hunt.resolved).toBe(true);
+
+        // Input that has it do something later is played in the coming tick, as a player's is
+        const told = track(queue.requestTicks({ ticks: 1 }));
+        await worldTick(3);
+        expect(told.resolved).toBe(false);
+        await worldTick(4);
+        expect(told.resolved).toBe(true);
+    });
 });

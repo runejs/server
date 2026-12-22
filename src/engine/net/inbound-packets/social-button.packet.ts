@@ -15,7 +15,7 @@ export default {
         player.settings.tradeMode = buffer.get('byte');
 
         if (currentPrivateChatMode !== player.settings.privateChatMode) {
-            PrivateMessaging.playerPrivateChatModeChanged(player);
+            PrivateMessaging.privateChatModeChanged(player);
         }
     },
 };

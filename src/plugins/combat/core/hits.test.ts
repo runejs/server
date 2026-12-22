@@ -123,13 +123,18 @@ describe('a hit on a goblin', () => {
             expect(hitpointsOf(goblin.actor)).toBe(3);
         });
 
-        it('should show the second splat a tick later, since an NPC shows one at a time', async () => {
+        it('should show both splats at once', () => {
             expect(goblin.actor.updateFlags.damage?.remainingHitpoints).toBe(4);
+            expect(goblin.actor.updateFlags.secondaryDamage?.remainingHitpoints).toBe(3);
+        });
+
+        it('should show a third a tick later', async () => {
+            await inTurn(() => land(goblin.actor, hit({ damage: 1 })));
 
             goblin.actor.updateFlags.reset();
             await goblin.advance(1);
 
-            expect(goblin.actor.updateFlags.damage?.remainingHitpoints).toBe(3);
+            expect(goblin.actor.updateFlags.damage?.remainingHitpoints).toBe(2);
         });
     });
 

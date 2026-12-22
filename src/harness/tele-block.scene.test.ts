@@ -33,7 +33,7 @@ describe('Tele Block on another player in the Wilderness', () => {
     let time: Lockstep;
     const seen: Observation[] = [];
 
-    const blockedMessage = () => `A Tele Block has been cast on you by ${scene.username}. It will expire in 5 minutes.`;
+    const blockedMessage = () => 'A teleport block has been cast on you!';
     const secondChat = async () => (await second.look(1)).chat.map(line => line.text);
 
     beforeAll(async () => {
@@ -97,7 +97,7 @@ describe('Tele Block on another player in the Wilderness', () => {
         await second.click(`widget:${(SPELLBOOK << 16) | VARROCK_TELEPORT}`);
         await time.advanceAll(5);
         expect(scene.truthOf(scene.secondUsername).player.position).toEqual({ ...SECOND, level: 0 });
-        expect(await secondChat()).toContain('A magical force stops you from teleporting.');
+        expect(await secondChat()).toContain('A teleport block has been cast on you.');
         const law = scene.world.findPlayer(scene.secondUsername)!.inventory.items.find(item => item?.itemId === LAW_RUNE);
         expect(law?.amount).toBe(RUNES);
     });

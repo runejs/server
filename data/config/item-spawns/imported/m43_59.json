@@ -1,0 +1,20 @@
+[
+    {
+        "item": "rs:bones",
+        "spawn_x": 2776,
+        "spawn_y": 3781,
+        "respawn": 100
+    },
+    {
+        "item": "rs:chaos_rune",
+        "spawn_x": 2802,
+        "spawn_y": 3780,
+        "respawn": 200
+    },
+    {
+        "item": "rs:sled:4084",
+        "spawn_x": 2804,
+        "spawn_y": 3785,
+        "respawn": 100
+    }
+]

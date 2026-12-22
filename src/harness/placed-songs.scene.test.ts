@@ -23,6 +23,9 @@ describe('songs placed by their unlock areas', () => {
         { place: 'the sea off the Piscatoris coast', at: { x: 2400, y: 3680, level: 0 }, song: 'Making Waves' },
     ];
 
+    /** A song everyone has from the start: the 435's music tab has it always green, and nothing announces it. */
+    const FREE = { place: 'Tutorial Island', at: { x: 3094, y: 3106, level: 0 }, song: 'Newbie Melody' };
+
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
@@ -34,7 +37,7 @@ describe('songs placed by their unlock areas', () => {
         scene.placePlayer({ at: { x: 3222, y: 3218 } });
         ({ player, time } = await scene.begin());
         const actor = scene.world.findPlayer(scene.username)!;
-        for (const { place, at } of PLACES) {
+        for (const { place, at } of [...PLACES, FREE]) {
             actor.teleport(new Position(at.x, at.y, at.level));
             await time.advance(2);
             const playing = actor.savedMetadata['currentSongIdPlaying'];
@@ -55,7 +58,14 @@ describe('songs placed by their unlock areas', () => {
         expect(heard.get(place)?.unlocked).toContain(song);
     });
 
+    it('plays a song that is free without a word', () => {
+        expect(heard.get(FREE.place)?.playing).toBe(FREE.song);
+        expect(heard.get(FREE.place)?.unlocked).toContain(FREE.song);
+        expect(chat.filter(text => text.includes(FREE.song))).toEqual([]);
+    });
+
     it.each(PLACES)('tells the client $song is unlocked', ({ song }) => {
-        expect(chat.some(text => text.includes('You have unlocked a new music track') && text.includes(song))).toBe(true);
+        const unlocked = chat.filter(text => text.includes('You have unlocked a new music track'));
+        expect(unlocked.map(text => text.replace(/<[^>]*>/g, ''))).toContain(`You have unlocked a new music track: ${song}`);
     });
 });

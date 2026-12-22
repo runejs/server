@@ -1,8 +1,10 @@
+import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { hitpointsOf, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { turnOn } from '@plugins/combat/core/turn-on';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 
 /**
@@ -132,13 +134,19 @@ export const gnomeWomanTalk = (player: Player): DialogueTree[] => [
         npc => [Mood.neutral, `Hello traveller. Are you eating properly? You look tired.`],
         player => [Mood.neutral, `I think so.`],
         npc => [Mood.neutral, `Here get this worm down you. It'll do you the world of good.`],
-        execute(() => player.giveItem('rs:king_worm')),
+        execute(() => giveOrDrop(player, { itemId: gameId('rs:king_worm'), amount: 1 })),
         item => ['rs:king_worm', `The gnome gives you a worm.`],
         player => [Mood.neutral, `Thanks!`],
     ],
 ];
 
 export const MONKS = ['rs:monk', 'rs:monk:281', 'rs:monk:651', 'rs:monk:803'];
-export const BARBARIANS = ['rs:barbarian'];
+/**
+ * Those of the Long Hall, and the men and women Barbarian Village got when it was rebuilt (3246 to 3263, `fai_barbarian_*`):
+ * the OSRS wiki's Transcript:Barbarian (rev 15430777) is one page for them all. 3254 is Hunding.
+ */
+const VILLAGE_BARBARIANS = Array.from({ length: 18 }, (_, i) => 3246 + i).filter(id => id !== 3254);
+export const BARBARIANS = ['rs:barbarian', ...VILLAGE_BARBARIANS.map(id => `rs:barbarian:${id}`)];
 export const GNOMES = ['rs:gnome', 'rs:gnome:67', 'rs:gnome:68'];
+/** The Stronghold's troops (479, and 480 the darker-skinned); the Battlefield's 2247/2248 offer no Talk-to. */
 export const GNOME_WOMEN = ['rs:gnome_woman', 'rs:gnome_woman:169'];

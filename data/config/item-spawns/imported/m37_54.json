@@ -1,0 +1,170 @@
+[
+    {
+        "item": "rs:swamp_toad",
+        "spawn_x": 2407,
+        "spawn_y": 3516,
+        "respawn": 100
+    },
+    {
+        "item": "rs:king_worm",
+        "spawn_x": 2408,
+        "spawn_y": 3515,
+        "respawn": 100
+    },
+    {
+        "item": "rs:king_worm",
+        "spawn_x": 2408,
+        "spawn_y": 3518,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_toad",
+        "spawn_x": 2409,
+        "spawn_y": 3514,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_toad",
+        "spawn_x": 2411,
+        "spawn_y": 3512,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_toad",
+        "spawn_x": 2412,
+        "spawn_y": 3519,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_toad",
+        "spawn_x": 2413,
+        "spawn_y": 3511,
+        "respawn": 100
+    },
+    {
+        "item": "rs:king_worm",
+        "spawn_x": 2414,
+        "spawn_y": 3510,
+        "respawn": 100
+    },
+    {
+        "item": "rs:king_worm",
+        "spawn_x": 2414,
+        "spawn_y": 3518,
+        "respawn": 100
+    },
+    {
+        "item": "rs:king_worm",
+        "spawn_x": 2415,
+        "spawn_y": 3511,
+        "respawn": 100
+    },
+    {
+        "item": "rs:king_worm",
+        "spawn_x": 2415,
+        "spawn_y": 3517,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_toad",
+        "spawn_x": 2415,
+        "spawn_y": 3518,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_toad",
+        "spawn_x": 2416,
+        "spawn_y": 3512,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_toad",
+        "spawn_x": 2417,
+        "spawn_y": 3508,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_toad",
+        "spawn_x": 2417,
+        "spawn_y": 3512,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_toad",
+        "spawn_x": 2417,
+        "spawn_y": 3515,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_toad",
+        "spawn_x": 2417,
+        "spawn_y": 3516,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_toad",
+        "spawn_x": 2418,
+        "spawn_y": 3511,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_toad",
+        "spawn_x": 2418,
+        "spawn_y": 3517,
+        "respawn": 100
+    },
+    {
+        "item": "rs:king_worm",
+        "spawn_x": 2419,
+        "spawn_y": 3511,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_toad",
+        "spawn_x": 2421,
+        "spawn_y": 3509,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_toad",
+        "spawn_x": 2421,
+        "spawn_y": 3519,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_toad",
+        "spawn_x": 2424,
+        "spawn_y": 3514,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_toad",
+        "spawn_x": 2424,
+        "spawn_y": 3517,
+        "respawn": 100
+    },
+    {
+        "item": "rs:king_worm",
+        "spawn_x": 2425,
+        "spawn_y": 3515,
+        "respawn": 100
+    },
+    {
+        "item": "rs:king_worm",
+        "spawn_x": 2426,
+        "spawn_y": 3507,
+        "respawn": 100
+    },
+    {
+        "item": "rs:king_worm",
+        "spawn_x": 2427,
+        "spawn_y": 3508,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_toad",
+        "spawn_x": 2428,
+        "spawn_y": 3510,
+        "respawn": 100
+    }
+]

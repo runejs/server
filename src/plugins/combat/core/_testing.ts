@@ -30,6 +30,7 @@ export function createCombatActor(type: ActorType = 'player', key = 'rs:goblin')
             interaction.request = request;
         }),
         playAnimation: jest.fn(),
+        playSound: jest.fn(),
         kill: jest.fn(),
         sendMessage: jest.fn(),
         teleport: jest.fn(),
@@ -52,6 +53,7 @@ export function createCombatActor(type: ActorType = 'player', key = 'rs:goblin')
         interaction: typeof interaction;
         interact: jest.Mock;
         playAnimation: jest.Mock;
+        playSound: jest.Mock;
         kill: jest.Mock;
         sendMessage: jest.Mock;
         teleport: jest.Mock;

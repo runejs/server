@@ -20,6 +20,8 @@ const BALCONY_DOOR = { id: 1533, at: { x: 3164, y: 3433 } };
  * 2009scape removes an object at (3165,3433,1), where 435 has none: the door that keeps Draul from the balcony is
  * 1533 beside it. 2009scape looks the camera at its own position; it looks at Juliet here. Juliet stands up again
  * after her death animation, as in 2009scape.
+ * UNVERIFIED (MR-11): the fall (836) and the standing up. The cache has 3280 beside this scene's drink, which may be her
+ * collapse. A film of the scene would settle it.
  */
 export const JULIET_CUTSCENE: Cutscene = Cutscene.parse({
     id: 'romeo_and_juliet_balcony',
@@ -46,7 +48,8 @@ export const JULIET_CUTSCENE: Cutscene = Cutscene.parse({
                 { who: 'npc', actor: 'juliet', emote: Mood.neutral, text: `Right...bottoms up!` },
             ],
         },
-        { at: 5, actor: 'juliet', anim: 1327 },
+        // human_drink_from_vial_cadava, the 435 cache's drink of this update, the cadava potion in her hand
+        { at: 5, actor: 'juliet', anim: 3284 },
         { at: 5, jingle: 120 },
         { at: 7, dialogue: [{ who: 'npc', actor: 'juliet', emote: Mood.confused, text: `Urk!` }] },
         { at: 8, actor: 'juliet', anim: 836 },
@@ -103,6 +106,11 @@ export const JULIET_CUTSCENE: Cutscene = Cutscene.parse({
     end: 'return',
 });
 
+/** The tile east of the crypt's west end where the walk from the tomb turns towards Juliet. */
+const CRYPT_WEST_END = { x: 2326, y: 4645 };
+/** Phillipa's walk from the tomb to Romeo's side: ten tiles, a tick each. */
+const PHILLIPA_WALK_TICKS = 10;
+
 /**
  * Romeo comes to the crypt for Juliet and meets Phillipa instead. Juliet is the crypt's own scenery (12133 at
  * 2322,4642), not an NPC. 2009scape adds a second, unconfigured Romeo by mistake; one is spawned here. Its look-at for
@@ -143,9 +151,11 @@ export const CRYPT_CUTSCENE: Cutscene = Cutscene.parse({
             ],
         },
         { at: 11, camera: { moveTo: { x: 2322, y: 4639, height: 330 }, lookAt: { x: 2322, y: 4643, height: 150 } } },
-        { at: 11, actor: 'romeo', walk: [{ x: 2323, y: 4643 }] },
-        // Phillipa comes down the stairs as Romeo finds the body, and walks up while he talks to it
-        { at: 23, actor: 'phillipa', walk: [{ x: 2324, y: 4643 }] },
+        // Round the coffins and the wall between them on the way the client's pathfinder takes, as 2009scape's
+        // addPath and Pathfinder do: a straight line from the tomb stops at the wall east of Juliet (2330,4643)
+        { at: 11, actor: 'romeo', walk: [CRYPT_WEST_END, { x: 2323, y: 4643 }] },
+        // Phillipa comes down the stairs as Romeo finds the body, and walks up to him while he talks to it
+        { at: 23, actor: 'phillipa', walk: [CRYPT_WEST_END, { x: 2324, y: 4643 }], ticks: PHILLIPA_WALK_TICKS },
         {
             at: 23,
             dialogue: [
@@ -154,11 +164,15 @@ export const CRYPT_CUTSCENE: Cutscene = Cutscene.parse({
                 { who: 'npc', actor: 'romeo', emote: Mood.neutral, text: `Oh dear...you seem to be dead.` },
             ],
         },
-        { at: 28, dialogue: [{ who: 'npc', actor: 'phillipa', emote: Mood.neutral, text: `Hi Romeo...I'm Phillipa!` }] },
-        { at: 29, actor: 'romeo', face: 'phillipa' },
-        { at: 29, jingle: 168 },
+        // She speaks once she has arrived beside him
         {
-            at: 29,
+            at: 23 + PHILLIPA_WALK_TICKS,
+            dialogue: [{ who: 'npc', actor: 'phillipa', emote: Mood.neutral, text: `Hi Romeo...I'm Phillipa!` }],
+        },
+        { at: 24 + PHILLIPA_WALK_TICKS, actor: 'romeo', face: 'phillipa' },
+        { at: 24 + PHILLIPA_WALK_TICKS, jingle: 168 },
+        {
+            at: 24 + PHILLIPA_WALK_TICKS,
             dialogue: [
                 { who: 'npc', actor: 'romeo', emote: Mood.neutral, text: `Wow! You're a fox!` },
                 {
@@ -171,7 +185,6 @@ export const CRYPT_CUTSCENE: Cutscene = Cutscene.parse({
             ],
         },
     ],
-    // Phillipa's walk needs ten ticks of the clock from tick 23
-    length: 34,
+    length: 25 + PHILLIPA_WALK_TICKS,
     end: 'return',
 });

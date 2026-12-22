@@ -1,6 +1,7 @@
 import type { ActionPipe, RunnableHooks } from '@engine/action/action-pipeline';
 import { type ActionHook, getActionHooks } from '@engine/action/hook/action-hook';
 import { advancedNumberHookFilter, questHookFilter } from '@engine/action/hook/hook-filters';
+import { reportUnhandled } from '@engine/action/unhandled';
 import type { Player } from '@engine/world/actor/player/player';
 
 /**
@@ -56,7 +57,7 @@ const buttonActionPipe = (player: Player, widgetId: number, buttonId: number): R
     }
 
     if (matchingHooks.length === 0) {
-        player.outgoingPackets.chatboxMessage(`Unhandled button interaction: ${widgetId}:${buttonId}`);
+        reportUnhandled(player, { kind: 'button', target: `${widgetId}:${buttonId}`, name: `interface ${widgetId}` });
         return null;
     }
 

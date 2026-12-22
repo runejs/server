@@ -19,6 +19,67 @@ const doubleDoors = [
         closed: [1557, 1558],
         open: [1560, 1561],
     },
+    {
+        // The members' gates, open to the same leaves (Lost City 377's membergatel and membergater)
+        closed: [1596, 1597],
+        open: [1560, 1561],
+    },
+    {
+        // The White Knights' Castle's, below and on its second floor
+        // UNVERIFIED (CW-24): their sound, the ordinary door's, as no recording or script of theirs is known. A recording of
+        // one opening would settle it
+        closed: [11716, 11721],
+        open: [11722, 11723],
+    },
+    {
+        closed: [11717, 11719],
+        open: [11718, 11720],
+    },
+    {
+        // The Slayer Tower's (slayer-tower-doors.plugin.ts)
+        closed: [4487, 4490],
+        open: [4491, 4492],
+    },
+    {
+        // The Barbarian Village's longhall
+        // UNVERIFIED (CW-27): their sound, the ordinary door's, as no recording or script of theirs is known. A recording of
+        // one opening would settle it
+        closed: [11621, 11620],
+        open: [11625, 11624],
+    },
+    {
+        closed: [1544, 1542],
+        open: [1545, 1543],
+    },
+    {
+        closed: [2546, 2548],
+        open: [2547, 2549],
+    },
+    {
+        // Yanille's (door.plugin.ts)
+        closed: [17091, 17093],
+        open: [17092, 17094],
+    },
+    {
+        // Lumbridge Castle's dining room (door.plugin.ts)
+        closed: [12349, 12350],
+        open: [1517, 1520],
+    },
+    {
+        closed: [1508, 1506],
+        open: [1511, 1507],
+    },
+    {
+        // The Dark Knights' Fortress's, and the Goblin Village's
+        // UNVERIFIED (CW-28): their sound, and that of the village's single doors, the ordinary door's, as no recording or script
+        // of theirs is known. A recording of one opening would settle it
+        closed: [14751, 14752],
+        open: [14753, 14754],
+    },
+    {
+        closed: [12446, 12448],
+        open: [12447, 12449],
+    },
 ];
 
 const closingDelta = {
@@ -43,7 +104,8 @@ const openingDelta = {
     },
 };
 
-const action: objectInteractionActionHandler = details => {
+/** Swings both leaves of a double door, with one sound. */
+export const swingDoubleDoor: objectInteractionActionHandler = details => {
     const { player, object: door, position, cacheOriginal } = details;
     let doorConfig = doubleDoors.find(d => d.closed.indexOf(door.objectId) !== -1);
     let doorIds: number[];
@@ -129,10 +191,54 @@ export default {
                 'rs:object/1558',
                 'rs:object/1560',
                 'rs:object/1561',
+                'rs:object/1596',
+                'rs:object/1597',
+                'rs:object/11716',
+                'rs:object/11717',
+                'rs:object/11718',
+                'rs:object/11719',
+                'rs:object/11720',
+                'rs:object/11721',
+                'rs:object/11722',
+                'rs:object/11723',
+                'rs:object/1506',
+                'rs:object/1507',
+                'rs:object/1508',
+                'rs:object/1511',
+                'rs:object/12446',
+                'rs:object/12447',
+                'rs:object/12448',
+                'rs:object/12449',
+                'rs:object/14751',
+                'rs:object/14752',
+                'rs:object/14753',
+                'rs:object/14754',
+                'rs:object/1542',
+                'rs:object/1543',
+                'rs:object/1544',
+                'rs:object/1545',
+                'rs:object/2546',
+                'rs:object/2547',
+                'rs:object/2548',
+                'rs:object/2549',
+                'rs:object/17091',
+                'rs:object/17092',
+                'rs:object/17093',
+                'rs:object/17094',
+                'rs:object/12349',
+                'rs:object/12350',
+                'rs:object/11620',
+                'rs:object/11621',
+                'rs:object/11624',
+                'rs:object/11625',
+                'rs:object/4487',
+                'rs:object/4490',
+                'rs:object/4491',
+                'rs:object/4492',
             ],
             options: ['open', 'close'],
             walkTo: true,
-            handler: action,
+            handler: swingDoubleDoor,
         },
     ],
 };

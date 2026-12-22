@@ -9,7 +9,7 @@ export interface Smithable {
     ingredient: Item;
     /** The metal as the product message names it: "You hammer the <metal> and make <made>." */
     metal: string;
-    /** What the messages call the product ("a plate body", "fifteen arrowtips"); undefined awaits a source. */
+    /** What the messages call the product ("a plate body", "fifteen arrow heads"); undefined awaits a source. */
     made?: string;
     /** What the level refusal calls it ("an Iron Platebody"); undefined awaits a source. */
     levelFailure?: string;

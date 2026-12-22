@@ -1,0 +1,20 @@
+[
+    {
+        "item": "rs:barrel:3216",
+        "spawn_x": 2184,
+        "spawn_y": 3139,
+        "respawn": 100
+    },
+    {
+        "item": "rs:barrel:3216",
+        "spawn_x": 2189,
+        "spawn_y": 3140,
+        "respawn": 100
+    },
+    {
+        "item": "rs:barrel:3216",
+        "spawn_x": 2190,
+        "spawn_y": 3144,
+        "respawn": 100
+    }
+]

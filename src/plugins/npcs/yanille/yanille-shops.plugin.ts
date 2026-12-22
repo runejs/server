@@ -45,7 +45,15 @@ const magicStoreOwner: npcInteractionActionHandler = async ({ player, npc }) => 
 export default {
     pluginId: 'rs:yanille_shops',
     hooks: [
-        { type: 'npc_interaction', npcs: 'rs:frenita', options: 'talk-to', walkTo: true, handler: frenita },
-        { type: 'npc_interaction', npcs: 'rs:magic_store_owner', options: 'talk-to', walkTo: true, handler: magicStoreOwner },
+        { type: 'npc_interaction', npcs: 'rs:frenita', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: frenita },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:magic_store_owner',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: magicStoreOwner,
+        },
     ],
 };

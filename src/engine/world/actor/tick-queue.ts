@@ -283,9 +283,13 @@ export class TickQueue {
      *   leather's piece two ticks on (stats/cap1862 t4863→4865), the pottery wheel's (stats/cap1757 t8428→8430),
      *   Fletching's cut (dialogue/cap1140 t16799→16801), a gem cut one tick on (r227/cap1875 t18→19).
      * DelayManager.scriptDelay makes the same count for a p_delay.
+     *
+     * An NPC's own loops (its wandering, its search for a target, its recovery) start as it is put in the world, from no
+     * input at all: its first turn is the first of the wait, as Lost City's NPC timers count (`++timerClock >=
+     * timerInterval` from the first turn on).
      */
     private startTickForRequest(): number {
-        const turnCounted = turnClock.inProgress && this.lastTurn === turnClock.tick;
+        const turnCounted = turnClock.inProgress ? this.lastTurn === turnClock.tick : this.lastTurn === null && !isPlayer(this.actor);
         return turnCounted ? this.currentTick : this.currentTick + 1;
     }
 

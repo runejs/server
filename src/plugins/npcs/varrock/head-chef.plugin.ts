@@ -3,6 +3,7 @@ import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import { canAffordSkillcape, hasRoomForSkillcape, isMaster, ownsSkillcape, sellSkillcape } from '@plugins/items/capes/skillcape-sale';
 import { Mood } from '@plugins/quests/mesanim';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 
 /**
  * The head chef of the Cooking Guild (847), the Skillcape of Cooking's seller from 18 Oct 2006. His talk is the OSRS
@@ -36,6 +37,8 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
         return;
     }
 
+    // UNVERIFIED (MT-2): the sale's faces are 2009scape's, or neutral where it has none, and the asking line is its own. A
+    // 2006-07 screenshot or a recording would settle them.
     let buying = false;
     let hood = false;
     const buy: DialogueTree = [
@@ -75,7 +78,8 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     ]);
 
     if (hood) {
-        player.giveItem(gameId('rs:cooking_hood'));
+        // UNVERIFIED (FP-3): with no room it falls at the feet, Lost City's engine rule; no source has his words for it
+        giveOrDrop(player, { itemId: gameId('rs:cooking_hood'), amount: 1 });
         await dialogue(participants, [text => `The head chef hands you another hood for your skillcape.`]);
     } else if (buying) {
         if (!canAffordSkillcape(player)) {
@@ -101,5 +105,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
 
 export default {
     pluginId: 'rs:head_chef',
-    hooks: [{ type: 'npc_interaction', npcs: 'rs:head_chef', options: 'talk-to', walkTo: true, handler: talk }],
+    hooks: [
+        { type: 'npc_interaction', npcs: 'rs:head_chef', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talk },
+    ],
 };

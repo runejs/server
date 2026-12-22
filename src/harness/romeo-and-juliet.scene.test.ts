@@ -1,7 +1,9 @@
 import { findItem } from '@engine/config/config-handler';
 import { getVarbitMorphIndex } from '@engine/util/varbits';
-import { filestore } from '@server/game/game-server';
 import { Position } from '@engine/world/position';
+import { JULIETS } from '@plugins/quests/romeo-and-juliet/stages';
+import { filestore } from '@server/game/game-server';
+import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { readJournal, talkThrough } from './talk';
@@ -22,6 +24,25 @@ describe('Romeo & Juliet', () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    /** Every observation the client made, from the first tick on: the talks below advance the clock themselves. */
+    const observed: Observation[] = [];
+    const observedSince = (from: number) => observed.slice(from);
+    const npcAnimations = (from: number, npcId: number): number[] =>
+        observedSince(from)
+            .filter(o => o.type === 'npc.animation' && o.id === npcId)
+            .map(o => Number(o.animation));
+    const INVENTORY_TAB = 3;
+    /**
+     * Whether a box the client wrapped over several lines said this: an item box's lines come back out of order, so
+     * every word of the text is looked for among the words read, as often as it is in the text.
+     */
+    const saidInBox = (said: string, text: string): boolean => {
+        const read = said.split(' ');
+        return text.split(' ').every(word => {
+            const at = read.indexOf(word);
+            return at !== -1 && read.splice(at, 1).length === 1;
+        });
+    };
 
     const server = () => scene.world.findPlayer(scene.username)!;
     const id = (key: string) => findItem(key)!.gameId;
@@ -37,8 +58,8 @@ describe('Romeo & Juliet', () => {
         await time.advance(3);
     };
     /** Next to where an NPC has wandered: Juliet's floor has rooms that a click from her spawn cannot reach. */
-    const goToNpc = async (key: string) => {
-        const npc = scene.world.npcList.find(each => each?.key === key)!;
+    const goToNpc = async (keys: string | string[]) => {
+        const npc = scene.world.npcList.find(each => !!each && [keys].flat().includes(each.key))!;
         await goTo({ x: npc.position.x, y: npc.position.y, level: npc.position.level });
     };
     /**
@@ -61,13 +82,14 @@ describe('Romeo & Juliet', () => {
         const said = [await talkThrough(player, time, choices, 200)];
         staged.clear();
         for (let round = 0; round < 200 && server().lock.has('cutscene'); round++) {
-            said.push(await talkThrough(player, time, [], 4));
+            const lines = await talkThrough(player, time, [], 4);
+            said.push(lines);
             const where = server().position;
             for (const seen of (await player.look(12)).entities) {
                 const key = `${seen.type}:${seen.name}`;
                 staged.set(key, [
                     ...(staged.get(key) ?? []),
-                    { x: seen.at.x, y: seen.at.y, level: where.level, playerX: where.x, playerY: where.y },
+                    { x: seen.at.x, y: seen.at.y, level: where.level, playerX: where.x, playerY: where.y, lines },
                 ]);
             }
         }
@@ -78,7 +100,7 @@ describe('Romeo & Juliet', () => {
      * Every place the client saw each NPC and object during a cutscene, and where the player stood then. A name may
      * be seen twice: the world's own Phillipa stands in Juliet's house beside the cutscene's.
      */
-    const staged = new Map<string, { x: number; y: number; level: number; playerX: number; playerY: number }[]>();
+    const staged = new Map<string, { x: number; y: number; level: number; playerX: number; playerY: number; lines: string }[]>();
     const seenAt = (key: string, at: { x: number; y: number; level: number }): boolean =>
         (staged.get(key) ?? []).some(seen => seen.x === at.x && seen.y === at.y && seen.level === at.level);
 
@@ -86,6 +108,12 @@ describe('Romeo & Juliet', () => {
         scene = await Scene.create({ seed: SEED, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at: BESIDE_ROMEO });
         ({ player, time } = await scene.begin());
+        const advance = time.advance.bind(time);
+        time.advance = async (ticks?: number) => {
+            const result = await advance(ticks);
+            observed.push(...result.observations);
+            return result;
+        };
     }, 240_000);
 
     afterAll(async () => {
@@ -99,7 +127,7 @@ describe('Romeo & Juliet', () => {
     }, 120_000);
 
     it('gets a message from Juliet', async () => {
-        await goToNpc('rs:juliet');
+        await goToNpc(JULIETS);
         const said = await talkTo('Juliet');
         expect(said).toContain('Juliet gives you a message.');
         expect(stage()).toBe(20);
@@ -110,15 +138,32 @@ describe('Romeo & Juliet', () => {
         await goTo(BESIDE_ROMEO);
         const said = await talkTo('Romeo', ['Ok, thanks.']);
         expect(said).toContain("You hand over Juliet's message to Romeo.");
-        expect(said).toContain(`that you sent ${scene.username} to look for me`);
+        expect(said).toContain(`that you sent ${scene.world.findPlayer(scene.username)!.displayName} to look for me`);
         expect(stage()).toBe(30);
         expect(server().inventory.has(id('rs:message'))).toBe(false);
     }, 180_000);
 
     it('hears Father Lawrence’s plan', async () => {
         await goTo(BESIDE_LAWRENCE);
+        // His congregation asleep in the pews, on Lost City 377's tiles
+        const congregation = (await player.look(14)).entities.filter(seen => seen.type === 'npc' && [3326, 3327].includes(seen.id!));
+        expect(congregation.map(seen => [seen.id, seen.at.x, seen.at.y]).sort()).toEqual([
+            [3326, 3256, 3481],
+            [3327, 3253, 3477],
+        ]);
+        // The client has no view of the player's own overhead text: the server's words over their head are read
+        const overheads: string[] = [];
+        const overhead = server().overhead.bind(server());
+        server().overhead = (text: string) => {
+            overheads.push(text);
+            overhead(text);
+        };
         const said = await talkTo('Father Lawrence');
+        expect(said).toContain('Congregation Zzzzzzzzz');
+        expect(said.indexOf('Zzzzzzzzz')).toBeLessThan(said.indexOf('captive audience!'));
         expect(said).toContain("you'll need a 'Cadava' potion.");
+        await time.advance(12);
+        expect(overheads).toEqual(['Yes, well, it certainly seems', 'like you have a captive', 'audience!']);
         expect(stage()).toBe(40);
     }, 120_000);
 
@@ -134,9 +179,36 @@ describe('Romeo & Juliet', () => {
         expect(stage()).toBe(50);
         server().giveItem(id('rs:cadava_berries'));
         await time.advance(1);
+        const from = observed.length;
         const said = await talkTo('Apothecary');
+        expect(saidInBox(said, 'You hand over the berries, which the Apothecary shakes up in a vial of strange liquid.')).toBe(true);
         expect(said).toContain('The Apothecary gives you a Cadava potion.');
+        // human_apothecary_create_potion
+        expect(npcAnimations(from, 638)).toContain(3283);
         expect(server().inventory.has(id('rs:cadava_berries'))).toBe(false);
+        expect(server().inventory.has(id('rs:cadava_potion'))).toBe(true);
+    }, 120_000);
+
+    it('warns the player off the potion when they look at it or would drink it', async () => {
+        await player.openTab(INVENTORY_TAB);
+        await time.advance(1);
+        const slot = `item:${server().inventory.findIndex(id('rs:cadava_potion'))}`;
+        await player.click(slot, 'Look-at');
+        const lookedAt = await talkThrough(player, time);
+        expect(
+            saidInBox(
+                lookedAt,
+                'This looks very colourful, but you remember what Father Lawrence told you about it, probably best not to drink it.',
+            ),
+        ).toBe(true);
+        await player.click(slot, 'Drink');
+        const drunk = await talkThrough(player, time);
+        expect(
+            saidInBox(
+                drunk,
+                "You dare not drink this outside of the apothecary's establishment. At least there the apothecary may be able to help you if you need assistance.",
+            ),
+        ).toBe(true);
         expect(server().inventory.has(id('rs:cadava_potion'))).toBe(true);
     }, 120_000);
 
@@ -157,9 +229,14 @@ describe('Romeo & Juliet', () => {
     }, 120_000);
 
     it('gives Juliet the potion, which she drinks on her balcony', async () => {
-        await goToNpc('rs:juliet');
+        await goToNpc(JULIETS);
+        const from = observed.length;
         const said = await talkTo('Juliet');
         expect(said).toContain('You pass the suspicious potion to Juliet.');
+        // She drinks with human_drink_from_vial_cadava, then dies
+        const julietAnimations = npcAnimations(from, 637);
+        expect(julietAnimations).toContain(3284);
+        expect(julietAnimations).not.toContain(1327);
         expect(said).toContain('Right...bottoms up!');
         expect(said).toContain('OH NO...JULIET HAS...DIED?');
         expect(said).toContain('Poor Juliet...make preparations for her body to be placed in the Crypt...');
@@ -183,7 +260,12 @@ describe('Romeo & Juliet', () => {
         await time.advance(3);
         // The crypt is the cutscene's own map, with Juliet lying on her tomb as scenery
         expect(seenAt('object:Juliet', { x: 2322, y: 4642, level: 0 })).toBe(true);
-        expect(staged.has('npc:Phillipa')).toBe(true);
+        // Phillipa walked up to Romeo, beside Juliet's body, and stands there when she introduces herself
+        expect(
+            (staged.get('npc:Phillipa') ?? []).some(
+                seen => seen.x === 2324 && seen.y === 4643 && seen.lines.includes("Hi Romeo...I'm Phillipa!"),
+            ),
+        ).toBe(true);
         expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
         expect(await julietHidden()).toBe(0);
         expect(server().position.distanceBetween(new Position(BESIDE_ROMEO.x, BESIDE_ROMEO.y, 0))).toBeLessThan(10);

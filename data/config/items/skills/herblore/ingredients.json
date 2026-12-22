@@ -121,10 +121,16 @@
         }
     },
     "rs:toads_legs": {
+        "extends": "rs:food",
         "examine": "They're a gnome delicacy apparently.",
         "tradable": true,
         "weight": 0.15,
         "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 3
+                }
+            },
             "wikiId": "Toad's_legs"
         },
         "cache": {
@@ -150,7 +156,7 @@
         }
     },
     "rs:goat_horn_dust": {
-        "examine": "Finely ground desert goat horn.",
+        "examine": "Finely ground goat horn.",
         "tradable": true,
         "weight": 0.453,
         "metadata": {
@@ -310,10 +316,20 @@
         }
     },
     "rs:jangerberries": {
+        "extends": "rs:food",
         "examine": "They don't look very ripe.",
         "tradable": true,
         "weight": 0.007,
         "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "attack": 2,
+                    "strength": 1,
+                    "defence": -1,
+                    "prayer": 1,
+                    "hitpoints": 2
+                }
+            },
             "wikiId": "Jangerberries"
         },
         "cache": {
@@ -459,7 +475,7 @@
         }
     },
     "rs:red_spiders_eggs": {
-        "examine": "Eewww.",
+        "examine": "Ewww!",
         "tradable": true,
         "weight": 0.007,
         "metadata": {
@@ -479,7 +495,7 @@
         }
     },
     "rs:snape_grass": {
-        "examine": "Strange spikey grass.",
+        "examine": "Strange spiky grass.",
         "tradable": true,
         "weight": 0.007,
         "metadata": {

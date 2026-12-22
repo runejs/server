@@ -13,14 +13,13 @@ const ANIMATION = 1058;
 const GRAPHIC = 248;
 const GRAPHIC_HEIGHT = 96;
 const DAMAGE = 1.25;
-const NPC_BLOCK_DELAY = 20;
 
 const cleave = async (attacker: Player, target: Actor): Promise<void> => {
     attacker.playAnimation(ANIMATION);
     attacker.playGraphics({ id: GRAPHIC, delay: 0, height: GRAPHIC_HEIGHT });
     const roll = playerMeleeRoll(attacker);
     queueHit(target, await resolveMelee(attacker, target, { ...roll, maxHit: Math.floor(roll.maxHit * DAMAGE) }));
-    showBlock(target, NPC_BLOCK_DELAY);
+    showBlock(target);
 };
 
 registerSpecialAttack('rs:dragon_longsword', cleave);

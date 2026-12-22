@@ -1,0 +1,20 @@
+[
+    {
+        "item": "rs:blood_rune",
+        "spawn_x": 3283,
+        "spawn_y": 3819,
+        "respawn": 200
+    },
+    {
+        "item": "rs:blood_rune",
+        "spawn_x": 3290,
+        "spawn_y": 3806,
+        "respawn": 200
+    },
+    {
+        "item": "rs:blood_rune",
+        "spawn_x": 3305,
+        "spawn_y": 3816,
+        "respawn": 200
+    }
+]

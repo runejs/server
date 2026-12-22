@@ -71,5 +71,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
 
 export default {
     pluginId: 'rs:party_pete',
-    hooks: [{ type: 'npc_interaction', npcs: 'rs:party_pete', options: 'talk-to', walkTo: true, handler: talk }],
+    hooks: [
+        { type: 'npc_interaction', npcs: 'rs:party_pete', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talk },
+    ],
 };

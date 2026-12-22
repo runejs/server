@@ -55,8 +55,32 @@ const shopKeeper: npcInteractionActionHandler = async ({ player, npc }) => {
 export default {
     pluginId: 'rs:lathas_training_camp',
     hooks: [
-        { type: 'npc_interaction', npcs: 'rs:guard:5', options: 'talk-to', walkTo: true, handler: say(OGRE_CAGE_GUARD) },
-        { type: 'npc_interaction', npcs: 'rs:guard:6', options: 'talk-to', walkTo: true, handler: say(CROSSBOW_GUARD) },
-        { type: 'npc_interaction', npcs: 'rs:shop_keeper:561', options: 'talk-to', walkTo: true, handler: shopKeeper },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:guard:5',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: say(OGRE_CAGE_GUARD),
+        },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:guard:6',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: say(CROSSBOW_GUARD),
+        },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:shop_keeper:561',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: shopKeeper,
+        },
     ],
 };

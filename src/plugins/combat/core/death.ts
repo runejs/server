@@ -41,9 +41,9 @@ const deathAnimationFor = (actor: Actor): number => {
 };
 
 /**
- * Kills the actor: they stop what they are doing, are held for the length of the death animation, and then
- * content is told through `npc_death` or `player_death`. An NPC is removed afterwards and respawns on its
- * timer; a player is left to the death plugin to revive.
+ * Kills the actor: they stop what they are doing and are held for the length of the death animation. As it starts,
+ * content is told of an NPC through `npc_dying`; when it ends, of an NPC through `npc_death` or a player through
+ * `player_death`. An NPC is removed afterwards and respawns on its timer; a player is left to the death plugin to revive.
  */
 export const die = async (actor: Actor, killer: Actor | null): Promise<void> => {
     const state = combatStateOf(actor);
@@ -68,6 +68,8 @@ export const die = async (actor: Actor, killer: Actor | null): Promise<void> => 
         if (death !== undefined) {
             activeWorld.playLocationSound(actor.position, actor.instance.instanceId, death, 1, DEATH_SOUND_DISTANCE);
         }
+        const dying: NpcDeathAction = { npc: actor, killer, damageLog: state.damageLog };
+        await actor.actionPipeline.call('npc_dying', dying);
     }
 
     try {

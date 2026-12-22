@@ -99,8 +99,8 @@ export const stepOffTheLogs = (player: Player): void => {
  * and leaves ashes for everyone for 100 (Lost City's firemaking_success; the line and sound a tick after the step, as
  * recorded).
  */
-export const lightFire = (player: Player, tile: Position): void => {
-    const fire: LandscapeObject = { objectId: objectIds.fire, x: tile.x, y: tile.y, level: tile.level, type: 10, orientation: 1 };
+export const lightFire = (player: Player, tile: Position, fireId: number = objectIds.fire): void => {
+    const fire: LandscapeObject = { objectId: fireId, x: tile.x, y: tile.y, level: tile.level, type: 10, orientation: 1 };
     player.sendMessage('The fire catches and the logs begin to burn.');
     player.playSound('rs:sound/fire_lit');
     player.face(tile, false);

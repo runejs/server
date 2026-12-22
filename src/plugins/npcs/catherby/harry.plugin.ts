@@ -11,7 +11,7 @@ import { coinsHeld, payCoins } from '@plugins/travel/fare';
  * at once, and a player carrying a fishbowl of water (6668) or of water and seaweed (6669), which the 435 cache has, may
  * ask for a fish, buying a tiny net for 10 coins once the bowl has seaweed, or for fish food, getting an empty box.
  * Lost City 377's harry.rs2 (289's) has only the shop; its moods are kept for the greeting and the refusal, and the
- * fishbowl lines, which no script has, take the neutral face (needs-source). The aquarium itself is not here.
+ * fishbowl lines, which no script has, take the neutral face (needs-source). The aquarium is objects/aquarium.
  */
 const NET_PRICE = 10;
 
@@ -22,6 +22,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     const bowl = has(player, 'rs:fishbowl:6669') ? 'seaweed' : has(player, 'rs:fishbowl:6668') ? 'water' : null;
     let next: 'shop' | 'net' | null = null;
 
+    // UNVERIFIED (NS-36): no source has a face for any of the fishbowl talk; it is all neutral. A recording would settle it.
     const fishForBowl = [
         player => [Mood.neutral, `Can I get a fish for this bowl?`],
         ...(bowl === 'seaweed'
@@ -87,5 +88,5 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
 
 export default {
     pluginId: 'rs:harry',
-    hooks: [{ type: 'npc_interaction', npcs: 'rs:harry', options: 'talk-to', walkTo: true, handler: talk }],
+    hooks: [{ type: 'npc_interaction', npcs: 'rs:harry', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talk }],
 };

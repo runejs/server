@@ -1,0 +1,44 @@
+[
+    {
+        "item": "rs:seaweed",
+        "spawn_x": 2947,
+        "spawn_y": 3067,
+        "respawn": 100
+    },
+    {
+        "item": "rs:hammer",
+        "spawn_x": 2954,
+        "spawn_y": 3060,
+        "respawn": 100
+    },
+    {
+        "item": "rs:seaweed",
+        "spawn_x": 2955,
+        "spawn_y": 3010,
+        "respawn": 100
+    },
+    {
+        "item": "rs:hammer",
+        "spawn_x": 2963,
+        "spawn_y": 3058,
+        "respawn": 100
+    },
+    {
+        "item": "rs:seaweed",
+        "spawn_x": 2975,
+        "spawn_y": 3013,
+        "respawn": 100
+    },
+    {
+        "item": "rs:hammer",
+        "spawn_x": 2986,
+        "spawn_y": 3048,
+        "respawn": 100
+    },
+    {
+        "item": "rs:hammer",
+        "spawn_x": 2989,
+        "spawn_y": 3061,
+        "respawn": 100
+    }
+]

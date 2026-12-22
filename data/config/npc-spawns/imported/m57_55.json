@@ -1,0 +1,51 @@
+[
+    {
+        "npc": "rs:tortured_soul",
+        "spawn_x": 3654,
+        "spawn_y": 3536,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tortured_soul",
+        "spawn_x": 3657,
+        "spawn_y": 3534,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tortured_soul",
+        "spawn_x": 3666,
+        "spawn_y": 3529,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tortured_soul",
+        "spawn_x": 3668,
+        "spawn_y": 3537,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tortured_soul",
+        "spawn_x": 3672,
+        "spawn_y": 3520,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tortured_soul",
+        "spawn_x": 3673,
+        "spawn_y": 3528,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate_pete",
+        "spawn_x": 3680,
+        "spawn_y": 3537,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

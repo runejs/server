@@ -20,7 +20,7 @@ import * as data from '../../../../data/config/fishing.json';
 
 /**
  * Fishing, at the spots of 2006: net and bait at sea, lure and bait in rivers, cage and harpoon, big net and harpoon,
- * and the lava eels. Everything about it is data (data/config/fishing.json, from Lost City 377's 2004 scripts): what a
+ * the lava eels, and the swamps' eels and frog spawn. Everything about it is data (data/config/fishing.json, from Lost City 377's 2004 scripts): what a
  * spot offers, the tool and bait each way needs, the ticks of the cast and of each roll, and the fish.
  */
 
@@ -46,7 +46,7 @@ interface Spot {
 
 const methods = data.methods as Record<string, Method>;
 const tools = data.tools as Record<string, Tool>;
-const fishes = data.fish as Record<string, { level: number; xp: number; low: number; high: number; message: string }>;
+const fishes = data.fish as Record<string, { level: number; xp: number; low: number; high: number; message?: string }>;
 const spots = data.spots as unknown as Spot[];
 const spotsByNpc = new Map<string, Spot>(spots.map(spot => [spot.npc, spot]));
 
@@ -54,9 +54,9 @@ const level = (player: Player): number => player.skills.getLevel('fishing');
 
 /** Whether the player can fish this way now: the level, the tool, the bait and room for a catch. Says why not. */
 const ready = (player: Player, method: Method): boolean => {
-    const quest = (method as { quest?: { id: string; stage: string; refusal: string } }).quest;
+    const quest = (method as { quest?: { id: string; stage: string } }).quest;
     if (quest && !questStageReached(questProgressOf(player, quest.id), quest.stage === 'complete' ? 'complete' : 1)) {
-        player.sendMessage(quest.refusal, true);
+        // What such a player was told is not known (operator-rulings MF-20): nothing is said
         return false;
     }
     if (level(player) < method.level) {
@@ -107,7 +107,9 @@ const rollForFish = (player: Player, method: Method): void => {
         }
         player.giveItem(fish);
         player.skills.addExp('fishing', xp);
-        player.sendMessage(message);
+        if (message) {
+            player.sendMessage(message);
+        }
         return;
     }
 };
@@ -132,7 +134,9 @@ const rollWithVessel = (player: Player, method: Method, vessel: Vessel): void =>
     }
     player.giveItem(fish);
     player.skills.addExp('fishing', xp);
-    player.sendMessage(message);
+    if (message) {
+        player.sendMessage(message);
+    }
 };
 
 /** Raw karambwanji on an empty karambwan vessel loads it. */
@@ -350,7 +354,15 @@ export default {
             approachRange: 1,
             handler: onLavaLoc,
         },
-        { type: 'npc_interaction', npcs: data.masterFisher.npc, options: 'talk-to', walkTo: true, handler: masterFisher },
+        {
+            type: 'npc_interaction',
+            npcs: data.masterFisher.npc,
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: masterFisher,
+        },
         { type: 'item_interaction', itemIds: 'rs:oyster', options: 'open', handler: openOyster },
         {
             type: 'npc_init',

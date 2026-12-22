@@ -1,5 +1,6 @@
 import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
+import { findQuest } from '@engine/config/config-handler';
 import { activeWorld } from '@engine/world';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
@@ -31,6 +32,8 @@ import {
  * who finished Alfred Grimhand's Barcrawl through; to anyone else the guard speaks, if one stands near.
  */
 
+// UNVERIFIED (NS-6): how likely each obstacle is to fail (every keepsFooting below) is OSRS's, as its wiki charts it from
+// Jagex. Nothing of 2006 gives the odds; a Knowledge Base page or a post by Jagex from then would settle it.
 const COURSE = 'barbarian_outpost';
 const GUARD = 'rs:barbarian_guard:384';
 const GUARD_REACH = 5;
@@ -75,9 +78,13 @@ const inUse = (player: Player, what: string, ticks: number): boolean => {
     return false;
 };
 
-/** The outpost's gate: through for a barcrawler, the guard's word otherwise (the Barcrawl's own talk). */
+/**
+ * The outpost's gate: through for a barcrawler, the guard's word otherwise (the Barcrawl's own talk). The lock applies once
+ * the Barcrawl is on the server: before that nobody could ever pass.
+ */
+// UNVERIFIED (CW-21): open to all only because the Barcrawl is not built; in 2006 it was locked. Registering it settles it.
 const gate = async ({ player, object }: ObjectInteractionAction) => {
-    if (!questStageReached(questProgressOf(player, course.barcrawl), 'complete')) {
+    if (findQuest(course.barcrawl) && !questStageReached(questProgressOf(player, course.barcrawl), 'complete')) {
         const guard = activeWorld.npcList.find(
             (npc): npc is Npc =>
                 !!npc &&
@@ -136,7 +143,7 @@ const ropeswing = ({ player, object, position }: ObjectInteractionAction) => {
     return onObstacle(player, async () => {
         const distance = Math.max(Math.abs(player.position.x - start.x), Math.abs(player.position.y - start.y));
         await pDelay(0);
-        if (!keepsFooting(player, 200, 260)) {
+        if (!keepsFooting(player, 200, 280)) {
             fall(player, ROPESWING_PIT, fallDamage(player, 0.15), 'You slip and fall to the pit below.');
             const { x, y, level } = player.position;
             player.teleport(new Position(x + 1, y - 1, level));
@@ -168,7 +175,7 @@ const log = ({ player, position }: ObjectInteractionAction) =>
         await walkOver(player, -2, 0);
         player.playSound(Sound.LOG_BALANCE, 4);
         await walkOver(player, -4, 0);
-        if (!keepsFooting(player, 185, 260)) {
+        if (!keepsFooting(player, 180, 260)) {
             const { x, y, level } = player.position;
             player.sendMessage('...You lose your footing and fall into the water.');
             player.playAnimation(STUMBLE);
@@ -217,7 +224,7 @@ const ledge = ({ player }: ObjectInteractionAction) =>
         await walkOver(player, -1, 0);
         player.playSound(Sound.BALANCING_LEDGE, 2, 10);
         await walkOver(player, -1, 0);
-        if (!keepsFooting(player, 210, 260)) {
+        if (!keepsFooting(player, 200, 280)) {
             player.playAnimation(STUMBLE);
             player.playSound(Sound.STUMBLE_LOOP, 10);
             player.sendMessage('You slip and fall onto the spikes below.');

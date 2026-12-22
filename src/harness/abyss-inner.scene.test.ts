@@ -5,6 +5,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { talkThrough } from './talk';
 import type { Lockstep } from './time';
+import { atFeet, fillPack } from './util/full-pack';
 
 /**
  * The Abyss's inner ring. Its rifts (the 435's 7129-7141, "Exit-through") lead to their altars with no talisman
@@ -113,5 +114,16 @@ describe('the Abyss, inner ring', () => {
         await player.click(mage.ref, 'Talk-to');
         await talkThrough(player, time, ['I need your help with something...', 'Can I have another Abyssal book?'], 80);
         expect(self().inventory.has(id('rs:abyssal_book'))).toBe(true);
+    });
+
+    it('leaves it at the feet of a player with a full pack', async () => {
+        self().interfaceState.closeAllSlots();
+        fillPack(self());
+        await time.advance(2);
+        const mage = (await player.look(15)).entities.find(e => e.type === 'npc' && e.name === 'Dark mage')!;
+        await player.click(mage.ref, 'Talk-to');
+        await talkThrough(player, time, ['I need your help with something...', 'Can I have another Abyssal book?'], 80);
+        expect(self().inventory.has(id('rs:abyssal_book'))).toBe(false);
+        expect(atFeet(self(), 'rs:abyssal_book')).toBe(1);
     });
 });

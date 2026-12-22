@@ -3,7 +3,7 @@ import { dialogue, execute } from '@engine/world/actor/dialogue';
 import { Mood } from '@plugins/quests/mesanim';
 
 /**
- * The dwarf at the Mining Guild's entrance, Falador (382). The OSRS wiki's Transcript:Dwarf (Mining Guild) is OSRS's
+ * The dwarves at the Mining Guild's entrances, Falador (382, 3294, 3295): OSRS has one talk for them all. The OSRS wiki's Transcript:Dwarf (Mining Guild) is OSRS's
  * 2018 rework of the guild (amethyst, runite, Keldagrim's blast furnace), and its first revision (2019) is after it, so
  * no revision of it is of the time, and the 435 cache has no amethyst. So Lost City 377's dwarf_mining_guild.rs2, which is
  * 377 work (its greeting's mood differs from 289's), is the source, line for line: the guild's question repeats until
@@ -53,5 +53,15 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
 
 export default {
     pluginId: 'rs:mining_guild_dwarf',
-    hooks: [{ type: 'npc_interaction', npcs: 'rs:dwarf:382', options: 'talk-to', walkTo: true, handler: talk }],
+    hooks: [
+        {
+            type: 'npc_interaction',
+            npcs: ['rs:dwarf:382', 'rs:dwarf:3294', 'rs:dwarf:3295'],
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talk,
+        },
+    ],
 };

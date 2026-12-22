@@ -5,7 +5,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import { Player } from '@engine/world/actor/player/player';
 import { isPlayer } from '@engine/world/actor/util';
 import { logger } from '@runejs/common';
-import type { ParentWidget, TextWidget } from '@runejs/filestore';
+import type { ParentWidget } from '@runejs/filestore';
 import { filestore } from '@server/game/game-server';
 import _ from 'lodash';
 import { take } from 'rxjs/operators';
@@ -46,10 +46,10 @@ enum EmoteAnimation {
     UNKOWN_CREATURE_2LINE = 559,
     UNKOWN_CREATURE_3LINE = 560,
     UNKOWN_CREATURE_4LINE = 561,
-    VERY_SAD1LINE = 562,
-    VERY_SAD2LINE = 563,
-    VERY_SAD3LINE = 564,
-    VERY_SAD4LINE = 565,
+    VERY_SAD_1LINE = 562,
+    VERY_SAD_2LINE = 563,
+    VERY_SAD_3LINE = 564,
+    VERY_SAD_4LINE = 565,
     SINGLE_WORD = 566,
     HAPPY_1LINE = 567,
     HAPPY_2LINE = 568,
@@ -110,6 +110,17 @@ enum EmoteAnimation {
 }
 
 const nonLineEmotes = [Emote.BLANK_STARE, Emote.SINGLE_WORD, Emote.EVIL_STARE, Emote.LAUGH_EVIL, Emote.NONE];
+
+/** The chathead animation for a mood said over a page of so many lines (1-4); every mood has one, NONE's being none (-1). */
+export const emoteAnimation = (emote: Emote, lines: number): number => {
+    const key = nonLineEmotes.indexOf(emote) !== -1 ? emote : `${emote}_${lines}LINE`;
+    const animation = EmoteAnimation[key as keyof typeof EmoteAnimation];
+    if (animation === undefined) {
+        throw new Error(`No chathead animation for ${key}.`);
+    }
+    return animation;
+};
+
 const playerWidgetIds = [64, 65, 66, 67];
 const npcWidgetIds = [241, 242, 243, 244];
 const optionWidgetIds = [228, 230, 232, 234, 235];
@@ -126,9 +137,39 @@ const itemWidgets = [
     { widgetId: 253, lineChildren: [2, 1, 4] },
     { widgetId: 255, lineChildren: [2, 1, 4, 5] },
 ];
+/** The same with two items, one a little below the other: the second's model is `second`. */
+const twoItemWidgets = [
+    { widgetId: 101, lineChildren: [1], second: 3 },
+    { widgetId: 102, lineChildren: [2, 1], second: 4 },
+    { widgetId: 103, lineChildren: [2, 1, 4], second: 5 },
+    { widgetId: 104, lineChildren: [2, 1, 4, 5], second: 6 },
+];
+/** How large each of two items is drawn (Lost City 377's doubleobjbox calls: 200). */
+const twoItemDialogueZoom = 200;
 /** How large the item is drawn, in percent of its inventory size. */
 const itemDialogueZoom = 150;
-export const itemDialogueWidgetIds = itemWidgets.map(widget => widget.widgetId);
+export const itemDialogueWidgetIds = [...itemWidgets, ...twoItemWidgets].map(widget => widget.widgetId);
+
+/** Whether a chatbox interface is one of a conversation's boxes (a chathead, a choice, a message box), not a level-up. */
+export const isConversationBox = (widgetId: number): boolean =>
+    [
+        ...playerWidgetIds,
+        ...npcWidgetIds,
+        ...optionWidgetIds,
+        ...continuableTextWidgetIds,
+        ...textWidgetIds,
+        titledTextWidgetId,
+        ...itemDialogueWidgetIds,
+    ].includes(widgetId);
+
+/** `q8_full`, the font of every dialogue interface. */
+const DIALOGUE_FONT = 'q8_full';
+/**
+ * How wide a line may run, in pixels: wider than the interfaces' own lines (350 and 441), over whose edges the client draws.
+ * Lost City 377 has 380 beside a chathead or an item and 470 without one, and its lines may be exactly that wide. All 37
+ * spoken lines read off a video of April 2007 break where these break them (research/TUTORIAL-2006.md).
+ */
+const LINE_WIDTH = { ACTOR: 381, TEXT: 471 };
 
 /**
  * Wraps dialogue text into multiple lines.
@@ -136,23 +177,7 @@ export const itemDialogueWidgetIds = itemWidgets.map(widget => widget.widgetId);
  * @param type - 'ACTOR' if the widget has a chat-head or an item sprite on the left, 'TEXT' if the dialogue is text only
  */
 function wrapDialogueText(text: string, type: 'ACTOR' | 'TEXT'): string[] {
-    let widget: TextWidget;
-    let width = 0;
-
-    switch (type) {
-        case 'ACTOR':
-            widget = (filestore.widgetStore.decodeWidget(playerWidgetIds[0]) as ParentWidget).children[2] as TextWidget;
-            width = widget.width;
-            break;
-        case 'TEXT':
-            widget = filestore.widgetStore.decodeWidget(textWidgetIds[0]) as TextWidget;
-            width = widget.width;
-            break;
-        default:
-            throw new Error(`Unhandled widget type: ${type}`);
-    }
-
-    return wrapText(text, width, widget.fontId);
+    return wrapText(text, LINE_WIDTH[type], DIALOGUE_FONT);
 }
 
 function parseDialogueFunctionArgs(func: Function): string[] | null {
@@ -259,7 +284,20 @@ interface TextDialogueAction extends DialogueAction {
 
 interface ItemDialogueAction extends DialogueAction {
     itemId: number;
+    /** A second item in the box, for `items => [first, second, text]`. */
+    secondItemId?: number;
     lines: string[];
+    look?: ItemBoxLook;
+}
+
+/**
+ * How an item box draws its item (RuneScript's ~objbox scale, x, y): the scale it is drawn at, and how far it is moved
+ * from where the box lays it. `item => [key, text, { scale: 250, y: 16 }]`.
+ */
+export interface ItemBoxLook {
+    scale?: number;
+    x?: number;
+    y?: number;
 }
 
 interface TitledTextDialogueAction extends DialogueAction {
@@ -399,7 +437,7 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
         } else if (dialogueType === 'item') {
             // Text beside a picture of an item, four lines to a box.
 
-            const [item, text]: [number | string, string] = dialogueAction();
+            const [item, text, look]: [number | string, string, ItemBoxLook?] = dialogueAction();
             const itemId = typeof item === 'number' ? item : findItem(item)?.gameId;
             if (itemId === undefined) {
                 logger.error(`Item dialogue names an unknown item: ${item}`);
@@ -408,7 +446,22 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
 
             const lines = wrapDialogueText(text, 'ACTOR');
             for (let start = 0; start < lines.length; start += 4) {
-                parsedDialogueTree.push({ itemId, lines: lines.slice(start, start + 4), tag, type: 'ITEM' } as ItemDialogueAction);
+                parsedDialogueTree.push({ itemId, lines: lines.slice(start, start + 4), tag, type: 'ITEM', look } as ItemDialogueAction);
+            }
+        } else if (dialogueType === 'items') {
+            // Text beside a picture of two items, four lines to a box.
+
+            const [first, second, text]: [string, string, string] = dialogueAction();
+            const [itemId, secondItemId] = [first, second].map(key => findItem(key)?.gameId);
+            if (itemId === undefined || secondItemId === undefined) {
+                logger.error(`Item dialogue names an unknown item: ${first} or ${second}`);
+                continue;
+            }
+
+            const lines = wrapDialogueText(text, 'ACTOR');
+            for (let start = 0; start < lines.length; start += 4) {
+                const page = lines.slice(start, start + 4);
+                parsedDialogueTree.push({ itemId, secondItemId, lines: page, tag, type: 'ITEM' } as ItemDialogueAction);
             }
         } else if (dialogueType === 'titled') {
             // Text-only dialogue (no option to continue).
@@ -470,8 +523,7 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
             // each with the head animation for its own number of lines. (It used to carry the rest into the next
             // entry, which put it on another speaker's page, or lost it when the next entry was a choice.)
             for (const lines of dialoguePages(wrapDialogueText(text, 'ACTOR'))) {
-                const animation =
-                    nonLineEmotes.indexOf(emote) !== -1 ? EmoteAnimation[emote] : EmoteAnimation[`${emote}_${lines.length}LINE`];
+                const animation = emoteAnimation(emote, lines.length);
                 if (dialogueType !== 'player') {
                     const npcDialogueAction: NpcDialogueAction = {
                         npcId: npc as number,
@@ -582,11 +634,18 @@ async function runDialogueAction(
         if (tag === undefined || dialogueAction.tag === tag) {
             tag = undefined;
 
-            const { itemId, lines } = dialogueAction as ItemDialogueAction;
-            const widget = itemWidgets[lines.length - 1];
+            const { itemId, secondItemId, lines, look } = dialogueAction as ItemDialogueAction;
+            const two = twoItemWidgets[lines.length - 1];
+            const widget = secondItemId === undefined ? itemWidgets[lines.length - 1] : two;
             widgetId = widget.widgetId;
 
-            player.outgoingPackets.setItemOnWidget(widgetId, 0, itemId, itemDialogueZoom);
+            const zoom = secondItemId === undefined ? itemDialogueZoom : twoItemDialogueZoom;
+            player.outgoingPackets.setItemOnWidget(widgetId, 0, itemId, look?.scale ?? zoom);
+            // Sent with every box: the client keeps an item's move for the next box on the same interface
+            player.outgoingPackets.moveWidgetChild(widgetId, 0, look?.x ?? 0, look?.y ?? 0);
+            if (secondItemId !== undefined) {
+                player.outgoingPackets.setItemOnWidget(widgetId, two.second, secondItemId, zoom);
+            }
             lines.forEach((line, index) => player.outgoingPackets.updateWidgetString(widgetId, widget.lineChildren[index], line));
         }
     } else if (dialogueAction.type === 'TITLED') {
@@ -690,7 +749,7 @@ async function runDialogueAction(
             } else {
                 widgetId = playerWidgetIds[lines.length - 1];
                 player.outgoingPackets.setWidgetPlayerHead(widgetId, 0);
-                player.outgoingPackets.updateWidgetString(widgetId, 1, player.username);
+                player.outgoingPackets.updateWidgetString(widgetId, 1, player.displayName);
             }
             player.outgoingPackets.playWidgetAnimation(widgetId, 0, animation);
 
@@ -804,7 +863,7 @@ export async function dialogue(
  * chatboxes differ (303-306 offer Make 1/5/10/X, 309 Make 1/5/X/All, 307 Cook 1/5/X/All), so no list is kept here.
  */
 /** "All": as many as the materials allow, each skill's loop stopping when they run out (Lost City's ^max_32bit_int). */
-const MAKE_ALL = 2 ** 31 - 1;
+export const MAKE_ALL = 2 ** 31 - 1;
 
 const linkAmount = (widgetId: number, childId: number): number | 'X' | 'All' => {
     const child = (filestore.widgetStore.decodeWidget(widgetId) as ParentWidget).children[childId] as { hintText?: string };
@@ -875,7 +934,6 @@ const itemSelectionDialogues = {
 export interface SelectableItem {
     itemId: number;
     itemName: string;
-    offset?: number;
     zoom?: number;
 }
 
@@ -903,16 +961,11 @@ export async function itemSelectionDialogue(player: Player, type: 'COOKING' | 'M
     childIds.forEach((childId, index) => {
         const itemInfo = items[index];
 
-        if (itemInfo.offset === undefined) {
-            itemInfo.offset = -12;
-        }
-
         if (itemInfo.zoom === undefined) {
             itemInfo.zoom = 180;
         }
 
         player.outgoingPackets.setItemOnWidget(widgetId, childId, itemInfo.itemId, itemInfo.zoom);
-        player.outgoingPackets.moveWidgetChild(widgetId, childId, 0, itemInfo.offset);
         player.outgoingPackets.updateWidgetString(
             widgetId,
             itemSelectionDialogues[widgetId].text[index],

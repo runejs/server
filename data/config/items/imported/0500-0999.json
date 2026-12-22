@@ -309,6 +309,7 @@
         }
     },
     "rs:enchanted_beef": {
+        "tradable": false,
         "cache": {
             "name": "Enchanted beef",
             "value": 1,
@@ -334,6 +335,7 @@
         }
     },
     "rs:enchanted_rat": {
+        "tradable": false,
         "cache": {
             "name": "Enchanted rat",
             "value": 1,
@@ -359,6 +361,7 @@
         }
     },
     "rs:enchanted_bear": {
+        "tradable": false,
         "cache": {
             "name": "Enchanted bear",
             "value": 1,
@@ -384,6 +387,7 @@
         }
     },
     "rs:enchanted_chicken": {
+        "tradable": false,
         "cache": {
             "name": "Enchanted chicken",
             "value": 1,
@@ -1224,6 +1228,7 @@
         }
     },
     "rs:orb_of_protection": {
+        "tradable": false,
         "cache": {
             "name": "Orb of protection",
             "members": true,
@@ -1241,6 +1246,7 @@
         }
     },
     "rs:orbs_of_protection": {
+        "tradable": false,
         "cache": {
             "name": "Orbs of protection",
             "members": true,
@@ -1335,6 +1341,7 @@
         }
     },
     "rs:lit_torch": {
+        "tradable": false,
         "cache": {
             "name": "Lit torch",
             "value": 4,
@@ -1356,6 +1363,7 @@
         }
     },
     "rs:torch": {
+        "tradable": false,
         "cache": {
             "name": "Torch",
             "value": 4,
@@ -1430,7 +1438,7 @@
                 }
             ]
         },
-        "examine": "Arrows with bronze heads wrapped in oily cloth.",
+        "examine": "Arrows with bronze heads and oil soaked cloth.",
         "tradable": true,
         "weight": 0,
         "metadata": {
@@ -1438,6 +1446,7 @@
         }
     },
     "rs:double_helix": {
+        "tradable": false,
         "cache": {
             "name": "Double helix",
             "value": 1,
@@ -1463,6 +1472,7 @@
         }
     },
     "rs:astrology_book": {
+        "tradable": true,
         "cache": {
             "name": "Astrology book",
             "members": true,
@@ -1482,6 +1492,7 @@
         }
     },
     "rs:keep_key": {
+        "tradable": false,
         "cache": {
             "name": "Keep key",
             "members": true,
@@ -1496,6 +1507,7 @@
         }
     },
     "rs:lens_mould": {
+        "tradable": false,
         "cache": {
             "name": "Lens mould",
             "members": true,
@@ -1509,6 +1521,7 @@
         }
     },
     "rs:lens": {
+        "tradable": false,
         "cache": {
             "name": "Lens",
             "members": true,
@@ -1523,6 +1536,7 @@
         }
     },
     "rs:bone_shard": {
+        "tradable": false,
         "cache": {
             "name": "Bone shard",
             "members": true,
@@ -1544,6 +1558,7 @@
         }
     },
     "rs:bone_key": {
+        "tradable": false,
         "cache": {
             "name": "Bone key",
             "members": true,
@@ -1564,6 +1579,7 @@
         }
     },
     "rs:stone_plaque": {
+        "tradable": false,
         "cache": {
             "name": "Stone-plaque",
             "members": true,
@@ -1585,6 +1601,7 @@
         }
     },
     "rs:tattered_scroll": {
+        "tradable": false,
         "cache": {
             "name": "Tattered scroll",
             "members": true,
@@ -1612,6 +1629,7 @@
         }
     },
     "rs:crumpled_scroll": {
+        "tradable": false,
         "cache": {
             "name": "Crumpled scroll",
             "members": true,
@@ -1639,6 +1657,7 @@
         }
     },
     "rs:rashiliyia_corpse": {
+        "tradable": false,
         "cache": {
             "name": "Rashiliyia corpse",
             "members": true,
@@ -1653,6 +1672,7 @@
         }
     },
     "rs:zadimus_corpse": {
+        "tradable": false,
         "cache": {
             "name": "Zadimus corpse",
             "members": true,
@@ -1674,6 +1694,7 @@
         }
     },
     "rs:locating_crystal": {
+        "tradable": false,
         "cache": {
             "name": "Locating crystal",
             "members": true,
@@ -1695,6 +1716,7 @@
         }
     },
     "rs:locating_crystal:612": {
+        "tradable": false,
         "cache": {
             "name": "Locating crystal",
             "members": true,
@@ -1715,6 +1737,7 @@
         }
     },
     "rs:locating_crystal:613": {
+        "tradable": false,
         "cache": {
             "name": "Locating crystal",
             "value": 1,
@@ -1736,6 +1759,7 @@
         }
     },
     "rs:locating_crystal:614": {
+        "tradable": false,
         "cache": {
             "name": "Locating crystal",
             "value": 1,
@@ -1757,6 +1781,7 @@
         }
     },
     "rs:locating_crystal:615": {
+        "tradable": false,
         "cache": {
             "name": "Locating crystal",
             "value": 1,
@@ -1854,6 +1879,7 @@
         }
     },
     "rs:coins:617": {
+        "tradable": false,
         "cache": {
             "name": "Coins",
             "value": 1,
@@ -1868,6 +1894,7 @@
         }
     },
     "rs:bone_beads": {
+        "tradable": false,
         "cache": {
             "name": "Bone beads",
             "members": true,
@@ -1913,6 +1940,7 @@
         }
     },
     "rs:sword_pommel": {
+        "tradable": false,
         "cache": {
             "name": "Sword pommel",
             "value": 1,
@@ -1928,6 +1956,7 @@
         }
     },
     "rs:bervirius_notes": {
+        "tradable": false,
         "cache": {
             "name": "Bervirius notes",
             "value": 1,
@@ -1956,6 +1985,7 @@
         }
     },
     "rs:wampum_belt": {
+        "tradable": false,
         "cache": {
             "name": "Wampum belt",
             "value": 5,
@@ -2011,7 +2041,7 @@
             ],
             "noted": true
         },
-        "examine": "They're soft, silky and pink.",
+        "examine": "They're soft and silky.",
         "tradable": true,
         "weight": 0.34,
         "metadata": {
@@ -2061,7 +2091,7 @@
             ],
             "noted": true
         },
-        "examine": "They're soft, silky and green.",
+        "examine": "They're soft and silky.",
         "tradable": true,
         "weight": 0.34,
         "metadata": {
@@ -2111,7 +2141,7 @@
             ],
             "noted": true
         },
-        "examine": "They're soft, silky and blue.",
+        "examine": "They're soft and silky.",
         "tradable": true,
         "weight": 0.34,
         "metadata": {
@@ -2161,7 +2191,7 @@
             ],
             "noted": true
         },
-        "examine": "They're soft, silky and cream.",
+        "examine": "They're soft and silky.",
         "tradable": true,
         "weight": 0.34,
         "metadata": {
@@ -2211,7 +2241,7 @@
             ],
             "noted": true
         },
-        "examine": "They're soft, silky and turquoise.",
+        "examine": "They're soft and silky.",
         "tradable": true,
         "weight": 0.34,
         "metadata": {
@@ -2259,7 +2289,7 @@
             ],
             "noted": true
         },
-        "examine": "The ultimate in gnome design, now in pink!",
+        "examine": "The ultimate in gnome design.",
         "tradable": true,
         "weight": 0.907,
         "metadata": {
@@ -2307,7 +2337,7 @@
             ],
             "noted": true
         },
-        "examine": "The ultimate in gnome design, now in green!",
+        "examine": "The ultimate in gnome design.",
         "tradable": true,
         "weight": 0.907,
         "metadata": {
@@ -2355,7 +2385,7 @@
             ],
             "noted": true
         },
-        "examine": "The ultimate in gnome design, now in blue!",
+        "examine": "The ultimate in gnome design.",
         "tradable": true,
         "weight": 0.907,
         "metadata": {
@@ -2403,7 +2433,7 @@
             ],
             "noted": true
         },
-        "examine": "The ultimate in gnome design, now in cream!",
+        "examine": "The ultimate in gnome design.",
         "tradable": true,
         "weight": 0.907,
         "metadata": {
@@ -2451,7 +2481,7 @@
             ],
             "noted": true
         },
-        "examine": "The ultimate in gnome design, now in turquoise!",
+        "examine": "The ultimate in gnome design.",
         "tradable": true,
         "weight": 0.907,
         "metadata": {
@@ -2499,7 +2529,7 @@
             ],
             "noted": true
         },
-        "examine": "Made by Tree Gnomes with a thing for pink.",
+        "examine": "Made by Tree Gnomes.",
         "tradable": true,
         "weight": 0.907,
         "metadata": {
@@ -2547,7 +2577,7 @@
             ],
             "noted": true
         },
-        "examine": "Made by Tree Gnomes with a thing for green.",
+        "examine": "Made by Tree Gnomes.",
         "tradable": true,
         "weight": 0.907,
         "metadata": {
@@ -2595,7 +2625,7 @@
             ],
             "noted": true
         },
-        "examine": "Made by Tree Gnomes with a thing for blue.",
+        "examine": "Made by Tree Gnomes.",
         "tradable": true,
         "weight": 0.907,
         "metadata": {
@@ -2643,7 +2673,7 @@
             ],
             "noted": true
         },
-        "examine": "Made by Tree Gnomes with a thing for cream.",
+        "examine": "Made by Tree Gnomes.",
         "tradable": true,
         "weight": 0.907,
         "metadata": {
@@ -2691,7 +2721,7 @@
             ],
             "noted": true
         },
-        "examine": "Made by Tree Gnomes with a thing for turquoise.",
+        "examine": "Made by Tree Gnomes.",
         "tradable": true,
         "weight": 0.907,
         "metadata": {
@@ -2749,7 +2779,7 @@
             ],
             "noted": true
         },
-        "examine": "A silly pink pointed hat.",
+        "examine": "A silly pointed hat.",
         "tradable": true,
         "weight": 0.453,
         "metadata": {
@@ -2807,7 +2837,7 @@
             ],
             "noted": true
         },
-        "examine": "A silly green pointed hat.",
+        "examine": "A silly pointed hat.",
         "tradable": true,
         "weight": 0.453,
         "metadata": {
@@ -2865,7 +2895,7 @@
             ],
             "noted": true
         },
-        "examine": "A silly blue pointed hat.",
+        "examine": "A silly pointed hat.",
         "tradable": true,
         "weight": 0.453,
         "metadata": {
@@ -2923,7 +2953,7 @@
             ],
             "noted": true
         },
-        "examine": "A silly cream pointed hat.",
+        "examine": "A silly pointed hat.",
         "tradable": true,
         "weight": 0.453,
         "metadata": {
@@ -2981,7 +3011,7 @@
             ],
             "noted": true
         },
-        "examine": "A silly turquoise pointed hat.",
+        "examine": "A silly pointed hat.",
         "tradable": true,
         "weight": 0.453,
         "metadata": {
@@ -2989,6 +3019,7 @@
         }
     },
     "rs:portrait": {
+        "tradable": false,
         "cache": {
             "name": "Portrait",
             "value": 3,
@@ -3090,6 +3121,7 @@
         "___animations": "not yet watched"
     },
     "rs:specimen_jar": {
+        "tradable": false,
         "cache": {
             "name": "Specimen jar",
             "members": true,
@@ -3103,6 +3135,7 @@
         }
     },
     "rs:specimen_brush": {
+        "tradable": false,
         "cache": {
             "name": "Specimen brush",
             "members": true,
@@ -3117,6 +3150,7 @@
         }
     },
     "rs:animal_skull": {
+        "tradable": false,
         "cache": {
             "name": "Animal skull",
             "members": true,
@@ -3137,6 +3171,7 @@
         }
     },
     "rs:special_cup": {
+        "tradable": false,
         "cache": {
             "name": "Special cup",
             "members": true,
@@ -3156,6 +3191,7 @@
         }
     },
     "rs:teddy": {
+        "tradable": false,
         "cache": {
             "name": "Teddy",
             "members": true,
@@ -3176,6 +3212,7 @@
         }
     },
     "rs:cracked_sample": {
+        "tradable": false,
         "cache": {
             "name": "Cracked sample",
             "members": true,
@@ -3190,6 +3227,7 @@
         }
     },
     "rs:rock_pick": {
+        "tradable": false,
         "cache": {
             "name": "Rock pick",
             "members": true,
@@ -3218,6 +3256,7 @@
         }
     },
     "rs:trowel": {
+        "tradable": false,
         "cache": {
             "name": "Trowel",
             "members": true,
@@ -3232,6 +3271,7 @@
         }
     },
     "rs:panning_tray": {
+        "tradable": false,
         "cache": {
             "name": "Panning tray",
             "members": true,
@@ -3266,6 +3306,7 @@
         }
     },
     "rs:panning_tray:678": {
+        "tradable": false,
         "cache": {
             "name": "Panning tray",
             "members": true,
@@ -3286,6 +3327,7 @@
         }
     },
     "rs:panning_tray:679": {
+        "tradable": false,
         "cache": {
             "name": "Panning tray",
             "members": true,
@@ -3306,6 +3348,7 @@
         }
     },
     "rs:nuggets": {
+        "tradable": false,
         "cache": {
             "name": "Nuggets",
             "stackable": true,
@@ -3320,6 +3363,7 @@
         }
     },
     "rs:ancient_talisman": {
+        "tradable": false,
         "cache": {
             "name": "Ancient talisman",
             "members": true,
@@ -3334,6 +3378,7 @@
         }
     },
     "rs:unstamped_letter": {
+        "tradable": false,
         "cache": {
             "name": "Unstamped letter",
             "members": true,
@@ -3348,6 +3393,7 @@
         }
     },
     "rs:sealed_letter": {
+        "tradable": false,
         "cache": {
             "name": "Sealed letter",
             "members": true,
@@ -3360,6 +3406,7 @@
         }
     },
     "rs:belt_buckle": {
+        "tradable": false,
         "cache": {
             "name": "Belt buckle",
             "members": true,
@@ -3375,6 +3422,7 @@
         }
     },
     "rs:old_boot": {
+        "tradable": false,
         "cache": {
             "name": "Old boot",
             "members": true,
@@ -3389,6 +3437,7 @@
         }
     },
     "rs:rusty_sword": {
+        "tradable": false,
         "cache": {
             "name": "Rusty sword",
             "members": true,
@@ -3402,6 +3451,7 @@
         }
     },
     "rs:broken_arrow": {
+        "tradable": false,
         "cache": {
             "name": "Broken arrow",
             "members": true,
@@ -3416,6 +3466,7 @@
         }
     },
     "rs:buttons": {
+        "tradable": false,
         "cache": {
             "name": "Buttons",
             "members": true,
@@ -3430,6 +3481,7 @@
         }
     },
     "rs:broken_staff": {
+        "tradable": false,
         "cache": {
             "name": "Broken staff",
             "members": true,
@@ -3444,6 +3496,7 @@
         }
     },
     "rs:broken_glass": {
+        "tradable": false,
         "cache": {
             "name": "Broken glass",
             "members": true,
@@ -3458,6 +3511,7 @@
         }
     },
     "rs:level_1_certificate": {
+        "tradable": false,
         "cache": {
             "name": "Level 1 certificate",
             "members": true,
@@ -3479,6 +3533,7 @@
         }
     },
     "rs:level_2_certificate": {
+        "tradable": false,
         "cache": {
             "name": "Level 2 certificate",
             "members": true,
@@ -3518,6 +3573,7 @@
         }
     },
     "rs:level_3_certificate": {
+        "tradable": false,
         "cache": {
             "name": "Level 3 certificate",
             "members": true,
@@ -3557,6 +3613,7 @@
         }
     },
     "rs:ceramic_remains": {
+        "tradable": false,
         "cache": {
             "name": "Ceramic remains",
             "members": true,
@@ -3579,6 +3636,7 @@
         }
     },
     "rs:old_tooth": {
+        "tradable": false,
         "cache": {
             "name": "Old tooth",
             "members": true,
@@ -3593,6 +3651,7 @@
         }
     },
     "rs:invitation_letter": {
+        "tradable": false,
         "cache": {
             "name": "Invitation letter",
             "members": true,
@@ -3636,6 +3695,7 @@
         }
     },
     "rs:damaged_armour": {
+        "tradable": false,
         "cache": {
             "name": "Damaged armour",
             "members": true,
@@ -3656,6 +3716,7 @@
         }
     },
     "rs:broken_armour": {
+        "tradable": false,
         "cache": {
             "name": "Broken armour",
             "members": true,
@@ -3676,6 +3737,7 @@
         }
     },
     "rs:stone_tablet": {
+        "tradable": false,
         "cache": {
             "name": "Stone tablet",
             "members": true,
@@ -3696,6 +3758,7 @@
         }
     },
     "rs:chemical_powder": {
+        "tradable": false,
         "cache": {
             "name": "Chemical powder",
             "members": true,
@@ -3715,6 +3778,7 @@
         }
     },
     "rs:ammonium_nitrate": {
+        "tradable": false,
         "cache": {
             "name": "Ammonium nitrate",
             "members": true,
@@ -3734,6 +3798,7 @@
         }
     },
     "rs:unidentified_liquid": {
+        "tradable": false,
         "cache": {
             "name": "Unidentified liquid",
             "members": true,
@@ -3760,6 +3825,7 @@
         }
     },
     "rs:nitroglycerin": {
+        "tradable": false,
         "cache": {
             "name": "Nitroglycerin",
             "members": true,
@@ -3779,6 +3845,7 @@
         }
     },
     "rs:ground_charcoal": {
+        "tradable": false,
         "cache": {
             "name": "Ground charcoal",
             "members": true,
@@ -3798,6 +3865,7 @@
         }
     },
     "rs:mixed_chemicals": {
+        "tradable": false,
         "cache": {
             "name": "Mixed chemicals",
             "members": true,
@@ -3817,6 +3885,7 @@
         }
     },
     "rs:mixed_chemicals:706": {
+        "tradable": false,
         "cache": {
             "name": "Mixed chemicals",
             "members": true,
@@ -3836,6 +3905,7 @@
         }
     },
     "rs:chemical_compound": {
+        "tradable": false,
         "cache": {
             "name": "Chemical compound",
             "members": true,
@@ -3855,6 +3925,7 @@
         }
     },
     "rs:arcenia_root": {
+        "tradable": false,
         "cache": {
             "name": "Arcenia root",
             "members": true,
@@ -3869,6 +3940,7 @@
         }
     },
     "rs:chest_key:709": {
+        "tradable": false,
         "cache": {
             "name": "Chest key",
             "members": true,
@@ -3883,6 +3955,7 @@
         }
     },
     "rs:vase": {
+        "tradable": false,
         "cache": {
             "name": "Vase",
             "members": true,
@@ -3902,6 +3975,7 @@
         }
     },
     "rs:book_on_chemicals": {
+        "tradable": false,
         "cache": {
             "name": "Book on chemicals",
             "members": true,
@@ -3937,6 +4011,7 @@
         }
     },
     "rs:cup_of_tea": {
+        "tradable": false,
         "cache": {
             "name": "Cup of tea",
             "members": true,
@@ -3958,6 +4033,7 @@
         }
     },
     "rs:enjifern": {
+        "tradable": false,
         "cache": {
             "name": "Enjifern",
             "value": 1,
@@ -3983,6 +4059,7 @@
         }
     },
     "rs:radimus_notes": {
+        "tradable": false,
         "cache": {
             "name": "Radimus notes",
             "members": true,
@@ -4014,6 +4091,7 @@
         }
     },
     "rs:radimus_notes:715": {
+        "tradable": false,
         "cache": {
             "name": "Radimus notes",
             "members": true,
@@ -4045,6 +4123,7 @@
         }
     },
     "rs:bull_roarer": {
+        "tradable": false,
         "cache": {
             "name": "Bull roarer",
             "members": true,
@@ -4064,6 +4143,7 @@
         }
     },
     "rs:scrawled_note": {
+        "tradable": false,
         "cache": {
             "name": "Scrawled note",
             "members": true,
@@ -4123,6 +4203,7 @@
         }
     },
     "rs:a_scribbled_note": {
+        "tradable": false,
         "cache": {
             "name": "A scribbled note",
             "members": true,
@@ -4182,6 +4263,7 @@
         }
     },
     "rs:scrumpled_note": {
+        "tradable": false,
         "cache": {
             "name": "Scrumpled note",
             "members": true,
@@ -4241,6 +4323,7 @@
         }
     },
     "rs:sketch": {
+        "tradable": false,
         "cache": {
             "name": "Sketch",
             "value": 10,
@@ -4273,6 +4356,7 @@
         }
     },
     "rs:gold_bowl": {
+        "tradable": false,
         "cache": {
             "name": "Gold bowl",
             "value": 700,
@@ -4296,6 +4380,7 @@
         }
     },
     "rs:blessed_gold_bowl": {
+        "tradable": false,
         "cache": {
             "name": "Blessed gold bowl",
             "value": 700,
@@ -4319,6 +4404,7 @@
         }
     },
     "rs:golden_bowl": {
+        "tradable": false,
         "cache": {
             "name": "Golden bowl",
             "value": 700,
@@ -4345,6 +4431,7 @@
         }
     },
     "rs:golden_bowl:724": {
+        "tradable": false,
         "cache": {
             "name": "Golden bowl",
             "value": 700,
@@ -4371,6 +4458,7 @@
         }
     },
     "rs:golden_bowl:725": {
+        "tradable": false,
         "cache": {
             "name": "Golden bowl",
             "value": 700,
@@ -4397,6 +4485,7 @@
         }
     },
     "rs:golden_bowl:726": {
+        "tradable": false,
         "cache": {
             "name": "Golden bowl",
             "value": 700,
@@ -4453,6 +4542,7 @@
         }
     },
     "rs:shamans_tome": {
+        "tradable": false,
         "cache": {
             "name": "Shamans tome",
             "members": true,
@@ -4482,6 +4572,7 @@
         }
     },
     "rs:book_of_binding": {
+        "tradable": false,
         "cache": {
             "name": "Book of binding",
             "members": true,
@@ -4524,6 +4615,7 @@
         }
     },
     "rs:enchanted_vial": {
+        "tradable": false,
         "cache": {
             "name": "Enchanted vial",
             "members": true,
@@ -4656,6 +4748,7 @@
         }
     },
     "rs:yommi_tree_seeds": {
+        "tradable": false,
         "cache": {
             "name": "Yommi tree seeds",
             "stackable": true,
@@ -4684,6 +4777,7 @@
         }
     },
     "rs:yommi_tree_seeds:736": {
+        "tradable": false,
         "cache": {
             "name": "Yommi tree seeds",
             "stackable": true,
@@ -4712,6 +4806,7 @@
         }
     },
     "rs:snakeweed_mixture": {
+        "tradable": false,
         "cache": {
             "name": "Snakeweed mixture",
             "members": true,
@@ -4731,6 +4826,7 @@
         }
     },
     "rs:ardrigal_mixture": {
+        "tradable": false,
         "cache": {
             "name": "Ardrigal mixture",
             "members": true,
@@ -4750,6 +4846,7 @@
         }
     },
     "rs:bravery_potion": {
+        "tradable": false,
         "cache": {
             "name": "Bravery potion",
             "members": true,
@@ -4776,6 +4873,7 @@
         }
     },
     "rs:blue_hat": {
+        "tradable": false,
         "cache": {
             "name": "Blue hat",
             "value": 2,
@@ -4820,6 +4918,7 @@
         }
     },
     "rs:chunk_of_crystal": {
+        "tradable": false,
         "cache": {
             "name": "Chunk of crystal",
             "members": true,
@@ -4832,6 +4931,7 @@
         }
     },
     "rs:hunk_of_crystal": {
+        "tradable": false,
         "cache": {
             "name": "Hunk of crystal",
             "members": true,
@@ -4844,6 +4944,7 @@
         }
     },
     "rs:lump_of_crystal": {
+        "tradable": false,
         "cache": {
             "name": "Lump of crystal",
             "members": true,
@@ -4857,6 +4958,7 @@
         }
     },
     "rs:heart_crystal": {
+        "tradable": false,
         "cache": {
             "name": "Heart crystal",
             "members": true,
@@ -4876,6 +4978,7 @@
         }
     },
     "rs:heart_crystal:745": {
+        "tradable": false,
         "cache": {
             "name": "Heart crystal",
             "members": true,
@@ -4927,7 +5030,7 @@
                 "female_offset": 6
             }
         },
-        "examine": "A black obsidian dagger. It has a strange aura about it.",
+        "examine": "A black obsidian dagger, it has a strange aura about it.",
         "tradable": false,
         "weight": 0.453,
         "equippable": true,
@@ -5010,7 +5113,7 @@
                 "female_offset": 6
             }
         },
-        "examine": "A black obsidian dagger. It has a strange aura about it - and it seems to be glowing!",
+        "examine": "A black obsidian dagger, it has a strange aura about it - it seems to be glowing.",
         "tradable": false,
         "weight": 0.453,
         "equippable": true,
@@ -5061,6 +5164,7 @@
         "___animations": "not yet watched"
     },
     "rs:holy_force": {
+        "tradable": false,
         "cache": {
             "name": "Holy force",
             "members": true,
@@ -5081,6 +5185,7 @@
         }
     },
     "rs:yommi_totem": {
+        "tradable": false,
         "cache": {
             "name": "Yommi totem",
             "members": true,
@@ -5095,6 +5200,7 @@
         }
     },
     "rs:gilded_totem": {
+        "tradable": false,
         "cache": {
             "name": "Gilded totem",
             "members": true,
@@ -5147,6 +5253,7 @@
         }
     },
     "rs:message": {
+        "tradable": false,
         "cache": {
             "name": "Message",
             "value": 5,
@@ -5164,6 +5271,7 @@
         }
     },
     "rs:cadava_potion": {
+        "tradable": false,
         "cache": {
             "name": "Cadava potion",
             "inventory_options": [
@@ -5208,6 +5316,7 @@
         "tradable": false
     },
     "rs:key:758": {
+        "tradable": false,
         "cache": {
             "name": "Key",
             "model": {
@@ -5916,6 +6025,7 @@
         }
     },
     "rs:crest_part": {
+        "tradable": false,
         "cache": {
             "name": "Crest part",
             "members": true,
@@ -5928,6 +6038,7 @@
         }
     },
     "rs:crest_part:780": {
+        "tradable": false,
         "cache": {
             "name": "Crest part",
             "members": true,
@@ -5940,6 +6051,7 @@
         }
     },
     "rs:crest_part:781": {
+        "tradable": false,
         "cache": {
             "name": "Crest part",
             "members": true,
@@ -5952,6 +6064,7 @@
         }
     },
     "rs:family_crest": {
+        "tradable": false,
         "cache": {
             "name": "Family crest",
             "members": true,
@@ -5964,6 +6077,7 @@
         }
     },
     "rs:bark_sample": {
+        "tradable": false,
         "cache": {
             "name": "Bark sample",
             "value": 2,
@@ -5985,6 +6099,7 @@
         }
     },
     "rs:translation_book": {
+        "tradable": false,
         "cache": {
             "name": "Translation book",
             "value": 2,
@@ -6021,6 +6136,7 @@
         }
     },
     "rs:glough_s_journal": {
+        "tradable": false,
         "cache": {
             "name": "Glough's journal",
             "value": 2,
@@ -6053,6 +6169,7 @@
         }
     },
     "rs:hazelmere_s_scroll": {
+        "tradable": false,
         "cache": {
             "name": "Hazelmere's scroll",
             "value": 2,
@@ -6075,6 +6192,7 @@
         }
     },
     "rs:lumber_order": {
+        "tradable": false,
         "cache": {
             "name": "Lumber order",
             "value": 2,
@@ -6097,6 +6215,7 @@
         }
     },
     "rs:glough_s_key": {
+        "tradable": false,
         "cache": {
             "name": "Glough's key",
             "members": true,
@@ -6111,6 +6230,7 @@
         }
     },
     "rs:twigs": {
+        "tradable": false,
         "cache": {
             "name": "Twigs",
             "members": true,
@@ -6125,6 +6245,7 @@
         }
     },
     "rs:twigs:790": {
+        "tradable": false,
         "cache": {
             "name": "Twigs",
             "members": true,
@@ -6139,6 +6260,7 @@
         }
     },
     "rs:twigs:791": {
+        "tradable": false,
         "cache": {
             "name": "Twigs",
             "members": true,
@@ -6151,6 +6273,7 @@
         }
     },
     "rs:twigs:792": {
+        "tradable": false,
         "cache": {
             "name": "Twigs",
             "members": true,
@@ -6164,6 +6287,7 @@
         }
     },
     "rs:daconia_rock": {
+        "tradable": false,
         "cache": {
             "name": "Daconia rock",
             "members": true,
@@ -6183,6 +6307,7 @@
         }
     },
     "rs:invasion_plans": {
+        "tradable": false,
         "cache": {
             "name": "Invasion plans",
             "value": 2,
@@ -6205,6 +6330,7 @@
         }
     },
     "rs:war_ship": {
+        "tradable": false,
         "cache": {
             "name": "War ship",
             "value": 2,
@@ -6220,6 +6346,7 @@
         }
     },
     "rs:exploding_vial": {
+        "tradable": false,
         "cache": {
             "name": "Exploding vial",
             "model": {
@@ -6246,6 +6373,7 @@
         }
     },
     "rs:herb_bowl": {
+        "tradable": false,
         "cache": {
             "name": "Herb bowl",
             "model": {
@@ -6272,6 +6400,7 @@
         }
     },
     "rs:grinder": {
+        "tradable": false,
         "cache": {
             "name": "Grinder",
             "model": {
@@ -6312,6 +6441,7 @@
         }
     },
     "rs:poisoned_dart_p": {
+        "tradable": false,
         "cache": {
             "name": "Poisoned dart(p)",
             "stackable": true,
@@ -6354,6 +6484,7 @@
         }
     },
     "rs:bronze_dart_tip": {
+        "tradable": true,
         "cache": {
             "name": "Bronze dart tip",
             "value": 1,
@@ -6375,6 +6506,7 @@
         }
     },
     "rs:iron_dart_tip": {
+        "tradable": true,
         "cache": {
             "name": "Iron dart tip",
             "value": 3,
@@ -6396,6 +6528,7 @@
         }
     },
     "rs:steel_dart_tip": {
+        "tradable": true,
         "cache": {
             "name": "Steel dart tip",
             "value": 5,
@@ -6417,6 +6550,7 @@
         }
     },
     "rs:mithril_dart_tip": {
+        "tradable": true,
         "cache": {
             "name": "Mithril dart tip",
             "value": 12,
@@ -6438,6 +6572,7 @@
         }
     },
     "rs:adamant_dart_tip": {
+        "tradable": true,
         "cache": {
             "name": "Adamant dart tip",
             "value": 36,
@@ -6459,6 +6594,7 @@
         }
     },
     "rs:rune_dart_tip": {
+        "tradable": true,
         "cache": {
             "name": "Rune dart tip",
             "value": 175,
@@ -6542,11 +6678,15 @@
                 }
             ]
         },
-        "examine": "Pearl tipped Iron crossbow bolts.",
+        "examine": "Useful if you have a crossbow!",
         "tradable": true,
         "weight": 0,
         "metadata": {
-            "wikiId": "Pearl_bolts"
+            "wikiId": "Pearl_bolts",
+            "projectile": {
+                "launch": 28,
+                "travel": 27
+            }
         }
     },
     "rs:barbed_bolts": {
@@ -6633,7 +6773,11 @@
             }
         },
         "metadata": {
-            "wikiId": "Barbed_bolts"
+            "wikiId": "Barbed_bolts",
+            "projectile": {
+                "launch": 28,
+                "travel": 27
+            }
         }
     },
     "rs:bronze_arrow:stack_4": {
@@ -7699,6 +7843,7 @@
         }
     },
     "rs:throwing_rope": {
+        "tradable": false,
         "cache": {
             "name": "Throwing rope",
             "model": {
@@ -7951,6 +8096,7 @@
         }
     },
     "rs:papyrus:972": {
+        "tradable": false,
         "cache": {
             "name": "Papyrus",
             "members": true,
@@ -8042,6 +8188,7 @@
         }
     },
     "rs:whoopsie": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -8280,7 +8427,7 @@
                 }
             ]
         },
-        "examine": "These bronze-headed arrows are ablaze with fire.",
+        "examine": "These bronze headed arrows are ablaze with fire.",
         "tradable": true,
         "weight": 0,
         "groups": [

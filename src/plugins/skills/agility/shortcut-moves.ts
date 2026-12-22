@@ -1,8 +1,9 @@
 import { randomBetween } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
+import { scriptedStance } from '@engine/world/actor/player/sync/stance';
 import { Position } from '@engine/world/position';
 import { dealDamage } from '@plugins/combat/core/hits';
-import { Glide, LOG_BALANCE, Sound, pDelay, tick, walkOver } from './obstacles';
+import { Glide, LOG_BALANCE, Sound, hurt as hurtBy, keepsFooting, pDelay, tick, walkOver, walkOverTo } from './obstacles';
 
 /**
  * The moves the 2005 and 2006 shortcuts are made of, as OSRS was recorded making them (rune-js-research,
@@ -13,6 +14,10 @@ import { Glide, LOG_BALANCE, Sound, pDelay, tick, walkOver } from './obstacles';
 /** Animations, by the 435 cache's numbers. */
 export const Seq = {
     FENCE_JUMP: 1995,
+    HURDLE_JUMP: 1603,
+    CLIMB_DOWN_ROCKS: 740,
+    CLIMB_FALL: 739,
+    STUMBLE: 764,
     PIPE: 749,
     CLIMB_ROCKS: 1148,
     STONE_LEAP: 769,
@@ -41,6 +46,23 @@ export const towards = (from: Position, to: Position): [number, number] => [Math
 const offset = (player: Player, dx: number, dy: number): Position =>
     new Position(player.position.x + dx, player.position.y + dy, player.position.level);
 
+/**
+ * Walks the player by their own route to a tile a shortcut is used from, when that is not beside the object (a stone
+ * two tiles over water), and waits for them to stand on it: false when there is no way there or they never arrive.
+ */
+export const walkUpTo = async (player: Player, tile: Position, ticks = 20): Promise<boolean> => {
+    if (player.position.equals(tile)) {
+        return true;
+    }
+    if (!player.pathfinding.walkToReach((x, y) => x === tile.x && y === tile.y)) {
+        return false;
+    }
+    for (let waited = 0; waited < ticks && !player.position.equals(tile); waited++) {
+        await tick();
+    }
+    return player.position.equals(tile);
+};
+
 /** Whether the player has the level, and if not, tells them. */
 export const hasAgility = (player: Player, needed: number): boolean => {
     if (player.skills.getLevel('agility') >= needed) {
@@ -55,14 +77,24 @@ export const hurt = (player: Player, [min, max]: readonly [number, number]): voi
     dealDamage(player, { damage: randomBetween(min, max) });
 };
 
-/** The fence jump (1995, jump_blades): two ticks' run-up, then over to `to` in the next. */
+/**
+ * The fence jump, as OSRS records it (Varrock's fence, Burgh de Rott's, the Fremennik strange floor): from beside the
+ * fence the player walks back two tiles, and three ticks later runs the two back up (1995, jump_blades) and the next
+ * tick jumps two over, to `to` (1603, human_jump_hurdle), each glide 8 to 50 cycles. Resolves the tick after landing.
+ */
 export const jumpOver = async (player: Player, to: Position): Promise<void> => {
     const [dx, dy] = towards(player.position, to);
+    const direction = directionOf(dx, dy);
+    const beside = player.position;
+    await walkOverTo(player, new Position(beside.x - 2 * dx, beside.y - 2 * dy, beside.level));
     await pDelay(2);
     player.playAnimation(Seq.FENCE_JUMP);
     player.playSound(ShortcutSound.JUMP_BLADES);
-    player.exactMove(to, 50, directionOf(dx, dy), false, 8);
-    await pDelay(1);
+    player.exactMove(beside, 50, direction, false, 8);
+    await tick();
+    player.playAnimation(Seq.HURDLE_JUMP);
+    player.exactMove(to, 50, direction, false, 8);
+    await tick();
 };
 
 /** A pipe: through in squeezes of the given lengths (749, recorded as two of three tiles in the dungeon pipes). */
@@ -100,14 +132,103 @@ export const hopStones = async (player: Player, path: readonly Position[]): Prom
     }
 };
 
-/** A log: walked at a run's pace in the log-balance gait, as East Ardougne's. */
-export const balanceLog = async (player: Player, dx: number, dy: number): Promise<void> => {
+/** Going under and swimming (human_falling, human_swim_ready and human_swim), and the splash (watersplash). */
+const GOING_UNDER = scriptedStance(766, 766);
+const SWIMMING = scriptedStance(773, 772, 773);
+export const WATERSPLASH = 68;
+
+/** The way a river takes a player who falls off a log over it. */
+export interface River {
+    /** Where they go in, and which way the water runs: two tiles at a time. */
+    into: Position;
+    flow: readonly [number, number];
+    /** Where it turns them to the bank, the water's edge, and the bank. */
+    turn: Position;
+    edge: Position;
+    bank: Position;
+}
+
+/** How a log is fallen off: the odds of not, the river (by whether they were going east or north), the XP and the hurt. */
+export interface Slip {
+    low: number;
+    high: number;
+    river: (onward: boolean) => River;
+    xp: number;
+    damage: (player: Player) => number;
+}
+
+/**
+ * Off a log and down the river, as Lost City 377 has it at Shilo Village's: the stumble, the splash, two stretches of swimming
+ * and out on the bank. The XP and the hurt are the log's own.
+ */
+export const washAshore = async (player: Player, { into, flow, turn, edge, bank }: River): Promise<void> => {
+    const { x, y, level } = player.position;
+    player.sendMessage('You lose your footing and fall into the water.');
+    player.overrideStance(GOING_UNDER);
+    player.playAnimation({ id: Seq.STUMBLE, delay: 5 });
+    player.face(new Position(x + flow[0], y + flow[1], level), false, false, false);
+    await pDelay(0);
+    player.playSound(Sound.POOL_PLOP);
+    player.exactMove(into, 9, directionOf(...flow), false, 6);
+    player.instance.playGraphic(into, WATERSPLASH, 0, 3);
+    player.overrideStance(SWIMMING);
+    await pDelay(0);
+    player.sendMessage("You're being washed down the river.");
+    for (let stretch = 0; stretch < 2; stretch++) {
+        player.teleport(offset(player, ...flow));
+        await pDelay(1);
+    }
+    player.sendMessage("You feel like you're drowning...");
+    player.teleport(turn.copy());
+    await pDelay(1);
+    player.sendMessage('You finally come to shore.');
+    player.teleport(edge.copy());
+    await pDelay(1);
+    player.overrideStance(null);
+    await walkOverTo(player, bank);
+};
+
+/**
+ * A slippery log, as East Ardougne's and the one north of the Sinclair Mansion are recorded, both ways (OSRS cap1444
+ * t861, cap787 t711; r230 #359 t6802, t7014, t7046): two ticks after arriving the line, the log-balance gait and two tiles
+ * of it with log_balance ×2; the next tick the other two, and the line that it is done; the gait off and the XP three
+ * ticks later.
+ */
+export const crossLog = async (player: Player, dx: number, dy: number, xp: number, slip: Slip): Promise<void> => {
+    await pDelay(1);
     player.sendMessage('You attempt to walk across the slippery log.');
     player.overrideStance(LOG_BALANCE);
     player.playSound(Sound.LOG_BALANCE, 2);
-    await walkOver(player, dx, dy, 'run');
+    await walkOver(player, dx / 2, dy / 2, 'run');
+    if (!keepsFooting(player, slip.low, slip.high)) {
+        await washAshore(player, slip.river(dx + dy > 0));
+        player.skills.addExp('agility', slip.xp);
+        hurtBy(player, slip.damage(player));
+        return;
+    }
     player.sendMessage('You make it across the log without any problems.');
+    player.playSound(Sound.LOG_BALANCE, 2);
+    await walkOver(player, dx / 2, dy / 2, 'run');
+    await pDelay(1);
     player.overrideStance(null);
+    player.skills.addExp('agility', xp);
+};
+
+/**
+ * A leap onto a stepping stone a tile away, as OSRS records it (r230 #355: the stones by the Champions' Guild and those by
+ * Shilo Village, whose cycles differ a little). Resolves two ticks later, when it tells whether the player kept their feet.
+ */
+export const leapToStone = async (
+    player: Player,
+    stone: Position,
+    cycles: { animation: number; sound: number; start: number; end: number },
+): Promise<void> => {
+    const [dx, dy] = towards(player.position, stone);
+    player.sendMessage('You attempt to balance on the stepping stone.');
+    player.playAnimation({ id: Seq.STONE_LEAP, delay: cycles.animation });
+    player.playSound(ShortcutSound.JUMP, 1, cycles.sound);
+    player.exactMove(stone, cycles.end, directionOf(dx, dy), false, cycles.start);
+    await pDelay(1);
 };
 
 /** A crevice: in a tile (2594), through all but the last (2590), out the last (2595), as the Fremennik one. */

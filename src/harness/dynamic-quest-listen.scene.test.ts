@@ -48,6 +48,8 @@ describe('a dynamic quest listening in its area', () => {
         scene.placePlayer({ at: { x: 3222, y: 3218 } });
         const spawned = await scene.spawnNpc('rs:sir_pelleas', { x: 3223, y: 3218 });
         const romeo = await scene.spawnNpc('rs:romeo', { x: 3220, y: 3214 });
+        // The game's own, in Varrock and no part of the quest's area: a scene leaves the world's imported NPCs out
+        await scene.spawnNpc('rs:romeo', { x: 3211, y: 3424 });
         const begun = await scene.begin();
         player = begun.player;
         time = begun.time;

@@ -1,0 +1,14 @@
+[
+    {
+        "item": "rs:broken_fishing_rod",
+        "spawn_x": 2984,
+        "spawn_y": 3112,
+        "respawn": 100
+    },
+    {
+        "item": "rs:forlorn_boot",
+        "spawn_x": 2984,
+        "spawn_y": 3114,
+        "respawn": 100
+    }
+]

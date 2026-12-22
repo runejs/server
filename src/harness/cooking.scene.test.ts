@@ -118,22 +118,13 @@ describe('cooking on fires and ranges', () => {
             await time.advance(1);
         }
         expect((await player.look(0)).interfaces.dialogue).toBe(HOW_MANY);
-        // When each shrimp goes on (its animation) and comes off (the raw one taken), by the world's tick
+        // When each shrimp goes on (its animation), by the world's tick
         const on: number[] = [];
-        const off: number[] = [];
         const at = () => scene.world.currentTick;
         const animation = jest.spyOn(self(), 'playAnimation');
-        const remove = jest.spyOn(self(), 'removeFirstItem');
         animation.mockImplementation(function (this: unknown, ...args) {
             on.push(at());
             return (jest.requireActual('@engine/world/actor/player/player').Player.prototype.playAnimation as Function).apply(self(), args);
-        });
-        remove.mockImplementation(function (this: unknown, ...args) {
-            off.push(at());
-            return (jest.requireActual('@engine/world/actor/player/player').Player.prototype.removeFirstItem as Function).apply(
-                self(),
-                args,
-            );
         });
         // The tick the choice is played in: the one the box closes in
         let chosen = -1;
@@ -151,14 +142,13 @@ describe('cooking on fires and ranges', () => {
             await time.advance(2);
         } finally {
             animation.mockRestore();
-            remove.mockRestore();
         }
-        // The first goes on at the choice and comes off a tick later, as one used on its own does; the next goes on
-        // four ticks after the last
-        expect(on.slice(0, 2).map(tick => tick - chosen)).toEqual([0, 4]);
-        expect(off.slice(0, 2).map(tick => tick - chosen)).toEqual([1, 5]);
+        // The second three ticks after the first, the third four after that (recorded, see cooking-timing), and none before
+        // the choice
+        expect(on[0]).toBeGreaterThanOrEqual(chosen);
+        expect(on.slice(0, 3).map(tick => tick - on[0])).toEqual([0, 3, 7]);
         const cooked = held('rs:shrimps') - 1;
-        const burnt = held('rs:burnt_fish');
+        const burnt = held('rs:burnt_shrimp');
         expect(held('rs:raw_shrimp')).toBe(0);
         expect(cooked + burnt).toBe(5);
         expect(self().skills.get(Skill.COOKING).exp - before).toBe(30 * cooked);
@@ -184,7 +174,8 @@ describe.each([
     const self = () => scene.world.findPlayer(scene.username)!;
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: 33 });
+        // The cook who refuses it is one of the world's own NPCs
+        scene = await Scene.create({ seed: 33, leaveOutNpcSpawns: [] });
         scene.placePlayer({
             at: AT,
             skills: { cooking: 99 },

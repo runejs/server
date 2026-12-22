@@ -1,0 +1,42 @@
+{
+    "Built on fix/water-and-sand, not merged yet": ["rs:bucket_of_sand empty"],
+    "The admins' tool, no player's": ["rs:rotten_potato mash", "rs:rotten_potato slice"],
+    "The dwarf multicannon, which is not built": ["rs:cannon_base set-up", "rs:instruction_manual read"],
+    "Mixing cocktails, which is not built": ["rs:cocktail_shaker mix-cocktail"],
+    "Farming's containers, with Farming": ["rs:basket fill", "rs:compost empty", "rs:empty_sack fill"],
+    "Castle Wars, which is not built": ["rs:barricade set-up"],
+    "Light sources, which are not built": ["rs:lit_bug_lantern extinguish"],
+    "Chompy birds and the quests of the ogres, which are not built": [
+        "rs:balloon_toad release",
+        "rs:balloon_toad release-all",
+        "rs:comp_ogre_bow check-kills"
+    ],
+    "Their own quests, which are not built": [
+        "rs:blue_monkey talk-to",
+        "rs:crate search",
+        "rs:lyre play",
+        "rs:magic_whistle blow",
+        "rs:monkey poke",
+        "rs:red_monkey talk-to",
+        "rs:teleport_crystal_1 activate"
+    ],
+    "Item 0, which the server takes for no item at all: a fault of its own to mend": ["rs:dwarf_remains option-5"],
+    "A pet fish: what is said is OSRS's, of its own kind of pet; how playing and feeding look is not known": [
+        "rs:fishbowl:6670 feed",
+        "rs:fishbowl:6670 play-with",
+        "rs:fishbowl:6670 talk-at",
+        "rs:fishbowl:6671 feed",
+        "rs:fishbowl:6671 play-with",
+        "rs:fishbowl:6671 talk-at",
+        "rs:fishbowl:6672 feed",
+        "rs:fishbowl:6672 play-with",
+        "rs:fishbowl:6672 talk-at"
+    ],
+    "Disease, which is not built: there is nothing for the balm to cure": ["rs:relicym_s_balm_3 drink"],
+    "Enakhra's Lament, which is not built: the temple it goes to": ["rs:camulet check-charge", "rs:camulet rub"],
+    "The Lost Tribe, which is not built": ["rs:brooch look-at"],
+    "A Tail of Two Cats, which is not built: the amulet's way to Bob": ["rs:catspeak_amulet_e open"],
+    "Shilo Village, which is not built: the crystal answers near Rashiliyia's tomb": ["rs:locating_crystal activate"],
+    "Monkey Madness, which is not built": ["rs:monkey_dentures listen", "rs:monkey_talisman hold"],
+    "Troll Romance, which is not built: the slope to ride down": ["rs:sled:4084 ride"]
+}

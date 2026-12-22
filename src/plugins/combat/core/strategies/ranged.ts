@@ -6,18 +6,13 @@ import { ammunitionFor, dropSpentAmmunition, projectileOf, spendAmmunition } fro
 import { attackAnimationFor, selectedStyle } from '../attack-styles';
 import { queueHit, showBlock } from '../hits';
 import { RANGED_POISON_CHANCE, RANGED_POISON_PENALTY, venomOf } from '../poison';
-import { ARROW, THROWN, fireProjectile, flightCycles, flightTicks } from '../projectiles';
+import { ARROW, THROWN, fireProjectile, flightCycles, playerShotTicks } from '../projectiles';
 import { distanceToFootprint, withinReach } from '../reach';
 import { type MeleeRoll, playerRangedRoll, resolveSwing } from '../rolls';
 import { npcSoundsOf, playFightSound, swingSoundOf } from '../sounds';
 import { takeSpecial } from '../specials';
 import type { AttackStrategy } from '../strategy';
 import { attackRangeOf, isThrownWeapon, weaponSpeedOf, wieldedWeapon } from '../weapons';
-
-/**
- * Client cycles between an arrow's arrival and the NPC's block, as for a blade.
- */
-const NPC_BLOCK_DELAY = 20;
 
 /**
  * The height the launch graphic plays at over the archer.
@@ -53,7 +48,8 @@ export const shoot = async (attacker: Player, target: Actor, options: ShotOption
     const projectile = projectileOf(ammunition);
     const distance = distanceToFootprint(attacker, target);
     const profile = isThrownWeapon(weapon) ? THROWN : ARROW;
-    const delay = flightTicks(flightCycles(profile, distance));
+    const landing = flightCycles(profile, distance);
+    const delay = playerShotTicks(profile, distance);
 
     attacker.playAnimation(options.animation ?? attackAnimationFor(attacker, style));
     playFightSound([attacker, target], swingSoundOf(attacker, style));
@@ -73,9 +69,9 @@ export const shoot = async (attacker: Player, target: Actor, options: ShotOption
         options.onLanded?.(hit.damage);
     };
     queueHit(target, hit);
-    showBlock(target, delay * 30 + NPC_BLOCK_DELAY);
+    showBlock(target, landing);
     if (isNpc(target)) {
-        playFightSound([attacker], npcSoundsOf(target).defend, delay * 30 + NPC_BLOCK_DELAY);
+        playFightSound([attacker], npcSoundsOf(target).defend, landing);
     }
 
     if (left === 0 && isThrownWeapon(ammunition)) {

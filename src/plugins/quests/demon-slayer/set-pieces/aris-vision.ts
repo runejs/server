@@ -28,11 +28,8 @@ const DS_WALLY_SWORD = 2989;
 const EQUIP_SILVERLIGHT = 2990;
 const QUEST_COMPLETE_1 = 152;
 /*
- * Stand-in: the recording sways the camera on two axes, its height (CAM_SHAKE type 1) and its yaw (type 3: 0/90/1 at
- * the start, off with the cry, 0/2/50 with the question, off with the boast). Only the height sway is sent: the RuneJS
- * client throws on any yaw shake (CameraRotation's constructor reads Model.SINE[yaw] with the unmasked yaw, so a
- * negative shake, or one that carries the yaw past 2047, indexes out of the table). The yaw steps go in once the
- * client masks it.
+ * The recording sways the camera on two axes (cap1723 CAM_SHAKE): its height (type 1) and its yaw (type 3: 0/90/1 at
+ * the start, off with the cry, 0/2/50 with the question, off with the boast).
  */
 
 export const arisVision = (incantation: string[]): Cutscene =>
@@ -48,6 +45,7 @@ export const arisVision = (incantation: string[]): Cutscene =>
             { at: 0, song: 'rs:song_196' },
             { at: 0, camera: { moveTo: { x: 3227, y: 3369, height: 300 }, lookAt: { x: 3229, y: 3367, height: 250 } } },
             { at: 0, shake: { axis: 'height', jitter: 0, amplitude: 10, frequency: 10 } },
+            { at: 0, shake: { axis: 'yaw', jitter: 0, amplitude: 90, frequency: 1 } },
             { at: 0, sound: { id: RUMBLING } },
             {
                 at: 0,
@@ -59,8 +57,9 @@ export const arisVision = (incantation: string[]): Cutscene =>
                     },
                 ],
             },
-            // t10417: Wally south of the circle, the camera sinking onto the table (the recording stills the yaw sway
-            // here); his cry is a box the game times, without continue
+            // t10417: Wally south of the circle, the camera sinking onto the table and its yaw sway stilled; his cry is a
+            // box the game times, without continue
+            { at: 0, shake: { axis: 'yaw', jitter: 0, amplitude: 0, frequency: 0 } },
             { at: 0, actor: 'player', teleport: CHARGE },
             { at: 0, camera: { lookAt: { x: 3227, y: 3367, height: 200 }, speed: { base: 2, scale: 10 } } },
             { at: 0, camera: { lookAt: { x: 3227, y: 3367, height: 100 }, speed: { base: 1, scale: 10 } } },
@@ -73,6 +72,7 @@ export const arisVision = (incantation: string[]): Cutscene =>
             // t10425: eight ticks after the cry, the camera down to the table and swaying faster
             { at: 8, camera: { moveTo: { x: 3227, y: 3369, height: 100 }, speed: { base: 2, scale: 10 } } },
             { at: 8, shake: { axis: 'height', jitter: 0, amplitude: 10, frequency: 5 } },
+            { at: 8, shake: { axis: 'yaw', jitter: 0, amplitude: 2, frequency: 50 } },
             { at: 8, sound: { id: RUMBLING } },
             {
                 at: 8,
@@ -87,6 +87,7 @@ export const arisVision = (incantation: string[]): Cutscene =>
             // the quest's jingle over the song
             { at: 12, darkness: 0 },
             { at: 12, shake: { axis: 'height', jitter: 0, amplitude: 0, frequency: 0 } },
+            { at: 12, shake: { axis: 'yaw', jitter: 0, amplitude: 0, frequency: 0 } },
             { at: 12, sound: { id: RUMBLING } },
             { at: 12, camera: { moveTo: { x: 3225, y: 3363, height: 500 }, lookAt: { x: 3227, y: 3367, height: 200 } } },
             { at: 12, actor: 'player', anim: RECEIVING_SILVERLIGHT, gfx: { id: SWORD_GLINT, height: 0 } },

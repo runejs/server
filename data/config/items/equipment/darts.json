@@ -748,7 +748,7 @@
     },
     "rs:adamant_dart": {
         "extends": "rs:adamant_dart_base",
-        "examine": "A deadly throwing dart with an adamant tip.",
+        "examine": "A deadly throwing dart with an adamantite tip.",
         "tradable": true,
         "weight": 0,
         "metadata": {

@@ -18,9 +18,10 @@ export const talkThrough = async (player: PlayerChannel, time: Lockstep, choices
     for (let tick = 0; tick < maxTicks; tick++) {
         await time.advance(1);
         const interfaces = await player.interfaces();
-        const lines = [...(interfaces.widgets.dialogue ?? []), ...(interfaces.widgets.chatbox ?? [])].filter(
-            widget => widget.visible && widget.text,
-        );
+        // Top to bottom as they read: the cache numbers an item box's second line before its first
+        const lines = [...(interfaces.widgets.dialogue ?? []), ...(interfaces.widgets.chatbox ?? [])]
+            .filter(widget => widget.visible && widget.text)
+            .sort((one, other) => one.y - other.y || one.x - other.x);
         const current = JSON.stringify(lines.map(line => line.text));
         seen.push(...lines.map(line => line.text!).filter(text => !seen.includes(text)));
         if (current !== previous) {

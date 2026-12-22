@@ -12,6 +12,7 @@ import {
     prayerMultiplier,
     prayers,
     protectsFrom,
+    takePrayerPoints,
     togglePrayer,
 } from './prayers';
 
@@ -111,8 +112,6 @@ describe('turning a prayer on', () => {
     });
 });
 
-// Each prayer goes on between ticks, as by its button: the drain timer counts from the coming tick, the one the click
-// is played in, so the first point goes five (or twenty) ticks after that
 describe('the drain', () => {
     let who: ReturnType<typeof priest>;
 
@@ -126,10 +125,12 @@ describe('the drain', () => {
         expect(drainResistance(who.player)).toBe(70);
     });
 
+    // The first tick is the one the prayer goes on in, which it does not pay for; a point goes when the counter passes
+    // the resistance, not when it reaches it, so the first takes a tick longer than the rest
     it('should take a point from Thick Skin every twenty ticks', async () => {
         activatePrayer(who.player, prayer('thick_skin'));
 
-        await who.advance(20);
+        await who.advance(21);
         expect(who.player.skills.prayer.level).toBe(52);
 
         await who.advance(1);
@@ -143,18 +144,34 @@ describe('the drain', () => {
     it('should take a point from Protect from Melee every five ticks', async () => {
         activatePrayer(who.player, prayer('protect_from_melee'));
 
-        await who.advance(5);
+        await who.advance(6);
         expect(who.player.skills.prayer.level).toBe(52);
         await who.advance(1);
-
         expect(who.player.skills.prayer.level).toBe(51);
+        await who.advance(5);
+        expect(who.player.skills.prayer.level).toBe(50);
+    });
+
+    it('should take points every five and sometimes six ticks against a resistance of 62, as recorded', async () => {
+        who.player.bonuses.skill.prayer = 1;
+        activatePrayer(who.player, prayer('protect_from_melee'));
+        const lost: number[] = [];
+        for (let tick = 1; tick <= 160; tick++) {
+            const before = who.player.skills.prayer.level;
+            await who.advance(1);
+            if (who.player.skills.prayer.level < before) lost.push(tick);
+        }
+        const gaps = lost.slice(1).map((tick, i) => tick - lost[i]);
+        expect(new Set(gaps)).toEqual(new Set([5, 6]));
+        // 62 / 12 on the whole: one gap in six is a tick longer
+        expect(gaps.reduce((sum, gap) => sum + gap, 0) / gaps.length).toBeCloseTo(62 / 12, 1);
     });
 
     it('should end every prayer when the points run out, and say so', async () => {
         who.player.skills.setLevel(Skill.PRAYER, 1);
         activatePrayer(who.player, prayer('protect_from_melee'));
 
-        await who.advance(6);
+        await who.advance(7);
 
         expect(who.player.skills.prayer.level).toBe(0);
         expect(isPraying(who.player, 'protect_from_melee')).toBe(false);
@@ -162,42 +179,44 @@ describe('the drain', () => {
         expect(who.actor.sendMessage).toHaveBeenCalledWith('You have run out of prayer points, you must recharge at an altar.');
     });
 
-    it('should stop when the last prayer is turned off, and not take a point for it', async () => {
-        activatePrayer(who.player, prayer('protect_from_melee'));
-        await who.advance(4);
-        deactivateAllPrayers(who.player);
-
-        await who.advance(10);
-
+    it('should cost nothing to flick a prayer on for one tick at a time', async () => {
+        for (let i = 0; i < 40; i++) {
+            togglePrayer(who.player, prayer('protect_from_melee'));
+            await who.advance(1);
+            togglePrayer(who.player, prayer('protect_from_melee'));
+            await who.advance(1);
+        }
         expect(who.player.skills.prayer.level).toBe(52);
     });
 
-    it('should start a fresh timer when a prayer is flicked off and on, so flicking inside it costs nothing', async () => {
-        activatePrayer(who.player, prayer('protect_from_melee'));
-        await who.advance(4);
-        togglePrayer(who.player, prayer('protect_from_melee'));
-        togglePrayer(who.player, prayer('protect_from_melee'));
-
-        await who.advance(5);
+    it('should keep what a prayer has run up while it is off, so holding it on for a few ticks is paid for', async () => {
+        const melee = prayer('protect_from_melee');
+        // Three ticks on, of which two count, and three off: 24 a time, past 60 on the third
+        for (let i = 0; i < 2; i++) {
+            togglePrayer(who.player, melee);
+            await who.advance(3);
+            togglePrayer(who.player, melee);
+            await who.advance(3);
+        }
         expect(who.player.skills.prayer.level).toBe(52);
-
-        await who.advance(1);
+        togglePrayer(who.player, melee);
+        await who.advance(3);
         expect(who.player.skills.prayer.level).toBe(51);
     });
 
-    it('should keep the timer when one of several prayers goes off', async () => {
+    it('should not count a prayer that is off', async () => {
         activatePrayer(who.player, prayer('protect_from_melee'));
-        activatePrayer(who.player, prayer('thick_skin'));
-        await who.advance(5);
-        togglePrayer(who.player, prayer('thick_skin'));
+        await who.advance(4);
+        togglePrayer(who.player, prayer('protect_from_melee'));
 
-        await who.advance(1);
+        await who.advance(40);
 
-        expect(who.player.skills.prayer.level).toBe(51);
+        expect(who.player.skills.prayer.level).toBe(52);
     });
 
     it('should wait behind a modal interface, as a normal timer does', async () => {
         activatePrayer(who.player, prayer('protect_from_melee'));
+        await who.advance(6);
         who.player.interfaceState.hasModalOpen = jest.fn(() => true);
 
         await who.advance(8);
@@ -228,5 +247,28 @@ describe('praying at an altar', () => {
 
         expect(who.actor.sendMessage).toHaveBeenCalledWith('You already have full prayer points.');
         expect(who.actor.playAnimation).not.toHaveBeenCalled();
+    });
+});
+
+describe('losing points to something else', () => {
+    let who: ReturnType<typeof priest>;
+
+    beforeEach(() => {
+        who = priest(52);
+    });
+
+    it('should say nothing when points are taken from none', () => {
+        who.player.skills.setLevel(Skill.PRAYER, 3);
+        takePrayerPoints(who.player, 3);
+        takePrayerPoints(who.player, 3);
+        expect(who.actor.sendMessage).toHaveBeenCalledTimes(1);
+    });
+
+    it('should still end a prayer left on by what took the last point another way', () => {
+        activatePrayer(who.player, prayer('protect_from_melee'));
+        who.player.skills.setLevel(Skill.PRAYER, 0);
+        takePrayerPoints(who.player, 1);
+        expect(isPraying(who.player, 'protect_from_melee')).toBe(false);
+        expect(who.actor.sendMessage).toHaveBeenCalledTimes(1);
     });
 });

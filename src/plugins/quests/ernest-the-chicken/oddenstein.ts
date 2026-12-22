@@ -1,10 +1,12 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import { playCutscene } from '@engine/world/actor/player/cutscene/runner';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { machineCutscene } from './cutscenes';
-import { COINS, OIL_CAN, PARTS, PRESSURE_GAUGE, QUEST_ID, RUBBER_TUBE, Stage, giveOrDrop, stageOf } from './stages';
+import { COINS, OIL_CAN, PARTS, PRESSURE_GAUGE, QUEST_ID, RUBBER_TUBE, Stage, stageOf } from './stages';
 
 /**
  * Professor Oddenstein on the manor's top floor: 2009scape's ProfessorOddensteinPlugin for his lines (his grammar
@@ -129,7 +131,7 @@ const handOver = async (player: Player): Promise<void> => {
 /** 2004scape's haunted_quest_complete and 2009scape's finish: 300 coins, and its line. */
 export const ernestRewards = (player: Player): void => {
     player.sendMessage('Ernest hands you 300 coins.');
-    giveOrDrop(player, COINS, player.position, 300);
+    giveOrDrop(player, { itemId: gameId(COINS), amount: 300 });
 };
 
 const askAboutParts = async (player: Player, talk: (tree: DialogueTree) => Promise<boolean>): Promise<void> => {

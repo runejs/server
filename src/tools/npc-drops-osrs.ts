@@ -22,6 +22,10 @@ import { OSRS_NAMES } from './slayer-levels';
  * without `--hand`, an NPC outside the imported files (a quest's or a boss's, kept as written).
  *
  * Written as four-space JSON; run `npx biome format --write` on the changed files after.
+ *
+ * UNVERIFIED (CB-1): every table this writes is the OSRS wiki's of the day it was fetched, not October 2006's; what a
+ * cache of 2006 lacks is left out, but the rates are today's. Wiki pages of 2005-07 list the items, and would settle
+ * those.
  */
 
 interface DropRow {
@@ -48,6 +52,76 @@ interface ItemRow {
     item_name: string;
     item_id?: string[];
 }
+
+/**
+ * The wiki's page of an NPC that shares its name with others, by our name and level: the wiki tells them apart by a place in
+ * brackets, which our cache does not have.
+ */
+const PLACED_PAGES: Record<string, string> = {
+    'warrior|48': 'Warrior (Rellekka)',
+    'market guard|20': 'Market Guard (Draynor)',
+    'mummy|103': 'Mummy (Ancient Pyramid)',
+    'mummy|84': "Mummy (Klenter's Pyramid)",
+    'dagannoth|90': 'Dagannoth (Waterbirth Island)',
+    'cave goblin|3': 'Cave goblin (monster)',
+    'rock|111': 'Rock (Troll)',
+    'vampire|61': 'Feral Vampyre',
+    'snake|24': 'Snake (Ape Atoll)',
+    'desert snake|5': 'Snake (desert)',
+};
+
+/** The wiki's page of an NPC it calls otherwise, by the identity Jagex's names give the two (npc-looks.ts). */
+const PAGES: Record<string, string> = {
+    'rs:man:1024': 'Boris',
+    'rs:man:1025': 'Imre',
+    'rs:man:1026': 'Yuri',
+    'rs:woman:1027': 'Svetlana',
+    'rs:woman:1028': 'Irina',
+    'rs:woman:1029': 'Alexis',
+    'rs:wolfman': 'Werewolf',
+    'rs:wolfman:1031': 'Werewolf',
+    'rs:wolfman:1032': 'Werewolf',
+    'rs:wolfwoman': 'Werewolf',
+    'rs:wolfwoman:1034': 'Werewolf',
+    'rs:wolfwoman:1035': 'Werewolf',
+    'rs:monk_of_zamorak:1046': 'Monk of Zamorak (Paterdomus)',
+    'rs:archer:1073': 'Archer (Burthorpe)',
+    'rs:archer:1074': 'Archer (Burthorpe)',
+    'rs:archer:1075': 'Archer (Burthorpe)',
+    'rs:elf_warrior': 'Iorwerth Archer',
+    'rs:elf_warrior:1184': 'Iorwerth Warrior',
+    'rs:elf_warrior:2361': 'Elf Archer',
+    'rs:elf_warrior:2362': 'Elf Archer',
+    'rs:moss_giant:1681': 'Moss Guardian',
+    'rs:skeleton:2036': 'Skeleton (Barrows)',
+    'rs:skeleton:2037': 'Skeleton (Barrows)',
+    'rs:tarik': 'Tarik (Nardah)',
+    'rs:radat': 'Tarik (Nardah)',
+    ...Object.fromEntries(
+        ['', ':2838', ':2839', ':2840', ':2841', ':2842'].map(suffix => [`rs:zombie_pirate${suffix}`, 'Zombie pirate (Braindeath Island)']),
+    ),
+};
+
+/** The page's section an NPC is, by Jagex's name for it (mmsnailround, mmsnailpoint), where its level alone fits several. */
+const SECTIONS: Record<string, string> = {
+    'rs:elf_warrior:1184': 'Iorwerth Warrior#Iorwerth Camp',
+    'rs:blood_blamish_snail': 'Blood Blamish Snail#Round',
+    'rs:blood_blamish_snail:1233': 'Blood Blamish Snail#Pointed',
+    'rs:bruise_blamish_snail': 'Bruise Blamish Snail#Round',
+    'rs:bruise_blamish_snail:1235': 'Bruise Blamish Snail#Pointed',
+};
+
+/** Items the wiki's drops name with a shape its infoboxes leave out, by Jagex's names (shellround_red+black, shellpoint_blue). */
+const SHAPED_ITEMS: Record<string, string> = {
+    'blamish myre shell (round)': 'rs:blamish_myre_shell',
+    'blamish red shell (round)': 'rs:blamish_red_shell',
+    'blamish ochre shell (round)': 'rs:blamish_ochre_shell',
+    'blamish blue shell (round)': 'rs:blamish_blue_shell',
+    'blamish myre shell (pointed)': 'rs:blamish_myre_shell:3355',
+    'blamish red shell (pointed)': 'rs:blamish_red_shell:3357',
+    'blamish ochre shell (pointed)': 'rs:blamish_ochre_shell:3359',
+    'blamish blue shell (pointed)': 'rs:blamish_blue_shell:3361',
+};
 
 // How this import's drop_source begins, so a rerun knows its own tables
 const OWN_SOURCE = 'OSRS wiki "';
@@ -84,8 +158,105 @@ const QUEST_DROPS: Record<string, string> = {
     // An always-drop from every scorpion: almost certainly a quest stage's that the wiki does not annotate
     'scorpion|book page 1': 'its "Book page 1" left out: a quest page',
 };
+// The bones the Odd Old Man of Rag and Bone Man wishes for (the wiki's category Unpolished bones): they drop only while
+// that quest asks for them, though the wiki lists them as always
+const WISH_LIST = new Set([
+    'angry giant rat bone',
+    'ankou bone',
+    'armoured zombie bone',
+    'aviansie wing',
+    'baby dragon bone',
+    'basilisk bone',
+    'bat wing',
+    'bear ribs',
+    'big frog leg',
+    'blue dragon bone',
+    'boar bone',
+    'catablepon ribs',
+    'cave goblin skull',
+    'cave horror bone',
+    'chicken wing',
+    "colonel radick's bone",
+    'cow bone',
+    'crawling hand bone',
+    'crocodile bone',
+    'cyclops bone',
+    'dagannoth ribs',
+    'desert lizard bone',
+    'druid ribs',
+    'experiment bone',
+    'fire giant bone',
+    'fox bone',
+    'frogeel spine',
+    'ghoul bone',
+    'giant bat wing',
+    'giant rat bone',
+    'gnome child bone',
+    'goat ribs',
+    'goblin skull',
+    'hill giant bone',
+    'ice giant ribs',
+    'infernal mage bone',
+    'jackal bone',
+    'jogre bone',
+    'lizardman bone',
+    'lynx bone',
+    'minotaur bone',
+    'mogre bone',
+    'monkey paw',
+    'moss giant bone',
+    'ogre ribs',
+    'ork skull',
+    'rabbit bone',
+    'ram skull',
+    'rat bone',
+    'seagull wing',
+    'snake spine',
+    'sorebones bone',
+    'terrorbird wing',
+    'tortoise bone',
+    'troll bone',
+    'turoth leg',
+    'ugthanki ribs',
+    'undead cow ribs',
+    'unicorn bone',
+    'vulture wing',
+    'wallasalki bone',
+    'werewolf bone',
+    'wolf bone',
+    'zogre bone',
+    'zombie bone',
+]);
+// What else drops only at a quest's stage, by its item's own page on the wiki
+const QUEST_ITEMS: Record<string, string> = {
+    'cavern key': "Creature of Fenkenstrain's",
+    'golden key': "Priest in Peril's",
+    'consecration seed': "Roving Elves'",
+    'bloody mourner top': "Mourning's End Part I's",
+    'mourner letter': "Mourning's End Part I's",
+    'snake corpse': "Recipe for Disaster's",
+    'shaikahan bones': "after Tai Bwo Wannai Trio's start",
+};
+/**
+ * The one kind of bones each monkey leaves, where the wiki's page lists both of its kind's: the small zombie of level 82,
+ * the larger two (Jagex's mm_zombie_monkey_large), and the guard with the Elder Guards' bearded head (model 4813).
+ */
+const OTHERS_BONES: Record<string, string> = {
+    'rs:monkey_zombie': 'small zombie monkey bones',
+    'rs:monkey_zombie:1466': 'small zombie monkey bones',
+    'rs:monkey_zombie:1467': 'large zombie monkey bones',
+    'rs:monkey_guard:1459': 'bearded gorilla bones',
+    'rs:monkey_guard:1460': 'gorilla bones',
+};
+// What OSRS puts where a 2006 roll gave nothing: of tip.it's 701 pages of October 2006 only the Mr. Hyde random event drops one
+const LATER = /^energy potion/i;
+/** West Ardougne's Mourners left bones and nothing else for certain in October 2006 (tip.it); their outfit is the hideout's. */
+const BONES_ONLY = /^rs:mourner(:23(49|50|51))?$/;
 // Left out: there are no treasure trails
 const CLUE = /^clue scroll/i;
+// Left out: the Abyss's creatures drop pouches by a rule and a rate of their own (abyss-pouch-drops.plugin.ts); the wiki's
+// rates for the guardian's and the walker's are from August 2026
+const POUCH = /^(small|medium|large|giant) pouch/i;
 
 /**
  * A wiki rarity as our frequency: `always`, or a fraction with its thousands' commas gone; null for words.
@@ -157,6 +328,10 @@ export const importOsrsDrops = (
         idsByName.set(name, [...(idsByName.get(name) ?? []), ...(row.item_id ?? []).map(Number).filter(Number.isFinite)]);
     }
     const itemKey = (name: string, noted: boolean): string | undefined => {
+        const shaped = SHAPED_ITEMS[name.toLowerCase()];
+        if (shaped) {
+            return shaped;
+        }
         for (const id of idsByName.get(name.toLowerCase()) ?? []) {
             const key = keyById.get(id);
             if (key && !/:noted$/.test(key)) {
@@ -191,21 +366,38 @@ export const importOsrsDrops = (
             variants.length === 1
                 ? variants[0]
                 : (variants.find(variant => /#(standard|regular)$/i.test(variant) || !variant.includes('#')) ??
+                  variants.find(variant => variant === SECTIONS[key]) ??
                   variants.find(variant => /#members-only$/i.test(variant)) ??
                   null);
         if (!chosen) {
             report.ambiguous.push(`${key} (${name} ${level}: ${variants.join(' / ')})`);
             return null;
         }
+        // A page with a section for the level ("#Level 90") and rows its levels share: both, the shared ones once, though the
+        // page lists them again for each level
+        const ofLevel = chosen.includes('#')
+            ? undefined
+            : variants.find(variant => variant === (SECTIONS[key] ?? `${chosen}#Level ${level}`));
+        const shared = new Set<string>();
+        const chosenRows = rows.filter(row => {
+            if (row['Dropped from'] !== chosen) return row['Dropped from'] === ofLevel;
+            const same = JSON.stringify(row);
+            if (!ofLevel || !shared.has(same)) {
+                shared.add(same);
+                return true;
+            }
+            return false;
+        });
         const drops: DropTable[] = [];
         const notInCache = new Set<string>();
         const unnamed = new Set<string>();
         let clues = false;
+        let pouches = false;
         let freeOnly = false;
-        const questDrops = new Set<string>();
+        const leftOut = new Set<string>();
         let approximate = false;
         let rolls = 1;
-        for (const drop of rows.filter(row => row['Dropped from'] === chosen)) {
+        for (const drop of chosenRows) {
             const item = drop['Dropped item'];
             if (/^nothing$/i.test(item)) continue;
             // Ours is a members world: a drop the wiki marks free-to-play only does not come
@@ -217,9 +409,30 @@ export const importOsrsDrops = (
                 clues = true;
                 continue;
             }
+            if (POUCH.test(item)) {
+                pouches = true;
+                continue;
+            }
             const quest = QUEST_DROPS[`${chosen.toLowerCase()}|${item.toLowerCase()}`];
             if (quest) {
-                questDrops.add(quest);
+                leftOut.add(quest);
+                continue;
+            }
+            if (LATER.test(item)) {
+                leftOut.add('its energy potions left out: in October 2006 none did (tip.it)');
+                continue;
+            }
+            if (WISH_LIST.has(item.toLowerCase())) {
+                leftOut.add(`its ${item} left out: it drops only for Rag and Bone Man`);
+                continue;
+            }
+            if (QUEST_ITEMS[item.toLowerCase()]) {
+                leftOut.add(`its ${item} left out: ${QUEST_ITEMS[item.toLowerCase()]}`);
+                continue;
+            }
+            if (OTHERS_BONES[key] === item.toLowerCase()) continue;
+            if (BONES_ONLY.test(key) && drop.Rarity === 'Always' && item !== 'Bones') {
+                leftOut.add('its outfit left out: in October 2006 it left bones (tip.it)');
                 continue;
             }
             const frequency = frequencyOf(drop.Rarity);
@@ -264,8 +477,9 @@ export const importOsrsDrops = (
             ...(rolls > 1 ? [`its main roll made ${rolls} times`] : []),
             ...(approximate ? ['some rates the wiki marks approximate'] : []),
             ...(clues ? ['its clue scrolls left out: there are no treasure trails'] : []),
+            ...(pouches ? ['its pouches left out: they drop by a rule and a rate of their own (abyss-pouch-drops.plugin.ts)'] : []),
             ...(freeOnly ? ['its free-to-play-only drops left out: ours is a members world'] : []),
-            ...questDrops,
+            ...leftOut,
             ...(notInCache.size ? [`left out, not in the 435 cache: ${[...notInCache].join(', ')}`] : []),
             ...(unnamed.size ? [`left out, no item id on the wiki to match by: ${[...unnamed].join(', ')}`] : []),
         ].join('; ');
@@ -307,7 +521,12 @@ export const importOsrsDrops = (
                 return null;
             }
             // By OSRS's spelling where our 2006 cache spells the name otherwise
-            return tableFor(OSRS_NAMES[cache.name.toLowerCase()] ?? cache.name, cache.combat_level, key);
+            const name = cache.name.toLowerCase();
+            return tableFor(
+                PAGES[key] ?? PLACED_PAGES[`${name}|${cache.combat_level}`] ?? OSRS_NAMES[name] ?? cache.name,
+                cache.combat_level,
+                key,
+            );
         };
         const write = (key: string, target: Record<string, unknown>, found: { drops: DropTable[]; source: string } | null) => {
             if (!found) return;

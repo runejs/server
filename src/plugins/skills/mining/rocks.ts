@@ -4,13 +4,14 @@
  * rock empties to). Lost City's loc ids are ours. Ids here are literal cache ids kept with the feature, as woodcutting
  * keeps its trees, not pulled from the engine's `objectIds` lists.
  *
- * NEEDS-SOURCE (review NS-MN-1): the 2005 retextured rocks and the 435-only rock groups. Lost City maps the ore of
- * 9708-9722 and 11183-11191 but sends them to 4027/4028 ("Pile of Rock", itself mineable) or to 450, which looks
- * wrong, so they are not mineable here until the true empty form is known. The rocks in `UNSOURCED` were mineable
- * before the review with an ore and an empty id of unknown origin; they keep both, awaiting a source.
+ * The 2005 rocks and the 435's own are read from the cache: a rock's vein colour names its ore, and its empty form is the
+ * rock of the same stone and shape without a vein (`rocks.test.ts` checks every one). Lost City names the ore of
+ * 9708-9722 and 11183-11191 alike, but empties them to 4027/4028, which stand in the limestone quarry as rocks of their
+ * own.
  *
- * NEEDS-SOURCE (NS-MN-4): the Desert Quarry's granite and sandstone (January 2006), limestone and the Tai Bwo Wannai
- * gem rocks have no Lost City script; their loc ids, odds and lines are unknown, so they are not here.
+ * Sandstone, granite and limestone, which Lost City lacks, are OSRS's: its recordings (3162, 3165) and its wiki.
+ *
+ * NEEDS-SOURCE (NS-MN-4): the Tai Bwo Wannai gem rocks: their odds and lines are unknown, so they are not here.
  */
 
 /** How the rock is mined, after Lost City's labels in `mining.rs2`. */
@@ -42,6 +43,12 @@ export interface Rock {
     odds: readonly [number, number];
     /** Ticks the rock stays empty on an empty world, before {@link respawnTicks} scales it. */
     respawn: number;
+    /** The smaller pieces, rolled for in turn when the one above does not come. */
+    smaller?: ReadonlyArray<Pick<Rock, 'odds' | 'experience'> & { ore: string }>;
+    /** "You manage to quarry some <name>." */
+    quarried?: boolean;
+    /** Ticks until the rock is whole again after a piece from each object, however full the world. */
+    wholeAfter?: ReadonlyMap<number, number>;
 }
 
 /** The empty rocks, Lost City's `rocks1`, `plainrock1_alt`, `rocks2` and `rocks3` (`mining_rock_empty`). */
@@ -55,97 +62,67 @@ const pair = (first: number, second: number): Array<[number, number]> => [
     [second, ROCKS2],
 ];
 
-/**
- * Rocks of unknown origin, mineable before the review: full id, empty id. NEEDS-SOURCE (NS-MN-1) for both ids, and
- * for the ore of all but 11930-11935 (coal and tin in Lost City, whose empties there are 4027/4028/450). 11597 and
- * 14092 sit among tin rocks numbered 1195x and 1490x and may be typos for 11957 and 14902.
- */
-const UNSOURCED = {
-    clay: [
-        [14904, 14896],
-        [14905, 14897],
-    ],
+/** Rocks numbered in a row, each emptying to the empty rock of its shape, numbered in a row too. */
+const run = (rock: number, empty: number, count = 3): Array<[number, number]> =>
+    Array.from({ length: count }, (_, shape): [number, number] => [rock + shape, empty + shape]);
+
+/** Three rocks of the Crafting Guild's stone, whose empty forms are not in a row. */
+const guild = (rock: number): Array<[number, number]> => [
+    [rock, 9736],
+    [rock + 1, 9737],
+    [rock + 2, 11165],
+];
+
+/** The rocks since 2005, by ore: each run is one stone's two or three shapes. */
+const RETEXTURED = {
+    clay: [[9711, 9723], [9712, 9724], [9713, 9725], [10949, 10945], ...guild(11189), ...run(14904, 14896, 2)],
     copper: [
-        [11960, 11555],
-        [11961, 11556],
-        [11962, 11557],
-        [11936, 11552],
-        [11937, 11553],
-        [11938, 11554],
-        [14906, 14898],
-        [14907, 14899],
-        [14856, 14832],
-        [14857, 14833],
-        [14858, 14834],
+        ...run(9708, 9723),
+        ...run(11936, 11552),
+        ...run(11960, 11555),
+        ...run(14906, 14898, 2),
+        ...run(18991, 19003),
+        ...run(19006, 19009),
     ],
     tin: [
-        [11597, 11555],
-        [11958, 11556],
-        [11959, 11557],
-        [11933, 11552],
-        [11934, 11553],
-        [11935, 11554],
-        [14092, 14894],
-        [14903, 14895],
+        ...run(9714, 9723),
+        ...run(11933, 11552),
+        ...run(11957, 11555),
+        ...run(14902, 14894, 2),
+        ...run(18994, 19003),
+        ...run(19024, 19027),
     ],
     iron: [
-        [11954, 11555],
-        [11955, 11556],
-        [11956, 11557],
-        [14900, 14892],
-        [14901, 14893],
-        [14913, 14915],
-        [14914, 14916],
-    ],
-    coal: [
-        [11963, 11555],
-        [11964, 11556],
-        [11965, 11557],
-        [11930, 11552],
-        [11931, 11553],
-        [11932, 11554],
-        [14850, 14832],
-        [14851, 14833],
-        [14852, 14834],
+        ...run(6943, 6947, 2),
+        ...run(9717, 9723),
+        ...run(11954, 11555),
+        ...run(14856, 14832),
+        ...run(14900, 14892, 2),
+        ...run(14913, 14915, 2),
+        ...run(19000, 19003),
     ],
     silver: [
-        [11948, 11555],
-        [11949, 11556],
-        [11950, 11557],
+        ...run(6945, 6947, 2),
+        ...guild(11186),
+        // UNVERIFIED (MN-1): silver from the vein alone, a pale grey (7366) next to silver's (74) that no other rock has.
+        // The ore list of the mine they stand in, near 2485,4377, would settle it
+        ...run(11948, 11555),
+        ...run(15579, 15582),
+        ...run(16998, 17007),
+        ...run(17385, 17388),
     ],
-    gold: [
-        [11951, 11555],
-        [11952, 11556],
-        [11953, 11557],
-    ],
-    mithril: [
-        [11945, 11555],
-        [11946, 11556],
-        [11947, 11557],
-        [11942, 11552],
-        [11943, 11553],
-        [11944, 11554],
-        [14853, 14832],
-        [14854, 14833],
-        [14855, 14834],
-    ],
-    adamantite: [
-        [11939, 11552],
-        [11940, 11553],
-        [11941, 11554],
-        [14862, 14832],
-        [14863, 14833],
-        [14864, 14834],
-    ],
-    runite: [
-        [14859, 14832],
-        [14860, 14833],
-        [14861, 14834],
-    ],
+    coal: [[10948, 10944], ...run(11930, 11552), ...run(11963, 11555), ...run(14850, 14832), ...run(15246, 15249), ...run(18997, 19003)],
+    gold: [...run(9720, 9723), ...guild(11183), ...run(11951, 11555), ...run(15576, 15582), ...run(17001, 17007)],
+    mithril: [...run(11942, 11552), ...run(11945, 11555), ...run(14853, 14832), ...run(19012, 19015)],
+    adamantite: [...run(11939, 11552), ...run(14862, 14832), ...run(19018, 19021)],
+    runite: run(14859, 14832),
 } satisfies Record<string, Array<[number, number]>>;
 
+/** Empty rocks that stand on the map as they are, beside full ones of their stone. */
+const STANDING_EMPTY = [18952, 18953, 18954];
+
 const ore = (
-    oreName: keyof typeof UNSOURCED,
+    oreName: keyof typeof RETEXTURED,
     classic: [number, number],
     oreItem: string,
     level: number,
@@ -156,7 +133,7 @@ const ore = (
 ): Rock => ({
     oreName,
     kind,
-    objects: new Map([...pair(...classic), ...UNSOURCED[oreName]]),
+    objects: new Map([...pair(...classic), ...RETEXTURED[oreName]]),
     ore: oreItem,
     level,
     experience,
@@ -176,10 +153,11 @@ export const ROCKS: readonly Rock[] = [
     ore('adamantite', [2104, 2105], 'rs:adamantite_ore', 70, 95, [2, 25], 800),
     ore('runite', [2106, 2107], 'rs:runite_ore', 85, 125, [1, 18], 2400),
     {
-        // Lost City marks these odds a guess from limestone's; the review (MN-7) takes them
+        // UNVERIFIED (MR-15): the odds, a guess of Lost City's from limestone's. OSRS's own, or a long recording, would settle them
         oreName: 'blurite',
         kind: 'normal',
-        objects: new Map([[2110, ROCKS2]]),
+        // Three shapes of one stone. Lost City empties 2110 to the plain `rocks2`; the cache has its own empty form
+        objects: new Map([...run(10583, 10585, 2), [2110, 10587]]),
         ore: 'rs:blurite_ore',
         level: 10,
         experience: 17.5,
@@ -187,15 +165,71 @@ export const ROCKS: readonly Rock[] = [
         respawn: 80,
     },
     {
-        // Shilo Village's gem rock; a charged glory triples both odds (see `gemRockOdds`)
+        // Shilo Village's gem rock, and the 435's own three; a charged glory triples both odds (see `gemRockOdds`)
         oreName: 'gems',
         kind: 'gem',
-        objects: new Map([[2111, ROCKS2]]),
+        objects: new Map([[2111, ROCKS2], ...run(17004, 17007)]),
         ore: null,
         level: 40,
         experience: 65,
         odds: [28, 70],
         respawn: 200,
+    },
+    {
+        // UNVERIFIED (QU-1): the odds, and the ticks until the rock is whole, for this rock and the next two. They are
+        // OSRS's; no source of 2006 has any. So are, by the other rocks' pattern, the lines for a full pack, a level too
+        // low and Prospect, and limestone's for a piece. A video of 2006-07 of the quarry would settle them
+        oreName: 'sandstone',
+        kind: 'fast',
+        objects: new Map([[10946, 10944]]),
+        ore: 'rs:sandstone_10kg',
+        level: 35,
+        experience: 60,
+        odds: [4, 50],
+        respawn: 9,
+        smaller: [
+            { ore: 'rs:sandstone_5kg', experience: 50, odds: [8, 75] },
+            { ore: 'rs:sandstone_2kg', experience: 40, odds: [16, 100] },
+            { ore: 'rs:sandstone_1kg', experience: 30, odds: [25, 200] },
+        ],
+        quarried: true,
+        wholeAfter: new Map([[10946, 9]]),
+    },
+    {
+        oreName: 'granite',
+        kind: 'fast',
+        objects: new Map([[10947, 10945]]),
+        ore: 'rs:granite:5kg',
+        level: 45,
+        experience: 75,
+        odds: [6, 64],
+        respawn: 9,
+        smaller: [
+            { ore: 'rs:granite:2kg', experience: 60, odds: [8, 75] },
+            { ore: 'rs:granite', experience: 50, odds: [16, 100] },
+        ],
+        quarried: true,
+        wholeAfter: new Map([[10947, 9]]),
+    },
+    {
+        // Three pieces to a rock. Level 10 is Tip.It's guide's (October 2006) and OSRS's; other pages of 2006 say 1
+        oreName: 'limestone',
+        kind: 'normal',
+        objects: new Map([
+            [4027, 4028],
+            [4028, 4029],
+            [4029, 4030],
+        ]),
+        ore: 'rs:limestone',
+        level: 10,
+        experience: 26.5,
+        odds: [95, 350],
+        respawn: 9,
+        wholeAfter: new Map([
+            [4027, 39],
+            [4028, 19],
+            [4029, 9],
+        ]),
     },
     {
         // The Rune Essence mine's rock. Lost City's `ore_name` is "rune stones"
@@ -215,11 +249,14 @@ export const PURE_ESSENCE = { item: 'rs:pure_essence', level: 30 } as const;
 
 export const rockFor = (objectId: number): Rock | undefined => ROCKS.find(rock => rock.objects.has(objectId));
 
-/**
- * Every empty rock: Lost City's four, and the empty forms of the unsourced rocks. "Mine" and "Prospect" stay on them.
- */
+/** Every empty rock: Lost City's four, the empty forms of the later rocks, and those that stand empty. */
 export const emptyRockIds = (): number[] => [
-    ...new Set([...EMPTY_ROCKS, ...ROCKS.flatMap(rock => [...rock.objects.values()].filter((id): id is number => id !== null))]),
+    ...new Set([
+        ...EMPTY_ROCKS,
+        ...STANDING_EMPTY,
+        // Not the limestone rock with a piece or two left, which another piece leaves
+        ...ROCKS.flatMap(rock => [...rock.objects.values()].filter((id): id is number => id !== null && !rock.objects.has(id))),
+    ]),
 ];
 
 export const isEmptyRock = (objectId: number): boolean => emptyRockIds().includes(objectId);

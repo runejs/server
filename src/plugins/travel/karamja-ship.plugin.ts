@@ -7,7 +7,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { isBoundForCrandor, paysFareToKaramja, worksAtThePlantation } from '@plugins/quests/f2p-quest-states';
 import { coinsHeld, payCoins, takeItems } from './fare';
-import { TO_KARAMJA, TO_PORT_SARIM, type Voyage, setSail } from './ship';
+import { type Gangplank, TO_ARDOUGNE, TO_KARAMJA, TO_PORT_SARIM, type Voyage, gangplankHooks, setSail } from './ship';
 
 /**
  * The ship between Port Sarim and Musa Point on Karamja, as 2004Scape has it: Port Sarim's sailors take 30 coins for
@@ -34,39 +34,60 @@ const BORED = Emote.VERY_SAD;
 const SAILORS = ['rs:captain_tobias', 'rs:seaman_lorris', 'rs:seaman_thresnor'];
 const CUSTOMS_OFFICER = 'rs:customs_officer';
 
+/** Short of the fare, in the OSRS wiki's words (Lost City's add "actually"; the wiki ranks first). */
+const NOT_ENOUGH = "Oh dear, I don't seem to have enough money.";
+
 /** "Ok." or "Yes please.", then the fare, or not enough money. True when paid. */
-const payFare = async (player: Player, paid: string): Promise<boolean> => {
+const payFare = async (player: Player, paid?: string): Promise<boolean> => {
     if (coinsHeld(player) < FARE) {
-        await dialogue([player], [player => [SAD, "Oh dear, I don't actually seem to have enough money."]]);
+        await dialogue([player], [player => [SAD, NOT_ENOUGH]]);
         return false;
     }
     payCoins(player, FARE);
-    player.sendMessage(paid);
+    if (paid) {
+        player.sendMessage(paid);
+    }
     return true;
 };
+
+/**
+ * Where a customs officer's ship sails: from Brimhaven (west of x 2815) to Ardougne, from Musa Point to Port Sarim
+ * (Lost City 377's customs_officer.rs2).
+ */
+const officersVoyage = (officer: Npc): Voyage => (officer.position.x < 2815 ? TO_ARDOUGNE : TO_PORT_SARIM);
+
+/** The officer's boarding: one line, "You pay 30 coins and board the ship." (Lost City 377's $sail_msg, and the wiki). */
+const OFFICER_PAID = 'You pay 30 coins and board the ship.';
 
 const sail = (player: Player, voyage: Voyage): Promise<void> => setSail(player, voyage, 'and board the ship.');
 
 /**
  * Pay-fare, the 435's third option on the sailors and the customs officer (OSRS's, since May 2006): no dialogue and
  * no search, the fare paid and the ship boarded at once, as an OSRS recording shows it (rune-js-research, rsprox
- * 1434). Short of the fare, the player says so in 2004Scape's words; no recording has that case. It is a reward of
- * Pirate's Treasure: before the quest is done, the option is the talk, so the customs officer searches for rum.
+ * 1434). It is a reward of Pirate's Treasure (the RuneScape wiki, 13 Dec 2007; OSRS too).
  */
+// UNVERIFIED (CW-10): three things here have no source: that before the quest the option is the talk (2009scape refuses
+// instead), that a sailor's Pay-fare short of the fare is answered as his talk is, and that the officer does not search for
+// rum (the recorded player carried none). A 2006-07 video of each would settle it.
 const payFareTo =
-    (voyage: Voyage, talk: npcInteractionActionHandler): npcInteractionActionHandler =>
+    (voyage: (npc: Npc) => Voyage, talk: npcInteractionActionHandler, officer: boolean): npcInteractionActionHandler =>
     async details => {
-        const { player } = details;
+        const { player, npc } = details;
         if (!paysFareToKaramja(player)) {
             await talk(details);
             return;
         }
         if (coinsHeld(player) < FARE) {
-            await dialogue([player], [player => [SAD, "Oh dear, I don't actually seem to have enough money."]]);
+            if (officer) {
+                // The OSRS wiki's transcript, for the officer's Pay-Fare
+                player.sendMessage('You do not have enough coins to pay passage, you need 30.');
+            } else {
+                await dialogue([player], [player => [SAD, NOT_ENOUGH]]);
+            }
             return;
         }
         payCoins(player, FARE);
-        await setSail(player, voyage, 'You pay 30 coins and board the ship.');
+        await setSail(player, voyage(npc as Npc), OFFICER_PAID);
     };
 
 const talkToSailor: npcInteractionActionHandler = async ({ player, npc }) => {
@@ -211,22 +232,12 @@ const talkToCustomsOfficer: npcInteractionActionHandler = async ({ player, npc: 
         ];
     }
 
-    if ((await boardingCharge(player, officer, charge)) && (await payFare(player, 'You pay 30 coins...'))) {
-        await sail(player, TO_PORT_SARIM);
+    if ((await boardingCharge(player, officer, charge)) && (await payFare(player))) {
+        await setSail(player, officersVoyage(officer), OFFICER_PAID);
     }
 };
 
-/**
- * The gangplanks: across onto the plank, then a tick later onto the deck a level up (or the quay a level down), two
- * tiles on in the plank's direction, as `_gangplank_board` and `_gangplank_disembark` move the player.
- */
-interface Gangplank {
-    object: string;
-    boarding: boolean;
-    /** The plank's message as the player boards. */
-    message?: string;
-}
-
+/** The ships' gangplanks, as Lost City 377's gangplank.rs2 moves the player over them (ship.ts). */
 const GANGPLANKS: Gangplank[] = [
     // At Port Sarim: the ship to Karamja
     { object: 'rs:object/2083', boarding: true, message: 'You must speak to one of the sailors before it will set sail.' },
@@ -234,54 +245,40 @@ const GANGPLANKS: Gangplank[] = [
     // At Musa Point: the ship to Port Sarim
     { object: 'rs:object/2081', boarding: true, message: 'You must speak to the Customs Officer before it will set sail.' },
     { object: 'rs:object/2082', boarding: false },
+    // At Ardougne, the ship to Brimhaven (brimhavenshipplank), and at Brimhaven, the ship to Ardougne (ardougneshipplank)
+    { object: 'rs:object/2085', boarding: true, message: 'You must speak to Captain Barnaby before it will set sail.' },
+    { object: 'rs:object/2086', boarding: false },
+    { object: 'rs:object/2087', boarding: true, message: 'You must speak to the Customs Officer before it will set sail.' },
+    { object: 'rs:object/2088', boarding: false },
 ];
-
-/** ~gangplank_dir_mod: west and north planks lead one way, east and south the other. */
-const directionOf = (orientation: number): number => (orientation === 0 || orientation === 1 ? 1 : -1);
-
-const cross =
-    (plank: Gangplank): objectInteractionActionHandler =>
-    async ({ player, object }) => {
-        const way = directionOf(object.orientation) * (plank.boarding ? 1 : -1);
-        const alongX = object.orientation === 0 || object.orientation === 2;
-        // Boarding steps +x for a west plank and -y for a north one
-        const [dx, dy] = alongX ? [way, 0] : [0, -way];
-        const levels = plank.boarding ? 1 : -1;
-        const { x, y, level } = player.position;
-        player.teleport(new Position(x + dx, y + dy, level));
-        try {
-            await player.delayManager.scriptDelay(0);
-        } catch {
-            return;
-        }
-        player.teleport(new Position(x + 3 * dx, y + 3 * dy, level + levels));
-        if (plank.boarding) {
-            player.sendMessage('You board the ship.');
-            if (plank.message) {
-                player.sendMessage(plank.message);
-            }
-        }
-    };
 
 export default {
     pluginId: 'rs:karamja_ship',
     hooks: [
-        { type: 'npc_interaction', npcs: SAILORS, options: 'talk-to', walkTo: true, handler: talkToSailor },
-        { type: 'npc_interaction', npcs: CUSTOMS_OFFICER, options: 'talk-to', walkTo: true, handler: talkToCustomsOfficer },
-        { type: 'npc_interaction', npcs: SAILORS, options: 'pay-fare', walkTo: true, handler: payFareTo(TO_KARAMJA, talkToSailor) },
+        { type: 'npc_interaction', npcs: SAILORS, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talkToSailor },
+        {
+            type: 'npc_interaction',
+            npcs: CUSTOMS_OFFICER,
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talkToCustomsOfficer,
+        },
+        {
+            type: 'npc_interaction',
+            npcs: SAILORS,
+            options: 'pay-fare',
+            walkTo: true,
+            handler: payFareTo(() => TO_KARAMJA, talkToSailor, false),
+        },
         {
             type: 'npc_interaction',
             npcs: CUSTOMS_OFFICER,
             options: 'pay-fare',
             walkTo: true,
-            handler: payFareTo(TO_PORT_SARIM, talkToCustomsOfficer),
+            handler: payFareTo(officersVoyage, talkToCustomsOfficer, true),
         },
-        ...GANGPLANKS.map(plank => ({
-            type: 'object_interaction',
-            objectIds: plank.object,
-            options: 'cross',
-            walkTo: true,
-            handler: cross(plank),
-        })),
+        ...gangplankHooks(GANGPLANKS),
     ],
 };

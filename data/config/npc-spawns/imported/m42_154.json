@@ -1,0 +1,191 @@
+[
+    {
+        "npc": "rs:earth_elemental",
+        "spawn_x": 2693,
+        "spawn_y": 9904,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:earth_elemental",
+        "spawn_x": 2696,
+        "spawn_y": 9908,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:earth_elemental",
+        "spawn_x": 2699,
+        "spawn_y": 9911,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:earth_elemental",
+        "spawn_x": 2701,
+        "spawn_y": 9901,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:earth_elemental",
+        "spawn_x": 2701,
+        "spawn_y": 9905,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 2711,
+        "spawn_y": 9877,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:water_elemental",
+        "spawn_x": 2713,
+        "spawn_y": 9904,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 2714,
+        "spawn_y": 9875,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:water_elemental",
+        "spawn_x": 2715,
+        "spawn_y": 9906,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 2716,
+        "spawn_y": 9878,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 2717,
+        "spawn_y": 9874,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:water_elemental",
+        "spawn_x": 2718,
+        "spawn_y": 9902,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:water_elemental",
+        "spawn_x": 2718,
+        "spawn_y": 9904,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 2719,
+        "spawn_y": 9878,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 2720,
+        "spawn_y": 9875,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:water_elemental",
+        "spawn_x": 2722,
+        "spawn_y": 9903,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 2723,
+        "spawn_y": 9877,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_elemental",
+        "spawn_x": 2724,
+        "spawn_y": 9879,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:water_elemental",
+        "spawn_x": 2726,
+        "spawn_y": 9904,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:water_elemental",
+        "spawn_x": 2729,
+        "spawn_y": 9904,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:air_elemental",
+        "spawn_x": 2733,
+        "spawn_y": 9887,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:air_elemental",
+        "spawn_x": 2733,
+        "spawn_y": 9894,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:air_elemental",
+        "spawn_x": 2734,
+        "spawn_y": 9891,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:air_elemental",
+        "spawn_x": 2735,
+        "spawn_y": 9893,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:air_elemental",
+        "spawn_x": 2736,
+        "spawn_y": 9891,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:air_elemental",
+        "spawn_x": 2738,
+        "spawn_y": 9889,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:air_elemental",
+        "spawn_x": 2738,
+        "spawn_y": 9894,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

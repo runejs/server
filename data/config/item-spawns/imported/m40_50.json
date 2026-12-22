@@ -1,0 +1,20 @@
+[
+    {
+        "item": "rs:purple_dye",
+        "spawn_x": 2563,
+        "spawn_y": 3261,
+        "respawn": 100
+    },
+    {
+        "item": "rs:lit_candle",
+        "spawn_x": 2598,
+        "spawn_y": 3211,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bucket",
+        "spawn_x": 2616,
+        "spawn_y": 3255,
+        "respawn": 100
+    }
+]

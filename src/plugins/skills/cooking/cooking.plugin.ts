@@ -2,11 +2,12 @@ import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-obje
 import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
-import { Emote, dialogue, itemSelectionDialogue } from '@engine/world/actor/dialogue';
+import { Emote, MAKE_ALL, type SelectableItem, dialogue, itemSelectionDialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import type { Position } from '@engine/world/position';
+import { give, take } from './by-hand';
 import {
     type CookingSource,
     type Food,
@@ -26,8 +27,13 @@ const FIRE_ANIMATION = 897;
 const RANGE_ANIMATION = 896;
 /** `fry`. */
 const FRY_SOUND = 2577;
-/** The food is done a tick after it goes on; the next goes on four ticks after the last. */
-const COOK_TICKS = 1;
+/**
+ * The ticks before each food of a batch, as the OSRS recordings have them: the first three after the box that asks how
+ * many opened, or at once for a choice made later than that (all 53 measured); three to the second (38 of 39), four to
+ * every one after (510 of 510).
+ */
+const FIRST_TICKS = 3;
+const SECOND_TICKS = 3;
 const NEXT_TICKS = 4;
 
 const COOKS_ASSISTANT = 'rs:cooks_assistant';
@@ -47,6 +53,8 @@ const wait = async (player: Player, ticks: number): Promise<boolean> => {
 const refuseLumbridgeRange = async (player: Player): Promise<void> => {
     const cook = activeWorld.npcList.find(npc => npc?.key === LUMBRIDGE_COOK && npc.position.withinInteractionDistance(player.position, 5));
     if (cook) {
+        // UNVERIFIED (CK-20): Lost City's words; the OSRS transcript has 'Hey, who said you could use that?'. A 2005-07 video
+        // would settle it
         await dialogue([player, { npc: cook, key: 'cook' }], [cook => [Emote.ANGRY, 'Hey! Who said you could use that?']]);
     }
 };
@@ -56,14 +64,14 @@ const stillThere = (player: Player, objectId: number, position: Position): boole
     activeWorld.findObjectAtLocation(player, objectId, position).object !== null;
 
 /**
- * Cooks `amount` of a raw food, one after another: each goes on with its line, animation and sound, and comes off a
- * tick later cooked (with experience) or burnt, as the stat roll falls. Stops when the raw food runs out, the fire
- * goes, or the player does something else.
+ * Cooks `amount` of a raw food, one after another: the animation, the sound, and the food cooked (with experience) or
+ * burnt, as the stat roll falls, all come on the one tick. Stops when the raw food runs out, which is said, when the fire
+ * goes, or when the player does something else.
  */
 const cookAll = async (
     player: Player,
     food: Food,
-    rawId: number,
+    raw: string,
     source: CookingSource,
     lumbridge: boolean,
     where: { objectId: number; position: Position },
@@ -72,7 +80,14 @@ const cookAll = async (
     const cookedName = findItem(food.cooked!)?.name ?? 'food';
     const lines = cookingLines(food, source, cookedName);
     for (let cooked = 0; cooked < amount; cooked++) {
-        if (!player.inventory.has(rawId) || !stillThere(player, where.objectId, where.position)) {
+        if (cooked > 0 && !(await wait(player, cooked === 1 ? SECOND_TICKS : NEXT_TICKS))) {
+            return;
+        }
+        if (!stillThere(player, where.objectId, where.position)) {
+            return;
+        }
+        if (!take(player, [raw])) {
+            player.sendMessage(`You don't have any more ${cookedName.toLowerCase()} to cook.`);
             return;
         }
         if (lines.cooking) {
@@ -80,36 +95,33 @@ const cookAll = async (
         }
         player.playAnimation(source === 'fire' ? FIRE_ANIMATION : RANGE_ANIMATION);
         player.playSound(FRY_SOUND);
-        if (!(await wait(player, COOK_TICKS)) || player.removeFirstItem(rawId) === -1) {
-            return;
-        }
 
         const odds = cookingOdds(food, source, { lumbridge, gauntlets: player.equipment.has(gameId(COOKING_GAUNTLETS)) });
         if (cooks(player.skills.getLevel(Skill.COOKING), odds)) {
-            player.giveItem(gameId(food.cooked!));
+            give(player, [food.cooked!]);
             player.skills.addExp(Skill.COOKING, food.experience ?? 0);
             if (lines.cooked) {
                 player.sendMessage(lines.cooked);
             }
         } else if (food.burnt) {
-            player.giveItem(gameId(food.burnt));
+            give(player, [food.burnt]);
             if (lines.burnt) {
                 player.sendMessage(lines.burnt);
             }
         }
         if (food.also) {
-            player.giveItem(gameId(food.also));
-        }
-
-        if (cooked + 1 < amount && !(await wait(player, NEXT_TICKS - COOK_TICKS))) {
-            return;
+            give(player, [food.also]);
         }
     }
 };
 
+/** An item as a chatbox that asks about it shows it. */
+const asked = (key: string): SelectableItem => ({ itemId: gameId(key), itemName: findItem(key)!.name });
+
 /**
  * A raw food used on a fire or a range: refused with the game's reason where it cannot be cooked there; otherwise one
- * cooks at once, and more ask "How many would you like to cook?" (1, 5, X, All).
+ * cooks at once, and more ask "How many would you like to cook?" (1, 5, X, All). Meat on a range, which can be dried for
+ * sinew too, always asks "What would you like to make?" (1, 5, 10, X of either).
  */
 export const useOnSource: itemOnObjectActionHandler = async ({ player, item, object, position }) => {
     const source = sourceOf(object.objectId);
@@ -132,16 +144,32 @@ export const useOnSource: itemOnObjectActionHandler = async ({ player, item, obj
     }
 
     let amount = 1;
-    if (player.inventory.findAll(item.itemId).length > 1) {
+    let making = food;
+    // Of a stack, as raw swamp paste is, each one counts
+    const held = player.inventory.amount(item.itemId);
+    const or = source === 'range' ? food.orOnRange : undefined;
+    if (held > 1 || or) {
+        const opened = player.tickQueue.currentTick;
         try {
-            const raw = findItem(item.itemId)!;
-            amount = (await itemSelectionDialogue(player, 'COOKING', [{ itemId: item.itemId, itemName: raw.name }])).amount;
+            const choice = await (or
+                ? itemSelectionDialogue(player, 'MAKING', [asked(food.cooked!), asked(or.cooked!)])
+                : itemSelectionDialogue(player, 'COOKING', [asked(key!)]));
+            ({ amount } = choice);
+            making = or && choice.itemId === gameId(or.cooked!) ? or : food;
         } catch {
             // The chatbox was closed, or the player did something else
             return;
         }
+        // All is what is held, so it never runs out; five or a number may
+        amount = amount === MAKE_ALL ? held : amount;
+        // The choice is played in the coming tick, which the player's clock has not counted yet; a wait counts from there
+        const chosen = player.tickQueue.currentTick + 1;
+        const left = opened + FIRST_TICKS - chosen;
+        if (left >= 0 && !(await wait(player, left))) {
+            return;
+        }
     }
-    await cookAll(player, food, item.itemId, source, lumbridge, { objectId: object.objectId, position }, amount);
+    await cookAll(player, making, key!, source, lumbridge, { objectId: object.objectId, position }, amount);
 };
 
 export default {

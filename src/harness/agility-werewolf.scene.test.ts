@@ -1,5 +1,7 @@
-import { findItem } from '@engine/config/config-handler';
+import { findItem, findQuest } from '@engine/config/config-handler';
 import { equipmentIndex } from '@engine/config/item-config';
+import { questMap } from '@engine/plugins/loader';
+import type { Quest } from '@engine/world/actor/player/quest';
 import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -7,6 +9,7 @@ import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 import { Conversation } from './util/conversation';
 
+const FENKENSTRAIN = 'rs:creature_of_fenkenstrain';
 const id = (key: string) => findItem(key)!.gameId;
 
 /**
@@ -58,7 +61,7 @@ describe('the Werewolf agility course', () => {
         scene.placePlayer({
             at: { x: 3543, y: 3464 },
             skills: { agility: 60, hitpoints: 99 },
-            quests: { 'rs:creature_of_fenkenstrain': 'complete' },
+            quests: { [FENKENSTRAIN]: 'complete' },
             equipment: { head: id('rs:bronze_med_helm') },
         });
         ({ player, time } = await scene.begin());
@@ -67,30 +70,108 @@ describe('the Werewolf agility course', () => {
     }, 180_000);
 
     afterAll(async () => {
+        delete questMap[FENKENSTRAIN];
         await scene.destroy();
     });
 
-    it('keeps the trapdoor shut to a player without a ring of charos', async () => {
+    it('opens the trapdoor for anyone, as recorded: its line, the open trapdoor and trapdoor_open', async () => {
+        const sounds: number[] = [];
         await clickInView(player, time, await object(5131, 3543, 3462), 'Open');
-        await time.advance(4);
-        // Still above ground, by the trapdoor
-        expect(self().position.y).toBeLessThan(4000);
+        for (let tick = 0; tick < 8; tick++) {
+            for (const o of (await time.advance(1)).observations) {
+                if (o.type === 'message.PlaySound') {
+                    sounds.push((o as { soundId?: number }).soundId ?? -1);
+                }
+            }
+        }
+        expect((await player.look(0)).chat.map(line => line.text)).toContain('The trapdoor opens...');
+        expect(sounds).toContain(91);
+        expect(await object(5132, 3543, 3462)).toBeDefined();
     });
 
-    it('lets a friend of the werewolves down, the guard wishing them luck', async () => {
-        self().equipment.set(equipmentIndex('ring'), { itemId: id('rs:ring_of_charos'), amount: 1 });
-        await clickInView(player, time, await object(5131, 3543, 3462), 'Open');
+    it('lets anyone down while Creature of Fenkenstrain is not on the server, and up again', async () => {
+        expect(findQuest(FENKENSTRAIN)).toBeNull();
+        const done = self().quests;
+        self().quests = done.filter(({ questId }) => questId !== FENKENSTRAIN);
+        await clickInView(player, time, await object(5132, 3543, 3462), 'Climb-down');
         await chat.until('Good luck down there, my friend.');
         await time.advance(1);
         await chat.click('Click here to continue');
-        for (let tick = 0; tick < 6 && where() !== '3549,9865,0'; tick++) {
+        await time.advance(3);
+        expect(where()).toBe('3549,9865,0');
+        const ladder = (await player.look(6)).entities.find(e => e.type === 'object' && e.name === 'Ladder')!;
+        await clickInView(player, time, ladder.ref, 'Climb-up');
+        await time.advance(5);
+        expect(where()).toBe('3543,3461,0');
+        self().quests = done;
+    });
+
+    it("turns a human away on Climb-down, in the guard's words, once the quest is on the server", async () => {
+        questMap[FENKENSTRAIN] = { id: FENKENSTRAIN } as Quest;
+        await clickInView(player, time, await object(5132, 3543, 3462), 'Climb-down');
+        await chat.until("You can't go down there, human.");
+        await time.advance(1);
+        await chat.click('Click here to continue');
+        await time.advance(2);
+        expect(self().position.y).toBeLessThan(4000);
+    });
+
+    it('has the guard tell a human nothing, and a werewolf of the courses', async () => {
+        // The guard by the trapdoor (the cache spells his option Talk-To), not the town's other werewolves
+        const guard = async () => {
+            const found = (await player.look(6)).entities.find(
+                e => e.type === 'npc' && e.name === 'Werewolf' && e.options.some(option => /^talk-to$/i.test(option ?? '')),
+            )!;
+            return { ref: found.ref, option: found.options.find(option => /^talk-to$/i.test(option ?? ''))! };
+        };
+        let talk = await guard();
+        await clickInView(player, time, talk.ref, talk.option);
+        expect((await chat.through([])).join(' ')).toContain("No, human - it's werewolves only.");
+        self().equipment.set(equipmentIndex('ring'), { itemId: id('rs:ring_of_charos'), amount: 1 });
+        talk = await guard();
+        await clickInView(player, time, talk.ref, talk.option);
+        expect((await chat.through([])).join(' ')).toContain('on the west side is a Level 60 Agility Course');
+    });
+
+    it('lets a werewolf down, the guard wishing them luck, the climb on "continue"', async () => {
+        await clickInView(player, time, await object(5132, 3543, 3462), 'Climb-down');
+        await chat.until('Good luck down there, my friend.');
+        await time.advance(1);
+        await chat.click('Click here to continue');
+        for (let tick = 0; tick < 2 && where() !== '3549,9865,0'; tick++) {
             await time.advance(1);
         }
         expect(where()).toBe('3549,9865,0');
     });
 
+    it('walks up to the first stone from the bank and jumps, and will not reach a stone further on', async () => {
+        await put(3538, 9871);
+        await clickInView(player, time, await object(5138, 3538, 9875), 'Jump-to');
+        for (let tick = 0; tick < 8 && where() !== '3538,9875,0'; tick++) {
+            await time.advance(1);
+        }
+        expect(where()).toBe('3538,9875,0');
+        await put(3538, 9873);
+        await clickInView(player, time, await object(5138, 3540, 9877), 'Jump-to');
+        await time.advance(2);
+        expect((await player.look(0)).chat.map(line => line.text)).toContain("You can't reach that from here.");
+        expect(where()).not.toBe('3540,9877,0');
+    });
+
     it('jumps the stepping stones, the first setting the Agility Boss throwing the stick', async () => {
+        // The Agility Boss's throw flies as spot anim 338 (recorded), from 3540,9873 to the stick's tile past the pipe
+        let thrown: { endX?: number; endY?: number } | undefined;
+        const advance = time.advance.bind(time);
+        time.advance = async (ticks?: number) => {
+            const result = await advance(ticks);
+            thrown ??= result.observations.find(o => o.type === 'message.CreateProjectile' && (o as { gfxId?: number }).gfxId === 338) as
+                | typeof thrown
+                | undefined;
+            return result;
+        };
         expect(await cross([3538, 9873], 5138, [3538, 9875], 'Jump-to', [3538, 9875])).toBeCloseTo(10);
+        time.advance = advance;
+        expect(thrown).toMatchObject({ endX: 3, endY: 38 });
         const stick = self().instance.getTileModifications(new Position(3543, 9911, 0)).mods.worldItems;
         expect(stick.some(item => item.itemId === id('rs:stick'))).toBe(true);
         for (const [from, tile] of [
@@ -139,7 +220,12 @@ describe('the Werewolf agility course', () => {
         )!;
         const before = xp();
         await clickInView(player, time, trainer.ref, 'Give-Stick');
-        await chat.until('Remember - no stick, no agility bonus!');
+        for (let tick = 0; tick < 6 && self().inventory.has(id('rs:stick')); tick++) {
+            await time.advance(1);
+        }
+        // The message alone, as recorded: no dialogue
+        expect((await player.look(0)).chat.map(line => line.text)).toContain('You give the stick to the werewolf.');
+        expect((await player.look(0)).interfaces.chatbox).toBeNull();
         expect(xp() - before).toBeCloseTo(190);
         expect(self().inventory.has(id('rs:stick'))).toBe(false);
     });

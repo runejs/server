@@ -1,0 +1,23 @@
+[
+    {
+        "npc": "rs:green_dragon",
+        "spawn_x": 2973,
+        "spawn_y": 3620,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:green_dragon",
+        "spawn_x": 2977,
+        "spawn_y": 3611,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:green_dragon",
+        "spawn_x": 2982,
+        "spawn_y": 3618,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    }
+]

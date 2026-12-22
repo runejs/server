@@ -1,5 +1,6 @@
 import type { Player } from '@engine/world/actor/player/player';
 import type { Position } from '@engine/world/position';
+import { depart } from '@plugins/combat/core/departure';
 import { teleportBlocked } from '@plugins/combat/core/teleblock';
 import type { LandscapeObject } from '@runejs/filestore';
 
@@ -79,8 +80,15 @@ export const pullLever = async (player: Player, lever: LandscapeObject, pull: Le
         void player.instance.replaceGameObject(pull.pulledDown.objectId, lever, pull.pulledDown.ticks);
     }
 
+    let arrived = (): void => undefined;
     const steps: { at: number; run: () => void }[] = [
-        { at: pull.castAt, run: () => castTeleport(player) },
+        {
+            at: pull.castAt,
+            run: () => {
+                castTeleport(player);
+                arrived = depart(player);
+            },
+        },
         { at: pull.arriveAt, run: () => undefined },
         { at: pull.messageAt ?? 0, run: () => player.sendMessage('You pull the lever...') },
     ];
@@ -94,12 +102,14 @@ export const pullLever = async (player: Player, lever: LandscapeObject, pull: Le
     for (const step of steps) {
         if (!(await wait(player, step.at - tick))) {
             player.stopAnimation();
+            arrived();
             return;
         }
         tick = step.at;
         step.run();
     }
     player.teleport(pull.destination);
+    arrived();
     player.stopAnimation();
     player.sendMessage(pull.arrival);
 };

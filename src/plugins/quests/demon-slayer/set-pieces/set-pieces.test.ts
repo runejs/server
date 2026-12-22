@@ -38,6 +38,11 @@ describe("Demon Slayer's cutscenes", () => {
         expect(cutsceneProblems(delrithSummoned)).toEqual([]);
     });
 
+    it('stand the four in the corners facing the middle, and raise Delrith facing south (cap1843 t10110, t10121)', () => {
+        const facings = Object.fromEntries(Object.entries(delrithSummoned.actors ?? {}).map(([name, actor]) => [name, actor.face]));
+        expect(facings).toEqual({ first: 'SOUTHEAST', second: 'SOUTHWEST', third: 'NORTHEAST', denath: 'NORTHWEST', delrith: 'SOUTH' });
+    });
+
     it('stop the chanting as Denath laughs, not before (cap1843 t10129)', () => {
         const steps = delrithSummoned.steps;
         const laugh = steps.findIndex(step => 'dialogue' in step && step.dialogue[0].text.startsWith('Ha ha ha!'));

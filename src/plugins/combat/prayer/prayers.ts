@@ -21,6 +21,8 @@ export interface Prayer {
     drain: number;
     // Prayers of one group are exclusive: turning one on turns the others off
     group: string;
+    // Its own sound as it is turned on (plans/server/review/prayer.md PR-13..PR-36, Jagex's names)
+    sound: number;
     boost?: { skill: PrayerBoostSkill; multiplier: number };
     protects?: CombatType;
     effect?: 'rapid_restore' | 'rapid_heal' | 'protect_item' | 'retribution' | 'redemption' | 'smite';
@@ -37,12 +39,6 @@ export const prayerByKey = (key: string): Prayer | undefined => prayers.find(pra
 export const prayerByButton = (button: number): Prayer | undefined => prayers.find(prayer => prayer.button === button);
 
 /**
- * How often the drain timer runs, and how much of the drain effect each run adds: the game's timer is five ticks
- * and adds the effect five times over. It is a normal timer, so it waits behind a modal interface and a delay.
- */
-export const DRAIN_INTERVAL_TICKS = 5;
-
-/**
  * The drain resistance everyone has before their prayer bonus counts.
  */
 export const BASE_DRAIN_RESISTANCE = 60;
@@ -51,14 +47,15 @@ export const BASE_DRAIN_RESISTANCE = 60;
  * What a player is praying and how far the drain counter has run. Lives in the player's metadata; nothing
  * of it is saved, since logging out ends every prayer.
  *
- * The drain timer is identified by its run number. Turning the last prayer off clears the timer, and the next
- * activation starts a fresh one: a prayer flicked off and on again inside the five ticks never drains, as it
- * never did.
+ * The drain is identified by its run number: turning the last prayer off ends the run, and the next activation starts
+ * another. The counter stays as it was, so what a prayer has run up is paid for later, however long it is off.
  */
 export interface PrayerState {
     active: Set<string>;
+    // The tick each active prayer went on, which it does not pay for
+    since: Map<string, number>;
     drainCounter: number;
-    // Zero when no timer is running
+    // Zero when no drain is running
     drainRun: number;
 }
 
@@ -66,7 +63,7 @@ let drainRuns = 0;
 
 export const prayerStateOf = (player: Player): PrayerState => {
     if (!player.metadata.prayers) {
-        player.metadata.prayers = { active: new Set(), drainCounter: 0, drainRun: 0 };
+        player.metadata.prayers = { active: new Set(), since: new Map(), drainCounter: 0, drainRun: 0 };
     }
     return player.metadata.prayers;
 };
@@ -120,9 +117,30 @@ const applyEffectTimers = (player: Player, prayer: Prayer): void => {
     }
 };
 
+/** `cancel_prayer`, `prayer_drain`, `prayer_recharge`, `prayer_boost` (plans/server/review/prayer.md PR-37, -41, -9, -11). */
+const CANCEL_SOUND = 2663;
+const DRAINED_SOUND = 2672;
+const RECHARGE_SOUND = 2674;
+const BOOST_SOUND = 2671;
+
 /**
- * Turns a prayer off. Quiet: the tab and the head reflect it, nothing is said. The drain timer is cleared
- * with the last prayer; the counter keeps whatever it has run up.
+ * Groups a group also turns off, besides its own: an Eye prayer the Mystic, Strength and Attack ones; a Mystic prayer
+ * the Eye, Strength and Attack ones; a Strength or Attack prayer the Eye and Mystic ones (plans/server/review/prayer.md
+ * PR-14..17, PR-24/25, PR-32/33).
+ */
+const ALSO_EXCLUDES: Record<string, string[]> = {
+    ranged: ['magic', 'strength', 'attack'],
+    magic: ['ranged', 'strength', 'attack'],
+    strength: ['ranged', 'magic'],
+    attack: ['ranged', 'magic'],
+};
+const excludes = (prayer: Prayer, other: Prayer): boolean =>
+    other.key !== prayer.key && (other.group === prayer.group || (ALSO_EXCLUDES[prayer.group] ?? []).includes(other.group));
+
+/**
+ * Turns a prayer off. Quiet: the tab and the head reflect it, nothing is said. The drain ends with the last prayer; the
+ * counter keeps whatever it has run up. A prayer the player clicks off makes the cancel
+ * sound (`togglePrayer`); one another turns off, or the drain ends, does not.
  */
 export const deactivatePrayer = (player: Player, prayer: Prayer): void => {
     const state = prayerStateOf(player);
@@ -147,55 +165,70 @@ export const deactivateAllPrayers = (player: Player): void => {
 };
 
 /**
- * The drain timer: every five ticks the counter gains five times the drain effect of everything active, and
- * every time it passes the resistance a point goes. At none left, every prayer ends. The run ends quietly when
- * it wakes to find it has been cleared.
+ * The drain: every tick the counter gains the drain effect of each active prayer, but for the ones that went on in that
+ * tick, and when it exceeds the resistance a point goes and the counter drops by the resistance (the OSRS wiki's Prayer).
+ * Recorded, not in steps of five ticks as 2004scape and Lost City 377 have it: Protect from Magic against a resistance of
+ * some 62 takes a point every 5 ticks and sometimes 6 (rsprox 83, 1,534 of them). Off and on again costs one tick's worth
+ * and loses nothing (rsprox 4059, 85 times: 6.6 ticks to a point over the break, 5.5 without one), so a prayer flicked on
+ * for one tick is free, and one held for longer is not.
+ *
+ * UNVERIFIED (CB-15): that it waits behind a modal interface and a delay is 2004scape's normal timer. A recording of a
+ * bank opened under a prayer would settle it.
  */
 const drain = async (player: Player, run: number): Promise<void> => {
     const state = prayerStateOf(player);
     while (state.drainRun === run) {
         try {
-            await player.tickQueue.requestTicks({ ticks: DRAIN_INTERVAL_TICKS });
+            await player.tickQueue.requestTicks({ ticks: 1 });
         } catch {
             return;
         }
         if (state.drainRun !== run) {
             return;
         }
-        const effect = activePrayers(player).reduce((sum, prayer) => sum + prayer.drain, 0);
-        state.drainCounter += effect * DRAIN_INTERVAL_TICKS;
+        const now = player.tickQueue.currentTick;
+        state.drainCounter += activePrayers(player)
+            .filter(prayer => (state.since.get(prayer.key) ?? 0) < now)
+            .reduce((sum, prayer) => sum + prayer.drain, 0);
         const resistance = drainResistance(player);
-        if (state.drainCounter < resistance) {
-            continue;
+        let lost = 0;
+        while (state.drainCounter > resistance) {
+            state.drainCounter -= resistance;
+            lost++;
         }
-        const lost = Math.floor(state.drainCounter / resistance);
-        state.drainCounter -= lost * resistance;
-        takePrayerPoints(player, lost);
+        if (lost > 0) {
+            takePrayerPoints(player, lost);
+        }
     }
 };
 
 /**
- * Takes prayer points, from the drain or from an effect such as Smite; at none left every prayer ends with the
- * game's message.
+ * Takes prayer points, from the drain or from an effect such as Smite. As the last one goes every prayer ends with the
+ * game's message; taking from none says nothing, unless a prayer is still on that something else drained the points of.
  */
 export const takePrayerPoints = (player: Player, points: number): void => {
+    if (player.skills.prayer.level < 1 && activePrayers(player).length === 0) {
+        return;
+    }
     const left = Math.max(0, player.skills.prayer.level - points);
     player.skills.setLevel(Skill.PRAYER, left);
     player.outgoingPackets.updateSkill(Skill.PRAYER, left, player.skills.prayer.exp);
     if (left === 0) {
+        player.playSound(DRAINED_SOUND);
         player.sendMessage('You have run out of prayer points, you must recharge at an altar.');
         deactivateAllPrayers(player);
     }
 };
 
 /**
- * Turns a prayer on, turning off whatever it excludes, and starts the drain timer if none is running.
+ * Turns a prayer on, turning off whatever it excludes, and starts the drain if none is running.
  * Refuses without points, saying so only when the level would otherwise allow it, and refuses below the
  * level with a message box. The client lights the button on its own, so a refusal has to put it out again.
  */
 export const activatePrayer = (player: Player, prayer: Prayer): boolean => {
     if (player.skills.prayer.level < 1) {
         if (player.skills.prayer.levelForExp >= prayer.level) {
+            // UNVERIFIED (MR-9): Lost City 377's line, in no recording or film we have read
             player.sendMessage('You need to recharge your prayer at an altar.');
         }
         showPrayer(player, prayer, false);
@@ -209,11 +242,14 @@ export const activatePrayer = (player: Player, prayer: Prayer): boolean => {
 
     const state = prayerStateOf(player);
     for (const other of activePrayers(player)) {
-        if (other.group === prayer.group && other.key !== prayer.key) {
+        if (excludes(prayer, other)) {
             deactivatePrayer(player, other);
         }
     }
     state.active.add(prayer.key);
+    // A click is answered before the player's turn, so the tick it goes on in is the one about to be counted
+    state.since.set(prayer.key, player.tickQueue.currentTick + 1);
+    player.playSound(prayer.sound);
     showPrayer(player, prayer, true);
     showHeadIcon(player);
     applyEffectTimers(player, prayer);
@@ -227,6 +263,7 @@ export const activatePrayer = (player: Player, prayer: Prayer): boolean => {
 export const togglePrayer = (player: Player, prayer: Prayer): void => {
     if (isPraying(player, prayer.key)) {
         deactivatePrayer(player, prayer);
+        player.playSound(CANCEL_SOUND);
     } else {
         activatePrayer(player, prayer);
     }
@@ -242,8 +279,10 @@ export const prayAtAltar = (player: Player, animation: number, amount = player.s
         player.sendMessage('You already have full prayer points.');
         return;
     }
-    player.sendMessage(current >= player.skills.prayer.levelForExp ? 'You boost your prayer points.' : 'You recharge your prayer points.');
+    const boosting = current >= player.skills.prayer.levelForExp;
+    player.sendMessage(boosting ? 'You boost your prayer points.' : 'You recharge your prayer points.');
     player.playAnimation(animation);
+    player.playSound(boosting ? BOOST_SOUND : RECHARGE_SOUND);
     player.skills.setLevel(Skill.PRAYER, amount);
     player.outgoingPackets.updateSkill(Skill.PRAYER, amount, player.skills.prayer.exp);
 };

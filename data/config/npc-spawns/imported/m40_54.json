@@ -1,0 +1,107 @@
+[
+    {
+        "npc": "rs:goblin_with_spear",
+        "spawn_x": 2564,
+        "spawn_y": 3456,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:3",
+        "spawn_x": 2564,
+        "spawn_y": 3456,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:captain_lawgof",
+        "spawn_x": 2571,
+        "spawn_y": 3463,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2571,
+        "spawn_y": 3481,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:3",
+        "spawn_x": 2572,
+        "spawn_y": 3456,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2572,
+        "spawn_y": 3472,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:stankers",
+        "spawn_x": 2575,
+        "spawn_y": 3486,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2578,
+        "spawn_y": 3476,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2586,
+        "spawn_y": 3473,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2591,
+        "spawn_y": 3479,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2592,
+        "spawn_y": 3484,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2594,
+        "spawn_y": 3474,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2610,
+        "spawn_y": 3479,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2611,
+        "spawn_y": 3475,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2614,
+        "spawn_y": 3478,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    }
+]

@@ -170,6 +170,8 @@ const payToll: objectInteractionActionHandler = async ({ player, position }) => 
             await dialogue([player], [player => [QUIZ, "Oh dear, I don't actually seem to have enough money."]]);
             return;
         }
+        // UNVERIFIED (NS-1): the line is the guard's talk's, borrowed; what this option said is not known. A 2005-07 video
+        // of Pay-toll would settle it.
         player.sendMessage('You pay the guard.');
         payCoins(player, TOLL);
     }
@@ -204,7 +206,15 @@ const scout: npcInitActionHandler = ({ npc }) => {
 export default {
     pluginId: 'rs:al_kharid_toll_gate',
     hooks: [
-        { type: 'npc_interaction', npcs: [WEST_GUARD, EAST_GUARD], options: 'talk-to', walkTo: true, handler: talkTo },
+        {
+            type: 'npc_interaction',
+            npcs: [WEST_GUARD, EAST_GUARD],
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talkTo,
+        },
         { type: 'object_interaction', objectIds: [LEFT_GATE, RIGHT_GATE], options: 'open', walkTo: true, handler: open },
         { type: 'object_interaction', objectIds: [LEFT_GATE, RIGHT_GATE], options: 'pay-toll(10gp)', walkTo: true, handler: payToll },
         { type: 'npc_init', npcs: [WEST_GUARD, EAST_GUARD], handler: scout },

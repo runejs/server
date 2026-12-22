@@ -1,0 +1,75 @@
+import { readFileSync, readdirSync } from 'fs';
+import { join } from 'path';
+import type { NpcServerConfig } from '@engine/config/npc-config';
+import { combatLevelOf } from '@engine/world/actor/skills';
+
+/**
+ * Imported monsters against tip.it's bestiary of October 2006 (rune-js-research's MONSTERS-2006.md) and the OSRS wiki's
+ * entry of the same creature.
+ */
+const IMPORTED = join(__dirname, '../../../../data/config/npcs/imported');
+const all: Record<string, NpcServerConfig> = {};
+for (const name of readdirSync(IMPORTED)) {
+    for (const [key, { variations = [], ...entry }] of Object.entries<NpcServerConfig>(
+        JSON.parse(readFileSync(join(IMPORTED, name), 'utf8')),
+    )) {
+        all[key] = entry as NpcServerConfig;
+        for (const variation of variations) all[`${key}:${variation.suffix}`] = variation as NpcServerConfig;
+    }
+}
+const drops = (key: string): string[] => (all[key].drop_table ?? []).map(({ itemKey }) => itemKey ?? '');
+
+describe('the imported monsters', () => {
+    it.each([
+        ['rs:skeleton:91', 21, 24],
+        ...['', ':750', ':2724', ':2725', ':3291', ':3581'].map((suffix): [string, number, number] => [`rs:skeleton${suffix}`, 22, 29]),
+        // The Warriors' Guild's; Ardougne Zoo's (rs:cyclops) has 55
+        ['rs:cyclops:4291', 56, 75],
+    ])('%s, level %i, has %i hitpoints and is of its level', (key, level, hitpoints) => {
+        const { cache, skills } = all[key];
+        expect(cache?.combat_level).toBe(level);
+        const stats = skills as Record<string, number>;
+        expect(stats.hitpoints).toBe(hitpoints);
+        expect(combatLevelOf({ ranged: 1, magic: 1, prayer: 1, ...stats } as never)).toBe(level);
+    });
+
+    it('leave Elvarg 80 hitpoints, which with her 70s make her level 83 (tip.it, 8 November 2006; OSRS)', () => {
+        const { skills, cache } = JSON.parse(readFileSync(join(IMPORTED, '..', 'dragons.json'), 'utf8'))['rs:elvarg'] as NpcServerConfig;
+        const { hitpoints, attack, strength, defence } = skills as Record<string, number>;
+        expect(hitpoints).toBe(80);
+        // Her Magic is not counted: by these three she is a fighter
+        expect(combatLevelOf({ hitpoints, attack, strength, defence, ranged: 1, magic: 1, prayer: 1 } as never)).toBe(cache?.combat_level);
+    });
+
+    it.each(['rs:ghost:104', 'rs:salarin_the_twisted'])('%s attacks first', key => {
+        expect(all[key].combat?.aggressive).toBe(true);
+    });
+
+    it.each([
+        'rs:dark_wizard:3242',
+        'rs:dark_wizard:3245',
+        'rs:banshee',
+        'rs:cockatrice',
+        'rs:crawling_hand',
+        'rs:cave_crawler',
+        'rs:afflicted',
+    ])('%s drops no energy potion, as none did in October 2006', key => {
+        expect(drops(key).length).toBeGreaterThan(5);
+        expect(drops(key).filter(item => item.includes('energy_potion'))).toEqual([]);
+    });
+
+    it('keep the bones Rag and Bone Man wishes for until that quest asks for them', () => {
+        const wished =
+            /^rs:(wolf|jackal|troll|zogre|rat|giant_rat|basilisk|mogre)_bone$|^rs:(ogre|dagannoth|bear)_ribs$|^rs:(giant_bat|bat|seagull|terrorbird|vulture)_wing$|^rs:ram_skull$/;
+        expect(
+            Object.keys(all)
+                .flatMap(drops)
+                .filter(item => wished.test(item)),
+        ).toEqual([]);
+    });
+
+    it("have the cave bug's herbs and runes, and the skeleton mage's bones", () => {
+        expect(drops('rs:cave_bug')).toEqual(expect.arrayContaining(['rs:grimy_guam', 'rs:nature_rune', 'rs:water_rune']));
+        expect(drops('rs:skeleton_mage')).toContain('rs:bones');
+    });
+});

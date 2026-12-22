@@ -14,7 +14,6 @@ const GRAPHIC = 252;
 const GRAPHIC_HEIGHT = 96;
 const ACCURACY = 1.15;
 const DAMAGE = 1.15;
-const NPC_BLOCK_DELAY = 20;
 
 const puncture = async (attacker: Player, target: Actor): Promise<void> => {
     attacker.playAnimation(ANIMATION);
@@ -24,7 +23,7 @@ const puncture = async (attacker: Player, target: Actor): Promise<void> => {
     for (let stab = 0; stab < 2; stab++) {
         queueHit(target, await resolveMelee(attacker, target, boosted));
     }
-    showBlock(target, NPC_BLOCK_DELAY);
+    showBlock(target);
 };
 
 registerSpecialAttack('rs:dragon_dagger', puncture);

@@ -1,0 +1,391 @@
+{
+    "rs:shop/ahoy_generalshop": {
+        "___source": "stock: Lost City 377's ahoy_generalshop (scripts/_unpack/727/all.inv:2582)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Port Phasmatys General Store",
+        "general_store": true,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:pot",
+                "amount": 100,
+                "restock": 15
+            },
+            {
+                "itemKey": "rs:bucket",
+                "amount": 100,
+                "restock": 15
+            },
+            {
+                "itemKey": "rs:shears",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:jug",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:chisel",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hammer",
+                "amount": 5,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/ahoy_akharanu_shop": {
+        "___source": "stock: Lost City 377's ahoy_akharanu_shop (scripts/_unpack/727/all.inv:2880); its name until 21 February 2019, by its change log",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Akharanu's Exotic Shop",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.55,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:bolt_rack",
+                "amount": 500,
+                "restock": 50
+            }
+        ]
+    },
+    "rs:shop/burgh_general_store": {
+        "___source": "stock: Lost City 377's burgh_general_store (scripts/_unpack/727/all.inv:4498)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Aurel's Supplies",
+        "general_store": true,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:bronze_axe",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:thin_snail",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:raw_mackerel",
+                "amount": 10,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/razmiregeneralstore": {
+        "___source": "stock: Lost City 377's razmiregeneralstore (scripts/_unpack/727/all.inv:2188)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Razmire General Store.",
+        "general_store": true,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:pot",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:jug",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:shears",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bucket",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:chisel",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hammer",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:olive_oil_3",
+                "amount": 150,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:vial:water",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:pot_of_flour",
+                "amount": 100,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:flamtaer_hammer",
+                "amount": 3,
+                "restock": 10
+            }
+        ]
+    },
+    "rs:shop/razmirebuildingstore": {
+        "___source": "stock: Lost City 377's razmirebuildingstore (scripts/_unpack/727/all.inv:2210)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Razmire Builders Merchants.",
+        "general_store": false,
+        "shop_sell_rate": 1.05,
+        "shop_buy_rate": 0.95,
+        "rate_modifier": 0.04,
+        "stock": [
+            {
+                "itemKey": "rs:plank",
+                "amount": 1000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:limestone_brick",
+                "amount": 1000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:swamp_paste",
+                "amount": 1000,
+                "restock": 10
+            }
+        ]
+    },
+    "rs:shop/mikeshop": {
+        "___source": "stock: Lost City 377's mikeshop (scripts/_unpack/727/all.inv:3944)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Dodgy Mike's Second Hand Clothing.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:pirate_boots",
+                "amount": 15,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:stripy_pirate_shirt",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:pirate_bandana",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:pirate_leggings",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:stripy_pirate_shirt:7122",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:pirate_bandana:7124",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:pirate_leggings:7126",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:stripy_pirate_shirt:7128",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:pirate_bandana:7130",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:pirate_leggings:7132",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:stripy_pirate_shirt:7134",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:pirate_bandana:7136",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:pirate_leggings:7138",
+                "amount": 10,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/joeshop": {
+        "___source": "stock: Lost City 377's joeshop (scripts/_unpack/727/all.inv:3916)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Harpoon Joe's House of 'Rum'.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:beer",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:braindeath_rum",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:wine",
+                "amount": 1,
+                "restock": 15000
+            },
+            {
+                "itemKey": "rs:stew",
+                "amount": 5,
+                "restock": 150
+            }
+        ]
+    },
+    "rs:shop/smithsshop": {
+        "___source": "stock: Lost City 377's smithsshop (scripts/_unpack/727/all.inv:3904)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Smithing Smith's Shop.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:bronze_scimitar",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:iron_scimitar",
+                "amount": 3,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:steel_scimitar",
+                "amount": 2,
+                "restock": 600
+            },
+            {
+                "itemKey": "rs:mithril_scimitar",
+                "amount": 1,
+                "restock": 4000
+            },
+            {
+                "itemKey": "rs:hammer",
+                "amount": 1,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/charleyshop": {
+        "___source": "stock: Lost City 377's charleyshop (scripts/_unpack/727/all.inv:3927)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Two Feet Charley's Fish Shop.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:raw_shrimp",
+                "amount": 10,
+                "restock": 300
+            },
+            {
+                "itemKey": "rs:raw_sardine",
+                "amount": 10,
+                "restock": 600
+            },
+            {
+                "itemKey": "rs:raw_herring",
+                "amount": 7,
+                "restock": 900
+            },
+            {
+                "itemKey": "rs:raw_mackerel",
+                "amount": 7,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:raw_cod",
+                "amount": 6,
+                "restock": 1100
+            },
+            {
+                "itemKey": "rs:raw_anchovies",
+                "amount": 5,
+                "restock": 1200
+            },
+            {
+                "itemKey": "rs:raw_tuna",
+                "amount": 4,
+                "restock": 2300
+            },
+            {
+                "itemKey": "rs:raw_lobster",
+                "amount": 2,
+                "restock": 2600
+            },
+            {
+                "itemKey": "rs:raw_bass",
+                "amount": 2,
+                "restock": 2700
+            },
+            {
+                "itemKey": "rs:raw_swordfish",
+                "amount": 1,
+                "restock": 2900
+            }
+        ]
+    }
+}

@@ -17,7 +17,6 @@ import { registerSpecialAttack } from '../core/specials';
 const ANIMATION = 3157;
 const GRAPHIC = 559;
 const MAX_TARGETS = 14;
-const NPC_BLOCK_DELAY = 20;
 
 const bystanders = (attacker: Player, target: Actor): Actor[] => {
     if (!inMultiwayArea(attacker.position)) {
@@ -34,7 +33,7 @@ const powerstab = async (attacker: Player, target: Actor): Promise<void> => {
     attacker.playGraphics({ id: GRAPHIC, delay: 0, height: 0 });
     for (const struck of [target, ...bystanders(attacker, target)]) {
         queueHit(struck, await resolveMelee(attacker, struck, playerMeleeRoll(attacker)));
-        showBlock(struck, NPC_BLOCK_DELAY);
+        showBlock(struck);
     }
 };
 

@@ -7,11 +7,13 @@ import { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { animationIds } from '@engine/world/config/animation-ids';
-import { objectIds } from '@engine/world/config/object-ids';
 import { soundIds } from '@engine/world/config/sound-ids';
 import { logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
 import { take } from 'rxjs/operators';
+
+/** Every spinning wheel in the 435 cache: the common one, Rellekka's and the elves'. */
+const WHEELS = ['rs:object/2644', 'rs:object/4309', 'rs:object/8748'];
 
 interface Spinnable {
     input: number | number[];
@@ -39,7 +41,7 @@ const bowString: Spinnable = {
     requiredLevel: 10,
 };
 const rootsCbowString: Spinnable = {
-    input: [gameId('rs:oak_roots'), gameId('rs:maple_roots'), gameId('rs:maple_roots'), gameId('rs:yew_roots')],
+    input: [gameId('rs:oak_roots'), gameId('rs:willow_roots'), gameId('rs:maple_roots'), gameId('rs:yew_roots')],
     output: gameId('rs:crossbow_string'),
     experience: 15,
     requiredLevel: 10,
@@ -202,7 +204,7 @@ export default (<ContentPlugin>{
     hooks: [
         {
             type: 'object_interaction',
-            objectIds: objectIds.spinningWheel,
+            objectIds: WHEELS,
             options: ['spin'],
             handler: openSpinningInterface,
             walkTo: true,

@@ -1,0 +1,32 @@
+[
+    {
+        "item": "rs:beer",
+        "spawn_x": 2517,
+        "spawn_y": 3378,
+        "respawn": 100
+    },
+    {
+        "item": "rs:beer",
+        "spawn_x": 2521,
+        "spawn_y": 3379,
+        "respawn": 100
+    },
+    {
+        "item": "rs:beer",
+        "spawn_x": 2525,
+        "spawn_y": 3365,
+        "respawn": 100
+    },
+    {
+        "item": "rs:rotten_apple",
+        "spawn_x": 2535,
+        "spawn_y": 3333,
+        "respawn": 100
+    },
+    {
+        "item": "rs:rotten_apple",
+        "spawn_x": 2549,
+        "spawn_y": 3332,
+        "respawn": 100
+    }
+]

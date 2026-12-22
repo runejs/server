@@ -26,6 +26,8 @@ import { npcStrategy } from './core/strategies/npc';
  * wiki's 18 at most as 2009scape rolls it (1 to 18), the hold 2009scape's 8 ticks. That the grab comes when the repel
  * would is assumed. A hole reaches for a player who arrives on its tile, not one already standing there when it came
  * back (no source settles it; otherwise a player without a helmet would be caught again as soon as they were let go).
+ * UNVERIFIED (MR-2): the grab's moment, its 8 ticks, its damage, and whom it reaches for. A recording of a player without
+ * a spiny helmet would settle all four.
  */
 
 const HOLE = 'rs:hole_in_the_wall';

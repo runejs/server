@@ -8,7 +8,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import { isPlayer } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
 import { inMultiwayArea } from '../areas';
-import { IN_COMBAT_TICKS, combatStateOf, isDying, underAttackBy } from '../combat-state';
+import { IN_COMBAT_TICKS, combatStateOf, flinchTicks, isDying, underAttackBy } from '../combat-state';
 import { BREATH_BACKS_OFF, BREATH_CLOSES_IN, breathe, breatheFromAfar, breathesThisTurn } from '../dragonfire';
 import { applySpellEffects, drainStat, isDrained } from '../effects';
 import { queueHit, showBlock } from '../hits';
@@ -35,11 +35,6 @@ const DEFAULT_NPC_SPEED = 4;
 const MAX_RANGE_BEYOND_WANDER = 2;
 
 /**
- * Client cycles between an NPC's arrow arriving and the player's block.
- */
-const BLOCK_DELAY = 20;
-
-/**
  * The height the launch graphic plays at over a shooting NPC.
  */
 const LAUNCH_HEIGHT = 96;
@@ -53,7 +48,7 @@ const SPENT_AMMUNITION_TICKS = 200;
 /**
  * The retaliation flinch: an NPC that is hit while idle swings back after half its attack rate.
  */
-export const retaliationDelay = (npc: Npc): number => Math.floor((npcDetailsOf(npc)?.offensiveStats?.speed || DEFAULT_NPC_SPEED) / 2);
+export const retaliationDelay = (npc: Npc): number => flinchTicks(npcDetailsOf(npc)?.offensiveStats?.speed || DEFAULT_NPC_SPEED);
 
 /**
  * The graphic over the NPC as it attacks, at its profile's height and delay: once a turn, however many its attack
@@ -66,13 +61,23 @@ const playLaunch = (npc: Npc, attack: NpcAttackConfig, profile: ProjectileProfil
 };
 
 /**
+ * A sound of an attack, for the player at one end of it or, given a radius, for everyone that near the tile it is made on.
+ */
+const playAttackSound = (at: Actor, hearer: Actor, sound: number | undefined, radius: number | undefined, clientDelay = 0): void => {
+    if (sound !== undefined && radius !== undefined) {
+        activeWorld.playLocationSound(at.position, at.instance.instanceId, sound, 1, radius, radius, clientDelay);
+    } else {
+        playFightSound([hearer], sound, clientDelay);
+    }
+};
+
+/**
  * The graphic and sound on the target as the attack lands, at the flight's end cycle: its impact on a hit, its miss
- * graphic and miss sound on a miss, when it has them.
+ * graphic and miss sound on a miss, when it has them. A hit's sound waits for the landing as a spell's does (recorded for
+ * Steelwill; Lost City 377's npc_spell_success, where 2004's had it at the cast).
  */
 const playLanding = (target: Actor, attack: NpcAttackConfig, accurate: boolean, landing: number, fallback?: number): void => {
-    if (!accurate) {
-        playFightSound([target], attack.missSound, landing);
-    }
+    playAttackSound(target, target, accurate ? attack.impactSound : attack.missSound, attack.impactSoundRadius, landing);
     const graphic = accurate ? attack.impact : (attack.missImpact ?? fallback);
     if (graphic !== undefined) {
         target.playGraphics({
@@ -121,7 +126,7 @@ const shoot = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Promise<
     }
     playLanding(target, attack, hit.accurate === true, landing);
     queueHit(target, hit);
-    showBlock(target, delay * 30 + BLOCK_DELAY);
+    showBlock(target, landing);
 };
 
 /**
@@ -154,10 +159,6 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
             }
             const hit = await resolveSwing(npc, target, withOwnHits(npcMagicRoll(npc, attack.maxHit ?? 0), attack), 'magic', delay);
             playLanding(target, attack, hit.accurate === true, landing, SPLASH_GRAPHIC);
-            // As 2004scape's npc_spell_success: its sound at once
-            if (hit.accurate) {
-                playFightSound([target], attack.impactSound);
-            }
             if (hit.accurate && attack.drains) {
                 // npc_stat_change_effect: one message however many stats it lowers
                 for (const drain of attack.drains) {
@@ -341,7 +342,7 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
             if (attack.type === 'magic') {
                 attacker.playAnimation(attack.animation ?? (animations.length > 0 ? animations[0] : CAST_ANIMATION));
                 // A cast's sounds are its spell's; an attack may name its own as well (Steelwill's cast, as captured)
-                playFightSound([target], attack.sound);
+                playAttackSound(npc, target, attack.sound, attack.soundRadius);
                 playLaunch(npc, attack, attack.projectile?.profile ?? SPELL, CAST_HEIGHT);
                 await Promise.all(areaTargets(npc, target, attack).map(each => castSpell(npc, each, attack)));
                 return;
@@ -370,7 +371,7 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
             } else if (animations.length > 0) {
                 attacker.playAnimation(animations[randomBetween(0, animations.length - 1)]);
             }
-            playFightSound([target], attack.sound ?? npcSoundsOf(npc).attack);
+            playAttackSound(npc, target, attack.sound ?? npcSoundsOf(npc).attack, attack.soundRadius);
             if (attack.type === 'ranged') {
                 playLaunch(npc, attack, rangedProfileOf(attack), LAUNCH_HEIGHT);
                 await Promise.all(areaTargets(npc, target, attack).map(each => shoot(npc, each, attack)));

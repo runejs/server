@@ -1,5 +1,5 @@
 {
-    "___source": "Lost City 377's skill_crafting (2004 behaviour carried over, ranked with 2004scape): gem cutting (levels, whole XP, the semi-precious gems' slip rates), battlestaves, stringing amulets (4 XP each), pottery (soft clay, the wheel and the oven, the oven's stat_random(180, 800)). The wheel's plant pot and pot lid (2005-06) are in its data but not its 2004 menu; they are offered here. Gem cutting: a cut every 2 ticks, the first a tick after the choice (OSRS recordings r227/cap1875, agility/cap1102). Leather (screen 154, Make 10/5/1) and glassblowing (screen 137, Make X/10/5/1) are the 435's own screens; the rows, levels and XP Lost City's, its unused weakqueue's three ticks between pieces (OSRS's pace). Studded leather is Lost City's (studded.struct); snakeskin (Tai Bwo Wannai Clean-Up, Aug 2005) and the silver casting screen's pieces past the symbols and sickle (438, in the 435 cache) take their levels, XP and counts from the OSRS wiki. Glass, leather, dragonhide and the wheel run at the recorded rhythm (batch.ts); glassblowing plays glassblowing (2724, delay 10) with each animation; the made-piece lines are the recorded lower-case ones (\"You make a leather body.\", \"a pair of leather chaps\", \"a lantern lens\"; the other chaps by the leather chaps), and the used-up reel comes after the piece's line.",
+    "___source": "Lost City 377's skill_crafting (2004 behaviour carried over, ranked with 2004scape): gem cutting (levels, whole XP, the semi-precious gems' slip rates), battlestaves, stringing amulets (4 XP each), pottery (soft clay, the wheel and the oven, the oven's stat_random(180, 800)). The wheel's plant pot and pot lid (2005-06) are in its data but not its 2004 menu; they are offered here. Gem cutting: a cut every 2 ticks, the first a tick after the choice (OSRS recordings r227/cap1875, agility/cap1102). Leather (screen 154, Make 10/5/1) and glassblowing (screen 137, Make X/10/5/1) are the 435's own screens; the rows, levels and XP Lost City's, its unused weakqueue's three ticks between pieces (OSRS's pace). Studded leather is Lost City's (studded.struct); snakeskin (Tai Bwo Wannai Clean-Up, Aug 2005) and the silver casting screen's pieces past the symbols and sickle (438, in the 435 cache) take their levels, XP and counts from the OSRS wiki. Glass, leather, dragonhide and the wheel run at the recorded rhythm (batch.ts); glassblowing plays glassblowing (2724, delay 10) with each animation; the made-piece lines are the recorded lower-case ones (\"You make a leather body.\", \"a pair of leather chaps\", \"a lantern lens\"; the other chaps by the leather chaps), and the used-up reel comes after the piece's line. The fishbowl's 42.5 XP is Tip.It's guide and calculator of October 2006 and OSRS's, against Lost City's 62.5.",
     "gems": [
         {
             "uncut": "rs:uncut_diamond",
@@ -470,7 +470,7 @@
             {
                 "product": "rs:fishbowl",
                 "level": 42,
-                "xp": 62.5,
+                "xp": 42.5,
                 "name": "a fishbowl"
             }
         ],
@@ -668,8 +668,7 @@
                 "placeholder": "rs:unnamed_1685"
             }
         ],
-        "amounts": ["X", 10, 5, 1],
-        "ticks": 3
+        "amounts": ["X", 10, 5, 1]
     },
     "studded": [
         {
@@ -718,7 +717,6 @@
             "step": 11
         },
         "amounts": ["X", 10, 5, 1],
-        "ticks": 3,
         "items": [
             {
                 "mould": "rs:holy_mould",
@@ -766,7 +764,9 @@
                 "count": 1,
                 "level": 25,
                 "xp": 55,
-                "name": "silvthrill rod"
+                "name": "silvthrill rod",
+                "with": ["rs:mithril_bar", "rs:sapphire"],
+                "___unverified": "UNVERIFIED (CR-1): without the mithril bar or the sapphire nothing is said, as no source has the line. The materials are Tip.It's (Oct 2006) and the OSRS wiki's. A 2006 video of a rod being cast would settle it."
             },
             {
                 "mould": "rs:demonic_sigil_mould",

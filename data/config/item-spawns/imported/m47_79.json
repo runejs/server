@@ -1,0 +1,46 @@
+[
+    {
+        "item": "rs:flash_powder",
+        "amount": 5,
+        "spawn_x": 3009,
+        "spawn_y": 5063,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:flash_powder",
+        "amount": 5,
+        "spawn_x": 3009,
+        "spawn_y": 5070,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:tiles",
+        "spawn_x": 3011,
+        "spawn_y": 5082,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:tiles:5570",
+        "spawn_x": 3013,
+        "spawn_y": 5090,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:tile:5568",
+        "spawn_x": 3018,
+        "spawn_y": 5080,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:tiles:5571",
+        "spawn_x": 3018,
+        "spawn_y": 5086,
+        "spawn_level": 1,
+        "respawn": 100
+    }
+]

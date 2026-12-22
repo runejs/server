@@ -1,0 +1,62 @@
+[
+    {
+        "npc": "rs:soldier",
+        "spawn_x": 2924,
+        "spawn_y": 4702,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bert",
+        "spawn_x": 2934,
+        "spawn_y": 4700,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard_captain",
+        "spawn_x": 2935,
+        "spawn_y": 4678,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bartender:739",
+        "spawn_x": 2940,
+        "spawn_y": 4678,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:watchtower_wizard",
+        "spawn_x": 2928,
+        "spawn_y": 4712,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:watchtower_wizard",
+        "spawn_x": 2928,
+        "spawn_y": 4717,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:watchtower_wizard",
+        "spawn_x": 2933,
+        "spawn_y": 4712,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:watchtower_wizard",
+        "spawn_x": 2933,
+        "spawn_y": 4716,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

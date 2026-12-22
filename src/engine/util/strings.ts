@@ -87,6 +87,10 @@ export function wrapText(text: string, maxWidth: number, font?: number | string)
                 currentTagIndex = currentLine.length + 1;
                 break;
             case '>':
+                if (currentTagIndex === -1) {
+                    // No tag is open: a sign like any other, which the client draws as one
+                    break;
+                }
                 hidden = true;
                 const currentTag = currentLine.substring(currentTagIndex, currentLine.length);
                 currentTagIndex = -1;
@@ -236,15 +240,13 @@ const VALID_CHARS = [
     '`',
 ];
 
+/** The name a client packs into a long, 37 to a character: exact to its full twelve, which a number's 53 bits are not. */
 export function longToString(nameLong: bigint): string {
-    let ac: string = '';
-    while (nameLong !== BigInt(0)) {
-        const l1 = nameLong;
-        nameLong = BigInt(nameLong) / BigInt(37);
-        ac += VALID_CHARS[parseInt(l1.toString()) - parseInt(nameLong.toString()) * 37];
+    let name = '';
+    for (let left = nameLong; left > 0n; left /= 37n) {
+        name = VALID_CHARS[Number(left % 37n)] + name;
     }
-
-    return ac.split('').reverse().join('');
+    return name;
 }
 
 export function stringToLong(s: string): bigint {

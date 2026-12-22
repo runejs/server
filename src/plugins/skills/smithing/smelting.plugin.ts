@@ -11,7 +11,8 @@ import { Skill } from '@engine/world/actor/skills';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { animationIds } from '@engine/world/config/animation-ids';
 import { soundIds } from '@engine/world/config/sound-ids';
-import { GOLD, IRON, furnaceIds, widgetButtonIds, widgetItems } from '@plugins/skills/smithing/smelting-constants';
+import { furnaceIds, furnacesToUse } from '@plugins/skills/smithing/furnaces';
+import { GOLD, IRON, STEEL, oreBars, widgetButtonIds, widgetItems } from '@plugins/skills/smithing/smelting-constants';
 import { take } from 'rxjs/operators';
 import type { Bar, Smeltable } from './smelting-types';
 
@@ -100,6 +101,7 @@ export const smelt = async (player: Player, smeltable: Smeltable, amount: number
 
     if (!questAllows(player, bar)) {
         // Awaiting a source (review NS-SM-2): the wording of this refusal is our own
+        // UNVERIFIED (CQ-14): the rule is the 435's own skill guide's; the words are ours. A video of the refusal would settle them.
         void player.sendMessage(`You need to complete ${questMap[bar.quest!]?.name ?? 'a quest'} to smelt blurite bars.`, true);
         return;
     }
@@ -255,6 +257,23 @@ export const smeltCannonballs: itemOnObjectActionHandler = async ({ player }) =>
     player.skills.addExp(Skill.SMITHING, CANNONBALL_XP);
 };
 
+/**
+ * An ore used on a furnace smelts one bar; coal, or iron with the coal and the level for it, makes steel.
+ *
+ * UNVERIFIED (SM-1): Lost City 377's `smelt_ore`, which is 2004's. Whether 2006 opened screen 311 here instead is unknown; a
+ * 2005-07 video of an ore used on a furnace would settle it.
+ */
+export const smeltOre: itemOnObjectActionHandler = async ({ player, item }) => {
+    const steel =
+        item.itemId === IRON.ingredients[0].itemId &&
+        hasMaterials(player, STEEL) &&
+        player.skills.hasLevel(Skill.SMITHING, STEEL.requiredLevel);
+    const bar = steel ? STEEL : oreBars.get(item.itemId);
+    if (bar) {
+        await smelt(player, { takesInput: false, count: 1, bar }, 1);
+    }
+};
+
 /** Elemental ore on any other furnace (Lost City 377's furnace use). */
 const elementalOre: itemOnObjectActionHandler = ({ player }) => {
     player.sendMessage('This furnace is not hot enough to smelt elemental ore.');
@@ -278,14 +297,21 @@ export default {
         } as ButtonActionHook,
         {
             type: 'item_on_object',
-            objectIds: furnaceIds,
+            objectIds: furnacesToUse,
+            itemIds: [...oreBars.keys()],
+            walkTo: true,
+            handler: smeltOre,
+        } as ItemOnObjectActionHook,
+        {
+            type: 'item_on_object',
+            objectIds: furnacesToUse,
             itemIds: 'rs:steel_bar',
             walkTo: true,
             handler: smeltCannonballs,
         } as ItemOnObjectActionHook,
         {
             type: 'item_on_object',
-            objectIds: furnaceIds,
+            objectIds: furnacesToUse,
             itemIds: 'rs:elemental_ore',
             walkTo: true,
             handler: elementalOre,

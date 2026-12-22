@@ -26,6 +26,7 @@ const keyLine = (status: KeyStatusValue): string => {
     if (status === KeyStatus.made) {
         return `I have duplicated a key, I need to get it from ${red('Leela')}`;
     }
+    // UNVERIFIED (CQ-15): the line struck once the key is collected is ours, as the other pieces are; no source shows it.
     if (status === KeyStatus.claimed) {
         return done(`I have duplicated a key, I need to get it from Leela`);
     }
