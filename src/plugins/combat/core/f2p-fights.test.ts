@@ -135,4 +135,20 @@ describe("the free players' monsters", () => {
         }
         expect(configOf('rs:duckling').combat?.aggressive).toBeFalsy();
     });
+
+    it.each(['rs:witch', 'rs:witch:177', 'rs:witch:3292'])('%s casts Weaken and Fire Strike, for up to 8', key => {
+        const { combat, skills } = configOf(key);
+        expect(combat?.type).toBe('magic');
+        expect(combat?.aggressive).toBeFalsy();
+        expect(combat?.attacks?.map(attack => (attack as { spell?: string }).spell)).toEqual(['rs:weaken', 'rs:fire_strike']);
+        expect(skills?.magic).toBe(30);
+    });
+
+    it("has Port Sarim's jailed mugger and Black Knight drop bones alone, and the mugger attack first", () => {
+        for (const key of ['rs:mugger:2697', 'rs:black_knight:2698']) {
+            expect(configOf(key).drop_table).toEqual([{ itemKey: 'rs:bones', frequency: 'always', amount: 1 }]);
+        }
+        expect(configOf('rs:mugger:2697').combat?.aggressive).toBe(true);
+        expect(configOf('rs:black_knight:2698').combat?.aggressive).toBeFalsy();
+    });
 });
