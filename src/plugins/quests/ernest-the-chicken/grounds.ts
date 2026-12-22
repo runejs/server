@@ -88,16 +88,20 @@ export const searchFountain: objectInteractionActionHandler = async ({ player })
     await say(player, Mood.confused, `... and a lot of piranhas! I can't get the gauge out.`);
 };
 
-/** The poisoned food poured in: the piranhas eat it and die, a line a tick (2009scape's pulse). */
+/** Something sprinkled on the water: Jagex's ernest_sprinkle. */
+// UNVERIFIED (CQ-26): that it is heard with the pour; the cache only names it. A video with its sound would settle it.
+const SPRINKLE_SOUND = 'rs:sound/ernest_sprinkle';
+
+/**
+ * The poisoned food poured in: the piranhas eat it and die, a line a tick (2009scape's pulse). Poured in again it says
+ * the same, as in Lost City 377 (quest_haunted.rs2).
+ */
 export const poisonedFoodOnFountain: itemOnObjectActionHandler = async ({ player }) => {
-    if (fountainPoisoned(player)) {
-        player.sendMessage('The piranhas are dead already.');
-        return;
-    }
     if (player.removeFirstItem(POISONED_FISH_FOOD) === -1) {
         return;
     }
     player.playAnimation(FOUNTAIN_ANIMATION);
+    player.playSound(SPRINKLE_SOUND);
     player.sendMessage('You pour the poisoned fish food into the fountain.');
     player.getQuest(QUEST_ID).metadata.fountainPoisoned = true;
     await player.delayManager.applyDelay(2);
@@ -108,11 +112,11 @@ export const poisonedFoodOnFountain: itemOnObjectActionHandler = async ({ player
 
 /**
  * Plain fish food feeds them (the OSRS wiki's transcript, its lines only; that the food is used up is a guess from
- * its "pour"). Once they are dead there is nothing left to feed, and the food is kept.
+ * its "pour"). Once they are dead it does nothing, as any food but the poisoned in Lost City 377.
  */
 export const fishFoodOnFountain: itemOnObjectActionHandler = async ({ player }) => {
     if (fountainPoisoned(player)) {
-        player.sendMessage('The piranhas are dead already.');
+        player.sendMessage('Nothing interesting happens.');
         return;
     }
     // UNVERIFIED (CQ-9): that the food is used up; the OSRS transcript has only the lines.
@@ -120,6 +124,7 @@ export const fishFoodOnFountain: itemOnObjectActionHandler = async ({ player }) 
         return;
     }
     player.playAnimation(FOUNTAIN_ANIMATION);
+    player.playSound(SPRINKLE_SOUND);
     player.sendMessage('You pour the fish food into the fountain.');
     await player.delayManager.applyDelay(2);
     player.sendMessage('The piranhas start eating the food...');
