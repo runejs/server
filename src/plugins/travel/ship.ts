@@ -29,6 +29,8 @@ export const Route = {
     PORT_SARIM_TO_KARAMJA: 5,
     KARAMJA_TO_PORT_SARIM: 6,
     BRIMHAVEN_TO_ARDOUGNE: 8,
+    CAIRN_ISLE_TO_PORT_KHAZARD: 10,
+    CAIRN_ISLE_TO_PORT_SARIM: 13,
 } as const;
 
 export interface Voyage {
@@ -39,6 +41,8 @@ export interface Voyage {
     destination: Position;
     /** The script's p_delay at sea, if not the Karamja boats' recorded nine ticks (p_delay(8)). */
     delay?: number;
+    /** What the player is told on arriving, if not that the ship arrives at the place. */
+    arrival?: string;
 }
 
 /**
@@ -66,25 +70,28 @@ const showTabs = (player: Player, shown: boolean): void => {
 };
 
 /**
- * Sails the player: `boarding` is the message as they board, after which they are at sea for p_delay(7) and arrive at
- * the voyage's destination.
+ * Sails the player: `boarding` is the message as they board, if there is one, after which they are at sea for p_delay(7)
+ * and arrive at the voyage's destination, having been told what `befell` them on the way.
  */
-export const setSail = async (player: Player, voyage: Voyage, boarding: string): Promise<void> => {
+export const setSail = async (player: Player, voyage: Voyage, boarding: string | null, befell: string[] = []): Promise<void> => {
     player.outgoingPackets.updateClientConfig(JOURNEY_VARP, voyage.route);
     player.interfaceState.openWidget(SHIP_JOURNEY, { slot: 'screen' });
     player.music.jingle(SAILING_JINGLE);
     showTabs(player, false);
-    player.sendMessage(boarding);
+    if (boarding) {
+        player.sendMessage(boarding);
+    }
     try {
         await player.delayManager.scriptDelay(voyage.delay ?? VOYAGE_DELAY);
     } catch {
         // The player left the world at sea; they log back in where they boarded
         return;
     }
+    befell.forEach(message => player.sendMessage(message));
     showTabs(player, true);
     player.interfaceState.closeAllSlots();
     player.teleport(voyage.destination);
-    await dialogue([player], [text => `The ship arrives at ${voyage.place}.`]);
+    await dialogue([player], [text => voyage.arrival ?? `The ship arrives at ${voyage.place}.`]);
 };
 
 /** Port Sarim's sailors' voyage, and the customs officer's back from Musa Point. */
