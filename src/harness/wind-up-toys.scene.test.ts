@@ -81,12 +81,12 @@ describe('the wind-up toys', () => {
         const roll = rng.randomBetween;
         turns = false;
         heading = EAST;
-        // Which way it goes (of four or eight) and whether it turns (one in four) are the scene's; the rest rolls as ever
+        // Which way it goes (of four or eight) and whether it turns (one in eight) are the scene's; the rest rolls as ever
         headings = jest.spyOn(rng, 'randomBetween').mockImplementation((low, high) => {
             if (low === 0 && (high === 3 || high === 7)) {
                 return heading;
             }
-            return low === 1 && high === 4 ? (turns ? 1 : 2) : roll(low, high);
+            return low === 1 && high === 8 ? (turns ? 1 : 2) : roll(low, high);
         });
         catches = jest.spyOn(odds, 'statRandom');
         said = jest.spyOn(self().outgoingPackets, 'chatboxMessage');

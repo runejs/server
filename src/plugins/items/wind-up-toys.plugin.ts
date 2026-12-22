@@ -17,7 +17,7 @@ import { giveOrDrop } from './give-or-drop';
  * The clockwork toys of 31 May 2006: wound up, let go and caught. Lines, sounds, the first step on the tick of the release,
  * the soldier's fall and what a doll leaves behind are recorded (OSRS 2598; a video of August 2007).
  *
- * UNVERIFIED (MF-54): the direction a toy sets off in, how the doll and the mouse turn (fitted to 102 recorded steps), and the
+ * UNVERIFIED (MF-54): the direction a toy sets off in, how the doll and the mouse turn (two dolls' 109 recorded steps, with 13 turns in the open), and the
  * soldier's and the mouse's time, which is the doll's. A recording of each let run to its end would settle them.
  *
  * UNVERIFIED (MF-55): the XP is the RuneScape wiki's of autumn 2007 and the odds are Jagex's of 2025. That only the owner
@@ -75,7 +75,7 @@ const Sound = { WIND: 989, CLOCKWORK: 941, FALL_OVER: 988 };
 const FALL_OVER = 3714;
 const RUNS_FOR_TICKS = 75;
 /** A doll or a mouse turns after one step in this many. */
-const TURNS_ONE_IN = 4;
+const TURNS_ONE_IN = 8;
 /** How long it lies where it stopped: as long as any dropped item. */
 const LIES_FOR_TICKS = 300;
 
