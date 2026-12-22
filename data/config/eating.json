@@ -1,4 +1,6 @@
 {
+    "___sourceLater": "Foods 2004scape has no row for: the OSRS wiki's lines and amounts, and OSRS recordings for the potato (cap1098), the topped potatoes (cap83, cap1863), the snail (cap1846) and gnome food's two lines at once (cap1768). refused is said instead of eating. effect is one of food-effects.ts. quick (gnome food) neither waits for the last bite nor holds up the next, nor an attack. {person} is man or woman.",
+    "___unverified": "UNVERIFIED (FO-2): a whole watermelon's refusal is the pineapple's line; the Gnome Restaurant's own battas, crunchies and bowls (9527 to 9553) are eaten as the ones they are named after; the sweets of 2005 heal nothing, as the wiki gives their line and no amount; the stuffed snake's dash. A recording or a 2005-07 video would settle them.",
     "___source": "2004scape's consume_messages.dbrow and consume.rs2. first and second are a food's two lines (null: none; absent: \"You eat the <name>.\" and nothing); healedFirst replaces first, and healed is the second line, when the food restored hitpoints (null: none; absent: \"It heals some health.\"); said speaks second aloud. ticks is how soon the next bite may follow, where it is not three.",
     "rs:cabbage": {
         "first": "You eat the cabbage. Yuck!",
@@ -176,5 +178,544 @@
     },
     "rs:cake:2": {
         "ticks": 3
+    },
+    "rs:monkey_nuts": {
+        "healed": null
+    },
+    "rs:monkey_bar": {
+        "healed": null
+    },
+    "rs:potato": {
+        "first": "You eat the potato. Yuck!",
+        "healed": "It heals some health anyway."
+    },
+    "rs:onion": {
+        "second": "It's always sad to see a grown {person} cry.",
+        "healed": "It makes your eyes water, but it does heal some health."
+    },
+    "rs:chopped_onion": {
+        "second": "It's always sad to see a grown {person} cry.",
+        "healed": "It makes your eyes water, but it does heal some health."
+    },
+    "rs:fat_snail_meat": {
+        "first": "You eat the cooked snail - ummm, slimy!"
+    },
+    "rs:white_pearl": {
+        "first": "You eat the White Pearl and spit out the seed when you're done. Mmm, tasty.",
+        "healed": null
+    },
+    "rs:giant_frog_legs": {
+        "first": "You eat the giant frog legs. They're a bit chewy.",
+        "healed": null
+    },
+    "rs:frog_spawn": {
+        "first": "You eat the frogspawn. Yuck."
+    },
+    "rs:spider_on_stick:6297": {
+        "first": "You eat the spider. Mmmm, crunchy!"
+    },
+    "rs:spider_on_shaft:6299": {
+        "first": "You eat the spider. Mmmm, crunchy!"
+    },
+    "rs:gout_tuber": {
+        "first": "You eat the tuber. Hmmm, peculiar taste! It heals some run energy.",
+        "healed": "It heals some health anyway."
+    },
+    "rs:red_banana": {
+        "first": "You eat the red banana. It's tastier than your average banana.",
+        "healed": null
+    },
+    "rs:sliced_red_banana": {
+        "first": "You eat the sliced red banana. Yum.",
+        "healed": null
+    },
+    "rs:tchiki_nut_paste": {
+        "first": "You eat the Tchiki monkey nut paste. It sticks to the roof of your mouth.",
+        "healed": null
+    },
+    "rs:stuffed_snake": {
+        "first": "You eat the stuffed snake-it's quite a meal! It tastes like chicken.",
+        "healed": null
+    },
+    "rs:locust_meat": {
+        "first": "Juices spurt into your mouth as you chew. It's tastier than you were expecting.",
+        "healed": null
+    },
+    "rs:mint_cake": {
+        "first": "Mmm ... minty. You feel energized!",
+        "healed": null
+    },
+    "rs:cooked_chicken": {
+        "first": "You eat the chicken. It tastes absolutely disgusting.",
+        "healed": null
+    },
+    "rs:blue_sweets": {
+        "first": "You eat the sweet. It is sticky with sugary goodness.",
+        "healed": null
+    },
+    "rs:deep_blue_sweets": {
+        "first": "You eat the sweet. It is sticky with sugary goodness.",
+        "healed": null
+    },
+    "rs:white_sweets": {
+        "first": "You eat the sweet. It is sticky with sugary goodness.",
+        "healed": null
+    },
+    "rs:purple_sweets": {
+        "first": "You eat the sweet. It is sticky with sugary goodness.",
+        "healed": null
+    },
+    "rs:red_sweets": {
+        "first": "You eat the sweet. It is sticky with sugary goodness.",
+        "healed": null
+    },
+    "rs:green_sweets": {
+        "first": "You eat the sweet. It is sticky with sugary goodness.",
+        "healed": null
+    },
+    "rs:pink_sweets": {
+        "first": "You eat the sweet. It is sticky with sugary goodness.",
+        "healed": null
+    },
+    "rs:black_mushroom": {
+        "first": "Eugh! It tastes horrible, and stains your fingers black.",
+        "healed": null
+    },
+    "rs:kebab": {
+        "effect": "kebab"
+    },
+    "rs:super_kebab": {
+        "effect": "super kebab"
+    },
+    "rs:ugthanki_kebab:1883": {
+        "effect": "bad ugthanki kebab"
+    },
+    "rs:nightshade": {
+        "effect": "nightshade"
+    },
+    "rs:cooked_karambwan:3146": {
+        "effect": "poor karambwan"
+    },
+    "rs:strange_fruit": {
+        "effect": "strange fruit"
+    },
+    "rs:pineapple": {
+        "refused": "You cant eat it whole; maybe you should cut it up."
+    },
+    "rs:watermelon": {
+        "refused": "You cant eat it whole; maybe you should cut it up."
+    },
+    "rs:rotten_apple": {
+        "refused": "Nothing interesting happens."
+    },
+    "rs:seaweed_sandwich": {
+        "refused": "You really, really do not want to eat that."
+    },
+    "rs:fishlike_thing": {
+        "refused": "It looks vile and smells even worse. You're not eating that!"
+    },
+    "rs:fishlike_thing:6206": {
+        "refused": "It looks vile and smells even worse. You're not eating that!"
+    },
+    "rs:equa_toad_s_legs": {
+        "first": "You eat the equa toad's legs. They're a bit chewy.",
+        "healed": null,
+        "quick": true
+    },
+    "rs:spicy_toad_s_legs": {
+        "first": "You eat the spicy toad's legs. They're a bit chewy.",
+        "healed": null,
+        "quick": true
+    },
+    "rs:seasoned_legs": {
+        "first": "You eat the seasoned toad's legs. They're a bit chewy.",
+        "healed": null,
+        "quick": true
+    },
+    "rs:spicy_worm": {
+        "first": "You eat the spicy worm. They're a bit chewy.",
+        "healed": null,
+        "quick": true
+    },
+    "rs:king_worm": {
+        "first": "You eat the king worm. They're a bit chewy.",
+        "healed": null,
+        "quick": true
+    },
+    "rs:odd_gnomebowl": {
+        "first": "You eat the gnomebowl.",
+        "second": "It tastes awful... yuck.",
+        "healed": null,
+        "quick": true
+    },
+    "rs:unfinished_bowl": {
+        "first": "You eat the gnomebowl.",
+        "second": "It doesn't taste right...",
+        "healed": null,
+        "quick": true
+    },
+    "rs:unfinished_bowl:2181": {
+        "first": "You eat the gnomebowl.",
+        "second": "It doesn't taste right...",
+        "healed": null,
+        "quick": true
+    },
+    "rs:unfinished_bowl:2183": {
+        "first": "You eat the gnomebowl.",
+        "second": "It doesn't taste right...",
+        "healed": null,
+        "quick": true
+    },
+    "rs:chocolate_bomb": {
+        "first": "You eat the chocolate bomb.",
+        "second": "It tastes great.",
+        "healed": "It tastes great and makes you feel much better.",
+        "quick": true
+    },
+    "rs:tangled_toad_s_legs": {
+        "first": "You eat the tangled toads legs.",
+        "second": "It tastes... slimy.",
+        "healed": "It tastes... slimy, but it heals some health.",
+        "quick": true
+    },
+    "rs:unfinished_bowl:2189": {
+        "first": "You eat the gnomebowl.",
+        "second": "It doesn't taste right...",
+        "healed": null,
+        "quick": true
+    },
+    "rs:worm_hole": {
+        "first": "You eat the worm hole.",
+        "second": "It tastes awful.",
+        "healed": "It tastes awful, but it heals little health.",
+        "quick": true
+    },
+    "rs:unfinished_bowl:2193": {
+        "first": "You eat the gnomebowl.",
+        "second": "It doesn't taste right...",
+        "healed": null,
+        "quick": true
+    },
+    "rs:veg_ball": {
+        "first": "You eat the veg ball.",
+        "second": "It tastes quite good.",
+        "healed": "It tastes quite good and makes you feel a bit better.",
+        "quick": true
+    },
+    "rs:odd_crunchies": {
+        "first": "You eat the crunchies.",
+        "second": "They taste awful... yuck.",
+        "healed": null,
+        "quick": true
+    },
+    "rs:unfinished_crunchy": {
+        "first": "You eat the crunchies.",
+        "second": "They don't taste right...",
+        "healed": null,
+        "quick": true
+    },
+    "rs:worm_crunchies": {
+        "first": "You eat the worm crunchies. They're somehow both very crunchy and very chewy.",
+        "healed": null,
+        "quick": true
+    },
+    "rs:unfinished_crunchy:2207": {
+        "first": "You eat the crunchies.",
+        "second": "They don't taste right...",
+        "healed": null,
+        "quick": true
+    },
+    "rs:chocchip_crunchies": {
+        "first": "You eat the choc chip crunchies.",
+        "second": "They're very tasty.",
+        "healed": "They're very tasty. They heal some health.",
+        "quick": true
+    },
+    "rs:unfinished_crunchy:2211": {
+        "first": "You eat the crunchies.",
+        "second": "They don't taste right...",
+        "healed": null,
+        "quick": true
+    },
+    "rs:spicy_crunchies": {
+        "first": "You eat the spicy crunchies.",
+        "second": "They taste great.",
+        "healed": "They taste great, you feel much better.",
+        "quick": true
+    },
+    "rs:unfinished_crunchy:2215": {
+        "first": "You eat the crunchies.",
+        "second": "They don't taste right...",
+        "healed": null,
+        "quick": true
+    },
+    "rs:toad_crunchies": {
+        "first": "You eat the toad crunchies.",
+        "second": "They certainly taste... unique.",
+        "healed": "They certainly taste... unique. They heal some health.",
+        "quick": true
+    },
+    "rs:premade_w_m_batta": {
+        "second": "It's a bit chewy.",
+        "healed": "It's a bit chewy, but it heals some health.",
+        "quick": true
+    },
+    "rs:premade_t_d_batta": {
+        "second": "It's a bit chewy.",
+        "healed": "It's a bit chewy, but it heals some health.",
+        "quick": true
+    },
+    "rs:premade_c_plus_t_batta": {
+        "first": "You eat the cheese and tomato batta.",
+        "second": "It tastes quite good.",
+        "healed": "It tastes quite good and makes you feel a bit better.",
+        "quick": true
+    },
+    "rs:premade_fr_t_batta": {
+        "second": "It tastes pretty good.",
+        "healed": "It tastes pretty good and makes you feel a bit better.",
+        "quick": true
+    },
+    "rs:premade_veg_batta": {
+        "second": "It tastes pretty good.",
+        "healed": "It tastes pretty good and makes you feel a bit better.",
+        "quick": true
+    },
+    "rs:premade_choc_bomb": {
+        "first": "You eat the chocolate bomb.",
+        "second": "It tastes great.",
+        "healed": "It tastes great and makes you feel much better.",
+        "quick": true
+    },
+    "rs:premade_ttl": {
+        "first": "You eat the tangled toads legs.",
+        "second": "It tastes... slimy.",
+        "healed": "It tastes... slimy, but it heals some health.",
+        "quick": true
+    },
+    "rs:premade_worm_hole": {
+        "first": "You eat the worm hole.",
+        "second": "It tastes awful.",
+        "healed": "It tastes awful, but it heals little health.",
+        "quick": true
+    },
+    "rs:premade_veg_ball": {
+        "first": "You eat the veg ball.",
+        "second": "It tastes quite good.",
+        "healed": "It tastes quite good and makes you feel a bit better.",
+        "quick": true
+    },
+    "rs:premade_w_m_crun": {
+        "first": "You eat the worm crunchies. They're somehow both very crunchy and very chewy.",
+        "healed": null,
+        "quick": true
+    },
+    "rs:premade_ch_crunch": {
+        "first": "You eat the choc chip crunchies.",
+        "second": "They're very tasty.",
+        "healed": "They're very tasty. They heal some health.",
+        "quick": true
+    },
+    "rs:premade_s_y_crunch": {
+        "first": "You eat the spicy crunchies.",
+        "second": "They taste great.",
+        "healed": "They taste great, you feel much better.",
+        "quick": true
+    },
+    "rs:premade_t_d_crunch": {
+        "first": "You eat the toad crunchies.",
+        "second": "They certainly taste... unique.",
+        "healed": "They certainly taste... unique. They heal some health.",
+        "quick": true
+    },
+    "rs:odd_batta": {
+        "first": "You eat the batta.",
+        "second": "It tastes awful... yuck.",
+        "healed": null,
+        "quick": true
+    },
+    "rs:unfinished_batta": {
+        "first": "You eat the batta.",
+        "second": "It doesn't taste right...",
+        "healed": null,
+        "quick": true
+    },
+    "rs:worm_batta": {
+        "second": "It's a bit chewy.",
+        "healed": "It's a bit chewy, but it heals some health.",
+        "quick": true
+    },
+    "rs:toad_batta": {
+        "second": "It's a bit chewy.",
+        "healed": "It's a bit chewy, but it heals some health.",
+        "quick": true
+    },
+    "rs:unfinished_batta:2257": {
+        "first": "You eat the batta.",
+        "second": "It doesn't taste right...",
+        "healed": null,
+        "quick": true
+    },
+    "rs:cheese_plus_tom_batta": {
+        "first": "You eat the cheese and tomato batta.",
+        "second": "It tastes quite good.",
+        "healed": "It tastes quite good and makes you feel a bit better.",
+        "quick": true
+    },
+    "rs:unfinished_batta:2261": {
+        "first": "You eat the batta.",
+        "second": "It doesn't taste right...",
+        "healed": null,
+        "quick": true
+    },
+    "rs:unfinished_batta:2263": {
+        "first": "You eat the batta.",
+        "second": "It doesn't taste right...",
+        "healed": null,
+        "quick": true
+    },
+    "rs:unfinished_batta:2265": {
+        "first": "You eat the batta.",
+        "second": "It doesn't taste right...",
+        "healed": null,
+        "quick": true
+    },
+    "rs:unfinished_batta:2267": {
+        "first": "You eat the batta.",
+        "second": "It doesn't taste right...",
+        "healed": null,
+        "quick": true
+    },
+    "rs:unfinished_batta:2269": {
+        "first": "You eat the batta.",
+        "second": "It doesn't taste right...",
+        "healed": null,
+        "quick": true
+    },
+    "rs:unfinished_batta:2271": {
+        "first": "You eat the batta.",
+        "second": "It doesn't taste right...",
+        "healed": null,
+        "quick": true
+    },
+    "rs:unfinished_batta:2273": {
+        "first": "You eat the batta.",
+        "second": "It doesn't taste right...",
+        "healed": null,
+        "quick": true
+    },
+    "rs:unfinished_batta:2275": {
+        "first": "You eat the batta.",
+        "second": "It doesn't taste right...",
+        "healed": null,
+        "quick": true
+    },
+    "rs:fruit_batta": {
+        "second": "It tastes pretty good.",
+        "healed": "It tastes pretty good and makes you feel a bit better.",
+        "quick": true
+    },
+    "rs:unfinished_batta:2279": {
+        "first": "You eat the batta.",
+        "second": "It doesn't taste right...",
+        "healed": null,
+        "quick": true
+    },
+    "rs:vegetable_batta": {
+        "second": "It tastes pretty good.",
+        "healed": "It tastes pretty good and makes you feel a bit better.",
+        "quick": true
+    },
+    "rs:cabbage:1967": {
+        "first": "You eat the cabbage.",
+        "second": "It seems to taste nicer than normal."
+    },
+    "rs:toads_legs": {
+        "first": "You eat the toad's legs. They're a bit chewy.",
+        "healed": null,
+        "quick": true
+    },
+    "rs:jangerberries": {
+        "second": "They taste very bitter.",
+        "healed": null
+    },
+    "rs:fruit_batta:9527": {
+        "second": "It tastes pretty good.",
+        "healed": "It tastes pretty good and makes you feel a bit better.",
+        "quick": true
+    },
+    "rs:toad_batta:9529": {
+        "second": "It's a bit chewy.",
+        "healed": "It's a bit chewy, but it heals some health.",
+        "quick": true
+    },
+    "rs:worm_batta:9531": {
+        "second": "It's a bit chewy.",
+        "healed": "It's a bit chewy, but it heals some health.",
+        "quick": true
+    },
+    "rs:vegetable_batta:9533": {
+        "second": "It tastes pretty good.",
+        "healed": "It tastes pretty good and makes you feel a bit better.",
+        "quick": true
+    },
+    "rs:cheese_plus_tom_batta:9535": {
+        "first": "You eat the cheese and tomato batta.",
+        "second": "It tastes quite good.",
+        "healed": "It tastes quite good and makes you feel a bit better.",
+        "quick": true
+    },
+    "rs:toad_crunchies:9538": {
+        "first": "You eat the toad crunchies.",
+        "second": "They certainly taste... unique.",
+        "healed": "They certainly taste... unique. They heal some health.",
+        "quick": true
+    },
+    "rs:spicy_crunchies:9540": {
+        "first": "You eat the spicy crunchies.",
+        "second": "They taste great.",
+        "healed": "They taste great, you feel much better.",
+        "quick": true
+    },
+    "rs:worm_crunchies:9542": {
+        "first": "You eat the worm crunchies. They're somehow both very crunchy and very chewy.",
+        "healed": null,
+        "quick": true
+    },
+    "rs:chocchip_crunchies:9544": {
+        "first": "You eat the choc chip crunchies.",
+        "second": "They're very tasty.",
+        "healed": "They're very tasty. They heal some health.",
+        "quick": true
+    },
+    "rs:worm_hole:9547": {
+        "first": "You eat the worm hole.",
+        "second": "It tastes awful.",
+        "healed": "It tastes awful, but it heals little health.",
+        "quick": true
+    },
+    "rs:veg_ball:9549": {
+        "first": "You eat the veg ball.",
+        "second": "It tastes quite good.",
+        "healed": "It tastes quite good and makes you feel a bit better.",
+        "quick": true
+    },
+    "rs:tangled_toad_s_legs:9551": {
+        "first": "You eat the tangled toads legs.",
+        "second": "It tastes... slimy.",
+        "healed": "It tastes... slimy, but it heals some health.",
+        "quick": true
+    },
+    "rs:chocolate_bomb:9553": {
+        "first": "You eat the chocolate bomb.",
+        "second": "It tastes great.",
+        "healed": "It tastes great and makes you feel much better.",
+        "quick": true
+    },
+    "rs:baked_potato_with_butter_and_cheese": {
+        "first": "You eat a baked potato with butter and cheese."
+    },
+    "rs:baked_potato_with_mushroom_and_onion": {
+        "first": "You eat a baked potato with mushroom and onion."
     }
 }

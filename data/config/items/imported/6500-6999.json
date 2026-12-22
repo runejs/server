@@ -8454,6 +8454,14 @@
         }
     },
     "rs:choc_ice": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 7
+                }
+            }
+        },
         "cache": {
             "name": "Choc-ice",
             "value": 30,
@@ -11050,6 +11058,14 @@
         }
     },
     "rs:peach": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 8
+                }
+            }
+        },
         "cache": {
             "name": "Peach",
             "members": true,
@@ -13030,6 +13046,14 @@
         }
     },
     "rs:baguette": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 6
+                }
+            }
+        },
         "cache": {
             "name": "Baguette",
             "value": 25,
@@ -13051,6 +13075,14 @@
         }
     },
     "rs:triangle_sandwich": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 6
+                }
+            }
+        },
         "cache": {
             "name": "Triangle sandwich",
             "value": 25,
@@ -13073,6 +13105,14 @@
         }
     },
     "rs:roll": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 6
+                }
+            }
+        },
         "cache": {
             "name": "Roll",
             "value": 25,
@@ -13106,6 +13146,14 @@
         }
     },
     "rs:square_sandwich": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 6
+                }
+            }
+        },
         "cache": {
             "name": "Square sandwich",
             "value": 25,

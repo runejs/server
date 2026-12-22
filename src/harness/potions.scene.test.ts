@@ -1,3 +1,4 @@
+import { drainCurrentStat } from '@plugins/combat/core/effects';
 import { STAT_BOOST_DECAY_TICKS } from '@plugins/combat/core/regeneration';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
@@ -146,5 +147,77 @@ describe('a dose of energy potion', () => {
     it('gives back a tenth of full run energy and leaves three doses', () => {
         expect(scene.truth().player.runEnergy).toBe(60);
         expect(scene.world.findPlayer(scene.username)!.inventory.items[0]?.itemId).toBe(ENERGY_POTION_3);
+    });
+});
+
+describe('the potions for the other skills', () => {
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+    const self = () => scene.world.findPlayer(scene.username)!;
+    const ids = () => self().inventory.items.flatMap(item => (item ? [item.itemId] : []));
+    const said = async () => (await player.look(0)).chat.map(line => line.text);
+    const give = async (...items: number[]) => {
+        self().inventory.clear();
+        items.forEach(item => self().giveItem(item));
+        await player.openTab(3);
+        await time.advance(1);
+    };
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 26 });
+        scene.placePlayer({ at: PLAYER, runEnergy: 50, skills: { fishing: 50, agility: 50, mining: 50, herblore: 50 } });
+        ({ player, time } = await scene.begin());
+        await time.advance(2);
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it.each([
+        ['fishing', 151, 153, 'You drink some of your fishing potion.'],
+        ['agility', 3034, 3036, 'You drink some of your agility potion.'],
+    ] as const)('raises %s by three', async (skill, potion, left, line) => {
+        await give(potion);
+        await player.click('item:0', 'Drink');
+        await time.advance(2);
+        expect(self().skills.getLevel(skill)).toBe(53);
+        expect(ids()).toEqual([left]);
+        expect(await said()).toContain(line);
+    });
+
+    it('gives back a fifth of full run energy with a super energy', async () => {
+        await give(3018);
+        const before = self().runEnergy;
+        await player.click('item:0', 'Drink');
+        await time.advance(2);
+        expect(self().runEnergy - before).toBeGreaterThanOrEqual(2000);
+        expect(ids()).toEqual([3020]);
+        expect(await said()).toContain('You drink some of your super energy potion.');
+    });
+
+    it('combines and empties them like the rest', async () => {
+        await give(153, 155);
+        await player.click('item:1', 'Use');
+        await time.advance(1);
+        await player.click('item:0', (await player.menuFor('item:0')).menu.find(each => each.option.startsWith('Use'))!.option);
+        await time.advance(2);
+        expect(ids().sort()).toEqual([151, 229]);
+        await player.click(`item:${self().inventory.findIndex(151)}`, 'Empty');
+        await time.advance(2);
+        expect(ids()).toEqual([229, 229]);
+    });
+
+    it('restores the skills that are not for fighting with a super restore', async () => {
+        for (const skill of ['mining', 'herblore'] as const) {
+            self().skills.setLevel(skill, 50);
+            drainCurrentStat(self(), skill, 30, 0);
+        }
+        await give(3026);
+        await player.click('item:0', 'Drink');
+        await time.advance(2);
+        // 8 and a quarter of 50
+        expect([self().skills.getLevel('mining'), self().skills.getLevel('herblore')]).toEqual([40, 40]);
     });
 });
