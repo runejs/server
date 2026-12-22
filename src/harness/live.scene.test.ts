@@ -54,13 +54,19 @@ describe('a live client on a real-time server with an admin channel', () => {
     });
 
     describe('advance(3)', () => {
-        it('waits for exactly three server ticks', () => {
-            expect(advanced.tick - tickBefore).toBe(3);
+        // The server ticks on its own timer: it may tick once between the tick read before the call and the call's
+        // arrival (more often on a loaded machine), so the window measured from that read is three ticks or four
+        const elapsed = () => advanced.tick - tickBefore;
+
+        it('waits for three server ticks, give or take the one a real-time server may take before the call lands', () => {
+            expect(elapsed()).toBeGreaterThanOrEqual(3);
+            expect(elapsed()).toBeLessThanOrEqual(4);
         });
 
-        it('sees the two sync updates of every tick', () => {
+        it('sees the sync update of every tick it waited', () => {
             const syncs = advanced.observations.filter(o => o.type === 'message.UpdatePlayers').length;
-            expect(syncs).toBe(3);
+            expect(syncs).toBeGreaterThanOrEqual(3);
+            expect(syncs).toBeLessThanOrEqual(elapsed());
         });
 
         it('tags observations with ticks inside the window', () => {

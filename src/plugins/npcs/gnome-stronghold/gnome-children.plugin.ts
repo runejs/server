@@ -1,16 +1,18 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { randomBetween } from '@engine/util/rng';
-import { type DialogueTree, dialogue } from '@engine/world/actor/dialogue';
+import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
+import { giveOrDrop } from '@plugins/quests/romeo-and-juliet/stages';
 
 /**
  * The Gnome Stronghold's children: green with a hat (159), blue (160) and green (161). Each says hello and gets one of
  * thirteen conversations at random, from the OSRS wiki's Transcript:Gnome child (rev 15082429), which Lost City 377's
  * gnomes.rs2 (289's) matches but in these: the hatted child's "Nice weather" talk, which the script lists but its
- * random pick (1-12 of 13) never reaches; the praying blue child, who says no "Maybe." after; and the blue child's worm,
- * shown in the item box and not given (the transcript's worm is unobtainable; the script gives a king worm:
- * needs-source). The moods, and the boxes the transcript only describes, are the script's.
+ * random pick (1-12 of 13) never reaches; and the praying blue child, who says no "Maybe." after. The blue child's worm: the
+ * item box shows the worm (943, never obtainable) and the player gets a king worm, as gnomes.rs2 and 2009scape have
+ * it and the OSRS wiki's Worm page says (research NS-41). The moods, and the boxes the transcript only describes, are
+ * the script's.
  */
 type MoodId = (typeof Mood)[keyof typeof Mood];
 const npc = (mood: MoodId, text: string) => child => [mood, text];
@@ -75,7 +77,7 @@ const WITH_HAT: DialogueTree[] = [
     ],
 ];
 
-const BLUE: DialogueTree[] = [
+const BLUE = (player: Player): DialogueTree[] => [
     [npc(Mood.happy, `She loves me!`), me(Mood.bored, `Really.`), npc(Mood.happy, `She does I tell you. She really loves me!`)],
     [
         npc(Mood.sad, `Hello.`),
@@ -105,6 +107,7 @@ const BLUE: DialogueTree[] = [
         npc(Mood.happy, `Hello, would you like a worm?`),
         me(Mood.confused, `Erm... OK.`),
         item => ['rs:worm', `The gnome gives you a worm`],
+        execute(() => giveOrDrop(player, 'rs:king_worm', player.position)),
         me(Mood.happy, `Thanks.`),
         npc(Mood.neutral, `In the gnome village those who are needy receive what they need, and those who are able give what they can.`),
     ],
@@ -220,10 +223,7 @@ export default {
             'rs:gnome_child',
             talk('Hello.', () => WITH_HAT),
         ),
-        hook(
-            'rs:gnome_child:160',
-            talk('Hi.', () => BLUE),
-        ),
+        hook('rs:gnome_child:160', talk('Hi.', BLUE)),
         hook('rs:gnome_child:161', talk('Hi there.', GREEN)),
     ],
 };

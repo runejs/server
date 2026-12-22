@@ -118,13 +118,6 @@ export type PlayerMetadata = {
     lastSpawnedScenery: LandscapeObject;
 
     /**
-     * The world tick on which the player last lit a fire.
-     *
-     * Used to prevent the player from lighting fires too quickly.
-     */
-    lastFireTick: number;
-
-    /**
      * The ID of the player's currently open skill guide.
      */
     activeSkillGuide: number;

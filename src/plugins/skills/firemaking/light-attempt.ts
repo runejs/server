@@ -1,65 +1,73 @@
+import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
-import { animationIds } from '@engine/world/config/animation-ids';
-import { soundIds } from '@engine/world/config/sound-ids';
 import type { WorldItem } from '@engine/world/items/world-item';
-import { canLight } from './chance';
-import { FIREMAKING_LOGS } from './data';
-import { lightFire } from './light-fire';
+import { Position } from '@engine/world/position';
+import { statRandom } from '@engine/world/skill-util/stat-random';
+import { lightFire, stepOffTheLogs } from './light-fire';
+import type { Burnable } from './types';
+
+/** human_createfire, with tinderbox_strike: each attempt at the logs. */
+const CREATE_FIRE = 733;
+const TINDERBOX_STRIKE = 'rs:sound/tinderbox_strike';
+/** Lost City's stat_random(firemaking, 64, 512). */
+const ROLL_LOW = 64;
+const ROLL_HIGH = 512;
+/** The first roll three ticks after the first attempt, then one every four; the next logs no sooner than four after. */
+const FIRST_ROLL_TICKS = 3;
+const ROLL_EVERY_TICKS = 4;
 
 /**
- * How many ticks of rubbing pass before the first roll can succeed.
- *
- * TODO (jameskmonger) reconsider this, is there a minimum tick count? The OSRS wiki implies that there isn't:
- *      https://oldschool.runescape.wiki/w/Firemaking#Success_chance
+ * Lost City's %action_delay: the world tick the player's next roll falls on. A player who lights the next logs before it
+ * comes rolls on it without a new attempt ("the fire will start burning before the player even attempts to light it").
  */
-const MINIMUM_ATTEMPT_TICKS = 10;
-const ANIMATION_EVERY_TICKS = 12;
-const SOUND_EVERY_TICKS = 4;
-/**
- * Once the tinderbox catches, the player is held for this long before the fire is lit and they step aside.
- */
-const CATCH_TICKS = 3;
+const nextRoll = new WeakMap<Player, number>();
 
-/**
- * Rubs the tinderbox on a log on the ground until it catches, then lights the fire.
- *
- * Every tick rolls for success once the minimum has passed. The attempt is a weak script, so the player walking
- * off or starting something else ends it; once the tinderbox has caught the player is delayed and cannot.
- */
-export const attemptToLight = async (player: Player, log: WorldItem): Promise<void> => {
-    const logInfo = FIREMAKING_LOGS.find(l => l.logItem.gameId === log.itemId);
-    if (!logInfo) {
-        throw new Error(`Invalid firemaking log item id: ${log.itemId}`);
+const strike = (player: Player): void => {
+    player.playAnimation(CREATE_FIRE);
+    player.playSound(TINDERBOX_STRIKE);
+};
+
+/** One tick, or false when the player walks off or starts something else. */
+const tick = async (player: Player): Promise<boolean> => {
+    try {
+        await player.tickQueue.requestTicks({ ticks: 1, type: QueueType.WEAK });
+        return true;
+    } catch {
+        return false;
     }
+};
 
-    for (let tick = 0; ; tick++) {
+/**
+ * Lost City 377's light_logs: an attempt at logs on the ground, rolling until they catch, the logs are gone, or the
+ * player does something else. On a catch the XP comes and the player steps off; a tick on the fire is lit (recorded).
+ */
+export const attemptToLight = async (player: Player, log: WorldItem, burnable: Burnable): Promise<void> => {
+    const tile = new Position(log.position.x, log.position.y, log.position.level);
+    if ((nextRoll.get(player) ?? -1) < activeWorld.currentTick) {
+        strike(player);
+        player.sendMessage('You attempt to light the logs.');
+        nextRoll.set(player, activeWorld.currentTick + FIRST_ROLL_TICKS);
+    }
+    for (;;) {
+        while (activeWorld.currentTick < nextRoll.get(player)!) {
+            if (!(await tick(player))) {
+                return;
+            }
+        }
         if (log.removed) {
-            player.stopAnimation();
+            player.playAnimation(null);
             return;
         }
-
-        if (tick % ANIMATION_EVERY_TICKS === 0) {
-            player.playAnimation(animationIds.lightingFire);
-        }
-
-        if (tick > MINIMUM_ATTEMPT_TICKS && canLight(logInfo.requiredLevel, player.skills.firemaking.level)) {
+        nextRoll.set(player, activeWorld.currentTick + ROLL_EVERY_TICKS);
+        if (statRandom(player.skills.getLevel('firemaking'), ROLL_LOW, ROLL_HIGH)) {
             break;
         }
-
-        if (tick % SOUND_EVERY_TICKS === 0) {
-            player.playSound(soundIds.lightingFire);
-        }
-
-        try {
-            await player.tickQueue.requestTicks({ ticks: 1, type: QueueType.WEAK });
-        } catch {
-            player.stopAnimation();
-            return;
-        }
+        strike(player);
     }
-
-    player.playSound(soundIds.fireLit);
-    await player.delayManager.applyDelay(CATCH_TICKS);
-    lightFire(player, player.position, log, logInfo.experienceGained);
+    player.instance.despawnWorldItem(log);
+    player.skills.addExp('firemaking', burnable.experienceGained);
+    stepOffTheLogs(player);
+    await activeWorld.ticks(1);
+    lightFire(player, tile);
 };

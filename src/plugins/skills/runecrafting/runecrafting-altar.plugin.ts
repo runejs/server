@@ -2,6 +2,7 @@ import type { ItemOnObjectAction, itemOnObjectActionHandler } from '@engine/acti
 import type { ObjectInteractionAction, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
+import { randomBetween } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Item } from '@engine/world/items/item';
 import type { Position } from '@engine/world/position';
@@ -28,28 +29,17 @@ const enterAltar: itemOnObjectActionHandler = (details: ItemOnObjectAction) => {
         return;
     }
 
-    if (item.itemId === gameId('rs:elemental_talisman')) {
-        if (
-            rune.talisman.id === gameId('rs:air_talisman') ||
-            rune.talisman.id === gameId('rs:water_talisman') ||
-            rune.talisman.id === gameId('rs:earth_talisman') ||
-            rune.talisman.id === gameId('rs:fire_talisman')
-        ) {
-            void finishEnterAltar(player, item, altar);
-            return;
-        }
-    }
-
-    // Wrong talisman.
-    if (item.itemId !== rune.talisman.id) {
+    // Every ruins has its talisman; the elemental talisman also opens the four elements' (OSRS wiki: Elemental talisman)
+    const talismanId = rune.talisman?.id;
+    const elemental = [gameId('rs:air_talisman'), gameId('rs:water_talisman'), gameId('rs:earth_talisman'), gameId('rs:fire_talisman')];
+    const fits =
+        item.itemId === talismanId ||
+        (item.itemId === gameId('rs:elemental_talisman') && talismanId !== undefined && elemental.includes(talismanId));
+    if (!fits) {
         player.sendMessage('Nothing interesting happens.');
         return;
     }
-
-    // Correct talisman.
-    if (item.itemId === rune.talisman.id) {
-        void finishEnterAltar(player, item, altar);
-    }
+    void finishEnterAltar(player, item, altar);
 };
 
 /** A ruins or portal teleport's sound: teleport_all, once (OSRS recordings 90, 1858 and 1549). */
@@ -60,7 +50,7 @@ const HOLD_TALISMAN_ANIMATION = 827;
 const TALISMAN_TELEPORT_TICKS = 2;
 const FORCE_MESSAGE = 'You feel a powerful force take hold of you...';
 
-const anyOf = (positions: Position[]): Position => positions[Math.floor(Math.random() * positions.length)];
+const anyOf = (positions: Position[]): Position => positions[randomBetween(0, positions.length - 1)];
 
 async function finishEnterAltar(player: Player, item: Item, altar: RunecraftingAltar): Promise<void> {
     const talisman = findItem(item.itemId);

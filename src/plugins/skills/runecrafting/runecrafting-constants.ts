@@ -175,6 +175,7 @@ export const altars: Map<string, RunecraftingAltar> = new Map<string, Runecrafti
         'air',
         {
             entranceId: 2452,
+            ruins: new Position(2985, 3292, 0),
             craftingId: 2478,
             portalId: 2465,
             entrances: [new Position(2841, 4830, 0)],
@@ -185,6 +186,7 @@ export const altars: Map<string, RunecraftingAltar> = new Map<string, Runecrafti
         'mind',
         {
             entranceId: 2453,
+            ruins: new Position(2982, 3514, 0),
             craftingId: 2479,
             portalId: 2466,
             entrances: [new Position(2793, 4829, 0)],
@@ -195,6 +197,7 @@ export const altars: Map<string, RunecraftingAltar> = new Map<string, Runecrafti
         'water',
         {
             entranceId: 2454,
+            ruins: new Position(3185, 3165, 0),
             craftingId: 2480,
             portalId: 2467,
             entrances: [new Position(2725, 4832, 0)],
@@ -205,6 +208,7 @@ export const altars: Map<string, RunecraftingAltar> = new Map<string, Runecrafti
         'earth',
         {
             entranceId: 2455,
+            ruins: new Position(3306, 3474, 0),
             craftingId: 2481,
             portalId: 2468,
             entrances: [new Position(2657, 4830, 0)],
@@ -215,6 +219,7 @@ export const altars: Map<string, RunecraftingAltar> = new Map<string, Runecrafti
         'fire',
         {
             entranceId: 2456,
+            ruins: new Position(3313, 3255, 0),
             craftingId: 2482,
             portalId: 2469,
             entrances: [new Position(2576, 4848, 0)],
@@ -225,6 +230,7 @@ export const altars: Map<string, RunecraftingAltar> = new Map<string, Runecrafti
         'body',
         {
             entranceId: 2457,
+            ruins: new Position(3053, 3445, 0),
             craftingId: 2483,
             portalId: 2470,
             entrances: [new Position(2523, 4838, 0)],
@@ -235,6 +241,7 @@ export const altars: Map<string, RunecraftingAltar> = new Map<string, Runecrafti
         'cosmic',
         {
             entranceId: 2458,
+            ruins: new Position(3176, 9497, 0),
             craftingId: 2484,
             portalId: 2471,
             entrances: [new Position(2142, 4813, 0), new Position(2162, 4833, 0), new Position(2142, 4853, 0), new Position(2122, 4833, 0)],
@@ -245,6 +252,7 @@ export const altars: Map<string, RunecraftingAltar> = new Map<string, Runecrafti
         'law',
         {
             entranceId: 2459,
+            ruins: new Position(2858, 3381, 0),
             craftingId: 2485,
             portalId: 2472,
             entrances: [new Position(2464, 4819, 0)],
@@ -255,6 +263,7 @@ export const altars: Map<string, RunecraftingAltar> = new Map<string, Runecrafti
         'nature',
         {
             entranceId: 2460,
+            ruins: new Position(2869, 3019, 0),
             craftingId: 2486,
             portalId: 2473,
             entrances: [new Position(2400, 4835, 0)],
@@ -265,6 +274,7 @@ export const altars: Map<string, RunecraftingAltar> = new Map<string, Runecrafti
         'chaos',
         {
             entranceId: 2461,
+            ruins: new Position(3060, 3591, 0),
             craftingId: 2487,
             portalId: 2474,
             entrances: [new Position(2275, 4847, 3)],
@@ -279,6 +289,15 @@ export const altars: Map<string, RunecraftingAltar> = new Map<string, Runecrafti
             portalId: 2475,
             entrances: [new Position(2208, 4829, 0)],
             exits: [new Position(1862, 4639, 0)],
+        },
+    ],
+    [
+        // On Lunar Isle, with no ruins, talisman or portal (OSRS wiki: Astral Altar, 24 July 2006); the 435's object 17010
+        'astral',
+        {
+            craftingId: 17010,
+            entrances: [],
+            exits: [],
         },
     ],
 ]);
@@ -416,6 +435,16 @@ export const runes: Map<string, RunecraftingRune> = new Map<string, Runecrafting
             tiara: tiaras.get('death'),
         } as RunecraftingRune,
     ],
+    [
+        'astral',
+        {
+            id: gameId('rs:astral_rune'),
+            xp: 8.7,
+            level: 40,
+            essence: [gameId('rs:pure_essence')],
+            altar: altars.get('astral'),
+        } as RunecraftingRune,
+    ],
 ]);
 
 export const combinationRunes: Map<string, RunecraftingCombinationRune> = new Map<string, RunecraftingCombinationRune>([
@@ -424,7 +453,7 @@ export const combinationRunes: Map<string, RunecraftingCombinationRune> = new Ma
         {
             altar: [altars.get('air'), altars.get('water')],
             id: 4695,
-            level: 7,
+            level: 6,
             talisman: [talismans.get('air'), talismans.get('water')],
             tiara: [tiaras.get('air'), tiaras.get('water')],
             runes: [runes.get('air'), runes.get('water')],
@@ -472,7 +501,7 @@ export const combinationRunes: Map<string, RunecraftingCombinationRune> = new Ma
         {
             id: 4694,
             level: 19,
-            xp: [9.5, 10.0],
+            xp: [9.3, 10.0],
             altar: [altars.get('water'), altars.get('fire')],
             talisman: [talismans.get('water'), talismans.get('fire')],
             runes: [runes.get('water'), runes.get('fire')],
@@ -549,6 +578,9 @@ export function runeMultiplier(runeId: number, level: number): number {
             return Math.floor(level / 74.0) + 1;
         case 561:
             return Math.floor(level / 91.0) + 1;
+        case 9075:
+            // Astral: two each from level 82 (OSRS wiki: Runecraft)
+            return Math.floor(level / 82.0) + 1;
         case 563:
             return 1.0;
         case 560:
