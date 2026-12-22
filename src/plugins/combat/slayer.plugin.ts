@@ -349,34 +349,30 @@ const feverTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
 };
 
 /**
- * A cave horror's howl (4237, sound 497, recorded) at a player without a witchwood icon: a tenth of their Hitpoints
- * level, always, and nothing under Protect from Melee; it reaches every other player beside the horror as well, and the
- * next attack comes five ticks on (the OSRS wiki). At a player with the icon the howl is one of its attacks, half of
- * them, and has to hit as a kick does: its config's. UNVERIFIED (CH-1): that it howls at every turn without the icon,
- * and at half of them with it, as OSRS has it; 2009scape has half without. A video of late 2006 would settle both.
+ * A cave horror's howl (4237, sound 497) at a player without a witchwood icon: a tenth of their Hitpoints level, always,
+ * and nothing under Protect from Melee; it reaches every other player beside the horror as well (the OSRS wiki). How
+ * often is recorded: without the icon 188 attacks of 190 were howls (OSRS 4053, 3279); with it 211 of 457 (75, 76), so
+ * that then the howl is one of its attacks, half of them, and has to hit as a kick does: its config's. The next attack
+ * comes four ticks on either way, and the harm in the tick of the howl.
  */
 const CAVE_HORRORS = keysOf('rs:cave_horror');
 const HOWL = 4237;
 const HOWL_SOUND = 497;
-const HOWL_TICKS = 5;
 const howlTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
     if (!isPlayer(target) || wears(target, 'rs:witchwood_icon')) {
         return;
     }
-    replace(
-        () => {
-            npc.playAnimation(HOWL);
-            const near = activeWorld
-                .findNearbyPlayers(npc.position, 3, npc.instance.instanceId)
-                .filter(player => player === target || (distanceToFootprint(player, npc) <= 1 && !wears(player, 'rs:witchwood_icon')));
-            playFightSound(near, HOWL_SOUND);
-            for (const player of near) {
-                const damage = protectsFrom(player, 'melee') ? 0 : Math.floor(baseLevelOf(player, 'hitpoints') / 10);
-                dealDamage(player, { damage, source: npc });
-            }
-        },
-        { speed: HOWL_TICKS },
-    );
+    replace(() => {
+        npc.playAnimation(HOWL);
+        const near = activeWorld
+            .findNearbyPlayers(npc.position, 3, npc.instance.instanceId)
+            .filter(player => player === target || (distanceToFootprint(player, npc) <= 1 && !wears(player, 'rs:witchwood_icon')));
+        playFightSound(near, HOWL_SOUND);
+        for (const player of near) {
+            const damage = protectsFrom(player, 'melee') ? 0 : Math.floor(baseLevelOf(player, 'hitpoints') / 10);
+            dealDamage(player, { damage, source: npc });
+        }
+    });
 };
 
 /**

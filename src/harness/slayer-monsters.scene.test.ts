@@ -222,6 +222,16 @@ describe('Slayer monsters', () => {
         expect(freeze.mock.calls.length).toBeLessThan(20);
     });
 
+    it("has a cave horror on every tile of Mos Le'Harmless Cave the game gives it, each with room to stand", async () => {
+        const spawns = (await import('../../data/config/npc-spawns/mosleharmless/cave-horrors.json')).default;
+        const { activeWorld } = await import('@engine/world');
+        expect(spawns).toHaveLength(70);
+        const shut = spawns.filter(({ spawn_x: x, spawn_y: y }) =>
+            [0, 1].some(dx => [0, 1].some(dy => activeWorld.chunkManager.getTile(new Position(x + dx, y + dy, 0))?.blocked)),
+        );
+        expect(shut).toEqual([]);
+    });
+
     describe("the killerwatts' plane", () => {
         const RIFT = 'object:11355@3110,3362';
 
