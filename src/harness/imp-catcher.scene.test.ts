@@ -109,7 +109,7 @@ describe('Imp Catcher', () => {
 
         // Tick by tick from the box's click
         const ticks: Tick[] = [];
-        for (let tick = 0; tick < 30; tick++) {
+        for (let tick = 0; tick < 40; tick++) {
             const { observations } = await time.advance(1);
             const camera = await player.cutsceneCamera();
             ticks.push({
@@ -132,16 +132,15 @@ describe('Imp Catcher', () => {
         const cast = first(sound(BEADS_SPELL));
         const amulet = first(message('The wizard hands you an amulet.'));
         expect(beadsJingle).toBeGreaterThanOrEqual(0);
-        // 2009scape's beats: Mizgog works over the table as the beads go, with the jingle and the placing; three ticks
-        // later the beads on his table, the second sound, the amulet and the quest
-        expect([working, placed].map(at => at - beadsJingle)).toEqual([0, 0]);
-        expect([beadsOnTable, cast, amulet].map(at => at - beadsJingle)).toEqual([3, 3, 3]);
-        // The film of the scene has no spell over the beads
+        // The film's beats: he leans over the table after three ticks, the beads are on it after eight, all at once and
+        // with nothing over them, and after eighteen the player's own view is back and the amulet given
+        expect([working, placed, beadsOnTable, cast, amulet].map(at => at - beadsJingle)).toEqual([3, 3, 8, 8, 18]);
         expect(spell).toBe(-1);
-        // Held seven ticks in all (2009scape's lock), with no camera of its own
-        expect(ticks.filter(each => each.held)).toHaveLength(7);
-        expect(ticks.some(each => each.camera)).toBe(false);
-        expect(ticks[beadsJingle].beadsCarried).toBe(0);
+        const views = ticks.flatMap((each, tick) => (each.camera ? [tick - beadsJingle] : []));
+        expect(views).toEqual(Array.from({ length: 18 }, (_, tick) => tick));
+        // The beads are the player's until it is over: a player who logs out during it keeps them
+        expect(ticks[beadsJingle].beadsCarried).toBe(4);
+        expect(ticks[amulet].beadsCarried).toBe(0);
         expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
         expect(server().inventory.has(id('rs:amulet_of_accuracy'))).toBe(true);
     }, 180_000);

@@ -1606,7 +1606,6 @@
         "Gnormadium Avlafrim: talk-to": ["rs:gnormadium_avlafrim"],
         "Goblin Cook: talk-to": ["rs:goblin_cook","rs:goblin_cook:3414"],
         "Goblin guard: talk-to": ["rs:goblin_guard"],
-        "Goblin: talk-to": ["rs:goblin_green_with_sprear","rs:goblin_red_with_shield","rs:goblin_red_with_sprear"],
         "Godric: talk-to": ["rs:godric"],
         "Golrie: talk-to": ["rs:golrie","rs:golrie:1682"],
         "Gorad: talk-to": ["rs:gorad"],

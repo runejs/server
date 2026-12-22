@@ -2,9 +2,10 @@ import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-intera
 import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { coinsHeld, payCoins, takeItems } from '@plugins/travel/fare';
-import { COINS, Phoenix, carried, gangsOf, giveOrDrop, setPhoenix } from './stages';
+import { COINS, Phoenix, carried, gangsOf, setPhoenix } from './stages';
 
 /**
  * Baraek, the fur trader in Varrock's square: 377's baraek.rs2, his whole script, as no other plugin gives him a
@@ -26,7 +27,7 @@ const sellFur = (player: Player): DialogueTree => {
     const sold = (price: number) => [
         execute(() => {
             payCoins(player, price);
-            giveOrDrop(player, FUR);
+            giveOrDrop(player, { itemId: gameId(FUR), amount: 1 });
         }),
         item => [FUR, `Baraek sells you a fur.`],
     ];

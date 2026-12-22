@@ -27,8 +27,7 @@
             "demon": true,
             "attack_requires": {
                 "weapons": ["rs:silverlight"],
-                "message": "I'd rather not. He looks scary",
-                "carried_message": "Maybe I'd better wield silverlight first."
+                "message": "I'd better wield Silverlight first."
             },
             "sounds": {
                 "defend": 399,

@@ -1,5 +1,5 @@
-import type { QuestVarps } from '@engine/config/quest-config';
 import { gameId } from '@engine/config/item-keys';
+import type { QuestVarps } from '@engine/config/quest-config';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Position } from '@engine/world/position';
 
@@ -95,14 +95,4 @@ export const goblinDiplomacyVarps: QuestVarps = quest => {
     const searched: number[] = quest.metadata.searchedCrates ?? [];
     const stage = quest.complete ? COMPLETE_VARBIT_VALUE : typeof quest.progress === 'number' ? quest.progress : 0;
     return [{ varbit: 2378, value: stage }, ...CRATES.map(crate => ({ varbit: crate.varbit, value: searched.includes(crate.id) ? 1 : 0 }))];
-};
-
-/** How long an item that did not fit the inventory lies on the ground for its owner. */
-const DROPPED_TICKS = 300;
-
-/** Gives an item, or puts it on the ground at `where` for the player when the inventory is full (2009scape's). */
-export const giveOrDrop = (player: Player, itemKey: string, where: Position): void => {
-    if (!player.giveItem(itemKey)) {
-        player.instance.spawnWorldItem(gameId(itemKey), where.copy(), { owner: player, expires: DROPPED_TICKS });
-    }
 };

@@ -1,10 +1,12 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { findShop } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
 import { type DialogueTree, dialogue, execute, titled } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import { type GoTo, type Parts, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
@@ -18,7 +20,6 @@ import {
     WHITE_APRON,
     WYDIN,
     employ,
-    giveOrDrop,
     stageOf,
     stateOf,
     tilesApart,
@@ -177,7 +178,7 @@ export const searchBackRoomCrate: objectInteractionActionHandler = async ({ play
             player.sendMessage('You find your bottle of rum amongst the bananas.');
             player.playAnimation(PICKUP_TABLE);
             updateState(player, { crateRum: CrateRum.none });
-            giveOrDrop(player, KARAMJAN_RUM);
+            giveOrDrop(player, { itemId: gameId(KARAMJAN_RUM), amount: 1 });
             player.playSound(PICK);
             await player.delayManager.scriptDelay(FOUND_RUM);
         }
@@ -190,6 +191,6 @@ export const searchBackRoomCrate: objectInteractionActionHandler = async ({ play
         player.sendMessage('You take a banana.');
         player.playAnimation(PICKUP_TABLE);
         player.playSound(PICK);
-        giveOrDrop(player, BANANA);
+        giveOrDrop(player, { itemId: gameId(BANANA), amount: 1 });
     }
 };

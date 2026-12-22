@@ -52,6 +52,27 @@ describe("Doric's Quest", () => {
         await scene.destroy();
     });
 
+    it('says his whetstone is not to be used unasked, and what he says of it', async () => {
+        server().giveItem(id('rs:mithril_2h_sword'));
+        await player.openTab(INVENTORY_TAB);
+        await time.advance(1);
+        await player.click(`item:${server().inventory.findIndex(id('rs:mithril_2h_sword'))}`, 'Use');
+        await time.advance(1);
+        const whetstone = (await player.look(8)).entities.find(entity => entity.type === 'object' && entity.id === 10641)!;
+        const row = (await player.menuFor(whetstone.ref)).menu.find(each => each.option.startsWith('Use'))!;
+        await player.click(whetstone.ref, row.option);
+        expect(await talkThrough(player, time, [])).toContain('You should probably ask before using that.');
+
+        const doric = (await player.look(8)).entities.find(entity => entity.type === 'npc' && entity.name === 'Doric')!;
+        await player.click(doric.ref, 'Talk-to');
+        const said = await talkThrough(player, time, [
+            'I want to use your whetstone.',
+            'No, hitting rocks is for the boring people, sorry.',
+        ]);
+        expect(said).toContain('The whetstone is for more advanced smithing');
+        expect(server().getQuest(QUEST).progress).toBe(0);
+    }, 120_000);
+
     it('stops the player at his anvil, and starts the quest when they offer to help', async () => {
         const said = await useBarOnAnvil();
         expect(said).toContain('Hey, who said you could use that?');
