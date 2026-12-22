@@ -616,13 +616,6 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:elf_warrior",
-        "spawn_x": 3259,
-        "spawn_y": 3257,
-        "movement_radius": 5,
-        "face": "SOUTH"
-    },
-    {
         "npc": "rs:goblin:1774",
         "spawn_x": 3260,
         "spawn_y": 3233,

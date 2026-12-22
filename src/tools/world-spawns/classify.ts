@@ -78,6 +78,23 @@ export const ON_WATER: ReadonlySet<string> = new Set(['fishing spot', 'duck', 's
 export const GONE_BY_2006: readonly { id: number; square: string; source: string }[] = [];
 
 /**
+ * The source's placements that no page of late 2006 has there, alone among its spawns and with nothing of their name near in any
+ * other list: an NPC by the source's id, on the tile the source gives it, each with what says where it lived.
+ */
+export const MISPLACED: readonly { id: number; at: { x: number; y: number; level: number }; source: string }[] = [
+    {
+        id: 1183,
+        at: { x: 3259, y: 3257, level: 0 },
+        source: "an elf warrior among Lumbridge's cows: tip.it (12 October 2006) and the RuneScape wiki (5 October 2006) have them in Lletya and Isafdar only",
+    },
+    {
+        id: 1994,
+        at: { x: 3321, y: 3321, level: 0 },
+        source: 'a jackal by the Exam Centre: "The desert south of Pollnivneach and north of Sophanem" (tip.it, 12 October 2006)',
+    },
+];
+
+/**
  * The source's placements the game had moved by 2006-07, each with where it went and the source: placed there instead
  * (an NPC by the source's id, from the tile the source gives it). `becomes` names the 435 NPC that stood there instead,
  * where a rework replaced it (it keeps the source's wander); `wander` is how far it wanders by then, where the source
@@ -316,6 +333,7 @@ export type Exclusion =
     | { reason: 'near-hand-spawn' }
     | { reason: 'cast' }
     | { reason: 'era'; source: string }
+    | { reason: 'misplaced'; source: string }
     | { reason: 'held'; why: string }
     | { reason: 'content'; content: string };
 
@@ -338,6 +356,8 @@ export interface PlacementFacts {
     placementsOfType: number;
     /** Gone by 2006 (GONE_BY_2006): the source that says so. */
     goneBy2006?: string;
+    /** Where it never was (MISPLACED): the source that says so. */
+    misplaced?: string;
     /** In an area held for a decision (HELD): why. */
     held?: string;
     /** Spawned by content itself (LEFT_TO_CONTENT): which. */
@@ -357,6 +377,9 @@ export const exclusionOf = (facts: PlacementFacts): Exclusion | null => {
     }
     if (facts.goneBy2006) {
         return { reason: 'era', source: facts.goneBy2006 };
+    }
+    if (facts.misplaced) {
+        return { reason: 'misplaced', source: facts.misplaced };
     }
     if (facts.handSpawnNear) {
         return { reason: 'near-hand-spawn' };

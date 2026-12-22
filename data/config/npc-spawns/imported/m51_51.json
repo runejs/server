@@ -82,12 +82,5 @@
         "spawn_y": 3269,
         "movement_radius": 5,
         "face": "SOUTH"
-    },
-    {
-        "npc": "rs:jackal",
-        "spawn_x": 3321,
-        "spawn_y": 3321,
-        "movement_radius": 5,
-        "face": "SOUTH"
     }
 ]

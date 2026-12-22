@@ -123,6 +123,7 @@ describe('a placement', () => {
 
     it('is left out where the game had dropped it by 2006, saying which source says so', () => {
         expect(exclusionOf({ ...facts, goneBy2006: 'the wiki' })).toEqual({ reason: 'era', source: 'the wiki' });
+        expect(exclusionOf({ ...facts, misplaced: 'tip.it' })).toEqual({ reason: 'misplaced', source: 'tip.it' });
     });
 
     it('is left out on a tile no one can stand on, but a fishing spot or a duck on water is not', () => {

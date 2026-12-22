@@ -19,6 +19,7 @@ import {
     HELD,
     type IdClass,
     LEFT_TO_CONTENT,
+    MISPLACED,
     MOVED_BY_2006,
     classifyId,
     exclusionOf,
@@ -43,7 +44,7 @@ import { type Provenance, placementKey, provenances } from './provenance';
  * - A placement is left out on a tile whose floor the 435 map blocks and the source's own map does not, as the area
  *   changed since (fishing spots and swimming birds excepted), within DUPLICATE_DISTANCE of a hand-placed spawn of the same NPC, or when it is one NPC (a person
  *   the source places at most twice) that we already place somewhere: hand-placed spawns always win.
- * - The sourced lists (MOVED, ADDED and GONE_BY_2006, HELD, LEFT_TO_CONTENT) correct the source towards late 2006;
+ * - The sourced lists (MOVED, ADDED and GONE_BY_2006, MISPLACED, HELD, LEFT_TO_CONTENT) correct the source towards late 2006;
  *   each entry that matches nothing in the source is reported, and an added NPC the source already has is skipped.
  * - Wander ranges are the source's (`wanderrange`, 5 when unset; none for `moverestrict=nomove`); every NPC faces
  *   south, but for those MOVED_BY_2006 turns. The source's `indoors`/`outdoors` restrictions are not modelled.
@@ -119,6 +120,11 @@ const checkEntries = (source: Placement[]): { unused: string[]; alreadyInSource:
     for (const left of LEFT_TO_CONTENT) {
         if (!source.some(p => p.id === left.id && sameTile(p, left.at))) {
             unused.push(`LEFT_TO_CONTENT: ${left.id} at ${left.at.x},${left.at.y},${left.at.level}`);
+        }
+    }
+    for (const { id, at } of MISPLACED) {
+        if (!source.some(p => p.id === id && sameTile(p, at))) {
+            unused.push(`MISPLACED: ${id} at ${at.x},${at.y},${at.level}`);
         }
     }
     for (const held of HELD) {
@@ -262,6 +268,7 @@ const main = async (): Promise<void> => {
             placementsOfType: placementsOfType.get(placement.id) ?? 0,
             goneBy2006: GONE_BY_2006.find(gone => gone.id === placement.id && gone.square === placement.square)?.source,
             leftToContent: LEFT_TO_CONTENT.find(({ id, at }) => id === placement.id && sameTile(at, placement))?.content,
+            misplaced: MISPLACED.find(({ id, at }) => id === placement.id && sameTile(at, placement))?.source,
             held: HELD.find(({ from, to }) => placement.x >= from.x && placement.x <= to.x && placement.y >= from.y && placement.y <= to.y)
                 ?.reason,
         });
@@ -327,11 +334,13 @@ const reasonOf = (exclusion: Exclusion): string =>
         ? `id is ${exclusion.idClass === 'unnamed' ? 'nameless' : 'another NPC'} in 435`
         : exclusion.reason === 'era'
           ? `gone by 2006 (${exclusion.source})`
-          : exclusion.reason === 'held'
-            ? `held (${exclusion.why})`
-            : exclusion.reason === 'content'
-              ? `spawned by content (${exclusion.content})`
-              : exclusion.reason;
+          : exclusion.reason === 'misplaced'
+            ? `misplaced (${exclusion.source})`
+            : exclusion.reason === 'held'
+              ? `held (${exclusion.why})`
+              : exclusion.reason === 'content'
+                ? `spawned by content (${exclusion.content})`
+                : exclusion.reason;
 
 const summarise = (rows: Row[], imported: number, unused: string[], alreadyInSource: number): string => {
     const counts = new Map<string, number>();
