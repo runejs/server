@@ -25,8 +25,8 @@ export interface Staircase {
 
 export const STAIRCASE_IDS = [
     1722, 1723, 1725, 1726, 1736, 1737, 1742, 2522, 2523, 2539, 2540, 4568, 4569, 4570, 1743, 1744, 1738, 1739, 1733, 1734, 1740, 2316,
-    2616, 2617, 7056, 7057, 9470, 9471, 9582, 9584, 11498, 11499, 11511, 12536, 12537, 12538, 11724, 11725, 11729, 11731, 11732, 11733,
-    11734, 11735, 11736, 11737, 16173, 17143, 17155,
+    2616, 2617, 5094, 5096, 5097, 5098, 7056, 7057, 9470, 9471, 9582, 9584, 11498, 11499, 11511, 12536, 12537, 12538, 11724, 11725, 11729,
+    11731, 11732, 11733, 11734, 11735, 11736, 11737, 16173, 17143, 17155,
 ];
 
 /**
@@ -199,6 +199,12 @@ export const STAIRCASES: Staircase[] = [
     { id: 1734, at: [3044, 10324, 0], to: [3045, 3927, 0], where: 'Wilderness dungeon' },
     // Out of the pit under Yanille's dungeon, where a slip on the ledge or the monkey bars lands
     { id: 2316, at: [2578, 9584, 0], to: [2567, 9524, 0], where: 'Yanille dungeon pit', line: 'You go up the stairs...' },
+    // Brimhaven Dungeon's two (Lost City 289's karam_dungeon.rs2, and OSRS's landings in the Shortest Path data); both of
+    // the second pair's are recorded (OSRS 90, 1104)
+    { id: 5094, at: [2648, 9592, 0], to: [2643, 9595, 2], where: 'Brimhaven Dungeon - north, up' },
+    { id: 5096, at: [2644, 9593, 2], to: [2649, 9591, 0], where: 'Brimhaven Dungeon - north, down' },
+    { id: 5097, at: [2635, 9514, 0], to: [2636, 9510, 2], where: 'Brimhaven Dungeon - south, up' },
+    { id: 5098, at: [2635, 9511, 2], to: [2636, 9517, 0], where: 'Brimhaven Dungeon - south, down' },
     // Falador's, from the 2006 rework, which no recording climbs: OSRS's landings (the Shortest Path data, by Jagex's names;
     // the recorded climbs of Falador's ladders are where it has them). A broad staircase keeps the player on their side.
     { id: 11724, at: [2968, 3347, 0], to: [2968, 3348, 1], where: 'Falador, the wall by the castle' },
