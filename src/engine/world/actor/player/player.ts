@@ -1302,7 +1302,7 @@ export class Player extends Actor {
 
         const levels = requirements.skills ?? {};
         if (Object.entries(levels).some(([skill, level]) => !this.skills.hasLevel(skill as SkillName, level))) {
-            missingRequirements.push(...levelRefusal(levels));
+            missingRequirements.push(...levelRefusal(item.key, levels));
         }
         missingRequirements.push(
             ...Object.entries(requirements.quests || {})
