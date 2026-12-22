@@ -1028,6 +1028,9 @@ export class Player extends Actor {
         if (!withinArena) {
             this._arena?.leave('teleport');
         }
+        // Whatever the player was walking to or chasing is left behind, as an NPC's teleport leaves it
+        // (Actor.teleport): a teleport mid-chase does not path back
+        this.interaction.cancel();
         this.walkingQueue.clear();
         const originalPosition = this.position.copy();
         this.metadata.lastPosition = originalPosition;

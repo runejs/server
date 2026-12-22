@@ -4,6 +4,7 @@
         "name": "Construction supplies",
         "shop_sell_rate": 1.3,
         "shop_buy_rate": 0.5,
+        "rate_modifier": 0.0,
         "stock": [
             {
                 "itemKey": "rs:saw",

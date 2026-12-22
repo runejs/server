@@ -4,6 +4,7 @@
         "name": "Trader Stan's Trading Post",
         "shop_sell_rate": 2.5,
         "shop_buy_rate": 0.15,
+        "rate_modifier": 0.02,
         "stock": [
             {
                 "itemKey": "rs:pot",
