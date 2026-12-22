@@ -26,7 +26,7 @@ describe('Tele Block', () => {
         const { player, messages } = playerNamed('target');
         expect(teleblock(player, caster)).toBe(true);
         expect(teleblockTicksLeft(player)).toBe(TELEBLOCK_TICKS);
-        expect(messages).toEqual(['A Tele Block has been cast on you by Caster. It will expire in 5 minutes.']);
+        expect(messages).toEqual(['A teleport block has been cast on you!']);
     });
 
     it('lasts half as long against Protect from Magic', () => {
@@ -34,7 +34,7 @@ describe('Tele Block', () => {
         prayerStateOf(player).active.add('protect_from_magic');
         teleblock(player, caster);
         expect(teleblockTicksLeft(player)).toBe(TELEBLOCK_TICKS / 2);
-        expect(messages[0]).toContain('2 minutes and 30 seconds');
+        expect(messages[0]).toBe('A teleport block has been cast on you!');
     });
 
     it('takes no second block while the first lasts', () => {
