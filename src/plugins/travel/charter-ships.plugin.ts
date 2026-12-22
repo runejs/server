@@ -1,6 +1,7 @@
 import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
 import type { ButtonAction } from '@engine/action/pipe/button.action';
 import type { NpcInteractionAction } from '@engine/action/pipe/npc-interaction.action';
+import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { findShop, widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { setDarkness } from '@engine/interface/fade';
@@ -43,6 +44,8 @@ const SAILING_JINGLE = 'rs:sailing_journey_short';
  * The voyage tick by tick, as OSRS has it: the darkness each tick shows (fade.ts's levels, 4 black), and the tick the
  * player lands on, in the dark.
  */
+// UNVERIFIED (NS-3): that a fade stands for the voyage is OSRS's. The 2007 wiki has a map with a moving ship for "all
+// nautical travel", but the 435 cache's ship map has no charter ports. A 2006-07 video of a charter would settle it.
 const VOYAGE_DARKNESS = [1, 3, 4, 3, 1, 0] as const;
 const LANDING_TICK = 2;
 const COINS = 'rs:coins';
@@ -70,12 +73,10 @@ export const PORTS: readonly Port[] = Object.entries(data.ports).map(([key, port
     fares: port.fares as Record<string, number>,
 }));
 
-/** The port the player stands at: the nearest dock within PORT_RADIUS, if any. */
+/** The port the player stands at: the nearest dock within PORT_RADIUS, if any, on the quay or the ship's deck. */
 export const portAt = (position: Position): Port | undefined => {
     const distance = (port: Port) => Math.max(Math.abs(port.dock.x - position.x), Math.abs(port.dock.y - position.y));
-    return PORTS.filter(port => port.dock.level === position.level && distance(port) <= PORT_RADIUS).sort(
-        (a, b) => distance(a) - distance(b),
-    )[0];
+    return PORTS.filter(port => distance(port) <= PORT_RADIUS).sort((a, b) => distance(a) - distance(b))[0];
 };
 
 const completed = (player: Player, questId: string): boolean => questStageReached(questProgressOf(player, questId), 'complete');
@@ -160,16 +161,11 @@ const pick = async (player: Player, to: Port): Promise<void> => {
         await dialogue([player], [text => `You can't charter a ship to ${to.name} yet.`]);
         return;
     }
-    // OSRS: the crew will not carry Karamjan rum (marked)
-    if (player.inventory.has(gameId(KARAMJAN_RUM))) {
-        await dialogue([player], [text => "The crew won't take you anywhere while you're trying to smuggle that rum."]);
-        return;
-    }
     let choice: 'okay' | 'again' | undefined;
     await dialogue(
         [player],
         [
-            text => `Sailing to ${to.name} costs ${fare} coins.`,
+            text => `Sailing to ${to.name} costs ${fare.toLocaleString('en-US')} coins.`,
             options => ['Okay', [execute(() => (choice = 'okay'))], 'Choose again', [execute(() => (choice = 'again'))], 'Cancel', []],
         ],
     );
@@ -191,53 +187,107 @@ const openShop = ({ player }: NpcInteractionAction): void => {
     findShop(SHOP)?.open(player);
 };
 
-/** Our lines, marked: the OSRS crew's conversation in short (who they are, a charter, the shop). */
+/**
+ * Karamjan rum stops a charter before the map opens, in the crew's words, as OSRS records it at Musa Point (cap1863):
+ * on Charter at once, and after "Where would you like to go?" on Talk-to. No 2006 source has the rule; OSRS's is it.
+ */
+const refusesRum = async (player: Player, npc: Npc): Promise<boolean> => {
+    if (!player.inventory.has(gameId(KARAMJAN_RUM))) {
+        return false;
+    }
+    await dialogue(
+        [player, { npc, key: 'crew' }],
+        [crew => [Emote.GENERIC, "Sorry, we can't take you anywhere if you are trying to smuggle that rum."]],
+    );
+    return true;
+};
+
+const charter = async ({ player, npc }: NpcInteractionAction): Promise<void> => {
+    if (!(await refusesRum(player, npc as Npc))) {
+        openMap(player);
+    }
+};
+
+/**
+ * The crew's talk, as OSRS records it (cap1098 t10815-10823, cap1863 t5640-5644), each head with its recorded
+ * animation. The recording of "who are you?" ends with the ports line, so the talk does too. The charter path's two
+ * heads are not in the r227 transcript: the crew's recorded neutral one (GENERIC) is used for them.
+ */
 const talk = async ({ player, npc }: NpcInteractionAction): Promise<void> => {
     const crew = { npc: npc as Npc, key: 'crew' };
     let next: 'charter' | 'shop' | undefined;
-    const offer = (options: unknown) => [
-        'Yes, I would like to charter a ship.',
-        [execute(() => (next = 'charter'))],
-        "I'd like to see your wares.",
-        [execute(() => (next = 'shop'))],
-        'No thanks.',
-        [],
-    ];
     await dialogue(
         [player, crew],
         [
-            crew => [Emote.GENERIC, 'Can I help you?'],
+            crew => [Emote.POMPOUS, 'Can I help you?'],
             options => [
                 'Yes, who are you?',
                 [
-                    player => [Emote.GENERIC, 'Yes, who are you?'],
+                    player => [Emote.POMPOUS, 'Yes, who are you?'],
                     crew => [
                         Emote.HAPPY,
-                        "We sail for Trader Stan, with one of the largest trading fleets on the seas. If the price is right, we'll charter you a ship to wherever we trade.",
+                        "I'm one of Trader Stan's crew. We are all part of one of the largest fleet of trading and sailing vessels to ever sail the seas.",
                     ],
-                    offer,
+                    crew => [
+                        Emote.GENERIC,
+                        'If you want to get to a port in a hurry, then you can charter one of our ships to take you there, if the price is right...',
+                    ],
+                    player => [Emote.POMPOUS, 'So, where exactly can I go with your ships?'],
+                    crew => [
+                        Emote.GENERIC,
+                        'We run ships all over the place. Port Sarim, Catherby, Brimhaven, Musa Point and Port Khazard are just a few of our many destinations!',
+                    ],
                 ],
                 'Yes, I would like to charter a ship.',
-                [execute(() => (next = 'charter'))],
+                [
+                    player => [Emote.GENERIC, 'Yes, I would like to charter a ship.'],
+                    crew => [Emote.GENERIC, 'Certainly, sir. Where would you like to go?'],
+                    execute(() => (next = 'charter')),
+                ],
+                "Yes, let's see what you're trading.",
+                [execute(() => (next = 'shop'))],
                 'No thanks.',
-                [],
+                [player => [Emote.GENERIC, 'No thanks.']],
             ],
         ],
     );
     if (next === 'charter') {
-        await dialogue([player, crew], [crew => [Emote.GENERIC, 'Where would you like to go?']]);
-        openMap(player);
+        if (!(await refusesRum(player, npc as Npc))) {
+            openMap(player);
+        }
     } else if (next === 'shop') {
         findShop(SHOP)?.open(player);
     }
 };
+
+/**
+ * A charter ship's disembarking gangplank (the _off one of each port's pair, 17393-17409 odd): from the deck beside it,
+ * the player is put three tiles on, ashore, two ticks after arriving, as OSRS records it at Port Tyras (cap3276
+ * t8163-8166). The boarding planks (_on) are not recorded: needs-source, left alone.
+ */
+const disembark: objectInteractionActionHandler = async ({ player, position }) => {
+    const dx = Math.sign(position.x - player.position.x);
+    const dy = Math.sign(position.y - player.position.y);
+    if ((dx !== 0) === (dy !== 0)) {
+        return;
+    }
+    try {
+        await player.delayManager.scriptDelay(0);
+    } catch {
+        return;
+    }
+    const { x, y } = player.position;
+    player.teleport(new Position(x + 3 * dx, y + 3 * dy, 0));
+};
+const DISEMBARK_PLANKS = [17393, 17395, 17397, 17399, 17401, 17403, 17405, 17407, 17409].map(id => `rs:object/${id}`);
 
 export default {
     pluginId: 'rs:charter_ships',
     hooks: [
         { type: 'npc_interaction', npcs: CHARTER_CREW, options: 'talk-to', walkTo: true, handler: talk },
         { type: 'npc_interaction', npcs: CHARTER_CREW, options: 'trade', walkTo: true, handler: openShop },
-        { type: 'npc_interaction', npcs: CHARTER_CREW, options: 'charter', walkTo: true, handler: ({ player }) => openMap(player) },
+        { type: 'npc_interaction', npcs: CHARTER_CREW, options: 'charter', walkTo: true, handler: charter },
+        { type: 'object_interaction', objectIds: DISEMBARK_PLANKS, options: 'cross', walkTo: true, handler: disembark },
         { type: 'button', widgetId: CHARTER_MAP, handler: portClicked },
     ],
 };

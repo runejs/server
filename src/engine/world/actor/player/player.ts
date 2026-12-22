@@ -1067,10 +1067,17 @@ export class Player extends Actor {
      * Moves the player along a straight line to a tile, facing one way, as a jump or a knockback does: the client
      * glides them, and the server has them on the end tile at once. The glide ends `cycles` client cycles (30 to a
      * tick) from now and starts `startCycle` cycles from now (2004Scape's exactmove start and end cycles), so an
-     * animation can play before the body moves.
+     * animation can play before the body moves. The glide starts where the player stands unless `from` says
+     * otherwise: OSRS's exact move may start a tile or two off it, the client putting them there first.
      */
-    public exactMove(to: Position, cycles: number, direction: 0 | 1 | 2 | 3, withinArena: boolean = false, startCycle: number = 0): void {
-        const from = this.position;
+    public exactMove(
+        to: Position,
+        cycles: number,
+        direction: 0 | 1 | 2 | 3,
+        withinArena: boolean = false,
+        startCycle: number = 0,
+        from: Position = this.position,
+    ): void {
         this.updateFlags.exactMove = {
             startX: from.x,
             startY: from.y,
@@ -1302,7 +1309,14 @@ export class Player extends Actor {
         missingRequirements.push(
             ...Object.entries(requirements.skills || {})
                 .filter(([skill, level]) => !this.skills.hasLevel(skill as SkillName, level))
-                .map(([skill, level]) => `You need to be at least level ${level} ${skill} to equip this item.`),
+                // OSRS's line, recorded for Slayer items ("You need a Slayer level of 60 to use that item.", r227 #75): a
+                // capture outranks LC 377's two lines ("You are not a high enough level to use this item." / "You need to
+                // have an attack level of 40."), which are 2004's. Whether 2006 already had the one-line form, and how it
+                // read with two requirements, are needs-source rows (plans/server/review/needs-source.md)
+                .map(([skill, level]) => {
+                    const name = skill.charAt(0).toUpperCase() + skill.slice(1);
+                    return `You need ${/^[AEIOU]/.test(name) ? 'an' : 'a'} ${name} level of ${level} to use that item.`;
+                }),
             ...Object.entries(requirements.quests || {})
                 .filter(([quest, stage]) => !this.hasQuestRequirement(quest, stage))
                 .map(

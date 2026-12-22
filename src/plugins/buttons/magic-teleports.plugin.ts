@@ -1,6 +1,7 @@
+import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
 import type { ButtonAction, ButtonActionHook } from '@engine/action/pipe/button.action';
 import type { combatHitActionHandler } from '@engine/action/pipe/combat-hit.action';
-import { widgets } from '@engine/config/config-handler';
+import { findItem, findQuest, widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
@@ -11,14 +12,14 @@ import { animationIds } from '@engine/world/config/animation-ids';
 import { gfxIds } from '@engine/world/config/gfx-ids';
 import { soundIds } from '@engine/world/config/sound-ids';
 import type { TravelLocation } from '@engine/world/config/travel-locations';
-import type { Item } from '@engine/world/items/item';
 import { Position } from '@engine/world/position';
 import { wildernessLevel } from '@plugins/combat/core/areas';
+import { type CombatSpell, canCast, consumeRunes } from '@plugins/combat/core/spells';
 import { teleportBlocked } from '@plugins/combat/core/teleblock';
 import { openHouse } from '@plugins/skills/construction/house';
 import { serverConfig } from '@server/game/game-server';
 
-enum Teleports {
+export enum Teleports {
     Home = 591,
     House = 581,
     Varrock = 12,
@@ -90,7 +91,7 @@ const MagicCosts: Record<number, MagicCost> = {
  * Mapping of the various teleport locations. Some are usable directly from
  * the `activeWorld.travelLocations` lookups, but others are not.
  */
-const TeleportLocations: Record<number, Position> = {
+export const TeleportLocations: Record<number, Position> = {
     [Teleports.Home]: new Position(3218, 3218),
     [Teleports.Varrock]: new Position(3212, 3424),
     [Teleports.Lumbridge]: new Position(3224, 3218),
@@ -101,6 +102,65 @@ const TeleportLocations: Record<number, Position> = {
     [Teleports.Trollheim]: (activeWorld.travelLocations.find('Trollheim') as TravelLocation).position,
     [Teleports.Ape_atoll]: new Position(2798, 2798, 1),
 };
+
+/** The Magic level each spell needs (Lost City 377's magic_spells.dbrow and the 435 spellbook). */
+const TeleportLevel: Record<number, number> = {
+    [Teleports.Varrock]: 25,
+    [Teleports.Lumbridge]: 31,
+    [Teleports.Falador]: 37,
+    [Teleports.House]: 40,
+    [Teleports.Camelot]: 45,
+    [Teleports.Ardougne]: 51,
+    [Teleports.Watchtower]: 58,
+    [Teleports.Trollheim]: 61,
+    [Teleports.Ape_atoll]: 64,
+};
+
+interface QuestLock {
+    quest: string;
+    refusal: string;
+    /** Its landing has no way out on foot yet, so it is locked even while its quest is not built. */
+    strands?: boolean;
+}
+
+/**
+ * The quests that teach a spell, and the refusal before then (Lost City 377's teleport.rs2, and the RuneScape wiki for
+ * Trollheim's and Ape Atoll's). A lock applies once its quest is registered on the server; before that it would take the
+ * spell away for good, so the spell is open to any who have the level and the runes. A quest built under another id than the
+ * one here must change it here too.
+ *
+ * UNVERIFIED (MF-31): Ardougne and Trollheim are open only because Plague City and Eadgar's Ruse are not built; in 2006 both
+ * were locked. Registering the quest settles it.
+ * UNVERIFIED (MF-30): Trollheim's and Ape Atoll's refusals are Lost City's sentence for the other two; their quests are
+ * sourced, their words are not. A 2006 video would settle them.
+ */
+const TeleportQuest: Record<number, QuestLock> = {
+    [Teleports.Ardougne]: { quest: 'rs:plague_city', refusal: 'You must have completed Plague City to use this spell.' },
+    [Teleports.Watchtower]: {
+        quest: 'rs:watchtower',
+        refusal: 'You must have completed Watch Tower to use this spell.',
+        strands: true,
+    },
+    [Teleports.Trollheim]: { quest: 'rs:eadgars_ruse', refusal: "You must have completed Eadgar's Ruse to use this spell." },
+    [Teleports.Ape_atoll]: {
+        quest: 'rs:recipe_for_disaster_awowogei',
+        refusal: 'You must have completed Recipe for Disaster to use this spell.',
+        strands: true,
+    },
+};
+
+/** Whether a quest keeps the place a spell goes to from the player, by the spell or by its tablet. */
+export const teleportQuestLocked = (player: Player, spell: Teleports): boolean => {
+    const lock = TeleportQuest[spell];
+    if (!lock || (!lock.strands && !findQuest(lock.quest))) {
+        return false;
+    }
+    return !questStageReached(questProgressOf(player, lock.quest), 'complete');
+};
+
+/** Why a quest keeps the spell from the player, or undefined when none does. */
+const questRefusal = (player: Player, spell: Teleports): string | undefined =>
+    teleportQuestLocked(player, spell) ? TeleportQuest[spell].refusal : undefined;
 
 const TeleportXP: Record<number, number> = {
     [Teleports.Varrock]: 35,
@@ -130,92 +190,34 @@ const buttonIds: number[] = [
 type MagicCost = Record<number, number>;
 
 /**
- * Determines if the player currently has infinite quantities of a resource,
- * such as a fire staff for fire runes.
- *
- * @param resource The item ID for the resource, such as a fire rune.
+ * The spell as combat's rune check reads one: its level and its runes by key, so a staff, battlestaff or mystic staff
+ * pays its element as for any spell (spells.ts), and a missing rune is named. Ape Atoll's banana is not a rune: it is
+ * checked on its own.
  */
-function hasInfinite(player: Player, resource: number): boolean {
-    switch (resource) {
-        case gameId('rs:air_rune'): {
-            if (player.equipment.has(gameId('rs:staff_of_air'))) {
-                return true;
-            }
-            break;
-        }
-        case gameId('rs:fire_rune'): {
-            if (player.equipment.has(gameId('rs:staff_of_fire'))) {
-                return true;
-            }
-            break;
-        }
-        case gameId('rs:water_rune'): {
-            if (player.equipment.has(gameId('rs:staff_of_water'))) {
-                return true;
-            }
-            break;
-        }
-        case gameId('rs:earth_rune'): {
-            if (player.equipment.has(gameId('rs:staff_of_earth'))) {
-                return true;
-            }
-            break;
-        }
-    }
+const asSpell = (spell: Teleports): CombatSpell =>
+    ({
+        key: `teleport:${spell}`,
+        name: `teleport:${spell}`,
+        button: spell,
+        level: TeleportLevel[spell],
+        runes: Object.fromEntries(
+            Object.entries(MagicCosts[spell])
+                .filter(([itemId]) => Number(itemId) !== gameId('rs:banana'))
+                .map(([itemId, amount]) => [findItem(Number(itemId))!.key, amount]),
+        ),
+        experience: 0,
+        graphics: { impact: -1 },
+    }) as CombatSpell;
 
-    return false;
-}
+const BANANA_TELEPORTS: number[] = [Teleports.Ape_atoll];
 
 /**
- * Deducts the cost of the spell from the player's inventory.
- *
- * @returns `false` if the player lacks the required runes
+ * The ticks from a teleport spell's animation to the arrival, as OSRS records them on its ordinary worlds: three for every
+ * spell to a place (some 400 casts, to 40 places), as Lost City 377's p_delay(2) has it, and four into the player's own
+ * house (92 casts).
  */
-function expenseMagic(player: Player, cost: MagicCost): boolean {
-    if (!cost) return true;
-
-    const indexesToUpdate: number[] = [];
-    const itemsToUpdate: Record<number, Item> = [];
-
-    for (const requiredItemId in cost) {
-        const itemId: number = Number(requiredItemId);
-        if (hasInfinite(player, itemId)) {
-            continue;
-        }
-
-        const itemIndex: number = player.inventory.findIndex(itemId);
-        if (itemIndex < 0) {
-            return false;
-        }
-
-        const newItem: Item = {
-            amount: player.inventory.amount(itemId) - cost[requiredItemId],
-            itemId: itemId,
-        };
-
-        if (newItem.amount < 0) {
-            return false;
-        }
-
-        itemsToUpdate[itemIndex] = newItem;
-        indexesToUpdate.push(itemIndex);
-    }
-
-    for (let i = 0; i < indexesToUpdate.length; i++) {
-        if (itemsToUpdate[indexesToUpdate[i]].amount === 0) {
-            player.inventory.remove(indexesToUpdate[i]);
-        } else {
-            player.inventory.set(indexesToUpdate[i], itemsToUpdate[indexesToUpdate[i]]);
-        }
-    }
-
-    return true;
-}
-
-/**
- * A teleport spell holds the player for this many ticks before they arrive.
- */
-const TELEPORT_TICKS = 3;
+const ARRIVE_AT = 3;
+const ARRIVE_HOUSE_AT = 4;
 
 /**
  * The home teleport's stages, by the tick each begins on, and the tick the player leaves. Until then a player
@@ -246,6 +248,28 @@ const alreadyTeleporting = 'You are already teleporting.';
 const homeTeleporting = new WeakSet<Player>();
 
 /**
+ * The home teleport recharges for 30 minutes (the RuneScape wiki's Lumbridge Home Teleport, until 28 March 2011),
+ * kept with the player over logout; the wait is told in whole minutes, rounded up.
+ */
+const HOME_TELEPORT_RECHARGE_MS = 30 * 60 * 1000;
+const HOME_TELEPORT_CAST_AT = 'home_teleport_cast_at';
+
+const homeTeleportRecharging = (player: Player): boolean => {
+    const castAt = player.savedMetadata[HOME_TELEPORT_CAST_AT] as number | undefined;
+    const left = castAt === undefined ? 0 : castAt + HOME_TELEPORT_RECHARGE_MS - Date.now();
+    if (left <= 0) {
+        return false;
+    }
+    const minutes = Math.ceil(left / 60_000);
+    player.sendMessage(
+        minutes === 1
+            ? 'You need to wait another 1 minute before casting the spell'
+            : `You need to wait another ${minutes} minutes to cast the spell`,
+    );
+    return true;
+};
+
+/**
  * The deepest Wilderness level a teleport spell is cast from (2004scape's teleport.rs2, as the game had it).
  */
 const SPELL_TELEPORT_WILDERNESS_LIMIT = 20;
@@ -253,7 +277,7 @@ const SPELL_TELEPORT_WILDERNESS_LIMIT = 20;
 /**
  * Whether the player stands too deep in the Wilderness to teleport by spell, telling them so in the game's words.
  */
-const tooDeepInTheWilderness = (player: Player): boolean => {
+export const tooDeepInTheWilderness = (player: Player): boolean => {
     if (wildernessLevel(player.position) <= SPELL_TELEPORT_WILDERNESS_LIMIT) {
         return false;
     }
@@ -290,7 +314,12 @@ const attackedWhileHomeTeleporting: combatHitActionHandler = ({ source, target }
  * Casts the home teleport spell (not their player owned home).
  */
 const homeTeleport = async (player: Player): Promise<void> => {
-    if (teleportBlocked(player) || tooDeepInTheWilderness(player) || heldHere(player, TeleportLocations[Teleports.Home])) {
+    if (
+        teleportBlocked(player) ||
+        tooDeepInTheWilderness(player) ||
+        homeTeleportRecharging(player) ||
+        heldHere(player, TeleportLocations[Teleports.Home])
+    ) {
         return;
     }
     if (homeTeleporting.has(player)) {
@@ -326,6 +355,7 @@ const homeTeleport = async (player: Player): Promise<void> => {
     }
 
     player.teleport(TeleportLocations[Teleports.Home]);
+    player.savedMetadata[HOME_TELEPORT_CAST_AT] = Date.now();
 };
 
 /**
@@ -350,9 +380,25 @@ const castTeleport = async (player: Player, spell: Teleports): Promise<void> => 
         return;
     }
 
-    if (!serverConfig.bypassTeleportRequirements && !expenseMagic(player, MagicCosts[spell])) {
-        player.sendMessage(insufficient);
-        return;
+    if (!serverConfig.bypassTeleportRequirements) {
+        // Lost City's order: the level, the runes, then the spell's own locks
+        const asCast = asSpell(spell);
+        if (!canCast(player, asCast)) {
+            return;
+        }
+        if (BANANA_TELEPORTS.includes(spell) && !player.inventory.has(gameId('rs:banana'))) {
+            player.sendMessage(insufficient);
+            return;
+        }
+        const refusal = questRefusal(player, spell);
+        if (refusal) {
+            player.sendMessage(refusal);
+            return;
+        }
+        consumeRunes(player, asCast);
+        if (BANANA_TELEPORTS.includes(spell)) {
+            player.removeFirstItem(gameId('rs:banana'));
+        }
     }
 
     player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
@@ -361,12 +407,14 @@ const castTeleport = async (player: Player, spell: Teleports): Promise<void> => 
     player.playGraphics({ id: gfxIds.teleport, delay: 0, height: 100 });
 
     try {
-        await player.delayManager.applyDelay(TELEPORT_TICKS);
+        // Counted from the tick the click is played in, in which the animation shows
+        await player.delayManager.scriptDelay((spell === Teleports.House ? ARRIVE_HOUSE_AT : ARRIVE_AT) - 1);
     } catch {
         return;
     }
 
     player.playAnimation(animationIds.reset);
+    player.skills.addExp(Skill.MAGIC, TeleportXP[spell]);
 
     if (spell === Teleports.House) {
         openHouse(player);
@@ -374,7 +422,6 @@ const castTeleport = async (player: Player, spell: Teleports): Promise<void> => 
     }
 
     player.teleport(TeleportLocations[spell]);
-    player.skills.addExp(Skill.MAGIC, TeleportXP[spell]);
 };
 
 export default {

@@ -208,6 +208,32 @@ describe('smithing, as the review has it', () => {
             expect(held('rs:iron_ore')).toBe(1);
         });
 
+        it('smelts one bar of an ore used on it, perfect gold with it', async () => {
+            const useOre = async (key: string) => {
+                await player.openTab(3);
+                await time.advance(1);
+                forget();
+                await player.click(`item:${self().inventory.findIndex(gameId(key))}`, 'Use');
+                await time.advance(1);
+                const ref = `object:${FURNACE}@${FURNACE_AT.x},${FURNACE_AT.y}`;
+                const row = (await player.menuFor(ref)).menu.find(each => each.option.startsWith('Use'))!;
+                await player.click(ref, row.option);
+            };
+            give(1, 'rs:copper_ore', 'rs:copper_ore', 'rs:tin_ore', 'rs:tin_ore');
+            await useOre('rs:tin_ore');
+            await time.advance(12);
+            expect([held('rs:bronze_bar'), held('rs:copper_ore'), held('rs:tin_ore')]).toEqual([1, 1, 1]);
+            expect(messages.map(({ text }) => text)).toEqual([
+                'You smelt the copper and tin together in the furnace.',
+                'You retrieve a bar of bronze.',
+            ]);
+
+            give(40, 'rs:perfect_gold_ore');
+            await useOre('rs:perfect_gold_ore');
+            await runUntil(() => held('rs:perfect_gold_bar') === 1, 12);
+            expect(held('rs:perfect_gold_bar')).toBe(1);
+        });
+
         it('casts cannonballs: a steel bar on the furnace with an ammo mould, four steps, four balls and 25.6 experience', async () => {
             give(35, 'rs:ammo_mould', 'rs:steel_bar');
             await player.openTab(3);
@@ -336,9 +362,9 @@ describe('smithing, as the review has it', () => {
                 [8, 2721],
             ]);
             expect(messages.map(({ tick, text }) => [tick - start, text])).toEqual([
-                [3, 'You hammer the iron and make fifteen arrowtips.'],
-                [8, 'You hammer the iron and make fifteen arrowtips.'],
-                [13, 'You hammer the iron and make fifteen arrowtips.'],
+                [3, 'You hammer the iron and make fifteen arrow heads.'],
+                [8, 'You hammer the iron and make fifteen arrow heads.'],
+                [13, 'You hammer the iron and make fifteen arrow heads.'],
             ]);
             expect(seen.some(o => o.type === 'self.animation' && o.id === 898)).toBe(true);
             expect((await player.look(0)).interfaces.screen).not.toBe(ANVIL_SCREEN);

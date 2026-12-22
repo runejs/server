@@ -1,0 +1,32 @@
+{
+    "___source": "rune-js-research NS-69: worn in the arrows slot (RS Wiki, 18 Nov 2006; OSRS's ammo slot; 2009scape's SLOT_ARROWS), no wield requirement (the shortcuts check their own levels on use), every bonus 0, weight 0.001, untradeable until 18 Jun 2007. The unfinished grapple, 9418, is not worn.",
+    "rs:mith_grapple:9419": {
+        "tradable": false,
+        "weight": 0.001,
+        "equippable": true,
+        "groups": ["equipment", "quiver"],
+        "equipment_data": {
+            "equipment_slot": "quiver",
+            "offensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "defensive_bonuses": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "skill_bonuses": {
+                "strength": 0,
+                "prayer": 0,
+                "ranged_strength": 0,
+                "magic_damage": 0
+            }
+        }
+    }
+}

@@ -1,34 +1,22 @@
-import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { keepsFooting, onObstacle, pDelay, walkOverTo } from './obstacles';
-import {
-    Seq,
-    balanceLog,
-    directionOf,
-    hasAgility,
-    hopStones,
-    hurt,
-    jumpOver,
-    scramble,
-    squeezeCrevice,
-    squeezePipe,
-    towards,
-} from './shortcut-moves';
+import { Seq, directionOf, hasAgility, hurt, jumpOver, scramble, squeezeCrevice, squeezePipe, towards } from './shortcut-moves';
 
 /**
  * UNRECORDED: the agility shortcuts of 2005 and 2006 nobody was recorded using. Where the 2006 map has them, on the 435
  * cache's ids, they run from end to end as OSRS's transports have them (the Shortest Path data, by Jagex's names), at
- * the OSRS wiki's levels, XP and slip rates, each with the move of the recorded shortcut most like it. What a slip does
- * beyond the hurt the wiki gives, and where the wiki gives no hurt, the hurt itself, are this file's stand-ins.
+ * the OSRS wiki's levels, XP and slip rates (Mod Ash's, research NS-49..58), each with the move of the recorded
+ * shortcut most like it. A slip is shown by its hurt alone: no source gives its message or animation. Where no source
+ * gives the hurt either (Taverley's floor), it is this file's stand-in. None asks for a quest: Jagex's Knowledge Base of
+ * 22 Oct 2006 (article 1919), which names Fishing Contest for the Catherby cliffs, says None for the way down from Trollheim
+ * and for the Arandar pass, though OSRS has a lock on both today.
  */
 
 type Move =
     | { kind: 'scramble'; ticks: number }
     | { kind: 'crevice' }
-    | { kind: 'stones' }
-    | { kind: 'log' }
     | { kind: 'jump' }
     | { kind: 'pipe'; squeezes: number[] }
     | { kind: 'jutting-wall' };
@@ -45,17 +33,19 @@ interface Crossing {
     levelBack?: number;
     xp: number;
     move: Move;
-    /** The OSRS wiki's slip rate, and the hurt and XP of a slip. */
-    slip?: { low: number; high: number; hurt: [number, number]; xp: number };
+    /** The slip's rate (stat_random's low and high), its hurt (none: the slip still gets past), and its XP. */
+    slip?: { low: number; high: number; hurt: [number, number] | null; xp: number };
     oneWay?: boolean;
-    /** A quest the shortcut wants: done, or begun. */
-    quest?: { id: string; stage: 'complete' | 'started' };
 }
 
-/** A slip's hurt where the wiki gives none: the Trollheim scrambles', the hurt the wiki does give. */
+// UNVERIFIED (CW-2): the slip and its rate are sourced, the hurt is not: it is the Trollheim scrambles' 1 to 4. A recording
+// or video of a slip on Taverley's floor would settle it.
 const STAND_IN_HURT: [number, number] = [1, 4];
 const TROLLHEIM_SLIP = { low: 170, high: 253, xp: 0 };
 
+// UNVERIFIED (CW-1): how every shortcut below moves the player, with its sounds and timing, is a recorded shortcut's most
+// like it (Zanaris' walls: 2009scape's animation, our timing). The levels are Jagex's of October 2006. A recording of any of
+// them in use would settle it.
 const SHORTCUTS: Record<string, Crossing[]> = {
     // Trollheim's cliffside scrambles (troll_mountain_climbrock_2/3/4, trollheim_wildy_climb_rocks)
     'rs:object/9304': [
@@ -124,7 +114,6 @@ const SHORTCUTS: Record<string, Crossing[]> = {
             level: 64,
             xp: 0,
             move: { kind: 'scramble', ticks: 4 },
-            quest: { id: 'rs:troll_stronghold', stage: 'started' },
         },
         {
             name: 'Trollheim wilderness, second',
@@ -139,7 +128,6 @@ const SHORTCUTS: Record<string, Crossing[]> = {
             level: 64,
             xp: 0,
             move: { kind: 'scramble', ticks: 4 },
-            quest: { id: 'rs:troll_stronghold', stage: 'started' },
         },
         {
             name: 'Trollheim wilderness, last',
@@ -156,7 +144,6 @@ const SHORTCUTS: Record<string, Crossing[]> = {
             xp: 0,
             move: { kind: 'scramble', ticks: 5 },
             oneWay: true,
-            quest: { id: 'rs:troll_stronghold', stage: 'started' },
         },
     ],
     // Al Kharid's mining pit (alkharid_mine_sc_top/bottom)
@@ -203,52 +190,6 @@ const SHORTCUTS: Record<string, Crossing[]> = {
             move: { kind: 'crevice' },
         },
     ],
-    // The stepping stones from Draynor Manor to the Champions' Guild (lumbridge_sc_stepstone): four stones then
-    'rs:object/9315': [
-        {
-            name: "Champions' Guild",
-            at: [
-                [3150, 3363],
-                [3151, 3363],
-                [3152, 3363],
-                [3153, 3363],
-            ],
-            ends: [
-                [3149, 3363],
-                [3154, 3363],
-            ],
-            level: 31,
-            xp: 3,
-            move: { kind: 'stones' },
-        },
-    ],
-    // The log over the river north of the Sinclair Mansion (slayer_river_sc_logbalance_1/3)
-    'rs:object/9322': [
-        {
-            name: 'Fremennik log',
-            at: [[2722, 3595]],
-            ends: [
-                [2722, 3596],
-                [2722, 3592],
-            ],
-            level: 48,
-            xp: 4,
-            move: { kind: 'log' },
-        },
-    ],
-    'rs:object/9324': [
-        {
-            name: 'Fremennik log',
-            at: [[2722, 3593]],
-            ends: [
-                [2722, 3592],
-                [2722, 3596],
-            ],
-            level: 48,
-            xp: 4,
-            move: { kind: 'log' },
-        },
-    ],
     // Taverley Dungeon's strange floor (taverly_dungeon_floor_spikes_sc)
     'rs:object/9294': [
         {
@@ -277,7 +218,7 @@ const SHORTCUTS: Record<string, Crossing[]> = {
             level: 46,
             xp: 9.9,
             move: { kind: 'jutting-wall' },
-            slip: { low: 50, high: 254, hurt: STAND_IN_HURT, xp: 6 },
+            slip: { low: 50, high: 254, hurt: null, xp: 6 },
         },
         {
             name: 'Zanaris advanced, south',
@@ -289,7 +230,7 @@ const SHORTCUTS: Record<string, Crossing[]> = {
             level: 66,
             xp: 9.9,
             move: { kind: 'jutting-wall' },
-            slip: { low: 50, high: 254, hurt: STAND_IN_HURT, xp: 6 },
+            slip: { low: 50, high: 254, hurt: null, xp: 6 },
         },
         {
             name: 'Zanaris advanced, north',
@@ -301,13 +242,14 @@ const SHORTCUTS: Record<string, Crossing[]> = {
             level: 66,
             xp: 9.9,
             move: { kind: 'jutting-wall' },
-            slip: { low: 50, high: 254, hurt: STAND_IN_HURT, xp: 6 },
+            slip: { low: 50, high: 254, hurt: null, xp: 6 },
         },
     ],
     // The Arandar pass's three scrambles (elves_overpass_sc_rocks_top/bottom), Regicide done
     'rs:object/9296': [],
     'rs:object/9297': [],
-    // The pipe at Brimhaven Dungeon's entrance (karam_dungeon_pipe2): 22 toward the moss giants, none back
+    // The pipe toward Brimhaven Dungeon's moss giants (karam_dungeon_pipe2): 2009scape's 34 and 10 XP (the recorded
+    // pipe at 2698,9493, 5099, is the 22 one)
     'rs:object/5100': [
         {
             name: 'Brimhaven Dungeon pipe',
@@ -319,9 +261,9 @@ const SHORTCUTS: Record<string, Crossing[]> = {
                 [2655, 9566],
                 [2655, 9573],
             ],
-            level: 22,
+            level: 34,
             levelBack: 1,
-            xp: 8.5,
+            xp: 10,
             move: { kind: 'pipe', squeezes: [3, 4] },
         },
     ],
@@ -370,14 +312,11 @@ const ARANDAR: Crossing[] = [
         xp: 0,
         move: { kind: 'scramble', ticks: 6 },
     },
-].map(crossing => ({ ...crossing, quest: { id: 'rs:regicide', stage: 'complete' } }) as Crossing);
+];
 SHORTCUTS['rs:object/9296'] = ARANDAR;
 SHORTCUTS['rs:object/9297'] = ARANDAR;
 
 const tile = ([x, y]: [number, number]): Position => new Position(x, y, 0);
-
-const questAllows = (player: Player, quest: Crossing['quest']): boolean =>
-    !quest || questStageReached(questProgressOf(player, quest.id), quest.stage === 'complete' ? 'complete' : 1);
 
 /** How the player gets from end to end. */
 const travel = async (player: Player, crossing: Crossing, from: Position, to: Position): Promise<void> => {
@@ -389,12 +328,6 @@ const travel = async (player: Player, crossing: Crossing, from: Position, to: Po
             return scramble(player, to, move.ticks);
         case 'crevice':
             return squeezeCrevice(player, dx, dy, tiles);
-        case 'stones': {
-            const path = Array.from({ length: tiles }, (_, step) => new Position(from.x + (step + 1) * dx, from.y + (step + 1) * dy, 0));
-            return hopStones(player, path);
-        }
-        case 'log':
-            return balanceLog(player, to.x - from.x, to.y - from.y);
         case 'jump':
             return jumpOver(player, to);
         case 'pipe':
@@ -415,12 +348,8 @@ const cross = ({ player, position }: ObjectInteractionAction, crossings: Crossin
     // The end the player is nearer is where they set off from
     const fromFirst = player.position.distanceBetween(first) <= player.position.distanceBetween(second);
     const [from, to] = fromFirst ? [first, second] : [second, first];
+    // Nothing is said on either refusal: no source has the game's words
     if (crossing.oneWay && !fromFirst) {
-        player.sendMessage('The rocks are too steep to climb from here.');
-        return;
-    }
-    if (!questAllows(player, crossing.quest)) {
-        player.sendMessage("You can't use this shortcut yet.");
         return;
     }
     if (!hasAgility(player, !fromFirst && crossing.levelBack !== undefined ? crossing.levelBack : crossing.level)) {
@@ -433,8 +362,9 @@ const cross = ({ player, position }: ObjectInteractionAction, crossings: Crossin
         }
         await travel(player, crossing, from, to);
         if (crossing.slip && !keepsFooting(player, crossing.slip.low, crossing.slip.high)) {
-            player.sendMessage('You slip and hurt yourself.');
-            hurt(player, crossing.slip.hurt);
+            if (crossing.slip.hurt) {
+                hurt(player, crossing.slip.hurt);
+            }
             player.skills.addExp('agility', crossing.slip.xp);
             return;
         }

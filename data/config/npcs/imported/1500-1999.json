@@ -1232,14 +1232,9 @@
                 "itemKey": "rs:bones_wolf",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:wolf_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Ice wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 96; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Ice wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 96; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Wolf bone left out: it drops only for Rag and Bone Man"
     },
     "rs:ice_wolf:1559": {
         "cache": {
@@ -1298,14 +1293,9 @@
                 "itemKey": "rs:bones_wolf",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:wolf_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Ice wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 132; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Ice wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 132; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Wolf bone left out: it drops only for Rag and Bone Man"
     },
     "rs:ice_troll": {
         "cache": {
@@ -4913,6 +4903,7 @@
             "death": 228
         },
         "combat": {
+            "poison_severity": 36,
             "type": "melee",
             "attack_type": "stab",
             "attack_range": 1,
@@ -5085,18 +5076,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_3",
-                "frequency": "13/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:energy_potion_4",
-                "frequency": "5/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:white_berries",
                 "frequency": "5/128",
                 "amount": 1,
@@ -5211,7 +5190,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Cave crawler\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Snape grass seed, Frozen tear; left out, no item id on the wiki to match by: Tooth half of key (moon key)"
+        "drop_source": "OSRS wiki \"Cave crawler\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its energy potions left out: in October 2006 none did (tip.it); left out, not in the 435 cache: Snape grass seed, Frozen tear; left out, no item id on the wiki to match by: Tooth half of key (moon key)"
     },
     "rs:cave_crawler:1601": {
         "cache": {
@@ -5254,6 +5233,7 @@
             "death": 228
         },
         "combat": {
+            "poison_severity": 36,
             "type": "melee",
             "attack_type": "stab",
             "attack_range": 1,
@@ -5426,18 +5406,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_3",
-                "frequency": "13/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:energy_potion_4",
-                "frequency": "5/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:white_berries",
                 "frequency": "5/128",
                 "amount": 1,
@@ -5552,7 +5520,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Cave crawler\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Snape grass seed, Frozen tear; left out, no item id on the wiki to match by: Tooth half of key (moon key)"
+        "drop_source": "OSRS wiki \"Cave crawler\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its energy potions left out: in October 2006 none did (tip.it); left out, not in the 435 cache: Snape grass seed, Frozen tear; left out, no item id on the wiki to match by: Tooth half of key (moon key)"
     },
     "rs:cave_crawler:1602": {
         "cache": {
@@ -5595,6 +5563,7 @@
             "death": 228
         },
         "combat": {
+            "poison_severity": 36,
             "type": "melee",
             "attack_type": "stab",
             "attack_range": 1,
@@ -5767,18 +5736,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_3",
-                "frequency": "13/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:energy_potion_4",
-                "frequency": "5/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:white_berries",
                 "frequency": "5/128",
                 "amount": 1,
@@ -5893,7 +5850,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Cave crawler\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Snape grass seed, Frozen tear; left out, no item id on the wiki to match by: Tooth half of key (moon key)"
+        "drop_source": "OSRS wiki \"Cave crawler\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its energy potions left out: in October 2006 none did (tip.it); left out, not in the 435 cache: Snape grass seed, Frozen tear; left out, no item id on the wiki to match by: Tooth half of key (moon key)"
     },
     "rs:cave_crawler:1603": {
         "cache": {
@@ -5936,6 +5893,7 @@
             "death": 228
         },
         "combat": {
+            "poison_severity": 36,
             "type": "melee",
             "attack_type": "stab",
             "attack_range": 1,
@@ -6108,18 +6066,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_3",
-                "frequency": "13/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:energy_potion_4",
-                "frequency": "5/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:white_berries",
                 "frequency": "5/128",
                 "amount": 1,
@@ -6234,7 +6180,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Cave crawler\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Snape grass seed, Frozen tear; left out, no item id on the wiki to match by: Tooth half of key (moon key)"
+        "drop_source": "OSRS wiki \"Cave crawler\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its energy potions left out: in October 2006 none did (tip.it); left out, not in the 435 cache: Snape grass seed, Frozen tear; left out, no item id on the wiki to match by: Tooth half of key (moon key)"
     },
     "rs:aberrant_specter": {
         "cache": {
@@ -10381,18 +10327,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_4:noted",
-                "frequency": "21/128",
-                "amount": 2,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:energy_potion_2",
-                "frequency": "10/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:fishing_bait",
                 "frequency": "5/128",
                 "amount": 7,
@@ -10477,7 +10411,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Banshee\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Banshee\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its energy potions left out: in October 2006 none did (tip.it)"
     },
     "rs:nechryael": {
         "cache": {
@@ -12044,18 +11978,13 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:basilisk_bone",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:basilisk_head",
                 "frequency": "1/2000",
                 "amount": 1,
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Basilisk\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 61; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Reward casket (elite), Brimstone key"
+        "drop_source": "OSRS wiki \"Basilisk\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 61; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Basilisk bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Reward casket (elite), Brimstone key"
     },
     "rs:basilisk:1617": {
         "cache": {
@@ -12377,18 +12306,13 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:basilisk_bone",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:basilisk_head",
                 "frequency": "1/2000",
                 "amount": 1,
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Basilisk\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 61; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Reward casket (elite), Brimstone key"
+        "drop_source": "OSRS wiki \"Basilisk\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 61; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Basilisk bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Reward casket (elite), Brimstone key"
     },
     "rs:bloodveld": {
         "cache": {
@@ -12430,6 +12354,11 @@
             "death": 1553
         },
         "combat": {
+            "sounds": {
+                "attack": 312,
+                "defend": 314,
+                "death": 313
+            },
             "type": "melee",
             "attack_type": "magic",
             "attack_range": 1,
@@ -12486,6 +12415,11 @@
             "death": 1553
         },
         "combat": {
+            "sounds": {
+                "attack": 312,
+                "defend": 314,
+                "death": 313
+            },
             "type": "melee",
             "attack_type": "magic",
             "attack_range": 1,
@@ -12792,18 +12726,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_2",
-                "frequency": "12/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:energy_potion_4",
-                "frequency": "4/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:uncut_sapphire",
                 "frequency": "1/256",
                 "amount": 1,
@@ -12876,7 +12798,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Cockatrice\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 37; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Snape grass seed"
+        "drop_source": "OSRS wiki \"Cockatrice\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 37; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its energy potions left out: in October 2006 none did (tip.it); left out, not in the 435 cache: Snape grass seed"
     },
     "rs:cockatrice:1621": {
         "cache": {
@@ -13168,18 +13090,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_2",
-                "frequency": "12/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:energy_potion_4",
-                "frequency": "4/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:uncut_sapphire",
                 "frequency": "1/256",
                 "amount": 1,
@@ -13252,7 +13162,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Cockatrice\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 37; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Snape grass seed"
+        "drop_source": "OSRS wiki \"Cockatrice\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 37; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its energy potions left out: in October 2006 none did (tip.it); left out, not in the 435 cache: Snape grass seed"
     },
     "rs:rockslug": {
         "cache": {
@@ -13802,6 +13712,11 @@
             "death": 1558
         },
         "combat": {
+            "sounds": {
+                "attack": 414,
+                "defend": 416,
+                "death": 415
+            },
             "type": "ranged",
             "attack_type": "ranged",
             "attack_range": 1,
@@ -15602,6 +15517,11 @@
             "death": 1580
         },
         "combat": {
+            "sounds": {
+                "attack": 696,
+                "defend": 698,
+                "death": 697
+            },
             "type": "melee",
             "attack_type": "magic",
             "attack_range": 1,
@@ -15837,6 +15757,11 @@
             "death": 1580
         },
         "combat": {
+            "sounds": {
+                "attack": 696,
+                "defend": 698,
+                "death": 697
+            },
             "type": "melee",
             "attack_type": "magic",
             "attack_range": 1,
@@ -16072,6 +15997,11 @@
             "death": 1580
         },
         "combat": {
+            "sounds": {
+                "attack": 696,
+                "defend": 698,
+                "death": 697
+            },
             "type": "melee",
             "attack_type": "magic",
             "attack_range": 1,
@@ -16307,6 +16237,11 @@
             "death": 1580
         },
         "combat": {
+            "sounds": {
+                "attack": 696,
+                "defend": 698,
+                "death": 697
+            },
             "type": "melee",
             "attack_type": "magic",
             "attack_range": 1,
@@ -18530,12 +18465,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_4",
-                "frequency": "13/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:uncut_sapphire",
                 "frequency": "1/256",
                 "amount": 1,
@@ -18608,7 +18537,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Crawling Hand\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 8; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Crawling hand bone; left out, no item id on the wiki to match by: Crawling hand (item)"
+        "drop_source": "OSRS wiki \"Crawling Hand\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 8; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its energy potions left out: in October 2006 none did (tip.it); its Crawling hand bone left out: it drops only for Rag and Bone Man; left out, no item id on the wiki to match by: Crawling hand (item)"
     },
     "rs:crawling_hand:1649": {
         "cache": {
@@ -18733,12 +18662,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_4",
-                "frequency": "13/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:uncut_sapphire",
                 "frequency": "1/256",
                 "amount": 1,
@@ -18811,7 +18734,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Crawling Hand\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 8; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Crawling hand bone; left out, no item id on the wiki to match by: Crawling hand (item)"
+        "drop_source": "OSRS wiki \"Crawling Hand\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 8; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its energy potions left out: in October 2006 none did (tip.it); its Crawling hand bone left out: it drops only for Rag and Bone Man; left out, no item id on the wiki to match by: Crawling hand (item)"
     },
     "rs:crawling_hand:1650": {
         "cache": {
@@ -18936,12 +18859,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_4",
-                "frequency": "13/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:uncut_sapphire",
                 "frequency": "1/256",
                 "amount": 1,
@@ -19014,7 +18931,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Crawling Hand\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 7; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Crawling hand bone; left out, no item id on the wiki to match by: Crawling hand (item)"
+        "drop_source": "OSRS wiki \"Crawling Hand\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 7; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its energy potions left out: in October 2006 none did (tip.it); its Crawling hand bone left out: it drops only for Rag and Bone Man; left out, no item id on the wiki to match by: Crawling hand (item)"
     },
     "rs:crawling_hand:1651": {
         "cache": {
@@ -19139,12 +19056,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_4",
-                "frequency": "13/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:uncut_sapphire",
                 "frequency": "1/256",
                 "amount": 1,
@@ -19217,7 +19128,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Crawling Hand\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 8; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Crawling hand bone; left out, no item id on the wiki to match by: Crawling hand (item)"
+        "drop_source": "OSRS wiki \"Crawling Hand\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 8; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its energy potions left out: in October 2006 none did (tip.it); its Crawling hand bone left out: it drops only for Rag and Bone Man; left out, no item id on the wiki to match by: Crawling hand (item)"
     },
     "rs:crawling_hand:1652": {
         "cache": {
@@ -19342,12 +19253,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_4",
-                "frequency": "13/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:uncut_sapphire",
                 "frequency": "1/256",
                 "amount": 1,
@@ -19420,7 +19325,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Crawling Hand\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 8; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Crawling hand bone; left out, no item id on the wiki to match by: Crawling hand (item)"
+        "drop_source": "OSRS wiki \"Crawling Hand\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 8; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its energy potions left out: in October 2006 none did (tip.it); its Crawling hand bone left out: it drops only for Rag and Bone Man; left out, no item id on the wiki to match by: Crawling hand (item)"
     },
     "rs:crawling_hand:1653": {
         "cache": {
@@ -19544,12 +19449,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_4",
-                "frequency": "13/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:uncut_sapphire",
                 "frequency": "1/256",
                 "amount": 1,
@@ -19622,7 +19521,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Crawling Hand\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 12; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Crawling hand bone; left out, no item id on the wiki to match by: Crawling hand (item)"
+        "drop_source": "OSRS wiki \"Crawling Hand\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 12; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its energy potions left out: in October 2006 none did (tip.it); its Crawling hand bone left out: it drops only for Rag and Bone Man; left out, no item id on the wiki to match by: Crawling hand (item)"
     },
     "rs:crawling_hand:1654": {
         "cache": {
@@ -19747,12 +19646,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_4",
-                "frequency": "13/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:uncut_sapphire",
                 "frequency": "1/256",
                 "amount": 1,
@@ -19825,7 +19718,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Crawling Hand\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 12; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Crawling hand bone; left out, no item id on the wiki to match by: Crawling hand (item)"
+        "drop_source": "OSRS wiki \"Crawling Hand\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 12; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its energy potions left out: in October 2006 none did (tip.it); its Crawling hand bone left out: it drops only for Rag and Bone Man; left out, no item id on the wiki to match by: Crawling hand (item)"
     },
     "rs:crawling_hand:1655": {
         "cache": {
@@ -19949,12 +19842,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_4",
-                "frequency": "13/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:uncut_sapphire",
                 "frequency": "1/256",
                 "amount": 1,
@@ -20027,7 +19914,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Crawling Hand\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Crawling hand bone; left out, no item id on the wiki to match by: Crawling hand (item)"
+        "drop_source": "OSRS wiki \"Crawling Hand\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its energy potions left out: in October 2006 none did (tip.it); its Crawling hand bone left out: it drops only for Rag and Bone Man; left out, no item id on the wiki to match by: Crawling hand (item)"
     },
     "rs:crawling_hand:1656": {
         "cache": {
@@ -20152,12 +20039,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_4",
-                "frequency": "13/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:uncut_sapphire",
                 "frequency": "1/256",
                 "amount": 1,
@@ -20230,7 +20111,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Crawling Hand\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 12; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Crawling hand bone; left out, no item id on the wiki to match by: Crawling hand (item)"
+        "drop_source": "OSRS wiki \"Crawling Hand\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 12; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its energy potions left out: in October 2006 none did (tip.it); its Crawling hand bone left out: it drops only for Rag and Bone Man; left out, no item id on the wiki to match by: Crawling hand (item)"
     },
     "rs:crawling_hand:1657": {
         "cache": {
@@ -20355,12 +20236,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_4",
-                "frequency": "13/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:uncut_sapphire",
                 "frequency": "1/256",
                 "amount": 1,
@@ -20433,7 +20308,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Crawling Hand\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 12; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Crawling hand bone; left out, no item id on the wiki to match by: Crawling hand (item)"
+        "drop_source": "OSRS wiki \"Crawling Hand\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 12; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its energy potions left out: in October 2006 none did (tip.it); its Crawling hand bone left out: it drops only for Rag and Bone Man; left out, no item id on the wiki to match by: Crawling hand (item)"
     },
     "rs:robe_store_owner": {
         "cache": {
@@ -26244,7 +26119,9 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 897
+                "attack": 893,
+                "defend": 896,
+                "death": 894
             },
             "death_ticks": 1,
             "max_range": 0
@@ -26423,7 +26300,218 @@
                 "walk": 1788
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "respawn_time": 15,
+        "skills": {
+            "hitpoints": 25,
+            "attack": 13,
+            "strength": 13,
+            "defence": 35,
+            "ranged": 1,
+            "magic": 13
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 1791,
+            "death": 1792
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 1789,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 2
+                }
+            ]
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:swamp_tar",
+                "frequency": "always",
+                "amount": 1,
+                "amountMax": 6
+            },
+            {
+                "itemKey": "rs:bronze_axe",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_sword",
+                "frequency": "7/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_full_helm",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_kiteshield",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_boots",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:water_rune",
+                "frequency": "5/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "3/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "7/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "30/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "39/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "10/128",
+                "amount": 22,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 46,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:unlit_torch",
+                "frequency": "11/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:oil_lantern_frame",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:gold_bar",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_talisman",
+                "frequency": "1/1365.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/1365.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/4096",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/4096",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/4096",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/65536",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/131072",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/174762.67",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Cave slime\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
     },
     "rs:cave_bug": {
         "cache": {
@@ -26436,7 +26524,279 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[1585, 1699], [431, 4766], [551, 545], [8088, 7062]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 35,
+        "skills": {
+            "hitpoints": 5,
+            "attack": 6,
+            "strength": 5,
+            "defence": 6,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 10,
+            "slash": 10,
+            "crush": 5,
+            "magic": 5
+        },
+        "animations": {
+            "defend": 1775,
+            "death": 1778
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 1777,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 1
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 1577,
+                "defend": 1580,
+                "death": 1578
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "2/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:water_rune",
+                "frequency": "5/128",
+                "amount": 8,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_guam",
+                "frequency": "16/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_guam",
+                "frequency": "1/22.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_marrentill",
+                "frequency": "1/29.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_tarromin",
+                "frequency": "1/39.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_harralander",
+                "frequency": "1/50.9",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_ranarr",
+                "frequency": "1/64.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_irit",
+                "frequency": "1/89",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_avantoe",
+                "frequency": "1/118.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_kwuarm",
+                "frequency": "1/142.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_cadantine",
+                "frequency": "1/178.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_lantadyme",
+                "frequency": "1/237.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_dwarf_weed",
+                "frequency": "1/237.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:unicorn_horn_dust",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:eye_of_newt",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:limpwurt_root",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:snape_grass",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:red_spiders_eggs",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "8/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "3/128",
+                "amount": 8,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:candle_lanterns",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:candle",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/102.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/204.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/409.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/1092.27",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/1638.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/3276.8",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/3276.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/3276.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/52428.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/104857.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/139810.13",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Cave bug\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 6; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:cave_bug_larva": {
         "cache": {
@@ -30309,14 +30669,9 @@
                 "itemKey": "rs:bones_wolf",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:wolf_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Ice wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 132; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Ice wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 132; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Wolf bone left out: it drops only for Rag and Bone Man"
     },
     "rs:ice_wolf:1952": {
         "cache": {
@@ -30375,14 +30730,9 @@
                 "itemKey": "rs:bones_wolf",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:wolf_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Ice wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 132; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Ice wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 132; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Wolf bone left out: it drops only for Rag and Bone Man"
     },
     "rs:ice_wolf:1953": {
         "cache": {
@@ -30441,14 +30791,9 @@
                 "itemKey": "rs:bones_wolf",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:wolf_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Ice wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 132; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Ice wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 132; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Wolf bone left out: it drops only for Rag and Bone Man"
     },
     "rs:ice_wolf:1954": {
         "cache": {
@@ -30507,14 +30852,9 @@
                 "itemKey": "rs:bones_wolf",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:wolf_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Ice wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 132; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Ice wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 132; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Wolf bone left out: it drops only for Rag and Bone Man"
     },
     "rs:ice_wolf:1955": {
         "cache": {
@@ -30573,14 +30913,9 @@
                 "itemKey": "rs:bones_wolf",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:wolf_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Ice wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 132; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Ice wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 132; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Wolf bone left out: it drops only for Rag and Bone Man"
     },
     "rs:ice_wolf:1956": {
         "cache": {
@@ -30639,14 +30974,9 @@
                 "itemKey": "rs:bones_wolf",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:wolf_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Ice wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 132; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Ice wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 132; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Wolf bone left out: it drops only for Rag and Bone Man"
     },
     "rs:unnamed_1957": {
         "cache": {
@@ -31505,14 +31835,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:jackal_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Jackal\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 21; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Jackal\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 21; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Jackal bone left out: it drops only for Rag and Bone Man"
     },
     "rs:locust": {
         "cache": {

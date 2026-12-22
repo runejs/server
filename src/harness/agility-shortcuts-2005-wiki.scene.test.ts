@@ -16,7 +16,6 @@ describe('the unrecorded 2005 and 2006 agility shortcuts', () => {
         scene.placePlayer({
             at: { x: 2878, y: 3664 },
             skills: { agility: 99, hitpoints: 99 },
-            quests: { 'rs:regicide': 'complete', 'rs:troll_stronghold': 1 },
         });
         const { player, time } = await scene.begin();
         user = shortcutUser(scene, player, time);
@@ -42,15 +41,18 @@ describe('the unrecorded 2005 and 2006 agility shortcuts', () => {
         expect([8, 0]).toContain(paid(await user.shortcut([2900, 3680], 9306, [2901, 3680], 'Climb', [2903, 3680])));
     });
 
-    it('climbs down the first of the rocks from Trollheim into the Wilderness', async () => {
+    it('climbs down the first of the rocks from Trollheim into the Wilderness, no quest asked', async () => {
         expect(await user.shortcut([2915, 3672], 9327, [2916, 3672], 'Climb', [2918, 3672])).toBe(0);
     });
 
-    it('will not climb the last of them back up out of the Wilderness', async () => {
+    it('has no way up the last of them out of the Wilderness', async () => {
         await user.put([2950, 3681]);
+        user.seen.messages.length = 0;
         await user.use(9327, [2949, 3680], 'Climb');
         await advance(8);
         expect(user.where()).toBe('2950,3681,0');
+        // The game's line for anything out of reach, and no other
+        expect(user.seen.messages).toEqual(["I can't reach that!"]);
     });
 
     it("climbs out of Al Kharid's mining pit", async () => {
@@ -61,14 +63,6 @@ describe('the unrecorded 2005 and 2006 agility shortcuts', () => {
         expect(await user.shortcut([3028, 9806], 9325, [3029, 9806], 'Squeeze-through', [3035, 9806])).toBe(0);
     });
 
-    it("crosses the stepping stones to the Champions' Guild", async () => {
-        expect(await user.shortcut([3154, 3363], 9315, [3153, 3363], 'Jump-onto', [3149, 3363])).toBeCloseTo(3);
-    });
-
-    it('walks the log into the Fremennik Province', async () => {
-        expect(await user.shortcut([2722, 3592], 9324, [2722, 3593], 'Walk-across', [2722, 3596])).toBeCloseTo(4);
-    });
-
     it("jumps Taverley Dungeon's strange floor", async () => {
         expect([12.5, 0]).toContain(paid(await user.shortcut([2877, 9813], 9294, [2879, 9813], 'Jump-over', [2881, 9813])));
     });
@@ -77,11 +71,11 @@ describe('the unrecorded 2005 and 2006 agility shortcuts', () => {
         expect([9.9, 6]).toContain(paid(await user.shortcut([2400, 4402], 12127, [2400, 4403], 'Squeeze-past', [2400, 4404])));
     });
 
-    it('scrambles over the Arandar pass', async () => {
+    it('scrambles over the Arandar pass, no quest asked', async () => {
         expect(await user.shortcut([2346, 3300], 9296, [2346, 3299], 'Climb', [2344, 3294])).toBe(0);
     });
 
     it("squeezes through the pipe at Brimhaven Dungeon's entrance", async () => {
-        expect(await user.shortcut([2655, 9566], 5100, [2655, 9567], 'Squeeze-through', [2655, 9573])).toBeCloseTo(8.5);
+        expect(await user.shortcut([2655, 9566], 5100, [2655, 9567], 'Squeeze-through', [2655, 9573])).toBeCloseTo(10);
     });
 });

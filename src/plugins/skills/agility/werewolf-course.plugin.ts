@@ -1,14 +1,16 @@
 import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
 import type { NpcInteractionAction } from '@engine/action/pipe/npc-interaction.action';
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
+import { findQuest } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
 import { Emote, dialogue } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { closeTrapdoor, openTrapdoor } from '@plugins/objects/trapdoors/trapdoor.plugin';
 import * as course from '../../../../data/config/agility/werewolf-course.json';
-import { CLIMBING, Glide, Sound, glide, onObstacle, pDelay, tick, walkOver } from './obstacles';
+import { CLIMBING, Glide, Sound, onObstacle, pDelay, tick, walkOver, walkOverTo } from './obstacles';
 
 /**
  * The Werewolf agility course under Canifis (60), as OSRS was recorded running a lap (rune-js-research): the trapdoor
@@ -41,19 +43,38 @@ const near = (player: Player, keys: string[], reach: number): Npc | undefined =>
             npc.position.withinInteractionDistance(player.position, reach),
     );
 
-/** The way down: the quest done and the ring on, or the trapdoor stays shut. */
-const trapdoor = async ({ player }: ObjectInteractionAction): Promise<void> => {
-    const allowed = questStageReached(questProgressOf(player, course.quest), 'complete') && player.isItemEquipped(gameId(course.ring));
-    if (!allowed) {
-        // Ours, marked: no recording or source gives the refusal
-        player.sendMessage('The trapdoor will not open for you.');
+/**
+ * Only a werewolf goes down: Creature of Fenkenstrain completed and a ring of charos worn, the quest's reward. Both are asked
+ * once the quest is on the server: before that nobody could have either, and the guard takes everyone for one of his own.
+ */
+// UNVERIFIED (CW-22): open to all only because the quest is not built; in 2006 it was locked. Registering it settles it.
+const isWerewolf = (player: Player): boolean =>
+    !findQuest(course.quest) ||
+    (questStageReached(questProgressOf(player, course.quest), 'complete') && player.isItemEquipped(gameId(course.ring)));
+
+/**
+ * Climb-down on the open trapdoor, as recorded (R1149, R366, R1858): the guard turns away anyone who is not a
+ * werewolf, and wishes a werewolf luck; on "continue" the climb, at once.
+ */
+const climbDown = async ({ player }: ObjectInteractionAction): Promise<void> => {
+    const guard = near(player, [WEREWOLF], 3);
+    if (!isWerewolf(player)) {
+        if (guard) {
+            await dialogue(
+                [player, { npc: guard, key: 'werewolf' }],
+                [
+                    werewolf => [
+                        Emote.GENERIC,
+                        "You can't go down there, human. If it wasn't my duty to guard this trapdoor, I would be relieving you of the burden of your life right now.",
+                    ],
+                ],
+            );
+        }
         return;
     }
-    player.sendMessage('The trapdoor opens...');
-    const werewolf = near(player, [WEREWOLF], 3);
-    if (werewolf) {
+    if (guard) {
         await dialogue(
-            [player, { npc: werewolf, key: 'werewolf' }],
+            [player, { npc: guard, key: 'werewolf' }],
             [
                 werewolf => [
                     Emote.GENERIC,
@@ -63,46 +84,136 @@ const trapdoor = async ({ player }: ObjectInteractionAction): Promise<void> => {
         );
     }
     player.sendMessage('You climb down through the trapdoor...');
-    player.playAnimation(827);
-    await pDelay(1);
     player.teleport(at(course.down));
     near(player, TRAINERS, 6)?.say("Don't forget to give me the stick when you're done!");
 };
 
+/**
+ * The trapdoor's guard, as recorded: close-mouthed to a human (R1149), welcoming to a werewolf (R366), the player's
+ * head as recorded. The guard's head (model 5188) takes the human chat animations (research NS-56): OSRS's angry,
+ * neutral and sad werewolf heads (6550-6552, past the 435 cache's) as the human angry, neutral and sad ones.
+ */
+const talkToGuard = async ({ player, npc }: NpcInteractionAction): Promise<void> => {
+    const guard = { npc, key: 'werewolf' };
+    if (!isWerewolf(player)) {
+        await dialogue(
+            [player, guard],
+            [
+                player => [Emote.POMPOUS, "What's beneath the trapdoor?"],
+                werewolf => [Emote.ANGRY, "That's none of your business, human, and I'll never tell."],
+                player => [Emote.POMPOUS, "Oh, come on - I'm only curious."],
+                werewolf => [
+                    Emote.GENERIC,
+                    "If it wasn't my duty to stand here and guard our agility course from the likes of you, I would be relieving you of your life right now.",
+                ],
+                player => [Emote.GENERIC, "So it's an agility course, then?"],
+                werewolf => [Emote.SAD, "No ... yes ... oh blast - you didn't hear me say anything, right?"],
+                player => [Emote.GENERIC, 'No problem. Can I come in?'],
+                werewolf => [Emote.SAD, "No, human - it's werewolves only."],
+            ],
+        );
+        return;
+    }
+    await dialogue(
+        [player, guard],
+        [
+            player => [Emote.POMPOUS, "What's beneath the trapdoor?"],
+            werewolf => [Emote.GENERIC, "It's an agility course designed for lycanthropes like ourselves, my friend."],
+            player => [Emote.GENERIC, 'Can I come in and use it?'],
+            // Jagex's own "and and"
+            werewolf => [
+                Emote.GENERIC,
+                'Certainly. The cavern contains two courses - on the west side is a Level 60 Agility Course, and and the east side is a Level 25 Skullball Course.',
+            ],
+        ],
+    );
+};
+
+/** Up the ladder: the reach on the click's tick, and the player beside the trapdoor the next (R366@10544-10545). */
 const ladderUp = async ({ player }: ObjectInteractionAction): Promise<void> => {
     player.playAnimation(828);
-    await pDelay(1);
+    await tick();
     player.teleport(at(course.up));
 };
 
-/** A stepping stone, jumped to from the one before; the first sets the Agility Boss throwing the stick. */
+/** The stepping stones in the order they are crossed, from the bank's launch tile (R1858). */
+const STONES = [
+    [3538, 9873],
+    [3538, 9875],
+    [3538, 9877],
+    [3540, 9877],
+    [3540, 9879],
+    [3540, 9881],
+].map(([x, y]) => new Position(x, y, 0));
+
+/**
+ * A stepping stone, jumped to from the tile before it on the route: two ticks after walking up to that tile, or at once
+ * from the stone before (R1858@15937-15947). Out of reach of it, the player is told so. The first sets the Agility Boss
+ * throwing the stick.
+ */
 const steppingStone = ({ player, position }: ObjectInteractionAction) => {
-    const dx = position.x - player.position.x;
-    const dy = position.y - player.position.y;
-    if (Math.max(Math.abs(dx), Math.abs(dy)) > STONE_REACH || (dx !== 0 && dy !== 0) || (dx === 0 && dy === 0)) {
+    const index = STONES.findIndex(stone => stone.x === position.x && stone.y === position.y);
+    if (index < 1) {
+        return;
+    }
+    const launch = STONES[index - 1];
+    const onLaunch = player.position.equals(launch);
+    if (!onLaunch && index > 1) {
+        // OSRS's words; no 2006 source gives them
+        player.sendMessage("You can't reach that from here.");
         return;
     }
     return onObstacle(player, async () => {
+        if (!onLaunch) {
+            await walkOverTo(player, launch);
+            await pDelay(1);
+        }
+        const dx = position.x - launch.x;
+        const dy = position.y - launch.y;
         const direction = dy > 0 ? Glide.NORTH : dy < 0 ? Glide.SOUTH : dx > 0 ? Glide.EAST : Glide.WEST;
         player.playSound(WolfSound.JUMP, 1, 5);
         player.playAnimation(Seq.JUMP_STONES);
         player.exactMove(new Position(position.x, position.y, position.level), 34, direction as 0 | 1 | 2 | 3, false, 12);
         player.skills.addExp('agility', course.xp.stone);
-        if (dy > 0 && position.y === 9875) {
+        if (index === 1) {
             throwStick(player);
         }
         await tick();
     });
 };
 
-/** "FETCH!!!!!": the Agility Boss throws the stick, which lands past the pipe for this player to pick up. */
+/** Where the Agility Boss throws the stick from, and where it lands (R1858@15939). */
+const THROWN_FROM = new Position(3540, 9873, 0);
+const STICK_FLIGHT = { id: 338, startHeight: 40, endHeight: 36, start: 30, end: 180, slope: 10, offset: 32 };
+
+/**
+ * "FETCH!!!!!": the Agility Boss throws the stick (spot anim 338, as recorded) to land past the pipe, where this
+ * player picks it up.
+ */
 const throwStick = (player: Player): void => {
     const boss = near(player, [BOSS], 10);
     if (boss) {
         boss.say('FETCH!!!!!');
         boss.playAnimation(Seq.THROW_STICK);
     }
-    player.instance.spawnWorldItem({ itemId: gameId(STICK), amount: 1 }, at(course.stick), { owner: player, expires: 300 });
+    const landing = at(course.stick);
+    const { id, startHeight, endHeight, start, end, slope, offset } = STICK_FLIGHT;
+    for (const viewer of activeWorld.findNearbyPlayers(THROWN_FROM, 64, player.instance.instanceId)) {
+        viewer.outgoingPackets.sendProjectile(
+            THROWN_FROM,
+            landing.x - THROWN_FROM.x,
+            landing.y - THROWN_FROM.y,
+            id,
+            startHeight,
+            endHeight,
+            end,
+            0,
+            start,
+            slope,
+            offset,
+        );
+    }
+    player.instance.spawnWorldItem({ itemId: gameId(STICK), amount: 1 }, landing, { owner: player, expires: 300 });
 };
 
 const hurdle = ({ player, position }: ObjectInteractionAction) => {
@@ -184,14 +295,16 @@ const deathslide = async ({ player }: ObjectInteractionAction): Promise<void> =>
     });
 };
 
-/** The Agility Trainer by the ladder takes the stick for the lap's bonus (Give-Stick). */
-const trainer = async ({ player, npc }: NpcInteractionAction): Promise<void> => {
+/**
+ * The Agility Trainer by the ladder takes the stick for the lap's bonus (Give-Stick), with no more than the message,
+ * as recorded (R1858@16008-16009). Give-Stick without a stick: no source says, so nothing happens.
+ */
+const trainer = ({ player }: NpcInteractionAction): void => {
     if (player.inventory.has(gameId(STICK))) {
         player.inventory.removeFirst(gameId(STICK));
         player.sendMessage('You give the stick to the werewolf.');
         player.skills.addExp('agility', course.xp.stick);
     }
-    await dialogue([player, { npc, key: 'trainer' }], [trainer => [Emote.GENERIC, 'Remember - no stick, no agility bonus!']]);
 };
 
 const hook = (objectIds: string[], options: string, handler: (action: ObjectInteractionAction) => unknown, walkTo = true) => ({
@@ -206,10 +319,19 @@ const hook = (objectIds: string[], options: string, handler: (action: ObjectInte
 export default {
     pluginId: 'rs:agility_werewolf_course',
     hooks: [
-        hook(['rs:object/5131'], 'open', trapdoor),
-        hook(['rs:object/5132'], 'climb-down', trapdoor),
+        // The trapdoor opens and shuts as any trapdoor does, with its own sounds (trapdoor_open 91, trapdoor_close 90)
+        {
+            type: 'object_interaction',
+            objectIds: 'rs:object/5131',
+            options: 'open',
+            walkTo: true,
+            handler: openTrapdoor('rs:object/5132', 91),
+        },
+        { type: 'object_interaction', objectIds: 'rs:object/5132', options: 'close', walkTo: true, handler: closeTrapdoor(90) },
+        hook(['rs:object/5132'], 'climb-down', climbDown),
         hook(['rs:object/5130'], 'climb-up', ladderUp),
         hook(['rs:object/5138'], 'jump-to', steppingStone, false),
+        { type: 'npc_interaction', npcs: WEREWOLF, options: 'talk-to', walkTo: true, handler: talkToGuard },
         hook(['rs:object/5133', 'rs:object/5134', 'rs:object/5135'], 'jump', hurdle),
         hook(['rs:object/5152'], 'squeeze-through', pipe),
         hook(['rs:object/5136'], 'climb-up', skullSlope),

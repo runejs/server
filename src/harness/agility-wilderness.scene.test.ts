@@ -89,7 +89,11 @@ describe('the Wilderness agility course', () => {
     });
 
     it('jumps the stepping stones west', async () => {
+        const play = jest.spyOn(self().outgoingPackets, 'playSound');
         expect(await obstacle(2311, { x: 3001, y: 3960 }, 'Cross', [2996, 3960])).toBeCloseTo(20);
+        // jump for each of the six stones, as recorded (r233 #449)
+        expect(play.mock.calls.map(([id]) => id).filter(id => id === 2461 || id === 2467)).toEqual([2461, 2461, 2461, 2461, 2461, 2461]);
+        play.mockRestore();
     });
 
     it('walks the log over the spikes', async () => {
