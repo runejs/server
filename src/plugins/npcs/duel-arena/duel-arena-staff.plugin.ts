@@ -17,6 +17,8 @@ import { Mood } from '@plugins/quests/mesanim';
  *   animation (881), the heal sound and "You feel a little better.", by talk or by the Heal option; a player at full
  *   hitpoints "looks healthy". The nurses' "Hi. How can I help?" is the transcript's (Lost City: "...help you?";
  *   unsourced, marked).
+ * - Surgeon General Tafani talks and heals as the nurses do (Transcript:Surgeon General Tafani 11236694). Her Hitpoints cape,
+ *   for those with 99, is not sold yet.
  * - Mubariz (Transcript:Mubariz 11236735): his stake answer is 2009scape's older text, "offer items as a stake" with no
  *   platinum or tax (platinum is not in the 435 cache), and his duels still go by a "Duel-with option" (NS-47).
  * - Fadli (Transcript:Fadli 11310143): 2009scape's four choices (the collection box is 2015's), "I should be winning
@@ -234,9 +236,21 @@ const healOption: npcInteractionActionHandler = async ({ player, npc }) => {
 export default {
     pluginId: 'rs:duel_arena_staff',
     hooks: [
-        { type: 'npc_interaction', npcs: ['rs:a_abla', 'rs:sabreen'], options: 'talk-to', walkTo: true, handler: nurse },
+        {
+            type: 'npc_interaction',
+            npcs: ['rs:a_abla', 'rs:sabreen', 'rs:surgeon_general_tafani'],
+            options: 'talk-to',
+            walkTo: true,
+            handler: nurse,
+        },
         { type: 'npc_interaction', npcs: 'rs:jaraah', options: 'talk-to', walkTo: true, handler: jaraah },
-        { type: 'npc_interaction', npcs: ['rs:a_abla', 'rs:sabreen', 'rs:jaraah'], options: 'heal', walkTo: true, handler: healOption },
+        {
+            type: 'npc_interaction',
+            npcs: ['rs:a_abla', 'rs:sabreen', 'rs:jaraah', 'rs:surgeon_general_tafani'],
+            options: 'heal',
+            walkTo: true,
+            handler: healOption,
+        },
         { type: 'npc_interaction', npcs: 'rs:mubariz', options: 'talk-to', walkTo: true, handler: mubariz },
         { type: 'npc_interaction', npcs: 'rs:fadli', options: 'talk-to', walkTo: true, handler: fadli },
     ],

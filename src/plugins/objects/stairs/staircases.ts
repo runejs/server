@@ -21,7 +21,9 @@ export interface Staircase {
     line?: string;
 }
 
-export const STAIRCASE_IDS = [1722, 1723, 1725, 1726, 1738, 1739, 1734, 1740, 2316, 2616, 2617, 9584, 11498, 11499, 11511];
+export const STAIRCASE_IDS = [
+    1722, 1723, 1725, 1726, 1738, 1739, 1734, 1740, 2316, 2616, 2617, 5094, 5096, 5097, 5098, 9584, 11498, 11499, 11511,
+];
 
 /**
  * Staircases this cache has that 2004scape gives no landing for (the Fremennik Province, the Warriors' Guild,
@@ -192,4 +194,11 @@ export const STAIRCASES: Staircase[] = [
     { id: 1734, at: [3044, 10324, 0], to: [3045, 3927, 0], where: 'Wilderness dungeon' },
     // Out of the pit under Yanille's dungeon, where a slip on the ledge or the monkey bars lands
     { id: 2316, at: [2578, 9584, 0], to: [2567, 9524, 0], where: 'Yanille dungeon pit', line: 'You go up the stairs...' },
+    // Brimhaven Dungeon's two (Lost City 289's karam_dungeon.rs2 and 2009scape); both of the second pair's landings are
+    // recorded (OSRS 90, 1104). UNVERIFIED (MF-53): 5094 lands at 9594 by 2009scape and at 9595 by Lost City. A recording
+    // of that climb would settle it
+    { id: 5094, at: [2648, 9592, 0], to: [2643, 9594, 2], where: 'Brimhaven Dungeon - north, up' },
+    { id: 5096, at: [2644, 9593, 2], to: [2649, 9591, 0], where: 'Brimhaven Dungeon - north, down' },
+    { id: 5097, at: [2635, 9514, 0], to: [2636, 9510, 2], where: 'Brimhaven Dungeon - south, up' },
+    { id: 5098, at: [2635, 9511, 2], to: [2636, 9517, 0], where: 'Brimhaven Dungeon - south, down' },
 ];
