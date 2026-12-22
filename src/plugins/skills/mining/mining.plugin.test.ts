@@ -3,12 +3,14 @@ import { turnClock } from '@engine/world/actor/tick-queue';
 import { createPlayerHarness } from '@engine/world/actor/player/utils/_testing';
 import { Position } from '@engine/world/position';
 import type { LandscapeObject } from '@runejs/filestore';
+import { showStage } from '@plugins/objects/staged-object';
 import * as chance from './chance';
 import { MINING_MESSAGES, MINING_SOUNDS, PROSPECT_MESSAGES } from './mining.constants';
 import mining from './mining.plugin';
 import prospecting from './prospecting.plugin';
 import { CREST_MINE, ROCKS2 } from './rocks';
 
+jest.mock('@plugins/objects/staged-object', () => ({ showStage: jest.fn(), stageStillThere: () => true }));
 jest.mock('@engine/world', () => ({ activeWorld: undefined }));
 jest.mock('./chance', () => ({
     ...jest.requireActual('./chance'),
@@ -229,6 +231,29 @@ describe('the ore', () => {
         await miner.begin(2098);
         await miner.advance(8);
         expect(miner.at('item').map(entry => entry.value)).toEqual(['rs:gold_ore']);
+    });
+});
+
+describe('the quarry', () => {
+    it('gives the biggest piece that comes, with its own line and experience, and the rock is whole after nine ticks', async () => {
+        // Ten kilograms missed, five taken
+        mocked.rollOre.mockReturnValueOnce(false).mockReturnValueOnce(true);
+        const miner = createMiner({ level: 35, inventory: [BRONZE] });
+        await miner.begin(10946);
+        await miner.advance(8);
+        expect(miner.at('item').map(entry => entry.value)).toEqual(['rs:sandstone_5kg']);
+        expect(miner.at('exp').map(entry => entry.value)).toEqual([50]);
+        expect(miner.at('message').map(entry => entry.value)).toContain('You manage to quarry some sandstone.');
+        expect(jest.mocked(showStage).mock.calls.map(([, rock, next, ticks]) => [rock.objectId, next, ticks])).toEqual([[10946, 10944, 9]]);
+    });
+
+    it('takes a second piece from a limestone rock that has two left', async () => {
+        mocked.rollOre.mockReturnValue(true);
+        const miner = createMiner({ level: 10, inventory: [BRONZE] });
+        await miner.begin(4028);
+        await miner.advance(8);
+        expect(miner.at('item').map(entry => entry.value)).toEqual(['rs:limestone']);
+        expect(jest.mocked(showStage).mock.calls.map(([, rock, next, ticks]) => [rock.objectId, next, ticks])).toEqual([[4028, 4029, 19]]);
     });
 });
 

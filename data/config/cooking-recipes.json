@@ -1,0 +1,628 @@
+{
+    "___source": "2004scape's skill_cooking/cooking_inv scripts (Lost City 289 and 377 have the same lines), with OSRS recordings where they show a step: dough (cap75, cap1718, cap1858) and the pizza's tomato, cheese and pineapple (cap1858). Each recipe is two items used on one another, either way round: both go, `makes` and `alsoGives` come, and `says` is told.",
+    "dough": {
+        "___source": "2004scape's dough.rs2: a pot of flour and anything that holds water. OSRS asks the same question in a make box (cap1858), which the 435 does not have.",
+        "question": "What sort of dough do you wish to make?",
+        "flour": "rs:pot_of_flour",
+        "emptied": "rs:pot",
+        "water": {
+            "rs:bucket_of_water": "rs:bucket",
+            "rs:jug_of_water": "rs:jug",
+            "rs:bowl_of_water": "rs:bowl",
+            "rs:waterskin_4": "rs:waterskin_3",
+            "rs:waterskin_3": "rs:waterskin_2",
+            "rs:waterskin_2": "rs:waterskin_1",
+            "rs:waterskin_1": "rs:waterskin_0"
+        },
+        "noRoom": "You dont have enough inventory space to make any dough.",
+        "choices": [
+            { "choice": "Bread dough.", "makes": "rs:bread_dough", "says": "You mix the water and flour to make some bread dough." },
+            { "choice": "Pastry dough.", "makes": "rs:pastry_dough", "says": "You mix the water and flour to make some pastry dough." },
+            { "choice": "Pizza dough.", "makes": "rs:pizza_base", "says": "You mix the water and flour to make a pizza base." },
+            { "choice": "Pitta dough.", "makes": "rs:pitta_dough", "says": "You mix the water and flour to make some pitta dough." }
+        ]
+    },
+    "recipes": [
+        {
+            "use": ["rs:pastry_dough", "rs:pie_dish"],
+            "makes": "rs:pie_shell",
+            "says": "You put the pastry dough into the pie dish to make a pie shell."
+        },
+        {
+            "use": ["rs:redberries", "rs:pie_shell"],
+            "makes": "rs:uncooked_berry_pie",
+            "level": 10,
+            "a": "a Redberry Pie",
+            "says": "You fill the pie with redberries."
+        },
+        {
+            "use": ["rs:cooked_meat", "rs:pie_shell"],
+            "makes": "rs:uncooked_meat_pie",
+            "level": 20,
+            "a": "a Meat Pie",
+            "says": "You fill the pie with meat."
+        },
+        {
+            "use": ["rs:chicken", "rs:pie_shell"],
+            "makes": "rs:uncooked_meat_pie",
+            "level": 20,
+            "a": "a Meat Pie",
+            "says": "You fill the pie with meat."
+        },
+        {
+            "use": ["rs:cooking_apple", "rs:pie_shell"],
+            "makes": "rs:uncooked_apple_pie",
+            "level": 30,
+            "a": "an Apple Pie",
+            "says": "You fill the pie with apple."
+        },
+        {
+            "use": ["rs:tomato", "rs:pizza_base"],
+            "makes": "rs:incomplete_pizza",
+            "level": 35,
+            "a": "a Pizza",
+            "says": "You add the tomato to the pizza."
+        },
+        {
+            "use": ["rs:cheese", "rs:incomplete_pizza"],
+            "makes": "rs:uncooked_pizza",
+            "level": 35,
+            "a": "a Pizza",
+            "says": "You add the cheese to the pizza."
+        },
+        {
+            "use": ["rs:cooked_meat", "rs:plain_pizza:0"],
+            "makes": "rs:meat_pizza:0",
+            "level": 45,
+            "a": "a Meat Pizza",
+            "experience": 26,
+            "says": "You add the meat to the pizza."
+        },
+        {
+            "use": ["rs:chicken", "rs:plain_pizza:0"],
+            "makes": "rs:meat_pizza:0",
+            "level": 45,
+            "a": "a Meat Pizza",
+            "experience": 26,
+            "says": "You add the meat to the pizza."
+        },
+        {
+            "use": ["rs:anchovies", "rs:plain_pizza:0"],
+            "makes": "rs:anchovy_pizza:0",
+            "level": 55,
+            "a": "a Anchovy Pizza",
+            "experience": 39,
+            "says": "You add the anchovies to the pizza."
+        },
+        {
+            "use": ["rs:pineapple_ring", "rs:plain_pizza:0"],
+            "makes": "rs:pineapple_pizza:0",
+            "level": 65,
+            "a": "a Pineapple Pizza",
+            "experience": 45,
+            "says": "You add the pineapple to the pizza."
+        },
+        {
+            "use": ["rs:pineapple_chunks", "rs:plain_pizza:0"],
+            "makes": "rs:pineapple_pizza:0",
+            "level": 65,
+            "a": "a Pineapple Pizza",
+            "experience": 45,
+            "says": "You add the pineapple to the pizza."
+        },
+        {
+            "use": ["rs:chocolate_bar", "rs:cake:0"],
+            "makes": "rs:chocolate_cake:0",
+            "level": 50,
+            "a": "a chocolate cake",
+            "experience": 30,
+            "___source": "The experience: tip.it, 15 August and 1 November 2006 ('30+(180)= 210'), and RuneHQ, December 2004.",
+            "says": "You make a chocolate cake."
+        },
+        {
+            "use": ["rs:chocolate_dust", "rs:cake:0"],
+            "makes": "rs:chocolate_cake:0",
+            "level": 50,
+            "a": "a chocolate cake",
+            "experience": 30,
+            "___source": "The experience: tip.it, 15 August and 1 November 2006 ('30+(180)= 210'), and RuneHQ, December 2004.",
+            "says": "You make a chocolate cake."
+        },
+        {
+            "use": ["rs:potato", "rs:bowl_of_water"],
+            "makes": "rs:incomplete_stew",
+            "level": 25,
+            "a": "a Stew",
+            "says": "You cut up the potato and put it into the bowl."
+        },
+        {
+            "use": ["rs:cooked_meat", "rs:bowl_of_water"],
+            "makes": "rs:incomplete_stew:1999",
+            "level": 25,
+            "a": "a Stew",
+            "says": "You cut up the meat and put it into the bowl."
+        },
+        {
+            "use": ["rs:chicken", "rs:bowl_of_water"],
+            "makes": "rs:incomplete_stew:1999",
+            "level": 25,
+            "a": "a Stew",
+            "says": "You cut up the meat and put it into the bowl."
+        },
+        {
+            "use": ["rs:cooked_meat", "rs:incomplete_stew"],
+            "makes": "rs:uncooked_stew",
+            "level": 25,
+            "a": "a Stew",
+            "says": "You cut up the meat and put it into the stew."
+        },
+        {
+            "use": ["rs:chicken", "rs:incomplete_stew"],
+            "makes": "rs:uncooked_stew",
+            "level": 25,
+            "a": "a Stew",
+            "says": "You cut up the meat and put it into the stew."
+        },
+        {
+            "use": ["rs:potato", "rs:incomplete_stew:1999"],
+            "makes": "rs:uncooked_stew",
+            "level": 25,
+            "a": "a Stew",
+            "says": "You cut up the potato and put it into the stew."
+        },
+        {
+            "use": ["rs:spice", "rs:uncooked_stew"],
+            "makes": "rs:uncooked_curry",
+            "says": "You add the spice to the stew and make a curry."
+        },
+        {
+            "use": ["rs:tomato", "rs:bowl"],
+            "makes": "rs:chopped_tomato",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the tomato.",
+            "says": "You cut the tomato into the bowl."
+        },
+        {
+            "use": ["rs:onion", "rs:bowl"],
+            "makes": "rs:chopped_onion",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the onion.",
+            "says": "You cut the onion into the bowl."
+        },
+        {
+            "use": ["rs:ugthanki_meat", "rs:bowl"],
+            "makes": "rs:chopped_ugthanki",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the ugthanki meat.",
+            "says": "You cut the ugthanki meat into the bowl."
+        },
+        {
+            "use": ["rs:onion", "rs:chopped_tomato"],
+            "makes": "rs:onion_tomato",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the onion.",
+            "says": "You add the onion into the tomato mixture."
+        },
+        {
+            "use": ["rs:ugthanki_meat", "rs:chopped_tomato"],
+            "makes": "rs:ugthanki_tomato",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the ugthanki meat.",
+            "says": "You add the ugthanki meat into the tomato mixture."
+        },
+        {
+            "use": ["rs:tomato", "rs:chopped_onion"],
+            "makes": "rs:onion_tomato",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the tomato.",
+            "says": "You add the tomato into the onion mixture."
+        },
+        {
+            "use": ["rs:ugthanki_meat", "rs:chopped_onion"],
+            "makes": "rs:ugthanki_onion",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the ugthanki meat.",
+            "says": "You add the ugthanki meat into the onion mixture."
+        },
+        {
+            "use": ["rs:tomato", "rs:chopped_ugthanki"],
+            "makes": "rs:ugthanki_tomato",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the tomato.",
+            "says": "You add the tomato into the meat mixture."
+        },
+        {
+            "use": ["rs:onion", "rs:chopped_ugthanki"],
+            "makes": "rs:ugthanki_onion",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the onion.",
+            "says": "You add the onion into the meat mixture."
+        },
+        {
+            "use": ["rs:ugthanki_meat", "rs:onion_tomato"],
+            "makes": "rs:kebab_mix",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the ugthanki meat.",
+            "says": "You add the ugthanki meat into the tomato and onion mixture."
+        },
+        {
+            "use": ["rs:tomato", "rs:ugthanki_onion"],
+            "makes": "rs:kebab_mix",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the tomato.",
+            "says": "You add the tomato into the meat and onion mixture."
+        },
+        {
+            "use": ["rs:onion", "rs:ugthanki_tomato"],
+            "makes": "rs:kebab_mix",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the onion.",
+            "says": "You add the onion into the meat and tomato mixture."
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): that nothing is said is Lost City's; its refusal is worded after its other recipes, as its own line for this one has a slip in it. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:butter", "rs:baked_potato"],
+            "makes": "rs:baked_potato_with_butter",
+            "level": 39,
+            "a": "a Potato with butter",
+            "experience": 40
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): that nothing is said is Lost City's; its refusal is worded after its other recipes, as its own line for this one has a slip in it. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:cheese", "rs:baked_potato_with_butter"],
+            "makes": "rs:baked_potato_with_butter_and_cheese",
+            "level": 47,
+            "a": "a Potato with cheese",
+            "experience": 40
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): both lines are worded as 2004scape's for an onion cut into a bowl. A recording or a 2005-07 video would settle them.",
+            "use": ["rs:garlic", "rs:bowl"],
+            "makes": "rs:chopped_garlic",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the garlic.",
+            "says": "You cut the garlic into the bowl."
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): both lines are worded as 2004scape's for an onion cut into a bowl. A recording or a 2005-07 video would settle them.",
+            "use": ["rs:mushroom", "rs:bowl"],
+            "makes": "rs:sliced_mushrooms",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the mushroom.",
+            "says": "You cut the mushroom into the bowl."
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): both lines are worded as 2004scape's for an onion cut into a bowl. A recording or a 2005-07 video would settle them.",
+            "use": ["rs:tuna", "rs:bowl"],
+            "makes": "rs:chopped_tuna",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the tuna.",
+            "says": "You cut the tuna into the bowl."
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-72): OSRS says something as the egg is cracked (its change log of 21 February 2019), and nothing has the words, so nothing is said. The level is the wiki's; the refusal is worded as cooking's others. A recording would settle both.",
+            "use": ["rs:egg", "rs:bowl"],
+            "makes": "rs:uncooked_egg",
+            "level": 13,
+            "a": "an uncooked egg"
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): the OSRS wiki has the items, the level and the experience, and no line, so nothing is said; the refusal is worded as cooking's others. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:cooked_sweetcorn", "rs:bowl"],
+            "makes": "rs:sweetcorn"
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): the OSRS wiki has the items, the level and the experience, and no line, so nothing is said; the refusal is worded as cooking's others. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:gnome_spice", "rs:chopped_garlic"],
+            "makes": "rs:spicy_sauce",
+            "level": 9,
+            "a": "a spicy sauce",
+            "experience": 25
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): the OSRS wiki has the items, the level and the experience, and no line, so nothing is said; the refusal is worded as cooking's others. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:cooked_meat", "rs:spicy_sauce"],
+            "makes": "rs:chilli_con_carne",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the meat.",
+            "level": 11,
+            "a": "a chilli con carne"
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): the OSRS wiki has the items, the level and the experience, and no line, so nothing is said; the refusal is worded as cooking's others. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:minced_meat", "rs:spicy_sauce"],
+            "makes": "rs:chilli_con_carne",
+            "alsoGives": ["rs:bowl"],
+            "level": 11,
+            "a": "a chilli con carne"
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): the OSRS wiki has the items, the level and the experience, and no line, so nothing is said; the refusal is worded as cooking's others. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:tomato", "rs:scrambled_egg"],
+            "makes": "rs:scrambled_egg_and_tomato",
+            "level": 23,
+            "a": "an egg and tomato"
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): the OSRS wiki has the items, the level and the experience, and no line, so nothing is said, and the bowl left over is by sense where the wiki does not list it; the refusal is worded as cooking's others. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:fried_mushroom", "rs:fried_onion"],
+            "makes": "rs:fried_mushroom_and_onion",
+            "alsoGives": ["rs:bowl"],
+            "level": 57,
+            "a": "a mushroom and onion"
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): the OSRS wiki has the items, the level and the experience, and no line, so nothing is said; the refusal is worded as cooking's others. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:tuna", "rs:sweetcorn"],
+            "makes": "rs:tuna_and_sweetcorn",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the tuna.",
+            "level": 67,
+            "a": "a tuna and corn"
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): the OSRS wiki has the items, the level and the experience, and no line, so nothing is said; the refusal is worded as cooking's others. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:chopped_tuna", "rs:sweetcorn"],
+            "makes": "rs:tuna_and_sweetcorn",
+            "alsoGives": ["rs:bowl"],
+            "level": 67,
+            "a": "a tuna and corn"
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): the OSRS wiki has the items, the level and the experience, and no line, so nothing is said; the refusal is worded as cooking's others. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:cooked_sweetcorn", "rs:chopped_tuna"],
+            "makes": "rs:tuna_and_sweetcorn",
+            "level": 67,
+            "a": "a tuna and corn"
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): the OSRS wiki has the items, the level and the experience, and no line, so nothing is said; the refusal is worded as cooking's others. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:chilli_con_carne", "rs:baked_potato_with_butter"],
+            "makes": "rs:chilli_potato",
+            "alsoGives": ["rs:bowl"],
+            "level": 41,
+            "a": "a Chilli potato",
+            "experience": 15
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): the OSRS wiki has the items, the level and the experience, and no line, so nothing is said, and the bowl left over is by sense where the wiki does not list it; the refusal is worded as cooking's others. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:scrambled_egg_and_tomato", "rs:baked_potato_with_butter"],
+            "makes": "rs:baked_potato_with_egg_and_tomato",
+            "alsoGives": ["rs:bowl"],
+            "level": 51,
+            "a": "an Egg potato",
+            "experience": 45
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): the OSRS wiki has the items, the level and the experience, and no line, so nothing is said, and the bowl left over is by sense where the wiki does not list it; the refusal is worded as cooking's others. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:fried_mushroom_and_onion", "rs:baked_potato_with_butter"],
+            "makes": "rs:baked_potato_with_mushroom_and_onion",
+            "alsoGives": ["rs:bowl"],
+            "level": 64,
+            "a": "a Mushroom potato",
+            "experience": 55
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): the OSRS wiki has the items, the level and the experience, and no line, so nothing is said; the refusal is worded as cooking's others. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:tuna_and_sweetcorn", "rs:baked_potato_with_butter"],
+            "makes": "rs:baked_potato_with_tuna_and_sweetcorn",
+            "alsoGives": ["rs:bowl"],
+            "level": 68,
+            "a": "a Tuna potato",
+            "experience": 10
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): that a cook without a knife still hears 2004scape's line for stew, from before meat could be minced (30 January 2006), and the line for mincing, worded as an onion's. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:cooked_meat", "rs:bowl"],
+            "makes": "rs:minced_meat",
+            "tool": "rs:knife",
+            "withoutTool": "I need some water before I can start making stew.",
+            "says": "You cut the meat into the bowl."
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-68): in each of the six pies' three steps nothing is said, as the wiki has no line, and the refusal is worded as the older pies'. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:compost", "rs:pie_shell"],
+            "makes": "rs:part_mud_pie",
+            "alsoGives": ["rs:bucket"],
+            "level": 29,
+            "a": "a Mud Pie"
+        },
+        {
+            "use": ["rs:bucket_of_water", "rs:part_mud_pie"],
+            "makes": "rs:part_mud_pie:7166",
+            "alsoGives": ["rs:bucket"],
+            "level": 29,
+            "a": "a Mud Pie"
+        },
+        {
+            "use": ["rs:clay", "rs:part_mud_pie:7166"],
+            "makes": "rs:raw_mud_pie",
+            "level": 29,
+            "a": "a Mud Pie"
+        },
+        {
+            "use": ["rs:tomato", "rs:pie_shell"],
+            "makes": "rs:part_garden_pie",
+            "level": 34,
+            "a": "a Garden Pie"
+        },
+        {
+            "use": ["rs:onion", "rs:part_garden_pie"],
+            "makes": "rs:part_garden_pie:7174",
+            "level": 34,
+            "a": "a Garden Pie"
+        },
+        {
+            "use": ["rs:cabbage", "rs:part_garden_pie:7174"],
+            "makes": "rs:raw_garden_pie",
+            "level": 34,
+            "a": "a Garden Pie"
+        },
+        {
+            "use": ["rs:trout", "rs:pie_shell"],
+            "makes": "rs:part_fish_pie",
+            "level": 47,
+            "a": "a Fish Pie"
+        },
+        {
+            "use": ["rs:cod", "rs:part_fish_pie"],
+            "makes": "rs:part_fish_pie:7184",
+            "level": 47,
+            "a": "a Fish Pie"
+        },
+        {
+            "use": ["rs:potato", "rs:part_fish_pie:7184"],
+            "makes": "rs:raw_fish_pie",
+            "level": 47,
+            "a": "a Fish Pie"
+        },
+        {
+            "use": ["rs:salmon", "rs:pie_shell"],
+            "makes": "rs:part_admiral_pie",
+            "level": 70,
+            "a": "an Admiral Pie"
+        },
+        {
+            "use": ["rs:tuna", "rs:part_admiral_pie"],
+            "makes": "rs:part_admiral_pie:7194",
+            "level": 70,
+            "a": "an Admiral Pie"
+        },
+        {
+            "use": ["rs:potato", "rs:part_admiral_pie:7194"],
+            "makes": "rs:raw_admiral_pie",
+            "level": 70,
+            "a": "an Admiral Pie"
+        },
+        {
+            "use": ["rs:raw_bear_meat", "rs:pie_shell"],
+            "makes": "rs:part_wild_pie",
+            "level": 85,
+            "a": "a Wild Pie"
+        },
+        {
+            "use": ["rs:raw_chompy", "rs:part_wild_pie"],
+            "makes": "rs:part_wild_pie:7204",
+            "level": 85,
+            "a": "a Wild Pie"
+        },
+        {
+            "use": ["rs:raw_rabbit", "rs:part_wild_pie:7204"],
+            "makes": "rs:raw_wild_pie",
+            "level": 85,
+            "a": "a Wild Pie"
+        },
+        {
+            "use": ["rs:strawberry", "rs:pie_shell"],
+            "makes": "rs:part_summer_pie",
+            "level": 95,
+            "a": "a Summer Pie"
+        },
+        {
+            "use": ["rs:watermelon", "rs:part_summer_pie"],
+            "makes": "rs:part_summer_pie:7214",
+            "level": 95,
+            "a": "a Summer Pie"
+        },
+        {
+            "use": ["rs:cooking_apple", "rs:part_summer_pie:7214"],
+            "makes": "rs:raw_summer_pie",
+            "level": 95,
+            "a": "a Summer Pie"
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-51): the wiki has the two items and no line, so nothing is said. A recording would settle it.",
+            "use": ["rs:skewer_stick", "rs:spider_carcass"],
+            "makes": "rs:spider_on_stick"
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-51): the wiki has the two items and no line, so nothing is said. A recording would settle it.",
+            "use": ["rs:arrow_shaft", "rs:spider_carcass"],
+            "makes": "rs:spider_on_shaft"
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-62): the line is recorded (OSRS cap3299), with no experience. The wiki says it once gave 1, not when; and the refusal is worded as cooking's others. A 2005-07 guide would settle the first, a video the second.",
+            "use": ["rs:nettles", "rs:bowl_of_water"],
+            "makes": "rs:nettle_water",
+            "level": 20,
+            "a": "nettle-water",
+            "says": "You place the nettles into the bowl of water."
+        }
+    ],
+    "notYet": {
+        "___source": "Two items that make nothing together, and what the player is told: 2004scape's pizza.rs2 and stew.rs2.",
+        "I should add the tomato first.": [["rs:cheese", "rs:pizza_base"]],
+        "I need to add the tomato and cheese first.": [
+            ["rs:cooked_meat", "rs:pizza_base"],
+            ["rs:chicken", "rs:pizza_base"],
+            ["rs:anchovies", "rs:pizza_base"],
+            ["rs:pineapple_ring", "rs:pizza_base"]
+        ],
+        "I think it's already got enough tomato on.": [["rs:tomato", "rs:incomplete_pizza"]],
+        "I need to cook this pizza before I can add meat to it.": [
+            ["rs:cooked_meat", "rs:uncooked_pizza"],
+            ["rs:chicken", "rs:uncooked_pizza"]
+        ],
+        "I need to cook this pizza before I can add anchovies to it.": [["rs:anchovies", "rs:uncooked_pizza"]],
+        "I need to cook this pizza before I can add pineapple to it.": [
+            ["rs:pineapple_ring", "rs:uncooked_pizza"],
+            ["rs:pineapple_chunks", "rs:uncooked_pizza"]
+        ],
+        "I need some water before I can start making stew.": [
+            ["rs:potato", "rs:bowl"],
+            ["rs:chicken", "rs:bowl"]
+        ],
+        "This mixture already contains enough tomato.": [["rs:tomato", "rs:chopped_tomato"], ["rs:tomato", "rs:onion_tomato"], ["rs:tomato", "rs:ugthanki_tomato"]],
+        "This mixture already contains enough onion.": [["rs:onion", "rs:chopped_onion"], ["rs:onion", "rs:onion_tomato"], ["rs:onion", "rs:ugthanki_onion"]],
+        "This mixture already contains enough ugthanki meat.": [["rs:ugthanki_meat", "rs:chopped_ugthanki"], ["rs:ugthanki_meat", "rs:ugthanki_onion"], ["rs:ugthanki_meat", "rs:ugthanki_tomato"]]
+    },
+    "kebab": {
+        "___source": "2004scape's ugthanki_kebab.rs2; the roll is Mod Ash's too (46% at level 1, 193% at 99: the OSRS wiki).",
+        "___sourceExperience": "40 is the OSRS wiki's. The guides of 2005 to 2008 give 80 (tip.it) and 120 (Salmoneus, RuneHQ, RuneVillage), read as totals: 40 for the meat, 40 for the pitta and 40 here. UNVERIFIED (CK-86): that split is inferred; no guide says it. One that lists the last step alone would settle it.",
+        "use": ["rs:kebab_mix", "rs:pitta_bread"],
+        "emptied": "rs:bowl",
+        "odds": [118, 492],
+        "good": "rs:ugthanki_kebab",
+        "bad": "rs:ugthanki_kebab:1883",
+        "experience": 40,
+        "says": "You put the mixture into the pitta bread.",
+        "saysGood": "You make a delicious ugthanki kebab.",
+        "saysBad": "You make an ugthanki kebab."
+    },
+    "cake": {
+        "___source": "2004scape's cakes.rs2: any of the three used on the tin, with the other two carried.",
+        "tin": "rs:cake_tin",
+        "mix": [
+            { "item": "rs:egg", "called": "egg" },
+            { "item": "rs:pot_of_flour", "called": "flour", "emptied": "rs:pot" },
+            { "item": "rs:bucket_of_milk", "called": "milk", "emptied": "rs:bucket" }
+        ],
+        "makes": "rs:uncooked_cake",
+        "says": "You mix the milk, flour, and egg together to make a raw cake mix."
+    },
+    "wine": {
+        "___source": "2004scape's wine.rs2 and the OSRS wiki's Jug of wine. All of it ferments 20 ticks after the last jug was filled, in the bank too, with its experience at once and nothing said (OSRS recording cap91: filled at 12431, experience at 12451).",
+        "___sourceExperience": "It became 200 in 2006, from 110: tip.it has 110 on 6 May and 200 on 30 June, Salmoneus 110 on 2 July and 200 on 18 July, and both 200 in November.",
+        "fill": {
+            "use": ["rs:grapes", "rs:jug_of_water"],
+            "makes": "rs:unfermented_wine",
+            "level": 35,
+            "a": "Unfermented wine",
+            "says": "You squeeze the grapes into the jug. The wine begins to ferment."
+        },
+        "good": "rs:wine",
+        "bad": "rs:jug_of_bad_wine",
+        "ticks": 20,
+        "odds": [48, 352],
+        "experience": 200
+    },
+    "emptied": {
+        "rs:burnt_pie": { "gives": "rs:pie_dish", "says": "You remove the burnt pie from the pie dish." },
+        "rs:burnt_stew": { "gives": "rs:bowl", "says": "You empty the burnt stew from the bowl." },
+        "rs:burnt_curry": { "gives": "rs:bowl", "says": "You empty the burnt curry from the bowl." },
+        "___unverified": "UNVERIFIED (CK-72, CK-73): the three lines below are worded as 2004scape's for a burnt stew. A recording would settle them.",
+        "rs:burnt_egg": { "gives": "rs:bowl", "says": "You empty the burnt egg from the bowl." },
+        "rs:burnt_onion": { "gives": "rs:bowl", "says": "You empty the burnt onion from the bowl." },
+        "rs:burnt_mushroom": { "gives": "rs:bowl", "says": "You empty the burnt mushroom from the bowl." }
+    }
+}

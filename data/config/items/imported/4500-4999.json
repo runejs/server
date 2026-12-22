@@ -1328,6 +1328,14 @@
         }
     },
     "rs:giant_frog_legs": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 6
+                }
+            }
+        },
         "cache": {
             "name": "Giant frog legs",
             "value": 100,
@@ -1764,6 +1772,14 @@
         }
     },
     "rs:blue_sweets": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 0
+                }
+            }
+        },
         "cache": {
             "name": "Blue sweets",
             "value": 0,
@@ -1796,6 +1812,14 @@
         }
     },
     "rs:deep_blue_sweets": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 0
+                }
+            }
+        },
         "cache": {
             "name": "Deep blue sweets",
             "value": 0,
@@ -1828,6 +1852,14 @@
         }
     },
     "rs:white_sweets": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 0
+                }
+            }
+        },
         "cache": {
             "name": "White sweets",
             "value": 0,
@@ -1860,6 +1892,14 @@
         }
     },
     "rs:purple_sweets": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 0
+                }
+            }
+        },
         "cache": {
             "name": "Purple sweets",
             "value": 0,
@@ -1892,6 +1932,14 @@
         }
     },
     "rs:red_sweets": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 0
+                }
+            }
+        },
         "cache": {
             "name": "Red sweets",
             "value": 0,
@@ -1924,6 +1972,14 @@
         }
     },
     "rs:green_sweets": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 0
+                }
+            }
+        },
         "cache": {
             "name": "Green sweets",
             "value": 0,
@@ -1956,6 +2012,14 @@
         }
     },
     "rs:pink_sweets": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 0
+                }
+            }
+        },
         "cache": {
             "name": "Pink sweets",
             "value": 0,
@@ -3472,6 +3536,14 @@
         }
     },
     "rs:black_mushroom": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 0
+                }
+            }
+        },
         "cache": {
             "name": "Black mushroom",
             "value": 1,
