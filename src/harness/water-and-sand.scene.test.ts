@@ -1,4 +1,5 @@
 import { gameId } from '@engine/config/item-keys';
+import { reachesObject } from '@engine/world/map/reach';
 import { canStandAt } from '@engine/world/map/standing';
 import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
@@ -46,16 +47,24 @@ describe('water and sand', () => {
         keys.forEach(key => self().giveItem(gameId(key)));
     };
 
-    /** Stands the player on open ground near a tile, the closest first. */
-    const goNear = async (x: number, y: number, level = 0) => {
+    /** Stands the player on a tile the object can be used from: on its open side, not behind the wall it stands against. */
+    const goBeside = async (id: number, x: number, y: number, level = 0) => {
+        const at = new Position(x, y, level);
+        // Brings the ground around it into the world, and to the client
+        self().teleport(new Position(x + 1, y + 1, level));
+        await time.advance(2);
+        const { object } = scene.world.findObjectAtLocation(self(), id, at);
+        const flags = (tileX: number, tileY: number) => self().pathfinding.tileFlags(tileX, tileY, level);
         const around: Position[] = [];
         for (let dx = -3; dx <= 3; dx++) {
             for (let dy = -3; dy <= 3; dy++) {
                 around.push(new Position(x + dx, y + dy, level));
             }
         }
-        const away = (tile: Position) => Math.hypot(tile.x - x, tile.y - y);
-        const [spot] = around.filter(tile => away(tile) >= 1 && canStandAt(self().instance, tile)).sort((a, b) => away(a) - away(b));
+        const spot = around.find(tile => canStandAt(self().instance, tile) && reachesObject(flags, tile, object!));
+        if (!spot) {
+            throw new Error(`object ${id} at ${x},${y} can be used from nowhere`);
+        }
         self().teleport(spot);
         for (let tick = 0; tick < 12; tick++) {
             await time.advance(1);
@@ -136,7 +145,7 @@ describe('water and sand', () => {
 
     it.each(SOURCES)('%s: fills a vial (object %i)', async (_where, id, x, y, name) => {
         give('rs:vial');
-        await goNear(x, y);
+        await goBeside(id, x, y);
         const sound = jest.spyOn(self().outgoingPackets, 'playSound');
         try {
             await useOn('rs:vial', id, x, y);
@@ -151,7 +160,7 @@ describe('water and sand', () => {
 
     it.each(WELLS)('%s: fills a bucket at the well (object %i), not a jug', async (_where, id, x, y) => {
         give('rs:bucket', 'rs:jug');
-        await goNear(x, y);
+        await goBeside(id, x, y);
         const sound = jest.spyOn(self().outgoingPackets, 'playSound');
         try {
             await useOn('rs:bucket', id, x, y);
@@ -171,7 +180,7 @@ describe('water and sand', () => {
 
     it('fills a bowl, a jug and a fishbowl at a sink, pours from one to another, and empties a bowl and a vial', async () => {
         const [, id, x, y] = SOURCES[0];
-        await goNear(x, y);
+        await goBeside(id, x, y);
         for (const [empty, full] of [
             ['rs:bowl', 'rs:bowl_of_water'],
             ['rs:jug', 'rs:jug_of_water'],
