@@ -10,11 +10,15 @@ export enum PrivateChatMode {
 const OFFLINE = 0;
 const OUR_WORLD = 1;
 
+/** The names the 435's client has room for on its ignore list (Game.ignoreList). It fails on more. */
+const IGNORE_LIMIT = 100;
+
 /** All that this module knows of a player: who they are, and how to tell their client something. */
 export interface SocialPlayer {
     readonly username: string;
     readonly rights: Rights;
     readonly outgoingPackets: {
+        updateIgnoreList(names: readonly string[]): void;
         updateFriendStatus(friendName: string, worldId: number): void;
         sendPrivateMessage(sender: Pick<SocialPlayer, 'username' | 'rights'>, message: number[]): void;
         echoPrivateMessage(recipient: string, message: number[]): void;
@@ -84,6 +88,8 @@ export class Social {
 
     public loggedIn(account: SocialAccount): void {
         this.online.set(account.name, account);
+        // The client keeps no list of its own from one login to the next
+        account.player.outgoingPackets.updateIgnoreList(account.ignored.slice(0, IGNORE_LIMIT));
         account.friends.forEach(friend => this.tell(account, friend));
         this.tellFollowers(account);
     }
@@ -114,7 +120,7 @@ export class Social {
 
     public addIgnored(account: SocialAccount, name: string): void {
         const ignored = name.toLowerCase();
-        if (account.ignored.includes(ignored) || !this.playerExists(ignored)) {
+        if (account.ignored.includes(ignored) || account.ignored.length >= IGNORE_LIMIT || !this.playerExists(ignored)) {
             return;
         }
         account.ignored = [...account.ignored, ignored];

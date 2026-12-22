@@ -6,6 +6,8 @@ describe('the friends list', () => {
     let social: Social;
     /** What each player's client has been told last of each friend: 0 offline, 1 our world. */
     const told = new Map<string, Record<string, number>>();
+    /** The ignore list each player's client was given at login. */
+    const ignoring = new Map<string, string[]>();
     /** The messages each player's client has been sent, their own that came back among them. */
     const messages = new Map<string, string[]>();
 
@@ -18,6 +20,7 @@ describe('the friends list', () => {
             username,
             rights,
             outgoingPackets: {
+                updateIgnoreList: names => ignoring.set(username, [...names]),
                 updateFriendStatus: (name, worldId) => (shown[name] = worldId),
                 sendPrivateMessage: (sender, message) => seen.push(`from ${sender.username}: ${message}`),
                 echoPrivateMessage: (recipient, message) => seen.push(`to ${recipient}: ${message}`),
@@ -97,6 +100,17 @@ describe('the friends list', () => {
         expect(ann.friends).toEqual(['bob']);
         expect(ann.ignored).toEqual(['bob']);
         expect(told.get('ann')).toEqual({ bob: 0 });
+    });
+
+    it('gives the client its ignore list at login, no longer than it has room for', () => {
+        const ann = online('ann');
+        expect(ignoring.get('ann')).toEqual([]);
+        const names = Array.from({ length: 130 }, (_, index) => `scammer${index}`);
+        names.slice(0, 101).forEach(name => social.addIgnored(ann, name));
+        expect(ann.ignored).toEqual(names.slice(0, 100));
+        ann.restore({ ignored: names });
+        social.loggedIn(ann);
+        expect(ignoring.get('ann')).toEqual(names.slice(0, 100));
     });
 
     it('delivers a message and sends it back to its writer, and does neither for one who is away', () => {
