@@ -19,6 +19,9 @@ const VIAL = 229;
  */
 const DRINK_SOUND = 2401;
 
+/** From the drink to the line about the doses left. */
+const DOSES_LINE_TICKS = 2;
+
 const dosesLine = (left: number): string => {
     if (left === 0) {
         return 'You have finished your potion.';
@@ -56,8 +59,8 @@ const apply = async (player: Player, potion: Potion): Promise<void> => {
 
 /**
  * A dose of a potion: the next stage of the potion (or the vial) takes its slot, the drinking animation and
- * sound play, the effects apply at once, and the line about the doses left follows a tick later, as the game's
- * `consume_effect_messages` delays it. Unlike food, a potion sets no eating clock and costs no attack time.
+ * sound play, the effects apply at once, and the line about the doses left follows two ticks later: 1.2 seconds in a film
+ * of 6 October 2005 (YouTube, s5sDZdBzapk at 2:34), as Lost City 377's p_delay(1); OSRS has both lines at once. Unlike food, a potion sets no eating clock and costs no attack time.
  */
 export const drink: itemInteractionActionHandler = async ({ player, itemId, itemSlot }) => {
     const dose = potionOf(itemId);
@@ -72,7 +75,7 @@ export const drink: itemInteractionActionHandler = async ({ player, itemId, item
     player.playSound(DRINK_SOUND);
     player.sendMessage(potion.message);
     await apply(player, potion);
-    player.tickQueue.requestTicks({ ticks: 1, type: QueueType.SOFT }).then(
+    player.tickQueue.requestTicks({ ticks: DOSES_LINE_TICKS, type: QueueType.SOFT }).then(
         () => player.sendMessage(dosesLine(dosesLeft - 1)),
         () => undefined,
     );

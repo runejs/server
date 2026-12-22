@@ -1,6 +1,6 @@
 import { gameId } from '@engine/config/item-keys';
 import { incomingPackets } from '@engine/net/inbound-packet-handler';
-import { dialogue } from '@engine/world/actor/dialogue';
+import { dialogue, goto } from '@engine/world/actor/dialogue';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -83,15 +83,33 @@ describe('dialogues by the keyboard', () => {
         afterAll(end);
         beforeEach(clear);
 
-        it('take one through all of Hans, a packet for each page', async () => {
-            const hans = (await player.look(8)).entities.find(({ name }) => name === 'Hans')!;
-            await player.click(hans.ref, 'Talk-to');
-            await time.advance(3);
-            expect(await box()).toContain('Welcome to RuneJS!');
+        it('take one through a whole conversation, a packet for each page', async () => {
+            // Two pages, five options, one of which goes back to the second page: the scene's own, whatever anyone says in the game
+            void dialogue(
+                [self()],
+                [
+                    text => 'Welcome!',
+                    (text, tag_question) => 'How do you feel?',
+                    options => [
+                        'Love it!',
+                        [text => 'Loving it.'],
+                        'Kind of cool.',
+                        [text => 'Bit of a weird gimmick.', text => 'Please let us know.'],
+                        'Not my cup of tea.',
+                        [text => 'Keep at it.'],
+                        "It's the worst.",
+                        [text => 'Sorry to hear that.'],
+                        'What?',
+                        [text => 'What?...', goto('tag_question')],
+                    ],
+                ],
+            ).catch(() => undefined);
+            await time.advance(2);
+            expect(await box()).toContain('Welcome!');
             await press('space');
             expect(await box()).toContain('How do you feel');
             await press('space');
-            expect(await box()).toContain("It's literally the worst.");
+            expect(await box()).toContain("It's the worst.");
             // Space is no option, and a sixth there is not
             await press('space');
             await press('6');

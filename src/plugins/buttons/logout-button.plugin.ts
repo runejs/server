@@ -15,7 +15,9 @@ export const handler: buttonActionHandler = details => {
         player.sendMessage(held);
         return;
     }
-    if (player.tickQueue.currentTick - lastHitTick(player) < LOGOUT_AFTER_COMBAT_TICKS) {
+    // The click is played in the coming tick, which the player's clock has not counted yet
+    const now = player.tickQueue.currentTick + 1;
+    if (now - lastHitTick(player) < LOGOUT_AFTER_COMBAT_TICKS) {
         player.sendMessage("You can't log out until 10 seconds after the end of combat.");
         return;
     }

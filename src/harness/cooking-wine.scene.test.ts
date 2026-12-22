@@ -27,6 +27,8 @@ describe('wine', () => {
             await kitchen.wait(1);
         }
         expect(kitchen.cook.inventory.amount('rs:grapes')).toBe(grapes - 1);
+        // Filled between two ticks, by the click: the tick it is played in, whose line the player sees, is the next
+        await kitchen.wait(1);
     };
     const bank = (key: string, amount: number) => kitchen.cook.bank.addStacking({ itemId: findItem(key)!.gameId, amount });
     const banked = () => kitchen.cook.bank.items.filter(Boolean).map(item => [findItem(item!.itemId)!.key, item!.amount]);

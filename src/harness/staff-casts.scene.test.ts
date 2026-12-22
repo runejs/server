@@ -79,6 +79,8 @@ describe('a Tele Block with a staff', () => {
             await magic(spellByKey('rs:tele_block')!).perform(caster(), target());
             expect(isTeleblocked(target())).toBe(false);
             animations = [];
+            // Cast here between two ticks, as by a click: it is played in the next, and lands so long after that one
+            animations.push(...(await time.advance(1)).observations.filter(o => o.type === 'self.animation').map(o => Number(o.id)));
             for (blockedAfter = 0; blockedAfter < 6 && !isTeleblocked(target()); blockedAfter++) {
                 animations.push(...(await time.advance(1)).observations.filter(o => o.type === 'self.animation').map(o => Number(o.id)));
             }
