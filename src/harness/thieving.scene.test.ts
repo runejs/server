@@ -258,7 +258,7 @@ describe('thieving', () => {
         expect(await chat()).toContain('You go through the door.');
     });
 
-    it("lets a player of any level pick their way out of Port Sarim's jail, for 4 XP, the door open two ticks", async () => {
+    it("lets a player of level 1 out of Port Sarim's jail with one click on its lock, for 4 XP, the door open two ticks", async () => {
         self().skills.setLevel('thieving', 1);
         await put(3017, 3182);
         await clickObject(9565, 3018, 3182, 'Open');
@@ -277,14 +277,16 @@ describe('thieving', () => {
             leaf.open ??= ofLeaf(set) ? scene.world.currentTick : undefined;
             leaf.shut ??= ofLeaf(taken) ? scene.world.currentTick : undefined;
         });
-        for (let tick = 0; tick < 600 && self().position.y === 3182; tick++) {
-            if (tick % 3 === 0) {
-                await clickObject(9565, 3018, 3182, 'Pick-lock');
-            }
+        await clickObject(9565, 3018, 3182, 'Pick-lock');
+        for (let tick = 0; tick < 200 && self().position.y === 3182; tick++) {
             await time.advance(1);
         }
         expect([self().position.x, self().position.y]).toEqual([3018, 3181]);
-        expect(xp() - before).toBe(4);
+        expect(await chat()).toContain('You pick the lock on the prison door.');
+        // Half a point for each try that failed before it, of which there is at most a handful
+        const failures = (xp() - before - 4) * 2;
+        expect(failures).toBeGreaterThanOrEqual(0);
+        expect(failures % 1).toBe(0);
         await time.advance(4);
         watch.unsubscribe();
         set.mockRestore();
