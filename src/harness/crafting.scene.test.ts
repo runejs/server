@@ -406,7 +406,10 @@ describe('crafting', () => {
     });
 
     it("spins at Rellekka's wheel", async () => {
-        const wheel = { id: 4309, x: self().position.x + 1, y: self().position.y + 1 };
+        // Open ground, all on one floor: the test before may have left the player up in the castle
+        self().teleport(new Position(3222, 3218, 0));
+        await time.advance(2);
+        const wheel = { id: 4309, x: 3223, y: 3218 };
         await self().instance.spawnGameObject({ objectId: wheel.id, x: wheel.x, y: wheel.y, level: 0, type: 10, orientation: 0 });
         await time.advance(1);
         await clickInView(player, time, `object:${wheel.id}@${wheel.x},${wheel.y}`, 'Spin');
