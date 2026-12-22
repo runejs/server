@@ -94,6 +94,12 @@ export const underAttackBy = (actor: Actor): Actor[] => {
     return attackers;
 };
 
+/** Ten seconds, in ticks: how long after the last hit taken a player is still in the fight for logging out and the home teleport. */
+const LEAVING_COMBAT_TICKS = 16;
+
+/** Whether a hit was taken within the last ten seconds (Lost City 377's p_preventlogout of 16). */
+export const stillInTheFight = (actor: Actor): boolean => actor.tickQueue.currentTick - lastHitTick(actor) < LEAVING_COMBAT_TICKS;
+
 /**
  * The tick the actor was last attacked, or negative infinity when never.
  */
