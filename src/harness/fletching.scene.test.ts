@@ -157,6 +157,59 @@ describe('fletching', () => {
         expect(xp() - before).toBeCloseTo(15 + 15 * 1.3);
     });
 
+    describe('with a full pack and more of both than a set uses', () => {
+        /** Two stacks of forty and twenty-six jugs; what is held after, what lies underfoot, and what was said. */
+        const fullPack = async (used: string, on: string, product: string) => {
+            give([[used, 40, true], [on, 40, true], ...Array.from({ length: 26 }, (): [string, number] => ['rs:jug', 1])]);
+            const before = xp();
+            await useOn(used, on);
+            const { mods } = self().instance.getTileModifications(self().position);
+            const fallen = mods.worldItems.filter(item => item.itemId === gameId(product) && item.position.equals(self().position));
+            return {
+                held: [count(used), count(on), count(product)],
+                fallen: fallen.reduce((sum, item) => sum + item.amount, 0),
+                gained: xp() > before,
+                chat: (await player.look(0)).chat.map(line => line.text),
+            };
+        };
+
+        it.each([
+            ['rs:feather', 'rs:arrow_shaft', 'rs:headless_arrow', 'You do not have enough inventory space for the headless arrows.'],
+            ['rs:opal_bolt_tips', 'rs:bronze_bolt', 'rs:opal_bolt', 'You do not have enough inventory space for the tipped bolts.'],
+            [
+                'rs:feather',
+                'rs:bronze_dart_tip',
+                'rs:bronze_dart',
+                "You'll need to clear some space in your inventory for the darts before you start",
+            ],
+            ['rs:feather', 'rs:ogre_arrow_shaft', 'rs:flighted_ogre_arrow', "You don't have enough inventory space to feather any shafts."],
+        ])('%s on %s: refuses, and takes nothing', async (used, on, product, refusal) => {
+            const { held, fallen, gained, chat } = await fullPack(used, on, product);
+            expect({ held, fallen, gained }).toEqual({ held: [40, 40, 0], fallen: 0, gained: false });
+            expect(chat).toContain(refusal);
+        });
+
+        it.each([
+            ['rs:bronze_arrowtips', 'rs:headless_arrow', 'rs:bronze_arrow', 15],
+            ['rs:feather', 'rs:bronze_bolts_unf', 'rs:bronze_bolt', 10],
+            ['rs:wolfbone_arrowtips', 'rs:flighted_ogre_arrow', 'rs:ogre_arrow', 6],
+        ])('%s on %s: the set falls at the feet', async (used, on, product, set) => {
+            const { held, fallen, gained } = await fullPack(used, on, product);
+            expect({ held, fallen, gained }).toEqual({ held: [40 - set, 40 - set, 0], fallen: set, gained: true });
+        });
+    });
+
+    it('gives 9.5 XP for each barbed bolt', async () => {
+        give([
+            ['rs:barb_bolttips', 10, true],
+            ['rs:bronze_bolt', 10, true],
+        ]);
+        const before = xp();
+        await useOn('rs:barb_bolttips', 'rs:bronze_bolt');
+        expect(count('rs:barbed_bolts')).toBe(10);
+        expect(xp() - before).toBeCloseTo(95);
+    });
+
     it('makes ten darts from tips and feathers', async () => {
         give([
             ['rs:bronze_dart_tip', 12, true],

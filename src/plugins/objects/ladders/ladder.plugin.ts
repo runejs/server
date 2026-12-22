@@ -110,6 +110,8 @@ const SCRIPT_ARRIVE_DELAYED_IDS = [
     'rs:object/1746',
     'rs:object/1747',
     'rs:object/1748',
+    // grandtree_laddermiddle: the Grand Tree's second floor, up, down or asked which
+    'rs:object/2884',
     // laddertop_norim: down from the Barbarian Outpost agility course's ledge
     'rs:object/3205',
     'rs:object/12964',
