@@ -12,7 +12,8 @@
             "mods/*/config/*/imported.json",
             "mods/*/cache/**",
             "src/tools/dead-clicks/known-dead.json",
-            "src/tools/hollow-monsters/known-hollow.json"
+            "src/tools/hollow-monsters/known-hollow.json",
+            "src/tools/examine-register/known-silent.json"
         ]
     },
     "formatter": {

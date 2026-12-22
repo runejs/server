@@ -7,10 +7,11 @@ import { activateGameWorld } from '@engine/world';
 import { Position } from '@engine/world/position';
 import { ManualTickDriver } from '@engine/world/tick-driver';
 import { logger } from '@runejs/common';
-import { filestore, loadServerConfiguration } from '@server/game/game-server';
+import { loadServerConfiguration } from '@server/game/game-server';
 import { walk } from '../npc-combat-import';
 import { type Answer, keepOutOfTheCatalogue } from './answers';
 import { type Option, itemOptions, npcOptions, objectOptions } from './dead';
+import { loadWholeMap, objectsOn } from './map';
 import { Places } from './places';
 import { type DeadClick, groupClicks, groupLaterForms } from './register';
 import { type DeadItem, itemSources, reportOf, tsvOf } from './report';
@@ -34,9 +35,6 @@ import { type PlacedObject, Reach, landings } from './walk';
  * world; map squares whose scenery the cache's keys do not open (counted in the report).
  */
 
-/** The whole world of map squares, far past the 435's last one. */
-const SQUARES = { x: 128, y: 256 };
-
 const values = (name: string): string[] =>
     process.argv.flatMap((arg, i) => (arg === name && process.argv[i + 1] ? [process.argv[i + 1]] : []));
 
@@ -59,21 +57,7 @@ const main = async (): Promise<void> => {
     const world = await activateGameWorld(new ManualTickDriver());
     logger.pinoLogger.level = 'silent';
     keepOutOfTheCatalogue();
-    const { chunkManager } = world;
-    const hasMap = (x: number, y: number): boolean => {
-        try {
-            return filestore.regionStore.getMapFile(x, y) !== null;
-        } catch {
-            return false;
-        }
-    };
-    let unread = 0;
-    for (let x = 0; x < SQUARES.x; x++) {
-        for (let y = 0; y < SQUARES.y; y++) {
-            chunkManager.registerMapRegion(x, y);
-            unread += !chunkManager.regionMap.has(`${x},${y}`) && hasMap(x, y) ? 1 : 0;
-        }
-    }
+    const unread = loadWholeMap(world);
 
     const places = new Places(join(source, 'maps'));
     const scripts = new Scripts377(source);
@@ -81,18 +65,14 @@ const main = async (): Promise<void> => {
     const placed: { placed: PlacedObject; answered: string[] }[] = [];
     const dead: (Option & { placed: PlacedObject; answer: Exclude<Answer, 'always'> })[] = [];
     const optionsOf = objectOptions();
-    for (const { objects, mapFile } of chunkManager.regionMap.values()) {
-        for (const object of objects) {
-            const bridged = (mapFile.tileSettings[1][object.x & 63][object.y & 63] & 0x2) === 2;
-            const each: PlacedObject = { object, at: { x: object.x, y: object.y, level: object.level - (bridged ? 1 : 0) } };
-            const options = optionsOf(object, each.at);
-            for (const option of options) {
-                if (option.answer !== 'always') {
-                    dead.push({ ...option, answer: option.answer, placed: each });
-                }
+    for (const each of objectsOn(world)) {
+        const options = optionsOf(each.object, each.at);
+        for (const option of options) {
+            if (option.answer !== 'always') {
+                dead.push({ ...option, answer: option.answer, placed: each });
             }
-            placed.push({ placed: each, answered: options.filter(option => option.answer !== 'never').map(option => option.option) });
         }
+        placed.push({ placed: each, answered: options.filter(option => option.answer !== 'never').map(option => option.option) });
     }
 
     const reach = new Reach(world, placed, landings(join('src', 'plugins'), dataPath('config')));
@@ -179,7 +159,7 @@ const main = async (): Promise<void> => {
         listNames: lists.map(list => list.name),
         facts: {
             objects: placed.length,
-            squares: chunkManager.regionMap.size,
+            squares: world.chunkManager.regionMap.size,
             unread,
             npcs: spawned.size,
             items: Object.keys(itemMap).length,
