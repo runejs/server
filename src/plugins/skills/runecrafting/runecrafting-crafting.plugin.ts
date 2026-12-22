@@ -66,7 +66,8 @@ const craftRune = (player: Player, objectId: number): void => {
 
     const level = player.skills.get(Skill.RUNECRAFTING).level;
     if (level < rune.level) {
-        player.sendMessage(`You need a runecrafting level of ${rune.level} to craft ${runeDetails.name}.`);
+        // UNVERIFIED (RC-28): Lost City 377's box; no recording or 2006 source has the line. A video of a low level would settle it
+        void player.sendMessage(`You need a Runecrafting level of at least ${rune.level} to craft ${runeDetails.name}.`, true);
         return;
     }
     const essence = essenceToBind(player, rune.essence);
