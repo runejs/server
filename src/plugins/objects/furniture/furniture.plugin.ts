@@ -30,6 +30,13 @@ const CHEST_SOUNDS = { open: 'rs:sound/chest_open', close: 'rs:sound/chest_close
 /** Recorded on Draynor Village's wardrobes, 5622 (OSRS cap3202). */
 // UNVERIFIED (SO-2): that the other spooky wardrobe, 388, sounds the same is by likeness. A recording of it would settle it.
 const WARDROBE_SOUNDS = { open: 'rs:sound/wardrobe_open', close: 'rs:sound/wardrobe_close' };
+const CUPBOARD_SOUNDS = { open: 'rs:sound/cupboard_open', close: 'rs:sound/cupboard_close' };
+/** Three cupboards say it otherwise: the Sorcerer's Tower's, the Fight Arena's and the Ranging Guild's (cupboards.rs2). */
+const CUPBOARDS_SEARCHED = [
+    { x: 2698, y: 3404, level: 0 },
+    { x: 2589, y: 3182, level: 0 },
+    { x: 2660, y: 3426, level: 0 },
+];
 const COFFIN_SOUNDS = { open: 'rs:sound/coffin_open', close: 'rs:sound/coffin_close' };
 // How long a chest or drawer stays open before it shuts itself, and a wardrobe or coffin
 const STAYS_OPEN_TICKS = 300;
@@ -179,6 +186,22 @@ export default {
             ),
             hook(refs([drawers.open]), 'search', say('The drawers are empty.')),
             hook(refs([drawers.open]), 'shut', shut(drawers.closed), 'arrive-delay'),
+        ]),
+
+        // UNVERIFIED (SO-6): what a cupboard says is Lost City 377's (cupboards.rs2); no recording has one of these. The two
+        // sounds, by these names in our cache, and the two animations are recorded together on a chest of drawers (OSRS cap739).
+        ...opens.cupboards.flatMap(cupboard => [
+            hook(
+                refs([cupboard.closed]),
+                'open',
+                open(() => cupboard.open, OPEN_CHEST_ANIMATION, STAYS_OPEN_TICKS, CUPBOARD_SOUNDS.open),
+                'arrive-delay',
+            ),
+            hook(refs([cupboard.open]), 'search', say('The cupboard is empty.')),
+            { ...hook(refs([cupboard.open]), 'search', say('You search the cupboard but find nothing.')), at: CUPBOARDS_SEARCHED },
+            ...['shut', 'close'].map(option =>
+                hook(refs([cupboard.open]), option, shut(cupboard.closed, CUPBOARD_SOUNDS.close), 'arrive-delay'),
+            ),
         ]),
 
         ...opens.wardrobes.flatMap(wardrobe => [

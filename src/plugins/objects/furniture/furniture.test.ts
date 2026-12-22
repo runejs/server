@@ -29,8 +29,16 @@ describe('the furniture list', () => {
     });
 
     it('pairs what opens with what it opens as: the options say so', () => {
-        const pairs = [...opens.chests, ...opens.drawers, ...opens.wardrobes, ...opens.coffins];
+        const pairs = [...opens.chests, ...opens.drawers, ...opens.cupboards, ...opens.wardrobes, ...opens.coffins];
         expect(pairs.filter(({ closed }) => !optionsOf(closed).includes('open'))).toEqual([]);
         expect(pairs.filter(({ open }) => !optionsOf(open).some(option => option === 'shut' || option === 'close'))).toEqual([]);
+    });
+
+    it('has every cupboard that opens', () => {
+        const all = cache
+            .filter(object => object && /cupboard/i.test(object.name ?? '') && optionsOf(object.gameId).includes('open'))
+            .map(object => object.gameId);
+        expect(all.length).toBeGreaterThan(15);
+        expect(all.filter(id => !opens.cupboards.some(({ closed }) => closed === id) && !leftOut.includes(id))).toEqual([]);
     });
 });

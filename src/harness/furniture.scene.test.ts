@@ -149,7 +149,7 @@ describe('furniture', () => {
  */
 describe('furniture about F2P towns', () => {
     const BEND = 827;
-    const SOUND = { wardrobeOpen: 96, wardrobeClose: 95, coffinOpen: 54 };
+    const SOUND = { wardrobeOpen: 96, wardrobeClose: 95, coffinOpen: 54, cupboardOpen: 58, cupboardClose: 57 };
 
     let scene: Scene;
     let player: PlayerChannel;
@@ -160,6 +160,7 @@ describe('furniture about F2P towns', () => {
     let needles: number;
     let wardrobe: { opened: Observation[]; searched: Observation[]; closed: Observation[] };
     let coffin: Observation[];
+    const cupboards: { sounds: number[]; said: string[]; back: boolean }[] = [];
 
     const chat = (observations: Observation[]) =>
         observations.filter(o => o.type === 'message.ReceiveChatboxMessage').map(o => String((o as { message?: unknown }).message));
@@ -211,6 +212,21 @@ describe('furniture about F2P towns', () => {
 
         await standAt(3095, 3476);
         coffin = await click([398], 'Open', 5);
+
+        // A cupboard in Brimhaven, and the Sorcerer's Tower's, which has a line of its own
+        for (const { at, from, closed, open, close } of [
+            { at: { x: 2766, y: 3196 }, from: { x: 2766, y: 3197 }, closed: 367, open: 370, close: 'Shut' },
+            { at: { x: 2698, y: 3404 }, from: { x: 2699, y: 3404 }, closed: 369, open: 372, close: 'Close' },
+        ]) {
+            await standAt(from.x, from.y);
+            const opened = await click([closed], 'Open', 6);
+            const searched = await click([open], 'Search', 5);
+            const shut = await click([open], close, 6);
+            const back = (await player.look(4)).entities.some(
+                e => e.type === 'object' && e.id === closed && e.at.x === at.x && e.at.y === at.y,
+            );
+            cupboards.push({ sounds: [...sounds(opened), ...sounds(shut)], said: chat(searched), back });
+        }
     }, 240_000);
 
     afterAll(async () => {
@@ -236,5 +252,13 @@ describe('furniture about F2P towns', () => {
     it("creaks Edgeville's coffin open", () => {
         expect(chat(coffin)).toEqual(['The coffin creaks open...']);
         expect(sounds(coffin)).toContain(SOUND.coffinOpen);
+    });
+
+    it('opens, searches and shuts cupboards, three of which say it their own way', () => {
+        expect(cupboards.map(({ said }) => said)).toEqual([['The cupboard is empty.'], ['You search the cupboard but find nothing.']]);
+        for (const cupboard of cupboards) {
+            expect(cupboard.sounds).toEqual([SOUND.cupboardOpen, SOUND.cupboardClose]);
+            expect(cupboard.back).toBe(true);
+        }
     });
 });
