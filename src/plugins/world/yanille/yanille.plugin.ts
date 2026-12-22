@@ -78,6 +78,18 @@ const enterPortal: objectInteractionActionHandler = ({ player, object }) => {
     player.teleport(new Position(to[0], to[1], 0));
 };
 
+/** The lever at the tower's top, which sets off the shield at Watchtower's end: before that it does nothing, and says so. */
+const LEVER = 2794;
+/** human_leverdown. */
+const PULL_DOWN = 834;
+const pullLever: objectInteractionActionHandler = async ({ player }) => {
+    player.sendMessage('You pull the lever...');
+    player.playAnimation(PULL_DOWN);
+    player.playSound('rs:sound/lever');
+    await player.delayManager.applyDelay(1);
+    player.sendMessage('It had no effect.');
+};
+
 const hook = (id: number | string, options: string, handler: (action: ObjectInteractionAction) => unknown) => ({
     type: 'object_interaction',
     objectIds: `rs:object/${id}`,
@@ -91,6 +103,7 @@ export default {
     hooks: [
         ...Object.entries(LADDERS).map(([id, { way }]) => hook(id, way, climbLadder)),
         hook(WALL.id, 'climb-up', climbWall),
+        hook(LEVER, 'pull', pullLever),
         ...Object.keys(PORTALS).map(id => hook(id, 'enter', enterPortal)),
     ],
 };

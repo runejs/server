@@ -165,6 +165,13 @@ describe("Yanille's ways", () => {
         }
     });
 
+    it("pulls the lever at the Watchtower's top, to no effect", async () => {
+        const said = jest.spyOn(self(), 'sendMessage');
+        await use(placedIn(TOWN, [2794])[0], 'pull', [2543, 3114, 2]);
+        expect(said.mock.calls.map(([line]) => line)).toEqual(['You pull the lever...', 'It had no effect.']);
+        said.mockRestore();
+    });
+
     it('climbs in by the window at 18 Agility, and not at 17', async () => {
         const [wall] = placedIn(TOWN, [2299]);
         await use(wall, 'climb-up', [2548, 3119, 0]);

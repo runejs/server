@@ -60,7 +60,7 @@ const campGate = ({ player, object }: ObjectInteractionAction): unknown => {
     const entering = onDoorAxis(player, object);
     return entering && keptBy(player, BIOHAZARD)
         ? says('rs:guard:4', 'This is a restricted area.\nYou can only enter under the authority of King Lathas.')(player)
-        : walkThroughDoubleDoor(player, object, CAMP_GATE, entering);
+        : walkThroughDoubleDoor(player, object, CAMP_GATE, entering, 'rs:sound/grate_open');
 };
 
 /** The wall's two pairs of doors, a pair each side of it, and the tiles before and behind (OSRS's too). */

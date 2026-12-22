@@ -114,6 +114,13 @@ describe("West Ardougne's ways", () => {
         },
     );
 
+    it("hears the training camp's gate grate", async () => {
+        const heard = jest.spyOn(self(), 'playSound');
+        await from([2517, 3356], 2039, 'open');
+        expect(heard.mock.calls.map(([sound]) => sound)).toEqual(['rs:sound/grate_open']);
+        heard.mockRestore();
+    });
+
     it("goes about the mourners' headquarters: the back door, the fence behind it and the door upstairs", async () => {
         expect(await from([2551, 3328], 2036, 'open')).toEqual([2551, 3327]);
         expect(await from([2551, 3327], 2036, 'open')).toEqual([2551, 3328]);
