@@ -132,7 +132,7 @@
             "pocket": "rogue's pocket"
         },
         {
-            "___source": "The Master Farmers (Farming, 11 Jul 2005): level, XP and stun from the 2006 guides, a hit of 3 recorded (OSRS 1098); the odds the OSRS wiki's chart (Jagex's).",
+            "___source": "The Master Farmers (Farming, 11 Jul 2005): level, XP and stun from the 2006 guides, a hit of 3 recorded (OSRS 1098); the odds the OSRS wiki's chart (Jagex's). What was stolen is said after the pocket is picked, on film: 'You steal 3 potato seeds.', 'You steal 1 nasturtium seed.' (video O2n9Hc719YE, 15 November 2006, 1:03 to 2:01); the hops' names are those of Draynor's seed stall.",
             "___unverified": "UNVERIFIED (MF-50): the seeds' rates are the OSRS wiki's of June 2020, from before herb seeds were tied to Farming, without what came after 2006; the amounts are today's. A 2006 table would settle them.",
             "npcs": ["rs:master_farmer", "rs:master_farmer:2235", "rs:martin_the_master_gardener"],
             "level": 38,
@@ -148,253 +148,295 @@
                     "item": "rs:potato_seed",
                     "min": 1,
                     "max": 4,
-                    "weight": 17857
+                    "weight": 17857,
+                    "message": "potato seed"
                 },
                 {
                     "item": "rs:onion_seed",
                     "min": 1,
                     "max": 3,
-                    "weight": 13387
+                    "weight": 13387,
+                    "message": "onion seed"
                 },
                 {
                     "item": "rs:cabbage_seed",
                     "min": 1,
                     "max": 3,
-                    "weight": 6993
+                    "weight": 6993,
+                    "message": "cabbage seed"
                 },
                 {
                     "item": "rs:tomato_seed",
                     "min": 1,
                     "max": 2,
-                    "weight": 6410
+                    "weight": 6410,
+                    "message": "tomato seed"
                 },
                 {
                     "item": "rs:barley_seed",
                     "min": 1,
                     "max": 12,
-                    "weight": 5556
+                    "weight": 5556,
+                    "message": "barley seed"
                 },
                 {
                     "item": "rs:hammerstone_seed",
                     "min": 1,
                     "max": 9,
-                    "weight": 5556
+                    "weight": 5556,
+                    "message": "Hammerstone hop seed"
                 },
                 {
                     "item": "rs:marigold_seed",
                     "min": 1,
                     "max": 1,
-                    "weight": 4587
+                    "weight": 4587,
+                    "message": "marigold seed"
                 },
                 {
                     "item": "rs:asgarnian_seed",
                     "min": 1,
                     "max": 6,
-                    "weight": 4184
+                    "weight": 4184,
+                    "message": "Asgarnian hop seed"
                 },
                 {
                     "item": "rs:jute_seed",
                     "min": 1,
                     "max": 9,
-                    "weight": 4149
+                    "weight": 4149,
+                    "message": "jute seed"
                 },
                 {
                     "item": "rs:redberry_seed",
                     "min": 1,
                     "max": 1,
-                    "weight": 3876
+                    "weight": 3876,
+                    "message": "redberry seed"
                 },
                 {
                     "item": "rs:nasturtium_seed",
                     "min": 1,
                     "max": 1,
-                    "weight": 3040
+                    "weight": 3040,
+                    "message": "nasturtium seed"
                 },
                 {
                     "item": "rs:yanillian_seed",
                     "min": 1,
                     "max": 6,
-                    "weight": 2770
+                    "weight": 2770,
+                    "message": "Yanillian hop seed"
                 },
                 {
                     "item": "rs:cadavaberry_seed",
                     "min": 1,
                     "max": 1,
-                    "weight": 2717
+                    "weight": 2717,
+                    "message": "cadavaberry seed"
                 },
                 {
                     "item": "rs:sweetcorn_seed",
                     "min": 1,
                     "max": 2,
-                    "weight": 2232
+                    "weight": 2232,
+                    "message": "sweetcorn seed"
                 },
                 {
                     "item": "rs:rosemary_seed",
                     "min": 1,
                     "max": 1,
-                    "weight": 1965
+                    "weight": 1965,
+                    "message": "rosemary seed"
                 },
                 {
                     "item": "rs:dwellberry_seed",
                     "min": 1,
                     "max": 1,
-                    "weight": 1942
+                    "weight": 1942,
+                    "message": "dwellberry seed"
                 },
                 {
                     "item": "rs:guam_seed",
                     "min": 1,
                     "max": 1,
-                    "weight": 1536
+                    "weight": 1536,
+                    "message": "guam seed"
                 },
                 {
                     "item": "rs:woad_seed",
                     "min": 1,
                     "max": 1,
-                    "weight": 1451
+                    "weight": 1451,
+                    "message": "woad seed"
                 },
                 {
                     "item": "rs:krandorian_seed",
                     "min": 1,
                     "max": 6,
-                    "weight": 1312
+                    "weight": 1312,
+                    "message": "Krandorian hop seed"
                 },
                 {
                     "item": "rs:strawberry_seed",
                     "min": 1,
                     "max": 1,
-                    "weight": 1212
+                    "weight": 1212,
+                    "message": "strawberry seed"
                 },
                 {
                     "item": "rs:limpwurt_seed",
                     "min": 1,
                     "max": 1,
-                    "weight": 1159
+                    "weight": 1159,
+                    "message": "limpwurt seed"
                 },
                 {
                     "item": "rs:marrentill_seed",
                     "min": 1,
                     "max": 1,
-                    "weight": 1046
+                    "weight": 1046,
+                    "message": "marrentill seed"
                 },
                 {
                     "item": "rs:jangerberry_seed",
                     "min": 1,
                     "max": 1,
-                    "weight": 775
+                    "weight": 775,
+                    "message": "jangerberry seed"
                 },
                 {
                     "item": "rs:tarromin_seed",
                     "min": 1,
                     "max": 1,
-                    "weight": 714
+                    "weight": 714,
+                    "message": "tarromin seed"
                 },
                 {
                     "item": "rs:wildblood_seed",
                     "min": 1,
                     "max": 3,
-                    "weight": 704
+                    "weight": 704,
+                    "message": "Wildblood hop seed"
                 },
                 {
                     "item": "rs:watermelon_seed",
                     "min": 1,
                     "max": 1,
-                    "weight": 535
+                    "weight": 535,
+                    "message": "watermelon seed"
                 },
                 {
                     "item": "rs:harralander_seed",
                     "min": 1,
                     "max": 1,
-                    "weight": 485
+                    "weight": 485,
+                    "message": "harralander seed"
                 },
                 {
                     "item": "rs:ranarr_seed",
                     "min": 1,
                     "max": 1,
-                    "weight": 331
+                    "weight": 331,
+                    "message": "ranarr seed"
                 },
                 {
                     "item": "rs:whiteberry_seed",
                     "min": 1,
                     "max": 1,
-                    "weight": 282
+                    "weight": 282,
+                    "message": "whiteberry seed"
                 },
                 {
                     "item": "rs:mushroom_spore",
                     "min": 1,
                     "max": 1,
-                    "weight": 250
+                    "weight": 250,
+                    "message": "mushroom spore"
                 },
                 {
                     "item": "rs:toadflax_seed",
                     "min": 1,
                     "max": 1,
-                    "weight": 226
+                    "weight": 226,
+                    "message": "toadflax seed"
                 },
                 {
                     "item": "rs:irit_seed",
                     "min": 1,
                     "max": 1,
-                    "weight": 154
+                    "weight": 154,
+                    "message": "irit seed"
                 },
                 {
                     "item": "rs:belladonna_seed",
                     "min": 1,
                     "max": 1,
-                    "weight": 150
+                    "weight": 150,
+                    "message": "belladonna seed"
                 },
                 {
                     "item": "rs:poison_ivy_seed",
                     "min": 1,
                     "max": 1,
-                    "weight": 107
+                    "weight": 107,
+                    "message": "poison ivy seed"
                 },
                 {
                     "item": "rs:avantoe_seed",
                     "min": 1,
                     "max": 1,
-                    "weight": 106
+                    "weight": 106,
+                    "message": "avantoe seed"
                 },
                 {
                     "item": "rs:cactus_seed",
                     "min": 1,
                     "max": 1,
-                    "weight": 100
+                    "weight": 100,
+                    "message": "cactus seed"
                 },
                 {
                     "item": "rs:kwuarm_seed",
                     "min": 1,
                     "max": 1,
-                    "weight": 72
+                    "weight": 72,
+                    "message": "kwuarm seed"
                 },
                 {
                     "item": "rs:snapdragon_seed",
                     "min": 1,
                     "max": 1,
-                    "weight": 48
+                    "weight": 48,
+                    "message": "snapdragon seed"
                 },
                 {
                     "item": "rs:cadantine_seed",
                     "min": 1,
                     "max": 1,
-                    "weight": 34
+                    "weight": 34,
+                    "message": "cadantine seed"
                 },
                 {
                     "item": "rs:lantadyme_seed",
                     "min": 1,
                     "max": 1,
-                    "weight": 24
+                    "weight": 24,
+                    "message": "lantadyme seed"
                 },
                 {
                     "item": "rs:dwarf_weed_seed",
                     "min": 1,
                     "max": 1,
-                    "weight": 14
+                    "weight": 14,
+                    "message": "dwarf weed seed"
                 },
                 {
                     "item": "rs:torstol_seed",
                     "min": 1,
                     "max": 1,
-                    "weight": 10
+                    "weight": 10,
+                    "message": "torstol seed"
                 }
             ]
         },
@@ -766,7 +808,7 @@
             "rememberedTicks": 600
         },
         {
-            "___source": "XP: tip.it's guide and calculator and Salmoneus, late 2006 (research/TIPIT-2006.md). OSRS raised it from 16 to 160 on 29 May 2014.",
+            "___source": "XP: tip.it's guide and calculator and Salmoneus, late 2006 (research/TIPIT-2006.md). OSRS raised it from 16 to 160 on 29 May 2014. The capital of 'an Uncut sapphire' is on film: video JK0PIOx6RRY, 12 November 2006, at 1:37 (Lost City 377 and OSRS have a small u); the other three gems follow it.",
             "object": "rs:object/2562",
             "owner": "rs:gem_merchant",
             "guards": ["rs:guard:2", "rs:knight:0", "rs:knight:1", "rs:paladin", "rs:paladin:365"],
@@ -779,28 +821,28 @@
                     "min": 1,
                     "max": 1,
                     "weight": 105,
-                    "message": "an uncut sapphire"
+                    "message": "an Uncut sapphire"
                 },
                 {
                     "item": "rs:uncut_emerald",
                     "min": 1,
                     "max": 1,
                     "weight": 17,
-                    "message": "an uncut emerald"
+                    "message": "an Uncut emerald"
                 },
                 {
                     "item": "rs:uncut_ruby",
                     "min": 1,
                     "max": 1,
                     "weight": 5,
-                    "message": "an uncut ruby"
+                    "message": "an Uncut ruby"
                 },
                 {
                     "item": "rs:uncut_diamond",
                     "min": 1,
                     "max": 1,
                     "weight": 1,
-                    "message": "an uncut diamond"
+                    "message": "an Uncut diamond"
                 }
             ],
             "lootTotal": 128,
@@ -861,8 +903,8 @@
             "rememberedTicks": 3000
         },
         {
-            "___source": "Draynor's two seed stalls (6 Jun 2005): the OSRS wiki's Seed Stall, level, XP and loot, out of 1000.",
-            "___unverified": "UNVERIFIED (MF-33): the ticks it stands bare (the OSRS wiki before May 2024; 2006 guides disagree), the ticks the owner remembers (the OSRS wiki) and the lines (the recorded pattern of other thefts). A recording or a 2006 video would settle them.",
+            "___source": "Draynor's two seed stalls (6 Jun 2005): the OSRS wiki's Seed Stall, level, XP and loot, out of 1000. The attempt, the barley seed and the Yanillian hop seed are on film: video JK0PIOx6RRY, 12 November 2006, 5:45 to 6:05; the other hops follow the Yanillian.",
+            "___unverified": "UNVERIFIED (MF-33): the ticks it stands bare (the OSRS wiki before May 2024; 2006 guides disagree) and the ticks the owner remembers (the OSRS wiki). A recording or a 2006 video would settle them.",
             "object": "rs:object/7053",
             "owner": "rs:olivia",
             "guards": ["rs:market_guard:2236"],
@@ -875,7 +917,7 @@
                     "min": 1,
                     "max": 1,
                     "weight": 120,
-                    "message": "a Hammerstone seed"
+                    "message": "a Hammerstone hop seed"
                 },
                 {
                     "item": "rs:potato_seed",
@@ -910,7 +952,7 @@
                     "min": 1,
                     "max": 1,
                     "weight": 83,
-                    "message": "an Asgarnian seed"
+                    "message": "an Asgarnian hop seed"
                 },
                 {
                     "item": "rs:cabbage_seed",
@@ -924,7 +966,7 @@
                     "min": 1,
                     "max": 1,
                     "weight": 47,
-                    "message": "a Yanillian seed"
+                    "message": "a Yanillian hop seed"
                 },
                 {
                     "item": "rs:rosemary_seed",
@@ -966,7 +1008,7 @@
                     "min": 1,
                     "max": 1,
                     "weight": 24,
-                    "message": "a Krandorian seed"
+                    "message": "a Krandorian hop seed"
                 },
                 {
                     "item": "rs:strawberry_seed",
@@ -980,7 +1022,7 @@
                     "min": 1,
                     "max": 1,
                     "weight": 12,
-                    "message": "a Wildblood seed"
+                    "message": "a Wildblood hop seed"
                 },
                 {
                     "item": "rs:watermelon_seed",
@@ -991,8 +1033,8 @@
                 }
             ],
             "lootTotal": 1000,
-            "stall": "seed stall",
-            "what": null,
+            "stall": "seed merchant's stall",
+            "what": "some seeds",
             "rememberedTicks": 1000
         },
         {
@@ -1328,12 +1370,16 @@
                 "place": "Yanille agility dungeon"
             },
             {
-                "___unverified": "UNVERIFIED (MF-29): the success chart is the H.A.M. trapdoor's, the OSRS wiki having none for this lock, and the sound the bar gates'. A Jagex chart or a recording would settle them.",
+                "___source": "The odds by try are Jagex's (Mod Ash, 8 and 11 November 2025, quoted on the OSRS wiki's Door (H.A.M. Hideout Jail)): by hand 0% at level 1 and 39% at 99, rising in four equal steps to 82% and 127%; with a lockpick 23% and 117%, to 106% and 206%. The pairs are what gives those percentages. The two lines are on film, 22 December 2007.",
+                "___unverified": "UNVERIFIED (MF-29): the ticks, the hand and what a failed try gives and costs are the H.A.M. jail door's, whose code Jagex calls a copy with other numbers, and the sound is the bar gates'. A recording of the lock being picked would settle them.",
                 "object": 9565,
                 "at": [[3014, 3182, 0], [3018, 3182, 0], [3018, 3187, 0]],
                 "level": 1,
                 "xp": 4,
-                "chance": [10, 250],
+                "tries": {
+                    "byHand": [[0, 100], [70, 175], [140, 250], [210, 325]],
+                    "withLockpick": [[58, 299], [129, 375], [200, 451], [271, 527]]
+                },
                 "leaf": 9566,
                 "gate": true,
                 "swingTicks": 2,

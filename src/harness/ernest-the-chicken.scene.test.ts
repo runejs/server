@@ -294,6 +294,13 @@ describe('Ernest the Chicken', () => {
             'The piranhas start eating the food...',
             '... then die and float to the surface.',
         ]);
+        // Dead, they take no more plain food
+        server().giveItem('rs:fish_food');
+        await time.advance(1);
+        await useOn('rs:fish_food', fountain);
+        expect(await messagesOver(4)).toContain('Nothing interesting happens.');
+        expect(server().removeFirstItem('rs:fish_food')).not.toBe(-1);
+        await time.advance(1);
         await player.click(fountain, 'Search');
         said = await talkThrough(player, time, [], 40);
         expect(said).toContain('... and a lot of dead fish.');

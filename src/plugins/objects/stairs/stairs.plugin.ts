@@ -69,7 +69,7 @@ export const action: objectInteractionActionHandler = async ({ player, object, o
     const spiral = spiralLanding(object, 'up') ?? spiralLanding(object, 'down');
     if (!stairs && !spiral && !STRAIGHT_UP_OR_DOWN_IDS.includes(object.objectId)) {
         logger.warn(`Staircase ${object.objectId} at ${position.x},${position.y},${position.level} has no landing.`);
-        player.sendMessage('These stairs do not lead anywhere yet.');
+        player.sendMessage('Nothing interesting happens.');
         return;
     }
     if (!stairs && !spiral) {

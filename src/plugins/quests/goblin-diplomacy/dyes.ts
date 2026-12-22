@@ -24,8 +24,8 @@ const dyeMail =
     (product: string, colour: string): itemOnItemActionHandler =>
     ({ player, usedSlot, usedWithSlot }) => {
         combine(player, usedSlot, usedWithSlot, product);
-        // The OSRS transcript's word; 2004scape and Lost City 377 say "goblin armour"
-        player.sendMessage(`You dye the goblin mail ${colour}.`);
+        // A video of 25 May 2007 (FVdWI8uTVH8, 2:33), 2004scape and Lost City 377; OSRS says "goblin mail"
+        player.sendMessage(`You dye the goblin armour ${colour}.`);
     };
 
 const pair = (item1: string, item2: string, handler: itemOnItemActionHandler): ItemOnItemActionHook => ({

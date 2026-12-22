@@ -2116,7 +2116,7 @@
         ]
     },
     "rs:shop/dragonswordshop": {
-        "name": "jakut",
+        "name": "Jukat",
         "general_store": false,
         "shop_sell_rate": 1.0,
         "shop_buy_rate": 0.6,
@@ -4380,11 +4380,6 @@
             {
                 "itemKey": "rs:dusty_key",
                 "amount": 5,
-                "restock": 100
-            },
-            {
-                "itemKey": "rs:silverlight",
-                "amount": 4,
                 "restock": 100
             },
             {

@@ -1,20 +1,17 @@
-import { randomBetween } from '@engine/util/rng';
+import { statRandom, statRandomOdds } from '@engine/world/skill-util/stat-random';
 import type { Axe, Tree } from './woodcutting.constants';
 
-const ROLL_SIZE = 256;
-const BRONZE_SPEED = 4;
-
 /**
- * The odds, out of 256, that one swing yields a log: the tree's bronze odds interpolated between level 1 and
- * level 99, then scaled by the axe. An axe can push the odds past 256, which is simply a certain swing.
+ * The odds, out of 256, that one roll yields a log: Jagex's pair for this axe on this tree, through the game's own
+ * `stat_random`. They can pass 256, which is simply a certain log.
  */
 export const chopChance = (tree: Tree, axe: Axe, level: number): number => {
-    const { low, high } = tree.chance;
-    const atLevel = Math.floor((low * (99 - level) + high * (level - 1)) / 98);
-    return Math.floor((atLevel * axe.speed) / BRONZE_SPEED);
+    const { low, high } = tree.chance[axe.metal];
+    return statRandomOdds(level, low, high);
 };
 
-/**
- * One swing's roll against `chopChance`.
- */
-export const rollChop = (tree: Tree, axe: Axe, level: number): boolean => randomBetween(0, ROLL_SIZE - 1) < chopChance(tree, axe, level);
+/** One roll against `chopChance`. */
+export const rollChop = (tree: Tree, axe: Axe, level: number): boolean => {
+    const { low, high } = tree.chance[axe.metal];
+    return statRandom(level, low, high);
+};

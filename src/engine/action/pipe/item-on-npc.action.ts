@@ -20,6 +20,8 @@ export interface ItemOnNpcActionHook extends ActionHook<ItemOnNpcAction, itemOnN
     itemIds?: ItemRef | ItemRef[];
     // Whether or not the player needs to walk to this NPC before performing the action.
     walkTo: boolean;
+    // From how many tiles away the item is used, with the NPC in sight; from beside it when absent.
+    approachRange?: number;
 }
 
 /**
@@ -96,6 +98,7 @@ const itemOnNpcActionPipe = (
             target: { kind: 'actor', actor: npc },
             // A moving entity is used the cycle the player reaches it, unlike scenery (2004scape's tryInteract)
             arriveDelay: false,
+            approachRange: walkToPlugins.find(plugin => plugin.approachRange !== undefined)?.approachRange,
             run: () =>
                 settled(
                     walkToPlugins.map(plugin =>

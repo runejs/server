@@ -6,10 +6,11 @@ import { PRYSIN_KEY, QUEST_ID, ROVIN_KEY, Stage, TRAIBORN_KEY, bonesStillNeeded,
 /**
  * 2009scape's DemonSlayer journal (the 2009 game's), with Lost City 377's demon_journal.rs2 where 2009scape's is
  * broken: its "3rd Key" line drawn over another and its Traiborn always needing 25 bones. The keys are numbered as
- * 2009scape has them: the drain's first, Rovin's second, Traiborn's third.
+ * 2009scape has them: the drain's first, Rovin's second, Traiborn's third. The lines' breaks and the empty lines are as on
+ * two old screenshots of the first and the last page (Indio3's quest-journals, quest_demon).
  */
 const fortune = done(
-    `I spoke to the Gypsy in Varrock Square who saw my future. Unfortunately it involved killing a demon who nearly destroyed Varrock over 150 years ago.`,
+    `I spoke to the Gypsy in Varrock Square who saw my future.\nUnfortunately it involved killing a demon who nearly\ndestroyed Varrock over 150 years ago.`,
 );
 const needSilverlight = `To defeat the ${red('demon')} I need the magical sword ${red('Silverlight.')}`;
 const reclaimed = done(`I reclaimed the magical sword Silverlight from Sir Prysin.`);
@@ -27,12 +28,12 @@ export const keyHuntJournal = ({ carried, owned, bonesNeeded }: KeyHunt): string
         return journal(
             fortune,
             needSilverlight,
-            `Now I have ${red('all 3 keys')} I should go and speak to ${red('Sir Prysin')} and collect the magical sword ${red('Silverlight')} from him.`,
+            `Now I have ${red('all 3 keys')} I should go and speak to ${red('Sir Prysin')}\nand collect the magical sword ${red('Silverlight')} from him.`,
         );
     }
     const traibornLines =
         bonesNeeded === null
-            ? [`The ${red('3rd Key')} is with the Wizard Traiborn at the Wizards' Tower.`]
+            ? [`The ${red('3rd Key')} is with the Wizard Traiborn at the Wizards'\nTower.`]
             : [
                   `The ${red('3rd Key')} is with Wizard Traiborn at the Wizards' Tower.`,
                   `${red('Traiborn')} needs ${red(String(bonesNeeded))} more ${red('bones.')}`,
@@ -59,7 +60,8 @@ const keyHuntOf = (player: Player): string => {
 
 export const DEMON_SLAYER_JOURNAL: QuestJournalHandler = {
     [Stage.notStarted]: journal(
-        `I can start this quest by speaking to the ${red('Gypsy')} in the ${red('tent')} in ${red("Varrock's main square")}`,
+        `I can start this quest by speaking to the ${red('Gypsy')} in the ${red('tent')}\nin ${red("Varrock's main square")}`,
+        '',
         `I must be able to defeat a level 27 ${red('apocalyptic demon')}!`,
     ),
     [Stage.talkedAris]: journal(fortune, needSilverlight, `I should ask ${red('Sir Prysin')} in ${red('Varrock Palace')} where it is.`),
@@ -68,12 +70,14 @@ export const DEMON_SLAYER_JOURNAL: QuestJournalHandler = {
     [Stage.silverlight]: journal(
         fortune,
         reclaimed,
-        `Now I should go to the stone circle south of the city and destroy ${red('Delrith')} using ${red('Silverlight')}!`,
+        `Now I should go to the stone circle south of the city and\ndestroy ${red('Delrith')} using ${red('Silverlight')}!`,
     ),
     complete: journal(
         fortune,
+        '',
         reclaimed,
-        done(`Using its power I managed to destroy the demon Delrith like the great hero Wally did many years before.`),
+        done(`Using its power I managed to destroy the demon Delrith\nlike the great hero Wally did many years before.`),
+        '',
         QUEST_COMPLETE,
     ),
 };

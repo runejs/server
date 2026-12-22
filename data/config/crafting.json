@@ -251,7 +251,7 @@
                 "product": "rs:green_d_hide_vamb",
                 "level": 57,
                 "xp": 62.0,
-                "name": "a pair of green dragonhide vambraces",
+                "name": "a pair of green Dragonhide Vambraces",
                 "leather": "rs:green_d_leather",
                 "count": 1
             },
@@ -267,7 +267,7 @@
                 "product": "rs:green_d_hide_chaps",
                 "level": 60,
                 "xp": 124.0,
-                "name": "a pair of green dragonhide chaps",
+                "name": "a pair of green Dragonhide Chaps",
                 "leather": "rs:green_d_leather",
                 "count": 2
             },
@@ -291,7 +291,7 @@
                 "product": "rs:green_d_hide_body",
                 "level": 63,
                 "xp": 186.0,
-                "name": "a green dragonhide body",
+                "name": "a green Dragonhide Body",
                 "leather": "rs:green_d_leather",
                 "count": 3
             },
@@ -315,7 +315,7 @@
                 "product": "rs:blue_d_hide_vamb",
                 "level": 66,
                 "xp": 70.0,
-                "name": "a pair of blue dragonhide vambraces",
+                "name": "a pair of blue Dragonhide Vambraces",
                 "leather": "rs:blue_d_leather",
                 "count": 1
             },
@@ -323,7 +323,7 @@
                 "product": "rs:red_d_hide_vamb",
                 "level": 73,
                 "xp": 78.0,
-                "name": "a pair of red dragonhide vambraces",
+                "name": "a pair of red Dragonhide Vambraces",
                 "leather": "rs:red_dragon_leather",
                 "count": 1
             },
@@ -331,7 +331,7 @@
                 "product": "rs:black_d_hide_vamb",
                 "level": 79,
                 "xp": 86.0,
-                "name": "a pair of black dragonhide vambraces",
+                "name": "a pair of black Dragonhide Vambraces",
                 "leather": "rs:black_d_leather",
                 "count": 1
             },
@@ -339,7 +339,7 @@
                 "product": "rs:blue_d_hide_chaps",
                 "level": 68,
                 "xp": 140.0,
-                "name": "a pair of blue dragonhide chaps",
+                "name": "a pair of blue Dragonhide Chaps",
                 "leather": "rs:blue_d_leather",
                 "count": 2
             },
@@ -347,7 +347,7 @@
                 "product": "rs:red_d_hide_chaps",
                 "level": 75,
                 "xp": 156.0,
-                "name": "a pair of red dragonhide chaps",
+                "name": "a pair of red Dragonhide Chaps",
                 "leather": "rs:red_dragon_leather",
                 "count": 2
             },
@@ -355,7 +355,7 @@
                 "product": "rs:black_d_hide_chaps",
                 "level": 82,
                 "xp": 172.0,
-                "name": "a pair of black dragonhide chaps",
+                "name": "a pair of black Dragonhide Chaps",
                 "leather": "rs:black_d_leather",
                 "count": 2
             },
@@ -363,7 +363,7 @@
                 "product": "rs:blue_d_hide_body",
                 "level": 71,
                 "xp": 210.0,
-                "name": "a blue dragonhide body",
+                "name": "a blue Dragonhide Body",
                 "leather": "rs:blue_d_leather",
                 "count": 3
             },
@@ -371,7 +371,7 @@
                 "product": "rs:red_d_hide_body",
                 "level": 77,
                 "xp": 234.0,
-                "name": "a red dragonhide body",
+                "name": "a red Dragonhide Body",
                 "leather": "rs:red_dragon_leather",
                 "count": 3
             },
@@ -379,7 +379,7 @@
                 "product": "rs:black_d_hide_body",
                 "level": 84,
                 "xp": 258.0,
-                "name": "a black dragonhide body",
+                "name": "a black Dragonhide Body",
                 "leather": "rs:black_d_leather",
                 "count": 3
             },
@@ -688,6 +688,20 @@
             "tooLow": "You need a Crafting level of 44 to make studded chaps."
         }
     ],
+    "weaving": {
+        "___source": "Levels, materials and XP: Tip.It's Crafting calculator (7 Oct 2006) and guide (11 Oct 2006) and the RS wiki of 2006; the sack's 38 XP is the calculator's and the wiki's (the guide has 37.5). Loom 8717, animation 2270 farming_useloom and sound loom_weave (2587, delay 2) by Jagex name, every 3 ticks from the choice as recorded on an OSRS loom (dialogue/cap3467 t6724-6742).",
+        "___unverified": "UNVERIFIED (LO-1 to LO-3): the chooser is the cache's own box for three products (304), as no 2006 source shows the loom's; the first piece comes 3 ticks after the choice, as the OSRS wiki's '4 ticks, then 3' reads with the choice's tick counted; the recording has no item lines. Too low a level or too few materials says nothing: no source has the lines. A 2005-07 video of a loom would settle it.",
+        "looms": [8717],
+        "animation": 2270,
+        "sound": "rs:sound/loom_weave",
+        "soundDelay": 2,
+        "firstPieceTicks": 3,
+        "products": [
+            { "item": "rs:strip_of_cloth", "material": "rs:ball_of_wool", "amount": 4, "level": 10, "xp": 12 },
+            { "item": "rs:empty_sack", "material": "rs:jute_fibre", "amount": 4, "level": 21, "xp": 38 },
+            { "item": "rs:basket", "material": "rs:willow_branch", "amount": 6, "level": 36, "xp": 56 }
+        ]
+    },
     "silver": {
         "screen": 438,
         "links": {
