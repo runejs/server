@@ -63,7 +63,7 @@ const tryOn = (id: string, from: string, to: string, colour: Colour, reactions: 
             { at: 4, dialogue: [{ who: 'npc', actor: 'wartface', emote: Mood.goblin, text: `Grubfoot!` }] },
             { at: 5, actor: 'grubfoot', walk: [BEFORE_WARTFACE], ticks: 4 },
             { at: 5, actor: 'player', face: 'grubfoot' },
-            { at: 5, dialogue: [{ who: 'npc', actor: 'grubfoot', emote: Mood.goblin, text: `Yes General Wartface?` }] },
+            { at: 5, dialogue: [{ who: 'npc', actor: 'grubfoot', emote: Mood.goblin, text: `Yes General Wartface sir?` }] },
             { at: 9, actor: 'grubfoot', face: 'wartface' },
             { at: 9, actor: 'player', face: 'wartface' },
             { at: 9, dialogue: [{ who: 'npc', actor: 'wartface', emote: Mood.goblin, text: `Put on this armour!` }] },
@@ -87,6 +87,8 @@ const tryOn = (id: string, from: string, to: string, colour: Colour, reactions: 
     });
 };
 
+// The three talks' words are those of a video of 25 May 2007 (FVdWI8uTVH8, 4:15 to 5:33), after the rework of July 2006;
+// OSRS's transcript differs where the comments say so.
 /** The orange armour: too bright. */
 export const ORANGE_TRY_ON = tryOn('goblin_diplomacy_orange', GRUBFOOT.brown, GRUBFOOT.orange, 'orange', [
     ['wartface', `No I don't like that much.`],
@@ -96,22 +98,23 @@ export const ORANGE_TRY_ON = tryOn('goblin_diplomacy_orange', GRUBFOOT.brown, GR
     ['wartface', `Human! Get us blue armour!`],
 ]);
 
-/** The blue armour: not a goblin colour. The player's mood is 2004scape's for the line. */
+/** The blue armour: not a goblin colour. The player's mood is 2004scape's for the line, the words the film's (5:03). */
 export const BLUE_TRY_ON = tryOn('goblin_diplomacy_blue', GRUBFOOT.orange, GRUBFOOT.blue, 'blue', [
     ['bentnoze', `That not right. Not goblin colour at all.`],
     ['wartface', `Goblins wear dark earthy colours like brown.`],
     ['bentnoze', `Yeah brown might be good.`],
     ['wartface', `Human! Get us brown armour!`],
-    ['player', `But I thought brown was the armour you were changing from...`],
-    ['player', `Never mind, anything is worth a try.`],
+    ['player', `I thought that was the armour you were changing from. Never mind, anything is worth a try.`],
 ]);
 
-/** The plain goblin mail, the brown they started with: a deal, and the reward, both generals turned to the player. */
+/**
+ * The plain goblin mail, the brown they started with: a deal, and the reward, both generals turned to the player. The
+ * scroll follows at once; OSRS has "You have reward now." and the player's "Thanks... I think...".
+ */
 export const BROWN_TRY_ON = tryOn('goblin_diplomacy_brown', GRUBFOOT.blue, GRUBFOOT.brown, 'brown', [
     ['wartface', `That colour quite nice. Me can see myself wearing that.`],
     ['bentnoze', `It a deal then. Brown armour it is.`],
-    ['wartface', `Thank you for sorting out argument, human. You have reward now.`, { toPlayer: true }],
-    ['player', `Thanks... I think...`],
+    ['wartface', `Thank you for sorting out our argument. Take this gold bar as reward!`, { toPlayer: true }],
 ]);
 
 export const TRY_ONS: { [colour in Colour]: Cutscene } = {

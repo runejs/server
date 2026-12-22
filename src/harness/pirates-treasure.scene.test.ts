@@ -176,14 +176,20 @@ describe("Pirate's Treasure", () => {
 
     it('starts with Redbeard Frank, who wants rum from Karamja', async () => {
         expect((await journal()).text).toContain('I can start this quest by speaking to Redbeard Frank who is at Port Sarim.');
-        const said = await talkTo('Redbeard Frank', ["I'm in search of treasure."]);
-        expect(said).toContain('Arrrh Matey!');
+        const declined = await talkTo('Redbeard Frank', ["I'm in search of treasure.", 'Not right now']);
+        expect(declined).toContain("Fair enough. I'll still be here and thirsty");
+        expect(stage()).toBe(0);
+        const said = await talkTo('Redbeard Frank', ["I'm in search of treasure.", 'Ok, I will bring you some rum']);
+        expect(said).toContain('Arr, Matey!');
         expect(said).toContain('Well for example if you can get me a bottle of rum... Not just any rum mind...');
         expect(said).toContain("I'd like some rum made on Karamja Island. There's no rum like Karamja Rum!");
+        expect(said).toContain("Yer a saint, although it'll take a miracle to get it off Karamja.");
+        expect(said).toContain("Arr, that's the spirit!");
         expect(stage()).toBe(1);
         const asked = await talkTo('Redbeard Frank');
         expect(asked).toContain("Have ye brought some rum for yer ol' mate Frank?");
         expect(asked).toContain('No, not yet.');
+        expect(asked).toContain('Not surprising, tis no easy task to get it off Karamja.');
         expect((await journal()).text).toContain('I need to go to Karamja and buy some rum. I hope it is not too expensive.');
     }, 180_000);
 
@@ -212,6 +218,7 @@ describe("Pirate's Treasure", () => {
         await goTo(BY_LUTHAS);
         const said = await talkTo('Luthas', ['Could you offer me employment on your plantation?']);
         expect(said).toContain("Hello I'm Luthas, I run the banana plantation here.");
+        expect(said).toContain("You wouldn't believe the demand for bananas from Wydin's shop over in Port Sarim.");
         expect(said).toContain("If you could fill it up with bananas, I'll pay you 30 gold.");
         expect(quest().metadata.employed).toBe(1);
         expect((await journal()).text).toContain("I'm sure I will be able to hide my rum in the next crate destined for Wydin's store.");

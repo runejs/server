@@ -55,7 +55,9 @@ const pieParts = (player: Player): Parts<Label> => ({
         thurgo => [Mood.angry, `No, I don't do that anymore. I'm getting old.`],
     ],
     pie: (): DialogueTree => [
-        player => [Mood.quiz, `Would you like a redberry pie?`],
+        // UNVERIFIED (CQ-31): a video of 27 December 2007 (UzGY466KA84, 1:19) has these words; Lost City 377 has "a redberry
+        // pie". One of 2006 would settle it.
+        player => [Mood.quiz, `Would you like some redberry pie?`],
         text => `You see Thurgo's eyes light up.`,
         thurgo => [Mood.happy, `I'd never say no to a redberry pie! They're GREAT stuff!`],
         text => `You hand over the pie. Thurgo eats the pie. Thurgo pats his stomach.`,
@@ -141,11 +143,16 @@ const aboutSword = (player: Player, stage: number | 'complete'): DialogueTree =>
             player => [Mood.neutral, `I have found a picture of the sword I would like you to make.`],
             text => `You give the portrait to Thurgo. Thurgo studies the portrait.`,
             thurgo => [Mood.neutral, `Ok. You'll need to get me some stuff in order for me to make this.`],
+            // UNVERIFIED (CQ-31): "except crossbows" is in videos of 21 June and 22 December 2007 (8dheLKtf_5o, 1:26, and
+            // Y5Gicoto9ss, 2:14), not in Lost City 377; the 435 cache has the blurite crossbow. One of 2006 would settle it.
             thurgo => [
                 Mood.neutral,
-                `I'll need two iron bars to make the sword to start with. I'll also need an ore called blurite. It's useless for making actual weapons for fighting with, but I'll need some as decoration for the hilt.`,
+                `I'll need two iron bars to make the sword to start with. I'll also need an ore called blurite. It's useless for making actual weapons for fighting with except crossbows, but I'll need some as decoration for the hilt.`,
             ],
-            thurgo => [Mood.neutral, `It is fairly rare sort of ore... The only place I know where to get it is under this cliff here...`],
+            thurgo => [
+                Mood.neutral,
+                `It is a fairly rare sort of ore... The only place I know where to get it is under this cliff here...`,
+            ],
             thurgo => [Mood.sad, `But it is guarded by a very powerful ice giant.`],
             thurgo => [
                 Mood.neutral,
