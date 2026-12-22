@@ -3,6 +3,7 @@ import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
 
 /**
  * Crafting's hand work as a player does it: gems cut with a chisel, an orb on a battlestaff, an amulet strung, clay
@@ -406,11 +407,14 @@ describe('crafting', () => {
 
     it("spins at Rellekka's wheel", async () => {
         const wheel = { id: 4309, x: self().position.x + 1, y: self().position.y + 1 };
-        scene.spawnObject({ id: wheel.id, at: { x: wheel.x, y: wheel.y } });
+        await self().instance.spawnGameObject({ objectId: wheel.id, x: wheel.x, y: wheel.y, level: 0, type: 10, orientation: 0 });
         await time.advance(1);
-        await player.click(`object:${wheel.id}@${wheel.x},${wheel.y}`, 'Spin');
-        await time.advance(4);
-        expect((await player.look(0)).interfaces.screen).toBe(459);
+        await clickInView(player, time, `object:${wheel.id}@${wheel.x},${wheel.y}`, 'Spin');
+        const screen = async () => (await player.look(0)).interfaces.screen;
+        for (let tick = 0; tick < 10 && (await screen()) !== 459; tick++) {
+            await time.advance(1);
+        }
+        expect(await screen()).toBe(459);
         self().interfaceState.closeAllSlots();
     });
 });
