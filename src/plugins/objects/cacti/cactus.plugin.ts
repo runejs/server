@@ -1,6 +1,6 @@
 import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
-import { findItem, objectId } from '@engine/config/config-handler';
+import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import type { Player } from '@engine/world/actor/player/player';
@@ -14,6 +14,7 @@ import type { LandscapeObject } from '@runejs/filestore';
  */
 const FULL = 'rs:object/2670';
 const DRY = 'rs:object/2671';
+const DRY_OBJECT = 2671;
 const DRY_TICKS = 100;
 const KNIFE_ANIMATION = 3747;
 const SLASH_SOUND = 'rs:sound/hacksword_slash';
@@ -53,7 +54,7 @@ const cut = (player: Player, cactus: LandscapeObject, animation: number): void =
         player.sendMessage('You fail to cut the cactus correctly and it gives no water this time.');
         player.skills.addExp('woodcutting', FAILED_XP);
     }
-    void player.instance.replaceGameObject(objectId(DRY), cactus, DRY_TICKS);
+    void player.instance.replaceGameObject(DRY_OBJECT, cactus, DRY_TICKS);
 };
 
 export const cutWithWielded: objectInteractionActionHandler = ({ player, object }) => {
