@@ -440,14 +440,15 @@ export class Interaction {
 
     /**
      * A player held where they stand who still has a way to go is told so, by what they clicked. A fight is kept: the line
-     * comes once a tick, never "I can't reach that!", and they go on with it by themselves once free. On film, a player held by
-     * the King Black Dragon clicks Attack twice (video 7nY0kuIooZk, 14 September 2006, 3:23); OSRS repeats it every tick, 128
-     * of 130, until the hold ends and they strike (cap1857 t98 to t106), and Lost City 377 keeps the target too. An item is
-     * given up: the line twice, then "I can't reach that!" (OSRS, 34 of 35). Following ends with the line. An NPC keeps its
-     * target until it can move again.
+     * comes once a tick, never "I can't reach that!". On film, a player held by the King Black Dragon clicks Attack twice (video
+     * 7nY0kuIooZk, 14 September 2006, 3:23); OSRS repeats it every tick, 128 of 130, until the hold ends, and one within reach
+     * by then strikes without another click (cap1857 t98 to t106). An item is given up: the line twice, then "I can't reach
+     * that!" (OSRS, 34 of 35). Following ends with the line. An NPC keeps its target until it can move again.
      */
     // UNVERIFIED (CW-52): scenery, and an NPC or a player clicked for anything but a fight, are answered as an item is: no
     // recording has one clicked while held. A recording of it would settle it.
+    // UNVERIFIED (CW-53): once free, a player whose fight is still out of reach walks to it by themselves, as Lost City 377 has
+    // it (p_aprange keeps the target). No recording shows one: a player free with their target still away, and no other click.
     private stopIfHeld(current: ActiveInteraction): void {
         if (!isPlayer(this.actor) || !this.actor.isFrozen() || !this.actor.walkingQueue.moving()) {
             return;
