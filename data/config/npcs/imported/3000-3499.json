@@ -1477,6 +1477,7 @@
                         }
                     },
                     "sound": 586,
+                    "impact_sound": 170,
                     "weight": 1,
                     "max_hit": 13
                 }
@@ -2006,6 +2007,7 @@
                         }
                     },
                     "sound": 586,
+                    "impact_sound": 170,
                     "weight": 1,
                     "max_hit": 13
                 }
@@ -2535,6 +2537,7 @@
                         }
                     },
                     "sound": 586,
+                    "impact_sound": 170,
                     "weight": 1,
                     "max_hit": 13
                 }
@@ -3064,6 +3067,7 @@
                         }
                     },
                     "sound": 586,
+                    "impact_sound": 170,
                     "weight": 1,
                     "max_hit": 13
                 }
@@ -16933,7 +16937,7 @@
                     "attack_type": "magic",
                     "animation": 3326,
                     "attack_range": 1,
-                    "weight": 3,
+                    "weight": 1,
                     "max_hit": 7
                 },
                 {
@@ -17193,7 +17197,7 @@
                     "attack_type": "magic",
                     "animation": 3326,
                     "attack_range": 1,
-                    "weight": 3,
+                    "weight": 1,
                     "max_hit": 8
                 },
                 {

@@ -64,7 +64,7 @@
     },
     {
         "npc": "rs:cave_horror",
-        "spawn_x": 3729,
+        "spawn_x": 3728,
         "spawn_y": 9428,
         "movement_radius": 10,
         "face": "SOUTH"
@@ -162,7 +162,7 @@
     },
     {
         "npc": "rs:cave_horror",
-        "spawn_x": 3744,
+        "spawn_x": 3743,
         "spawn_y": 9463,
         "movement_radius": 10,
         "face": "SOUTH"
@@ -316,7 +316,7 @@
     },
     {
         "npc": "rs:cave_horror:4356",
-        "spawn_x": 3786,
+        "spawn_x": 3785,
         "spawn_y": 9416,
         "movement_radius": 10,
         "face": "SOUTH"
@@ -324,7 +324,7 @@
     {
         "npc": "rs:cave_horror:4354",
         "spawn_x": 3788,
-        "spawn_y": 9451,
+        "spawn_y": 9452,
         "movement_radius": 10,
         "face": "SOUTH"
     },
@@ -379,7 +379,7 @@
     },
     {
         "npc": "rs:cave_horror:4355",
-        "spawn_x": 3808,
+        "spawn_x": 3807,
         "spawn_y": 9421,
         "movement_radius": 10,
         "face": "SOUTH"

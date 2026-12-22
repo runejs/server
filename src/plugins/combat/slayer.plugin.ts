@@ -179,9 +179,8 @@ const slimePoisons: combatHitActionHandler = ({ source, target }) => {
  *   sprinkle_salt (2719).
  * - Zygomites, fungicide: the line and zygo_spray (1967), and the death a tick after (recorded three times on OSRS's
  *   ancient ones, 86, which spray themselves); by hand the player pumps (3331, by its name). A charge goes either way.
- * - Lizards, the ice cooler (LC's slayer_icy_water) at 4 or fewer: the player throws (2779) and the water splashes on
- *   the lizard (456), with slayer_throwbucket (2716). UNVERIFIED (NS-82): both looks are LC's, and 2779 is a Hunter
- *   animation of November 2006; a recording or a video of one thrown would settle them.
+ * - Lizards, the ice cooler at 4 or fewer: recorded whole (OSRS 1788): the player throws (2779) with slayer_throwbucket
+ *   (2716), the water splashes on the lizard (456), and it dies three ticks on.
  */
 interface Finisher {
     // What it is finished with: one of these, a spray going down one charge a use to the last, which is empty
@@ -243,6 +242,7 @@ const FINISHERS: [string[], Finisher][] = [
             playerAnimation: 2779,
             sound: 2716,
             npcGraphic: { id: 456, height: 0, delay: 1 },
+            dies: 3,
         },
     ],
     [
@@ -331,9 +331,9 @@ const refillSpray: itemOnItemActionHandler = ({ player, usedItem, usedWithItem }
 };
 
 /**
- * A fever spider at a player without Slayer gloves: every blow takes an eighth of their Hitpoints level, whatever it
- * rolled (the OSRS wiki). UNVERIFIED (FS-1): that this, a number of OSRS's, held in 2006, and the disease the bite gives
- * is not built: the game has no disease yet.
+ * A fever spider at a player without Slayer gloves: every bite takes an eighth of their Hitpoints level, rounded down,
+ * whatever it rolled (recorded, OSRS 3034: 12 of 99; the RuneScape wiki of September 2007: 9, "regardless of what you
+ * wear"). The disease it gives with it is not built: the game has no disease yet.
  */
 const FEVER_SPIDERS = keysOf('rs:fever_spider');
 const feverTurn: npcAttackActionHandler = ({ npc, target, replace }) => {

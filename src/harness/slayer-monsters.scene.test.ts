@@ -261,7 +261,8 @@ describe('Slayer monsters', () => {
         });
 
         it('has a ball that turns on whoever strikes it, and shocks one without boots', async () => {
-            const at = new Position(self().position.x + 1, self().position.y, 2);
+            // Out on the plane: the portal home fills the tiles to the east
+            const at = new Position(self().position.x - 1, self().position.y, 2);
             const ball = await scene.world.spawnNpc('rs:killerwatt:3202', at, 'WEST', 0, self().instance, { respawn: false });
             const shocked = jest.spyOn(self(), 'playAnimation');
             await time.advance(2);
