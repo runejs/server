@@ -16,6 +16,8 @@ import type { LandscapeObject } from '@runejs/filestore';
  */
 const TRAPDOOR = 'rs:object/1568';
 const TRAPDOOR_OPEN = 'rs:object/1570';
+/** The Asgarnian Ice Dungeon's, south of Port Sarim: always open, and the same line (Lost City 377's loc_9472). */
+const ICE_DUNGEON = 'rs:object/9472';
 
 /** How long a trapdoor stays open before the map has it shut again (2004Scape's 500). */
 export const TRAPDOOR_OPEN_TICKS = 500;
@@ -105,7 +107,7 @@ export default {
             walkTo: true,
             handler: openTrapdoor(TRAPDOOR_OPEN, soundIds.openDoor),
         },
-        { type: 'object_interaction', objectIds: TRAPDOOR_OPEN, options: 'climb-down', walkTo: true, handler: climbDown },
+        { type: 'object_interaction', objectIds: [TRAPDOOR_OPEN, ICE_DUNGEON], options: 'climb-down', walkTo: true, handler: climbDown },
         {
             type: 'object_interaction',
             objectIds: TRAPDOOR_OPEN,

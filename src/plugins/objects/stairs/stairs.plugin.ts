@@ -18,6 +18,7 @@ const SCRIPT_ARRIVE_DELAYED_IDS = [
     'rs:object/1734',
     'rs:object/2616',
     'rs:object/2617',
+    'rs:object/9582',
     'rs:object/9584',
     'rs:object/11498',
     'rs:object/11499',
