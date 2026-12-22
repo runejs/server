@@ -1,6 +1,6 @@
 {
   "wilderness": [
-    {"name": "main wilderness", "from": "0_46_55_0_0", "to": "3_52_99_63_63"},
+    {"name": "main wilderness", "from": "0_46_55_0_0", "to": "3_52_61_63_63"},
     {"name": "edgeville dungeon wilderness", "from": "0_46_155_0_0", "to": "0_52_199_63_63"}
   ],
   "multiway": [

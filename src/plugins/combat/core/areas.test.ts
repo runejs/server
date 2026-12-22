@@ -29,4 +29,33 @@ describe('combat areas', () => {
         expect(inMultiwayArea(new Position(2984, 3912, 1))).toBe(false);
         expect(inMultiwayArea(new Position(3222, 3218, 0))).toBe(false);
     });
+
+    // Lost City 377's triggers (wilderness_zone_triggers.rs2) cover map rows 55 to 61 above ground
+    it.each([
+        ['south', [3100, 3520, 0], 1, [3100, 3519, 0]],
+        ['north', [3100, 3967, 0], 56, [3100, 3968, 0]],
+        ['west', [2944, 3700, 0], 23, [2943, 3700, 0]],
+        ['east', [3391, 3700, 0], 23, [3392, 3700, 0]],
+        ['south, a floor up', [3100, 3520, 3], 1, [3100, 3519, 3]],
+        ['north, a floor up', [3100, 3967, 3], 56, [3100, 3968, 3]],
+        ["Edgeville dungeon's south", [3115, 9920, 0], 1, [3115, 9919, 0]],
+        ["Edgeville dungeon's west", [2944, 9980, 0], 8, [2943, 9980, 0]],
+        ["Edgeville dungeon's east", [3391, 9980, 0], 8, [3392, 9980, 0]],
+        ["Edgeville dungeon's floor", [3115, 9980, 0], 8, [3115, 9980, 1]],
+    ])('has the Wilderness end on its %s side', (_, [x, y, floor], level, [outX, outY, outFloor]) => {
+        expect(wildernessLevel(new Position(x, y, floor))).toBe(level);
+        expect(wildernessLevel(new Position(outX, outY, outFloor))).toBe(0);
+    });
+
+    it.each([
+        ['the Abyss', 3014, 4826, 0],
+        ["the Rogues' Den", 3042, 4972, 1],
+        ["the Rogues' Den maze", 2956, 5008, 1],
+        ["Sergeant Damien's drill camp", 3163, 4818, 0],
+        ["the big snake's cave", 3021, 5488, 0],
+        ["the God Wars Dungeon's last column", 2943, 5311, 2],
+        ['the hole that leads to it', 2907, 3740, 0],
+    ])('leaves %s out of it', (_, x, y, floor) => {
+        expect(wildernessLevel(new Position(x, y, floor))).toBe(0);
+    });
 });
