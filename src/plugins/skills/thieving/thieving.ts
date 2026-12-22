@@ -4,7 +4,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { statRandom } from '@engine/world/skill-util/stat-random';
 import { blockAnimationFor } from '@plugins/combat/core/attack-styles';
-import { inCombat } from '@plugins/combat/core/combat-state';
+import { combatStateOf, inCombat } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { npcAttacksOf } from '@plugins/combat/core/npc-attacks';
 import { npcSoundsOf } from '@plugins/combat/core/sounds';
@@ -93,12 +93,18 @@ export const fightingTooLately = (player: Player): boolean => inCombat(player);
 
 const stunnedUntil = new WeakMap<Player, number>();
 
-/** Whether the player is still seeing birds. */
+/** Whether the player is still too stunned to try a pocket. */
 export const isStunned = (player: Player): boolean => (stunnedUntil.get(player) ?? Number.NEGATIVE_INFINITY) > player.tickQueue.currentTick;
 
-/** Holds the player where they are, seeing birds, for a stun's ticks. */
+/**
+ * Holds the player where they are, seeing birds, for a stun's ticks. The next pocket can be tried a tick before the next step,
+ * as recorded (DelayManager.holdsFeet); a fight waits for the whole of it (Lost City 377's %action_delay).
+ */
 export const holdStunned = (player: Player, ticks: number): void => {
-    stunnedUntil.set(player, player.tickQueue.currentTick + ticks);
+    const now = player.tickQueue.currentTick;
+    stunnedUntil.set(player, now + ticks - 1);
+    const combat = combatStateOf(player);
+    combat.nextAttackTick = Math.max(combat.nextAttackTick, now + ticks);
     void player.delayManager.applyStun(ticks);
 };
 

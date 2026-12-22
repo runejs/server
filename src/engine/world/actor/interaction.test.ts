@@ -77,6 +77,7 @@ function createInteractionHarness() {
         clearFaceActor,
         sendMessage,
         isFrozen,
+        heldLine: null,
         active: true,
     }) as unknown as Actor & { position: Position };
     Object.assign(actor.walkingQueue, {
@@ -379,7 +380,7 @@ describe('an interaction', () => {
 
         beforeEach(() => {
             harness.isFrozen.mockReturnValue(true);
-            Object.assign(harness.actor, { frozenLine: HELD });
+            Object.defineProperty(harness.actor, 'heldLine', { get: () => (harness.isFrozen() ? HELD : null) });
         });
 
         const CANNOT = "I can't reach that!";

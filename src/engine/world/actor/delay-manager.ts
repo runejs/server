@@ -19,7 +19,8 @@ export enum DelayType {
 
     /**
      * A stun: no script's wait but a hold with an end, as Lost City 377's `%stunned`. What is clicked in the tick it ends is
-     * taken, where a script's delay refuses it (the game takes input before it lifts a delay).
+     * taken, where a script's delay refuses it (the game takes input before it lifts a delay), and what is done without a step
+     * a tick sooner ({@link DelayManager.holdsFeet}).
      */
     STUN = 'stun',
 }
@@ -168,10 +169,21 @@ export class DelayManager {
      * Check if actor is currently delayed
      */
     public isDelayed(): boolean {
-        // Asked by a click, between ticks: it is played in the coming tick, which a stun may end in. OSRS has the first step on
-        // the eighth tick of a pickpocket's stun, by a click of that tick (70 of 78)
-        const stunned = this.stunTicks > (turnClock.inProgress ? 0 : 1);
-        return stunned || this.delayTicks > 0;
+        return this.delayTicks > 0 || this.stunLeft() > 1;
+    }
+
+    /**
+     * Whether a stun holds the actor's feet. It does a tick longer than it holds their hands ({@link isDelayed}): OSRS has the
+     * first step on the eighth tick of a pickpocket's stun, by a click of that tick (70 of 78), and the next pocket, of someone
+     * right beside, begun on the seventh and never sooner (77 of 174; cap1102 t17740, cap1757 t21730).
+     */
+    public holdsFeet(): boolean {
+        return this.stunLeft() > 0;
+    }
+
+    /** What is left of a stun in this tick; asked between ticks, by a click, in the coming one, which the click is played in. */
+    private stunLeft(): number {
+        return Math.max(0, this.stunTicks - (turnClock.inProgress ? 0 : 1));
     }
 
     /**

@@ -303,7 +303,7 @@ export abstract class Actor {
     }
 
     public canMove(): boolean {
-        if (this.delayManager.isDelayed() || this.isFrozen()) {
+        if (this.delayManager.isDelayed() || this.delayManager.holdsFeet() || this.isFrozen()) {
             return false;
         }
         return true;
@@ -324,6 +324,17 @@ export abstract class Actor {
 
     /** What a player held by the last freeze is told when they try to walk. */
     public frozenLine: string = '';
+
+    /**
+     * What a player whose feet are held is told when they try to walk; nothing when they are not held. A stun's is Lost City
+     * 377's (movecheck.rs2) and OSRS's, 816 times in the recordings.
+     */
+    public get heldLine(): string | null {
+        if (this.isFrozen()) {
+            return this.frozenLine;
+        }
+        return this.delayManager.holdsFeet() ? "You're stunned!" : null;
+    }
 
     /**
      * Whether a freeze holds the actor in this tick; asked between ticks, by a click, in the coming one, which the click is

@@ -68,7 +68,7 @@ describe('a walk asked for while held', () => {
 
     it('is refused by a stun until the tick it ends in, and taken in that one', async () => {
         expect(await held(() => void walker.player.delayManager.applyStun(3), 4)).toEqual([false, false, true, true]);
-        expect(walker.sendMessage).not.toHaveBeenCalled();
+        expect(walker.sendMessage.mock.calls).toEqual([["You're stunned!"], ["You're stunned!"]]);
     });
 
     it("is refused by a script's delay in the tick it ends in too: the game takes input before it lifts one", async () => {

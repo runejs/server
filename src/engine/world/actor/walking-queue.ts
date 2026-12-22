@@ -195,7 +195,13 @@ export class WalkingQueue {
         if (this.scriptSteppedOn === turnClock.tick && turnClock.inProgress) {
             return;
         }
-        if (this.queue.length === 0 || !this.valid || this.actor.delayManager.isDelayed() || this.actor.isFrozen()) {
+        if (
+            this.queue.length === 0 ||
+            !this.valid ||
+            this.actor.delayManager.isDelayed() ||
+            this.actor.delayManager.holdsFeet() ||
+            this.actor.isFrozen()
+        ) {
             this.resetDirections();
             return;
         }

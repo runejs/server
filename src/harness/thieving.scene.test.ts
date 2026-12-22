@@ -108,6 +108,53 @@ describe('thieving', () => {
         }
     });
 
+    it('lets a caught thief try the next pocket on the seventh tick, and take a step on the eighth', async () => {
+        const succeeds = jest.spyOn(thieving, 'pickpocketSucceeds').mockReturnValue(false);
+        const said: { tick: number; line: string }[] = [];
+        const say = jest.spyOn(self(), 'sendMessage').mockImplementation(line => {
+            said.push({ tick: scene.world.currentTick, line: String(line) });
+            return Promise.resolve(true);
+        });
+        // Beside them all along, so that a pocket takes no step
+        man.freeze(200);
+        const caught = async (): Promise<number> => {
+            said.length = 0;
+            await clickNpc(man, 'Pickpocket');
+            for (let tick = 0; tick < 12 && !said.some(({ line }) => line === "You've been stunned!"); tick++) {
+                await time.advance(1);
+            }
+            return said.find(({ line }) => line === "You've been stunned!")!.tick;
+        };
+        try {
+            const stunnedAt = await caught();
+            said.length = 0;
+            for (let tick = 0; tick < 12 && said.every(({ line }) => !line.startsWith('You attempt')); tick++) {
+                await clickNpc(man, 'Pickpocket');
+                await time.advance(1);
+            }
+            expect(said.find(({ line }) => line.startsWith('You attempt'))!.tick - stunnedAt).toBe(7);
+            await time.advance(14);
+
+            const again = await caught();
+            said.length = 0;
+            const from = self().position.copy();
+            let steppedAt = 0;
+            const steps = self().walkingQueue.movementEvent$.subscribe(() => (steppedAt ||= scene.world.currentTick));
+            for (let tick = 0; tick < 12 && !steppedAt; tick++) {
+                await player.clickTile(from.x, from.y - 2);
+                await time.advance(1);
+            }
+            steps.unsubscribe();
+            expect(steppedAt - again).toBe(8);
+            expect(new Set(said.map(({ line }) => line))).toEqual(new Set(["You're stunned!"]));
+        } finally {
+            succeeds.mockRestore();
+            say.mockRestore();
+            man.freeze(0);
+        }
+        await time.advance(4);
+    });
+
     it("plays the woman's own attack sound with the stun, as her hand comes down", async () => {
         const manAttack = npcSoundsOf(woman).attack ?? npcAttacksOf(woman)[0]?.sound;
         expect(manAttack).toBeDefined();
