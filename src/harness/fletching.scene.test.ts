@@ -65,8 +65,8 @@ describe('fletching', () => {
         ]);
         const before = xp();
         await useOn('rs:knife', 'rs:logs');
-        // The three-choice chatbox: shafts, shortbow, longbow; the shortbow's Make 5
-        await player.click(`widget:${(304 << 16) | 11}`);
+        // The four-choice chatbox (305, since the stock came in July 2006): shafts, shortbow, longbow, stock; the shortbow's Make 5
+        await player.click(`widget:${(305 << 16) | 12}`);
         for (let tick = 0; tick < 30 && count('rs:shortbow_u') < 5; tick++) {
             await time.advance(1);
         }
@@ -78,7 +78,7 @@ describe('fletching', () => {
     it('cuts arrow shafts with Make 1', async () => {
         await useOn('rs:knife', 'rs:logs');
         const sounds = jest.spyOn(self().outgoingPackets, 'playSound');
-        await player.click(`widget:${(304 << 16) | 8}`);
+        await player.click(`widget:${(305 << 16) | 9}`);
         await time.advance(4);
         // Cutting logs is silent (OSRS sends no sound, nor does Lost City's cut_logs.rs2)
         expect(sounds).not.toHaveBeenCalled();
@@ -110,6 +110,59 @@ describe('fletching', () => {
         expect(count('rs:bronze_arrow')).toBe(15);
         expect(count('rs:bronze_arrowtips')).toBe(5);
         expect(xp() - before).toBeCloseTo(15 + 15 * 1.3);
+    });
+
+    describe('with a full pack and more of both than a set uses', () => {
+        /** Two stacks of forty and twenty-six jugs; what is held after, what lies underfoot, and what was said. */
+        const fullPack = async (used: string, on: string, product: string) => {
+            give([[used, 40, true], [on, 40, true], ...Array.from({ length: 26 }, (): [string, number] => ['rs:jug', 1])]);
+            const before = xp();
+            await useOn(used, on);
+            const { mods } = self().instance.getTileModifications(self().position);
+            const fallen = mods.worldItems.filter(item => item.itemId === gameId(product) && item.position.equals(self().position));
+            return {
+                held: [count(used), count(on), count(product)],
+                fallen: fallen.reduce((sum, item) => sum + item.amount, 0),
+                gained: xp() > before,
+                chat: (await player.look(0)).chat.map(line => line.text),
+            };
+        };
+
+        it.each([
+            ['rs:feather', 'rs:arrow_shaft', 'rs:headless_arrow', 'You do not have enough inventory space for the headless arrows.'],
+            ['rs:opal_bolt_tips', 'rs:bronze_bolt', 'rs:opal_bolt', 'You do not have enough inventory space for the tipped bolts.'],
+            [
+                'rs:feather',
+                'rs:bronze_dart_tip',
+                'rs:bronze_dart',
+                "You'll need to clear some space in your inventory for the darts before you start",
+            ],
+            ['rs:feather', 'rs:ogre_arrow_shaft', 'rs:flighted_ogre_arrow', "You don't have enough inventory space to feather any shafts."],
+        ])('%s on %s: refuses, and takes nothing', async (used, on, product, refusal) => {
+            const { held, fallen, gained, chat } = await fullPack(used, on, product);
+            expect({ held, fallen, gained }).toEqual({ held: [40, 40, 0], fallen: 0, gained: false });
+            expect(chat).toContain(refusal);
+        });
+
+        it.each([
+            ['rs:bronze_arrowtips', 'rs:headless_arrow', 'rs:bronze_arrow', 15],
+            ['rs:feather', 'rs:bronze_bolts_unf', 'rs:bronze_bolt', 10],
+            ['rs:wolfbone_arrowtips', 'rs:flighted_ogre_arrow', 'rs:ogre_arrow', 6],
+        ])('%s on %s: the set falls at the feet', async (used, on, product, set) => {
+            const { held, fallen, gained } = await fullPack(used, on, product);
+            expect({ held, fallen, gained }).toEqual({ held: [40 - set, 40 - set, 0], fallen: set, gained: true });
+        });
+    });
+
+    it('gives 9.5 XP for each barbed bolt', async () => {
+        give([
+            ['rs:barb_bolttips', 10, true],
+            ['rs:bronze_bolt', 10, true],
+        ]);
+        const before = xp();
+        await useOn('rs:barb_bolttips', 'rs:bronze_bolt');
+        expect(count('rs:barbed_bolts')).toBe(10);
+        expect(xp() - before).toBeCloseTo(95);
     });
 
     it('makes ten darts from tips and feathers', async () => {
@@ -154,5 +207,66 @@ describe('fletching', () => {
         expect(count('rs:flighted_ogre_arrow')).toBe(Math.min(shafts, 6));
         await useOn('rs:wolfbone_arrowtips', 'rs:flighted_ogre_arrow');
         expect(count('rs:ogre_arrow')).toBeGreaterThanOrEqual(2);
+    });
+
+    it('cuts a wooden stock, puts bronze limbs on it with a hammer, and strings it', async () => {
+        give([
+            ['rs:knife', 1],
+            ['rs:hammer', 1],
+            ['rs:logs', 1],
+            ['rs:bronze_limbs', 1],
+            ['rs:crossbow_string', 1],
+        ]);
+        await useOn('rs:knife', 'rs:logs');
+        for (let tick = 0; tick < 10 && (await player.look(0)).interfaces.chatbox !== 305; tick++) {
+            await time.advance(1);
+        }
+        // Four products for normal logs (305): the stock, last, Make 1
+        await player.click(`widget:${(305 << 16) | 21}`);
+        for (let tick = 0; tick < 8 && count('rs:wooden_stock') < 1; tick++) {
+            await time.advance(1);
+        }
+        expect(count('rs:wooden_stock')).toBe(1);
+        expect((await player.look(1)).chat.map(line => line.text)).toContain('You carefully cut the wood into a crossbow stock.');
+
+        const animation = jest.spyOn(self(), 'playAnimation');
+        const sound = jest.spyOn(self().outgoingPackets, 'playSound');
+        try {
+            await useOn('rs:wooden_stock', 'rs:bronze_limbs');
+            await time.advance(2);
+            expect(count('rs:bronze_c_bow_u')).toBe(1);
+            expect(animation).toHaveBeenCalledWith(4436);
+            expect(sound.mock.calls.map(([id]) => id)).toContain(2922);
+        } finally {
+            animation.mockRestore();
+            sound.mockRestore();
+        }
+        expect((await player.look(1)).chat.map(line => line.text)).toContain(
+            'You attach the stock to the limbs and create an unstrung crossbow.',
+        );
+
+        await useOn('rs:crossbow_string', 'rs:bronze_c_bow_u');
+        expect(count('rs:bronze_crossbow')).toBe(1);
+    });
+
+    it('cuts opal tips with the opal-cutting animation and the chisel, and tips bronze bolts with barbs', async () => {
+        give([
+            ['rs:chisel', 1],
+            ['rs:opal', 1],
+            ['rs:barb_bolttips', 10, true],
+            ['rs:bronze_bolt', 10, true],
+        ]);
+        const animation = jest.spyOn(self(), 'playAnimation');
+        const sound = jest.spyOn(self().outgoingPackets, 'playSound');
+        try {
+            await useOn('rs:chisel', 'rs:opal');
+            expect(animation).toHaveBeenCalledWith(890);
+            expect(sound.mock.calls.map(([id]) => id)).toContain(2586);
+        } finally {
+            animation.mockRestore();
+            sound.mockRestore();
+        }
+        await useOn('rs:barb_bolttips', 'rs:bronze_bolt');
+        expect(count('rs:barbed_bolts')).toBe(10);
     });
 });
