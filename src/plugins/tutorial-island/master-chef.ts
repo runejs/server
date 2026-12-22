@@ -4,7 +4,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
 import { goToTutorialStep, whenTabOpened } from './instructions';
 import { Step, tutorialStep } from './progress';
-import { type Participants, blue, hearAgain } from './recap';
+import { NOTHING, type Participants, blue, hearAgain } from './recap';
 
 /**
  * Lev, the Master Chef: his first talk and his first box are word for word from videos of October 2006 to April 2007
@@ -92,7 +92,7 @@ export const talkToMasterChef: npcInteractionActionHandler = async ({ player, np
             if (step >= Step.musicOpened) {
                 topics['Music.'] = MUSIC;
             }
-            while (await hearAgain(participants, topics, true)) {
+            while (await hearAgain(participants, topics, NOTHING)) {
                 // Until they have had enough
             }
         }

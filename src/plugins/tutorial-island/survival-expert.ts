@@ -4,7 +4,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
 import { goToTutorialStep, whenTabOpened } from './instructions';
 import { Step, tutorialStep } from './progress';
-import { type Participants, blue, hearAgain } from './recap';
+import { NOTHING, type Participants, blue, hearAgain } from './recap';
 
 /**
  * Brynna, the Survival Expert, by the pond on Tutorial Island. Her first two lines and her boxes of items are word for
@@ -121,10 +121,10 @@ const RECAP: Record<string, DialogueTree> = {
 
 /** What the player would like to hear again, all but what they just heard, until they have had enough. */
 const recap = async (participants: Participants): Promise<void> => {
-    let heard = await hearAgain(participants, RECAP, false);
+    let heard = await hearAgain(participants, RECAP);
     while (heard) {
         const { [heard]: _, ...rest } = RECAP;
-        heard = await hearAgain(participants, rest, true);
+        heard = await hearAgain(participants, rest, NOTHING);
     }
 };
 

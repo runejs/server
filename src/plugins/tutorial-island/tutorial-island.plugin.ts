@@ -8,11 +8,28 @@ import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { defaultPlayerTabWidgets } from '@engine/world/actor/player/player';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
+import { ANVIL_WIDGET, anvilIds, screenContainers, smithables } from '@plugins/skills/smithing/forging-constants';
 import { serverConfig } from '@server/game/game-server';
 import { startsOnTutorialIsland } from '@server/game/game-server-config';
 import { DOUGH, EMOTE_BUTTONS, RUN_BUTTON, bakeBread, makeDough, pressRun, tryEmote, useRange } from './chef-tasks';
 import { goToTutorialStep, openProgressBar, showTutorialStep, showTutorialTabs } from './instructions';
 import { FLOUR, WATER, talkToMasterChef } from './master-chef';
+import { talkToMiningInstructor } from './mining-instructor';
+import {
+    BAR,
+    FURNACE,
+    MINE_GATE_LEFT,
+    MINE_GATE_RIGHT,
+    ORES,
+    ROCKS,
+    mineGate,
+    mineRock,
+    prospectRock,
+    smeltOre,
+    smithOnIsland,
+    useAnvil,
+    useFurnace,
+} from './mining-tasks';
 import { Step, inTutorial, saveTutorialStep, tutorialStep } from './progress';
 import { LADDER_DOWN, LADDER_UP, climbDown, climbUp, talkToQuestGuide } from './quest-guide';
 import { talkToRunescapeGuide } from './runescape-guide';
@@ -178,6 +195,41 @@ export default {
         { type: 'npc_interaction', npcs: 'rs:quest_guide', options: 'talk-to', walkTo: true, handler: instructor(talkToQuestGuide) },
         ladder(LADDER_DOWN, 'climb-down', climbDown),
         ladder(LADDER_UP, 'climb-up', climbUp),
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:mining_instructor',
+            options: 'talk-to',
+            walkTo: true,
+            handler: instructor(talkToMiningInstructor),
+        },
+        {
+            type: 'object_interaction',
+            objectIds: objects(Object.keys(ROCKS)),
+            options: 'prospect',
+            walkTo: true,
+            ...FIRST,
+            handler: prospectRock,
+        },
+        { type: 'object_interaction', objectIds: objects(Object.keys(ROCKS)), options: 'mine', walkTo: true, ...FIRST, handler: mineRock },
+        { type: 'object_interaction', objectIds: objects([FURNACE]), options: 'use', walkTo: true, ...FIRST, handler: useFurnace },
+        { type: 'item_on_object', objectIds: objects([FURNACE]), itemIds: ORES, walkTo: true, ...FIRST, handler: smeltOre },
+        { type: 'item_on_object', objectIds: anvilIds, itemIds: BAR, walkTo: true, ...FIRST, handler: useAnvil },
+        {
+            type: 'item_interaction',
+            widgets: screenContainers.map(({ containerId }) => ({ widgetId: ANVIL_WIDGET, containerId })),
+            itemIds: [...smithables.keys()],
+            cancelOtherActions: true,
+            ...FIRST,
+            handler: smithOnIsland,
+        },
+        {
+            type: 'object_interaction',
+            objectIds: objects([MINE_GATE_LEFT, MINE_GATE_RIGHT]),
+            options: 'open',
+            walkTo: true,
+            priority: 10,
+            handler: mineGate,
+        },
         { type: 'button', widgetId: widgets.emotesTab, buttonIds: EMOTE_BUTTONS, priority: 10, handler: tryEmote },
         { type: 'button', widgetId: widgets.settingsTab, buttonIds: RUN_BUTTON, priority: 10, handler: pressRun },
     ],

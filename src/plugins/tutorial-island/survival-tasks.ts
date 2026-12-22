@@ -7,12 +7,10 @@ import { gameId } from '@engine/config/item-keys';
 import { randomBetween } from '@engine/util/rng';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
-import { soundIds } from '@engine/world/config/sound-ids';
-import { Position } from '@engine/world/position';
-import { INVISIBLE_WALL } from '@plugins/objects/doors/walk-through-door';
 import { canLightFireAt, stepOffTheLogs } from '@plugins/skills/firemaking/light-fire';
 import type { LandscapeObject } from '@runejs/filestore';
 import { tutorialExp } from './experience';
+import { type Gate, passThroughGate } from './gates';
 import { goToTutorialStep, showInstruction, showTutorialStep } from './instructions';
 import { Step, inTutorial, tutorialStep } from './progress';
 import { AXE, NET, TINDERBOX } from './survival-expert';
@@ -232,10 +230,16 @@ export const cookShrimp = async ({ player, object }: ItemOnObjectAction): Promis
 /** The gate on the way to the chef: both leaves swing out for three ticks and the player goes through. */
 export const GATE_LEFT = 3015;
 export const GATE_RIGHT = 3016;
-const OPEN_LEFT = 49;
-const OPEN_RIGHT = 50;
-const GATE_AT = { x: 3089, left: 3092, right: 3091 };
-const GATE_TICKS = 3;
+const GATE: Gate = {
+    shut: [
+        { objectId: GATE_LEFT, x: 3089, y: 3092 },
+        { objectId: GATE_RIGHT, x: 3089, y: 3091 },
+    ],
+    open: [
+        { objectId: 49, x: 3090, y: 3092, orientation: 1 },
+        { objectId: 50, x: 3091, y: 3092, orientation: 1 },
+    ],
+};
 
 export const survivalGate: objectInteractionActionHandler = async ({ player, object }) => {
     const step = tutorialStep(player);
@@ -249,18 +253,6 @@ export const survivalGate: objectInteractionActionHandler = async ({ player, obj
     if (step === Step.survivalDone) {
         goToTutorialStep(player, Step.findChef);
     }
-    player.teleport(new Position(player.position.x <= object.x ? object.x + 1 : object.x, object.y, object.level));
-    const { x, left, right } = GATE_AT;
-    const leaf = { level: object.level, type: object.type, orientation: object.orientation };
-    void player.instance.replaceGameObject(INVISIBLE_WALL, { ...leaf, objectId: GATE_LEFT, x, y: left }, GATE_TICKS);
-    void player.instance.replaceGameObject(INVISIBLE_WALL, { ...leaf, objectId: GATE_RIGHT, x, y: right }, GATE_TICKS);
-    for (const [objectId, out] of [
-        [OPEN_LEFT, 1],
-        [OPEN_RIGHT, 2],
-    ]) {
-        const open = { ...leaf, objectId, orientation: 1, x: x + out, y: left };
-        void player.instance.spawnTemporaryGameObject(open, new Position(open.x, open.y, open.level), GATE_TICKS);
-    }
-    player.playSound(soundIds.openDoor);
+    passThroughGate(player, object, GATE, object.y);
     await wait(player, 0);
 };

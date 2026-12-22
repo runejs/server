@@ -78,6 +78,7 @@ describe('Tutorial Island: the Quest Guide', () => {
         expect(await instructions()).toContain('Your Quest Journal.');
         const said = await talk();
         expect(said).toContain('Now you have the journal open');
+        expect(said).toContain('talking to a non-player character like me');
         expect(said).toContain('You may find some adventure in the caves under my house.');
         expect(await instructions()).toContain("It's time to enter some caves.");
     });

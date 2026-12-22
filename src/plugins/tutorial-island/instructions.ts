@@ -38,9 +38,21 @@ const TAUGHT_TABS = {
     emotes: { tab: 12, widget: widgets.emotesTab, from: Step.openEmotes },
 };
 
+/** The rocks of the mine under the Quest Guide's house: the grey and the brown. */
+const TIN_ROCKS: Hint = { at: [3076, 9504], side: 'centre', height: 100 };
+const COPPER_ROCKS: Hint = { at: [3086, 9501], side: 'centre', height: 100 };
+const BOTH_PROSPECTED: Omit<Instruction, 'title'> = {
+    lines: [
+        `Talk to the Mining Instructor to find out about these types of`,
+        `ore and how you can mine them. He'll even give you the`,
+        `required tools.`,
+    ],
+    hint: { npc: 'rs:mining_instructor' },
+};
+
 /**
  * What each step shows, word for word and line for line from videos of the time (research/TUTORIAL-2006.md): O, uploaded
- * 10 Oct 2006, for all it covers, and A, 9 Apr 2007, from the shrimp on. The tutorial was rewritten between 24 Sep and
+ * 10 Oct 2006, for all it covers, and A, 9 Apr 2007, from there on. The tutorial was rewritten between 24 Sep and
  * 10 Oct 2006, so Lost City's texts, from before, are not these. The arrows are Lost City 377's, and on film where it
  * shows them.
  */
@@ -333,22 +345,113 @@ const INSTRUCTIONS_BY_STEP: Record<number, Instruction> = {
         ],
         hint: { npc: 'rs:quest_guide' },
     },
-    // UNVERIFIED (NS-68): this box and the next are on no video. They are 2009scape's, of the 2009 game, and Lost City's from
-    // before the rewrite say the same but for a word or two. A video of the way down to the caves would settle them.
     [Step.enterCaves]: {
         title: '',
-        lines: [`Moving on`, `It's time to enter some caves. Click on the ladder to go down to`, `the next area.`],
+        lines: [`Moving on.`, `It's time to enter some caves. Click on the ladder to go down to`, `the next area.`],
         hint: { at: [3088, 3119], side: 'centre', height: 0 },
     },
     [Step.findMiningInstructor]: {
-        title: 'Mining and Smithing',
+        title: 'Mining and Smithing.',
         lines: [
-            '',
             `Next let's get you a weapon, or more to the point, you can`,
             `make your first weapon yourself. Don't panic, the Mining`,
             `Instructor will help you. Talk to him and he'll tell you all about it.`,
         ],
         hint: { npc: 'rs:mining_instructor' },
+    },
+    [Step.prospect]: {
+        title: 'Prospecting.',
+        lines: [
+            `To prospect a mineable rock, just right click it and select the`,
+            `'prospect rock' option. This will tell you the type of ore you can`,
+            `mine from it. Try it now on one of the rocks indicated.`,
+        ],
+        hint: TIN_ROCKS,
+    },
+    // UNVERIFIED (NS-68): on film the tin is prospected first and the copper mined first. This box, the "It's tin." that ends
+    // the prospecting and the one for the tin mined first are the filmed ones with the ores changed about, as in Lost
+    // City's. A video of the other order would settle it.
+    [Step.prospectedCopper]: {
+        title: `It's copper.`,
+        lines: ['', `So now you know there's copper in the brown rocks, try prospecting`, `the grey ones next.`],
+        hint: TIN_ROCKS,
+    },
+    [Step.prospectedTin]: {
+        title: `It's tin.`,
+        lines: ['', `So now you know there's tin in the grey rocks, try prospecting`, `the brown ones next.`],
+        hint: COPPER_ROCKS,
+    },
+    [Step.prospectedTinLast]: { title: `It's tin.`, ...BOTH_PROSPECTED },
+    [Step.prospectedCopperLast]: { title: `It's copper.`, ...BOTH_PROSPECTED },
+    [Step.mineRocks]: {
+        title: 'Mining.',
+        lines: [
+            `It's quite simple really. All you need to do is right click on the`,
+            `rock and select 'mine'. You can only mine when you have a`,
+            `pickaxe. So give it a try: first mine one tin ore.`,
+        ],
+        hint: TIN_ROCKS,
+    },
+    [Step.minedCopper]: {
+        title: 'Mining.',
+        lines: [
+            `Now you have some copper ore you just need some tin ore,`,
+            `then you'll have all you need to create a bronze bar. As you`,
+            `did before right click on the tin rock and select 'mine'.`,
+        ],
+        hint: TIN_ROCKS,
+    },
+    [Step.minedTin]: {
+        title: 'Mining.',
+        lines: [
+            `Now you have some tin ore you just need some copper ore,`,
+            `then you'll have all you need to create a bronze bar. As you`,
+            `did before right click on the copper rock and select 'mine'.`,
+        ],
+        hint: COPPER_ROCKS,
+    },
+    [Step.smelt]: {
+        title: 'Smelting.',
+        lines: [
+            `You should now have both some copper and tin ore. So let's`,
+            `smelt them to make a bronze bar. To do this, right click on`,
+            `either tin or copper ore and select use then left click on the`,
+            `furnace. Try it now.`,
+        ],
+        hint: { at: [3079, 9496], side: 'centre', height: 150 },
+    },
+    [Step.barMade]: {
+        title: `You've made a bronze bar!`,
+        lines: ['', `Speak to the Mining Instructor and he'll show you how to make`, `it into a weapon.`],
+        hint: { npc: 'rs:mining_instructor' },
+    },
+    [Step.smithDagger]: {
+        title: 'Smithing a dagger.',
+        lines: [
+            `To smith you'll need a hammer - like the one you were given by`,
+            `Dezzick - access to an anvil like the one with the arrow over it`,
+            `and enough metal bars to make what you are trying to smith.`,
+            `To start the process, use the bar on one of the anvils.`,
+        ],
+        hint: { at: [3083, 9499], side: 'centre', height: 100 },
+    },
+    [Step.miningDone]: {
+        title: `You've finished in this area.`,
+        lines: [
+            `So let's move on. Go through the gates shown by the arrow.`,
+            `Remember, you may need to move the camera to see your`,
+            `surroundings. Speak to the guide for a recap at any time.`,
+        ],
+        hint: { at: [3094, 9502], side: 'east', height: 125 },
+    },
+    [Step.findCombatInstructor]: {
+        title: 'Combat.',
+        lines: [
+            '',
+            `In this area you will find out about combat with swords and`,
+            `bows. Speak to the guide and he will tell you all about it.`,
+        ],
+        hint: { npc: 'rs:combat_instructor' },
     },
 };
 INSTRUCTIONS_BY_STEP[Step.designedCharacter] = INSTRUCTIONS_BY_STEP[Step.start];
@@ -405,8 +508,10 @@ const SEGMENTS_FROM: [step: number, lit: number][] = [
     [Step.findChef, 3],
     [Step.openMusic, 4],
     [Step.openEmotes, 5],
-    // UNVERIFIED (MT-5): seen lit from his first words on, and not before his door. Between the two would settle it.
     [Step.findQuestGuide, 6],
+    [Step.findMiningInstructor, 7],
+    [Step.smelt, 8],
+    [Step.findCombatInstructor, 9],
 ];
 
 export const lightSegments = (player: Player, lit: number): void => player.outgoingPackets.updateClientConfig(PROGRESS_VARP, lit + 1);

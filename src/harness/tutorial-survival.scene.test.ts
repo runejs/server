@@ -108,7 +108,16 @@ describe('Tutorial Island: the Survival Expert', () => {
     });
 
     it('has the player fell a tree and light a fire, and teaches the stats', async () => {
+        const messages: string[] = [];
+        const packets = self().outgoingPackets;
+        const send = packets.chatboxMessage.bind(packets);
+        packets.chatboxMessage = (message: string) => {
+            messages.push(message);
+            send(message);
+        };
         expect(await chop()).toContain('You get some logs.');
+        // The island's own woodcutting alone, not the rest of the world's beside it
+        expect(messages).toEqual([]);
         expect(await instructions()).toContain('Making a fire');
         await light();
         expect((await find('Fire')).id).toBe(3038);

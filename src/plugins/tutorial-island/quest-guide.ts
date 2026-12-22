@@ -10,10 +10,12 @@ import type { Participants } from './recap';
 import { wait } from './survival-tasks';
 
 /**
- * The Quest Guide, who teaches the quest journal, and the ladder under his stairs down to the caves. His welcome and the
- * first two lines on the journal are word for word from a video of February 2007 (research/TUTORIAL-2006.md); the faces
- * and workings are Lost City 377's quest_guide.rs2 and tut_doors_and_gates.rs2.
+ * The Quest Guide, who teaches the quest journal, and the ladder by his house down to the caves. His lines are word for
+ * word from videos of February and April 2007 (research/TUTORIAL-2006.md); the faces and workings are Lost City 377's
+ * quest_guide.rs2 and tut_doors_and_gates.rs2.
  */
+// UNVERIFIED (MT-9): what he says out of turn is on no video. It is Lost City's, from before the tutorial was rewritten in
+// October 2006. A video of it would settle it.
 export const LADDER_DOWN = 3029;
 export const LADDER_UP = 3028;
 
@@ -22,9 +24,6 @@ const CLIMB_DOWN = 827;
 /** The caves lie this far north of the island on the map. */
 const UNDERGROUND = 6400;
 
-// UNVERIFIED (MT-9): the last two lines here, and all he says out of turn, are on no video. These two are 2009scape's, whose
-// lines before them are the video's; what he says out of turn is Lost City's, from before the tutorial was rewritten in
-// October 2006, and its line on what quests are like is left out, since 2009scape lacks it. A video would settle it.
 const JOURNAL: DialogueTree = [
     guide => [
         Mood.neutral,
@@ -33,6 +32,10 @@ const JOURNAL: DialogueTree = [
     guide => [
         Mood.neutral,
         `The start of quests are easy to find. Look out for the star icons on the minimap, just like the one you should see marking my house.`,
+    ],
+    guide => [
+        Mood.neutral,
+        `The quests themselves can vary greatly from collecting beads to hunting down dragons. Generally quests are started by talking to a non-player character like me, and will involve a series of tasks.`,
     ],
     guide => [
         Mood.neutral,

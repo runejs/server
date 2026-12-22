@@ -38,6 +38,19 @@ export const Step = {
     journalOpened: 240,
     enterCaves: 250,
     findMiningInstructor: 260,
+    prospect: 270,
+    prospectedCopper: 274,
+    prospectedTin: 275,
+    prospectedTinLast: 279,
+    prospectedCopperLast: 280,
+    mineRocks: 290,
+    minedCopper: 294,
+    minedTin: 295,
+    smelt: 320,
+    barMade: 330,
+    smithDagger: 340,
+    miningDone: 350,
+    findCombatInstructor: 360,
 } as const;
 
 /**

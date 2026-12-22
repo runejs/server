@@ -66,7 +66,12 @@ const swing = (player: Player, delay = 0): void => {
  * Item after item until the asked-for amount is made, the bars run out ("You don't have enough iron bars to make
  * any more."), or something interrupts the player. Lost City 377's smithing_anvil, on the OSRS spacing.
  */
-export const forge = async (player: Player, smithable: Smithable, amount: number): Promise<void> => {
+export const forge = async (
+    player: Player,
+    smithable: Smithable,
+    amount: number,
+    gain = (experience: number): void => player.skills.addExp(Skill.SMITHING, experience),
+): Promise<void> => {
     swing(player);
     for (let forged = 0; forged < amount; forged++) {
         try {
@@ -85,7 +90,7 @@ export const forge = async (player: Player, smithable: Smithable, amount: number
             player.removeFirstItem(smithable.ingredient.itemId);
         }
         player.giveItem({ itemId: smithable.item.itemId, amount: smithable.item.amount });
-        player.skills.addExp(Skill.SMITHING, smithable.experience);
+        gain(smithable.experience);
         if (smithable.made) {
             player.sendMessage(`You hammer the ${smithable.metal} and make ${smithable.made}.`);
         }
@@ -181,7 +186,7 @@ export const openForgingInterface: itemOnObjectActionHandler = ({ player, item, 
 };
 
 /** Make, Make 5, Make 10 on an item box; the fifth column's are "Make set", "Make 5 sets", "Make 10 sets". */
-const amounts: Record<string, number> = {
+export const amounts: Record<string, number> = {
     make: 1,
     'make-set': 1,
     'make-5': 5,
