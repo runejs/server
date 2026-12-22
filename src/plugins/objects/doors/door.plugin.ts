@@ -29,6 +29,10 @@ const GRATE = { open: 69, close: 68 };
 // of one shut would settle it.
 const IRON_DOOR = { open: 71, close: 70 };
 
+/** bigdoor_open, as OSRS records the Slayer Tower's doors (cap1044 t114), and its pair. */
+// UNVERIFIED (CW-19): shutting them is not recorded. A recording of it would settle the sound.
+const BIG_DOOR = { open: 46, close: 45 };
+
 /**
  * How long a door the player swung stays that way before it swings back by itself: the duration 2004Scape's door
  * scripts give `loc_del` and `loc_add`, five minutes.
@@ -125,6 +129,19 @@ const doors: DoorConfig[] = [
         open: 1561,
         hinge: 'RIGHT',
         sounds: IRON_DOOR,
+    },
+    {
+        // The Slayer Tower's great doors (slayer-tower-doors.plugin.ts)
+        closed: 4487,
+        open: 4491,
+        hinge: 'LEFT',
+        sounds: BIG_DOOR,
+    },
+    {
+        closed: 4490,
+        open: 4492,
+        hinge: 'RIGHT',
+        sounds: BIG_DOOR,
     },
 ];
 
