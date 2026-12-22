@@ -6,6 +6,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
 import { QueueType, turnClock } from '@engine/world/actor/tick-queue';
 import { objectStillThere } from '@engine/world/map/object-presence';
+import { showStage, stageStillThere } from '@plugins/objects/staged-object';
 import type { LandscapeObject } from '@runejs/filestore';
 import { rollForGem, rollGemRock, rollGemRockGem, rollMiningGem, rollOre } from './chance';
 import { MINING_MESSAGES, MINING_SOUNDS } from './mining.constants';
@@ -65,10 +66,17 @@ const readyToSwing = (player: Player, rock: Rock): Pickaxe | null => {
     return bestPickaxe(player) ?? refuse(player, MINING_MESSAGES.NO_PICKAXE);
 };
 
+/** Not emptied, by this player or another, nor with a piece fewer or whole again since. */
+const rockStillThere = (player: Player, rock: LandscapeObject): boolean =>
+    objectStillThere(player, rock) && stageStillThere(player.instance, rock);
+
 /** The rock empties for its respawn time, shorter on a busy world. */
 const empty = (player: Player, object: LandscapeObject, rock: Rock): void => {
     const emptied = rock.objects.get(object.objectId);
-    if (emptied !== undefined && emptied !== null) {
+    const wholeAfter = rock.wholeAfter?.get(object.objectId);
+    if (emptied && wholeAfter !== undefined) {
+        void showStage(player.instance, object, emptied, wholeAfter);
+    } else if (emptied !== undefined && emptied !== null) {
         void player.instance.replaceGameObject(emptied, object, respawnTicks(rock.respawn, playersOnline()));
     }
 };
@@ -112,15 +120,16 @@ const roll = (player: Player, object: LandscapeObject, rock: Rock): boolean => {
         return false;
     }
 
-    if (!rollOre(rock, level)) {
+    const piece = [rock, ...(rock.smaller ?? [])].find(each => rollOre(each, level));
+    if (!piece) {
         return false;
     }
     empty(player, object, rock);
     player.playSound(MINING_SOUNDS.ORE);
     player.stopAnimation();
-    const ore = rock.oreName === 'gold' && inCrestMine(player.position) ? PERFECT_GOLD_ORE : (rock.ore as string);
+    const ore = rock.oreName === 'gold' && inCrestMine(player.position) ? PERFECT_GOLD_ORE : (piece.ore as string);
     player.giveItem(ore);
-    player.skills.addExp(Skill.MINING, rock.experience);
+    player.skills.addExp(Skill.MINING, piece.experience);
     player.sendMessage(MINING_MESSAGES.ore(rock));
     return true;
 };
@@ -151,7 +160,7 @@ const firstSwing = async (player: Player, object: LandscapeObject, rock: Rock): 
         const due = nextRoll.get(player) ?? Number.NEGATIVE_INFINITY;
         if (due < now) {
             nextRoll.set(player, now + pickaxe.ticksPerRoll - 1);
-            if (!(await nextTick(player)) || !objectStillThere(player, object)) {
+            if (!(await nextTick(player)) || !rockStillThere(player, object)) {
                 return false;
             }
             continue;
@@ -167,7 +176,7 @@ const firstSwing = async (player: Player, object: LandscapeObject, rock: Rock): 
  * and the roll. The tick after a roll sets the next one, so rolls come `ticksPerRoll` apart.
  */
 const keepMining = async (player: Player, object: LandscapeObject, rock: Rock): Promise<void> => {
-    while ((await nextTick(player)) && objectStillThere(player, object)) {
+    while ((await nextTick(player)) && rockStillThere(player, object)) {
         const pickaxe = readyToSwing(player, rock);
         if (!pickaxe) {
             return;
