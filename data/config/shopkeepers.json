@@ -90,6 +90,7 @@
         "rs:hirko": "rs:shop/keldagrim_crossbow_shop",
         "rs:jorzik": "rs:shop/smithing_guild_buyer",
         "rs:gaius": "rs:shop/2handedshop",
+        "rs:ordan": "rs:shop/smithing_guild_ore_seller",
         "rs:jatix": "rs:shop/herbloreshop",
         "rs:davon": "rs:shop/amuletshop",
         "rs:zenesha": "rs:shop/topshop",
