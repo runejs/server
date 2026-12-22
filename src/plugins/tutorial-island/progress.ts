@@ -34,6 +34,10 @@ export const Step = {
     turnOnRun: 195,
     runToGuide: 200,
     findQuestGuide: 220,
+    openJournal: 230,
+    journalOpened: 240,
+    enterCaves: 250,
+    findMiningInstructor: 260,
 } as const;
 
 /**

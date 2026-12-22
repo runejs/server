@@ -1,5 +1,6 @@
 import { widgets } from '@engine/config/config-handler';
 import { activeWorld } from '@engine/world';
+import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { defaultPlayerTabWidgets } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
@@ -32,6 +33,7 @@ const TAUGHT_TABS = {
     settings: { tab: 11, widget: widgets.settingsTab, from: Step.openSettings },
     inventory: { tab: 3, widget: widgets.inventory.widgetId, from: Step.viewInventory },
     skills: { tab: 1, widget: widgets.skillsTab, from: Step.openSkills },
+    quests: { tab: 2, widget: widgets.questTab, from: Step.openJournal },
     music: { tab: 13, widget: widgets.musicPlayerTab, from: Step.openMusic },
     emotes: { tab: 12, widget: widgets.emotesTab, from: Step.openEmotes },
 };
@@ -317,11 +319,48 @@ const INSTRUCTIONS_BY_STEP: Record<number, Instruction> = {
         lines: [`Talk with the Quest Guide.`, '', `He will tell you all about quests.`],
         hint: { npc: 'rs:quest_guide' },
     },
+    [Step.openJournal]: {
+        title: '',
+        lines: [`Open the Quest Journal.`, '', `Click on the flashing icon next to your inventory.`],
+        flashes: 'quests',
+    },
+    [Step.journalOpened]: {
+        title: 'Your Quest Journal.',
+        lines: [
+            '',
+            `This is your Quest Journal, a list of all the quests in the game.`,
+            `Talk to the Quest Guide again for an explanation.`,
+        ],
+        hint: { npc: 'rs:quest_guide' },
+    },
+    // UNVERIFIED (NS-68): this box and the next are on no video. They are 2009scape's, of the 2009 game, and Lost City's from
+    // before the rewrite say the same but for a word or two. A video of the way down to the caves would settle them.
+    [Step.enterCaves]: {
+        title: '',
+        lines: [`Moving on`, `It's time to enter some caves. Click on the ladder to go down to`, `the next area.`],
+        hint: { at: [3088, 3119], side: 'centre', height: 0 },
+    },
+    [Step.findMiningInstructor]: {
+        title: 'Mining and Smithing',
+        lines: [
+            '',
+            `Next let's get you a weapon, or more to the point, you can`,
+            `make your first weapon yourself. Don't panic, the Mining`,
+            `Instructor will help you. Talk to him and he'll tell you all about it.`,
+        ],
+        hint: { npc: 'rs:mining_instructor' },
+    },
 };
 INSTRUCTIONS_BY_STEP[Step.designedCharacter] = INSTRUCTIONS_BY_STEP[Step.start];
 
 /** The side tab a player has from the first step on: the rest come as they are taught. */
 const FIRST_TABS: number[] = [widgets.logoutTab];
+
+/** The NPC of a kind nearest the player, or nearest a place. */
+export const nearestNpc = (player: Player, key: string, to: Position = player.position): Npc | undefined =>
+    activeWorld.npcList
+        .filter(each => each?.exists && each.key === key && each.instance === player.instance)
+        .sort((a, b) => a.position.distanceBetween(to) - b.position.distanceBetween(to))[0];
 
 const showHint = (player: Player, hint?: Hint): void => {
     player.outgoingPackets.hideHintIcon();
@@ -329,10 +368,7 @@ const showHint = (player: Player, hint?: Hint): void => {
         return;
     }
     if ('npc' in hint) {
-        const to = hint.nearest ? new Position(...hint.nearest, 0) : player.position;
-        const [npc] = activeWorld.npcList
-            .filter(each => each?.exists && each.key === hint.npc && each.instance === player.instance)
-            .sort((a, b) => a.position.distanceBetween(to) - b.position.distanceBetween(to));
+        const npc = nearestNpc(player, hint.npc, hint.nearest && new Position(...hint.nearest, 0));
         if (npc) {
             player.outgoingPackets.showNpcHintIcon(npc);
         }

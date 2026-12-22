@@ -14,6 +14,7 @@ import { DOUGH, EMOTE_BUTTONS, RUN_BUTTON, bakeBread, makeDough, pressRun, tryEm
 import { goToTutorialStep, openProgressBar, showTutorialStep, showTutorialTabs } from './instructions';
 import { FLOUR, WATER, talkToMasterChef } from './master-chef';
 import { Step, inTutorial, saveTutorialStep, tutorialStep } from './progress';
+import { LADDER_DOWN, LADDER_UP, climbDown, climbUp, talkToQuestGuide } from './quest-guide';
 import { talkToRunescapeGuide } from './runescape-guide';
 import { AXE, NET, TINDERBOX, talkToSurvivalExpert } from './survival-expert';
 import {
@@ -110,6 +111,16 @@ const instructor =
 const FIRST = { priority: 10, mayPass: true };
 const objects = (ids: (string | number)[]) => ids.map(id => `rs:object/${id}`);
 
+/** The ladders between the Quest Guide's house and the caves, whose scripts wait the arrive delay (p_arrivedelay). */
+const ladder = (id: number, option: string, handler: objectInteractionActionHandler) => ({
+    type: 'object_interaction',
+    objectIds: `rs:object/${id}`,
+    options: option,
+    walkTo: true,
+    scriptArriveDelay: true,
+    handler,
+});
+
 export default {
     pluginId: 'rs:tutorial_island',
     hooks: [
@@ -164,6 +175,9 @@ export default {
         { type: 'item_on_object', objectIds: objects([RANGE]), itemIds: DOUGH, walkTo: true, ...FIRST, handler: bakeBread },
         { type: 'item_on_object', objectIds: objects([RANGE]), itemIds: RAW_SHRIMPS, walkTo: true, ...FIRST, handler: cookShrimp },
         { type: 'object_interaction', objectIds: objects([RANGE]), options: 'use', walkTo: true, ...FIRST, handler: useRange },
+        { type: 'npc_interaction', npcs: 'rs:quest_guide', options: 'talk-to', walkTo: true, handler: instructor(talkToQuestGuide) },
+        ladder(LADDER_DOWN, 'climb-down', climbDown),
+        ladder(LADDER_UP, 'climb-up', climbUp),
         { type: 'button', widgetId: widgets.emotesTab, buttonIds: EMOTE_BUTTONS, priority: 10, handler: tryEmote },
         { type: 'button', widgetId: widgets.settingsTab, buttonIds: RUN_BUTTON, priority: 10, handler: pressRun },
     ],
