@@ -56,8 +56,11 @@ export class Kitchen {
         return this.cook.skills.get(Skill.COOKING).exp;
     }
 
+    /** The level and its experience: a level lowered alone climbs back, one every hundred ticks, as a drained stat does. */
     public setLevel(level: number): void {
-        this.cook.skills.setLevel(Skill.COOKING, level);
+        const { skills } = this.cook;
+        skills.setExp(Skill.COOKING, skills.getExpForLevel(level));
+        skills.setLevel(Skill.COOKING, level);
     }
 
     /** Empties the inventory and fills it with these, in order. */

@@ -274,6 +274,150 @@
             "level": 47,
             "a": "a Potato with cheese",
             "experience": 40
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): both lines are worded as 2004scape's for an onion cut into a bowl. A recording or a 2005-07 video would settle them.",
+            "use": ["rs:garlic", "rs:bowl"],
+            "makes": "rs:chopped_garlic",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the garlic.",
+            "says": "You cut the garlic into the bowl."
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): both lines are worded as 2004scape's for an onion cut into a bowl. A recording or a 2005-07 video would settle them.",
+            "use": ["rs:mushroom", "rs:bowl"],
+            "makes": "rs:sliced_mushrooms",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the mushroom.",
+            "says": "You cut the mushroom into the bowl."
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): both lines are worded as 2004scape's for an onion cut into a bowl. A recording or a 2005-07 video would settle them.",
+            "use": ["rs:tuna", "rs:bowl"],
+            "makes": "rs:chopped_tuna",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the tuna.",
+            "says": "You cut the tuna into the bowl."
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-72): OSRS says something as the egg is cracked (its change log of 21 February 2019), and nothing has the words, so nothing is said. The level is the wiki's; the refusal is worded as cooking's others. A recording would settle both.",
+            "use": ["rs:egg", "rs:bowl"],
+            "makes": "rs:uncooked_egg",
+            "level": 13,
+            "a": "an uncooked egg"
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): the OSRS wiki has the items, the level and the experience, and no line, so nothing is said; the refusal is worded as cooking's others. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:cooked_sweetcorn", "rs:bowl"],
+            "makes": "rs:sweetcorn"
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): the OSRS wiki has the items, the level and the experience, and no line, so nothing is said; the refusal is worded as cooking's others. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:gnome_spice", "rs:chopped_garlic"],
+            "makes": "rs:spicy_sauce",
+            "level": 9,
+            "a": "a spicy sauce",
+            "experience": 25
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): the OSRS wiki has the items, the level and the experience, and no line, so nothing is said; the refusal is worded as cooking's others. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:cooked_meat", "rs:spicy_sauce"],
+            "makes": "rs:chilli_con_carne",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the meat.",
+            "level": 11,
+            "a": "a chilli con carne"
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): the OSRS wiki has the items, the level and the experience, and no line, so nothing is said; the refusal is worded as cooking's others. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:minced_meat", "rs:spicy_sauce"],
+            "makes": "rs:chilli_con_carne",
+            "alsoGives": ["rs:bowl"],
+            "level": 11,
+            "a": "a chilli con carne"
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): the OSRS wiki has the items, the level and the experience, and no line, so nothing is said; the refusal is worded as cooking's others. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:tomato", "rs:scrambled_egg"],
+            "makes": "rs:scrambled_egg_and_tomato",
+            "level": 23,
+            "a": "an egg and tomato"
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): the OSRS wiki has the items, the level and the experience, and no line, so nothing is said, and the bowl left over is by sense where the wiki does not list it; the refusal is worded as cooking's others. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:fried_mushroom", "rs:fried_onion"],
+            "makes": "rs:fried_mushroom_and_onion",
+            "alsoGives": ["rs:bowl"],
+            "level": 57,
+            "a": "a mushroom and onion"
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): the OSRS wiki has the items, the level and the experience, and no line, so nothing is said; the refusal is worded as cooking's others. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:tuna", "rs:sweetcorn"],
+            "makes": "rs:tuna_and_sweetcorn",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the tuna.",
+            "level": 67,
+            "a": "a tuna and corn"
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): the OSRS wiki has the items, the level and the experience, and no line, so nothing is said; the refusal is worded as cooking's others. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:chopped_tuna", "rs:sweetcorn"],
+            "makes": "rs:tuna_and_sweetcorn",
+            "alsoGives": ["rs:bowl"],
+            "level": 67,
+            "a": "a tuna and corn"
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): the OSRS wiki has the items, the level and the experience, and no line, so nothing is said; the refusal is worded as cooking's others. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:cooked_sweetcorn", "rs:chopped_tuna"],
+            "makes": "rs:tuna_and_sweetcorn",
+            "level": 67,
+            "a": "a tuna and corn"
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): the OSRS wiki has the items, the level and the experience, and no line, so nothing is said; the refusal is worded as cooking's others. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:chilli_con_carne", "rs:baked_potato_with_butter"],
+            "makes": "rs:chilli_potato",
+            "alsoGives": ["rs:bowl"],
+            "level": 41,
+            "a": "a Chilli potato",
+            "experience": 15
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): the OSRS wiki has the items, the level and the experience, and no line, so nothing is said, and the bowl left over is by sense where the wiki does not list it; the refusal is worded as cooking's others. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:scrambled_egg_and_tomato", "rs:baked_potato_with_butter"],
+            "makes": "rs:baked_potato_with_egg_and_tomato",
+            "alsoGives": ["rs:bowl"],
+            "level": 51,
+            "a": "an Egg potato",
+            "experience": 45
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): the OSRS wiki has the items, the level and the experience, and no line, so nothing is said, and the bowl left over is by sense where the wiki does not list it; the refusal is worded as cooking's others. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:fried_mushroom_and_onion", "rs:baked_potato_with_butter"],
+            "makes": "rs:baked_potato_with_mushroom_and_onion",
+            "alsoGives": ["rs:bowl"],
+            "level": 64,
+            "a": "a Mushroom potato",
+            "experience": 55
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): the OSRS wiki has the items, the level and the experience, and no line, so nothing is said; the refusal is worded as cooking's others. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:tuna_and_sweetcorn", "rs:baked_potato_with_butter"],
+            "makes": "rs:baked_potato_with_tuna_and_sweetcorn",
+            "alsoGives": ["rs:bowl"],
+            "level": 68,
+            "a": "a Tuna potato",
+            "experience": 10
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): that a cook without a knife still hears 2004scape's line for stew, from before meat could be minced (30 January 2006), and the line for mincing, worded as an onion's. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:cooked_meat", "rs:bowl"],
+            "makes": "rs:minced_meat",
+            "tool": "rs:knife",
+            "withoutTool": "I need some water before I can start making stew.",
+            "says": "You cut the meat into the bowl."
         }
     ],
     "notYet": {
@@ -297,7 +441,6 @@
         ],
         "I need some water before I can start making stew.": [
             ["rs:potato", "rs:bowl"],
-            ["rs:cooked_meat", "rs:bowl"],
             ["rs:chicken", "rs:bowl"]
         ],
         "This mixture already contains enough tomato.": [["rs:tomato", "rs:chopped_tomato"], ["rs:tomato", "rs:onion_tomato"], ["rs:tomato", "rs:ugthanki_tomato"]],
@@ -347,6 +490,10 @@
     "emptied": {
         "rs:burnt_pie": { "gives": "rs:pie_dish", "says": "You remove the burnt pie from the pie dish." },
         "rs:burnt_stew": { "gives": "rs:bowl", "says": "You empty the burnt stew from the bowl." },
-        "rs:burnt_curry": { "gives": "rs:bowl", "says": "You empty the burnt curry from the bowl." }
+        "rs:burnt_curry": { "gives": "rs:bowl", "says": "You empty the burnt curry from the bowl." },
+        "___unverified": "UNVERIFIED (CK-72, CK-73): the three lines below are worded as 2004scape's for a burnt stew. A recording would settle them.",
+        "rs:burnt_egg": { "gives": "rs:bowl", "says": "You empty the burnt egg from the bowl." },
+        "rs:burnt_onion": { "gives": "rs:bowl", "says": "You empty the burnt onion from the bowl." },
+        "rs:burnt_mushroom": { "gives": "rs:bowl", "says": "You empty the burnt mushroom from the bowl." }
     }
 }

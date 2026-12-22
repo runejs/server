@@ -175,6 +175,38 @@
                 "notOnFire": "This has to be cooked on a range."
             }
         },
+        "rs:uncooked_egg": {
+            "___unverified": "UNVERIFIED (CK-72): both lines are the recorded ones for other food. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:scrambled_egg",
+            "burnt": "rs:burnt_egg",
+            "level": 13,
+            "experience": 50,
+            "fire": [90, 438]
+        },
+        "rs:chopped_onion": {
+            "___unverified": "UNVERIFIED (CK-73): both lines are the recorded ones for other food. Until October 2018 OSRS spoke of burnt eggs here (its change log); since when is not said. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:fried_onion",
+            "burnt": "rs:burnt_onion",
+            "level": 42,
+            "experience": 60,
+            "fire": [36, 322]
+        },
+        "rs:sliced_mushrooms": {
+            "___unverified": "UNVERIFIED (CK-73): both lines are the recorded ones for other food. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:fried_mushroom",
+            "burnt": "rs:burnt_mushroom",
+            "level": 46,
+            "experience": 60,
+            "fire": [16, 282]
+        },
+        "rs:sweetcorn:5986": {
+            "___unverified": "UNVERIFIED (CK-61): both lines are the recorded ones for other food. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:cooked_sweetcorn",
+            "burnt": "rs:burnt_sweetcorn",
+            "level": 28,
+            "experience": 104,
+            "fire": [78, 412]
+        },
         "rs:uncooked_cake": {
             "cooked": "rs:cake:0",
             "burnt": "rs:burnt_cake",

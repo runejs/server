@@ -74,10 +74,11 @@ describe("members' cooking", () => {
     });
 
     it('burns shrimps to a burnt shrimp', async () => {
-        kitchen.setLevel(1);
-        await kitchen.carry(...Array(12).fill('rs:raw_shrimp'));
+        // Low enough to burn some, and far enough from the next level that no level gained stops the batch
+        kitchen.setLevel(20);
+        await kitchen.carry(...Array(20).fill('rs:raw_shrimp'));
         await kitchen.cookMany('rs:raw_shrimp', 'All');
-        const said = await kitchen.wait(52);
+        const said = await kitchen.wait(84);
         const burnt = kitchen.held.filter(key => key !== 'rs:shrimps');
         expect(burnt.length).toBeGreaterThan(0);
         expect(new Set(burnt)).toEqual(new Set(['rs:burnt_shrimp']));

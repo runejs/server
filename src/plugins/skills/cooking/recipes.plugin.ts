@@ -16,7 +16,7 @@ import { box, makeByHand, type Recipe, take } from './by-hand';
 const { dough, emptied, cake, kebab } = data;
 const recipes: Recipe[] = data.recipes;
 const water = dough.water as Record<string, string>;
-const emptiedInto = emptied as Record<string, { gives: string; says: string }>;
+const { ___unverified: _unverified, ...emptiedInto } = emptied as unknown as Record<string, { gives: string; says: string }>;
 /** By what the player is told: the pairs that make nothing, or not yet. */
 const { ___source: _source, ...notYet } = data.notYet as unknown as Record<string, string[][]>;
 const mix: { item: string; called: string; emptied?: string }[] = cake.mix;
@@ -113,7 +113,7 @@ const plugin: ContentPlugin = {
         })),
         { type: 'item_on_item', items: pairs(mix.map(({ item }) => [item, cake.tin])), handler: mixCake },
         { type: 'item_on_item', items: pairs([kebab.use]), handler: fillPitta },
-        { type: 'item_interaction', itemIds: Object.keys(emptiedInto), options: ['empty-dish', 'empty-bowl'], handler: empty },
+        { type: 'item_interaction', itemIds: Object.keys(emptiedInto), options: ['empty-dish', 'empty-bowl', 'empty'], handler: empty },
     ],
 };
 
