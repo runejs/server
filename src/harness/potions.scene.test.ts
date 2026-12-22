@@ -53,6 +53,11 @@ describe('a dose of super attack', () => {
         expect(seen.some(observation => observation.type === 'self.animation' && observation.id === DRINK)).toBe(true);
     });
 
+    it('says how many are left two ticks after the drink', () => {
+        const tickOf = (line: string) => seen.find(observation => observation.message === line)!.tick;
+        expect(tickOf('You have 3 doses of potion left.') - tickOf('You drink some of your super attack potion.')).toBe(2);
+    });
+
     it('wears off a point on the boost timer', async () => {
         const boosted = scene.truth().player.skills.attack.level;
         await time.advance(STAT_BOOST_DECAY_TICKS + 1);
