@@ -251,7 +251,7 @@ const FINISHERS: [string[], Finisher][] = [
             // UNVERIFIED (ZY-1): 8, the OSRS wiki's fungicide page; its zygomite page says under 8
             at: 8,
             usedUp: false,
-            // UNVERIFIED (ZY-2): the others' sentence; no source has the line for a spray too early
+            // UNVERIFIED (ZY-2): ours, no source: the salt's and the icy water's sentence, for a spray too early
             tooEarly: "The zygomite isn't weak enough to be affected by the fungicide.",
             finished: 'The Zygomite is covered in fungicide. It bubbles away to nothing!',
             playerAnimation: 3331,
