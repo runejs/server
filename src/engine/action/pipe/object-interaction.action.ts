@@ -1,6 +1,6 @@
 import type { ActionPipe, RunnableHooks } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
-import { getActionHooks } from '@engine/action/hook/action-hook';
+import { getActionHooks, runHooks } from '@engine/action/hook/action-hook';
 import { advancedNumberHookFilter, questHookFilter } from '@engine/action/hook/hook-filters';
 import { type ObjectRef, objectNumbers } from '@engine/action/hook/hook-refs';
 import { reportUnhandled } from '@engine/action/unhandled';
@@ -155,17 +155,15 @@ const objectInteractionActionPipe = (
             approachRange: walkToPlugins.find(plugin => plugin.approachRange !== undefined)?.approachRange,
             run: () =>
                 settled(
-                    walkToPlugins.map(plugin =>
-                        plugin.handler?.({
-                            player,
-                            object: landscapeObject,
-                            objectConfig,
-                            position,
-                            option,
-                            cacheOriginal,
-                            arriveDelay: arriveDelayFor(player),
-                        }),
-                    ),
+                    runHooks(walkToPlugins, {
+                        player,
+                        object: landscapeObject,
+                        objectConfig,
+                        position,
+                        option,
+                        cacheOriginal,
+                        arriveDelay: arriveDelayFor(player),
+                    }),
                 ),
         });
 

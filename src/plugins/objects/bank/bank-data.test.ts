@@ -1,6 +1,14 @@
 jest.mock('@engine/config/config-handler', () => ({
     findItem: (id: number) => ({ gameId: id, stackable: false, bankNoteId: undefined }),
-    widgets: { bank: { screenWidget: { widgetId: 12 }, tabWidget: { widgetId: 13 } }, inventory: { widgetId: 149 } },
+    widgets: {
+        bank: {
+            screenWidget: { widgetId: 12 },
+            tabWidget: { widgetId: 266 },
+            pinKeypadWidget: { widgetId: 13 },
+            pinSettingsWidget: { widgetId: 14 },
+        },
+        inventory: { widgetId: 149 },
+    },
 }));
 
 import { ItemContainer } from '@engine/world/items/item-container';
