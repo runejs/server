@@ -8,7 +8,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import * as data from '../../../../data/config/churning.json';
-import { box, take } from './by-hand';
+import { box, give, take } from './by-hand';
 
 /** The dairy churn: milk into cream, butter or cheese, cream into the last two, butter into cheese (data/config/churning.json). */
 interface Dairy {
@@ -19,8 +19,6 @@ interface Dairy {
 }
 
 const { churns, animation } = data;
-/** How long what does not fit lies by the churn, as an item the player drops does. */
-const DROPPED_TICKS = 300;
 const dairies = data.from as unknown as Record<string, Dairy>;
 const products = data.makes as Record<string, { called: string; level: number }>;
 
@@ -56,13 +54,8 @@ const churn = async (player: Player, from: string): Promise<void> => {
         if (!(await wait(player, ticks)) || !take(player, [from])) {
             return;
         }
-        if (emptied) {
-            player.giveItem(emptied);
-        }
-        if (!player.giveItem(to)) {
-            // The bucket took the last slot
-            player.instance.spawnWorldItem(gameId(to), player.position.copy(), { owner: player, expires: DROPPED_TICKS });
-        }
+        // With a full pack the bucket takes the milk's place and the product is dropped (the OSRS wiki)
+        give(player, emptied ? [emptied, to] : [to]);
         player.skills.addExp(Skill.COOKING, experience);
         player.sendMessage(`You churn your ${called} to make ${product}.`);
     }

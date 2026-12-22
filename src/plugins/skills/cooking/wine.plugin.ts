@@ -7,7 +7,7 @@ import { Skill } from '@engine/world/actor/skills';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { statRandom } from '@engine/world/skill-util/stat-random';
 import { wine } from '../../../../data/config/cooking-recipes.json';
-import { makeByHand } from './by-hand';
+import { give, makeByHand } from './by-hand';
 
 /**
  * Wine: grapes squeezed into a jug of water, which ferments a while after the last jug was filled, all of it at once,
@@ -29,7 +29,7 @@ const fermentCarried = (player: Player): number => {
     for (let jugs = player.inventory.amount(FERMENTING); jugs > 0; jugs--) {
         const drinkable = turnsOutGood(player);
         player.removeFirstItem(FERMENTING);
-        player.giveItem(drinkable ? wine.good : wine.bad);
+        give(player, [drinkable ? wine.good : wine.bad]);
         good += drinkable ? 1 : 0;
     }
     return good;

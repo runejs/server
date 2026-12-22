@@ -6,7 +6,7 @@ import { type DialogueTree, dialogue, execute, titled } from '@engine/world/acto
 import { Skill } from '@engine/world/actor/skills';
 import { statRandom } from '@engine/world/skill-util/stat-random';
 import * as data from '../../../../data/config/cooking-recipes.json';
-import { box, makeByHand, type Recipe, take } from './by-hand';
+import { box, give, makeByHand, type Recipe, take } from './by-hand';
 
 /**
  * What is made in the hand for cooking: two items used on one another become a third (data/config/cooking-recipes.json,
@@ -47,7 +47,7 @@ const mixDough: itemOnItemActionHandler = async ({ player, usedItem, usedWithIte
     if (!chosen || !take(player, [dough.flour, held])) {
         return;
     }
-    [dough.emptied, water[held], chosen.makes].forEach(key => player.giveItem(key));
+    give(player, [dough.emptied, water[held], chosen.makes]);
     player.sendMessage(chosen.says);
 };
 
@@ -64,7 +64,7 @@ const mixCake: itemOnItemActionHandler = async ({ player, usedItem, usedWithItem
     }
     // In 2004scape's order: the pot, the cake, the bucket
     const [pot, bucket] = mix.flatMap(({ emptied: into }) => into ?? []);
-    [pot, cake.makes, bucket].forEach(key => player.giveItem(key));
+    give(player, [pot, cake.makes, bucket]);
     player.sendMessage(cake.says);
 };
 
@@ -75,7 +75,7 @@ const fillPitta: itemOnItemActionHandler = ({ player }) => {
     }
     const [low, high] = kebab.odds;
     const good = statRandom(player.skills.getLevel(Skill.COOKING), low, high);
-    [kebab.emptied, good ? kebab.good : kebab.bad].forEach(key => player.giveItem(key));
+    give(player, [kebab.emptied, good ? kebab.good : kebab.bad]);
     player.sendMessage(kebab.says);
     player.sendMessage(good ? kebab.saysGood : kebab.saysBad);
     if (good) {
@@ -86,7 +86,7 @@ const fillPitta: itemOnItemActionHandler = ({ player }) => {
 const empty: itemInteractionActionHandler = ({ player, itemId, itemSlot }) => {
     const { gives, says } = emptiedInto[keyOf(itemId)];
     player.inventory.remove(itemSlot);
-    player.giveItem(gives);
+    give(player, [gives]);
     player.sendMessage(says);
 };
 

@@ -116,7 +116,7 @@
             "level": 50,
             "a": "a chocolate cake",
             "experience": 30,
-            "___unverified": "UNVERIFIED (CK-80): the experience is the OSRS wiki's 30. Lost City gives none, citing a RuneHQ guide of September 2004. A guide or a video from 2005-07 would settle it.",
+            "___source": "The experience: tip.it, 15 August and 1 November 2006 ('30+(180)= 210'), and RuneHQ, December 2004.",
             "says": "You make a chocolate cake."
         },
         {
@@ -125,7 +125,7 @@
             "level": 50,
             "a": "a chocolate cake",
             "experience": 30,
-            "___unverified": "UNVERIFIED (CK-80): the experience is the OSRS wiki's 30. Lost City gives none, citing a RuneHQ guide of September 2004. A guide or a video from 2005-07 would settle it.",
+            "___source": "The experience: tip.it, 15 August and 1 November 2006 ('30+(180)= 210'), and RuneHQ, December 2004.",
             "says": "You make a chocolate cake."
         },
         {
@@ -578,7 +578,7 @@
     },
     "kebab": {
         "___source": "2004scape's ugthanki_kebab.rs2; the roll is Mod Ash's too (46% at level 1, 193% at 99: the OSRS wiki).",
-        "___unverified": "UNVERIFIED (CK-86): the experience is the OSRS wiki's 40. Lost City gives 120, citing a RuneHQ guide of September 2004 and RuneScape Classic. A guide or a video from 2005-07 would settle it.",
+        "___sourceExperience": "40 is the OSRS wiki's. The guides of 2005 to 2008 give 80 (tip.it) and 120 (Salmoneus, RuneHQ, RuneVillage), read as totals: 40 for the meat, 40 for the pitta and 40 here. UNVERIFIED (CK-86): that split is inferred; no guide says it. One that lists the last step alone would settle it.",
         "use": ["rs:kebab_mix", "rs:pitta_bread"],
         "emptied": "rs:bowl",
         "odds": [118, 492],
@@ -602,7 +602,7 @@
     },
     "wine": {
         "___source": "2004scape's wine.rs2 and the OSRS wiki's Jug of wine. All of it ferments 20 ticks after the last jug was filled, in the bank too, with its experience at once and nothing said (OSRS recording cap91: filled at 12431, experience at 12451).",
-        "___unverified": "UNVERIFIED (CK-83): the experience is OSRS's 200; 2004scape and Lost City give 110, and nothing says which October 2006 had. A guide or a video from 2005-07 would settle it.",
+        "___sourceExperience": "It became 200 in 2006, from 110: tip.it has 110 on 6 May and 200 on 30 June, Salmoneus 110 on 2 July and 200 on 18 July, and both 200 in November.",
         "fill": {
             "use": ["rs:grapes", "rs:jug_of_water"],
             "makes": "rs:unfermented_wine",

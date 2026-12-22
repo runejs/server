@@ -20,6 +20,7 @@ import {
     foodFor,
     sourceOf,
 } from './cooking';
+import { give, take } from './by-hand';
 
 /** `human_firecooking` on a fire; `human_cooking` on a range (OSRS; 2004scape uses the pottery wheel's). */
 const FIRE_ANIMATION = 897;
@@ -70,7 +71,7 @@ const stillThere = (player: Player, objectId: number, position: Position): boole
 const cookAll = async (
     player: Player,
     food: Food,
-    rawId: number,
+    raw: string,
     source: CookingSource,
     lumbridge: boolean,
     where: { objectId: number; position: Position },
@@ -85,7 +86,7 @@ const cookAll = async (
         if (!stillThere(player, where.objectId, where.position)) {
             return;
         }
-        if (player.removeFirstItem(rawId) === -1) {
+        if (!take(player, [raw])) {
             player.sendMessage(`You don't have any more ${cookedName.toLowerCase()} to cook.`);
             return;
         }
@@ -97,19 +98,19 @@ const cookAll = async (
 
         const odds = cookingOdds(food, source, { lumbridge, gauntlets: player.equipment.has(gameId(COOKING_GAUNTLETS)) });
         if (cooks(player.skills.getLevel(Skill.COOKING), odds)) {
-            player.giveItem(gameId(food.cooked!));
+            give(player, [food.cooked!]);
             player.skills.addExp(Skill.COOKING, food.experience ?? 0);
             if (lines.cooked) {
                 player.sendMessage(lines.cooked);
             }
         } else if (food.burnt) {
-            player.giveItem(gameId(food.burnt));
+            give(player, [food.burnt]);
             if (lines.burnt) {
                 player.sendMessage(lines.burnt);
             }
         }
         if (food.also) {
-            player.giveItem(gameId(food.also));
+            give(player, [food.also]);
         }
     }
 };
@@ -144,7 +145,8 @@ export const useOnSource: itemOnObjectActionHandler = async ({ player, item, obj
 
     let amount = 1;
     let making = food;
-    const held = player.inventory.findAll(item.itemId).length;
+    // Of a stack, as raw swamp paste is, each one counts
+    const held = player.inventory.amount(item.itemId);
     const or = source === 'range' ? food.orOnRange : undefined;
     if (held > 1 || or) {
         const opened = player.tickQueue.currentTick;
@@ -165,7 +167,7 @@ export const useOnSource: itemOnObjectActionHandler = async ({ player, item, obj
             return;
         }
     }
-    await cookAll(player, making, item.itemId, source, lumbridge, { objectId: object.objectId, position }, amount);
+    await cookAll(player, making, key!, source, lumbridge, { objectId: object.objectId, position }, amount);
 };
 
 export default {

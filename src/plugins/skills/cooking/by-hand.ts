@@ -1,6 +1,8 @@
+import { gameId } from '@engine/config/item-keys';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 
 /** Two items that become a third in the hand. */
 export interface Recipe {
@@ -46,6 +48,10 @@ export const take = (player: Player, keys: string[]): boolean => {
     return true;
 };
 
+/** Gives one of each; what does not fit is put on the ground for the player. */
+export const give = (player: Player, keys: string[]): void =>
+    keys.forEach(key => giveOrDrop(player, { itemId: gameId(key), amount: 1 }));
+
 /** Makes one, and says so; false when the cook's level is too low or something is missing. */
 export const makeByHand = async (player: Player, recipe: Recipe): Promise<boolean> => {
     if (recipe.level !== undefined && player.skills.getLevel(Skill.COOKING) < recipe.level) {
@@ -59,7 +65,7 @@ export const makeByHand = async (player: Player, recipe: Recipe): Promise<boolea
     if (!take(player, recipe.use)) {
         return false;
     }
-    [recipe.makes, ...(recipe.alsoGives ?? [])].forEach(key => player.giveItem(key));
+    give(player, [recipe.makes, ...(recipe.alsoGives ?? [])]);
     if (recipe.experience) {
         player.skills.addExp(Skill.COOKING, recipe.experience);
     }

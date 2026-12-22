@@ -102,8 +102,8 @@ export class Kitchen {
     }
 
     /** Chooses how many of several to cook, a line of "How many would you like to cook?", this many ticks after it opens. */
-    public async cookMany(raw: string, amount: 'All' | '5', after = 1): Promise<void> {
-        await this.use(raw, 'range', 0);
+    public async cookMany(raw: string, amount: 'All' | '5', after = 1, on = 'range'): Promise<void> {
+        await this.use(raw, on, 0);
         for (let tick = 0; tick < 5 && !this.asking; tick++) {
             await this.time.advance(1);
         }
