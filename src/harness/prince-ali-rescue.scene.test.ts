@@ -286,6 +286,14 @@ describe('Prince Ali Rescue', () => {
         expect([held('rs:beer'), stage()]).toEqual([0, 40]);
     }, 180_000);
 
+    it('hears from Leela that it is time to tie Keli up', async () => {
+        await goTo(BY_LEELA);
+        const said = await talkTo('Leela');
+        expect(said).toContain("You're back. How are things going with that guard?");
+        expect(said).toContain('Go in and use some rope to tie Keli up.');
+        expect(stage()).toBe(40);
+    }, 120_000);
+
     it('will not unlock the door under Keli’s nose, and ties her up', async () => {
         await goTo(OUTSIDE_THE_CELL);
         await player.click((await prisonDoor()).ref, 'Open');

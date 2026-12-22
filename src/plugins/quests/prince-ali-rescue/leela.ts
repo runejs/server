@@ -26,7 +26,8 @@ import {
 /**
  * Leela, Osman's daughter and top spy, lurking near Draynor Village: 2004scape's leela.rs2. She hands over the key
  * Osman had made, checks the escape kit, and advises on the door guard. Her lines for the guard plans and for a player
- * who has tied Keli up are RuneScape Classic's (2004scape's notes say so), their moods guessed.
+ * who has tied Keli up are RuneScape Classic's (2004scape's notes say so), their moods guessed. With the guard drunk she
+ * has the OSRS wiki's lines from before the quest was rewritten in 2022 (Transcript:Prince Ali Rescue/Historical).
  */
 
 type Label = 'handKey' | 'help' | 'disguise' | 'needKey' | 'guards' | 'restEscape';
@@ -60,9 +61,11 @@ const help = (player: Player, npc: Npc, goTo: GoTo<Label>): DialogueTree => {
     }
     if (stage === Stage.guardDrunk) {
         return [
+            leela => [Mood.quiz, `You're back. How are things going with that guard?`],
+            player => [Mood.happy, `He's been dealt with.`],
             leela => [
                 Mood.neutral,
-                `Great! The guard is now harmless. Now you just need to use the rope on Keli to remove her. Then you can go in and give everything to the prince.`,
+                `Great! I think that means we're ready. Go in and use some rope to tie Keli up. Once she's dealt with, use the key to free the Prince. Don't forget to give him his disguise so the guards outside don't spot him.`,
             ],
         ];
     }
