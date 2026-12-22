@@ -114,6 +114,17 @@ describe('whether a click is answered', () => {
         expect(objectAnswer({ ...DOOR, objectId: 24 }, CONFIG, HERE, 'open')).toBe('quest');
     });
 
+    it('is not, past the first option, by a hook that names none and never looks at which was clicked', () => {
+        const deaf = { type: 'object_interaction', objectIds: 'rs:object/1530', walkTo: true, handler: () => undefined } as ActionHook;
+        withHooks([deaf]);
+        expect(objectAnswer(DOOR, CONFIG, HERE, 'craft-rune')).toBe('always');
+        expect(objectAnswer(DOOR, CONFIG, HERE, 'pray', false)).toBe('never');
+        withHooks([{ ...deaf, handler: ({ option }: { option: string }) => option } as ActionHook]);
+        expect(objectAnswer(DOOR, CONFIG, HERE, 'pray', false)).toBe('always');
+        // And the hooks are all there again
+        expect(objectAnswer(DOOR, CONFIG, HERE, 'craft-rune')).toBe('always');
+    });
+
     it("is asked of the NPC one shows as, by that one's key", () => {
         withHooks([{ type: 'npc_interaction', npcs: 'rs:reldo', options: 'talk-to', walkTo: true, handler } as ActionHook]);
         const multi = { key: 'rs:unnamed_647', name: null } as unknown as NpcDetails;
