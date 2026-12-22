@@ -48,6 +48,11 @@ const doubleDoors = [
         open: [11625, 11624],
     },
     {
+        // Lumbridge Castle's dining room (door.plugin.ts)
+        closed: [12349, 12350],
+        open: [1517, 1520],
+    },
+    {
         closed: [1508, 1506],
         open: [1511, 1507],
     },
@@ -195,6 +200,8 @@ export default {
                 'rs:object/14752',
                 'rs:object/14753',
                 'rs:object/14754',
+                'rs:object/12349',
+                'rs:object/12350',
                 'rs:object/11620',
                 'rs:object/11621',
                 'rs:object/11624',
