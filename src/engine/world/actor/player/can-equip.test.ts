@@ -39,6 +39,19 @@ describe('equipping an item above a level', () => {
         ]);
     });
 
+    it('goes by the real level, whatever a potion or a curse has made of it', () => {
+        const drained = {
+            ...at(40),
+            skills: { hasLevel: (_skill: string, wanted: number, real?: boolean) => (real ? 40 : 1) >= wanted },
+        };
+        const boosted = {
+            ...at(40),
+            skills: { hasLevel: (_skill: string, wanted: number, real?: boolean) => (real ? 40 : 99) >= wanted },
+        };
+        expect(Player.prototype.canEquipItem.call(drained, needing({ attack: 40 })).equipable).toBe(true);
+        expect(Player.prototype.canEquipItem.call(boosted, needing({ attack: 50 })).equipable).toBe(false);
+    });
+
     it("has a Slayer item's own line", () => {
         expect(told({ slayer: 60 })).toEqual(['You need a Slayer level of 60 to use that item.']);
         expect(told({ attack: 50, slayer: 55 })).toEqual(['You need a Slayer level of 55 and a Attack level of 50 to use that item.']);
