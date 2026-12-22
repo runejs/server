@@ -12,7 +12,8 @@ import { deactivateAllPrayers } from '@plugins/combat/prayer/prayers';
 /**
  * The Mage of Zamorak's Teleport into the Abyss, from the Wilderness north of Edgeville. The 435 cache gates it: the
  * mage there (2257) shows himself by varp 492, Jagex's `abyssal_miniquest`, and only at 4 as the one (2259) with a
- * Teleport option, so the Enter the Abyss miniquest opens it by setting that varp.
+ * Teleport option, so the Enter the Abyss miniquest opens it by setting that varp. Nothing spawns
+ * him until that miniquest is built: he stands at 3107, 3555 (OSRS wiki), wandering 5 tiles.
  *
  * The teleport is as OSRS recordings 1636 (twice) and 1693 have it: the mage casts Teleother with his incantation; two
  * ticks later it takes hold of the player; three after that they are in the Abyss, their prayer drained to nothing. They

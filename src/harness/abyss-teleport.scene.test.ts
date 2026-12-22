@@ -23,6 +23,8 @@ describe('the Mage of Zamorak in the Wilderness', () => {
     beforeAll(async () => {
         scene = await Scene.create({ seed: 67 });
         scene.placePlayer({ at: { x: 3107, y: 3553 }, skills: { prayer: 60 } });
+        // Nothing spawns him until Enter the Abyss is built, as his talk and his shop are that miniquest's
+        await scene.spawnNpc('rs:unnamed_2257', { x: 3107, y: 3555 }, 'SOUTH', { respawn: false });
         ({ player, time } = await scene.begin());
         await time.advance(2);
     }, 240_000);
