@@ -1,5 +1,5 @@
-import type { PlayerQuest, QuestVarpValue, QuestVarps } from '@engine/config/quest-config';
 import { gameId } from '@engine/config/item-keys';
+import type { PlayerQuest, QuestVarpValue, QuestVarps } from '@engine/config/quest-config';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Position } from '@engine/world/position';
 
@@ -96,13 +96,17 @@ export const setLevers = (player: Player, levers: number): void => {
 /** Whether the fountain's piranhas are poisoned (2004scape's `haunted_manor_fountain_poisoned`). */
 export const fountainPoisoned = (player: Player): boolean => player.getQuest(QUEST_ID).metadata.fountainPoisoned === true;
 
-/** Each lever up or down (varp 33), and each maze door shut or open by them (varp 668). */
+/** Draynor Manor's interdimensional rift (11355, 11354 when set). */
+const RIFT_VARBIT = 1766;
+/** Each lever up or down (varp 33), each maze door shut or open by them (varp 668), and the rift. */
 export const ernestVarps: QuestVarps = quest => {
     const levers = leversOf(quest);
     const values: QuestVarpValue[] = LEVERS.map((lever, bit) => ({ varbit: LEVER_VARBIT + bit, value: isDown(levers, lever) ? 1 : 0 }));
     for (const [bit, door] of DOORS.entries()) {
         values.push({ varbit: DOOR_VARBIT + bit, value: doorOpens(door.id, levers) ? 1 : 0 });
     }
+    // The rift in his portal machine, seen and entered once Ernest is himself again (2009scape sets it with the quest)
+    values.push({ varbit: RIFT_VARBIT, value: quest.complete ? 1 : 0 });
     return values;
 };
 

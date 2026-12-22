@@ -429,7 +429,8 @@ const masterNpcs = slayerMasterIds().map(id => slayerMaster(id)!.npc);
 export default {
     pluginId: 'rs:slayer_masters',
     hooks: [
-        { type: 'npc_interaction', npcs: masterNpcs, options: 'talk-to', walkTo: true, handler: talk },
+        // A quest that speaks through a master answers alone
+        { type: 'npc_interaction', npcs: masterNpcs, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talk },
         { type: 'npc_interaction', npcs: masterNpcs, options: 'trade', walkTo: true, handler: trade },
         { type: 'combat_hit', targets: 'npc', npcs: slayerNpcKeys(), handler: struck },
         { type: 'npc_dying', npcs: slayerNpcKeys(), handler: kill },

@@ -322,7 +322,7 @@
         "Kalrag (level 89): drops": ["rs:kalrag"],
         "Khazard Ogre (level 63): drops": ["rs:khazard_ogre"],
         "Khazard Scorpion (level 44): drops": ["rs:khazard_scorpion"],
-        "Killerwatt (level 55): fight": ["rs:killerwatt:3202"],
+        "Killerwatt (level 55): attackAnimation": ["rs:killerwatt:3202"],
         "King Scorpion (level 32): drops": ["rs:king_scorpion"],
         "Kraka (level 91): fight": ["rs:kraka"],
         "Kurask (level 106): examine": ["rs:kurask","rs:kurask:1609"],

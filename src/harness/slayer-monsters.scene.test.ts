@@ -176,4 +176,118 @@ describe('Slayer monsters', () => {
         self().equipment.set(9, { itemId: id('rs:slayer_gloves:6720'), amount: 1 });
         expect(await struckBy('rs:fever_spider')).toBeLessThanOrEqual(4);
     });
+
+    it('breathes ice on a player beside it: a tenth of the harm behind an elemental shield, and now and then it holds them', async () => {
+        const { turnOn } = await import('@plugins/combat/core/turn-on');
+        self().inventory.clear();
+        self().equipment.set(9, null);
+        const at = new Position(self().position.x + 1, self().position.y, 0);
+        const wyvern = await scene.world.spawnNpc('rs:skeletal_wyvern', at, 'WEST', 0, self().instance, { respawn: false });
+        const seen: { tick: number; animation: number }[] = [];
+        const animate = wyvern.playAnimation.bind(wyvern);
+        wyvern.playAnimation = animation => {
+            seen.push({ tick: scene.world.currentTick, animation: Number(typeof animation === 'number' ? animation : animation?.id) });
+            animate(animation);
+        };
+        const graphics = jest.spyOn(self(), 'playGraphics');
+        const freeze = jest.spyOn(self(), 'freeze');
+
+        const breaths = async (count: number): Promise<number[]> => {
+            const taken: number[] = [];
+            for (let tick = 0; tick < 600 && taken.length < count; tick++) {
+                self().skills.setLevel('hitpoints', 80);
+                turnOn(wyvern, self());
+                const before = seen.filter(each => each.animation === 2988).length;
+                await time.advance(1);
+                if (seen.filter(each => each.animation === 2988).length > before) {
+                    self().skills.setLevel('hitpoints', 80);
+                    await time.advance(1);
+                    taken.push(80 - self().skills.hitpoints.level);
+                }
+            }
+            return taken;
+        };
+        const bare = await breaths(16);
+        self().equipment.set(5, { itemId: id('rs:elemental_shield'), amount: 1 });
+        const shielded = await breaths(16);
+        wyvern.despawn();
+
+        expect([bare.length, shielded.length]).toEqual([16, 16]);
+        expect(Math.max(...bare)).toBeGreaterThan(20);
+        expect(Math.max(...bare)).toBeLessThanOrEqual(54);
+        expect(Math.max(...shielded)).toBeLessThanOrEqual(10);
+        // Its impact with every breath, and with no iceball
+        expect(graphics.mock.calls.filter(([graphic]) => typeof graphic === 'object' && graphic.id === 502)).toHaveLength(32);
+        expect(freeze).toHaveBeenCalledWith(12);
+        expect(freeze.mock.calls.length).toBeLessThan(20);
+    });
+
+    it("has a cave horror on every tile of Mos Le'Harmless Cave the game gives it, each with room to stand", async () => {
+        const spawns = (await import('../../data/config/npc-spawns/mosleharmless/cave-horrors.json')).default;
+        const { activeWorld } = await import('@engine/world');
+        expect(spawns).toHaveLength(70);
+        const shut = spawns.filter(({ spawn_x: x, spawn_y: y }) =>
+            [0, 1].some(dx => [0, 1].some(dy => activeWorld.chunkManager.getTile(new Position(x + dx, y + dy, 0))?.blocked)),
+        );
+        expect(shut).toEqual([]);
+    });
+
+    describe("the killerwatts' plane", () => {
+        const RIFT = 'object:11355@3110,3362';
+
+        it('has no rift to enter before Ernest is himself again', async () => {
+            self().teleport(new Position(3110, 3364, 2));
+            await time.advance(4);
+            const menu = await player.menuFor(RIFT).catch(() => null);
+            expect(menu?.options ?? []).not.toContain('Enter');
+        });
+
+        it('lies through the rift, past two warnings for a player without boots', async () => {
+            self().setQuestProgress('rs:ernest_the_chicken', 'complete');
+            await time.advance(3);
+            self().interfaceState.closeAllSlots();
+            const { Conversation } = await import('./util/conversation');
+            await clickInView(player, time, RIFT, 'Enter');
+            const said = (
+                await new Conversation(player, time).through(
+                    ['Yes I still want to go in.', "Thanks for the warning, but I'm not scared of any monster."],
+                    120,
+                )
+            ).join(' ');
+            expect(said).toContain('there are flashing lights and strobe effects on the other side');
+            expect(said).toContain("Ok. Just don't say I didn't warn you");
+            await time.advance(2);
+            expect(self().position).toMatchObject({ x: 2677, y: 5215, level: 2 });
+        });
+
+        it('has a ball that turns on whoever strikes it, and shocks one without boots', async () => {
+            // Out on the plane: the portal home fills the tiles to the east
+            const at = new Position(self().position.x - 1, self().position.y, 2);
+            const ball = await scene.world.spawnNpc('rs:killerwatt:3202', at, 'WEST', 0, self().instance, { respawn: false });
+            const shocked = jest.spyOn(self(), 'playAnimation');
+            await time.advance(2);
+            await clickInView(player, time, ref(ball), 'Attack');
+            for (let tick = 0; tick < 12 && ball.key !== 'rs:killerwatt'; tick++) {
+                await time.advance(1);
+            }
+            expect(ball.key).toBe('rs:killerwatt');
+            let most = 0;
+            for (let tick = 0; tick < 200 && most <= 8; tick++) {
+                ball.skills.setLevel('hitpoints', 51);
+                self().skills.setLevel('hitpoints', 80);
+                await time.advance(1);
+                most = Math.max(most, 80 - self().skills.hitpoints.level);
+            }
+            expect(most).toBeGreaterThan(8);
+            expect(shocked.mock.calls.some(([animation]) => animation === 3170)).toBe(true);
+
+            // Left alone, it is a ball again
+            self().teleport(new Position(3110, 3363, 2));
+            for (let tick = 0; tick < 20 && ball.key !== 'rs:killerwatt:3202'; tick++) {
+                await time.advance(1);
+            }
+            expect(ball.key).toBe('rs:killerwatt:3202');
+            ball.despawn();
+        });
+    });
 });
