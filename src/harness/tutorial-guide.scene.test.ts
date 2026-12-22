@@ -13,6 +13,8 @@ import { clickInView } from './util/click-in-view';
 const LOGOUT_TAB = 10;
 const SETTINGS_TAB = 11;
 const INSTRUCTIONS = 372;
+const SCROLLING_INSTRUCTIONS = 421;
+const PROGRESS_BAR = 371;
 
 const boot = async (seed: number, tutorialOn: boolean, newPlayer: boolean) => {
     const scene = await Scene.create({ seed });
@@ -35,6 +37,11 @@ describe("Tutorial Island: the RuneScape Guide's house", () => {
             .filter(widget => widget.visible && widget.text)
             .map(widget => widget.text)
             .join(' ');
+    const talkToGuide = async (): Promise<string> => {
+        const guide = (await player.look(10)).entities.find(entity => entity.type === 'npc' && entity.name === 'RuneScape Guide')!;
+        await clickInView(player, time, guide.ref, 'Talk-to');
+        return talkThrough(player, time, [], 80);
+    };
     const openDoor = async (): Promise<string> => {
         const door = (await player.look(12)).entities.find(
             entity => entity.type === 'object' && entity.name === 'Door' && entity.at.x === 3098 && entity.at.y === 3107,
@@ -51,19 +58,19 @@ describe("Tutorial Island: the RuneScape Guide's house", () => {
         await scene.destroy();
     });
 
-    it('starts a new character in the house with nothing, designing how they look, with two tabs', async () => {
+    it('starts a new character in the house with nothing, designing how they look, with one tab', async () => {
         expect([self().position.x, self().position.y]).toEqual([3094, 3106]);
         expect([...self().inventory.items, ...self().equipment.items, ...self().bank.items].filter(Boolean)).toEqual([]);
         const { interfaces } = await player.interfaces();
         expect(interfaces.screen).toBe(269);
-        expect(interfaces.tabs.map((widget, tab) => (widget === -1 ? -1 : tab)).filter(tab => tab !== -1)).toEqual([
-            LOGOUT_TAB,
-            SETTINGS_TAB,
-        ]);
+        expect(interfaces.tabs.map((widget, tab) => (widget === -1 ? -1 : tab)).filter(tab => tab !== -1)).toEqual([LOGOUT_TAB]);
+        // Already up behind the design screen, as on film
+        expect(interfaces.dialogue).toBe(INSTRUCTIONS);
         self().interfaceState.closeAllSlots();
         await time.advance(2);
         expect((await player.interfaces()).interfaces.dialogue).toBe(INSTRUCTIONS);
-        expect(await instructions()).toContain("on the 'RuneScape Guide' in this room.");
+        expect(await instructions()).toContain('RuneScape Guide in this room. He is indicated by a flashing');
+        expect(self().interfaceState.screenOverlayWidget).toBe(PROGRESS_BAR);
     });
 
     it('keeps the door shut until the Guide has been spoken to', async () => {
@@ -74,17 +81,28 @@ describe("Tutorial Island: the RuneScape Guide's house", () => {
         expect(await instructions()).toContain('Getting started');
     });
 
-    it('has the Guide welcome the player and send them to the door, which now opens', async () => {
-        const guide = (await player.look(10)).entities.find(entity => entity.type === 'npc' && entity.name === 'RuneScape Guide')!;
-        await clickInView(player, time, guide.ref, 'Talk-to');
-        const said = await talkThrough(player, time, [], 60);
+    it('has the Guide welcome the player and teach the settings tab', async () => {
+        const said = await talkToGuide();
         expect(said).toContain('My job is to welcome all new visitors. So welcome!');
+        expect(said).toContain('You will notice a flashing icon of a spanner');
+        expect(await instructions()).toContain('Please click on the flashing spanner icon');
+        expect((await player.interfaces()).interfaces.tabs[SETTINGS_TAB]).not.toBe(-1);
+        await player.openTab(SETTINGS_TAB);
+        // The client tells of the click as it redraws the tabs, a tick or two on
+        await time.advance(4);
+        expect((await player.interfaces()).interfaces.dialogue).toBe(SCROLLING_INSTRUCTIONS);
+        expect(await instructions()).toContain('On the side panel, you can now see a variety of options');
+    });
+
+    it('has him send the player to the door, which now opens', async () => {
+        const said = await talkToGuide();
+        expect(said).toContain("I'm glad you're making progress!");
         expect(said).toContain('speak to your first instructor!');
         expect(await instructions()).toContain('Interacting with scenery');
         await openDoor();
         await time.advance(3);
         expect(self().position.x).toBeGreaterThanOrEqual(3098);
-        expect(await instructions()).toContain('Talk to the survival expert by the pond');
+        expect(await instructions()).toContain('Talk to the Survival Expert by');
     });
 
     it('comes back from under a level-up message, which "Click here to continue" takes away', async () => {

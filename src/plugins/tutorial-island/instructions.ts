@@ -1,5 +1,4 @@
 import { widgets } from '@engine/config/config-handler';
-import { wrapText } from '@engine/util/strings';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { defaultPlayerTabWidgets } from '@engine/world/actor/player/player';
@@ -8,12 +7,11 @@ import { Subject } from 'rxjs';
 import { take } from 'rxjs/operators';
 import { Step, saveTutorialStep, tutorialStep } from './progress';
 
-/** The tutorial's box in the chat area: a blue title and four lines (tutorial_text in Lost City, 372 in the 435 cache). */
-const INSTRUCTIONS = 372;
-const LINES = 4;
-/** Lost City's split_init for it, checked there against a video of 24 Sep 2006: 450 pixels of q8_full. */
-const LINE_WIDTH = 450;
-const LINE_FONT = 'q8_full';
+/**
+ * The tutorial's box in the chat area: a blue title over up to four lines (372), or up to eleven that scroll (421).
+ */
+const PLAIN = { widget: 372, lines: 4 };
+const SCROLLING = { widget: 421, lines: 11 };
 
 /** Where on its tile a hint arrow stands: the client's packet types (Lost City's hint.constant). */
 const HINT_SIDE = { centre: 2, west: 3, east: 4, south: 5, north: 6 } as const;
@@ -22,7 +20,8 @@ type Hint = { npc: string; nearest?: [number, number] } | { at: [number, number]
 
 interface Instruction {
     title: string;
-    text: string;
+    /** Broken where the game broke them; the tutorial's lines were broken by hand. */
+    lines: string[];
     hint?: Hint;
     /** The new side tab that flashes until the player opens it. */
     flashes?: keyof typeof TAUGHT_TABS;
@@ -30,79 +29,177 @@ interface Instruction {
 
 /** The side tabs as they are taught: the client's place for each, what it shows, and the step it comes with. */
 const TAUGHT_TABS = {
+    settings: { tab: 11, widget: widgets.settingsTab, from: Step.openSettings },
     inventory: { tab: 3, widget: widgets.inventory.widgetId, from: Step.viewInventory },
     skills: { tab: 1, widget: widgets.skillsTab, from: Step.openSkills },
 };
 
-/** What each step shows (Lost City 377's tut_chatbox_steps.rs2); a line break is Jagex's own, the rest wraps. */
+/**
+ * What each step shows, word for word and line for line from videos of the time (research/TUTORIAL-2006.md): O, uploaded
+ * 10 Oct 2006, for all it covers, and A, 9 Apr 2007, from the shrimp on. The tutorial was rewritten between 24 Sep and
+ * 10 Oct 2006, so Lost City's texts, from before, are not these. The arrows are Lost City 377's, and on film where it
+ * shows them.
+ */
 const INSTRUCTIONS_BY_STEP: Record<number, Instruction> = {
     [Step.start]: {
         title: 'Getting started',
-        text: `To start the tutorial use your left mouse-button to click\non the 'RuneScape Guide' in this room. He is indicated\nby a flashing yellow arrow above his head. If you can't\nsee him, use your keyboard's arrow keys to rotate the view.`,
+        lines: [
+            `To start the tutorial use your left mouse button to click on the`,
+            `RuneScape Guide in this room. He is indicated by a flashing`,
+            `yellow arrow above his head. If you can't see him, use your`,
+            `keyboard's arrow keys to rotate the view.`,
+        ],
+        hint: { npc: 'rs:runescape_guide' },
+    },
+    [Step.openSettings]: {
+        title: '',
+        lines: [
+            `Player controls`,
+            `Please click on the flashing spanner icon found at the bottom`,
+            `right of your screen. This will display your player controls.`,
+        ],
+        flashes: 'settings',
+    },
+    [Step.settingsOpened]: {
+        title: 'Player controls',
+        lines: [
+            `On the side panel, you can now see a variety of options from`,
+            `changing the brightness of the screen and the volume of`,
+            `music, to selecting whether your player should accept help`,
+            `from other players. Don't worry about these too much for now,`,
+            // UNVERIFIED (NS-68): below the fold on film. These two are 2009scape's end of the same box, of the 2009 game. A
+            // video where the player scrolls it would settle it.
+            `they will become easier as you explore the game. Talk to the`,
+            `RuneScape Guide to continue.`,
+        ],
         hint: { npc: 'rs:runescape_guide' },
     },
     [Step.interactWithScenery]: {
         title: 'Interacting with scenery',
-        text: `You can interact with many items of scenery by simply clicking\non them. Right clicking will also give more options. Try it with the things in this room, then click on the door indicated with the yellow arrow to go through to the next instructor.`,
+        lines: [
+            `You can interact with many items of scenery by simply clicking`,
+            `on them. Right clicking will also give more options. Feel free to`,
+            `try it with the things in this room, then click on the door`,
+            `indicated with the yellow arrow to go through to the next`,
+            // UNVERIFIED (NS-68): below the fold on film. A video of September 2006, before the rewrite, ends the same
+            // sentence so. One of October's where it is scrolled would settle it.
+            `instructor.`,
+        ],
         hint: { at: [3098, 3107], side: 'west', height: 128 },
     },
     [Step.movingAround]: {
         title: 'Moving around',
-        text: `Follow the path to find the next instructor. Clicking on the\nground will walk you to that point. Talk to the survival expert by\nthe pond to continue the tutorial. Remember you can rotate\nthe view by pressing the arrow keys.`,
+        lines: [
+            `Follow the path to find the next instructor. Clicking on the`,
+            `ground will walk you to that point. Talk to the Survival Expert by`,
+            `the pond to continue the tutorial. Remember you can rotate`,
+            `the view by pressing the arrow keys.`,
+        ],
         hint: { npc: 'rs:survival_expert' },
     },
     [Step.viewInventory]: {
         title: 'Viewing the items that you were given.',
-        text: `Click on the flashing backpack icon to the right side of the main window to view your inventory. Your inventory is a list of everything you have in your backpack.`,
+        lines: [
+            `Click on the flashing backpack icon to the right hand side of`,
+            `the main window to view your inventory. Your inventory is a list`,
+            `of everything you have in your backpack.`,
+        ],
         flashes: 'inventory',
     },
     [Step.cutTree]: {
         title: 'Cut down a tree',
-        text: `You can click on the backpack icon at any time to view\nthe items you currently have in your inventory. You will see that you now have an axe in your inventory. Use this to get some logs by clicking on the indicated tree.`,
+        lines: [
+            `You can click on the backpack icon at any time to view the`,
+            `items that you currently have in your inventory. You will see`,
+            `that you now have an axe in your inventory. Use this to get`,
+            `some logs by clicking on one of the trees in the area.`,
+        ],
         hint: { at: [3100, 3095], side: 'west', height: 175 },
     },
     [Step.buildFire]: {
-        title: 'Building a fire',
-        text: `Well done - you managed to cut some logs from the tree! Next, use the tinderbox in your inventory to light the logs.\na) First click on the tinderbox to use it.\nb) Then click on the logs in your inventory to light them.`,
+        title: 'Making a fire',
+        lines: [
+            `Well done! You managed to cut some logs from the tree! Next,`,
+            `use the tinderbox in your inventory to light the logs.`,
+            `First click on the tinderbox to 'use' it.`,
+            `Then click on the logs in your inventory to light them.`,
+        ],
     },
     [Step.openSkills]: {
         title: '',
-        text: `You gained some experience.\nClick on the flashing bar graph icon near the inventory button\nto see your skill abilities.`,
+        lines: [
+            `You gained some experience.`,
+            `Click on the flashing bar graph icon near the inventory button`,
+            `to see your skill stats.`,
+        ],
         flashes: 'skills',
     },
     [Step.viewSkills]: {
-        title: 'These are your stats.',
-        text: `Here you will see how good your skills are. As you move your\nmouse over any of the icons in this panel, you can see the exact amount of experience you have and how much is needed to get to the next level. Speak to Bryanna to continue.`,
+        title: 'Your skill stats.',
+        lines: [
+            `Here you will see how good your skills are. As you move your`,
+            `mouse over any of the icons in this panel, the small yellow`,
+            `popup box will show you the exact amount of experience you`,
+            `have and how much is needed to get to the next level. Speak to`,
+            // UNVERIFIED (NS-68): below the fold on film. Lost City's box, from before the rewrite, ends "Speak to Bryanna to
+            // continue"; the rewritten boxes call her the Survival Expert. A video where it is scrolled would settle it.
+            `the Survival Expert to continue.`,
+        ],
         hint: { npc: 'rs:survival_expert' },
     },
     [Step.catchShrimp]: {
+        // UNVERIFIED (NS-68): on no still of the rewritten tutorial; Lost City's, from before it. A video would settle it.
         title: 'Catch some Shrimp.',
-        text: `Click on the fishing spot, indicated by the flashing arrow.\nRemember you can check your inventory by clicking the\nbackpack icon.`,
+        lines: [
+            `Click on the fishing spot, indicated by the flashing arrow.`,
+            `Remember you can check your inventory by clicking the`,
+            `backpack icon.`,
+        ],
         hint: { npc: 'rs:fishing_spot:952', nearest: [3101, 3092] },
     },
     [Step.cookShrimp]: {
         title: 'Cooking your shrimp.',
-        text: `Now you have caught some shrimp let's cook it. First light a\nfire: Chop down a tree and then use the tinderbox on the logs.\nIf you've lost your axe or tinderbox Brynna will give you\nanother.`,
+        lines: [
+            `Now you have caught some shrimp, let's cook it. First light a`,
+            `fire: chop down a tree and then use the tinderbox on the logs.`,
+            `If you've lost your axe or tinderbox Brynna will give you`,
+            `another.`,
+        ],
     },
     [Step.burntShrimp]: {
         title: 'Burning your shrimp.',
-        text: `You have just burnt your first shrimp. This is normal. As you\nget more experience in cooking you will burn stuff less. Let's\ntry cooking, without burning it this time. First catch some\nshrimp, then use them on a fire.`,
+        lines: [
+            `You have just burnt your first shrimp. This is normal. As you`,
+            `get more experience in Cooking, you will burn stuff less often.`,
+            `Let's try cooking without burning it this time. First catch some`,
+            `more shrimp, then use them on a fire.`,
+        ],
     },
     [Step.survivalDone]: {
         title: `Well done, you've just cooked your first RuneScape meal.`,
-        text: `If you'd like a recap on anything you've learned so far speak\nto Brynna. You can now move onto the next instructor. Follow the path and click on the gate shown. Remember you can move\nthe camera with the arrow keys.`,
+        lines: [
+            `If you'd like a recap on anything you've learnt so far, speak to`,
+            `the Survival Expert. You can now move on to the next`,
+            `instructor. Click on the gate shown and follow the path.`,
+            `Remember, you can move the camera with the arrow keys.`,
+        ],
         hint: { at: [3089, 3092], side: 'east', height: 100 },
     },
     [Step.findChef]: {
         title: 'Find your next instructor.',
-        text: `Follow the path until you get to the door with the yellow arrow\nabove it. Click on the door to open it. Notice the mini-map in\nthe top right, this shows a top down view of the area around\nyou. This can also be used for navigation.`,
+        lines: [
+            `Follow the path until you get to the door with the yellow arrow`,
+            `above it. Click on the door to open it. Notice the mini-map in`,
+            `the top right; this shows a top down view of the area around`,
+            `you. This can also be used for navigation.`,
+        ],
         hint: { at: [3078, 3084], side: 'east', height: 150 },
     },
 };
 INSTRUCTIONS_BY_STEP[Step.designedCharacter] = INSTRUCTIONS_BY_STEP[Step.start];
 
-/** The side tabs a player has from the first step on: the rest come as they are taught. */
-const FIRST_TABS: number[] = [widgets.logoutTab, widgets.settingsTab];
+/** The side tab a player has from the first step on: the rest come as they are taught. */
+const FIRST_TABS: number[] = [widgets.logoutTab];
 
 const showHint = (player: Player, hint?: Hint): void => {
     player.outgoingPackets.hideHintIcon();
@@ -124,17 +221,44 @@ const showHint = (player: Player, hint?: Hint): void => {
 };
 
 /** Puts words in the tutorial's box, under any dialogue. */
-export const showInstruction = (player: Player, title: string, text: string): void => {
-    const lines = wrapText(text, LINE_WIDTH, LINE_FONT);
-    if (lines.length > LINES) {
-        throw new Error(`The tutorial's "${title}" runs to ${lines.length} lines; the box holds ${LINES}.`);
-    }
-    player.interfaceState.openChatOverlayWidget(INSTRUCTIONS, () => {
-        player.outgoingPackets.updateWidgetString(INSTRUCTIONS, 0, title);
-        for (let line = 0; line < LINES; line++) {
-            player.outgoingPackets.updateWidgetString(INSTRUCTIONS, line + 1, lines[line] ?? '');
+export const showInstruction = (player: Player, title: string, lines: string[]): void => {
+    const box = lines.length > PLAIN.lines ? SCROLLING : PLAIN;
+    player.interfaceState.openChatOverlayWidget(box.widget, () => {
+        // The title is the first of the lines in both
+        const first = box === PLAIN ? 0 : 1;
+        player.outgoingPackets.updateWidgetString(box.widget, first, title);
+        for (let line = 0; line < box.lines; line++) {
+            player.outgoingPackets.updateWidgetString(box.widget, first + 1 + line, lines[line] ?? '');
         }
     });
+};
+
+/**
+ * "Tutorial Island Progress", along the bottom of the game screen (371): twenty segments, each lit once the varp passes
+ * its number. How many are lit from each step on is read off the videos' stills, segment by segment: none in the Guide's
+ * house, one from his door to the stats, two from the net.
+ */
+const PROGRESS_BAR = 371;
+const PROGRESS_VARP = 406;
+/** Its other half, an arrow over "Please follow the instructions below", which no video shows. */
+const PROGRESS_PROMPT = 24;
+const SEGMENTS_FROM: [step: number, lit: number][] = [
+    [Step.movingAround, 1],
+    [Step.catchShrimp, 2],
+    // UNVERIFIED (MT-5): the third is lit somewhere between the net (two) and the dough (four), on no still. A video of
+    // October 2006 or later from the shrimp to the chef would settle it.
+    [Step.burntShrimp, 3],
+];
+
+const showProgress = (player: Player, step: number): void => {
+    const lit = SEGMENTS_FROM.filter(([from]) => step >= from).pop()?.[1] ?? 0;
+    player.outgoingPackets.updateClientConfig(PROGRESS_VARP, lit + 1);
+};
+
+/** Puts the progress bar up, for a player who logs in to the tutorial. */
+export const openProgressBar = (player: Player): void => {
+    player.interfaceState.openScreenOverlayWidget(PROGRESS_BAR);
+    player.outgoingPackets.toggleWidgetVisibility(PROGRESS_BAR, PROGRESS_PROMPT, true);
 };
 
 /** What opening a flashing tab leads to, by the step it flashes at. */
@@ -163,7 +287,8 @@ export const showTutorialStep = (player: Player): void => {
     if (!instruction) {
         return;
     }
-    showInstruction(player, instruction.title, instruction.text);
+    showInstruction(player, instruction.title, instruction.lines);
+    showProgress(player, step);
     showHint(player, instruction.hint);
     if (instruction.flashes) {
         const { tab, widget } = TAUGHT_TABS[instruction.flashes];

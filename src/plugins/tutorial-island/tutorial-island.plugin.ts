@@ -10,7 +10,7 @@ import { defaultPlayerTabWidgets } from '@engine/world/actor/player/player';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import { serverConfig } from '@server/game/game-server';
 import { startsOnTutorialIsland } from '@server/game/game-server-config';
-import { goToTutorialStep, showTutorialStep, showTutorialTabs } from './instructions';
+import { goToTutorialStep, openProgressBar, showTutorialStep, showTutorialTabs } from './instructions';
 import { Step, inTutorial, saveTutorialStep, tutorialStep } from './progress';
 import { talkToRunescapeGuide } from './runescape-guide';
 import { AXE, NET, TINDERBOX, talkToSurvivalExpert } from './survival-expert';
@@ -31,9 +31,10 @@ import {
 } from './survival-tasks';
 
 /**
- * Tutorial Island, from Lost City 377's scripts/tutorial, RuneVillage's and RuneHQ's guides of 2005 and the RuneScape
- * Wiki's page of 18 Nov 2006 (plans: server/review/tutorial-island.md). A character made
- * while `newPlayerStart` is `tutorial` starts here with nothing (player.ts), and is in the tutorial until they leave.
+ * Tutorial Island as it was from October 2006 on: its texts from videos of the time (research/TUTORIAL-2006.md), its
+ * workings from Lost City 377's scripts/tutorial, the order of it all from RuneVillage's and RuneHQ's guides of 2005 and
+ * the RuneScape Wiki's page of 18 Nov 2006 (plans: server/review/tutorial-island.md). A character made while
+ * `newPlayerStart` is `tutorial` starts here with nothing (player.ts), and is in the tutorial until they leave.
  */
 const GUIDE_DOOR = 'rs:object/3014';
 /** The leaf the door swings open to (newbie_door1's next_loc_stage). */
@@ -58,6 +59,7 @@ const onLogin: playerInitActionHandler = ({ player }) => {
         return;
     }
     showTutorialTabs(player);
+    openProgressBar(player);
     showTutorialStep(player);
     if (tutorialStep(player) === Step.start) {
         void designCharacter(player);

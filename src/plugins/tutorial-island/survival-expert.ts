@@ -6,22 +6,20 @@ import { goToTutorialStep, whenTabOpened } from './instructions';
 import { Step, tutorialStep } from './progress';
 
 /**
- * Brynna, the Survival Expert, by the pond on Tutorial Island: Lost City 377's survival_guide.rs2, moods and all. Her
- * boxes of items are laid out as on RuneVillage's screenshots of 2005, which the script cites.
+ * Brynna, the Survival Expert, by the pond on Tutorial Island. Her first two lines and her boxes of items are word for
+ * word from a video uploaded 10 Oct 2006 (research/TUTORIAL-2006.md); the faces are Lost City 377's survival_guide.rs2's.
  */
+// UNVERIFIED (MT-7): what she says out of turn, gives back and goes over again is on no video. It is Lost City's, whose
+// other lines for her are from before the tutorial was rewritten in October 2006. A video of it would settle it.
 export const AXE = 'rs:bronze_axe';
 export const TINDERBOX = 'rs:tinderbox';
 export const NET = 'rs:small_fishing_net';
 
-const blue = (text: string): string => `<col=0000ff>${text}</col>`;
+const blue = (text: string): string => `<col=000080>${text}</col>`;
 const has = (player: Player, item: string): boolean => player.inventory.has(item) || player.equipment.has(item);
 
-const AXE_AND_TINDERBOX = items => [
-    TINDERBOX,
-    AXE,
-    `The Survival Guide gives you a\n${blue('Tinderbox')}\nand a\n${blue('Bronze Hatchet!')}`,
-];
-const NET_BOX = item => [NET, `The Survival Guide gives you a\n${blue('Net!')}`];
+const AXE_AND_TINDERBOX = items => [TINDERBOX, AXE, `The Survival Guide gives you a ${blue('tinderbox')} and a ${blue('bronze axe')}!`];
+const NET_BOX = item => [NET, `The Survival Guide gives you a ${blue('net')}!`];
 
 /** Gives back what the player has lost, and says so. */
 const replaceItems = (player: Player): DialogueTree => {
@@ -37,9 +35,9 @@ const replaceItems = (player: Player): DialogueTree => {
     if (axe && tinderbox) {
         boxes.push(AXE_AND_TINDERBOX);
     } else if (axe) {
-        boxes.push(item => [AXE, `The Survival Guide gives you a\n${blue('Bronze Hatchet!')}`]);
+        boxes.push(item => [AXE, `The Survival Guide gives you a ${blue('bronze axe')}!`]);
     } else if (tinderbox) {
-        boxes.push(item => [TINDERBOX, `The Survival Guide gives you a\n${blue('Tinderbox!')}`]);
+        boxes.push(item => [TINDERBOX, `The Survival Guide gives you a ${blue('tinderbox')}!`]);
     }
     if (tutorialStep(player)! > Step.openSkills && !has(player, NET)) {
         player.giveItem(NET);
@@ -148,7 +146,7 @@ export const talkToSurvivalExpert: npcInteractionActionHandler = async ({ player
         const finished = await dialogue(participants, [
             expert => [
                 Mood.neutral,
-                `Hello there newcomer. My name is Brynna. My job is to teach you a few survival tips and tricks. First off we're going to start with the most basic survival skill of all; making a fire.`,
+                `Hello there, newcomer. My name is Brynna. My job is to teach you a few survival tips and tricks. First off we're going to start with the most basic survival skill of all: making a fire.`,
             ],
             AXE_AND_TINDERBOX,
         ]);
@@ -166,7 +164,7 @@ export const talkToSurvivalExpert: npcInteractionActionHandler = async ({ player
         const finished = await dialogue(participants, [
             expert => [
                 Mood.neutral,
-                `There's nothing like a good fire to warm the bones. Next thing is getting food in our bellies. We'll need something to cook. There are shrimp in the pond there. So let's catch and cook some.`,
+                `Well done! Next we need to get some food in our bellies. We'll need something to cook. There are shrimp in the pond there, so let's catch and cook some.`,
             ],
         ]);
         if (finished) {

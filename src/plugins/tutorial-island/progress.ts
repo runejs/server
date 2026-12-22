@@ -7,6 +7,8 @@ import type { Player } from '@engine/world/actor/player/player';
 export const Step = {
     start: 0,
     designedCharacter: 1,
+    openSettings: 2,
+    settingsOpened: 3,
     interactWithScenery: 4,
     movingAround: 10,
     viewInventory: 20,

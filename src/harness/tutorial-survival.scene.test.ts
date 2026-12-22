@@ -13,6 +13,7 @@ import { clickInView } from './util/click-in-view';
  */
 const INVENTORY = 3;
 const SKILLS = 1;
+const PROGRESS_VARP = 406;
 
 describe('Tutorial Island: the Survival Expert', () => {
     let scene: Scene;
@@ -74,6 +75,9 @@ describe('Tutorial Island: the Survival Expert', () => {
         await time.advance(1);
     };
 
+    /** How many of the progress bar's segments the client shows lit: the nth is once the varp is past n. */
+    const progress = async (): Promise<number> => (await player.varp(PROGRESS_VARP)).value - 1;
+
     beforeAll(async () => {
         scene = await Scene.create({ seed: 93, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at: { x: 3102, y: 3097 } });
@@ -92,7 +96,7 @@ describe('Tutorial Island: the Survival Expert', () => {
         expect((await tabs())[INVENTORY]).toBe(-1);
         const said = await talk();
         expect(said).toContain('My name is Brynna.');
-        expect(said).toContain('Bronze Hatchet!');
+        expect(said).toContain('The Survival Guide gives you a');
         expect((await tabs())[INVENTORY]).not.toBe(-1);
         expect(await instructions()).toContain('Click on the flashing backpack icon');
         await player.openTab(INVENTORY);
@@ -100,11 +104,12 @@ describe('Tutorial Island: the Survival Expert', () => {
         await time.advance(4);
         expect([held('rs:bronze_axe'), held('rs:tinderbox')]).toEqual([1, 1]);
         expect(await instructions()).toContain('Cut down a tree');
+        expect(await progress()).toBe(1);
     });
 
     it('has the player fell a tree and light a fire, and teaches the stats', async () => {
         expect(await chop()).toContain('You get some logs.');
-        expect(await instructions()).toContain('Building a fire');
+        expect(await instructions()).toContain('Making a fire');
         await light();
         expect((await find('Fire')).id).toBe(3038);
         expect((await tabs())[SKILLS]).not.toBe(-1);
@@ -112,13 +117,14 @@ describe('Tutorial Island: the Survival Expert', () => {
         await player.openTab(SKILLS);
         // The client tells of the click as it redraws the tabs, a tick or two on
         await time.advance(4);
-        expect(await instructions()).toContain('These are your stats.');
+        expect(await instructions()).toContain('Your skill stats.');
         expect([self().skills.woodcutting.exp, self().skills.firemaking.exp].every(exp => exp > 0)).toBe(true);
     });
 
     it('gives a net; the first shrimp burns and the second does not', async () => {
-        expect(await talk()).toContain('Net!');
+        expect(await talk()).toContain('Well done! Next we need to get some food in our bellies.');
         expect(await instructions()).toContain('Catch some Shrimp.');
+        expect(await progress()).toBe(2);
         await fish();
         expect(await instructions()).toContain('Cooking your shrimp.');
         await cook();

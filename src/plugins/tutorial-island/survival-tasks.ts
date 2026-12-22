@@ -72,11 +72,11 @@ export const chopTree: objectInteractionActionHandler = async ({ player, object 
 };
 
 const chop = async (player: Player, tree: LandscapeObject): Promise<void> => {
-    showInstruction(
-        player,
-        'Please wait...',
-        `\nYour character is now attempting to cut down the tree. Sit back\nfor a moment whilst ${him(player)} does all the hard work.`,
-    );
+    showInstruction(player, 'Please wait.', [
+        '',
+        `Your character is now attempting to cut down the tree. Sit back`,
+        `for a moment while ${him(player)} does all the hard work.`,
+    ]);
     player.playAnimation(CHOP_WITH_BRONZE);
     player.playSound(CHOP, 1, 18);
     for (let tick = 0; tick < CHOP_TICKS; tick++) {
@@ -134,11 +134,11 @@ export const lightLogs: itemOnItemActionHandler = async ({ player, usedItem, use
     player.playAnimation(CREATE_FIRE);
     player.playSound(STRIKE);
     const logs = player.instance.spawnWorldItem(gameId(LOGS), tile, { owner: player, expires: LOGS_LIE_TICKS });
-    showInstruction(
-        player,
-        'Please wait...',
-        `\nYour character is now attempting to light the fire.\nThis should only take a few seconds.`,
-    );
+    showInstruction(player, 'Please wait.', [
+        '',
+        `Your character is now attempting to light the fire.`,
+        `This should only take a few seconds.`,
+    ]);
     await wait(player, 3);
     player.playSound(STRIKE);
     await wait(player, 2);
@@ -172,11 +172,13 @@ export const catchShrimp: npcInteractionActionHandler = async ({ player }) => {
     }
     player.playAnimation(SMALL_NET);
     player.playSound(CAST, 1, 15);
-    showInstruction(
-        player,
-        'Please wait...',
-        `This should only take a few seconds.\nAs you gain fishing experience you'll find that there are many\ntypes of fish and many ways to catch them.`,
-    );
+    // UNVERIFIED (NS-68): on no still; Lost City's words, from before the rewrite, under the rewritten boxes' title. A video
+    // of the net being cast would settle it.
+    showInstruction(player, 'Please wait.', [
+        `This should only take a few seconds.`,
+        `As you gain fishing experience you'll find that there are many`,
+        `types of fish and many ways to catch them.`,
+    ]);
     await wait(player, 2);
     player.playSound(CAST, 1, 15);
     await wait(player, 2);
