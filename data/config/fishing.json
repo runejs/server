@@ -76,14 +76,24 @@
             "xp": 100,
             "low": 4,
             "high": 48,
-            "message": "You catch a swordfish."
+            "message": "You catch a swordfish.",
+            "big": {
+                "item": "rs:big_swordfish",
+                "oneIn": 2500,
+                "message": "You catch an enormous swordfish!"
+            }
         },
         "rs:raw_shark": {
             "level": 76,
             "xp": 110,
             "low": 3,
             "high": 40,
-            "message": "You catch a shark!"
+            "message": "You catch a shark!",
+            "big": {
+                "item": "rs:big_shark",
+                "oneIn": 5000,
+                "message": "You catch an enormous shark!"
+            }
         },
         "rs:raw_lava_eel": {
             "level": 53,
@@ -253,13 +263,16 @@
             ],
             "firstRoll": 4,
             "period": 5,
-            "animation": 623
+            "animation": 623,
+            "___recast": "After one try in five the line is cast again, a tick after the try, and the next try comes five ticks after the cast (Mod Ash, 28 October 2022). OSRS recordings 75 and 1768 show it at the rivers of Barbarian Village, Lumbridge and Shilo; no other way of fishing does it.",
+            "recastOneIn": 5
         },
         "cage": {
             "tool": "rs:lobster_pot",
             "level": 40,
             "tooLow": "You need at least 40 Fishing to catch Lobsters.",
-            "full": "You can't carry any more lobsters.",
+            "___source": "The full pack's capital L is on film: video U_TRFGTfIY0, 9 August 2007, at 2:19; the uncut sapphire of JK0PIOx6RRY, 12 November 2006, at 1:37, shows the same habit. Lost City 377 has a small one.",
+            "full": "You can't carry any more Lobsters.",
             "fish": ["rs:raw_lobster"],
             "start": [
                 {
@@ -366,7 +379,12 @@
                     "low": 3,
                     "high": 40,
                     "xp": 100,
-                    "message": "You catch a bass."
+                    "message": "You catch a bass.",
+                    "big": {
+                        "item": "rs:big_bass",
+                        "oneIn": 1000,
+                        "message": "You catch an enormous bass!"
+                    }
                 }
             ],
             "start": [
@@ -1070,24 +1088,13 @@
             "items": {
                 "rs:oily_fishing_rod": "lava"
             },
+            "burns": true,
+            "reach": 1,
             "moves": "taverley_dungeon"
         },
         {
             "kind": "monkfish",
             "npc": "rs:fishing_spot:3848",
-            "options": {
-                "net": "monkfish",
-                "harpoon": "harpoon"
-            },
-            "items": {
-                "rs:small_fishing_net": "monkfish",
-                "rs:harpoon": "harpoon"
-            },
-            "moves": ""
-        },
-        {
-            "kind": "monkfish",
-            "npc": "rs:fishing_spot:3849",
             "options": {
                 "net": "monkfish",
                 "harpoon": "harpoon"
@@ -1214,10 +1221,8 @@
         }
     ],
     "casket": {
-        "sounds": {
-            "open": "rs:sound/lever",
-            "found": "rs:sound/found_gem"
-        },
+        "___sound": "chest_open alone, and a box with the find: OSRS recordings 1444, 1723, 1858, 1863 and 1102, nine caskets. Lost City 377 has lever and found_gem, by ear from videos.",
+        "sound": "rs:sound/chest_open",
         "outOf": 128,
         "rows": [
             {
@@ -1269,11 +1274,37 @@
         "empty": "rs:empty_oyster",
         "message": "You open the oyster shell."
     },
-    "lavaLocs": {
-        "objects": ["rs:object/2630", "rs:object/14428"],
-        "option": "bait",
-        "method": "lava"
+    "burnsInLava": {
+        "rs:small_fishing_net": "net",
+        "rs:big_fishing_net": "net",
+        "rs:harpoon": "harpoon",
+        "rs:fishing_rod": "rod",
+        "rs:fly_fishing_rod": "rod"
     },
+    "fixedSpots": [
+        {
+            "objects": ["rs:object/2630", "rs:object/14428"],
+            "options": {
+                "bait": "lava"
+            },
+            "items": {
+                "rs:oily_fishing_rod": "lava"
+            },
+            "burns": true,
+            "reach": 1
+        },
+        {
+            "objects": ["rs:object/2027"],
+            "options": {
+                "lure": "lure",
+                "bait": "river_bait"
+            },
+            "items": {
+                "rs:fishing_rod": "river_bait",
+                "rs:fly_fishing_rod": "lure"
+            }
+        }
+    ],
     "masterFisher": {
         "npc": "rs:master_fisher",
         "level": 68,

@@ -419,7 +419,9 @@ export const startBossFight = async (player: Player, id: string, options: BossFi
         await options.before(arena);
     }
     const at = new Position(around.x + definition.spawn.dx, around.y + definition.spawn.dy, around.level);
-    const boss = await activeWorld.spawnNpc(definition.npc, at, 'WEST', 0, arena.instance, { respawn: false });
+    const boss = await activeWorld.spawnNpc(definition.npc, at, 'WEST', definition.strolls ?? 0, arena.instance, {
+        respawn: false,
+    });
     const fight = new Fight(id, definition, player, arena, boss, fade, hold, music);
     fights.set(boss.uuid, fight);
     if (closedEarly) {
@@ -430,6 +432,8 @@ export const startBossFight = async (player: Player, id: string, options: BossFi
         await fadeIn(player);
     }
     fight.enter(0);
-    turnOn(boss, player);
+    if (definition.strolls === undefined) {
+        turnOn(boss, player);
+    }
     return fight;
 };

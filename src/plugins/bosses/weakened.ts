@@ -120,7 +120,9 @@ export const askAgain = async (npc: Npc, player: Player): Promise<void> => {
     }
 };
 
-// How long a restored boss waits before it fights again, unless the box saying so is read sooner: a hit closes the box
+// How long a restored boss waits before it fights again, unless the box saying so is read sooner: a hit closes the box.
+// UNVERIFIED (DS-1): the five ticks are ours. 2009scape's Delrith fights on at once, and no recording has a wrong
+// incantation; one, or a video of 2006-07, would settle it
 const RISES_AFTER_TICKS = 5;
 
 /** The boss itself again, at full hitpoints. */

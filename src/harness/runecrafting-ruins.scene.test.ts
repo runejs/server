@@ -28,7 +28,10 @@ describe('the air ruins and its temple', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 37 });
-        scene.placePlayer({ at: OUTSIDE_AIR, inventory: [id('rs:air_talisman'), id('rs:air_tiara'), id('rs:law_tiara'), id('rs:chaos_tiara')] });
+        scene.placePlayer({
+            at: OUTSIDE_AIR,
+            inventory: [id('rs:air_talisman'), id('rs:air_tiara'), id('rs:law_tiara'), id('rs:chaos_tiara')],
+        });
         ({ player, time } = await scene.begin());
         await time.advance(2);
     }, 240_000);
@@ -53,7 +56,10 @@ describe('the air ruins and its temple', () => {
         expect(held).toBeGreaterThanOrEqual(0);
         expect(ofType(perTick[held], 'message.PlaySound')).toContainEqual(expect.objectContaining({ soundId: 200, volume: 1 }));
         expect(said(perTick[held])).toEqual(
-            expect.arrayContaining(['You hold the Air talisman towards the mysterious ruins.', 'You feel a powerful force take hold of you...']),
+            expect.arrayContaining([
+                'You hold the Air Talisman towards the mysterious ruins.',
+                'You feel a powerful force take hold of you...',
+            ]),
         );
         expect(where[held + 1]).not.toEqual(AIR_TEMPLE);
         expect(where[held + 2]).toEqual(AIR_TEMPLE);

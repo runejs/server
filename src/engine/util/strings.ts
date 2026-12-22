@@ -64,6 +64,12 @@ const charWidths = [
     9, 9, 8, 8, 8, 8, 8, 8, 8, 8, 8, 13, 6, 8, 8, 8, 8, 4, 4, 5, 4, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
 ];
 
+/** How wide the client draws a line in a font, its `<...>` tags left out. */
+export const textWidth = (text: string, font?: number | string): number => {
+    const selectedFont = getFont(font);
+    return [...text.replace(/<[^<>]*>/g, '')].reduce((width, char) => width + selectedFont.getCharWidth(char), 0);
+};
+
 // TODO refactor a bit
 export function wrapText(text: string, maxWidth: number, font?: number | string): string[] {
     const lines: string[] = [];
@@ -153,11 +159,11 @@ export function wrapText(text: string, maxWidth: number, font?: number | string)
             decorationQueue
                 .slice(0)
                 .reverse()
-                .map(tag => (lineToPush += `</${tag}>`));
+                .map(tag => (lineToPush += `</${tag.split('=')[0]}>`));
             colorQueue
                 .slice(0)
                 .reverse()
-                .map(tag => (lineToPush += `</${tag}>`));
+                .map(tag => (lineToPush += `</${tag.split('=')[0]}>`));
             lines.push(lineToPush.trim());
             currentLine = '';
             decorationQueue.slice(0).map(tag => (currentLine += `<${tag}>`));

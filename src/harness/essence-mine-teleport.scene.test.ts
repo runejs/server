@@ -24,6 +24,9 @@ describe('the essence mine teleport', () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    /** The tick of the last curse on the player, and of their last teleport. */
+    let cursed = 0;
+    let gone = 0;
     const self = () => scene.world.findPlayer(scene.username)!;
     const at = () => ({ x: self().position.x, y: self().position.y });
 
@@ -35,6 +38,17 @@ describe('the essence mine teleport', () => {
         await time.advance(2);
         self().interfaceState.closeAllSlots();
         await time.advance(1);
+        const { playGraphics, teleport } = self();
+        jest.spyOn(self(), 'playGraphics').mockImplementation(graphic => {
+            if (typeof graphic !== 'number' && graphic.id === 110) {
+                cursed = scene.world.currentTick;
+            }
+            playGraphics.call(self(), graphic);
+        });
+        jest.spyOn(self(), 'teleport').mockImplementation((...to: Parameters<typeof teleport>) => {
+            gone = scene.world.currentTick;
+            return teleport.apply(self(), to);
+        });
     }, 240_000);
 
     afterAll(async () => {
@@ -55,6 +69,8 @@ describe('the essence mine teleport', () => {
     it('casts as the recordings show: the line, the graphics, the two area sounds once each, no wizard animation', async () => {
         const seen = await teleportedBy('Aubury');
         expect(inMine(at())).toBe(true);
+        // Lost City's p_delay(4)
+        expect(gone - cursed).toBe(5);
         expect(ofType(seen, 'npc.chat').map(o => o.text)).toContain('Senventior Disthine Molenko!');
         expect(ofType(seen, 'npc.animation').filter(o => o.animation !== -1 && o.animation !== 65535)).toEqual([]);
         const area = ofType(seen, 'message.PlaySoundAtPosition');
@@ -84,6 +100,8 @@ describe('the essence mine teleport', () => {
         }
         expect(inMine(at())).toBe(false);
         expect(ofType(seen, 'message.PlaySound').filter(o => o.soundId === 200)).toEqual([expect.objectContaining({ volume: 1 })]);
+        // And its p_delay(1)
+        expect(gone - cursed).toBe(2);
     });
 
     it.each([

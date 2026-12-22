@@ -4,7 +4,7 @@ import type { NpcServerConfig } from '@engine/config/npc-config';
 import { combatLevelOf } from '@engine/world/actor/skills';
 
 /**
- * The members' monsters the world's spawns brought that could not be fought ("You can't attack that."): each has a whole
+ * The members' monsters the world's spawns brought that could not be fought ("You can't attack this npc."): each has a whole
  * fight, with the hitpoints the OSRS wiki gives it by its identity there (src/tools/npc-looks.ts).
  */
 const IMPORTED = join(__dirname, '../../../../data/config/npcs/imported');

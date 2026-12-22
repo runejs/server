@@ -93,6 +93,9 @@ export const BossSchema = z
                 hold: z.boolean().default(true),
             })
             .default({ radiusChunks: 1, sealed: true, hold: true }),
+        // A boss that leaves the player alone until struck, strolling no farther than this from where it appeared; none
+        // means it is set on the player as the fight starts
+        strolls: z.int().min(0).max(8).optional(),
         // What a held player is told when they try to leave
         holdMessage: z.string().max(80).optional(),
         phases: z.array(PhaseSchema).min(1),

@@ -25,8 +25,8 @@ export interface Staircase {
 
 export const STAIRCASE_IDS = [
     1722, 1723, 1725, 1726, 1736, 1737, 1742, 2522, 2523, 2539, 2540, 4568, 4569, 4570, 1743, 1744, 1738, 1739, 1733, 1734, 1740, 2316,
-    2616, 2617, 7056, 7057, 9470, 9471, 9582, 9584, 11498, 11499, 11511, 12536, 12537, 12538, 11724, 11725, 11729, 11731, 11732, 11733,
-    11734, 11735, 11736, 11737, 16173, 17143, 17155,
+    2616, 2617, 5094, 5096, 5097, 5098, 7056, 7057, 9470, 9471, 9582, 9584, 11498, 11499, 11511, 12536, 12537, 12538, 11724, 11725, 11729,
+    11731, 11732, 11733, 11734, 11735, 11736, 11737, 16173, 17143, 17155,
 ];
 
 /**
@@ -199,6 +199,12 @@ export const STAIRCASES: Staircase[] = [
     { id: 1734, at: [3044, 10324, 0], to: [3045, 3927, 0], where: 'Wilderness dungeon' },
     // Out of the pit under Yanille's dungeon, where a slip on the ledge or the monkey bars lands
     { id: 2316, at: [2578, 9584, 0], to: [2567, 9524, 0], where: 'Yanille dungeon pit', line: 'You go up the stairs...' },
+    // Brimhaven Dungeon's two (Lost City 289's karam_dungeon.rs2, and OSRS's landings in the Shortest Path data); both of
+    // the second pair's are recorded (OSRS 90, 1104)
+    { id: 5094, at: [2648, 9592, 0], to: [2643, 9595, 2], where: 'Brimhaven Dungeon - north, up' },
+    { id: 5096, at: [2644, 9593, 2], to: [2649, 9591, 0], where: 'Brimhaven Dungeon - north, down' },
+    { id: 5097, at: [2635, 9514, 0], to: [2636, 9510, 2], where: 'Brimhaven Dungeon - south, up' },
+    { id: 5098, at: [2635, 9511, 2], to: [2636, 9517, 0], where: 'Brimhaven Dungeon - south, down' },
     // Falador's, from the 2006 rework, which no recording climbs: OSRS's landings (the Shortest Path data, by Jagex's names;
     // the recorded climbs of Falador's ladders are where it has them). A broad staircase keeps the player on their side.
     { id: 11724, at: [2968, 3347, 0], to: [2968, 3348, 1], where: 'Falador, the wall by the castle' },
@@ -260,6 +266,17 @@ export const STAIRCASES: Staircase[] = [
     // OSRS's landings (the Shortest Path data)
     { id: 7057, at: [3090, 3251, 0], to: [3093, 3251, 1], where: 'Draynor Village' },
     { id: 7056, at: [3091, 3251, 1], to: [3089, 3251, 0], where: 'Draynor Village' },
+    // Map squares 33_76 and 38_71 copy Draynor Village and the lighthouse: their landings are those, shifted across
+    { id: 7057, at: [2130, 4915, 0], to: [2133, 4915, 1], where: 'the copy of Draynor Village' },
+    { id: 7056, at: [2131, 4915, 1], to: [2129, 4915, 0], where: 'the copy of Draynor Village' },
+    { id: 4568, at: [2442, 4600, 0], to: [2441, 4601, 1], where: 'the copy of the lighthouse - level 0' },
+    { id: 4569, at: [2442, 4600, 1], to: [2441, 4601, 2], down: [2442, 4602, 0], where: 'the copy of the lighthouse - level 1' },
+    { id: 4570, at: [2442, 4601, 2], to: [2442, 4602, 1], where: 'the copy of the lighthouse - level 2' },
+    // Two houses in map square 44_79: no source names them; their stairs face as the Varrock Museum's and land as those do
+    { id: 1722, at: [2841, 5093, 0], to: [2841, 5096, 1], where: 'square 44_79, west - level 0' },
+    { id: 1723, at: [2841, 5094, 1], to: [2841, 5092, 0], where: 'square 44_79, west - level 1' },
+    { id: 1722, at: [2853, 5093, 0], to: [2853, 5096, 1], where: 'square 44_79, east - level 0' },
+    { id: 1723, at: [2853, 5094, 1], to: [2853, 5092, 0], where: 'square 44_79, east - level 1' },
     // UNVERIFIED (CW-31): the Black Knights' Fortress's spirals, beside the top as Port Sarim's of the same turn, and beside the
     // foot below it; neither OSRS's routes nor a recording has them. A recording of one climb would settle it
     { id: 17143, at: [3010, 3515, 0], to: [3012, 3515, 1], where: "Black Knights' Fortress - level 0" },

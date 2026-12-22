@@ -8,7 +8,7 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 
 /**
- * One of each family of the free players' monsters that said "You can't attack that.", and of the goblins and the dwarf guard
+ * One of each family of the free players' monsters that said "You can't attack this npc.", and of the goblins and the dwarf guard
  * that fought as another kind, fought to the death through the client: it swings back with its own weapon, dies as its kind
  * does and leaves its bones, if it has any.
  */

@@ -10,9 +10,12 @@ import { Mood } from '@plugins/quests/mesanim';
 import { CHEST_KEY, KARAMJAN_RUM, Stage, carries, setStage, stageOf } from './stages';
 
 /**
- * Redbeard Frank on Port Sarim's quay: 2004scape's redbeard_frank.rs2. He starts the quest, takes the rum for
- * Hector's chest key, and has another key made for one who lost theirs.
+ * Redbeard Frank on Port Sarim's quay: 2004scape's redbeard_frank.rs2, with the lines of the quest's rework of May 2006.
+ * He starts the quest, takes the rum for Hector's chest key, and has another key made for one who lost theirs.
  */
+// UNVERIFIED (CQ-31): "Arr, Matey!" and the talk about the customs are in videos of 15 May 2007 (SInMQzx1K1I, 0:28 to
+// 0:50) and 18 November 2007 (vR0OxHCkSeg). Only OSRS's transcript has "lass", the answer to "Not right now", and "Not
+// surprising, tis no easy task..."; the faces have no source. A video of 2006 would settle the words.
 
 type Label = 'options' | 'treasure' | 'arr' | 'trade';
 
@@ -49,6 +52,16 @@ const handRum = (player: Player): DialogueTree => [
     ],
 ];
 
+/** Why rum is hard to get off Karamja, and what the player says to it. */
+const pastTheCustoms = (player: Player, answer: string): DialogueTree => [
+    player => [Mood.quiz, `What do you mean?`],
+    frank => [
+        Mood.neutral,
+        `The Customs office has been clampin' down on the export of spirits. You seem like a resourceful young ${player.appearance.gender === 0 ? 'lad' : 'lass'}, I'm sure ye'll be able to find a way to slip the stuff past them.`,
+    ],
+    player => [Mood.neutral, answer],
+];
+
 const parts = (player: Player): Parts<Label> => ({
     options: (goTo: GoTo<Label>): DialogueTree => [
         options => [
@@ -65,7 +78,21 @@ const parts = (player: Player): Parts<Label> => ({
         player => [Mood.quiz, `What sort of price?`],
         frank => [Mood.neutral, `Well for example if you can get me a bottle of rum... Not just any rum mind...`],
         frank => [Mood.happy, `I'd like some rum made on Karamja Island. There's no rum like Karamja Rum!`],
-        execute(() => setStage(player, Stage.fetchRum)),
+        options => [
+            `Ok, I will bring you some rum`,
+            [
+                execute(() => setStage(player, Stage.fetchRum)),
+                player => [Mood.happy, `Ok, I will bring you some rum.`],
+                frank => [Mood.happy, `Yer a saint, although it'll take a miracle to get it off Karamja.`],
+                ...pastTheCustoms(player, `Well I'll give it a shot.`),
+                frank => [Mood.laugh, `Arr, that's the spirit!`],
+            ],
+            `Not right now`,
+            [
+                player => [Mood.neutral, `Not right now.`],
+                frank => [Mood.neutral, `Fair enough. I'll still be here and thirsty whenever you feel like helpin' out.`],
+            ],
+        ],
     ],
     arr: (goTo: GoTo<Label>): DialogueTree => [player => [Mood.laugh, `Arr!`], frank => [Mood.laugh, `Arr!`], goTo('options')],
     trade: (): DialogueTree => [
@@ -75,7 +102,7 @@ const parts = (player: Player): Parts<Label> => ({
 });
 
 export const talkToFrank: npcInteractionActionHandler = async ({ player, npc }) => {
-    if (!(await dialogue(participants(player, npc), [frank => [Mood.laugh, `Arrrh Matey!`]]))) {
+    if (!(await dialogue(participants(player, npc), [frank => [Mood.laugh, `Arr, Matey!`]]))) {
         return;
     }
     const stage = stageOf(player);
@@ -83,7 +110,13 @@ export const talkToFrank: npcInteractionActionHandler = async ({ player, npc }) 
         const hasRum = carries(player, KARAMJAN_RUM);
         await dialogue(participants(player, npc), [
             frank => [Mood.quiz, `Have ye brought some rum for yer ol' mate Frank?`],
-            ...(hasRum ? [player => [Mood.happy, `Yes, I've got some.`], ...handRum(player)] : [player => [Mood.sad, `No, not yet.`]]),
+            ...(hasRum
+                ? [player => [Mood.happy, `Yes, I've got some.`], ...handRum(player)]
+                : [
+                      player => [Mood.sad, `No, not yet.`],
+                      frank => [Mood.neutral, `Not surprising, tis no easy task to get it off Karamja.`],
+                      ...pastTheCustoms(player, `Well I'll give it another shot.`),
+                  ]),
         ]);
         return;
     }
