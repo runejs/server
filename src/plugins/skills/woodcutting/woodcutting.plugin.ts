@@ -9,6 +9,7 @@ import type { LandscapeObject } from '@runejs/filestore';
 import { bestAxe } from './axes';
 import { rollChop } from './chance';
 import {
+    ALL_TREES,
     AXES,
     type Axe,
     CHOP_CYCLE_TICKS,
@@ -195,12 +196,13 @@ export default {
             handler: startWoodcutting,
             walkTo: true,
         },
-        {
+        // An axe on a tree and a machete on the jungle: the other way round nothing happens (Lost City's [oplocu,_tree])
+        ...(['axe', 'machete'] as const).map(tool => ({
             type: 'item_on_object',
-            objectIds: treeIds(),
-            itemIds: [...AXES.map(axe => axe.itemId), MACHETE_ITEM],
+            objectIds: ALL_TREES.filter(tree => tree.tool === tool).flatMap(tree => [...tree.objects.keys()]),
+            itemIds: tool === 'axe' ? AXES.map(axe => axe.itemId) : [MACHETE_ITEM],
             handler: startWoodcutting,
             walkTo: true,
-        },
+        })),
     ],
 } as ContentPlugin;

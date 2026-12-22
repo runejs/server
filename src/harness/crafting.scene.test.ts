@@ -119,6 +119,21 @@ describe('crafting', () => {
         expect(count('rs:water_battlestaff')).toBe(1);
     });
 
+    it('dyes a red cape blue, and the blue one orange with the cape used on the dye', async () => {
+        give('rs:blue_dye', 'rs:cape');
+        const before = xp();
+        await useOn('rs:blue_dye', 'rs:cape');
+        expect(count('rs:cape:1021')).toBe(1);
+        expect(count('rs:cape') + count('rs:blue_dye')).toBe(0);
+        expect(xp() - before).toBeCloseTo(2.5);
+        expect((await player.look(0)).chat.map(line => line.text)).toContain('You dye the red cape blue.');
+
+        self().giveItem('rs:orange_dye');
+        await useOn('rs:cape:1021', 'rs:orange_dye');
+        expect(count('rs:cape:1031')).toBe(1);
+        expect((await player.look(0)).chat.map(line => line.text)).toContain('You dye the blue cape orange.');
+    });
+
     it('strings a gold amulet', async () => {
         give('rs:gold_amulet', 'rs:ball_of_wool');
         await useOn('rs:ball_of_wool', 'rs:gold_amulet');
