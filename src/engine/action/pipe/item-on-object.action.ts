@@ -1,8 +1,8 @@
-import { type ItemRef, type ObjectRef, itemNumbers, objectNumbers } from '@engine/action/hook/hook-refs';
 import type { ActionPipe, RunnableHooks } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
-import { getActionHooks } from '@engine/action/hook/action-hook';
+import { getActionHooks, runHooks } from '@engine/action/hook/action-hook';
 import { advancedNumberHookFilter, questHookFilter } from '@engine/action/hook/hook-filters';
+import { type ItemRef, type ObjectRef, itemNumbers, objectNumbers } from '@engine/action/hook/hook-refs';
 import { objectSize } from '@engine/action/pipe/object-interaction.action';
 import { itemKey, itemName, reportUnhandled } from '@engine/action/unhandled';
 import { settled } from '@engine/world/actor/interaction';
@@ -109,18 +109,16 @@ const itemOnObjectActionPipe = (
             arriveDelayTicks: walkToPlugins.some(plugin => plugin.scriptArriveDelay) ? 2 : 1,
             run: () =>
                 settled(
-                    walkToPlugins.map(plugin =>
-                        plugin.handler?.({
-                            player,
-                            object: landscapeObject,
-                            objectConfig,
-                            position,
-                            item,
-                            itemWidgetId,
-                            itemContainerId,
-                            cacheOriginal,
-                        }),
-                    ),
+                    runHooks(walkToPlugins, {
+                        player,
+                        object: landscapeObject,
+                        objectConfig,
+                        position,
+                        item,
+                        itemWidgetId,
+                        itemContainerId,
+                        cacheOriginal,
+                    }),
                 ),
         });
 

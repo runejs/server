@@ -4,6 +4,8 @@ import { questProgressOf, questStageReached } from '@engine/action/hook/hook-fil
 import type { EquipmentChangeType } from '@engine/action/pipe/equipment-change.action';
 import type { PlayerCommandActionHook } from '@engine/action/pipe/player-command.action';
 import { regionChangeActionFactory } from '@engine/action/pipe/region-change.action';
+import { itemKey, itemName, reportUnhandled } from '@engine/action/unhandled';
+import type { CacheRef } from '@engine/config/cache-refs';
 import {
     findItem,
     findMusicTrack,
@@ -15,9 +17,9 @@ import {
     itemIdentity,
     itemMap,
     jingleEvents,
-    soundId,
     musicRegions,
     newPlayerKit,
+    soundId,
     widgets,
 } from '@engine/config/config-handler';
 import type { EquipmentSlot, ItemDetails } from '@engine/config/item-config';
@@ -32,7 +34,6 @@ import { OutboundPacketHandler } from '@engine/net/outbound-packet-handler';
 import { actionHookMap, questMap } from '@engine/plugins/loader';
 import { colors, hexToRgb, rgbTo16Bit } from '@engine/util/colors';
 import { chatHuffman } from '@engine/util/huffman';
-import type { CacheRef } from '@engine/config/cache-refs';
 import { random } from '@engine/util/rng';
 import { daysSinceLastLogin } from '@engine/util/time';
 import { getVarbitMorphIndex, setVarbit } from '@engine/util/varbits';
@@ -1349,7 +1350,8 @@ export class Player extends Actor {
         const itemDetails = findItem(itemId);
 
         if (!itemDetails || !itemDetails.equipmentData || !itemDetails.equipmentData.equipmentSlot) {
-            this.sendMessage(`Unable to equip item ${itemId}: Missing equipment data.`);
+            this.sendMessage('Nothing interesting happens.');
+            reportUnhandled(this, { kind: 'item', target: itemKey(itemId), name: itemName(itemId), option: 'equip' });
             return false;
         }
 

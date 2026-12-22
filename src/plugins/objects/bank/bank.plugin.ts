@@ -13,6 +13,7 @@ import { cleanData, fromNote, sameData, toNote } from '@engine/world/items/item'
 import type { ItemContainer } from '@engine/world/items/item-container';
 import { Mood } from '@plugins/quests/mesanim';
 import { logger } from '@runejs/common';
+import { openPinSettings, withBankPin } from './bank-pin-screens';
 
 const buttonIds: number[] = [
     92, // as note
@@ -21,7 +22,10 @@ const buttonIds: number[] = [
     99, // insert
 ];
 
-export const openBankInterface: objectInteractionActionHandler = ({ player }) => {
+/** Opens the player's bank, once they have entered their PIN if they have one. */
+export const openBankInterface: objectInteractionActionHandler = ({ player }) => withBankPin(player, () => showBank(player));
+
+const showBank = (player: Player): void => {
     player.interfaceState.openWidget(widgets.bank.screenWidget.widgetId, {
         slot: 'screen',
         multi: true,
@@ -35,12 +39,6 @@ export const openBankInterface: objectInteractionActionHandler = ({ player }) =>
     player.outgoingPackets.sendUpdateAllWidgetItems(widgets.bank.screenWidget, player.bank);
     player.outgoingPackets.updateClientConfig(widgetScripts.bankInsertMode, player.settings.bankInsertMode);
     player.outgoingPackets.updateClientConfig(widgetScripts.bankWithdrawNoteMode, player.settings.bankWithdrawNoteMode);
-};
-
-export const openPinSettings: objectInteractionActionHandler = ({ player }) => {
-    player.interfaceState.openWidget(widgets.bank.pinSettingsWidget.widgetId, {
-        slot: 'screen',
-    });
 };
 
 export const depositItem: itemInteractionActionHandler = details =>
@@ -328,7 +326,7 @@ const useBankBoothAction: objectInteractionActionHandler = async details => {
     if (choice === 'bank') {
         openBankInterface(details as any);
     } else if (choice === 'pin') {
-        openPinSettings(details);
+        openPinSettings(details.player);
     }
 };
 
@@ -338,7 +336,7 @@ const talkToBanker = async ({ player, npc }: { player: Player; npc: Npc }): Prom
     if (choice === 'bank') {
         openBankInterface({ player } as Parameters<typeof openBankInterface>[0]);
     } else if (choice === 'pin') {
-        openPinSettings({ player } as Parameters<typeof openPinSettings>[0]);
+        openPinSettings(player);
     }
 };
 
