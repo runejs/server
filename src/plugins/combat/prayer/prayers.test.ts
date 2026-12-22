@@ -12,6 +12,7 @@ import {
     prayerMultiplier,
     prayers,
     protectsFrom,
+    takePrayerPoints,
     togglePrayer,
 } from './prayers';
 
@@ -224,5 +225,28 @@ describe('praying at an altar', () => {
 
         expect(who.actor.sendMessage).toHaveBeenCalledWith('You already have full prayer points.');
         expect(who.actor.playAnimation).not.toHaveBeenCalled();
+    });
+});
+
+describe('losing points to something else', () => {
+    let who: ReturnType<typeof priest>;
+
+    beforeEach(() => {
+        who = priest(52);
+    });
+
+    it('should say nothing when points are taken from none', () => {
+        who.player.skills.setLevel(Skill.PRAYER, 3);
+        takePrayerPoints(who.player, 3);
+        takePrayerPoints(who.player, 3);
+        expect(who.actor.sendMessage).toHaveBeenCalledTimes(1);
+    });
+
+    it('should still end a prayer left on by what took the last point another way', () => {
+        activatePrayer(who.player, prayer('protect_from_melee'));
+        who.player.skills.setLevel(Skill.PRAYER, 0);
+        takePrayerPoints(who.player, 1);
+        expect(isPraying(who.player, 'protect_from_melee')).toBe(false);
+        expect(who.actor.sendMessage).toHaveBeenCalledTimes(1);
     });
 });
