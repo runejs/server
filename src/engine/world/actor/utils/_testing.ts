@@ -53,9 +53,6 @@ export function flushPromises(): Promise<void> {
     return new Promise(resolve => setImmediate(resolve));
 }
 
-/** The world ticks `playTick` has played, so each gets its own number on the turn clock. */
-let ticksPlayed = 0;
-
 /**
  * Plays one world tick as World.worldTick does: the turn clock opens, each actor takes its turn in order, what their
  * turns started settles while the turns are still in progress, and the clock closes. A request made from a script
@@ -63,7 +60,7 @@ let ticksPlayed = 0;
  * ticks) counts from the coming tick (TickQueue.startTickForRequest).
  */
 export async function playTick(...turns: (() => void | Promise<void>)[]): Promise<void> {
-    turnClock.tick = ++ticksPlayed;
+    turnClock.tick++;
     turnClock.inProgress = true;
     try {
         for (const turn of turns) {
