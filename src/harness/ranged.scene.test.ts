@@ -1,4 +1,4 @@
-import { ARROW, flightCycles, flightTicks } from '@plugins/combat/core/projectiles';
+import { ARROW, playerShotTicks } from '@plugins/combat/core/projectiles';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -77,7 +77,8 @@ describe('shooting a goblin with a shortbow', () => {
         const firstShot = Number(shots()[0].tick);
         const firstHit = of('npc.hit')[0];
         expect(firstHit).toBeDefined();
-        expect(Number(firstHit.tick)).toBe(firstShot + flightTicks(flightCycles(ARROW, DISTANCE)));
+        // The flight's whole ticks and OSRS's processing tick (plans/server/review/combat-hits.md HQ-5)
+        expect(Number(firstHit.tick)).toBe(firstShot + playerShotTicks(ARROW, DISTANCE));
     });
 
     it('shoots at the bow speed', () => {
@@ -89,7 +90,8 @@ describe('shooting a goblin with a shortbow', () => {
 
     it('spends an arrow a shot, and drops most of them at the goblin', async () => {
         expect(arrowsLeft).toBe(ARROWS - shots().length);
-        const fallen = (await player.look(6)).groundItems.filter(item => item.id === BRONZE_ARROW);
+        // The goblin steps back when it is struck, so an arrow may lie further off than it stood
+        const fallen = (await player.look(10)).groundItems.filter(item => item.id === BRONZE_ARROW);
         expect(fallen.length).toBeGreaterThan(0);
     });
 

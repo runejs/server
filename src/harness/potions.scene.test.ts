@@ -34,7 +34,7 @@ describe('a dose of super attack', () => {
         let player: PlayerChannel;
         ({ player, time } = await scene.begin());
         await player.click('item:0', 'Drink');
-        seen = (await time.advance(3)).observations;
+        seen = (await time.advance(4)).observations;
     }, 180_000);
 
     afterAll(async () => {
@@ -51,6 +51,11 @@ describe('a dose of super attack', () => {
             expect.arrayContaining(['You drink some of your super attack potion.', 'You have 3 doses of potion left.']),
         );
         expect(seen.some(observation => observation.type === 'self.animation' && observation.id === DRINK)).toBe(true);
+    });
+
+    it('says how many are left two ticks after the drink', () => {
+        const tickOf = (line: string) => seen.find(observation => observation.message === line)!.tick;
+        expect(tickOf('You have 3 doses of potion left.') - tickOf('You drink some of your super attack potion.')).toBe(2);
     });
 
     it('wears off a point on the boost timer', async () => {
@@ -70,7 +75,7 @@ describe('the last dose of a prayer potion', () => {
         const { player, time } = await scene.begin();
         scene.world.findPlayer('harness')!.skills.setLevel('prayer', 5);
         await player.click('item:0', 'Drink');
-        seen = (await time.advance(3)).observations;
+        seen = (await time.advance(4)).observations;
     }, 180_000);
 
     afterAll(async () => {

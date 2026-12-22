@@ -15,6 +15,7 @@ export default {
             objectIds: CRATE,
             options: 'buy',
             walkTo: true,
+            scriptArriveDelay: true,
             handler: ({ player }) => findShop('rs:shop/pillory_rottenfruitshop')?.open(player),
         },
     ],

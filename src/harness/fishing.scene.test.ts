@@ -293,9 +293,16 @@ describe('fishing', () => {
         expect(await chat()).toContain('You catch a slimy swamp eel.');
     });
 
+    /** A level of the player's own: one only lifted sinks back a point a minute, and out of reach of the fish. */
+    const ownLevel = (level: number): void => {
+        const { skills } = self();
+        skills.setExp('fishing', skills.getExpForLevel(level));
+        skills.setLevel('fishing', level);
+    };
+
     it('nets frog spawn and baits both eels at a Lumbridge Swamp Caves spot', async () => {
         const { fishing } = self().skills;
-        self().skills.setLevel('fishing', 33);
+        ownLevel(33);
         give(303);
         await put(2998, 3158);
         const before = fishing.exp;
@@ -305,7 +312,7 @@ describe('fishing', () => {
         expect(fishing.exp - before).toBeCloseTo(75);
 
         // Under 38 only the slimy eel bites
-        self().skills.setLevel('fishing', 37);
+        ownLevel(37);
         give(FISHING_ROD, BAIT);
         self().inventory.set(self().inventory.findIndex(BAIT), { itemId: BAIT, amount: 50 });
         await fishAt(2067, 'Bait');
@@ -314,7 +321,7 @@ describe('fishing', () => {
         expect(count(CAVE_EEL)).toBe(0);
 
         // At 38 both do
-        self().skills.setLevel('fishing', 38);
+        ownLevel(38);
         await until(() => count(CAVE_EEL) >= 1, 200);
         expect(count(CAVE_EEL)).toBe(1);
         expect(await chat()).toContain('You catch a cave eel.');

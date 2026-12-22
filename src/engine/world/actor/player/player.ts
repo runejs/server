@@ -39,6 +39,7 @@ import { daysSinceLastLogin } from '@engine/util/time';
 import { getVarbitMorphIndex, setVarbit } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
 import { isConversationBox } from '@engine/world/actor/dialogue';
+import { turnClock } from '@engine/world/actor/tick-queue';
 import type { Appearance, PlayerSettings } from '@engine/world/actor/player/player-data';
 import { defaultAppearance, defaultSettings, loadPlayerSave, playerExists, savePlayerData } from '@engine/world/actor/player/player-data';
 import { PrivateMessaging } from '@engine/world/actor/player/private-messaging';
@@ -484,37 +485,47 @@ export class Player extends Actor {
             logger.warn(`Player ${this.username} has no quadtree key on logout.`);
         }
 
+        // Each step is on its own: one that fails must not keep the player's save from being written, nor their slot
+        const attempt = (what: string, work: () => void): void => {
+            try {
+                work();
+            } catch (error) {
+                logger.error(`${this.username} logs out all the same, though this failed: ${what}.`);
+                logger.error(error);
+            }
+        };
+
         // Whatever held the player (a cutscene, an encounter) stops and cleans up while they are still in the world
-        this.lock.breakAll('logout');
+        attempt('letting go of what held them', () => this.lock.breakAll('logout'));
 
         // Whatever the player was part of with someone else (a trade) ends for both, before the save
         for (const listener of [...this.logoutListeners]) {
-            listener();
+            attempt('a listener', listener);
         }
         this.logoutListeners.clear();
 
         // A player who logs out in an arena is saved where they were before it opened
         const arena = this._arena;
         if (arena) {
-            arena.leave('logout');
+            attempt('leaving the arena', () => arena.leave('logout'));
             this.position = arena.returnPosition;
         }
 
-        this.save();
+        attempt('saving', () => this.save());
 
         // NPCs spawned for this player alone leave with them
         for (const npc of activeWorld.npcList) {
             if (npc && npc.instanceId === this.personalInstance.instanceId) {
-                npc.despawn();
+                attempt(`removing ${npc.key}`, () => npc.despawn());
             }
         }
 
-        this.destroy();
-
-        this.walkingQueue.movementEvent.complete();
-        this.outgoingPackets.logout();
-        this.instance = null;
-        activeWorld.chunkManager.getChunkForWorldPosition(this.position).removePlayer(this);
+        attempt('ending their tasks', () => this.destroy());
+        this.active = false;
+        attempt('ending their walk', () => this.walkingQueue.movementEvent.complete());
+        attempt('telling their client', () => this.outgoingPackets.logout());
+        attempt('leaving their instance', () => (this.instance = null));
+        attempt('leaving the map', () => activeWorld.chunkManager.getChunkForWorldPosition(this.position).removePlayer(this));
         activeWorld.deregisterPlayer(this);
         PrivateMessaging.playerLoggedOut(this);
 
@@ -718,9 +729,6 @@ export class Player extends Actor {
                     logger.warn(`Player ${this.username} is in custom map area but has no custom map set.`);
                 }
             } else {
-                // The region is built around where the player stands now, which a move later in the tick than the
-                // one that asked for it may have changed: the client reads every tile against this one
-                this.lastMapRegionUpdatePosition = this.position;
                 this.outgoingPackets.updateCurrentMapChunk();
             }
         }
@@ -845,11 +853,16 @@ export class Player extends Actor {
      * the order asked, each waiting for a screen the one before it opened, as the game's queued scripts do. It is shown
      * in the same step as the check: the tick queue lets everything due on a tick go at once, so what came second would
      * otherwise find no screen open yet, and be hidden under the first. Not shown at all to a player who has left.
+     *
+     * Asked by a click, between ticks, that turn is the click's own: a quest's scroll opens in the tick its conversation's last
+     * page is clicked away (OSRS: cap1695 t2411, cap3333 t1260, and all 31 recorded).
      */
     public async showWhenFree(show: () => void): Promise<void> {
+        let ticks = turnClock.inProgress ? 1 : 0;
         try {
             do {
-                await this.tickQueue.requestTicks({ ticks: 1 });
+                await this.tickQueue.requestTicks({ ticks });
+                ticks = 1;
             } while (this.conversationOpen() || this.interfaceState.hasModalOpen());
         } catch {
             return;
@@ -1085,7 +1098,6 @@ export class Player extends Actor {
         // not cancel one an earlier move this tick asked for
         if (updateRegion) {
             this.updateFlags.mapRegionUpdateRequired = true;
-            this.lastMapRegionUpdatePosition = newPosition;
         }
 
         const oldChunk = activeWorld.chunkManager.getChunkForWorldPosition(originalPosition);

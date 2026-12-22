@@ -290,7 +290,6 @@ export class WalkingQueue {
 
                 if (mapDiffX < 16 || mapDiffX > 87 || mapDiffY < 16 || mapDiffY > 87) {
                     this.actor.updateFlags.mapRegionUpdateRequired = true;
-                    this.actor.lastMapRegionUpdatePosition = this.actor.position;
                 }
 
                 // Update chunk references

@@ -124,9 +124,11 @@ describe('TickQueue', () => {
             expect(task.resolved).toBe(true);
         });
 
-        it('should not complete a task before its ticks have elapsed', async () => {
+        // Requested between ticks: played in the coming tick, and counted from it (TickQueue.startTickForRequest)
+        it('should not complete a task before its ticks have elapsed after the coming tick', async () => {
             const task = track(queue.requestTicks({ ticks: 3 }));
 
+            queue.tick();
             queue.tick();
             queue.tick();
             await flushPromises();
@@ -134,9 +136,10 @@ describe('TickQueue', () => {
             expect(task.resolved).toBe(false);
         });
 
-        it('should complete a task once its ticks have elapsed', async () => {
+        it('should complete a task once its ticks have elapsed after the coming tick', async () => {
             const task = track(queue.requestTicks({ ticks: 3 }));
 
+            queue.tick();
             queue.tick();
             queue.tick();
             queue.tick();

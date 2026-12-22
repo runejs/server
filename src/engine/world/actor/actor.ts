@@ -312,10 +312,13 @@ export abstract class Actor {
     /**
      * Holds the actor where they stand for the given ticks, as a binding spell does. They may still act and
      * fight; only their feet are held. A player who tries to walk is told `line`, the binding spells' unless given.
+     * The walk they were on is over: they do not take it up again once free (Lost City 377, `p_walk(coord)` of
+     * whoever is held).
      */
     public freeze(ticks: number, line: string = 'A magical force stops you from moving.'): void {
         this.frozenUntil = this.tickQueue.currentTick + ticks;
         this.frozenLine = line;
+        this.walkingQueue.clear();
     }
 
     /** What a player held by the last freeze is told when they try to walk. */
@@ -605,6 +608,7 @@ export abstract class Actor {
         this.occupy();
     }
 
+    /** Where the player stood when their client was last sent a map: what it counts tiles from, whatever has been asked for since. */
     public get lastMapRegionUpdatePosition(): Position {
         return this._lastMapRegionUpdatePosition;
     }

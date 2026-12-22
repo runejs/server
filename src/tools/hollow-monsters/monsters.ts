@@ -148,8 +148,9 @@ export const monsterOf = (key: string, origins: Origins, examineOf: (id: number)
     if (!values.attackAnimation!.is && everyAttack(attack => attack.animation)) {
         values.attackAnimation = { is: attacks.map(attack => attack.animation).join('/'), from: 'attacks' };
     }
-    const soundOf = (attack: (typeof attacks)[number]) =>
-        attack.sound ?? (attack.spell ? spellByKey(attack.spell)?.sounds?.cast : undefined);
+    // The god spells are silent as they are cast, and heard as they strike
+    const spellSound = (key: string) => spellByKey(key)?.sounds?.cast ?? spellByKey(key)?.sounds?.hit;
+    const soundOf = (attack: (typeof attacks)[number]) => attack.sound ?? (attack.spell ? spellSound(attack.spell) : undefined);
     if (!values.attackSound!.is && everyAttack(soundOf)) {
         values.attackSound = { is: attacks.map(soundOf).join('/'), from: 'attacks' };
     }

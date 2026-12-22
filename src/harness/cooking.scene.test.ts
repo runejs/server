@@ -118,12 +118,35 @@ describe('cooking on fires and ranges', () => {
             await time.advance(1);
         }
         expect((await player.look(0)).interfaces.dialogue).toBe(HOW_MANY);
-        await player.click(`widget:${(HOW_MANY << 16) | ALL}`, 'Cook All');
+        // When each shrimp goes on (its animation), by the world's tick
+        const on: number[] = [];
+        const at = () => scene.world.currentTick;
+        const animation = jest.spyOn(self(), 'playAnimation');
+        animation.mockImplementation(function (this: unknown, ...args) {
+            on.push(at());
+            return (jest.requireActual('@engine/world/actor/player/player').Player.prototype.playAnimation as Function).apply(self(), args);
+        });
+        // The tick the choice is played in: the one the box closes in
+        let chosen = -1;
+        void self()
+            .interfaceState.widgetClosed('chatbox')
+            .then(() => {
+                chosen = at();
+            });
         const seen: Observation[] = [];
-        for (let tick = 0; tick < 30 && held('rs:raw_shrimp') > 0; tick++) {
-            seen.push(...(await time.advance(1)).observations);
+        try {
+            await player.click(`widget:${(HOW_MANY << 16) | ALL}`, 'Cook All');
+            for (let tick = 0; tick < 30 && held('rs:raw_shrimp') > 0; tick++) {
+                seen.push(...(await time.advance(1)).observations);
+            }
+            await time.advance(2);
+        } finally {
+            animation.mockRestore();
         }
-        await time.advance(2);
+        // The second three ticks after the first, the third four after that (recorded, see cooking-timing), and none before
+        // the choice
+        expect(on[0]).toBeGreaterThanOrEqual(chosen);
+        expect(on.slice(0, 3).map(tick => tick - on[0])).toEqual([0, 3, 7]);
         const cooked = held('rs:shrimps') - 1;
         const burnt = held('rs:burnt_shrimp');
         expect(held('rs:raw_shrimp')).toBe(0);

@@ -11,6 +11,7 @@ import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { tooDeepInTheWilderness } from '@plugins/buttons/magic-teleports.plugin';
 import { wildernessLevel } from '@plugins/combat/core/areas';
+import { depart } from '@plugins/combat/core/departure';
 import { freeTileAround } from '@plugins/combat/core/squares';
 import { teleportBlocked } from '@plugins/combat/core/teleblock';
 
@@ -167,10 +168,12 @@ const rub: itemInteractionActionHandler = async ({ player, itemId, itemSlot }) =
     player.playAnimation(animationIds.teleport);
     player.playGraphics({ id: gfxIds.teleport, delay: 0, height: TELEPORT_GRAPHIC_HEIGHT });
     // Held until they land; counted in world ticks, as the choice is handled before its tick's queue runs
+    const arrived = depart(player);
     player.delayManager.applyDelay(ARRIVE_AT + 1).catch(() => undefined);
     await schedule(ARRIVE_AT);
     if (!isOnline(player)) return;
     player.teleport(landing);
+    arrived();
     player.playAnimation(animationIds.reset);
 
     const next = jewel.lessOne(charges);

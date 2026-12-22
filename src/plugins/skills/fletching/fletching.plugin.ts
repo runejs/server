@@ -8,6 +8,7 @@ import { itemSelectionDialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { makeInBatches } from '@plugins/skills/crafting/batch';
 import * as data from '../../../../data/config/fletching.json';
 
 /**
@@ -41,6 +42,25 @@ const productsOf = (log: Log): string[] => {
     ];
 };
 
+/** The cut that gives a product: its level and XP. None for shafts, which have their own. */
+const cutFor = (log: Log, product: string): Cut | undefined => {
+    const { shortbow, longbow, stock } = cutsOf(log);
+    return [shortbow, longbow, stock].find(cut => cut?.item === product);
+};
+
+/** Whether there is a log to cut and the level for the product, saying so when the level is short. */
+const canCut = (player: Player, log: Log, product: string): boolean => {
+    if (!player.inventory.has(gameId(log.log))) {
+        return false;
+    }
+    const cut = cutFor(log, product);
+    if (cut && level(player) < cut.level) {
+        player.sendMessage(`You need a Fletching level of at least ${cut.level} to make ${article(nameOf(product).toLowerCase())}.`);
+        return false;
+    }
+    return true;
+};
+
 /** One cut: the log into its product, with the XP and the message, or false when there is no more to cut. */
 const cutOnce = (player: Player, log: Log, product: string): boolean => {
     const logId = gameId(log.log);
@@ -51,12 +71,8 @@ const cutOnce = (player: Player, log: Log, product: string): boolean => {
     let xp = log.shafts * data.shaftXpEach;
     let message = `You carefully cut the wood into ${log.shafts} arrow shafts.`;
     if (product !== ARROW_SHAFT) {
-        const { shortbow, longbow, stock } = cutsOf(log);
-        const cut = [shortbow, longbow, stock].find(each => each?.item === product)!;
-        if (level(player) < cut.level) {
-            player.sendMessage(`You need a Fletching level of at least ${cut.level} to make ${article(nameOf(product).toLowerCase())}.`);
-            return false;
-        }
+        const cut = cutFor(log, product)!;
+        const { shortbow, longbow } = cutsOf(log);
         xp = cut.xp;
         // Recorded: 'You carefully cut the wood into a crossbow stock.' (r227/cap1723)
         message = `You carefully cut the wood into a ${cut === shortbow ? 'shortbow' : cut === longbow ? 'longbow' : 'crossbow stock'}.`;
@@ -71,8 +87,11 @@ const cutOnce = (player: Player, log: Log, product: string): boolean => {
 };
 
 /**
- * A knife on logs: the "What would you like to make?" chatbox (Make 1, 5, 10 or X on each product), then the cuts, a
- * few ticks each, while there are logs.
+ * A knife on logs: the "What would you like to make?" chatbox (Make 1, 5, 10 or X on each product), then the cuts at
+ * the batch rhythm OSRS records for them: the knife's animation (1248) on the tick of the choice, the first cut two
+ * ticks later with the next animation, then one every three (dialogue/cap1140 t16799, 16843, 16885, 17027;
+ * r227/cap1723 t438, 836, 6261, 6617: every click that reached the server in its own tick; the ones that came late,
+ * such as cap1140 t16745 and cap1723 t5597, show the same rhythm a tick on).
  */
 const knifeOnLog = async ({ player, usedItem, usedWithItem }: ItemOnItemAction): Promise<void> => {
     const logId = usedItem.itemId === gameId(KNIFE) ? usedWithItem.itemId : usedItem.itemId;
@@ -91,18 +110,12 @@ const knifeOnLog = async ({ player, usedItem, usedWithItem }: ItemOnItemAction):
         return;
     }
     const product = productsOf(log).find(each => gameId(each) === chosen.itemId)!;
-    for (let made = 0; made < chosen.amount; made++) {
-        try {
-            await player.tickQueue.requestTicks({ ticks: made === 0 ? 1 : data.cutTicks, type: QueueType.WEAK });
-        } catch {
-            return;
-        }
+    await makeInBatches(player, chosen.amount, {
+        ready: () => canCut(player, log, product),
         // No sound: OSRS sends none for cutting logs, nor does Lost City's cut_logs.rs2 (fletch is the feathers' and tips')
-        player.playAnimation(data.animation);
-        if (!cutOnce(player, log, product)) {
-            return;
-        }
-    }
+        start: () => player.playAnimation(data.animation),
+        make: () => cutOnce(player, log, product),
+    });
 };
 
 /** A bow string on an unstrung bow. */

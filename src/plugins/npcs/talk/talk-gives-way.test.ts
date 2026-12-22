@@ -11,6 +11,8 @@ const PLUGINS = join(__dirname, '..', '..');
 const BEHIND_QUESTS = -20;
 /** The hooks that answer every option of theirs, whose NPCs are never talked to: fishing spots. */
 const NEVER_TALKED_TO = ['rs:fishing'];
+/** The hooks that say nothing and hand something back, whoever answers: an arena's keeper. */
+const NOT_TALK = ['rs:arenas'];
 
 const isOrdinary = (file: string): boolean => relative(PLUGINS, file).split(sep)[0] !== 'quests';
 const talks = ({ options }: NpcInteractionActionHook): boolean =>
@@ -32,7 +34,10 @@ describe('ordinary talk', () => {
             unread.push(file);
         }
         return (plugin.hooks ?? [])
-            .filter(hook => hook.type === 'npc_interaction' && talks(hook) && !NEVER_TALKED_TO.includes(plugin.pluginId ?? ''))
+            .filter(
+                hook =>
+                    hook.type === 'npc_interaction' && talks(hook) && ![...NEVER_TALKED_TO, ...NOT_TALK].includes(plugin.pluginId ?? ''),
+            )
             .map(hook => ({ who: `${relative(PLUGINS, file)}: ${[hook.npcs ?? 'everyone'].flat().join(', ')}`, hook }));
     });
 

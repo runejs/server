@@ -5,7 +5,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import { Player } from '@engine/world/actor/player/player';
 import { isPlayer } from '@engine/world/actor/util';
 import { logger } from '@runejs/common';
-import type { ParentWidget, TextWidget } from '@runejs/filestore';
+import type { ParentWidget } from '@runejs/filestore';
 import { filestore } from '@server/game/game-server';
 import _ from 'lodash';
 import { take } from 'rxjs/operators';
@@ -162,29 +162,22 @@ export const isConversationBox = (widgetId: number): boolean =>
         ...itemDialogueWidgetIds,
     ].includes(widgetId);
 
+/** `q8_full`, the font of every dialogue interface. */
+const DIALOGUE_FONT = 'q8_full';
+/**
+ * How wide a line may run, in pixels: wider than the interfaces' own lines (350 and 441), over whose edges the client draws.
+ * Lost City 377 has 380 beside a chathead or an item and 470 without one, and its lines may be exactly that wide. All 37
+ * spoken lines read off a video of April 2007 break where these break them (research/TUTORIAL-2006.md).
+ */
+const LINE_WIDTH = { ACTOR: 381, TEXT: 471 };
+
 /**
  * Wraps dialogue text into multiple lines.
  * @param text - The text to wrap.
  * @param type - 'ACTOR' if the widget has a chat-head or an item sprite on the left, 'TEXT' if the dialogue is text only
  */
 function wrapDialogueText(text: string, type: 'ACTOR' | 'TEXT'): string[] {
-    let widget: TextWidget;
-    let width = 0;
-
-    switch (type) {
-        case 'ACTOR':
-            widget = (filestore.widgetStore.decodeWidget(playerWidgetIds[0]) as ParentWidget).children[2] as TextWidget;
-            width = widget.width;
-            break;
-        case 'TEXT':
-            widget = filestore.widgetStore.decodeWidget(textWidgetIds[0]) as TextWidget;
-            width = widget.width;
-            break;
-        default:
-            throw new Error(`Unhandled widget type: ${type}`);
-    }
-
-    return wrapText(text, width, widget.fontId);
+    return wrapText(text, LINE_WIDTH[type], DIALOGUE_FONT);
 }
 
 function parseDialogueFunctionArgs(func: Function): string[] | null {
