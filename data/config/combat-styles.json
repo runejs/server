@@ -700,9 +700,17 @@
             {
                 "name": "Spell",
                 "button": 5,
-                "altButtons": [4],
                 "varp": 3,
                 "stance": "autocast",
+                "attackType": "magic",
+                "animation": "cast"
+            },
+            {
+                "name": "Spell, cast defensively",
+                "button": 4,
+                "varp": 3,
+                "stance": "autocast",
+                "defensive": true,
                 "attackType": "magic",
                 "animation": "cast"
             }

@@ -1,4 +1,6 @@
+import { getVarbitMorphIndex } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
+import { DEFENSIVE_CASTING_VARBIT } from '@plugins/combat/core/autocast';
 import { setSpellbook } from '@plugins/combat/core/spellbook';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
@@ -14,6 +16,10 @@ const PLAYER = { x: 3222, y: 3218 };
 const KNIGHT_TILE = { x: PLAYER.x + 3, y: PLAYER.y };
 const STAFF_TAB = 90;
 const SPELL_STYLE_BUTTON = 5;
+const DEFENSIVE_SPELL_BUTTON = 4;
+const STANDARD_LIST = 319;
+const FIRE_STRIKE = 3;
+const STAFF_OF_FIRE = 1387;
 const COMBAT_TAB = 0;
 const SLAYER_STAFF = 4170;
 const ANCIENT_STAFF = 4675;
@@ -24,10 +30,10 @@ const RUNES = [
     { itemId: 555, amount: 200 }, // water
 ];
 
-const openSpellList = async (player: PlayerChannel, time: Lockstep): Promise<number | null> => {
+const openSpellList = async (player: PlayerChannel, time: Lockstep, button = SPELL_STYLE_BUTTON): Promise<number | null> => {
     await player.openTab(COMBAT_TAB);
     await time.advance(1);
-    await player.click(`widget:${(STAFF_TAB << 16) | SPELL_STYLE_BUTTON}`);
+    await player.click(`widget:${(STAFF_TAB << 16) | button}`);
     await time.advance(2);
     return (await player.interfaces()).interfaces.tabs[COMBAT_TAB] ?? null;
 };
@@ -78,6 +84,57 @@ describe.each([
         for (let i = 1; i < casts.length; i++) {
             expect(casts[i] - casts[i - 1]).toBe(5);
         }
+    });
+});
+
+/**
+ * The staff tab's two Spell buttons: the lower casts for Magic alone, the upper, with the shield, for Magic and Defence.
+ */
+describe.each([
+    ['lower', SPELL_STYLE_BUTTON, 0, false],
+    ['upper', DEFENSIVE_SPELL_BUTTON, 1, true],
+])('the %s Spell button', (_name, button, defensively, trainsDefence) => {
+    let scene: Scene;
+    let gained: { magic: number; defence: number };
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 173 });
+        scene.placePlayer({
+            at: PLAYER,
+            skills: { magic: 90, attack: 60, hitpoints: 99, defence: 60 },
+            equipment: { main_hand: STAFF_OF_FIRE },
+            inventory: [
+                { itemId: 556, amount: 200 }, // air
+                { itemId: 558, amount: 200 }, // mind
+            ],
+            settings: { autoRetaliateEnabled: false },
+        });
+        await scene.spawnNpc('rs:black_knight', KNIGHT_TILE, 'WEST', { respawn: false });
+        const { player, time } = await scene.begin();
+        const me = activeWorld.findPlayer('harness')!;
+        await openSpellList(player, time, button);
+        await player.click(`widget:${(STANDARD_LIST << 16) | FIRE_STRIKE}`);
+        await time.advance(2);
+        const before = { magic: me.skills.magic.exp, defence: me.skills.defence.exp };
+        const knight = (await player.look(6)).entities.find(entity => entity.type === 'npc' && entity.name === 'Black Knight')!;
+        await player.click(knight.ref, 'Attack');
+        await time.advance(40);
+        gained = { magic: me.skills.magic.exp - before.magic, defence: me.skills.defence.exp - before.defence };
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('is the one the client lights', () => {
+        const me = activeWorld.findPlayer('harness')!;
+        expect(me.settings.attackStyle).toBe(3);
+        expect(getVarbitMorphIndex(DEFENSIVE_CASTING_VARBIT, me.metadata.configs)).toBe(defensively);
+    });
+
+    it(`trains Magic${trainsDefence ? ' and Defence' : ' alone'}`, () => {
+        expect(gained.magic).toBeGreaterThan(0);
+        expect(gained.defence > 0).toBe(trainsDefence);
     });
 });
 
