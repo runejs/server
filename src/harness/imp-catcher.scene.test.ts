@@ -133,9 +133,11 @@ describe('Imp Catcher', () => {
         const amulet = first(message('The wizard hands you an amulet.'));
         expect(beadsJingle).toBeGreaterThanOrEqual(0);
         // 2009scape's beats: Mizgog works over the table as the beads go, with the jingle and the placing; three ticks
-        // later the beads on his table, the spell over them, the amulet and the quest
+        // later the beads on his table, the second sound, the amulet and the quest
         expect([working, placed].map(at => at - beadsJingle)).toEqual([0, 0]);
-        expect([beadsOnTable, spell, cast, amulet].map(at => at - beadsJingle)).toEqual([3, 3, 3, 3]);
+        expect([beadsOnTable, cast, amulet].map(at => at - beadsJingle)).toEqual([3, 3, 3]);
+        // The film of the scene has no spell over the beads
+        expect(spell).toBe(-1);
         // Held seven ticks in all (2009scape's lock), with no camera of its own
         expect(ticks.filter(each => each.held)).toHaveLength(7);
         expect(ticks.some(each => each.camera)).toBe(false);
