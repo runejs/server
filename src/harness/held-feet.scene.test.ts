@@ -1,4 +1,3 @@
-import { DelayType } from '@engine/world/actor/delay-manager';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
@@ -21,7 +20,7 @@ describe('a walk clicked while held', () => {
 
     const holds: [string, () => void][] = [
         ["a script's delay", () => void me.delayManager.applyDelay(TICKS)],
-        ['a stun', () => void me.delayManager.applyDelay(TICKS, DelayType.STUN)],
+        ['a stun', () => void me.delayManager.applyStun(TICKS)],
         ['a freeze', () => me.freeze(TICKS)],
     ];
     const there = () => [me.position.x, me.position.y];

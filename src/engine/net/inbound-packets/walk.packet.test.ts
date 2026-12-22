@@ -1,7 +1,7 @@
 // First, for the engine's modules to load in their own order
 import '@engine/world';
 import type { PacketData } from '@engine/net/inbound-packet-handler';
-import { DelayManager, DelayType } from '@engine/world/actor/delay-manager';
+import { DelayManager } from '@engine/world/actor/delay-manager';
 import { Player } from '@engine/world/actor/player/player';
 import { TickQueue, turnClock } from '@engine/world/actor/tick-queue';
 import { createMockActor, playTick } from '@engine/world/actor/utils/_testing';
@@ -67,12 +67,28 @@ describe('a walk asked for while held', () => {
     });
 
     it('is refused by a stun until the tick it ends in, and taken in that one', async () => {
-        expect(await held(() => void walker.player.delayManager.applyDelay(3, DelayType.STUN), 4)).toEqual([false, false, true, true]);
+        expect(await held(() => void walker.player.delayManager.applyStun(3), 4)).toEqual([false, false, true, true]);
         expect(walker.sendMessage).not.toHaveBeenCalled();
     });
 
     it("is refused by a script's delay in the tick it ends in too: the game takes input before it lifts one", async () => {
         expect(await held(() => void walker.player.delayManager.applyDelay(3), 4)).toEqual([false, false, false, true]);
+    });
+
+    it("is refused only as long as each lasts when a script's delay begins during a stun", async () => {
+        const { delayManager } = walker.player;
+        // The delay ends first: the stun's last tick takes the click
+        const shorter = () => {
+            void delayManager.applyStun(4);
+            void delayManager.applyDelay(2);
+        };
+        expect(await held(shorter, 5)).toEqual([false, false, false, true, true]);
+        // They end together: the delay refuses that tick's
+        const together = () => {
+            void delayManager.applyStun(3);
+            void delayManager.applyDelay(3);
+        };
+        expect(await held(together, 5)).toEqual([false, false, false, true, true]);
     });
 
     it('says why once on the minimap too, and leaves the word to the interaction with a click on a thing', async () => {

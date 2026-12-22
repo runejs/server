@@ -293,7 +293,7 @@ describe('DelayManager', () => {
         });
 
         it('should hold through the turns before its last tick, and let a click of that tick through', () => {
-            void delayManager.applyDelay(2, DelayType.STUN);
+            void delayManager.applyStun(2);
             expect(delayManager.isDelayed()).toBe(true);
             delayManager.tick();
             // The click is played in the coming tick, where the stun ends; a turn still to come in this one is held
@@ -304,9 +304,28 @@ describe('DelayManager', () => {
 
         it("should not shorten a script's delay already running", () => {
             void delayManager.applyDelay(5);
-            void delayManager.applyDelay(2, DelayType.STUN);
+            void delayManager.applyStun(2);
             expect(delayManager.getDelayType()).toBe(DelayType.NORMAL);
             expect(delayManager.getRemainingTicks()).toBe(5);
+        });
+
+        it("should end by itself, and so should a script's delay begun during it", async () => {
+            const free = track(delayManager.applyStun(4));
+            void delayManager.applyDelay(2);
+            delayManager.tick();
+            expect(delayManager.getDelayType()).toBe(DelayType.NORMAL);
+            delayManager.tick();
+            expect(delayManager.getDelayType()).toBe(DelayType.STUN);
+            expect(delayManager.getRemainingTicks()).toBe(2);
+            delayManager.tick();
+            // Only the stun is left, and it ends in the coming tick
+            expect(delayManager.isDelayed()).toBe(false);
+            await flushPromises();
+            expect(free.resolved).toBe(false);
+            delayManager.tick();
+            await flushPromises();
+            expect(free.resolved).toBe(true);
+            expect(delayManager.getDelayType()).toBeNull();
         });
     });
 });

@@ -41,11 +41,14 @@ export enum DelayType {
  * @see {@link https://osrs-docs.com/docs/mechanics/delays/} - OSRS Delay System
  */
 export class DelayManager {
-    /** Current delay type if any */
-    private currentDelay: DelayType | null = null;
+    /** Current script's delay type if any */
+    private currentDelay: DelayType.ARRIVE | DelayType.NORMAL | null = null;
 
-    /** Ticks remaining in current delay */
+    /** Ticks remaining in current script's delay */
     private delayTicks: number = 0;
+
+    /** Ticks remaining in a stun, which runs beside a script's delay and ends by itself: neither lengthens the other */
+    private stunTicks: number = 0;
 
     /** Tick when current delay started */
     private delayStartTick: number = 0;
@@ -66,7 +69,7 @@ export class DelayManager {
      */
     public applyArriveDelay(ticks: number = 1): Promise<void> {
         // Only apply if no current delay
-        if (!this.currentDelay) {
+        if (!this.currentDelay && this.stunTicks === 0) {
             this.actor.wake();
             this.currentDelay = DelayType.ARRIVE;
             this.delayTicks = ticks;
@@ -84,23 +87,31 @@ export class DelayManager {
      *          `await` its own delay and carry on the moment the actor is free. Resolves at once for a
      *          non-positive duration and rejects if the actor is destroyed first.
      */
-    public applyDelay(ticks: number, type: DelayType.NORMAL | DelayType.STUN = DelayType.NORMAL): Promise<void> {
+    public applyDelay(ticks: number): Promise<void> {
         // A longer delay already running keeps its length; a shorter one never cuts it. A non-positive duration
         // clears the delay outright rather than leaving a type behind with no ticks, which would block every
         // later arrive delay.
         this.actor.wake();
-        if (ticks <= 0) {
-            this.currentDelay = null;
-        } else if (ticks >= this.delayTicks || type === DelayType.NORMAL) {
-            this.currentDelay = type;
-        }
+        this.currentDelay = ticks > 0 ? DelayType.NORMAL : null;
         this.delayTicks = ticks > 0 ? Math.max(this.delayTicks, ticks) : 0;
         this.delayStartTick = this.actor.tickQueue.currentTick;
 
-        if (this.delayTicks === 0) {
+        if (this.getRemainingTicks() === 0) {
             this.release();
         }
 
+        return this.whenFree();
+    }
+
+    /**
+     * Stuns the actor for the given ticks: held as by a delay, but for a click of the tick it ends in ({@link DelayType.STUN}).
+     * A longer stun already running keeps its length.
+     *
+     * @returns A promise that resolves once the actor is free again, as {@link applyDelay} does.
+     */
+    public applyStun(ticks: number): Promise<void> {
+        this.actor.wake();
+        this.stunTicks = Math.max(this.stunTicks, ticks);
         return this.whenFree();
     }
 
@@ -121,7 +132,7 @@ export class DelayManager {
      * the current delay ends.
      */
     public whenFree(): Promise<void> {
-        if (this.delayTicks === 0) {
+        if (this.getRemainingTicks() === 0) {
             return Promise.resolve();
         }
 
@@ -140,12 +151,16 @@ export class DelayManager {
      */
     public tick(): void {
         this.countedTick = turnClock.tick;
-        if (this.delayTicks > 0) {
-            this.delayTicks--;
-            if (this.delayTicks === 0) {
-                this.currentDelay = null;
-                this.release();
-            }
+        if (this.getRemainingTicks() === 0) {
+            return;
+        }
+        this.delayTicks = Math.max(0, this.delayTicks - 1);
+        this.stunTicks = Math.max(0, this.stunTicks - 1);
+        if (this.delayTicks === 0) {
+            this.currentDelay = null;
+        }
+        if (this.getRemainingTicks() === 0) {
+            this.release();
         }
     }
 
@@ -153,26 +168,24 @@ export class DelayManager {
      * Check if actor is currently delayed
      */
     public isDelayed(): boolean {
-        if (this.currentDelay === DelayType.STUN && !turnClock.inProgress) {
-            // Asked by a click, between ticks: it is played in the coming tick, which the stun may end in. OSRS has the first
-            // step on the eighth tick of a pickpocket's stun, by a click of that tick (70 of 78)
-            return this.delayTicks > 1;
-        }
-        return this.delayTicks > 0;
+        // Asked by a click, between ticks: it is played in the coming tick, which a stun may end in. OSRS has the first step on
+        // the eighth tick of a pickpocket's stun, by a click of that tick (70 of 78)
+        const stunned = this.stunTicks > (turnClock.inProgress ? 0 : 1);
+        return stunned || this.delayTicks > 0;
     }
 
     /**
-     * Get the type of current delay if any
+     * Get the type of current delay if any: a script's before a stun
      */
     public getDelayType(): DelayType | null {
-        return this.currentDelay;
+        return this.currentDelay ?? (this.stunTicks > 0 ? DelayType.STUN : null);
     }
 
     /**
-     * Get remaining ticks in current delay
+     * Get remaining ticks until the actor is free of the current delay and stun
      */
     public getRemainingTicks(): number {
-        return this.delayTicks;
+        return Math.max(this.delayTicks, this.stunTicks);
     }
 
     /**
@@ -181,6 +194,7 @@ export class DelayManager {
     public destroy(): void {
         this.currentDelay = null;
         this.delayTicks = 0;
+        this.stunTicks = 0;
         const waiters = this.waiters;
         this.waiters = [];
         for (const waiter of waiters) {
