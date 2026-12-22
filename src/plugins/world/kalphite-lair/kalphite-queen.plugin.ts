@@ -37,6 +37,11 @@ import { protectsFrom, takePrayerPoints } from '@plugins/combat/prayer/prayers';
  *
  * Her head icons are the cache's; they show her defence bonuses, not an immunity (NS-61). The worker eggs are not
  * built: how often they hatch has no source (NS-61).
+ *
+ * UNVERIFIED (NS-61): that her prayers only raise her defence is OSRS's; the wiki of 2006 can be read as blocking. A
+ * 2006 video of her struck by the style she prays against would settle it. UNVERIFIED (CB-9): the even odds between
+ * her attacks, and nothing for a player praying against one, are Lost City 377's. A longer recording would settle the
+ * odds.
  */
 const FORM_1 = 'rs:kalphite_queen';
 const FORM_2 = 'rs:kalphite_queen:1160';
@@ -114,6 +119,9 @@ const SPINES_SOUND = 555;
 /**
  * A leap of the lightning from one player to the next, which no recording shows (one player only in #3276): LC 377's,
  * leaving as the last one lands.
+ *
+ * UNVERIFIED (CB-9): its flight, its timing and the ten tiles it reaches are Lost City's. A recording of her with two
+ * players would settle them.
  */
 const LEAP = profile(36, 36, 0, 0, 0, 11, 5);
 

@@ -11,6 +11,8 @@ import { isRetreating, retreat } from '@plugins/combat/core/retreat';
  * The Kalphite larvae of the Queen's chamber, as LC 377 has them (kalphite.npc, kalphite.hunt, kalphite_larva.rs2):
  * tiny, with nothing to click, each looks every tick for a player within five tiles it can see, of any level, and runs
  * from them (playerescape) until it is clear; then it looks again.
+ *
+ * UNVERIFIED (CB-10): that they run, and from five tiles, is Lost City 377's. A video of the chamber would settle it.
  */
 const LARVA = 'rs:kalphite_larva';
 const SIGHT = 5;

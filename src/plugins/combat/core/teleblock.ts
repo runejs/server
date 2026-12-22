@@ -9,6 +9,9 @@ import { isPraying } from '../prayer/prayers';
  *
  * Until 2018 a logout did not end it either, so the ticks left are kept in the save. They count down only while the
  * player is logged in: whether the old game's ran on while they were away is not known.
+ *
+ * UNVERIFIED (CB-12): that the block stands still while the player is logged out is ours. A 2005-07 page or video
+ * would settle it.
  */
 export const TELEBLOCK_TICKS = 500;
 
@@ -26,6 +29,8 @@ export const isTeleblocked = (player: Player): boolean => teleblockTicksLeft(pla
  * Blocks the target's teleports as a landed cast does, telling them so; false when they are already blocked. The line is
  * the RuneScape wiki's: OSRS's naming the caster and the time left is from 2015-2017 (plans/server/review/combat-hits.md
  * TB-6; the exact 2006 wording is still a needs-source row).
+ *
+ * UNVERIFIED (CB-12): the line is a later wiki page's. A 2005-07 video would settle it.
  */
 export const teleblock = (target: Player, caster: Player): boolean => {
     if (isTeleblocked(target)) {
@@ -43,6 +48,9 @@ export const endTeleblock = (player: Player): void => {
 
 /**
  * Whether a teleport the player tries is stopped, telling them so as the game did.
+ *
+ * UNVERIFIED (CB-12): the line is close to 2009scape's ("A magical force has stopped you from teleporting.") and
+ * matches no source. A 2005-07 video would settle it.
  */
 export const teleportBlocked = (player: Player): boolean => {
     if (!isTeleblocked(player)) {

@@ -22,6 +22,10 @@ import { OSRS_NAMES } from './slayer-levels';
  * without `--hand`, an NPC outside the imported files (a quest's or a boss's, kept as written).
  *
  * Written as four-space JSON; run `npx biome format --write` on the changed files after.
+ *
+ * UNVERIFIED (CB-1): every table this writes is the OSRS wiki's of the day it was fetched, not October 2006's; what a
+ * cache of 2006 lacks is left out, but the rates are today's. Wiki pages of 2005-07 list the items, and would settle
+ * those.
  */
 
 interface DropRow {
