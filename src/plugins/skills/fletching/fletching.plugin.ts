@@ -6,6 +6,7 @@ import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { randomBetween } from '@engine/util/rng';
 import { itemSelectionDialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { QueueType } from '@engine/world/actor/tick-queue';
 import { makeInBatches } from '@plugins/skills/crafting/batch';
 import * as data from '../../../../data/config/fletching.json';
 
@@ -30,18 +31,30 @@ const nameOf = (key: string): string => findItem(gameId(key))?.name ?? key;
 const article = (word: string): string => (/^[aeiou]/i.test(word) ? `an ${word}` : `a ${word}`);
 
 /** The products a log offers, in the chatbox's order: shafts (normal logs only), the shortbow, the longbow. */
-const productsOf = (log: Log): string[] => [...(log.shafts > 0 ? [ARROW_SHAFT] : []), log.shortbow.item, log.longbow.item];
+type Cut = { item: string; level: number; xp: number };
+const cutsOf = (log: Log) => log as Log & { shortbow?: Cut; longbow?: Cut; stock?: Cut };
+const productsOf = (log: Log): string[] => {
+    const { shortbow, longbow, stock } = cutsOf(log);
+    return [
+        ...(log.shafts > 0 ? [ARROW_SHAFT] : []),
+        ...[shortbow, longbow, stock].filter((cut): cut is Cut => !!cut).map(cut => cut.item),
+    ];
+};
 
-const bowOf = (log: Log, product: string) => (product === log.shortbow.item ? log.shortbow : log.longbow);
+/** The cut that gives a product: its level and XP. None for shafts, which have their own. */
+const cutFor = (log: Log, product: string): Cut | undefined => {
+    const { shortbow, longbow, stock } = cutsOf(log);
+    return [shortbow, longbow, stock].find(cut => cut?.item === product);
+};
 
 /** Whether there is a log to cut and the level for the product, saying so when the level is short. */
 const canCut = (player: Player, log: Log, product: string): boolean => {
     if (!player.inventory.has(gameId(log.log))) {
         return false;
     }
-    const bow = product === ARROW_SHAFT ? undefined : bowOf(log, product);
-    if (bow && level(player) < bow.level) {
-        player.sendMessage(`You need a Fletching level of at least ${bow.level} to make ${article(nameOf(product).toLowerCase())}.`);
+    const cut = cutFor(log, product);
+    if (cut && level(player) < cut.level) {
+        player.sendMessage(`You need a Fletching level of at least ${cut.level} to make ${article(nameOf(product).toLowerCase())}.`);
         return false;
     }
     return true;
@@ -57,9 +70,11 @@ const cutOnce = (player: Player, log: Log, product: string): boolean => {
     let xp = log.shafts * data.shaftXpEach;
     let message = `You carefully cut the wood into ${log.shafts} arrow shafts.`;
     if (product !== ARROW_SHAFT) {
-        const bow = bowOf(log, product);
-        xp = bow.xp;
-        message = `You carefully cut the wood into a ${bow === log.shortbow ? 'shortbow' : 'longbow'}.`;
+        const cut = cutFor(log, product)!;
+        const { shortbow, longbow } = cutsOf(log);
+        xp = cut.xp;
+        // Recorded: 'You carefully cut the wood into a crossbow stock.' (r227/cap1723)
+        message = `You carefully cut the wood into a ${cut === shortbow ? 'shortbow' : cut === longbow ? 'longbow' : 'crossbow stock'}.`;
     } else {
         made = log.shafts;
     }
@@ -187,6 +202,14 @@ const boltTips =
         player.removeFirstItem(gameId(tip.gem));
         player.giveItem({ itemId: gameId(tip.tips), amount: tip.count });
         player.skills.addExp('fletching', tip.xp);
+        // The gem's own cutting animation and the chisel (Lost City's opal row, OSRS); a pearl has neither
+        const look = tip as { animation?: number; sound?: string };
+        if (look.animation !== undefined) {
+            player.playAnimation(look.animation);
+        }
+        if (look.sound) {
+            player.playSound(look.sound);
+        }
         player.sendMessage('You use your chisel to fletch small bolt tips.');
     };
 
@@ -276,6 +299,61 @@ const ogreArrows = ({ player }: ItemOnItemAction): void => {
     player.sendMessage(count > 1 ? `You make ${count} ogre arrows.` : 'You make an ogre arrow.');
 };
 
+/**
+ * A stock on its limbs, a hammer held: the unstrung crossbow, with the pair's own animation and fletch_crossbow, a tick
+ * after the use (recorded, r227/cap89). Without a hammer nothing is made; the 2006 line for it is not known (review
+ * fletching N9), so none is said.
+ */
+const attachLimbs =
+    (limbs: (typeof data.limbs)[number]) =>
+    async ({ player }: ItemOnItemAction): Promise<void> => {
+        if (!player.inventory.has(gameId('rs:hammer'))) {
+            return;
+        }
+        if (level(player) < limbs.level) {
+            void player.sendMessage(
+                `You need a Fletching level of at least ${limbs.level} to make ${article(nameOf(limbs.product).toLowerCase())}.`,
+                true,
+            );
+            return;
+        }
+        try {
+            await player.tickQueue.requestTicks({ ticks: 1, type: QueueType.WEAK });
+        } catch {
+            return;
+        }
+        if (!player.inventory.has(gameId(limbs.stock)) || !player.inventory.has(gameId(limbs.limbs))) {
+            return;
+        }
+        player.removeFirstItem(gameId(limbs.stock));
+        player.removeFirstItem(gameId(limbs.limbs));
+        player.giveItem(limbs.product);
+        player.skills.addExp('fletching', limbs.xp);
+        player.playAnimation(limbs.animation);
+        player.playSound(data.sounds.fletchCrossbow);
+        player.sendMessage('You attach the stock to the limbs and create an unstrung crossbow.');
+    };
+
+/**
+ * A crossbow string on an unstrung crossbow strings it. Its 2006 line and animation are not known (review fletching
+ * N8, N9: OSRS's stringing animations are not in the 435), so it is made without either.
+ */
+const stringCrossbow =
+    (bow: (typeof data.crossbowStringing)[number]) =>
+    ({ player }: ItemOnItemAction): void => {
+        if (level(player) < bow.level) {
+            void player.sendMessage(
+                `You need a Fletching level of at least ${bow.level} to make ${article(nameOf(bow.product).toLowerCase())}.`,
+                true,
+            );
+            return;
+        }
+        player.removeFirstItem(gameId(bow.item));
+        player.removeFirstItem(gameId('rs:crossbow_string'));
+        player.giveItem(bow.product);
+        player.skills.addExp('fletching', bow.xp);
+    };
+
 const pair = (a: string, b: string) => ({ item1: gameId(a), item2: gameId(b) });
 
 export default {
@@ -290,6 +368,18 @@ export default {
                     type: 'item_on_item',
                     items: [pair(HEADLESS_ARROW, arrow.item)],
                     handler: makeSet(arrow, HEADLESS_ARROW, count => `You attach ${arrow.metal} arrowtips to ${count} headless arrows.`),
+                }) as ItemOnItemActionHook,
+        ),
+        ...data.limbs.map(
+            limbs =>
+                ({ type: 'item_on_item', items: [pair(limbs.stock, limbs.limbs)], handler: attachLimbs(limbs) }) as ItemOnItemActionHook,
+        ),
+        ...data.crossbowStringing.map(
+            bow =>
+                ({
+                    type: 'item_on_item',
+                    items: [pair('rs:crossbow_string', bow.item)],
+                    handler: stringCrossbow(bow),
                 }) as ItemOnItemActionHook,
         ),
         ...data.bolts.map(

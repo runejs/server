@@ -2,10 +2,14 @@ import type { objectInteractionActionHandler } from '@engine/action/pipe/object-
 import { activeWorld } from '@engine/world';
 import { soundIds } from '@engine/world/config/sound-ids';
 import { WNES, directionData } from '@engine/world/direction';
+import type { WorldInstance } from '@engine/world/instances';
 import type { Chunk } from '@engine/world/map/chunk';
 import type { ModifiedLandscapeObject } from '@engine/world/map/landscape-object';
 import { Position } from '@engine/world/position';
+import { schedule } from '@engine/world/task';
 import { logger } from '@runejs/common';
+import type { LandscapeObject } from '@runejs/filestore';
+import { DOOR_RESET_TICKS } from './door.plugin';
 
 const gates = [
     {
@@ -24,6 +28,36 @@ const gates = [
     },
 ];
 
+/** Each gate's latest opening, by its main leaf's tile, so that only the latest opening's timer shuts it. */
+const openings = new Map<string, number>();
+let lastOpening = 0;
+
+const gateKey = (instance: WorldInstance, main: LandscapeObject): string => `${instance.instanceId}:${main.x},${main.y},${main.level}`;
+
+/**
+ * Shuts an opened gate, both leaves, once it has stood open for {@link DOOR_RESET_TICKS}, unless it was shut (or opened
+ * again) meanwhile: Lost City 377's open_gate adds the open leaves, and deletes the shut ones, for 500 ticks.
+ */
+const shutLater = async (instance: WorldInstance, metadata: GateMetadata): Promise<void> => {
+    const key = gateKey(instance, metadata.originalMain);
+    const opening = ++lastOpening;
+    openings.set(key, opening);
+    await schedule(DOOR_RESET_TICKS);
+    if (openings.get(key) !== opening) {
+        return;
+    }
+    openings.delete(key);
+    instance.toggleGameObjects(metadata.originalMain, metadata.main, true);
+    instance.toggleGameObjects(metadata.originalSecond, metadata.second, true);
+};
+
+interface GateMetadata {
+    main: LandscapeObject;
+    second: LandscapeObject;
+    originalMain: LandscapeObject;
+    originalSecond: LandscapeObject;
+}
+
 // @TODO clean up this disgusting code
 const action: objectInteractionActionHandler = details => {
     const { player, cacheOriginal } = details;
@@ -38,6 +72,7 @@ const action: objectInteractionActionHandler = details => {
             return;
         }
 
+        openings.delete(gateKey(player.instance, metadata.originalMain));
         player.instance.toggleGameObjects(metadata.originalMain, metadata.main, true);
         player.instance.toggleGameObjects(metadata.originalSecond, metadata.second, true);
         player.playSound(soundIds.closeGate);
@@ -230,6 +265,7 @@ const action: objectInteractionActionHandler = details => {
         player.instance.toggleGameObjects(newHinge, gate, !cacheOriginal);
         player.instance.toggleGameObjects(newSecond, secondGate, !cacheOriginal);
         player.playSound(soundIds.openGate);
+        void shutLater(player.instance, metadata as GateMetadata);
     }
 };
 

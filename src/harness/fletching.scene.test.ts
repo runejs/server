@@ -65,8 +65,8 @@ describe('fletching', () => {
         ]);
         const before = xp();
         await useOn('rs:knife', 'rs:logs');
-        // The three-choice chatbox: shafts, shortbow, longbow; the shortbow's Make 5
-        await player.click(`widget:${(304 << 16) | 11}`);
+        // The four-choice chatbox (305, since the stock came in July 2006): shafts, shortbow, longbow, stock; the shortbow's Make 5
+        await player.click(`widget:${(305 << 16) | 12}`);
         for (let tick = 0; tick < 30 && count('rs:shortbow_u') < 5; tick++) {
             await time.advance(1);
         }
@@ -78,7 +78,7 @@ describe('fletching', () => {
     it('cuts arrow shafts with Make 1', async () => {
         await useOn('rs:knife', 'rs:logs');
         const sounds = jest.spyOn(self().outgoingPackets, 'playSound');
-        await player.click(`widget:${(304 << 16) | 8}`);
+        await player.click(`widget:${(305 << 16) | 9}`);
         await time.advance(4);
         // Cutting logs is silent (OSRS sends no sound, nor does Lost City's cut_logs.rs2)
         expect(sounds).not.toHaveBeenCalled();
@@ -199,5 +199,66 @@ describe('fletching', () => {
         expect(count('rs:flighted_ogre_arrow')).toBe(Math.min(shafts, 6));
         await useOn('rs:wolfbone_arrowtips', 'rs:flighted_ogre_arrow');
         expect(count('rs:ogre_arrow')).toBeGreaterThanOrEqual(2);
+    });
+
+    it('cuts a wooden stock, puts bronze limbs on it with a hammer, and strings it', async () => {
+        give([
+            ['rs:knife', 1],
+            ['rs:hammer', 1],
+            ['rs:logs', 1],
+            ['rs:bronze_limbs', 1],
+            ['rs:crossbow_string', 1],
+        ]);
+        await useOn('rs:knife', 'rs:logs');
+        for (let tick = 0; tick < 10 && (await player.look(0)).interfaces.chatbox !== 305; tick++) {
+            await time.advance(1);
+        }
+        // Four products for normal logs (305): the stock, last, Make 1
+        await player.click(`widget:${(305 << 16) | 21}`);
+        for (let tick = 0; tick < 8 && count('rs:wooden_stock') < 1; tick++) {
+            await time.advance(1);
+        }
+        expect(count('rs:wooden_stock')).toBe(1);
+        expect((await player.look(1)).chat.map(line => line.text)).toContain('You carefully cut the wood into a crossbow stock.');
+
+        const animation = jest.spyOn(self(), 'playAnimation');
+        const sound = jest.spyOn(self().outgoingPackets, 'playSound');
+        try {
+            await useOn('rs:wooden_stock', 'rs:bronze_limbs');
+            await time.advance(2);
+            expect(count('rs:bronze_c_bow_u')).toBe(1);
+            expect(animation).toHaveBeenCalledWith(4436);
+            expect(sound.mock.calls.map(([id]) => id)).toContain(2922);
+        } finally {
+            animation.mockRestore();
+            sound.mockRestore();
+        }
+        expect((await player.look(1)).chat.map(line => line.text)).toContain(
+            'You attach the stock to the limbs and create an unstrung crossbow.',
+        );
+
+        await useOn('rs:crossbow_string', 'rs:bronze_c_bow_u');
+        expect(count('rs:bronze_crossbow')).toBe(1);
+    });
+
+    it('cuts opal tips with the opal-cutting animation and the chisel, and tips bronze bolts with barbs', async () => {
+        give([
+            ['rs:chisel', 1],
+            ['rs:opal', 1],
+            ['rs:barb_bolttips', 10, true],
+            ['rs:bronze_bolt', 10, true],
+        ]);
+        const animation = jest.spyOn(self(), 'playAnimation');
+        const sound = jest.spyOn(self().outgoingPackets, 'playSound');
+        try {
+            await useOn('rs:chisel', 'rs:opal');
+            expect(animation).toHaveBeenCalledWith(890);
+            expect(sound.mock.calls.map(([id]) => id)).toContain(2586);
+        } finally {
+            animation.mockRestore();
+            sound.mockRestore();
+        }
+        await useOn('rs:barb_bolttips', 'rs:bronze_bolt');
+        expect(count('rs:barbed_bolts')).toBe(10);
     });
 });
