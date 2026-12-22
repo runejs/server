@@ -12,8 +12,10 @@ import { type Colour, GENERALS, GRUBFOOT } from './stages';
  *
  * 2009scape changes Grubfoot in view a tick before he steps behind the curtain; here he changes out of sight. The
  * curtain's opening and closing are Jagex's curtain_open (4346) and curtain_closing (4347), in the 435 cache.
- * 2009scape's two "Grubfoot goes into the changing room..." messages hold no click; here they are lines to read.
- * After "What do you think?" the player turns to each general as he speaks, as 2009scape has it.
+ * Its two "Grubfoot goes into the changing room..." messages hold no click and are timed as 2009scape has them. He asks
+ * "What do you think?" from beside the curtain, in full view, as the OSRS wiki's still of the scene has him, where
+ * 2009scape walks him back to Wartface; then the player turns to each general as he speaks, as 2009scape has it. The
+ * verdicts are the OSRS transcript's.
  */
 
 const CURTAIN = { id: 16558, at: { x: 2953, y: 3511 } };
@@ -25,6 +27,9 @@ const BEHIND_THE_CURTAIN = { x: 2953, y: 3511 };
 /** Before Wartface, where 2009scape walks Grubfoot to stand. */
 const BEFORE_WARTFACE = { x: 2957, y: 3511 };
 
+/** The tick the generals start to judge, after his question. */
+const VERDICT = 25;
+
 type Speaker = 'wartface' | 'bentnoze' | 'player';
 /** A line of the generals' verdict; `toPlayer` turns both generals to the player as it is said. */
 type Reaction = [Speaker, string, { toPlayer: true }?];
@@ -35,7 +40,7 @@ const line = ([who, text]: Reaction) =>
 /** A cutscene in which Grubfoot, wearing `from`, comes out of the changing room in `to`, and the generals react. */
 const tryOn = (id: string, from: string, to: string, colour: Colour, reactions: Reaction[]): Cutscene => {
     const reacting = reactions.flatMap(([who, text, turn], index) => {
-        const at = 26 + index;
+        const at = VERDICT + index;
         return [
             ...(who === 'player' ? [] : [{ at, actor: 'player', face: who }]),
             ...(turn?.toPlayer ? ['wartface', 'bentnoze'].map(general => ({ at, actor: general, face: 'player' })) : []),
@@ -63,7 +68,7 @@ const tryOn = (id: string, from: string, to: string, colour: Colour, reactions: 
             { at: 9, actor: 'player', face: 'wartface' },
             { at: 9, dialogue: [{ who: 'npc', actor: 'wartface', emote: Mood.goblin, text: `Put on this armour!` }] },
             { at: 10, actor: 'grubfoot', walk: [BY_THE_CURTAIN], ticks: 4 },
-            { at: 10, dialogue: [{ who: 'text', text: `Grubfoot goes into the changing room...` }] },
+            { at: 10, dialogue: [{ who: 'text', text: `Grubfoot goes into the changing room...`, continue: false }] },
             { at: 14, object: { animate: { ...CURTAIN, anim: CURTAIN_OPEN } } },
             { at: 14, actor: 'grubfoot', teleport: BEHIND_THE_CURTAIN },
             { at: 15, object: { animate: { ...CURTAIN, anim: CURTAIN_CLOSING } } },
@@ -71,18 +76,19 @@ const tryOn = (id: string, from: string, to: string, colour: Colour, reactions: 
             { at: 19, object: { animate: { ...CURTAIN, anim: CURTAIN_OPEN } } },
             { at: 19, actor: 'grubfoot', teleport: BY_THE_CURTAIN },
             { at: 20, object: { animate: { ...CURTAIN, anim: CURTAIN_CLOSING } } },
-            { at: 20, dialogue: [{ who: 'text', text: `...And emerges wearing ${colour} armour.` }] },
-            { at: 21, actor: 'grubfoot', walk: [BEFORE_WARTFACE], ticks: 4 },
-            { at: 25, actor: 'grubfoot', face: 'player' },
-            { at: 25, actor: 'player', face: 'grubfoot' },
-            { at: 25, dialogue: [{ who: 'npc', actor: 'grubfoot', emote: Mood.goblin, text: `What do you think?` }] },
+            { at: 20, dialogue: [{ who: 'text', text: `...And emerges wearing ${colour} armour.`, continue: false }] },
+            { at: 21, actor: 'grubfoot', face: 'wartface' },
+            { at: 24, actor: 'player', face: 'grubfoot' },
+            { at: 24, dialogue: [{ who: 'npc', actor: 'grubfoot', emote: Mood.goblin, text: `What do you think?` }] },
             ...reacting,
         ],
-        length: 26 + reactions.length,
+        length: VERDICT + reactions.length,
         end: 'return',
     });
 };
 
+// The three talks' words are those of a video of 25 May 2007 (FVdWI8uTVH8, 4:15 to 5:33), after the rework of July 2006;
+// OSRS's transcript differs where the comments say so.
 /** The orange armour: too bright. */
 export const ORANGE_TRY_ON = tryOn('goblin_diplomacy_orange', GRUBFOOT.brown, GRUBFOOT.orange, 'orange', [
     ['wartface', `No I don't like that much.`],
@@ -92,7 +98,7 @@ export const ORANGE_TRY_ON = tryOn('goblin_diplomacy_orange', GRUBFOOT.brown, GR
     ['wartface', `Human! Get us blue armour!`],
 ]);
 
-/** The blue armour: not a goblin colour. The player's mood is 2004scape's for the line. */
+/** The blue armour: not a goblin colour. The player's mood is 2004scape's for the line, the words the film's (5:03). */
 export const BLUE_TRY_ON = tryOn('goblin_diplomacy_blue', GRUBFOOT.orange, GRUBFOOT.blue, 'blue', [
     ['bentnoze', `That not right. Not goblin colour at all.`],
     ['wartface', `Goblins wear dark earthy colours like brown.`],
@@ -101,7 +107,10 @@ export const BLUE_TRY_ON = tryOn('goblin_diplomacy_blue', GRUBFOOT.orange, GRUBF
     ['player', `I thought that was the armour you were changing from. Never mind, anything is worth a try.`],
 ]);
 
-/** The plain goblin mail, the brown they started with: a deal, and the reward, both generals turned to the player. */
+/**
+ * The plain goblin mail, the brown they started with: a deal, and the reward, both generals turned to the player. The
+ * scroll follows at once; OSRS has "You have reward now." and the player's "Thanks... I think...".
+ */
 export const BROWN_TRY_ON = tryOn('goblin_diplomacy_brown', GRUBFOOT.blue, GRUBFOOT.brown, 'brown', [
     ['wartface', `That colour quite nice. Me can see myself wearing that.`],
     ['bentnoze', `It a deal then. Brown armour it is.`],

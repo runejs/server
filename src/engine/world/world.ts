@@ -87,6 +87,20 @@ const watchedBlocks = (players: { position: { x: number; y: number } }[]): Set<n
     return blocks;
 };
 
+/**
+ * The next free slot of a list after the one taken last, round and round, or -1 when it is full. A slot just freed is
+ * so the last to be taken again: a click on its way to who had it does not reach who has it next.
+ */
+const nextFreeSlot = (list: readonly unknown[], last: number): number => {
+    for (let step = 1; step <= list.length; step++) {
+        const slot = (last + step) % list.length;
+        if (!list[slot]) {
+            return slot;
+        }
+    }
+    return -1;
+};
+
 export class World {
     public static readonly MAX_PLAYERS = 1600;
     public static readonly MAX_NPCS = 30000;
@@ -94,6 +108,8 @@ export class World {
 
     public readonly playerList: Player[] = new Array(World.MAX_PLAYERS).fill(null);
     public readonly npcList: Npc[] = new Array(World.MAX_NPCS).fill(null);
+    private lastPlayerSlot = -1;
+    private lastNpcSlot = -1;
     public readonly chunkManager: ChunkManager = new ChunkManager();
     public readonly examine: ExamineCache = new ExamineCache();
     public readonly scenerySpawns: LandscapeObject[];
@@ -803,13 +819,14 @@ export class World {
             return false;
         }
 
-        const index = this.playerList.findIndex(p => p === null);
+        const index = nextFreeSlot(this.playerList, this.lastPlayerSlot);
 
         if (index === -1) {
             logger.warn('World full!');
             return false;
         }
 
+        this.lastPlayerSlot = index;
         player.worldIndex = index;
         this.playerList[index] = player;
         return true;
@@ -820,7 +837,10 @@ export class World {
      * @param player The player to remove from the world list.
      */
     public deregisterPlayer(player: Player): void {
-        delete this.playerList[player.worldIndex];
+        // Only their own slot: someone else may have it by now
+        if (this.playerList[player.worldIndex] === player) {
+            this.playerList[player.worldIndex] = null!;
+        }
     }
 
     public npcExists(npc: Npc): boolean {
@@ -837,13 +857,14 @@ export class World {
             return false;
         }
 
-        const index = this.npcList.findIndex(n => n === null);
+        const index = nextFreeSlot(this.npcList, this.lastNpcSlot);
 
         if (index === -1) {
             logger.warn('NPC list full!');
             return false;
         }
 
+        this.lastNpcSlot = index;
         npc.worldIndex = index;
         this.npcList[index] = npc;
         await npc.init();
@@ -852,6 +873,10 @@ export class World {
 
     public deregisterNpc(npc: Npc): void {
         npc.exists = false;
-        delete this.npcList[npc.worldIndex];
+        // Or nearby searches keep finding it: fifty such leftovers around a player hid every living NPC from them
+        npc.leaveMap();
+        if (this.npcList[npc.worldIndex] === npc) {
+            this.npcList[npc.worldIndex] = null!;
+        }
     }
 }

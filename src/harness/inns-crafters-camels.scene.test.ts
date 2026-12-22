@@ -74,6 +74,9 @@ describe('the inns, the Crafting Guild and the camels', () => {
         expect(await talkTo(npcs.rustyAnchor, heard)).toContain('about the colour of their armour of all things.');
         expect(self().getQuest('rs:goblin_diplomacy').progress).toBe(0);
         self().setQuestProgress('rs:goblin_diplomacy', 'complete');
+        // Its scroll opens over the game view, and is closed before the next click there
+        await time.advance(2);
+        expect(self().interfaceState.screenWidget).not.toBeNull();
         expect(await talkTo(npcs.rustyAnchor, heard)).toContain("No, it hasn't been very busy lately.");
     });
 

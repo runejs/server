@@ -21,8 +21,14 @@ const HORSEY_DELAY = 20;
 const HORSEY_PHRASES = ['Come-on Dobbin, we can win the race!', 'Hi-ho Silver, and away!', 'Neaahhhyyy! Giddy-up horsey!'];
 
 const SPINNING_PLATE = 'rs:spinning_plate';
-const Plate = { SPIN: 1902, PUT_DOWN: 1904 };
-const PLATE_TICKS = 2;
+/** start_spinning_plate, stop_spinning_plate, drop_spinning_plate, and the two emotes. */
+const Plate = { SPIN: 1902, PUT_DOWN: 1904, FALL: 1906, CHEER: 862, CRY: 860 };
+/** Spun again every other tick, this many times in all, and cheered or cried over three ticks after (OSRS recording 3200). */
+const SPINS = 11;
+/** The falls out of so many plates. */
+const FALLS = { of: 4, fall: 3 };
+/** How long a fallen plate lies there: as long as any dropped item. */
+const LIES_FOR_TICKS = 300;
 
 const ZOMBIE_HEAD = 'rs:zombie_head';
 /** hamlet_head_all and scare_kid_zombie. */
@@ -35,12 +41,32 @@ const playWithHorsey: itemInteractionActionHandler = ({ player, itemDetails }) =
     player.forceChat(HORSEY_PHRASES[randomBetween(0, HORSEY_PHRASES.length - 1)]);
 };
 
-// UNVERIFIED (MF-44): 2009scape's, where the plate never falls. In 2006 it usually did, less so with more Agility, but no
-// source gives the odds. A recording of many spins, or the odds from Jagex, would settle it.
-const spinPlate: itemInteractionActionHandler = async ({ player }) => {
-    player.playAnimation(Plate.SPIN);
-    await player.delayManager.applyDelay(PLATE_TICKS);
-    player.playAnimation(Plate.PUT_DOWN);
+/**
+ * The plate spins on its stick until it is put down, to a cheer, or falls and lies whole at the player's feet, to tears
+ * (video yQJHN7Y-nRM, 17 April 2007: two of three fell, after some 3 and 6 seconds).
+ *
+ * UNVERIFIED (MF-44): the plate falls 3 times in 4, at any spin alike. In 2006 it "usually" did (the RuneScape wiki), less so
+ * with Agility by an unknown amount. The odds from Jagex, or many spins filmed before March 2013, would settle it.
+ */
+const spinPlate: itemInteractionActionHandler = async ({ player, itemId, itemSlot }) => {
+    const falls = randomBetween(1, FALLS.of) <= FALLS.fall;
+    const spins = falls ? randomBetween(1, SPINS) : SPINS;
+    try {
+        for (let spin = 0; spin < spins; spin++) {
+            player.playAnimation(Plate.SPIN);
+            await player.delayManager.scriptDelay(1);
+        }
+        player.playAnimation(falls ? Plate.FALL : Plate.PUT_DOWN);
+        if (falls && player.inventory.items[itemSlot]?.itemId === itemId) {
+            player.inventory.remove(itemSlot);
+            player.instance.spawnWorldItem(itemId, player.position.copy(), { owner: player, expires: LIES_FOR_TICKS });
+        }
+        await player.delayManager.scriptDelay(2);
+    } catch {
+        // The player left the world mid-spin
+        return;
+    }
+    player.playAnimation(falls ? Plate.CRY : Plate.CHEER);
 };
 
 const talkAtHead: itemInteractionActionHandler = ({ player }) => {

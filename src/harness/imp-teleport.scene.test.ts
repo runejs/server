@@ -15,7 +15,8 @@ describe('an imp left alone', () => {
     let scene: Scene;
     let time: Lockstep;
     let imp: Npc;
-    let appearedOn = 0;
+    /** The imp's own turns, from its first, and what its timer counts. */
+    let firstJumpOn = 0;
     const jumps: { tick: number; from: { x: number; y: number }; to: { x: number; y: number } }[] = [];
     const smoke: { tick: number; x: number; y: number }[] = [];
 
@@ -24,21 +25,21 @@ describe('an imp left alone', () => {
         imp = await scene.spawnNpc('rs:imp', AT);
         scene.placePlayer({ at: { x: AT.x, y: AT.y - 4, level: 0 } });
         ({ time } = await scene.begin());
-        const self = scene.world.findPlayer(scene.username)!;
-        const send = self.outgoingPackets.sendStationaryGraphic.bind(self.outgoingPackets);
-        self.outgoingPackets.sendStationaryGraphic = (position: Position, id: number, height?: number, delay?: number) => {
+        // Every puff, one that lands out of the player's sight too
+        const play = imp.instance.playGraphic.bind(imp.instance);
+        imp.instance.playGraphic = (position: Position, id: number, ...rest) => {
             if (id === SMOKEPUFF) {
                 smoke.push({ tick: time.tick, x: position.x, y: position.y });
             }
-            return send(position, id, height, delay);
+            return play(position, id, ...rest);
         };
-        appearedOn = time.tick;
         let last = { x: imp.position.x, y: imp.position.y };
         for (let tick = 0; tick < 600; tick++) {
             await time.advance(1);
             const now = { x: imp.position.x, y: imp.position.y };
             if (Math.max(Math.abs(now.x - last.x), Math.abs(now.y - last.y)) > 1) {
                 jumps.push({ tick: time.tick, from: last, to: now });
+                firstJumpOn ||= imp.tickQueue.currentTick;
             }
             last = now;
         }
@@ -50,7 +51,7 @@ describe('an imp left alone', () => {
 
     it('teleports, but not before its timer first fires 70 ticks after it appears', () => {
         expect(jumps.length).toBeGreaterThan(0);
-        expect(jumps[0].tick - appearedOn).toBeGreaterThanOrEqual(70);
+        expect(firstJumpOn).toBeGreaterThanOrEqual(70);
     });
 
     it('lands within 20 tiles of where it vanished', () => {

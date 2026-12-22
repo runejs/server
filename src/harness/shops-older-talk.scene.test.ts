@@ -30,7 +30,7 @@ describe("the older shopkeepers' talk", () => {
 
     it.each([
         ['rs:alkharid_dommik', ["Let's see what you've got, then."], "Let's see what you've got, then.", "Dommik's Crafting Store"],
-        ['rs:jukat', ['Yes please.'], 'Straight from Frenaskrae!', 'jakut'],
+        ['rs:jukat', ['Yes please.'], 'Straight from Frenaskrae!', 'Jukat'],
         ['rs:irksol', ["I'm interested in these deals."], 'Aha! A connoisseur!', 'irksol'],
         ['rs:hudo', ["I'll have a look."], 'Great stuff.', 'Grand Tree Groceries'],
         ['rs:rometti', ["I've no time for fashion."], 'Hmm... I did wonder.', null],

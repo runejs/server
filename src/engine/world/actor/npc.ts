@@ -280,15 +280,18 @@ export class Npc extends Actor {
 
         activeWorld.chunkManager.getChunkForWorldPosition(this.position).removeNpc(this);
         activeWorld.deregisterNpc(this);
-        if (this.quadtreeKey !== null) {
-            // Or nearby searches keep finding the corpse
-            activeWorld.npcTree.remove(this.quadtreeKey);
-            this.quadtreeKey = null;
-        }
 
         if (respawn && this.npcSpawn.respawns) {
             const npcDetails = findNpc(this.spawnedAsId);
             activeWorld.scheduleNpcRespawn(new Npc(npcDetails, this.npcSpawn, this._instance));
+        }
+    }
+
+    /** Takes the NPC off the map that nearby searches look in, as it leaves the world (`World.deregisterNpc`). */
+    public leaveMap(): void {
+        if (this.quadtreeKey !== null) {
+            activeWorld.npcTree.remove(this.quadtreeKey);
+            this.quadtreeKey = null;
         }
     }
 

@@ -23,8 +23,8 @@ const BRONZE: Bar = {
 };
 
 /**
- * Blurite was released on 31 Jul 2006 with The Knight's Sword's rework. Its level (8 by the 2006 skill guide, 13 by
- * the OSRS wiki) and every message of it await a source (review NS-SM-2), as does the refusal before the quest.
+ * Blurite was released on 31 Jul 2006 with The Knight's Sword's rework. Level 8 and 8 experience: Tip.It's guide and
+ * calculator and Salmoneus's, all of late 2006 (OSRS's 13 is later). Its lines await a source, so none is said.
  */
 const BLURITE: Bar = {
     barId: gameId('rs:blurite_bar'),

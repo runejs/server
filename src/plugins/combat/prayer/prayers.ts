@@ -119,6 +119,8 @@ const applyEffectTimers = (player: Player, prayer: Prayer): void => {
 
 /** `cancel_prayer`, `prayer_drain`, `prayer_recharge`, `prayer_boost` (plans/server/review/prayer.md PR-37, -41, -9, -11). */
 const CANCEL_SOUND = 2663;
+/** `prayer_off`: a prayer that will not go on (recorded, OSRS cap820; Lost City 377's every prayer). */
+const REFUSED_SOUND = 2673;
 const DRAINED_SOUND = 2672;
 const RECHARGE_SOUND = 2674;
 const BOOST_SOUND = 2671;
@@ -231,11 +233,14 @@ export const activatePrayer = (player: Player, prayer: Prayer): boolean => {
             // UNVERIFIED (MR-9): Lost City 377's line, in no recording or film we have read
             player.sendMessage('You need to recharge your prayer at an altar.');
         }
+        player.playSound(REFUSED_SOUND);
         showPrayer(player, prayer, false);
         return false;
     }
     if (player.skills.prayer.levelForExp < prayer.level) {
-        player.sendMessage(`You need a Prayer level of ${prayer.level} to use ${prayer.name}.`, true);
+        player.playSound(REFUSED_SOUND);
+        // UNVERIFIED (PY-1): the dark blue is Lost City 377's alone. A video of 2005-07 of the box would settle it
+        player.sendMessage(`You need a <col=000080>Prayer level of ${prayer.level} to use ${prayer.name}.</col>`, true);
         showPrayer(player, prayer, false);
         return false;
     }
@@ -276,7 +281,8 @@ export const togglePrayer = (player: Player, prayer: Prayer): void => {
 export const prayAtAltar = (player: Player, animation: number, amount = player.skills.prayer.levelForExp): void => {
     const current = player.skills.prayer.level;
     if (current >= amount) {
-        player.sendMessage('You already have full prayer points.');
+        // On film, 28 February 2007 (6RNx7Sbut8A), and in OSRS; the lines below have the small letter on film
+        player.sendMessage('You already have full Prayer points.');
         return;
     }
     const boosting = current >= player.skills.prayer.levelForExp;

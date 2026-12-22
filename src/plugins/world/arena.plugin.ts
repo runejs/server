@@ -53,7 +53,8 @@ const arenaDeathRules: playerDeathRulesActionHandler = ({ player, rules }) => {
 
 /**
  * Talking to a keeper hands back what it holds, without a conversation of its own: the keeper may be in a quest's
- * cast, whose talk plays as well.
+ * cast, whose talk plays as well. So its hook does not declare `mayPass`, as ordinary talk does: behind a quest that
+ * answers, the player would never get their things.
  */
 const reclaim: npcInteractionActionHandler = ({ player, npc }) => {
     const returned = reclaimItems(player, npc.key);
@@ -74,7 +75,7 @@ const plugin: ContentPlugin = {
     hooks: [
         { type: 'player_death', priority: 100, handler: dying },
         { type: 'player_death_rules', handler: arenaDeathRules },
-        { type: 'npc_interaction', npcs: keepers, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: reclaim },
+        { type: 'npc_interaction', npcs: keepers, options: 'talk-to', walkTo: true, handler: reclaim },
         { type: 'player_init', handler: onLogin },
     ],
 };

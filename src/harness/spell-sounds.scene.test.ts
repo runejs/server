@@ -2,6 +2,7 @@ import { equipmentIndex } from '@engine/config/item-config';
 import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
+import { setHitpoints } from '@plugins/combat/core/combat-state';
 import { type CombatSpell, spellByKey } from '@plugins/combat/core/spells';
 import { magic } from '@plugins/combat/core/strategies/magic';
 import { ArenaStage, CASTS_TO_LEARN, GOD_SPELLS } from '@plugins/world/mage-arena/state';
@@ -30,7 +31,7 @@ describe('a spell on a skeleton four tiles off', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 761 });
-        scene.placePlayer({ at: AT, skills: { magic: 99 }, inventory: RUNES, settings: { autoRetaliateEnabled: false } });
+        scene.placePlayer({ at: AT, skills: { magic: 99, hitpoints: 99 }, inventory: RUNES, settings: { autoRetaliateEnabled: false } });
         scene.removeNpcsInView(AT);
         skeleton = (await scene.spawnNpc('rs:skeleton', { x: AT.x + DISTANCE, y: AT.y }, 'WEST', { respawn: false })) as Npc;
         ({ time } = await scene.begin());
@@ -59,6 +60,8 @@ describe('a spell on a skeleton four tiles off', () => {
         for (let cast = 0; cast < 150 && !(landed && splashed); cast++) {
             for (const skill of ['hitpoints', 'attack', 'strength', 'defence', 'magic'] as const) skeleton.skills.setLevel(skill, 60);
             me.skills.setLevel('magic', cast % 2 ? 99 : 60);
+            // It strikes back between casts, and a dead player has no runes
+            setHitpoints(me, 99);
             // Back on its tile, and long enough after the last binding for another to take
             skeleton.interaction.cancel();
             skeleton.teleport(new Position(AT.x + DISTANCE, AT.y));
