@@ -80,7 +80,10 @@ export const robPocket = (player: Player, pocket: Pocket): void => {
         if (found) {
             const amount = randomBetween(found.min, found.max);
             giveOrDrop(player, { itemId: gameId(found.item), amount });
-            stolen = `You steal ${amount} ${found.message}${amount === 1 ? '' : 's'}.`;
+            // Only the seeds' words are known (on film); a bandit's things have none
+            if (found.message) {
+                stolen = `You steal ${amount} ${found.message}${amount === 1 ? '' : 's'}.`;
+            }
         }
     } else {
         rollEach(player, pocket.loot);
