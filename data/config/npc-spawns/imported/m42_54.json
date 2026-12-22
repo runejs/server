@@ -1,0 +1,208 @@
+[
+    {
+        "npc": "rs:woman:5",
+        "spawn_x": 2690,
+        "spawn_y": 3489,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bartender:737",
+        "spawn_x": 2690,
+        "spawn_y": 3493,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:woman",
+        "spawn_x": 2691,
+        "spawn_y": 3496,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:0",
+        "spawn_x": 2693,
+        "spawn_y": 3489,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man",
+        "spawn_x": 2694,
+        "spawn_y": 3497,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_salesman",
+        "spawn_x": 2695,
+        "spawn_y": 3495,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:woman",
+        "spawn_x": 2696,
+        "spawn_y": 3497,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:woman",
+        "spawn_x": 2697,
+        "spawn_y": 3497,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man:1",
+        "spawn_x": 2698,
+        "spawn_y": 3491,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:woman:5",
+        "spawn_x": 2699,
+        "spawn_y": 3494,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:seer",
+        "spawn_x": 2702,
+        "spawn_y": 3475,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:seer",
+        "spawn_x": 2705,
+        "spawn_y": 3473,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:phantuwti_fanstuwi_farsight",
+        "spawn_x": 2705,
+        "spawn_y": 3474,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man",
+        "spawn_x": 2713,
+        "spawn_y": 3480,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:seer",
+        "spawn_x": 2714,
+        "spawn_y": 3471,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:seer",
+        "spawn_x": 2716,
+        "spawn_y": 3485,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:495",
+        "spawn_x": 2722,
+        "spawn_y": 3495,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker",
+        "spawn_x": 2722,
+        "spawn_y": 3496,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker",
+        "spawn_x": 2724,
+        "spawn_y": 3495,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:495",
+        "spawn_x": 2726,
+        "spawn_y": 3496,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:495",
+        "spawn_x": 2727,
+        "spawn_y": 3495,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker",
+        "spawn_x": 2727,
+        "spawn_y": 3496,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker",
+        "spawn_x": 2729,
+        "spawn_y": 3495,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:495",
+        "spawn_x": 2729,
+        "spawn_y": 3496,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:party_pete",
+        "spawn_x": 2733,
+        "spawn_y": 3472,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_salesman",
+        "spawn_x": 2737,
+        "spawn_y": 3491,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lucy",
+        "spawn_x": 2737,
+        "spawn_y": 3461,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2387",
+        "spawn_x": 2737,
+        "spawn_y": 3464,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:megan",
+        "spawn_x": 2738,
+        "spawn_y": 3472,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

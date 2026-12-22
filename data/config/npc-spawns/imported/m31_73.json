@@ -1,0 +1,128 @@
+[
+    {
+        "npc": "rs:wizard",
+        "spawn_x": 2010,
+        "spawn_y": 4710,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wizard",
+        "spawn_x": 2010,
+        "spawn_y": 4714,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:koftik:1209",
+        "spawn_x": 2012,
+        "spawn_y": 4713,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iban_disciple",
+        "spawn_x": 2021,
+        "spawn_y": 4710,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iban_disciple",
+        "spawn_x": 2022,
+        "spawn_y": 4712,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iban_disciple",
+        "spawn_x": 2025,
+        "spawn_y": 4710,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iban_disciple",
+        "spawn_x": 2025,
+        "spawn_y": 4713,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iban_disciple",
+        "spawn_x": 2028,
+        "spawn_y": 4710,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iban_disciple",
+        "spawn_x": 2029,
+        "spawn_y": 4713,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iban_disciple",
+        "spawn_x": 2031,
+        "spawn_y": 4699,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iban_disciple",
+        "spawn_x": 2031,
+        "spawn_y": 4706,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iban_disciple",
+        "spawn_x": 2031,
+        "spawn_y": 4710,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iban_disciple",
+        "spawn_x": 2031,
+        "spawn_y": 4714,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iban_disciple",
+        "spawn_x": 2032,
+        "spawn_y": 4726,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iban_disciple",
+        "spawn_x": 2035,
+        "spawn_y": 4717,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iban_disciple",
+        "spawn_x": 2035,
+        "spawn_y": 4724,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

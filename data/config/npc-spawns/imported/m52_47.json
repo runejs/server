@@ -1,0 +1,58 @@
+[
+    {
+        "npc": "rs:small_lizard",
+        "spawn_x": 3384,
+        "spawn_y": 3013,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_lizard",
+        "spawn_x": 3384,
+        "spawn_y": 3015,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:small_lizard:2808",
+        "spawn_x": 3385,
+        "spawn_y": 3067,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_lizard:2805",
+        "spawn_x": 3386,
+        "spawn_y": 3065,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:small_lizard",
+        "spawn_x": 3387,
+        "spawn_y": 3014,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lizard",
+        "spawn_x": 3387,
+        "spawn_y": 3017,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lizard",
+        "spawn_x": 3387,
+        "spawn_y": 3068,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:small_lizard:2808",
+        "spawn_x": 3389,
+        "spawn_y": 3065,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

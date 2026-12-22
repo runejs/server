@@ -1,0 +1,93 @@
+[
+    {
+        "npc": "rs:giant_rat",
+        "spawn_x": 3264,
+        "spawn_y": 3383,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rat",
+        "spawn_x": 3266,
+        "spawn_y": 3381,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hops:341",
+        "spawn_x": 3268,
+        "spawn_y": 3389,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chancy:339",
+        "spawn_x": 3270,
+        "spawn_y": 3391,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:da_vinci:337",
+        "spawn_x": 3274,
+        "spawn_y": 3390,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guidor_s_wife",
+        "spawn_x": 3281,
+        "spawn_y": 3383,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unicorn",
+        "spawn_x": 3283,
+        "spawn_y": 3355,
+        "movement_radius": 17,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ali_the_leaflet_dropper",
+        "spawn_x": 3284,
+        "spawn_y": 3328,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guidor",
+        "spawn_x": 3285,
+        "spawn_y": 3381,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unicorn",
+        "spawn_x": 3286,
+        "spawn_y": 3349,
+        "movement_radius": 17,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rat",
+        "spawn_x": 3292,
+        "spawn_y": 3377,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_bear",
+        "spawn_x": 3296,
+        "spawn_y": 3347,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin:3264",
+        "spawn_x": 3311,
+        "spawn_y": 3375,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    }
+]

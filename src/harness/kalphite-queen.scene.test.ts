@@ -23,7 +23,7 @@ describe('the Queen fighting one player, with another beside them', () => {
     let targetLost: number;
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: 557 });
+        scene = await Scene.create({ seed: 557, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at: PLAYER, skills: { hitpoints: 99, defence: 99 }, settings: { autoRetaliateEnabled: false } });
         scene.placeSecondPlayer({ at: BESIDE, skills: { hitpoints: 99, defence: 99 }, settings: { autoRetaliateEnabled: false } });
         const { time } = await scene.begin();
@@ -59,9 +59,10 @@ describe('the Queen brought down', () => {
     let seen: Observation[];
     let after: { key: string; hitpoints: number };
     let back: string | undefined;
+    let dropped: { first: number; second: number };
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: 563 });
+        scene = await Scene.create({ seed: 563, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at: PLAYER, skills: { hitpoints: 99, defence: 99 }, settings: { autoRetaliateEnabled: false } });
         const { time } = await scene.begin();
         const me = scene.world.findPlayer(scene.username)!;
@@ -69,14 +70,18 @@ describe('the Queen brought down', () => {
         const her = queen();
         turnOn(her, me);
         await time.advance(2);
+        const drops = jest.spyOn(her.instance, 'spawnWorldItem');
         // A blow that empties her first form, as a player's would
         queueHit(her, { source: me, damage: hitpointsOf(her), kind: 'hit', delay: 0 });
         seen = (await time.advance(24)).observations;
         after = { key: her.key, hitpoints: hitpointsOf(her) };
+        const first = drops.mock.calls.length;
         // And her second
         queueHit(her, { source: me, damage: hitpointsOf(her), kind: 'hit', delay: 0 });
         await time.advance(70);
         back = queen()?.key;
+        dropped = { first, second: drops.mock.calls.length - first };
+        drops.mockRestore();
     }, 300_000);
 
     afterAll(async () => {
@@ -98,6 +103,11 @@ describe('the Queen brought down', () => {
         const rose = seen.find(o => o.type === 'npc.animation' && Number(o.animation) === 1181)!.tick;
         const next = seen.find(o => o.type === 'npc.animation' && [1177, 1178, 1170, 1250].includes(Number(o.animation)) && o.tick > rose)!;
         expect(next.tick).toBe(rose + 13);
+    });
+
+    it('leaves nothing as her first form falls, and something as her second does', () => {
+        expect(dropped.first).toBe(0);
+        expect(dropped.second).toBeGreaterThan(0);
     });
 
     it('comes back in her first form after her second dies', () => {

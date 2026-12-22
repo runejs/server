@@ -1,0 +1,20 @@
+[
+    {
+        "item": "rs:vial",
+        "spawn_x": 2472,
+        "spawn_y": 4941,
+        "respawn": 100
+    },
+    {
+        "item": "rs:metal_spade",
+        "spawn_x": 2473,
+        "spawn_y": 4941,
+        "respawn": 100
+    },
+    {
+        "item": "rs:hourglass",
+        "spawn_x": 2475,
+        "spawn_y": 4956,
+        "respawn": 100
+    }
+]

@@ -1,0 +1,79 @@
+[
+    {
+        "npc": "rs:doug_deeping",
+        "spawn_x": 3352,
+        "spawn_y": 9757,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton",
+        "spawn_x": 3369,
+        "spawn_y": 9749,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton",
+        "spawn_x": 3374,
+        "spawn_y": 9749,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton",
+        "spawn_x": 3377,
+        "spawn_y": 9752,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton",
+        "spawn_x": 3378,
+        "spawn_y": 9744,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton",
+        "spawn_x": 3378,
+        "spawn_y": 9755,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton",
+        "spawn_x": 3379,
+        "spawn_y": 9749,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton",
+        "spawn_x": 3379,
+        "spawn_y": 9758,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton",
+        "spawn_x": 3381,
+        "spawn_y": 9757,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton",
+        "spawn_x": 3383,
+        "spawn_y": 9754,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton",
+        "spawn_x": 3384,
+        "spawn_y": 9747,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

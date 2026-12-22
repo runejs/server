@@ -1,0 +1,387 @@
+[
+    {
+        "npc": "rs:vampire:1223",
+        "spawn_x": 3458,
+        "spawn_y": 3225,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampire:1223",
+        "spawn_x": 3459,
+        "spawn_y": 3229,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampire:1223",
+        "spawn_x": 3459,
+        "spawn_y": 3234,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampire:1223",
+        "spawn_x": 3460,
+        "spawn_y": 3231,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampire:1223",
+        "spawn_x": 3461,
+        "spawn_y": 3236,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampire:1223",
+        "spawn_x": 3462,
+        "spawn_y": 3240,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_3623",
+        "spawn_x": 3475,
+        "spawn_y": 3235,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_3625",
+        "spawn_x": 3476,
+        "spawn_y": 3235,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:nicoleta",
+        "spawn_x": 3479,
+        "spawn_y": 3223,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_3627",
+        "spawn_x": 3479,
+        "spawn_y": 3237,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mihail",
+        "spawn_x": 3480,
+        "spawn_y": 3222,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_3629",
+        "spawn_x": 3480,
+        "spawn_y": 3237,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_3633",
+        "spawn_x": 3480,
+        "spawn_y": 3241,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_3631",
+        "spawn_x": 3481,
+        "spawn_y": 3241,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:victor",
+        "spawn_x": 3482,
+        "spawn_y": 3208,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:emilia",
+        "spawn_x": 3482,
+        "spawn_y": 3210,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3483,
+        "spawn_y": 3210,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:florin",
+        "spawn_x": 3483,
+        "spawn_y": 3242,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:helena",
+        "spawn_x": 3484,
+        "spawn_y": 3207,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vasile",
+        "spawn_x": 3485,
+        "spawn_y": 3237,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3489,
+        "spawn_y": 3211,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:catalina",
+        "spawn_x": 3489,
+        "spawn_y": 3221,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grigore",
+        "spawn_x": 3489,
+        "spawn_y": 3222,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:elisabeta",
+        "spawn_x": 3490,
+        "spawn_y": 3241,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3490,
+        "spawn_y": 3243,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:luscion",
+        "spawn_x": 3491,
+        "spawn_y": 3242,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3492,
+        "spawn_y": 3228,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:razvan",
+        "spawn_x": 3492,
+        "spawn_y": 3235,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_3567",
+        "spawn_x": 3493,
+        "spawn_y": 3211,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_3566",
+        "spawn_x": 3496,
+        "spawn_y": 3212,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3496,
+        "spawn_y": 3230,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3496,
+        "spawn_y": 3242,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3498,
+        "spawn_y": 3212,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:calin",
+        "spawn_x": 3498,
+        "spawn_y": 3242,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:simona",
+        "spawn_x": 3499,
+        "spawn_y": 3241,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3500,
+        "spawn_y": 3224,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sergiu",
+        "spawn_x": 3503,
+        "spawn_y": 3231,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:luminata",
+        "spawn_x": 3504,
+        "spawn_y": 3235,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:teodor",
+        "spawn_x": 3504,
+        "spawn_y": 3242,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3505,
+        "spawn_y": 3230,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3506,
+        "spawn_y": 3243,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ivan",
+        "spawn_x": 3508,
+        "spawn_y": 3208,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3508,
+        "spawn_y": 3225,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:valeria",
+        "spawn_x": 3509,
+        "spawn_y": 3209,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:radu",
+        "spawn_x": 3511,
+        "spawn_y": 3224,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3512,
+        "spawn_y": 3228,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sorin:3542",
+        "spawn_x": 3513,
+        "spawn_y": 3234,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_3512",
+        "spawn_x": 3513,
+        "spawn_y": 3241,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_3513",
+        "spawn_x": 3513,
+        "spawn_y": 3242,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gabriela",
+        "spawn_x": 3514,
+        "spawn_y": 3209,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ileana",
+        "spawn_x": 3514,
+        "spawn_y": 3228,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_3516",
+        "spawn_x": 3514,
+        "spawn_y": 3241,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_3510",
+        "spawn_x": 3515,
+        "spawn_y": 3242,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3516,
+        "spawn_y": 3222,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:aurel",
+        "spawn_x": 3517,
+        "spawn_y": 3241,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

@@ -22,7 +22,7 @@ describe('the Chaos Elemental', () => {
     let backSoon: boolean;
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: 569 });
+        scene = await Scene.create({ seed: 569, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at: NEAR, skills: { attack: 99, strength: 99, defence: 99, hitpoints: 99 } });
         const { time } = await scene.begin();
         const me = scene.world.findPlayer(scene.username)!;

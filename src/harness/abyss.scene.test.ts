@@ -29,7 +29,7 @@ describe('the Abyss', () => {
     let defence: (number | undefined)[][];
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: 587 });
+        scene = await Scene.create({ seed: 587, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at: AT, skills: { attack: 99, strength: 99, defence: 99, hitpoints: 99 } });
         const guardian = await scene.spawnNpc('rs:abyssal_guardian', { x: AT.x + 4, y: AT.y }, 'WEST', { respawn: false });
         const { time } = await scene.begin();

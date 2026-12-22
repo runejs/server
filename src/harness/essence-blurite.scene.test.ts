@@ -25,7 +25,8 @@ describe('the essence mine', () => {
     const inMine = () => self().position.x >= 2880 && self().position.x < 2944 && self().position.y >= 4800 && self().position.y < 4864;
     const held = (key: string) => self().inventory.items.filter(item => item?.itemId === id(key)).length;
     const nearest = async (objectId: number) =>
-        (await player.look(15)).entities
+        // Wide enough from any of the mine's landing spots: the middle ones lie 17 tiles and more from the rocks
+        (await player.look(45)).entities
             .filter(entity => entity.type === 'object' && entity.id === objectId)
             .sort(
                 (a, b) =>

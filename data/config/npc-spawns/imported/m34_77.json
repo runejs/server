@@ -1,0 +1,16 @@
+[
+    {
+        "npc": "rs:sam",
+        "spawn_x": 2201,
+        "spawn_y": 4942,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rachael",
+        "spawn_x": 2207,
+        "spawn_y": 4958,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

@@ -1,0 +1,28 @@
+[
+    {
+        "item": "rs:wine_of_zamorak",
+        "spawn_x": 2930,
+        "spawn_y": 3515,
+        "respawn": 50
+    },
+    {
+        "item": "rs:ball",
+        "spawn_x": 2935,
+        "spawn_y": 3460,
+        "respawn": 100
+    },
+    {
+        "item": "rs:diary",
+        "spawn_x": 2900,
+        "spawn_y": 3473,
+        "spawn_level": 1,
+        "respawn": 30
+    },
+    {
+        "item": "rs:door_key",
+        "spawn_x": 2901,
+        "spawn_y": 3468,
+        "spawn_level": 1,
+        "respawn": 95
+    }
+]

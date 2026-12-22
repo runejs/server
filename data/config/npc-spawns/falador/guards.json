@@ -1,23 +1,10 @@
 [
     {
-        "npc": "rs:guard:0",
-        "spawn_x": 2967,
-        "spawn_y": 3388,
-        "movement_radius": 5,
-        "face": "NORTH"
-    },
-    {
-        "npc": "rs:guard:0",
-        "spawn_x": 2965,
-        "spawn_y": 3383,
-        "movement_radius": 5,
-        "face": "NORTH"
-    },
-    {
         "npc": "rs:guard:1",
         "spawn_x": 2968,
         "spawn_y": 3377,
         "movement_radius": 5,
-        "face": "NORTH"
+        "face": "NORTH",
+        "___unverified": "UNVERIFIED (WS-31): a guard from a 2021 hand-made list; Lost City 377 has none on this tile. A 2006 picture or video of the road inside Falador's north gate would settle it."
     }
 ]

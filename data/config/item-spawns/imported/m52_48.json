@@ -1,0 +1,32 @@
+[
+    {
+        "item": "rs:bronze_pickaxe",
+        "spawn_x": 3360,
+        "spawn_y": 3107,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_arrow",
+        "spawn_x": 3387,
+        "spawn_y": 3082,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_arrow",
+        "spawn_x": 3389,
+        "spawn_y": 3088,
+        "respawn": 100
+    },
+    {
+        "item": "rs:shortbow",
+        "spawn_x": 3389,
+        "spawn_y": 3123,
+        "respawn": 200
+    },
+    {
+        "item": "rs:bronze_arrow",
+        "spawn_x": 3391,
+        "spawn_y": 3087,
+        "respawn": 100
+    }
+]

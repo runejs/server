@@ -1,3 +1,5 @@
+import { itemSpawns } from '@engine/config/config-handler';
+import { translateItemSpawnConfig } from '@engine/config/item-spawn-config';
 import { Position } from '@engine/world/position';
 import { logger } from '@runejs/common';
 import type { PlayerChannel } from './player';
@@ -5,8 +7,8 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 
 /**
- * Items spawned for each player alone (Lumbridge's chicken farm egg, at 3231,3301) are put down at every login,
- * wherever the player is. A client is only told of the tiles it holds, so a player who logs in far off is told of
+ * Items spawned for each player alone (an item spawn with `instance: 'player'`; the scene puts an egg on Lumbridge's
+ * chicken farm, at 3231,3301, since the world's data has none) are put down at every login, wherever the player is. A client is only told of the tiles it holds, so a player who logs in far off is told of
  * the egg when its chunk comes into range, and sees it on its own tile: never a packet for a tile the client
  * cannot place, which would draw the egg wherever the offsets wrapped to.
  */
@@ -31,6 +33,7 @@ describe('an item of the player’s own, logged in far from it', () => {
     beforeAll(async () => {
         const errors = jest.spyOn(logger, 'error');
         scene = await Scene.create({ seed: 35 });
+        itemSpawns.push(translateItemSpawnConfig({ item: 'rs:egg', spawn_x: EGG_AT.x, spawn_y: EGG_AT.y, instance: 'player' }));
         scene.placePlayer({ at: LOGIN_AT });
         ({ player, time } = await scene.begin());
         await time.advance(2);
@@ -56,7 +59,6 @@ describe('an item of the player’s own, logged in far from it', () => {
     });
 
     it('shows the egg on its own tile, once, when the player comes to the farm', () => {
-        // The farm's other eggs are everyone's, on their own tiles
         expect(eggsSeenAtFarm.filter(egg => egg.x === EGG_AT.x && egg.y === EGG_AT.y)).toHaveLength(1);
     });
 });

@@ -1,0 +1,14 @@
+[
+    {
+        "item": "rs:pot",
+        "spawn_x": 3148,
+        "spawn_y": 3211,
+        "respawn": 100
+    },
+    {
+        "item": "rs:air_rune",
+        "spawn_x": 3150,
+        "spawn_y": 3247,
+        "respawn": 100
+    }
+]

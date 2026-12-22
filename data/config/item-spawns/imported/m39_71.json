@@ -1,0 +1,32 @@
+[
+    {
+        "item": "rs:seaweed",
+        "spawn_x": 2512,
+        "spawn_y": 4591,
+        "respawn": 100
+    },
+    {
+        "item": "rs:seaweed",
+        "spawn_x": 2529,
+        "spawn_y": 4583,
+        "respawn": 100
+    },
+    {
+        "item": "rs:seaweed",
+        "spawn_x": 2542,
+        "spawn_y": 4582,
+        "respawn": 100
+    },
+    {
+        "item": "rs:seaweed",
+        "spawn_x": 2555,
+        "spawn_y": 4545,
+        "respawn": 100
+    },
+    {
+        "item": "rs:seaweed",
+        "spawn_x": 2556,
+        "spawn_y": 4574,
+        "respawn": 100
+    }
+]

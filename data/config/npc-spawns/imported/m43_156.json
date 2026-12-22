@@ -1,0 +1,247 @@
+[
+    {
+        "npc": "rs:pyrefiend:1635",
+        "spawn_x": 2757,
+        "spawn_y": 10008,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend:1634",
+        "spawn_x": 2758,
+        "spawn_y": 10001,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend",
+        "spawn_x": 2758,
+        "spawn_y": 10004,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend:1635",
+        "spawn_x": 2758,
+        "spawn_y": 10012,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend:1636",
+        "spawn_x": 2760,
+        "spawn_y": 10007,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend",
+        "spawn_x": 2760,
+        "spawn_y": 10009,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend",
+        "spawn_x": 2761,
+        "spawn_y": 9998,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend:1636",
+        "spawn_x": 2761,
+        "spawn_y": 10003,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend:1634",
+        "spawn_x": 2763,
+        "spawn_y": 9999,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend:1635",
+        "spawn_x": 2763,
+        "spawn_y": 10001,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend:1634",
+        "spawn_x": 2763,
+        "spawn_y": 10007,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend",
+        "spawn_x": 2765,
+        "spawn_y": 10002,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend:1636",
+        "spawn_x": 2765,
+        "spawn_y": 10005,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_crawler:1602",
+        "spawn_x": 2781,
+        "spawn_y": 10000,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_crawler:1603",
+        "spawn_x": 2782,
+        "spawn_y": 9995,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_crawler",
+        "spawn_x": 2784,
+        "spawn_y": 9998,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_crawler:1602",
+        "spawn_x": 2785,
+        "spawn_y": 9992,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cockatrice",
+        "spawn_x": 2785,
+        "spawn_y": 10035,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cockatrice",
+        "spawn_x": 2786,
+        "spawn_y": 10038,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_crawler:1601",
+        "spawn_x": 2787,
+        "spawn_y": 9996,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cockatrice",
+        "spawn_x": 2789,
+        "spawn_y": 10032,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_crawler:1602",
+        "spawn_x": 2790,
+        "spawn_y": 9994,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cockatrice",
+        "spawn_x": 2791,
+        "spawn_y": 10036,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_crawler:1603",
+        "spawn_x": 2793,
+        "spawn_y": 9998,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rockslug",
+        "spawn_x": 2793,
+        "spawn_y": 10016,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_crawler",
+        "spawn_x": 2795,
+        "spawn_y": 9994,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rockslug",
+        "spawn_x": 2795,
+        "spawn_y": 10017,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cockatrice",
+        "spawn_x": 2795,
+        "spawn_y": 10033,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cockatrice",
+        "spawn_x": 2797,
+        "spawn_y": 10036,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rockslug",
+        "spawn_x": 2798,
+        "spawn_y": 10018,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cockatrice",
+        "spawn_x": 2799,
+        "spawn_y": 10031,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rockslug",
+        "spawn_x": 2800,
+        "spawn_y": 10020,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rockslug",
+        "spawn_x": 2801,
+        "spawn_y": 10015,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rockslug",
+        "spawn_x": 2803,
+        "spawn_y": 10017,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rockslug",
+        "spawn_x": 2804,
+        "spawn_y": 10019,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

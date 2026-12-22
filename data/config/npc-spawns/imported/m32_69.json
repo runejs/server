@@ -1,0 +1,135 @@
+[
+    {
+        "npc": "rs:prison_pete",
+        "spawn_x": 2089,
+        "spawn_y": 4428,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:balloon_animal",
+        "spawn_x": 2091,
+        "spawn_y": 4425,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:balloon_animal:3121",
+        "spawn_x": 2091,
+        "spawn_y": 4429,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:balloon_animal:3120",
+        "spawn_x": 2093,
+        "spawn_y": 4427,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:balloon_animal:3122",
+        "spawn_x": 2093,
+        "spawn_y": 4430,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:balloon_animal:3121",
+        "spawn_x": 2093,
+        "spawn_y": 4433,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:balloon_animal",
+        "spawn_x": 2095,
+        "spawn_y": 4429,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:balloon_animal:3120",
+        "spawn_x": 2095,
+        "spawn_y": 4435,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:balloon_animal:3120",
+        "spawn_x": 2096,
+        "spawn_y": 4425,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:balloon_animal:3120",
+        "spawn_x": 2096,
+        "spawn_y": 4426,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:balloon_animal:3122",
+        "spawn_x": 2097,
+        "spawn_y": 4428,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:balloon_animal:3121",
+        "spawn_x": 2099,
+        "spawn_y": 4430,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:balloon_animal:3122",
+        "spawn_x": 2100,
+        "spawn_y": 4425,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:balloon_animal",
+        "spawn_x": 2100,
+        "spawn_y": 4433,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:balloon_animal:3120",
+        "spawn_x": 2101,
+        "spawn_y": 4427,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:balloon_animal:3122",
+        "spawn_x": 2102,
+        "spawn_y": 4429,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:balloon_animal",
+        "spawn_x": 2103,
+        "spawn_y": 4427,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:balloon_animal",
+        "spawn_x": 2104,
+        "spawn_y": 4424,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:balloon_animal:3121",
+        "spawn_x": 2104,
+        "spawn_y": 4433,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

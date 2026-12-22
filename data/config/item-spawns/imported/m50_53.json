@@ -1,0 +1,65 @@
+[
+    {
+        "item": "rs:pot",
+        "spawn_x": 3232,
+        "spawn_y": 3399,
+        "respawn": 100
+    },
+    {
+        "item": "rs:logs",
+        "spawn_x": 3243,
+        "spawn_y": 3395,
+        "respawn": 100
+    },
+    {
+        "item": "rs:logs",
+        "spawn_x": 3243,
+        "spawn_y": 3397,
+        "respawn": 100
+    },
+    {
+        "item": "rs:leather_body",
+        "spawn_x": 3244,
+        "spawn_y": 3398,
+        "respawn": 100
+    },
+    {
+        "item": "rs:iron_sword",
+        "spawn_x": 3254,
+        "spawn_y": 3451,
+        "respawn": 500
+    },
+    {
+        "item": "rs:iron_full_helm",
+        "spawn_x": 3254,
+        "spawn_y": 3452,
+        "respawn": 700
+    },
+    {
+        "item": "rs:iron_platebody",
+        "spawn_x": 3254,
+        "spawn_y": 3453,
+        "respawn": 1500
+    },
+    {
+        "item": "rs:lit_candle",
+        "spawn_x": 3208,
+        "spawn_y": 3395,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:spade",
+        "spawn_x": 3218,
+        "spawn_y": 3412,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:knife",
+        "spawn_x": 3218,
+        "spawn_y": 3418,
+        "spawn_level": 1,
+        "respawn": 100
+    }
+]

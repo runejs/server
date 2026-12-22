@@ -1,0 +1,273 @@
+[
+    {
+        "npc": "rs:guard:2966",
+        "spawn_x": 2826,
+        "spawn_y": 5100,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2828,
+        "spawn_y": 5091,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:154",
+        "spawn_x": 2831,
+        "spawn_y": 5070,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2832,
+        "spawn_y": 5108,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ceril_carnillean:2953",
+        "spawn_x": 2833,
+        "spawn_y": 5099,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spice_seller:2955",
+        "spawn_x": 2834,
+        "spawn_y": 5101,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2835,
+        "spawn_y": 5079,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ali_morrisane:2961",
+        "spawn_x": 2835,
+        "spawn_y": 5089,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:councillor_halgrive:2954",
+        "spawn_x": 2836,
+        "spawn_y": 5087,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:2967",
+        "spawn_x": 2836,
+        "spawn_y": 5105,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:2964",
+        "spawn_x": 2840,
+        "spawn_y": 5067,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:2965",
+        "spawn_x": 2840,
+        "spawn_y": 5076,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gem_merchant:2957",
+        "spawn_x": 2842,
+        "spawn_y": 5091,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:154",
+        "spawn_x": 2843,
+        "spawn_y": 5106,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:154",
+        "spawn_x": 2844,
+        "spawn_y": 5080,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zenesha:2960",
+        "spawn_x": 2844,
+        "spawn_y": 5092,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2846,
+        "spawn_y": 5067,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:2963",
+        "spawn_x": 2846,
+        "spawn_y": 5087,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:silver_merchant:2958",
+        "spawn_x": 2846,
+        "spawn_y": 5097,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:silk_merchant:2959",
+        "spawn_x": 2847,
+        "spawn_y": 5098,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fur_trader:2956",
+        "spawn_x": 2848,
+        "spawn_y": 5096,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:2962",
+        "spawn_x": 2849,
+        "spawn_y": 5087,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2850,
+        "spawn_y": 5111,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:2969",
+        "spawn_x": 2855,
+        "spawn_y": 5076,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:2968",
+        "spawn_x": 2856,
+        "spawn_y": 5067,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2978",
+        "spawn_x": 2857,
+        "spawn_y": 5091,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:2971",
+        "spawn_x": 2859,
+        "spawn_y": 5105,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:154",
+        "spawn_x": 2860,
+        "spawn_y": 5079,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2979",
+        "spawn_x": 2863,
+        "spawn_y": 5086,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2977",
+        "spawn_x": 2863,
+        "spawn_y": 5101,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:154",
+        "spawn_x": 2866,
+        "spawn_y": 5104,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:154",
+        "spawn_x": 2868,
+        "spawn_y": 5096,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:2970",
+        "spawn_x": 2869,
+        "spawn_y": 5100,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2974",
+        "spawn_x": 2832,
+        "spawn_y": 5098,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:2972",
+        "spawn_x": 2847,
+        "spawn_y": 5102,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:2973",
+        "spawn_x": 2848,
+        "spawn_y": 5096,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2976",
+        "spawn_x": 2858,
+        "spawn_y": 5087,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2975",
+        "spawn_x": 2861,
+        "spawn_y": 5093,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

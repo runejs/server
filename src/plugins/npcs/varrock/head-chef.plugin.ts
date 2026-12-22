@@ -3,6 +3,7 @@ import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import { canAffordSkillcape, hasRoomForSkillcape, isMaster, ownsSkillcape, sellSkillcape } from '@plugins/items/capes/skillcape-sale';
 import { Mood } from '@plugins/quests/mesanim';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 
 /**
  * The head chef of the Cooking Guild (847), the Skillcape of Cooking's seller from 18 Oct 2006. His talk is the OSRS
@@ -75,7 +76,8 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     ]);
 
     if (hood) {
-        player.giveItem(gameId('rs:cooking_hood'));
+        // UNVERIFIED (FP-3): with no room it falls at the feet, Lost City's engine rule; no source has his words for it
+        giveOrDrop(player, { itemId: gameId('rs:cooking_hood'), amount: 1 });
         await dialogue(participants, [text => `The head chef hands you another hood for your skillcape.`]);
     } else if (buying) {
         if (!canAffordSkillcape(player)) {

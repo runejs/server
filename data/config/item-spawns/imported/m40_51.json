@@ -1,0 +1,27 @@
+[
+    {
+        "item": "rs:pigeon_cage",
+        "spawn_x": 2618,
+        "spawn_y": 3323,
+        "respawn": 100
+    },
+    {
+        "item": "rs:pigeon_cage",
+        "spawn_x": 2618,
+        "spawn_y": 3324,
+        "respawn": 100
+    },
+    {
+        "item": "rs:pigeon_cage",
+        "spawn_x": 2618,
+        "spawn_y": 3325,
+        "respawn": 100
+    },
+    {
+        "item": "rs:black_scimitar",
+        "spawn_x": 2572,
+        "spawn_y": 3284,
+        "spawn_level": 1,
+        "respawn": 1500
+    }
+]

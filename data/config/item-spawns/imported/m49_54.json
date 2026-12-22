@@ -1,0 +1,15 @@
+[
+    {
+        "item": "rs:body_rune",
+        "amount": 2,
+        "spawn_x": 3194,
+        "spawn_y": 3495,
+        "respawn": 100
+    },
+    {
+        "item": "rs:earth_rune",
+        "spawn_x": 3195,
+        "spawn_y": 3515,
+        "respawn": 100
+    }
+]
