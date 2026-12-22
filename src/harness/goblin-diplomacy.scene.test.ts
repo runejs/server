@@ -147,23 +147,47 @@ describe('Goblin Diplomacy', () => {
         await scene.destroy();
     });
 
-    it('starts with the generals, who want armour in a new colour', async () => {
-        expect((await journal()).text).toContain('I can start this quest by speaking to Generals Wartface and Bentnoze');
-        const said = await talkTo('General Wartface', ['Do you want me to pick an armour colour for you?']);
-        expect(said).toContain('That would mean me wrong... but at least Bentnoze not right!');
-        expect(said).toContain('Orange armour might be good.');
-        expect(said).toContain('Yes bring us orange armour.');
-        expect(stage()).toBe(3);
-        expect(await varbit(2378)).toBe(3);
-    }, 120_000);
+    /** One of their five quarrels asks the player something first. */
+    const NOT_FAT = "No, he doesn't look fat.";
 
-    it('hears where the armour and the dye come from', async () => {
-        let said = await talkTo('General Bentnoze', ['Where am I meant to get orange armour?', 'But where do I get goblin armour?']);
-        expect(said).toContain('...And then you dye it orange!');
+    it('argues with the generals over the goblin new century and a colour, and may still say no', async () => {
+        expect((await journal()).text).toContain('I can start this quest by speaking to Generals Wartface and Bentnoze');
+        const said = await talkTo('General Wartface', [
+            NOT_FAT,
+            'Why are you arguing about the colour of your armour?',
+            'What is the goblin new century?',
+            'Do you want me to pick an armour colour for you?',
+            'You should wear red.',
+            'You should wear green.',
+            'What about a different colour?',
+            "Actually, I think I'll leave you to it.",
+        ]);
+        expect(said).toContain('Thorobshuun tribe colour is red!');
+        expect(said).toContain('Me bet Big High War God would pick red armour.');
+        expect(said).toContain('Go away human. You not helping.');
+        expect(said).toContain('That prove you a filthy human-lover!');
+        expect(said).toContain('Human! You bring us armour in new colour!');
+        expect(stage()).toBe(0);
+    }, 180_000);
+
+    it('starts when the player takes it on, and hears where the armour and the dye come from', async () => {
+        const said = await talkTo('General Bentnoze', [
+            NOT_FAT,
+            'Do you want me to pick an armour colour for you?',
+            'What about a different colour?',
+            'I can do that.',
+            'Where do I get goblin armour?',
+            'Where do I get dye?',
+            "Okay, I'll be back soon.",
+        ]);
+        expect(said).toContain('That would mean me wrong... but at least Wartface not right!');
+        expect(said).toContain('Yep, bring us orange armour.');
+        expect(said).toContain('...and then you dye it orange!');
         expect(said).toContain("It in crates somewhere. Can't remember which crates now.");
-        said = await talkTo('General Wartface', ['Where am I meant to get orange armour?', 'But where do I get dye?']);
         expect(said).toContain('Say he steal it from old witch in Draynor Village.');
         expect(said).toContain('Maybe you can get more dye from her?');
+        expect(stage()).toBe(3);
+        expect(await varbit(2378)).toBe(3);
     }, 180_000);
 
     it('meets Grubfoot, still in brown, who cannot please both generals', async () => {
@@ -250,7 +274,7 @@ describe('Goblin Diplomacy', () => {
 
     it('has Grubfoot try on the orange armour, which the generals do not like', async () => {
         await goTo(BY_THE_GENERALS);
-        const said = await talkTo('General Bentnoze', ['I have some orange armour here.']);
+        const said = await talkTo('General Bentnoze', [NOT_FAT, 'I have some orange armour here.']);
         expect(said).toContain('Grubfoot!');
         expect(said).toContain('Grubfoot goes into the changing room...');
         expect(said).toContain('...And emerges wearing orange armour.');
@@ -276,7 +300,7 @@ describe('Goblin Diplomacy', () => {
 
     it('settles the argument with the plain brown armour, and completes the quest', async () => {
         const craftingBefore = server().skills.crafting.exp;
-        const said = await talkTo('General Wartface', ['I have some brown armour here.']);
+        const said = await talkTo('General Wartface', [NOT_FAT, 'I have some brown armour here.']);
         expect(said).toContain('...And emerges wearing brown armour.');
         expect(said).toContain('It a deal then. Brown armour it is.');
         expect(said).toContain('Thank you for sorting out our argument. Take this gold bar as reward!');

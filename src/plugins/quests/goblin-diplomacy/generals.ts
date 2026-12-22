@@ -7,36 +7,20 @@ import type { Npc } from '@engine/world/actor/npc';
 import { playCutscene } from '@engine/world/actor/player/cutscene/runner';
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { type GoTo, type Parts, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
 import { TRY_ONS } from './cutscenes';
 import { GENERALS, GOLD_BAR, QUEST_ID, Stage, type Wanted, stageOf, wantedAt } from './stages';
 
 /**
- * Generals Bentnoze and Wartface: 2009scape's GoblinGeneralDialogue. It speaks of the general clicked ("base") and
- * the other one; Wartface wants green, Bentnoze red. Where 2009scape's lines are broken the OSRS transcript's are used:
- * its "Not @ocolor!" gives the other general's colour (OSRS: the clicked one's), its "@oname"/"@bname" were never
- * filled in, and Wartface's "They wearing green armour really!" stays green whoever says it. Its intro is cut short
- * after the third line by a slip (the line count is compared with the number of intros); the whole intro is said
- * here, as the OSRS transcript has it. The peace answer is 2004scape's and the OSRS wiki's: 2009scape's ("as long as
- * it peace wearing my armour", "his color too ugly") is its own colour-free rewording. Moods: goblin chat, and
- * 2004scape's for the player where it has the line.
+ * Generals Bentnoze and Wartface. Their talk is the OSRS wiki's transcript, each general with his own lines whoever is
+ * clicked: Wartface wants green, Bentnoze red. Its "Start the Goblin Diplomacy quest?" box is later OSRS; its two
+ * answers are ordinary options here, worded as the player says them. While the quest is under way the third question
+ * is 2009scape's (where to get the armour, or handing it over), as the transcript only says "above". Moods: goblin
+ * chat, and 2004scape's for the player where it has the line.
  */
 
 type General = 'bentnoze' | 'wartface';
-
-interface Sides {
-    /** The general clicked and the other, by name. */
-    base: string;
-    other: string;
-    /** The colour each wants. */
-    colour: string;
-    otherColour: string;
-}
-
-const NAMES: { [general in General]: string } = { bentnoze: 'Bentnoze', wartface: 'Wartface' };
-const COLOURS: { [general in General]: string } = { bentnoze: 'red', wartface: 'green' };
-
-const capitalised = (text: string): string => text[0].toUpperCase() + text.slice(1);
 
 /** Which general an NPC is, and the pair it belongs to (the chatheads of the other come from the same pair). */
 const generalOf = (npc: Npc): { general: General; pair: (typeof GENERALS)[keyof typeof GENERALS] } => {
@@ -44,122 +28,277 @@ const generalOf = (npc: Npc): { general: General; pair: (typeof GENERALS)[keyof 
     return { general: pair.wartface === npc.key ? 'wartface' : 'bentnoze', pair };
 };
 
-/** The generals as dialogue speakers: by role (base, other) and by name (bentnoze, wartface). */
-const talkWith = (player: Player, npc: Npc) => {
+/** The generals as dialogue speakers, both of the pair the player sees. */
+const speakers = (player: Player, npc: Npc) => {
     const { general, pair } = generalOf(npc);
-    const otherGeneral: General = general === 'wartface' ? 'bentnoze' : 'wartface';
-    const sides: Sides = {
-        base: NAMES[general],
-        other: NAMES[otherGeneral],
-        colour: COLOURS[general],
-        otherColour: COLOURS[otherGeneral],
-    };
-    const keyOf = (which: General) => (which === general ? npc : pair[which]);
-    const participants = [
-        player,
-        { npc, key: 'base' },
-        { npc: pair[otherGeneral], key: 'other' },
-        { npc: keyOf('bentnoze'), key: 'bentnoze' },
-        { npc: keyOf('wartface'), key: 'wartface' },
-    ];
-    return { sides, talk: (tree: DialogueTree) => dialogue(participants, tree) };
+    const speaker = (which: General) => ({ npc: which === general ? npc : pair[which], key: which });
+    return [player, speaker('bentnoze'), speaker('wartface')];
 };
 
-/** 2009scape's four quarrels, one picked at random each time. */
-const intros = ({ base: baseName, other: otherName, colour, otherColour }: Sides): DialogueTree[] => [
+/** The menu each talk comes back to: the first questions, or those after hearing of the goblin new century. */
+type Menu = 'topics' | 'moreTopics';
+type Label =
+    | Menu
+    | 'opener'
+    | 'looksFat'
+    | 'notFat'
+    | 'why'
+    | 'newCentury'
+    | 'peace'
+    | 'morePeace'
+    | 'pick'
+    | 'colours'
+    | 'red'
+    | 'green'
+    | 'different'
+    | 'howToGetIt'
+    | 'where'
+    | 'whereArmour'
+    | 'whereDye'
+    | 'leave';
+
+/** One of their five quarrels, picked at random each time. */
+const quarrels = (goTo: GoTo<Label>): DialogueTree[] => [
     [
-        base => [Mood.goblin, `${capitalised(colour)} armour best.`],
-        other => [Mood.goblin, `No it has to be ${otherColour}.`],
-        base => [Mood.goblin, `Go away human, we busy.`],
-    ],
-    [
-        base => [Mood.goblin, `I tell all goblins in village to wear ${colour} armour now!`],
-        other => [Mood.goblin, `They not listen to you! I already tell them wear ${otherColour} armour!`],
-        base => [Mood.goblin, `They listen to me not you! They know me bigger general!`],
-        other => [Mood.goblin, `Me bigger general! They listen to me!`],
-        base => [Mood.goblin, `Human! What colour armour they wearing out there?`],
-        player => [Mood.neutral, `Half of them wearing red and half of them green.`],
-        base => [Mood.goblin, `Shut up human! They wearing ${colour} armour really! Human lying because he scared of you!`],
-        other => [Mood.goblin, `Human scared of me not you? Then you think me bigger general!`],
-        base => [Mood.goblin, `What? Me mean...`],
-        base => [Mood.goblin, `Shut up! Me bigger general!`],
-    ],
-    [
-        base => [Mood.goblin, `All goblins should wear ${colour} armour!`],
-        other => [Mood.goblin, `Not ${colour}! ${capitalised(colour)} armour make you look fat.`],
-        base => [Mood.goblin, `Everything make YOU look fat!`],
-        other => [Mood.goblin, `Shut up!`],
-        base => [Mood.goblin, `Fatty!`],
-        other => [Mood.goblin, `SHUT UP!`],
-        base => [Mood.goblin, `Even this human think you look fat! Don't you, human?`],
+        bentnoze => [Mood.goblin, `All goblins should wear red armour!`],
+        wartface => [Mood.goblin, `Not red! Red armour make you look fat.`],
+        bentnoze => [Mood.goblin, `Everything make YOU look fat!`],
+        wartface => [Mood.goblin, `Shut up!`],
+        bentnoze => [Mood.goblin, `Fatty!`],
+        wartface => [Mood.goblin, `SHUT UP!`],
+        bentnoze => [Mood.goblin, `Even this human think you look fat! Don't you, human?`],
         player => [Mood.neutral, `Um...`],
-        player => [Mood.neutral, `No, he doesn't look fat.`],
-        base => [Mood.goblin, `Shut up human! ${otherName} fat and human stupid!`],
-        other => [Mood.goblin, `Shut up ${baseName}!`],
+        options => [
+            `Yes, he looks fat.`,
+            [goTo('looksFat')],
+            `No, he doesn't look fat.`,
+            [goTo('notFat')],
+            `I'll leave you to it.`,
+            [goTo('leave')],
+        ],
     ],
     [
-        other => [Mood.goblin, `${capitalised(otherColour)} armour best.`],
-        base => [Mood.goblin, `No no ${colour} every time.`],
-        other => [Mood.goblin, `Go away human, we busy.`],
+        wartface => [Mood.goblin, `I tell all goblins in village to wear green armour now!`],
+        bentnoze => [Mood.goblin, `They not listen to you! I already tell them wear red armour!`],
+        wartface => [Mood.goblin, `They listen to me not you! They know me bigger general!`],
+        bentnoze => [Mood.goblin, `Me bigger general! They listen to me!`],
+        wartface => [Mood.goblin, `Human! What colour armour they wearing out there?`],
+        player => [Mood.neutral, `Half of them are wearing red and half of them green.`],
+        wartface => [Mood.goblin, `Shut up human! They wearing green armour really! Human lying because he scared of you!`],
+        bentnoze => [Mood.goblin, `Human scared of me not you? Then you think me bigger general!`],
+        wartface => [Mood.goblin, `What? Me mean...`],
+        wartface => [Mood.goblin, `Shut up! Me bigger general!`],
+        goTo('topics'),
+    ],
+    [
+        wartface => [Mood.goblin, `We should wear green armour!`],
+        bentnoze => [Mood.goblin, `Green armour? Are you stupid?`],
+        wartface => [Mood.goblin, `You stupid! Only stupid goblins think red armour better!`],
+        bentnoze => [Mood.goblin, `No they don't! Me think red armour better!`],
+        wartface => [Mood.goblin, `That because you stupid!`],
+        bentnoze => [Mood.goblin, `Me not stupid!`],
+        wartface => [Mood.goblin, `Then why you not like green armour?`],
+        bentnoze => [Mood.goblin, `Because red armour better!`],
+        wartface => [Mood.goblin, `Only stupid goblins think that! You stupid!`],
+        goTo('topics'),
+    ],
+    [
+        wartface => [Mood.goblin, `Green armour best.`],
+        bentnoze => [Mood.goblin, `No no red every time.`],
+        wartface => [Mood.goblin, `Go away human, we busy.`],
+        goTo('topics'),
+    ],
+    [
+        bentnoze => [Mood.goblin, `Red armour best.`],
+        wartface => [Mood.goblin, `No it has to be green!`],
+        bentnoze => [Mood.goblin, `Go away human, we busy.`],
+        goTo('topics'),
     ],
 ];
 
-const whyArguing: DialogueTree = [
-    player => [Mood.confused, `Why are you arguing about the colour of your armour?`],
-    base => [
-        Mood.goblin,
-        `We decide to celebrate goblin new century by changing colour of our armour, brown get boring after a bit. We want change.`,
-    ],
-    other => [Mood.goblin, `Problem is they want different change to us.`],
-];
-
-const preferPeace: DialogueTree = [
+const peace = (back: ReturnType<GoTo<Label>>): DialogueTree => [
     player => [Mood.confused, `Wouldn't you prefer peace?`],
-    wartface => [Mood.goblin, `Yeah peace is good as long as it peace wearing green armour.`],
+    wartface => [Mood.goblin, `Goblins not so good at peace. Maybe peace be okay though, as long as it peace wearing green armour.`],
     bentnoze => [Mood.goblin, `But green too much like skin. Nearly make you look naked!`],
+    back,
 ];
 
-const pickAColour = (player: Player, { other: otherName, colour, otherColour }: Sides): DialogueTree => [
-    player => [Mood.confused, `Do you want me to pick an armour colour for you?`],
-    base => [Mood.goblin, `Yes as long as you pick ${colour}.`],
-    other => [Mood.goblin, `No you have to pick ${otherColour}!`],
-    player => [Mood.neutral, `What about a different colour? Not green or red?`],
-    base => [Mood.goblin, `That would mean me wrong... but at least ${otherName} not right!`],
-    other => [Mood.goblin, `Me dunno what that look like. Have to see armour before we decide.`],
-    base => [Mood.goblin, `Human! You bring us armour in new colour!`],
-    other => [Mood.goblin, `What colour we try?`],
-    base => [Mood.goblin, `Orange armour might be good.`],
-    execute(() => player.setQuestProgress(QUEST_ID, Stage.wantsOrange)),
-    other => [Mood.goblin, `Yes bring us orange armour.`],
-];
-
-const whereToGetIt = ({ base: baseName, other: otherName }: Sides, { colour }: Wanted): DialogueTree => [
-    player => [Mood.confused, `Where am I meant to get ${colour} armour?`],
-    base => [Mood.goblin, `Well first you get goblin armour...`],
-    other => [Mood.goblin, `...And then you dye it ${colour}!`],
-    base => [Mood.goblin, `Even human should be able to work that out!`],
-    options => [
-        `But where do I get goblin armour?`,
-        [
-            player => [Mood.confused, `But where do I get goblin armour?`],
-            base => [Mood.goblin, `There some spare armour around village somewhere. You can take that.`],
-            other => [Mood.goblin, `It in crates somewhere. Can't remember which crates now.`],
+/** The talk from the quarrel on. `wanted` is the colour asked for, once the quest is under way. */
+const parts = (player: Player, wanted: Wanted | undefined, onHandingOver: () => void): Parts<Label> => {
+    /** The question about the armour itself, which the quest's stage and the player's pack decide. */
+    const aboutArmour = (goTo: GoTo<Label>): (string | DialogueTree)[] => {
+        if (!wanted) {
+            return [`Do you want me to pick an armour colour for you?`, [goTo('pick')]];
+        }
+        return player.inventory.has(wanted.mail)
+            ? [`I have some ${wanted.colour} armour here.`, [...hasIt(wanted), execute(onHandingOver)]]
+            : [`How am I meant to get ${wanted.colour} armour?`, [goTo('howToGetIt')]];
+    };
+    const colour = wanted?.colour ?? 'orange';
+    return {
+        opener: goTo => quarrels(goTo)[randomBetween(0, 4)],
+        looksFat: goTo => [
+            player => [Mood.happy, `Yes, he looks fat!`],
+            bentnoze => [Mood.goblin, `Ha ha! See, fatty? Even human think you fat!`],
+            wartface => [Mood.goblin, `Me not care what human think! Human ugly!`],
+            goTo('topics'),
         ],
-        `But where do I get dye?`,
-        [
-            player => [Mood.confused, `But where do I get dye?`],
-            other => [Mood.goblin, `You go north of here into wilderness. There you find many ways to die!`],
+        notFat: goTo => [
+            player => [Mood.neutral, `No, he doesn't look fat.`],
+            bentnoze => [Mood.goblin, `Shut up human! Wartface fat and human stupid!`],
+            wartface => [Mood.goblin, `Shut up Bentnoze!`],
+            goTo('topics'),
+        ],
+        topics: goTo => [
+            options => [
+                `Why are you arguing about the colour of your armour?`,
+                [goTo('why')],
+                `Wouldn't you prefer peace?`,
+                [goTo('peace')],
+                ...aboutArmour(goTo),
+                `I'll leave you to it.`,
+                [goTo('leave')],
+            ],
+        ],
+        why: goTo => [
+            player => [Mood.confused, `Why are you arguing about the colour of your armour?`],
+            bentnoze => [
+                Mood.goblin,
+                `We decide to celebrate goblin new century by changing colour of our armour. Brown get boring after a bit. We want change.`,
+            ],
+            wartface => [
+                Mood.goblin,
+                `Problem is, we can't agree on new colour. We think maybe we use old goblin tribe colours, but Bentnoze from rubbish Thorobshuun tribe and me from much better Garagorshuun tribe.`,
+            ],
+            bentnoze => [Mood.goblin, `Thorobshuun tribe colour is red! Way better than silly green of Garagorshuun tribe.`],
+            wartface => [Mood.goblin, `Shut up!`],
+            goTo('moreTopics'),
+        ],
+        moreTopics: goTo => [
+            options => [
+                `What is the goblin new century?`,
+                [goTo('newCentury')],
+                `Wouldn't you prefer peace?`,
+                [goTo('morePeace')],
+                ...aboutArmour(goTo),
+                `I'll leave you to it.`,
+                [goTo('leave')],
+            ],
+        ],
+        newCentury: goTo => [
+            player => [Mood.quiz, `What is the goblin new century?`],
+            bentnoze => [
+                Mood.goblin,
+                `Goblin century mark year of battle on Plain of Mud. That when Big High War God give goblin commandments.`,
+            ],
+            player => [Mood.quiz, `Big High War God?`],
+            wartface => [Mood.goblin, `Big High War God is god for goblins. He take us and make us strong, not stupid like humans.`],
+            bentnoze => [Mood.goblin, `Me bet Big High War God would pick red armour.`],
+            wartface => [Mood.goblin, `Shut up! Big High War God would hate you!`],
+            goTo('moreTopics'),
+        ],
+        peace: goTo => peace(goTo('topics')),
+        morePeace: goTo => peace(goTo('moreTopics')),
+        pick: goTo => [
+            player => [Mood.confused, `Do you want me to pick an armour colour for you?`],
+            wartface => [Mood.goblin, `Yes, as long as you pick green.`],
+            bentnoze => [Mood.goblin, `No you have to pick red!`],
+            goTo('colours'),
+        ],
+        colours: goTo => [
+            options => [
+                `You should wear red.`,
+                [goTo('red')],
+                `You should wear green.`,
+                [goTo('green')],
+                `What about a different colour?`,
+                [goTo('different')],
+                `I'll leave you to it.`,
+                [goTo('leave')],
+            ],
+        ],
+        red: goTo => [
+            player => [Mood.neutral, `You should wear red.`],
+            bentnoze => [Mood.goblin, `See? Even stupid human think red best. Now we all wear red!`],
+            wartface => [Mood.goblin, `Human not know anything! If we wear red then whole village be ugly like YOU!`],
+            bentnoze => [Mood.goblin, `Go away human. You not helping.`],
+            goTo('colours'),
+        ],
+        green: goTo => [
+            player => [Mood.neutral, `You should wear green.`],
+            wartface => [Mood.goblin, `Green! We all wear green now, human has decided!`],
+            bentnoze => [Mood.goblin, `Why we have to do what human say? He not boss of us!`],
+            wartface => [Mood.goblin, `No but he agree with me!`],
+            bentnoze => [Mood.goblin, `That prove you a filthy human-lover!`],
+            wartface => [Mood.goblin, `Me hate humans! This human just happen to be right!`],
+            bentnoze => [Mood.goblin, `Go away human. You not know anything.`],
+            goTo('colours'),
+        ],
+        different: goTo => [
+            player => [Mood.neutral, `What about a different colour?`],
+            bentnoze => [Mood.goblin, `That would mean me wrong... but at least Wartface not right!`],
+            wartface => [
+                Mood.goblin,
+                `Well Bentnoze never been right in his life. Still, maybe new colour good, but will have to see armour before decide.`,
+            ],
+            bentnoze => [Mood.goblin, `Human! You bring us armour in new colour!`],
+            options => [
+                `I can do that.`,
+                [
+                    player => [Mood.neutral, `I can do that.`],
+                    execute(() => {
+                        if (stageOf(player) === 0) {
+                            player.setQuestProgress(QUEST_ID, Stage.wantsOrange);
+                        }
+                    }),
+                    wartface => [Mood.goblin, `What colour we try?`],
+                    bentnoze => [Mood.goblin, `Orange armour might be good.`],
+                    wartface => [Mood.goblin, `Yep, bring us orange armour.`],
+                    goTo('howToGetIt'),
+                ],
+                `Actually, I think I'll leave you to it.`,
+                [player => [Mood.neutral, `Actually, I think I'll leave you to it.`]],
+            ],
+        ],
+        howToGetIt: goTo => [
+            player => [Mood.confused, `How am I meant to get ${colour} armour?`],
+            bentnoze => [Mood.goblin, `Well first you get goblin armour...`],
+            wartface => [Mood.goblin, `...and then you dye it ${colour}!`],
+            bentnoze => [Mood.goblin, `Even human should be able to work that out!`],
+            goTo('where'),
+        ],
+        where: goTo => [
+            options => [
+                `Where do I get goblin armour?`,
+                [goTo('whereArmour')],
+                `Where do I get dye?`,
+                [goTo('whereDye')],
+                `Okay, I'll be back soon.`,
+                [player => [Mood.neutral, `Okay, I'll be back soon.`]],
+            ],
+        ],
+        whereArmour: goTo => [
+            player => [Mood.confused, `Where do I get goblin armour?`],
+            wartface => [Mood.goblin, `There some spare armour around village somewhere. You can take that.`],
+            bentnoze => [Mood.goblin, `It in crates somewhere. Can't remember which crates now.`],
+            goTo('where'),
+        ],
+        whereDye: goTo => [
+            player => [Mood.confused, `Where do I get dye?`],
+            bentnoze => [Mood.goblin, `You go north of here into wilderness. There you find many ways to die!`],
             player => [Mood.neutral, `No, D-Y-E, not D-I-E.`],
-            base => [Mood.goblin, `Stupid ${otherName}, you not know how to spell!`],
-            other => [Mood.goblin, `Shut up ${baseName}!`],
-            player => [Mood.neutral, `Do you know where I can get dye though?`],
-            other => [Mood.goblin, `Me not know where dye come from.`],
+            wartface => [Mood.goblin, `Stupid Bentnoze, you not know how to spell!`],
+            bentnoze => [Mood.goblin, `Shut up Wartface!`],
+            player => [Mood.neutral, `Do you know where I can get dye?`],
+            bentnoze => [Mood.goblin, `Me not know where dye come from.`],
             player => [Mood.neutral, `Well where did you get your red and green dye from?`],
-            base => [Mood.goblin, `Some goblin or other, he steal it. Say he steal it from old witch in Draynor Village.`],
-            other => [Mood.goblin, `Maybe you can get more dye from her?`],
+            wartface => [Mood.goblin, `Some goblin or other, he steal it. Say he steal it from old witch in Draynor Village.`],
+            bentnoze => [Mood.goblin, `Maybe you can get more dye from her?`],
+            goTo('where'),
         ],
-    ],
-];
+        leave: () => [player => [Mood.neutral, `I'll leave you to it.`]],
+    };
+};
 
 const hasIt = ({ colour }: Wanted): DialogueTree => [player => [Mood.quiz, `I have some ${colour} armour here.`]];
 
@@ -187,45 +326,26 @@ export const goblinDiplomacyRewards = (player: Player): void => {
 
 export const talkToGenerals: npcInteractionActionHandler = async ({ player, npc }) => {
     const stage = stageOf(player);
-    const { sides, talk } = talkWith(player, npc);
+    const participants = speakers(player, npc);
     if (stage === 'complete') {
-        await talk([
-            base => [Mood.goblin, `Now you've solved our argument we gotta think of something else to do.`],
-            other => [Mood.goblin, `Yep, we bored now.`],
-        ]);
+        const first = generalOf(npc).general === 'bentnoze';
+        const solved = `Now you've solved our argument we gotta think of something else to do.`;
+        await dialogue(
+            participants,
+            first
+                ? [bentnoze => [Mood.goblin, solved], wartface => [Mood.goblin, `Yep, we bored now.`]]
+                : [wartface => [Mood.goblin, solved], bentnoze => [Mood.goblin, `Yep, we bored now.`]],
+        );
         return;
     }
-    const intro = intros(sides)[randomBetween(0, 3)];
     const wanted = wantedAt(stage);
-    if (!wanted) {
-        await talk([
-            ...intro,
-            options => [
-                `Why are you arguing about the colour of your armour?`,
-                whyArguing,
-                `Wouldn't you prefer peace?`,
-                preferPeace,
-                `Do you want me to pick an armour colour for you?`,
-                pickAColour(player, sides),
-            ],
-        ]);
-        return;
-    }
-    const carried = player.inventory.has(wanted.mail);
     let handingOver = false;
-    await talk([
-        ...intro,
-        options => [
-            `Why are you arguing about the colour of your armour?`,
-            whyArguing,
-            `Wouldn't you prefer peace?`,
-            preferPeace,
-            ...(carried
-                ? [`I have some ${wanted.colour} armour here.`, [...hasIt(wanted), execute(() => (handingOver = true))]]
-                : [`Where am I meant to get ${wanted.colour} armour?`, whereToGetIt(sides, wanted)]),
-        ],
-    ]);
-    if (handingOver && player.inventory.has(wanted.mail)) {
+    await converse(
+        participants,
+        parts(player, wanted, () => (handingOver = true)),
+        'opener',
+    );
+    if (wanted && handingOver && player.inventory.has(wanted.mail)) {
         await tryItOn(player, wanted);
     }
 };
@@ -240,16 +360,16 @@ export const armourOnGenerals: itemOnNpcActionHandler = async ({ player, npc, it
         player.sendMessage('Nothing interesting happens.');
         return;
     }
-    const { talk } = talkWith(player, npc);
+    const participants = speakers(player, npc);
     if (item.itemId !== gameId(wanted.mail)) {
-        await talk([
+        await dialogue(participants, [
             player => [Mood.quiz, `What do you think of this colour?`],
             bentnoze => [Mood.goblin, `That wrong colour.`],
             wartface => [Mood.goblin, `We tell you get ${wanted.colour} armour.`],
         ]);
         return;
     }
-    if ((await talk(hasIt(wanted))) && player.inventory.has(wanted.mail)) {
+    if ((await dialogue(participants, hasIt(wanted))) && player.inventory.has(wanted.mail)) {
         await tryItOn(player, wanted);
     }
 };
