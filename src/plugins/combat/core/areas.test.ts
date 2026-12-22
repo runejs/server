@@ -1,6 +1,7 @@
 import { areaContains } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
-import { WILDERNESS_AREAS, decodeCoord, inMultiwayArea, inWilderness, wildernessLevel } from './areas';
+import * as table from '../../../../data/config/combat-areas.json';
+import { WILDERNESS_AREAS, decodeCoord, inMultiwayArea, inWilderness, multiwayAreas, wildernessLevel } from './areas';
 
 describe('combat areas', () => {
     it('decodes the map-square coordinate form', () => {
@@ -33,6 +34,18 @@ describe('combat areas', () => {
                 }
             }
         }
+    });
+
+    it('gives the area hooks the same multi-way areas, in few pieces and none twice', () => {
+        const areas = multiwayAreas();
+        const zones = table.multiway.flatMap(area => area.zones.map(decodeCoord));
+        const holding = ({ level, x, y }: { level: number; x: number; y: number }) =>
+            areas.filter(area => areaContains(area, new Position(x, y, level))).length;
+        expect(zones.filter(zone => holding(zone) !== 1)).toEqual([]);
+        // As many tiles as the zones have, so nothing else is in them
+        const distinct = new Set(zones.map(({ level, x, y }) => `${level}_${x >> 3}_${y >> 3}`)).size;
+        expect(areas.reduce((tiles, { w, h }) => tiles + w * h, 0)).toBe(distinct * 64);
+        expect(areas.length).toBeLessThan(100);
     });
 
     it('marks multi-way zones eight tiles on a side', () => {

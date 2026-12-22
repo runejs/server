@@ -165,7 +165,7 @@ export const wentUnderground = (player: Player): void => {
 };
 
 export const cameUp = (player: Player): void => {
-    player.interfaceState.closeScreenOverlayWidget();
+    player.interfaceState.closeScreenOverlayWidget(data.overlay);
     player.outgoingPackets.setMinimapState(MinimapState.NORMAL);
     // The looting's shake stops when the player comes up. OSRS sends no camera reset (none after 186 lootings in five
     // recordings), but the 435 client ends a shake only on that packet (CutsceneExitMessageHandler): the map's rebuild
@@ -485,7 +485,7 @@ export const searchChest = (player: Player): void => {
     player.music.jingle(data.chest.jingle);
     player.camera.shake('x', LOOT_SHAKE_JITTER, 0, 0);
     shaken.add(player);
-    player.interfaceState.closeScreenOverlayWidget();
+    player.interfaceState.closeScreenOverlayWidget(data.overlay);
 };
 
 /** A player who logs in down there is shown the run and drained as before. */

@@ -82,4 +82,44 @@ export const inMultiwayArea = (position: Position): boolean => {
     return multiwayZones.has(zone) || modMultiway.has(zone);
 };
 
+/**
+ * The multi-way areas, the game's and the mods', as rectangles for the `area_enter` and `area_leave` hooks: their
+ * thousands of zones joined where they lie together, first northwards and then eastwards. No two overlap, but two may
+ * touch, so a step out of one may be a step into the next.
+ */
+export const multiwayAreas = (): Area[] => {
+    const left = new Set([...multiwayZones, ...modMultiway]);
+    const areas: Area[] = [];
+    for (const zone of [...left]) {
+        if (!left.has(zone)) {
+            continue;
+        }
+        const [level, startX, startY] = zone.split('_').map(Number);
+        const isLeft = (x: number, y: number): boolean => left.has(`${level}_${x}_${y}`);
+        let [x, y, w, h] = [startX, startY, 1, 1];
+        while (isLeft(x, y - 1)) {
+            y--;
+            h++;
+        }
+        while (isLeft(x, y + h)) {
+            h++;
+        }
+        const columnIsLeft = (column: number): boolean => Array.from({ length: h }, (_, row) => y + row).every(row => isLeft(column, row));
+        while (columnIsLeft(x - 1)) {
+            x--;
+            w++;
+        }
+        while (columnIsLeft(x + w)) {
+            w++;
+        }
+        for (let column = x; column < x + w; column++) {
+            for (let row = y; row < y + h; row++) {
+                left.delete(`${level}_${column}_${row}`);
+            }
+        }
+        areas.push({ x: x * ZONE_SIZE, y: y * ZONE_SIZE, w: w * ZONE_SIZE, h: h * ZONE_SIZE, level });
+    }
+    return areas;
+};
+
 export const MULTIWAY_ZONE_SIZE = ZONE_SIZE;

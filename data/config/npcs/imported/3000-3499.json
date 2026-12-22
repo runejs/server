@@ -697,7 +697,51 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[25238, 10508], [8741, 6930], [61, 5652], [25238, 54317], [8078, 289], [4550, 3489]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 22,
+            "attack": 19,
+            "strength": 18,
+            "defence": 14,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 4,
+            "strength": 5
+        },
+        "defensive_stats": {
+            "stab": 18,
+            "slash": 25,
+            "crush": 19,
+            "magic": -4,
+            "ranged": 20
+        },
+        "animations": {
+            "attack": 412,
+            "defend": 415,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 2562,
+                "defend": 513,
+                "death": 512
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Tarik (Nardah)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 21; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:poltenip": {
         "cache": {
@@ -714,7 +758,51 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[25238, 10508], [8741, 6930], [61, 5652], [25238, 54317], [8078, 289], [4550, 3489]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 22,
+            "attack": 19,
+            "strength": 18,
+            "defence": 14,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 4,
+            "strength": 5
+        },
+        "defensive_stats": {
+            "stab": 18,
+            "slash": 25,
+            "crush": 19,
+            "magic": -4,
+            "ranged": 20
+        },
+        "animations": {
+            "attack": 412,
+            "defend": 415,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 2562,
+                "defend": 513,
+                "death": 512
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Poltenip\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 21; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:radat": {
         "cache": {
@@ -731,7 +819,51 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[25238, 10508], [8741, 6930], [61, 5652], [25238, 54317], [8078, 289], [4550, 3489]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 22,
+            "attack": 19,
+            "strength": 18,
+            "defence": 14,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 4,
+            "strength": 5
+        },
+        "defensive_stats": {
+            "stab": 18,
+            "slash": 25,
+            "crush": 19,
+            "magic": -4,
+            "ranged": 20
+        },
+        "animations": {
+            "attack": 412,
+            "defend": 415,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 2562,
+                "defend": 513,
+                "death": 512
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Tarik (Nardah)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 21; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:shiratti_the_custodian": {
         "cache": {
@@ -8948,7 +9080,8 @@
             "stab": 10,
             "slash": 10,
             "crush": 10,
-            "magic": 20
+            "magic": 20,
+            "ranged": 20
         },
         "animations": {
             "defend": 3165,
@@ -9299,7 +9432,8 @@
             "stab": 10,
             "slash": 10,
             "crush": 10,
-            "magic": 20
+            "magic": 20,
+            "ranged": 20
         },
         "animations": {
             "defend": 3159,
@@ -16422,7 +16556,8 @@
             "speed": 4
         },
         "defensive_stats": {
-            "magic": 3
+            "magic": 3,
+            "ranged": 0
         },
         "animations": {
             "defend": 425,
@@ -16710,7 +16845,61 @@
                 "walk": 58
             },
             "options": ["Talk-to", "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "respawn_time": 45,
+        "skills": {
+            "hitpoints": 8,
+            "attack": 1,
+            "strength": 1,
+            "defence": 1,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": -15,
+            "strength": -15
+        },
+        "defensive_stats": {
+            "stab": -21,
+            "slash": -21,
+            "crush": -21,
+            "magic": -21,
+            "ranged": -21
+        },
+        "animations": {
+            "attack": 59,
+            "defend": 60,
+            "death": 62
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 369,
+                "defend": 371,
+                "death": 370
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:cowhide",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:raw_beef",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Cow\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Cow bone"
     },
     "rs:sheep:3310": {
         "cache": {
@@ -16950,7 +17139,50 @@
             "colours": [[6600, 7607], [7473, 7603], [7469, 7599], [7461, 7723]],
             "scale_x": 80,
             "scale_y": 50
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 40,
+            "attack": 40,
+            "strength": 38,
+            "defence": 40,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3262,
+            "defend": 3260,
+            "death": 3263
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "slash",
+            "sounds": {
+                "attack": 825,
+                "defend": 827,
+                "death": 826
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:leaves",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Baby tanglefoot\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 45; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:baby_tanglefoot:3320": {
         "cache": {
@@ -16967,7 +17199,50 @@
             "colours": [[6600, 8361], [7473, 7333], [7469, 8481], [7461, 7452]],
             "scale_x": 70,
             "scale_y": 80
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 40,
+            "attack": 40,
+            "strength": 38,
+            "defence": 40,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3262,
+            "defend": 3260,
+            "death": 3263
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "slash",
+            "sounds": {
+                "attack": 825,
+                "defend": 827,
+                "death": 826
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:leaves",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Baby tanglefoot\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 45; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:gate_keeper:3321": {
         "cache": {
@@ -20575,7 +20850,69 @@
             "options": [null, "Attack", null, null, null],
             "scale_x": 256,
             "scale_y": 256
-        }
+        },
+        "killable": true,
+        "respawn_time": 10,
+        "skills": {
+            "hitpoints": 19,
+            "attack": 19,
+            "strength": 20,
+            "defence": 26,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3428,
+            "defend": 3429,
+            "death": 3430
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 374,
+                "defend": 376,
+                "death": 375
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:crab_meat",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:fresh_crab_claw",
+                "frequency": "1/8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fresh_crab_shell",
+                "frequency": "1/8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:oyster",
+                "frequency": "1/10",
+                "amount": 2,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Crab#Level 23\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:mudskipper": {
         "cache": {
@@ -20588,7 +20925,57 @@
                 "walk": 3432
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "respawn_time": 10,
+        "skills": {
+            "hitpoints": 20,
+            "attack": 29,
+            "strength": 29,
+            "defence": 26,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3433,
+            "defend": 3434,
+            "death": 3435
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 241,
+                "defend": 243,
+                "death": 242
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:mudskipper_hide",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:oyster",
+                "frequency": "22/128",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Mudskipper\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 30; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:mudskipper:3423": {
         "cache": {
@@ -20603,7 +20990,57 @@
             "options": [null, "Attack", null, null, null],
             "scale_x": 256,
             "scale_y": 256
-        }
+        },
+        "killable": true,
+        "respawn_time": 5,
+        "skills": {
+            "hitpoints": 20,
+            "attack": 30,
+            "strength": 30,
+            "defence": 29,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3433,
+            "defend": 3434,
+            "death": 3435
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 241,
+                "defend": 243,
+                "death": 242
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:mudskipper_hide",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:oyster",
+                "frequency": "22/128",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Mudskipper\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 31; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:crab:3424": {
         "cache": {
@@ -20616,7 +21053,69 @@
                 "walk": 3426
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "respawn_time": 5,
+        "skills": {
+            "hitpoints": 18,
+            "attack": 17,
+            "strength": 17,
+            "defence": 22,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3428,
+            "defend": 3429,
+            "death": 3430
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 374,
+                "defend": 376,
+                "death": 375
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:crab_meat",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:fresh_crab_claw",
+                "frequency": "1/16",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fresh_crab_shell",
+                "frequency": "1/16",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:oyster",
+                "frequency": "1/10",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Crab#Level 21\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 21; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:fish": {
         "cache": {
@@ -21522,7 +22021,52 @@
             "scale_y": 65,
             "ambient": 10,
             "render_priority": true
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 120,
+            "attack": 60,
+            "strength": 60,
+            "defence": 60,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 66,
+            "strength": 62
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3538,
+            "defend": 3539,
+            "death": 3540
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 797,
+                "defend": 800,
+                "death": 798
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Big Snake\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 84; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Snake corpse left out: Recipe for Disaster's"
     },
     "rs:culinaromancer:3485": {
         "cache": {

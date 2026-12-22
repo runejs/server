@@ -102,7 +102,7 @@
                     "level": 11
                 },
                 {
-                    "item": "rs:normal_logs",
+                    "item": "rs:logs",
                     "text": "Normal Logs",
                     "level": 21
                 },
@@ -207,7 +207,7 @@
                     "level": 20
                 },
                 {
-                    "item": "rs:oil_lanterns",
+                    "item": "rs:oil_lantern",
                     "text": "Oil lanterns",
                     "level": 26
                 },

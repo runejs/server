@@ -72,6 +72,13 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
+    /** Puts the crossed swords of a multi-way area in the corner of the game view, or takes them away. */
+    public showMultiCombatSign(shown: boolean): void {
+        const packet = new Packet(48);
+        packet.put(shown ? 1 : 0);
+        this.queue(packet);
+    }
+
     public setMinimapState(state: MinimapState): void {
         const packet = new Packet(235);
         packet.put(state);
@@ -614,6 +621,13 @@ export class OutboundPacketHandler {
         packet.put(secondaryWidgetId, 'SHORT');
         packet.put(widgetId, 'SHORT');
 
+        this.queue(packet);
+    }
+
+    /** The form the client opens, by itself, on its Report Abuse button and on a chat line's "Report abuse". */
+    public setReportAbuseWidget(widgetId: number): void {
+        const packet = new Packet(130);
+        packet.put(widgetId, 'SHORT', 'LITTLE_ENDIAN');
         this.queue(packet);
     }
 

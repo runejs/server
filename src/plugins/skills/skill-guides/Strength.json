@@ -42,12 +42,12 @@
                     "level": 50
                 },
                 {
-                    "item": "rs:tzhaar-ket-om",
+                    "item": "rs:tzhaar_ket_om",
                     "text": "TzHaar-Ket-Om\\nobsidian maul",
                     "level": 60
                 },
                 {
-                    "item": "rs:dharoks_greataxe",
+                    "item": "rs:dharoks_axe",
                     "text": "Dharok's greataxe\\n(70 Attack is needed)",
                     "level": 70
                 },

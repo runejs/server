@@ -150,7 +150,10 @@ export class Lockstep implements Clock {
     }
 
     public until(options: UntilOptions): Promise<Until> {
-        return advanceUntil(async () => ({ tick: this.world.currentTick, observations: await this.step() }), options);
+        return advanceUntil(async () => {
+            const observations = await this.step();
+            return { tick: this.world.currentTick, observations };
+        }, options);
     }
 
     /**
