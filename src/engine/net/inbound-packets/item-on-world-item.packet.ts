@@ -1,6 +1,7 @@
 import { widgets } from '@engine/config/config-handler';
 import type { PacketData } from '@engine/net/inbound-packet-handler';
 import type { Player } from '@engine/world/actor/player/player';
+import { worldItemFor } from '@engine/world/items/world-item-for';
 import { Position } from '@engine/world/position';
 import { logger } from '@runejs/common';
 
@@ -35,7 +36,7 @@ const itemOnWorldItemPacket = (player: Player, packet: PacketData) => {
         }
 
         const usedItem = player.inventory.items[usedSlot];
-        const usedWithItem = player.instance.getTileModifications(position).mods.worldItems.find(p => p.itemId === usedWithItemId);
+        const usedWithItem = worldItemFor(player, position, usedWithItemId);
         if (!usedItem || !usedWithItem) {
             logger.warn(
                 `Unhandled item on world item case (A) for ${usedSlot} (${usedItemId}) on ${usedWithItemId} (${usedWithX}, ${usedWithY}) by ${player.username}`,
