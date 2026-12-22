@@ -595,5 +595,71 @@
                 "to": "rs:onyx_bolts_e"
             }
         ]
+    },
+    "alchemyRefusals": {
+        "___source": "Lost City 377's alchemy.rs2, its kitten, cat and overgrown categories and its no_alchemy items.",
+        "You can't do that to the poor girl!": [
+            "rs:ana_in_a_barrel"
+        ],
+        "You can't do that to a defenceless kitten!": [
+            "rs:pet_kitten",
+            "rs:pet_kitten:1556",
+            "rs:pet_kitten:1557",
+            "rs:pet_kitten:1558",
+            "rs:pet_kitten:1559",
+            "rs:pet_kitten:1560"
+        ],
+        "You can't do that to a defenceless cat!": [
+            "rs:pet_cat",
+            "rs:pet_cat:1562",
+            "rs:pet_cat:1563",
+            "rs:pet_cat:1564",
+            "rs:pet_cat:1565",
+            "rs:pet_cat:1566",
+            "rs:pet_cat:1567",
+            "rs:pet_cat:1568",
+            "rs:pet_cat:1569",
+            "rs:pet_cat:1570",
+            "rs:pet_cat:1571",
+            "rs:pet_cat:1572"
+        ],
+        "You cannot use alchemy on that item.": [
+            "rs:research_package",
+            "rs:notes",
+            "rs:khazard_cell_keys",
+            "rs:ghosts_skull",
+            "rs:broken_shield",
+            "rs:broken_shield:765",
+            "rs:hazeel_scroll",
+            "rs:chest_key:2404"
+        ]
+    },
+    "telegrabRefusals": {
+        "___source": "Lost City 377's telegrab.rs2. Its lines for a second clue, puzzle box or challenge scroll come with Treasure Trails, that for the gems of Legends' Quest with the quest.",
+        "displayTea": {
+            "item": "rs:cup_of_tea",
+            "npc": "rs:tea_seller",
+            "line": "Hey! Put that back! Those are for display only!"
+        },
+        "message": "I can't use Telekinetic Grab on this object.",
+        "items": [
+            "rs:holy_grail",
+            "rs:ghosts_skull",
+            "rs:ice_arrows",
+            "rs:ball",
+            "rs:black_cog",
+            "rs:blue_cog",
+            "rs:red_cog",
+            "rs:white_cog",
+            "rs:orb_of_light",
+            "rs:orb_of_light:1482",
+            "rs:orb_of_light:1483",
+            "rs:orb_of_light:1484",
+            "rs:fire_feather",
+            "rs:grips_keyring",
+            "rs:bunny_ears",
+            "rs:scythe",
+            "rs:blue_hat"
+        ]
     }
 }

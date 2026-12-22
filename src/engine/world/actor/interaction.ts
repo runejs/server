@@ -372,6 +372,9 @@ export class Interaction {
         if (target.kind === 'actor' && current.approachRange !== undefined) {
             return this.approaches(target.actor, this.actor.position, current.approachRange);
         }
+        if (target.kind === 'item' && current.approachRange !== undefined) {
+            return this.seesTile(target.item.position, this.actor.position, current.approachRange);
+        }
         if (target.kind === 'actor' && distance === 1) {
             return this.reachesActor(target.actor);
         }
@@ -398,6 +401,13 @@ export class Interaction {
         const gap = (at: number, start: number): number => Math.max(start - at, at - (start + other.size - 1), 0);
         const distance = Math.max(gap(from.x, other.position.x), gap(from.y, other.position.y));
         return distance <= range && hasLineOfSight(from, other.position, this.actor.size, other.size, this.actor.instance);
+    }
+
+    /** Whether a tile lies within range of another, with nothing between that blocks sight. */
+    private seesTile(tile: Position, from: Position, range: number): boolean {
+        return (
+            from.level === tile.level && from.withinInteractionDistance(tile, range) && hasLineOfSight(from, tile, 1, 1, this.actor.instance)
+        );
     }
 
     /**
@@ -550,6 +560,17 @@ export class Interaction {
         }
 
         this.actor.walkingQueue.clear();
+        if (target.kind === 'item' && current.approachRange !== undefined) {
+            const { level } = this.actor.position;
+            const range = current.approachRange;
+            this.actor.pathfinding.walkToReach(
+                (x, y) => this.seesTile(destination, new Position(x, y, level), range),
+                searchRadius,
+                // Out of sight from everywhere: as near to it as the actor can get, and "I can't reach that!" there
+                { x: destination.x, y: destination.y, width: 1, length: 1 },
+            );
+            return;
+        }
         if (target.kind === 'object' && current.approachRange !== undefined) {
             // To the nearest tile within the range, as the game walks a player towards an ap-op's target
             const range = current.approachRange;

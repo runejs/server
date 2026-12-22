@@ -1,0 +1,54 @@
+import type { WorldInstance } from '@engine/world/instances';
+import { Position } from '@engine/world/position';
+import { hasLineOfSight, hasLineOfWalk } from './line-of-sight';
+
+/** The flags of a few tiles, by `x,y`; every other tile is open. */
+const mockFlags: Record<string, number> = {};
+jest.mock('@engine/world', () => ({
+    activeWorld: {
+        chunkManager: {
+            getChunkForWorldPosition: () => ({
+                position: { x: 0, y: 0, level: 0 },
+                collisionMap: {
+                    insetX: 0,
+                    insetY: 0,
+                    adjacency: new Proxy(
+                        {},
+                        { get: (_, x) => new Proxy({}, { get: (__, y) => mockFlags[`${String(x)},${String(y)}`] ?? 0 }) },
+                    ),
+                },
+            }),
+        },
+    },
+}));
+
+const instance = { getInstancedChunk: () => ({ collisionMap: { adjacency: [] } }) } as unknown as WorldInstance;
+const at = (x: number, y: number) => new Position(x, y, 0);
+const sees = (to: Position) => hasLineOfSight(at(10, 10), to, 1, 1, instance);
+const walks = (to: Position) => hasLineOfWalk(at(10, 10), to, instance);
+
+describe('the lines of sight and of walk', () => {
+    afterEach(() => Object.keys(mockFlags).forEach(tile => delete mockFlags[tile]));
+
+    it('are both open over open ground', () => {
+        expect([sees(at(12, 11)), walks(at(12, 11))]).toEqual([true, true]);
+    });
+
+    it('part at a fence and at water: seen over, not walked', () => {
+        // A fence on the west side of a tile, then a blocked floor
+        mockFlags['11,10'] = 0x80;
+        expect([sees(at(12, 10)), walks(at(12, 10))]).toEqual([true, false]);
+        mockFlags['11,10'] = 0x200000;
+        expect([sees(at(12, 10)), walks(at(12, 10))]).toEqual([true, false]);
+    });
+
+    it('do not walk onto a tile with something on it, though it is seen', () => {
+        mockFlags['12,10'] = 0x100 | 0x20000;
+        expect([sees(at(12, 10)), walks(at(12, 10))]).toEqual([true, false]);
+    });
+
+    it('stop both at a wall', () => {
+        mockFlags['11,10'] = 0x80 | 0x10000;
+        expect([sees(at(12, 10)), walks(at(12, 10))]).toEqual([false, false]);
+    });
+});

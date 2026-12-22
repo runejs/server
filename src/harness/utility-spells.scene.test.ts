@@ -116,6 +116,44 @@ describe('the spells that are not for fighting', () => {
         expect(self().position.equals(spot)).toBe(false);
     });
 
+    /** Picks Telekinetic Grab and casts it on the item lying in view. */
+    const grab = async (key: string, ticks = 8) => {
+        await player.openTab(MAGIC_TAB);
+        await time.advance(1);
+        await player.click(`widget:${(SPELLBOOK << 16) | 16}`);
+        await time.advance(1);
+        const ground = (await player.look(18)).groundItems.find(item => item.id === gameId(key))!;
+        await player.click(ground.ref, (await player.menuFor(ground.ref)).menu.find(each => each.option.startsWith('Cast'))!.option);
+        await time.advance(ticks);
+    };
+
+    it('walks up to an item too far to grab, and no nearer than ten tiles', async () => {
+        give({ 'rs:air_rune': 1, 'rs:law_rune': 1 });
+        self().teleport(new Position(3222, 3218, 0));
+        const spot = new Position(3235, 3218, 0);
+        self().instance.spawnWorldItem(gameId('rs:iron_dagger'), spot, { expires: 500 });
+        await time.advance(2);
+        await grab('rs:iron_dagger', 14);
+        expect(count('rs:iron_dagger')).toBe(1);
+        expect(self().position.x).toBeGreaterThan(3222);
+        expect(spot.x - self().position.x).toBeGreaterThanOrEqual(8);
+    });
+
+    it("refuses to grab or to alchemise the ghost's skull, the runes kept", async () => {
+        const skull = 'rs:ghosts_skull';
+        const said = jest.spyOn(self(), 'sendMessage');
+        give({ 'rs:air_rune': 1, 'rs:law_rune': 1, 'rs:nature_rune': 1, 'rs:fire_rune': 5 });
+        self().instance.spawnWorldItem(gameId(skull), new Position(self().position.x + 2, self().position.y, 0), { expires: 500 });
+        await time.advance(2);
+        await grab(skull);
+        expect(said.mock.calls.map(([line]) => line)).toContain("I can't use Telekinetic Grab on this object.");
+        self().giveItem(gameId(skull));
+        await castOn(26, skull);
+        expect(said.mock.calls.map(([line]) => line)).toContain('You cannot use alchemy on that item.');
+        said.mockRestore();
+        expect([count(skull), count('rs:law_rune'), count('rs:nature_rune')]).toEqual([1, 1, 1]);
+    });
+
     it('charges an orb at the water obelisk', async () => {
         give({ 'rs:water_rune': 30, 'rs:cosmic_rune': 3, 'rs:unpowered_orb': 1 });
         self().teleport(new Position(2843, 3424, 0));

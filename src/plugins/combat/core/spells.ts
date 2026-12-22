@@ -1,4 +1,5 @@
 import { findItem } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
 import type { SkillName } from '@engine/world/actor/skills';
@@ -113,6 +114,52 @@ export const runesNeeded = (player: Player, spell: CombatSpell): Array<{ key: st
 };
 
 /**
+ * The combination runes, each one of either of its two elements: the 435's own spellbook counts them so, and the RuneScape
+ * wiki has them "count as one of each type used to make it" (28 December 2007).
+ */
+const COMBINATION_RUNES: Record<string, [string, string]> = {
+    'rs:steam_rune': ['rs:water_rune', 'rs:fire_rune'],
+    'rs:mist_rune': ['rs:air_rune', 'rs:water_rune'],
+    'rs:dust_rune': ['rs:air_rune', 'rs:earth_rune'],
+    'rs:smoke_rune': ['rs:air_rune', 'rs:fire_rune'],
+    'rs:mud_rune': ['rs:water_rune', 'rs:earth_rune'],
+    'rs:lava_rune': ['rs:earth_rune', 'rs:fire_rune'],
+};
+
+/** How many of a rune the player has to cast with, by the spellbook's count. */
+const runesHeld = (player: Player, key: string): number =>
+    Object.entries(COMBINATION_RUNES)
+        .filter(([, elements]) => elements.includes(key))
+        .reduce((held, [combination]) => held + player.inventory.amount(gameId(combination)), player.inventory.amount(gameId(key)));
+
+/**
+ * The runes a cast takes from the pack, by item: combination runes before the others, those that pay for two of the
+ * spell's elements before those that pay for one.
+ *
+ * UNVERIFIED (MG-2): that they go first is OSRS's (its wiki); nothing of 2006 says. A guide or a video of 2005-07 would settle it.
+ */
+export const runesSpent = (player: Player, spell: CombatSpell): Map<number, number> => {
+    const owed = new Map(runesNeeded(player, spell).map(({ key, amount }) => [key, amount]));
+    const spent = new Map<number, number>();
+    const owes = (element: string): boolean => (owed.get(element) ?? 0) > 0;
+    for (const pays of [2, 1]) {
+        for (const [combination, elements] of Object.entries(COMBINATION_RUNES)) {
+            const id = gameId(combination);
+            while ((spent.get(id) ?? 0) < player.inventory.amount(id) && elements.filter(owes).length >= pays) {
+                spent.set(id, (spent.get(id) ?? 0) + 1);
+                elements.filter(owes).forEach(element => owed.set(element, owed.get(element)! - 1));
+            }
+        }
+    }
+    for (const [key, amount] of owed) {
+        if (amount > 0) {
+            spent.set(gameId(key), amount);
+        }
+    }
+    return spent;
+};
+
+/**
  * The rune's name as the game says it in the message: "Air", not "Air rune".
  */
 const runeName = (key: string): string => {
@@ -136,7 +183,7 @@ export const canCast = (player: Player, spell: CombatSpell): boolean => {
         }
     }
     for (const rune of runesNeeded(player, spell)) {
-        if (player.inventory.amount(rune.itemId) < rune.amount) {
+        if (runesHeld(player, rune.key) < rune.amount) {
             player.sendMessage(`You do not have enough ${runeName(rune.key)} Runes to cast this spell.`);
             return false;
         }
@@ -212,9 +259,9 @@ export const spellDamages = (spell: CombatSpell): boolean => spell.maxHit !== un
  * Takes the spell's runes from the inventory, stack by stack.
  */
 export const consumeRunes = (player: Player, spell: CombatSpell): void => {
-    for (const rune of runesNeeded(player, spell)) {
-        let remaining = rune.amount;
-        for (const slot of player.inventory.findAll(rune.itemId)) {
+    for (const [itemId, amount] of runesSpent(player, spell)) {
+        let remaining = amount;
+        for (const slot of player.inventory.findAll(itemId)) {
             if (remaining <= 0) {
                 break;
             }

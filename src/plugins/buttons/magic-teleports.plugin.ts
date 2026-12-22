@@ -3,6 +3,7 @@ import type { ButtonAction, ButtonActionHook } from '@engine/action/pipe/button.
 import type { combatHitActionHandler } from '@engine/action/pipe/combat-hit.action';
 import { findItem, findQuest, widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
+import { randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
@@ -11,9 +12,10 @@ import { isPlayer } from '@engine/world/actor/util';
 import { animationIds } from '@engine/world/config/animation-ids';
 import { gfxIds } from '@engine/world/config/gfx-ids';
 import { soundIds } from '@engine/world/config/sound-ids';
-import type { TravelLocation } from '@engine/world/config/travel-locations';
+import { hasLineOfWalk } from '@engine/world/map/line-of-sight';
 import { Position } from '@engine/world/position';
 import { wildernessLevel } from '@plugins/combat/core/areas';
+import { lastHitTick } from '@plugins/combat/core/combat-state';
 import { depart, onDeparture } from '@plugins/combat/core/departure';
 import { type CombatSpell, canCast, consumeRunes } from '@plugins/combat/core/spells';
 import { teleportBlocked } from '@plugins/combat/core/teleblock';
@@ -89,19 +91,43 @@ const MagicCosts: Record<number, MagicCost> = {
 };
 
 /**
- * Mapping of the various teleport locations. Some are usable directly from
- * the `activeWorld.travelLocations` lookups, but others are not.
+ * The middle of where each spell lands: Lost City 377's magic_spells.dbrow, and what OSRS's recordings land around (Ardougne's
+ * a tile north of Lost City's: seven landings of seven; the rest agree).
+ *
+ * UNVERIFIED (MG-1): Trollheim's and Ape Atoll's, not in Lost City, are drawn from three recorded landings each. More
+ * recordings would settle them.
  */
 export const TeleportLocations: Record<number, Position> = {
-    [Teleports.Home]: new Position(3218, 3218),
-    [Teleports.Varrock]: new Position(3212, 3424),
-    [Teleports.Lumbridge]: new Position(3224, 3218),
-    [Teleports.Falador]: new Position(2965, 3380),
+    [Teleports.Home]: new Position(3221, 3218),
+    [Teleports.Varrock]: new Position(3213, 3424),
+    [Teleports.Lumbridge]: new Position(3221, 3218),
+    [Teleports.Falador]: new Position(2965, 3378),
     [Teleports.Camelot]: new Position(2757, 3478),
-    [Teleports.Ardougne]: new Position(2662, 3307),
-    [Teleports.Watchtower]: new Position(2934, 4714, 2),
-    [Teleports.Trollheim]: (activeWorld.travelLocations.find('Trollheim') as TravelLocation).position,
-    [Teleports.Ape_atoll]: new Position(2798, 2798, 1),
+    [Teleports.Ardougne]: new Position(2661, 3302),
+    [Teleports.Watchtower]: new Position(2933, 4713, 2),
+    [Teleports.Trollheim]: new Position(2890, 3679),
+    [Teleports.Ape_atoll]: new Position(2796, 2798, 1),
+};
+
+/** How far from the middle a landing may be: two tiles for a spell to a place, one for the home teleport (recorded). */
+const LANDING_RADIUS = 2;
+const HOME_LANDING_RADIUS = 1;
+const LANDING_TRIES = 50;
+
+/**
+ * A tile around the middle of where a spell goes, one a player could walk straight to from it (Lost City's
+ * `map_findsquare(coord, 0, 2, lineofwalk)`); the middle itself when none turns up.
+ */
+export const teleportLanding = (player: Player, spell: Teleports): Position => {
+    const middle = TeleportLocations[spell];
+    const radius = spell === Teleports.Home ? HOME_LANDING_RADIUS : LANDING_RADIUS;
+    for (let i = 0; i < LANDING_TRIES; i++) {
+        const tile = new Position(middle.x + randomBetween(-radius, radius), middle.y + randomBetween(-radius, radius), middle.level);
+        if (tile.equals(middle) || hasLineOfWalk(middle, tile, player.instance)) {
+            return tile;
+        }
+    }
+    return middle.copy();
 };
 
 /** The Magic level each spell needs (Lost City 377's magic_spells.dbrow and the 435 spellbook). */
@@ -245,11 +271,14 @@ const HOME_TELEPORT_STAGES: { at: number; animation: number; graphic?: number; h
     { at: 21, animation: animationIds.homeTeleport, graphic: gfxIds.homeTeleport },
 ];
 const HOME_TELEPORT_TICKS = 24;
+/** Ten seconds, as for logging out. */
+const AFTER_COMBAT_TICKS = 16;
+/** The height of a teleport's light (149 of 150 recorded casts; Lost City). */
+const CAST_HEIGHT = 92;
 /** Its sounds are heard this many tiles around (45 of 45 recorded). */
 const HOME_TELEPORT_SOUND_RADIUS = 4;
 
 const insufficient = 'You do not have enough runes to cast this spell.';
-const alreadyTeleporting = 'You are already teleporting.';
 
 const homeTeleporting = new WeakSet<Player>();
 
@@ -320,16 +349,21 @@ const attackedWhileHomeTeleporting: combatHitActionHandler = ({ source, target }
  * Casts the home teleport spell (not their player owned home).
  */
 const homeTeleport = async (player: Player): Promise<void> => {
+    // A click while held, or while the spell is being cast, is dropped
+    if (player.delayManager.isDelayed() || homeTeleporting.has(player)) {
+        return;
+    }
+    // UNVERIFIED (MG-3): "only can be cast 10 seconds or more after combat has ended (similar to logging out)", the RuneScape
+    // wiki, 15 November 2007. What a player was told is not known, so nothing is said; a video of 2006-07 would settle it
+    if (player.tickQueue.currentTick - lastHitTick(player) < AFTER_COMBAT_TICKS) {
+        return;
+    }
     if (
         teleportBlocked(player) ||
         tooDeepInTheWilderness(player) ||
         homeTeleportRecharging(player) ||
         heldHere(player, TeleportLocations[Teleports.Home])
     ) {
-        return;
-    }
-    if (homeTeleporting.has(player)) {
-        player.sendMessage(alreadyTeleporting);
         return;
     }
 
@@ -384,7 +418,7 @@ const homeTeleport = async (player: Player): Promise<void> => {
         homeTeleportBreakers.delete(player);
     }
 
-    player.teleport(TeleportLocations[Teleports.Home]);
+    player.teleport(teleportLanding(player, Teleports.Home));
     stand();
     player.savedMetadata[HOME_TELEPORT_CAST_AT] = Date.now();
 };
@@ -393,12 +427,13 @@ const homeTeleport = async (player: Player): Promise<void> => {
  * Casts a teleport spell: the runes go, the player is held for the cast, then arrives with the experience.
  */
 const castTeleport = async (player: Player, spell: Teleports): Promise<void> => {
-    // A Tele Block, or the deep Wilderness, stops the spell before the runes go
-    if (teleportBlocked(player) || tooDeepInTheWilderness(player)) {
+    // A held player's click is dropped, as Lost City's engine drops it
+    if (player.delayManager.isDelayed()) {
         return;
     }
-    if (player.delayManager.isDelayed()) {
-        player.sendMessage(alreadyTeleporting);
+    player.interfaceState.closeAllSlots();
+    // A Tele Block, or the deep Wilderness, stops the spell before the runes go
+    if (teleportBlocked(player) || tooDeepInTheWilderness(player)) {
         return;
     }
 
@@ -433,9 +468,13 @@ const castTeleport = async (player: Player, spell: Teleports): Promise<void> => 
     }
 
     player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
+    player.skills.addExp(Skill.MAGIC, TeleportXP[spell]);
+    // Whatever they were doing ends (p_stopaction)
+    player.walkingQueue.clear();
+    player.interrupt('interaction');
     player.playAnimation(animationIds.teleport);
     player.outgoingPackets.playSound(soundIds.teleport);
-    player.playGraphics({ id: gfxIds.teleport, delay: 0, height: 100 });
+    player.playGraphics({ id: gfxIds.teleport, delay: 0, height: CAST_HEIGHT });
 
     const arrived = depart(player);
     try {
@@ -448,14 +487,13 @@ const castTeleport = async (player: Player, spell: Teleports): Promise<void> => 
     }
 
     player.playAnimation(animationIds.reset);
-    player.skills.addExp(Skill.MAGIC, TeleportXP[spell]);
 
     if (spell === Teleports.House) {
         openHouse(player);
         return;
     }
 
-    player.teleport(TeleportLocations[spell]);
+    player.teleport(teleportLanding(player, spell));
     landedSafely(player);
 };
 

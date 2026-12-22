@@ -45,6 +45,8 @@ describe('teleport spells', () => {
         await time.advance(ticks);
     };
 
+    /** Within the two tiles of the middle a spell lands in. */
+    const landedBy = (x: number, y: number) => Math.max(Math.abs(self().position.x - x), Math.abs(self().position.y - y)) <= 2;
     const stillHere = () => self().position.x === START.x && self().position.y === START.y;
 
     beforeAll(async () => {
@@ -110,18 +112,43 @@ describe('teleport spells', () => {
         },
     );
 
+    it('lands on one tile and another, and gives the experience as it is cast', async () => {
+        const landings = new Set<string>();
+        for (let i = 0; i < 6; i++) {
+            give({ 'rs:law_rune': 1, 'rs:air_rune': 3, 'rs:fire_rune': 1 });
+            const before = self().skills.magic.exp;
+            await cast(VARROCK, 2);
+            expect(self().skills.magic.exp - before).toBeCloseTo(35);
+            await time.advance(4);
+            expect(landedBy(3213, 3424)).toBe(true);
+            landings.add(self().position.key);
+        }
+        expect(landings.size).toBeGreaterThan(1);
+    });
+
+    it('says nothing to a second click while the first is cast', async () => {
+        give({ 'rs:law_rune': 2, 'rs:air_rune': 6, 'rs:fire_rune': 2 });
+        const said = jest.spyOn(self().outgoingPackets, 'chatboxMessage');
+        await cast(VARROCK, 1);
+        await player.click(`widget:${(SPELLBOOK << 16) | VARROCK}`);
+        await time.advance(5);
+        expect(said).not.toHaveBeenCalled();
+        said.mockRestore();
+        expect(held('rs:law_rune')).toBe(1);
+    });
+
     const RUNES = { 'rs:law_rune': 2, 'rs:water_rune': 2, 'rs:fire_rune': 2, 'rs:earth_rune': 2, 'rs:banana': 1 };
 
     describe.each([
-        ['Ardougne', ARDOUGNE, 'rs:plague_city', 'You must have completed Plague City to use this spell.', [2662, 3307]],
-        ['Watchtower', 389, 'rs:watchtower', 'You must have completed Watch Tower to use this spell.', [2934, 4714]],
-        ['Trollheim', 492, 'rs:eadgars_ruse', "You must have completed Eadgar's Ruse to use this spell.", [2891, 3676]],
+        ['Ardougne', ARDOUGNE, 'rs:plague_city', 'You must have completed Plague City to use this spell.', [2661, 3302]],
+        ['Watchtower', 389, 'rs:watchtower', 'You must have completed Watch Tower to use this spell.', [2933, 4713]],
+        ['Trollheim', 492, 'rs:eadgars_ruse', "You must have completed Eadgar's Ruse to use this spell.", [2890, 3679]],
     ] as const)('%s Teleport, whose quest is not built', (_, button, quest, refusal, [x, y]) => {
         it('is open to the level and the runes while the server has no such quest', async () => {
             expect(findQuest(quest)).toBeNull();
             give(RUNES);
             await cast(button);
-            expect([self().position.x, self().position.y]).toEqual([x, y]);
+            expect(landedBy(x, y)).toBe(true);
             expect(held('rs:law_rune')).toBe(0);
         });
 
@@ -145,7 +172,7 @@ describe('teleport spells', () => {
                 expect(held('rs:law_rune')).toBe(2);
                 self().quests.push({ questId: quest, progress: 'complete', complete: true } as unknown as PlayerQuest);
                 await cast(button);
-                expect([self().position.x, self().position.y]).toEqual([x, y]);
+                expect(landedBy(x, y)).toBe(true);
             } finally {
                 said.mockRestore();
                 self().quests = self().quests.filter(({ questId }) => questId !== quest);
@@ -167,8 +194,11 @@ describe('teleport spells', () => {
     );
 
     it('recharges the home teleport for half an hour', async () => {
+        const teleport = jest.spyOn(self(), 'teleport');
         await cast(HOME, 30);
-        expect(self().position.x).toBeLessThan(START.x);
+        const [landing] = teleport.mock.calls.at(-1)!;
+        teleport.mockRestore();
+        expect(Math.max(Math.abs(landing.x - 3221), Math.abs(landing.y - 3218))).toBeLessThanOrEqual(1);
         await cast(HOME, 3);
         expect(await chat()).toContain('You need to wait another 30 minutes to cast the spell');
         expect(stillHere()).toBe(true);

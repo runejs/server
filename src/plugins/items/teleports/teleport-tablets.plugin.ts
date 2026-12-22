@@ -5,7 +5,7 @@ import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { animationIds } from '@engine/world/config/animation-ids';
 import { schedule } from '@engine/world/task';
-import { TeleportLocations, Teleports, teleportQuestLocked, tooDeepInTheWilderness } from '@plugins/buttons/magic-teleports.plugin';
+import { TeleportLocations, Teleports, teleportLanding, teleportQuestLocked, tooDeepInTheWilderness } from '@plugins/buttons/magic-teleports.plugin';
 import { depart } from '@plugins/combat/core/departure';
 import { teleportBlocked } from '@plugins/combat/core/teleblock';
 import { openHouse } from '@plugins/skills/construction/house';
@@ -93,7 +93,9 @@ const arrive = (player: Player, spell: Teleports): void => {
         openHouse(player);
         return;
     }
-    player.teleport(TeleportLocations[spell]);
+    // UNVERIFIED (MG-4): that a tablet lands as its spell does. One landing is recorded, a tile from Trollheim's middle; more
+    // would settle it
+    player.teleport(teleportLanding(player, spell));
 };
 
 const plugin: ContentPlugin = {

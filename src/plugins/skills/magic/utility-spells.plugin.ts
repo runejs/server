@@ -6,11 +6,12 @@ import { findItem, widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { activeWorld } from '@engine/world';
+import { dialogue } from '@engine/world/actor/dialogue';
 import { type Player, SidebarTab } from '@engine/world/actor/player/player';
-import { hasLineOfSight } from '@engine/world/map/line-of-sight';
-import { type CombatSpell, canCast, consumeRunes } from '@plugins/combat/core/spells';
+import { type CombatSpell, canCast, consumeRunes, runesSpent } from '@plugins/combat/core/spells';
 import * as data from '../../../../data/config/utility-spells.json';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { Mood } from '@plugins/quests/mesanim';
 
 /**
  * The standard spellbook's spells that are not for fighting: alchemy, enchanting jewellery, Superheat Item,
@@ -91,9 +92,8 @@ const keyOf = (itemId: number): string => findItem(itemId)?.key ?? '';
 
 /** The runes a spell needs, counted with the one being spent on it (alchemy on the very runes it takes). */
 const enoughLeftWith = (player: Player, spell: UtilitySpell, itemId: number): boolean => {
-    const key = keyOf(itemId);
-    const needed = spell.runes[key];
-    if (needed !== undefined && player.inventory.amount(itemId) - needed < 1) {
+    const spent = runesSpent(player, asCast(spell)).get(itemId) ?? 0;
+    if (spent > 0 && player.inventory.amount(itemId) - spent < 1) {
         player.sendMessage(`You do not have enough ${findItem(itemId)?.name.replace(/ rune$/, '')} Runes to cast this spell.`);
         return false;
     }
@@ -110,6 +110,12 @@ const alchemy =
         }
         if (item.itemId === gameId('rs:coins')) {
             player.sendMessage('Coins are already made of gold.');
+            return;
+        }
+        const key = keyOf(item.itemId);
+        const refusal = Object.entries(data.alchemyRefusals).find(([, items]) => Array.isArray(items) && items.includes(key))?.[0];
+        if (refusal) {
+            player.sendMessage(refusal);
             return;
         }
         const value = findItem(item.itemId)?.value ?? 0;
@@ -214,7 +220,10 @@ const superheat =
         pause(player, 1);
     };
 
-/** How far Telekinetic Grab reaches (2004Scape's approach range for an op on a ground item). */
+/**
+ * How far Telekinetic Grab reaches, with the item in sight (Lost City's approach to an op on a ground item): from farther the
+ * player walks nearer first.
+ */
 const TELEGRAB_RANGE = 10;
 
 /** Telekinetic Grab: the spell flies to the item and brings it back, if it is still there when it lands. */
@@ -224,11 +233,17 @@ const telegrab =
         if (!canCast(player, asCast(spell))) {
             return;
         }
-        const to = worldItem.position;
-        if (!player.position.withinInteractionDistance(to, TELEGRAB_RANGE) || !hasLineOfSight(player.position, to, 1, 1, player.instance)) {
-            player.sendMessage("I can't reach that!");
+        const { displayTea, items, message } = data.telegrabRefusals;
+        const key = keyOf(worldItem.itemId);
+        if (key === displayTea.item) {
+            await dialogue([player, { npc: displayTea.npc, key: 'seller' }], [seller => [Mood.angry, displayTea.line]]);
             return;
         }
+        if (items.includes(key)) {
+            player.sendMessage(message);
+            return;
+        }
+        const to = worldItem.position;
         const details = findItem(worldItem.itemId);
         if (player.inventory.isFull() && !(details?.stackable && player.inventory.has(worldItem.itemId))) {
             player.sendMessage("You don't have enough inventory space to hold that item.");
@@ -259,22 +274,29 @@ const telegrab =
             );
             viewer.outgoingPackets.sendStationaryGraphic(to, look.impact, 0, duration);
         }
-        player.delayManager.applyDelay(3);
-        await activeWorld.ticks(3);
+        try {
+            await player.delayManager.scriptDelay(2);
+        } catch {
+            // Left the world: the item stays where it is
+            return;
+        }
         player.skills.addExp('magic', spell.experience);
         if (!worldItem.instance || worldItem.removed) {
             player.sendMessage("Too late - it's gone!");
+            pause(player, 1);
             return;
         }
-        worldItem.instance.despawnWorldItem(worldItem);
         const added = player.inventory.add({
             itemId: worldItem.itemId,
             amount: worldItem.amount,
             ...(worldItem.data ? { data: worldItem.data } : {}),
         });
+        // With no room for it by now, it stays on the ground
         if (added) {
+            worldItem.instance.despawnWorldItem(worldItem);
             player.outgoingPackets.sendUpdateSingleWidgetItem(widgets.inventory, added.slot, added.item);
         }
+        pause(player, 1);
     };
 
 /** Charging an orb: cast on the obelisk of its element, an unpowered orb in the pack. */
@@ -290,7 +312,7 @@ const chargeOrb =
         }
         if (spell.obelisk !== `rs:object/${object.objectId}`) {
             const element = spell.key.replace('rs:charge_', '').replace('_orb', '');
-            player.sendMessage(`This spell needs to be cast on an ${element} obelisk.`);
+            player.sendMessage(`This spell needs to be cast on ${/^[ae]/.test(element) ? 'an' : 'a'} ${element} obelisk.`);
             return;
         }
         const convert = spell.converts![0];
@@ -304,6 +326,10 @@ const chargeOrb =
 const bonesToBananas =
     (spell: UtilitySpell): buttonActionHandler =>
     ({ player }) => {
+        // A held player's click is dropped, as for the spells cast on something
+        if (player.delayManager.isDelayed()) {
+            return;
+        }
         // Bones to Peaches is bought at the Mage Training Arena, which is not built.
         // UNVERIFIED (MF-17): until it is bought nothing is said; no source has the refusal
         const unlock = (spell as UtilitySpell & { unlock?: string }).unlock;
@@ -414,12 +440,14 @@ export default {
             type: 'magic_on_world_item',
             widgetIds: [SPELLBOOK],
             buttonIds: [spells['rs:telegrab'].button],
+            approachRange: TELEGRAB_RANGE,
             handler: telegrab(spells['rs:telegrab']),
         },
         ...orbs.map(key => ({
             type: 'magic_on_object',
             widgetIds: [SPELLBOOK],
             buttonIds: [spells[key].button],
+            walkTo: true,
             handler: chargeOrb(spells[key]),
         })),
         {
