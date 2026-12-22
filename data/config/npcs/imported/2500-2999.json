@@ -3421,7 +3421,8 @@
             },
             "options": ["Talk-to", "Attack", "Pickpocket", null, null],
             "colours": [[8741, 59437], [25238, 7331]]
-        }
+        },
+        "extends": "rs:citizen"
     },
     "rs:make_over_mage:2676": {
         "cache": {
@@ -5600,7 +5601,172 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[22177, 2737], [8741, 41290], [9104, 41273], [43072, 4550], [25238, 38177], [0, 7062]]
-        }
+        },
+        "___unverified": "UNVERIFIED (MF-59): no source has what the prisoners do: they hold no weapon in the 435, so they punch, and they pick no fights. A video of the jail would settle it.",
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 20,
+            "attack": 20,
+            "strength": 20,
+            "defence": 20
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 10,
+            "strength": 9
+        },
+        "defensive_stats": {
+            "slash": 1
+        },
+        "animations": {
+            "attack": 422,
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "slash",
+            "max_range": 7,
+            "sounds": {
+                "attack": 2566,
+                "defend": 516,
+                "death": 512
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:iron_dagger",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_scimitar",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_platebody",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "6/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "5/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_arrow",
+                "frequency": "3/128",
+                "amount": 9,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_arrow",
+                "frequency": "2/128",
+                "amount": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:air_rune",
+                "frequency": "2/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "2/128",
+                "amount": 9,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "2/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "29/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "13/128",
+                "amount": 25,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "8/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "6/128",
+                "amount": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "4/128",
+                "amount": 35,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "1/128",
+                "amount": 55,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:eye_patch",
+                "frequency": "12/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chef_s_hat",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_bar",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "1/128",
+                "group": "main"
+            }
+        ],
+        "drop_source": "2004scape \"drop tables/scripts/pirate.rs2\" [ai_queue3,_pirate]; members"
     },
     "rs:thief:2696": {
         "cache": {
@@ -5617,7 +5783,146 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[8741, 6684], [54397, 8497], [25238, 43045]]
-        }
+        },
+        "___unverified": "UNVERIFIED (MF-59): no source has what the prisoners do: they hold no weapon in the 435, so they punch, and they pick no fights. A video of the jail would settle it.",
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 17,
+            "attack": 14,
+            "strength": 13,
+            "defence": 12
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {},
+        "animations": {
+            "attack": 422,
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "max_range": 10,
+            "retreat_hitpoints": 8,
+            "sounds": {
+                "attack": 2566,
+                "defend": 516,
+                "death": 512
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:iron_dagger",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_med_helm",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_bolt",
+                "frequency": "22/128",
+                "amount": 2,
+                "amountMax": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_arrow",
+                "frequency": "3/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "2/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "2/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mind_rune",
+                "frequency": "2/128",
+                "amount": 9,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "23/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "38/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "9/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "4/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "1/128",
+                "amount": 25,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_talisman",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cabbage",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,thief1] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
     },
     "rs:mugger:2697": {
         "cache": {
@@ -5633,7 +5938,121 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[25238, 6674], [8741, 1569], [6798, 5921], [43072, 4550]]
-        }
+        },
+        "___unverified": "UNVERIFIED (MF-59): no source has what the prisoners do: they hold no weapon in the 435, so they punch, and they pick no fights. A video of the jail would settle it.",
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 8,
+            "attack": 5,
+            "strength": 5,
+            "defence": 5
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "strength": -21
+        },
+        "defensive_stats": {},
+        "animations": {
+            "attack": 422,
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "max_range": 14,
+            "sounds": {
+                "attack": 2566,
+                "defend": 516,
+                "death": 512
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:mind_rune",
+                "frequency": "3/128",
+                "amount": 9,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:water_rune",
+                "frequency": "2/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "2/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "13/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "12/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "3/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "1/128",
+                "amount": 25,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rope",
+                "frequency": "40/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_med_helm",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:knife",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cabbage",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "2004scape \"drop tables/scripts/mugger.rs2\" [ai_queue3,mugger]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
     },
     "rs:black_knight:2698": {
         "cache": {
@@ -5649,7 +6068,165 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[70, 24], [5532, 10508], [41, 10508], [61, 24], [57, 24]]
-        }
+        },
+        "___unverified": "UNVERIFIED (MF-59): no source has what the prisoners do: they hold no weapon in the 435, so they punch, and they pick no fights. A video of the jail would settle it.",
+        "extends": "rs:black_knight_base",
+        "animations": {
+            "attack": 422,
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "sounds": {
+                "attack": 2566,
+                "defend": 516,
+                "death": 512
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:iron_sword",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_full_helm",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_mace",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_arrow",
+                "frequency": "4/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:body_rune",
+                "frequency": "3/128",
+                "amount": 9,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "3/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "3/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "2/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "1/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mind_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "3/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_bar",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:pot_of_flour",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "21/128",
+                "amount": 35,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "14/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "11/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "10/128",
+                "amount": 58,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "9/128",
+                "amount": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 80,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bread",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "3/128",
+                "group": "main"
+            }
+        ],
+        "drop_source": "2004scape \"drop tables/scripts/black_knight.rs2\" [ai_queue3,black_knight] → [label,black_knight_drops]; members"
     },
     "rs:guard:2699": {
         "cache": {
@@ -7144,7 +7721,8 @@
             "scale_x": 64,
             "scale_y": 64,
             "ambient": 15
-        }
+        },
+        "extends": "rs:giant_rat_l3"
     },
     "rs:giant_rat:2723": {
         "cache": {
@@ -7161,7 +7739,8 @@
             "scale_x": 106,
             "scale_y": 106,
             "ambient": 15
-        }
+        },
+        "extends": "rs:giant_rat_l3"
     },
     "rs:skeleton:2724": {
         "cache": {

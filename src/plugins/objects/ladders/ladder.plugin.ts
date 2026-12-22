@@ -133,6 +133,9 @@ const SCRIPT_ARRIVE_DELAYED_IDS = [
     'rs:object/1746',
     'rs:object/1747',
     'rs:object/1748',
+    // loc_1749 and loc_1750, down and up: Varrock's, the Zoo's, Shilo Village's and others (recorded: cap1424 t31 to t39)
+    'rs:object/1749',
+    'rs:object/1750',
     // grandtree_laddermiddle: the Grand Tree's second floor, up, down or asked which
     'rs:object/2884',
     // laddertop_norim: down from the Barbarian Outpost agility course's ledge
