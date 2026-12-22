@@ -2,15 +2,16 @@ import type { buttonActionHandler } from '@engine/action/pipe/button.action';
 import type { MagicOnItemAction } from '@engine/action/pipe/magic-on-item.action';
 import type { MagicOnObjectAction } from '@engine/action/pipe/magic-on-object.action';
 import type { MagicOnWorldItemAction } from '@engine/action/pipe/magic-on-world-item.action';
-import { findItem, widgets } from '@engine/config/config-handler';
+import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { activeWorld } from '@engine/world';
 import { type Player, SidebarTab } from '@engine/world/actor/player/player';
 import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import { type CombatSpell, canCast, consumeRunes } from '@plugins/combat/core/spells';
-import * as data from '../../../../data/config/utility-spells.json';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { displayTeaGuarded } from '@plugins/npcs/varrock/display-tea';
+import * as data from '../../../../data/config/utility-spells.json';
 
 /**
  * The standard spellbook's spells that are not for fighting: alchemy, enchanting jewellery, Superheat Item,
@@ -89,6 +90,10 @@ const pause = (player: Player, pDelay: number): void => {
 
 const keyOf = (itemId: number): string => findItem(itemId)?.key ?? '';
 
+/** What the game says to a spell cast on an item it is not for, or undefined: the quests' things, a pet. */
+const refusalOf = (refusals: { items: string[]; line: string }[], itemId: number): string | undefined =>
+    refusals.find(({ items }) => items.some(key => gameId(key) === itemId))?.line;
+
 /** The runes a spell needs, counted with the one being spent on it (alchemy on the very runes it takes). */
 const enoughLeftWith = (player: Player, spell: UtilitySpell, itemId: number): boolean => {
     const key = keyOf(itemId);
@@ -110,6 +115,11 @@ const alchemy =
         }
         if (item.itemId === gameId('rs:coins')) {
             player.sendMessage('Coins are already made of gold.');
+            return;
+        }
+        const refusal = refusalOf(data.refusals.alchemy, item.itemId);
+        if (refusal) {
+            player.sendMessage(refusal);
             return;
         }
         const value = findItem(item.itemId)?.value ?? 0;
@@ -229,6 +239,14 @@ const telegrab =
             player.sendMessage("I can't reach that!");
             return;
         }
+        if (displayTeaGuarded(player, worldItem.itemId)) {
+            return;
+        }
+        const refusal = refusalOf(data.refusals.telegrab, worldItem.itemId);
+        if (refusal) {
+            player.sendMessage(refusal);
+            return;
+        }
         const details = findItem(worldItem.itemId);
         if (player.inventory.isFull() && !(details?.stackable && player.inventory.has(worldItem.itemId))) {
             player.sendMessage("You don't have enough inventory space to hold that item.");
@@ -259,22 +277,21 @@ const telegrab =
             );
             viewer.outgoingPackets.sendStationaryGraphic(to, look.impact, 0, duration);
         }
-        player.delayManager.applyDelay(3);
-        await activeWorld.ticks(3);
+        try {
+            await player.delayManager.scriptDelay(2);
+        } catch {
+            return;
+        }
+        // Held a little longer once it has landed, so the next cast is six ticks after this one
+        void player.delayManager.scriptDelay(1);
         player.skills.addExp('magic', spell.experience);
         if (!worldItem.instance || worldItem.removed) {
             player.sendMessage("Too late - it's gone!");
             return;
         }
         worldItem.instance.despawnWorldItem(worldItem);
-        const added = player.inventory.add({
-            itemId: worldItem.itemId,
-            amount: worldItem.amount,
-            ...(worldItem.data ? { data: worldItem.data } : {}),
-        });
-        if (added) {
-            player.outgoingPackets.sendUpdateSingleWidgetItem(widgets.inventory, added.slot, added.item);
-        }
+        // At the caster's feet when the pack has filled while the spell flew, as Lost City's engine has it
+        giveOrDrop(player, { itemId: worldItem.itemId, amount: worldItem.amount, ...(worldItem.data ? { data: worldItem.data } : {}) });
     };
 
 /** Charging an orb: cast on the obelisk of its element, an unpowered orb in the pack. */

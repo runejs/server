@@ -6,7 +6,7 @@ import { logger } from '@runejs/common';
 import { pickupRefused } from './item-rules';
 
 export const handler: spawnedItemInteractionHandler = ({ player, worldItem, itemDetails }) => {
-    if (pickupRefused(player, worldItem.itemId)) {
+    if (pickupRefused(player, worldItem)) {
         return;
     }
     const inventory = player.inventory;

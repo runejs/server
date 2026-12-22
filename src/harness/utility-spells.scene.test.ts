@@ -3,10 +3,12 @@ import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { atFeet, fillPack } from './util/full-pack';
 
 const SPELLBOOK = 192;
 const MAGIC_TAB = 6;
 const INVENTORY_TAB = 3;
+const HIGH_ALCHEMY = 26;
 
 /**
  * The standard spellbook's spells that are not for fighting, cast as a player casts them: the spell picked on the
@@ -98,22 +100,78 @@ describe('the spells that are not for fighting', () => {
         expect(count('rs:bones')).toBe(0);
     });
 
-    it('grabs an item off the ground from a distance', async () => {
-        give({ 'rs:air_rune': 1, 'rs:law_rune': 1 });
-        const spot = new Position(3222, 3222, 0);
-        self().instance.spawnWorldItem(gameId('rs:bronze_dagger'), spot, { expires: 500 });
-        await time.advance(2);
-        await player.openTab(MAGIC_TAB);
-        await time.advance(1);
-        await player.click(`widget:${(SPELLBOOK << 16) | 16}`);
-        await time.advance(1);
-        const ground = (await player.look(8)).groundItems.find(item => item.id === gameId('rs:bronze_dagger'))!;
-        const row = (await player.menuFor(ground.ref)).menu.find(each => each.option.startsWith('Cast'))!;
-        await player.click(ground.ref, row.option);
-        await time.advance(8);
-        expect(count('rs:bronze_dagger')).toBe(1);
-        // Fetched by the spell, not picked up: the player never stood on it
-        expect(self().position.equals(spot)).toBe(false);
+    it('leaves a quest item and a kitten as they are, spending no rune', async () => {
+        give({ 'rs:nature_rune': 2, 'rs:fire_rune': 10, 'rs:research_package': 1, 'rs:pet_kitten': 1 });
+        const said = jest.spyOn(self(), 'sendMessage');
+        await castOn(HIGH_ALCHEMY, 'rs:research_package');
+        await castOn(HIGH_ALCHEMY, 'rs:pet_kitten');
+        expect(said.mock.calls.map(([line]) => line)).toEqual([
+            'You cannot use alchemy on that item.',
+            "You can't do that to a defenceless kitten!",
+        ]);
+        said.mockRestore();
+        expect(['rs:nature_rune', 'rs:fire_rune', 'rs:research_package', 'rs:pet_kitten'].map(count)).toEqual([2, 10, 1, 1]);
+    });
+
+    describe('Telekinetic Grab', () => {
+        const SPOT = new Position(3222, 3222, 0);
+        const onSpot = (key: string) =>
+            self()
+                .instance.getTileModifications(SPOT)
+                .mods.worldItems.filter(item => item.itemId === gameId(key));
+        const lay = async (key: string) => {
+            self().instance.spawnWorldItem(gameId(key), SPOT, { expires: 500 });
+            await time.advance(2);
+        };
+        const grab = async (key: string) => {
+            await player.openTab(MAGIC_TAB);
+            await time.advance(1);
+            await player.click(`widget:${(SPELLBOOK << 16) | 16}`);
+            await time.advance(1);
+            const ground = (await player.look(8)).groundItems.find(item => item.id === gameId(key))!;
+            const row = (await player.menuFor(ground.ref)).menu.find(each => each.option.startsWith('Cast'))!;
+            await player.click(ground.ref, row.option);
+        };
+
+        it('fetches an item off the ground from a distance, and holds the caster six ticks', async () => {
+            give({ 'rs:air_rune': 1, 'rs:law_rune': 1 });
+            await lay('rs:bronze_dagger');
+            await grab('rs:bronze_dagger');
+            const held: boolean[] = [];
+            const had: number[] = [];
+            for (let tick = 1; tick <= 8; tick++) {
+                await time.advance(1);
+                held.push(self().delayManager.isDelayed());
+                had.push(count('rs:bronze_dagger'));
+            }
+            expect(had.indexOf(1)).toBe(3);
+            expect(held.indexOf(false)).toBe(5);
+            // Fetched by the spell, not picked up: the player never stood on it
+            expect(self().position.equals(SPOT)).toBe(false);
+        });
+
+        it('lets the item fall at the caster’s feet when the pack fills while it flies', async () => {
+            give({ 'rs:air_rune': 1, 'rs:law_rune': 1 });
+            await lay('rs:bronze_dagger');
+            await grab('rs:bronze_dagger');
+            await time.advance(1);
+            fillPack(self());
+            await time.advance(6);
+            expect(onSpot('rs:bronze_dagger')).toEqual([]);
+            expect(atFeet(self(), 'rs:bronze_dagger')).toBe(1);
+        });
+
+        it('will not touch a quest’s object, and spends no rune on it', async () => {
+            give({ 'rs:air_rune': 1, 'rs:law_rune': 1 });
+            await lay('rs:ghosts_skull');
+            const said = jest.spyOn(self(), 'sendMessage');
+            await grab('rs:ghosts_skull');
+            await time.advance(6);
+            expect(said).toHaveBeenCalledWith("I can't use Telekinetic Grab on this object.");
+            said.mockRestore();
+            expect(onSpot('rs:ghosts_skull')).toHaveLength(1);
+            expect(count('rs:law_rune')).toBe(1);
+        });
     });
 
     it('charges an orb at the water obelisk', async () => {
