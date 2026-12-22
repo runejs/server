@@ -15,7 +15,8 @@ import { deactivateAllPrayers } from '@plugins/combat/prayer/prayers';
  * Teleport option, so the Enter the Abyss miniquest opens it by setting that varp. Nothing spawns
  * him until that miniquest is built: he stands at 3107, 3555 (OSRS wiki), wandering 5 tiles.
  *
- * The teleport is as OSRS recordings 1636 (twice) and 1693 have it: the mage casts Teleother with his incantation; two
+ * The teleport is as OSRS recordings 1636 (twice) and 1693 have it, and his words are in a video of 19 June 2006 too
+ * (YouTube i6M9tXO5u9o): the mage casts Teleother with his incantation; two
  * ticks later it takes hold of the player; three after that they are in the Abyss, their prayer drained to nothing. They
  * are skulled for ten minutes (RuneScape wiki, August 2007), even under a teleport block (OSRS wiki: Mage of Zamorak). A
  * longer skull already worn is not cut short. One of twelve layouts is picked as they enter (OSRS wiki: Abyss).

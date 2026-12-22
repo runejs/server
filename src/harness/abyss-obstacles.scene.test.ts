@@ -59,12 +59,12 @@ describe('the Abyss, outer ring', () => {
         expect(obstacle.name).toBe(name);
         return obstacle;
     };
-    /** Clicks, and gives what the client was told and the layouts it was shown, until the player is through or 8 ticks pass. */
+    /** Clicks, and gives what the client was told and the layouts it was shown, until the player is through or 24 ticks pass. */
     const attempt = async (ref: string, option: string) => {
         await player.click(ref, option);
         const seen: Observation[] = [];
         const layouts: number[] = [];
-        for (let tick = 0; tick < 14 && at().y !== INNER.y; tick++) {
+        for (let tick = 0; tick < 24 && at().y !== INNER.y; tick++) {
             seen.push(...(await time.advance(1)).observations);
             layouts.push(layoutIn((await player.varp(491)).value));
         }
@@ -110,6 +110,59 @@ describe('the Abyss, outer ring', () => {
         await time.advance(1);
         expect(layoutIn((await player.varp(491)).value)).toBe(layout);
         expect(said(seen)).toEqual(lines);
+    });
+
+    /** Mines at the rock, and gives each tick's lines, layout and place, from the tick of the first line. */
+    const mineRock = async (level: number) => {
+        const rock = await face(1, 'Rock', ['rs:rune_pickaxe']);
+        // A tile along from the middle of the rock's side
+        self().teleport(new Position(BEFORE_THE_OBSTACLE.x - 1, BEFORE_THE_OBSTACLE.y, 0));
+        self().skills.setLevel('mining', level);
+        await time.advance(2);
+        const before = self().skills.get(Skill.MINING).exp;
+        await player.click(rock.ref, 'Mine');
+        const ticks: { said: string[]; swings: boolean; layout: number; at: { x: number; y: number }; exp: number }[] = [];
+        for (let tick = 0; tick < 24; tick++) {
+            const { observations } = await time.advance(1);
+            ticks.push({
+                said: said(observations),
+                swings: animations(observations).includes(624),
+                layout: layoutIn((await player.varp(491)).value),
+                at: at(),
+                exp: self().skills.get(Skill.MINING).exp - before,
+            });
+        }
+        self().skills.setLevel('mining', 99);
+        const begins = ticks.findIndex(tick => tick.said.includes('You attempt to mine your way through...'));
+        expect(begins).toBeGreaterThanOrEqual(0);
+        return ticks.slice(begins);
+    };
+
+    it('breaks through the rock as filmed: 10 ticks of mining, two stages 2 apart, a step, the line 2 on, through 1 later', async () => {
+        const ticks = await mineRock(99);
+        const first = (test: (tick: (typeof ticks)[number]) => boolean) => ticks.findIndex(test);
+        expect(first(tick => tick.layout === 12)).toBe(10);
+        expect(first(tick => tick.layout === 13)).toBe(12);
+        expect(first(tick => tick.said.includes('...and manage to break through the rock.'))).toBe(14);
+        expect(first(tick => tick.at.y === INNER.y)).toBe(15);
+        // Mining on until it gives way, where they clicked; then in the middle of its side
+        expect(ticks.slice(4, 10).some(tick => tick.swings)).toBe(true);
+        expect(ticks[11].at).toEqual({ x: BEFORE_THE_OBSTACLE.x - 1, y: BEFORE_THE_OBSTACLE.y });
+        expect(ticks[14].at).toEqual({ x: BEFORE_THE_OBSTACLE.x, y: BEFORE_THE_OBSTACLE.y });
+        expect([ticks[14].exp, ticks[15].exp]).toEqual([0, 25]);
+    });
+
+    it('tells a player who fails at the rock so 10 ticks on, and leaves it standing', async () => {
+        for (let tries = 0; tries < 4; tries++) {
+            const ticks = await mineRock(1);
+            const fails = ticks.findIndex(tick => tick.said.includes('...but fail to break-up the rock.'));
+            if (fails !== -1) {
+                expect(fails).toBe(10);
+                expect(ticks.every(tick => tick.layout === 1 && tick.exp === 0)).toBe(true);
+                return;
+            }
+        }
+        throw new Error('Never failed at level 1');
     });
 
     it.each([
@@ -170,7 +223,7 @@ describe('the Abyss, outer ring', () => {
         expect(self().skills.getLevel('hitpoints')).toBeLessThan(99);
         await player.click(rock.ref, 'Mine');
         let before: number | null = null;
-        for (let tick = 0; tick < 12 && at().y !== INNER.y; tick++) {
+        for (let tick = 0; tick < 24 && at().y !== INNER.y; tick++) {
             const { observations } = await time.advance(1);
             if (before === null && animations(observations).includes(624)) {
                 before = self().skills.getLevel('hitpoints');
