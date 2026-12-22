@@ -17,7 +17,10 @@ export interface ShopVisit {
     title: string;
     item: string;
     price: number;
+    /** Their option that opens it, Trade unless given. */
     option?: string;
+    /** For a shop opened by talk alone: the options chosen. */
+    asked?: string[];
     /** Spoken to as well: the options chosen, a line heard, and whether the shop opens at the end. */
     talk?: { choices: string[]; hears: string; opens: boolean };
 }
@@ -74,13 +77,16 @@ export const visitShops = (region: string, seed: number, visits: ShopVisit[], ow
 
         it.each(visits.map(visit => [visit.title, visit] as const))(
             '%s opens, and sells at its price',
-            async (title, { keeper, shop: key, item, price, option = 'Trade', talk }) => {
+            async (title, { keeper, shop: key, item, price, option = 'Trade', asked, talk }) => {
                 self().interfaceState.closeAllSlots();
                 self().inventory.clear();
                 self().giveItem({ itemId: gameId('rs:coins'), amount: COINS });
                 const npc = await place(keeper);
                 await time.advance(2);
-                await clickInView(player, time, `npc:${npc.worldIndex}`, option);
+                await clickInView(player, time, `npc:${npc.worldIndex}`, asked ? 'Talk-to' : option);
+                if (asked) {
+                    await talkThrough(player, time, asked);
+                }
                 await time.advance(3);
 
                 expect(await screen()).toContain(title);

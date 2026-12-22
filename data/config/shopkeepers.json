@@ -129,6 +129,12 @@
         "rs:rachael": "rs:shop/death_pub",
         "rs:brian:1860": "rs:shop/salesman_ranging",
         "rs:rasolo": "rs:shop/rasoolshop1",
+        "rs:kazemde": "rs:shop/generalshopnardah",
+        "rs:rokuh": "rs:shop/chociceshopnardah",
+        "rs:seddu": "rs:shop/armourshopnardah",
+        "rs:market_seller": "rs:shop/pollnivneach_generalstore",
+        "rs:bandit_shopkeeper": "rs:shop/dt_bandit_shop",
+        "rs:bartender:1921": "rs:shop/fd_bandit_bar",
         "rs:olivia": "rs:shop/seed_stall",
         "rs:martin_thwait": "rs:shop/roguesden_shop",
         "rs:sarah": "rs:shop/farming_shop_1",
@@ -140,6 +146,11 @@
         "rs:varrock_shop_keeper": "rs:shop/generalshop2",
         "rs:ardougne_baker:0": "rs:shop/bakery",
         "rs:ardougne_baker:1": "rs:shop/bakery"
+    },
+    "byTalk": {
+        "rs:ali_the_barman": "rs:shop/feud_alispub",
+        "rs:linen_worker": "rs:shop/sophanem_cloth_store",
+        "___source": "Shops opened by talk alone: their keepers have no Trade option in the cache."
     },
     "stallOwners": {
         "___source": "Lost City 377's opnpc3 on the Ardougne market's owners (baker.rs2, silver_merchant.rs2, gem_merchant.rs2, fur_trader.rs2, spice_seller.rs2): a player the owner remembers robbing their stall gets stall_owner_alert_guards instead of the shop. Each Trade NPC by its key, to its owner's key in thieving.json (the bakers spawn as rs:ardougne_baker:0/1, rs:baker there).",

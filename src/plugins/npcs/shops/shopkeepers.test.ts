@@ -35,6 +35,12 @@ describe('the shopkeepers', () => {
         expect(shops.has(shop)).toBe(true);
     });
 
+    it.each(Object.entries(data.byTalk).filter(([key]) => !key.startsWith('___')))('%s only talks, and keeps %s', (keeper, shop) => {
+        expect(options.get(keeper)).toContain('Talk-to');
+        expect(options.get(keeper)).not.toContain('Trade');
+        expect(shops.has(shop)).toBe(true);
+    });
+
     it.each([...shops].map(([key, shop]) => [key, shop] as const))('%s sells items there are, at a known price step', (_key, shop) => {
         const ids = items.ids as Record<string, number>;
         expect(shop.stock.filter(each => each && ids[each.itemKey] === undefined)).toEqual([]);
