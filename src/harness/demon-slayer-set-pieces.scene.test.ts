@@ -1,17 +1,17 @@
 import { tabIndex } from '@engine/interface/interface-state';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { Position } from '@engine/world/position';
 import { hitpointsOf, maxHitpointsOf } from '@plugins/combat/core/combat-state';
+import { combatStateOf } from '@plugins/combat/core/combat-state';
 import { PLAYER_RESPAWN } from '@plugins/combat/core/death';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { incantationOf, playArisVision, startDelrithEncounter } from '@plugins/quests/demon-slayer/set-pieces/api';
-import { Position } from '@engine/world/position';
-import { combatStateOf } from '@plugins/combat/core/combat-state';
 import type { PlayerChannel } from './player';
-import { Conversation } from './util/conversation';
-import { type SentCamera, type SentShake, SentToPlayer } from './util/sent';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { Conversation } from './util/conversation';
+import { type SentCamera, type SentShake, SentToPlayer } from './util/sent';
 
 /**
  * Demon Slayer's set pieces through the client: Gypsy Aris's vision of Wally, with the player's own incantation in
@@ -423,12 +423,25 @@ describe('Delrith at the stone circle', () => {
             denath: standing('rs:denath:4663'),
         };
 
-        // The fighting wizard is sent away (see above), and Delrith brought to nothing
+        // The fighting wizard is sent away (see above)
         for (const npc of scene.world.npcList) {
             if (npc && npc.key === 'rs:dark_wizard:4658' && npc.instanceId === owner().instance.instanceId) {
                 npc.despawn();
             }
         }
+        // Delrith, a player beside him, for as long as recorded: he strolls, and does not strike
+        const delrith = inFight('rs:delrith')!;
+        const from = { x: delrith.position.x, y: delrith.position.y };
+        owner().teleport(new Position(3226, 3368, 0), true, true);
+        const strikes = jest.spyOn(delrith, 'playAnimation');
+        let farthest = 0;
+        for (let tick = 0; tick < 23; tick++) {
+            await time.advance(1);
+            farthest = Math.max(farthest, Math.abs(delrith.position.x - from.x), Math.abs(delrith.position.y - from.y));
+        }
+        seen.delrith = { from, strikes: strikes.mock.calls.length, onPlayer: combatStateOf(delrith).target !== null, near: farthest <= 2 };
+        strikes.mockRestore();
+        // Delrith brought to nothing
         const words = incantationOf(owner());
         dealDamage(inFight('rs:delrith')!, { damage: 50, source: owner() });
         await time.advance(3);
@@ -461,8 +474,20 @@ describe('Delrith at the stone circle', () => {
         dealDamage(inFight('rs:delrith')!, { damage: 50, source: owner() });
         await time.advance(3);
         const said: string[] = [];
+        const askedFrom = sent.strings.length;
         await sayWords(chat, time, words, said);
         await readThrough(chat, time, () => outcome !== null, said, 60);
+        // Each word on its own, without "Click here to continue", and how long to what comes next
+        const strings = sent.strings.slice(askedFrom);
+        const spokenAt = words.map((word, place) => strings.find(({ text }) => text === `${word}${place === 4 ? '!' : '...'}`)!);
+        const nextAfter = (tick: number, text: string) => strings.find(each => each.tick > tick && each.text === text)!.tick - tick;
+        seen.words = {
+            held: spokenAt.every(line =>
+                strings.some(({ tick, widget, text }) => tick === line.tick && widget === line.widget && text === ''),
+            ),
+            gaps: spokenAt.slice(0, 4).map(({ tick }) => nextAfter(tick, 'Select a word')),
+            vortex: nextAfter(spokenAt[4].tick, 'Delrith is sucked into the vortex...'),
+        };
         // The message after the fight reaches the client a tick later
         await time.advance(2);
         const banished = sent.sounds.find(sound => sound.id === 2981);
@@ -565,6 +590,14 @@ describe('Delrith at the stone circle', () => {
             third: { x: 3226, y: 3368, onPlayer: false },
             denath: { x: 3229, y: 3368, onPlayer: false },
         });
+    });
+
+    it('leaves the player alone as Delrith until he is struck, where recorded', () => {
+        expect(seen.delrith).toEqual({ from: { x: 3227, y: 3367 }, strikes: 0, onPlayer: false, near: true });
+    });
+
+    it('says each word of the incantation without a click, the next menu three ticks on', () => {
+        expect(seen.words).toEqual({ held: true, gaps: [3, 3, 3, 3], vortex: 3 });
     });
 
     it('weakens Delrith brought to nothing with the portal opening, and asks for the incantation angrily', () => {
