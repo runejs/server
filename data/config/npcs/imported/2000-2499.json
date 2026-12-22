@@ -9425,6 +9425,22 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[10363, 5784], [26, 5784], [30, 5784]]
+        },
+        "extends": "rs:cow_family",
+        "skills": {
+            "hitpoints": 6
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": -20,
+            "strength": -20
+        },
+        "defensive_stats": {
+            "stab": -26,
+            "slash": -26,
+            "crush": -26,
+            "magic": -26,
+            "ranged": -26
         }
     },
     "rs:sheepdog": {

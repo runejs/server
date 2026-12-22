@@ -379,7 +379,7 @@
     },
     "rs:guthix_platebody": {
         "extends": "rs:rune_god_armour_base",
-        "examine": "Rune platebody in the colours of Guthix.",
+        "examine": "Rune plate body in the colours of Guthix.",
         "weight": 9.979,
         "groups": [
             "equipment",
@@ -471,7 +471,7 @@
     },
     "rs:zamorak_full_helm": {
         "extends": "rs:rune_god_armour_base",
-        "examine": "Rune full helmet in the colours of Zamorak.",
+        "examine": "Rune full helm in the colours of Zamorak.",
         "weight": 2.721,
         "groups": [
             "equipment",
@@ -925,7 +925,7 @@
     },
     "rs:saradomin_full_helm": {
         "extends": "rs:rune_god_armour_base",
-        "examine": "Rune full helmet in the colours of Saradomin.",
+        "examine": "Rune full helm in the colours of Saradomin.",
         "weight": 2.721,
         "groups": [
             "equipment",

@@ -1,0 +1,51 @@
+[
+    {
+        "item": "rs:body_rune",
+        "amount": 5,
+        "spawn_x": 3021,
+        "spawn_y": 3637,
+        "respawn": 100
+    },
+    {
+        "item": "rs:chaos_rune",
+        "amount": 5,
+        "spawn_x": 3021,
+        "spawn_y": 3640,
+        "respawn": 200
+    },
+    {
+        "item": "rs:mind_rune",
+        "amount": 5,
+        "spawn_x": 3023,
+        "spawn_y": 3640,
+        "respawn": 100
+    },
+    {
+        "item": "rs:fire_rune",
+        "amount": 5,
+        "spawn_x": 3026,
+        "spawn_y": 3637,
+        "respawn": 100
+    },
+    {
+        "item": "rs:water_rune",
+        "amount": 5,
+        "spawn_x": 3028,
+        "spawn_y": 3637,
+        "respawn": 100
+    },
+    {
+        "item": "rs:air_rune",
+        "amount": 5,
+        "spawn_x": 3030,
+        "spawn_y": 3637,
+        "respawn": 100
+    },
+    {
+        "item": "rs:earth_rune",
+        "amount": 5,
+        "spawn_x": 3032,
+        "spawn_y": 3637,
+        "respawn": 100
+    }
+]

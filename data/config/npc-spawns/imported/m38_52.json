@@ -1,0 +1,191 @@
+[
+    {
+        "npc": "rs:mounted_terrorbird_gnome",
+        "spawn_x": 2432,
+        "spawn_y": 3387,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 2437,
+        "spawn_y": 3336,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jorral",
+        "spawn_x": 2437,
+        "spawn_y": 3347,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 2438,
+        "spawn_y": 3335,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 2440,
+        "spawn_y": 3333,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 2440,
+        "spawn_y": 3335,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 2440,
+        "spawn_y": 3336,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mounted_terrorbird_gnome",
+        "spawn_x": 2442,
+        "spawn_y": 3388,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin:123",
+        "spawn_x": 2443,
+        "spawn_y": 3359,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin:123",
+        "spawn_x": 2445,
+        "spawn_y": 3359,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 2445,
+        "spawn_y": 3362,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin:123",
+        "spawn_x": 2446,
+        "spawn_y": 3357,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 2447,
+        "spawn_y": 3361,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin:123",
+        "spawn_x": 2448,
+        "spawn_y": 3329,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin:123",
+        "spawn_x": 2448,
+        "spawn_y": 3331,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin:123",
+        "spawn_x": 2451,
+        "spawn_y": 3330,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mounted_terrorbird_gnome",
+        "spawn_x": 2453,
+        "spawn_y": 3363,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:femi",
+        "spawn_x": 2459,
+        "spawn_y": 3382,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_guard",
+        "spawn_x": 2459,
+        "spawn_y": 3385,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_guard:164",
+        "spawn_x": 2460,
+        "spawn_y": 3382,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_guard:164",
+        "spawn_x": 2462,
+        "spawn_y": 3382,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mounted_terrorbird_gnome",
+        "spawn_x": 2463,
+        "spawn_y": 3375,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_guard",
+        "spawn_x": 2463,
+        "spawn_y": 3385,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2478,
+        "spawn_y": 3373,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2479,
+        "spawn_y": 3381,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2481,
+        "spawn_y": 3384,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2490,
+        "spawn_y": 3371,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    }
+]

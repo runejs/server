@@ -1,0 +1,44 @@
+[
+    {
+        "npc": "rs:edmond:1785",
+        "spawn_x": 3072,
+        "spawn_y": 3811,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:green_dragon",
+        "spawn_x": 3078,
+        "spawn_y": 3810,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:green_dragon",
+        "spawn_x": 3092,
+        "spawn_y": 3810,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:green_dragon",
+        "spawn_x": 3098,
+        "spawn_y": 3821,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:green_dragon",
+        "spawn_x": 3107,
+        "spawn_y": 3812,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:green_dragon",
+        "spawn_x": 3118,
+        "spawn_y": 3820,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    }
+]

@@ -1,3 +1,4 @@
+import { rollAlways } from '@engine/util/rng';
 import type { Npc } from '@engine/world/actor/npc';
 import { combatStateOf } from '@plugins/combat/core/combat-state';
 import type { Observation } from './clock';
@@ -99,9 +100,17 @@ describe('weapon poison on part of a stack, with no room for the poisoned ones',
     });
 });
 
-describe('poisoned darts thrown at a black knight', () => {
+/**
+ * Ranged poison takes one blow in eight, so the dice are fixed: every roll the same, low enough for the poison or not, and
+ * either way the archer's attack roll beats the knight's defence.
+ */
+describe.each([
+    ['poison it when the roll is under one in eight', 0.1, true],
+    ['do not when it is over', 0.2, false],
+])('poisoned darts thrown at a black knight', (outcome, roll, poisons) => {
     let scene: Scene;
     let knight: Npc;
+    let struck: boolean;
     let poisoned: boolean;
 
     beforeAll(async () => {
@@ -115,20 +124,19 @@ describe('poisoned darts thrown at a black knight', () => {
         knight = await scene.spawnNpc('rs:black_knight', { x: PLAYER.x + 3, y: PLAYER.y }, 'WEST', { respawn: false });
         const { player, time } = await scene.begin();
         const target = (await player.look(4)).entities.find(entity => entity.type === 'npc' && entity.index === knight.worldIndex)!;
+        rollAlways(roll);
         await player.click(target.ref, 'Attack');
-        // Ranged poison takes one blow in eight that lands
-        poisoned = false;
-        for (let tick = 0; tick < 60 && !poisoned; tick++) {
-            await time.advance(1);
-            poisoned = combatStateOf(knight).poison > 0;
-        }
+        // The first dart that lands
+        struck = (await time.until({ observation: 'npc.hit', where: { index: knight.worldIndex }, maxTicks: 20 })).matched;
+        poisoned = combatStateOf(knight).poison > 0;
     }, 180_000);
 
     afterAll(async () => {
         await scene.destroy();
     });
 
-    it('poisons it', () => {
-        expect(poisoned).toBe(true);
+    it(outcome, () => {
+        expect(struck).toBe(true);
+        expect(poisoned).toBe(poisons);
     });
 });

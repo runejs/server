@@ -357,7 +357,8 @@ export class Skills extends SkillShortcuts {
             multi: true,
         });
 
-        player.playGraphics({ id: gfxIds.levelUpFireworks, delay: 0, height: 125 });
+        // 124 high: OSRS recording 3275, every one of its fireworks, and Lost City 377's levelup
+        player.playGraphics({ id: gfxIds.levelUpFireworks, delay: 0, height: 124 });
         // @TODO sounds
     }
 

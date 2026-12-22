@@ -1,0 +1,32 @@
+[
+    {
+        "item": "rs:guide_book",
+        "spawn_x": 2638,
+        "spawn_y": 3292,
+        "respawn": 100
+    },
+    {
+        "item": "rs:garlic",
+        "spawn_x": 2646,
+        "spawn_y": 3299,
+        "respawn": 100
+    },
+    {
+        "item": "rs:iron_mace",
+        "spawn_x": 2675,
+        "spawn_y": 3299,
+        "respawn": 500
+    },
+    {
+        "item": "rs:chisel",
+        "spawn_x": 2683,
+        "spawn_y": 3318,
+        "respawn": 100
+    },
+    {
+        "item": "rs:hammer",
+        "spawn_x": 2684,
+        "spawn_y": 3318,
+        "respawn": 100
+    }
+]

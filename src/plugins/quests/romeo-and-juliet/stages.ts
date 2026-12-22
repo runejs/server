@@ -9,6 +9,12 @@ import type { Position } from '@engine/world/position';
  */
 export const QUEST_ID = 'rs:romeo_and_juliet';
 
+/**
+ * Juliet as the world has her: the rework's 3323 (juliet_multi_visible, nameless, shown as Juliet by quest state),
+ * where Lost City 377's map puts her, and 637, the Juliet of 2004's map.
+ */
+export const JULIETS = ['rs:unnamed_3323', 'rs:juliet'];
+
 export const Stage = {
     notStarted: 0,
     /** Agreed to find Juliet for Romeo. */

@@ -3,6 +3,7 @@ import type { ActionHook } from '@engine/action/hook/action-hook';
 import { PASS, getActionHooks } from '@engine/action/hook/action-hook';
 import { questHookFilter, stringHookFilter } from '@engine/action/hook/hook-filters';
 import { reportUnhandled } from '@engine/action/unhandled';
+import { findNpc } from '@engine/config/config-handler';
 import { settled } from '@engine/world/actor/interaction';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
@@ -87,13 +88,15 @@ const npcInteractionActionPipe = (
 
     const morphedNpc = player.getMorphedNpcDetails(npc);
 
-    // Find all NPC action plugins that reference this NPC
-    let matchingHooks = getActionHooks<NpcInteractionActionHook>('npc_interaction').filter(
-        plugin =>
-            questHookFilter(player, plugin) &&
-            (!plugin.npcs || stringHookFilter(plugin.npcs, morphedNpc?.key || npc.key)) &&
-            (!plugin.options || stringHookFilter(plugin.options, option)),
+    // Find all NPC action plugins that reference this NPC. A variation of an NPC's config (rs:man:0 of rs:man) is
+    // that NPC: where no hook names the variation itself, the hooks naming the NPC it varies answer for it.
+    const key = morphedNpc?.key || npc.key;
+    const hooks = getActionHooks<NpcInteractionActionHook>('npc_interaction').filter(
+        plugin => questHookFilter(player, plugin) && (!plugin.options || stringHookFilter(plugin.options, option)),
     );
+    const variationOf = (morphedNpc ?? findNpc(npc.key))?.variationOf;
+    const answerAs = variationOf && !hooks.some(plugin => plugin.npcs && stringHookFilter(plugin.npcs, key)) ? variationOf : key;
+    let matchingHooks = hooks.filter(plugin => !plugin.npcs || stringHookFilter(plugin.npcs, answerAs));
     const questActions = matchingHooks.filter(plugin => plugin.questRequirement !== undefined);
 
     if (questActions.length !== 0) {

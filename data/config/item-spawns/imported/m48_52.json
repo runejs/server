@@ -1,0 +1,27 @@
+[
+    {
+        "item": "rs:bucket",
+        "spawn_x": 3121,
+        "spawn_y": 3359,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_med_helm",
+        "spawn_x": 3122,
+        "spawn_y": 3360,
+        "respawn": 100
+    },
+    {
+        "item": "rs:shears",
+        "spawn_x": 3126,
+        "spawn_y": 3356,
+        "respawn": 100
+    },
+    {
+        "item": "rs:tinderbox",
+        "spawn_x": 3112,
+        "spawn_y": 3369,
+        "spawn_level": 2,
+        "respawn": 100
+    }
+]

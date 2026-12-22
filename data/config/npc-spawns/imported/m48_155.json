@@ -1,0 +1,331 @@
+[
+    {
+        "npc": "rs:black_demon",
+        "spawn_x": 3084,
+        "spawn_y": 9957,
+        "movement_radius": 7,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chronozon",
+        "spawn_x": 3087,
+        "spawn_y": 9937,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_spider",
+        "spawn_x": 3088,
+        "spawn_y": 9945,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_demon",
+        "spawn_x": 3088,
+        "spawn_y": 9961,
+        "movement_radius": 7,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_spider",
+        "spawn_x": 3089,
+        "spawn_y": 9943,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_spider",
+        "spawn_x": 3090,
+        "spawn_y": 9944,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_demon",
+        "spawn_x": 3092,
+        "spawn_y": 9958,
+        "movement_radius": 7,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:93",
+        "spawn_x": 3101,
+        "spawn_y": 9956,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 3104,
+        "spawn_y": 9942,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:93",
+        "spawn_x": 3104,
+        "spawn_y": 9948,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:93",
+        "spawn_x": 3104,
+        "spawn_y": 9955,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 3105,
+        "spawn_y": 9936,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 3105,
+        "spawn_y": 9940,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 3107,
+        "spawn_y": 9943,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:93",
+        "spawn_x": 3108,
+        "spawn_y": 9951,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:93",
+        "spawn_x": 3108,
+        "spawn_y": 9954,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 3109,
+        "spawn_y": 9931,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 3110,
+        "spawn_y": 9941,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 3111,
+        "spawn_y": 9936,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 3111,
+        "spawn_y": 9939,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:93",
+        "spawn_x": 3111,
+        "spawn_y": 9954,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:93",
+        "spawn_x": 3112,
+        "spawn_y": 9958,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 3114,
+        "spawn_y": 9929,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 3115,
+        "spawn_y": 9925,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 3115,
+        "spawn_y": 9932,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 3118,
+        "spawn_y": 9950,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 3118,
+        "spawn_y": 9956,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:earth_warrior",
+        "spawn_x": 3118,
+        "spawn_y": 9974,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:earth_warrior",
+        "spawn_x": 3119,
+        "spawn_y": 9971,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 3120,
+        "spawn_y": 9952,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:earth_warrior",
+        "spawn_x": 3120,
+        "spawn_y": 9976,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 3122,
+        "spawn_y": 9955,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thug",
+        "spawn_x": 3123,
+        "spawn_y": 9929,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 3124,
+        "spawn_y": 9951,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:earth_warrior",
+        "spawn_x": 3124,
+        "spawn_y": 9974,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 3125,
+        "spawn_y": 9958,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 3126,
+        "spawn_y": 9948,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thug",
+        "spawn_x": 3127,
+        "spawn_y": 9929,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thug",
+        "spawn_x": 3127,
+        "spawn_y": 9933,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 3127,
+        "spawn_y": 9956,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 3128,
+        "spawn_y": 9954,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thug",
+        "spawn_x": 3130,
+        "spawn_y": 9930,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thug",
+        "spawn_x": 3131,
+        "spawn_y": 9934,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thug",
+        "spawn_x": 3132,
+        "spawn_y": 9921,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thug",
+        "spawn_x": 3132,
+        "spawn_y": 9926,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thug",
+        "spawn_x": 3133,
+        "spawn_y": 9928,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thug",
+        "spawn_x": 3134,
+        "spawn_y": 9935,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

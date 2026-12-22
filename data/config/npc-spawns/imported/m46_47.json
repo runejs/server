@@ -1,0 +1,177 @@
+[
+    {
+        "npc": "rs:shipyard_worker:675",
+        "spawn_x": 2944,
+        "spawn_y": 3040,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shipyard_worker",
+        "spawn_x": 2953,
+        "spawn_y": 3056,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shipyard_worker",
+        "spawn_x": 2953,
+        "spawn_y": 3061,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shipyard_worker:39",
+        "spawn_x": 2955,
+        "spawn_y": 3029,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:g_l_o_caranock",
+        "spawn_x": 2956,
+        "spawn_y": 3025,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shipyard_worker",
+        "spawn_x": 2957,
+        "spawn_y": 3032,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shipyard_worker:39",
+        "spawn_x": 2957,
+        "spawn_y": 3055,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shipyard_worker",
+        "spawn_x": 2969,
+        "spawn_y": 3034,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shipyard_worker:39",
+        "spawn_x": 2969,
+        "spawn_y": 3042,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull",
+        "spawn_x": 2974,
+        "spawn_y": 3068,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shipyard_worker:39",
+        "spawn_x": 2976,
+        "spawn_y": 3064,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull",
+        "spawn_x": 2977,
+        "spawn_y": 3052,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shipyard_worker",
+        "spawn_x": 2983,
+        "spawn_y": 3049,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shipyard_worker:39",
+        "spawn_x": 2983,
+        "spawn_y": 3061,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull",
+        "spawn_x": 2987,
+        "spawn_y": 3034,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shipyard_worker:39",
+        "spawn_x": 2987,
+        "spawn_y": 3049,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shipyard_worker:39",
+        "spawn_x": 2988,
+        "spawn_y": 3058,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull",
+        "spawn_x": 2990,
+        "spawn_y": 3025,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull",
+        "spawn_x": 2992,
+        "spawn_y": 3040,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shipyard_worker:39",
+        "spawn_x": 2995,
+        "spawn_y": 3061,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:foreman",
+        "spawn_x": 2999,
+        "spawn_y": 3043,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:trader_crewmember:4654",
+        "spawn_x": 3001,
+        "spawn_y": 3033,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shipyard_worker:39",
+        "spawn_x": 3001,
+        "spawn_y": 3049,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shark",
+        "spawn_x": 3003,
+        "spawn_y": 3069,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shark",
+        "spawn_x": 3007,
+        "spawn_y": 3063,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

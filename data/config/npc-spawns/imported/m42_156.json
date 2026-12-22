@@ -1,0 +1,317 @@
+[
+    {
+        "npc": "rs:kurask",
+        "spawn_x": 2694,
+        "spawn_y": 9995,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:kurask:1609",
+        "spawn_x": 2694,
+        "spawn_y": 9999,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:kurask",
+        "spawn_x": 2698,
+        "spawn_y": 9992,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:kurask",
+        "spawn_x": 2699,
+        "spawn_y": 10001,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jelly",
+        "spawn_x": 2699,
+        "spawn_y": 10029,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:kurask",
+        "spawn_x": 2701,
+        "spawn_y": 9996,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jelly:1638",
+        "spawn_x": 2701,
+        "spawn_y": 10023,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jelly:1641",
+        "spawn_x": 2701,
+        "spawn_y": 10027,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jelly:1642",
+        "spawn_x": 2703,
+        "spawn_y": 10025,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jelly:1638",
+        "spawn_x": 2703,
+        "spawn_y": 10031,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jelly:1642",
+        "spawn_x": 2704,
+        "spawn_y": 10028,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jelly:1639",
+        "spawn_x": 2706,
+        "spawn_y": 10029,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jelly:1641",
+        "spawn_x": 2708,
+        "spawn_y": 10024,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jelly:1640",
+        "spawn_x": 2708,
+        "spawn_y": 10027,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jelly:1640",
+        "spawn_x": 2711,
+        "spawn_y": 10029,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:turoth:1629",
+        "spawn_x": 2717,
+        "spawn_y": 10007,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:turoth:1627",
+        "spawn_x": 2718,
+        "spawn_y": 10006,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:turoth:1629",
+        "spawn_x": 2718,
+        "spawn_y": 10008,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:turoth:1630",
+        "spawn_x": 2719,
+        "spawn_y": 10011,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:turoth:1629",
+        "spawn_x": 2720,
+        "spawn_y": 10003,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:turoth:1628",
+        "spawn_x": 2721,
+        "spawn_y": 10003,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:turoth:1629",
+        "spawn_x": 2721,
+        "spawn_y": 10009,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:turoth:1629",
+        "spawn_x": 2721,
+        "spawn_y": 10014,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:turoth:1628",
+        "spawn_x": 2722,
+        "spawn_y": 10008,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:turoth:1628",
+        "spawn_x": 2723,
+        "spawn_y": 9994,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:turoth:1629",
+        "spawn_x": 2723,
+        "spawn_y": 10002,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:turoth:1629",
+        "spawn_x": 2723,
+        "spawn_y": 10010,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:turoth:1629",
+        "spawn_x": 2724,
+        "spawn_y": 9996,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:turoth:1630",
+        "spawn_x": 2724,
+        "spawn_y": 10013,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:turoth:1629",
+        "spawn_x": 2725,
+        "spawn_y": 9995,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:turoth:1630",
+        "spawn_x": 2725,
+        "spawn_y": 10012,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:turoth:1630",
+        "spawn_x": 2726,
+        "spawn_y": 10010,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:turoth:1630",
+        "spawn_x": 2726,
+        "spawn_y": 10013,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:turoth:1630",
+        "spawn_x": 2727,
+        "spawn_y": 9995,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:turoth:1630",
+        "spawn_x": 2727,
+        "spawn_y": 10011,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:turoth:1630",
+        "spawn_x": 2728,
+        "spawn_y": 9996,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:turoth:1630",
+        "spawn_x": 2728,
+        "spawn_y": 9997,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:basilisk",
+        "spawn_x": 2738,
+        "spawn_y": 10008,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:basilisk",
+        "spawn_x": 2740,
+        "spawn_y": 10003,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:basilisk",
+        "spawn_x": 2740,
+        "spawn_y": 10014,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:basilisk",
+        "spawn_x": 2742,
+        "spawn_y": 10008,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:basilisk",
+        "spawn_x": 2743,
+        "spawn_y": 10018,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:basilisk",
+        "spawn_x": 2745,
+        "spawn_y": 10002,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:basilisk",
+        "spawn_x": 2745,
+        "spawn_y": 10006,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:basilisk",
+        "spawn_x": 2746,
+        "spawn_y": 10015,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

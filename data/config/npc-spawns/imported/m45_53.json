@@ -1,0 +1,180 @@
+[
+    {
+        "npc": "rs:druid",
+        "spawn_x": 2883,
+        "spawn_y": 3431,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:druid",
+        "spawn_x": 2884,
+        "spawn_y": 3434,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:druid",
+        "spawn_x": 2885,
+        "spawn_y": 3418,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gaius",
+        "spawn_x": 2885,
+        "spawn_y": 3449,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:druid",
+        "spawn_x": 2888,
+        "spawn_y": 3440,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:druid",
+        "spawn_x": 2889,
+        "spawn_y": 3448,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:druid",
+        "spawn_x": 2890,
+        "spawn_y": 3435,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:druid",
+        "spawn_x": 2893,
+        "spawn_y": 3419,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:druid",
+        "spawn_x": 2893,
+        "spawn_y": 3440,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:druid",
+        "spawn_x": 2896,
+        "spawn_y": 3442,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:druid",
+        "spawn_x": 2897,
+        "spawn_y": 3429,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:druid",
+        "spawn_x": 2897,
+        "spawn_y": 3436,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:druid",
+        "spawn_x": 2898,
+        "spawn_y": 3419,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jatix",
+        "spawn_x": 2899,
+        "spawn_y": 3427,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:druid",
+        "spawn_x": 2900,
+        "spawn_y": 3449,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:druid",
+        "spawn_x": 2902,
+        "spawn_y": 3449,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:druid",
+        "spawn_x": 2906,
+        "spawn_y": 3441,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tegid",
+        "spawn_x": 2913,
+        "spawn_y": 3417,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:druid",
+        "spawn_x": 2913,
+        "spawn_y": 3450,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:druid",
+        "spawn_x": 2915,
+        "spawn_y": 3446,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:alain",
+        "spawn_x": 2933,
+        "spawn_y": 3438,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tool_leprechaun",
+        "spawn_x": 2941,
+        "spawn_y": 3432,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sanfew",
+        "spawn_x": 2897,
+        "spawn_y": 3426,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:druid",
+        "spawn_x": 2898,
+        "spawn_y": 3432,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:druid",
+        "spawn_x": 2906,
+        "spawn_y": 3451,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

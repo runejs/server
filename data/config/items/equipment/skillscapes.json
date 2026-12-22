@@ -2034,7 +2034,6 @@
     },
     "rs:runecrafting_hood": {
         "extends": "rs:skillcape_hood",
-        "examine": "Runecraft skillcape hood.",
         "weight": 0.453,
         "groups": [
             "equipment",

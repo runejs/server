@@ -1,0 +1,226 @@
+[
+    {
+        "npc": "rs:guard:2",
+        "spawn_x": 2635,
+        "spawn_y": 3339,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:2",
+        "spawn_x": 2636,
+        "spawn_y": 3340,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:master_farmer",
+        "spawn_x": 2636,
+        "spawn_y": 3364,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:2",
+        "spawn_x": 2637,
+        "spawn_y": 3339,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:farmer",
+        "spawn_x": 2645,
+        "spawn_y": 3368,
+        "movement_radius": 20,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:richard:2306",
+        "spawn_x": 2646,
+        "spawn_y": 3364,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:woman:25",
+        "spawn_x": 2647,
+        "spawn_y": 3357,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep",
+        "spawn_x": 2650,
+        "spawn_y": 3366,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep",
+        "spawn_x": 2650,
+        "spawn_y": 3375,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep",
+        "spawn_x": 2651,
+        "spawn_y": 3360,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:farmer",
+        "spawn_x": 2652,
+        "spawn_y": 3351,
+        "movement_radius": 20,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep",
+        "spawn_x": 2652,
+        "spawn_y": 3373,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep",
+        "spawn_x": 2653,
+        "spawn_y": 3362,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep",
+        "spawn_x": 2654,
+        "spawn_y": 3357,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep",
+        "spawn_x": 2655,
+        "spawn_y": 3368,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ram:3673",
+        "spawn_x": 2656,
+        "spawn_y": 3359,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep",
+        "spawn_x": 2656,
+        "spawn_y": 3364,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep",
+        "spawn_x": 2656,
+        "spawn_y": 3371,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ram:3673",
+        "spawn_x": 2656,
+        "spawn_y": 3375,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep",
+        "spawn_x": 2656,
+        "spawn_y": 3378,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow",
+        "spawn_x": 2657,
+        "spawn_y": 3341,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow",
+        "spawn_x": 2658,
+        "spawn_y": 3351,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow",
+        "spawn_x": 2660,
+        "spawn_y": 3344,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow",
+        "spawn_x": 2664,
+        "spawn_y": 3341,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow",
+        "spawn_x": 2664,
+        "spawn_y": 3348,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow",
+        "spawn_x": 2664,
+        "spawn_y": 3352,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow",
+        "spawn_x": 2666,
+        "spawn_y": 3344,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:kragen",
+        "spawn_x": 2668,
+        "spawn_y": 3374,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow",
+        "spawn_x": 2670,
+        "spawn_y": 3348,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow",
+        "spawn_x": 2671,
+        "spawn_y": 3342,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tool_leprechaun",
+        "spawn_x": 2671,
+        "spawn_y": 3368,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow",
+        "spawn_x": 2672,
+        "spawn_y": 3354,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

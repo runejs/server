@@ -1,0 +1,26 @@
+[
+    {
+        "item": "rs:gold_ore",
+        "spawn_x": 3165,
+        "spawn_y": 3739,
+        "respawn": 500
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3182,
+        "spawn_y": 3722,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3184,
+        "spawn_y": 3728,
+        "respawn": 100
+    },
+    {
+        "item": "rs:steel_platelegs",
+        "spawn_x": 3184,
+        "spawn_y": 3733,
+        "respawn": 2000
+    }
+]

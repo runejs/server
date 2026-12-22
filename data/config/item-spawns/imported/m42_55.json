@@ -1,0 +1,14 @@
+[
+    {
+        "item": "rs:criminal_s_dagger",
+        "spawn_x": 2746,
+        "spawn_y": 3578,
+        "respawn": 100
+    },
+    {
+        "item": "rs:pungent_pot",
+        "spawn_x": 2747,
+        "spawn_y": 3579,
+        "respawn": 100
+    }
+]

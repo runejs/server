@@ -1,0 +1,52 @@
+[
+    {
+        "item": "rs:tinderbox",
+        "spawn_x": 2368,
+        "spawn_y": 3135,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bucket",
+        "spawn_x": 2371,
+        "spawn_y": 3127,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bucket",
+        "spawn_x": 2371,
+        "spawn_y": 3128,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bucket",
+        "spawn_x": 2428,
+        "spawn_y": 3079,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bucket",
+        "spawn_x": 2428,
+        "spawn_y": 3080,
+        "respawn": 100
+    },
+    {
+        "item": "rs:tinderbox",
+        "spawn_x": 2431,
+        "spawn_y": 3072,
+        "respawn": 100
+    },
+    {
+        "item": "rs:tinderbox",
+        "spawn_x": 2376,
+        "spawn_y": 3127,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:tinderbox",
+        "spawn_x": 2423,
+        "spawn_y": 3080,
+        "spawn_level": 1,
+        "respawn": 100
+    }
+]

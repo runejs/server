@@ -1,0 +1,39 @@
+[
+    {
+        "npc": "rs:unnamed_1668",
+        "spawn_x": 3551,
+        "spawn_y": 3550,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1667",
+        "spawn_x": 3551,
+        "spawn_y": 3561,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1672",
+        "spawn_x": 3552,
+        "spawn_y": 3550,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1671",
+        "spawn_x": 3547,
+        "spawn_y": 3555,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1669",
+        "spawn_x": 3549,
+        "spawn_y": 3555,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]
