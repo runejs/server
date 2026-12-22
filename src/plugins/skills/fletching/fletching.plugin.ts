@@ -7,6 +7,7 @@ import { randomBetween } from '@engine/util/rng';
 import { itemSelectionDialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import * as data from '../../../../data/config/fletching.json';
 
 /**
@@ -30,7 +31,15 @@ const nameOf = (key: string): string => findItem(gameId(key))?.name ?? key;
 const article = (word: string): string => (/^[aeiou]/i.test(word) ? `an ${word}` : `a ${word}`);
 
 /** The products a log offers, in the chatbox's order: shafts (normal logs only), the shortbow, the longbow. */
-const productsOf = (log: Log): string[] => [...(log.shafts > 0 ? [ARROW_SHAFT] : []), log.shortbow.item, log.longbow.item];
+type Cut = { item: string; level: number; xp: number };
+const cutsOf = (log: Log) => log as Log & { shortbow?: Cut; longbow?: Cut; stock?: Cut };
+const productsOf = (log: Log): string[] => {
+    const { shortbow, longbow, stock } = cutsOf(log);
+    return [
+        ...(log.shafts > 0 ? [ARROW_SHAFT] : []),
+        ...[shortbow, longbow, stock].filter((cut): cut is Cut => !!cut).map(cut => cut.item),
+    ];
+};
 
 /** One cut: the log into its product, with the XP and the message, or false when there is no more to cut. */
 const cutOnce = (player: Player, log: Log, product: string): boolean => {
@@ -42,13 +51,15 @@ const cutOnce = (player: Player, log: Log, product: string): boolean => {
     let xp = log.shafts * data.shaftXpEach;
     let message = `You carefully cut the wood into ${log.shafts} arrow shafts.`;
     if (product !== ARROW_SHAFT) {
-        const bow = product === log.shortbow.item ? log.shortbow : log.longbow;
-        if (level(player) < bow.level) {
-            player.sendMessage(`You need a Fletching level of at least ${bow.level} to make ${article(nameOf(product).toLowerCase())}.`);
+        const { shortbow, longbow, stock } = cutsOf(log);
+        const cut = [shortbow, longbow, stock].find(each => each?.item === product)!;
+        if (level(player) < cut.level) {
+            player.sendMessage(`You need a Fletching level of at least ${cut.level} to make ${article(nameOf(product).toLowerCase())}.`);
             return false;
         }
-        xp = bow.xp;
-        message = `You carefully cut the wood into a ${bow === log.shortbow ? 'shortbow' : 'longbow'}.`;
+        xp = cut.xp;
+        // Recorded: 'You carefully cut the wood into a crossbow stock.' (r227/cap1723)
+        message = `You carefully cut the wood into a ${cut === shortbow ? 'shortbow' : cut === longbow ? 'longbow' : 'crossbow stock'}.`;
     } else {
         made = log.shafts;
     }
@@ -133,10 +144,31 @@ const takeFrom = (player: Player, key: string, amount: number): void => {
 
 const held = (player: Player, key: string): number => player.inventory.amount(gameId(key));
 
+/**
+ * Whether there is room for what two stacks make, saying so when not, before anything is taken: none while the pack is
+ * full and either stack is more than the set uses (Lost City's check, the same at each of the four places that have it).
+ */
+const roomFor = (player: Player, product: string, count: number, stacks: [key: string, uses: number][], refusal: string[]): boolean => {
+    if (player.inventory.canFit({ itemId: gameId(product), amount: count }) || stacks.every(([key, uses]) => held(player, key) <= uses)) {
+        return true;
+    }
+    refusal.forEach(line => player.sendMessage(line));
+    return false;
+};
+
+const HEADLESS_SET = 15;
+
 /** Feathers on arrow shafts: up to fifteen headless arrows, an XP each. */
 const headlessArrows = ({ player }: ItemOnItemAction): void => {
-    const count = Math.min(held(player, FEATHER), held(player, ARROW_SHAFT), 15);
+    const count = Math.min(held(player, FEATHER), held(player, ARROW_SHAFT), HEADLESS_SET);
     if (count < 1) {
+        return;
+    }
+    const stacks: [string, number][] = [
+        [FEATHER, HEADLESS_SET],
+        [ARROW_SHAFT, HEADLESS_SET],
+    ];
+    if (!roomFor(player, HEADLESS_ARROW, count, stacks, ['You do not have enough inventory space for the headless arrows.'])) {
         return;
     }
     takeFrom(player, FEATHER, count);
@@ -147,9 +179,12 @@ const headlessArrows = ({ player }: ItemOnItemAction): void => {
     player.sendMessage(count > 1 ? `You attach feathers to ${count} arrow shafts.` : 'You attach a feather to an arrow shaft.');
 };
 
-/** A set made from two stacks, up to the set's size: arrowheads on headless arrows, feathers on dart tips. */
+/**
+ * A set made from two stacks, up to the set's size: arrowheads on headless arrows, feathers on dart tips. `noRoom` is
+ * what is said, and nothing made, with no room for it; a set without one falls to the ground, as Lost City's arrows do.
+ */
 const makeSet =
-    (made: Made, other: string, message: (count: number) => string) =>
+    (made: Made, other: string, message: (count: number) => string, noRoom?: string[]) =>
     ({ player }: ItemOnItemAction): void => {
         const product = nameOf(made.product).toLowerCase();
         if (level(player) < made.level) {
@@ -160,9 +195,16 @@ const makeSet =
         if (count < 1) {
             return;
         }
+        const stacks: [string, number][] = [
+            [made.item, made.count],
+            [other, made.count],
+        ];
+        if (noRoom && !roomFor(player, made.product, count, stacks, noRoom)) {
+            return;
+        }
         takeFrom(player, made.item, count);
         takeFrom(player, other, count);
-        player.giveItem({ itemId: gameId(made.product), amount: count });
+        giveOrDrop(player, { itemId: gameId(made.product), amount: count });
         player.skills.addExp('fletching', count * made.xp);
         player.playSound(data.sounds.fletch);
         player.sendMessage(message(count));
@@ -179,6 +221,14 @@ const boltTips =
         player.removeFirstItem(gameId(tip.gem));
         player.giveItem({ itemId: gameId(tip.tips), amount: tip.count });
         player.skills.addExp('fletching', tip.xp);
+        // The gem's own cutting animation and the chisel (Lost City's opal row, OSRS); a pearl has neither
+        const look = tip as { animation?: number; sound?: string };
+        if (look.animation !== undefined) {
+            player.playAnimation(look.animation);
+        }
+        if (look.sound) {
+            player.playSound(look.sound);
+        }
         player.sendMessage('You use your chisel to fletch small bolt tips.');
     };
 
@@ -240,6 +290,13 @@ const flightOgreArrows = ({ player }: ItemOnItemAction): void => {
         player.sendMessage('You need at least 4 matching feathers to make an ogre arrow.');
         return;
     }
+    const stacks: [string, number][] = [
+        [FEATHER, feathersEach],
+        ['rs:ogre_arrow_shaft', 1],
+    ];
+    if (!roomFor(player, 'rs:flighted_ogre_arrow', count, stacks, ["You don't have enough inventory space to feather any shafts."])) {
+        return;
+    }
     takeFrom(player, FEATHER, count * feathersEach);
     takeFrom(player, 'rs:ogre_arrow_shaft', count);
     player.giveItem({ itemId: gameId('rs:flighted_ogre_arrow'), amount: count });
@@ -263,10 +320,66 @@ const ogreArrows = ({ player }: ItemOnItemAction): void => {
     }
     takeFrom(player, 'rs:flighted_ogre_arrow', count);
     takeFrom(player, tips, count);
-    player.giveItem({ itemId: gameId('rs:ogre_arrow'), amount: count });
+    // No check for room in Lost City's script either
+    giveOrDrop(player, { itemId: gameId('rs:ogre_arrow'), amount: count });
     player.skills.addExp('fletching', count * xpEach);
     player.sendMessage(count > 1 ? `You make ${count} ogre arrows.` : 'You make an ogre arrow.');
 };
+
+/**
+ * A stock on its limbs, a hammer held: the unstrung crossbow, with the pair's own animation and fletch_crossbow, a tick
+ * after the use (recorded, r227/cap89). Without a hammer nothing is made; the 2006 line for it is not known (review
+ * fletching N9), so none is said.
+ */
+const attachLimbs =
+    (limbs: (typeof data.limbs)[number]) =>
+    async ({ player }: ItemOnItemAction): Promise<void> => {
+        if (!player.inventory.has(gameId('rs:hammer'))) {
+            return;
+        }
+        if (level(player) < limbs.level) {
+            void player.sendMessage(
+                `You need a Fletching level of at least ${limbs.level} to make ${article(nameOf(limbs.product).toLowerCase())}.`,
+                true,
+            );
+            return;
+        }
+        try {
+            await player.tickQueue.requestTicks({ ticks: 1, type: QueueType.WEAK });
+        } catch {
+            return;
+        }
+        if (!player.inventory.has(gameId(limbs.stock)) || !player.inventory.has(gameId(limbs.limbs))) {
+            return;
+        }
+        player.removeFirstItem(gameId(limbs.stock));
+        player.removeFirstItem(gameId(limbs.limbs));
+        player.giveItem(limbs.product);
+        player.skills.addExp('fletching', limbs.xp);
+        player.playAnimation(limbs.animation);
+        player.playSound(data.sounds.fletchCrossbow);
+        player.sendMessage('You attach the stock to the limbs and create an unstrung crossbow.');
+    };
+
+/**
+ * A crossbow string on an unstrung crossbow strings it. Its 2006 line and animation are not known (review fletching
+ * N8, N9: OSRS's stringing animations are not in the 435), so it is made without either.
+ */
+const stringCrossbow =
+    (bow: (typeof data.crossbowStringing)[number]) =>
+    ({ player }: ItemOnItemAction): void => {
+        if (level(player) < bow.level) {
+            void player.sendMessage(
+                `You need a Fletching level of at least ${bow.level} to make ${article(nameOf(bow.product).toLowerCase())}.`,
+                true,
+            );
+            return;
+        }
+        player.removeFirstItem(gameId(bow.item));
+        player.removeFirstItem(gameId('rs:crossbow_string'));
+        player.giveItem(bow.product);
+        player.skills.addExp('fletching', bow.xp);
+    };
 
 const pair = (a: string, b: string) => ({ item1: gameId(a), item2: gameId(b) });
 
@@ -282,6 +395,18 @@ export default {
                     type: 'item_on_item',
                     items: [pair(HEADLESS_ARROW, arrow.item)],
                     handler: makeSet(arrow, HEADLESS_ARROW, count => `You attach ${arrow.metal} arrowtips to ${count} headless arrows.`),
+                }) as ItemOnItemActionHook,
+        ),
+        ...data.limbs.map(
+            limbs =>
+                ({ type: 'item_on_item', items: [pair(limbs.stock, limbs.limbs)], handler: attachLimbs(limbs) }) as ItemOnItemActionHook,
+        ),
+        ...data.crossbowStringing.map(
+            bow =>
+                ({
+                    type: 'item_on_item',
+                    items: [pair('rs:crossbow_string', bow.item)],
+                    handler: stringCrossbow(bow),
                 }) as ItemOnItemActionHook,
         ),
         ...data.bolts.map(
@@ -300,7 +425,9 @@ export default {
                 ({
                     type: 'item_on_item',
                     items: [pair(tipped.tips, tipped.bolts)],
-                    handler: makeSet({ ...tipped, item: tipped.tips }, tipped.bolts, count => `You fletch ${count} bolts.`),
+                    handler: makeSet({ ...tipped, item: tipped.tips }, tipped.bolts, count => `You fletch ${count} bolts.`, [
+                        'You do not have enough inventory space for the tipped bolts.',
+                    ]),
                 }) as ItemOnItemActionHook,
         ),
         { type: 'item_on_item', items: [pair(KNIFE, data.ogre.shafts.log)], handler: ogreShafts } as ItemOnItemActionHook,
@@ -316,8 +443,11 @@ export default {
                 ({
                     type: 'item_on_item',
                     items: [pair(FEATHER, dart.item)],
-                    handler: makeSet(dart, FEATHER, count =>
-                        count > 1 ? `You finish making ${count} darts.` : 'You finish making one dart.',
+                    handler: makeSet(
+                        dart,
+                        FEATHER,
+                        count => (count > 1 ? `You finish making ${count} darts.` : 'You finish making one dart.'),
+                        ["You'll need to clear some space in your inventory for the darts before you start", 'fletching.'],
                     ),
                 }) as ItemOnItemActionHook,
         ),
