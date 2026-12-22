@@ -34,7 +34,7 @@ describe('a dose of super attack', () => {
         let player: PlayerChannel;
         ({ player, time } = await scene.begin());
         await player.click('item:0', 'Drink');
-        seen = (await time.advance(3)).observations;
+        seen = (await time.advance(4)).observations;
     }, 180_000);
 
     afterAll(async () => {
@@ -75,7 +75,7 @@ describe('the last dose of a prayer potion', () => {
         const { player, time } = await scene.begin();
         scene.world.findPlayer('harness')!.skills.setLevel('prayer', 5);
         await player.click('item:0', 'Drink');
-        seen = (await time.advance(3)).observations;
+        seen = (await time.advance(4)).observations;
     }, 180_000);
 
     afterAll(async () => {
