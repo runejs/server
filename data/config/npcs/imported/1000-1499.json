@@ -18931,7 +18931,278 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bronze_warhammer",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_warhammer",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_warhammer",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:black_warhammer",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fremennik_helm",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fremennik_blade",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fremennik_shield",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_guam",
+                "frequency": "1/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_marrentill",
+                "frequency": "1/341.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_tarromin",
+                "frequency": "1/455.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_harralander",
+                "frequency": "1/585.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_ranarr",
+                "frequency": "1/744.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_irit",
+                "frequency": "1/1024",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_avantoe",
+                "frequency": "1/1365.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_kwuarm",
+                "frequency": "1/1638.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_cadantine",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_lantadyme",
+                "frequency": "1/2730.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_dwarf_weed",
+                "frequency": "1/2730.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "42/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "5/128",
+                "amount": 17,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "9/128",
+                "amount": 22,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "3/128",
+                "amount": 27,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bucket_of_water",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bear_fur",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:keg_of_beer:3801",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "2/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "3/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_sardine",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:beer",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cake:0",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:ring_mould",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/1024",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/5461.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/8192",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/16384",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/16384",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/16384",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/262144",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/524288",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/699050.67",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:key:2832",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Market Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
     },
     "rs:warrior:1318": {
         "cache": {
@@ -18984,7 +19255,273 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bronze_warhammer",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_warhammer",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_warhammer",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:black_warhammer",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fremennik_helm",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fremennik_blade",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fremennik_shield",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_guam",
+                "frequency": "1/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_marrentill",
+                "frequency": "1/341.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_tarromin",
+                "frequency": "1/455.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_harralander",
+                "frequency": "1/585.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_ranarr",
+                "frequency": "1/744.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_irit",
+                "frequency": "1/1024",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_avantoe",
+                "frequency": "1/1365.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_kwuarm",
+                "frequency": "1/1638.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_cadantine",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_lantadyme",
+                "frequency": "1/2730.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_dwarf_weed",
+                "frequency": "1/2730.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "42/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "5/128",
+                "amount": 17,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "9/128",
+                "amount": 22,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "3/128",
+                "amount": 27,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bucket_of_water",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bear_fur",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:keg_of_beer:3801",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "2/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "3/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_sardine",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:beer",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cake:0",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:ring_mould",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/1024",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/5461.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/8192",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/16384",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/16384",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/16384",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/262144",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/524288",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/699050.67",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Warrior (Rellekka)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
     },
     "rs:fox": {
         "cache": {
