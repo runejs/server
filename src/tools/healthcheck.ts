@@ -28,7 +28,8 @@ export const ticksPassed = (adminPort: number, withinMs: number, everyMs = 300, 
         const done = (settle: () => void): void => {
             clearTimeout(deadline);
             clearTimeout(next);
-            socket.destroy();
+            // Closed in order, not cut off: the server must not see a reset every half minute
+            socket.end();
             settle();
         };
         const deadline = setTimeout(

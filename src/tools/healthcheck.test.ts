@@ -8,7 +8,9 @@ describe("the healthcheck's look at the tick", () => {
         new Promise(resolve => {
             server = createServer(socket => {
                 socket.on('error', () => undefined);
-                createInterface({ input: socket }).on('line', line => {
+                const lines = createInterface({ input: socket });
+                lines.on('error', () => undefined);
+                lines.on('line', line => {
                     socket.write(`${JSON.stringify({ id: JSON.parse(line).id, result: { tick: tick(), players: [] } })}\n`);
                 });
             });
