@@ -182,6 +182,13 @@
         },
         "destination": {
             "widgetId": 53,
+            "stations": {
+                "lumbridge": { "layer": 11, "youAreHere": 50 },
+                "championsGuild": { "layer": 13, "youAreHere": 47 },
+                "barbarianVillage": { "layer": 15, "youAreHere": 44 },
+                "edgeville": { "layer": 38, "youAreHere": 36 }
+            },
+            "wildernessLayer": 31,
             "travel": {
                 "lumbridge": [
                     32,
