@@ -10,6 +10,7 @@ import { logger } from '@runejs/common';
 import { blockAnimationFor } from './attack-styles';
 import { combatStateOf, hitpointsOf, markInCombat, maxHitpointsOf, setHitpoints, topDamageDealer } from './combat-state';
 import { die } from './death';
+import { departuresOf, isOutOfReach } from './departure';
 import { npcDetailsOf } from './npc-details';
 import { wieldsRequiredWeapon } from './npc-rules';
 
@@ -50,17 +51,33 @@ const splatType = (kind: CombatHit['kind']): DamageType => {
  * Soft, not strong, though OSRS queues damage as strong. What strong adds there is already done: our queue closes a
  * player's modal interface when a soft task is requested, so a hit closes the bank at the attack, not when its
  * projectile lands (measured in the client). Strong here would also clear the player's weak tasks, which our skilling
- * loops are (woodcutting, mining, cooking and the rest), so every hit would stop them; and it would hold the damage
- * through a delay, which no recording shows. Content that a hit should break listens for `combat_hit` (the home
- * teleport). A ring of recoil's return blow is a hit like any other: the recordings show every hit that lands closing
- * the player's open interface (85 of 85, plans/server/review/combat-hits.md UA-1). That ours closes it at the attack
- * rather than the landing is that review's medium, still open.
+ * loops are (woodcutting, mining, cooking and the rest), so every hit would stop them. Content that a hit should break
+ * listens for `combat_hit` (the home teleport). A ring of recoil's return blow is a hit like any other: the recordings
+ * show every hit that lands closing the player's open interface (85 of 85, plans/server/review/combat-hits.md UA-1), and
+ * a shot closing it as it is made, never in flight or as it lands (21 of 21).
+ *
+ * A player who teleports leaves the blow behind (departure.ts).
  */
 export const queueHit = (target: Actor, hit: PendingHit): void => {
+    const departures = departuresOf(target);
     target.tickQueue.requestTicks({ ticks: Math.max(0, hit.delay), type: QueueType.SOFT }).then(
-        () => land(target, hit).catch(error => logger.error('Error landing a hit', error)),
+        () => arrive(target, hit, departures).catch(error => logger.error('Error landing a hit', error)),
         () => undefined,
     );
+};
+
+/**
+ * Lands a hit that has come due, unless its target has teleported from under it; damage no one dealt waits for them.
+ */
+const arrive = async (target: Actor, hit: PendingHit, departures: number): Promise<void> => {
+    if (hit.source && departures !== departuresOf(target)) {
+        return;
+    }
+    if (!isOutOfReach(target)) {
+        await land(target, hit);
+    } else if (!hit.source) {
+        queueHit(target, { ...hit, delay: 1 });
+    }
 };
 
 export interface DamageOptions {

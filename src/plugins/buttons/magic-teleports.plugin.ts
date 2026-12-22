@@ -14,6 +14,7 @@ import { soundIds } from '@engine/world/config/sound-ids';
 import type { TravelLocation } from '@engine/world/config/travel-locations';
 import { Position } from '@engine/world/position';
 import { wildernessLevel } from '@plugins/combat/core/areas';
+import { depart } from '@plugins/combat/core/departure';
 import { type CombatSpell, canCast, consumeRunes } from '@plugins/combat/core/spells';
 import { teleportBlocked } from '@plugins/combat/core/teleblock';
 import { openHouse } from '@plugins/skills/construction/house';
@@ -406,11 +407,14 @@ const castTeleport = async (player: Player, spell: Teleports): Promise<void> => 
     player.outgoingPackets.playSound(soundIds.teleport);
     player.playGraphics({ id: gfxIds.teleport, delay: 0, height: 100 });
 
+    const arrived = depart(player);
     try {
         // Counted from the tick the click is played in, in which the animation shows
         await player.delayManager.scriptDelay((spell === Teleports.House ? ARRIVE_HOUSE_AT : ARRIVE_AT) - 1);
     } catch {
         return;
+    } finally {
+        arrived();
     }
 
     player.playAnimation(animationIds.reset);

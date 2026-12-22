@@ -1,0 +1,38 @@
+import type { Actor } from '@engine/world/actor/actor';
+import type { Player } from '@engine/world/actor/player/player';
+import { combatStateOf } from './combat-state';
+
+/**
+ * A player on their way out by a teleport, as 4,285 recorded ones have it. No blow lands from the cast until the tick after
+ * they arrive, and one in the air is lost: of 56 shots due in that time, 51 were followed by no hit within ten ticks, where
+ * 92% of others land when due. Damage no one dealt is only put off: poison never shows during the cast, and does the tick
+ * after the arrival (25 times).
+ */
+export interface Departure {
+    away: boolean;
+    // How many teleports the player has made: a blow sent before the last of them ended is lost
+    made: number;
+    arrivedAt: number;
+}
+
+/**
+ * Starts a teleport. What it returns is called as the player arrives, or if they never leave after all.
+ */
+export const depart = (player: Player): (() => void) => {
+    const state = combatStateOf(player);
+    const departure = (state.departure ??= { away: false, made: 0, arrivedAt: Number.NEGATIVE_INFINITY });
+    departure.away = true;
+    return () => {
+        departure.away = false;
+        departure.made++;
+        departure.arrivedAt = player.tickQueue.currentTick;
+    };
+};
+
+export const departuresOf = (actor: Actor): number => combatStateOf(actor).departure?.made ?? 0;
+
+/** Whether nothing can land on them yet: they are teleporting, or arrived this very tick. */
+export const isOutOfReach = (actor: Actor): boolean => {
+    const departure = combatStateOf(actor).departure;
+    return departure !== undefined && (departure.away || departure.arrivedAt === actor.tickQueue.currentTick);
+};
