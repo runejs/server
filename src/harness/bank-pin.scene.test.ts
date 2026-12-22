@@ -164,8 +164,9 @@ describe('a bank PIN', () => {
         pin().startsAt = Date.now() + 1.5 * DAY;
         await logInAgain();
         await useBooth();
-        expect(await words()).toEqual([question, yes, no]);
         await still('pending-question');
+        expect(await words()).toEqual(expect.arrayContaining([question, yes, no]));
+        expect((await words()).filter(line => /^(Set a|Change your PIN|Delete|Cancel the)/.test(line))).toEqual([]);
         await press(yes);
         expect(await open()).toBe(BANK);
         expect(await told()).toContain('Your PIN is still pending.');

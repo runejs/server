@@ -284,6 +284,8 @@ export const openBankPastPin = (player: Player, open: () => void): void =>
             }
         };
         player.interfaceState.openWidget(SETTINGS, { slot: 'screen' });
+        // The settings lie under the question, where their buttons would still take a right click
+        CHOICES.forEach(choice => show(player, SETTINGS, choice, false));
         confirming.set(player, {
             yes: ifPending(() => {
                 vouched.add(player);
