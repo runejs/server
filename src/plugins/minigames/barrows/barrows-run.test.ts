@@ -8,6 +8,7 @@ import {
     newRun,
     prayerDrain,
     rollChest,
+    rollDoorSpawn,
     rollDoors,
     rollPuzzle,
     runVarp,
@@ -46,6 +47,25 @@ describe('a Barrows run', () => {
             const into = open.filter(name => chestDoors(data).includes(name));
             expect(into).toHaveLength(1);
         }
+    });
+
+    it('lets out nothing from most doors, and never a giant rat or a spider', () => {
+        const { outOf } = data.doorSpawns;
+        const counts: Record<string, number> = {};
+        for (let roll = 0; roll < outOf; roll++) {
+            const out = rollDoorSpawn(data, () => roll / outOf);
+            const key = out === null ? 'nothing' : out === 'brother' ? 'brother' : out.npc;
+            counts[key] = (counts[key] ?? 0) + 1;
+        }
+        // 109 recorded openings: nothing 62, a monster 41, a brother 6
+        expect(counts).toEqual({
+            nothing: 68,
+            brother: 12,
+            'rs:skeleton:2036': 17,
+            'rs:bloodworm': 14,
+            'rs:crypt_rat': 11,
+            'rs:skeleton:2037': 6,
+        });
     });
 
     it('shows its ladder and closed doors in varp 452 as the cache reads them', () => {
