@@ -193,7 +193,7 @@ describe('Prince Ali Rescue', () => {
             'Okay, make me some yellow dye please.',
         ]);
         // An item box's wrapped lines arrive out of order (talkThrough), so its opening words only; the dye held proves it
-        expect(said).toContain('takes a yellow bottle from nowhere and hands it to');
+        expect(said).toContain('Aggie produces a yellow bottle and hands it to');
         expect(held('rs:yellow_dye')).toBe(1);
         expect(await useOnItem('rs:yellow_dye', 'rs:wig:2421')).toContain('You dye the wig blonde.');
         expect([held('rs:wig'), held('rs:wig:2421'), held('rs:yellow_dye')]).toEqual([1, 0, 0]);
@@ -323,7 +323,7 @@ describe('Prince Ali Rescue', () => {
 
         const said = await talkTo('Prince Ali');
         expect(said).toContain('Prince, I come to rescue you.');
-        expect(said).toContain('You hand over the disguise and key over to Prince Ali.');
+        expect(said).toContain('You hand the disguise and the key to the prince.');
         expect(said).toContain('Thank you my friend, I must leave you now.');
         expect(said).toContain('The prince has escaped, well done!');
         expect(stage()).toBe(100);
@@ -361,6 +361,7 @@ describe('Prince Ali Rescue', () => {
         const coins = held('rs:coins');
         const said = await talkTo('Hassan');
         expect(said).toContain('I am authorised to pay you 700 coins.');
+        expect((await player.look(0)).chat.map(line => line.text)).toContain('The chancellor pays you 700 coins.');
         expect(quest()).toMatchObject({ progress: 'complete', complete: true });
         expect(held('rs:coins') - coins).toBe(700);
         expect(server().getQuestPoints()).toBe(3);

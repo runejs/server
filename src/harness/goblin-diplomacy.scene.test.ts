@@ -241,30 +241,36 @@ describe('Goblin Diplomacy', () => {
 
     it('has Aggie make red and yellow dye from a talk, and blue from woad leaves handed to her', async () => {
         await goTo(BY_AGGIE);
+        // Round her menu and back to it: where the leaves grow, then another colour
         let said = await talkTo('Aggie', [
             'Can you make dyes for me please?',
+            'What do you need to make blue dye?',
+            'Where do I get woad leaves?',
+            'What other colours can you make?',
             'What do you need to make red dye?',
             'Okay, make me some red dye please.',
         ]);
+        expect(said).toContain('My other customers tell me the chief gardener in Falador grows them.');
+        expect(said).toContain('Red, yellow and blue. Which one would you like?');
         expect(said).toContain('3 lots of redberries and 5 coins to you.');
-        expect(said).toContain('takes a red bottle from nowhere');
+        expect(said).toContain('Aggie produces a red bottle and hands it to you.');
         said = await talkTo('Aggie', [
             'What could you make for me?',
             'What do you need to make yellow dye?',
             'Okay, make me some yellow dye please.',
         ]);
         expect(said).toContain('I can make red, yellow and blue dyes. Would you like some?');
-        expect(said).toContain('takes a yellow bottle from nowhere');
+        expect(said).toContain('Aggie produces a yellow bottle and hands it to you.');
         said = await useOnNpc('rs:woad_leaf', 'Aggie');
-        expect(said).toContain('takes a blue bottle from nowhere');
+        expect(said).toContain('Aggie produces a blue bottle and hands it to you.');
         expect([held('rs:red_dye'), held('rs:yellow_dye'), held('rs:blue_dye')]).toEqual([1, 1, 1]);
         expect([held('rs:redberries'), held('rs:onion'), held('rs:woad_leaf'), held('rs:coins')]).toEqual([0, 0, 0, 15]);
     }, 180_000);
 
     it('mixes orange dye and dyes two of the goblin mails', async () => {
         expect(await useOnItem('rs:red_dye', 'rs:yellow_dye')).toContain('You mix the two dyes and make an orange one.');
-        expect(await useOnItem('rs:orange_dye', 'rs:goblin_mail')).toContain('You dye the goblin mail orange.');
-        expect(await useOnItem('rs:blue_dye', 'rs:goblin_mail')).toContain('You dye the goblin mail blue.');
+        expect(await useOnItem('rs:orange_dye', 'rs:goblin_mail')).toContain('You dye the goblin armour orange.');
+        expect(await useOnItem('rs:blue_dye', 'rs:goblin_mail')).toContain('You dye the goblin armour blue.');
         expect([held('rs:goblin_mail'), held('rs:orange_goblin_mail'), held('rs:blue_goblin_mail')]).toEqual([1, 1, 1]);
         expect([held('rs:red_dye'), held('rs:yellow_dye'), held('rs:orange_dye'), held('rs:blue_dye')]).toEqual([0, 0, 0, 0]);
         await player.click(`item:${server().inventory.findIndex(id('rs:goblin_mail'))}`, 'Wear');
@@ -294,7 +300,7 @@ describe('Goblin Diplomacy', () => {
         const said = await useOnNpc('rs:blue_goblin_mail', 'General Wartface');
         expect(said).toContain('I have some blue armour here.');
         expect(said).toContain('...And emerges wearing blue armour.');
-        expect(said).toContain('But I thought brown was the armour you were changing from... Never mind, anything is worth a try.');
+        expect(said).toContain('I thought that was the armour you were changing from. Never mind, anything is worth a try.');
         expect(stage()).toBe(5);
         expect(held('rs:blue_goblin_mail')).toBe(0);
         expect((await journal()).text).toContain('I have some Brown Goblin Armour. I should show it to the generals.');
@@ -305,8 +311,7 @@ describe('Goblin Diplomacy', () => {
         const said = await talkTo('General Wartface', [NOT_FAT, 'I have some brown armour here.']);
         expect(said).toContain('...And emerges wearing brown armour.');
         expect(said).toContain('It a deal then. Brown armour it is.');
-        expect(said).toContain('Thank you for sorting out argument, human. You have reward now.');
-        expect(said).toContain('Thanks... I think...');
+        expect(said).toContain('Thank you for sorting out our argument. Take this gold bar as reward!');
         expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
         expect(held('rs:goblin_mail')).toBe(0);
         expect(held('rs:gold_bar')).toBe(1);
