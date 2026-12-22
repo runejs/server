@@ -186,9 +186,9 @@ export const STAIRCASES: Staircase[] = [
     { id: 9584, at: [3024, 3261, 1], to: [3025, 3261, 0], where: 'Port Sarim - level 1' },
     { id: 9584, at: [3026, 3248, 1], to: [3025, 3248, 0], where: 'Port Sarim - level 1' },
     // The manor's stairs to the vampire's crypt and back (2004Scape's cryptstairsdown and cryptstairsup), walked rather
-    // than climbed, and without a word
-    { id: 2616, at: [3115, 3357, 0], to: [3077, 9771, 0], where: 'Draynor Manor - to the basement' },
-    { id: 2617, at: [3077, 9768, 0], to: [3115, 3356, 0], where: 'Draynor Manor - basement, up' },
+    // than climbed. What they say is on a video uploaded 21 October 2006 (LfUTWKG5Ey4, 2:22 and 2:43)
+    { id: 2616, at: [3115, 3357, 0], to: [3077, 9771, 0], where: 'Draynor Manor - to the basement', line: 'You walk down the stairs...' },
+    { id: 2617, at: [3077, 9768, 0], to: [3115, 3356, 0], where: 'Draynor Manor - basement, up', line: 'You walk up the stairs...' },
     // Up out of the dungeons (Lost City 377's stairs.rs2)
     { id: 1734, at: [2569, 9522, 0], to: [2569, 3121, 0], where: 'Yanille dungeon, outside of town' },
     { id: 1734, at: [2603, 9478, 0], to: [2606, 3078, 0], where: 'Yanille town dungeon' },
