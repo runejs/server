@@ -7258,24 +7258,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:small_pouch",
-                "frequency": "1/42",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:medium_pouch:5511",
-                "frequency": "1/42",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:giant_pouch:5515",
-                "frequency": "1/42",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:pure_essence:noted",
                 "frequency": "36/256",
                 "amount": 1,
@@ -7312,7 +7294,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Abyssal leech\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 41; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, no item id on the wiki to match by: Large pouch#New"
+        "drop_source": "OSRS wiki \"Abyssal leech\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 41; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its pouches left out: they drop by a rule and a rate of their own (abyss-pouch-drops.plugin.ts)"
     },
     "rs:abyssal_guardian": {
         "cache": {
@@ -7453,24 +7435,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:small_pouch",
-                "frequency": "1/8",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:medium_pouch:5511",
-                "frequency": "1/8",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:giant_pouch:5515",
-                "frequency": "1/8",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:pure_essence:noted",
                 "frequency": "36/256",
                 "amount": 1,
@@ -7507,7 +7471,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Abyssal guardian\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 59; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, no item id on the wiki to match by: Large pouch#New"
+        "drop_source": "OSRS wiki \"Abyssal guardian\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 59; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its pouches left out: they drop by a rule and a rate of their own (abyss-pouch-drops.plugin.ts)"
     },
     "rs:abyssal_walker": {
         "cache": {
@@ -7568,7 +7532,111 @@
                 "defend": 235,
                 "death": 234
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:ashes",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:air_talisman",
+                "frequency": "5/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:water_talisman",
+                "frequency": "5/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_talisman",
+                "frequency": "5/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_talisman",
+                "frequency": "5/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mind_talisman",
+                "frequency": "5/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:body_talisman",
+                "frequency": "5/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_talisman",
+                "frequency": "2/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_talisman",
+                "frequency": "2/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "2/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:elemental_talisman",
+                "frequency": "1/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:pure_essence:noted",
+                "frequency": "36/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:pure_essence",
+                "frequency": "34/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:pure_essence:noted",
+                "frequency": "4/256",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:pure_essence:noted",
+                "frequency": "4/256",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:pure_essence:noted",
+                "frequency": "4/256",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:binding_necklace",
+                "frequency": "3/256",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Abyssal walker\" drops (fetched 2026-12-22); its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Ensouled abyssal head; its pouches left out: they drop by a rule and a rate of their own (abyss-pouch-drops.plugin.ts)"
     },
     "rs:brian_o_richard": {
         "cache": {

@@ -213,6 +213,23 @@ export const repairPouches = (player: Player): void => {
     refresh(player);
 };
 
+/**
+ * The next pouch the player may be given: the smallest size they have none of, whole or worn, carried or banked
+ * (RuneScape wiki, 2007: "You can only get a pouch if you have all of the smaller pouches", one of each). It comes empty
+ * and unworn, whatever became of the last one. Null once they have all four.
+ */
+export const nextPouch = (player: Player): number | null => {
+    const lacking = POUCHES.find(
+        pouch =>
+            ![pouch.whole, pouch.degraded].some(key => key !== undefined && (player.inventory.has(key) || player.bank.has(key))),
+    );
+    if (!lacking) {
+        return null;
+    }
+    Object.assign(heldIn(player, lacking), { count: 0, essence: null, wear: 0 });
+    return gameId(lacking.whole);
+};
+
 const ALL_POUCHES = POUCHES.flatMap(pouch => [pouch.whole, ...(pouch.degraded ? [pouch.degraded] : [])]);
 
 export default {

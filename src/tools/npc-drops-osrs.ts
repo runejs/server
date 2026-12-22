@@ -86,6 +86,9 @@ const QUEST_DROPS: Record<string, string> = {
 };
 // Left out: there are no treasure trails
 const CLUE = /^clue scroll/i;
+// Left out: the Abyss's creatures drop pouches by a rule and a rate of their own (abyss-pouch-drops.plugin.ts); the wiki's
+// rates for the guardian's and the walker's are from August 2026
+const POUCH = /^(small|medium|large|giant) pouch/i;
 
 /**
  * A wiki rarity as our frequency: `always`, or a fraction with its thousands' commas gone; null for words.
@@ -201,6 +204,7 @@ export const importOsrsDrops = (
         const notInCache = new Set<string>();
         const unnamed = new Set<string>();
         let clues = false;
+        let pouches = false;
         let freeOnly = false;
         const questDrops = new Set<string>();
         let approximate = false;
@@ -215,6 +219,10 @@ export const importOsrsDrops = (
             }
             if (CLUE.test(item)) {
                 clues = true;
+                continue;
+            }
+            if (POUCH.test(item)) {
+                pouches = true;
                 continue;
             }
             const quest = QUEST_DROPS[`${chosen.toLowerCase()}|${item.toLowerCase()}`];
@@ -264,6 +272,7 @@ export const importOsrsDrops = (
             ...(rolls > 1 ? [`its main roll made ${rolls} times`] : []),
             ...(approximate ? ['some rates the wiki marks approximate'] : []),
             ...(clues ? ['its clue scrolls left out: there are no treasure trails'] : []),
+            ...(pouches ? ['its pouches left out: they drop by a rule and a rate of their own (abyss-pouch-drops.plugin.ts)'] : []),
             ...(freeOnly ? ['its free-to-play-only drops left out: ours is a members world'] : []),
             ...questDrops,
             ...(notInCache.size ? [`left out, not in the 435 cache: ${[...notInCache].join(', ')}`] : []),
