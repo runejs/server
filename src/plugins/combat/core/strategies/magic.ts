@@ -4,12 +4,14 @@ import type { InteractionOutcome } from '@engine/world/actor/interaction';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
+import { QueueType } from '@engine/world/actor/tick-queue';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { inMultiwayArea } from '../areas';
+import { castAnimationFor } from '../attack-styles';
 import { clearAutocast } from '../autocast';
 import { hitpointsOf, isDying, maxHitpointsOf, setHitpoints } from '../combat-state';
 import { applySpellEffects, isImmuneToFreeze, spellEffectAllowed } from '../effects';
-import { queueHit } from '../hits';
+import { queueHit, showBlock } from '../hits';
 import { npcDetailsOf } from '../npc-details';
 import { fireProjectile, flightCycles, flightTicks, spellProfile } from '../projectiles';
 import { distanceToFootprint, withinReach } from '../reach';
@@ -92,22 +94,31 @@ const strike = async (caster: Player, target: Actor, spell: CombatSpell): Promis
     const hit = await resolveSwing(caster, target, playerMagicRoll(caster, spellMaxHit(caster, spell)), 'magic', delay, {
         spell: spell.key,
     });
+    // An NPC blocks as the spell comes in, whether it lands or splashes (recorded)
+    if (isNpc(target)) {
+        showBlock(target, landingCycles);
+    }
+    const impactDelay = spell.graphics.impactDelay ?? landingCycles;
     if (!hit.accurate) {
         hit.splat = false;
-        target.playGraphics({ id: SPLASH_GRAPHIC, delay: landingCycles, height: CAST_HEIGHT });
-        playFightSound([caster, target], spell.sounds?.fail, landingCycles);
+        // 3,464 of the 3,468 splashes recorded on NPCs
+        target.playGraphics({ id: SPLASH_GRAPHIC, delay: impactDelay, height: IMPACT_HEIGHT });
+        playFightSound([caster, target], spell.sounds?.fail, impactDelay);
     } else {
-        target.playGraphics({ id: spell.graphics.impact, delay: landingCycles, height: IMPACT_HEIGHT });
-        playFightSound([caster, target], spell.sounds?.hit, landingCycles);
+        target.playGraphics({ id: spell.graphics.impact, delay: impactDelay, height: spell.graphics.impactHeight ?? IMPACT_HEIGHT });
+        playFightSound([caster, target], spell.sounds?.hit, spell.sounds?.hitDelay ?? landingCycles);
         if (isNpc(target)) {
             playFightSound([caster], npcSoundsOf(target).defend, landingCycles);
         }
         applySpellEffects(target, spell);
         if (spell.teleblock && isPlayer(target)) {
-            teleblock(target, caster);
+            // It takes as it lands, and follows a target who teleports, as a blow does not (the RuneScape wiki)
+            target.tickQueue.requestTicks({ ticks: delay, type: QueueType.SOFT }).then(
+                () => teleblock(target, caster),
+                () => undefined,
+            );
         }
         if (spell.freezeOnHit && !target.isFrozen() && !isImmuneToFreeze(target)) {
-            target.walkingQueue.clear();
             target.freeze(isNpc(target) ? spell.freezeOnHit + 1 : spell.freezeOnHit);
         }
         hit.poison = spell.poison;
@@ -148,9 +159,9 @@ export const magic = (spell: CombatSpell, options: MagicOptions = {}): AttackStr
         consumeRunes(attacker, spell);
         attacker.skills.addExp(Skill.MAGIC, spell.experience);
 
-        attacker.playAnimation(spell.animation ?? CAST_ANIMATION);
+        attacker.playAnimation(castAnimationFor(attacker, spell.animation ?? CAST_ANIMATION));
         if (spell.graphics.cast !== undefined) {
-            attacker.playGraphics({ id: spell.graphics.cast, delay: 0, height: CAST_HEIGHT });
+            attacker.playGraphics({ id: spell.graphics.cast, delay: 0, height: spell.graphics.castHeight ?? CAST_HEIGHT });
         }
         playFightSound([attacker, target], spell.sounds?.cast);
         spellCast(attacker, spell, target);

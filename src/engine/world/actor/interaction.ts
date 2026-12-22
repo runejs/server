@@ -35,8 +35,8 @@ export interface InteractionRequest {
      */
     holds?: () => boolean;
     /**
-     * Called when the target is gone (left the world, or the actor's level), after the interaction has ended: a
-     * fight's end, so that the NPC goes back to what it was doing.
+     * Called when the target is gone (left the world, or the actor's level) or cannot be reached, after the
+     * interaction has ended: a fight's end, so that the NPC goes back to what it was doing.
      */
     lost?: () => void;
     /**
@@ -259,6 +259,7 @@ export class Interaction {
 
         this.reached = false;
         this.keepWalking(current);
+        this.stopIfHeld(current);
         this.actor.walkingQueue.process();
         if (this.current === current && this.withinReach()) {
             this.arrive(current);
@@ -437,6 +438,24 @@ export class Interaction {
         }
     }
 
+    /**
+     * A player held where they stand who still has a way to go is told so, and loses the walk and what they were
+     * walking to; they do not set off once free (Lost City 377: the walktrigger `pvp_frozen`, then processInteraction
+     * giving up on the spot). Following ends without a word. An NPC keeps its target until it can move again.
+     */
+    private stopIfHeld(current: ActiveInteraction): void {
+        if (!isPlayer(this.actor) || !this.actor.isFrozen() || !this.actor.walkingQueue.moving()) {
+            return;
+        }
+        this.actor.sendMessage(this.actor.frozenLine);
+        this.actor.walkingQueue.clear();
+        if (current.pursuit === 'follow') {
+            this.cancel();
+        } else {
+            this.giveUp();
+        }
+    }
+
     private targetMovedSincePlanned(target: InteractionTarget): boolean {
         if (target.kind !== 'actor') {
             return false;
@@ -459,7 +478,9 @@ export class Interaction {
     }
 
     private giveUp(): void {
+        const { current } = this;
         this.cancel();
+        current?.lost?.();
         if (isPlayer(this.actor)) {
             this.actor.sendMessage("I can't reach that!");
         }

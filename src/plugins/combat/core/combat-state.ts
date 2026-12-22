@@ -2,6 +2,7 @@ import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import { Skill } from '@engine/world/actor/skills';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
+import type { Departure } from './departure';
 
 /**
  * How many ticks after their last swing or the last hit on them an actor still counts as in combat.
@@ -38,6 +39,8 @@ export interface CombatState {
     // A fight content started (turnOn): where it began and how far from there the NPC follows its target, in
     // place of the leash its spawn gives it
     leash?: { x: number; y: number; range: number };
+    // A player's teleports, which blows in the air do not follow them through
+    departure?: Departure;
 }
 
 export const combatStateOf = (actor: Actor): CombatState => {
@@ -116,6 +119,12 @@ const forgetLeaver = (actor: Actor): void => {
 };
 
 export const isDying = (actor: Actor): boolean => actor.metadata.combat?.dying === true;
+
+/**
+ * The flinch: how long after the hit that starts a fight whoever was struck swings back, half its attack rate rounded up
+ * (the OSRS wiki's Auto Retaliate and Attack speed; Lost City 377 rounds down).
+ */
+export const flinchTicks = (speed: number): number => Math.ceil(speed / 2);
 
 export const inCombat = (actor: Actor): boolean => actor.tickQueue.currentTick - combatStateOf(actor).lastCombatTick < IN_COMBAT_TICKS;
 

@@ -16,7 +16,6 @@ const GRAPHIC = 282;
 const GRAPHIC_HEIGHT = 96;
 const DAMAGE = 1.1;
 const SECOND_BLOW_ACCURACY = 0.75;
-const NPC_BLOCK_DELAY = 20;
 
 const sweep = async (attacker: Player, target: Actor): Promise<void> => {
     attacker.playAnimation(ANIMATION);
@@ -30,7 +29,7 @@ const sweep = async (attacker: Player, target: Actor): Promise<void> => {
             await resolveMelee(attacker, target, { ...harder, attackRoll: Math.floor(harder.attackRoll * SECOND_BLOW_ACCURACY) }),
         );
     }
-    showBlock(target, NPC_BLOCK_DELAY);
+    showBlock(target);
 };
 
 registerSpecialAttack('rs:dragon_halberd', sweep);

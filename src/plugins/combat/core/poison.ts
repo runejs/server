@@ -4,6 +4,7 @@ import type { Actor } from '@engine/world/actor/actor';
 import { isPlayer } from '@engine/world/actor/util';
 import { logger } from '@runejs/common';
 import { combatStateOf, isDying } from './combat-state';
+import { isOutOfReach } from './departure';
 import { land } from './hits';
 
 /**
@@ -38,6 +39,10 @@ const run = async (actor: Actor): Promise<void> => {
         while (state.poison !== 0) {
             try {
                 await actor.tickQueue.requestTicks({ ticks: POISON_INTERVAL_TICKS });
+                // It waits for a player who is teleporting
+                while (isOutOfReach(actor)) {
+                    await actor.tickQueue.requestTicks({ ticks: 1 });
+                }
             } catch {
                 return;
             }

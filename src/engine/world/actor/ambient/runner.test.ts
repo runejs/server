@@ -1,5 +1,5 @@
 import type { Player } from '@engine/world/actor/player/player';
-import { flushPromises } from '@engine/world/actor/utils/_testing';
+import { playTick } from '@engine/world/actor/utils/_testing';
 import { Position } from '@engine/world/position';
 import { createCharacter } from './_testing';
 import { type AmbientProviders, type CharacterSheet, startAmbient } from './runner';
@@ -120,9 +120,10 @@ describe('two background characters', () => {
      */
     const advance = async (ticks: number) => {
         for (let i = 0; i < ticks; i++) {
-            a.tick();
-            b.tick();
-            await flushPromises();
+            await playTick(
+                () => a.tick(),
+                () => b.tick(),
+            );
         }
     };
 

@@ -1,7 +1,7 @@
 import type { Actor, ActorType } from '@engine/world/actor/actor';
 import { DelayManager } from '@engine/world/actor/delay-manager';
 import type { Interruption } from '@engine/world/actor/interruption';
-import { TickQueue } from '@engine/world/actor/tick-queue';
+import { TickQueue, turnClock } from '@engine/world/actor/tick-queue';
 import { Subject } from 'rxjs';
 
 /**
@@ -66,15 +66,35 @@ export function flushPromises(): Promise<void> {
 }
 
 /**
+ * Plays one world tick as World.worldTick does: the turn clock opens, each actor takes its turn in order, what their
+ * turns started settles while the turns are still in progress, and the clock closes. A request made from a script
+ * continuing in a turn then counts as the world counts it, and one made outside (a test's own call, as input between
+ * ticks) counts from the coming tick (TickQueue.startTickForRequest).
+ */
+export async function playTick(...turns: (() => void | Promise<void>)[]): Promise<void> {
+    turnClock.tick++;
+    turnClock.inProgress = true;
+    try {
+        for (const turn of turns) {
+            await turn();
+        }
+        await flushPromises();
+    } finally {
+        turnClock.inProgress = false;
+    }
+}
+
+/**
  * Builds a fake actor wired up with a real TickQueue and a real DelayManager, for testing the
  * two together rather than in isolation.
  *
  * `advance` mirrors `Actor.tick()`, which counts delays down before processing the queue, and then
  * lets promise callbacks run so a script awaiting a task can queue its next one — which is how the
- * game loop behaves across ticks.
+ * game loop behaves across ticks. Each tick is played on the turn clock (`playTick`); anything a test
+ * does between its `advance` calls is input between ticks.
  *
  * `duringTick` runs inside the first tick, after the delay has counted down and before the queue is
- * processed, which is where an interaction acts on arrival.
+ * processed: in the actor's turn, before its queue's.
  */
 export function createActorHarness(type: ActorType = 'player') {
     const mock = createMockActor(type);
@@ -94,8 +114,7 @@ export function createActorHarness(type: ActorType = 'player') {
 
     const advance = async (ticks = 1, duringTick?: () => void): Promise<void> => {
         for (let i = 0; i < ticks; i++) {
-            tick(i === 0 ? duringTick : undefined);
-            await flushPromises();
+            await playTick(() => tick(i === 0 ? duringTick : undefined));
         }
     };
 

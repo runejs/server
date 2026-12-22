@@ -134,7 +134,6 @@ export const applySpellEffects = (target: Actor, spell: CombatSpell): void => {
         drainStat(target, spell.drainOnHit.skill, spell.drainOnHit.constant, spell.drainOnHit.percent);
     }
     if (spell.freeze) {
-        target.walkingQueue.clear();
         if (isNpc(target)) {
             target.freeze(spell.freeze + 1);
         } else {

@@ -13,7 +13,6 @@ const GRAPHIC = 251;
 const GRAPHIC_HEIGHT = 100;
 const ACCURACY = 1.25;
 const DAMAGE = 1.5;
-const NPC_BLOCK_DELAY = 20;
 
 const shatter = async (attacker: Player, target: Actor): Promise<void> => {
     attacker.playAnimation(ANIMATION);
@@ -21,7 +20,7 @@ const shatter = async (attacker: Player, target: Actor): Promise<void> => {
     const roll = playerMeleeRoll(attacker);
     const swing = { ...roll, attackRoll: Math.floor(roll.attackRoll * ACCURACY), maxHit: Math.floor(roll.maxHit * DAMAGE) };
     queueHit(target, await resolveMelee(attacker, target, swing));
-    showBlock(target, NPC_BLOCK_DELAY);
+    showBlock(target);
 };
 
 registerSpecialAttack('rs:dragon_mace', shatter);

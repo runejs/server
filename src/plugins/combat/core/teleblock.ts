@@ -1,11 +1,13 @@
 import type { Player } from '@engine/world/actor/player/player';
 import type { World } from '@engine/world/world';
 import { isPraying } from '../prayer/prayers';
+import { inWilderness } from './areas';
 
 /**
  * Tele Block, which came in March 2005 and so is not in 2004scape: as OSRS has it (its wiki's Tele Block page, before
  * its later changes), a landed cast keeps the target from teleporting for five minutes, half that when they had Protect
- * from Magic up as it landed. A player already blocked takes no new block until theirs wears off; dying ends it.
+ * from Magic up as it landed. A player already blocked takes no new block until theirs wears off; dying ends it, and
+ * so does leaving the Wilderness.
  *
  * Until 2018 a logout did not end it either, so the ticks left are kept in the save. They count down only while the
  * player is logged in: whether the old game's ran on while they were away is not known.
@@ -63,11 +65,11 @@ export const teleportBlocked = (player: Player): boolean => {
 };
 
 /**
- * Counts one tick off a blocked player's Tele Block, ending it when none are left.
+ * Counts one tick off a blocked player's Tele Block, ending it when none are left or they have left the Wilderness.
  */
 export const countDownTeleblock = (player: Player): void => {
     const left = teleblockTicksLeft(player);
-    if (left > 1) {
+    if (left > 1 && inWilderness(player.position)) {
         player.savedMetadata[SAVED] = left - 1;
     } else {
         endTeleblock(player);
