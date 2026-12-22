@@ -38,8 +38,8 @@ describe('the experience of a hit of 12', () => {
     });
 });
 
-describe("the random events' guardians", () => {
-    const configs = ['0-499', '4000-4499'].map(
+describe("the random events' guardians and Chronozon", () => {
+    const configs = ['0-499', '500-999', '4000-4499'].map(
         range =>
             JSON.parse(readFileSync(`data/config/npcs/imported/${range}.json`, 'utf8')) as Record<
                 string,
@@ -48,12 +48,14 @@ describe("the random events' guardians", () => {
     );
     const { ids } = JSON.parse(readFileSync('data/config/npc-registry.json', 'utf8')) as { ids: Record<string, number> };
 
-    // River trolls 391-396, the strange plant 408, zombies 419-424, shades 425-430, watchmen 431-436, tree spirits 438-443, 4470-4475
+    // River trolls 391-396, the strange plant 408, zombies 419-424, shades 425-430, watchmen 431-436, tree spirits 438-443 and 4470-4475,
+    // Chronozon 667
     it.each([
         [391, 396],
         [408, 408],
         [419, 436],
         [438, 443],
+        [667, 667],
         [4470, 4475],
     ])('%i to %i give a quarter of it', (first, last) => {
         const guardians = configs.flatMap(file => Object.entries(file)).filter(([key]) => ids[key] >= first && ids[key] <= last);
