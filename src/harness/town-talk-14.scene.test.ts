@@ -72,7 +72,7 @@ describe("the Duel Arena's staff", () => {
     });
 
     it('has Fadli store items and sell rotten fruit', async () => {
-        expect((await use(npcs.fadli, 'Talk-to', ["I'd like to store some items, please."])).screen).toBe(true);
+        expect((await use(npcs.fadli, 'Talk-to', ["I'd like to access my bank, please."])).screen).toBe(true);
         expect((await use(npcs.fadli, 'Talk-to', ['Do you watch any matches?'])).screen).toBe(true);
     });
 });
