@@ -1,11 +1,12 @@
 import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'fs';
 import { tmpdir } from 'os';
 import { join, resolve } from 'path';
+import { Js5Store } from '@engine/cache/js5';
 import { findItem, findNpc, kindRegistries, objectId } from '@engine/config/config-handler';
 import { equipmentIndex } from '@engine/config/item-config';
-import { Js5Store } from '@engine/cache/js5';
 import { OutboundPacketHandler } from '@engine/net/outbound-packet-handler';
 import type { Npc } from '@engine/world/actor/npc';
+import { Position } from '@engine/world/position';
 import { combatStateOf, isDying } from '@plugins/combat/core/combat-state';
 import { die } from '@plugins/combat/core/death';
 import { cacheStale } from '@plugins/player/client-cache';
@@ -126,11 +127,34 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
         await time.advance(4);
         expect(at().x).toBeGreaterThanOrEqual(2851);
         me().inventory.add(hammer);
+        // 70 Strength not boosted (the wiki): 60 boosted to 75 is refused
+        const strength = me().skills.strength.exp;
+        me().skills.setExp('strength', me().skills.getExpForLevel(60));
+        me().skills.setLevel('strength', 75);
+        await player.click(`object:${objectId('gwd:big_door_2')}@2851,5333`, 'Bang');
+        await time.advance(6);
+        expect(at().x).toBeGreaterThanOrEqual(2851);
+        me().skills.setExp('strength', strength);
+        me().skills.setLevel('strength', 99);
         const heard = listen();
         await player.click(`object:${objectId('gwd:big_door_2')}@2851,5333`, 'Bang');
-        expect(await until(() => at().x === 2850, 10)).toBe(true);
-        // The gong, sound 71: the same in the 435 cache as live
-        expect(heard).toContain(71);
+        // Captured: held where they stand, the gong (71) rings and they step through three ticks after the swing
+        let lastStill = -1;
+        let stepped = -1;
+        let rang = -1;
+        let previous = `${at().x},${at().y}`;
+        for (let tick = 0; tick < 12 && stepped < 0; tick++) {
+            await time.advance(1);
+            const now = `${at().x},${at().y}`;
+            if (rang < 0 && heard.includes(71)) rang = tick;
+            if (at().x === 2850) stepped = tick;
+            else if (now === previous) lastStill = lastStill < 0 ? tick - 1 : lastStill;
+            else lastStill = -1;
+            previous = now;
+        }
+        expect(stepped).toBeGreaterThanOrEqual(0);
+        expect(rang).toBe(stepped);
+        expect(stepped - lastStill).toBeGreaterThanOrEqual(3);
     });
 
     const targetingMe = () => followers().filter(npc => combatStateOf(npc).target === me());
@@ -205,6 +229,15 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
         await player.click(`object:${objectId('gwd:big_door_3')}@2863,5354`, 'Open');
         expect(await until(() => at().x === 2864, 10)).toBe(true);
         expect(killCount()).toBe(before - 40);
+        // It swings open as they go through (captured): the open door (26506) and its leaf (26507) on its tile, two
+        // ticks, then shut again
+        const door = new Position(2863, 5354, 2);
+        const standing = (key: string) => scene.world.findObjectAtLocation(me(), objectId(key)!, door).object !== null;
+        expect(standing('gwd:object_26506')).toBe(true);
+        expect(standing('gwd:object_26507')).toBe(true);
+        await time.advance(2);
+        expect(standing('gwd:object_26506')).toBe(false);
+        expect(standing('gwd:big_door_3')).toBe(true);
         // With someone in his room, a wound stays (and the player, set on by all four in a multi-way room, is kept
         // standing between the tests)
         graardor.skills.setLevel('hitpoints', 200);
@@ -212,7 +245,9 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
             me().skills.setLevel('hitpoints', 99);
             return false;
         }, 2);
-        expect(graardor.skills.hitpoints.level).toBe(200);
+        // Not made whole (it may regenerate a point meanwhile)
+        expect(graardor.skills.hitpoints.level).toBeGreaterThanOrEqual(200);
+        expect(graardor.skills.hitpoints.level).toBeLessThan(hitpoints);
         graardor.skills.setLevel('hitpoints', hitpoints);
     });
 
@@ -331,6 +366,13 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
         jest.restoreAllMocks();
         const dying = listen();
         void die(graardor, me());
+        // His death runs 8 ticks before he is gone (captured, 76 of 76), his 7020 played out
+        let gone = 0;
+        while (graardor.exists && gone < 12) {
+            await time.advance(1);
+            gone++;
+        }
+        expect(gone).toBe(8);
         const bones = findItem('rs:bones_big')!.gameId;
         // His death runs its ticks, then the big bones he always drops lie where he fell
         let drop: { ref: string } | undefined;
