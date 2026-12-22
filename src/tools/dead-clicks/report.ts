@@ -49,7 +49,7 @@ export interface Register {
 }
 
 const PLACES_SHOWN = 4;
-const IDS_SHOWN = 8;
+const IDS_SHOWN = 24;
 
 const cell = (text: string): string => text.replace(/\|/g, '\\|');
 const idList = (ids: number[]): string =>
@@ -84,7 +84,7 @@ const table = (groups: Group[], listNames: string[]): string[] => {
                 cell(group.name),
                 cell(group.option),
                 group.work,
-                idList(group.ids),
+                idList(group.ids) + (group.unreachedIds.length ? ` (not reached: ${idList(group.unreachedIds)})` : ''),
                 ...TIERS.map(tier => group.byTier[tier] || ''),
                 group.unreached || '',
                 ...spawns.map(name => group.lists[name] || ''),

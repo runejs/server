@@ -56,6 +56,8 @@ export interface Group {
     option: string;
     /** The ones players reach, or all of them when they reach none. */
     ids: number[];
+    /** The others, where players reach some. */
+    unreachedIds: number[];
     placed: number;
     /** Reached ones, by how busy the ground is. */
     byTier: Record<Tier, number>;
@@ -67,6 +69,8 @@ export interface Group {
 }
 
 const NAMES_SHOWN = 6;
+
+const idsOf = (clicks: DeadClick[]): number[] => [...new Set(clicks.map(click => click.id))].sort((a, b) => a - b);
 
 const tilesOf = (clicks: DeadClick[]): number =>
     new Set(clicks.map(({ id, at, key, base }) => `${base ?? key ?? id}@${at.x},${at.y},${at.level}`)).size;
@@ -130,7 +134,8 @@ const groupBy = (clicks: DeadClick[], keyOf: (click: DeadClick) => string): Grou
                         ? `${names.slice(0, NAMES_SHOWN).join(', ')} +${names.length - NAMES_SHOWN}`
                         : names.join(', '),
                 option: members[0].option,
-                ids: [...new Set((reached.length ? reached : members).map(click => click.id))].sort((a, b) => a - b),
+                ids: idsOf(reached.length ? reached : members),
+                unreachedIds: reached.length ? idsOf(members).filter(id => !reached.some(click => click.id === id)) : [],
                 placed: countOf(members),
                 byTier: Object.fromEntries(TIERS.map(tier => [tier, countOf(reached.filter(click => click.tier === tier))])) as Record<
                     Tier,

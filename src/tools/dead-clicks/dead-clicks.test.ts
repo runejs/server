@@ -8,6 +8,7 @@ import { actionHookMap } from '@engine/plugins/loader';
 import { Position } from '@engine/world/position';
 import type { LandscapeObject, ObjectConfig } from '@runejs/filestore';
 import { keepOutOfTheCatalogue, npcAnswer, objectAnswer, pinnedObjectIds } from './answers';
+import { listOf, notKnown, written } from './known';
 import { Places } from './places';
 import { type DeadClick, groupClicks, groupLaterForms, workOf } from './register';
 import { Scripts377 } from './scripts-377';
@@ -25,6 +26,32 @@ const withFiles = (files: Record<string, string>, use: (dir: string) => void): v
         rmSync(dir, { recursive: true, force: true });
     }
 };
+
+describe('the list of known dead clicks', () => {
+    const door = { kind: 'objects' as const, id: 11707, name: 'Door', option: 'open' };
+    const man = { kind: 'npcs' as const, id: 'rs:man:0', name: 'Man', option: 'talk-to' };
+
+    it('names one it does not have, by id and option whatever it is called', () => {
+        const known = listOf([door, man]);
+        expect(known).toEqual({ objects: { 'Door: open': [11707] }, npcs: { 'Man: talk-to': ['rs:man:0'] }, items: {} });
+        expect(notKnown([{ ...door, name: 'House door' }, man], known)).toEqual([]);
+        expect(
+            notKnown(
+                [
+                    { ...door, option: 'close' },
+                    { ...door, id: 11708 },
+                ],
+                known,
+            ),
+        ).toEqual(['objects 11707 (Door): close', 'objects 11708 (Door): open']);
+    });
+
+    it('only gets shorter when trimmed: what is answered goes, and nothing new comes in', () => {
+        const trimmed = listOf([man, { ...door, id: 1 }], listOf([door, man]));
+        expect(trimmed).toEqual({ objects: {}, npcs: { 'Man: talk-to': ['rs:man:0'] }, items: {} });
+        expect(JSON.parse(written(trimmed))).toEqual(trimmed);
+    });
+});
 
 describe('whether a click is answered', () => {
     const DOOR = { objectId: 1530, x: 3200, y: 3200, level: 0, type: 0, orientation: 0 } as LandscapeObject;

@@ -7,7 +7,7 @@
     },
     "files": {
         "ignoreUnknown": false,
-        "ignore": ["mods/*/imported.json", "mods/*/config/*/imported.json", "mods/*/cache/**"]
+        "ignore": ["mods/*/imported.json", "mods/*/config/*/imported.json", "mods/*/cache/**", "src/tools/dead-clicks/known-dead.json"]
     },
     "formatter": {
         "enabled": true,
