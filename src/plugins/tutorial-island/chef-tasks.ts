@@ -15,6 +15,9 @@ import { COOK_ON_RANGE, FRY, cooksByChance, say, wait } from './survival-tasks';
 /**
  * Lev's tasks (Lost City 377's tut_cooking.rs2), and what the player is taught on the way to the Quest Guide: the emotes
  * and running, as on the videos of October 2006 and April 2007 (research/TUTORIAL-2006.md).
+ *
+ * UNVERIFIED (MF-71): what the range says when it is clicked is on no video. It is Lost City's, from before the tutorial was
+ * rewritten in October 2006. A video would settle it.
  */
 export const DOUGH = 'rs:bread_dough';
 export const RUN_BUTTON = 0;

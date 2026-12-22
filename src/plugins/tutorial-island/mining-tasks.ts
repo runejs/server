@@ -17,6 +17,9 @@ import { say, wait } from './survival-tasks';
  * The Mining Instructor's tasks, as Lost City 377 scripts them for the island alone (tut_mining.rs2, tut_smelting.rs2,
  * tut_smithing.rs2, and smithing.rs2 where it asks for the tutorial). To a player who is not in the tutorial the rocks,
  * furnace and anvils are like any other.
+ *
+ * UNVERIFIED (MF-71): what they are told out of turn, without the tool or with a full pack is on no video. It is Lost City's, from
+ * before the tutorial was rewritten in October 2006. A video would settle it.
  */
 interface Ore {
     name: string;

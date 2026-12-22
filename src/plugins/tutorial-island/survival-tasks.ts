@@ -19,6 +19,9 @@ import { AXE, NET, TINDERBOX } from './survival-expert';
  * tut_fishing.rs2, tut_cooking.rs2): fixed times, no failing but for the first shrimp, which always burns (RuneHQ's guide
  * of 2005, and OSRS's own notes of 25 Oct 2018). To a player who is not in the tutorial the island's trees, fires and
  * fish are like any other, and these pass them on.
+ *
+ * UNVERIFIED (MF-71): what they are told out of turn, without the tool or with a full pack is on no video. It is Lost City's, from
+ * before the tutorial was rewritten in October 2006. A video would settle it.
  */
 export const TREES: Record<number, number> = { 3033: 1345, 3034: 1345, 3036: 1348 };
 export const OAK = 3037;

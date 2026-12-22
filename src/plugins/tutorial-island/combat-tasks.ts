@@ -20,6 +20,9 @@ import { say, wait } from './survival-tasks';
 /**
  * The Combat Instructor's tasks, as Lost City 377 scripts them for the island (equip.rs2, tut_giant_rat.rs2 and
  * tut_doors_and_gates.rs2 where they ask for the tutorial), with the worn inventory's stats as on the videos.
+ *
+ * UNVERIFIED (MF-71): what they are told out of turn is on no video. It is Lost City's, from before the tutorial was rewritten in
+ * October 2006. A video would settle it.
  */
 export const STATS_BUTTON = 24;
 

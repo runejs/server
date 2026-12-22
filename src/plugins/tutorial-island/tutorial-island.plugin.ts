@@ -122,7 +122,12 @@ const door =
         }
     };
 
-/** The Quest Guide's door has no refusal: nobody on any video tries it before running, and Lost City made its own up. */
+/**
+ * The Quest Guide's door has no refusal: nobody on any video tries it before running, and Lost City made its own up.
+ *
+ * UNVERIFIED (MF-71): the words of the other doors, gates and ladders for a player who comes too early are on no video. They are
+ * Lost City's, from before the tutorial was rewritten in October 2006. A video of someone trying one would settle them.
+ */
 const DOORS: Record<number, objectInteractionActionHandler> = {
     3014: door(
         Step.interactWithScenery,

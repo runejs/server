@@ -59,6 +59,7 @@ export const leaveIsland = async (player: Player): Promise<void> => {
     showAllTabs(player);
     showAttackStyleTab(player);
 
+    // On film: video Ln_NMq4eQss, 9 April 2007, at 4:41
     await dialogue(
         [player],
         [
