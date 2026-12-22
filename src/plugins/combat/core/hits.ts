@@ -133,6 +133,10 @@ export const land = async (target: Actor, hit: PendingHit): Promise<void> => {
     if (state.dying) {
         return;
     }
+    // Someone's blow at a player a hold keeps unhurt; a fall or a trap, which is no one's, still hurts them
+    if (hit.source && isPlayer(target) && target.lock.unhurt) {
+        return;
+    }
 
     // A hit takes no more than is left; that is the damage shown, credited and rewarded
     const before = hitpointsOf(target);

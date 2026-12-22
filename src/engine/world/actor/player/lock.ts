@@ -17,6 +17,8 @@ export interface HoldOptions {
     bounds?: Area;
     /** What the player is told when they try to leave or log out. */
     message?: string;
+    /** Whether a blow already on its way to the player, a missile in the air, comes to nothing while the hold is up. */
+    unhurt?: boolean;
 }
 
 /** Why a hold was broken rather than released by whoever put it up. */
@@ -26,6 +28,7 @@ export interface Hold {
     readonly kind: HoldKind;
     readonly bounds: Area | null;
     readonly message: string;
+    readonly unhurt: boolean;
     readonly held: boolean;
     /** Lets go. Releasing a hold twice is harmless. */
     release(): void;
@@ -95,6 +98,7 @@ export class PlayerLock {
             kind,
             bounds: options.bounds ?? null,
             message: options.message ?? DEFAULT_MESSAGES[kind],
+            unhurt: options.unhurt ?? false,
             get held() {
                 return held;
             },
@@ -200,6 +204,13 @@ export class PlayerLock {
      */
     public get untouchable(): boolean {
         return this.has('cutscene');
+    }
+
+    /**
+     * Whether a blow that lands now comes to nothing: only while a hold that asked for it is up.
+     */
+    public get unhurt(): boolean {
+        return [...this.holds].some(hold => hold.unhurt);
     }
 
     private first(kind: HoldKind): Hold | null {

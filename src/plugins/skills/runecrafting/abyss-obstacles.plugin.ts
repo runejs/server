@@ -46,6 +46,8 @@ const INNER_TILES: Record<string, Position> = {
 };
 
 const PASS_EXPERIENCE = 25;
+/** The creatures do a player no damage while they are getting past (OSRS wiki: Abyss): none attacks, and no missile lands. */
+const UNHURT = { unhurt: true };
 /** The Abyss's own sound by Jagex's name for it (gamevals 2327); that it plays as the boil goes is what the name says. */
 const BOIL_BURSTS = 'rs:sound/boil_burst';
 
@@ -188,12 +190,11 @@ const tryObstacle: objectInteractionActionHandler = async ({ player, object, opt
     if (!obstacle || (obstacle.attempt && !obstacle.attempt(player))) {
         return;
     }
-    // Nothing hurts a player while they are getting past (OSRS wiki: Abyss), so nothing may attack them until it is over
-    await onObstacle(player, () => getPast(player, obstacle, inner));
+    await onObstacle(player, () => getPast(player, obstacle, inner), UNHURT);
 };
 
 const tryGap: objectInteractionActionHandler = ({ player, object }) =>
-    onObstacle(player, () => squeezeThrough(player, INNER_TILES[`rs:object/${object.objectId}`]));
+    onObstacle(player, () => squeezeThrough(player, INNER_TILES[`rs:object/${object.objectId}`]), UNHURT);
 
 const goThrough: objectInteractionActionHandler = ({ player, object }) => player.teleport(INNER_TILES[`rs:object/${object.objectId}`]);
 

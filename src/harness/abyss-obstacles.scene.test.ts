@@ -4,6 +4,7 @@ import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import { Skill, type SkillName } from '@engine/world/actor/skills';
 import { Position } from '@engine/world/position';
+import { queueHit } from '@plugins/combat/core/hits';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
@@ -178,6 +179,33 @@ describe('the Abyss, outer ring', () => {
         expect(at()).toEqual(INNER);
         expect(self().skills.getLevel('hitpoints')).toBe(before);
         self().skills.setLevel('defence', 99);
+    });
+
+    it('lets a missile already in the air come to nothing at the gap, and one after it land', async () => {
+        const guardian = (await activeWorld.spawnNpc('rs:abyssal_guardian', new Position(3042, 4806, 0), 'NORTH', 0, null, {
+            respawn: false,
+        })) as Npc;
+        const missile = (delay: number) => queueHit(self(), { source: guardian, damage: 7, kind: 'hit', combatType: 'ranged', delay });
+        const gap = await face(5, 'Gap');
+        guardian.despawn();
+        await player.click(gap.ref, 'Squeeze-through');
+        let shot = false;
+        let before = 0;
+        for (let tick = 0; tick < 14 && at().y !== INNER.y; tick++) {
+            const { observations } = await time.advance(1);
+            if (!shot && said(observations).some(line => line.startsWith('You attempt to squeeze'))) {
+                before = self().skills.getLevel('hitpoints');
+                missile(3);
+                shot = true;
+            }
+        }
+        expect(shot).toBe(true);
+        expect(at()).toEqual(INNER);
+        expect(self().skills.getLevel('hitpoints')).toBe(before);
+        await time.advance(6);
+        missile(1);
+        await time.advance(3);
+        expect(self().skills.getLevel('hitpoints')).toBe(before - 7);
     });
 
     it('holds a player who fails, with no experience', async () => {
