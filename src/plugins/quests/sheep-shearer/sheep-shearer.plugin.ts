@@ -286,9 +286,11 @@ const questUnderWay: npcInteractionActionHandler = async ({ player, npc }) => {
     const stage = player.getQuest(QUEST_ID).progress as number;
     const { tree: wool, completes } = shearingTalk(player, stage);
 
-    // Once The Thing has been met, the player has news for Fred (2009scape: "I'm back!" or the news)
+    // Once The Thing has been met, the player has news for Fred: Lost City 377's fred_progressed, whose "I'm back!" is on a
+    // video of July 2007 (gJkcYE-6luc)
     const conversation: DialogueTree = sawTheThing(player)
         ? [
+              fred => [Emote.ANGRY, `What are you doing on my land?`],
               options => [
                   `I'm back!`,
                   [player => [Emote.HAPPY, `I'm back!`], ...wool],

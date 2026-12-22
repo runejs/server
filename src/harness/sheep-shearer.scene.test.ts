@@ -199,6 +199,7 @@ describe('Sheep Shearer', () => {
         });
 
         it('gives the player something to tell Fred, who does not believe them', () => {
+            expect(told).toContain('What are you doing on my land?');
             expect(told).toContain("Well ... it's just two Penguins; Penguins disguised as a sheep.");
             expect(told).toContain('Have you been out in the sun too long?');
         });
