@@ -22,7 +22,8 @@ describe('the Mage of Zamorak in the Wilderness', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 67 });
-        scene.placePlayer({ at: { x: 3107, y: 3553 }, skills: { prayer: 60 } });
+        // The Abyss's creatures set on whoever arrives: the player has to live through the visits
+        scene.placePlayer({ at: { x: 3107, y: 3553 }, skills: { prayer: 60, hitpoints: 99, defence: 99 } });
         // Nothing spawns him until Enter the Abyss is built, as his talk and his shop are that miniquest's
         await scene.spawnNpc('rs:unnamed_2257', { x: 3107, y: 3555 }, 'SOUTH', { respawn: false });
         ({ player, time } = await scene.begin());
@@ -86,8 +87,10 @@ describe('the Mage of Zamorak in the Wilderness', () => {
     it('shows the same layout after logging out and in', async () => {
         await time.advance(4);
         const layout = self().savedMetadata.abyssLayout;
+        expect(self().position.y).toBeGreaterThan(4800);
         await scene.relog(time);
         await time.advance(3);
+        expect(self().position.y).toBeGreaterThan(4800);
         expect(self().savedMetadata.abyssLayout).toBe(layout);
         expect(layoutIn((await player.varp(491)).value)).toBe(layout);
     });
