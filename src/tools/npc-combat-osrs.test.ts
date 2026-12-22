@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
-import { type MonsterRow, importOsrsCombat } from './npc-combat-osrs';
+import { type MonsterRow, importOsrsCombat, withRangedDefence } from './npc-combat-osrs';
 
 /**
  * The OSRS wiki combat import on a small world: matched by name and level, refused where the wiki is ambiguous or the
@@ -84,6 +84,15 @@ describe('npcs:combat-osrs', () => {
             animations: { attack: 284, defend: 285, death: 287 },
             combat: { type: 'melee', attack_type: 'crush', aggressive: true, aggression_radius: 1 },
         });
+    });
+
+    it('gives a row the one ranged defence its ids had before the wiki split it, and leaves one the table disagrees on', () => {
+        const table = '# a comment\nosrs_id\tname\tdranged\n5\tTroll\t200\n6\tTroll\t200\n7\tTroll\t0\n';
+        const ranged = (id: string[]) => withRangedDefence([row('Troll', 69, { id })], table)[0].range_defence_bonus;
+        expect(ranged(['5', '6'])).toBe(200);
+        expect(ranged(['7'])).toBe(0);
+        expect(ranged(['5', '7'])).toBeUndefined();
+        expect(ranged(['8'])).toBeUndefined();
     });
 
     it('lists a name and level that gave one fight to NPCs with different models', () => {

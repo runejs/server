@@ -7,7 +7,7 @@ import { OSRS_NAMES } from './slayer-levels';
 
 /**
  * `npm run npcs:combat-osrs -- --wiki <snapshot.json> [--fetch] --2004scape <Server/data/src> --sounds <2327-sound.txt>
- * [--npcs377 <npc.pack> --npcs-osrs <2327-npc.txt> --sequences <2327-seq.txt>] [--write] [--hand]`: gives the NPCs that offer Attack but have no combat, and that 2004scape does not have (they
+ * [--npcs377 <npc.pack> --npcs-osrs <2327-npc.txt> --sequences <2327-seq.txt>] [--ranged <osrsbox_2021_defence_ranged.tsv>] [--write] [--hand]`: gives the NPCs that offer Attack but have no combat, and that 2004scape does not have (they
  * came after it), their combat from the OSRS wiki's monster infoboxes (the `infobox_monster` bucket).
  *
  * - OSRS renumbered the NPCs, so its ids are not ours: a config is matched by name and combat level together, and
@@ -24,6 +24,9 @@ import { OSRS_NAMES } from './slayer-levels';
  *   City 377's npc.pack) is its name in OSRS too, whose id picks the wiki's row, and it fights with the looks named there.
  * - Aggressive NPCs hunt within one tile, 2004scape's most common hunt range: the wiki does not give one.
  *   UNVERIFIED (CB-2): that range is ours for every NPC imported here. Recordings of each would settle it.
+ * - The bucket lost its one ranged defence when the wiki split it into light, standard and heavy (2024), so a snapshot
+ *   from after that has none and every NPC would defend ranged at 0. `--ranged` reads the single value 2006 had from
+ *   research's table of the wiki as of September 2021 (research/captures/configs, needs-source NS-62), by OSRS id.
  * - No drops: the infobox has none; drop tables are their own follow-up.
  *
  * `--fetch` downloads the bucket into the snapshot first (it is not committed); without it the snapshot is read.
@@ -101,6 +104,26 @@ export const fetchMonsters = async (): Promise<MonsterRow[]> => {
             return rows;
         }
     }
+};
+
+/**
+ * The rows with the ranged defence they had before the wiki split it, from a table of OSRS ids (`osrs_id` and `dranged`
+ * columns, tab separated, `#` lines skipped). A row whose ids the table does not have, or gives different values, is
+ * left as it was.
+ */
+export const withRangedDefence = (rows: MonsterRow[], table: string): MonsterRow[] => {
+    const [header, ...lines] = table.split('\n').filter(line => line && !line.startsWith('#'));
+    const columns = header.split('\t');
+    const id = columns.indexOf('osrs_id');
+    const ranged = columns.indexOf('dranged');
+    if (id < 0 || ranged < 0) {
+        throw new Error('The ranged defence table needs the columns osrs_id and dranged');
+    }
+    const byId = new Map(lines.map(line => line.split('\t')).map(cells => [cells[id], Number(cells[ranged])]));
+    return rows.map(row => {
+        const values = new Set((row.id ?? []).flatMap(each => byId.get(each) ?? []));
+        return values.size === 1 ? { ...row, range_defence_bonus: [...values][0] } : row;
+    });
 };
 
 /** The parts of a row a fight depends on, to tell agreeing rows from disagreeing ones. */
@@ -1649,7 +1672,7 @@ if (require.main === module) {
     const [npcs377, npcsOsrs, sequences] = [arg('npcs377'), arg('npcs-osrs'), arg('sequences')];
     if (!wiki || !source || !soundNames) {
         process.stderr.write(
-            'Usage: npcs:combat-osrs -- --wiki <snapshot.json> [--fetch] --2004scape <Server/data/src> --sounds <2327-sound.txt> [--npcs377 <npc.pack> --npcs-osrs <2327-npc.txt> --sequences <2327-seq.txt>] [--write] [--hand]\n',
+            'Usage: npcs:combat-osrs -- --wiki <snapshot.json> [--fetch] --2004scape <Server/data/src> --sounds <2327-sound.txt> [--npcs377 <npc.pack> --npcs-osrs <2327-npc.txt> --sequences <2327-seq.txt>] [--ranged <table.tsv>] [--write] [--hand]\n',
         );
         process.exit(1);
     }
@@ -1657,7 +1680,9 @@ if (require.main === module) {
         if (process.argv.includes('--fetch') || !existsSync(wiki)) {
             writeFileSync(wiki, `${JSON.stringify(await fetchMonsters())}\n`);
         }
-        const monsters = JSON.parse(readFileSync(wiki, 'utf8')) as MonsterRow[];
+        const rows = JSON.parse(readFileSync(wiki, 'utf8')) as MonsterRow[];
+        const ranged = arg('ranged');
+        const monsters = ranged ? withRangedDefence(rows, readFileSync(ranged, 'utf8')) : rows;
         const report = importOsrsCombat(
             {
                 source,

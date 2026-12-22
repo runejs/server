@@ -35,7 +35,8 @@
             "stab": 17,
             "slash": 15,
             "crush": 19,
-            "magic": -3
+            "magic": -3,
+            "ranged": 19
         },
         "animations": {
             "attack": 422,
@@ -90,7 +91,8 @@
             "stab": 17,
             "slash": 15,
             "crush": 19,
-            "magic": -3
+            "magic": -3,
+            "ranged": 19
         },
         "animations": {
             "attack": 422,
@@ -145,7 +147,8 @@
             "stab": 17,
             "slash": 15,
             "crush": 19,
-            "magic": -3
+            "magic": -3,
+            "ranged": 19
         },
         "animations": {
             "attack": 422,

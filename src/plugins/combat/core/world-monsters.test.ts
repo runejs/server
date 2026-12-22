@@ -254,6 +254,18 @@ describe("the members' monsters", () => {
     });
 });
 
+/**
+ * Today's wiki splits the ranged defence 2006 had into three, so an import without `--ranged` leaves it out, and the monster
+ * defends at 0 without a word.
+ */
+it('has a ranged defence for every monster imported, or says that no source has one', () => {
+    const silent = Object.keys(all).filter(key => {
+        const { combat, extends: preset, defensive_stats, ___unverified: mark } = all[key] as NpcServerConfig & { ___unverified?: string };
+        return combat && !preset && defensive_stats?.ranged === undefined && !mark?.includes('NS-62');
+    });
+    expect(silent).toEqual([]);
+});
+
 /** The OSRS wiki: "Dark beasts do not follow tolerance rules". */
 it('has the dark beast never get used to a player, and cast only where it cannot bite', () => {
     const { combat } = configOf('rs:dark_beast');
