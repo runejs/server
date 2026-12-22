@@ -9,8 +9,8 @@ import type { Position } from '@engine/world/position';
  * ProfessorOddensteinPlugin, ErnestDialogue) with the OSRS wiki's transcript where 2009scape folds branches together;
  * the logic, moods and the lever maze's truth table are 2004scape's quest_haunted.
  *
- * The stages are 2004scape's `haunted` varp (quest_haunted.constant); the 435 cache's Jagex names call varp 32
- * `haunted` too, but nothing in this cache's configs reads it, so it is not sent.
+ * The stages are 2004scape's `haunted` varp (quest_haunted.constant), 3 when it is done, which the 435 cache reads as
+ * varp 32: the chicken in Oddenstein's room is multi-NPC 3290, a chicken (288) at 0 to 2 and nothing from 3 on.
  */
 export const QUEST_ID = 'rs:ernest_the_chicken';
 
@@ -19,6 +19,10 @@ export const Stage = {
     started: 1,
     spokenToOddenstein: 2,
 } as const;
+
+/** Jagex's `haunted`, and its value once the quest is done. */
+const STAGE_VARP = 32;
+const COMPLETE = 3;
 
 export const PRESSURE_GAUGE = 'rs:pressure_gauge';
 export const FISH_FOOD = 'rs:fish_food';
@@ -98,7 +102,10 @@ export const fountainPoisoned = (player: Player): boolean => player.getQuest(QUE
 
 /** Draynor Manor's interdimensional rift (11355, 11354 when set). */
 const RIFT_VARBIT = 1766;
-/** Each lever up or down (varp 33), each maze door shut or open by them (varp 668), and the rift. */
+/**
+ * The quest's stage (varp 32), which shows the chicken or not, each lever up or down (varp 33), each maze door shut or open by
+ * them (varp 668), and the rift.
+ */
 export const ernestVarps: QuestVarps = quest => {
     const levers = leversOf(quest);
     const values: QuestVarpValue[] = LEVERS.map((lever, bit) => ({ varbit: LEVER_VARBIT + bit, value: isDown(levers, lever) ? 1 : 0 }));
@@ -107,5 +114,6 @@ export const ernestVarps: QuestVarps = quest => {
     }
     // The rift in his portal machine, seen and entered once Ernest is himself again (2009scape sets it with the quest)
     values.push({ varbit: RIFT_VARBIT, value: quest.complete ? 1 : 0 });
+    values.push({ varp: STAGE_VARP, value: quest.complete ? COMPLETE : Number(quest.progress) });
     return values;
 };
