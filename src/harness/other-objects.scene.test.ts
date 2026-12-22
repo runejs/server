@@ -116,7 +116,7 @@ describe('a Wilderness obelisk', () => {
 
     it('leaves behind whoever stands off the pad, and whoever is teleblocked', () => {
         expect(stayed).toEqual({ x: CENTRE.x + STONE_REACH + 3, y: CENTRE.y });
-        expect(refused).toContain('A magical force stops you from teleporting.');
+        expect(refused).toContain('A teleport block has been cast on you.');
         expect(self().position).toMatchObject(CENTRE);
     });
 });
@@ -148,7 +148,7 @@ describe('objects one of a kind', () => {
 
     it("sells rotten tomatoes from the crates: the Veg Stall's by Varrock's pillory, Fadli's at the Duel Arena", async () => {
         await clickObject(player, time, 6839, 'Buy', 4);
-        expect(await shopTitle()).toContain("Pelters' Veg Stall");
+        expect(await shopTitle()).toContain("Pelter's Veg Stall");
         self().interfaceState.closeAllSlots();
         await standAt(3382, 3267);
         await clickObject(player, time, 3195, 'Buy', 4);
