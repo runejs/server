@@ -137,6 +137,24 @@ export const doors: DoorConfig[] = [
         hinge: 'RIGHT',
     },
     {
+        // Yanille's western houses', single and double
+        // UNVERIFIED (CW-39): their swing and sound, the ordinary door's, as no recording or script of theirs is known. A
+        // recording of one opening would settle it
+        closed: 17089,
+        open: 17090,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 17091,
+        open: 17092,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 17093,
+        open: 17094,
+        hinge: 'RIGHT',
+    },
+    {
         // The doors of Lumbridge Castle's dining room, from the kitchen and from the hall: Recipe for Disaster's look-alikes of
         // the ordinary doors that stood there before it (Lost City 289's map; hundred_lumbridge_door and its doubledoorl and r)
         // UNVERIFIED (CW-34): that they opened as those did for a player who had not begun that quest. What a click did then is
@@ -439,6 +457,8 @@ export default {
                 'rs:object/2998',
                 'rs:object/4247',
                 'rs:object/4248',
+                'rs:object/17089',
+                'rs:object/17090',
                 'rs:object/12348',
                 'rs:object/11616',
                 'rs:object/11617',
