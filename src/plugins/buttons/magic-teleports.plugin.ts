@@ -149,14 +149,18 @@ const TeleportQuest: Record<number, QuestLock> = {
     },
 };
 
-/** Why a quest keeps the spell from the player, or undefined when none does. */
-const questRefusal = (player: Player, spell: Teleports): string | undefined => {
+/** Whether a quest keeps the place a spell goes to from the player, by the spell or by its tablet. */
+export const teleportQuestLocked = (player: Player, spell: Teleports): boolean => {
     const lock = TeleportQuest[spell];
     if (!lock || (!lock.strands && !findQuest(lock.quest))) {
-        return undefined;
+        return false;
     }
-    return questStageReached(questProgressOf(player, lock.quest), 'complete') ? undefined : lock.refusal;
+    return !questStageReached(questProgressOf(player, lock.quest), 'complete');
 };
+
+/** Why a quest keeps the spell from the player, or undefined when none does. */
+const questRefusal = (player: Player, spell: Teleports): string | undefined =>
+    teleportQuestLocked(player, spell) ? TeleportQuest[spell].refusal : undefined;
 
 const TeleportXP: Record<number, number> = {
     [Teleports.Varrock]: 35,
