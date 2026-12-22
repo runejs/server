@@ -1,5 +1,6 @@
 import { findShop, widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
+import * as rng from '@engine/util/rng';
 import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -217,5 +218,34 @@ describe('the Shantay Pass', () => {
         await player.click(`npc:${shantay.worldIndex}`, 'Buy-pass');
         expect(await readOn()).toContain("Sorry friend, you'll need more inventory space to buy a pass.");
         expect(count('rs:coins')).toBe(50);
+    });
+
+    it('drops his paper only in a talk open ten ticks, and then one time in 128', async () => {
+        await stand(new Position(3302, 3121, 0));
+        const { randomBetween } = jest.requireActual<typeof rng>('@engine/util/rng');
+        const rolls: number[] = [];
+        const roll = jest.spyOn(rng, 'randomBetween').mockImplementation((low, high) => {
+            if (low === 1 && high === 128) {
+                rolls.push(scene.world.currentTick);
+                return 1;
+            }
+            return randomBetween(low, high);
+        });
+        const shantay = `npc:${scene.world.findNpcsByKey('rs:shantay')[0].worldIndex}`;
+        try {
+            // Closed at once: no roll
+            await player.click(shantay, 'Talk-to');
+            await time.advance(3);
+            self().interfaceState.closeAllSlots();
+            await time.advance(12);
+            expect(rolls).toEqual([]);
+            await player.click(shantay, 'Talk-to');
+            await time.advance(14);
+            expect(rolls).toHaveLength(1);
+            expect(said()).toEqual(["Something drops out of Shantay's pocket onto the floor.", 'It looks like a piece of paper.']);
+        } finally {
+            roll.mockRestore();
+            self().interfaceState.closeAllSlots();
+        }
     });
 });

@@ -94,6 +94,8 @@ const ALWAYS = { low: 256, high: 256 };
 const FALLS_EVERY_TIME = 1;
 const FALLS_ONE_IN_EIGHT = 1 / 8;
 
+// UNVERIFIED (MF-27): 3033, 3034, 14308 and 14309 here, and 3035 and 5902-5904 below, are named as trees and offer a chop, but no
+// source says how they behave or what stump they leave: they are taken for ordinary ones.
 /**
  * Standing tree object id to the stump that replaces it. Farming-patch trees share these names but are grown and
  * cleared by the Farming skill, so they are not here.
@@ -294,6 +296,8 @@ export const TREES: readonly Tree[] = [
 /** The machete's cache item id; matches `rs:machete` in data/config. */
 export const MACHETE_ITEM = 975;
 
+// UNVERIFIED (MF-26): which of these are light, medium (20) or dense (35) jungle is not known, so all are light. A 2005-07
+// video of the jungle, or OSRS's ids for it, would settle it.
 /**
  * Karamja jungle, cut with a machete for Woodcutting experience and nothing else. The cache does not say which
  * jungle objects were light, medium or dense, so all of it is treated as light jungle (level 10, 32 xp). Jungle
