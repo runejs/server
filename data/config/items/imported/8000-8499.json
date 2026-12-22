@@ -1,5 +1,6 @@
 {
     "rs:isafdar_painting": {
+        "tradable": false,
         "cache": {
             "name": "Isafdar painting",
             "value": 2000,
@@ -15,6 +16,7 @@
         }
     },
     "rs:karamja_painting": {
+        "tradable": false,
         "cache": {
             "name": "Karamja painting",
             "value": 2000,
@@ -30,6 +32,7 @@
         }
     },
     "rs:lumbridge_painting": {
+        "tradable": false,
         "cache": {
             "name": "Lumbridge painting",
             "value": 2000,
@@ -45,6 +48,7 @@
         }
     },
     "rs:morytania_painting": {
+        "tradable": false,
         "cache": {
             "name": "Morytania painting",
             "value": 2000,
@@ -60,6 +64,7 @@
         }
     },
     "rs:small_map": {
+        "tradable": false,
         "cache": {
             "name": "Small map",
             "value": 1000,
@@ -75,6 +80,7 @@
         }
     },
     "rs:medium_map": {
+        "tradable": false,
         "cache": {
             "name": "Medium map",
             "value": 1000,
@@ -90,6 +96,7 @@
         }
     },
     "rs:large_map": {
+        "tradable": false,
         "cache": {
             "name": "Large map",
             "value": 1000,
@@ -105,6 +112,7 @@
         }
     },
     "rs:varrock_teleport": {
+        "tradable": true,
         "cache": {
             "name": "Varrock teleport",
             "stackable": true,
@@ -125,6 +133,7 @@
         }
     },
     "rs:lumbridge_teleport": {
+        "tradable": true,
         "cache": {
             "name": "Lumbridge teleport",
             "stackable": true,
@@ -145,6 +154,7 @@
         }
     },
     "rs:falador_teleport": {
+        "tradable": true,
         "cache": {
             "name": "Falador teleport",
             "stackable": true,
@@ -165,6 +175,7 @@
         }
     },
     "rs:camelot_teleport": {
+        "tradable": true,
         "cache": {
             "name": "Camelot teleport",
             "stackable": true,
@@ -185,6 +196,7 @@
         }
     },
     "rs:ardougne_teleport": {
+        "tradable": true,
         "cache": {
             "name": "Ardougne teleport",
             "stackable": true,
@@ -205,6 +217,7 @@
         }
     },
     "rs:watchtower_t_port": {
+        "tradable": true,
         "cache": {
             "name": "Watchtower t'port",
             "stackable": true,
@@ -225,6 +238,7 @@
         }
     },
     "rs:teleport_to_house": {
+        "tradable": true,
         "cache": {
             "name": "Teleport to house",
             "stackable": true,
@@ -245,6 +259,7 @@
         }
     },
     "rs:bones_to_bananas": {
+        "tradable": true,
         "cache": {
             "name": "Bones to bananas",
             "stackable": true,
@@ -265,6 +280,7 @@
         }
     },
     "rs:bones_to_peaches:8015": {
+        "tradable": true,
         "cache": {
             "name": "Bones to peaches",
             "stackable": true,
@@ -285,6 +301,7 @@
         }
     },
     "rs:enchant_sapphire": {
+        "tradable": true,
         "cache": {
             "name": "Enchant sapphire",
             "stackable": true,
@@ -305,6 +322,7 @@
         }
     },
     "rs:enchant_emerald": {
+        "tradable": true,
         "cache": {
             "name": "Enchant emerald",
             "stackable": true,
@@ -325,6 +343,7 @@
         }
     },
     "rs:enchant_ruby": {
+        "tradable": true,
         "cache": {
             "name": "Enchant ruby",
             "stackable": true,
@@ -345,6 +364,7 @@
         }
     },
     "rs:enchant_diamond": {
+        "tradable": true,
         "cache": {
             "name": "Enchant diamond",
             "stackable": true,
@@ -365,6 +385,7 @@
         }
     },
     "rs:enchant_dragonstn": {
+        "tradable": true,
         "cache": {
             "name": "Enchant dragonstn.",
             "stackable": true,
@@ -385,6 +406,7 @@
         }
     },
     "rs:enchant_onyx": {
+        "tradable": true,
         "cache": {
             "name": "Enchant onyx",
             "stackable": true,
@@ -405,6 +427,7 @@
         }
     },
     "rs:telekinetic_grab": {
+        "tradable": true,
         "cache": {
             "name": "Telekinetic grab",
             "stackable": true,
@@ -425,6 +448,7 @@
         }
     },
     "rs:boxing_ring": {
+        "tradable": false,
         "cache": {
             "name": "Boxing ring",
             "model": {
@@ -438,6 +462,7 @@
         }
     },
     "rs:fencing_ring": {
+        "tradable": false,
         "cache": {
             "name": "Fencing ring",
             "model": {
@@ -451,6 +476,7 @@
         }
     },
     "rs:combat_ring": {
+        "tradable": false,
         "cache": {
             "name": "Combat ring",
             "model": {
@@ -464,6 +490,7 @@
         }
     },
     "rs:ranging_pedestals": {
+        "tradable": false,
         "cache": {
             "name": "Ranging pedestals",
             "model": {
@@ -477,6 +504,7 @@
         }
     },
     "rs:balance_beam": {
+        "tradable": false,
         "cache": {
             "name": "Balance beam",
             "model": {
@@ -490,6 +518,7 @@
         }
     },
     "rs:glove_rack": {
+        "tradable": false,
         "cache": {
             "name": "Glove rack",
             "model": {
@@ -503,6 +532,7 @@
         }
     },
     "rs:weapons_rack": {
+        "tradable": false,
         "cache": {
             "name": "Weapons rack",
             "model": {
@@ -516,6 +546,7 @@
         }
     },
     "rs:extra_weapons_rack": {
+        "tradable": false,
         "cache": {
             "name": "Extra weapons rack",
             "model": {
@@ -529,6 +560,7 @@
         }
     },
     "rs:wooden_bed": {
+        "tradable": false,
         "cache": {
             "name": "Wooden bed",
             "model": {
@@ -542,6 +574,7 @@
         }
     },
     "rs:oak_bed": {
+        "tradable": false,
         "cache": {
             "name": "Oak bed",
             "model": {
@@ -555,6 +588,7 @@
         }
     },
     "rs:large_oak_bed": {
+        "tradable": false,
         "cache": {
             "name": "Large oak bed",
             "model": {
@@ -568,6 +602,7 @@
         }
     },
     "rs:teak_bed": {
+        "tradable": false,
         "cache": {
             "name": "Teak bed",
             "model": {
@@ -581,6 +616,7 @@
         }
     },
     "rs:large_teak_bed": {
+        "tradable": false,
         "cache": {
             "name": "Large teak bed",
             "model": {
@@ -594,6 +630,7 @@
         }
     },
     "rs:4_poster": {
+        "tradable": false,
         "cache": {
             "name": "4-poster",
             "model": {
@@ -607,6 +644,7 @@
         }
     },
     "rs:gilded_4_poster": {
+        "tradable": false,
         "cache": {
             "name": "Gilded 4-poster",
             "model": {
@@ -620,6 +658,7 @@
         }
     },
     "rs:shoe_box": {
+        "tradable": false,
         "cache": {
             "name": "Shoe box",
             "model": {
@@ -631,6 +670,7 @@
         }
     },
     "rs:oak_drawers": {
+        "tradable": false,
         "cache": {
             "name": "Oak drawers",
             "model": {
@@ -642,6 +682,7 @@
         }
     },
     "rs:oak_wardrobe": {
+        "tradable": false,
         "cache": {
             "name": "Oak wardrobe",
             "model": {
@@ -653,6 +694,7 @@
         }
     },
     "rs:teak_drawers": {
+        "tradable": false,
         "cache": {
             "name": "Teak drawers",
             "model": {
@@ -664,6 +706,7 @@
         }
     },
     "rs:teak_wardrobe": {
+        "tradable": false,
         "cache": {
             "name": "Teak wardrobe",
             "model": {
@@ -675,6 +718,7 @@
         }
     },
     "rs:mahogany_drobe": {
+        "tradable": false,
         "cache": {
             "name": "Mahogany 'drobe",
             "model": {
@@ -687,6 +731,7 @@
         }
     },
     "rs:gilded_wardrobe": {
+        "tradable": false,
         "cache": {
             "name": "Gilded wardrobe",
             "model": {
@@ -699,6 +744,7 @@
         }
     },
     "rs:shaving_stand": {
+        "tradable": false,
         "cache": {
             "name": "Shaving stand",
             "model": {
@@ -712,6 +758,7 @@
         }
     },
     "rs:oak_shaving_stand": {
+        "tradable": false,
         "cache": {
             "name": "Oak shaving stand",
             "model": {
@@ -725,6 +772,7 @@
         }
     },
     "rs:oak_dresser": {
+        "tradable": false,
         "cache": {
             "name": "Oak dresser",
             "model": {
@@ -738,6 +786,7 @@
         }
     },
     "rs:teak_dresser": {
+        "tradable": false,
         "cache": {
             "name": "Teak dresser",
             "model": {
@@ -751,6 +800,7 @@
         }
     },
     "rs:fancy_teak_dresser": {
+        "tradable": false,
         "cache": {
             "name": "Fancy teak dresser",
             "model": {
@@ -764,6 +814,7 @@
         }
     },
     "rs:mahogany_dresser": {
+        "tradable": false,
         "cache": {
             "name": "Mahogany dresser",
             "model": {
@@ -777,6 +828,7 @@
         }
     },
     "rs:gilded_dresser": {
+        "tradable": false,
         "cache": {
             "name": "Gilded dresser",
             "model": {
@@ -790,6 +842,7 @@
         }
     },
     "rs:oak_clock": {
+        "tradable": false,
         "cache": {
             "name": "Oak clock",
             "model": {
@@ -803,6 +856,7 @@
         }
     },
     "rs:teak_clock": {
+        "tradable": false,
         "cache": {
             "name": "Teak clock",
             "model": {
@@ -816,6 +870,7 @@
         }
     },
     "rs:gilded_clock": {
+        "tradable": false,
         "cache": {
             "name": "Gilded clock",
             "model": {
@@ -829,6 +884,7 @@
         }
     },
     "rs:saradomin_symbol": {
+        "tradable": false,
         "cache": {
             "name": "Saradomin symbol",
             "model": {
@@ -842,6 +898,7 @@
         }
     },
     "rs:zamorak_symbol": {
+        "tradable": false,
         "cache": {
             "name": "Zamorak symbol",
             "model": {
@@ -855,6 +912,7 @@
         }
     },
     "rs:guthix_symbol": {
+        "tradable": false,
         "cache": {
             "name": "Guthix symbol",
             "model": {
@@ -868,6 +926,7 @@
         }
     },
     "rs:saradomin_icon": {
+        "tradable": false,
         "cache": {
             "name": "Saradomin icon",
             "model": {
@@ -881,6 +940,7 @@
         }
     },
     "rs:zamorak_icon": {
+        "tradable": false,
         "cache": {
             "name": "Zamorak icon",
             "model": {
@@ -894,6 +954,7 @@
         }
     },
     "rs:guthix_icon": {
+        "tradable": false,
         "cache": {
             "name": "Guthix icon",
             "model": {
@@ -903,6 +964,7 @@
         }
     },
     "rs:icon_of_bob": {
+        "tradable": false,
         "cache": {
             "name": "Icon of bob",
             "model": {
@@ -912,6 +974,7 @@
         }
     },
     "rs:oak_altar": {
+        "tradable": false,
         "cache": {
             "name": "Oak altar",
             "model": {
@@ -924,6 +987,7 @@
         }
     },
     "rs:teak_altar": {
+        "tradable": false,
         "cache": {
             "name": "Teak altar",
             "model": {
@@ -936,6 +1000,7 @@
         }
     },
     "rs:cloth_covered_altar": {
+        "tradable": false,
         "cache": {
             "name": "Cloth covered altar",
             "model": {
@@ -948,6 +1013,7 @@
         }
     },
     "rs:mahogany_altar": {
+        "tradable": false,
         "cache": {
             "name": "Mahogany altar",
             "model": {
@@ -960,6 +1026,7 @@
         }
     },
     "rs:limestone_altar": {
+        "tradable": false,
         "cache": {
             "name": "Limestone altar",
             "model": {
@@ -972,6 +1039,7 @@
         }
     },
     "rs:marble_altar": {
+        "tradable": false,
         "cache": {
             "name": "Marble altar",
             "model": {
@@ -984,6 +1052,7 @@
         }
     },
     "rs:gilded_altar": {
+        "tradable": false,
         "cache": {
             "name": "Gilded altar",
             "model": {
@@ -996,6 +1065,7 @@
         }
     },
     "rs:wooden_torches": {
+        "tradable": false,
         "cache": {
             "name": "Wooden torches",
             "model": {
@@ -1007,6 +1077,7 @@
         }
     },
     "rs:steel_torches": {
+        "tradable": false,
         "cache": {
             "name": "Steel torches",
             "model": {
@@ -1018,6 +1089,7 @@
         }
     },
     "rs:steel_candlesticks": {
+        "tradable": false,
         "cache": {
             "name": "Steel candlesticks",
             "model": {
@@ -1029,6 +1101,7 @@
         }
     },
     "rs:gold_candlesticks": {
+        "tradable": false,
         "cache": {
             "name": "Gold candlesticks",
             "model": {
@@ -1040,6 +1113,7 @@
         }
     },
     "rs:incense_burners": {
+        "tradable": false,
         "cache": {
             "name": "Incense burners",
             "model": {
@@ -1051,6 +1125,7 @@
         }
     },
     "rs:mahogany_burners": {
+        "tradable": false,
         "cache": {
             "name": "Mahogany burners",
             "model": {
@@ -1062,6 +1137,7 @@
         }
     },
     "rs:marble_burners": {
+        "tradable": false,
         "cache": {
             "name": "Marble burners",
             "model": {
@@ -1073,6 +1149,7 @@
         }
     },
     "rs:shuttered_window": {
+        "tradable": false,
         "cache": {
             "name": "Shuttered window",
             "model": {
@@ -1085,6 +1162,7 @@
         }
     },
     "rs:decorative_window": {
+        "tradable": false,
         "cache": {
             "name": "Decorative window",
             "model": {
@@ -1097,6 +1175,7 @@
         }
     },
     "rs:stained_glass": {
+        "tradable": false,
         "cache": {
             "name": "Stained glass",
             "model": {
@@ -1109,6 +1188,7 @@
         }
     },
     "rs:windchimes": {
+        "tradable": false,
         "cache": {
             "name": "Windchimes",
             "model": {
@@ -1121,6 +1201,7 @@
         }
     },
     "rs:bells": {
+        "tradable": false,
         "cache": {
             "name": "Bells",
             "model": {
@@ -1133,6 +1214,7 @@
         }
     },
     "rs:organ": {
+        "tradable": false,
         "cache": {
             "name": "Organ",
             "model": {
@@ -1145,6 +1227,7 @@
         }
     },
     "rs:small_statues": {
+        "tradable": false,
         "cache": {
             "name": "Small statues",
             "model": {
@@ -1157,6 +1240,7 @@
         }
     },
     "rs:medium_statues": {
+        "tradable": false,
         "cache": {
             "name": "Medium statues",
             "model": {
@@ -1169,6 +1253,7 @@
         }
     },
     "rs:large_statues": {
+        "tradable": false,
         "cache": {
             "name": "Large statues",
             "model": {
@@ -1181,6 +1266,7 @@
         }
     },
     "rs:suit_of_armour": {
+        "tradable": false,
         "cache": {
             "name": "Suit of armour",
             "model": {
@@ -1204,6 +1290,7 @@
         }
     },
     "rs:small_portrait": {
+        "tradable": false,
         "cache": {
             "name": "Small portrait",
             "model": {
@@ -1221,6 +1308,7 @@
         }
     },
     "rs:minor_head": {
+        "tradable": false,
         "cache": {
             "name": "Minor head",
             "model": {
@@ -1234,6 +1322,7 @@
         }
     },
     "rs:medium_head": {
+        "tradable": false,
         "cache": {
             "name": "Medium head",
             "model": {
@@ -1247,6 +1336,7 @@
         }
     },
     "rs:major_head": {
+        "tradable": false,
         "cache": {
             "name": "Major head",
             "model": {
@@ -1266,6 +1356,7 @@
         }
     },
     "rs:mounted_sword": {
+        "tradable": false,
         "cache": {
             "name": "Mounted sword",
             "model": {
@@ -1279,6 +1370,7 @@
         }
     },
     "rs:small_landscape": {
+        "tradable": false,
         "cache": {
             "name": "Small landscape",
             "model": {
@@ -1296,6 +1388,7 @@
         }
     },
     "rs:guild_trophy": {
+        "tradable": false,
         "cache": {
             "name": "Guild trophy",
             "model": {
@@ -1309,6 +1402,7 @@
         }
     },
     "rs:large_portrait": {
+        "tradable": false,
         "cache": {
             "name": "Large portrait",
             "model": {
@@ -1326,6 +1420,7 @@
         }
     },
     "rs:large_landscape": {
+        "tradable": false,
         "cache": {
             "name": "Large landscape",
             "model": {
@@ -1343,6 +1438,7 @@
         }
     },
     "rs:rune_display_case": {
+        "tradable": false,
         "cache": {
             "name": "Rune display case",
             "model": {
@@ -1356,6 +1452,7 @@
         }
     },
     "rs:low_level_plants": {
+        "tradable": false,
         "cache": {
             "name": "Low-level plants",
             "model": {
@@ -1369,6 +1466,7 @@
         }
     },
     "rs:mid_level_plants": {
+        "tradable": false,
         "cache": {
             "name": "Mid-level plants",
             "model": {
@@ -1382,6 +1480,7 @@
         }
     },
     "rs:high_level_plants": {
+        "tradable": false,
         "cache": {
             "name": "High-level plants",
             "model": {
@@ -1395,6 +1494,7 @@
         }
     },
     "rs:rope_bell_pull": {
+        "tradable": false,
         "cache": {
             "name": "Rope bell-pull",
             "model": {
@@ -1408,6 +1508,7 @@
         }
     },
     "rs:bell_pull": {
+        "tradable": false,
         "cache": {
             "name": "Bell-pull",
             "model": {
@@ -1421,6 +1522,7 @@
         }
     },
     "rs:posh_bell_pull": {
+        "tradable": false,
         "cache": {
             "name": "Posh bell-pull",
             "model": {
@@ -1434,6 +1536,7 @@
         }
     },
     "rs:oak_decoration": {
+        "tradable": false,
         "cache": {
             "name": "Oak decoration",
             "model": {
@@ -1446,6 +1549,7 @@
         }
     },
     "rs:teak_decoration": {
+        "tradable": false,
         "cache": {
             "name": "Teak decoration",
             "model": {
@@ -1458,6 +1562,7 @@
         }
     },
     "rs:gilded_decoration": {
+        "tradable": false,
         "cache": {
             "name": "Gilded decoration",
             "model": {
@@ -1471,6 +1576,7 @@
         }
     },
     "rs:round_shield": {
+        "tradable": false,
         "cache": {
             "name": "Round shield",
             "model": {
@@ -1487,6 +1593,7 @@
         }
     },
     "rs:square_shield": {
+        "tradable": false,
         "cache": {
             "name": "Square shield",
             "model": {
@@ -1503,6 +1610,7 @@
         }
     },
     "rs:kite_shield": {
+        "tradable": false,
         "cache": {
             "name": "Kite shield",
             "model": {
@@ -1519,6 +1627,7 @@
         }
     },
     "rs:wooden_bench": {
+        "tradable": false,
         "cache": {
             "name": "Wooden bench",
             "model": {
@@ -1532,6 +1641,7 @@
         }
     },
     "rs:oak_bench": {
+        "tradable": false,
         "cache": {
             "name": "Oak bench",
             "model": {
@@ -1545,6 +1655,7 @@
         }
     },
     "rs:carved_oak_bench": {
+        "tradable": false,
         "cache": {
             "name": "Carved oak bench",
             "model": {
@@ -1558,6 +1669,7 @@
         }
     },
     "rs:teak_dining_bench": {
+        "tradable": false,
         "cache": {
             "name": "Teak dining bench",
             "model": {
@@ -1571,6 +1683,7 @@
         }
     },
     "rs:carved_teak_bench": {
+        "tradable": false,
         "cache": {
             "name": "Carved teak bench",
             "model": {
@@ -1584,6 +1697,7 @@
         }
     },
     "rs:mahogany_bench": {
+        "tradable": false,
         "cache": {
             "name": "Mahogany bench",
             "model": {
@@ -1597,6 +1711,7 @@
         }
     },
     "rs:gilded_bench": {
+        "tradable": false,
         "cache": {
             "name": "Gilded bench",
             "model": {
@@ -1610,6 +1725,7 @@
         }
     },
     "rs:wood_dining_table": {
+        "tradable": false,
         "cache": {
             "name": "Wood dining table",
             "model": {
@@ -1622,6 +1738,7 @@
         }
     },
     "rs:oak_dining_table": {
+        "tradable": false,
         "cache": {
             "name": "Oak dining table",
             "model": {
@@ -1634,6 +1751,7 @@
         }
     },
     "rs:carved_oak_table": {
+        "tradable": false,
         "cache": {
             "name": "Carved oak table",
             "model": {
@@ -1646,6 +1764,7 @@
         }
     },
     "rs:teak_table": {
+        "tradable": false,
         "cache": {
             "name": "Teak table",
             "model": {
@@ -1658,6 +1777,7 @@
         }
     },
     "rs:carved_teak_table": {
+        "tradable": false,
         "cache": {
             "name": "Carved teak table",
             "model": {
@@ -1670,6 +1790,7 @@
         }
     },
     "rs:mahogany_table": {
+        "tradable": false,
         "cache": {
             "name": "Mahogany table",
             "model": {
@@ -1682,6 +1803,7 @@
         }
     },
     "rs:opulent_table": {
+        "tradable": false,
         "cache": {
             "name": "Opulent table",
             "model": {
@@ -1694,6 +1816,7 @@
         }
     },
     "rs:oak_door": {
+        "tradable": false,
         "cache": {
             "name": "Oak door",
             "model": {
@@ -1707,6 +1830,7 @@
         }
     },
     "rs:steel_plated_door": {
+        "tradable": false,
         "cache": {
             "name": "Steel-plated door",
             "model": {
@@ -1720,6 +1844,7 @@
         }
     },
     "rs:marble_door": {
+        "tradable": false,
         "cache": {
             "name": "Marble door",
             "model": {
@@ -1733,6 +1858,7 @@
         }
     },
     "rs:decorative_blood": {
+        "tradable": false,
         "cache": {
             "name": "Decorative blood",
             "model": {
@@ -1746,6 +1872,7 @@
         }
     },
     "rs:decorative_pipe": {
+        "tradable": false,
         "cache": {
             "name": "Decorative pipe",
             "model": {
@@ -1759,6 +1886,7 @@
         }
     },
     "rs:hanging_skeleton": {
+        "tradable": false,
         "cache": {
             "name": "Hanging skeleton",
             "model": {
@@ -1772,6 +1900,7 @@
         }
     },
     "rs:candles": {
+        "tradable": false,
         "cache": {
             "name": "Candles",
             "model": {
@@ -1785,6 +1914,7 @@
         }
     },
     "rs:torches": {
+        "tradable": false,
         "cache": {
             "name": "Torches",
             "model": {
@@ -1798,6 +1928,7 @@
         }
     },
     "rs:skull_torches": {
+        "tradable": false,
         "cache": {
             "name": "Skull torches",
             "model": {
@@ -1811,6 +1942,7 @@
         }
     },
     "rs:skeleton_guard": {
+        "tradable": false,
         "cache": {
             "name": "Skeleton guard",
             "model": {
@@ -1838,6 +1970,7 @@
         }
     },
     "rs:guard_dog": {
+        "tradable": false,
         "cache": {
             "name": "Guard dog",
             "model": {
@@ -1869,6 +2002,7 @@
         }
     },
     "rs:hobgoblin_guard": {
+        "tradable": false,
         "cache": {
             "name": "Hobgoblin guard",
             "model": {
@@ -1904,6 +2038,7 @@
         }
     },
     "rs:baby_red_dragon": {
+        "tradable": false,
         "cache": {
             "name": "Baby red dragon",
             "model": {
@@ -1935,6 +2070,7 @@
         }
     },
     "rs:huge_spider": {
+        "tradable": false,
         "cache": {
             "name": "Huge spider",
             "model": {
@@ -1958,6 +2094,7 @@
         }
     },
     "rs:troll_guard": {
+        "tradable": false,
         "cache": {
             "name": "Troll guard",
             "model": {
@@ -1971,6 +2108,7 @@
         }
     },
     "rs:hellhound": {
+        "tradable": false,
         "cache": {
             "name": "Hellhound",
             "model": {
@@ -1984,6 +2122,7 @@
         }
     },
     "rs:demon": {
+        "tradable": false,
         "cache": {
             "name": "Demon",
             "model": {
@@ -1997,6 +2136,7 @@
         }
     },
     "rs:kalphite_soldier": {
+        "tradable": false,
         "cache": {
             "name": "Kalphite soldier",
             "model": {
@@ -2010,6 +2150,7 @@
         }
     },
     "rs:tok_xil": {
+        "tradable": false,
         "cache": {
             "name": "Tok-xil",
             "model": {
@@ -2022,6 +2163,7 @@
         }
     },
     "rs:dagannoth": {
+        "tradable": false,
         "cache": {
             "name": "Dagannoth",
             "model": {
@@ -2035,6 +2177,7 @@
         }
     },
     "rs:steel_dragon": {
+        "tradable": false,
         "cache": {
             "name": "Steel dragon",
             "model": {
@@ -2048,6 +2191,7 @@
         }
     },
     "rs:spike_trap": {
+        "tradable": false,
         "cache": {
             "name": "Spike trap",
             "model": {
@@ -2061,6 +2205,7 @@
         }
     },
     "rs:man_trap": {
+        "tradable": false,
         "cache": {
             "name": "Man trap",
             "model": {
@@ -2074,6 +2219,7 @@
         }
     },
     "rs:tangle_vine": {
+        "tradable": false,
         "cache": {
             "name": "Tangle vine",
             "model": {
@@ -2087,6 +2233,7 @@
         }
     },
     "rs:marble_trap": {
+        "tradable": false,
         "cache": {
             "name": "Marble trap",
             "model": {
@@ -2100,6 +2247,7 @@
         }
     },
     "rs:teleport_trap": {
+        "tradable": false,
         "cache": {
             "name": "Teleport trap",
             "model": {
@@ -2111,6 +2259,7 @@
         }
     },
     "rs:wooden_crate": {
+        "tradable": false,
         "cache": {
             "name": "Wooden crate",
             "model": {
@@ -2122,6 +2271,7 @@
         }
     },
     "rs:oak_chest": {
+        "tradable": false,
         "cache": {
             "name": "Oak chest",
             "model": {
@@ -2133,6 +2283,7 @@
         }
     },
     "rs:teak_chest": {
+        "tradable": false,
         "cache": {
             "name": "Teak chest",
             "model": {
@@ -2144,6 +2295,7 @@
         }
     },
     "rs:mahogany_chest": {
+        "tradable": false,
         "cache": {
             "name": "Mahogany chest",
             "model": {
@@ -2155,6 +2307,7 @@
         }
     },
     "rs:magic_chest": {
+        "tradable": false,
         "cache": {
             "name": "Magic chest",
             "model": {
@@ -2166,6 +2319,7 @@
         }
     },
     "rs:clay_attack_stone": {
+        "tradable": false,
         "cache": {
             "name": "Clay attack stone",
             "model": {
@@ -2183,6 +2337,7 @@
         }
     },
     "rs:attack_stone": {
+        "tradable": false,
         "cache": {
             "name": "Attack stone",
             "model": {
@@ -2194,6 +2349,7 @@
         }
     },
     "rs:marble_att_stone": {
+        "tradable": false,
         "cache": {
             "name": "Marble att. stone",
             "model": {
@@ -2211,6 +2367,7 @@
         }
     },
     "rs:magical_balance_1": {
+        "tradable": false,
         "cache": {
             "name": "Magical balance 1",
             "model": {
@@ -2220,6 +2377,7 @@
         }
     },
     "rs:magical_balance_2": {
+        "tradable": false,
         "cache": {
             "name": "Magical balance 2",
             "model": {
@@ -2229,6 +2387,7 @@
         }
     },
     "rs:magical_balance_3": {
+        "tradable": false,
         "cache": {
             "name": "Magical balance 3",
             "model": {
@@ -2238,6 +2397,7 @@
         }
     },
     "rs:jester": {
+        "tradable": false,
         "cache": {
             "name": "Jester",
             "model": {
@@ -2250,6 +2410,7 @@
         }
     },
     "rs:treasure_hunt": {
+        "tradable": false,
         "cache": {
             "name": "Treasure hunt",
             "model": {
@@ -2263,6 +2424,7 @@
         }
     },
     "rs:hangman_game": {
+        "tradable": false,
         "cache": {
             "name": "Hangman game",
             "model": {
@@ -2275,6 +2437,7 @@
         }
     },
     "rs:hoop_and_stick": {
+        "tradable": false,
         "cache": {
             "name": "Hoop and stick",
             "model": {
@@ -2288,6 +2451,7 @@
         }
     },
     "rs:dartboard": {
+        "tradable": false,
         "cache": {
             "name": "Dartboard",
             "model": {
@@ -2299,6 +2463,7 @@
         }
     },
     "rs:archery_target": {
+        "tradable": false,
         "cache": {
             "name": "Archery target",
             "model": {
@@ -2311,6 +2476,7 @@
         }
     },
     "rs:oak_prize_chest": {
+        "tradable": false,
         "cache": {
             "name": "Oak prize chest",
             "model": {
@@ -2322,6 +2488,7 @@
         }
     },
     "rs:teak_prize_chest": {
+        "tradable": false,
         "cache": {
             "name": "Teak prize chest",
             "model": {
@@ -2333,6 +2500,7 @@
         }
     },
     "rs:mahogany_chest:8167": {
+        "tradable": false,
         "cache": {
             "name": "Mahogany chest",
             "model": {
@@ -2344,6 +2512,7 @@
         }
     },
     "rs:exit_portal": {
+        "tradable": false,
         "cache": {
             "name": "Exit portal",
             "model": {
@@ -2357,6 +2526,7 @@
         }
     },
     "rs:decorative_rock": {
+        "tradable": false,
         "cache": {
             "name": "Decorative rock",
             "model": {
@@ -2369,6 +2539,7 @@
         }
     },
     "rs:pond": {
+        "tradable": false,
         "cache": {
             "name": "Pond",
             "model": {
@@ -2380,6 +2551,7 @@
         }
     },
     "rs:imp_statue": {
+        "tradable": false,
         "cache": {
             "name": "Imp statue",
             "model": {
@@ -2391,6 +2563,7 @@
         }
     },
     "rs:dungeon_entrance": {
+        "tradable": false,
         "cache": {
             "name": "Dungeon entrance",
             "model": {
@@ -2404,6 +2577,7 @@
         }
     },
     "rs:tree": {
+        "tradable": false,
         "cache": {
             "name": "Tree",
             "model": {
@@ -2417,6 +2591,7 @@
         }
     },
     "rs:nice_tree": {
+        "tradable": false,
         "cache": {
             "name": "Nice tree",
             "model": {
@@ -2430,6 +2605,7 @@
         }
     },
     "rs:oak_tree": {
+        "tradable": false,
         "cache": {
             "name": "Oak tree",
             "model": {
@@ -2443,6 +2619,7 @@
         }
     },
     "rs:willow_tree": {
+        "tradable": false,
         "cache": {
             "name": "Willow tree",
             "model": {
@@ -2456,6 +2633,7 @@
         }
     },
     "rs:maple_tree": {
+        "tradable": false,
         "cache": {
             "name": "Maple tree",
             "model": {
@@ -2469,6 +2647,7 @@
         }
     },
     "rs:yew_tree": {
+        "tradable": false,
         "cache": {
             "name": "Yew tree",
             "model": {
@@ -2482,6 +2661,7 @@
         }
     },
     "rs:magic_tree": {
+        "tradable": false,
         "cache": {
             "name": "Magic tree",
             "model": {
@@ -2495,6 +2675,7 @@
         }
     },
     "rs:plant": {
+        "tradable": false,
         "cache": {
             "name": "Plant",
             "model": {
@@ -2508,6 +2689,7 @@
         }
     },
     "rs:small_fern": {
+        "tradable": false,
         "cache": {
             "name": "Small fern",
             "model": {
@@ -2521,6 +2703,7 @@
         }
     },
     "rs:fern": {
+        "tradable": false,
         "cache": {
             "name": "Fern",
             "model": {
@@ -2534,6 +2717,7 @@
         }
     },
     "rs:dock_leaf": {
+        "tradable": false,
         "cache": {
             "name": "Dock leaf",
             "model": {
@@ -2547,6 +2731,7 @@
         }
     },
     "rs:thistle": {
+        "tradable": false,
         "cache": {
             "name": "Thistle",
             "model": {
@@ -2560,6 +2745,7 @@
         }
     },
     "rs:reeds": {
+        "tradable": false,
         "cache": {
             "name": "Reeds",
             "model": {
@@ -2573,6 +2759,7 @@
         }
     },
     "rs:fern:8186": {
+        "tradable": false,
         "cache": {
             "name": "Fern",
             "model": {
@@ -2586,6 +2773,7 @@
         }
     },
     "rs:bush": {
+        "tradable": false,
         "cache": {
             "name": "Bush",
             "model": {
@@ -2599,6 +2787,7 @@
         }
     },
     "rs:tall_plant": {
+        "tradable": false,
         "cache": {
             "name": "Tall plant",
             "model": {
@@ -2612,6 +2801,7 @@
         }
     },
     "rs:short_plant": {
+        "tradable": false,
         "cache": {
             "name": "Short plant",
             "model": {
@@ -2625,6 +2815,7 @@
         }
     },
     "rs:large_leaf_plant": {
+        "tradable": false,
         "cache": {
             "name": "Large-leaf plant",
             "model": {
@@ -2638,6 +2829,7 @@
         }
     },
     "rs:huge_plant": {
+        "tradable": false,
         "cache": {
             "name": "Huge plant",
             "model": {
@@ -2651,6 +2843,7 @@
         }
     },
     "rs:gazebo": {
+        "tradable": false,
         "cache": {
             "name": "Gazebo",
             "model": {
@@ -2664,6 +2857,7 @@
         }
     },
     "rs:small_fountain": {
+        "tradable": false,
         "cache": {
             "name": "Small fountain",
             "model": {
@@ -2677,6 +2871,7 @@
         }
     },
     "rs:large_fountain": {
+        "tradable": false,
         "cache": {
             "name": "Large fountain",
             "model": {
@@ -2690,6 +2885,7 @@
         }
     },
     "rs:posh_fountain": {
+        "tradable": false,
         "cache": {
             "name": "Posh fountain",
             "model": {
@@ -2703,6 +2899,7 @@
         }
     },
     "rs:boundary_stones": {
+        "tradable": false,
         "cache": {
             "name": "Boundary stones",
             "model": {
@@ -2716,6 +2913,7 @@
         }
     },
     "rs:wooden_fence": {
+        "tradable": false,
         "cache": {
             "name": "Wooden fence",
             "model": {
@@ -2729,6 +2927,7 @@
         }
     },
     "rs:stone_wall": {
+        "tradable": false,
         "cache": {
             "name": "Stone wall",
             "model": {
@@ -2742,6 +2941,7 @@
         }
     },
     "rs:iron_railings": {
+        "tradable": false,
         "cache": {
             "name": "Iron railings",
             "model": {
@@ -2755,6 +2955,7 @@
         }
     },
     "rs:picket_fence": {
+        "tradable": false,
         "cache": {
             "name": "Picket fence",
             "model": {
@@ -2768,6 +2969,7 @@
         }
     },
     "rs:garden_fence": {
+        "tradable": false,
         "cache": {
             "name": "Garden fence",
             "model": {
@@ -2781,6 +2983,7 @@
         }
     },
     "rs:marble_wall": {
+        "tradable": false,
         "cache": {
             "name": "Marble wall",
             "model": {
@@ -2794,6 +2997,7 @@
         }
     },
     "rs:thorny_hedge": {
+        "tradable": false,
         "cache": {
             "name": "Thorny hedge",
             "model": {
@@ -2807,6 +3011,7 @@
         }
     },
     "rs:nice_hedge": {
+        "tradable": false,
         "cache": {
             "name": "Nice hedge",
             "model": {
@@ -2819,6 +3024,7 @@
         }
     },
     "rs:small_box_hedge": {
+        "tradable": false,
         "cache": {
             "name": "Small box hedge",
             "model": {
@@ -2832,6 +3038,7 @@
         }
     },
     "rs:topiary_hedge": {
+        "tradable": false,
         "cache": {
             "name": "Topiary hedge",
             "model": {
@@ -2845,6 +3052,7 @@
         }
     },
     "rs:fancy_hedge": {
+        "tradable": false,
         "cache": {
             "name": "Fancy hedge",
             "model": {
@@ -2858,6 +3066,7 @@
         }
     },
     "rs:tall_fancy_hedge": {
+        "tradable": false,
         "cache": {
             "name": "Tall fancy hedge",
             "model": {
@@ -2871,6 +3080,7 @@
         }
     },
     "rs:tall_box_hedge": {
+        "tradable": false,
         "cache": {
             "name": "Tall box hedge",
             "model": {
@@ -2884,6 +3094,7 @@
         }
     },
     "rs:rosemary:8210": {
+        "tradable": false,
         "cache": {
             "name": "Rosemary",
             "model": {
@@ -2895,6 +3106,7 @@
         }
     },
     "rs:daffodils": {
+        "tradable": false,
         "cache": {
             "name": "Daffodils",
             "model": {
@@ -2906,6 +3118,7 @@
         }
     },
     "rs:bluebells": {
+        "tradable": false,
         "cache": {
             "name": "Bluebells",
             "model": {
@@ -2917,6 +3130,7 @@
         }
     },
     "rs:sunflower": {
+        "tradable": false,
         "cache": {
             "name": "Sunflower",
             "model": {
@@ -2928,6 +3142,7 @@
         }
     },
     "rs:marigolds:8214": {
+        "tradable": false,
         "cache": {
             "name": "Marigolds",
             "model": {
@@ -2941,6 +3156,7 @@
         }
     },
     "rs:roses": {
+        "tradable": false,
         "cache": {
             "name": "Roses",
             "model": {
@@ -2953,6 +3169,7 @@
         }
     },
     "rs:firepit": {
+        "tradable": false,
         "cache": {
             "name": "Firepit",
             "model": {
@@ -2966,6 +3183,7 @@
         }
     },
     "rs:firepit_with_hook": {
+        "tradable": false,
         "cache": {
             "name": "Firepit with hook",
             "model": {
@@ -2979,6 +3197,7 @@
         }
     },
     "rs:fireplace_with_pot": {
+        "tradable": false,
         "cache": {
             "name": "Fireplace with pot",
             "model": {
@@ -2992,6 +3211,7 @@
         }
     },
     "rs:small_oven": {
+        "tradable": false,
         "cache": {
             "name": "Small oven",
             "model": {
@@ -3004,6 +3224,7 @@
         }
     },
     "rs:large_oven": {
+        "tradable": false,
         "cache": {
             "name": "Large oven",
             "model": {
@@ -3017,6 +3238,7 @@
         }
     },
     "rs:steel_range": {
+        "tradable": false,
         "cache": {
             "name": "Steel range",
             "model": {
@@ -3030,6 +3252,7 @@
         }
     },
     "rs:fancy_range": {
+        "tradable": false,
         "cache": {
             "name": "Fancy range",
             "model": {
@@ -3043,6 +3266,7 @@
         }
     },
     "rs:wooden_shelves_1": {
+        "tradable": false,
         "cache": {
             "name": "Wooden shelves 1",
             "model": {
@@ -3055,6 +3279,7 @@
         }
     },
     "rs:wooden_shelves_2": {
+        "tradable": false,
         "cache": {
             "name": "Wooden shelves 2",
             "model": {
@@ -3067,6 +3292,7 @@
         }
     },
     "rs:wooden_shelves_3": {
+        "tradable": false,
         "cache": {
             "name": "Wooden shelves 3",
             "model": {
@@ -3079,6 +3305,7 @@
         }
     },
     "rs:oak_shelves_1": {
+        "tradable": false,
         "cache": {
             "name": "Oak shelves 1",
             "model": {
@@ -3091,6 +3318,7 @@
         }
     },
     "rs:oak_shelves_2": {
+        "tradable": false,
         "cache": {
             "name": "Oak shelves 2",
             "model": {
@@ -3103,6 +3331,7 @@
         }
     },
     "rs:teak_shelves_1": {
+        "tradable": false,
         "cache": {
             "name": "Teak shelves 1",
             "model": {
@@ -3115,6 +3344,7 @@
         }
     },
     "rs:teak_shelves_2": {
+        "tradable": false,
         "cache": {
             "name": "Teak shelves 2",
             "model": {
@@ -3127,6 +3357,7 @@
         }
     },
     "rs:pump_and_drain": {
+        "tradable": false,
         "cache": {
             "name": "Pump and drain",
             "model": {
@@ -3140,6 +3371,7 @@
         }
     },
     "rs:pump_and_tub": {
+        "tradable": false,
         "cache": {
             "name": "Pump and tub",
             "model": {
@@ -3153,6 +3385,7 @@
         }
     },
     "rs:sink": {
+        "tradable": false,
         "cache": {
             "name": "Sink",
             "model": {
@@ -3166,6 +3399,7 @@
         }
     },
     "rs:wooden_larder": {
+        "tradable": false,
         "cache": {
             "name": "Wooden larder",
             "model": {
@@ -3178,6 +3412,7 @@
         }
     },
     "rs:oak_larder": {
+        "tradable": false,
         "cache": {
             "name": "Oak larder",
             "model": {
@@ -3190,6 +3425,7 @@
         }
     },
     "rs:teak_larder": {
+        "tradable": false,
         "cache": {
             "name": "Teak larder",
             "model": {
@@ -3202,6 +3438,7 @@
         }
     },
     "rs:cat_blanket": {
+        "tradable": false,
         "cache": {
             "name": "Cat blanket",
             "model": {
@@ -3215,6 +3452,7 @@
         }
     },
     "rs:cat_basket": {
+        "tradable": false,
         "cache": {
             "name": "Cat basket",
             "model": {
@@ -3228,6 +3466,7 @@
         }
     },
     "rs:cushioned_basket": {
+        "tradable": false,
         "cache": {
             "name": "Cushioned basket",
             "model": {
@@ -3241,6 +3480,7 @@
         }
     },
     "rs:beer_barrel": {
+        "tradable": false,
         "cache": {
             "name": "Beer barrel",
             "model": {
@@ -3253,6 +3493,7 @@
         }
     },
     "rs:cider_barrel": {
+        "tradable": false,
         "cache": {
             "name": "Cider barrel",
             "model": {
@@ -3265,6 +3506,7 @@
         }
     },
     "rs:asgarnian_ale:8241": {
+        "tradable": false,
         "cache": {
             "name": "Asgarnian ale",
             "model": {
@@ -3277,6 +3519,7 @@
         }
     },
     "rs:greenman_s_ale:8242": {
+        "tradable": false,
         "cache": {
             "name": "Greenman's ale",
             "model": {
@@ -3289,6 +3532,7 @@
         }
     },
     "rs:dragon_bitter:8243": {
+        "tradable": false,
         "cache": {
             "name": "Dragon bitter",
             "model": {
@@ -3301,6 +3545,7 @@
         }
     },
     "rs:chef_s_delight:8244": {
+        "tradable": false,
         "cache": {
             "name": "Chef's delight",
             "model": {
@@ -3313,6 +3558,7 @@
         }
     },
     "rs:null": {
+        "tradable": false,
         "cache": {
             "name": "Null",
             "model": {
@@ -3321,6 +3567,7 @@
         }
     },
     "rs:wood_kitchen_table": {
+        "tradable": false,
         "cache": {
             "name": "Wood kitchen table",
             "model": {
@@ -3332,6 +3579,7 @@
         }
     },
     "rs:oak_kitchen_table": {
+        "tradable": false,
         "cache": {
             "name": "Oak kitchen table",
             "model": {
@@ -3343,6 +3591,7 @@
         }
     },
     "rs:teak_kitchen_table": {
+        "tradable": false,
         "cache": {
             "name": "Teak kitchen table",
             "model": {
@@ -3354,6 +3603,7 @@
         }
     },
     "rs:oak_staircase": {
+        "tradable": false,
         "cache": {
             "name": "Oak staircase",
             "model": {
@@ -3365,6 +3615,7 @@
         }
     },
     "rs:oak_staircase:8250": {
+        "tradable": false,
         "cache": {
             "name": "Oak staircase",
             "model": {
@@ -3376,6 +3627,7 @@
         }
     },
     "rs:oak_staircase:8251": {
+        "tradable": false,
         "cache": {
             "name": "Oak staircase",
             "model": {
@@ -3387,6 +3639,7 @@
         }
     },
     "rs:teak_staircase": {
+        "tradable": false,
         "cache": {
             "name": "Teak staircase",
             "model": {
@@ -3398,6 +3651,7 @@
         }
     },
     "rs:teak_staircase:8253": {
+        "tradable": false,
         "cache": {
             "name": "Teak staircase",
             "model": {
@@ -3409,6 +3663,7 @@
         }
     },
     "rs:teak_staircase:8254": {
+        "tradable": false,
         "cache": {
             "name": "Teak staircase",
             "model": {
@@ -3420,6 +3675,7 @@
         }
     },
     "rs:marble_staircase": {
+        "tradable": false,
         "cache": {
             "name": "Marble staircase",
             "model": {
@@ -3433,6 +3689,7 @@
         }
     },
     "rs:marble_staircase:8256": {
+        "tradable": false,
         "cache": {
             "name": "Marble staircase",
             "model": {
@@ -3446,6 +3703,7 @@
         }
     },
     "rs:marble_staircase:8257": {
+        "tradable": false,
         "cache": {
             "name": "Marble staircase",
             "model": {
@@ -3459,6 +3717,7 @@
         }
     },
     "rs:spiral_staircase": {
+        "tradable": false,
         "cache": {
             "name": "Spiral staircase",
             "model": {
@@ -3468,6 +3727,7 @@
         }
     },
     "rs:marble_spiral": {
+        "tradable": false,
         "cache": {
             "name": "Marble spiral",
             "model": {
@@ -3479,6 +3739,7 @@
         }
     },
     "rs:crawling_hand:8260": {
+        "tradable": false,
         "cache": {
             "name": "Crawling hand",
             "model": {
@@ -3492,6 +3753,7 @@
         }
     },
     "rs:cockatrice_head:8261": {
+        "tradable": false,
         "cache": {
             "name": "Cockatrice head",
             "model": {
@@ -3505,6 +3767,7 @@
         }
     },
     "rs:basilisk_head:8262": {
+        "tradable": false,
         "cache": {
             "name": "Basilisk head",
             "model": {
@@ -3518,6 +3781,7 @@
         }
     },
     "rs:kurask_head:8263": {
+        "tradable": false,
         "cache": {
             "name": "Kurask head",
             "model": {
@@ -3531,6 +3795,7 @@
         }
     },
     "rs:abyssal_head:8264": {
+        "tradable": false,
         "cache": {
             "name": "Abyssal head",
             "model": {
@@ -3544,6 +3809,7 @@
         }
     },
     "rs:kbd_heads:8265": {
+        "tradable": false,
         "cache": {
             "name": "Kbd heads",
             "model": {
@@ -3563,6 +3829,7 @@
         }
     },
     "rs:kq_head:8266": {
+        "tradable": false,
         "cache": {
             "name": "Kq head",
             "model": {
@@ -3576,6 +3843,7 @@
         }
     },
     "rs:mounted_bass": {
+        "tradable": false,
         "cache": {
             "name": "Mounted bass",
             "model": {
@@ -3589,6 +3857,7 @@
         }
     },
     "rs:mounted_swordfish": {
+        "tradable": false,
         "cache": {
             "name": "Mounted swordfish",
             "model": {
@@ -3602,6 +3871,7 @@
         }
     },
     "rs:mounted_shark": {
+        "tradable": false,
         "cache": {
             "name": "Mounted shark",
             "model": {
@@ -3614,6 +3884,7 @@
         }
     },
     "rs:mithril_armour": {
+        "tradable": false,
         "cache": {
             "name": "Mithril armour",
             "model": {
@@ -3637,6 +3908,7 @@
         }
     },
     "rs:adamantite_armour": {
+        "tradable": false,
         "cache": {
             "name": "Adamantite armour",
             "model": {
@@ -3650,6 +3922,7 @@
         }
     },
     "rs:runite_armour": {
+        "tradable": false,
         "cache": {
             "name": "Runite armour",
             "model": {
@@ -3673,6 +3946,7 @@
         }
     },
     "rs:cw_armour_1": {
+        "tradable": false,
         "cache": {
             "name": "Cw armour 1",
             "model": {
@@ -3696,6 +3970,7 @@
         }
     },
     "rs:cw_armour_2": {
+        "tradable": false,
         "cache": {
             "name": "Cw armour 2",
             "model": {
@@ -3719,6 +3994,7 @@
         }
     },
     "rs:cw_armour_3": {
+        "tradable": false,
         "cache": {
             "name": "Cw armour 3",
             "model": {
@@ -3742,6 +4018,7 @@
         }
     },
     "rs:rune_case_1": {
+        "tradable": false,
         "cache": {
             "name": "Rune case 1",
             "model": {
@@ -3755,6 +4032,7 @@
         }
     },
     "rs:rune_case_2": {
+        "tradable": false,
         "cache": {
             "name": "Rune case 2",
             "model": {
@@ -3768,6 +4046,7 @@
         }
     },
     "rs:rune_case_3": {
+        "tradable": false,
         "cache": {
             "name": "Rune case 3",
             "model": {
@@ -3781,6 +4060,7 @@
         }
     },
     "rs:silverlight:8279": {
+        "tradable": false,
         "cache": {
             "name": "Silverlight",
             "model": {
@@ -3794,6 +4074,7 @@
         }
     },
     "rs:excalibur:8280": {
+        "tradable": false,
         "cache": {
             "name": "Excalibur",
             "model": {
@@ -3807,6 +4088,7 @@
         }
     },
     "rs:darklight:8281": {
+        "tradable": false,
         "cache": {
             "name": "Darklight",
             "model": {
@@ -3830,6 +4112,7 @@
         }
     },
     "rs:anti_dragon_shield:8282": {
+        "tradable": false,
         "cache": {
             "name": "Anti-dragon shield",
             "model": {
@@ -3843,6 +4126,7 @@
         }
     },
     "rs:amulet_of_glory:8283": {
+        "tradable": false,
         "cache": {
             "name": "Amulet of glory",
             "model": {
@@ -3856,6 +4140,7 @@
         }
     },
     "rs:cape_of_legends:8284": {
+        "tradable": false,
         "cache": {
             "name": "Cape of legends",
             "model": {
@@ -3874,6 +4159,7 @@
         }
     },
     "rs:king_arthur": {
+        "tradable": false,
         "cache": {
             "name": "King arthur",
             "model": {
@@ -3891,6 +4177,7 @@
         }
     },
     "rs:elena": {
+        "tradable": false,
         "cache": {
             "name": "Elena",
             "model": {
@@ -3908,6 +4195,7 @@
         }
     },
     "rs:giant_dwarf": {
+        "tradable": false,
         "cache": {
             "name": "Giant dwarf",
             "model": {
@@ -3925,6 +4213,7 @@
         }
     },
     "rs:miscellanians": {
+        "tradable": false,
         "cache": {
             "name": "Miscellanians",
             "model": {
@@ -3942,6 +4231,7 @@
         }
     },
     "rs:lumbridge": {
+        "tradable": false,
         "cache": {
             "name": "Lumbridge",
             "model": {
@@ -3959,6 +4249,7 @@
         }
     },
     "rs:the_desert": {
+        "tradable": false,
         "cache": {
             "name": "The desert",
             "model": {
@@ -3976,6 +4267,7 @@
         }
     },
     "rs:morytania": {
+        "tradable": false,
         "cache": {
             "name": "Morytania",
             "model": {
@@ -3993,6 +4285,7 @@
         }
     },
     "rs:karamja": {
+        "tradable": false,
         "cache": {
             "name": "Karamja",
             "model": {
@@ -4010,6 +4303,7 @@
         }
     },
     "rs:isafdar": {
+        "tradable": false,
         "cache": {
             "name": "Isafdar",
             "model": {
@@ -4027,6 +4321,7 @@
         }
     },
     "rs:small_map:8294": {
+        "tradable": false,
         "cache": {
             "name": "Small map",
             "model": {
@@ -4044,6 +4339,7 @@
         }
     },
     "rs:medium_map:8295": {
+        "tradable": false,
         "cache": {
             "name": "Medium map",
             "model": {
@@ -4061,6 +4357,7 @@
         }
     },
     "rs:large_map:8296": {
+        "tradable": false,
         "cache": {
             "name": "Large map",
             "model": {
@@ -4078,6 +4375,7 @@
         }
     },
     "rs:oak_cage": {
+        "tradable": false,
         "cache": {
             "name": "Oak cage",
             "model": {
@@ -4090,6 +4388,7 @@
         }
     },
     "rs:oak_and_steel_cage": {
+        "tradable": false,
         "cache": {
             "name": "Oak and steel cage",
             "model": {
@@ -4102,6 +4401,7 @@
         }
     },
     "rs:steel_cage": {
+        "tradable": false,
         "cache": {
             "name": "Steel cage",
             "model": {
@@ -4114,6 +4414,7 @@
         }
     },
     "rs:spiked_cage": {
+        "tradable": false,
         "cache": {
             "name": "Spiked cage",
             "model": {
@@ -4126,6 +4427,7 @@
         }
     },
     "rs:bone_cage": {
+        "tradable": false,
         "cache": {
             "name": "Bone cage",
             "model": {
@@ -4138,6 +4440,7 @@
         }
     },
     "rs:spikes": {
+        "tradable": false,
         "cache": {
             "name": "Spikes",
             "model": {
@@ -4150,6 +4453,7 @@
         }
     },
     "rs:tentacle_pool": {
+        "tradable": false,
         "cache": {
             "name": "Tentacle pool",
             "model": {
@@ -4161,6 +4465,7 @@
         }
     },
     "rs:flame_pit": {
+        "tradable": false,
         "cache": {
             "name": "Flame pit",
             "model": {
@@ -4174,6 +4479,7 @@
         }
     },
     "rs:rocnar": {
+        "tradable": false,
         "cache": {
             "name": "Rocnar",
             "model": {
@@ -4187,6 +4493,7 @@
         }
     },
     "rs:oak_ladder": {
+        "tradable": false,
         "cache": {
             "name": "Oak ladder",
             "model": {
@@ -4198,6 +4505,7 @@
         }
     },
     "rs:teak_ladder": {
+        "tradable": false,
         "cache": {
             "name": "Teak ladder",
             "model": {
@@ -4209,6 +4517,7 @@
         }
     },
     "rs:mahogany_ladder": {
+        "tradable": false,
         "cache": {
             "name": "Mahogany ladder",
             "model": {
@@ -4220,6 +4529,7 @@
         }
     },
     "rs:crude_wooden_chair": {
+        "tradable": false,
         "cache": {
             "name": "Crude wooden chair",
             "model": {
@@ -4232,6 +4542,7 @@
         }
     },
     "rs:wooden_chair": {
+        "tradable": false,
         "cache": {
             "name": "Wooden chair",
             "model": {
@@ -4250,6 +4561,7 @@
         }
     },
     "rs:rocking_chair": {
+        "tradable": false,
         "cache": {
             "name": "Rocking chair",
             "model": {
@@ -4268,6 +4580,7 @@
         }
     },
     "rs:oak_chair": {
+        "tradable": false,
         "cache": {
             "name": "Oak chair",
             "model": {
@@ -4286,6 +4599,7 @@
         }
     },
     "rs:oak_armchair": {
+        "tradable": false,
         "cache": {
             "name": "Oak armchair",
             "model": {
@@ -4304,6 +4618,7 @@
         }
     },
     "rs:teak_armchair": {
+        "tradable": false,
         "cache": {
             "name": "Teak armchair",
             "model": {
@@ -4322,6 +4637,7 @@
         }
     },
     "rs:mahogany_armchair": {
+        "tradable": false,
         "cache": {
             "name": "Mahogany armchair",
             "model": {
@@ -4340,6 +4656,7 @@
         }
     },
     "rs:brown_rug": {
+        "tradable": false,
         "cache": {
             "name": "Brown rug",
             "model": {
@@ -4353,6 +4670,7 @@
         }
     },
     "rs:rug": {
+        "tradable": false,
         "cache": {
             "name": "Rug",
             "model": {
@@ -4366,6 +4684,7 @@
         }
     },
     "rs:opulent_rug": {
+        "tradable": false,
         "cache": {
             "name": "Opulent rug",
             "model": {
@@ -4379,6 +4698,7 @@
         }
     },
     "rs:wooden_bookcase": {
+        "tradable": false,
         "cache": {
             "name": "Wooden bookcase",
             "model": {
@@ -4392,6 +4712,7 @@
         }
     },
     "rs:oak_bookcase": {
+        "tradable": false,
         "cache": {
             "name": "Oak bookcase",
             "model": {
@@ -4411,6 +4732,7 @@
         }
     },
     "rs:mahogany_b_kcase": {
+        "tradable": false,
         "cache": {
             "name": "Mahogany b'kcase",
             "model": {
@@ -4430,6 +4752,7 @@
         }
     },
     "rs:torn_curtains": {
+        "tradable": false,
         "cache": {
             "name": "Torn curtains",
             "model": {
@@ -4442,6 +4765,7 @@
         }
     },
     "rs:curtains": {
+        "tradable": false,
         "cache": {
             "name": "Curtains",
             "model": {
@@ -4454,6 +4778,7 @@
         }
     },
     "rs:opulent_curtains": {
+        "tradable": false,
         "cache": {
             "name": "Opulent curtains",
             "model": {
@@ -4466,6 +4791,7 @@
         }
     },
     "rs:clay_fireplace": {
+        "tradable": false,
         "cache": {
             "name": "Clay fireplace",
             "model": {
@@ -4479,6 +4805,7 @@
         }
     },
     "rs:stone_fireplace": {
+        "tradable": false,
         "cache": {
             "name": "Stone fireplace",
             "model": {
@@ -4492,6 +4819,7 @@
         }
     },
     "rs:marble_fireplace": {
+        "tradable": false,
         "cache": {
             "name": "Marble fireplace",
             "model": {
@@ -4505,6 +4833,7 @@
         }
     },
     "rs:teak_portal": {
+        "tradable": false,
         "cache": {
             "name": "Teak portal",
             "model": {
@@ -4517,6 +4846,7 @@
         }
     },
     "rs:mahogany_portal": {
+        "tradable": false,
         "cache": {
             "name": "Mahogany portal",
             "model": {
@@ -4529,6 +4859,7 @@
         }
     },
     "rs:marble_portal": {
+        "tradable": false,
         "cache": {
             "name": "Marble portal",
             "model": {
@@ -4541,6 +4872,7 @@
         }
     },
     "rs:teleport_focus": {
+        "tradable": false,
         "cache": {
             "name": "Teleport focus",
             "model": {
@@ -4554,6 +4886,7 @@
         }
     },
     "rs:greater_focus": {
+        "tradable": false,
         "cache": {
             "name": "Greater focus",
             "model": {
@@ -4567,6 +4900,7 @@
         }
     },
     "rs:scrying_pool": {
+        "tradable": false,
         "cache": {
             "name": "Scrying pool",
             "model": {
@@ -4580,6 +4914,7 @@
         }
     },
     "rs:oak_lectern": {
+        "tradable": false,
         "cache": {
             "name": "Oak lectern",
             "ground_options": [
@@ -4600,6 +4935,7 @@
         }
     },
     "rs:eagle_lectern": {
+        "tradable": false,
         "cache": {
             "name": "Eagle lectern",
             "ground_options": [
@@ -4620,6 +4956,7 @@
         }
     },
     "rs:demon_lectern": {
+        "tradable": false,
         "cache": {
             "name": "Demon lectern",
             "ground_options": [
@@ -4640,6 +4977,7 @@
         }
     },
     "rs:teak_eagle_lectern": {
+        "tradable": false,
         "cache": {
             "name": "Teak eagle lectern",
             "ground_options": [
@@ -4660,6 +4998,7 @@
         }
     },
     "rs:teak_demon_lectern": {
+        "tradable": false,
         "cache": {
             "name": "Teak demon lectern",
             "ground_options": [
@@ -4680,6 +5019,7 @@
         }
     },
     "rs:mahogany_eagle": {
+        "tradable": false,
         "cache": {
             "name": "Mahogany eagle",
             "ground_options": [
@@ -4700,6 +5040,7 @@
         }
     },
     "rs:mahogany_demon": {
+        "tradable": false,
         "cache": {
             "name": "Mahogany demon",
             "ground_options": [
@@ -4720,6 +5061,7 @@
         }
     },
     "rs:globe": {
+        "tradable": false,
         "cache": {
             "name": "Globe",
             "ground_options": [
@@ -4740,6 +5082,7 @@
         }
     },
     "rs:ornamental_globe": {
+        "tradable": false,
         "cache": {
             "name": "Ornamental globe",
             "ground_options": [
@@ -4760,6 +5103,7 @@
         }
     },
     "rs:lunar_globe": {
+        "tradable": false,
         "cache": {
             "name": "Lunar globe",
             "ground_options": [
@@ -4780,6 +5124,7 @@
         }
     },
     "rs:celestial_globe": {
+        "tradable": false,
         "cache": {
             "name": "Celestial globe",
             "ground_options": [
@@ -4800,6 +5145,7 @@
         }
     },
     "rs:armillary_sphere": {
+        "tradable": false,
         "cache": {
             "name": "Armillary sphere",
             "ground_options": [
@@ -4820,6 +5166,7 @@
         }
     },
     "rs:small_orrery": {
+        "tradable": false,
         "cache": {
             "name": "Small orrery",
             "ground_options": [
@@ -4839,6 +5186,7 @@
         }
     },
     "rs:large_orrery": {
+        "tradable": false,
         "cache": {
             "name": "Large orrery",
             "ground_options": [
@@ -4858,6 +5206,7 @@
         }
     },
     "rs:wooden_telescope": {
+        "tradable": false,
         "cache": {
             "name": "Wooden telescope",
             "ground_options": [
@@ -4878,6 +5227,7 @@
         }
     },
     "rs:teak_telescope": {
+        "tradable": false,
         "cache": {
             "name": "Teak telescope",
             "ground_options": [
@@ -4904,6 +5254,7 @@
         }
     },
     "rs:mahogany_scope": {
+        "tradable": false,
         "cache": {
             "name": "Mahogany 'scope",
             "ground_options": [
@@ -4930,6 +5281,7 @@
         }
     },
     "rs:crystal_ball": {
+        "tradable": false,
         "cache": {
             "name": "Crystal ball",
             "model": {
@@ -4943,6 +5295,7 @@
         }
     },
     "rs:elemental_sphere": {
+        "tradable": false,
         "cache": {
             "name": "Elemental sphere",
             "model": {
@@ -4956,6 +5309,7 @@
         }
     },
     "rs:crystal_of_power": {
+        "tradable": false,
         "cache": {
             "name": "Crystal of power",
             "model": {
@@ -4969,6 +5323,7 @@
         }
     },
     "rs:alchemical_chart": {
+        "tradable": false,
         "cache": {
             "name": "Alchemical chart",
             "model": {
@@ -4986,6 +5341,7 @@
         }
     },
     "rs:astronomical_chart": {
+        "tradable": false,
         "cache": {
             "name": "Astronomical chart",
             "model": {
@@ -5003,6 +5359,7 @@
         }
     },
     "rs:infernal_chart": {
+        "tradable": false,
         "cache": {
             "name": "Infernal chart",
             "model": {
@@ -5020,6 +5377,7 @@
         }
     },
     "rs:oak_throne": {
+        "tradable": false,
         "cache": {
             "name": "Oak throne",
             "model": {
@@ -5033,6 +5391,7 @@
         }
     },
     "rs:teak_throne": {
+        "tradable": false,
         "cache": {
             "name": "Teak throne",
             "model": {
@@ -5045,6 +5404,7 @@
         }
     },
     "rs:mahogany_throne": {
+        "tradable": false,
         "cache": {
             "name": "Mahogany throne",
             "model": {
@@ -5057,6 +5417,7 @@
         }
     },
     "rs:gilded_throne": {
+        "tradable": false,
         "cache": {
             "name": "Gilded throne",
             "model": {
@@ -5069,6 +5430,7 @@
         }
     },
     "rs:skeleton_throne": {
+        "tradable": false,
         "cache": {
             "name": "Skeleton throne",
             "model": {
@@ -5082,6 +5444,7 @@
         }
     },
     "rs:crystal_throne": {
+        "tradable": false,
         "cache": {
             "name": "Crystal throne",
             "model": {
@@ -5095,6 +5458,7 @@
         }
     },
     "rs:demonic_throne": {
+        "tradable": false,
         "cache": {
             "name": "Demonic throne",
             "model": {
@@ -5107,6 +5471,7 @@
         }
     },
     "rs:oak_lever": {
+        "tradable": false,
         "cache": {
             "name": "Oak lever",
             "model": {
@@ -5119,6 +5484,7 @@
         }
     },
     "rs:teak_lever": {
+        "tradable": false,
         "cache": {
             "name": "Teak lever",
             "model": {
@@ -5131,6 +5497,7 @@
         }
     },
     "rs:mahogany_lever": {
+        "tradable": false,
         "cache": {
             "name": "Mahogany lever",
             "model": {
@@ -5143,6 +5510,7 @@
         }
     },
     "rs:trapdoor": {
+        "tradable": false,
         "cache": {
             "name": "Trapdoor",
             "model": {
@@ -5156,6 +5524,7 @@
         }
     },
     "rs:trapdoor:8368": {
+        "tradable": false,
         "cache": {
             "name": "Trapdoor",
             "model": {
@@ -5169,6 +5538,7 @@
         }
     },
     "rs:trapdoor:8369": {
+        "tradable": false,
         "cache": {
             "name": "Trapdoor",
             "model": {
@@ -5182,6 +5552,7 @@
         }
     },
     "rs:floor_decoration": {
+        "tradable": false,
         "cache": {
             "name": "Floor decoration",
             "model": {
@@ -5193,6 +5564,7 @@
         }
     },
     "rs:steel_cage:8371": {
+        "tradable": false,
         "cache": {
             "name": "Steel cage",
             "model": {
@@ -5205,6 +5577,7 @@
         }
     },
     "rs:trapdoor:8372": {
+        "tradable": false,
         "cache": {
             "name": "Trapdoor",
             "model": {
@@ -5218,6 +5591,7 @@
         }
     },
     "rs:lesser_magic_cage": {
+        "tradable": false,
         "cache": {
             "name": "Lesser magic cage",
             "model": {
@@ -5231,6 +5605,7 @@
         }
     },
     "rs:greater_magic_cage": {
+        "tradable": false,
         "cache": {
             "name": "Greater magic cage",
             "model": {
@@ -5243,6 +5618,7 @@
         }
     },
     "rs:wooden_workbench": {
+        "tradable": false,
         "cache": {
             "name": "Wooden workbench",
             "model": {
@@ -5255,6 +5631,7 @@
         }
     },
     "rs:oak_workbench": {
+        "tradable": false,
         "cache": {
             "name": "Oak workbench",
             "model": {
@@ -5267,6 +5644,7 @@
         }
     },
     "rs:steel_framed_bench": {
+        "tradable": false,
         "cache": {
             "name": "Steel framed bench",
             "model": {
@@ -5279,6 +5657,7 @@
         }
     },
     "rs:bench_with_vice": {
+        "tradable": false,
         "cache": {
             "name": "Bench with vice",
             "model": {
@@ -5290,6 +5669,7 @@
         }
     },
     "rs:bench_with_lathe": {
+        "tradable": false,
         "cache": {
             "name": "Bench with lathe",
             "model": {
@@ -5301,6 +5681,7 @@
         }
     },
     "rs:crafting_table_1": {
+        "tradable": false,
         "cache": {
             "name": "Crafting table 1",
             "model": {
@@ -5313,6 +5694,7 @@
         }
     },
     "rs:crafting_table_2": {
+        "tradable": false,
         "cache": {
             "name": "Crafting table 2",
             "model": {
@@ -5325,6 +5707,7 @@
         }
     },
     "rs:crafting_table_3": {
+        "tradable": false,
         "cache": {
             "name": "Crafting table 3",
             "model": {
@@ -5337,6 +5720,7 @@
         }
     },
     "rs:crafting_table_4": {
+        "tradable": false,
         "cache": {
             "name": "Crafting table 4",
             "model": {
@@ -5349,6 +5733,7 @@
         }
     },
     "rs:tool_store_1": {
+        "tradable": false,
         "cache": {
             "name": "Tool store 1",
             "model": {
@@ -5362,6 +5747,7 @@
         }
     },
     "rs:tool_store_2": {
+        "tradable": false,
         "cache": {
             "name": "Tool store 2",
             "model": {
@@ -5376,6 +5762,7 @@
         }
     },
     "rs:tool_store_3": {
+        "tradable": false,
         "cache": {
             "name": "Tool store 3",
             "model": {
@@ -5388,6 +5775,7 @@
         }
     },
     "rs:tool_store_4": {
+        "tradable": false,
         "cache": {
             "name": "Tool store 4",
             "model": {
@@ -5400,6 +5788,7 @@
         }
     },
     "rs:tool_store_5": {
+        "tradable": false,
         "cache": {
             "name": "Tool store 5",
             "model": {
@@ -5412,6 +5801,7 @@
         }
     },
     "rs:repair_bench": {
+        "tradable": false,
         "cache": {
             "name": "Repair bench",
             "model": {
@@ -5423,6 +5813,7 @@
         }
     },
     "rs:whetstone": {
+        "tradable": false,
         "cache": {
             "name": "Whetstone",
             "model": {
@@ -5436,6 +5827,7 @@
         }
     },
     "rs:armour_stand": {
+        "tradable": false,
         "cache": {
             "name": "Armour stand",
             "model": {
@@ -5449,6 +5841,7 @@
         }
     },
     "rs:pluming_stand": {
+        "tradable": false,
         "cache": {
             "name": "Pluming stand",
             "model": {
@@ -5462,6 +5855,7 @@
         }
     },
     "rs:shield_easel": {
+        "tradable": false,
         "cache": {
             "name": "Shield easel",
             "model": {
@@ -5475,6 +5869,7 @@
         }
     },
     "rs:banner_easel": {
+        "tradable": false,
         "cache": {
             "name": "Banner easel",
             "model": {
@@ -5488,6 +5883,7 @@
         }
     },
     "rs:parlour": {
+        "tradable": false,
         "cache": {
             "name": "Parlour",
             "value": 1000,
@@ -5497,6 +5893,7 @@
         }
     },
     "rs:kitchen": {
+        "tradable": false,
         "cache": {
             "name": "Kitchen",
             "value": 5000,
@@ -5506,6 +5903,7 @@
         }
     },
     "rs:dining_room": {
+        "tradable": false,
         "cache": {
             "name": "Dining room",
             "value": 5000,
@@ -5515,6 +5913,7 @@
         }
     },
     "rs:bedroom": {
+        "tradable": false,
         "cache": {
             "name": "Bedroom",
             "value": 10000,
@@ -5524,6 +5923,7 @@
         }
     },
     "rs:games_room": {
+        "tradable": false,
         "cache": {
             "name": "Games room",
             "value": 25000,
@@ -5533,6 +5933,7 @@
         }
     },
     "rs:combat_room": {
+        "tradable": false,
         "cache": {
             "name": "Combat room",
             "value": 25000,
@@ -5542,6 +5943,7 @@
         }
     },
     "rs:hall": {
+        "tradable": false,
         "cache": {
             "name": "Hall",
             "value": 15000,
@@ -5551,6 +5953,7 @@
         }
     },
     "rs:hall:8402": {
+        "tradable": false,
         "cache": {
             "name": "Hall",
             "value": 15000,
@@ -5560,6 +5963,7 @@
         }
     },
     "rs:hall:8403": {
+        "tradable": false,
         "cache": {
             "name": "Hall",
             "value": 25000,
@@ -5569,6 +5973,7 @@
         }
     },
     "rs:hall:8404": {
+        "tradable": false,
         "cache": {
             "name": "Hall",
             "value": 25000,
@@ -5578,6 +5983,7 @@
         }
     },
     "rs:chapel": {
+        "tradable": false,
         "cache": {
             "name": "Chapel",
             "value": 50000,
@@ -5587,6 +5993,7 @@
         }
     },
     "rs:workshop": {
+        "tradable": false,
         "cache": {
             "name": "Workshop",
             "value": 10000,
@@ -5596,6 +6003,7 @@
         }
     },
     "rs:study": {
+        "tradable": false,
         "cache": {
             "name": "Study",
             "value": 50000,
@@ -5605,6 +6013,7 @@
         }
     },
     "rs:portal_chamber": {
+        "tradable": false,
         "cache": {
             "name": "Portal chamber",
             "value": 100000,
@@ -5614,6 +6023,7 @@
         }
     },
     "rs:throne_room": {
+        "tradable": false,
         "cache": {
             "name": "Throne room",
             "value": 150000,
@@ -5623,6 +6033,7 @@
         }
     },
     "rs:oubliette": {
+        "tradable": false,
         "cache": {
             "name": "Oubliette",
             "value": 150000,
@@ -5632,6 +6043,7 @@
         }
     },
     "rs:dungeon_corridor": {
+        "tradable": false,
         "cache": {
             "name": "Dungeon corridor",
             "value": 7500,
@@ -5641,6 +6053,7 @@
         }
     },
     "rs:dungeon_cross": {
+        "tradable": false,
         "cache": {
             "name": "Dungeon cross",
             "value": 7500,
@@ -5650,6 +6063,7 @@
         }
     },
     "rs:dungeon_stairs": {
+        "tradable": false,
         "cache": {
             "name": "Dungeon stairs",
             "value": 7500,
@@ -5659,6 +6073,7 @@
         }
     },
     "rs:treasure_room": {
+        "tradable": false,
         "cache": {
             "name": "Treasure room",
             "value": 250000,
@@ -5668,6 +6083,7 @@
         }
     },
     "rs:garden": {
+        "tradable": false,
         "cache": {
             "name": "Garden",
             "value": 1000,
@@ -5677,6 +6093,7 @@
         }
     },
     "rs:formal_garden": {
+        "tradable": false,
         "cache": {
             "name": "Formal garden",
             "value": 75000,
@@ -6008,6 +6425,7 @@
         }
     },
     "rs:construction_guide": {
+        "tradable": false,
         "cache": {
             "name": "Construction guide",
             "value": 1,
@@ -6091,6 +6509,7 @@
         }
     },
     "rs:whoopsie:8465": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -6177,6 +6596,7 @@
         }
     },
     "rs:whoopsie:8467": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -6263,6 +6683,7 @@
         }
     },
     "rs:whoopsie:8469": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -6349,6 +6770,7 @@
         }
     },
     "rs:whoopsie:8471": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -6435,6 +6857,7 @@
         }
     },
     "rs:whoopsie:8473": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -6521,6 +6944,7 @@
         }
     },
     "rs:whoopsie:8475": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -6607,6 +7031,7 @@
         }
     },
     "rs:whoopsie:8477": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -6693,6 +7118,7 @@
         }
     },
     "rs:whoopsie:8479": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -6779,6 +7205,7 @@
         }
     },
     "rs:whoopsie:8481": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -6865,6 +7292,7 @@
         }
     },
     "rs:whoopsie:8483": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -6951,6 +7379,7 @@
         }
     },
     "rs:whoopsie:8485": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -7037,6 +7466,7 @@
         }
     },
     "rs:whoopsie:8487": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -7123,6 +7553,7 @@
         }
     },
     "rs:whoopsie:8489": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -7209,6 +7640,7 @@
         }
     },
     "rs:whoopsie:8491": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -7295,6 +7727,7 @@
         }
     },
     "rs:whoopsie:8493": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -7381,6 +7814,7 @@
         }
     },
     "rs:whoopsie:8495": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,

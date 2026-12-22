@@ -173,6 +173,7 @@
         }
     },
     "rs:oily_fishing_rod": {
+        "tradable": false,
         "cache": {
             "name": "Oily fishing rod",
             "value": 15,

@@ -200,6 +200,7 @@
         }
     },
     "rs:sapphire_lanterns": {
+        "tradable": false,
         "cache": {
             "name": "Sapphire lantern",
             "value": 600,
