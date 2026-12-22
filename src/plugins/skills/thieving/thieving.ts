@@ -120,9 +120,15 @@ export const hold = (player: Player, ticks: number): Promise<void> => player.del
 
 /**
  * Caught: the NPC rounds on the thief, the birds go round, the hit lands and the player can do nothing for the
- * pocket's stun (2004Scape's fail_pick_pocket). Resolves when the hit has landed.
+ * pocket's stun (2004Scape's fail_pick_pocket). Resolves when the hit has landed. `quiet` leaves the NPC's own words to the
+ * content; `blow` is what the player is told as the birds appear.
  */
-export const stun = async (player: Player, npc: Npc, pocket: Pocket, { quiet = false }: { quiet?: boolean } = {}): Promise<void> => {
+export const stun = async (
+    player: Player,
+    npc: Npc,
+    pocket: Pocket,
+    { quiet = false, blow }: { quiet?: boolean; blow?: string } = {},
+): Promise<void> => {
     // Content with its own lines for being caught has the NPC say those instead
     if (!quiet) {
         npc.say("What do you think you're doing?");
@@ -130,6 +136,9 @@ export const stun = async (player: Player, npc: Npc, pocket: Pocket, { quiet = f
     }
     player.sendMessage(`You fail to pick the ${pocket.pocket}.`);
     await hold(player, 1);
+    if (blow) {
+        player.sendMessage(blow);
+    }
     player.playGraphics(STUNNED_GRAPHIC);
     player.playAnimation(blockAnimationFor(player));
     const attack = npcAttacksOf(npc)[0];
