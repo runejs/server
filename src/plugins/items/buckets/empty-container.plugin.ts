@@ -4,15 +4,13 @@ import { gameId } from '@engine/config/item-keys';
 import { soundIds } from '@engine/world/config/sound-ids';
 import { getItemFromContainer } from '@engine/world/items/item-container';
 
-/** What each is called as it is emptied, and what it leaves. A fishbowl's seaweed goes with its water. */
+/** What each is called as it is emptied, and what it leaves. */
 const CONTAINERS: Record<string, { name: string; leaves: string }> = {
     'rs:bucket_of_milk': { name: 'bucket', leaves: 'rs:bucket' },
     'rs:bucket_of_water': { name: 'bucket', leaves: 'rs:bucket' },
     'rs:jug_of_water': { name: 'jug', leaves: 'rs:jug' },
     'rs:bowl_of_water': { name: 'bowl', leaves: 'rs:bowl' },
     'rs:vial:water': { name: 'vial', leaves: 'rs:vial' },
-    'rs:fishbowl:6668': { name: 'fishbowl', leaves: 'rs:fishbowl' },
-    'rs:fishbowl:6669': { name: 'fishbowl', leaves: 'rs:fishbowl' },
 };
 
 export const handler: itemInteractionActionHandler = details => {
@@ -33,7 +31,7 @@ export const handler: itemInteractionActionHandler = details => {
 
     inventory.remove(itemSlot);
     player.playSound(soundIds.emptyBucket);
-    // Recorded for a bucket in OSRS. UNVERIFIED (WA-4): the same words for a jug, a bowl, a vial and a fishbowl of water; a
+    // Recorded for a bucket in OSRS. UNVERIFIED (WA-4): the same words for a jug, a bowl and a vial of water; a
     // recording or 2005-07 video of one emptied would settle it
     player.sendMessage(`You empty the contents of the ${container.name} on the floor.`);
     player.giveItem(gameId(container.leaves));
