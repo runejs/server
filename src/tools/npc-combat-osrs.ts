@@ -845,8 +845,9 @@ const CAPTURED: Record<string, CapturedNpc> = {
     // The Abyss's guardian (ours 2264, OSRS 2585): Jagex's abyssal_pyramid sequences, ours by id from its stand (2185
     // abyssal_pyramid_ready) and walk (2184), all on its skeleton (framemap 10): melee 2187, ranged 2186, block 2188,
     // death 2189. Its missile is spot anim 407 pyramid_attack, model 7463 beside the guardian's own 7462; flown with no
-    // launch graphic (none has its name). The wiki's stab and ranged, max 11 both, every 4 ticks; equal weights
-    // and a reach of 7: UNVERIFIED (CB-7), with the missile's flight; all ours, a recording would settle them. Its
+    // launch graphic (none has its name). The wiki's stab and ranged, max 11 both, every 4 ticks. Which it
+    // uses is world/abyss/guardian.plugin.ts's, so the weights here decide nothing. UNVERIFIED (CB-7): the reach of 7 and
+    // the missile's flight are ours; a recording would settle them. Its
     // sounds are Jagex's fourface_*: 236 its blow, 239 its missile, 238 hit, 237 death. Research's only recordings
     // (r226) are not ported
     'abyssal guardian': {

@@ -2,6 +2,7 @@ import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
 import { inMultiwayArea } from '@plugins/combat/core/areas';
+import { queueHit } from '@plugins/combat/core/hits';
 import { npcDetailsOf } from '@plugins/combat/core/npc-details';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import type { Observation } from './clock';
@@ -38,9 +39,9 @@ describe('the Abyss', () => {
         counts = ['rs:abyssal_leech', 'rs:abyssal_guardian', 'rs:abyssal_walker'].map(count);
         multi = inMultiwayArea(new Position(3016, 4830, 0));
         defence = ['rs:abyssal_leech', 'rs:abyssal_guardian', 'rs:abyssal_walker'].map(defences);
-        // Out of its reach for a blow, the guardian shoots
+        // Struck first, the guardian shoots (abyss-guardian.scene has the rest of how it chooses)
         me.settings.autoRetaliateEnabled = false;
-        turnOn(guardian as Npc, me);
+        queueHit(guardian, { source: me, damage: 1, kind: 'hit', combatType: 'ranged', delay: 0 });
         shot = (await time.advance(6)).observations;
         guardian.despawn();
         // The scene's own spawns are made before it begins: this one the world makes, as content would

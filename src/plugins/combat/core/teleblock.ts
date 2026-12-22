@@ -47,16 +47,18 @@ export const endTeleblock = (player: Player): void => {
 };
 
 /**
- * Whether a teleport the player tries is stopped, telling them so as the game did.
+ * Whether a teleport the player tries is stopped, telling them so. The words are OSRS's, recorded (rsprox 435): "A teleport
+ * block has been cast on you. It should wear off in 1 minute, 27 seconds."; the time left came on 2 March 2017 (the
+ * wiki's changes), so 2006 had only the first sentence.
  *
- * UNVERIFIED (CB-12): the line is close to 2009scape's ("A magical force has stopped you from teleporting.") and
- * matches no source. A 2005-07 video would settle it.
+ * UNVERIFIED (CB-12): that the first sentence was there before 2017, on its own. A 2005-07 video of a blocked teleport
+ * would settle it.
  */
 export const teleportBlocked = (player: Player): boolean => {
     if (!isTeleblocked(player)) {
         return false;
     }
-    player.sendMessage('A magical force stops you from teleporting.');
+    player.sendMessage('A teleport block has been cast on you.');
     return true;
 };
 
