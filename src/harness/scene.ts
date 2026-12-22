@@ -299,6 +299,11 @@ export class Scene {
             throw new Error(`The harness player ${HARNESS_USERNAME} is not in the world.`);
         }
         player.logout();
+        await this.login(time);
+    }
+
+    /** Logs the first player in, once the server has them out: with the client that has been told so, or not yet. */
+    public async login(time: Lockstep): Promise<void> {
         await this.stepClientUntil(time, 0, status => status.gameStatus === LOGIN_SCREEN, 'returned to the login screen');
         await this.clientAt(0).call('login');
         await this.reachGame(time, 0);

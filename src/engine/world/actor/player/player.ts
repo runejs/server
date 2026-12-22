@@ -471,37 +471,47 @@ export class Player extends Actor {
             logger.warn(`Player ${this.username} has no quadtree key on logout.`);
         }
 
+        // Each step is on its own: one that fails must not keep the player's save from being written, nor their slot
+        const attempt = (what: string, work: () => void): void => {
+            try {
+                work();
+            } catch (error) {
+                logger.error(`${this.username} logs out all the same, though this failed: ${what}.`);
+                logger.error(error);
+            }
+        };
+
         // Whatever held the player (a cutscene, an encounter) stops and cleans up while they are still in the world
-        this.lock.breakAll('logout');
+        attempt('letting go of what held them', () => this.lock.breakAll('logout'));
 
         // Whatever the player was part of with someone else (a trade) ends for both, before the save
         for (const listener of [...this.logoutListeners]) {
-            listener();
+            attempt('a listener', listener);
         }
         this.logoutListeners.clear();
 
         // A player who logs out in an arena is saved where they were before it opened
         const arena = this._arena;
         if (arena) {
-            arena.leave('logout');
+            attempt('leaving the arena', () => arena.leave('logout'));
             this.position = arena.returnPosition;
         }
 
-        this.save();
+        attempt('saving', () => this.save());
 
         // NPCs spawned for this player alone leave with them
         for (const npc of activeWorld.npcList) {
             if (npc && npc.instanceId === this.personalInstance.instanceId) {
-                npc.despawn();
+                attempt(`removing ${npc.key}`, () => npc.despawn());
             }
         }
 
-        this.destroy();
-
-        this.walkingQueue.movementEvent.complete();
-        this.outgoingPackets.logout();
-        this.instance = null;
-        activeWorld.chunkManager.getChunkForWorldPosition(this.position).removePlayer(this);
+        attempt('ending their tasks', () => this.destroy());
+        this.active = false;
+        attempt('ending their walk', () => this.walkingQueue.movementEvent.complete());
+        attempt('telling their client', () => this.outgoingPackets.logout());
+        attempt('leaving their instance', () => (this.instance = null));
+        attempt('leaving the map', () => activeWorld.chunkManager.getChunkForWorldPosition(this.position).removePlayer(this));
         activeWorld.deregisterPlayer(this);
         PrivateMessaging.playerLoggedOut(this);
 
