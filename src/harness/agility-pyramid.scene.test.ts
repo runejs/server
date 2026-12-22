@@ -5,6 +5,7 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 import { Conversation } from './util/conversation';
+import { atFeet, fillPack } from './util/full-pack';
 
 const id = (key: string) => findItem(key)!.gameId;
 
@@ -137,6 +138,23 @@ describe('the Agility Pyramid', () => {
             const played = heard.filter(o => o.type === 'message.PlaySound').map(o => o.soundId);
             expect([played, JSON.stringify(step)]).toEqual([expect.arrayContaining(expected), JSON.stringify(step)]);
         }
+    });
+
+    it('drops the pyramid top at the feet of a player with a full pack', async () => {
+        fillPack(self());
+        const rocks = (await player.look(5)).entities.find(entity => entity.type === 'object' && entity.id === 10851)!;
+        await clickInView(player, time, rocks.ref, 'Climb');
+        for (let tick = 0; tick < 8 && atFeet(self(), 'rs:pyramid_top') === 0; tick++) {
+            await time.advance(1);
+        }
+        expect(atFeet(self(), 'rs:pyramid_top')).toBe(1);
+        expect(self().inventory.has(id('rs:pyramid_top'))).toBe(false);
+        // As before the climb, for the next
+        self().interfaceState.closeAllSlots();
+        self().inventory.clear();
+        delete self().savedMetadata['agility:pyramid_top_taken'];
+        heard = [];
+        await time.advance(2);
     });
 
     it('finds a pyramid top at the summit, and passes down to the base for the lap bonus', async () => {
