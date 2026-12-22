@@ -1,7 +1,8 @@
-import type { Position } from '@engine/world/position';
-import * as table from '../../../../data/config/combat-areas.json';
 import { modMultiway } from '@engine/config/config-handler';
 import { COMBAT_ZONE_SIZE, combatZoneKey } from '@engine/world/config/combat-areas';
+import type { Area } from '@engine/world/map/area';
+import type { Position } from '@engine/world/position';
+import * as table from '../../../../data/config/combat-areas.json';
 
 /**
  * The areas that change the rules of a fight: the Wilderness, where players may attack each other and the
@@ -58,6 +59,17 @@ export const wildernessLevel = (position: Position): number => {
     }
     return 0;
 };
+
+/** The Wilderness as areas for the `area_enter` and `area_leave` hooks, a floor at a time. */
+export const WILDERNESS_AREAS: Area[] = wildernessZones.flatMap(({ from, to }) =>
+    Array.from({ length: to.level - from.level + 1 }, (_, floor) => ({
+        x: from.x,
+        y: from.y,
+        w: to.x - from.x + 1,
+        h: to.y - from.y + 1,
+        level: from.level + floor,
+    })),
+);
 
 export const inWilderness = (position: Position): boolean => wildernessLevel(position) > 0;
 
