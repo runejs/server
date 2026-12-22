@@ -9,6 +9,8 @@ const SPELLBOOK = 192;
 const MAGIC_TAB = 6;
 const INVENTORY_TAB = 3;
 const HIGH_ALCHEMY = 26;
+/** human_casttelegrab. */
+const CAST_TELEGRAB = 723;
 
 /**
  * The standard spellbook's spells that are not for fighting, cast as a player casts them: the spell picked on the
@@ -138,15 +140,17 @@ describe('the spells that are not for fighting', () => {
             give({ 'rs:air_rune': 1, 'rs:law_rune': 1 });
             await lay('rs:bronze_dagger');
             await grab('rs:bronze_dagger', 0);
-            const held: boolean[] = [];
-            const had: number[] = [];
-            for (let tick = 1; tick <= 8; tick++) {
-                await time.advance(1);
-                held.push(self().delayManager.isDelayed());
-                had.push(count('rs:bronze_dagger'));
+            let cast = -1;
+            let fetched = -1;
+            let free = -1;
+            for (let tick = 0; tick < 10; tick++) {
+                const { observations } = await time.advance(1);
+                if (observations.some(o => o.type === 'self.animation' && o.id === CAST_TELEGRAB)) cast = tick;
+                if (fetched < 0 && count('rs:bronze_dagger') === 1) fetched = tick;
+                if (cast >= 0 && free < 0 && !self().delayManager.isDelayed()) free = tick;
             }
-            expect(had.indexOf(1)).toBe(3);
-            expect(held.indexOf(false)).toBe(5);
+            // p_delay(2) and p_delay(1): free as the fifth tick after the cast ends, so a click is played in the sixth
+            expect([fetched - cast, free - cast]).toEqual([3, 5]);
             // Fetched by the spell, not picked up: the player never stood on it
             expect(self().position.equals(SPOT)).toBe(false);
         });
@@ -164,13 +168,13 @@ describe('the spells that are not for fighting', () => {
         it('walks up to an item too far to grab, and no nearer than ten tiles', async () => {
             give({ 'rs:air_rune': 1, 'rs:law_rune': 1 });
             self().teleport(new Position(3222, 3218, 0));
-            const spot = new Position(3235, 3218, 0);
+            // To the north, where the view reaches farthest
+            const spot = new Position(3222, 3230, 0);
             self().instance.spawnWorldItem(gameId('rs:iron_dagger'), spot, { expires: 500 });
             await time.advance(2);
             await grab('rs:iron_dagger', 14);
             expect(count('rs:iron_dagger')).toBe(1);
-            expect(self().position.x).toBeGreaterThan(3222);
-            expect(spot.x - self().position.x).toBeGreaterThanOrEqual(8);
+            expect(self().position).toMatchObject({ x: 3222, y: 3220 });
         });
 
         it("refuses to grab or to alchemise the ghost's skull, the runes kept", async () => {

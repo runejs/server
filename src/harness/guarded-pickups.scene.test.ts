@@ -22,7 +22,7 @@ describe('taking what is guarded', () => {
     };
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: 71, leaveOutNpcSpawns: [] });
+        scene = await Scene.create({ seed: 71, leaveOutNpcSpawns: [], leaveOutItemSpawns: [] });
         scene.placePlayer({ at: { x: 2931, y: 3515 }, skills: { hitpoints: 99, attack: 60, magic: 60, defence: 60 } });
         ({ player, time } = await scene.begin());
         await time.advance(2);
