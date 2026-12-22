@@ -8727,6 +8727,7 @@
                     "type": "melee",
                     "attack_type": "magic",
                     "animation": 4234,
+                    "sound": 496,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 9
@@ -8735,6 +8736,7 @@
                     "type": "melee",
                     "attack_type": "magic",
                     "animation": 4235,
+                    "sound": 498,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 9
@@ -8750,7 +8752,12 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 496,
+                "defend": 500,
+                "death": 499
+            }
         },
         "drop_table": [
             {
@@ -9145,6 +9152,7 @@
                     "type": "melee",
                     "attack_type": "magic",
                     "animation": 4234,
+                    "sound": 496,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 9
@@ -9153,6 +9161,7 @@
                     "type": "melee",
                     "attack_type": "magic",
                     "animation": 4235,
+                    "sound": 498,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 9
@@ -9168,7 +9177,12 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 496,
+                "defend": 500,
+                "death": 499
+            }
         },
         "drop_table": [
             {
@@ -9561,6 +9575,7 @@
                     "type": "melee",
                     "attack_type": "magic",
                     "animation": 4234,
+                    "sound": 496,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 9
@@ -9569,6 +9584,7 @@
                     "type": "melee",
                     "attack_type": "magic",
                     "animation": 4235,
+                    "sound": 498,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 9
@@ -9584,7 +9600,12 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 496,
+                "defend": 500,
+                "death": 499
+            }
         },
         "drop_table": [
             {
@@ -9979,6 +10000,7 @@
                     "type": "melee",
                     "attack_type": "magic",
                     "animation": 4234,
+                    "sound": 496,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 9
@@ -9987,6 +10009,7 @@
                     "type": "melee",
                     "attack_type": "magic",
                     "animation": 4235,
+                    "sound": 498,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 9
@@ -10002,7 +10025,12 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 496,
+                "defend": 500,
+                "death": 499
+            }
         },
         "drop_table": [
             {
@@ -10395,6 +10423,7 @@
                     "type": "melee",
                     "attack_type": "magic",
                     "animation": 4234,
+                    "sound": 496,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 9
@@ -10403,6 +10432,7 @@
                     "type": "melee",
                     "attack_type": "magic",
                     "animation": 4235,
+                    "sound": 498,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 9
@@ -10418,7 +10448,12 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 496,
+                "defend": 500,
+                "death": 499
+            }
         },
         "drop_table": [
             {

@@ -4276,6 +4276,10 @@
   examine: "Dodgy Mike."
 - id: 3200 # Chaos Elemental, wiki, by name
   examine: "pUre A cHaOs of crEatuRe!"
+- id: 3201 # Killerwatt, wiki, attacking
+  examine: "An angry electrical shock!"
+- id: 3202 # Killerwatt, wiki, idle
+  examine: "A ball of electrical energy."
 - id: 3205 # Romily Weaklax, wiki, by name
   examine: "A family baker, from the North."
 - id: 3207 # Pious Pete, wiki, by name
