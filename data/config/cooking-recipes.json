@@ -210,6 +210,22 @@
         "makes": "rs:uncooked_cake",
         "says": "You mix the milk, flour, and egg together to make a raw cake mix."
     },
+    "wine": {
+        "___source": "2004scape's wine.rs2 and the OSRS wiki's Jug of wine. All of it ferments 20 ticks after the last jug was filled, in the bank too, with its experience at once and nothing said (OSRS recording cap91: filled at 12431, experience at 12451).",
+        "___unverified": "UNVERIFIED (CK-83): the experience is OSRS's 200; 2004scape and Lost City give 110, and nothing says which October 2006 had. A guide or a video from 2005-07 would settle it.",
+        "fill": {
+            "use": ["rs:grapes", "rs:jug_of_water"],
+            "makes": "rs:unfermented_wine",
+            "level": 35,
+            "a": "Unfermented wine",
+            "says": "You squeeze the grapes into the jug. The wine begins to ferment."
+        },
+        "good": "rs:wine",
+        "bad": "rs:jug_of_bad_wine",
+        "ticks": 20,
+        "odds": [48, 352],
+        "experience": 200
+    },
     "emptied": {
         "rs:burnt_pie": { "gives": "rs:pie_dish", "says": "You remove the burnt pie from the pie dish." },
         "rs:burnt_stew": { "gives": "rs:bowl", "says": "You empty the burnt stew from the bowl." },
