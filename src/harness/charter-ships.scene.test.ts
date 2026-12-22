@@ -83,21 +83,51 @@ describe('charter ships', () => {
         expect(shown).toContain('Catherby');
         expect(shown).not.toContain('Port Sarim');
         await pickOnMap('Catherby');
-        await chat.until('Sailing to Catherby costs 1000 coins.');
+        await chat.until('Sailing to Catherby costs 1,000 coins.');
         await time.advance(1);
         await chat.click('Click here to continue');
         await chat.until('Okay');
         await chat.click('Okay');
         // OSRS's voyage: landed in the dark two ticks after Okay (the click above spent one), faded back in by the fifth
+        // On the ship's deck beside its gangplank ashore, as OSRS lands a charter (cap3276)
         let ticks = 1;
-        for (; ticks < 6 && !at(2792, 3414); ticks++) {
+        for (; ticks < 6 && !at(2792, 3417); ticks++) {
             await time.advance(1);
         }
-        expect(at(2792, 3414)).toBe(true);
+        expect([self().position.x, self().position.y, self().position.level]).toEqual([2792, 3417, 1]);
         expect(ticks).toBeLessThanOrEqual(3);
         expect(coins()).toBe(2000);
         await waitFor(async () => (await player.look(0)).interfaces.walkable === null, 6);
         expect((await player.look(0)).interfaces.walkable).toBeNull();
+    });
+
+    it('goes ashore by the gangplank, put three tiles on two ticks after reaching it', async () => {
+        await time.advance(4);
+        const plank = (await player.look(4)).entities.find(
+            e => e.type === 'object' && e.id === 17395 && e.at.x === 2792 && e.at.y === 3416,
+        );
+        expect(plank).toBeDefined();
+        await player.click(plank!.ref, 'Cross');
+        await waitFor(() => self().position.level === 0, 6);
+        expect([self().position.x, self().position.y, self().position.level]).toEqual([2792, 3414, 0]);
+    });
+
+    it("refuses a charter to a player with Karamjan rum, in the crew's words, the map never opening", async () => {
+        self().giveItem({ itemId: id('rs:karamjan_rum'), amount: 1 });
+        await player.click(npcNear('rs:trader_crewmember:4653', 2794, 3414), 'Charter');
+        await chat.until("Sorry, we can't take you anywhere if you are trying to smuggle that rum.");
+        expect((await player.look(0)).interfaces.screen).not.toBe(95);
+        await time.advance(1);
+        await chat.click('Click here to continue');
+        self().inventory.removeFirst(id('rs:karamjan_rum'));
+        await time.advance(1);
+    });
+
+    it('tells who the crew are, as recorded', async () => {
+        await player.click(npcNear('rs:trader_crewmember:4653', 2794, 3414), 'Talk-to');
+        const said = await chat.through(['Yes, who are you?']);
+        expect(said.join(' ')).toContain("I'm one of Trader Stan's crew.");
+        expect(said.join(' ')).toContain('Musa Point and Port Khazard are just a few of our many destinations!');
     });
 
     it('refuses Port Phasmatys before Ghosts Ahoy, taking nothing', async () => {
@@ -119,7 +149,10 @@ describe('charter ships', () => {
         await chat.click('Click here to continue');
         await chat.until('Yes, I would like to charter a ship.');
         await chat.click('Yes, I would like to charter a ship.');
-        await chat.until('Where would you like to go?');
+        // The player says it, and the crewmember answers
+        await time.advance(1);
+        await chat.click('Click here to continue');
+        await chat.until('Certainly, sir. Where would you like to go?');
         await time.advance(1);
         await chat.click('Click here to continue');
         await pickOnMap('Brimhaven');
@@ -128,8 +161,8 @@ describe('charter ships', () => {
         await chat.click('Click here to continue');
         await chat.until('Okay');
         await chat.click('Okay');
-        await waitFor(() => at(2760, 3238), 20);
-        expect(at(2760, 3238)).toBe(true);
+        await waitFor(() => at(2763, 3238), 20);
+        expect([self().position.x, self().position.y, self().position.level]).toEqual([2763, 3238, 1]);
         expect(coins()).toBe(1520);
     });
 });

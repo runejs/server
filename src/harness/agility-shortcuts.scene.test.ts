@@ -56,6 +56,8 @@ describe('agility shortcuts', () => {
     it("climbs Falador's crumbling wall either way", async () => {
         expect(await shortcut([2934, 3355], 11844, [2935, 3355], 'Climb-over', [2936, 3355])).toBeCloseTo(0.5);
         expect(await shortcut([2936, 3355], 11844, [2935, 3355], 'Climb-over', [2934, 3355])).toBeCloseTo(0.5);
+        // Without a word, as OSRS records the crossing
+        expect((await player.look(0)).chat.map(line => line.text)).not.toContain('You climb over the wall.');
     });
 
     it('climbs over a stile and steps on', async () => {
@@ -95,6 +97,38 @@ describe('agility shortcuts', () => {
 
     it('jumps onto a stepping stone east of Shilo Village', async () => {
         expect(await shortcut([2925, 2951], 2333, [2925, 2950], 'Cross', [2925, 2950])).toBeCloseTo(3);
+    });
+
+    it('splashes into the river on a fall from the stones (watersplash, as Lost City has it)', async () => {
+        // At the stones' level a fall comes about one time in three; jumped until one does
+        self().skills.setLevel('agility', 30);
+        let splashed: boolean | undefined;
+        for (let attempt = 0; attempt < 20 && splashed === undefined; attempt++) {
+            self().skills.setLevel('hitpoints', 99);
+            self().teleport(new Position(2925, 2951, 0));
+            await time.advance(3);
+            const stone = (await player.look(8)).entities.find(
+                e => e.type === 'object' && e.id === 2333 && e.at.x === 2925 && e.at.y === 2950,
+            );
+            await clickInView(player, time, stone!.ref, 'Cross');
+            const graphics: number[] = [];
+            let fell = false;
+            for (let tick = 0; tick < 16; tick++) {
+                for (const o of (await time.advance(1)).observations) {
+                    if (o.type === 'message.CreateStationaryGFX') {
+                        graphics.push((o as { id?: number }).id ?? -1);
+                    }
+                    if (o.type === 'message.ReceiveChatboxMessage' && (o as { message?: string }).message === 'You slip and fall...') {
+                        fell = true;
+                    }
+                }
+            }
+            if (fell) {
+                splashed = graphics.includes(68);
+            }
+        }
+        self().skills.setLevel('agility', 99);
+        expect(splashed).toBe(true);
     });
 
     it("squeezes through the Yanille dungeon's pipe", async () => {
