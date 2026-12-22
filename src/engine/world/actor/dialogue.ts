@@ -111,7 +111,7 @@ enum EmoteAnimation {
 
 const nonLineEmotes = [Emote.BLANK_STARE, Emote.SINGLE_WORD, Emote.EVIL_STARE, Emote.LAUGH_EVIL, Emote.NONE];
 
-/** The chathead animation for a mood said over a page of so many lines (1-4); every mood has one. */
+/** The chathead animation for a mood said over a page of so many lines (1-4); every mood has one, NONE's being none (-1). */
 export const emoteAnimation = (emote: Emote, lines: number): number => {
     const key = nonLineEmotes.indexOf(emote) !== -1 ? emote : `${emote}_${lines}LINE`;
     const animation = EmoteAnimation[key as keyof typeof EmoteAnimation];
@@ -120,6 +120,7 @@ export const emoteAnimation = (emote: Emote, lines: number): number => {
     }
     return animation;
 };
+
 const playerWidgetIds = [64, 65, 66, 67];
 const npcWidgetIds = [241, 242, 243, 244];
 const optionWidgetIds = [228, 230, 232, 234, 235];
