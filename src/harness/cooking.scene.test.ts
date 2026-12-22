@@ -125,7 +125,7 @@ describe('cooking on fires and ranges', () => {
         }
         await time.advance(2);
         const cooked = held('rs:shrimps') - 1;
-        const burnt = held('rs:burnt_fish');
+        const burnt = held('rs:burnt_shrimp');
         expect(held('rs:raw_shrimp')).toBe(0);
         expect(cooked + burnt).toBe(5);
         expect(self().skills.get(Skill.COOKING).exp - before).toBe(30 * cooked);

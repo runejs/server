@@ -717,6 +717,14 @@
         }
     },
     "rs:chilli_potato": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 14
+                }
+            }
+        },
         "cache": {
             "name": "Chilli potato",
             "value": 13,
@@ -740,6 +748,14 @@
         }
     },
     "rs:chilli_con_carne": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 5
+                }
+            }
+        },
         "cache": {
             "name": "Chilli con carne",
             "value": 13,
@@ -768,6 +784,14 @@
         }
     },
     "rs:minced_meat": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 2
+                }
+            }
+        },
         "cache": {
             "name": "Minced meat",
             "value": 8,
@@ -859,6 +883,14 @@
         }
     },
     "rs:chopped_tuna": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 10
+                }
+            }
+        },
         "cache": {
             "name": "Chopped tuna",
             "value": 104,
@@ -3302,6 +3334,14 @@
         }
     },
     "rs:roast_rabbit": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 7
+                }
+            }
+        },
         "cache": {
             "name": "Roast rabbit",
             "value": 20,

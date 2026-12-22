@@ -39,7 +39,7 @@ const bowString: Spinnable = {
     requiredLevel: 10,
 };
 const rootsCbowString: Spinnable = {
-    input: [gameId('rs:oak_roots'), gameId('rs:maple_roots'), gameId('rs:maple_roots'), gameId('rs:yew_roots')],
+    input: [gameId('rs:oak_roots'), gameId('rs:willow_roots'), gameId('rs:maple_roots'), gameId('rs:yew_roots')],
     output: gameId('rs:crossbow_string'),
     experience: 15,
     requiredLevel: 10,
