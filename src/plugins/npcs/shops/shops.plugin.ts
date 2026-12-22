@@ -16,7 +16,7 @@ import * as data from '../../../../data/config/shopkeepers.json';
 
 const keepers = data.keepers as Record<string, string>;
 
-const openShopOf = (player: Player, npc: Npc): void => {
+export const openShopOf = (player: Player, npc: Npc): void => {
     findShop(keepers[npc.key])?.open(player);
 };
 
