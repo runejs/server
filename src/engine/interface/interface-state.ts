@@ -274,9 +274,17 @@ export class InterfaceState {
     }
 
     public closeAllSlots(): void {
+        this.closedByClient();
+        this.player.outgoingPackets.closeActiveWidgets();
+    }
+
+    /**
+     * The client closed every interface itself and says so. It is not told to close them: it may have opened its own
+     * Report Abuse form meanwhile, which the answer would close.
+     */
+    public closedByClient(): void {
         const slots: GameInterfaceSlot[] = Object.keys(this.widgetSlots) as GameInterfaceSlot[];
         slots.forEach(slot => this.closeWidget(slot));
-        this.player.outgoingPackets.closeActiveWidgets();
     }
 
     private showWidget(widget: Widget): void {
