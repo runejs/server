@@ -1,3 +1,6 @@
+import { findQuest } from '@engine/config/config-handler';
+import { questMap } from '@engine/plugins/loader';
+import type { Quest } from '@engine/world/actor/player/quest';
 import { Scene } from './scene';
 import { shortcutUser } from './util/use-shortcut';
 
@@ -55,21 +58,25 @@ describe('the unrecorded 2005 and 2006 agility shortcuts', () => {
         expect(user.seen.messages).toEqual([]);
     });
 
-    it('says nothing where the quest is not done', async () => {
-        const quests = user.self().quests;
-        const regicide = quests.find(quest => quest.questId === 'rs:regicide');
-        const progress = regicide?.progress;
-        if (regicide) {
-            regicide.progress = 0;
-        }
-        await user.put([2346, 3300]);
-        user.seen.messages.length = 0;
-        await user.use(9296, [2346, 3299], 'Climb');
-        await advance(8);
-        expect(user.where()).toBe('2346,3300,0');
-        expect(user.seen.messages).toEqual([]);
-        if (regicide) {
-            regicide.progress = progress!;
+    it('is open while its quest is not on the server, and shut without a word once it is, until the player has done it', async () => {
+        const regicide = 'rs:regicide';
+        const done = user.self().quests;
+        user.self().quests = done.filter(({ questId }) => questId !== regicide);
+        expect(findQuest(regicide)).toBeNull();
+        expect(await user.shortcut([2346, 3300], 9296, [2346, 3299], 'Climb', [2344, 3294])).toBe(0);
+        questMap[regicide] = { id: regicide } as Quest;
+        try {
+            await user.put([2346, 3300]);
+            user.seen.messages.length = 0;
+            await user.use(9296, [2346, 3299], 'Climb');
+            await advance(8);
+            expect(user.where()).toBe('2346,3300,0');
+            expect(user.seen.messages).toEqual([]);
+            user.self().quests = done;
+            expect(await user.shortcut([2346, 3300], 9296, [2346, 3299], 'Climb', [2344, 3294])).toBe(0);
+        } finally {
+            user.self().quests = done;
+            delete questMap[regicide];
         }
     });
 

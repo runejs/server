@@ -1,4 +1,4 @@
-import { findItem } from '@engine/config/config-handler';
+import { findItem, widgets } from '@engine/config/config-handler';
 import { Position } from '@engine/world/position';
 import { currentPillar, movePillar } from '@plugins/skills/agility/brimhaven-arena.plugin';
 import type { PlayerChannel } from './player';
@@ -33,6 +33,16 @@ describe("Brimhaven's Agility Arena", () => {
         return found.ref;
     };
     const npc = async (name: string) => (await player.look(10)).entities.find(e => e.type === 'npc' && e.name === name)!.ref;
+    /** Fills every slot of the pack with something that does not stack. */
+    const fillPack = () => {
+        for (let slot = 0; slot < 28; slot++) {
+            self().inventory.set(slot, { itemId: id('rs:bronze_sword'), amount: 1 });
+        }
+    };
+    const atMyFeet = async () =>
+        (await player.look(3)).groundItems
+            .filter(({ at }) => at.x === self().position.x && at.y === self().position.y)
+            .map(item => item.id);
     /** Puts the player on a tile and waits for the client to draw them there (a new region takes it a while). */
     const put = async (x: number, y: number, level: number) => {
         self().teleport(new Position(x, y, level));
@@ -121,6 +131,20 @@ describe("Brimhaven's Agility Arena", () => {
         await chat.click('Click here to continue');
     });
 
+    it('puts a ticket that does not fit at the feet of the player who earned it', async () => {
+        const pack = [...self().inventory.items];
+        fillPack();
+        arena().movePillar(2);
+        const { x, y } = arena().currentPillar();
+        await put(x + 1, y, 3);
+        await clickInView(player, time, await object(3608, x, y), 'Tag');
+        await chat.until('You have received an Agility Arena Ticket!');
+        expect(await atMyFeet()).toContain(id('rs:agility_arena_ticket'));
+        await time.advance(1);
+        await chat.click('Click here to continue');
+        pack.forEach((item, slot) => self().inventory.set(slot, item));
+    });
+
     it('climbs back up, the fee spent and the overlay gone', async () => {
         await put(2805, 9591, 3);
         await clickInView(player, time, await object(3618, 2805, 9590), 'Climb-up');
@@ -144,6 +168,19 @@ describe("Brimhaven's Agility Arena", () => {
         await time.advance(2);
         expect(self().skills.agility.exp - before).toBeCloseTo(240);
         expect(tickets()).toBe(0);
+    });
+
+    it('puts an item bought with a full pack at the feet of the player who paid for it', async () => {
+        const pack = [...self().inventory.items];
+        fillPack();
+        self().inventory.set(0, { itemId: id('rs:agility_arena_ticket'), amount: 5 });
+        self().outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, self().inventory);
+        const button = ((await player.interfaces()).widgets.screen ?? []).find(widget => /toadflax/i.test(widget.text ?? ''))!;
+        await player.click(button.ref);
+        await time.advance(2);
+        expect(tickets()).toBe(2);
+        expect(await atMyFeet()).toContain(id('rs:toadflax'));
+        pack.forEach((item, slot) => self().inventory.set(slot, item));
     });
 
     describe('the obstacles between the platforms', () => {

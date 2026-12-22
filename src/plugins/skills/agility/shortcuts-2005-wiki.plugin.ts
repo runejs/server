@@ -1,5 +1,6 @@
 import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
+import { findQuest } from '@engine/config/config-handler';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { keepsFooting, onObstacle, pDelay, walkOverTo } from './obstacles';
@@ -350,8 +351,11 @@ SHORTCUTS['rs:object/9297'] = ARANDAR;
 
 const tile = ([x, y]: [number, number]): Position => new Position(x, y, 0);
 
+// UNVERIFIED (CW-11): that the way down from Trollheim wants Troll Stronghold begun, and the Arandar pass Regicide done, has
+// no source, nor has what the game says without them. OSRS's or a 2006 text on either would settle it.
+/** A quest's lock applies once the quest is registered on the server; before that nobody could ever do it. */
 const questAllows = (player: Player, quest: Crossing['quest']): boolean =>
-    !quest || questStageReached(questProgressOf(player, quest.id), quest.stage === 'complete' ? 'complete' : 1);
+    !quest || !findQuest(quest.id) || questStageReached(questProgressOf(player, quest.id), quest.stage === 'complete' ? 'complete' : 1);
 
 /** How the player gets from end to end. */
 const travel = async (player: Player, crossing: Crossing, from: Position, to: Position): Promise<void> => {
