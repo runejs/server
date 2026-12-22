@@ -1,47 +1,12 @@
 {
-    "___source": "2004scape's skill_cooking: cooking_generic.dbrow (rows by raw item; ids checked against the 435 items of those ids), cooking.rs2 and quest_cook.rs2. experience is per item cooked; fire, range, lumbridge and gauntlets are stat_random's [low, high] out of 256 for a fire, a range where it differs from a fire, the Lumbridge range once Cook's Assistant is done, and cooking gauntlets worn. A food without cooked cannot be cooked (its messages say why). messages: cookingFire and cookingRange as it goes on, cooked and burnt after, notOnFire and notOnRange for a food that needs the other; null for none, absent for the defaults (\"You cook the <cooked> on the fire...\", \"You put the <cooked> on the stove.\", \"The <cooked> is now nicely cooked.\", \"You accidentally burn the <cooked>.\"). also is an item given back with the result (a cake's tin). Gnome cooking and cocktails are left out: a system of their own.",
+    "___source": "2004scape's skill_cooking: cooking_generic.dbrow (rows by raw item; ids checked against the 435 items of those ids), cooking.rs2 and quest_cook.rs2. experience is per item cooked; fire, range, lumbridge and gauntlets are stat_random's [low, high] out of 256 for a fire, a range where it differs from a fire, the Lumbridge range once Cook's Assistant is done, and cooking gauntlets worn. A food without cooked cannot be cooked (its messages say why). messages: cooked and burnt after (nothing is said as it goes on: the OSRS recordings show only the result), notOnFire and notOnRange for a food that needs the other; null for none, absent for the defaults ('You successfully cook a <cooked>.' and 'You accidentally burn the <cooked>.', recorded). The lines and the stew, curry, pie, pizza and cake XP are the fidelity review's (review cooking C1-C5: recordings and the OSRS wiki); rat and bear meat's lines are Lost City's own guess, open with research. also is an item given back with the result (a cake's tin). Gnome cooking and cocktails are left out: a system of their own.",
     "___sources": "Objects cooked on: those 2004scape marks cooking_fire or cooking_oven (fire 2732, fireplaces 2724-2726, cooking pot 2727, ranges 2728-2731) and the Lumbridge range 114, and every 435 object named exactly Fire, Range or Cooking range with no option but Use. The OSRS cache's loc ids no longer match fires, so its categories are not used.",
     "sources": {
         "fire": [
-            2724,
-            2725,
-            2726,
-            2727,
-            2732,
-            3038,
-            3769,
-            3775,
-            4265,
-            4266,
-            5249,
-            5499,
-            5631,
-            5632,
-            5981,
-            10433,
-            11404,
-            11405,
-            11406,
-            12796,
-            13881,
-            15156
+            2724, 2725, 2726, 2727, 2732, 3038, 3769, 3775, 4265, 4266, 5249, 5499, 5631, 5632, 5981, 10433, 11404, 11405, 11406, 12796,
+            13881, 15156
         ],
-        "range": [
-            114,
-            2728,
-            2729,
-            2730,
-            2731,
-            2859,
-            3039,
-            4172,
-            5275,
-            8750,
-            9682,
-            12102,
-            14919,
-            16893
-        ],
+        "range": [114, 2728, 2729, 2730, 2731, 2859, 3039, 4172, 5275, 8750, 9682, 12102, 14919, 16893],
         "lumbridge": 114
     },
     "items": {
@@ -50,17 +15,9 @@
             "burnt": "rs:burnt_meat",
             "level": 1,
             "experience": 40,
-            "fire": [
-                40,
-                252
-            ],
-            "range": [
-                30,
-                253
-            ],
+            "fire": [40, 252],
+            "range": [30, 253],
             "messages": {
-                "cookingFire": "You cook the camel meat on the fire...",
-                "cookingRange": "You cook the camel meat on the stove...",
                 "cooked": "You cook the camel meat perfectly.",
                 "burnt": "You accidentally burn the camel meat."
             }
@@ -69,43 +26,32 @@
             "cooked": "rs:stew",
             "burnt": "rs:burnt_stew",
             "level": 25,
-            "experience": 90,
-            "fire": [
-                68,
-                392
-            ],
-            "lumbridge": [
-                78,
-                412
-            ]
+            "experience": 117,
+            "fire": [68, 392],
+            "lumbridge": [78, 412],
+            "messages": {
+                "cooked": "You cook some stew."
+            }
         },
         "rs:uncooked_curry": {
             "cooked": "rs:curry",
             "burnt": "rs:burnt_curry",
             "level": 60,
-            "experience": 125,
-            "fire": [
-                38,
-                332
-            ]
+            "experience": 280,
+            "fire": [38, 332],
+            "messages": {
+                "cooked": "You cook some curry."
+            }
         },
         "rs:raw_beef": {
             "cooked": "rs:cooked_meat",
             "burnt": "rs:burnt_meat",
             "level": 1,
             "experience": 30,
-            "fire": [
-                128,
-                512
-            ],
-            "lumbridge": [
-                138,
-                532
-            ],
+            "fire": [128, 512],
+            "lumbridge": [138, 532],
             "messages": {
-                "cookingFire": "You cook the meat on the fire...",
-                "cookingRange": "You cook the meat on the stove...",
-                "cooked": "The meat is now nicely cooked.",
+                "cooked": "You cook a piece of beef.",
                 "burnt": "You accidentally burn the meat."
             }
         },
@@ -113,14 +59,9 @@
             "cooked": "rs:burnt_meat",
             "level": 0,
             "experience": 0,
-            "fire": [
-                1,
-                1
-            ],
+            "fire": [1, 1],
             "messages": {
-                "cookingFire": "You cook the meat on the fire...",
-                "cookingRange": "You cook the meat on the stove...",
-                "cooked": "You burn the meat."
+                "cooked": "You deliberately burn the nicely cooked meat."
             }
         },
         "rs:raw_rat_meat": {
@@ -128,19 +69,11 @@
             "burnt": "rs:burnt_meat",
             "level": 1,
             "experience": 30,
-            "fire": [
-                128,
-                512
-            ],
-            "lumbridge": [
-                138,
-                532
-            ],
+            "fire": [128, 512],
+            "lumbridge": [138, 532],
             "messages": {
-                "cookingFire": "You cook the rat meat on the fire...",
-                "cookingRange": "You cook the rat meat on the stove...",
-                "cooked": "The rat meat is now nicely cooked.",
-                "burnt": "You accidentally burn the rat meat."
+                "cooked": "You cook a piece of rat meat.",
+                "burnt": "You accidentally burn the meat."
             }
         },
         "rs:raw_bear_meat": {
@@ -148,19 +81,11 @@
             "burnt": "rs:burnt_meat",
             "level": 1,
             "experience": 30,
-            "fire": [
-                128,
-                512
-            ],
-            "lumbridge": [
-                138,
-                532
-            ],
+            "fire": [128, 512],
+            "lumbridge": [138, 532],
             "messages": {
-                "cookingFire": "You cook the bear meat on the fire...",
-                "cookingRange": "You cook the bear meat on the stove...",
-                "cooked": "The bear meat is now nicely cooked.",
-                "burnt": "You accidentally burn the bear meat."
+                "cooked": "You cook a piece of bear meat.",
+                "burnt": "You accidentally burn the meat."
             }
         },
         "rs:raw_chicken": {
@@ -168,15 +93,9 @@
             "burnt": "rs:burnt_chicken",
             "level": 1,
             "experience": 30,
-            "fire": [
-                128,
-                512
-            ],
+            "fire": [128, 512],
             "messages": {
-                "cookingFire": "You cook the chicken on the fire...",
-                "cookingRange": "You cook the chicken on the stove...",
-                "cooked": "The chicken is now nicely cooked.",
-                "burnt": "You accidentally burn the chicken."
+                "cooked": "You cook some chicken."
             }
         },
         "rs:raw_lava_eel": {
@@ -184,24 +103,18 @@
             "burnt": "rs:lava_eel",
             "level": 53,
             "experience": 140,
-            "fire": [
-                1,
-                1
-            ]
+            "fire": [1, 1]
         },
         "rs:wrapped_oomlie": {
             "cooked": "rs:cooked_oomlie_wrap",
             "burnt": "rs:burnt_oomlie_wrap",
             "level": 50,
             "experience": 30,
-            "fire": [
-                106,
-                450
-            ],
-            "range": [
-                112,
-                476
-            ]
+            "fire": [106, 450],
+            "range": [112, 476],
+            "messages": {
+                "cooked": "You cook the wrapped oomlie meat."
+            }
         },
         "rs:raw_oomlie": {
             "messages": {
@@ -214,10 +127,7 @@
             "burnt": "rs:burnt_pitta_bread",
             "level": 58,
             "experience": 40,
-            "fire": [
-                118,
-                492
-            ],
+            "fire": [118, 492],
             "messages": {
                 "notOnFire": "You need a proper oven to cook that."
             }
@@ -227,13 +137,9 @@
             "burnt": "rs:burnt_cake",
             "also": "rs:cake_tin",
             "level": 40,
-            "experience": 120,
-            "fire": [
-                38,
-                332
-            ],
+            "experience": 180,
+            "fire": [38, 332],
             "messages": {
-                "cookingRange": "You cook the cake in the oven...",
                 "cooked": "You remove the cake from the oven.",
                 "notOnFire": "You need a proper oven to cook that."
             }
@@ -242,14 +148,10 @@
             "cooked": "rs:plain_pizza:0",
             "burnt": "rs:burnt_pizza",
             "level": 35,
-            "experience": 110,
-            "fire": [
-                48,
-                352
-            ],
+            "experience": 143,
+            "fire": [48, 352],
             "messages": {
-                "cookingRange": "You cook the pizza in the oven...",
-                "cooked": "You remove the pizza from the oven.",
+                "cooked": "You successfully bake a pizza.",
                 "notOnFire": "You need a proper oven to cook that."
             }
         },
@@ -258,65 +160,48 @@
             "burnt": "rs:burnt_bread",
             "level": 1,
             "experience": 40,
-            "fire": [
-                118,
-                492
-            ],
+            "fire": [118, 492],
             "messages": {
-                "notOnFire": "You need a proper oven to cook that."
+                "notOnFire": "You need a proper oven to cook that.",
+                "cooked": "You successfully bake some bread."
             }
         },
         "rs:uncooked_apple_pie": {
             "cooked": "rs:apple_pie:0",
             "burnt": "rs:burnt_pie",
             "level": 30,
-            "experience": 100,
-            "fire": [
-                58,
-                372
-            ],
+            "experience": 130,
+            "fire": [58, 372],
             "messages": {
-                "cookingRange": "You cook the apple pie in the oven...",
-                "cooked": "You remove the apple pie from the oven.",
-                "notOnFire": "You need a proper oven to cook that."
+                "cooked": "You successfully bake a traditional apple pie.",
+                "notOnFire": "You need a proper oven to cook that.",
+                "burnt": "You accidentally burn the pie."
             }
         },
         "rs:uncooked_meat_pie": {
             "cooked": "rs:meat_pie:0",
             "burnt": "rs:burnt_pie",
             "level": 20,
-            "experience": 80,
-            "fire": [
-                78,
-                412
-            ],
-            "lumbridge": [
-                88,
-                432
-            ],
+            "experience": 110,
+            "fire": [78, 412],
+            "lumbridge": [88, 432],
             "messages": {
-                "cookingRange": "You cook the meat pie in the oven...",
-                "cooked": "You remove the meat pie from the oven.",
-                "notOnFire": "You need a proper oven to cook that."
+                "cooked": "You successfully bake a tasty meat pie.",
+                "notOnFire": "You need a proper oven to cook that.",
+                "burnt": "You accidentally burn the pie."
             }
         },
         "rs:uncooked_berry_pie": {
             "cooked": "rs:redberry_pie:0",
             "burnt": "rs:burnt_pie",
             "level": 10,
-            "experience": 60,
-            "fire": [
-                98,
-                452
-            ],
-            "lumbridge": [
-                108,
-                462
-            ],
+            "experience": 78,
+            "fire": [98, 452],
+            "lumbridge": [108, 462],
             "messages": {
-                "cookingRange": "You cook the redberry pie in the oven...",
-                "cooked": "You remove the redberry pie from the oven.",
-                "notOnFire": "You need a proper oven to cook that."
+                "cooked": "You successfully bake a delicious redberry pie.",
+                "notOnFire": "You need a proper oven to cook that.",
+                "burnt": "You accidentally burn the pie."
             }
         },
         "rs:raw_shrimp": {
@@ -324,16 +209,10 @@
             "burnt": "rs:burnt_fish",
             "level": 1,
             "experience": 30,
-            "fire": [
-                128,
-                512
-            ],
-            "lumbridge": [
-                138,
-                532
-            ],
+            "fire": [128, 512],
+            "lumbridge": [138, 532],
             "messages": {
-                "cooked": "The shrimps are now nicely cooked."
+                "cooked": "You successfully cook some shrimps."
             }
         },
         "rs:raw_anchovies": {
@@ -341,16 +220,10 @@
             "burnt": "rs:burnt_fish",
             "level": 1,
             "experience": 30,
-            "fire": [
-                128,
-                512
-            ],
-            "lumbridge": [
-                138,
-                532
-            ],
+            "fire": [128, 512],
+            "lumbridge": [138, 532],
             "messages": {
-                "cooked": "The anchovies are now nicely cooked."
+                "cooked": "You successfully cook some anchovies."
             }
         },
         "rs:raw_sardine": {
@@ -358,227 +231,135 @@
             "burnt": "rs:burnt_fish:369",
             "level": 1,
             "experience": 40,
-            "fire": [
-                118,
-                492
-            ],
-            "lumbridge": [
-                128,
-                512
-            ]
+            "fire": [118, 492],
+            "lumbridge": [128, 512]
         },
         "rs:raw_salmon": {
             "cooked": "rs:salmon",
             "burnt": "rs:burnt_fish:343",
             "level": 25,
             "experience": 90,
-            "fire": [
-                68,
-                392
-            ],
-            "lumbridge": [
-                78,
-                402
-            ]
+            "fire": [68, 392],
+            "lumbridge": [78, 402]
         },
         "rs:raw_trout": {
             "cooked": "rs:trout",
             "burnt": "rs:burnt_fish:343",
             "level": 15,
             "experience": 70,
-            "fire": [
-                88,
-                432
-            ],
-            "lumbridge": [
-                98,
-                452
-            ]
+            "fire": [88, 432],
+            "lumbridge": [98, 452]
         },
         "rs:raw_giant_carp": {
             "cooked": "rs:giant_carp",
             "burnt": "rs:burnt_fish:343",
             "level": 10,
             "experience": 0,
-            "fire": [
-                98,
-                452
-            ],
-            "lumbridge": [
-                108,
-                472
-            ]
+            "fire": [98, 452],
+            "lumbridge": [108, 472]
         },
         "rs:raw_cod": {
             "cooked": "rs:cod",
             "burnt": "rs:burnt_fish:343",
             "level": 18,
             "experience": 75,
-            "fire": [
-                83,
-                422
-            ],
-            "range": [
-                88,
-                432
-            ],
-            "lumbridge": [
-                93,
-                442
-            ]
+            "fire": [83, 422],
+            "range": [88, 432],
+            "lumbridge": [93, 442]
         },
         "rs:raw_herring": {
             "cooked": "rs:herring",
             "burnt": "rs:burnt_fish:357",
             "level": 5,
             "experience": 50,
-            "fire": [
-                108,
-                472
-            ],
-            "lumbridge": [
-                118,
-                492
-            ]
+            "fire": [108, 472],
+            "lumbridge": [118, 492]
         },
         "rs:raw_pike": {
             "cooked": "rs:pike",
             "burnt": "rs:burnt_fish:343",
             "level": 20,
             "experience": 80,
-            "fire": [
-                78,
-                412
-            ],
-            "lumbridge": [
-                88,
-                432
-            ]
+            "fire": [78, 412],
+            "lumbridge": [88, 432]
         },
         "rs:raw_mackerel": {
             "cooked": "rs:mackerel",
             "burnt": "rs:burnt_fish:357",
             "level": 10,
             "experience": 60,
-            "fire": [
-                98,
-                452
-            ],
-            "lumbridge": [
-                108,
-                472
-            ]
+            "fire": [98, 452],
+            "lumbridge": [108, 472]
         },
         "rs:raw_tuna": {
             "cooked": "rs:tuna",
             "burnt": "rs:burnt_fish:367",
             "level": 30,
             "experience": 100,
-            "fire": [
-                58,
-                372
-            ]
+            "fire": [58, 372],
+            "messages": {
+                "cooked": "You manage to cook a tuna."
+            }
         },
         "rs:raw_bass": {
             "cooked": "rs:bass",
             "burnt": "rs:burnt_fish:367",
             "level": 43,
             "experience": 130,
-            "fire": [
-                33,
-                312
-            ]
+            "fire": [33, 312],
+            "messages": {
+                "cooked": "You cook a bass."
+            }
         },
         "rs:raw_swordfish": {
             "cooked": "rs:swordfish",
             "burnt": "rs:burnt_swordfish",
             "level": 45,
             "experience": 140,
-            "fire": [
-                18,
-                292
-            ],
-            "range": [
-                30,
-                310
-            ]
+            "fire": [18, 292],
+            "range": [30, 310]
         },
         "rs:raw_lobster": {
             "cooked": "rs:lobster",
             "burnt": "rs:burnt_lobster",
             "level": 40,
             "experience": 120,
-            "fire": [
-                38,
-                332
-            ],
-            "gauntlets": [
-                55,
-                368
-            ]
+            "fire": [38, 332],
+            "gauntlets": [55, 368]
         },
         "rs:raw_shark": {
             "cooked": "rs:shark",
             "burnt": "rs:burnt_shark",
             "level": 80,
             "experience": 210,
-            "fire": [
-                1,
-                202
-            ],
-            "range": [
-                1,
-                232
-            ],
-            "gauntlets": [
-                15,
-                270
-            ]
+            "fire": [1, 202],
+            "range": [1, 232],
+            "gauntlets": [15, 270]
         },
         "rs:raw_manta_ray": {
             "cooked": "rs:manta_ray",
             "burnt": "rs:burnt_manta_ray",
             "level": 91,
             "experience": 216.3,
-            "fire": [
-                1,
-                202
-            ],
-            "range": [
-                1,
-                222
-            ]
+            "fire": [1, 202],
+            "range": [1, 222]
         },
         "rs:raw_sea_turtle": {
             "cooked": "rs:sea_turtle",
             "burnt": "rs:burnt_sea_turtle",
             "level": 82,
             "experience": 211.3,
-            "fire": [
-                1,
-                202
-            ],
-            "range": [
-                1,
-                222
-            ]
+            "fire": [1, 202],
+            "range": [1, 222]
         },
         "rs:seaweed": {
             "cooked": "rs:soda_ash",
             "burnt": "rs:soda_ash",
             "level": 1,
             "experience": 0,
-            "fire": [
-                1,
-                1
-            ],
-            "range": [
-                1,
-                1
-            ],
+            "fire": [1, 1],
+            "range": [1, 1],
             "messages": {
-                "cookingFire": "You cook the seaweed on the fire.",
-                "cookingRange": "You put the seaweed on the stove.",
                 "cooked": "The seaweed burns to ashes.",
                 "burnt": null
             }
@@ -588,12 +369,8 @@
             "burnt": "rs:swamp_paste",
             "level": 1,
             "experience": 2,
-            "fire": [
-                500,
-                500
-            ],
+            "fire": [500, 500],
             "messages": {
-                "cookingFire": "You warm the paste over the fire.",
                 "cooked": "It thickens into a sticky goo.",
                 "notOnRange": "You need to warm that over a fire."
             }
