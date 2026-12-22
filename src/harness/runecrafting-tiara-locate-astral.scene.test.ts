@@ -110,6 +110,11 @@ describe('tiaras, Locate and the Astral altar', () => {
         const altar = (await player.look(10)).entities.find(e => e.type === 'object' && e.name === 'Altar' && e.options.includes('Craft-rune'))!;
         expect(altar).toBeDefined();
         const before = xp();
+        // Praying is no crafting
+        await player.click(altar.ref, 'Pray');
+        await time.advance(8);
+        expect(count('rs:pure_essence')).toBe(3);
+        expect(count('rs:astral_rune')).toBe(0);
         await player.click(altar.ref, 'Craft-rune');
         for (let tick = 0; tick < 6 && count('rs:astral_rune') === 0; tick++) {
             await time.advance(1);
