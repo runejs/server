@@ -21,6 +21,7 @@ const OTHER_VIALS = [
     'rs:weapon_poison_plus_plus',
     ...[4, 3, 2, 1].flatMap(doses => [`rs:olive_oil_${doses}`, `rs:sacred_oil_${doses}`]),
     'rs:plant_cure',
+    ...[4, 3, 2, 1].map(doses => `rs:relicym_s_balm_${doses}`),
 ];
 
 const emptyVial: itemInteractionActionHandler = ({ player, itemId, itemSlot }) => {
@@ -94,6 +95,36 @@ const bail: itemInteractionActionHandler = ({ player }) => {
     player.sendMessage("You don't really need to bail yet.");
 };
 
+/*
+ * Quest items that lie about in the world, in the hands of a player who has not done, or not begun, the quest: what Lost City 377
+ * says then. The rest comes with each quest.
+ */
+
+/** Lost City's area_digsite.rs2. */
+const searchTray: itemInteractionActionHandler = async ({ player }) => {
+    await dialogue([player], [player => [Mood.confused, 'Err, why am I searching an empty tray?']]);
+};
+
+/** quest_itwatchtower.rs2: the crystal is there once the shamans are dealt with. */
+const searchRobe: itemInteractionActionHandler = ({ player }) => {
+    player.sendMessage('You search the robe.');
+    player.sendMessage('You find nothing.');
+};
+
+/** quest_biohazard.rs2, anywhere but by the watchtower of West Ardougne. */
+const openCage: itemInteractionActionHandler = ({ player }) => {
+    player.sendMessage('You open the cage');
+    player.sendMessage("The pigeons don't want to leave");
+};
+
+/** quest_druidspirit.rs2, before Nature Spirit. */
+const fillPouch: itemInteractionActionHandler = async ({ player, itemId }) => {
+    await dialogue([player], [item => [itemId, "You've not been told how to use this item yet."]]);
+};
+const castBloom: itemInteractionActionHandler = ({ player }) => {
+    player.sendMessage('You need to be blessed before you can cast this spell.');
+};
+
 const inInventory = { type: 'item_interaction', widgets: widgets.inventory } as const;
 
 const plugin: ContentPlugin = {
@@ -106,6 +137,11 @@ const plugin: ContentPlugin = {
         { ...inInventory, itemIds: 'rs:swamp_toad', options: 'remove-legs', handler: pullLegsOff },
         { ...inInventory, itemIds: 'rs:blamish_oil', options: 'drink', handler: refuseOil },
         { ...inInventory, itemIds: 'rs:bailing_bucket', options: 'bail-with', handler: bail },
+        { ...inInventory, itemIds: 'rs:panning_tray', options: 'search', handler: searchTray },
+        { ...inInventory, itemIds: 'rs:shaman_robe', options: 'search', handler: searchRobe },
+        { ...inInventory, itemIds: 'rs:pigeon_cage', options: 'open', handler: openCage },
+        { ...inInventory, itemIds: 'rs:druid_pouch', options: 'fill', handler: fillPouch },
+        { ...inInventory, itemIds: 'rs:silver_sickle_b', options: 'cast-bloom', handler: castBloom },
     ],
 };
 
