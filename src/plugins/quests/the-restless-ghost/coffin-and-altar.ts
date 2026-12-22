@@ -1,18 +1,20 @@
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import { setVarbit } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
 import { dialogue, execute, titled } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
+import { playCutscene } from '@engine/world/actor/player/cutscene/runner';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { isDying } from '@plugins/combat/core/combat-state';
 import { turnOn } from '@plugins/combat/core/turn-on';
-import { Mood } from '@plugins/quests/mesanim';
-import { GHOST_APPEAR_CYCLES, SKELETON_GET_UP, SKELETON_GET_UP_CYCLES, ticksOf } from './animations';
-import { presentGhost, raiseGhost, releaseGhost } from './ghost';
+import { SKELETON_GET_UP, SKELETON_GET_UP_CYCLES, ticksOf } from './animations';
+import { raiseGhost } from './ghost';
+import { ghostReleased } from './release';
 import { QUEST_ID, SKULL, Stage, ownsAnywhere, stageOf } from './stages';
 
 /**
@@ -99,34 +101,27 @@ export const skullOnClosedCoffin: itemOnObjectActionHandler = ({ player }) => bo
 const isOnline = (player: Player): boolean => activeWorld.findPlayer(player.username) === player;
 
 /**
- * The skull back in the coffin ends it, the rework's ending: the skull is placed (RG_place_skull, the coffin showing
- * its head), the ghost says its thanks aloud and in the chatbox, turns into the whirlwind and is gone; then the quest
- * is complete. Each part follows the last as soon as its own animation has run: the camera, the ghost's flight into
- * the River Lum and any pause between the parts have no source yet. A player who logs out before the end keeps the
- * quest where it was (the altar gives another skull).
+ * The skull back in the coffin ends it: the skull is placed (RG_place_skull), the ghost's release plays (release.ts),
+ * and the quest is complete, the coffin showing its head. A player whose cutscene is cut short, by logging out, keeps
+ * the quest and the skull as they were.
  */
 export const skullOnOpenCoffin: itemOnObjectActionHandler = async ({ player }) => {
-    if (stageOf(player) !== Stage.obtainedSkull || player.removeFirstItem(SKULL) === -1) {
+    if (stageOf(player) !== Stage.obtainedSkull || !player.inventory.has(gameId(SKULL))) {
         player.sendMessage('Nothing interesting happens.');
         return;
     }
     player.playSound(PLACE_SKULL_SOUND);
+    player.sendMessage('You put the skull in the coffin.');
+    try {
+        await player.delayManager.scriptDelay(0);
+    } catch {
+        return;
+    }
+    if ((await playCutscene(player, ghostReleased())) !== 'finished' || player.removeFirstItem(SKULL) === -1) {
+        return;
+    }
     setVarbit(player, COFFIN_WITH_HEAD, 1);
-    // The ghost is there for its release: it emerges again if it had gone back
-    const present = presentGhost();
-    const ghost = present ?? (await raiseGhost(player));
-    if (ghost) {
-        if (!present) {
-            await schedule(ticksOf(GHOST_APPEAR_CYCLES));
-        }
-        ghost.say('Release! Thank you');
-        await dialogue([player, { npc: ghost, key: 'ghost' }], [ghost => [Mood.happy, `Release! Thank you stranger..`]]);
-        ghost.say('stranger..');
-        await releaseGhost(ghost);
-    }
-    if (isOnline(player)) {
-        player.setQuestProgress(QUEST_ID, 'complete');
-    }
+    player.setQuestProgress(QUEST_ID, 'complete');
 };
 
 /**
