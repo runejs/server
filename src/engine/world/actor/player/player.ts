@@ -4,6 +4,7 @@ import { questProgressOf, questStageReached } from '@engine/action/hook/hook-fil
 import type { EquipmentChangeType } from '@engine/action/pipe/equipment-change.action';
 import type { PlayerCommandActionHook } from '@engine/action/pipe/player-command.action';
 import { regionChangeActionFactory } from '@engine/action/pipe/region-change.action';
+import type { CacheRef } from '@engine/config/cache-refs';
 import {
     findItem,
     findMusicTrack,
@@ -15,9 +16,9 @@ import {
     itemIdentity,
     itemMap,
     jingleEvents,
-    soundId,
     musicRegions,
     newPlayerKit,
+    soundId,
     widgets,
 } from '@engine/config/config-handler';
 import type { EquipmentSlot, ItemDetails } from '@engine/config/item-config';
@@ -32,7 +33,6 @@ import { OutboundPacketHandler } from '@engine/net/outbound-packet-handler';
 import { actionHookMap, questMap } from '@engine/plugins/loader';
 import { colors, hexToRgb, rgbTo16Bit } from '@engine/util/colors';
 import { chatHuffman } from '@engine/util/huffman';
-import type { CacheRef } from '@engine/config/cache-refs';
 import { random } from '@engine/util/rng';
 import { daysSinceLastLogin } from '@engine/util/time';
 import { getVarbitMorphIndex, setVarbit } from '@engine/util/varbits';
@@ -65,6 +65,7 @@ import type { Npc } from '../npc';
 import type { SkillName } from '../skills';
 import { CameraDirector } from './camera';
 import { equipRefusals } from './equip-rules';
+import { levelRefusal } from './level-refusal';
 import { PlayerLock } from './lock';
 import type { PlayerMetadata } from './metadata';
 import type { SendMessageOptions } from './model';
@@ -1299,17 +1300,11 @@ export class Player extends Actor {
         const requirements = item.equipmentData?.requirements;
         if (!requirements) return { equipable: missingRequirements.length === 0, missingRequirements };
 
+        const levels = requirements.skills ?? {};
+        if (Object.entries(levels).some(([skill, level]) => !this.skills.hasLevel(skill as SkillName, level))) {
+            missingRequirements.push(...levelRefusal(levels));
+        }
         missingRequirements.push(
-            ...Object.entries(requirements.skills || {})
-                .filter(([skill, level]) => !this.skills.hasLevel(skill as SkillName, level))
-                // OSRS's line, recorded for Slayer items ("You need a Slayer level of 60 to use that item.", r227 #75): a
-                // capture outranks LC 377's two lines ("You are not a high enough level to use this item." / "You need to
-                // have an attack level of 40."), which are 2004's. Whether 2006 already had the one-line form, and how it
-                // read with two requirements, are needs-source rows (plans/server/review/needs-source.md)
-                .map(([skill, level]) => {
-                    const name = skill.charAt(0).toUpperCase() + skill.slice(1);
-                    return `You need ${/^[AEIOU]/.test(name) ? 'an' : 'a'} ${name} level of ${level} to use that item.`;
-                }),
             ...Object.entries(requirements.quests || {})
                 .filter(([quest, stage]) => !this.hasQuestRequirement(quest, stage))
                 .map(

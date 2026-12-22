@@ -78,7 +78,7 @@ describe('Excalibur below its attack level', () => {
 
     it('is refused, with the level it needs', () => {
         expect(scene.truth().player.equipment.main_hand).toBeUndefined();
-        expect(refused).toContain('You need an Attack level of 20 to use that item.');
+        expect(refused).toContain('You need to have an attack level of 20.');
     });
 });
 

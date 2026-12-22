@@ -12,6 +12,41 @@ const player = {
 const gatedOn = (questId: string): ItemDetails =>
     ({ equipmentData: { requirements: { quests: { [questId]: 'complete' } } } }) as unknown as ItemDetails;
 
+describe('equipping an item above a level', () => {
+    const at = (level: number) => ({
+        skills: { hasLevel: (_skill: string, wanted: number) => level >= wanted },
+        hasQuestRequirement: () => true,
+    });
+    const needing = (skills: Record<string, number>): ItemDetails =>
+        ({ equipmentData: { requirements: { skills } } }) as unknown as ItemDetails;
+    const told = (skills: Record<string, number>, level = 1): string[] =>
+        Player.prototype.canEquipItem.call(at(level), needing(skills)).missingRequirements!;
+    const TOO_LOW = 'You are not a high enough level to use this item.';
+
+    it('is refused in two lines, the skill in small letters', () => {
+        expect(told({ ranged: 20 })).toEqual([TOO_LOW, 'You need to have a ranged level of 20.']);
+        expect(told({ attack: 40 })).toEqual([TOO_LOW, 'You need to have an attack level of 40.']);
+        expect(told({ attack: 40 }, 40)).toEqual([]);
+    });
+
+    it('names every level it needs, those that are met too, and equal ones together', () => {
+        expect(told({ ranged: 70, agility: 50 }, 60)).toEqual([
+            TOO_LOW,
+            'You need to have a ranged level of 70 and an agility level of 50.',
+        ]);
+        expect(told({ ranged: 40, defence: 40 })).toEqual([TOO_LOW, 'You need to have a defence level and ranged level of 40.']);
+        expect(told({ attack: 42, magic: 42, prayer: 22 })).toEqual([
+            TOO_LOW,
+            'You need to have an attack level of 42, a magic level of 42 and a prayer level of 22.',
+        ]);
+    });
+
+    it("has a Slayer item's own line", () => {
+        expect(told({ slayer: 60 })).toEqual(['You need a Slayer level of 60 to use that item.']);
+        expect(told({ attack: 50, slayer: 55 })).toEqual(['You need a Slayer level of 55 and a Attack level of 50 to use that item.']);
+    });
+});
+
 describe('equipping an item gated on a quest', () => {
     it('is allowed once the quest is done', () => {
         expect(Player.prototype.canEquipItem.call(player, gatedOn('rs:lost_city'))).toEqual({ equipable: true, missingRequirements: [] });
