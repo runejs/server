@@ -23,7 +23,9 @@ export const teleblockTicksLeft = (player: Player): number => {
 export const isTeleblocked = (player: Player): boolean => teleblockTicksLeft(player) > 0;
 
 /**
- * Blocks the target's teleports as a landed cast does, telling them in OSRS's words; false when they are already blocked.
+ * Blocks the target's teleports as a landed cast does, telling them so; false when they are already blocked. The line is
+ * the RuneScape wiki's: OSRS's naming the caster and the time left is from 2015-2017 (plans/server/review/combat-hits.md
+ * TB-6; the exact 2006 wording is still a needs-source row).
  */
 export const teleblock = (target: Player, caster: Player): boolean => {
     if (isTeleblocked(target)) {
@@ -31,8 +33,7 @@ export const teleblock = (target: Player, caster: Player): boolean => {
     }
     const halved = isPraying(target, 'protect_from_magic');
     target.savedMetadata[SAVED] = halved ? TELEBLOCK_TICKS / 2 : TELEBLOCK_TICKS;
-    const lasts = halved ? '2 minutes and 30 seconds' : '5 minutes';
-    target.sendMessage(`A Tele Block has been cast on you by ${caster.username}. It will expire in ${lasts}.`);
+    target.sendMessage('A teleport block has been cast on you!');
     return true;
 };
 

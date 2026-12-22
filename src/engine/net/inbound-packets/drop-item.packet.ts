@@ -1,6 +1,12 @@
 import type { PacketData } from '@engine/net/inbound-packet-handler';
 import type { Player } from '@engine/world/actor/player/player';
+import { getItemOption } from '@engine/world/items/item';
 
+/** An inventory item's last option, and what it is called when the item names none of its own. */
+const LAST_OPTION = 5;
+const UNNAMED = `option-${LAST_OPTION}`;
+
+/** The last option on an inventory item: Drop, unless the item has another in its place (Destroy, Release). */
 const dropItemPacket = (player: Player, packet: PacketData) => {
     const { buffer } = packet;
     const widgetId = buffer.get('short', 'u', 'le');
@@ -8,9 +14,12 @@ const dropItemPacket = (player: Player, packet: PacketData) => {
     const slot = buffer.get('short', 'u');
     const itemId = buffer.get('short', 'u', 'le');
 
+    const own = getItemOption(itemId, LAST_OPTION, { widgetId, containerId });
+    const option = own === UNNAMED ? 'drop' : own;
+
     // Using an item is on the player's own initiative and interrupts their weak scripts
     player.interrupt('item');
-    player.actionPipeline.call('item_interaction', player, itemId, slot, widgetId, containerId, 'drop');
+    player.actionPipeline.call('item_interaction', player, itemId, slot, widgetId, containerId, option);
 };
 
 export default {

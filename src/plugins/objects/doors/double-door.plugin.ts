@@ -19,6 +19,27 @@ const doubleDoors = [
         closed: [1557, 1558],
         open: [1560, 1561],
     },
+    {
+        // The members' gates, open to the same leaves (Lost City 377's membergatel and membergater)
+        closed: [1596, 1597],
+        open: [1560, 1561],
+    },
+    {
+        // The White Knights' Castle's, below and on its second floor
+        // UNVERIFIED (CW-24): their sound, the ordinary door's, as no recording or script of theirs is known. A recording of
+        // one opening would settle it
+        closed: [11716, 11721],
+        open: [11722, 11723],
+    },
+    {
+        closed: [11717, 11719],
+        open: [11718, 11720],
+    },
+    {
+        // The Slayer Tower's (slayer-tower-doors.plugin.ts)
+        closed: [4487, 4490],
+        open: [4491, 4492],
+    },
 ];
 
 const closingDelta = {
@@ -43,7 +64,8 @@ const openingDelta = {
     },
 };
 
-const action: objectInteractionActionHandler = details => {
+/** Swings both leaves of a double door, with one sound. */
+export const swingDoubleDoor: objectInteractionActionHandler = details => {
     const { player, object: door, position, cacheOriginal } = details;
     let doorConfig = doubleDoors.find(d => d.closed.indexOf(door.objectId) !== -1);
     let doorIds: number[];
@@ -129,10 +151,24 @@ export default {
                 'rs:object/1558',
                 'rs:object/1560',
                 'rs:object/1561',
+                'rs:object/1596',
+                'rs:object/1597',
+                'rs:object/11716',
+                'rs:object/11717',
+                'rs:object/11718',
+                'rs:object/11719',
+                'rs:object/11720',
+                'rs:object/11721',
+                'rs:object/11722',
+                'rs:object/11723',
+                'rs:object/4487',
+                'rs:object/4490',
+                'rs:object/4491',
+                'rs:object/4492',
             ],
             options: ['open', 'close'],
             walkTo: true,
-            handler: action,
+            handler: swingDoubleDoor,
         },
     ],
 };
