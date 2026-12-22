@@ -7,7 +7,6 @@ import { blockAnimationFor } from '@plugins/combat/core/attack-styles';
 import { inCombat } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { npcAttacksOf } from '@plugins/combat/core/npc-attacks';
-import { npcSoundsOf } from '@plugins/combat/core/sounds';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import * as data from '../../../../data/config/thieving.json';
 
@@ -126,11 +125,8 @@ export const stun = async (
     if (attack?.animation !== undefined) {
         npc.playAnimation(attack.animation);
     }
-    // The NPC's own attack sound with its swing, then the stun (Lost City's thieving.rs2)
-    const attackSound = npcSoundsOf(npc).attack ?? attack?.sound;
-    if (attackSound !== undefined) {
-        player.playSound(attackSound);
-    }
+    // The stun alone: in 229 recorded catches, by men, women, a guard and others (OSRS #1098, #1102, #1718, #3275), the NPC
+    // swings and is not heard. Lost City's thieving.rs2 plays its attack sound too
     player.playSound(ThievingSound.STUNNED);
     await wait(1);
     dealDamage(player, { damage: pocket.stunDamage });
