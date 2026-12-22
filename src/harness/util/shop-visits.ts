@@ -32,6 +32,8 @@ export interface ShopScene {
     self: () => Player;
     /** Trades with a keeper put beside the player: the texts of the screen that opens, if one does, and what is said. */
     trade: (keeper: string, option?: string) => Promise<{ screen: string[]; messages: string[]; talk: string }>;
+    /** Uses an object on the map, from a tile near it: the texts of the screen that opens, if one does. */
+    use: (object: { id: number; x: number; y: number }, option: string, from: { x: number; y: number }) => Promise<string[]>;
 }
 
 /**
@@ -65,6 +67,15 @@ export const visitShops = (region: string, seed: number, visits: ShopVisit[], ow
             npc.kill(false);
             await time.advance(1);
             return { screen: texts, messages, talk };
+        };
+
+        const use: ShopScene['use'] = async ({ id, x, y }, option, from) => {
+            self().interfaceState.closeAllSlots();
+            self().teleport(new Position(from.x, from.y, 0));
+            await time.advance(4);
+            await player.click(`object:${id}@${x},${y}`, option);
+            await time.advance(6);
+            return screen();
         };
 
         beforeAll(async () => {
@@ -124,5 +135,5 @@ export const visitShops = (region: string, seed: number, visits: ShopVisit[], ow
             60_000,
         );
 
-        ownTests?.({ self, trade });
+        ownTests?.({ self, trade, use });
     });

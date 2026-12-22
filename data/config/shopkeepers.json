@@ -147,6 +147,13 @@
         "rs:mama": "rs:shop/joeshop",
         "rs:charley": "rs:shop/charleyshop",
         "rs:fidelio": "rs:shop/werewolfgeneralstore",
+        "rs:wistan": "rs:shop/death_generalshop",
+        "rs:robe_store_owner": "rs:shop/magicguildshop2",
+        "rs:mage_of_zamorak": "rs:shop/darkruneshop_crap",
+        "rs:mage_of_zamorak:2259": "rs:shop/darkruneshop_uber",
+        "rs:uglug_nar": "rs:shop/uglug_nar_shop",
+        "rs:fortunato": "rs:shop/wine_merchant",
+        "rs:arnold_lydspor": "rs:shop/swansong_arnold_shop",
         "rs:sam": "rs:shop/death_pub",
         "rs:rachael": "rs:shop/death_pub",
         "rs:brian:1860": "rs:shop/salesman_ranging",
@@ -170,6 +177,7 @@
         "rs:ardougne_baker:1": "rs:shop/bakery"
     },
     "byTalk": {
+        "rs:ali_morrisane": "rs:shop/feud_morrisanes",
         "rs:quartermaster": "rs:shop/regicide_general_shop",
         "rs:ali_the_barman": "rs:shop/feud_alispub",
         "rs:linen_worker": "rs:shop/sophanem_cloth_store",
@@ -180,6 +188,7 @@
         "rs:baker": "rs:baker",
         "rs:ardougne_baker:0": "rs:baker",
         "rs:ardougne_baker:1": "rs:baker",
+        "rs:fortunato": "rs:fortunato",
         "rs:fish_monger": "rs:fish_monger",
         "rs:fur_trader:1316": "rs:fur_trader:1316",
         "rs:silver_merchant": "rs:silver_merchant",
@@ -215,6 +224,10 @@
         "rs:skulgrimen": { "quest": "rs:fremennik_trials", "message": "Only Fremenniks may purchase weapons and armour here." },
         "rs:yrsa": { "quest": "rs:fremennik_trials", "message": "Only Fremenniks may buy clothes here." },
         "rs:sigmund_the_merchant": { "quest": "rs:fremennik_trials", "message": "Only Fremenniks may buy goods here." },
+        "rs:uglug_nar": {
+            "quest": "rs:zogre_flesh_eaters",
+            "says": "Me's not got no glug-glugs to sell, yous bring me da sickies glug-glug den me's open da stufsies for ya."
+        },
         "rs:mike": {
             "quest": "rs:cabin_fever",
             "item": "rs:book_o_piracy",
