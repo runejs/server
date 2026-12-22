@@ -85,6 +85,12 @@ const stunnedUntil = new WeakMap<Player, number>();
 /** Whether the player is still seeing birds. */
 export const isStunned = (player: Player): boolean => (stunnedUntil.get(player) ?? Number.NEGATIVE_INFINITY) > player.tickQueue.currentTick;
 
+/** Holds the player where they are, seeing birds, for a stun's ticks. */
+export const holdStunned = (player: Player, ticks: number): void => {
+    stunnedUntil.set(player, player.tickQueue.currentTick + ticks);
+    void player.delayManager.applyDelay(ticks);
+};
+
 /**
  * Caught: the NPC rounds on the thief, the birds go round, the hit lands and the player can do nothing for the
  * pocket's stun (2004Scape's fail_pick_pocket). Resolves when the hit has landed.
@@ -118,8 +124,7 @@ export const stun = async (
     await wait(1);
     dealDamage(player, { damage: pocket.stunDamage });
     player.sendMessage("You've been stunned!");
-    stunnedUntil.set(player, player.tickQueue.currentTick + pocket.stunTicks);
-    player.delayManager.applyDelay(pocket.stunTicks);
+    holdStunned(player, pocket.stunTicks);
 };
 
 /** A message box, as 2004Scape's ~mesbox. */
