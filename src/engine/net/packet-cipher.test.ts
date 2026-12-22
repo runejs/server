@@ -55,4 +55,27 @@ describe('the cipher', () => {
         handlerWith(written).logout();
         expect(Buffer.concat(written)).toHaveLength(1);
     });
+
+    it('has a client that reconnects read from the first packet, with its own cipher and nothing of the old queue', () => {
+        const old: Buffer[] = [];
+        const written: Buffer[] = [];
+        const socketTo = (to: Buffer[]) => ({ destroyed: false, write: (buffer: Buffer) => to.push(buffer) });
+        const player = { socket: socketTo(old), outCipher: new Isaac(SEED), metadata: {} };
+        const handler = new OutboundPacketHandler(player as any);
+        handler.updateClientConfig(10, 1);
+        handler.flushQueue();
+        handler.updateClientConfig(11, 1);
+
+        const AGAIN = [9, 8, 7, 6];
+        player.outCipher = new Isaac(AGAIN);
+        handler.attach(socketTo(written) as any);
+        handler.updateClientConfig(12, 1);
+        handler.logout();
+
+        const bytes = Buffer.concat(written);
+        const client = new Isaac(AGAIN);
+        expect([(bytes[0] - client.rand()) & 0xff, (bytes[4] - client.rand()) & 0xff]).toEqual([CONFIG, LOGOUT]);
+        expect(bytes).toHaveLength(5);
+        expect(Buffer.concat(old)).toHaveLength(4);
+    });
 });
