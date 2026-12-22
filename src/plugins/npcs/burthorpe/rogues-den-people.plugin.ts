@@ -6,7 +6,8 @@ import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { canAffordSkillcape, hasRoomForSkillcape, isMaster, sellSkillcape } from '@plugins/items/capes/skillcape-sale';
-import { openBankInterface, openPinSettings } from '@plugins/objects/bank/bank.plugin';
+import { openPinSettings } from '@plugins/objects/bank/bank-pin-screens';
+import { openBankInterface } from '@plugins/objects/bank/bank.plugin';
 import { Mood } from '@plugins/quests/mesanim';
 
 /**
@@ -120,7 +121,7 @@ const talkToEmerald: npcInteractionActionHandler = async ({ player, npc }) => {
     if (next === 'bank') {
         openBankInterface({ player } as Parameters<typeof openBankInterface>[0]);
     } else if (next === 'pin') {
-        openPinSettings({ player } as Parameters<typeof openPinSettings>[0]);
+        openPinSettings(player);
     }
 };
 
