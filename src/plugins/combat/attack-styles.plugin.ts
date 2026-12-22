@@ -2,15 +2,14 @@ import type { buttonActionHandler } from '@engine/action/pipe/button.action';
 import type { equipmentChangeActionHandler } from '@engine/action/pipe/equipment-change.action';
 import type { playerInitActionHandler } from '@engine/action/pipe/player-init.action';
 import { findItem, onItemChanged } from '@engine/config/config-handler';
-import { activeWorld } from '@engine/world';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
-import { setVarbit } from '@engine/util/varbits';
+import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { SidebarTab } from '@engine/world/actor/player/player';
 import { widgetScripts } from '@engine/world/config/widget';
 import { serverConfig } from '@server/game/game-server';
 import { attackStyleTables, selectStyle, selectedStyle } from './core/attack-styles';
-import { AUTOCAST_VARBIT, STAFF_SPELL_TEXT, autocastListFor, autocastSpellOf, clearAutocast } from './core/autocast';
+import { autocastListFor, clearAutocast, openedSpellList, showAutocast, showDefensiveCasting } from './core/autocast';
 import { showSpecialBar, toggleSpecial } from './core/specials';
 
 /**
@@ -25,15 +24,14 @@ export const showAttackStyleTab = (player: Player): void => {
     player.setSidebarWidget(SidebarTab.COMBAT, table.widget);
     player.settings.attackStyle = style.varp;
     player.outgoingPackets.updateClientConfig(widgetScripts.attackStyle, style.varp);
+    showDefensiveCasting(player);
 
     // The special bar for a weapon with a special, and the energy it shows
     showSpecialBar(player);
 
     // A staff that can autocast shows the spell it is set to; anything else forgets one
-    const spell = autocastSpellOf(player);
-    if (spell && table.styles.some(candidate => candidate.stance === 'autocast')) {
-        player.outgoingPackets.updateWidgetString(table.widget, STAFF_SPELL_TEXT, spell.name);
-        setVarbit(player, AUTOCAST_VARBIT, 1);
+    if (table.styles.some(candidate => candidate.stance === 'autocast')) {
+        showAutocast(player);
     } else {
         clearAutocast(player);
     }
@@ -88,17 +86,19 @@ const onTabButton: buttonActionHandler = ({ player, widgetId, buttonId }) => {
         return;
     }
 
-    const index = table.styles.findIndex(style => style.button === buttonId || style.altButtons?.includes(buttonId));
+    const index = table.styles.findIndex(style => style.button === buttonId);
     if (index === -1) {
         return;
     }
     if (table.styles[index].stance === 'autocast') {
-        // The Spell style is chosen on the spell list, which takes the tab's place until a spell is picked
+        // A Spell style is chosen on the spell list, which takes the tab's place until a spell is picked
+        openedSpellList(player, table.styles[index].defensive ?? false);
         player.setSidebarWidget(SidebarTab.COMBAT, autocastListFor(player).widget);
         return;
     }
     selectStyle(player, weaponStyle, index);
     player.outgoingPackets.updateClientConfig(widgetScripts.attackStyle, table.styles[index].varp);
+    showDefensiveCasting(player);
 };
 
 const plugin: ContentPlugin = {
