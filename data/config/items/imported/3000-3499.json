@@ -2431,6 +2431,11 @@
         }
     },
     "rs:burnt_jogre_bones": {
+        "___source": "XP: OSRS.",
+        "___unverified": "UNVERIFIED (MF-56): no source of 2006 lists it. A dated one would settle it.",
+        "metadata": {
+            "prayerBuryXp": 16
+        },
         "cache": {
             "name": "Burnt jogre bones",
             "members": true,
@@ -2456,6 +2461,8 @@
         }
     },
     "rs:pasty_jogre_bones": {
+        "___source": "XP: OSRS.",
+        "___unverified": "UNVERIFIED (MF-56): OSRS's page says 17 for all four and, in its table, 16 for three. A dated source would settle it.",
         "metadata": {
             "prayerBuryXp": 17
         },
@@ -2490,6 +2497,8 @@
         }
     },
     "rs:pasty_jogre_bones:3129": {
+        "___source": "XP: OSRS.",
+        "___unverified": "UNVERIFIED (MF-56): OSRS's page says 17 for all four and, in its table, 16 for three. A dated source would settle it.",
         "metadata": {
             "prayerBuryXp": 17
         },
@@ -2524,6 +2533,8 @@
         }
     },
     "rs:marinated_j_bones": {
+        "___source": "XP: OSRS.",
+        "___unverified": "UNVERIFIED (MF-56): Salmoneus has 18 in December 2006. A second source of 2006 would settle it.",
         "metadata": {
             "prayerBuryXp": 17
         },
@@ -2554,6 +2565,8 @@
         }
     },
     "rs:pasty_jogre_bones:3131": {
+        "___source": "XP: OSRS.",
+        "___unverified": "UNVERIFIED (MF-56): OSRS's page says 17 for all four and, in its table, 16 for three. A dated source would settle it.",
         "metadata": {
             "prayerBuryXp": 17
         },
@@ -2584,6 +2597,8 @@
         }
     },
     "rs:pasty_jogre_bones:3132": {
+        "___source": "XP: OSRS.",
+        "___unverified": "UNVERIFIED (MF-56): OSRS's page says 17 for all four and, in its table, 16 for three. A dated source would settle it.",
         "metadata": {
             "prayerBuryXp": 17
         },
@@ -2614,6 +2629,8 @@
         }
     },
     "rs:marinated_j_bones:3133": {
+        "___source": "XP: OSRS.",
+        "___unverified": "UNVERIFIED (MF-56): Salmoneus has 18 in December 2006. A second source of 2006 would settle it.",
         "metadata": {
             "prayerBuryXp": 17
         },
