@@ -120,9 +120,28 @@ describe('Romeo & Juliet', () => {
         await scene.destroy();
     });
 
+    it('hears Romeo out, and may still turn him down', async () => {
+        const said = await talkTo('Romeo', [
+            "No sorry, I haven't seen her.",
+            "Sorry Romeo, I've got better things to do right now. Maybe later?",
+        ]);
+        expect(said).toContain("I was asking 'YOU' how 'YOU' know Juliet!");
+        expect(said).toContain('Absinthe makes the heart glow longer');
+        expect(stage()).toBe(0);
+    }, 120_000);
+
     it('starts with Romeo, who wants Juliet found', async () => {
-        const said = await talkTo('Romeo', ['Perhaps I could help to find her for you?', "Yes okay, I'll let her know.", 'Ok, thanks.']);
+        const said = await talkTo('Romeo', ['Yes, I have seen her actually!', "Yes, okay. I'll let her know.", 'Ok, thanks.']);
+        expect(said).toContain("And I'll bet she's a bit of a fox!");
         expect(said).toContain('Oh great! And tell her that I want to kiss her a give.');
+        expect(stage()).toBe(10);
+    }, 120_000);
+
+    it('is not known to Romeo when they come back without news', async () => {
+        const said = await talkTo('Romeo', ['Where can I find Juliet?', 'Ok, thanks.']);
+        expect(said).toContain('Hello again, remember me?');
+        expect(said).toContain('Not a clue my friend');
+        expect(said).toContain('on the sest vide of Warrock');
         expect(stage()).toBe(10);
     }, 120_000);
 
@@ -172,6 +191,18 @@ describe('Romeo & Juliet', () => {
         await time.advance(2);
         expect(stage()).toBe(40);
     }, 120_000);
+
+    it('tells Romeo what Father Lawrence said', async () => {
+        await goTo(BESIDE_ROMEO);
+        const said = await talkTo('Romeo', [
+            'He wants me to go to the Apothecary!',
+            'He seems keen for you to marry Juliet.',
+            'Ok, thanks.',
+        ]);
+        expect(said).toContain("Because I'm doing you a favour!");
+        expect(said).toContain("we called him 'Diddy Dorrence' back then!");
+        expect(stage()).toBe(40);
+    }, 180_000);
 
     it('has the Apothecary make the potion from cadava berries', async () => {
         await goTo(BESIDE_APOTHECARY);
@@ -226,6 +257,14 @@ describe('Romeo & Juliet', () => {
         expect(shown.textWidth!).toBeLessThanOrEqual(shown.width);
         server().interfaceState.closeAllSlots();
         await time.advance(1);
+    }, 120_000);
+
+    it('has Romeo spot the potion, and not want any', async () => {
+        await goTo(BESIDE_ROMEO);
+        const said = await talkTo('Romeo');
+        expect(said).toContain("I'm not drinking it! It's for Juliet!");
+        expect(said).toContain('sure Lather Fawrence explained all that to me...');
+        expect(stage()).toBe(50);
     }, 120_000);
 
     it('gives Juliet the potion, which she drinks on her balcony', async () => {
