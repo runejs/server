@@ -37,6 +37,7 @@ describe("the Duel Arena's staff", () => {
         scene = await Scene.create({ seed: 83 });
         npcs.nurse = await scene.spawnNpc('rs:a_abla', { x: 3219, y: 3220 }, 'EAST');
         npcs.jaraah = await scene.spawnNpc('rs:jaraah', { x: 3225, y: 3220 }, 'WEST');
+        npcs.tafani = await scene.spawnNpc('rs:surgeon_general_tafani', { x: 3222, y: 3221 }, 'SOUTH');
         npcs.mubariz = await scene.spawnNpc('rs:mubariz', { x: 3219, y: 3216 }, 'EAST');
         npcs.fadli = await scene.spawnNpc('rs:fadli', { x: 3225, y: 3216 }, 'WEST');
         scene.placePlayer({ at: { x: 3222, y: 3218 }, skills: { hitpoints: 99 } });
@@ -63,6 +64,16 @@ describe("the Duel Arena's staff", () => {
         setHitpoints(self(), 99);
         const { said } = await use(npcs.nurse, 'Talk-to', ['Can you heal me?']);
         expect(said).toContain('You look healthy to me!');
+    });
+
+    it('has Surgeon General Tafani heal as the nurses do, by talk or by Heal', async () => {
+        setHitpoints(self(), 50);
+        const { said } = await use(npcs.tafani, 'Talk-to', ['Can you heal me?']);
+        expect(said).toContain('Of course!');
+        expectHealedFrom50();
+        setHitpoints(self(), 50);
+        await use(npcs.tafani, 'Heal', []);
+        expectHealedFrom50();
     });
 
     it('has Mubariz tell of item stakes and the Duel-with option', async () => {

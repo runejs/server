@@ -7,8 +7,7 @@ import { clickInView } from './util/click-in-view';
 
 /**
  * Trade on an Ardougne market stall's owner: the stall's shop, unless the owner remembers the player robbing it, when
- * they call the guards instead (Lost City 377's opnpc3 in baker.rs2, silver_merchant.rs2 and the others). The
- * bakers spawn as rs:ardougne_baker:0 and :1, not as the rs:baker the stall data names.
+ * they call the guards instead (Lost City 377's opnpc3 in baker.rs2, silver_merchant.rs2 and the others).
  */
 describe('trading with a stall owner', () => {
     let scene: Scene;
@@ -39,7 +38,7 @@ describe('trading with a stall owner', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 86 });
-        npcs.baker = await scene.spawnNpc('rs:ardougne_baker:1', { x: 3219, y: 3220 }, 'EAST');
+        npcs.baker = await scene.spawnNpc('rs:baker', { x: 3219, y: 3220 }, 'EAST');
         npcs.silver = await scene.spawnNpc('rs:silver_merchant', { x: 3225, y: 3220 }, 'WEST');
         scene.placePlayer({ at: { x: 3222, y: 3218 }, skills: { hitpoints: 99 } });
         ({ player, time } = await scene.begin());

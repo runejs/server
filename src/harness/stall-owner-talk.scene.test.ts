@@ -38,7 +38,7 @@ describe('stall owners who remember a theft', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 85 });
-        npcs.baker = await scene.spawnNpc('rs:ardougne_baker:0', { x: 3219, y: 3220 }, 'EAST');
+        npcs.baker = await scene.spawnNpc('rs:baker', { x: 3219, y: 3220 }, 'EAST');
         npcs.silk = await scene.spawnNpc('rs:silk_merchant', { x: 3225, y: 3220 }, 'WEST');
         npcs.tea = await scene.spawnNpc('rs:tea_seller', { x: 3219, y: 3216 }, 'EAST');
         npcs.silver = await scene.spawnNpc('rs:silver_merchant', { x: 3225, y: 3216 }, 'WEST');

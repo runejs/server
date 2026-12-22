@@ -158,7 +158,7 @@ export const reportOf = (all: Placed[], source: Monsters377, listNames: string[]
         '',
         '## In short',
         '',
-        `- **${cannot.length}** offer Attack and have no combat at all: "You can't attack that." ${cannot.filter(isFree).length} of them on F2P ground. ${perList(cannot)}`,
+        `- **${cannot.length}** offer Attack and have no combat at all: "You can't attack this npc." ${cannot.filter(isFree).length} of them on F2P ground. ${perList(cannot)}`,
         `- **${hollow.length}** of the ${fighters.length} that fight lack something; ${freeHollow.length} on F2P ground. ${perList(hollow)}`,
         `- **${bones.length}** leave no bones or ashes though Lost City has them do so.`,
         `- **${borrowed.length}** that are not human move or sound like one, by a fallback nobody chose.`,
