@@ -26,16 +26,16 @@ describe('NPC spawn files', () => {
         }
     });
 
-    // The loader takes every file's spawns: an NPC two of them have would stand there twice
+    // The loader takes every file's spawns: an NPC two of them have, or one has twice, would stand there twice
     it('never put one NPC on one tile twice between them', async () => {
-        const filesByPlace = new Map<string, Set<string>>();
+        const filesByPlace = new Map<string, string[]>();
         for (const { npcKey, spawnPosition, source } of await loadNpcSpawnConfigurations(join('data', 'config', 'npc-spawns'))) {
             const place = `${npcKey} at ${spawnPosition.x},${spawnPosition.y},${spawnPosition.level}`;
-            filesByPlace.set(place, (filesByPlace.get(place) ?? new Set()).add(source!));
+            filesByPlace.set(place, [...(filesByPlace.get(place) ?? []), source!]);
         }
         expect(filesByPlace.size).toBeGreaterThan(5_000);
-        expect(
-            [...filesByPlace].filter(([, files]) => files.size > 1).map(([place, files]) => `${place}: ${[...files].join(', ')}`),
-        ).toEqual([]);
+        expect([...filesByPlace].filter(([, files]) => files.length > 1).map(([place, files]) => `${place}: ${files.join(', ')}`)).toEqual(
+            [],
+        );
     });
 });
