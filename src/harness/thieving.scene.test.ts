@@ -243,11 +243,13 @@ describe('thieving', () => {
         // Stocked again, and opened without a search: 12% of the hitpoints the player has now, and three
         await time.advance(16);
         expect(await objectAt(2673, 3307)).toContain(2566);
-        const hitpoints = self().skills.hitpoints.level;
         await clickObject(2566, 2673, 3307, 'Open');
-        await time.advance(6);
+        const { observations } = await time.advance(6);
         expect((await chat()).slice(-4)).toContain('You have activated a trap on the chest.');
-        expect(self().skills.hitpoints.level).toBe(hitpoints - (Math.floor((hitpoints * 12) / 100) + 3));
+        // By the blow and what it left: a hitpoint may come back meanwhile
+        const [hit] = observations.filter(({ type }) => type === 'self.hit');
+        const hitpoints = Number(hit.hitpoints) + Number(hit.damage);
+        expect(hit.damage).toBe(Math.floor((hitpoints * 12) / 100) + 3);
     });
 
     it("picks the lock of East Ardougne's south door, and goes back out through it", async () => {
