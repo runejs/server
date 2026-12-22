@@ -165,7 +165,7 @@ export const wentUnderground = (player: Player): void => {
 };
 
 export const cameUp = (player: Player): void => {
-    player.interfaceState.closeScreenOverlayWidget();
+    player.interfaceState.closeScreenOverlayWidget(data.overlay);
     player.outgoingPackets.setMinimapState(MinimapState.NORMAL);
     // Stand-in: the looting's shake stops when the player comes up. The run shows no camera reset (cap3275 has the
     // shake at 31105 and the teleport out at 31134, and no reset decoded), but a shake left on would never end
@@ -494,7 +494,7 @@ export const searchChest = (player: Player): void => {
     player.music.jingle(data.chest.jingle);
     player.camera.shake('x', LOOT_SHAKE_JITTER, 0, 0);
     shaken.add(player);
-    player.interfaceState.closeScreenOverlayWidget();
+    player.interfaceState.closeScreenOverlayWidget(data.overlay);
 };
 
 /** A player who logs in down there is shown the run and drained as before. */
