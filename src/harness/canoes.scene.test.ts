@@ -250,15 +250,34 @@ describe('canoes that cannot, and players who cannot', () => {
         trip = await Trip.at(FELL_AT, 99, AXE_ITEM.rune);
         await trip.toTheMap('waka');
         await trip.player.click(widgetRef(DESTINATION_WIDGET, WILDERNESS_POND.travelButtons[0]));
-        const seen = await trip.watch(36);
-        expect(seen.filter(([, what]) => what === 'self.moved').map(([, , to]) => to)).toEqual([
+        const seen = await trip.watch(24);
+        const moved = seen.filter(([, what]) => what === 'self.moved');
+        expect(moved.map(([, , to]) => to)).toEqual([
             [CAVE.seat.x, CAVE.seat.y],
             [WILDERNESS_POND.lands.x, WILDERNESS_POND.lands.y],
         ]);
+        // Shorter than the river's 26
+        expect(moved[1][0] - moved[0][0]).toBe(14);
         expect(seen.filter(([, what]) => what === 'ReceiveChatboxMessage').map(([, , line]) => line)).toEqual([
-            'You arrive in the Wilderness. There are no trees suitable to make a canoe.',
+            'You arrive in the wilderness. There are no trees suitable to make a canoe.',
             "Your canoe sinks into the water after the hard journey. Looks like you're walking back.",
         ]);
+    }, 240_000);
+
+    it('sinks off the bank at the Barbarian Village, east to west', async () => {
+        trip = await Trip.at(FELL_AT, 99, AXE_ITEM.rune);
+        await trip.toTheMap('waka');
+        const village = CANOE_STATIONS[2];
+        const sinking = jest.spyOn(trip.self.instance, 'spawnTemporaryGameObject');
+        await trip.player.click(widgetRef(DESTINATION_WIDGET, village.travelButtons[0]));
+        const seen = await trip.watch(36);
+        expect(seen.filter(([, what]) => what === 'ReceiveChatboxMessage').map(([, , line]) => line)).toContain(
+            'You arrive at the Barbarian Village.',
+        );
+        expect(sinking.mock.calls.map(([{ objectId, x, y, orientation }]) => [objectId, x, y, orientation])).toEqual([
+            [12162, 3106, 3415, 0],
+        ]);
+        sinking.mockRestore();
     }, 240_000);
 
     it('lights only the log at level 12, and fells nothing at 11', async () => {
