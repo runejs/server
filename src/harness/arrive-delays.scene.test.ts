@@ -75,7 +75,7 @@ describe('scenery that waits the arrive delay', () => {
 
         // Camelot's first floor: a bookcase in the throne room, and a wardrobe off the south-east tower
         [shownBeside.bookcase] = await walkUpAndUse({ x: 2759, y: 3514, level: 1 }, 380, { x: 2759, y: 3517 }, 'Search', [
-            said('You search the bookcase'),
+            said('You search the books'),
         ]);
         [shownBeside.wardrobe] = await walkUpAndUse({ x: 2765, y: 3499, level: 1 }, 388, { x: 2765, y: 3496 }, 'Open', [
             becomes([389, 390], { x: 2765, y: 3496 }),

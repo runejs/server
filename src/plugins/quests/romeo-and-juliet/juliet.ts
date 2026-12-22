@@ -122,7 +122,7 @@ const cunningPlan: DialogueTree = [
 
 const stillThePotion = (player: Player): DialogueTree => [
     player => [Mood.neutral, `Hi Juliet!`],
-    juliet => [Mood.neutral, `Hi ${player.username}, how close am I to being with my true love Romeo?`],
+    juliet => [Mood.neutral, `Hi ${player.displayName}, how close am I to being with my true love Romeo?`],
     player => [Mood.neutral, `Sorry, I still have to get a special potion for you.`],
     juliet => [
         Mood.neutral,

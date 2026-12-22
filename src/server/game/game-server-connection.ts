@@ -2,11 +2,20 @@ import type { Socket } from 'net';
 
 import { CLIENT_PACKET_SIZES, ZERO_TERMINATED, zeroTerminatedLength } from '@engine/net/client-packet-sizes';
 import { handlePacket, incomingPackets } from '@engine/net/inbound-packet-handler';
+import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { logger } from '@runejs/common';
 import { ByteBuffer } from '@runejs/common';
 
+/**
+ * How long a client may say nothing before its connection counts as lost: a minute (Lost City 377's TIMEOUT_NO_RESPONSE).
+ * A client in the game sends something about once a second, if only its heartbeat (packet 13). One whose network is gone
+ * cannot say goodbye, and the operating system keeps such a connection open for minutes or hours.
+ */
+export const SILENT_TICKS = 100;
+
 export class GameServerConnection {
+    private heardAt = activeWorld.currentTick;
     private activePacketId: number | null = null;
     private activePacketSize: number | null = null;
     private activeBuffer: ByteBuffer | null;
@@ -14,9 +23,24 @@ export class GameServerConnection {
     public constructor(
         private readonly clientSocket: Socket,
         private readonly player: Player,
-    ) {}
+    ) {
+        void this.closeWhenSilent();
+    }
+
+    private async closeWhenSilent(): Promise<void> {
+        while (!this.clientSocket.destroyed) {
+            const left = this.heardAt + SILENT_TICKS - activeWorld.currentTick;
+            if (left <= 0) {
+                logger.info(`${this.player.username} has not been heard from for ${SILENT_TICKS} ticks.`);
+                this.closeSocket();
+                return;
+            }
+            await activeWorld.ticks(left);
+        }
+    }
 
     public decodeMessage(buffer?: ByteBuffer): void | Promise<void> {
+        this.heardAt = activeWorld.currentTick;
         if (!this.activeBuffer) {
             if (!buffer) {
                 logger.error(`No buffer provided to decodeMessage.`);

@@ -4379,12 +4379,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_3",
-                "frequency": "9/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:fishing_bait",
                 "frequency": "5/128",
                 "amount": 1,
@@ -4409,7 +4403,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Hengel\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world"
+        "drop_source": "OSRS wiki \"Hengel\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; its energy potions left out: in October 2006 none did (tip.it)"
     },
     "rs:anja": {
         "cache": {
@@ -4602,12 +4596,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_3",
-                "frequency": "9/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:fishing_bait",
                 "frequency": "5/128",
                 "amount": 1,
@@ -4632,7 +4620,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Anja\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world"
+        "drop_source": "OSRS wiki \"Anja\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; its energy potions left out: in October 2006 none did (tip.it)"
     },
     "rs:hobgoblin:2685": {
         "cache": {
@@ -5506,14 +5494,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:seagull_wing",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Seagull\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Seagull\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Seagull wing left out: it drops only for Rag and Bone Man"
     },
     "rs:seagull:2694": {
         "cache": {
@@ -5569,14 +5552,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:seagull_wing",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Seagull\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 3; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Seagull\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 3; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Seagull wing left out: it drops only for Rag and Bone Man"
     },
     "rs:pirate:2695": {
         "cache": {
@@ -7544,10 +7522,10 @@
         "killable": true,
         "respawn_time": 70,
         "skills": {
-            "hitpoints": 17,
-            "attack": 24,
-            "strength": 24,
-            "defence": 24
+            "hitpoints": 29,
+            "attack": 15,
+            "strength": 18,
+            "defence": 17
         },
         "offensive_stats": {
             "speed": 4,
@@ -7739,10 +7717,10 @@
         "killable": true,
         "respawn_time": 70,
         "skills": {
-            "hitpoints": 17,
-            "attack": 24,
-            "strength": 24,
-            "defence": 24
+            "hitpoints": 29,
+            "attack": 15,
+            "strength": 18,
+            "defence": 17
         },
         "offensive_stats": {
             "speed": 4,
@@ -9567,7 +9545,11 @@
             "attack_type": "crush",
             "aggressive": true,
             "aggression_radius": 1,
-            "sounds": { "attack": 244, "defend": 246, "death": 245 }
+            "sounds": {
+                "attack": 244,
+                "defend": 246,
+                "death": 245
+            }
         },
         "drop_table": [
             {
@@ -9820,14 +9802,9 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:mogre_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Mogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 60; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Mogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 60; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Mogre bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Long bone, Curved bone"
     },
     "rs:coach": {
         "cache": {
@@ -13960,14 +13937,9 @@
                 "frequency": "1/5326.1",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:dagannoth_ribs",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Dagannoth Supreme\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 303; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key, Pet Dagannoth Supreme"
+        "drop_source": "OSRS wiki \"Dagannoth Supreme\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 303; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key, Pet Dagannoth Supreme"
     },
     "rs:dagannoth_prime": {
         "cache": {
@@ -14514,14 +14486,9 @@
                 "frequency": "1/5326.1",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:dagannoth_ribs",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Dagannoth Prime\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 303; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key, Pet Dagannoth Prime"
+        "drop_source": "OSRS wiki \"Dagannoth Prime\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 303; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key, Pet Dagannoth Prime"
     },
     "rs:dagannoth_rex": {
         "cache": {

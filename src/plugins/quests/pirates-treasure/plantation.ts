@@ -5,6 +5,7 @@ import { activeWorld } from '@engine/world';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import type { WorldInstance } from '@engine/world/instances';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import type { LandscapeObject } from '@runejs/filestore';
 import {
     BANANA,
@@ -16,7 +17,6 @@ import {
     PICKUP_TABLE,
     Stage,
     carried,
-    giveOrDrop,
     stageOf,
     stateOf,
     updateState,
@@ -119,6 +119,7 @@ export const fillCrate: objectInteractionActionHandler = ({ player }) => {
         return;
     }
     if (!player.inventory.has(BANANA)) {
+        // UNVERIFIED (CQ-16): what Fill says without bananas; the game's usual answer.
         player.sendMessage('Nothing interesting happens.');
         return;
     }
@@ -177,7 +178,7 @@ export const pickBanana: objectInteractionActionHandler = ({ player, object }) =
         instance.despawnGameObject(tree.shown);
         instance.showGameObject(tree.original);
     });
-    giveOrDrop(player, BANANA);
+    giveOrDrop(player, { itemId: gameId(BANANA), amount: 1 });
     player.sendMessage('You pick a banana.');
     player.playSound(PICK);
 };

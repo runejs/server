@@ -172,7 +172,7 @@ const readsTheMessage = (player: Player): DialogueTree => [
     player => [Mood.neutral, `Well are you going to open it or not?`],
     romeo => [
         Mood.neutral,
-        `Oh yes, yes, of course! 'Dearest Romeo, I am very pleased that you sent ${player.username} to look for me and to tell me that you still hold affliction...', Affliction! She thinks I'm diseased?`,
+        `Oh yes, yes, of course! 'Dearest Romeo, I am very pleased that you sent ${player.displayName} to look for me and to tell me that you still hold affliction...', Affliction! She thinks I'm diseased?`,
     ],
     player => [Mood.neutral, `'Affection?'`],
     romeo => [

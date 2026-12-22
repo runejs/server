@@ -1,7 +1,7 @@
+import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
 import { Quest } from '@engine/world/actor/player/quest';
-import { widgets } from '@engine/config/config-handler';
 import { talkToAereck } from './aereck';
 import {
     closeCoffin,

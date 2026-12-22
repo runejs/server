@@ -9,7 +9,7 @@ import { type Area, placedIn, thereAndBack } from './util/there-and-back';
 /**
  * The free towns' ways beyond Falador, Port Sarim and Varrock: the Wizards' Tower's and Draynor's stairs, Lumbridge Castle's
  * and Draynor's trapdoors, each climbed from every side it can be used from and back again, and the double doors of Al
- * Kharid's palace, the Dark Knights' Fortress and the Goblin Village.
+ * Kharid's palace, Lumbridge Castle's dining room, the Dark Knights' Fortress and the Goblin Village.
  */
 const TOWNS: Area = { west: 2940, east: 3310, south: 3136, north: 3650 };
 
@@ -97,6 +97,9 @@ describe("The free towns' ways", () => {
         const swings: Record<number, number> = {
             1506: 1507,
             1508: 1511,
+            12348: 1537,
+            12349: 1517,
+            12350: 1520,
             12444: 12445,
             12446: 12447,
             12448: 12449,
@@ -104,7 +107,7 @@ describe("The free towns' ways", () => {
             14752: 14754,
         };
         const doors = placedIn(TOWNS, Object.keys(swings).map(Number));
-        expect(doors).toHaveLength(13);
+        expect(doors).toHaveLength(16);
         const wrong: string[] = [];
         for (const door of doors) {
             const name = `${door.objectId} at ${door.x},${door.y}`;

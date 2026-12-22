@@ -5,6 +5,7 @@ import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialog
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { skinPasteOption } from '@plugins/quests/prince-ali-rescue/disguise';
 import { coinsHeld, payCoins, takeItems } from '@plugins/travel/fare';
@@ -80,7 +81,8 @@ const makes = (player: Player, npc: Npc, dye: Dye): DialogueTree => {
         execute(() => {
             payCoins(player, DYE_PRICE);
             takeItems(player, gameId(dye.ingredient), dye.needed);
-            player.giveItem(dye.key);
+            // Woad leaves stack, so what she takes may leave no room
+            giveOrDrop(player, { itemId: gameId(dye.key), amount: 1 });
             npc.face(CAULDRON, false);
             npc.playAnimation(DYE_MAKING);
         }),

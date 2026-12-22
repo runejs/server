@@ -1,6 +1,7 @@
 import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
 import type { NpcInteractionAction } from '@engine/action/pipe/npc-interaction.action';
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
+import { findQuest } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
 import { Emote, dialogue } from '@engine/world/actor/dialogue';
@@ -42,9 +43,14 @@ const near = (player: Player, keys: string[], reach: number): Npc | undefined =>
             npc.position.withinInteractionDistance(player.position, reach),
     );
 
-/** Only a werewolf goes down: Creature of Fenkenstrain completed and a ring of charos worn. */
+/**
+ * Only a werewolf goes down: Creature of Fenkenstrain completed and a ring of charos worn, the quest's reward. Both are asked
+ * once the quest is on the server: before that nobody could have either, and the guard takes everyone for one of his own.
+ */
+// UNVERIFIED (CW-22): open to all only because the quest is not built; in 2006 it was locked. Registering it settles it.
 const isWerewolf = (player: Player): boolean =>
-    questStageReached(questProgressOf(player, course.quest), 'complete') && player.isItemEquipped(gameId(course.ring));
+    !findQuest(course.quest) ||
+    (questStageReached(questProgressOf(player, course.quest), 'complete') && player.isItemEquipped(gameId(course.ring)));
 
 /**
  * Climb-down on the open trapdoor, as recorded (R1149, R366, R1858): the guard turns away anyone who is not a

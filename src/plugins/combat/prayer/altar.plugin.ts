@@ -8,8 +8,11 @@ import { prayAtAltar } from './prayers';
  * the Altar of Guthix, the Altar of nature, the tribal and gorilla statues and Elidinis' statuette. The Edgeville
  * Monastery's (2640) recharges to two over the level (PR-11). The ancient altar in the Jaldraocht pyramid (6552) changes
  * the spellbook instead (`spellbook.plugin.ts`).
+ *
+ * By the number the map has, which is the one a click names: Entrana's (10638) and Elidinis' (10389) show as others by a
+ * quest's varbit. altar.test.ts holds the list to the map.
  */
-const ALTARS = [
+export const ALTARS = [
     'rs:object/61',
     'rs:object/409',
     'rs:object/410',
@@ -20,11 +23,11 @@ const ALTARS = [
     'rs:object/4008',
     'rs:object/4859',
     'rs:object/8749',
-    'rs:object/10439',
-    'rs:object/10639',
-    'rs:object/10640',
+    'rs:object/10389',
+    'rs:object/10638',
+    'rs:object/18254',
 ];
-const MONASTERY = 'rs:object/2640';
+export const MONASTERY = 'rs:object/2640';
 const MONASTERY_BOOST = 2;
 
 /**
@@ -43,7 +46,7 @@ const prayAtMonastery: objectInteractionActionHandler = ({ player }) => {
 const plugin: ContentPlugin = {
     pluginId: 'rs:prayer_altar',
     hooks: [
-        { type: 'object_interaction', objectIds: ALTARS, options: 'pray-at', walkTo: true, handler: pray },
+        { type: 'object_interaction', objectIds: ALTARS, options: ['pray-at', 'pray'], walkTo: true, handler: pray },
         { type: 'object_interaction', objectIds: MONASTERY, options: 'pray-at', walkTo: true, handler: prayAtMonastery },
     ],
 };

@@ -9,6 +9,7 @@ import { talkToGrubfoot } from './grubfoot';
 import { GOBLIN_DIPLOMACY_JOURNAL } from './journal';
 import { ALL_GENERALS, CRATES, GOBLIN_MAIL, GOBLIN_MAILS, GRUBFOOT, QUEST_ID, goblinDiplomacyVarps } from './stages';
 import { searchCrate } from './village';
+import { ARMED_GOBLINS, talkToArmedGoblin } from './villagers';
 
 export default {
     pluginId: 'rs:goblin_diplomacy_quest',
@@ -35,6 +36,7 @@ export default {
         ...classicTalkHooks(ALL_GENERALS, QUEST_ID, talkToGenerals),
         ...classicTalkHooks([GRUBFOOT.brown, GRUBFOOT.orange, GRUBFOOT.blue], QUEST_ID, talkToGrubfoot),
         ...classicTalkHooks('rs:aggie', QUEST_ID, talkToAggie),
+        { type: 'npc_interaction', npcs: ARMED_GOBLINS, options: 'talk-to', walkTo: true, handler: talkToArmedGoblin },
         { type: 'item_on_npc', npcs: ALL_GENERALS, itemIds: GOBLIN_MAILS, walkTo: true, handler: armourOnGenerals },
         { type: 'item_on_npc', npcs: 'rs:aggie', itemIds: AGGIE_INGREDIENTS, walkTo: true, handler: ingredientOnAggie },
         {

@@ -313,22 +313,44 @@ export class WorldInstance {
      * Replaces a game object within the instance with a different object of the same object type, orientation, and position.
      * NOT to be confused with `toggleGameObjects`, which removes one object and adds a different one that may have a differing
      * type, orientation, or position (such as a door being opened).
-     * @param newObject The new game object to spawn, or the id of the location object to spawn.
+     * @param replacement The new game object to spawn, or the id of the location object to spawn. When it is the map's own, which
+     * something stands in for, that is taken away and the map's shown again.
      * @param oldObject The game object being replaced. Usually a game-cache-stored object.
      * @param respawnTicks [optional] How many ticks it will take before the original location object respawns.
      * If not provided, the original game object will never re-spawn and the new location object will forever
-     * remain in it's place (in this instance).
+     * remain in it's place (in this instance). One undone by hand meanwhile stays as it was left.
      */
-    public async replaceGameObject(newObject: LandscapeObject | number, oldObject: LandscapeObject, respawnTicks?: number): Promise<void> {
-        if (typeof newObject === 'number') {
+    public async replaceGameObject(
+        replacement: LandscapeObject | number,
+        oldObject: LandscapeObject,
+        respawnTicks?: number,
+    ): Promise<void> {
+        let newObject: LandscapeObject;
+        if (typeof replacement === 'number') {
             newObject = {
-                objectId: newObject,
+                objectId: replacement,
                 x: oldObject.x,
                 y: oldObject.y,
                 level: oldObject.level,
                 type: oldObject.type,
                 orientation: oldObject.orientation,
-            } as LandscapeObject;
+            };
+        } else {
+            newObject = replacement;
+        }
+
+        const { mods } = this.getTileModifications(new Position(newObject.x, newObject.y, newObject.level));
+        const isNew = ({ objectId, type, orientation }: LandscapeObject): boolean =>
+            objectId === newObject.objectId && type === newObject.type && orientation === newObject.orientation;
+        if (mods.spawnedObjects.some(isNew)) {
+            // Two players emptied the same rock on the same tick: the first replacement stands, and its timer
+            return;
+        }
+        if (mods.hiddenObjects.some(isNew)) {
+            // Put back by hand (a coffin shut again): the map's own once more, with nothing left to time
+            this.despawnGameObject(oldObject);
+            this.showGameObject(newObject);
+            return;
         }
 
         this.hideGameObject(oldObject);
@@ -336,7 +358,12 @@ export class WorldInstance {
 
         if (respawnTicks !== undefined) {
             await schedule(respawnTicks);
-            this.despawnGameObject(newObject as LandscapeObject);
+            // Only this replacement: a chest shut by hand and opened again has another, with a timer of its own
+            const { mods: now } = this.getTileModifications(new Position(newObject.x, newObject.y, newObject.level));
+            if (!now.spawnedObjects.includes(newObject)) {
+                return;
+            }
+            this.despawnGameObject(newObject);
             this.showGameObject(oldObject);
         }
     }

@@ -20,8 +20,14 @@ function flourBin(details: { objectConfig: ObjectConfig; player: Player }): void
             player.removeFirstItem(gameId('rs:pot'));
             player.giveItem(gameId('rs:pot_of_flour'));
             details.player.savedMetadata['mill-flour'] -= 1;
+            // Lost City 377's windmills.rs2, which lists them as OSRS's
+            player.sendMessage(
+                details.player.savedMetadata['mill-flour'] > 0
+                    ? 'You fill a pot with flour from the bin.'
+                    : 'You fill a pot with the last of the flour in the bin.',
+            );
         } else {
-            player.sendMessage(`You need a pot to hold the flour in.`);
+            player.sendMessage('You need an empty pot to hold the flour in.');
         }
     }
 
