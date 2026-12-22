@@ -3,6 +3,7 @@
     "prayers": [
         {
             "key": "thick_skin",
+            "sound": 2690,
             "name": "Thick Skin",
             "button": 0,
             "varp": 83,
@@ -13,6 +14,7 @@
         },
         {
             "key": "burst_of_strength",
+            "sound": 2688,
             "name": "Burst of Strength",
             "button": 1,
             "varp": 84,
@@ -23,6 +25,7 @@
         },
         {
             "key": "clarity_of_thought",
+            "sound": 2664,
             "name": "Clarity of Thought",
             "button": 2,
             "varp": 85,
@@ -33,6 +36,7 @@
         },
         {
             "key": "rock_skin",
+            "sound": 2684,
             "name": "Rock Skin",
             "button": 3,
             "varp": 86,
@@ -43,6 +47,7 @@
         },
         {
             "key": "superhuman_strength",
+            "sound": 2689,
             "name": "Superhuman Strength",
             "button": 4,
             "varp": 87,
@@ -53,6 +58,7 @@
         },
         {
             "key": "improved_reflexes",
+            "sound": 2662,
             "name": "Improved Reflexes",
             "button": 5,
             "varp": 88,
@@ -63,6 +69,7 @@
         },
         {
             "key": "rapid_restore",
+            "sound": 2679,
             "name": "Rapid Restore",
             "button": 6,
             "varp": 89,
@@ -73,6 +80,7 @@
         },
         {
             "key": "rapid_heal",
+            "sound": 2678,
             "name": "Rapid Heal",
             "button": 7,
             "varp": 90,
@@ -83,6 +91,7 @@
         },
         {
             "key": "protect_item",
+            "sound": 1982,
             "name": "Protect Item",
             "button": 8,
             "varp": 91,
@@ -93,6 +102,7 @@
         },
         {
             "key": "steel_skin",
+            "sound": 2687,
             "name": "Steel Skin",
             "button": 9,
             "varp": 92,
@@ -103,6 +113,7 @@
         },
         {
             "key": "ultimate_strength",
+            "sound": 2691,
             "name": "Ultimate Strength",
             "button": 10,
             "varp": 93,
@@ -113,6 +124,7 @@
         },
         {
             "key": "incredible_reflexes",
+            "sound": 2667,
             "name": "Incredible Reflexes",
             "button": 11,
             "varp": 94,
@@ -123,6 +135,7 @@
         },
         {
             "key": "protect_from_magic",
+            "sound": 2675,
             "name": "Protect from Magic",
             "button": 12,
             "varp": 95,
@@ -134,6 +147,7 @@
         },
         {
             "key": "protect_from_missiles",
+            "sound": 2677,
             "name": "Protect from Missiles",
             "button": 13,
             "varp": 96,
@@ -145,6 +159,7 @@
         },
         {
             "key": "protect_from_melee",
+            "sound": 2676,
             "name": "Protect from Melee",
             "button": 14,
             "varp": 97,
@@ -156,6 +171,7 @@
         },
         {
             "key": "retribution",
+            "sound": 2682,
             "name": "Retribution",
             "button": 15,
             "varp": 98,
@@ -167,6 +183,7 @@
         },
         {
             "key": "redemption",
+            "sound": 2680,
             "name": "Redemption",
             "button": 16,
             "varp": 99,
@@ -178,6 +195,7 @@
         },
         {
             "key": "smite",
+            "sound": 2686,
             "name": "Smite",
             "button": 17,
             "varp": 100,
@@ -189,6 +207,7 @@
         },
         {
             "key": "sharp_eye",
+            "sound": 2685,
             "name": "Sharp Eye",
             "button": 36,
             "varp": 862,
@@ -199,6 +218,7 @@
         },
         {
             "key": "hawk_eye",
+            "sound": 2666,
             "name": "Hawk Eye",
             "button": 38,
             "varp": 863,
@@ -209,6 +229,7 @@
         },
         {
             "key": "eagle_eye",
+            "sound": 2665,
             "name": "Eagle Eye",
             "button": 40,
             "varp": 864,
@@ -219,6 +240,7 @@
         },
         {
             "key": "mystic_will",
+            "sound": 2670,
             "name": "Mystic Will",
             "button": 42,
             "varp": 865,
@@ -229,6 +251,7 @@
         },
         {
             "key": "mystic_lore",
+            "sound": 2668,
             "name": "Mystic Lore",
             "button": 44,
             "varp": 866,
@@ -239,6 +262,7 @@
         },
         {
             "key": "mystic_might",
+            "sound": 2669,
             "name": "Mystic Might",
             "button": 46,
             "varp": 867,

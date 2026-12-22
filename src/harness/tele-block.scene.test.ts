@@ -33,7 +33,7 @@ describe('Tele Block on another player in the Wilderness', () => {
     let time: Lockstep;
     const seen: Observation[] = [];
 
-    const blockedMessage = () => `A Tele Block has been cast on you by ${scene.username}. It will expire in 5 minutes.`;
+    const blockedMessage = () => 'A teleport block has been cast on you!';
     const secondChat = async () => (await second.look(1)).chat.map(line => line.text);
 
     beforeAll(async () => {

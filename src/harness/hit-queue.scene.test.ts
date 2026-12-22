@@ -10,8 +10,8 @@ import type { Lockstep } from './time';
 
 /**
  * How a hit meets what the player has open or under way (hits.ts queueHit). A ranged attack closes the player's bank
- * as it is thrown, before it lands, as the game's damage queue does; a ring of recoil's return blow waits for the bank
- * to close instead, a normal queue script as OSRS has it; an attack landing on a player casting the home teleport
+ * as it is thrown, before it lands; a ring of recoil's return blow closes it too, as every landing hit does in the
+ * recordings (85 of 85); an attack landing on a player casting the home teleport
  * breaks the cast. The players here don't fight back: a player's own retaliation interrupts their weak scripts, which
  * would break the teleport whatever the hit did.
  */
@@ -61,9 +61,8 @@ describe('a ranged attack on a player with the bank open', () => {
 
 describe("a ring of recoil's return blow on a player with the bank open", () => {
     let scene: Scene;
-    let openWhileWaiting: unknown;
-    let hitsWhileOpen: Observation[];
-    let hitsAfter: Observation[];
+    let screenAfter: unknown;
+    let hits: Observation[];
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 269 });
@@ -74,20 +73,17 @@ describe("a ring of recoil's return blow on a player with the bank open", () => 
         await time.advance(1);
         // As ring-of-recoil.plugin.ts returns it to whoever struck the wearer
         dealDamage(me, { damage: 3, recoil: true });
-        hitsWhileOpen = (await time.advance(3)).observations.filter(o => o.type === 'self.hit');
-        openWhileWaiting = await screenOf(player);
-        me.interfaceState.closeAllSlots();
-        hitsAfter = (await time.advance(2)).observations.filter(o => o.type === 'self.hit');
+        hits = (await time.advance(3)).observations.filter(o => o.type === 'self.hit');
+        screenAfter = await screenOf(player);
     }, 240_000);
 
     afterAll(async () => {
         await scene.destroy();
     });
 
-    it('leaves the bank open, and lands once it is closed', () => {
-        expect(openWhileWaiting).toBe(BANK);
-        expect(hitsWhileOpen).toEqual([]);
-        expect(hitsAfter.map(o => Number(o.damage))).toEqual([3]);
+    it('lands at once, and closes the bank as any hit does', () => {
+        expect(hits.map(o => Number(o.damage))).toEqual([3]);
+        expect(screenAfter).toBeNull();
     });
 });
 

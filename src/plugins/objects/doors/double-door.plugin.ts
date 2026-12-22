@@ -19,6 +19,16 @@ const doubleDoors = [
         closed: [1557, 1558],
         open: [1560, 1561],
     },
+    {
+        // The members' gates, open to the same leaves (Lost City 377's membergatel and membergater)
+        closed: [1596, 1597],
+        open: [1560, 1561],
+    },
+    {
+        // The Slayer Tower's (slayer-tower-doors.plugin.ts)
+        closed: [4487, 4490],
+        open: [4491, 4492],
+    },
 ];
 
 const closingDelta = {
@@ -43,7 +53,8 @@ const openingDelta = {
     },
 };
 
-const action: objectInteractionActionHandler = details => {
+/** Swings both leaves of a double door, with one sound. */
+export const swingDoubleDoor: objectInteractionActionHandler = details => {
     const { player, object: door, position, cacheOriginal } = details;
     let doorConfig = doubleDoors.find(d => d.closed.indexOf(door.objectId) !== -1);
     let doorIds: number[];
@@ -129,10 +140,16 @@ export default {
                 'rs:object/1558',
                 'rs:object/1560',
                 'rs:object/1561',
+                'rs:object/1596',
+                'rs:object/1597',
+                'rs:object/4487',
+                'rs:object/4490',
+                'rs:object/4491',
+                'rs:object/4492',
             ],
             options: ['open', 'close'],
             walkTo: true,
-            handler: action,
+            handler: swingDoubleDoor,
         },
     ],
 };

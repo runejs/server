@@ -19,7 +19,7 @@ import { teleportBlocked } from '@plugins/combat/core/teleblock';
 import { openHouse } from '@plugins/skills/construction/house';
 import { serverConfig } from '@server/game/game-server';
 
-enum Teleports {
+export enum Teleports {
     Home = 591,
     House = 581,
     Varrock = 12,
@@ -91,7 +91,7 @@ const MagicCosts: Record<number, MagicCost> = {
  * Mapping of the various teleport locations. Some are usable directly from
  * the `activeWorld.travelLocations` lookups, but others are not.
  */
-const TeleportLocations: Record<number, Position> = {
+export const TeleportLocations: Record<number, Position> = {
     [Teleports.Home]: new Position(3218, 3218),
     [Teleports.Varrock]: new Position(3212, 3424),
     [Teleports.Lumbridge]: new Position(3224, 3218),
@@ -149,14 +149,18 @@ const TeleportQuest: Record<number, QuestLock> = {
     },
 };
 
-/** Why a quest keeps the spell from the player, or undefined when none does. */
-const questRefusal = (player: Player, spell: Teleports): string | undefined => {
+/** Whether a quest keeps the place a spell goes to from the player, by the spell or by its tablet. */
+export const teleportQuestLocked = (player: Player, spell: Teleports): boolean => {
     const lock = TeleportQuest[spell];
     if (!lock || (!lock.strands && !findQuest(lock.quest))) {
-        return undefined;
+        return false;
     }
-    return questStageReached(questProgressOf(player, lock.quest), 'complete') ? undefined : lock.refusal;
+    return !questStageReached(questProgressOf(player, lock.quest), 'complete');
 };
+
+/** Why a quest keeps the spell from the player, or undefined when none does. */
+const questRefusal = (player: Player, spell: Teleports): string | undefined =>
+    teleportQuestLocked(player, spell) ? TeleportQuest[spell].refusal : undefined;
 
 const TeleportXP: Record<number, number> = {
     [Teleports.Varrock]: 35,
@@ -270,7 +274,7 @@ const SPELL_TELEPORT_WILDERNESS_LIMIT = 20;
 /**
  * Whether the player stands too deep in the Wilderness to teleport by spell, telling them so in the game's words.
  */
-const tooDeepInTheWilderness = (player: Player): boolean => {
+export const tooDeepInTheWilderness = (player: Player): boolean => {
     if (wildernessLevel(player.position) <= SPELL_TELEPORT_WILDERNESS_LIMIT) {
         return false;
     }
