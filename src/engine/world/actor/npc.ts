@@ -9,7 +9,6 @@ import { directionData } from '@engine/world/direction';
 import type { WorldInstance } from '@engine/world/instances';
 import { BLOCKS_PLAYERS, OCCUPIED_BY_ACTOR } from '@engine/world/map/occupancy';
 import type { Position } from '@engine/world/position';
-import type { QuadtreeKey } from '@engine/world/world';
 import { v4 } from 'uuid';
 import { Actor } from './actor';
 import type { SkillName } from './skills';
@@ -58,7 +57,6 @@ export class Npc extends Actor {
     private _name: string;
     private _combatLevel: number;
     private _movementRadius: number = 0;
-    private quadtreeKey: QuadtreeKey | null = null;
     private _exists: boolean = true;
     private npcSpawn: NpcSpawn;
     /**
@@ -280,11 +278,6 @@ export class Npc extends Actor {
 
         activeWorld.chunkManager.getChunkForWorldPosition(this.position).removeNpc(this);
         activeWorld.deregisterNpc(this);
-        if (this.quadtreeKey !== null) {
-            // Or nearby searches keep finding the corpse
-            activeWorld.npcTree.remove(this.quadtreeKey);
-            this.quadtreeKey = null;
-        }
 
         if (respawn && this.npcSpawn.respawns) {
             const npcDetails = findNpc(this.spawnedAsId);
@@ -340,11 +333,16 @@ export class Npc extends Actor {
         this._initialPosition = home.clone();
         this._movementRadius = movementRadius;
 
+        this.teleport(home.clone());
+    }
+
+    /** Moves the NPC there at once, on the map's chunks too: they would keep it where it was, and dead, for good. */
+    public teleport(newPosition: Position): void {
         const chunks = activeWorld.chunkManager;
         const from = chunks.getChunkForWorldPosition(this.position);
-        this.teleport(home.clone());
+        super.teleport(newPosition);
         const to = chunks.getChunkForWorldPosition(this.position);
-        if (from !== to) {
+        if (from !== to && this.inWorld) {
             from.removeNpc(this);
             to.addNpc(this);
         }
@@ -406,21 +404,6 @@ export class Npc extends Actor {
         }
 
         return other.id === this.id && other.uuid === this.uuid;
-    }
-
-    public set position(position: Position) {
-        super.position = position;
-
-        if (this.quadtreeKey !== null) {
-            activeWorld.npcTree.remove(this.quadtreeKey);
-        }
-
-        this.quadtreeKey = { x: position.x, y: position.y, actor: this };
-        activeWorld.npcTree.push(this.quadtreeKey);
-    }
-
-    public get position(): Position {
-        return super.position;
     }
 
     /** Where the game first spawned the NPC and how far it wandered there, whatever homes it has had since. */

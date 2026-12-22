@@ -40,6 +40,7 @@
         "npcs:drops-2004scape": "node dist/tools/npc-drops-2004scape.js",
         "npcs:drops-osrs": "node dist/tools/npc-drops-osrs.js",
         "npcs:slayer-levels": "node dist/tools/slayer-levels.js",
+        "world:soak": "node --expose-gc dist/tools/world-soak.js",
         "clicks:dead": "node dist/tools/dead-clicks/cli.js",
         "clicks:check": "node dist/tools/dead-clicks/check.js",
         "shops:register": "node dist/tools/shops-register/cli.js",

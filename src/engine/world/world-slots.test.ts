@@ -6,8 +6,9 @@ import { World } from './world';
 /** The world's lists of players and NPCs are as long as they are for good: a slot left must be there to take again. */
 describe("the world's slots", () => {
     let world: World;
-    const player = (username: string): Player => ({ username }) as Player;
-    const npc = (): Npc => ({ exists: true, init: async () => undefined }) as unknown as Npc;
+    const player = (username: string): Player => ({ username, enterMap: () => undefined, leaveMap: () => undefined }) as unknown as Player;
+    const npc = (): Npc =>
+        ({ exists: true, init: async () => undefined, enterMap: () => undefined, leaveMap: () => undefined }) as unknown as Npc;
 
     beforeEach(() => {
         world = new World(new ManualTickDriver());
@@ -51,6 +52,19 @@ describe("the world's slots", () => {
         // Leaving a second time, as a login that fails halfway may, does not put out who has the slot now
         world.deregisterPlayer(all[700]);
         expect(world.playerList[late.worldIndex]).toBe(late);
+    });
+
+    it('put whoever has one, and nobody else, where searches of the map find them', async () => {
+        const [guest, monster] = [player('guest'), npc()].map(actor => Object.assign(actor, { enterMap: jest.fn(), leaveMap: jest.fn() }));
+        world.registerPlayer(guest as unknown as Player);
+        await world.registerNpc(monster as unknown as Npc);
+        expect(guest.enterMap).toHaveBeenCalledWith(world.playerTree);
+        expect(monster.enterMap).toHaveBeenCalledWith(world.npcTree);
+        expect(guest.leaveMap).not.toHaveBeenCalled();
+        world.deregisterPlayer(guest as unknown as Player);
+        world.deregisterNpc(monster as unknown as Npc);
+        expect(guest.leaveMap).toHaveBeenCalled();
+        expect(monster.leaveMap).toHaveBeenCalled();
     });
 
     it('leave a slot alone as long as there are others', () => {

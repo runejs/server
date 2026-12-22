@@ -23,6 +23,46 @@ describe('the combat loop', () => {
         };
     });
 
+    describe('leaves nothing of itself on either fighter', () => {
+        const listeners = () => [attacker, target].map(({ leaveListeners }) => leaveListeners.size);
+        const interruptions = () => attacker.interrupted.observers.length;
+        let before: number[];
+        let interruptionsBefore: number;
+
+        beforeEach(() => {
+            // What each fighter's own combat state listens for, whatever the fight
+            [attacker, target].forEach(({ actor }) => combatStateOf(actor));
+            before = listeners();
+            interruptionsBefore = interruptions();
+            startCombat(attacker.actor, target.actor, strategy);
+            expect(listeners()).not.toEqual(before);
+        });
+
+        it('when it ends by itself, however often', async () => {
+            for (let fight = 0; fight < 5; fight++) {
+                combatStateOf(target.actor).dying = true;
+                await attacker.advance(1);
+                combatStateOf(target.actor).dying = false;
+                expect(listeners()).toEqual(before);
+                expect(interruptions()).toBe(interruptionsBefore);
+                startCombat(attacker.actor, target.actor, strategy);
+            }
+        });
+
+        it('when the target leaves the world, though the attacker has no turn after it', () => {
+            target.leave();
+            expect(attacker.leaveListeners.size).toBe(before[0]);
+            expect(interruptions()).toBe(interruptionsBefore);
+            expect(combatStateOf(attacker.actor).target).toBeNull();
+        });
+
+        it('when the attacker leaves the world', () => {
+            attacker.leave();
+            expect(target.leaveListeners.size).toBe(before[1]);
+            expect(interruptions()).toBe(interruptionsBefore);
+        });
+    });
+
     describe('against a player watching a cutscene', () => {
         let watcher: ReturnType<typeof createCombatActor>;
 

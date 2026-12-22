@@ -175,6 +175,8 @@ export class Shop {
                 this.removePlayerFromShop(player);
             }
         });
+        // A player may log out, or lose the connection, with the shop open
+        player.metadata.shopCloseListener.add(player.onLeave(() => this.removePlayerFromShop(player)));
 
         player.outgoingPackets.updateWidgetString(widgets.shop.widgetId, widgets.shop.title, title);
         player.outgoingPackets.sendUpdateAllWidgetItems(widgets.shop, this.container);

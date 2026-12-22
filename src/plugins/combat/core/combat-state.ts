@@ -21,6 +21,8 @@ export interface CombatState {
     attackers: Map<Actor, number>;
     // Damage each actor has dealt since the actor last revived
     damageLog: Map<Actor, number>;
+    // Those whose attackers or damage log have this actor, to be told to forget it when it leaves the world
+    rememberedBy: Set<Actor>;
     dying: boolean;
     // An NPC's full hitpoints, recorded when it enters the world; a player's come from their experience
     maxHitpoints: number | null;
@@ -43,12 +45,53 @@ export const combatStateOf = (actor: Actor): CombatState => {
             lastCombatTick: Number.NEGATIVE_INFINITY,
             attackers: new Map(),
             damageLog: new Map(),
+            rememberedBy: new Set(),
             dying: false,
             maxHitpoints: null,
             poison: 0,
         };
+        actor.onLeave(() => forgetLeaver(actor));
     }
     return actor.metadata.combat;
+};
+
+/** Notes an attack, and with one that landed its damage. One who has left the world is not noted: it would be for good. */
+export const rememberAttack = (target: Actor, attacker: Actor, damage?: number): void => {
+    if (attacker.hasLeft) {
+        return;
+    }
+    const state = combatStateOf(target);
+    state.attackers.set(attacker, target.tickQueue.currentTick);
+    if (damage !== undefined) {
+        state.damageLog.set(attacker, (state.damageLog.get(attacker) ?? 0) + damage);
+    }
+    combatStateOf(attacker).rememberedBy.add(target);
+};
+
+/** Clears who has attacked the actor and how hard. */
+export const forgetAttackers = (actor: Actor): void => {
+    const { attackers, damageLog } = combatStateOf(actor);
+    for (const attacker of [...attackers.keys(), ...damageLog.keys()]) {
+        attacker.metadata.combat?.rememberedBy.delete(actor);
+    }
+    attackers.clear();
+    damageLog.clear();
+};
+
+/**
+ * An actor that has left is forgotten by all it fought: a monster that lives on would otherwise hold every player who
+ * ever struck it. Its own log stays as it is, for whoever is still settling its death.
+ */
+const forgetLeaver = (actor: Actor): void => {
+    const state = combatStateOf(actor);
+    for (const other of state.rememberedBy) {
+        other.metadata.combat?.attackers.delete(actor);
+        other.metadata.combat?.damageLog.delete(actor);
+    }
+    state.rememberedBy.clear();
+    for (const attacker of [...state.attackers.keys(), ...state.damageLog.keys()]) {
+        attacker.metadata.combat?.rememberedBy.delete(actor);
+    }
 };
 
 export const isDying = (actor: Actor): boolean => actor.metadata.combat?.dying === true;

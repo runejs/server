@@ -8,7 +8,7 @@ import { DamageType } from '@engine/world/actor/update-flags';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { logger } from '@runejs/common';
 import { blockAnimationFor } from './attack-styles';
-import { combatStateOf, hitpointsOf, markInCombat, maxHitpointsOf, setHitpoints, topDamageDealer } from './combat-state';
+import { combatStateOf, hitpointsOf, markInCombat, maxHitpointsOf, rememberAttack, setHitpoints, topDamageDealer } from './combat-state';
 import { die } from './death';
 import { npcDetailsOf } from './npc-details';
 import { wieldsRequiredWeapon } from './npc-rules';
@@ -151,9 +151,7 @@ export const land = async (target: Actor, hit: PendingHit): Promise<void> => {
     }
 
     if (hit.source) {
-        const now = target.tickQueue.currentTick;
-        state.attackers.set(hit.source, now);
-        state.damageLog.set(hit.source, (state.damageLog.get(hit.source) ?? 0) + hit.damage);
+        rememberAttack(target, hit.source, hit.damage);
         markInCombat(target);
         markInCombat(hit.source);
     }
