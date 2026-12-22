@@ -109,6 +109,13 @@
         "rs:tribal_weapon_salesman": "rs:shop/ranging_guild_tribalshop",
         "rs:oziach": "rs:shop/runeplateshop",
         "rs:alfonse_the_waiter": "rs:shop/fishrestaurant",
+        "rs:anton": "rs:shop/warguild_armour_shop",
+        "rs:lidio": "rs:shop/warguild_food_shop",
+        "rs:lilly": "rs:shop/warguild_potion_shop",
+        "rs:garden_supplier": "rs:shop/poh_garden_centre",
+        "rs:hura": "rs:shop/xbows_shop_mine",
+        "rs:holoy": "rs:shop/xbows_shop_white_wolf",
+        "rs:nardok": "rs:shop/dorgesh_bone_weapons",
         "rs:helemos": "rs:shop/dragonaxeshop",
         "rs:bedabin_nomad": "rs:shop/bedabincampshop",
         "rs:barman:849": "rs:shop/blurberrybar",
@@ -209,7 +216,8 @@
         "rs:gabooty:2521": {
             "trade-co-op": "rs:shop/tai_bwo_wannai_cooperative",
             "trade-drinks": "rs:shop/tai_bwo_wannai_drinksies"
-        }
+        },
+        "rs:ezekial_lovecraft": { "shop": "rs:shop/witchaven_tackle" }
     },
     "titles": {
         "___source": "The OSRS wiki's The Other Inn.: it and Harpoon Joe's do not have separate stocks.",
@@ -224,6 +232,7 @@
         "rs:skulgrimen": { "quest": "rs:fremennik_trials", "message": "Only Fremenniks may purchase weapons and armour here." },
         "rs:yrsa": { "quest": "rs:fremennik_trials", "message": "Only Fremenniks may buy clothes here." },
         "rs:sigmund_the_merchant": { "quest": "rs:fremennik_trials", "message": "Only Fremenniks may buy goods here." },
+        "rs:nardok": { "quest": "rs:the_lost_tribe", "says": "You ain't getting nuthin' off me, surface-dweller!" },
         "rs:uglug_nar": {
             "quest": "rs:zogre_flesh_eaters",
             "says": "Me's not got no glug-glugs to sell, yous bring me da sickies glug-glug den me's open da stufsies for ya."

@@ -1,0 +1,67 @@
+[
+    {
+        "npc": "rs:anton",
+        "spawn_x": 2857,
+        "spawn_y": 3537,
+        "spawn_level": 1,
+        "movement_radius": 2,
+        "face": "SOUTH",
+        "___unverified": "UNVERIFIED (MF-60): the tile is by the OSRS wiki's map; the shop opened after Lost City 377 (2 May 2006). A picture of 2006 would settle it."
+    },
+    {
+        "npc": "rs:lidio",
+        "spawn_x": 2842,
+        "spawn_y": 3552,
+        "movement_radius": 2,
+        "face": "SOUTH",
+        "___unverified": "UNVERIFIED (MF-60): the tile is by the OSRS wiki's map; the shop opened after Lost City 377 (2 May 2006). A picture of 2006 would settle it."
+    },
+    {
+        "npc": "rs:lilly",
+        "spawn_x": 2846,
+        "spawn_y": 3552,
+        "movement_radius": 2,
+        "face": "SOUTH",
+        "___unverified": "UNVERIFIED (MF-60): the tile is by the OSRS wiki's map; the shop opened after Lost City 377 (2 May 2006). A picture of 2006 would settle it."
+    },
+    {
+        "npc": "rs:garden_supplier",
+        "spawn_x": 3017,
+        "spawn_y": 3373,
+        "movement_radius": 2,
+        "face": "SOUTH",
+        "___unverified": "UNVERIFIED (MF-60): the tile is by the OSRS wiki's map; the shop opened after Lost City 377 (2 May 2006). A picture of 2006 would settle it."
+    },
+    {
+        "npc": "rs:hura",
+        "spawn_x": 3004,
+        "spawn_y": 9799,
+        "movement_radius": 2,
+        "face": "SOUTH",
+        "___unverified": "UNVERIFIED (MF-60): the tile is by the OSRS wiki's map; the shop opened after Lost City 377 (2 May 2006). A picture of 2006 would settle it."
+    },
+    {
+        "npc": "rs:holoy",
+        "spawn_x": 2865,
+        "spawn_y": 9873,
+        "movement_radius": 0,
+        "face": "SOUTH",
+        "___unverified": "UNVERIFIED (MF-60): the tile is by the OSRS wiki's map; the shop opened after Lost City 377 (2 May 2006). A picture of 2006 would settle it."
+    },
+    {
+        "npc": "rs:nardok",
+        "spawn_x": 3322,
+        "spawn_y": 9608,
+        "movement_radius": 2,
+        "face": "SOUTH",
+        "___unverified": "UNVERIFIED (MF-60): the tile is by the OSRS wiki's map; the shop opened after Lost City 377 (2 May 2006). A picture of 2006 would settle it."
+    },
+    {
+        "npc": "rs:ezekial_lovecraft",
+        "spawn_x": 2734,
+        "spawn_y": 3292,
+        "movement_radius": 2,
+        "face": "SOUTH",
+        "___unverified": "UNVERIFIED (MF-60): the tile is by the OSRS wiki's map; the shop opened after Lost City 377 (2 May 2006). A picture of 2006 would settle it."
+    }
+]
