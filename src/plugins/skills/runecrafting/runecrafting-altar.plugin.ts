@@ -2,6 +2,7 @@ import type { ItemOnObjectAction, itemOnObjectActionHandler } from '@engine/acti
 import type { ObjectInteractionAction, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
+import { randomBetween } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Item } from '@engine/world/items/item';
 import type { Position } from '@engine/world/position';
@@ -49,7 +50,7 @@ const HOLD_TALISMAN_ANIMATION = 827;
 const TALISMAN_TELEPORT_TICKS = 2;
 const FORCE_MESSAGE = 'You feel a powerful force take hold of you...';
 
-const anyOf = (positions: Position[]): Position => positions[Math.floor(Math.random() * positions.length)];
+const anyOf = (positions: Position[]): Position => positions[randomBetween(0, positions.length - 1)];
 
 async function finishEnterAltar(player: Player, item: Item, altar: RunecraftingAltar): Promise<void> {
     const talisman = findItem(item.itemId);
