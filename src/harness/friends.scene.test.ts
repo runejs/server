@@ -91,7 +91,7 @@ describe('friends', () => {
         await second.openTab(IGNORE_TAB);
         await time.advance(1);
         await add(second, 'harness');
-        expect(scene.world.findPlayer(scene.secondUsername)!.ignoreList).toEqual(['harness']);
+        expect(scene.world.findPlayer(scene.secondUsername)!.social.ignored).toEqual(['harness']);
         expect(await listed(player)).toBe('Harness2 Offline');
         await remove(second);
         expect(await listed(player)).toBe('Harness2 World1');

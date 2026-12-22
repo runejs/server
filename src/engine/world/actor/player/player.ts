@@ -31,6 +31,7 @@ import { InterfaceState } from '@engine/interface/interface-state';
 import type { Isaac } from '@engine/net/isaac';
 import { OutboundPacketHandler } from '@engine/net/outbound-packet-handler';
 import { actionHookMap, questMap } from '@engine/plugins/loader';
+import { SocialAccount } from '@engine/social/social';
 import { colors, hexToRgb, rgbTo16Bit } from '@engine/util/colors';
 import { chatHuffman } from '@engine/util/huffman';
 import { random } from '@engine/util/rng';
@@ -39,9 +40,16 @@ import { getVarbitMorphIndex, setVarbit } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
 import { isConversationBox } from '@engine/world/actor/dialogue';
 import type { Appearance, PlayerSettings } from '@engine/world/actor/player/player-data';
-import { defaultAppearance, defaultSettings, loadPlayerSave, playerExists, savePlayerData } from '@engine/world/actor/player/player-data';
-import { PrivateMessaging } from '@engine/world/actor/player/private-messaging';
+import {
+    defaultAppearance,
+    defaultSettings,
+    loadPlayerSave,
+    loadSettings,
+    loadSocial,
+    savePlayerData,
+} from '@engine/world/actor/player/player-data';
 import { type Quest, meetsQuestRequirement, questPointsFor, questScrollPoints, questScrollTitle } from '@engine/world/actor/player/quest';
+import { Rights } from '@engine/world/actor/player/rights';
 import { UNMAPPED, readSaveItems } from '@engine/world/actor/player/saved-items';
 import type { Arena, PrivateArena } from '@engine/world/arena';
 import type { PlayerWidget } from '@engine/world/config/widget';
@@ -138,11 +146,7 @@ export enum SidebarTab {
     MUSIC,
 }
 
-export enum Rights {
-    ADMIN = 2,
-    MOD = 1,
-    USER = 0,
-}
+export { Rights };
 
 /**
  * How long a player whose connection dropped in an encounter stays in the world, in ticks: a minute.
@@ -185,8 +189,8 @@ export class Player extends Actor {
     public stanceOverride: number[] | null = null;
     public musicTracks: Array<number> = [0, 400, 547, 321];
     public achievements: string[] = [];
-    public friendsList: string[] = [];
-    public ignoreList: string[] = [];
+    /** Their friends, ignores and private chat, which the world's `social` looks after. */
+    public readonly social = new SocialAccount(this);
     /** The cutscene camera: where it stands and what it looks at while it is away from the player. */
     public readonly camera = new CameraDirector(this);
     public playerEvents: EventEmitter = new EventEmitter();
@@ -220,7 +224,6 @@ export class Player extends Actor {
     private _nearbyChunks: Chunk[];
     private _arena: PrivateArena | null = null;
     private quadtreeKey: QuadtreeKey | null = null;
-    private privateMessageIndex: number = 1;
 
     public constructor(
         socket: Socket,
@@ -252,8 +255,6 @@ export class Player extends Actor {
         this._equipment = new ItemContainer(14);
         this.numericInputEvent = new Subject<number>();
         this._nearbyChunks = [];
-        this.friendsList = [];
-        this.ignoreList = [];
 
         this.loadSaveData();
     }
@@ -503,7 +504,7 @@ export class Player extends Actor {
         this.instance = null;
         activeWorld.chunkManager.getChunkForWorldPosition(this.position).removePlayer(this);
         activeWorld.deregisterPlayer(this);
-        PrivateMessaging.playerLoggedOut(this);
+        activeWorld.social.loggedOut(this.social);
 
         logger.info(`${this.username} has logged out.`);
     }
@@ -512,63 +513,6 @@ export class Player extends Actor {
         savePlayerData(this);
     }
 
-    public privateMessageReceived(fromPlayer: Player, messageBytes: number[]): void {
-        this.outgoingPackets.sendPrivateMessage(this.privateMessageIndex++, fromPlayer, messageBytes);
-    }
-
-    public addFriend(friendName: string): boolean {
-        if (!playerExists(friendName)) {
-            return false;
-        }
-
-        friendName = friendName.toLowerCase();
-        if (this.friendsList.includes(friendName)) {
-            return false;
-        }
-        this.friendsList.push(friendName);
-        return true;
-    }
-
-    public removeFriend(friendName: string): boolean {
-        friendName = friendName.toLowerCase();
-        const index = this.friendsList.findIndex(friend => friend === friendName);
-        if (index === -1) {
-            return false;
-        }
-
-        this.friendsList.splice(index, 1);
-        return true;
-    }
-
-    public addIgnoredPlayer(playerName: string): boolean {
-        if (!playerExists(playerName)) {
-            return false;
-        }
-
-        playerName = playerName.toLowerCase();
-
-        const index = this.ignoreList.findIndex(ignoredPlayer => ignoredPlayer === playerName);
-
-        if (index !== -1) {
-            return false;
-        }
-
-        // @TODO emit event to friend service watcher
-        this.ignoreList.push(playerName);
-        return true;
-    }
-
-    public removeIgnoredPlayer(playerName: string): boolean {
-        playerName = playerName.toLowerCase();
-        const index = this.ignoreList.findIndex(ignoredPlayer => ignoredPlayer === playerName);
-        if (index === -1) {
-            return false;
-        }
-
-        // @TODO emit event to friend service watcher
-        this.ignoreList.splice(index, 1);
-        return true;
-    }
     public onNpcKill(npc: Npc) {
         console.log('killed npc');
     }
@@ -1784,7 +1728,8 @@ export class Player extends Actor {
                 this.skills.values = playerSave.skills;
             }
             this._appearance = playerSave.appearance;
-            this._settings = playerSave.settings;
+            this._settings = loadSettings(playerSave);
+            this.social.restore(loadSocial(playerSave));
             this._rights = playerSave.rights || Rights.USER;
 
             const lastLogin = playerSave.lastLogin?.date;
@@ -1802,12 +1747,6 @@ export class Player extends Actor {
             }
             if (playerSave.achievements) {
                 this.achievements = playerSave.achievements;
-            }
-            if (playerSave.friendsList) {
-                this.friendsList = playerSave.friendsList;
-            }
-            if (playerSave.ignoreList) {
-                this.ignoreList = playerSave.ignoreList;
             }
 
             this._lastAddress = playerSave.lastLogin?.address || (this._socket?.address() as AddressInfo)?.address || '127.0.0.1';

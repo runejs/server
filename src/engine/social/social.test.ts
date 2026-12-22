@@ -1,64 +1,57 @@
-jest.mock('@engine/world', () => ({ activeWorld: { playerList: [], findPlayer: jest.fn() } }));
-jest.mock('@engine/world/actor/player/player', () => ({ Rights: { ADMIN: 2, MOD: 1, USER: 0 } }));
-
-import { activeWorld } from '@engine/world';
-import type { Player } from './player';
-import { PrivateChatMode, PrivateMessaging } from './private-messaging';
+import type { Rights } from '@engine/world/actor/player/rights';
+import { PrivateChatMode, Social, SocialAccount } from './social';
 
 /** Who shows as online to whom (Lost City 377's friend server), and who is told when it changes. */
 describe('the friends list', () => {
-    const world = activeWorld as unknown as { playerList: (Player | null)[]; findPlayer: jest.Mock };
+    let social: Social;
     /** What each player's client has been told last of each friend: 0 offline, 1 our world. */
     const told = new Map<string, Record<string, number>>();
+    /** The messages each player's client has been sent, their own that came back among them. */
+    const messages = new Map<string, string[]>();
 
-    const online = (username: string, friendsList: string[] = [], privateChatMode = PrivateChatMode.PUBLIC, rights = 0): Player => {
+    const online = (username: string, friends: string[] = [], chatMode = PrivateChatMode.PUBLIC, rights: Rights = 0): SocialAccount => {
         const shown: Record<string, number> = {};
+        const seen: string[] = [];
         told.set(username, shown);
-        const player = {
+        messages.set(username, seen);
+        const account = new SocialAccount({
             username,
             rights,
-            friendsList,
-            ignoreList: [] as string[],
-            settings: { privateChatMode },
-            outgoingPackets: { updateFriendStatus: (name: string, worldId: number) => (shown[name] = worldId) },
-        } as unknown as Player;
-        world.playerList.push(player);
-        return player;
-    };
-    const leave = (player: Player): void => {
-        world.playerList.splice(world.playerList.indexOf(player), 1);
-        PrivateMessaging.playerLoggedOut(player);
+            outgoingPackets: {
+                updateFriendStatus: (name, worldId) => (shown[name] = worldId),
+                sendPrivateMessage: (sender, message) => seen.push(`from ${sender.username}: ${message}`),
+                echoPrivateMessage: (recipient, message) => seen.push(`to ${recipient}: ${message}`),
+            },
+        });
+        account.restore({ friends, chatMode });
+        social.loggedIn(account);
+        return account;
     };
     const shows = (viewer: string, friend: string): number | undefined => told.get(viewer)![friend];
 
     beforeEach(() => {
-        // The world has empty places in its list
-        world.playerList = [null];
-        world.findPlayer.mockImplementation((name: string) => world.playerList.find(player => player?.username === name) ?? null);
+        social = new Social(name => name !== 'nobody');
         told.clear();
+        messages.clear();
     });
 
     it('shows a friend as online the moment they are added', () => {
         const ann = online('ann');
         online('bob');
-        ann.friendsList.push('bob');
-        PrivateMessaging.friendAdded(ann, 'Bob');
+        social.addFriend(ann, 'Bob');
         expect(shows('ann', 'bob')).toBe(1);
-        ann.friendsList.push('carl');
-        PrivateMessaging.friendAdded(ann, 'carl');
+        social.addFriend(ann, 'carl');
         expect(shows('ann', 'carl')).toBe(0);
     });
 
     it('shows one whose private chat is on friends only once they have added the viewer too', () => {
-        const ann = online('ann', ['bob']);
+        const ann = online('ann');
         const bob = online('bob', [], PrivateChatMode.FRIENDS);
-        PrivateMessaging.friendAdded(ann, 'bob');
+        social.addFriend(ann, 'bob');
         expect(shows('ann', 'bob')).toBe(0);
-        bob.friendsList.push('ann');
-        PrivateMessaging.friendAdded(bob, 'ann');
+        social.addFriend(bob, 'ann');
         expect(shows('ann', 'bob')).toBe(1);
-        bob.friendsList.length = 0;
-        PrivateMessaging.listsChanged(bob);
+        social.removeFriend(bob, 'ann');
         expect(shows('ann', 'bob')).toBe(0);
     });
 
@@ -67,8 +60,7 @@ describe('the friends list', () => {
         online('admin', ['bob'], PrivateChatMode.PUBLIC, 2);
         const bob = online('bob', ['ann']);
         const set = (mode: PrivateChatMode) => {
-            bob.settings.privateChatMode = mode;
-            PrivateMessaging.privateChatModeChanged(bob);
+            social.setChatMode(bob, mode);
             return [shows('ann', 'bob'), shows('admin', 'bob')];
         };
         expect(set(PrivateChatMode.OFF)).toEqual([0, 1]);
@@ -79,11 +71,9 @@ describe('the friends list', () => {
     it('hides a player from whom they ignore, until they no longer do', () => {
         online('ann', ['bob']);
         const bob = online('bob');
-        bob.ignoreList.push('ann');
-        PrivateMessaging.listsChanged(bob);
+        social.addIgnored(bob, 'ann');
         expect(shows('ann', 'bob')).toBe(0);
-        bob.ignoreList.length = 0;
-        PrivateMessaging.listsChanged(bob);
+        social.removeIgnored(bob, 'ann');
         expect(shows('ann', 'bob')).toBe(1);
     });
 
@@ -91,11 +81,30 @@ describe('the friends list', () => {
         online('ann', ['bob']);
         online('carl');
         const bob = online('bob', ['ann', 'dora']);
-        PrivateMessaging.playerLoggedIn(bob);
         expect(shows('ann', 'bob')).toBe(1);
         expect(told.get('bob')).toEqual({ ann: 1, dora: 0 });
-        leave(bob);
+        social.loggedOut(bob);
         expect(shows('ann', 'bob')).toBe(0);
         expect(told.get('carl')).toEqual({});
+    });
+
+    it('puts a name on a list once, and only that of a player', () => {
+        const ann = online('ann');
+        for (const name of ['bob', 'Bob', 'nobody']) {
+            social.addFriend(ann, name);
+            social.addIgnored(ann, name);
+        }
+        expect(ann.friends).toEqual(['bob']);
+        expect(ann.ignored).toEqual(['bob']);
+        expect(told.get('ann')).toEqual({ bob: 0 });
+    });
+
+    it('delivers a message and sends it back to its writer, and does neither for one who is away', () => {
+        const ann = online('ann');
+        online('bob');
+        social.sendMessage(ann, 'Bob', [1, 2]);
+        social.sendMessage(ann, 'carl', [3]);
+        expect(messages.get('bob')).toEqual(['from ann: 1,2']);
+        expect(messages.get('ann')).toEqual(['to bob: 1,2']);
     });
 });
