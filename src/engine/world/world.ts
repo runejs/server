@@ -30,6 +30,7 @@ import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { IntervalTickDriver, type TickDriver } from '@engine/world/tick-driver';
 import { isPlayer } from './actor/util';
+import { TickErrors } from './tick-errors';
 
 export interface QuadtreeKey {
     x: number;
@@ -50,6 +51,22 @@ const DEFAULT_NPC_RESPAWN_TICKS = 25;
  * queue has drained however deep the chains were.
  */
 const settled = (): Promise<void> => new Promise(resolve => setImmediate(resolve));
+
+/** A tick that went on to its end though something in it failed, and was written down there. */
+class TickFailed extends Error {
+    public constructor(cause: unknown) {
+        super(cause instanceof Error ? cause.message : String(cause), { cause });
+        this.name = 'TickFailed';
+        if (cause instanceof Error) {
+            this.stack = cause.stack;
+        }
+    }
+}
+
+const nameInLog = (actor: Player | Npc): string => {
+    const { x, y, level } = actor.position;
+    return `${isPlayer(actor) ? `player ${actor.username}` : `NPC ${(actor as Npc).key}`} at ${x},${y},${level}`;
+};
 
 /** How near a player an NPC must be, in tiles at least, to take its turn when it has nothing to do but wander. */
 export const WATCH_DISTANCE = 32;
@@ -87,6 +104,7 @@ export class World {
     public readonly tickComplete: Subject<void> = new Subject<void>();
     private readonly scheduler = new TaskScheduler();
     private readonly tickDriver: TickDriver;
+    private readonly tickErrors = new TickErrors();
 
     /**
      * How many ticks this world has completed. This is the game's clock: every tick-scheduled event is
@@ -108,6 +126,8 @@ export class World {
                 this.debugCycleDuration
                     ? (duration, delay) => logger.info(`World tick completed in ${duration} ms, next tick in ${delay} ms.`)
                     : undefined,
+                // An actor's error is written down where it happened; anything else is the world's own
+                error => error instanceof TickFailed || this.tickErrors.report('the world', error, this._currentTick),
             );
         this.scenerySpawns = [...parseScenerySpawns(), ...modScenery];
         this.playerTree = new Quadtree<QuadtreeKey>({
@@ -614,9 +634,32 @@ export class World {
      * The tick driver decides when the next one starts.
      */
     public async worldTick(): Promise<void> {
-        this.scheduler.tick();
-
         const activePlayers: Player[] = this.playerList.filter(player => player !== null);
+
+        // What goes wrong for one player or NPC is theirs alone: the others still take their turns and get their
+        // updates. The first error is thrown once the tick is done, so a test that steps the world hears of it.
+        const errors: unknown[] = [];
+        const failed = (who: string, error: unknown): void => {
+            this.tickErrors.report(who, error, this._currentTick);
+            errors.push(error);
+        };
+        const forEach = async <T extends Player | Npc>(actors: T[], work: (actor: T) => Promise<void>): Promise<void> => {
+            await Promise.all(
+                actors.map(async actor => {
+                    try {
+                        await work(actor);
+                    } catch (error) {
+                        failed(nameInLog(actor), error);
+                    }
+                }),
+            );
+        };
+
+        try {
+            this.scheduler.tick();
+        } catch (error) {
+            failed('scheduled work', error);
+        }
 
         if (activePlayers.length !== 0) {
             // An NPC nobody is near, with nothing to do but wander, skips its turn: thousands of them across the map
@@ -647,26 +690,29 @@ export class World {
             turnClock.tick = this._currentTick;
             turnClock.inProgress = true;
             try {
-                await Promise.all(activeNpcs.map(async npc => npc.tick()));
+                await forEach(activeNpcs, npc => npc.tick());
                 await settled();
-                await Promise.all(activePlayers.map(async player => player.tick()));
+                await forEach(activePlayers, player => player.tick());
                 await settled();
             } finally {
                 turnClock.inProgress = false;
             }
 
-            await Promise.all(activePlayers.map(async player => player.update()));
-            await Promise.all([...activePlayers.map(async player => player.reset()), ...activeNpcs.map(async npc => npc.reset())]);
+            await forEach(activePlayers, player => player.update());
+            await forEach([...activePlayers, ...activeNpcs], actor => actor.reset());
             // A paused NPC something marked for an update anyway (a world event): cleared, so no one later sees it late
-            for (const npc of pausedNpcs) {
-                if (npc.updateFlags.updateBlockRequired || npc.metadata.teleporting) {
-                    await npc.reset();
-                }
-            }
+            await forEach(
+                pausedNpcs.filter(npc => npc.updateFlags.updateBlockRequired || npc.metadata.teleporting),
+                npc => npc.reset(),
+            );
         }
 
         this._currentTick++;
+        this.tickErrors.tickDone(this._currentTick);
         this.tickComplete.next();
+        if (errors.length !== 0) {
+            throw new TickFailed(errors[0]);
+        }
     }
 
     public get currentTick(): number {
