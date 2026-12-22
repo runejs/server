@@ -1,3 +1,4 @@
+import { SeededRandomSource } from '@engine/util/rng';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -12,12 +13,14 @@ import { shortcutUser } from './util/use-shortcut';
 
 type Tile = [number, number];
 
+/** Agility's number in the client. */
+const AGILITY = 16;
+
 describe('the river crossings as recorded', () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
     let user: ReturnType<typeof shortcutUser>;
-    let random: jest.SpyInstance;
     const self = () => scene.world.findPlayer(scene.username)!;
 
     const ATTEMPT_STONE = 'You attempt to balance on the stepping stone.';
@@ -28,14 +31,13 @@ describe('the river crossings as recorded', () => {
     /** Uses the object from where the player stands: what the client saw and the XP paid, by tick from the first line. */
     const timeline = async (objectId: number, at: Tile, option: string, ticks = 12) => {
         await user.use(objectId, at, option);
-        const seen: { observations: Observation[]; xp: number }[] = [];
+        const before = Math.floor(self().skills.agility.exp);
+        const seen: Observation[][] = [];
         for (let i = 0; i < ticks; i++) {
-            const before = self().skills.agility.exp;
-            const { observations } = await time.advance(1);
-            seen.push({ observations, xp: self().skills.agility.exp - before });
+            seen.push((await time.advance(1)).observations);
         }
         const all = (type: string, value: (o: Observation) => unknown) =>
-            seen.flatMap(({ observations }, i) => observations.filter(o => o.type === type).map(o => [i, value(o)] as [number, unknown]));
+            seen.flatMap((observations, i) => observations.filter(o => o.type === type).map(o => [i, value(o)] as [number, unknown]));
         const messages = all('message.ReceiveChatboxMessage', o => o.message).filter(([, text]) => !String(text).includes('music track'));
         const start = messages[0]?.[0] ?? 0;
         const since = (events: [number, unknown][]) => events.map(([i, what]) => [i - start, what]);
@@ -44,7 +46,9 @@ describe('the river crossings as recorded', () => {
             moves: since(all('self.moved', o => [(o.to as { x: number }).x, (o.to as { y: number }).y])),
             animations: since(all('self.animation', o => o.id).filter(([, seq]) => Number(seq) > 0)),
             sounds: since(all('message.PlaySound', o => [o.soundId, o.volume, o.delay])),
-            xp: since(seen.flatMap(({ xp }, i) => (xp > 0 ? [[i, Math.round(xp * 10) / 10] as [number, unknown]] : []))),
+            xp: since(
+                all('message.UpdateSkill', o => (o.skillId === AGILITY ? Number(o.skillExperience) - before : 0)).filter(([, xp]) => xp),
+            ),
         };
     };
 
@@ -53,13 +57,10 @@ describe('the river crossings as recorded', () => {
         scene.placePlayer({ at: { x: 3156, y: 3363 }, skills: { agility: 60, hitpoints: 60 } });
         ({ player, time } = await scene.begin());
         user = shortcutUser(scene, player, time);
-        // Nobody falls: Shilo Village's stones can
-        random = jest.spyOn(Math, 'random').mockReturnValue(0);
         await time.advance(2);
     }, 180_000);
 
     afterAll(async () => {
-        random.mockRestore();
         await scene.destroy();
     });
 
@@ -104,7 +105,13 @@ describe('the river crossings as recorded', () => {
 
     it('leaps a stone by Shilo Village, its sound sooner', async () => {
         await user.put([2925, 2947]);
-        expect(await timeline(2335, [2925, 2948], 'Cross', 6)).toEqual(stone([2925, 2948], 30));
+        // These can be fallen from: the lowest roll keeps the player on their feet
+        const roll = jest.spyOn(SeededRandomSource.prototype, 'next').mockReturnValue(0);
+        try {
+            expect(await timeline(2335, [2925, 2948], 'Cross', 6)).toEqual(stone([2925, 2948], 30));
+        } finally {
+            roll.mockRestore();
+        }
     });
 
     it.each([
