@@ -268,7 +268,13 @@ export const settingsButton = (player: Player, button: number): void => {
         }
         return;
     }
-    if (!CHOICES_IN[stateOf(player)].includes(button)) {
+    const state = stateOf(player);
+    if (state === 'set' && !unlocked.has(player)) {
+        // It started to work with the settings open: from here on it is asked for, as when they are opened
+        openPinSettings(player);
+        return;
+    }
+    if (!CHOICES_IN[state].includes(button)) {
         return;
     }
     const pin = pinOf(player);
@@ -333,12 +339,29 @@ export const keypadButton = (player: Player, button: number): void => {
     entry.done(entry.digits);
 };
 
-/** "During the 7 days before the PIN becomes active, you'll see the occasional reminder that it's coming" (the FAQ). */
-export const remindOfPin = (player: Player): void => {
-    if (stateOf(player) === 'pending') {
-        // UNVERIFIED (FD-5): the words, and that login is where it is said
-        player.sendMessage(
-            `Your new bank PIN will start to work in ${plural(daysUntil(pinOf(player).startsAt!, Date.now()), 'day')}. A banker can cancel it for you.`,
-        );
+/** Where the welcome screen says whether the player has a PIN; the login writes that they have none. */
+const WELCOME_PIN = 17;
+
+/**
+ * At login: the welcome screen's words on the PIN, and the FAQ's "During the 7 days before the PIN becomes active,
+ * you'll see the occasional reminder that it's coming". UNVERIFIED (FD-5): the words of both, and that login is where
+ * the reminder is given; Lost City has only the welcome screen's line for no PIN.
+ */
+export const tellOfPinAtLogin = (player: Player): void => {
+    const state = stateOf(player);
+    if (state === 'none') {
+        return;
     }
+    if (state !== 'pending') {
+        text(player, widgets.welcomeScreen, WELCOME_PIN, '\\nYou have a Bank PIN.\\nPlease visit a bank if you would like to change it.');
+        return;
+    }
+    const wait = plural(daysUntil(pinOf(player).startsAt!, Date.now()), 'day');
+    text(
+        player,
+        widgets.welcomeScreen,
+        WELCOME_PIN,
+        `\\nYour new Bank PIN will start to work in ${wait}.\\nPlease visit a bank if you would like to cancel it.`,
+    );
+    player.sendMessage(`Your new bank PIN will start to work in ${wait}. A banker can cancel it for you.`);
 };
