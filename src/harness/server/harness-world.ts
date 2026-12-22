@@ -1,5 +1,5 @@
 import type { ChildProcess } from 'child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import type { Server } from 'net';
 import { tmpdir } from 'os';
 import { join, resolve } from 'path';
@@ -111,15 +111,41 @@ export const dieWithParent = (child: ChildProcess): void => {
     child.once('exit', () => process.off('exit', kill));
 };
 
+/** The world's folder goes with it, unless RUNEJS_HARNESS_KEEP=1 asks for it to be left for inspection. */
+const removeWorkDir = (workDir: string): void => {
+    if (process.env.RUNEJS_HARNESS_KEEP !== '1') {
+        rmSync(workDir, { recursive: true, force: true, maxRetries: 3 });
+    }
+};
+
 /**
  * Boots a complete game server for one scene: the world in this process under a manual tick driver and a seeded
  * RNG, the gateway, login and update servers in this process too, each on a free port of its own.
  *
  * Nothing here reads or writes the checked-in configuration or the real player saves. Everything lives in a
- * temporary directory that `close()` leaves behind for inspection.
+ * temporary directory, which `close()` removes, as does a boot that fails (see {@link removeWorkDir}).
  */
 export const bootHarnessWorld = async (options: HarnessWorldOptions): Promise<HarnessWorld> => {
     const workDir = mkdtempSync(join(tmpdir(), 'runejs-harness-'));
+    try {
+        const world = await bootIn(workDir, options);
+        return {
+            ...world,
+            close: async () => {
+                try {
+                    await world.close();
+                } finally {
+                    removeWorkDir(workDir);
+                }
+            },
+        };
+    } catch (error) {
+        removeWorkDir(workDir);
+        throw error;
+    }
+};
+
+const bootIn = async (workDir: string, options: HarnessWorldOptions): Promise<HarnessWorld> => {
     const configDir = join(workDir, 'config');
     const saveDir = join(workDir, 'saves');
     mkdirSync(configDir);
