@@ -142,7 +142,10 @@ type CasterAttack =
               impact: string;
               impactHeight: number;
               // Its success sound, and its fail sound, by their OSRS names (the sound ids are OSRS's)
-              sound: string;
+              /** As it is cast, whether or not it hits. */
+              castSound?: string;
+              /** As it lands, when it hits. */
+              sound?: string;
               missSound?: string;
               maxHit?: number;
               // Tiles: not cast from nearer (Nezikchened casts only at a player more than one away)
@@ -206,7 +209,8 @@ const CASTER_ATTACKS: Record<string, CasterAttack[]> = {
                 profile: [43, 31, 51, 16, -5, 64, 10],
                 impact: 'nezik_flamestrike',
                 impactHeight: 0,
-                sound: 'earthstrike_cast_and_fire',
+                // 2004scape has it as the success sound, played at the cast: by its name it is the cast's
+                castSound: 'earthstrike_cast_and_fire',
                 missSound: 'spellfail',
                 maxHit: 18,
                 minRange: 2,
@@ -396,7 +400,8 @@ export const importNpcCombat = (paths: CombatImportSources, options: { write: bo
                         }),
                         impact: spot(own.impact),
                         impact_height: own.impactHeight,
-                        impact_sound: sound(own.sound, key),
+                        sound: own.castSound === undefined ? undefined : sound(own.castSound, key),
+                        impact_sound: own.sound === undefined ? undefined : sound(own.sound, key),
                         miss_sound: own.missSound === undefined ? undefined : sound(own.missSound, key),
                         max_hit: own.maxHit,
                         drains: own.drains,
