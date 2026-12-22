@@ -5,5 +5,15 @@ const tradeAction: npcInteractionActionHandler = ({ player }) => findShop('rs:te
 
 export default {
     pluginId: 'rs:test-shop',
-    hooks: [{ type: 'npc_interaction', npcs: 'rs:dromunds_cat', options: 'talk-to', walkTo: true, handler: tradeAction }],
+    hooks: [
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:dromunds_cat',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: tradeAction,
+        },
+    ],
 };

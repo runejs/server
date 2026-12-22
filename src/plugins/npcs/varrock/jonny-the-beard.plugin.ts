@@ -12,6 +12,8 @@ export default {
             type: 'npc_interaction',
             npcs: 'rs:jonny_the_beard',
             options: 'talk-to',
+            priority: -20,
+            mayPass: true,
             walkTo: true,
             handler: ({ player }) => player.sendMessage('Jonny the Beard is not interested in talking.'),
         },

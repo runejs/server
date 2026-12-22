@@ -173,6 +173,8 @@ export default {
             type: 'npc_interaction',
             npcs: slayerMasterIds().map(id => slayerMaster(id)!.npc),
             options: 'talk-to',
+            priority: -20,
+            mayPass: true,
             walkTo: true,
             handler: talk,
         },

@@ -84,6 +84,8 @@ export default {
             type: 'npc_interaction',
             npcs: 'rs:master_smithing_tutor',
             options: ['talk-to'],
+            priority: -20,
+            mayPass: true,
             walkTo: true,
             handler: talkTo,
         },

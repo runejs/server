@@ -142,7 +142,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
 export default {
     pluginId: 'rs:hairdresser',
     hooks: [
-        { type: 'npc_interaction', npcs: HAIRDRESSER, options: 'talk-to', walkTo: true, handler: talk },
+        { type: 'npc_interaction', npcs: HAIRDRESSER, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talk },
         ...Object.values(SERVICES).flatMap(service => pickerHooks(service.screen)),
     ],
 };

@@ -214,6 +214,8 @@ export default {
             handler: tutorialDialogueAction(runescapeGuideDialogueHandler, tutorialHandler),
             npcs: 'rs:runescape_guide',
             options: 'talk-to',
+            priority: -20,
+            mayPass: true,
             walkTo: true,
         },
         {
@@ -221,6 +223,8 @@ export default {
             handler: tutorialDialogueAction(harlanDialogueHandler, tutorialHandler),
             npcs: 'rs:melee_combat_tutor',
             options: 'talk-to',
+            priority: -20,
+            mayPass: true,
             walkTo: true,
         },
         {

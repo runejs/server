@@ -339,13 +339,13 @@ const showYanni: itemOnNpcActionHandler = async ({ player, npc, item }) => {
 export default {
     pluginId: 'rs:shilo_village_people',
     hooks: [
-        { type: 'npc_interaction', npcs: KALEB, options: 'talk-to', walkTo: true, handler: kaleb },
+        { type: 'npc_interaction', npcs: KALEB, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: kaleb },
         { type: 'object_interaction', objectIds: 'rs:object/2268', options: 'climb-up', walkTo: true, handler: upToDormitory },
         { type: 'object_interaction', objectIds: 'rs:object/2269', options: 'climb-down', walkTo: true, handler: downFromDormitory },
-        { type: 'npc_interaction', npcs: YOHNUS, options: 'talk-to', walkTo: true, handler: yohnus },
+        { type: 'npc_interaction', npcs: YOHNUS, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: yohnus },
         { type: 'object_interaction', objectIds: 'rs:object/2266', options: 'open', walkTo: true, handler: smithyDoor },
-        { type: 'npc_interaction', npcs: SERAVEL, options: 'talk-to', walkTo: true, handler: seravel },
-        { type: 'npc_interaction', npcs: YANNI, options: 'talk-to', walkTo: true, handler: yanni },
+        { type: 'npc_interaction', npcs: SERAVEL, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: seravel },
+        { type: 'npc_interaction', npcs: YANNI, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: yanni },
         { type: 'item_on_npc', npcs: YANNI, itemIds: Object.keys(ANTIQUES), walkTo: true, handler: showYanni },
     ],
 };

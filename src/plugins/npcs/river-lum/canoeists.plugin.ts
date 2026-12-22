@@ -315,6 +315,8 @@ export default {
         type: 'npc_interaction',
         npcs: canoeist.npc,
         options: 'talk-to',
+        priority: -20,
+        mayPass: true,
         walkTo: true,
         handler: talkTo(canoeist),
     })),

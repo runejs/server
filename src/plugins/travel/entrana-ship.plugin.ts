@@ -109,8 +109,24 @@ const GANGPLANKS: Gangplank[] = [
 export default {
     pluginId: 'rs:entrana_ship',
     hooks: [
-        { type: 'npc_interaction', npcs: 'rs:monk_of_entrana', options: 'talk-to', walkTo: true, handler: toEntrana },
-        { type: 'npc_interaction', npcs: 'rs:monk_of_entrana:658', options: 'talk-to', walkTo: true, handler: fromEntrana },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:monk_of_entrana',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: toEntrana,
+        },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:monk_of_entrana:658',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: fromEntrana,
+        },
         ...gangplankHooks(GANGPLANKS),
     ],
 };

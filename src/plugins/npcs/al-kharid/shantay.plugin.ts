@@ -462,7 +462,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
 export default {
     pluginId: 'rs:shantay',
     hooks: [
-        { type: 'npc_interaction', npcs: 'rs:shantay', options: 'talk-to', walkTo: true, handler: talk },
+        { type: 'npc_interaction', npcs: 'rs:shantay', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talk },
         { type: 'npc_interaction', npcs: 'rs:shantay', options: 'trade', walkTo: true, handler: ({ player }) => openShop(player) },
         {
             type: 'npc_interaction',

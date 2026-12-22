@@ -33,6 +33,14 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
 export default {
     pluginId: 'rs:varrock_sword_shop',
     hooks: [
-        { type: 'npc_interaction', npcs: ['rs:shop_keeper:551', 'rs:shop_assistant:552'], options: 'talk-to', walkTo: true, handler: talk },
+        {
+            type: 'npc_interaction',
+            npcs: ['rs:shop_keeper:551', 'rs:shop_assistant:552'],
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talk,
+        },
     ],
 };

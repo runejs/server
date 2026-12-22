@@ -37,7 +37,15 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
 export default {
     pluginId: 'rs:lumbridge_general_store',
     hooks: [
-        { type: 'npc_interaction', npcs: 'rs:lumbridge_shop_keeper', options: 'talk-to', walkTo: true, handler: talk },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:lumbridge_shop_keeper',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talk,
+        },
         {
             type: 'npc_interaction',
             npcs: 'rs:lumbridge_shop_keeper',

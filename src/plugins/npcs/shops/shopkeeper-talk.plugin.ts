@@ -209,6 +209,8 @@ const hookFor = ({ npc: key, talk }: Shopkeeper): NpcInteractionActionHook => ({
     type: 'npc_interaction',
     npcs: key,
     options: 'talk-to',
+    priority: -20,
+    mayPass: true,
     walkTo: true,
     handler: async ({ player, npc }) => {
         let opens = false;

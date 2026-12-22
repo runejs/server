@@ -221,7 +221,7 @@ export default {
     pluginId: 'rs:make_over_mage',
     hooks: [
         { type: 'npc_init', npcs: [PETE, PETA], handler: changeForEver },
-        { type: 'npc_interaction', npcs: [PETE, PETA], options: 'talk-to', walkTo: true, handler: talk },
+        { type: 'npc_interaction', npcs: [PETE, PETA], options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talk },
         ...pickerHooks(SCREEN),
     ],
 };

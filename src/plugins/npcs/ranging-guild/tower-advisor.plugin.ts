@@ -55,6 +55,8 @@ export default {
             type: 'npc_interaction',
             npcs: ['rs:tower_advisor', 'rs:tower_advisor:685', 'rs:tower_advisor:686', 'rs:tower_advisor:687'],
             options: 'talk-to',
+            priority: -20,
+            mayPass: true,
             walkTo: true,
             handler: talk,
         },

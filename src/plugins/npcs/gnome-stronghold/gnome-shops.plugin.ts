@@ -59,7 +59,15 @@ const heckel: npcInteractionActionHandler = async ({ player, npc }) => {
 export default {
     pluginId: 'rs:gnome_shops',
     hooks: [
-        { type: 'npc_interaction', npcs: 'rs:gulluck', options: 'talk-to', walkTo: true, handler: gulluck },
-        { type: 'npc_interaction', npcs: 'rs:heckel_funch', options: 'talk-to', walkTo: true, handler: heckel },
+        { type: 'npc_interaction', npcs: 'rs:gulluck', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: gulluck },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:heckel_funch',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: heckel,
+        },
     ],
 };
