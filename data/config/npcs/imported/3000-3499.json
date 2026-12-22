@@ -982,7 +982,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "defend": 2926,
@@ -1051,7 +1052,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "defend": 312,
@@ -1112,7 +1114,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "defend": 165,
@@ -1173,7 +1176,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "defend": 170,
@@ -1254,7 +1258,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "defend": 4676,
@@ -1338,7 +1343,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "defend": 425,
@@ -1429,7 +1435,8 @@
             "stab": 140,
             "slash": 90,
             "crush": 90,
-            "magic": 80
+            "magic": 80,
+            "ranged": 140
         },
         "animations": {
             "defend": 2983,
@@ -1955,7 +1962,8 @@
             "stab": 140,
             "slash": 90,
             "crush": 90,
-            "magic": 80
+            "magic": 80,
+            "ranged": 140
         },
         "animations": {
             "defend": 2983,
@@ -2481,7 +2489,8 @@
             "stab": 140,
             "slash": 90,
             "crush": 90,
-            "magic": 80
+            "magic": 80,
+            "ranged": 140
         },
         "animations": {
             "defend": 2983,
@@ -3007,7 +3016,8 @@
             "stab": 140,
             "slash": 90,
             "crush": 90,
-            "magic": 80
+            "magic": 80,
+            "ranged": 140
         },
         "animations": {
             "defend": 2983,
@@ -3529,7 +3539,8 @@
         },
         "defensive_stats": {
             "slash": 3,
-            "crush": 2
+            "crush": 2,
+            "ranged": 0
         },
         "animations": {
             "attack": 4672,
@@ -5022,7 +5033,8 @@
             "stab": 10,
             "slash": 5,
             "crush": 10,
-            "magic": 5
+            "magic": 5,
+            "ranged": 10
         },
         "animations": {
             "defend": 3109,
@@ -5812,7 +5824,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -6083,7 +6096,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -6354,7 +6368,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -6625,7 +6640,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -6896,7 +6912,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -7167,7 +7184,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -7438,7 +7456,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -7709,7 +7728,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -7980,7 +8000,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -8251,7 +8272,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -8965,7 +8987,8 @@
             "strength": 7
         },
         "defensive_stats": {
-            "magic": 5
+            "magic": 5,
+            "ranged": 0
         },
         "animations": {
             "attack": 99,
@@ -10523,7 +10546,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -10633,7 +10657,8 @@
             "stab": -5,
             "slash": -5,
             "crush": -5,
-            "magic": -5
+            "magic": -5,
+            "ranged": -5
         },
         "animations": {
             "attack": 422,
@@ -10856,7 +10881,8 @@
             "stab": -15,
             "slash": -15,
             "crush": -15,
-            "magic": -15
+            "magic": -15,
+            "ranged": -15
         },
         "animations": {
             "attack": 422,
@@ -11079,7 +11105,8 @@
             "stab": -10,
             "slash": -10,
             "crush": -10,
-            "magic": -10
+            "magic": -10,
+            "ranged": -10
         },
         "animations": {
             "attack": 422,
@@ -11319,7 +11346,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 5
+            "magic": 5,
+            "ranged": 0
         },
         "animations": {
             "defend": 425,
@@ -11568,7 +11596,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 5
+            "magic": 5,
+            "ranged": 0
         },
         "animations": {
             "defend": 425,
@@ -11817,7 +11846,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 5
+            "magic": 5,
+            "ranged": 0
         },
         "animations": {
             "defend": 425,
@@ -12066,7 +12096,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 5
+            "magic": 5,
+            "ranged": 0
         },
         "animations": {
             "defend": 425,
@@ -13680,7 +13711,8 @@
             "strength": 7
         },
         "defensive_stats": {
-            "magic": 5
+            "magic": 5,
+            "ranged": 0
         },
         "animations": {
             "attack": 99,
@@ -13874,7 +13906,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 5
+            "magic": 5,
+            "ranged": 10
         },
         "animations": {
             "attack": 99,
@@ -14105,7 +14138,8 @@
             "stab": 3,
             "slash": 4,
             "crush": 4,
-            "magic": 2
+            "magic": 2,
+            "ranged": 3
         },
         "animations": {
             "attack": 99,
@@ -14338,7 +14372,8 @@
             "stab": 3,
             "slash": 4,
             "crush": 4,
-            "magic": 2
+            "magic": 2,
+            "ranged": 3
         },
         "animations": {
             "attack": 99,
@@ -14569,7 +14604,8 @@
             "stab": 3,
             "slash": 4,
             "crush": 4,
-            "magic": 2
+            "magic": 2,
+            "ranged": 3
         },
         "animations": {
             "attack": 99,
@@ -14800,7 +14836,8 @@
             "stab": 3,
             "slash": 4,
             "crush": 4,
-            "magic": 2
+            "magic": 2,
+            "ranged": 3
         },
         "animations": {
             "attack": 99,
@@ -16315,7 +16352,8 @@
             "stab": 10,
             "slash": 10,
             "crush": 10,
-            "magic": 20
+            "magic": 20,
+            "ranged": 20
         },
         "animations": {
             "defend": 3325,
@@ -16575,7 +16613,8 @@
             "stab": 10,
             "slash": 10,
             "crush": 10,
-            "magic": 20
+            "magic": 20,
+            "ranged": 20
         },
         "animations": {
             "defend": 3325,
@@ -17300,7 +17339,8 @@
             "stab": 0,
             "slash": 50,
             "crush": 50,
-            "magic": 40
+            "magic": 40,
+            "ranged": 30
         },
         "animations": {
             "attack": 25,
@@ -17782,7 +17822,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "defend": 1581,

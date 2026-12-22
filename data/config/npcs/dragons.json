@@ -205,11 +205,11 @@
             "extends": "rs:dragon_base",
             "respawn_time": 30,
             "defensive_stats": {
-                "stab": 0,
+                "stab": 50,
                 "slash": 70,
                 "crush": 70,
                 "magic": 30,
-                "ranged": 0
+                "ranged": 90
             },
             "combat": {
                 "aggressive": true,
