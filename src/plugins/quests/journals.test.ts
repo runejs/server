@@ -11,6 +11,7 @@ import { WIDEST_JOURNAL_LINE, journalLines } from './quest-journal.plugin';
 import romeo from './romeo-and-juliet/romeo-and-juliet.plugin';
 import runes from './rune-mysteries/rune-mysteries.plugin';
 import sheep from './sheep-shearer/sheep-shearer.plugin';
+import sword from './the-knights-sword/the-knights-sword.plugin';
 import ghost from './the-restless-ghost/the-restless-ghost.plugin';
 import vampire from './vampire-slayer/vampire-slayer.plugin';
 import witch from './witchs-potion/witchs-potion.plugin';
@@ -34,7 +35,7 @@ const playerAt = (progress: number | 'complete', holds: boolean): Player =>
         getQuest: () => ({ progress, complete: progress === 'complete', metadata: holds ? { turnedAway: true } : {} }),
     }) as unknown as Player;
 
-const QUESTS = [blackKnights, demonSlayer, ernest, goblins, pirates, princeAli, romeo, runes, sheep, ghost, vampire, witch].map(
+const QUESTS = [blackKnights, demonSlayer, ernest, goblins, pirates, princeAli, romeo, runes, sheep, sword, ghost, vampire, witch].map(
     plugin => plugin.quests[0] as Quest,
 );
 
