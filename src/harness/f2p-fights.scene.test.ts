@@ -84,15 +84,18 @@ describe("the free players' monsters", () => {
             const npc = await fight(key);
             expect(hitpointsOf(npc)).toBe(hitpoints);
             expect(plays(attack)(await watch(30, plays(attack)))).toBe(true);
-            const at = npc.position.copy();
+            // What this death drops, wherever the monster fell: the tile may hold others' bones, and one may have fled
+            const drops = jest.spyOn(npc.instance, 'spawnWorldItem');
             setHitpoints(npc, 1);
             expect(plays(death)(await watch(60, plays(death)))).toBe(true);
             await time.advance(6);
-            const floor = self()
-                .instance.getTileModifications(at)
-                .mods.worldItems.map(({ itemId }) => itemId);
-            // An ice warrior melts away, and leaves nothing certain
-            expect(floor.includes(gameId('rs:bones'))).toBe(!key.startsWith('rs:ice_warrior'));
+            const bones = drops.mock.calls.filter(([item, at]) => {
+                const itemId = typeof item === 'number' ? item : item.itemId;
+                return itemId === gameId('rs:bones') && at.equals(npc.position);
+            });
+            drops.mockRestore();
+            // An ice warrior leaves nothing certain
+            expect(bones).toHaveLength(key.startsWith('rs:ice_warrior') ? 0 : 1);
             expect(npc.exists).toBe(false);
         },
         120_000,
