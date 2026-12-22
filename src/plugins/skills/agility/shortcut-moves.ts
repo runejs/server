@@ -1,8 +1,9 @@
 import { randomBetween } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
+import { scriptedStance } from '@engine/world/actor/player/sync/stance';
 import { Position } from '@engine/world/position';
 import { dealDamage } from '@plugins/combat/core/hits';
-import { Glide, LOG_BALANCE, Sound, pDelay, tick, walkOver, walkOverTo } from './obstacles';
+import { Glide, LOG_BALANCE, Sound, hurt as hurtBy, keepsFooting, pDelay, tick, walkOver, walkOverTo } from './obstacles';
 
 /**
  * The moves the 2005 and 2006 shortcuts are made of, as OSRS was recorded making them (rune-js-research,
@@ -131,18 +132,80 @@ export const hopStones = async (player: Player, path: readonly Position[]): Prom
     }
 };
 
+/** Going under and swimming (human_falling, human_swim_ready and human_swim), and the splash (watersplash). */
+const GOING_UNDER = scriptedStance(766, 766);
+const SWIMMING = scriptedStance(773, 772, 773);
+const WATERSPLASH = 68;
+
+/** The way a river takes a player who falls off a log over it. */
+export interface River {
+    /** Where they go in, and which way the water runs: two tiles at a time. */
+    into: Position;
+    flow: readonly [number, number];
+    /** Where it turns them to the bank, the water's edge, and the bank. */
+    turn: Position;
+    edge: Position;
+    bank: Position;
+}
+
+/** How a log is fallen off: the odds of not, the river (by whether they were going east or north), the XP and the hurt. */
+export interface Slip {
+    low: number;
+    high: number;
+    river: (onward: boolean) => River;
+    xp: number;
+    damage: (player: Player) => number;
+}
+
+/**
+ * Off a log and down the river, as Lost City 377 has it at Shilo Village's: the stumble, the splash, two stretches of swimming
+ * and out on the bank. The XP and the hurt are the log's own.
+ */
+export const washAshore = async (player: Player, { into, flow, turn, edge, bank }: River): Promise<void> => {
+    const { x, y, level } = player.position;
+    player.sendMessage('You lose your footing and fall into the water.');
+    player.overrideStance(GOING_UNDER);
+    player.playAnimation({ id: Seq.STUMBLE, delay: 5 });
+    player.face(new Position(x + flow[0], y + flow[1], level), false, false, false);
+    await pDelay(0);
+    player.playSound(Sound.POOL_PLOP);
+    player.exactMove(into, 9, directionOf(...flow), false, 6);
+    player.instance.playGraphic(into, WATERSPLASH, 0, 3);
+    player.overrideStance(SWIMMING);
+    await pDelay(0);
+    player.sendMessage("You're being washed down the river.");
+    for (let stretch = 0; stretch < 2; stretch++) {
+        player.teleport(offset(player, ...flow));
+        await pDelay(1);
+    }
+    player.sendMessage("You feel like you're drowning...");
+    player.teleport(turn.copy());
+    await pDelay(1);
+    player.sendMessage('You finally come to shore.');
+    player.teleport(edge.copy());
+    await pDelay(1);
+    player.overrideStance(null);
+    await walkOverTo(player, bank);
+};
+
 /**
  * A slippery log, as East Ardougne's and the one north of the Sinclair Mansion are recorded, both ways (OSRS cap1444
  * t861, cap787 t711; r230 #359 t6802, t7014, t7046): two ticks after arriving the line, the log-balance gait and two tiles
  * of it with log_balance ×2; the next tick the other two, and the line that it is done; the gait off and the XP three
  * ticks later.
  */
-export const crossLog = async (player: Player, dx: number, dy: number, xp: number): Promise<void> => {
+export const crossLog = async (player: Player, dx: number, dy: number, xp: number, slip: Slip): Promise<void> => {
     await pDelay(1);
     player.sendMessage('You attempt to walk across the slippery log.');
     player.overrideStance(LOG_BALANCE);
     player.playSound(Sound.LOG_BALANCE, 2);
     await walkOver(player, dx / 2, dy / 2, 'run');
+    if (!keepsFooting(player, slip.low, slip.high)) {
+        await washAshore(player, slip.river(dx + dy > 0));
+        player.skills.addExp('agility', slip.xp);
+        hurtBy(player, slip.damage(player));
+        return;
+    }
     player.sendMessage('You make it across the log without any problems.');
     player.playSound(Sound.LOG_BALANCE, 2);
     await walkOver(player, dx / 2, dy / 2, 'run');

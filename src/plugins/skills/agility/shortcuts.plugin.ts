@@ -23,7 +23,7 @@ import {
     walkOver,
     walkOverTo,
 } from './obstacles';
-import { leapToStone } from './shortcut-moves';
+import { leapToStone, washAshore } from './shortcut-moves';
 
 /**
  * The agility shortcuts 2004Scape has, each as its script plays it (skill_agility/scripts/shortcuts.rs2 and the
@@ -47,7 +47,6 @@ const STUMBLE = 764;
 const MONKEYBARS = scriptedStance(745, 744, 745);
 const MONKEYBARS_ON = 742;
 const MONKEYBARS_OFF = 743;
-const FALLING = scriptedStance(766, 766);
 const SWIMMING = scriptedStance(773, 772, 773);
 const DROWNING = scriptedStance(765, 765);
 const SIDESTEP_LEFT = { into: 753, stance: scriptedStance(757, 756, 757), out: 759 };
@@ -160,28 +159,7 @@ const shiloLog = ({ player }: ObjectInteractionAction) =>
         player.teleport(new Position(x + across, y, level));
         await pDelay(0);
         if (!keepsFooting(player, 90, 250)) {
-            player.sendMessage('You lose your footing and fall into the water.');
-            player.overrideStance(FALLING);
-            player.playAnimation({ id: STUMBLE, delay: 5 });
-            player.face(new Position(player.position.x, player.position.y + 2, level), false, false, false);
-            await pDelay(0);
-            player.playSound(Sound.POOL_PLOP);
-            player.exactMove(new Position(2908, 3050, 0), 9, Glide.NORTH, false, 6);
-            player.overrideStance(SWIMMING);
-            await pDelay(0);
-            player.sendMessage("You're being washed down the river.");
-            for (let stretch = 0; stretch < 2; stretch++) {
-                player.teleport(new Position(player.position.x, player.position.y + 2, level));
-                await pDelay(1);
-            }
-            player.sendMessage("You feel like you're drowning...");
-            player.teleport(turn);
-            await pDelay(1);
-            player.sendMessage('You finally come to shore.');
-            player.teleport(shore);
-            await pDelay(1);
-            player.overrideStance(null);
-            await walkOverTo(player, ashore);
+            await washAshore(player, { into: new Position(2908, 3050, 0), flow: [0, 2], turn, edge: shore, bank: ashore });
             player.skills.addExp('agility', data.shiloLog.failXp);
             dealDamage(player, { damage: fallDamage(player, 0.06) });
             return;

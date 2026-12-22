@@ -21,6 +21,7 @@ import {
     walkOver,
     walkOverTo,
 } from './obstacles';
+import { ShortcutSound } from './shortcut-moves';
 
 /**
  * The Wilderness agility course (level 52), after 2004Scape's wilderness_course.rs2: the ridge past the gates, the
@@ -28,8 +29,8 @@ import {
  * Each obstacle answers the tick the player arrives (ARRIVE-TIMING: +0).
  */
 
-// UNVERIFIED (NS-6): how likely each obstacle is to fail (every keepsFooting below) is 2004scape's and Lost City's, which
-// Lost City marks "todo: actual rates". Which can fail is sourced. Jagex's rates, or enough recorded laps, would settle it.
+// UNVERIFIED (NS-6): how likely each obstacle is to fail (every keepsFooting below) is OSRS's, as Jagex gave it in January 2024
+// (Mod Ash). Nothing of 2006 gives the odds; a Knowledge Base page or a post by Jagex from then would settle it.
 const COURSE = 'wilderness';
 /** The ridge's south door and the course's double gates, and the leaves they swing to (2004Scape's next_loc_stage). */
 const SOUTH_DOOR_LEAF = 1541;
@@ -209,7 +210,8 @@ const steppingStones = ({ player, position }: ObjectInteractionAction) =>
     onObstacle(player, async () => {
         player.sendMessage('You carefully start crossing the stepping stones...');
         const jumpTo = async (stones: number) => {
-            player.playSound(Sound.JUMP_NO_LAND);
+            // jump, two ticks to each stone, as recorded (r233 #449 and five more, 57 of 57)
+            player.playSound(ShortcutSound.JUMP);
             await glide(player, SPOT_JUMP, 0, new Position(position.x - stones, position.y, position.level), 15, 30, Glide.WEST, 1);
         };
         for (const stones of [0, 1, 2]) {

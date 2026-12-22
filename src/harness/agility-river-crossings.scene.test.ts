@@ -123,7 +123,9 @@ describe('the river crossings as recorded', () => {
         'walks the log %s, in two runs of two tiles, for 4 XP',
         async (_, id, at, from, near, middle, far) => {
             await user.put(from);
-            const walked = await timeline(id, at, 'Walk-across');
+            // These can be fallen off too: the lowest roll again
+            const roll = jest.spyOn(SeededRandomSource.prototype, 'next').mockReturnValue(0);
+            const walked = await timeline(id, at, 'Walk-across').finally(() => roll.mockRestore());
             expect(walked).toEqual({
                 messages: [
                     [0, ATTEMPT_LOG],

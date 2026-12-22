@@ -1,11 +1,26 @@
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
+import { randomBetween } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
 import { scriptedStance } from '@engine/world/actor/player/sync/stance';
 import { Position } from '@engine/world/position';
-import { CLIMBING, Glide, Sound, hurt as hurtBy, keepsFooting, onObstacle, pDelay, tick, walkOver, walkOverTo } from './obstacles';
+import {
+    CLIMBING,
+    Glide,
+    Sound,
+    fallDamage,
+    hurt as hurtBy,
+    keepsFooting,
+    onObstacle,
+    pDelay,
+    stumbleAndFall,
+    tick,
+    walkOver,
+    walkOverTo,
+} from './obstacles';
 import {
     Seq,
     ShortcutSound,
+    type Slip,
     crossLog,
     directionOf,
     hasAgility,
@@ -77,7 +92,14 @@ const jumpTwo =
         });
     };
 
-/** The dungeon pipes (Edgeville 51, Taverley 70): through in two squeezes of three tiles each, ten XP at the end. */
+/**
+ * The dungeon pipes (Edgeville 51, Taverley 70): through in two squeezes of three tiles each, ten XP at the end. A player who
+ * gets stuck still comes through and is paid, hurt as they come out (recorded in Taverley's, cap1437 t146), though never at
+ * six hitpoints or fewer (the OSRS wiki).
+ */
+// UNVERIFIED (CW-33): the odds of sticking are OSRS's (Jagex's, by its wiki's charts), as are Cairn Isle's below. That either
+// could fail in 2006 is not shown: a page or video of that year with a failure would settle it.
+const PIPE_STUCK: [number, number] = [1, 6];
 const pipe =
     (needed: number) =>
     ({ player, position }: ObjectInteractionAction) => {
@@ -87,6 +109,12 @@ const pipe =
         return onObstacle(player, async () => {
             const [dx, dy] = towards(player.position, position);
             await squeezePipe(player, dx, dy, [3, 3]);
+            if (!keepsFooting(player, 0, 254)) {
+                player.sendMessage('You get stuck...and have to force yourself through the pipe.');
+                if (player.skills.getLevel('hitpoints') > PIPE_STUCK[1]) {
+                    hurtBy(player, randomBetween(...PIPE_STUCK));
+                }
+            }
             player.skills.addExp('agility', 10);
         });
     };
@@ -274,7 +302,17 @@ const brimhavenStones = ({ player }: ObjectInteractionAction) => {
     return onObstacle(player, async () => {
         await pDelay(1);
         player.sendMessage('You carefully start crossing the stepping stones...');
-        await hopStones(player, path);
+        await hopStones(player, path.slice(0, 3));
+        // UNVERIFIED (CW-17): the fall is Lost City 289's (karam_dungeon.rs2), odds and all. A recording of one would settle it
+        if (!keepsFooting(player, 210, 275)) {
+            const { x, y, level } = player.position;
+            const ashore = new Position(2648, south ? 9562 : 9557, 0);
+            const line = '...You lose your footing and fall into the lava.';
+            await stumbleAndFall(player, new Position(x, y + (south ? 1 : -1), level), ashore, fallDamage(player, 0.1), line);
+            player.playSound(Sound.SIZZLE);
+            return;
+        }
+        await hopStones(player, path.slice(3));
         player.sendMessage('...You safely cross to the other side.');
         player.skills.addExp('agility', 7.5);
     });
@@ -302,17 +340,45 @@ const championsStone = async ({ player, position }: ObjectInteractionAction) => 
     });
 };
 
+// UNVERIFIED (CW-17): what a fall looks like, and where the river takes a player, is Lost City 377's for Shilo Village's log,
+// ashore on the side they were going to. The odds (Jagex's) and the 2 XP are the OSRS wiki's, as is East Ardougne's hurt; the
+// other's is Shilo Village's. A recording of a fall off either would settle it.
+const at = (x: number, y: number): Position => new Position(x, y, 0);
+const ARDOUGNE_LOG: Slip = {
+    low: 90,
+    high: 250,
+    river: east => ({
+        into: at(2600, 3335),
+        flow: [0, -2],
+        turn: at(east ? 2601 : 2600, 3330),
+        edge: at(east ? 2602 : 2599, 3330),
+        bank: at(east ? 2603 : 2598, 3330),
+    }),
+    xp: 2,
+    damage: () => randomBetween(2, 6),
+};
+const SINCLAIR_LOG: Slip = {
+    low: 140,
+    high: 255,
+    river: north => ({
+        into: at(2723, 3594),
+        flow: [2, 0],
+        turn: at(2727, north ? 3595 : 3592),
+        edge: at(2727, north ? 3596 : 3591),
+        bank: at(2727, north ? 3597 : 3590),
+    }),
+    xp: 2,
+    damage: player => fallDamage(player, 0.06),
+};
 /** East Ardougne's log (33) and the one north of the Sinclair Mansion into the Fremennik Province (48): 4 XP. */
-// UNVERIFIED (CW-17): these logs never fail. Both can on the OSRS wiki, at Jagex's odds (90/250 and 140/255) and for 2 XP;
-// what the fall looks like is not recorded. A recording of one would settle it.
 const log =
-    (needed: number, along: 'x' | 'y') =>
+    (needed: number, along: 'x' | 'y', slip: Slip) =>
     ({ player, position }: ObjectInteractionAction) => {
         if (!hasAgility(player, needed)) {
             return;
         }
         const way = player.position[along] < position[along] ? 4 : -4;
-        return onObstacle(player, () => crossLog(player, along === 'x' ? way : 0, along === 'y' ? way : 0, 4));
+        return onObstacle(player, () => crossLog(player, along === 'x' ? way : 0, along === 'y' ? way : 0, 4, slip));
     };
 
 /**
@@ -346,7 +412,10 @@ const crevice = ({ player, position }: ObjectInteractionAction) => {
     });
 };
 
-/** Cairn Isle's rock slide (15): four tiles in the climbing gait. */
+/**
+ * Cairn Isle's rock slide (15): four tiles in the climbing gait. A fall halfway slides the player back where they started,
+ * hurt twice by the same amount, and pays nothing (recorded, cap73 t2811 to t2817).
+ */
 const rockSlide = ({ player }: ObjectInteractionAction) => {
     if (!hasAgility(player, 15)) {
         return;
@@ -354,7 +423,22 @@ const rockSlide = ({ player }: ObjectInteractionAction) => {
     return onObstacle(player, async () => {
         const way = player.position.x > 2792 ? -1 : 1;
         player.overrideStance(CLIMBING);
-        await walkOver(player, 4 * way, 0);
+        await walkOver(player, 2 * way, 0);
+        if (!keepsFooting(player, 170, 253)) {
+            await tick();
+            const { x, y, level } = player.position;
+            player.playSound(Sound.STUMBLE_LOOP, 10);
+            player.playAnimation(Seq.CLIMB_FALL);
+            player.exactMove(new Position(x - 2 * way, y, level), 50, directionOf(way, 0));
+            await pDelay(1);
+            player.overrideStance(null);
+            player.sendMessage('You fall and hurt yourself.');
+            const damage = Math.floor(player.skills.getLevel('hitpoints') * 0.05) + 1;
+            hurtBy(player, damage);
+            hurtBy(player, damage);
+            return;
+        }
+        await walkOver(player, 2 * way, 0);
         player.overrideStance(null);
         // XP as the gait ends (recorded, cap1102 t15928, cap75 t4761); the amount is Lost City 377's
         player.skills.addExp('agility', 1);
@@ -464,8 +548,8 @@ export default {
         hook(['rs:object/3803', 'rs:object/3804'], 'climb', veryEasyRocks),
         hook(['rs:object/5110', 'rs:object/5111'], 'jump-from', brimhavenStones),
         { ...hook(['rs:object/9315'], 'jump-onto', championsStone), arriveDelay: true },
-        hook(['rs:object/9328', 'rs:object/9329', 'rs:object/9330'], 'walk-across', log(33, 'x')),
-        hook(['rs:object/9322', 'rs:object/9324'], 'walk-across', log(48, 'y')),
+        hook(['rs:object/9328', 'rs:object/9329', 'rs:object/9330'], 'walk-across', log(33, 'x', ARDOUGNE_LOG)),
+        hook(['rs:object/9322', 'rs:object/9324'], 'walk-across', log(48, 'y', SINCLAIR_LOG)),
         hook(['rs:object/9319'], 'climb-up', chain(true)),
         hook(['rs:object/9320'], 'climb-down', chain(false)),
         hook(['rs:object/9321'], 'squeeze-through', crevice),
