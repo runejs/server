@@ -1,5 +1,6 @@
 import type { combatHitActionHandler } from '@engine/action/pipe/combat-hit.action';
 import type { combatModifierActionHandler } from '@engine/action/pipe/combat-modifier.action';
+import type { itemOnItemActionHandler } from '@engine/action/pipe/item-on-item.action';
 import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.action';
 import type { npcAttackActionHandler } from '@engine/action/pipe/npc-attack.action';
 import type { npcDefeatActionHandler } from '@engine/action/pipe/npc-defeat.action';
@@ -10,8 +11,11 @@ import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { QueueType } from '@engine/world/actor/tick-queue';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
+import type { Item } from '@engine/world/items/item';
 import type { Position } from '@engine/world/position';
+import { takeOne } from '@plugins/items/take-one';
 import table from '../../../data/config/slayer.json';
 import { setAttackRule } from './core/attack-rules';
 import { combatStateOf, hitpointsOf, isDying, setHitpoints } from './core/combat-state';
@@ -22,6 +26,7 @@ import { npcAttacksOf, setNpcAttackRule } from './core/npc-attacks';
 import { npcDetailsOf } from './core/npc-details';
 import { poison } from './core/poison';
 import { fireProjectile, flightDistance } from './core/projectiles';
+import { distanceToFootprint } from './core/reach';
 import { npcSoundsOf, playFightSound } from './core/sounds';
 import { freeTileAround } from './core/squares';
 import { turnOn } from './core/turn-on';
@@ -172,11 +177,14 @@ const slimePoisons: combatHitActionHandler = ({ source, target }) => {
  *   config's death_ticks.
  * - Rockslug, a bag of salt at 4 or fewer: the player sprinkles (1574) with the salt over them (327, at 92) and
  *   sprinkle_salt (2719).
+ * - Zygomites, fungicide: the line and zygo_spray (1967), and the death a tick after (recorded three times on OSRS's
+ *   ancient ones, 86, which spray themselves); by hand the player pumps (3331, by its name). A charge goes either way.
  * - Lizards, the ice cooler (LC's slayer_icy_water) at 4 or fewer: the player throws (2779) and the water splashes on
  *   the lizard (456), with slayer_throwbucket (2716).
  */
 interface Finisher {
-    item: string;
+    // What it is finished with: one of these, a spray going down one charge a use to the last, which is empty
+    item: string | string[];
     at: number;
     usedUp: boolean;
     tooEarly: string;
@@ -189,7 +197,12 @@ interface Finisher {
     broken?: string;
     // Spared, it stops fighting
     standsDown?: boolean;
+    // Ticks from the line to its death
+    dies?: number;
 }
+/** Fungicide spray by what is left in it, full to empty. */
+const SPRAYS = Array.from({ length: 11 }, (_, used) => `rs:fungicide_spray_${10 - used}`);
+const CHARGED_SPRAYS = SPRAYS.filter(spray => spray !== 'rs:fungicide_spray_0');
 const FINISHERS: [string[], Finisher][] = [
     [
         keysOf('rs:gargoyle'),
@@ -231,6 +244,21 @@ const FINISHERS: [string[], Finisher][] = [
             npcGraphic: { id: 456, height: 0, delay: 1 },
         },
     ],
+    [
+        keysOf('rs:zygomite'),
+        {
+            item: CHARGED_SPRAYS,
+            // UNVERIFIED (ZY-1): 8, the OSRS wiki's fungicide page; its zygomite page says under 8
+            at: 8,
+            usedUp: false,
+            // UNVERIFIED (ZY-2): the others' sentence; no source has the line for a spray too early
+            tooEarly: "The zygomite isn't weak enough to be affected by the fungicide.",
+            finished: 'The Zygomite is covered in fungicide. It bubbles away to nothing!',
+            playerAnimation: 3331,
+            sound: 1967,
+            dies: 1,
+        },
+    ],
 ];
 const finisherOf = (npc: Npc): Finisher | undefined => FINISHERS.find(([keys]) => keys.includes(npc.key))?.[1];
 // Those an item has finished, which then may die
@@ -245,12 +273,23 @@ export const standsAtAHitpoint: npcDefeatActionHandler = ({ npc, spare }) => {
         combatStateOf(npc).target = null;
     }
 };
-export const finishWithItem: itemOnNpcActionHandler = ({ player, npc }) => {
-    const finisher = finisherOf(npc);
-    if (!finisher) {
-        return;
+/** Takes what the use costs: the item, or a charge of the spray. False when it is no longer there. */
+const spend = (player: Player, finisher: Finisher, used: Item): boolean => {
+    if (Array.isArray(finisher.item)) {
+        const charge = SPRAYS.findIndex(key => findItem(key)?.gameId === used.itemId);
+        const slot = player.inventory.findIndex(used.itemId);
+        if (charge === -1 || slot === -1) {
+            return false;
+        }
+        player.inventory.set(slot, { itemId: findItem(SPRAYS[charge + 1])!.gameId, amount: 1 });
+        return true;
     }
-    if (finisher.usedUp && player.removeFirstItem(finisher.item) === -1) {
+    return !finisher.usedUp || takeOne(player, finisher.item);
+};
+
+export const finishWithItem: itemOnNpcActionHandler = ({ player, npc, item }) => {
+    const finisher = finisherOf(npc);
+    if (!finisher || finished.has(npc) || !spend(player, finisher, item)) {
         return;
     }
     player.playAnimation(finisher.playerAnimation);
@@ -267,7 +306,76 @@ export const finishWithItem: itemOnNpcActionHandler = ({ player, npc }) => {
     if (finisher.broken) {
         npc.changeType(finisher.broken);
     }
-    void die(npc, player);
+    if (!finisher.dies) {
+        void die(npc, player);
+        return;
+    }
+    npc.tickQueue.requestTicks({ ticks: finisher.dies, type: QueueType.SOFT }).then(
+        () => die(npc, player),
+        () => undefined,
+    );
+};
+
+/** A refill used on the spray fills it to ten, with zygo_reload (1964, by its name). */
+const FUNGICIDE = 'rs:fungicide';
+const RELOAD_SOUND = 1964;
+const refillSpray: itemOnItemActionHandler = ({ player, usedItem, usedWithItem }) => {
+    const spray = [usedItem, usedWithItem].find(item => item.itemId !== findItem(FUNGICIDE)?.gameId);
+    const slot = spray ? player.inventory.findIndex(spray.itemId) : -1;
+    if (slot === -1 || player.removeFirstItem(FUNGICIDE) === -1) {
+        return;
+    }
+    player.inventory.set(slot, { itemId: findItem(SPRAYS[0])!.gameId, amount: 1 });
+    player.playSound(RELOAD_SOUND);
+};
+
+/**
+ * A fever spider at a player without Slayer gloves: every blow takes an eighth of their Hitpoints level, whatever it
+ * rolled (the OSRS wiki). UNVERIFIED (FS-1): that this, a number of OSRS's, held in 2006, and the disease the bite gives
+ * is not built: the game has no disease yet.
+ */
+const FEVER_SPIDERS = keysOf('rs:fever_spider');
+const feverTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
+    if (!isPlayer(target) || wears(target, 'rs:slayer_gloves:6720')) {
+        return;
+    }
+    replace(() => {
+        const animation = npcAttacksOf(npc)[0]?.animation;
+        if (animation !== undefined) npc.playAnimation(animation);
+        playFightSound([target], npcSoundsOf(npc).attack);
+        dealDamage(target, { damage: Math.floor(baseLevelOf(target, 'hitpoints') / 8), source: npc });
+    });
+};
+
+/**
+ * A cave horror's howl (4237, sound 497, recorded) at a player without a witchwood icon: a tenth of their Hitpoints
+ * level, always, and nothing under Protect from Melee; it reaches every other player beside the horror as well, and the
+ * next attack comes five ticks on (the OSRS wiki). At a player with the icon the howl is one of its attacks, half of
+ * them, and has to hit as a kick does: its config's. UNVERIFIED (CH-1): that it howls at every turn without the icon,
+ * and at half of them with it, as OSRS has it; 2009scape has half without. A video of late 2006 would settle both.
+ */
+const CAVE_HORRORS = keysOf('rs:cave_horror');
+const HOWL = 4237;
+const HOWL_SOUND = 497;
+const HOWL_TICKS = 5;
+const howlTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
+    if (!isPlayer(target) || wears(target, 'rs:witchwood_icon')) {
+        return;
+    }
+    replace(
+        () => {
+            npc.playAnimation(HOWL);
+            const near = activeWorld
+                .findNearbyPlayers(npc.position, 3, npc.instance.instanceId)
+                .filter(player => player === target || (distanceToFootprint(player, npc) <= 1 && !wears(player, 'rs:witchwood_icon')));
+            playFightSound(near, HOWL_SOUND);
+            for (const player of near) {
+                const damage = protectsFrom(player, 'melee') ? 0 : Math.floor(baseLevelOf(player, 'hitpoints') / 10);
+                dealDamage(player, { damage, source: npc });
+            }
+        },
+        { speed: HOWL_TICKS },
+    );
 };
 
 /**
@@ -428,6 +536,13 @@ const plugin: ContentPlugin = {
         { type: 'npc_attack', npcs: NECHRYAELS, handler: nechryaelTurn },
         { type: 'combat_hit', targets: 'npc', npcs: ABYSSAL_DEMONS, handler: abyssalTeleport },
         { type: 'npc_attack', npcs: DUST_DEVILS, handler: dustDevilTurn },
+        { type: 'npc_attack', npcs: FEVER_SPIDERS, handler: feverTurn },
+        { type: 'npc_attack', npcs: CAVE_HORRORS, handler: howlTurn },
+        {
+            type: 'item_on_item',
+            items: SPRAYS.slice(1).map(spray => ({ item1: FUNGICIDE, item2: spray })),
+            handler: refillSpray,
+        },
         { type: 'npc_attack', npcs: SPECTERS, handler: specterTurn },
         { type: 'combat_modifier', stages: ['accuracy', 'maxHit'], combatTypes: 'magic', handler: specterThroughPrayer },
         { type: 'combat_modifier', stages: 'damage', handler: leafBladed },

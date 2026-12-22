@@ -1119,7 +1119,12 @@
             }
         },
         "metadata": {
-            "wikiId": "Broad_arrows"
+            "wikiId": "Broad_arrows",
+            "projectile": {
+                "launch": 325,
+                "travel": 326
+            },
+            "___projectile": "Recorded, OSRS 1768 (r227): launch 325 at height 96 with the bow's 426. The travel graphic is the cache's own beside it"
         },
         "cache": {
             "name": "Broad arrows",

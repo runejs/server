@@ -8738,6 +8738,15 @@
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 9
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "magic",
+                    "animation": 4237,
+                    "sound": 497,
+                    "attack_range": 1,
+                    "weight": 2,
+                    "max_hit": 9
                 }
             ],
             "aggressive": true,
@@ -9147,6 +9156,15 @@
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 9
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "magic",
+                    "animation": 4237,
+                    "sound": 497,
+                    "attack_range": 1,
+                    "weight": 2,
+                    "max_hit": 9
                 }
             ],
             "aggressive": true,
@@ -9553,6 +9571,15 @@
                     "animation": 4235,
                     "attack_range": 1,
                     "weight": 1,
+                    "max_hit": 9
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "magic",
+                    "animation": 4237,
+                    "sound": 497,
+                    "attack_range": 1,
+                    "weight": 2,
                     "max_hit": 9
                 }
             ],
@@ -9963,6 +9990,15 @@
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 9
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "magic",
+                    "animation": 4237,
+                    "sound": 497,
+                    "attack_range": 1,
+                    "weight": 2,
+                    "max_hit": 9
                 }
             ],
             "aggressive": true,
@@ -10369,6 +10405,15 @@
                     "animation": 4235,
                     "attack_range": 1,
                     "weight": 1,
+                    "max_hit": 9
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "magic",
+                    "animation": 4237,
+                    "sound": 497,
+                    "attack_range": 1,
+                    "weight": 2,
                     "max_hit": 9
                 }
             ],
