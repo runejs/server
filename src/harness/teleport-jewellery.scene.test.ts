@@ -33,12 +33,17 @@ const rubAndChoose = async (scene: Scene, player: PlayerChannel, time: Lockstep,
     const seen: Observation[] = [];
     let menu: string[] = [];
     let menuAt = -1;
+    let rubbedAt = -1;
     for (let tick = 0; tick < 8 && option !== null; tick++) {
-        seen.push(...(await time.advance(1)).observations);
+        const { observations } = await time.advance(1);
+        seen.push(...observations);
+        if (rubbedAt < 0 && observations.some(o => o.type === 'message.ReceiveChatboxMessage' && String(o.message).startsWith('You rub'))) {
+            rubbedAt = tick;
+        }
         const interfaces = await player.interfaces();
         const choice = dialogueLine(interfaces, option);
         if ([MENU_TITLE, GLORY_TITLE].some(title => dialogueLine(interfaces, title)) && choice) {
-            menuAt = tick;
+            menuAt = tick - rubbedAt;
             menu = (interfaces.widgets.chatbox ?? []).filter(widget => widget.visible && widget.text).map(widget => widget.text!);
             await player.click(choice.ref);
             break;

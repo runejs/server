@@ -437,16 +437,21 @@ describe('crafting', () => {
             await time.advance(1);
         }
         const balls: number[] = [];
+        let had = 0;
         const events = await timeline(async () => {
             await player.click(`widget:${(459 << 16) | 99}`);
             for (let tick = 0; tick < 12; tick++) {
                 await time.advance(1);
-                balls.push(count('rs:ball_of_wool'));
+                if (count('rs:ball_of_wool') > had) {
+                    had++;
+                    balls.push(scene.world.currentTick);
+                }
             }
         });
         const turns = ticksOf(events, 'anim', d => d === 894);
         expect(turns.map(tick => tick - turns[0])).toEqual([0, 2, 5]);
-        expect(balls.slice(0, 9)).toEqual([0, 0, 1, 1, 1, 2, 2, 2, 3]);
+        // The choice comes in between two ticks, and is played in the one after
+        expect(balls.map(tick => tick - (turns[0] + 1))).toEqual([2, 5, 8]);
     });
 
     it('turns the wheel with every ball spun, and says nothing when the player walks off', async () => {

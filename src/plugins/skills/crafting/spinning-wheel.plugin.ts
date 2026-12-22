@@ -101,6 +101,8 @@ const canSpin = (player: Player, spinnable: Spinnable): boolean => {
     if (inputHeld(player, spinnable) !== undefined) {
         return true;
     }
+    // UNVERIFIED (CR-4): no source has this line, nor when it comes. The recording made as many as there was wool for, and ended
+    // in silence (r227/cap1718 t7528-7536). A 2006-07 video of a batch that outlasts the wool would settle it
     const itemName = findItem([spinnable.input].flat()[0])?.name || '';
     player.sendMessage(`You don't have any ${itemName.toLowerCase()}.`);
     return false;
