@@ -47,10 +47,13 @@ export interface Voyage {
  */
 const VOYAGE_DELAY = 8;
 
-/** Puts the side tabs away, or back as the player had them: their attack styles and their own spellbook. */
-const showTabs = (player: Player, shown: boolean): void => {
+/**
+ * Puts the side tabs away, or back as the player had them: their attack styles and their own spellbook. The tabs in
+ * `leftOpen` are left as they are; at sea, the friends and ignore lists.
+ */
+export const showTabs = (player: Player, shown: boolean, leftOpen: ReadonlySet<number> = TABS_LEFT_OPEN): void => {
     defaultPlayerTabWidgets().forEach((widgetId, tab) => {
-        if (TABS_LEFT_OPEN.has(tab)) {
+        if (leftOpen.has(tab)) {
             return;
         }
         if (!shown) {

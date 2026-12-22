@@ -1,10 +1,10 @@
 import type { ItemOnObjectAction } from '@engine/action/pipe/item-on-object.action';
+import { furnacesToUse } from '@plugins/skills/smithing/furnaces';
 import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import type { Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
-import { objectIds } from '@engine/world/config/object-ids';
 import { take } from 'rxjs/operators';
 import * as data from '../../../../data/config/crafting.json';
 
@@ -106,7 +106,10 @@ const pickPiece = async ({ player, childId }: { player: Player; childId: number 
 };
 
 const silver = data.silver;
-type SilverPiece = (typeof silver.items)[number];
+type SilverPiece = (typeof silver.items)[number] & { with?: string[] };
+
+/** Whether what a piece takes besides its silver bar is held: the silvthrill rod's mithril bar and sapphire. */
+const holdsRest = (player: Player, piece: SilverPiece): boolean => (piece.with ?? []).every(key => holds(player, key));
 
 /** A silver bar on a furnace: the silver casting screen (438), each piece's model and its mould line hidden when held. */
 const openSilver = ({ player }: ItemOnObjectAction): void => {
@@ -127,10 +130,10 @@ const openSilver = ({ player }: ItemOnObjectAction): void => {
 };
 
 const castSilver = (player: Player, piece: SilverPiece): boolean => {
-    if (!holds(player, piece.mould) || !player.inventory.has(gameId('rs:silver_bar'))) {
+    if (!holds(player, piece.mould) || !player.inventory.has(gameId('rs:silver_bar')) || !holdsRest(player, piece)) {
         return false;
     }
-    player.removeFirstItem(gameId('rs:silver_bar'));
+    ['rs:silver_bar', ...(piece.with ?? [])].forEach(key => player.removeFirstItem(gameId(key)));
     player.giveItem({ itemId: gameId(piece.product), amount: piece.count });
     player.skills.addExp('crafting', piece.xp);
     player.sendMessage(`You make ${article(piece.name)}.`);
@@ -139,7 +142,7 @@ const castSilver = (player: Player, piece: SilverPiece): boolean => {
 
 const pickSilver = async ({ player, childId }: { player: Player; childId: number }): Promise<void> => {
     const offset = childId - silver.links.first;
-    const piece = silver.items[Math.floor(offset / silver.links.step)];
+    const piece: SilverPiece | undefined = silver.items[Math.floor(offset / silver.links.step)];
     const asked = silver.amounts[offset % silver.links.step];
     if (!piece || asked === undefined) {
         return;
@@ -151,6 +154,10 @@ const pickSilver = async ({ player, childId }: { player: Player; childId: number
     }
     if (level(player) < piece.level) {
         void player.sendMessage(`You need at least level ${piece.level} Crafting to make that.`, true);
+        return;
+    }
+    if (!holdsRest(player, piece)) {
+        // Silent: UNVERIFIED (CR-1), crafting.json
         return;
     }
     let amount: number;
@@ -184,7 +191,7 @@ export default {
     hooks: [
         {
             type: 'item_on_object',
-            objectIds: [objectIds.furnace, 'rs:object/11666'],
+            objectIds: furnacesToUse,
             itemIds: 'rs:gold_bar',
             walkTo: true,
             handler: openJewellery,
@@ -192,7 +199,7 @@ export default {
         { type: 'widget_interaction', widgetIds: screen.screen, childIds: links, handler: pickPiece },
         {
             type: 'item_on_object',
-            objectIds: [objectIds.furnace, 'rs:object/11666'],
+            objectIds: furnacesToUse,
             itemIds: 'rs:silver_bar',
             walkTo: true,
             handler: openSilver,

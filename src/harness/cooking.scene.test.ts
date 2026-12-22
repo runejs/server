@@ -158,7 +158,7 @@ describe('cooking on fires and ranges', () => {
         expect(on.slice(0, 2).map(tick => tick - chosen)).toEqual([0, 4]);
         expect(off.slice(0, 2).map(tick => tick - chosen)).toEqual([1, 5]);
         const cooked = held('rs:shrimps') - 1;
-        const burnt = held('rs:burnt_fish');
+        const burnt = held('rs:burnt_shrimp');
         expect(held('rs:raw_shrimp')).toBe(0);
         expect(cooked + burnt).toBe(5);
         expect(self().skills.get(Skill.COOKING).exp - before).toBe(30 * cooked);

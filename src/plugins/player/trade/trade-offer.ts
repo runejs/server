@@ -1,3 +1,4 @@
+import { MAX_STACK } from '@engine/world/actor/player/item-amount';
 import type { Item } from '@engine/world/items/item';
 import { sameData } from '@engine/world/items/item';
 
@@ -16,9 +17,6 @@ export type Offer = OfferedSlot[];
 
 /** Whether an item stacks in an inventory (a stackable item, or a note). */
 export type Stacks = (itemId: number) => boolean;
-
-/** The most of one item a stack can hold, as the client's int. */
-export const MAX_STACK = 2 ** 31 - 1;
 
 const offeredFrom = (offer: Offer, slot: number): number => offer.find(entry => entry.slot === slot)?.amount ?? 0;
 

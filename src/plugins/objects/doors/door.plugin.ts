@@ -116,6 +116,43 @@ export const doors: DoorConfig[] = [
         hinge: 'RIGHT',
     },
     {
+        // Al Kharid's palace, among others (Lost City 377's loc_1508 and loc_1506)
+        closed: 1508,
+        open: 1511,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 1506,
+        open: 1507,
+        hinge: 'RIGHT',
+    },
+    {
+        // The Dark Knights' Fortress's (wild_doubledoor_l and r), and the Goblin Village's (goblin_outpost_poordoor and its double)
+        closed: 14751,
+        open: 14753,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 14752,
+        open: 14754,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 12444,
+        open: 12445,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 12446,
+        open: 12447,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 12448,
+        open: 12449,
+        hinge: 'RIGHT',
+    },
+    {
         closed: 13001,
         open: 13002,
         hinge: 'RIGHT',
@@ -340,6 +377,8 @@ export default {
                 'rs:object/1515',
                 'rs:object/1513',
                 'rs:object/1514',
+                'rs:object/12444',
+                'rs:object/12445',
                 'rs:object/11616',
                 'rs:object/11617',
                 'rs:object/14749',

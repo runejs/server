@@ -314,4 +314,42 @@ describe('fletching', () => {
         await useOn('rs:barb_bolttips', 'rs:bronze_bolt');
         expect(count('rs:barbed_bolts')).toBe(10);
     });
+
+    it('puts a grapple tip on one mithril bolt at 59, and a rope on that', async () => {
+        const grapples = (id: number) => self().inventory.items.filter(item => item?.itemId === id).length;
+        const lines = jest.spyOn(self().outgoingPackets, 'chatboxMessage');
+        const sound = jest.spyOn(self().outgoingPackets, 'playSound');
+        const items: [string, number, boolean?][] = [
+            ['rs:mith_grapple_tip', 1],
+            ['rs:mithril_bolt', 10, true],
+            ['rs:rope', 1],
+        ];
+        try {
+            self().skills.setLevel('fletching', 58);
+            give(items);
+            await useOn('rs:mith_grapple_tip', 'rs:mithril_bolt');
+            await time.advance(2);
+            expect(count('rs:mithril_bolt')).toBe(10);
+            self().interfaceState.closeAllSlots();
+            self().skills.setLevel('fletching', 99);
+            await time.advance(2);
+            const before = xp();
+            await useOn('rs:mith_grapple_tip', 'rs:mithril_bolt');
+            await time.advance(2);
+            expect([grapples(9418), count('rs:mithril_bolt'), count('rs:mith_grapple_tip')]).toEqual([1, 9, 0]);
+            expect(xp() - before).toBeCloseTo(11);
+            await useOn('rs:rope', 'rs:mith_grapple');
+            await time.advance(2);
+            expect([grapples(9418), grapples(9419), count('rs:rope')]).toEqual([0, 1, 0]);
+            expect(xp() - before).toBeCloseTo(11);
+            expect(lines.mock.calls.map(([line]) => line)).toEqual([
+                'You add a grapple tip to a mithril bolt.',
+                'You attach a rope to the mithril grapple.',
+            ]);
+            expect(sound.mock.calls.filter(([id]) => id === 2605)).toHaveLength(2);
+        } finally {
+            lines.mockRestore();
+            sound.mockRestore();
+        }
+    });
 });

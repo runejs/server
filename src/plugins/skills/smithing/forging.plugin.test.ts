@@ -102,6 +102,10 @@ describe('the products', () => {
         expect(smithable('studs', 'bronze')).toBeNull();
     });
 
+    it('all have a name when made and when refused, so no screen closes in silence', () => {
+        expect([...smithables.values()].filter(each => !each.made || !each.levelFailure)).toEqual([]);
+    });
+
     it('gives the bars times the bar experience', () => {
         expect(product('platebody', 'bronze').experience).toBe(62.5);
         expect(product('twoHandedSword', 'rune').experience).toBe(225);
@@ -250,7 +254,7 @@ describe('forging iron arrowtips', () => {
         expect(smith.made('rs:iron_arrowtips')).toBe(0);
         await smith.advance(1);
         expect(smith.made('rs:iron_arrowtips')).toBe(15);
-        expect(smith.messages()).toEqual(['You hammer the iron and make fifteen arrowtips.']);
+        expect(smith.messages()).toEqual(['You hammer the iron and make fifteen arrow heads.']);
         expect(smith.player.skills.addExp).toHaveBeenCalledWith(expect.anything(), 25);
         // The swing starts again for the next
         expect(smith.player.playAnimation).toHaveBeenLastCalledWith({ id: HAMMER_ANIMATION, delay: 15 });

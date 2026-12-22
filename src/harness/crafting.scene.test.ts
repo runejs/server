@@ -247,6 +247,25 @@ describe('crafting', () => {
         expect(count('rs:snakeskin')).toBe(0);
     });
 
+    it('casts a silvthrill rod only with its mithril bar and sapphire, which go into it', async () => {
+        for (const rest of [[], ['rs:mithril_bar', 'rs:sapphire']]) {
+            give('rs:rod_clay_mould', 'rs:silver_bar', ...rest);
+            self().teleport(new Position(3227, 3254, 0));
+            await time.advance(4);
+            await useOnObject('rs:silver_bar', 11666, 3226, 3256);
+            for (let tick = 0; tick < 10 && (await player.look(0)).interfaces.screen !== 438; tick++) {
+                await time.advance(1);
+            }
+            // The sixth of the silver casting screen, Make 1
+            await player.click(`widget:${(438 << 16) | 149}`);
+            await time.advance(6);
+            expect(count('rs:silvthrill_rod:7637')).toBe(rest.length ? 1 : 0);
+            expect(count('rs:silver_bar')).toBe(rest.length ? 0 : 1);
+        }
+        expect(count('rs:mithril_bar') + count('rs:sapphire')).toBe(0);
+        expect(count('rs:rod_clay_mould')).toBe(1);
+    });
+
     it('casts a tiara from silver at the furnace', async () => {
         give('rs:tiara_mould', 'rs:silver_bar');
         self().teleport(new Position(3227, 3254, 0));
@@ -356,6 +375,20 @@ describe('crafting', () => {
         // r227/cap1875 t18→19, 83→84 (every click that reached the server in its own tick), agility/cap1102 t1442→1443
         expect(cuts[0] - chosen).toBe(1);
         expect([cuts[1] - cuts[0], cuts[2] - cuts[1]]).toEqual([2, 2]);
+    });
+
+    it('spins willow roots into a crossbow string', async () => {
+        self().interfaceState.closeAllSlots();
+        give('rs:willow_roots');
+        self().teleport(new Position(3209, 3213, 1));
+        await time.advance(6);
+        await player.click('object:2644@3209,3212', 'Spin');
+        for (let tick = 0; tick < 10 && (await player.look(0)).interfaces.screen !== 459; tick++) {
+            await time.advance(1);
+        }
+        await player.click(`widget:${(459 << 16) | 121}`);
+        await time.advance(4);
+        expect([count('rs:willow_roots'), count('rs:crossbow_string')]).toEqual([0, 1]);
     });
 
     it('turns the wheel with every ball spun, and says nothing when the player walks off', async () => {
