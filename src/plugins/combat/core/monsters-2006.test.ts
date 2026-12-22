@@ -33,6 +33,14 @@ describe('the imported monsters', () => {
         expect(combatLevelOf({ ranged: 1, magic: 1, prayer: 1, ...stats } as never)).toBe(level);
     });
 
+    it('leave Elvarg 80 hitpoints, which with her 70s make her level 83 (tip.it, 8 November 2006; OSRS)', () => {
+        const { skills, cache } = JSON.parse(readFileSync(join(IMPORTED, '..', 'dragons.json'), 'utf8'))['rs:elvarg'] as NpcServerConfig;
+        const { hitpoints, attack, strength, defence } = skills as Record<string, number>;
+        expect(hitpoints).toBe(80);
+        // Her Magic is not counted: by these three she is a fighter
+        expect(combatLevelOf({ hitpoints, attack, strength, defence, ranged: 1, magic: 1, prayer: 1 } as never)).toBe(cache?.combat_level);
+    });
+
     it.each(['rs:ghost:104', 'rs:salarin_the_twisted'])('%s attacks first', key => {
         expect(all[key].combat?.aggressive).toBe(true);
     });
