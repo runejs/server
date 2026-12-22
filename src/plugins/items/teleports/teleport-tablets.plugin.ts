@@ -6,6 +6,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { animationIds } from '@engine/world/config/animation-ids';
 import { schedule } from '@engine/world/task';
 import { TeleportLocations, Teleports, teleportQuestLocked, tooDeepInTheWilderness } from '@plugins/buttons/magic-teleports.plugin';
+import { depart } from '@plugins/combat/core/departure';
 import { teleportBlocked } from '@plugins/combat/core/teleblock';
 import { openHouse } from '@plugins/skills/construction/house';
 
@@ -17,6 +18,9 @@ import { openHouse } from '@plugins/skills/construction/house';
  * Wilderness and Tele Block stop it as they stop the spell, with the spell's words. Each goes where its spell does.
  * A quest that keeps the spell keeps its tablet too: Ardougne's once Plague City is on the server, and the Watchtower's once
  * Watchtower is.
+ *
+ * UNVERIFIED (TT-6): that the house tablet arrives when the others do. All seven recorded go to a place, and the house's
+ * spell takes a tick more than the other spells. A recording of one broken would settle it.
  */
 const SMASH = 4069;
 const SMASH_SOUND = 965;
@@ -71,6 +75,7 @@ const breakTablet: itemInteractionActionHandler = async ({ player, itemId, itemS
     player.playSound(SMASH_SOUND, 1, SMASH_SOUND_DELAY);
     // Held until they arrive; the steps by world ticks, as the click is handled before its tick's queue runs and a
     // delay counted from it would land a tick early
+    const arrived = depart(player);
     player.delayManager.applyDelay(ARRIVE_AT + 1).catch(() => undefined);
     await schedule(ABSORB_AT);
     if (!isOnline(player)) return;
@@ -80,6 +85,7 @@ const breakTablet: itemInteractionActionHandler = async ({ player, itemId, itemS
     if (!isOnline(player)) return;
     player.playAnimation(animationIds.reset);
     arrive(player, spell);
+    arrived();
 };
 
 const arrive = (player: Player, spell: Teleports): void => {

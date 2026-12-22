@@ -3,6 +3,7 @@ import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
 
 /**
  * Crafting's hand work as a player does it: gems cut with a chisel, an orb on a battlestaff, an amulet strung, clay
@@ -119,6 +120,21 @@ describe('crafting', () => {
         expect(count('rs:water_battlestaff')).toBe(1);
     });
 
+    it('dyes a red cape blue, and the blue one orange with the cape used on the dye', async () => {
+        give('rs:blue_dye', 'rs:cape');
+        const before = xp();
+        await useOn('rs:blue_dye', 'rs:cape');
+        expect(count('rs:cape:1021')).toBe(1);
+        expect(count('rs:cape') + count('rs:blue_dye')).toBe(0);
+        expect(xp() - before).toBeCloseTo(2.5);
+        expect((await player.look(0)).chat.map(line => line.text)).toContain('You dye the red cape blue.');
+
+        self().giveItem('rs:orange_dye');
+        await useOn('rs:cape:1021', 'rs:orange_dye');
+        expect(count('rs:cape:1031')).toBe(1);
+        expect((await player.look(0)).chat.map(line => line.text)).toContain('You dye the blue cape orange.');
+    });
+
     it('strings a gold amulet', async () => {
         give('rs:gold_amulet', 'rs:ball_of_wool');
         await useOn('rs:ball_of_wool', 'rs:gold_amulet');
@@ -208,12 +224,19 @@ describe('crafting', () => {
         for (let tick = 0; tick < 10 && (await player.look(0)).interfaces.screen !== 446; tick++) {
             await time.advance(1);
         }
-        // The jewellery screen (446): the rings' second piece, the sapphire ring, Make 1
-        await player.click(`widget:${(446 << 16) | 81}`);
-        for (let tick = 0; tick < 10 && count('rs:sapphire_ring') < 1; tick++) {
-            await time.advance(1);
-        }
+        const events = await timeline(async () => {
+            // The jewellery screen (446): the rings' second piece, the sapphire ring, Make 1
+            await player.click(`widget:${(446 << 16) | 81}`);
+            for (let tick = 0; tick < 10 && count('rs:sapphire_ring') < 1; tick++) {
+                await time.advance(1);
+            }
+        });
         expect(count('rs:sapphire_ring')).toBe(1);
+        // Recorded: the furnace's animation and sound as the choice is played, the ring two ticks on (cap1150 t17598)
+        const [chosen] = ticksOf(events, 'anim', d => d === 899);
+        expect(ticksOf(events, 'anim', d => d === 899)).toEqual([chosen]);
+        expect(ticksOf(events, 'sound')).toEqual([chosen]);
+        expect(ticksOf(events, 'message', d => d === 'You make a sapphire ring.')).toEqual([chosen + 2]);
         expect(count('rs:sapphire')).toBe(0);
         expect(count('rs:gold_bar')).toBe(1);
     });
@@ -266,12 +289,18 @@ describe('crafting', () => {
         for (let tick = 0; tick < 10 && (await player.look(0)).interfaces.screen !== 438; tick++) {
             await time.advance(1);
         }
-        // The silver casting screen (438): the tiara, fifth, Make 1
-        await player.click(`widget:${(438 << 16) | 138}`);
-        for (let tick = 0; tick < 10 && count('rs:tiara') < 1; tick++) {
-            await time.advance(1);
-        }
+        const events = await timeline(async () => {
+            // The silver casting screen (438): the tiara, fifth, Make 1
+            await player.click(`widget:${(438 << 16) | 138}`);
+            for (let tick = 0; tick < 10 && count('rs:tiara') < 1; tick++) {
+                await time.advance(1);
+            }
+        });
         expect(count('rs:tiara')).toBe(1);
+        // Recorded as the gold's (cap1846 t8851)
+        const [chosen] = ticksOf(events, 'anim', d => d === 899);
+        expect(ticksOf(events, 'anim', d => d === 899)).toEqual([chosen]);
+        expect(ticksOf(events, 'message', d => d === 'You make a tiara.')).toEqual([chosen + 2]);
         expect(count('rs:silver_bar')).toBe(0);
     });
 
@@ -340,9 +369,16 @@ describe('crafting', () => {
         expect(lines[used - 1]).toBe('You make a leather body.');
     });
 
-    it('cuts a gem every two ticks', async () => {
+    it('cuts the first gem a tick after the choice, then one every two ticks', async () => {
         give('rs:chisel', 'rs:uncut_sapphire', 'rs:uncut_sapphire', 'rs:uncut_sapphire');
         await useOn('rs:chisel', 'rs:uncut_sapphire');
+        // The tick the choice is played in: the one the chatbox closes in
+        let chosen = -1;
+        void self()
+            .interfaceState.widgetClosed('chatbox')
+            .then(() => {
+                chosen = scene.world.currentTick;
+            });
         const events = await timeline(async () => {
             await player.click(`widget:${(309 << 16) | 5}`);
             for (let tick = 0; tick < 20 && count('rs:sapphire') < 3; tick++) {
@@ -351,6 +387,8 @@ describe('crafting', () => {
         });
         const cuts = ticksOf(events, 'message', d => d === 'You cut the sapphire.');
         expect(cuts.length).toBe(3);
+        // r227/cap1875 t18→19, 83→84 (every click that reached the server in its own tick), agility/cap1102 t1442→1443
+        expect(cuts[0] - chosen).toBe(1);
         expect([cuts[1] - cuts[0], cuts[2] - cuts[1]]).toEqual([2, 2]);
     });
 
@@ -395,5 +433,62 @@ describe('crafting', () => {
             wheelAnimations.mockRestore();
             messages.mockRestore();
         }
+    });
+
+    describe('a chisel on shells and limestone', () => {
+        const level = (value: number) => self().skills.setLevel('crafting', value);
+        afterAll(() => level(60));
+
+        it('makes a snelm of a round shell and a pointed one', async () => {
+            give('rs:chisel', 'rs:blamish_myre_shell', 'rs:blamish_blue_shell:3361');
+            level(15);
+            const before = xp();
+            const seen = await timeline(async () => {
+                await useOn('rs:chisel', 'rs:blamish_myre_shell');
+                await time.advance(2);
+                await useOn('rs:chisel', 'rs:blamish_blue_shell:3361');
+                await time.advance(2);
+            });
+            expect([count('rs:myre_snelm'), count('rs:bruise_blue_snelm:3343')]).toEqual([1, 1]);
+            expect(xp() - before).toBeCloseTo(65);
+            expect(seen.filter(event => event.what === 'anim').map(event => event.detail)).toEqual([1280, 1280]);
+            expect(seen.filter(event => event.what === 'message').map(event => event.detail)).toEqual([
+                'You chisel the shell into a helmet.',
+                'You chisel the shell into a helmet.',
+            ]);
+        });
+
+        it('carves limestone, always at level 40 and never below 12', async () => {
+            give('rs:chisel', 'rs:limestone');
+            level(11);
+            await useOn('rs:chisel', 'rs:limestone');
+            await time.advance(2);
+            expect(count('rs:limestone')).toBe(1);
+
+            give('rs:chisel', 'rs:limestone');
+            level(40);
+            const before = xp();
+            await useOn('rs:chisel', 'rs:limestone');
+            await time.advance(2);
+            expect([count('rs:limestone_brick'), count('rs:limestone')]).toEqual([1, 0]);
+            expect(xp() - before).toBeCloseTo(6);
+        });
+    });
+
+    it("spins at Rellekka's wheel", async () => {
+        // Open ground, all on one floor: the test before may have left the player up in the castle
+        self().teleport(new Position(3222, 3218, 0));
+        await time.advance(2);
+        // A wheel is used from its south side only
+        const wheel = { id: 4309, x: 3222, y: 3219 };
+        await self().instance.spawnGameObject({ objectId: wheel.id, x: wheel.x, y: wheel.y, level: 0, type: 10, orientation: 0 });
+        await time.advance(1);
+        await clickInView(player, time, `object:${wheel.id}@${wheel.x},${wheel.y}`, 'Spin');
+        const screen = async () => (await player.look(0)).interfaces.screen;
+        for (let tick = 0; tick < 10 && (await screen()) !== 459; tick++) {
+            await time.advance(1);
+        }
+        expect(await screen()).toBe(459);
+        self().interfaceState.closeAllSlots();
     });
 });

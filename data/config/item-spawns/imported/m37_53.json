@@ -1,0 +1,44 @@
+[
+    {
+        "item": "rs:swamp_toad",
+        "spawn_x": 2381,
+        "spawn_y": 3414,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_toad",
+        "spawn_x": 2382,
+        "spawn_y": 3412,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_toad",
+        "spawn_x": 2391,
+        "spawn_y": 3406,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_toad",
+        "spawn_x": 2399,
+        "spawn_y": 3406,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_toad",
+        "spawn_x": 2401,
+        "spawn_y": 3404,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_toad",
+        "spawn_x": 2406,
+        "spawn_y": 3405,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_toad",
+        "spawn_x": 2408,
+        "spawn_y": 3408,
+        "respawn": 100
+    }
+]

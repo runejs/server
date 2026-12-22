@@ -29,7 +29,7 @@ describe("Cook's Assistant", () => {
     };
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: SEED });
+        scene = await Scene.create({ seed: SEED, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at: IN_THE_KITCHEN, inventory: [id('rs:bucket_of_milk')] });
         ({ player, time } = await scene.begin());
     }, 240_000);
@@ -101,8 +101,8 @@ describe("Cook's Assistant", () => {
 
         it('completes the quest with its scroll', () => {
             expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
-            expect(scroll).toContain("You have completed Cook's Assistant!");
-            expect(scroll).toContain("Access to the Cook's range");
+            expect(scroll).toContain("You have completed the Cook's Assistant Quest!");
+            expect(scroll).toContain('300 Cooking XP');
         });
     });
 

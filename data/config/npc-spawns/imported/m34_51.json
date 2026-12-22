@@ -1,0 +1,65 @@
+[
+    {
+        "npc": "rs:rabbit",
+        "spawn_x": 2182,
+        "spawn_y": 3281,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rabbit:1193",
+        "spawn_x": 2183,
+        "spawn_y": 3277,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rabbit",
+        "spawn_x": 2183,
+        "spawn_y": 3279,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rabbit",
+        "spawn_x": 2184,
+        "spawn_y": 3276,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rabbit:1194",
+        "spawn_x": 2184,
+        "spawn_y": 3280,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rabbit",
+        "spawn_x": 2185,
+        "spawn_y": 3279,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rabbit:1194",
+        "spawn_x": 2186,
+        "spawn_y": 3280,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rabbit",
+        "spawn_x": 2186,
+        "spawn_y": 3281,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rabbit",
+        "spawn_x": 2188,
+        "spawn_y": 3277,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

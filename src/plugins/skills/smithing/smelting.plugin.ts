@@ -14,7 +14,6 @@ import { soundIds } from '@engine/world/config/sound-ids';
 import { furnaceIds, furnacesToUse } from '@plugins/skills/smithing/furnaces';
 import { GOLD, IRON, STEEL, oreBars, widgetButtonIds, widgetItems } from '@plugins/skills/smithing/smelting-constants';
 import { take } from 'rxjs/operators';
-import { waitFromScript } from './script-wait';
 import type { Bar, Smeltable } from './smelting-types';
 
 /**
@@ -102,6 +101,7 @@ export const smelt = async (player: Player, smeltable: Smeltable, amount: number
 
     if (!questAllows(player, bar)) {
         // Awaiting a source (review NS-SM-2): the wording of this refusal is our own
+        // UNVERIFIED (CQ-14): the rule is the 435's own skill guide's; the words are ours. A video of the refusal would settle them.
         void player.sendMessage(`You need to complete ${questMap[bar.quest!]?.name ?? 'a quest'} to smelt blurite bars.`, true);
         return;
     }
@@ -130,10 +130,7 @@ export const smelt = async (player: Player, smeltable: Smeltable, amount: number
         }
 
         try {
-            // The first bar's wait counts from the tick the link was played in
-            await (smelted === 0
-                ? waitFromScript(player, SMELT_PRODUCT_TICKS)
-                : player.tickQueue.requestTicks({ ticks: SMELT_PRODUCT_TICKS, type: QueueType.WEAK }));
+            await player.tickQueue.requestTicks({ ticks: SMELT_PRODUCT_TICKS, type: QueueType.WEAK });
         } catch {
             return;
         }

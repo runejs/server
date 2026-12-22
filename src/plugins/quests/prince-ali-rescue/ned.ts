@@ -2,11 +2,12 @@ import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-intera
 import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { type GoTo, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
 import { coinsHeld, payCoins, takeItems } from '@plugins/travel/fare';
-import { type GoTo, converse } from '@plugins/quests/conversation';
 import { ROPE_PRICE, ROPE_WOOL, WIG_WOOL, canMakeRope, canMakeWig } from './recipes';
-import { BALL_OF_WOOL, PLAIN_WIG, ROPE, Stage, giveOrDrop, stageBetween } from './stages';
+import { BALL_OF_WOOL, PLAIN_WIG, ROPE, Stage, stageBetween } from './stages';
 
 /**
  * Ned, the old sailor in Draynor Village: 2004scape's ned.rs2, his rope for anyone and, while the prince is being
@@ -81,7 +82,7 @@ const parts = (player: Player) => ({
                   ned => [Mood.happy, `There you go, finest rope in RuneScape.`],
                   execute(() => {
                       payCoins(player, ROPE_PRICE);
-                      giveOrDrop(player, ROPE, player.position);
+                      giveOrDrop(player, { itemId: gameId(ROPE), amount: 1 });
                   }),
                   text => `You hand Ned 15 coins. Ned gives you a coil of rope.`,
               ],

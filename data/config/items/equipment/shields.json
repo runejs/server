@@ -1,6 +1,6 @@
 {
     "rs:anti_dragon_shield": {
-        "examine": "This provides partial protection from dragonbreath attacks.",
+        "examine": "This provides partial protection from dragon-breath attacks.",
         "tradable": true,
         "weight": 5.443,
         "equippable": true,

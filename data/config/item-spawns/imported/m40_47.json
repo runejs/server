@@ -1,0 +1,44 @@
+[
+    {
+        "item": "rs:rope",
+        "spawn_x": 2571,
+        "spawn_y": 3026,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2571,
+        "spawn_y": 3030,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2571,
+        "spawn_y": 3036,
+        "respawn": 100
+    },
+    {
+        "item": "rs:broken_arrow",
+        "spawn_x": 2573,
+        "spawn_y": 3056,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2574,
+        "spawn_y": 3035,
+        "respawn": 100
+    },
+    {
+        "item": "rs:broken_arrow",
+        "spawn_x": 2576,
+        "spawn_y": 3051,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2577,
+        "spawn_y": 3029,
+        "respawn": 100
+    }
+]

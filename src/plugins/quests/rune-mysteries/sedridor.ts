@@ -1,8 +1,10 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import type { DialogueTree } from '@engine/world/actor/dialogue';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { ESSENCE_MINE_EXITS, teleportToEssenceMine } from '@plugins/skills/runecrafting/essence-mine.plugin';
 import { QUEST_ID, Stage, ownsAnywhere, stageOf } from './stages';
@@ -92,7 +94,7 @@ const incredible = (player: Player): DialogueTree => [
     ],
     wizard => [
         Mood.neutral,
-        `I need time to study this, ${player.username}. Can you please do me this task while I study this talisman you have brought me? In the mighty town of Varrock, which`,
+        `I need time to study this, ${player.displayName}. Can you please do me this task while I study this talisman you have brought me? In the mighty town of Varrock, which`,
     ],
     wizard => [
         Mood.neutral,
@@ -110,7 +112,7 @@ const incredible = (player: Player): DialogueTree => [
         Mood.neutral,
         `original Wizards' Tower all of those centuries ago! My research, combined with this mysterious talisman... I cannot believe the answer to the mysteries is so close now!`,
     ],
-    wizard => [Mood.neutral, `Do this thing for me ${player.username}. Be rewarded in a way you can never imagine.`],
+    wizard => [Mood.neutral, `Do this thing for me ${player.displayName}. Be rewarded in a way you can never imagine.`],
     options => [
         `Yes, certainly.`,
         [
@@ -129,10 +131,10 @@ const incredible = (player: Player): DialogueTree => [
             ],
             text => `The head wizard gives you a package.`,
             execute(() => {
-                player.giveItem(PACKAGE);
+                giveOrDrop(player, { itemId: gameId(PACKAGE), amount: 1 });
                 player.setQuestProgress(QUEST_ID, Stage.receivedPackage);
             }),
-            wizard => [Mood.neutral, `Best of luck with your quest, ${player.username}.`],
+            wizard => [Mood.neutral, `Best of luck with your quest, ${player.displayName}.`],
         ],
         `No, I'm busy.`,
         [
@@ -186,7 +188,7 @@ const lookingForTheHeadWizard = (player: Player): DialogueTree => [
                 Mood.quiz,
                 `Hmmm. Well, I admire your caution adventurer, perhaps I can prove myself? I will use my mental powers to discover...`,
             ],
-            wizard => [Mood.neutral, `Your name is... ${player.username}!`],
+            wizard => [Mood.neutral, `Your name is... ${player.displayName}!`],
             player => [Mood.shock, `You're right!`],
             wizard => [
                 Mood.neutral,
@@ -199,7 +201,10 @@ const lookingForTheHeadWizard = (player: Player): DialogueTree => [
 ];
 
 const deliveredYet = (player: Player): DialogueTree => [
-    wizard => [Mood.neutral, `Ah, ${player.username}. How goes your quest? Have you delivered the research notes to my friend Aubury yet?`],
+    wizard => [
+        Mood.neutral,
+        `Ah, ${player.displayName}. How goes your quest? Have you delivered the research notes to my friend Aubury yet?`,
+    ],
 ];
 
 const packageOut = (player: Player): DialogueTree =>
@@ -227,7 +232,8 @@ const packageOut = (player: Player): DialogueTree =>
                   Mood.neutral,
                   `Ok, I have retrieved it. Luckily it doesn't appear to have been damaged. Now please take it to Aubury, and try not to lose it again.`,
               ],
-              execute(() => player.giveItem(PACKAGE)),
+              // UNVERIFIED (MR-12): that he shows nothing as he does it; no source says whether he casts
+              execute(() => giveOrDrop(player, { itemId: gameId(PACKAGE), amount: 1 })),
           ];
 
 const packageDelivered = (player: Player): DialogueTree => [

@@ -1,0 +1,14 @@
+[
+    {
+        "item": "rs:cup_of_tea",
+        "spawn_x": 3271,
+        "spawn_y": 3413,
+        "respawn": 100
+    },
+    {
+        "item": "rs:jug",
+        "spawn_x": 3272,
+        "spawn_y": 3409,
+        "respawn": 100
+    }
+]

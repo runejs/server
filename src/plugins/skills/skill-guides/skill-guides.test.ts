@@ -17,11 +17,25 @@ const guides = readdirSync(__dirname)
             JSON.parse(readFileSync(`${__dirname}/${file}`, 'utf8')) as {
                 id: number;
                 name: string;
-                sub_guides: { name: string; lines: { text: string }[] }[];
+                sub_guides: { name: string; lines: { item?: string; level: number | string; text: string }[] }[];
             },
     );
 
+const itemIds: Record<string, number> = JSON.parse(readFileSync('data/config/item-registry.json', 'utf8')).ids;
+const lines = guides.flatMap(guide =>
+    guide.sub_guides.flatMap(sub => sub.lines.map(line => ({ guide: guide.name, tab: sub.name, ...line }))),
+);
+
 describe('the skill guides', () => {
+    it('name only items there are: another key would leave the line without its icon', () => {
+        const unknown = lines.filter(({ item }) => item !== undefined && !(item in itemIds) && !(`${item}:0` in itemIds));
+        expect(unknown).toEqual([]);
+    });
+
+    it('have a row for each line: a third line of text would be drawn over the next row', () => {
+        expect(lines.filter(({ text }) => text.split('\\n').length > 2)).toEqual([]);
+    });
+
     it.each(guides.flatMap(guide => guide.sub_guides.map((sub, tab) => [guide.name, sub.name, guide, tab] as const)))(
         '%s opens its tab %s, with a line in each row it fills',
         async (_name, _tabName, guide, tab) => {

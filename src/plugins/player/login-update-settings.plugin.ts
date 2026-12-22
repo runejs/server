@@ -1,4 +1,5 @@
 import type { playerInitActionHandler } from '@engine/action/pipe/player-init.action';
+import { widgets } from '@engine/config/config-handler';
 import { validateSettings } from '@engine/world/actor/player/player-data';
 import { widgetScripts } from '@engine/world/config/widget';
 
@@ -11,6 +12,8 @@ export const handler: playerInitActionHandler = ({ player }) => {
     player.outgoingPackets.updateClientConfig(widgetScripts.splitPrivateChat, settings.splitPrivateChatEnabled ? 1 : 0);
     player.outgoingPackets.updateClientConfig(widgetScripts.chatEffects, settings.chatEffectsEnabled ? 0 : 1);
     player.outgoingPackets.updateClientConfig(widgetScripts.acceptAid, settings.acceptAidEnabled ? 1 : 0);
+    player.outgoingPackets.updateClientConfig(widgetScripts.musicPlayerAutoManual, settings.musicPlayerMode);
+    player.outgoingPackets.updateClientConfig(widgetScripts.musicPlayerLoop, settings.musicPlayerLoopMode);
     player.outgoingPackets.updateClientConfig(widgetScripts.musicVolume, settings.musicVolume);
     player.outgoingPackets.updateClientConfig(widgetScripts.soundEffectVolume, settings.soundEffectVolume);
     player.outgoingPackets.updateClientConfig(widgetScripts.areaEffectVolume, settings.areaEffectVolume);
@@ -21,6 +24,7 @@ export const handler: playerInitActionHandler = ({ player }) => {
     player.outgoingPackets.updateClientConfig(widgetScripts.bankInsertMode, settings.bankInsertMode);
     player.outgoingPackets.updateClientConfig(widgetScripts.bankWithdrawNoteMode, settings.bankWithdrawNoteMode);
     player.outgoingPackets.updateSocialSettings();
+    player.outgoingPackets.setReportAbuseWidget(widgets.reportAbuse);
 };
 
 export default {

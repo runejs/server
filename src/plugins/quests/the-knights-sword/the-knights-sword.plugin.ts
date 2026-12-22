@@ -24,7 +24,7 @@ export default {
             journalHandler: THE_KNIGHTS_SWORD_JOURNAL,
             onComplete: {
                 // The sword on the scroll at 2004scape's zoom
-                questCompleteWidget: { rewardText: ['12725 Smithing XP'], itemId: gameId(BLURITE_SWORD), modelZoom: 250 },
+                questCompleteWidget: { rewardText: ['12,725 Smithing XP'], itemId: gameId(BLURITE_SWORD), modelZoom: 250 },
                 giveRewards: (player: Player): void => player.skills.smithing.addExp(REWARD_SMITHING_XP),
             },
         }),

@@ -1,0 +1,50 @@
+[
+    {
+        "item": "rs:sapphire",
+        "spawn_x": 3170,
+        "spawn_y": 3885,
+        "respawn": 1000
+    },
+    {
+        "item": "rs:bones_burnt",
+        "spawn_x": 3178,
+        "spawn_y": 3852,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones_burnt",
+        "spawn_x": 3179,
+        "spawn_y": 3850,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones_burnt",
+        "spawn_x": 3179,
+        "spawn_y": 3853,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones_burnt",
+        "spawn_x": 3184,
+        "spawn_y": 3856,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones_burnt",
+        "spawn_x": 3185,
+        "spawn_y": 3850,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones_burnt",
+        "spawn_x": 3187,
+        "spawn_y": 3856,
+        "respawn": 100
+    },
+    {
+        "item": "rs:vial",
+        "spawn_x": 3196,
+        "spawn_y": 3849,
+        "respawn": 100
+    }
+]

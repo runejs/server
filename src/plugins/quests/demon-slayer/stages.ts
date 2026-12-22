@@ -1,5 +1,5 @@
-import type { PlayerQuest, QuestVarps } from '@engine/config/quest-config';
 import { gameId } from '@engine/config/item-keys';
+import type { PlayerQuest, QuestVarps } from '@engine/config/quest-config';
 import type { Player } from '@engine/world/actor/player/player';
 
 /**
@@ -50,9 +50,6 @@ export const COINS = 'rs:coins';
 export const BUCKET_OF_WATER = 'rs:bucket_of_water';
 export const BUCKET = 'rs:bucket';
 
-/** How long an item that did not fit the inventory lies on the ground for its owner. */
-const DROPPED_TICKS = 300;
-
 export const stageOf = (player: Player): number | 'complete' => {
     const quest = player.getQuest(QUEST_ID);
     return quest.complete ? 'complete' : quest.progress;
@@ -83,16 +80,6 @@ export const owns = (player: Player, itemKey: string): boolean => player.invento
 
 /** Silverlight carried, worn or banked. */
 export const ownsSilverlight = (player: Player): boolean => owns(player, SILVERLIGHT) || player.isItemEquipped(SILVERLIGHT);
-
-/** Gives an item, or puts it on the ground under the player for them when the inventory is full. */
-export const giveOrDrop = (player: Player, itemKey: string): void => {
-    if (!player.giveItem(itemKey)) {
-        player.instance.spawnWorldItem({ itemId: gameId(itemKey), amount: 1 }, player.position.copy(), {
-            owner: player,
-            expires: DROPPED_TICKS,
-        });
-    }
-};
 
 /**
  * Prysin's key in the drain: varbit 2568 (varp 222, bits 21-22), which both the drain outside the palace kitchen

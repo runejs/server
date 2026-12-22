@@ -26,8 +26,8 @@ describe('a wandering goblin', () => {
     let steps = 0;
     let wanderTicks = 0;
     let penned = { x: 0, y: 0 };
-    let homeBefore = false;
-    let homeAfter = false;
+    let ticksPenned = 0;
+    let left = { x: 0, y: 0 };
 
     const within = (at: { x: number; y: number }) => Math.max(Math.abs(at.x - SPAWN.x), Math.abs(at.y - SPAWN.y)) <= RADIUS;
 
@@ -74,11 +74,17 @@ describe('a wandering goblin', () => {
             }
         }
         goblin.teleport(new Position(PEN.x, PEN.y, 0));
-        await time.advance(WANDER_HOME_TICKS - 20);
+        await time.advance(1);
         penned = { x: goblin.position.x, y: goblin.position.y };
-        homeBefore = goblin.position.x === SPAWN.x && goblin.position.y === SPAWN.y;
-        await time.advance(40);
-        homeAfter = goblin.position.x === SPAWN.x && goblin.position.y === SPAWN.y;
+        // Looked at on the very tick it leaves the pen: once home it is free to wander off again
+        for (
+            ticksPenned = 1;
+            ticksPenned < 2 * WANDER_HOME_TICKS && goblin.position.x === PEN.x && goblin.position.y === PEN.y;
+            ticksPenned++
+        ) {
+            await time.advance(1);
+        }
+        left = { x: goblin.position.x, y: goblin.position.y };
     }, 300_000);
 
     afterAll(async () => {
@@ -98,7 +104,8 @@ describe('a wandering goblin', () => {
 
     it('is put back on its spawn once penned for 500 wandering ticks, and not before', () => {
         expect(penned).toEqual(PEN);
-        expect(homeBefore).toBe(false);
-        expect(homeAfter).toBe(true);
+        expect(left).toEqual(SPAWN);
+        // The first tick finds it moved to the pen; the 500 are counted from there
+        expect(ticksPenned).toBe(WANDER_HOME_TICKS + 1);
     });
 });

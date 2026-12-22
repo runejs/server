@@ -5,7 +5,7 @@ import { logger } from '@runejs/common';
 
 /**
  * The catalogue of what players tried that nothing in the server handles: an option on an NPC, object, item or
- * player, or one thing used on another. Every action pipe reports here when no hook matches, so the catalogue is
+ * player, one thing used on another, or a button of an interface. Every action pipe reports here when no hook matches, so the catalogue is
  * complete; it ranks by how many different players tried a thing, so one player clicking a door ten times does
  * not outrank five players trying it once. The builder seat reads it (the admin op `unhandled_actions`) to find
  * what is missing. Kept in a file beside the quest staging, so a restart keeps it.
@@ -21,11 +21,13 @@ export type UnhandledKind =
     | 'ground_item'
     | 'item_on_ground_item'
     | 'player'
-    | 'item_on_player';
+    | 'item_on_player'
+    | 'button'
+    | 'widget_option';
 
 export interface UnhandledAction {
     kind: UnhandledKind;
-    /** What was acted on: an NPC or item config key, an object id, or `player`. */
+    /** What was acted on: an NPC or item config key, an object id, `player`, or a button as `interface:component`. */
     target: string;
     /** What the player saw it called. */
     name: string;

@@ -303,7 +303,7 @@ const talkToSimon = async ({ player, npc }: NpcInteractionAction): Promise<void>
             [
                 player => [Emote.HAPPY, 'Hello.'],
                 simon => [Emote.HAPPY, "G'day, mate. I'm Simon - Simon Templeton. Who are you?"],
-                player => [Emote.HAPPY, `I'm ${player.username}. What are you doing all the way out here?`],
+                player => [Emote.HAPPY, `I'm ${player.displayName}. What are you doing all the way out here?`],
                 simon => [Emote.GENERIC, "I've been contracted to retrieve artefacts from the top of this magnificent pyramid."],
                 player => [Emote.POMPOUS, 'So, why are you down here and not up there then?'],
                 simon => [
@@ -336,7 +336,7 @@ const talkToSimon = async ({ player, npc }: NpcInteractionAction): Promise<void>
         ? [simon => [Emote.HAPPY, "G'day, mate. Got any new pyramid artefacts for me?"]]
         : [
               player => [Emote.HAPPY, 'Hello, Simon.'],
-              simon => [Emote.HAPPY, `G'day, ${player.username}.`],
+              simon => [Emote.HAPPY, `G'day, ${player.displayName}.`],
               player => [Emote.HAPPY, "How's it going?"],
               simon => [Emote.HAPPY, 'Not bad, mate, not bad at all. Got any artefacts for me?'],
           ];
@@ -440,7 +440,15 @@ export default {
             handler: stoneBlock,
         },
         { type: 'npc_init', npcs: ['rs:pyramid_block', 'rs:pyramid_block:3125'], handler: ({ npc }: { npc: Npc }) => void slide(npc) },
-        { type: 'npc_interaction', npcs: 'rs:simon_templeton', options: 'talk-to', walkTo: true, handler: talkToSimon },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:simon_templeton',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talkToSimon,
+        },
         { type: 'item_on_npc', npcs: 'rs:simon_templeton', itemIds: PYRAMID_TOP, walkTo: true, handler: topOnSimon },
     ],
 };

@@ -28,11 +28,12 @@ export interface Counter extends Opened {
 export interface Shops {
     shops: Map<string, ShopFile>;
     counters: Counter[];
-    /** The shops some plugin names itself: opened by talk, by an object, or by an NPC this checkout does not spawn. */
+    /** The shops some plugin names itself, or a keeper opens in talk: by talk, by an object, or by an NPC this checkout does not spawn. */
     named: Map<string, string[]>;
     spawns: readonly NpcSpawn[];
 }
 
+const KEEPERS = dataPath('config', 'shopkeepers.json');
 const OPENS_NOTHING = 'opens no shop';
 const OPENS_SEVERAL = 'opens several shops';
 const NOBODY_OPENS = 'nobody opens it';
@@ -53,6 +54,10 @@ const namedIn = (keys: Iterable<string>): Map<string, string[]> => {
         .map(file => ({ file, text: readFileSync(file, 'utf8') }));
     return new Map([...keys].map(key => [key, files.filter(({ text }) => text.includes(`'${key}'`)).map(({ file }) => file)]));
 };
+
+/** The shops whose keepers open them in talk alone, by the keepers' list, for the keepers that are about (`shown`). */
+export const openedInTalk = (byTalk: Record<string, string>, shown: ReadonlySet<string>): string[] =>
+    Object.entries(byTalk).flatMap(([keeper, shop]) => (shown.has(keeper) ? [shop] : []));
 
 /** Loads the server's whole config and every plugin, and asks each spawned NPC that offers to trade what it opens. */
 export const readShops = async (otherSpawns: string[] = []): Promise<Shops> => {
@@ -83,8 +88,13 @@ export const readShops = async (otherSpawns: string[] = []): Promise<Shops> => {
 
     const shops = shopFiles();
     const counters: Counter[] = [];
+    const talkers = new Set<string>();
     for (const key of new Set(spawns.map(({ npcKey }) => npcKey))) {
-        for (const { option, name, npc, shown } of npcOptions(key).filter(each => isTrade(each.option))) {
+        const options = npcOptions(key);
+        for (const { shown } of options.filter(({ option }) => /^talk.to$/i.test(option))) {
+            talkers.add(shown.key ?? key);
+        }
+        for (const { option, name, npc, shown } of options.filter(each => isTrade(each.option))) {
             const fresh = await shopsOpenedBy(npc, shown, option);
             const done = fresh.shops.length
                 ? fresh
@@ -97,10 +107,13 @@ export const readShops = async (otherSpawns: string[] = []): Promise<Shops> => {
             counters.push({ npc: key, id: shown.gameId, name, option, ...done, afterQuests: done !== fresh && done.shops.length > 0 });
         }
     }
-    return { shops, counters, named: namedIn(shops.keys()), spawns };
+    const named = namedIn(shops.keys());
+    const { byTalk = {} } = JSON.parse(readFileSync(KEEPERS, 'utf8')) as { byTalk?: Record<string, string> };
+    openedInTalk(byTalk, talkers).forEach(shop => named.get(shop)?.push(KEEPERS));
+    return { shops, counters, named, spawns };
 };
 
-/** The shops no spawned NPC's option opens and no plugin names. */
+/** The shops no spawned NPC opens, by an option or in talk, and no plugin names. */
 export const unopened = ({ shops, counters, named }: Shops): string[] => {
     const opened = new Set(counters.flatMap(counter => counter.shops));
     return [...shops.keys()].filter(key => !opened.has(key) && !named.get(key)?.length);

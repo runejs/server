@@ -1,5 +1,5 @@
 import { activeWorld } from '@engine/world';
-import type { Player } from '@engine/world/actor/player/player';
+import { type Player, Rights } from '@engine/world/actor/player/player';
 
 export enum PrivateChatMode {
     PUBLIC = 0,
@@ -7,83 +7,77 @@ export enum PrivateChatMode {
     OFF = 2,
 }
 
+/** What a friends list shows of a friend: 0 is Offline, else the world they are on. We have one. */
+const OFFLINE = 0;
+const OUR_WORLD = 1;
+
+const nameOf = (player: Player): string => player.username.toLowerCase();
+
+/**
+ * Whether a player online shows as online to another (Lost City 377's FriendServerRepository.isVisibleTo): not to whom
+ * they ignore, not with private chat off, and with it on friends only to whom they have on their own list. An
+ * administrator sees everyone.
+ */
+const visibleTo = (viewer: Player, other: Player): boolean => {
+    if (viewer.rights === Rights.ADMIN) {
+        return true;
+    }
+    if (other.ignoreList.includes(nameOf(viewer))) {
+        return false;
+    }
+    switch (other.settings.privateChatMode) {
+        case PrivateChatMode.OFF:
+            return false;
+        case PrivateChatMode.FRIENDS:
+            return other.friendsList.includes(nameOf(viewer));
+        default:
+            return true;
+    }
+};
+
+/**
+ * Who is online, as each friends list shows it. Whatever changes how a player shows (logging in or out, their private
+ * chat, who is on their two lists) is told to everyone who has them as a friend, as Lost City's friend server does.
+ */
 export class PrivateMessaging {
+    /** Tells a player how one of their friends shows. */
+    private static tell(viewer: Player, friendName: string): void {
+        const friend = activeWorld.findPlayer(friendName);
+        viewer.outgoingPackets.updateFriendStatus(friendName, friend && visibleTo(viewer, friend) ? OUR_WORLD : OFFLINE);
+    }
+
+    /** Tells everyone who has the player as a friend how they show now. */
+    private static tellFollowers(player: Player): void {
+        const name = nameOf(player);
+        for (const follower of activeWorld.playerList) {
+            if (follower?.friendsList.includes(name)) {
+                PrivateMessaging.tell(follower, name);
+            }
+        }
+    }
+
     public static friendAdded(player: Player, friendName: string): void {
-        friendName = friendName.toLowerCase();
-        const friend = activeWorld?.findPlayer(friendName);
+        PrivateMessaging.tell(player, friendName.toLowerCase());
+        // With private chat on friends, the new friend may see the player from now on
+        PrivateMessaging.tellFollowers(player);
     }
 
-    public static friendRemoved(player: Player, friendName: string): void {
-        friendName = friendName.toLowerCase();
-        const playerPrivateChatMode = player.settings.privateChatMode;
-        const playerUsername = player.username.toLowerCase();
-        if (playerPrivateChatMode !== PrivateChatMode.PUBLIC) {
-            const friend = activeWorld?.findPlayer(friendName);
-            if (friend && friend.friendsList.indexOf(playerUsername) !== -1) {
-                // Friend being removed is currently online - update their friends list if they have this player added
-                friend.outgoingPackets.updateFriendStatus(player.username, 0);
-            }
-        }
+    /** A friend taken off the list, or a name put on or taken off the ignore list: who sees the player may have changed. */
+    public static listsChanged(player: Player): void {
+        PrivateMessaging.tellFollowers(player);
     }
 
-    /**
-     * Updates a specific player's entire friends list.
-     * @param player The player to update.
-     */
-    public static updateFriendsList(player: Player): void {
-        const friends = player.friendsList;
-        if (friends && friends.length !== 0) {
-            const onlineFriends = activeWorld.playerList.filter(p => p && friends.indexOf(p.username.toLowerCase()) !== -1);
-
-            friends.forEach(friendName => {
-                const friend = onlineFriends.find(p => p.username.toLowerCase() === friendName);
-                if (!friend || friend.settings.privateChatMode === PrivateChatMode.OFF) {
-                    player.outgoingPackets.updateFriendStatus(friendName, 0);
-                } else {
-                    if (friend.settings.privateChatMode === PrivateChatMode.PUBLIC) {
-                        player.outgoingPackets.updateFriendStatus(friendName, 1);
-                    } else {
-                        const otherPlayerFriendsList = friend.friendsList;
-                        player.outgoingPackets.updateFriendStatus(
-                            friendName,
-                            otherPlayerFriendsList.indexOf(player.username.toLowerCase()) !== -1 ? 1 : 0,
-                        );
-                    }
-                }
-            });
-        }
-    }
-
-    /**
-     * Called when the provided player logs in or changes their private chat mode.
-     * @param player The player logging in.
-     * @param updating If the friends list status is being updated or set initially.
-     */
-    public static playerPrivateChatModeChanged(player: Player, updating: boolean = true): void {
-        const playerName = player.username.toLowerCase();
-        const playerPrivateChatMode: PrivateChatMode = player.settings.privateChatMode;
-        const playerFriendsList = player.friendsList || [];
-
-        if (playerPrivateChatMode !== PrivateChatMode.OFF || updating) {
-            const otherPlayers = activeWorld.playerList.filter(p => p && p.friendsList.indexOf(playerName) !== -1);
-            if (otherPlayers && otherPlayers.length !== 0) {
-                otherPlayers.forEach(otherPlayer => {
-                    let worldId = playerPrivateChatMode === PrivateChatMode.OFF ? 0 : 1;
-
-                    if (playerPrivateChatMode === PrivateChatMode.FRIENDS) {
-                        if (playerFriendsList.findIndex(playerName => playerName === otherPlayer.username.toLowerCase()) === -1) {
-                            worldId = 0;
-                        }
-                    }
-
-                    otherPlayer.outgoingPackets.updateFriendStatus(player.username, worldId);
-                });
-            }
-        }
+    public static privateChatModeChanged(player: Player): void {
+        PrivateMessaging.tellFollowers(player);
     }
 
     public static playerLoggedIn(player: Player): void {
-        PrivateMessaging.playerPrivateChatModeChanged(player, false);
-        PrivateMessaging.updateFriendsList(player);
+        player.friendsList.forEach(friend => PrivateMessaging.tell(player, friend));
+        PrivateMessaging.tellFollowers(player);
+    }
+
+    /** However the player left: by the button, a lost connection or the server. They are out of the world by now. */
+    public static playerLoggedOut(player: Player): void {
+        PrivateMessaging.tellFollowers(player);
     }
 }

@@ -1,0 +1,188 @@
+[
+    {
+        "item": "rs:bones",
+        "spawn_x": 3209,
+        "spawn_y": 3740,
+        "respawn": 100
+    },
+    {
+        "item": "rs:iron_scimitar",
+        "spawn_x": 3214,
+        "spawn_y": 3730,
+        "respawn": 500
+    },
+    {
+        "item": "rs:bones_big",
+        "spawn_x": 3214,
+        "spawn_y": 3733,
+        "respawn": 50
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3216,
+        "spawn_y": 3741,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3216,
+        "spawn_y": 3748,
+        "respawn": 100
+    },
+    {
+        "item": "rs:skull",
+        "spawn_x": 3217,
+        "spawn_y": 3745,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3218,
+        "spawn_y": 3739,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3220,
+        "spawn_y": 3738,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3220,
+        "spawn_y": 3741,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones_big",
+        "spawn_x": 3220,
+        "spawn_y": 3746,
+        "respawn": 50
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3222,
+        "spawn_y": 3744,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3224,
+        "spawn_y": 3746,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3225,
+        "spawn_y": 3740,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones_big",
+        "spawn_x": 3226,
+        "spawn_y": 3745,
+        "respawn": 50
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3227,
+        "spawn_y": 3742,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3229,
+        "spawn_y": 3747,
+        "respawn": 100
+    },
+    {
+        "item": "rs:skull",
+        "spawn_x": 3233,
+        "spawn_y": 3740,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3236,
+        "spawn_y": 3749,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3242,
+        "spawn_y": 3741,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones_big",
+        "spawn_x": 3243,
+        "spawn_y": 3742,
+        "respawn": 50
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3247,
+        "spawn_y": 3740,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3247,
+        "spawn_y": 3743,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3249,
+        "spawn_y": 3744,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3251,
+        "spawn_y": 3736,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3251,
+        "spawn_y": 3749,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3252,
+        "spawn_y": 3738,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones_big",
+        "spawn_x": 3253,
+        "spawn_y": 3736,
+        "respawn": 50
+    },
+    {
+        "item": "rs:skull",
+        "spawn_x": 3256,
+        "spawn_y": 3744,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3257,
+        "spawn_y": 3743,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3259,
+        "spawn_y": 3735,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones_big",
+        "spawn_x": 3263,
+        "spawn_y": 3735,
+        "respawn": 50
+    }
+]

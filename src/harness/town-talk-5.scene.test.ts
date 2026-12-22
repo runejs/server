@@ -1,5 +1,6 @@
 import { findItem } from '@engine/config/config-handler';
 import type { Npc } from '@engine/world/actor/npc';
+import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { talkThrough } from './talk';
@@ -52,6 +53,20 @@ describe("the Blue Moon Inn's bartender", () => {
         expect(said).toContain('This world around us... is a computer game... called RuneScape.');
         expect(said).toContain("It's a sort of magic box thing, which can do all sorts of stuff.");
         expect(said).not.toContain('Old School RuneScape');
+    });
+
+    it('talks to a player who has walked up to him, not across the room', async () => {
+        self().interfaceState.closeAllSlots();
+        const { x, y, level } = bartender.position;
+        self().teleport(new Position(x - 7, y, level));
+        await time.advance(3);
+        const seen = (await player.look(10)).entities.find(entity => entity.type === 'npc' && entity.index === bartender.worldIndex)!;
+        await clickInView(player, time, seen.ref, 'Talk-to');
+        for (let tick = 0; tick < 15 && !self().interfaceState.widgetOpen('chatbox'); tick++) {
+            await time.advance(1);
+        }
+        expect(self().interfaceState.widgetOpen('chatbox')).toBe(true);
+        expect(self().position.distanceBetween(bartender.position)).toBe(1);
     });
 
     it('sells a beer for two coins', async () => {

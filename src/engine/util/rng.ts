@@ -45,6 +45,15 @@ export const seedRandom = (newSeed: number): void => {
 };
 
 /**
+ * Every roll the same from here on, for a test of one outcome: a seed only repeats an outcome for as long as nothing else
+ * in the world rolls, and one more NPC about is one more. Undone by `seedRandom` or `unseedRandom`.
+ */
+export const rollAlways = (roll: number): void => {
+    source = { next: () => roll };
+    seed = null;
+};
+
+/**
  * Restores the default, unseeded behaviour.
  */
 export const unseedRandom = (): void => {

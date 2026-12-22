@@ -90,7 +90,6 @@ export const AXES: readonly Axe[] = [
     { itemId: gameId('rs:bronze_axe'), level: 1, animationId: 879, speed: AXE_SPEED.BRONZE },
 ];
 
-const ALWAYS = { low: 256, high: 256 };
 const FALLS_EVERY_TIME = 1;
 const FALLS_ONE_IN_EIGHT = 1 / 8;
 
@@ -118,6 +117,7 @@ const NORMAL_TREES: ReadonlyArray<[number, number]> = [
     [3879, 3880],
     [3881, 3880],
     [3882, 3880],
+    [3883, 3884],
     [14308, 1342],
     [14309, 1342],
 ];
@@ -140,8 +140,6 @@ const DEAD_TREES: ReadonlyArray<[number, number]> = [
 ];
 
 const withStumps = (pairs: ReadonlyArray<[number, number]>): Map<number, number | null> => new Map(pairs);
-const noStump = (ids: readonly number[]): Map<number, number | null> => new Map(ids.map(id => [id, null] as [number, number | null]));
-
 export const TREES: readonly Tree[] = [
     {
         name: 'Tree',
@@ -217,17 +215,6 @@ export const TREES: readonly Tree[] = [
         chance: { low: 15, high: 47 },
         respawn: { low: 100, high: 150 },
         fallChance: FALLS_ONE_IN_EIGHT,
-    },
-    {
-        name: 'Dramen tree',
-        objects: noStump([1292]),
-        tool: 'axe',
-        logs: 'rs:dramen_branch',
-        level: 36,
-        experience: 0,
-        chance: ALWAYS,
-        respawn: { low: 0, high: 0 },
-        fallChance: 0,
     },
     {
         name: 'Maple tree',

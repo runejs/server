@@ -5,9 +5,8 @@ import { Mood } from '@plugins/quests/mesanim';
 /**
  * The keeper of the Ardougne Zoo (28). His talk is the OSRS wiki's Transcript:Zoo keeper (rev 14328781), which Lost
  * City 377's zoo_keeper.rs2 (377 work, by its own comment taken from OSRS) matches line for line but for "Where on
- * Gielinor did you get that scary looking Cyclops?!", which the script writes "on RuneScape". No 2006 source settles
- * it (research NS-38, marked): the transcript's word stands, by the plan's order. The moods are the script's. Not here:
- * his treasure trail challenge.
+ * RuneScape did you get that scary looking Cyclops?!", where the transcript has "on Gielinor". The moods are the
+ * script's. Not here: his treasure trail challenge.
  */
 const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     await dialogue(
@@ -32,7 +31,9 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
                         Mood.neutral,
                         `We get them from all over the place! The most exotic creatures have been brought back by explorers and sold to us.`,
                     ],
-                    player => [Mood.confused, `Where on Gielinor did you get that scary looking Cyclops?!`],
+                    // UNVERIFIED (NS-38): "RuneScape" is Lost City 377's word, OSRS has "Gielinor"; ruled as for Party Pete, whose
+                    // older sources have it. A screenshot or video of 2004-07 would settle it.
+                    player => [Mood.confused, `Where on RuneScape did you get that scary looking Cyclops?!`],
                     keeper => [Mood.laugh, `Yes he is scary looking!`],
                     keeper => [
                         Mood.sad,
@@ -46,5 +47,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
 
 export default {
     pluginId: 'rs:zoo_keeper',
-    hooks: [{ type: 'npc_interaction', npcs: 'rs:zoo_keeper', options: 'talk-to', walkTo: true, handler: talk }],
+    hooks: [
+        { type: 'npc_interaction', npcs: 'rs:zoo_keeper', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talk },
+    ],
 };

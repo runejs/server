@@ -60,6 +60,12 @@ describe('firemaking', () => {
         const sound = jest.spyOn(self().outgoingPackets, 'playSound');
         const message = jest.spyOn(self(), 'sendMessage');
         const roll = jest.spyOn(statRandom, 'statRandom');
+        const { skills } = self();
+        const addExp = skills.addExp.bind(skills);
+        const gained = jest.spyOn(skills, 'addExp').mockImplementation((skill, amount) => {
+            events.push([at(), 'xp', amount]);
+            addExp(skill, amount);
+        });
         anim.mockImplementation(function (this: unknown, id) {
             events.push([at(), 'anim', id]);
         });
@@ -89,13 +95,15 @@ describe('firemaking', () => {
             sound.mockRestore();
             message.mockRestore();
             roll.mockRestore();
+            gained.mockRestore();
         }
         const tickOf = (kind: string, what?: unknown) => events.find(([, k, w]) => k === kind && (what === undefined || w === what))?.[0];
         const attempt = tickOf('message', 'You attempt to light the logs.')!;
         expect(tickOf('anim', 733)).toBe(attempt);
         expect(tickOf('sound', 2599)).toBe(attempt);
         expect(tickOf('roll')).toBe(attempt + 3);
-        // The fire, its line and fire_lit a tick after the catch
+        // The fire, its line, fire_lit and the XP a tick after the catch
+        expect(tickOf('xp', 40)).toBe(attempt + 4);
         expect(tickOf('message', 'The fire catches and the logs begin to burn.')).toBe(attempt + 4);
         expect(tickOf('sound', 2596)).toBe(attempt + 4);
         expect(xp() - before).toBe(40);

@@ -1314,7 +1314,7 @@
                 "female_offset": 0
             }
         },
-        "examine": "A nurse's hat, but does it have healing powers?",
+        "examine": "A nurses hat, but does it have healing powers?",
         "tradable": false,
         "weight": 0.2,
         "equippable": true,
@@ -6812,7 +6812,7 @@
                 ]
             ]
         },
-        "examine": "The magical sword 'Silverlight', stained black.",
+        "examine": "The magical sword 'Silverlight', stained black with mushroom ink.",
         "tradable": false,
         "weight": 1.814,
         "groups": [
@@ -7030,7 +7030,7 @@
             ],
             "noted": true
         },
-        "examine": "A desert shirt stained black.",
+        "examine": "A desert shirt stained black with mushroom ink.",
         "tradable": true,
         "weight": 0.907,
         "equippable": true,
@@ -7107,7 +7107,7 @@
             ],
             "noted": true
         },
-        "examine": "A desert robe stained black.",
+        "examine": "A desert robe stained black with mushroom ink.",
         "tradable": true,
         "weight": 0.907,
         "equippable": true,
@@ -12058,7 +12058,7 @@
             },
             "noted": true
         },
-        "examine": "An apprentice level wand.",
+        "examine": "A apprentice level wand.",
         "tradable": true,
         "weight": 0.255,
         "equippable": true,

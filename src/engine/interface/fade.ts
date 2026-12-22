@@ -16,7 +16,7 @@ const BLACK = 317;
  */
 export const fadeOut = async (player: Player, ticksPerStep: number = 1): Promise<void> => {
     for (const step of [...FADE_STEPS, BLACK]) {
-        player.interfaceState.openScreenOverlayWidget(step);
+        player.interfaceState.coverScreen(step);
         await activeWorld.ticks(ticksPerStep);
     }
 };
@@ -26,10 +26,10 @@ export const fadeOut = async (player: Player, ticksPerStep: number = 1): Promise
  */
 export const fadeIn = async (player: Player, ticksPerStep: number = 1): Promise<void> => {
     for (const step of [...FADE_STEPS].reverse()) {
-        player.interfaceState.openScreenOverlayWidget(step);
+        player.interfaceState.coverScreen(step);
         await activeWorld.ticks(ticksPerStep);
     }
-    player.interfaceState.closeScreenOverlayWidget();
+    player.interfaceState.uncoverScreen();
 };
 
 /**
@@ -38,8 +38,8 @@ export const fadeIn = async (player: Player, ticksPerStep: number = 1): Promise<
  */
 export const setDarkness = (player: Player, level: 0 | 1 | 2 | 3 | 4): void => {
     if (level === 0) {
-        player.interfaceState.closeScreenOverlayWidget();
+        player.interfaceState.uncoverScreen();
         return;
     }
-    player.interfaceState.openScreenOverlayWidget([...FADE_STEPS, BLACK][level - 1]);
+    player.interfaceState.coverScreen([...FADE_STEPS, BLACK][level - 1]);
 };

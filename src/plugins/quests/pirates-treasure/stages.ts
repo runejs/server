@@ -39,6 +39,8 @@ export const SPADE = 'rs:spade';
 export const COINS = 'rs:coins';
 export const GOLD_RING = 'rs:gold_ring';
 export const EMERALD = 'rs:emerald';
+/** One-Eyed Hector's casket, the 22 May 2006 rework's treasure (item 7956). */
+export const CASKET = 'rs:casket:7956';
 
 /** Luthas's pay for a full crate. */
 export const CRATE_PAY = 30;
@@ -104,18 +106,6 @@ export const carries = (player: Player, itemKey: string): boolean => player.inve
 
 /** How many of an item the player carries. */
 export const carried = (player: Player, itemKey: string): number => player.inventory.amount(gameId(itemKey));
-
-/** How long an item that did not fit the inventory lies on the ground for its owner. */
-const DROPPED_TICKS = 300;
-
-/** Gives an item, or puts it on the ground under the player for them when the inventory is full (inv_add's overflow). */
-export const giveOrDrop = (player: Player, itemKey: string, amount = 1): void => {
-    const itemId = gameId(itemKey);
-    if (player.giveItem({ itemId, amount })) {
-        return;
-    }
-    player.instance.spawnWorldItem({ itemId, amount }, player.position.copy(), { owner: player, expires: DROPPED_TICKS });
-};
 
 /** RuneScript's distance: the most tiles apart on either axis. */
 export const tilesApart = (a: { x: number; y: number }, b: { x: number; y: number }): number =>

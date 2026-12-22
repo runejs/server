@@ -22,6 +22,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     const bowl = has(player, 'rs:fishbowl:6669') ? 'seaweed' : has(player, 'rs:fishbowl:6668') ? 'water' : null;
     let next: 'shop' | 'net' | null = null;
 
+    // UNVERIFIED (NS-36): no source has a face for any of the fishbowl talk; it is all neutral. A recording would settle it.
     const fishForBowl = [
         player => [Mood.neutral, `Can I get a fish for this bowl?`],
         ...(bowl === 'seaweed'
@@ -87,5 +88,5 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
 
 export default {
     pluginId: 'rs:harry',
-    hooks: [{ type: 'npc_interaction', npcs: 'rs:harry', options: 'talk-to', walkTo: true, handler: talk }],
+    hooks: [{ type: 'npc_interaction', npcs: 'rs:harry', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talk }],
 };

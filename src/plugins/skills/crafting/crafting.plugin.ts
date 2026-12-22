@@ -1,5 +1,6 @@
 import type { ItemOnItemAction, ItemOnItemActionHook } from '@engine/action/pipe/item-on-item.action';
 import type { ItemOnObjectAction } from '@engine/action/pipe/item-on-object.action';
+import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
 import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
@@ -171,11 +172,16 @@ const onWheel = async ({ player, item }: ItemOnObjectAction): Promise<void> => {
     });
 };
 
+type Pottery = (typeof data.pottery)[number];
+
+/** Ticks from one piece out of the oven to the next going in (recorded, OSRS cap1757 t8444/8445). */
+const NEXT_PIECE_TICKS = 1;
+
 /** An unfired piece in a pottery oven: it hardens, then comes out whole or cracked (2004Scape's stat_random(180, 800)). */
-const inOven = async ({ player, item }: ItemOnObjectAction): Promise<void> => {
-    const piece = data.pottery.find(each => gameId(each.unfired) === item.itemId);
-    if (!piece) {
-        return;
+const fire = async (player: Player, piece: Pottery): Promise<boolean> => {
+    const unfired = gameId(piece.unfired);
+    if (!player.inventory.has(unfired)) {
+        return false;
     }
     const name = nameOf(piece.fired);
     player.sendMessage(`You put the ${name} in the oven.`);
@@ -186,15 +192,57 @@ const inOven = async ({ player, item }: ItemOnObjectAction): Promise<void> => {
         player.sendMessage(`The ${name} hardens in the oven.`);
         await wait(player, 3);
     } catch {
-        return;
+        return false;
     }
-    player.removeFirstItem(item.itemId);
+    if (player.removeFirstItem(unfired) === -1) {
+        return false;
+    }
     if (statRandom(level(player), data.oven.low, data.oven.high)) {
         player.giveItem(piece.fired);
         player.skills.addExp('crafting', piece.fireXp);
         player.sendMessage(`You remove the ${name} from the oven.`);
     } else {
         player.sendMessage(`The ${name} cracks in the oven.`);
+    }
+    return true;
+};
+
+const inOven = async ({ player, item }: ItemOnObjectAction): Promise<void> => {
+    const piece = data.pottery.find(each => gameId(each.unfired) === item.itemId);
+    if (piece) {
+        await fire(player, piece);
+    }
+};
+
+/**
+ * The oven's own "Fire": which piece and how many, then one after another (OSRS cap1757 t8435-8451).
+ *
+ * UNVERIFIED (CR-3): that 2006 asked with the potter's wheel's chatbox, "What would you like to make?"; OSRS's box of its
+ * own, "What would you like to fire in the oven?", is not in the 435 cache. A 2006 video of an oven clicked would settle it.
+ */
+const fireOption = async ({ player }: ObjectInteractionAction): Promise<void> => {
+    let chosen: { itemId: number; amount: number };
+    try {
+        chosen = await itemSelectionDialogue(
+            player,
+            'MAKING',
+            data.pottery.map(piece => ({ itemId: gameId(piece.unfired), itemName: nameOf(piece.fired) })),
+        );
+    } catch {
+        return;
+    }
+    const piece = data.pottery.find(each => gameId(each.unfired) === chosen.itemId)!;
+    for (let fired = 0; fired < chosen.amount; fired++) {
+        if (!(await fire(player, piece))) {
+            return;
+        }
+        if (fired + 1 < chosen.amount) {
+            try {
+                await wait(player, NEXT_PIECE_TICKS);
+            } catch {
+                return;
+            }
+        }
     }
 };
 
@@ -240,6 +288,7 @@ export default {
                 ({ type: 'item_on_item', items: [pair('rs:clay', water)], handler: softenClay(water, emptied) }) as ItemOnItemActionHook,
         ),
         { type: 'item_on_object', objectIds: data.wheels, itemIds: ['rs:soft_clay', 'rs:clay'], walkTo: true, handler: onWheel },
+        { type: 'object_interaction', objectIds: data.ovens, options: ['fire'], walkTo: true, handler: fireOption },
         { type: 'item_on_object', objectIds: data.ovens, itemIds: data.pottery.map(piece => piece.unfired), walkTo: true, handler: inOven },
     ],
 } as ContentPlugin;

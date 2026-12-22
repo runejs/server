@@ -127,7 +127,7 @@ describe('getting to the Mage Arena', () => {
     it('is held at the lever by a Tele Block', async () => {
         teleblock(self(), self());
         const seen = await pull(3090, 3956, 8);
-        expect(messages(seen)).toContain('A magical force stops you from teleporting.');
+        expect(messages(seen)).toContain('A teleport block has been cast on you.');
         expect(messages(seen)).not.toContain('You pull the lever...');
         expect(at()).toEqual({ x: 3090, y: 3956, level: 0 });
         delete self().savedMetadata.teleblock;

@@ -1,0 +1,16 @@
+[
+    {
+        "npc": "rs:cart_conductor:2183",
+        "spawn_x": 2906,
+        "spawn_y": 10171,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cart_conductor:2409",
+        "spawn_x": 2922,
+        "spawn_y": 10166,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

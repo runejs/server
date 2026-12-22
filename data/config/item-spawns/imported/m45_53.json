@@ -1,0 +1,45 @@
+[
+    {
+        "item": "rs:cup_of_tea:1978",
+        "spawn_x": 2886,
+        "spawn_y": 3412,
+        "respawn": 100
+    },
+    {
+        "item": "rs:king_worm",
+        "spawn_x": 2896,
+        "spawn_y": 3414,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_toad",
+        "spawn_x": 2903,
+        "spawn_y": 3400,
+        "respawn": 100
+    },
+    {
+        "item": "rs:cup_of_tea:1978",
+        "spawn_x": 2903,
+        "spawn_y": 3441,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_toad",
+        "spawn_x": 2907,
+        "spawn_y": 3394,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_toad",
+        "spawn_x": 2908,
+        "spawn_y": 3410,
+        "respawn": 100
+    },
+    {
+        "item": "rs:shortbow",
+        "spawn_x": 2914,
+        "spawn_y": 3439,
+        "spawn_level": 1,
+        "respawn": 200
+    }
+]

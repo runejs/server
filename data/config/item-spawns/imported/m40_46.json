@@ -1,0 +1,56 @@
+[
+    {
+        "item": "rs:doogle_leaves",
+        "spawn_x": 2560,
+        "spawn_y": 2971,
+        "respawn": 100
+    },
+    {
+        "item": "rs:doogle_leaves",
+        "spawn_x": 2562,
+        "spawn_y": 2973,
+        "respawn": 100
+    },
+    {
+        "item": "rs:doogle_leaves",
+        "spawn_x": 2563,
+        "spawn_y": 2971,
+        "respawn": 100
+    },
+    {
+        "item": "rs:doogle_leaves",
+        "spawn_x": 2565,
+        "spawn_y": 2972,
+        "respawn": 100
+    },
+    {
+        "item": "rs:tomato",
+        "spawn_x": 2584,
+        "spawn_y": 2966,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2601,
+        "spawn_y": 2959,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2603,
+        "spawn_y": 2964,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2603,
+        "spawn_y": 2968,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2607,
+        "spawn_y": 2964,
+        "respawn": 100
+    }
+]

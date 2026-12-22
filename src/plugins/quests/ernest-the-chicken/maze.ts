@@ -15,6 +15,7 @@ import { LEVERS, LEVER_IDS, QUEST_ID, doorOpens, isDown, leversOf, setLevers } f
  * doors facing west (rotation 0), south to north for those facing south (3).
  */
 
+/** UNVERIFIED (MR-14): Lost City 377's. The cache has an `ernest_clunk` (1565), which may be the maze's; a recording would settle it. */
 const LEVER_SOUND = 'rs:sound/lever';
 const LOCKED_SOUND = 'rs:sound/locked';
 const DOOR_OPEN_SOUND = 'rs:sound/door_open';

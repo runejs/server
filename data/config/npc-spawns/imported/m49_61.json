@@ -1,0 +1,100 @@
+[
+    {
+        "npc": "rs:hellhound",
+        "spawn_x": 3175,
+        "spawn_y": 3906,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hellhound",
+        "spawn_x": 3178,
+        "spawn_y": 3929,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hellhound",
+        "spawn_x": 3186,
+        "spawn_y": 3913,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:magic_axe",
+        "spawn_x": 3187,
+        "spawn_y": 3959,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:magic_axe",
+        "spawn_x": 3188,
+        "spawn_y": 3961,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:magic_axe",
+        "spawn_x": 3189,
+        "spawn_y": 3960,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:magic_axe",
+        "spawn_x": 3190,
+        "spawn_y": 3959,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:magic_axe",
+        "spawn_x": 3191,
+        "spawn_y": 3959,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:magic_axe",
+        "spawn_x": 3191,
+        "spawn_y": 3961,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:magic_axe",
+        "spawn_x": 3192,
+        "spawn_y": 3960,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hellhound",
+        "spawn_x": 3193,
+        "spawn_y": 3926,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:magic_axe",
+        "spawn_x": 3193,
+        "spawn_y": 3958,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:magic_axe",
+        "spawn_x": 3194,
+        "spawn_y": 3960,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hellhound",
+        "spawn_x": 3195,
+        "spawn_y": 3915,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    }
+]

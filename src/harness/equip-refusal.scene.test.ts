@@ -3,14 +3,18 @@ import type { Observation } from './clock';
 import { Scene } from './scene';
 
 /**
- * Wearing an item below its level is refused with OSRS's recorded line (plans/server/review/combat-slayer-monsters.md
- * SM-ITM-REQ-2: "You need a Slayer level of 60 to use that item.", r227 #75), its pattern for every skill: "an" before
- * a skill that starts with a vowel.
+ * Wearing an item below its level is refused with the recorded lines: a Slayer item with one of its own, any other with two
+ * (level-refusal.ts).
  */
 describe.each([
-    ['a nose peg at Slayer 1', 'rs:nose_peg', 'Wear', 'You need a Slayer level of 60 to use that item.'],
-    ['a rune scimitar at Attack 1', 'rs:rune_scimitar', 'Wield', 'You need an Attack level of 40 to use that item.'],
-])('%s', (_name, key, option, line) => {
+    ['a nose peg at Slayer 1', 'rs:nose_peg', 'Wear', ['You need a Slayer level of 60 to use that item.']],
+    [
+        'a rune scimitar at Attack 1',
+        'rs:rune_scimitar',
+        'Wield',
+        ['You are not a high enough level to use this item.', 'You need to have an attack level of 40.'],
+    ],
+])('%s', (_name, key, option, lines) => {
     let scene: Scene;
     let said: string[];
 
@@ -29,7 +33,7 @@ describe.each([
         await scene.destroy();
     });
 
-    it('is refused with the recorded line', () => {
-        expect(said).toContain(line);
+    it('is refused with the recorded lines, and no other', () => {
+        expect(said).toEqual(lines);
     });
 });

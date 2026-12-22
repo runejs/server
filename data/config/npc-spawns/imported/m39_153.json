@@ -1,0 +1,114 @@
+[
+    {
+        "npc": "rs:moss_giant:1681",
+        "spawn_x": 2528,
+        "spawn_y": 9843,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 2529,
+        "spawn_y": 9841,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 2530,
+        "spawn_y": 9846,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie",
+        "spawn_x": 2533,
+        "spawn_y": 9842,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton",
+        "spawn_x": 2538,
+        "spawn_y": 9816,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 2540,
+        "spawn_y": 9813,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie",
+        "spawn_x": 2540,
+        "spawn_y": 9823,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie",
+        "spawn_x": 2540,
+        "spawn_y": 9843,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:moss_giant:1681",
+        "spawn_x": 2541,
+        "spawn_y": 9845,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:moss_giant:1681",
+        "spawn_x": 2542,
+        "spawn_y": 9819,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:75",
+        "spawn_x": 2542,
+        "spawn_y": 9840,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2543,
+        "spawn_y": 9813,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 2543,
+        "spawn_y": 9847,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 2545,
+        "spawn_y": 9822,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:75",
+        "spawn_x": 2546,
+        "spawn_y": 9817,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:75",
+        "spawn_x": 2546,
+        "spawn_y": 9842,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    }
+]

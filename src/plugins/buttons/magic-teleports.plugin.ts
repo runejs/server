@@ -14,6 +14,7 @@ import { soundIds } from '@engine/world/config/sound-ids';
 import type { TravelLocation } from '@engine/world/config/travel-locations';
 import { Position } from '@engine/world/position';
 import { wildernessLevel } from '@plugins/combat/core/areas';
+import { depart, onDeparture } from '@plugins/combat/core/departure';
 import { type CombatSpell, canCast, consumeRunes } from '@plugins/combat/core/spells';
 import { teleportBlocked } from '@plugins/combat/core/teleblock';
 import { openHouse } from '@plugins/skills/construction/house';
@@ -218,28 +219,34 @@ const BANANA_TELEPORTS: number[] = [Teleports.Ape_atoll];
 const ARRIVE_AT = 3;
 const ARRIVE_HOUSE_AT = 4;
 
+/** Karamjan rum, broken by a teleport's landing. */
+const KARAMJAN_RUM = 'rs:karamjan_rum';
+
 /**
- * The home teleport's stages, by the tick each begins on, and the tick the player leaves. Until then a player
- * who walks off or starts something else interrupts it.
+ * The home teleport's stages, by the tick after the click each shows on, and the tick the player leaves: the ten complete
+ * casts recorded are alike to the tick. Until then a player who walks off or starts something else interrupts it.
  */
-const HOME_TELEPORT_STAGES: { at: number; animation: number; graphic: number; sound?: number }[] = [
-    { at: 0, animation: animationIds.homeTeleportDraw, graphic: gfxIds.homeTeleportDraw, sound: soundIds.homeTeleportDraw },
-    { at: 7, animation: animationIds.homeTeleportSit, graphic: gfxIds.homeTeleportFullDrawnCircle, sound: soundIds.homeTeleportSit },
+const HOME_TELEPORT_STAGES: { at: number; animation: number; graphic?: number; height?: number; sound?: number }[] = [
+    { at: 1, animation: animationIds.homeTeleportDraw, graphic: gfxIds.homeTeleportDraw, sound: soundIds.homeTeleportDraw },
+    { at: 7, animation: animationIds.homeTeleportSit, sound: soundIds.homeTeleportSit },
     {
-        at: 12,
+        at: 13,
         animation: animationIds.homeTeleportPullOutAndReadBook,
         graphic: gfxIds.homeTeleportPullOutBook,
         sound: soundIds.homeTeleportPullOutBook,
     },
     {
-        at: 16,
+        at: 17,
         animation: animationIds.homeTeleportReadBookAndGlowCircle,
         graphic: gfxIds.homeTeleportCircleGlow,
+        height: -10,
         sound: soundIds.homeTeleportCircleGlowAndTeleport,
     },
-    { at: 20, animation: animationIds.homeTeleport, graphic: gfxIds.homeTeleport },
+    { at: 21, animation: animationIds.homeTeleport, graphic: gfxIds.homeTeleport },
 ];
-const HOME_TELEPORT_TICKS = 22;
+const HOME_TELEPORT_TICKS = 24;
+/** Its sounds are heard this many tiles around (45 of 45 recorded). */
+const HOME_TELEPORT_SOUND_RADIUS = 4;
 
 const insufficient = 'You do not have enough runes to cast this spell.';
 const alreadyTeleporting = 'You are already teleporting.';
@@ -331,7 +338,18 @@ const homeTeleport = async (player: Player): Promise<void> => {
     const attacked = new Promise<never>((_, reject) => homeTeleportBreakers.set(player, () => reject(new Error('attacked'))));
     attacked.catch(() => undefined);
     const wait = (ticks: number): Promise<void> => Promise.race([player.tickQueue.requestTicks({ ticks, type: QueueType.WEAK }), attacked]);
+    let replaced = false;
+    const unwatch = onDeparture(player, () => {
+        replaced = true;
+        homeTeleportBreakers.get(player)?.();
+    });
+    const stand = () => {
+        player.stopAnimation();
+        player.stopGraphics();
+    };
     try {
+        stand();
+        // Counted from the tick the click is played in, as the queue counts a wait asked by a click
         let tick = 0;
         for (const stage of HOME_TELEPORT_STAGES) {
             if (stage.at > tick) {
@@ -339,21 +357,35 @@ const homeTeleport = async (player: Player): Promise<void> => {
                 tick = stage.at;
             }
             player.playAnimation(stage.animation);
-            player.playGraphics({ id: stage.graphic, delay: 0, height: 0 });
+            if (stage.graphic !== undefined) {
+                player.playGraphics({ id: stage.graphic, delay: 0, height: stage.height ?? 0 });
+            }
             if (stage.sound !== undefined) {
-                player.outgoingPackets.playSound(stage.sound);
+                activeWorld.playLocationSound(
+                    player.position,
+                    player.instance.instanceId,
+                    stage.sound,
+                    1,
+                    HOME_TELEPORT_SOUND_RADIUS,
+                    HOME_TELEPORT_SOUND_RADIUS,
+                );
             }
         }
         await wait(HOME_TELEPORT_TICKS - tick);
     } catch {
-        player.stopAnimation();
+        // Another teleport cast over it goes on with its own animation
+        if (!replaced) {
+            stand();
+        }
         return;
     } finally {
+        unwatch();
         homeTeleporting.delete(player);
         homeTeleportBreakers.delete(player);
     }
 
     player.teleport(TeleportLocations[Teleports.Home]);
+    stand();
     player.savedMetadata[HOME_TELEPORT_CAST_AT] = Date.now();
 };
 
@@ -405,11 +437,14 @@ const castTeleport = async (player: Player, spell: Teleports): Promise<void> => 
     player.outgoingPackets.playSound(soundIds.teleport);
     player.playGraphics({ id: gfxIds.teleport, delay: 0, height: 100 });
 
+    const arrived = depart(player);
     try {
         // Counted from the tick the click is played in, in which the animation shows
         await player.delayManager.scriptDelay((spell === Teleports.House ? ARRIVE_HOUSE_AT : ARRIVE_AT) - 1);
     } catch {
         return;
+    } finally {
+        arrived();
     }
 
     player.playAnimation(animationIds.reset);
@@ -421,6 +456,21 @@ const castTeleport = async (player: Player, spell: Teleports): Promise<void> => 
     }
 
     player.teleport(TeleportLocations[spell]);
+    landedSafely(player);
+};
+
+/**
+ * What a teleport spell's landing does to what the player carries, as 2004scape's and Lost City's p_telejump_safe:
+ * Karamjan rum does not survive the crossing, which is why Pirate's Treasure has it smuggled off Karamja in a crate.
+ */
+const landedSafely = (player: Player): void => {
+    const rum = player.inventory.findAll(gameId(KARAMJAN_RUM)).length;
+    if (rum > 0) {
+        for (let i = 0; i < rum; i++) {
+            player.inventory.removeFirst(KARAMJAN_RUM);
+        }
+        player.sendMessage('Your Karamjan rum gets broken and spilled.');
+    }
 };
 
 export default {

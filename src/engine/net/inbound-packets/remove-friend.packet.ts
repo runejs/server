@@ -13,6 +13,6 @@ export default {
         }
 
         player.removeFriend(friendName);
-        PrivateMessaging.friendRemoved(player, friendName);
+        PrivateMessaging.listsChanged(player);
     },
 };

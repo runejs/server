@@ -1,11 +1,10 @@
 import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { gameId } from '@engine/config/item-keys';
-import { activeWorld } from '@engine/world';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
-import type { WorldInstance } from '@engine/world/instances';
-import type { LandscapeObject } from '@runejs/filestore';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { showStage } from '@plugins/objects/staged-object';
 import {
     BANANA,
     CRATE_SIZE,
@@ -16,7 +15,6 @@ import {
     PICKUP_TABLE,
     Stage,
     carried,
-    giveOrDrop,
     stageOf,
     stateOf,
     updateState,
@@ -119,6 +117,7 @@ export const fillCrate: objectInteractionActionHandler = ({ player }) => {
         return;
     }
     if (!player.inventory.has(BANANA)) {
+        // UNVERIFIED (CQ-16): what Fill says without bananas; the game's usual answer.
         player.sendMessage('Nothing interesting happens.');
         return;
     }
@@ -130,17 +129,6 @@ const REGROW_TICKS = 500;
 
 /** Each tree's next stage as a banana is picked: full, four, three, two, one, bare. */
 const NEXT_STAGE: Record<number, number> = { 2073: 2074, 2074: 2075, 2075: 2076, 2076: 2077, 2077: 2078 };
-
-/** A tree picked from: the map's own tree, the stage shown in its place, and the latest pick (for the regrowth). */
-interface PickedTree {
-    original: LandscapeObject;
-    shown: LandscapeObject;
-    pick: number;
-}
-
-const pickedTrees = new Map<string, PickedTree>();
-const treeKey = (instance: WorldInstance, object: LandscapeObject): string =>
-    `${instance.instanceId}:${object.x},${object.y},${object.level}`;
 
 /**
  * A banana picked from a tree, for everyone (2004scape's oploc1,_banana_tree): the tree shows a banana fewer, and
@@ -155,29 +143,8 @@ export const pickBanana: objectInteractionActionHandler = ({ player, object }) =
     if (next === undefined) {
         return;
     }
-    const instance = player.instance;
-    const key = treeKey(instance, object);
-    const picked = pickedTrees.get(key);
-    if (picked) {
-        instance.despawnGameObject(picked.shown);
-    } else {
-        instance.hideGameObject(object);
-    }
-    const original = picked?.original ?? object;
-    const shown = { ...original, objectId: next } as LandscapeObject;
-    instance.spawnGameObject(shown);
-    const pick = (picked?.pick ?? 0) + 1;
-    pickedTrees.set(key, { original, shown, pick });
-    void activeWorld.ticks(REGROW_TICKS).then(() => {
-        const tree = pickedTrees.get(key);
-        if (tree?.pick !== pick) {
-            return;
-        }
-        pickedTrees.delete(key);
-        instance.despawnGameObject(tree.shown);
-        instance.showGameObject(tree.original);
-    });
-    giveOrDrop(player, BANANA);
+    void showStage(player.instance, object, next, REGROW_TICKS);
+    giveOrDrop(player, { itemId: gameId(BANANA), amount: 1 });
     player.sendMessage('You pick a banana.');
     player.playSound(PICK);
 };

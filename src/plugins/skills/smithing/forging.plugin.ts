@@ -21,7 +21,6 @@ import {
     smithables,
 } from '@plugins/skills/smithing/forging-constants';
 import type { Smithable } from '@plugins/skills/smithing/forging-types';
-import { waitFromScript } from '@plugins/skills/smithing/script-wait';
 
 /** `human_smithing`, and the anvil_4 synth Lost City 377 plays with it (the 435's seqs carry no frame sounds). */
 export const HAMMER_ANIMATION = 898;
@@ -70,10 +69,7 @@ export const forge = async (player: Player, smithable: Smithable, amount: number
     swing(player);
     for (let forged = 0; forged < amount; forged++) {
         try {
-            // The first item's wait counts from the tick the link was played in
-            await (forged === 0
-                ? waitFromScript(player, FORGE_FIRST_TICKS)
-                : player.tickQueue.requestTicks({ ticks: FORGE_CYCLE_TICKS, type: QueueType.WEAK }));
+            await player.tickQueue.requestTicks({ ticks: forged === 0 ? FORGE_FIRST_TICKS : FORGE_CYCLE_TICKS, type: QueueType.WEAK });
         } catch {
             return;
         }

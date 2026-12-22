@@ -1,0 +1,16 @@
+[
+    {
+        "item": "rs:cosmic_rune",
+        "amount": 3,
+        "spawn_x": 2947,
+        "spawn_y": 3898,
+        "respawn": 200
+    },
+    {
+        "item": "rs:water_rune",
+        "amount": 5,
+        "spawn_x": 2960,
+        "spawn_y": 3899,
+        "respawn": 100
+    }
+]

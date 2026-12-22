@@ -1,0 +1,14 @@
+[
+    {
+        "item": "rs:herring",
+        "spawn_x": 2563,
+        "spawn_y": 9511,
+        "respawn": 100
+    },
+    {
+        "item": "rs:knife",
+        "spawn_x": 2567,
+        "spawn_y": 9526,
+        "respawn": 100
+    }
+]

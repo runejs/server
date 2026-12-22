@@ -960,7 +960,7 @@
                 }
             ]
         },
-        "examine": "Can only be fired from yew, magic, dark or twisted bows.",
+        "examine": "Can only be fired with yew or magic bows.",
         "tradable": false,
         "weight": 0,
         "equippable": true,
@@ -1230,7 +1230,7 @@
                 ]
             ]
         },
-        "examine": "An amulet made by Lucien.",
+        "examine": "The amulet that Lucien gave you.",
         "tradable": false,
         "weight": 0.01,
         "equippable": true,
@@ -1307,7 +1307,7 @@
                 ]
             ]
         },
-        "examine": "Worn by followers of Armadyl.",
+        "examine": "Yet another amulet.",
         "tradable": false,
         "weight": 0.01,
         "equippable": true,

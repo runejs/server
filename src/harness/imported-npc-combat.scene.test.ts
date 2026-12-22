@@ -1,4 +1,6 @@
 import { findItem } from '@engine/config/config-handler';
+import { rollAlways } from '@engine/util/rng';
+import { SPELL, flightCycles, flightTicks } from '@plugins/combat/core/projectiles';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -206,7 +208,6 @@ describe.each([
     ['a Defiler', 'rs:defiler', 3920, 99],
     // Not aggressive: the player strikes first, and it fights back
     ['a pyrefiend', 'rs:pyrefiend', 1582, 99, 'Pyrefiend'],
-    ['a fire wizard', 'rs:fire_wizard', 1162, 99, 'Fire Wizard'],
     // r231: a ranged blow from beside the player, nothing flying
     ['a dust devil', 'rs:dust_devil', 1557, 99, 'Dust devil'],
     // Section 3f: the death spawn and gorak set upon a player; the icefiend and the tortoise's riders are struck first
@@ -248,6 +249,48 @@ describe.each([
     it('attacks with its recorded attack, and it lands', () => {
         expect(npcAnimations(seen)).toContain(attack);
         expect(seen.some(observation => observation.type === 'self.hit')).toBe(true);
+    });
+});
+
+/**
+ * The Fire Wizard's Fire Strike (1162, max 4), struck first as it is not aggressive. Its spell lands or splashes by the
+ * dice, so they are fixed: each roll comes out half-way. At Defence 1 the wizard's roll is then the higher, for 2 of its 4;
+ * at 99 the player's is.
+ */
+describe.each([
+    ['lands on a player with Defence 1, for 2', 1, 101, [2]],
+    ['splashes on a player with Defence 99, and shows no hit', 99, 85, []],
+])("a fire wizard's Fire Strike", (outcome, defence, graphic, hits) => {
+    const CAST = 1162;
+    let scene: Scene;
+    let castAt = -1;
+    let seen: Observation[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 149 });
+        scene.placePlayer({ at: AT, skills: { defence, hitpoints: 99 } });
+        await scene.spawnNpc('rs:fire_wizard', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
+        const { player, time } = await scene.begin();
+        rollAlways(0.5);
+        const wizard = (await player.look(3)).entities.find(entity => entity.type === 'npc' && entity.name === 'Fire Wizard')!;
+        await player.click(wizard.ref, 'Attack');
+        const cast = await time.until({ observation: 'npc.animation', where: { animation: CAST }, maxTicks: 20 });
+        castAt = Number(cast.observations.find(({ type, animation }) => type === 'npc.animation' && animation === CAST)?.tick ?? -1);
+        // One cast's flight, and not yet the next cast's
+        seen = [...cast.observations, ...(await time.advance(3)).observations];
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it(outcome, () => {
+        expect(castAt).toBeGreaterThan(0);
+        expect(seen.filter(({ type, id }) => type === 'self.graphic' && (id === 101 || id === 85)).map(({ id }) => id)).toEqual([graphic]);
+        const landed = seen.filter(({ type }) => type === 'self.hit');
+        expect(landed.map(({ damage }) => damage)).toEqual(hits);
+        // An NPC's spell lands after its flight's whole ticks (2004scape's npc_spell_success)
+        expect(landed.map(({ tick }) => Number(tick) - castAt)).toEqual(hits.map(() => flightTicks(flightCycles(SPELL, 1))));
     });
 });
 

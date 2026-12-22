@@ -1,0 +1,79 @@
+[
+    {
+        "npc": "rs:mountain_dwarf",
+        "spawn_x": 1862,
+        "spawn_y": 5345,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate_pete:3389",
+        "spawn_x": 1862,
+        "spawn_y": 5347,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:general_bentnoze:3392",
+        "spawn_x": 1862,
+        "spawn_y": 5349,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:general_wartface:3391",
+        "spawn_x": 1862,
+        "spawn_y": 5351,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:culinaromancer",
+        "spawn_x": 1863,
+        "spawn_y": 5317,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skrach_uglogwee",
+        "spawn_x": 1863,
+        "spawn_y": 5352,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:awowogei:3396",
+        "spawn_x": 1865,
+        "spawn_y": 5343,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sir_amik_varze:3395",
+        "spawn_x": 1865,
+        "spawn_y": 5345,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:evil_dave:3394",
+        "spawn_x": 1865,
+        "spawn_y": 5347,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lumbridge_guide:3393",
+        "spawn_x": 1865,
+        "spawn_y": 5349,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_3383",
+        "spawn_x": 1866,
+        "spawn_y": 5327,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

@@ -16,7 +16,8 @@
             "equipment_type": "two_handed",
             "requirements": {
                 "skills": {
-                    "attack": 50
+                    "attack": 50,
+                    "strength": 50
                 }
             },
             "offensive_bonuses": {

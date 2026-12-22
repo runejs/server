@@ -8,7 +8,8 @@ import { Mood } from '@plugins/quests/mesanim';
  * Swordshop) (rev 14306057) and Transcript:Shop assistant (Varrock Swordshop) (rev 14306056), the same: "Yes, please!"
  * opens the shop at once, and a "no" is answered "Come back if you need any.". Lost City 377's varrock_swordshop.rs2 is
  * 289's (a player line before the shop, no answer to the "no"). The moods are its; "Come back if you need any." has
- * none there and takes the happy face 2009scape gives it (community; research NS-27). Trade is the shops plugin's.
+ * none there and takes the neutral face OSRS recorded for both (recording 3219, research NS-27). Trade is the shops
+ * plugin's.
  */
 const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     let shop = false;
@@ -20,7 +21,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
                 `Yes, please!`,
                 [execute(() => (shop = true))],
                 `No, I'm okay for swords right now.`,
-                [player => [Mood.neutral, `No, I'm okay for swords right now.`], keeper => [Mood.happy, `Come back if you need any.`]],
+                [player => [Mood.neutral, `No, I'm okay for swords right now.`], keeper => [Mood.neutral, `Come back if you need any.`]],
             ],
         ],
     );
@@ -32,6 +33,14 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
 export default {
     pluginId: 'rs:varrock_sword_shop',
     hooks: [
-        { type: 'npc_interaction', npcs: ['rs:shop_keeper:551', 'rs:shop_assistant:552'], options: 'talk-to', walkTo: true, handler: talk },
+        {
+            type: 'npc_interaction',
+            npcs: ['rs:shop_keeper:551', 'rs:shop_assistant:552'],
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talk,
+        },
     ],
 };

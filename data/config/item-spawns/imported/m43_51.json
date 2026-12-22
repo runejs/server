@@ -1,0 +1,38 @@
+[
+    {
+        "item": "rs:broken_glass:1469",
+        "spawn_x": 2765,
+        "spawn_y": 3278,
+        "respawn": 100
+    },
+    {
+        "item": "rs:broken_glass:1469",
+        "spawn_x": 2765,
+        "spawn_y": 3289,
+        "respawn": 100
+    },
+    {
+        "item": "rs:damp_sticks",
+        "spawn_x": 2784,
+        "spawn_y": 3289,
+        "respawn": 100
+    },
+    {
+        "item": "rs:rope",
+        "spawn_x": 2785,
+        "spawn_y": 3279,
+        "respawn": 100
+    },
+    {
+        "item": "rs:rope",
+        "spawn_x": 2787,
+        "spawn_y": 3286,
+        "respawn": 100
+    },
+    {
+        "item": "rs:rope",
+        "spawn_x": 2787,
+        "spawn_y": 3287,
+        "respawn": 100
+    }
+]

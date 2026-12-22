@@ -1,0 +1,204 @@
+[
+    {
+        "item": "rs:blue_dragon_scale",
+        "spawn_x": 2902,
+        "spawn_y": 9806,
+        "respawn": 30
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2904,
+        "spawn_y": 9826,
+        "respawn": 100
+    },
+    {
+        "item": "rs:blue_dragon_scale",
+        "spawn_x": 2905,
+        "spawn_y": 9801,
+        "respawn": 30
+    },
+    {
+        "item": "rs:blue_dragon_scale",
+        "spawn_x": 2906,
+        "spawn_y": 9796,
+        "respawn": 30
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2906,
+        "spawn_y": 9823,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2906,
+        "spawn_y": 9825,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 5,
+        "spawn_x": 2907,
+        "spawn_y": 9807,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2907,
+        "spawn_y": 9824,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2908,
+        "spawn_y": 9794,
+        "respawn": 100
+    },
+    {
+        "item": "rs:blue_dragon_scale",
+        "spawn_x": 2908,
+        "spawn_y": 9805,
+        "respawn": 30
+    },
+    {
+        "item": "rs:coins",
+        "spawn_x": 2909,
+        "spawn_y": 9800,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2910,
+        "spawn_y": 9797,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 8,
+        "spawn_x": 2910,
+        "spawn_y": 9803,
+        "respawn": 100
+    },
+    {
+        "item": "rs:blue_dragon_scale",
+        "spawn_x": 2910,
+        "spawn_y": 9809,
+        "respawn": 30
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2910,
+        "spawn_y": 9825,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 4,
+        "spawn_x": 2912,
+        "spawn_y": 9801,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 6,
+        "spawn_x": 2913,
+        "spawn_y": 9806,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2914,
+        "spawn_y": 9796,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "spawn_x": 2914,
+        "spawn_y": 9849,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2917,
+        "spawn_y": 9796,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "spawn_x": 2917,
+        "spawn_y": 9850,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "spawn_x": 2922,
+        "spawn_y": 9819,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2924,
+        "spawn_y": 9801,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2924,
+        "spawn_y": 9804,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2926,
+        "spawn_y": 9801,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2927,
+        "spawn_y": 9805,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2929,
+        "spawn_y": 9807,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2930,
+        "spawn_y": 9794,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2932,
+        "spawn_y": 9792,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "spawn_x": 2934,
+        "spawn_y": 9834,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2935,
+        "spawn_y": 9799,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2938,
+        "spawn_y": 9792,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2938,
+        "spawn_y": 9796,
+        "respawn": 100
+    }
+]
