@@ -1,6 +1,7 @@
+import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
 import type { NpcInteractionAction } from '@engine/action/pipe/npc-interaction.action';
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
-import { gameId } from '@engine/config/config-handler';
+import { findQuest, gameId } from '@engine/config/config-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { activeWorld } from '@engine/world';
 import { ambientOf } from '@engine/world/actor/ambient/runner';
@@ -80,6 +81,8 @@ const pickpocket = async ({ player, npc }: NpcInteractionAction): Promise<void> 
 type Stall = (typeof data.stalls)[number] & {
     /** What a robbed stall stands as, when it is not the usual bare one. */
     empty?: string;
+    /** The quest that makes one of the locals of the thief, whom alone the stall is there for. */
+    quest?: string;
 };
 const stalls = new Map<string, Stall>(data.stalls.map(stall => [stall.object, stall]));
 /** The bare market stall a robbed stall stands as until it is stocked again (2004Scape's `market`). */
@@ -100,10 +103,14 @@ const watcher = (player: Player, keys: string[], fighting: boolean): Npc | undef
             hasLineOfSight(npc.position, player.position, npc.size, 1, player.instance),
     ) ?? undefined;
 
+/** Whether a quest keeps the player from the stall. A quest that is not on the server yet keeps nobody from it. */
+const keptByQuest = (player: Player, { quest }: Stall): boolean =>
+    quest !== undefined && findQuest(quest) !== null && !questStageReached(questProgressOf(player, quest), 'complete');
+
 /** 2004Scape's attempt_steal_from_stall and steal_from_stall. */
 const stealFromStall = async ({ player, object }: ObjectInteractionAction): Promise<void> => {
     const stall = stalls.get(`rs:object/${object.objectId}`);
-    if (!stall) {
+    if (!stall || keptByQuest(player, stall)) {
         return;
     }
     // A guard who sees it stops the theft and goes for the thief; the stall's owner only stops it

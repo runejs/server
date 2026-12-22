@@ -700,6 +700,70 @@
             "stall": "seed stall",
             "what": null,
             "rememberedTicks": 1000
+        },
+        {
+            "___source": "Rellekka's three fish stalls (2 Nov 2004): the OSRS wiki's Fish stall, level, XP, loot and the owner's 15 minutes; its bare stall, 4276, is recorded (OSRS 1768), and so is the guard's cry.",
+            "___unverified": "UNVERIFIED (MF-36): the ticks it stands bare (the OSRS wiki before May 2024; 2006 guides disagree) and the lines (the recorded pattern of other thefts). A recording outside Leagues or a 2006 video would settle them. UNVERIFIED (MF-37): it is open to all while The Fremennik Trials is not on the server, and what it says to an outerlander once it is, is not known.",
+            "object": "rs:object/4277",
+            "empty": "rs:object/4276",
+            "quest": "rs:fremennik_trials",
+            "owner": "rs:fish_monger",
+            "guards": ["rs:market_guard"],
+            "level": 42,
+            "xp": 42.0,
+            "respawnTicks": 15,
+            "loot": [
+                {
+                    "item": "rs:raw_salmon",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 14,
+                    "message": "a raw salmon"
+                },
+                {
+                    "item": "rs:raw_tuna",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 5,
+                    "message": "a raw tuna"
+                },
+                {
+                    "item": "rs:raw_lobster",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 1,
+                    "message": "a raw lobster"
+                }
+            ],
+            "lootTotal": 20,
+            "stall": "fish stall",
+            "what": null,
+            "rememberedTicks": 1500
+        },
+        {
+            "___source": "Rellekka's two fur stalls (2 Nov 2004): the RuneScape wiki's Fur stall, level, XP and loot; the bare stall is the fish stall's.",
+            "___unverified": "UNVERIFIED (MF-36): the ticks it stands bare, the ticks the owner remembers and the lines are those of Ardougne's fur stall. A recording or a 2006 video would settle them. UNVERIFIED (MF-37): it is open to all while The Fremennik Trials is not on the server, and what it says to an outerlander once it is, is not known.",
+            "object": "rs:object/4278",
+            "empty": "rs:object/4276",
+            "quest": "rs:fremennik_trials",
+            "owner": "rs:fur_trader:1316",
+            "guards": ["rs:market_guard"],
+            "level": 35,
+            "xp": 36.0,
+            "respawnTicks": 32,
+            "loot": [
+                {
+                    "item": "rs:grey_wolf_fur",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 128,
+                    "message": "a piece of fur"
+                }
+            ],
+            "lootTotal": 128,
+            "stall": "fur stall",
+            "what": "some fur",
+            "rememberedTicks": 1000
         }
     ],
     "chests": [
@@ -986,7 +1050,7 @@
     "stallOwnerAlert": {
         "lines": ["You're the one who stole something from me!", "Guards guards!"],
         "range": 5,
-        "guards": ["rs:guard:2", "rs:knight:0", "rs:knight:1", "rs:paladin", "rs:hero", "rs:market_guard:2236"]
+        "guards": ["rs:guard:2", "rs:knight:0", "rs:knight:1", "rs:paladin", "rs:hero", "rs:market_guard:2236", "rs:market_guard"]
     },
     "workmen": {
         "___source": "The Digsite's workmen, 'Steal-from' (Lost City 377's digsite_workman.rs2; the OSRS wiki's Digsite workman: 25, 10.4 XP, a hit of 1, the loot out of 11). Timing, the two lines of a success, sounds and that he does not swing back: recorded, OSRS cap90. The animal skull (3 in 11) belongs to The Dig Site, which is not built: until then those three are coins, as after the quest.",
