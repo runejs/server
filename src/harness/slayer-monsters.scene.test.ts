@@ -218,7 +218,7 @@ describe('Slayer monsters', () => {
         expect(Math.max(...shielded)).toBeLessThanOrEqual(10);
         // Its impact with every breath, and with no iceball
         expect(graphics.mock.calls.filter(([graphic]) => typeof graphic === 'object' && graphic.id === 502)).toHaveLength(32);
-        expect(freeze).toHaveBeenCalledWith(11);
+        expect(freeze).toHaveBeenCalledWith(12);
         expect(freeze.mock.calls.length).toBeLessThan(20);
     });
 });

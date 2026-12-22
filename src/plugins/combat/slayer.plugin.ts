@@ -534,10 +534,12 @@ const nechryaelTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
  * 501 on the wyvern and 502 on the player that same tick, the damage a tick later, about as often as its bite, its tail
  * or its iceball. It takes up to 10 behind an elemental or a mind shield (recorded, evenly 0 to 10), 20 under Protect
  * from Magic; an anti-dragon shield or a potion does nothing (the OSRS wiki). Protect from Melee stops the damage, as it
- * did, wrongly, until 3 July 2007. Four of the 17 left the player unable to swing, shield and all, and the wiki has the
- * hold at 6.6 seconds.
+ * did, wrongly, until 3 July 2007. Four of the 17 left the player unable to swing, shield and all; nobody in that
+ * recording tried to walk. OSRS's later wyverns, with the same graphics, show the whole hold (91): from the tick after
+ * the breath, eleven ticks without a step or a swing, the first of each twelve ticks after it.
  *
- * UNVERIFIED (WY-1): one breath in four holds, from those four. UNVERIFIED (WY-2): 54 at most without protection,
+ * UNVERIFIED (WY-1): one breath in four holds, from those four, and that this wyvern's hold is on walking too, seen only
+ * on the later ones, whose lines ("You've been frozen!") are left out as OSRS's. UNVERIFIED (WY-2): 54 at most without protection,
  * 2009scape's; the wiki says "50+". UNVERIFIED (WY-3): its sound, the iceball's, which is recorded. A recording of a
  * wyvern breathing on the player who records would settle the first and the last.
  */
@@ -548,7 +550,8 @@ const BREATH_IMPACT = { id: 502, delay: 1, height: 0 };
 const BREATH_SOUND = 586;
 const BREATH_CHANCE = 1 / 4;
 const HOLD_CHANCE = 1 / 4;
-const HOLD_TICKS = 11;
+/** To the first step and swing after: the tick of the breath and eleven more. */
+const HOLD_TICKS = 12;
 const ICE_SHIELDS = ['rs:elemental_shield', 'rs:mind_shield'];
 export const icyBreathMaxHit = (player: Player): number => {
     if (protectsFrom(player, 'melee')) {
