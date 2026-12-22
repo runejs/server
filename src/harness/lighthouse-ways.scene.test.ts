@@ -118,7 +118,7 @@ describe('the ways to the lighthouse', () => {
         expect(scene.world.findObjectAtLocation(self(), 4577, new Position(2509, 3636, 0)).cacheOriginal).toBe(true);
     });
 
-    it('keeps the doorway for those who have done Horror from the Deep once it is on the server, and lets them out', async () => {
+    it('keeps the doorway and the bridge for those who have done Horror from the Deep once it is on the server, and lets them out', async () => {
         const find = jest
             .spyOn(config, 'findQuest')
             .mockImplementation(key => (key === 'rs:horror_from_the_deep' ? ({ id: key } as never) : null));
@@ -129,6 +129,16 @@ describe('the ways to the lighthouse', () => {
             await put([2509, 3636]);
             await click(4577, 'Walk-through', undefined, 8);
             expect(where()).toEqual([2509, 3635]);
+            const before = self().skills.agility.exp;
+            await put([2602, 3609]);
+            await click(4616, 'Cross', undefined, 18);
+            expect(where()[0]).toBeGreaterThanOrEqual(2599);
+            await put([2594, 3608]);
+            await click(4615, 'Cross', undefined, 18);
+            expect(where()[0]).toBeLessThanOrEqual(2596);
+            expect(self().skills.agility.exp).toBe(before);
+            const refusals = (await player.look(1)).chat.filter(line => line.text === 'Nothing interesting happens.');
+            expect(refusals.length).toBeGreaterThanOrEqual(3);
         } finally {
             find.mockRestore();
         }
