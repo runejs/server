@@ -32,6 +32,11 @@ describe('the Abyss, outer ring', () => {
     let time: Lockstep;
     const self = () => scene.world.findPlayer(scene.username)!;
     const at = () => ({ x: self().position.x, y: self().position.y });
+    /** Where the client shows the player: a tick behind the server for what follows a wait of whole ticks, as its lines are. */
+    const shownAt = async () => {
+        const { x, y } = (await player.look(0)).self.position;
+        return { x, y };
+    };
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 61 });
@@ -68,6 +73,8 @@ describe('the Abyss, outer ring', () => {
             seen.push(...(await time.advance(1)).observations);
             layouts.push(layoutIn((await player.varp(491)).value));
         }
+        // What was sent with the move is shown a tick later
+        seen.push(...(await time.advance(1)).observations);
         return { seen, layouts };
     };
     const said = (seen: Observation[]) => seen.filter(o => o.type === 'message.ReceiveChatboxMessage').map(o => String(o.message));
@@ -113,8 +120,8 @@ describe('the Abyss, outer ring', () => {
     });
 
     /** Mines at the rock, and gives each tick's lines, layout and place, from the tick of the first line. */
-    const mineRock = async (level: number) => {
-        const rock = await face(1, 'Rock', ['rs:rune_pickaxe']);
+    const mineRock = async (level: number, pickaxe = 'rs:rune_pickaxe') => {
+        const rock = await face(1, 'Rock', [pickaxe]);
         // A tile along from the middle of the rock's side
         self().teleport(new Position(BEFORE_THE_OBSTACLE.x - 1, BEFORE_THE_OBSTACLE.y, 0));
         self().skills.setLevel('mining', level);
@@ -128,7 +135,7 @@ describe('the Abyss, outer ring', () => {
                 said: said(observations),
                 swings: animations(observations).includes(624),
                 layout: layoutIn((await player.varp(491)).value),
-                at: at(),
+                at: await shownAt(),
                 exp: self().skills.get(Skill.MINING).exp - before,
             });
         }
@@ -149,7 +156,7 @@ describe('the Abyss, outer ring', () => {
         expect(ticks.slice(4, 10).some(tick => tick.swings)).toBe(true);
         expect(ticks[11].at).toEqual({ x: BEFORE_THE_OBSTACLE.x - 1, y: BEFORE_THE_OBSTACLE.y });
         expect(ticks[14].at).toEqual({ x: BEFORE_THE_OBSTACLE.x, y: BEFORE_THE_OBSTACLE.y });
-        expect([ticks[14].exp, ticks[15].exp]).toEqual([0, 25]);
+        expect([ticks[13].exp, ticks[15].exp]).toEqual([0, 25]);
     });
 
     it.each([
@@ -164,7 +171,7 @@ describe('the Abyss, outer ring', () => {
         const ticks: { said: string[]; layout: number; at: { x: number; y: number } }[] = [];
         for (let tick = 0; tick < 14; tick++) {
             const { observations } = await time.advance(1);
-            ticks.push({ said: said(observations), layout: layoutIn((await player.varp(491)).value), at: at() });
+            ticks.push({ said: said(observations), layout: layoutIn((await player.varp(491)).value), at: await shownAt() });
         }
         const givesWay = ticks.findIndex(tick => tick.layout === second);
         const through = ticks.findIndex(tick => tick.at.y === INNER.y);
@@ -180,7 +187,7 @@ describe('the Abyss, outer ring', () => {
 
     it('tells a player who fails at the rock so 10 ticks on, and leaves it standing', async () => {
         for (let tries = 0; tries < 4; tries++) {
-            const ticks = await mineRock(1);
+            const ticks = await mineRock(1, 'rs:bronze_pickaxe');
             const fails = ticks.findIndex(tick => tick.said.includes('...but fail to break-up the rock.'));
             if (fails !== -1) {
                 expect(fails).toBe(10);
@@ -268,23 +275,28 @@ describe('the Abyss, outer ring', () => {
         const gap = await face(5, 'Gap');
         guardian.despawn();
         await player.click(gap.ref, 'Squeeze-through');
+        // A hitpoint comes back by itself every hundred ticks
+        const hundreds = () => Math.floor(self().tickQueue.currentTick / 100);
         let shot = false;
         let before = 0;
+        let hundredsBefore = 0;
         for (let tick = 0; tick < 14 && at().y !== INNER.y; tick++) {
             const { observations } = await time.advance(1);
             if (!shot && said(observations).some(line => line.startsWith('You attempt to squeeze'))) {
                 before = self().skills.getLevel('hitpoints');
+                hundredsBefore = hundreds();
                 missile(3);
                 shot = true;
             }
         }
         expect(shot).toBe(true);
         expect(at()).toEqual(INNER);
-        expect(self().skills.getLevel('hitpoints')).toBe(before);
+        expect(self().skills.getLevel('hitpoints')).toBe(Math.min(99, before + hundreds() - hundredsBefore));
         await time.advance(6);
+        const [standing, since] = [self().skills.getLevel('hitpoints'), hundreds()];
         missile(1);
         await time.advance(3);
-        expect(self().skills.getLevel('hitpoints')).toBe(before - 7);
+        expect(self().skills.getLevel('hitpoints')).toBe(standing - 7 + hundreds() - since);
     });
 
     it('holds a player who fails, with no experience', async () => {
