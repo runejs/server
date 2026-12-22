@@ -19,11 +19,13 @@ export interface Staircase {
     where?: string;
     /** What it says, for the few that say something. */
     line?: string;
+    /** Ticks the player waits at it beyond the arrive delay, for one recorded so. */
+    pause?: number;
 }
 
 export const STAIRCASE_IDS = [
-    1722, 1723, 1725, 1726, 1738, 1739, 1734, 1740, 2316, 2616, 2617, 9470, 9471, 9582, 9584, 11498, 11499, 11511, 11724, 11725, 11729,
-    11731, 11732, 11733, 11734, 11735, 11736, 11737,
+    1722, 1723, 1725, 1726, 1738, 1739, 1733, 1734, 1740, 2316, 2616, 2617, 7056, 7057, 9470, 9471, 9582, 9584, 11498, 11499, 11511, 12536,
+    12537, 12538, 11724, 11725, 11729, 11731, 11732, 11733, 11734, 11735, 11736, 11737, 16173, 17143, 17155,
 ];
 
 /**
@@ -191,7 +193,8 @@ export const STAIRCASES: Staircase[] = [
     { id: 1734, at: [2569, 9522, 0], to: [2569, 3121, 0], where: 'Yanille dungeon, outside of town' },
     { id: 1734, at: [2603, 9478, 0], to: [2606, 3078, 0], where: 'Yanille town dungeon' },
     { id: 1734, at: [2724, 9774, 0], to: [2723, 3374, 0], where: "Legends' Guild dungeon" },
-    { id: 1734, at: [3187, 9833, 0], to: [3186, 3433, 0], where: 'Varrock West Bank basement' },
+    // Kept on the row they came by, as recorded (cap102 t120 to t136)
+    { id: 1734, at: [3187, 9833, 0], by: { dx: -4, dy: -6400, dlevel: 0 }, where: 'Varrock West Bank basement' },
     { id: 1734, at: [3044, 10324, 0], to: [3045, 3927, 0], where: 'Wilderness dungeon' },
     // Out of the pit under Yanille's dungeon, where a slip on the ledge or the monkey bars lands
     { id: 2316, at: [2578, 9584, 0], to: [2567, 9524, 0], where: 'Yanille dungeon pit', line: 'You go up the stairs...' },
@@ -238,4 +241,30 @@ export const STAIRCASES: Staircase[] = [
     { id: 9582, at: [2931, 3282, 0], to: [2933, 3282, 1], where: 'Crafting Guild' },
     { id: 9470, at: [2965, 3215, 0], to: [2968, 3215, 1], where: 'Rimmington' },
     { id: 9471, at: [2966, 3215, 1], to: [2964, 3215, 0], where: 'Rimmington' },
+    // Down into the cellars and dungeons whose ways up (1734) are above: OSRS's landings (the Shortest Path data), and Lost City
+    // 377's for the town dungeon of Yanille (stairs.rs2). Varrock's is OSRS's as recorded (cap102)
+    // UNVERIFIED (CW-29): Varrock's holds the player a tick more than others do, as recorded, but only the once. A second
+    // recording of it would settle it
+    { id: 1733, at: [3187, 3433, 0], by: { dx: 4, dy: 6400, dlevel: 0 }, pause: 1, where: 'Varrock West Bank' },
+    { id: 1733, at: [2724, 3374, 0], to: [2727, 9774, 0], where: "Legends' Guild" },
+    { id: 1733, at: [2603, 3078, 0], to: [2601, 9478, 0], where: 'Yanille, to the town dungeon' },
+    { id: 1733, at: [2569, 3122, 0], to: [2569, 9525, 0], where: 'Yanille, outside of town' },
+    { id: 1733, at: [3044, 3924, 0], to: [3044, 10322, 0], where: 'Wilderness' },
+    { id: 1733, at: [3058, 3376, 0], by: { dx: -3, dy: 6400, dlevel: 0 }, where: 'Falador, to the Dwarven Mine' },
+    { id: 16173, at: [3059, 9776, 0], by: { dx: 3, dy: -6400, dlevel: 0 }, where: 'Dwarven Mine' },
+    // The Wizards' Tower's, a tick after the player gets there, as recorded (cap1693 t4270 and t4405)
+    { id: 12536, at: [3103, 3159, 0], to: [3104, 3161, 1], where: "Wizards' Tower - level 0" },
+    { id: 12537, at: [3103, 3159, 1], to: [3104, 3161, 2], down: [3104, 3161, 0], where: "Wizards' Tower - level 1" },
+    { id: 12538, at: [3104, 3160, 2], to: [3104, 3161, 1], where: "Wizards' Tower - level 2" },
+    // OSRS's landings (the Shortest Path data)
+    { id: 7057, at: [3090, 3251, 0], to: [3093, 3251, 1], where: 'Draynor Village' },
+    { id: 7056, at: [3091, 3251, 1], to: [3089, 3251, 0], where: 'Draynor Village' },
+    // UNVERIFIED (CW-31): the Black Knights' Fortress's spirals, beside the top as Port Sarim's of the same turn, and beside the
+    // foot below it; neither OSRS's routes nor a recording has them. A recording of one climb would settle it
+    { id: 17143, at: [3010, 3515, 0], to: [3012, 3515, 1], where: "Black Knights' Fortress - level 0" },
+    { id: 17155, at: [3011, 3515, 1], to: [3012, 3515, 0], where: "Black Knights' Fortress - level 1" },
+    { id: 17143, at: [3010, 3516, 2], to: [3010, 3515, 3], where: "Black Knights' Fortress - level 2, west" },
+    { id: 17155, at: [3010, 3516, 3], to: [3010, 3515, 2], where: "Black Knights' Fortress - level 3, west" },
+    { id: 17143, at: [3029, 3506, 2], to: [3028, 3507, 3], where: "Black Knights' Fortress - level 2, east" },
+    { id: 17155, at: [3029, 3507, 3], to: [3028, 3507, 2], where: "Black Knights' Fortress - level 3, east" },
 ];
