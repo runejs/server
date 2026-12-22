@@ -1430,7 +1430,7 @@
                 }
             ]
         },
-        "examine": "Arrows with bronze heads wrapped in oily cloth.",
+        "examine": "Arrows with bronze heads and oil soaked cloth.",
         "tradable": true,
         "weight": 0,
         "metadata": {
@@ -2011,7 +2011,7 @@
             ],
             "noted": true
         },
-        "examine": "They're soft, silky and pink.",
+        "examine": "They're soft and silky.",
         "tradable": true,
         "weight": 0.34,
         "metadata": {
@@ -2061,7 +2061,7 @@
             ],
             "noted": true
         },
-        "examine": "They're soft, silky and green.",
+        "examine": "They're soft and silky.",
         "tradable": true,
         "weight": 0.34,
         "metadata": {
@@ -2111,7 +2111,7 @@
             ],
             "noted": true
         },
-        "examine": "They're soft, silky and blue.",
+        "examine": "They're soft and silky.",
         "tradable": true,
         "weight": 0.34,
         "metadata": {
@@ -2161,7 +2161,7 @@
             ],
             "noted": true
         },
-        "examine": "They're soft, silky and cream.",
+        "examine": "They're soft and silky.",
         "tradable": true,
         "weight": 0.34,
         "metadata": {
@@ -2211,7 +2211,7 @@
             ],
             "noted": true
         },
-        "examine": "They're soft, silky and turquoise.",
+        "examine": "They're soft and silky.",
         "tradable": true,
         "weight": 0.34,
         "metadata": {
@@ -2259,7 +2259,7 @@
             ],
             "noted": true
         },
-        "examine": "The ultimate in gnome design, now in pink!",
+        "examine": "The ultimate in gnome design.",
         "tradable": true,
         "weight": 0.907,
         "metadata": {
@@ -2307,7 +2307,7 @@
             ],
             "noted": true
         },
-        "examine": "The ultimate in gnome design, now in green!",
+        "examine": "The ultimate in gnome design.",
         "tradable": true,
         "weight": 0.907,
         "metadata": {
@@ -2355,7 +2355,7 @@
             ],
             "noted": true
         },
-        "examine": "The ultimate in gnome design, now in blue!",
+        "examine": "The ultimate in gnome design.",
         "tradable": true,
         "weight": 0.907,
         "metadata": {
@@ -2403,7 +2403,7 @@
             ],
             "noted": true
         },
-        "examine": "The ultimate in gnome design, now in cream!",
+        "examine": "The ultimate in gnome design.",
         "tradable": true,
         "weight": 0.907,
         "metadata": {
@@ -2451,7 +2451,7 @@
             ],
             "noted": true
         },
-        "examine": "The ultimate in gnome design, now in turquoise!",
+        "examine": "The ultimate in gnome design.",
         "tradable": true,
         "weight": 0.907,
         "metadata": {
@@ -2499,7 +2499,7 @@
             ],
             "noted": true
         },
-        "examine": "Made by Tree Gnomes with a thing for pink.",
+        "examine": "Made by Tree Gnomes.",
         "tradable": true,
         "weight": 0.907,
         "metadata": {
@@ -2547,7 +2547,7 @@
             ],
             "noted": true
         },
-        "examine": "Made by Tree Gnomes with a thing for green.",
+        "examine": "Made by Tree Gnomes.",
         "tradable": true,
         "weight": 0.907,
         "metadata": {
@@ -2595,7 +2595,7 @@
             ],
             "noted": true
         },
-        "examine": "Made by Tree Gnomes with a thing for blue.",
+        "examine": "Made by Tree Gnomes.",
         "tradable": true,
         "weight": 0.907,
         "metadata": {
@@ -2643,7 +2643,7 @@
             ],
             "noted": true
         },
-        "examine": "Made by Tree Gnomes with a thing for cream.",
+        "examine": "Made by Tree Gnomes.",
         "tradable": true,
         "weight": 0.907,
         "metadata": {
@@ -2691,7 +2691,7 @@
             ],
             "noted": true
         },
-        "examine": "Made by Tree Gnomes with a thing for turquoise.",
+        "examine": "Made by Tree Gnomes.",
         "tradable": true,
         "weight": 0.907,
         "metadata": {
@@ -2749,7 +2749,7 @@
             ],
             "noted": true
         },
-        "examine": "A silly pink pointed hat.",
+        "examine": "A silly pointed hat.",
         "tradable": true,
         "weight": 0.453,
         "metadata": {
@@ -2807,7 +2807,7 @@
             ],
             "noted": true
         },
-        "examine": "A silly green pointed hat.",
+        "examine": "A silly pointed hat.",
         "tradable": true,
         "weight": 0.453,
         "metadata": {
@@ -2865,7 +2865,7 @@
             ],
             "noted": true
         },
-        "examine": "A silly blue pointed hat.",
+        "examine": "A silly pointed hat.",
         "tradable": true,
         "weight": 0.453,
         "metadata": {
@@ -2923,7 +2923,7 @@
             ],
             "noted": true
         },
-        "examine": "A silly cream pointed hat.",
+        "examine": "A silly pointed hat.",
         "tradable": true,
         "weight": 0.453,
         "metadata": {
@@ -2981,7 +2981,7 @@
             ],
             "noted": true
         },
-        "examine": "A silly turquoise pointed hat.",
+        "examine": "A silly pointed hat.",
         "tradable": true,
         "weight": 0.453,
         "metadata": {
@@ -4927,7 +4927,7 @@
                 "female_offset": 6
             }
         },
-        "examine": "A black obsidian dagger. It has a strange aura about it.",
+        "examine": "A black obsidian dagger, it has a strange aura about it.",
         "tradable": false,
         "weight": 0.453,
         "equippable": true,
@@ -5010,7 +5010,7 @@
                 "female_offset": 6
             }
         },
-        "examine": "A black obsidian dagger. It has a strange aura about it - and it seems to be glowing!",
+        "examine": "A black obsidian dagger, it has a strange aura about it - it seems to be glowing.",
         "tradable": false,
         "weight": 0.453,
         "equippable": true,
@@ -6542,7 +6542,7 @@
                 }
             ]
         },
-        "examine": "Pearl tipped Iron crossbow bolts.",
+        "examine": "Useful if you have a crossbow!",
         "tradable": true,
         "weight": 0,
         "metadata": {
@@ -8280,7 +8280,7 @@
                 }
             ]
         },
-        "examine": "These bronze-headed arrows are ablaze with fire.",
+        "examine": "These bronze headed arrows are ablaze with fire.",
         "tradable": true,
         "weight": 0,
         "groups": [

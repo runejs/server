@@ -12,7 +12,7 @@ import { type Examined, examinedItem, examinedNpcs, examinedObject, isNote, lack
 /**
  * `npm run examine:check [-- --trim | --add] [--spawns <npc-spawns folder>]`, after `npm run build`: whether everything the client
  * offers Examine on, among the map's objects, the spawned NPCs and the items, says something, or is among what known-silent.json
- * has. Prints the ones that are new and exits 1. Bank notes, which one rule is to answer for, are left out.
+ * has. Prints the ones that are new and exits 1. Bank notes, which one rule answers for, are left out.
  *
  * --trim takes out what has a text by now. It can add nothing, and writes the file only when something goes.
  * --add puts the new ones in: say so in the merge. Then it exits 0.

@@ -592,7 +592,7 @@
             ],
             "noted": true
         },
-        "examine": "Strung with the root of a Magic Tree; needs enchanting.",
+        "examine": "This amulet has been strung with the root of a Magic Tree.",
         "tradable": true,
         "weight": 0.007,
         "metadata": {
@@ -3618,7 +3618,7 @@
             ],
             "noted": true
         },
-        "examine": "Some Fremennik boots, made from the shards of a rock crab's shell.",
+        "examine": "Some Fremennik boots, made from the shards of a rock crabs' shell.",
         "tradable": true,
         "weight": 3.175,
         "equippable": true,

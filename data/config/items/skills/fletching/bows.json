@@ -57,7 +57,7 @@
         }
     },
     "rs:oak_shortbow_u": {
-        "examine": "An unstrung oak shortbow; I need a bowstring for this.",
+        "examine": "An unstrung oak shortbow, I need a bowstring for this.",
         "tradable": true,
         "weight": 0.992,
         "metadata": {
@@ -85,7 +85,7 @@
         }
     },
     "rs:oak_longbow_u": {
-        "examine": "An unstrung oak longbow; I need a bowstring for this.",
+        "examine": "An unstrung oak longbow, I need a bowstring for this.",
         "tradable": true,
         "weight": 1.332,
         "metadata": {
@@ -113,7 +113,7 @@
         }
     },
     "rs:willow_shortbow_u": {
-        "examine": "An unstrung willow shortbow; I need a bowstring for this.",
+        "examine": "An unstrung willow shortbow, I need a bowstring for this.",
         "tradable": true,
         "weight": 0.992,
         "metadata": {
@@ -141,7 +141,7 @@
         }
     },
     "rs:willow_longbow_u": {
-        "examine": "An unstrung willow longbow; I need a bowstring for this.",
+        "examine": "An unstrung willow longbow, I need a bowstring for this.",
         "tradable": true,
         "weight": 1.332,
         "metadata": {
@@ -169,7 +169,7 @@
         }
     },
     "rs:maple_shortbow_u": {
-        "examine": "An unstrung maple shortbow; I need a bowstring for this.",
+        "examine": "An unstrung maple shortbow, I need a bowstring for this.",
         "tradable": true,
         "weight": 0.992,
         "metadata": {
@@ -197,7 +197,7 @@
         }
     },
     "rs:maple_longbow_u": {
-        "examine": "An unstrung maple longbow; I need a bowstring for this.",
+        "examine": "An unstrung maple longbow, I need a bowstring for this.",
         "tradable": true,
         "weight": 1.332,
         "metadata": {
@@ -225,7 +225,7 @@
         }
     },
     "rs:yew_shortbow_u": {
-        "examine": "An unstrung yew shortbow; I need a bowstring for this.",
+        "examine": "An unstrung yew shortbow, I need a bowstring for this.",
         "tradable": true,
         "weight": 0.992,
         "metadata": {
@@ -253,7 +253,7 @@
         }
     },
     "rs:yew_longbow_u": {
-        "examine": "An unstrung yew longbow; I need a bowstring for this.",
+        "examine": "An unstrung yew longbow, I need a bowstring for this.",
         "tradable": true,
         "weight": 1.332,
         "metadata": {
@@ -281,7 +281,7 @@
         }
     },
     "rs:magic_shortbow_u": {
-        "examine": "An unstrung magic shortbow; I need a bowstring for this.",
+        "examine": "An unstrung magic shortbow, I need a bowstring for this.",
         "tradable": true,
         "weight": 0.992,
         "metadata": {
@@ -309,7 +309,7 @@
         }
     },
     "rs:magic_longbow_u": {
-        "examine": "An unstrung magic longbow; I need a bowstring for this.",
+        "examine": "An unstrung magic longbow, I need a bowstring for this.",
         "tradable": true,
         "weight": 1.332,
         "metadata": {

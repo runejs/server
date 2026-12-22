@@ -4542,7 +4542,7 @@
                 ]
             ]
         },
-        "examine": "An heirloom of the Carnillean family.",
+        "examine": "Decorative armour; an heirloom of the Carnillean family.",
         "tradable": false,
         "weight": 9.071,
         "equippable": true,
@@ -4618,7 +4618,7 @@
                 "female_offset": 0
             }
         },
-        "examine": "A sign of commitment to Hazeel.",
+        "examine": "A sign of my commitment to Hazeel.",
         "tradable": false,
         "weight": 0.012,
         "equippable": true,
