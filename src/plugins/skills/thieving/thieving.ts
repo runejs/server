@@ -102,7 +102,10 @@ export const holdStunned = (player: Player, ticks: number): void => {
     void player.delayManager.applyDelay(ticks);
 };
 
-/** human_unarmedpunch, which Lost City gives whoever has no attack animation of their own (the Master Farmers). */
+/**
+ * human_unarmedpunch, which Lost City gives whoever has no attack animation of their own: the Master Farmers.
+ * UNVERIFIED (MR-23): the one recorded (OSRS #1098), in a land of later years, strikes with 428. A recording of Draynor's would settle it.
+ */
 const PUNCH = 422;
 
 /** The animation an NPC strikes with in a fight, as they strike a thief. */
