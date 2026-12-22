@@ -137,6 +137,25 @@ describe('the 2005 and 2006 agility shortcuts', () => {
         }
     });
 
+    it.each([
+        ['the pair going west and east', 3803, [2885, 3683], [2886, 3683], [2884, 3683]],
+        ['its upper rock', 3804, [2885, 3684], [2886, 3684], [2884, 3684]],
+        ['the pair going north and south', 3803, [2888, 3661], [2888, 3662], [2888, 3660]],
+        ['its western rock', 3804, [2887, 3661], [2887, 3662], [2887, 3660]],
+    ] as [string, number, [number, number], [number, number], [number, number]][])(
+        "goes over Trollheim's very easy rocks, there and back: %s",
+        async (_, id, rock, one, other) => {
+            // The lowest roll keeps the player on their feet
+            const roll = jest.spyOn(SeededRandomSource.prototype, 'next').mockReturnValue(0);
+            try {
+                expect(await shortcut(one, id, rock, 'Climb', other)).toBeCloseTo(1);
+                expect(await shortcut(other, id, rock, 'Climb', one)).toBeCloseTo(1);
+            } finally {
+                roll.mockRestore();
+            }
+        },
+    );
+
     it('slips on a slimy swamp stone as recorded: into the water, out the far side, 1 XP', async () => {
         const { self, put, use, where } = user;
         // At level 1 a slip comes four times in five; leapt until one does
