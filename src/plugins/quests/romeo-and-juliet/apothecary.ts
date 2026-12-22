@@ -5,8 +5,9 @@ import type { DialogueTree } from '@engine/world/actor/dialogue';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
-import { CADAVA_BERRIES, CADAVA_POTION, QUEST_ID, Stage, carries, carriesOrBanks, giveOrDrop, stageOf } from './stages';
+import { CADAVA_BERRIES, CADAVA_POTION, QUEST_ID, Stage, carries, carriesOrBanks, stageOf } from './stages';
 
 /**
  * The Apothecary in south-west Varrock: 2009scape's ApothecaryDialogue, which routes by stage, with 2004scape's
@@ -122,7 +123,7 @@ const makesThePotion = (player: Player, npc: Npc): DialogueTree => {
         apothecary => [Mood.neutral, `Phew! Here is what you need.`],
         execute(() => {
             if (handedOver) {
-                giveOrDrop(player, CADAVA_POTION, player.position);
+                giveOrDrop(player, { itemId: gameId(CADAVA_POTION), amount: 1 });
             }
         }),
         item => [CADAVA_POTION, `The Apothecary gives you a Cadava potion.`],

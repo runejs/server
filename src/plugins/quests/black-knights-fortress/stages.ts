@@ -4,6 +4,7 @@ import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Position } from '@engine/world/position';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 
 /**
  * Black Knights' Fortress as the 7 August 2006 rework left it (the OSRS wiki's Changes: "The quest underwent a major
@@ -102,18 +103,10 @@ export const npcsNear = (player: Player, npcKey: string, from: Position, distanc
         .filter(npc => npc.exists && npc.position.level === from.level && tilesApart(npc.position, from) <= distance)
         .sort((a, b) => tilesApart(a.position, from) - tilesApart(b.position, from));
 
-/** How long coins dropped for a player with a full inventory lie there for them. */
-const DROPPED_TICKS = 300;
-
 /**
  * 2500 coins, at the player's feet if they have no room (2004scape's black_knights_fortress_quest_complete; 2009scape
  * drops them too). Sir Amik's box saying so is his conversation's last line.
  */
 export const payReward = (player: Player): void => {
-    if (!player.giveItem({ itemId: gameId(COINS), amount: REWARD_COINS })) {
-        player.instance.spawnWorldItem({ itemId: gameId(COINS), amount: REWARD_COINS }, player.position.copy(), {
-            owner: player,
-            expires: DROPPED_TICKS,
-        });
-    }
+    giveOrDrop(player, { itemId: gameId(COINS), amount: REWARD_COINS });
 };

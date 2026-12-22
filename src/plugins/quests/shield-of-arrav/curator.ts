@@ -2,9 +2,10 @@ import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-intera
 import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { takeItems } from '@plugins/travel/fare';
-import { BLACK_ARM_HALF, BlackArm, CERTIFICATE, PHOENIX_HALF, Phoenix, carried, gangsOf, giveOrDrop } from './stages';
+import { BLACK_ARM_HALF, BlackArm, CERTIFICATE, PHOENIX_HALF, Phoenix, carried, gangsOf } from './stages';
 
 /**
  * The Curator of Varrock Museum: 377's curator.rs2. He takes the two halves of the shield from a gang member and
@@ -43,7 +44,7 @@ const shield = (player: Player): DialogueTree | null => {
                 takeItems(player, gameId(BLACK_ARM_HALF), 1);
                 // One at a time: a certificate does not stack
                 for (let written = 0; written < CERTIFICATES_WRITTEN; written++) {
-                    giveOrDrop(player, CERTIFICATE);
+                    giveOrDrop(player, { itemId: gameId(CERTIFICATE), amount: 1 });
                 }
             }),
             text => `The curator writes out two certificates.`,

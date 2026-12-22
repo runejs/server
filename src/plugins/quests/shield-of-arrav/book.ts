@@ -1,11 +1,13 @@
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import type { widgetInteractionActionHandler } from '@engine/action/pipe/widget-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import { wrapText } from '@engine/util/strings';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
-import { BOOK, Phoenix, gangsOf, giveOrDrop, setPhoenix } from './stages';
+import { BOOK, Phoenix, gangsOf, setPhoenix } from './stages';
 
 /**
  * The book "The Shield of Arrav" (377's arrav_book.rs2, from a video of the 2006 game) and the palace bookcase it is
@@ -110,6 +112,6 @@ export const checkBookcase: objectInteractionActionHandler = async ({ player }) 
         ],
     );
     if (read) {
-        giveOrDrop(player, BOOK);
+        giveOrDrop(player, { itemId: gameId(BOOK), amount: 1 });
     }
 };
