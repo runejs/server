@@ -109,26 +109,19 @@ const lawrenceSentMe = (player: Player): DialogueTree => [
  */
 const CREATE_POTION_ANIMATION = 3283;
 
-const makesThePotion = (player: Player, npc: Npc): DialogueTree => {
-    let handedOver = false;
-    return [
-        apothecary => [Mood.happy, `Well done. You have the berries.`],
-        item => [CADAVA_BERRIES, `You hand over the berries, which the Apothecary shakes up in a vial of strange liquid.`],
-        execute(() => {
-            handedOver = player.removeFirstItem(CADAVA_BERRIES) !== -1;
-            if (handedOver) {
-                npc.playAnimation(CREATE_POTION_ANIMATION);
-            }
-        }),
-        apothecary => [Mood.neutral, `Phew! Here is what you need.`],
-        execute(() => {
-            if (handedOver) {
-                giveOrDrop(player, { itemId: gameId(CADAVA_POTION), amount: 1 });
-            }
-        }),
-        item => [CADAVA_POTION, `The Apothecary gives you a Cadava potion.`],
-    ];
-};
+const makesThePotion = (player: Player, npc: Npc): DialogueTree => [
+    apothecary => [Mood.happy, `Well done. You have the berries.`],
+    item => [CADAVA_BERRIES, `You hand over the berries, which the Apothecary shakes up in a vial of strange liquid.`],
+    execute(() => npc.playAnimation(CREATE_POTION_ANIMATION)),
+    apothecary => [Mood.neutral, `Phew! Here is what you need.`],
+    // The one for the other in a single step, as Lost City 377's apothecary.rs2: a player who walks off keeps the berries
+    execute(() => {
+        if (player.removeFirstItem(CADAVA_BERRIES) !== -1) {
+            giveOrDrop(player, { itemId: gameId(CADAVA_POTION), amount: 1 });
+        }
+    }),
+    item => [CADAVA_POTION, `The Apothecary gives you a Cadava potion.`],
+];
 
 export const talkToApothecary: npcInteractionActionHandler = ({ player, npc }) => {
     const stage = stageOf(player);

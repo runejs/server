@@ -205,14 +205,16 @@ const startQuest = (player: Player, npc: Npc): void => {
 
 /**
  * The balls handed over, all at once, and what Fred says to the count: the last one pays (completion runs after the
- * dialogue), anything less leaves him wanting the rest.
+ * dialogue, also for a player who walks off before its last line: he has their wool), anything less leaves him wanting
+ * the rest.
  */
-const handIn = (player: Player, stage: number): { tree: DialogueTree; completes: boolean } => {
+const handIn = (player: Player, stage: number): { tree: DialogueTree; completes: () => boolean } => {
     const carried = ballsCarried(player);
     const still = BALLS_WANTED - ballsGiven(stage);
     const giving = Math.min(carried, still);
     const completes = giving === still;
     const after = stage + giving;
+    let handedOver = false;
 
     const tree: DialogueTree = [
         player => [Emote.HAPPY, `I have some.`],
@@ -221,6 +223,7 @@ const handIn = (player: Player, stage: number): { tree: DialogueTree; completes:
             for (let i = 0; i < giving; i++) {
                 player.removeFirstItem(BALL_OF_WOOL());
             }
+            handedOver = true;
             if (!completes) {
                 player.setQuestProgress(QUEST_ID, after);
             }
@@ -240,11 +243,11 @@ const handIn = (player: Player, stage: number): { tree: DialogueTree; completes:
             player => [Emote.GENERIC, `Ok I'll work on it.`],
         );
     }
-    return { tree, completes };
+    return { tree, completes: () => completes && handedOver };
 };
 
 /** Fred asking after the wool (2009scape; 2004scape's fred_progressed opens the same way). */
-const shearingTalk = (player: Player, stage: number): { tree: DialogueTree; completes: boolean } => {
+const shearingTalk = (player: Player, stage: number): { tree: DialogueTree; completes: () => boolean } => {
     const asked: DialogueTree = [fred => [Emote.GENERIC, `How are you doing getting those balls of wool?`]];
     if (ballsCarried(player) > 0) {
         const { tree, completes } = handIn(player, stage);
@@ -265,7 +268,7 @@ const shearingTalk = (player: Player, stage: number): { tree: DialogueTree; comp
                     `Well go find a spinning wheel then. You can find one on the first floor of Lumbridge Castle, just walk east on the road outside my house and you'll find Lumbridge.`,
                 ],
             ],
-            completes: false,
+            completes: () => false,
         };
     }
     return {
@@ -275,15 +278,13 @@ const shearingTalk = (player: Player, stage: number): { tree: DialogueTree; comp
             player => [Emote.SAD, `I haven't got any at the moment.`],
             fred => [Emote.HAPPY, `Ah well at least you haven't been eaten.`],
         ],
-        completes: false,
+        completes: () => false,
     };
 };
 
 const questUnderWay: npcInteractionActionHandler = async ({ player, npc }) => {
     const stage = player.getQuest(QUEST_ID).progress as number;
-    const { tree, completes } = shearingTalk(player, stage);
-    let finished = false;
-    const wool: DialogueTree = [...tree, execute(() => (finished = completes))];
+    const { tree: wool, completes } = shearingTalk(player, stage);
 
     // Once The Thing has been met, the player has news for Fred (2009scape: "I'm back!" or the news)
     const conversation: DialogueTree = sawTheThing(player)
@@ -299,7 +300,7 @@ const questUnderWay: npcInteractionActionHandler = async ({ player, npc }) => {
 
     await dialogue([player, { npc, key: 'fred' }], conversation);
 
-    if (finished) {
+    if (completes()) {
         player.setQuestProgress(QUEST_ID, 'complete');
     }
 };
