@@ -643,7 +643,7 @@ export class World {
             // continuation a turn started (a roll that awaited a pipe) has queued its effect where the next pass
             // will see it, and so the sync reads update flags that are complete for the tick
             // While the turns are played, a queue request on an actor whose turn is still to come counts from this
-            // tick (TickQueue.startTickForRequest)
+            // tick; one made between ticks (input) counts from the coming one (TickQueue.startTickForRequest)
             turnClock.tick = this._currentTick;
             turnClock.inProgress = true;
             try {

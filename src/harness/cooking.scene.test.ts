@@ -118,12 +118,45 @@ describe('cooking on fires and ranges', () => {
             await time.advance(1);
         }
         expect((await player.look(0)).interfaces.dialogue).toBe(HOW_MANY);
-        await player.click(`widget:${(HOW_MANY << 16) | ALL}`, 'Cook All');
+        // When each shrimp goes on (its animation) and comes off (the raw one taken), by the world's tick
+        const on: number[] = [];
+        const off: number[] = [];
+        const at = () => scene.world.currentTick;
+        const animation = jest.spyOn(self(), 'playAnimation');
+        const remove = jest.spyOn(self(), 'removeFirstItem');
+        animation.mockImplementation(function (this: unknown, ...args) {
+            on.push(at());
+            return (jest.requireActual('@engine/world/actor/player/player').Player.prototype.playAnimation as Function).apply(self(), args);
+        });
+        remove.mockImplementation(function (this: unknown, ...args) {
+            off.push(at());
+            return (jest.requireActual('@engine/world/actor/player/player').Player.prototype.removeFirstItem as Function).apply(
+                self(),
+                args,
+            );
+        });
+        // The tick the choice is played in: the one the box closes in
+        let chosen = -1;
+        void self()
+            .interfaceState.widgetClosed('chatbox')
+            .then(() => {
+                chosen = at();
+            });
         const seen: Observation[] = [];
-        for (let tick = 0; tick < 30 && held('rs:raw_shrimp') > 0; tick++) {
-            seen.push(...(await time.advance(1)).observations);
+        try {
+            await player.click(`widget:${(HOW_MANY << 16) | ALL}`, 'Cook All');
+            for (let tick = 0; tick < 30 && held('rs:raw_shrimp') > 0; tick++) {
+                seen.push(...(await time.advance(1)).observations);
+            }
+            await time.advance(2);
+        } finally {
+            animation.mockRestore();
+            remove.mockRestore();
         }
-        await time.advance(2);
+        // The first goes on at the choice and comes off a tick later, as one used on its own does; the next goes on
+        // four ticks after the last
+        expect(on.slice(0, 2).map(tick => tick - chosen)).toEqual([0, 4]);
+        expect(off.slice(0, 2).map(tick => tick - chosen)).toEqual([1, 5]);
         const cooked = held('rs:shrimps') - 1;
         const burnt = held('rs:burnt_fish');
         expect(held('rs:raw_shrimp')).toBe(0);

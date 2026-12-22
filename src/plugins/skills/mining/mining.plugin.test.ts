@@ -89,16 +89,6 @@ const createMiner = (setup: Setup = {}) => {
         giveItem: record('item'),
     });
 
-    /** The world's ticks, the player's turn in each in progress as the game plays it. */
-    const advance = async (ticks = 1, duringTick?: () => void): Promise<void> => {
-        for (let i = 0; i < ticks; i++) {
-            turnClock.tick++;
-            turnClock.inProgress = true;
-            await harness.advance(1, i === 0 ? duringTick : undefined);
-            turnClock.inProgress = false;
-        }
-    };
-
     const start = (objectId: number, option = 'mine', plugin: { hooks: unknown[] } = mining as { hooks: unknown[] }) => {
         const object = { objectId, x: 3222, y: 3219, level: 0, type: 10, orientation: 0 } as LandscapeObject;
         void handlerOf(plugin, objectId, option)({ player: harness.player, object, position: new Position(3222, 3219, 0) });
@@ -114,10 +104,10 @@ const createMiner = (setup: Setup = {}) => {
     /** The op runs in the player's turn, as an interaction does on arrival: that tick is tick 0. */
     const begin = async (objectId: number, option?: string, plugin?: { hooks: unknown[] }): Promise<void> => {
         startTick = turnClock.tick + 1;
-        await advance(1, () => start(objectId, option, plugin));
+        await harness.advance(1, () => start(objectId, option, plugin));
     };
 
-    return { ...harness, log, at, ticksOf, advance, begin };
+    return { ...harness, log, at, ticksOf, begin };
 };
 
 beforeEach(() => {

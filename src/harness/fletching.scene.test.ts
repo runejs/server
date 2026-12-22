@@ -87,6 +87,51 @@ describe('fletching', () => {
         expect(count('rs:logs')).toBe(0);
     });
 
+    it("cuts at the recorded rhythm: the knife's animation at the choice, a cut two ticks on, then every three", async () => {
+        give([
+            ['rs:knife', 1],
+            ['rs:logs', 3],
+        ]);
+        await useOn('rs:knife', 'rs:logs');
+        const animations: number[] = [];
+        const cuts: number[] = [];
+        const at = () => scene.world.currentTick;
+        const animation = jest.spyOn(self(), 'playAnimation');
+        const message = jest.spyOn(self(), 'sendMessage');
+        animation.mockImplementation(function (this: unknown, ...args) {
+            animations.push(at());
+            return (jest.requireActual('@engine/world/actor/player/player').Player.prototype.playAnimation as Function).apply(self(), args);
+        });
+        message.mockImplementation(text => {
+            if (text === 'You carefully cut the wood into a shortbow.') {
+                cuts.push(at());
+            }
+            return Promise.resolve(true);
+        });
+        // The tick the choice is played in: the one the chatbox closes in
+        let chosen = -1;
+        void self()
+            .interfaceState.widgetClosed('chatbox')
+            .then(() => {
+                chosen = at();
+            });
+        try {
+            // The shortbow's Make 5 in the four-choice chatbox, with three logs
+            await player.click(`widget:${(305 << 16) | 12}`);
+            for (let tick = 0; tick < 15 && count('rs:logs') > 0; tick++) {
+                await time.advance(1);
+            }
+            await time.advance(3);
+        } finally {
+            animation.mockRestore();
+            message.mockRestore();
+        }
+        expect(count('rs:shortbow_u')).toBe(3);
+        // dialogue/cap1140 t16799: anim 16799, cuts 16801, 16804; nothing starts after the last
+        expect(animations.map(tick => tick - chosen)).toEqual([0, 2, 5]);
+        expect(cuts.map(tick => tick - chosen)).toEqual([2, 5, 8]);
+    });
+
     it('strings a shortbow', async () => {
         give([
             ['rs:shortbow_u', 1],

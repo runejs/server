@@ -66,7 +66,8 @@ describe('a conversation', () => {
 
     it('answers at the pace of the graph', async () => {
         conversation.run();
-        await a.advance(2);
+        // Run between ticks: the first wait counts from the coming tick
+        await a.advance(3);
         expect(b.lines()).toEqual([]);
 
         await a.advance(1);
@@ -76,7 +77,7 @@ describe('a conversation', () => {
 
     it('takes the way that refers back to what was said', async () => {
         conversation.run();
-        await a.advance(6);
+        await a.advance(7);
 
         expect(a.lines()).toEqual(['Quiet today.', 'You always say that.']);
         expect(moods).toEqual([-0.5]);
@@ -92,7 +93,7 @@ describe('a conversation', () => {
 
     it('breaks off when interrupted, with the line of whoever was speaking', async () => {
         conversation.run(speaker => (speaker.npc === b.npc ? 'Later.' : 'Duty calls.'));
-        await a.advance(3);
+        await a.advance(4);
         conversation.interrupt('player');
         await a.advance(3);
         await flushPromises();
