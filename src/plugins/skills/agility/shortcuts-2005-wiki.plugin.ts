@@ -44,8 +44,8 @@ const STAND_IN_HURT: [number, number] = [1, 4];
 const TROLLHEIM_SLIP = { low: 170, high: 253, xp: 0 };
 
 // UNVERIFIED (CW-1): how every shortcut below moves the player, with its sounds and timing, is a recorded shortcut's most
-// like it (Zanaris' walls: 2009scape's animation, our timing), and the quests asked for are unsourced. The levels are
-// Jagex's of October 2006. A recording of any of them in use would settle it.
+// like it (Zanaris' walls: 2009scape's animation, our timing). The levels are Jagex's of October 2006. A recording of any of
+// them in use would settle it.
 const SHORTCUTS: Record<string, Crossing[]> = {
     // Trollheim's cliffside scrambles (troll_mountain_climbrock_2/3/4, trollheim_wildy_climb_rocks)
     'rs:object/9304': [
