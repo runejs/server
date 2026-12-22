@@ -1,7 +1,7 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
-import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { Emote, dialogue, execute, goto } from '@engine/world/actor/dialogue';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 
 const talkTo: npcInteractionActionHandler = details => {
     const { player, npc } = details;
@@ -16,9 +16,9 @@ const talkTo: npcInteractionActionHandler = details => {
                     (player, tag_how_to_train) => [Emote.WONDERING, `How can I train my smithing?`],
                     tutor => [Emote.GENERIC, `To be able to smith anything, you're going to need one of these beauties.`],
                     execute(() => {
-                        player.inventory.add(gameId('rs:hammer'));
+                        // UNVERIFIED (FP-3): with no room it falls at the feet, Lost City's engine rule; no source has his words
+                        giveOrDrop(player, { itemId: gameId('rs:hammer'), amount: 1 });
                         player.sendMessage('The Master Smithing Tutor gives you a hammer.', true);
-                        player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
                     }),
                     tutor => [Emote.GENERIC, `You're going to get your hand on some metal bars.`],
                     tutor => [Emote.GENERIC, `You could do this by mining your own ores and smelting them at a furnace.`],
