@@ -129,7 +129,7 @@ describe('a hit on a goblin', () => {
         });
 
         it('should show a third a tick later', async () => {
-            await land(goblin.actor, hit({ damage: 1 }));
+            await inTurn(() => land(goblin.actor, hit({ damage: 1 })));
 
             goblin.actor.updateFlags.reset();
             await goblin.advance(1);
