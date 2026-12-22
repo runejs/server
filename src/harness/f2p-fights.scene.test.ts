@@ -10,7 +10,7 @@ import type { Lockstep } from './time';
 /**
  * One of each family of the free players' monsters that said "You can't attack that.", and of the goblins and the dwarf guard
  * that fought as another kind, fought to the death through the client: it swings back with its own weapon, dies as its kind
- * does and leaves its bones.
+ * does and leaves its bones, if it has any.
  */
 const AT = { x: 3222, y: 3218 };
 const FAMILIES: [name: string, key: string, hitpoints: number, attack: number, death: number][] = [
@@ -91,7 +91,8 @@ describe("the free players' monsters", () => {
             const floor = self()
                 .instance.getTileModifications(at)
                 .mods.worldItems.map(({ itemId }) => itemId);
-            expect(floor).toContain(gameId('rs:bones'));
+            // An ice warrior melts away, and leaves nothing certain
+            expect(floor.includes(gameId('rs:bones'))).toBe(!key.startsWith('rs:ice_warrior'));
             expect(npc.exists).toBe(false);
         },
         120_000,

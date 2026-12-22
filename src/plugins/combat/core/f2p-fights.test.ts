@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from 'fs';
 import { join } from 'path';
-import { type NpcPresetConfiguration, type NpcServerConfig, mergeRaw, resolveNpcExtends } from '@engine/config/npc-config';
+import { type DropTable, type NpcPresetConfiguration, type NpcServerConfig, mergeRaw, resolveNpcExtends } from '@engine/config/npc-config';
 import { combatLevelOf } from '@engine/world/actor/skills';
 import { maxHit, npcEffectiveLevel } from './formulas';
 
@@ -84,6 +84,8 @@ const OTHERS: [key: string, level: number, hitpoints: number][] = [
     ['rs:dwarf:3220', 11, 16],
 ];
 
+const always = (table: DropTable[] = []) => table.filter(({ frequency }) => frequency === 'always').map(({ itemKey }) => itemKey);
+
 describe("the free players' monsters", () => {
     it.each([...FIGHTERS, ...OTHERS])('%s, level %i, has a whole fight', (key, level, hitpoints) => {
         const { cache, killable, skills, combat, offensive_stats, animations, drop_table, respawn_time } = configOf(key);
@@ -92,7 +94,8 @@ describe("the free players' monsters", () => {
         expect([killable, !!combat?.type, !!combat?.attack_type, !!offensive_stats?.speed, !!respawn_time]).toEqual(Array(5).fill(true));
         expect([combat?.sounds?.attack, combat?.sounds?.defend, combat?.sounds?.death]).not.toContain(undefined);
         expect([animations?.attack ?? combat?.attacks?.[0].animation, animations?.defend, animations?.death]).not.toContain(undefined);
-        expect(drop_table?.some(({ itemKey, frequency }) => itemKey === 'rs:bones' && frequency === 'always')).toBe(true);
+        // An ice warrior leaves nothing certain (tip.it and the RuneScape wiki, October 2006)
+        expect(always(drop_table)).toEqual(key.startsWith('rs:ice_warrior') ? [] : expect.arrayContaining(['rs:bones']));
     });
 
     it.each(FIGHTERS)('%s is of level %i by its stats, and hits as high as in OSRS', (key, level, _hitpoints, hit) => {
@@ -100,5 +103,36 @@ describe("the free players' monsters", () => {
         const { hitpoints = 1, attack = 1, strength = 1, defence = 1, ranged = 1, magic = 1 } = skills as Record<string, number>;
         expect(combatLevelOf({ hitpoints, attack, strength, defence, ranged, magic, prayer: 1 })).toBe(level);
         expect(maxHit(npcEffectiveLevel(strength), offensive_stats?.strength ?? 0)).toBe(hit);
+    });
+
+    /** Lists checked against tip.it's bestiary of October 2006 (rune-js-research's MONSTERS-2006.md). */
+    it.each([
+        ['rs:white_knight', ['rs:nature_rune', 'rs:law_rune', 'rs:adamant_arrow', 'rs:iron_bar']],
+        ['rs:white_knight:1092', ['rs:nature_rune', 'rs:law_rune', 'rs:adamant_arrow', 'rs:iron_bar']],
+        ...['rs:man', 'rs:man:0', 'rs:man:1', 'rs:narf', 'rs:rusty', 'rs:jeff'].map((key): [string, string[]] => [
+            key,
+            ['rs:bronze_med_helm', 'rs:earth_talisman', 'rs:fishing_bait', 'rs:cabbage'],
+        ]),
+        ...FIGHTERS.filter(([key, level]) => level === 5 && key !== 'rs:goblin_with_spear').map(([key]): [string, string[]] => [
+            key,
+            ['rs:goblin_mail', 'rs:bronze_spear', 'rs:grapes'],
+        ]),
+        ...['rs:guard:3', 'rs:guard:4257', 'rs:guard:4258', 'rs:guard:4259', 'rs:guard:4260'].map((key): [string, string[]] => [
+            key,
+            ['rs:bronze_pickaxe', 'rs:hammer', 'rs:iron_battleaxe', 'rs:coal'],
+        ]),
+    ])('%s drops what it did in 2006, and nothing of later years', (key, items) => {
+        const { drop_table } = configOf(key);
+        const dropped = drop_table!.map(({ itemKey }) => itemKey ?? '');
+        expect(dropped).toEqual(expect.arrayContaining(items));
+        expect(dropped.filter(item => /energy_potion|goblin_skull/.test(item))).toEqual([]);
+        expect(always(drop_table)).toEqual(['rs:bones']);
+    });
+
+    it('has the ice warriors leave nothing certain, and a duckling mind its own business', () => {
+        for (const key of ['rs:ice_warrior', 'rs:ice_warrior:145', 'rs:ice_warrior:3073']) {
+            expect(always(configOf(key).drop_table)).toEqual([]);
+        }
+        expect(configOf('rs:duckling').combat?.aggressive).toBeFalsy();
     });
 });
