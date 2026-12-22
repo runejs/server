@@ -5280,7 +5280,7 @@
             }
         },
         "drop_table": [],
-        "drop_source": "OSRS wiki \"Ghost\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 19; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Ghost\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 19; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag"
     },
     "rs:skeleton:750": {
         "cache": {

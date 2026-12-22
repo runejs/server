@@ -4695,7 +4695,50 @@
             "scale_y": 64,
             "ambient": 30,
             "contrast": 30
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 50,
+            "attack": 38,
+            "strength": 41,
+            "defence": 38,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 4933,
+            "defend": 4934,
+            "death": 4935
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 710,
+                "defend": 713,
+                "death": 711
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Angry giant rat\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 47; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Angry giant rat bone"
     },
     "rs:angry_goblin:3663": {
         "cache": {
@@ -4762,6 +4805,41 @@
             "colours": [[0, 654], [10262, 4785], [10266, 5027], [10258, 3870], [49, 4672], [41, 4808]],
             "scale_x": 108,
             "scale_y": 108
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 50,
+            "attack": 38,
+            "strength": 41,
+            "defence": 38,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 4925,
+            "defend": 4927,
+            "death": 4929
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 300,
+                "defend": 302,
+                "death": 301
+            }
         }
     },
     "rs:fear_reaper:3665": {
@@ -4775,6 +4853,38 @@
                 "walk": 3809
             },
             "options": [null, "Attack", null, null, null]
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 57,
+            "attack": 45,
+            "strength": 48,
+            "defence": 45,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3812,
+            "defend": 3811,
+            "death": 3813
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "slash",
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:confusion_beast:3666": {
@@ -4790,6 +4900,39 @@
             "options": [null, "Attack", null, null, null],
             "scale_x": 110,
             "scale_y": 110
+        },
+        "killable": true,
+        "respawn_time": 25,
+        "skills": {
+            "hitpoints": 64,
+            "attack": 52,
+            "strength": 55,
+            "defence": 52,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3816,
+            "defend": 3820,
+            "death": 3821
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "slash",
+            "aggressive": true,
+            "aggression_radius": 1
         }
     },
     "rs:hopeless_creature:3667": {
@@ -4803,6 +4946,44 @@
                 "walk": 3825
             },
             "options": [null, "Attack", null, null, null]
+        },
+        "killable": true,
+        "respawn_time": 25,
+        "skills": {
+            "hitpoints": 71,
+            "attack": 59,
+            "strength": 62,
+            "defence": 59,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3823,
+            "defend": 3826,
+            "death": 3827
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "slash",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 492,
+                "defend": 494,
+                "death": 493
+            }
         }
     },
     "rs:hopeless_beast": {
@@ -4996,7 +5177,51 @@
                 "walk": 2016
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 10,
+            "attack": 40,
+            "strength": 40,
+            "defence": 10,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 2019,
+            "defend": 2020,
+            "death": 2021
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 890,
+                "defend": 892,
+                "death": 891
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Vulture\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 31; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Vulture wing left out: it drops only for Rag and Bone Man"
     },
     "rs:vulture:3676": {
         "cache": {
@@ -8011,7 +8236,303 @@
             "contrast": 15,
             "turn_speed": 15,
             "render_priority": true
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 100,
+            "attack": 15,
+            "strength": 90,
+            "defence": 80,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3960,
+            "defend": 3961,
+            "death": 3962
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 457,
+                "defend": 459,
+                "death": 458
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "10/128",
+                "amount": 1,
+                "amountMax": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_arrow",
+                "frequency": "20/128",
+                "amount": 12,
+                "amountMax": 23,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "5/128",
+                "amount": 10,
+                "amountMax": 14,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_guam",
+                "frequency": "1/51.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_marrentill",
+                "frequency": "1/68.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_tarromin",
+                "frequency": "1/91",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_harralander",
+                "frequency": "1/117",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_ranarr",
+                "frequency": "1/148.9",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_irit",
+                "frequency": "1/204.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_avantoe",
+                "frequency": "1/273.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_kwuarm",
+                "frequency": "1/327.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_cadantine",
+                "frequency": "1/409.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_lantadyme",
+                "frequency": "1/546.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_dwarf_weed",
+                "frequency": "1/546.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cabbage_seed",
+                "frequency": "10/128",
+                "amount": 10,
+                "amountMax": 19,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:potato_seed",
+                "frequency": "1/57",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:onion_seed",
+                "frequency": "1/76",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cabbage_seed",
+                "frequency": "1/114",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tomato_seed",
+                "frequency": "1/228",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:sweetcorn_seed",
+                "frequency": "1/456",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:strawberry_seed",
+                "frequency": "1/913",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:watermelon_seed",
+                "frequency": "1/1910",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:barley_seed",
+                "frequency": "1/181",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:hammerstone_seed",
+                "frequency": "1/182",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:asgarnian_seed",
+                "frequency": "1/241",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:jute_seed",
+                "frequency": "1/243",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:yanillian_seed",
+                "frequency": "1/365",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:krandorian_seed",
+                "frequency": "1/730",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:wildblood_seed",
+                "frequency": "1/1434",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:marigold_seed",
+                "frequency": "1/433",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nasturtium_seed",
+                "frequency": "1/655",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rosemary_seed",
+                "frequency": "1/1013",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:woad_seed",
+                "frequency": "1/1370",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:limpwurt_seed",
+                "frequency": "1/1716",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cabbage:noted",
+                "frequency": "20/128",
+                "amount": 20,
+                "amountMax": 59,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:pineapple",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:worm_batta",
+                "frequency": "8/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tortoise_shell",
+                "frequency": "10/128",
+                "amount": 1,
+                "amountMax": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mahogany_logs",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:teak_logs",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:teak_logs",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Tortoise#No riders\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 79; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Snape grass seed, Tortoise bone; left out, no item id on the wiki to match by: Swamp toad (item)"
     },
     "rs:unnamed_3820": {
         "cache": {
@@ -9292,7 +9813,276 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[8741, 43150], [908, 43150], [25238, 43150], [12, 43150]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 80,
+            "attack": 10,
+            "strength": 10,
+            "defence": 60,
+            "ranged": 1,
+            "magic": 100
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 15,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 711,
+                    "spell": "rs:fire_strike",
+                    "attack_range": 8,
+                    "weight": 3,
+                    "max_hit": 11
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 718,
+                    "spell": "rs:vulnerability",
+                    "attack_range": 8,
+                    "weight": 1
+                }
+            ],
+            "undead": true,
+            "sounds": {
+                "defend": 779,
+                "death": 777
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:ashes",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:pink_skirt",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mind_rune",
+                "frequency": "12/128",
+                "amount": 7,
+                "amountMax": 9,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "10/128",
+                "amount": 3,
+                "amountMax": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "12/128",
+                "amount": 2,
+                "amountMax": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "11/128",
+                "amount": 1,
+                "amountMax": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_guam",
+                "frequency": "1/42.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_marrentill",
+                "frequency": "1/56.9",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_tarromin",
+                "frequency": "1/75.9",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_harralander",
+                "frequency": "1/97.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_ranarr",
+                "frequency": "1/124.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_irit",
+                "frequency": "1/170.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_avantoe",
+                "frequency": "1/227.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_kwuarm",
+                "frequency": "1/273.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_cadantine",
+                "frequency": "1/341.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_lantadyme",
+                "frequency": "1/455.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_dwarf_weed",
+                "frequency": "1/455.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_opal",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:pot_of_flour:noted",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_bar",
+                "frequency": "5/128",
+                "amount": 1,
+                "amountMax": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "33/128",
+                "amount": 25,
+                "amountMax": 54,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "6/128",
+                "amount": 2,
+                "amountMax": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/102.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/204.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/409.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/1092.27",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/1638.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/3276.8",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/3276.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/3276.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/52428.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/104857.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/139810.13",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:champion_scroll:6806",
+                "frequency": "1/5000",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Skeleton Mage\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 83; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "___unverified": "UNVERIFIED (CB-23): one Vulnerability to three strikes. Recordings of it casting would settle it"
     },
     "rs:suspect": {
         "cache": {

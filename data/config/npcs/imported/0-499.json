@@ -3131,8 +3131,22 @@
             "attack_type": "stab",
             "attack_range": 15,
             "attacks": [
-                { "type": "melee", "attack_type": "stab", "animation": 80, "attack_range": 1, "weight": 1, "max_hit": 25 },
-                { "type": "magic", "attack_type": "magic", "animation": 81, "attack_range": 15, "weight": 1, "max_hit": 65 }
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 80,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 25
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 81,
+                    "attack_range": 15,
+                    "weight": 1,
+                    "max_hit": 65
+                }
             ],
             "max_range": 20,
             "aggressive": true,
@@ -7284,7 +7298,7 @@
             }
         },
         "drop_table": [],
-        "drop_source": "OSRS wiki \"Ghost\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 19; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Ghost\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 19; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag"
     },
     "rs:ghost:104": {
         "cache": {
@@ -7335,7 +7349,7 @@
             "aggression_radius": 1
         },
         "drop_table": [],
-        "drop_source": "OSRS wiki \"Ghost\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 19; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Ghost\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 19; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag"
     },
     "rs:grizzly_bear": {
         "cache": {
@@ -18690,6 +18704,11 @@
         },
         "drop_table": [
             {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
                 "itemKey": "rs:uncut_sapphire",
                 "frequency": "1/102.4",
                 "amount": 1,
@@ -18756,7 +18775,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Mourner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Mourner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Bloody mourner top left out: Mourning's End Part I's; its Mourner letter left out: Mourning's End Part I's; its outfit left out: in October 2006 it left bones (tip.it)"
     },
     "rs:mourner:348": {
         "cache": {
@@ -21365,7 +21384,51 @@
             "options": [null, "Attack", null, null, null],
             "scale_x": 64,
             "scale_y": 64
-        }
+        },
+        "killable": true,
+        "respawn_time": 35,
+        "skills": {
+            "hitpoints": 8,
+            "attack": 5,
+            "strength": 5,
+            "defence": 5,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 2,
+            "slash": 2,
+            "crush": 5,
+            "magic": 2,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 4915,
+            "defend": 4916,
+            "death": 4918
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 292,
+                "defend": 294,
+                "death": 293
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_bat",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Bat\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 6; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Bat wing left out: it drops only for Rag and Bone Man"
     },
     "rs:rock_golem": {
         "cache": {

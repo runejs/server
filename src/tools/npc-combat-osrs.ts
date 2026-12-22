@@ -2,11 +2,12 @@ import { existsSync, readFileSync, writeFileSync } from 'fs';
 import { join, relative } from 'path';
 import combatSpells from '../../data/config/combat-spells.json';
 import { type Definition, read2004scapeNpcs, readPack, walk } from './npc-combat-import';
+import { LOOKS } from './npc-looks';
 import { OSRS_NAMES } from './slayer-levels';
 
 /**
  * `npm run npcs:combat-osrs -- --wiki <snapshot.json> [--fetch] --2004scape <Server/data/src> --sounds <2327-sound.txt>
- * [--ranged <osrsbox_2021_defence_ranged.tsv>] [--write] [--hand]`: gives the NPCs that offer Attack but have no combat, and that 2004scape does not have (they
+ * [--npcs377 <npc.pack> --npcs-osrs <2327-npc.txt> --sequences <2327-seq.txt>] [--ranged <osrsbox_2021_defence_ranged.tsv>] [--write] [--hand]`: gives the NPCs that offer Attack but have no combat, and that 2004scape does not have (they
  * came after it), their combat from the OSRS wiki's monster infoboxes (the `infobox_monster` bucket).
  *
  * - OSRS renumbered the NPCs, so its ids are not ours: a config is matched by name and combat level together, and
@@ -19,6 +20,8 @@ import { OSRS_NAMES } from './slayer-levels';
  *   block and death animations and sounds, those are taken; a human (808 stance) with no such kin takes 2004scape's
  *   defaults for a human (the unarmed punch, its block, the human death). Any other NPC without them is reported and
  *   not written: one that fights without moving would be worse than one that cannot be fought yet.
+ * - With the three name lists, an NPC that npc-looks.ts has is matched by identity instead: Jagex's name for our id (Lost
+ *   City 377's npc.pack) is its name in OSRS too, whose id picks the wiki's row, and it fights with the looks named there.
  * - Aggressive NPCs hunt within one tile, 2004scape's most common hunt range: the wiki does not give one.
  *   UNVERIFIED (CB-2): that range is ours for every NPC imported here. Recordings of each would settle it.
  * - The bucket lost its one ranged defence when the wiki split it into light, standard and heavy (2024), so a snapshot
@@ -186,6 +189,9 @@ interface CapturedAttack {
     impact_height?: number;
     // The sound the target hears as this attack is made, over the NPC's own attack sound (the abyssal guardian's ranged)
     sound?: number;
+    // What the target hears as it lands, on a hit and on a miss
+    impact_sound?: number;
+    miss_sound?: number;
     // How far around the NPC everyone hears the attack, where that is recorded, in place of the target alone
     sound_radius?: number;
 }
@@ -200,6 +206,8 @@ interface CapturedNpc {
     always?: boolean;
     // The wiki row to take where several of its name and level differ, by its OSRS id: the one another source matches
     prefer_row?: string;
+    /** Set upon a player however long they have been about. */
+    ignores_tolerance?: boolean;
 }
 
 // A melee attack; `magic` for the magical melee of the slayer monsters, a blow rolled against magic defence
@@ -491,6 +499,125 @@ const CAPTURED: Record<string, CapturedNpc> = {
         ],
     },
     // r227: spikes 475, 51+5 per tile
+    // r226-r238 (264 casts): Water Wave's graphics thrown from the ground, 46+5 per tile, with its sounds
+    wallasalki: {
+        attacks: [
+            {
+                style: 'magic',
+                attack_type: 'magic',
+                animation: 2365,
+                attack_range: 8,
+                projectile: {
+                    travel: 162,
+                    profile: { start_height: 25, end_height: 25, delay: 10, slope: 40, length: 36, offset: 50, step: 5 },
+                },
+                impact: 163,
+                sound: 213,
+                impact_sound: 214,
+                miss_sound: 227,
+            },
+        ],
+    },
+    // The ring throwers among them (tzhaar_xil3, 73 throws): 46+5 per tile. The rest only strike, as the wiki has them
+    'tzhaar-xil': {
+        attacks: [
+            {
+                style: 'ranged',
+                attack_type: 'ranged',
+                animation: 2611,
+                attack_range: 8,
+                projectile: {
+                    travel: 442,
+                    profile: { start_height: 40, end_height: 36, delay: 41, slope: 15, length: 5, offset: 11, step: 5 },
+                },
+            },
+        ],
+    },
+    // Lost City 377's iron arrow, at a bow's recorded flight (46+5 per tile)
+    archer: {
+        attacks: [
+            {
+                style: 'ranged',
+                attack_type: 'ranged',
+                animation: 426,
+                attack_range: 8,
+                projectile: {
+                    launch: 18,
+                    travel: 9,
+                    profile: { start_height: 40, end_height: 36, delay: 41, slope: 15, length: 5, offset: 11, step: 5, launch_height: 96 },
+                },
+            },
+        ],
+    },
+    // The crystal bow in their hands, by the cache's graphics for it. UNVERIFIED (CB-22): its flight is another bow's. A
+    // recording of one shooting would settle it
+    'elf warrior': {
+        attacks: [
+            {
+                style: 'ranged',
+                attack_type: 'ranged',
+                animation: 426,
+                attack_range: 8,
+                projectile: {
+                    launch: 250,
+                    travel: 249,
+                    profile: { start_height: 40, end_height: 36, delay: 41, slope: 15, length: 5, offset: 11, step: 5, launch_height: 96 },
+                },
+            },
+        ],
+    },
+    // UNVERIFIED (CB-22): which arrow, and its flight: an archer's iron one. A recording of one shooting would settle it
+    'monkey archer': {
+        attacks: [
+            {
+                style: 'ranged',
+                attack_type: 'ranged',
+                animation: 1394,
+                attack_range: 8,
+                projectile: {
+                    launch: 18,
+                    travel: 9,
+                    profile: { start_height: 40, end_height: 36, delay: 41, slope: 15, length: 5, offset: 11, step: 5, launch_height: 96 },
+                },
+            },
+        ],
+    },
+    'monk of zamorak': { attacks: [melee('crush', 422)] },
+    // The level 83 of Swan Song casts a Fire Strike's look and sometimes Vulnerability (the OSRS wiki)
+    // UNVERIFIED (CB-23): one Vulnerability to three strikes. Recordings would settle it
+    'skeleton mage': {
+        attacks: [
+            { style: 'magic', attack_type: 'magic', animation: 711, spell: 'rs:fire_strike', weight: 3, attack_range: 8 },
+            { style: 'magic', attack_type: 'magic', animation: 718, spell: 'rs:vulnerability', weight: 1, attack_range: 8 },
+        ],
+    },
+    // Glarial's Moss Guardian: a blow, and where it misses a magic one (moss-guardian.plugin.ts)
+    'moss giant': { attacks: [melee('crush', 4658)] },
+    // Both in 2006 (tip.it, 12 October; the RuneScape wiki, 2 September 2007), with the one blow its model has; its magic where it cannot bite
+    // (the OSRS wiki). UNVERIFIED (CB-24): the spell shows nothing in the air. A video of the old model would settle it
+    'dark beast': {
+        // "Always aggressive to the player regardless of how long they have stayed" (the OSRS wiki)
+        ignores_tolerance: true,
+        attacks: [melee('crush', 2733), { style: 'magic', attack_type: 'magic', animation: 2733, attack_range: 8, weight: 0 }],
+    },
+    // tzhaar_mej5 and mej7 (8 casts): 46+10 per tile. How often the staff strikes instead is not recorded
+    // UNVERIFIED (CB-17): as often as the spell. Recordings of a city Mej fought hand to hand would settle it
+    'tzhaar-mej': {
+        attacks: [
+            {
+                style: 'magic',
+                attack_type: 'magic',
+                animation: 2613,
+                attack_range: 8,
+                projectile: {
+                    travel: 440,
+                    profile: { start_height: 43, end_height: 31, delay: 51, slope: 16, length: -5, offset: 64, step: 10 },
+                },
+                miss_sound: 227,
+            },
+            { ...melee('crush', 2612), sound: 262 },
+        ],
+    },
     'dagannoth supreme': {
         attacks: [
             {
@@ -585,6 +712,8 @@ const CAPTURED: Record<string, CapturedNpc> = {
     // Section 3f's second table (all ids ours). Blamish snails (r231, 366 spits): 1277 every 6 ticks, spitting the
     // curse graphic (109; 32 -> 124, so 8 -> 31 here; start 20, angle 10, progress 56, 46 + 10 a tile), sound 790
     'myre blamish snail': BLAMISH_SNAIL,
+    'blood blamish snail': BLAMISH_SNAIL,
+    'bruise blamish snail': BLAMISH_SNAIL,
     'ochre blamish snail': BLAMISH_SNAIL,
     'bark blamish snail': BLAMISH_SNAIL,
     // Broodoo victims (35 casts): Entangle's cast (710) with its glow (177 at 92), the bind's flight (178; 180 -> 0, so
@@ -1220,7 +1349,24 @@ export interface OsrsImportPaths {
     soundNames: string;
     npcsDir: string;
     npcRegistry: string;
+    // Jagex's names, all three or none: Lost City 377's npc.pack, and OSRS's NPCs and sequences
+    identity?: { npcs377: string; npcsOsrs: string; sequences: string };
 }
+
+/** A Jagex name list's `id<TAB>name` lines, by name. */
+const readNames = (path: string): Map<string, number> =>
+    new Map(
+        readFileSync(path, 'utf8')
+            .split('\n')
+            .filter(line => line.includes('\t'))
+            .map(line => {
+                const [id, name] = line.split('\t');
+                return [name.trim(), Number(id)];
+            }),
+    );
+
+const pruned = (object: Record<string, number | undefined>) =>
+    Object.fromEntries(Object.entries(object).filter(([, value]) => value !== undefined)) as Record<string, number>;
 
 /**
  * The fighting animations and sounds of the 2004scape NPCs that stand and walk as this one does, when they all agree.
@@ -1262,15 +1408,13 @@ const borrowedLooks = (
         return null;
     }
     const { params } = most[0];
-    const prune = (object: Record<string, number | undefined>) =>
-        Object.fromEntries(Object.entries(object).filter(([, value]) => value !== undefined)) as Record<string, number>;
     return {
-        animations: prune({
+        animations: pruned({
             attack: seqs.get(params.attack_anim ?? ''),
             defend: seqs.get(params.defend_anim ?? ''),
             death: seqs.get(params.death_anim ?? ''),
         }),
-        sounds: prune({
+        sounds: pruned({
             attack: sounds.get(params.attack_sound ?? ''),
             defend: sounds.get(params.defend_sound ?? ''),
             death: sounds.get(params.death_sound ?? ''),
@@ -1286,15 +1430,43 @@ export const importOsrsCombat = (
     const definitions = read2004scapeNpcs(paths.source);
     const all2004 = [...definitions.values()];
     const seqs = readPack(join(paths.source, 'pack', 'seq.pack'));
-    const sounds = new Map(
-        readFileSync(paths.soundNames, 'utf8')
-            .split('\n')
-            .filter(line => line.includes('\t'))
-            .map(line => {
-                const [id, name] = line.split('\t');
-                return [name.trim(), Number(id)];
-            }),
-    );
+    const sounds = readNames(paths.soundNames);
+    const names377 = new Map(paths.identity ? [...readPack(paths.identity.npcs377)].map(([name, id]) => [id, name]) : []);
+    const osrsIds = paths.identity ? readNames(paths.identity.npcsOsrs) : new Map<string, number>();
+    const sequences = paths.identity ? readNames(paths.identity.sequences) : new Map<string, number>();
+    const idOf = (names: Map<string, number>, name: string | number | undefined): number | undefined => {
+        if (typeof name === 'number') {
+            return name;
+        }
+        if (name !== undefined && !names.has(name)) {
+            throw new Error(`npc-looks.ts names ${name}, which Jagex's list does not have`);
+        }
+        return name === undefined ? undefined : names.get(name);
+    };
+    /** The looks npc-looks.ts gives this NPC, by Jagex's name for it, and its id in OSRS. */
+    const identityOf = (id: number) => {
+        const name = names377.get(id);
+        const looks = LOOKS.find(({ of }) => name !== undefined && of.test(name));
+        if (!looks) {
+            return undefined;
+        }
+        return {
+            osrsId: String(osrsIds.get(name!)),
+            reach: looks.reach,
+            looks: {
+                animations: pruned({
+                    attack: idOf(sequences, looks.attack),
+                    defend: idOf(sequences, looks.defend),
+                    death: idOf(sequences, looks.death),
+                }),
+                sounds: pruned({
+                    attack: idOf(sounds, looks.sounds?.attack),
+                    defend: idOf(sounds, looks.sounds?.defend),
+                    death: idOf(sounds, looks.sounds?.death),
+                }),
+            },
+        };
+    };
     const npcIds: Record<string, number> = JSON.parse(readFileSync(paths.npcRegistry, 'utf8')).ids;
     const byName = new Map<string, MonsterRow[]>();
     for (const row of monsters) {
@@ -1327,12 +1499,18 @@ export const importOsrsCombat = (
         }
         const id = npcIds[key];
         // 2004scape's own NPCs are the 2004scape import's
-        if (id === undefined || definitions.has(id)) {
+        const identity = id === undefined ? undefined : identityOf(id);
+        if (id === undefined || (definitions.has(id) && !identity)) {
             return null;
         }
         // By OSRS's spelling where our 2006 cache spells the name otherwise
         const ourName = (cache.name ?? '').toLowerCase();
-        const rows = (byName.get(OSRS_NAMES[ourName] ?? ourName) ?? []).filter(row => row.combat_level === cache.combat_level);
+        const sameName = (byName.get(OSRS_NAMES[ourName] ?? ourName) ?? []).filter(row => row.combat_level === cache.combat_level);
+        // The same creature by its id there, whatever it is called (our Desert snake is a Snake, Canifis's Men have names)
+        const exact = identity
+            ? monsters.filter(row => row.id?.includes(identity.osrsId) && row.combat_level === cache.combat_level && row.hitpoints)
+            : [];
+        const rows = exact.length > 0 ? exact : sameName;
         if (rows.length === 0) {
             report.unmatched.push(`${key} (${cache.name} ${cache.combat_level})`);
             return null;
@@ -1361,6 +1539,7 @@ export const importOsrsCombat = (
 
         // A human with no clear kin fights as 2004scape fights a human that names nothing: its defaults
         const looks =
+            identity?.looks ??
             borrowedLooks(all2004, seqs, sounds, cache.animations?.stand, cache.animations?.walk) ??
             (cache.animations?.stand === HUMAN_STAND ? humanDefaults(seqs, sounds) : null) ??
             (captured ? { animations: {}, sounds: {} } : null);
@@ -1408,7 +1587,8 @@ export const importOsrsCombat = (
             combat: prune({
                 type: captured ? captured.attacks[0].style : 'melee',
                 attack_type: captured ? captured.attacks[0].attack_type : MELEE[meleeStyles[0]],
-                attack_range: captured ? Math.max(...captured.attacks.map(attack => attack.attack_range ?? 1)) : undefined,
+                ignores_tolerance: captured?.ignores_tolerance,
+                attack_range: captured ? Math.max(...captured.attacks.map(attack => attack.attack_range ?? 1)) : identity?.reach,
                 attacks: captured?.attacks.map(({ style, weight, ...attack }) =>
                     // The wiki's max hit for its style, over a spell's own where it gives one (a low dark wizard's
                     // Water Strike hits up to 2)
@@ -1489,9 +1669,10 @@ if (require.main === module) {
     const wiki = arg('wiki');
     const source = arg('2004scape');
     const soundNames = arg('sounds');
+    const [npcs377, npcsOsrs, sequences] = [arg('npcs377'), arg('npcs-osrs'), arg('sequences')];
     if (!wiki || !source || !soundNames) {
         process.stderr.write(
-            'Usage: npcs:combat-osrs -- --wiki <snapshot.json> [--fetch] --2004scape <Server/data/src> --sounds <2327-sound.txt> [--ranged <table.tsv>] [--write] [--hand]\n',
+            'Usage: npcs:combat-osrs -- --wiki <snapshot.json> [--fetch] --2004scape <Server/data/src> --sounds <2327-sound.txt> [--npcs377 <npc.pack> --npcs-osrs <2327-npc.txt> --sequences <2327-seq.txt>] [--ranged <table.tsv>] [--write] [--hand]\n',
         );
         process.exit(1);
     }
@@ -1503,7 +1684,13 @@ if (require.main === module) {
         const ranged = arg('ranged');
         const monsters = ranged ? withRangedDefence(rows, readFileSync(ranged, 'utf8')) : rows;
         const report = importOsrsCombat(
-            { source, soundNames, npcsDir: 'data/config/npcs', npcRegistry: 'data/config/npc-registry.json' },
+            {
+                source,
+                soundNames,
+                npcsDir: 'data/config/npcs',
+                npcRegistry: 'data/config/npc-registry.json',
+                identity: npcs377 && npcsOsrs && sequences ? { npcs377, npcsOsrs, sequences } : undefined,
+            },
             monsters,
             { write: process.argv.includes('--write'), hand: process.argv.includes('--hand') },
         );
