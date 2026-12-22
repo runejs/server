@@ -115,8 +115,22 @@ describe('Shield of Arrav', () => {
                 await time.advance(2);
             }
         };
+        /** Swings the camera round, as a player turns it, until the object's option is under the cursor: scenery in front may hide it. */
+        const objectInReach = async (ref: string, option: string) => {
+            for (let tries = 0; tries < 8; tries++) {
+                const menu = await channel()
+                    .menuFor(ref)
+                    .catch(() => null);
+                if (menu?.menu.some(row => row.option === option)) {
+                    return;
+                }
+                await channel().camera('left', 45);
+                await time.advance(1);
+            }
+        };
         /** Clicks, then plays through the conversation that follows. */
         const clickAndHear = async (ref: string, option: string, choices: string[] = []) => {
+            await objectInReach(ref, option);
             await channel().click(ref, option);
             const said = await talkThrough(channel(), time, choices, 300);
             await time.advance(1);
@@ -124,6 +138,7 @@ describe('Shield of Arrav', () => {
         };
         /** Clicks, and gathers the chatbox's messages over the ticks that follow. */
         const clickAndSee = async (ref: string, option: string, ticks = 6) => {
+            await objectInReach(ref, option);
             await channel().click(ref, option);
             const said: string[] = [];
             for (let tick = 0; tick < ticks; tick++) {
@@ -458,7 +473,8 @@ describe('Shield of Arrav', () => {
         expect(said).toContain('You give the crossbows to Katrine.');
         expect([second.stage(), second.held('rs:phoenix_crossbow')]).toEqual([300, 0]);
 
-        expect(await second.clickAndSee(BLACK_ARM_DOOR, 'Open')).toContain(
+        // Katrine wanders, so the player may finish talking a few tiles from the door: time to walk there
+        expect(await second.clickAndSee(BLACK_ARM_DOOR, 'Open', 12)).toContain(
             'You hear heavy bolts being drawn back as the door is unlocked.',
         );
         expect(second.server().position.y).toBe(3388);

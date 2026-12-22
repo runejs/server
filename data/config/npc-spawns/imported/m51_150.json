@@ -1,0 +1,100 @@
+[
+    {
+        "npc": "rs:cave_goblin_miner:2070",
+        "spawn_x": 3312,
+        "spawn_y": 9646,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_goblin_miner:2076",
+        "spawn_x": 3312,
+        "spawn_y": 9646,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_goblin_miner",
+        "spawn_x": 3312,
+        "spawn_y": 9652,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_goblin_miner:2072",
+        "spawn_x": 3314,
+        "spawn_y": 9630,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_goblin_miner:2070",
+        "spawn_x": 3314,
+        "spawn_y": 9636,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_goblin_miner:2071",
+        "spawn_x": 3315,
+        "spawn_y": 9620,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_goblin_miner",
+        "spawn_x": 3316,
+        "spawn_y": 9632,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_goblin_guard",
+        "spawn_x": 3318,
+        "spawn_y": 9602,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mistag",
+        "spawn_x": 3319,
+        "spawn_y": 9615,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_goblin_guard:2074",
+        "spawn_x": 3320,
+        "spawn_y": 9632,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_goblin_miner:2078",
+        "spawn_x": 3321,
+        "spawn_y": 9646,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_goblin_guard:2074",
+        "spawn_x": 3322,
+        "spawn_y": 9617,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_goblin_guard",
+        "spawn_x": 3323,
+        "spawn_y": 9645,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_goblin_miner:2071",
+        "spawn_x": 3324,
+        "spawn_y": 9621,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

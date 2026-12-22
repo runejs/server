@@ -1,0 +1,62 @@
+[
+    {
+        "item": "rs:thread",
+        "spawn_x": 3286,
+        "spawn_y": 3491,
+        "respawn": 100
+    },
+    {
+        "item": "rs:logs",
+        "spawn_x": 3299,
+        "spawn_y": 3511,
+        "respawn": 100
+    },
+    {
+        "item": "rs:logs",
+        "spawn_x": 3300,
+        "spawn_y": 3508,
+        "respawn": 100
+    },
+    {
+        "item": "rs:logs",
+        "spawn_x": 3301,
+        "spawn_y": 3507,
+        "respawn": 100
+    },
+    {
+        "item": "rs:logs",
+        "spawn_x": 3302,
+        "spawn_y": 3507,
+        "respawn": 100
+    },
+    {
+        "item": "rs:logs",
+        "spawn_x": 3302,
+        "spawn_y": 3510,
+        "respawn": 100
+    },
+    {
+        "item": "rs:logs",
+        "spawn_x": 3303,
+        "spawn_y": 3502,
+        "respawn": 100
+    },
+    {
+        "item": "rs:logs",
+        "spawn_x": 3303,
+        "spawn_y": 3503,
+        "respawn": 100
+    },
+    {
+        "item": "rs:logs",
+        "spawn_x": 3310,
+        "spawn_y": 3504,
+        "respawn": 100
+    },
+    {
+        "item": "rs:logs",
+        "spawn_x": 3311,
+        "spawn_y": 3503,
+        "respawn": 100
+    }
+]

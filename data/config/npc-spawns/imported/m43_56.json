@@ -1,0 +1,58 @@
+[
+    {
+        "npc": "rs:golden_sheep:1272",
+        "spawn_x": 2761,
+        "spawn_y": 3608,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:golden_sheep",
+        "spawn_x": 2763,
+        "spawn_y": 3610,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:golden_sheep:1272",
+        "spawn_x": 2763,
+        "spawn_y": 3612,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:golden_sheep",
+        "spawn_x": 2764,
+        "spawn_y": 3606,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:golden_sheep:1272",
+        "spawn_x": 2766,
+        "spawn_y": 3605,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:golden_sheep",
+        "spawn_x": 2768,
+        "spawn_y": 3610,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:golden_sheep:1272",
+        "spawn_x": 2769,
+        "spawn_y": 3607,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lalli",
+        "spawn_x": 2770,
+        "spawn_y": 3622,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

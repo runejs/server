@@ -1,0 +1,16 @@
+[
+    {
+        "npc": "rs:elven_city_guard",
+        "spawn_x": 2297,
+        "spawn_y": 3329,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mourner:2349",
+        "spawn_x": 2297,
+        "spawn_y": 3330,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

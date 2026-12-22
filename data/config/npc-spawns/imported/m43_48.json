@@ -1,0 +1,173 @@
+[
+    {
+        "npc": "rs:unnamed_3470",
+        "spawn_x": 2753,
+        "spawn_y": 3081,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2522",
+        "spawn_x": 2759,
+        "spawn_y": 3096,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jiminua",
+        "spawn_x": 2767,
+        "spawn_y": 3122,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2772,
+        "spawn_y": 3093,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2775,
+        "spawn_y": 3089,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2777,
+        "spawn_y": 3116,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2531",
+        "spawn_x": 2782,
+        "spawn_y": 3094,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2784,
+        "spawn_y": 3104,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2785,
+        "spawn_y": 3101,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2516",
+        "spawn_x": 2790,
+        "spawn_y": 3100,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2507",
+        "spawn_x": 2794,
+        "spawn_y": 3076,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2796,
+        "spawn_y": 3104,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2796,
+        "spawn_y": 3116,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tool_leprechaun",
+        "spawn_x": 2797,
+        "spawn_y": 3104,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2797,
+        "spawn_y": 3112,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2798,
+        "spawn_y": 3107,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2513",
+        "spawn_x": 2799,
+        "spawn_y": 3084,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2799,
+        "spawn_y": 3115,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2804,
+        "spawn_y": 3116,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:trufitus",
+        "spawn_x": 2809,
+        "spawn_y": 3086,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2811,
+        "spawn_y": 3112,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:timfraku",
+        "spawn_x": 2780,
+        "spawn_y": 3087,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2510",
+        "spawn_x": 2786,
+        "spawn_y": 3074,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2504",
+        "spawn_x": 2794,
+        "spawn_y": 3076,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

@@ -1,0 +1,9 @@
+[
+    {
+        "npc": "rs:lanthus",
+        "spawn_x": 2441,
+        "spawn_y": 3089,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

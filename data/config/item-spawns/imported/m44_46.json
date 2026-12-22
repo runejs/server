@@ -1,0 +1,20 @@
+[
+    {
+        "item": "rs:seaweed",
+        "spawn_x": 2840,
+        "spawn_y": 2974,
+        "respawn": 100
+    },
+    {
+        "item": "rs:seaweed",
+        "spawn_x": 2854,
+        "spawn_y": 2977,
+        "respawn": 100
+    },
+    {
+        "item": "rs:seaweed",
+        "spawn_x": 2866,
+        "spawn_y": 2976,
+        "respawn": 100
+    }
+]

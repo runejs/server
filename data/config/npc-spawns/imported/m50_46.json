@@ -1,0 +1,30 @@
+[
+    {
+        "npc": "rs:unnamed_1924",
+        "spawn_x": 3213,
+        "spawn_y": 2956,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3237,
+        "spawn_y": 2968,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ugthanki",
+        "spawn_x": 3237,
+        "spawn_y": 3000,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ugthanki",
+        "spawn_x": 3245,
+        "spawn_y": 2960,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

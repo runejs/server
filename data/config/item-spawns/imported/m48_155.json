@@ -1,0 +1,86 @@
+[
+    {
+        "item": "rs:bones",
+        "spawn_x": 3103,
+        "spawn_y": 9953,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3104,
+        "spawn_y": 9950,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3110,
+        "spawn_y": 9952,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3110,
+        "spawn_y": 9958,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3111,
+        "spawn_y": 9959,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3112,
+        "spawn_y": 9956,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3116,
+        "spawn_y": 9950,
+        "respawn": 100
+    },
+    {
+        "item": "rs:red_spiders_eggs",
+        "spawn_x": 3117,
+        "spawn_y": 9951,
+        "respawn": 100
+    },
+    {
+        "item": "rs:red_spiders_eggs",
+        "spawn_x": 3118,
+        "spawn_y": 9948,
+        "respawn": 100
+    },
+    {
+        "item": "rs:red_spiders_eggs",
+        "spawn_x": 3119,
+        "spawn_y": 9949,
+        "respawn": 100
+    },
+    {
+        "item": "rs:red_spiders_eggs",
+        "spawn_x": 3126,
+        "spawn_y": 9958,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3127,
+        "spawn_y": 9957,
+        "respawn": 100
+    },
+    {
+        "item": "rs:red_spiders_eggs",
+        "spawn_x": 3128,
+        "spawn_y": 9956,
+        "respawn": 100
+    },
+    {
+        "item": "rs:red_spiders_eggs",
+        "spawn_x": 3129,
+        "spawn_y": 9954,
+        "respawn": 100
+    }
+]

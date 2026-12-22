@@ -1,5 +1,6 @@
+import type { Direction } from '@engine/world/direction';
 /**
- * Whether a 2004scape NPC id is the same NPC in the 435 cache. Ids were mostly appended between 2004 and 2006, but
+ * Whether a source's NPC id (2004scape's, Lost City's) is the same NPC in the 435 cache. Ids were mostly appended between 2004 and 2006, but
  * not only: some were given to other NPCs, some renamed, some became an NPC that shows one of several by a varbit.
  */
 export type IdClass =
@@ -14,10 +15,10 @@ export type IdClass =
     | 'renamed'
     /**
      * No name in 435, but it turns into one of several NPCs by a varbit or varp (quest state), one of them under
-     * 2004scape's name: the same NPC (647, Reldo). Keyed by the 435 id; the client shows the form.
+     * the source's name: the same NPC (647, Reldo). Keyed by the 435 id; the client shows the form.
      */
     | 'transforms'
-    /** No name in 435, and none of its forms has 2004scape's name. Not imported. */
+    /** No name in 435, and none of its forms has the source's name. Not imported. */
     | 'unnamed'
     /** Another name and other models: another NPC, or one changed past telling. Not imported. */
     | 'other';
@@ -27,6 +28,8 @@ export interface NpcLook {
     models?: number[];
     /** The names of the NPCs it turns into, for one that has forms. */
     forms?: (string | null | undefined)[];
+    /** Whether it turns into others by a variable itself (the source's multivar/multinpc), with no name of its own. */
+    multi?: boolean;
 }
 
 export const IMPORTED_CLASSES: ReadonlySet<IdClass> = new Set(['same', 'remodelled', 'renamed', 'transforms']);
@@ -37,17 +40,26 @@ const sameModels = (a: number[] = [], b: number[] = []): boolean =>
     a.length > 0 && a.length === b.length && a.every((model, i) => model === b[i]);
 
 /**
- * @param renamed The renames known to be the same NPC, by the 435 name (lower case) to 2004scape's (npc-combat-import's
+ * @param renamed The renames known to be the same NPC, by the 435 name (lower case) to the source's (npc-combat-import's
  * RENAMED).
  */
-export const classifyId = (from2004: NpcLook, in435: NpcLook, renamed: Record<string, string> = {}): IdClass => {
+export const classifyId = (from2004: NpcLook, in435: NpcLook, renamed: Record<string, readonly string[]> = {}): IdClass => {
     if (sameName(from2004.name, in435.name)) {
         return sameModels(from2004.models, in435.models) ? 'same' : 'remodelled';
     }
-    if (sameModels(from2004.models, in435.models) || sameName(renamed[(in435.name ?? '').trim().toLowerCase()], from2004.name)) {
+    if (
+        sameModels(from2004.models, in435.models) ||
+        (renamed[(in435.name ?? '').trim().toLowerCase()] ?? []).some(earlier => sameName(earlier, from2004.name))
+    ) {
         return 'renamed';
     }
-    if (!in435.name && (in435.forms ?? []).some(form => sameName(form, from2004.name))) {
+    // Nameless in 435 and turning into others: the same NPC where one of its forms has the source's name, or where the
+    // source's is a nameless NPC turning into others too, at the same id (Reldo 647 in both)
+    if (
+        !in435.name &&
+        (in435.forms ?? []).length &&
+        ((in435.forms ?? []).some(form => sameName(form, from2004.name)) || (from2004.multi && !from2004.name))
+    ) {
         return 'transforms';
     }
     return in435.name ? 'other' : 'unnamed';
@@ -60,21 +72,15 @@ export const classifyId = (from2004: NpcLook, in435: NpcLook, renamed: Record<st
 export const ON_WATER: ReadonlySet<string> = new Set(['fishing spot', 'duck', 'swan', 'seagull', 'gull']);
 
 /**
- * 2004scape placements the game had dropped by 2006-07, each with the source that says so: the import follows the era,
- * not 2004 (an NPC by its 2004scape id, in a map square).
+ * The source's placements the game had dropped by 2006-07, each with the source that says so: the import follows the
+ * era (an NPC by the source's id, in a map square).
  */
-export const GONE_BY_2006: readonly { id: number; square: string; source: string }[] = [
-    {
-        id: 105,
-        square: '49_50',
-        source: 'OSRS wiki (the 2007 game), Grizzly bear and Black bear: no bears west of Lumbridge',
-    },
-];
+export const GONE_BY_2006: readonly { id: number; square: string; source: string }[] = [];
 
 /**
- * 2004scape placements the game had moved by 2006-07, each with where it went and the source: placed there instead
- * (an NPC by its 2004scape id, from the tile 2004scape gives it). `becomes` names the 435 NPC that stood there instead,
- * where a rework replaced it (it keeps 2004scape's wander); `wander` is how far it wanders by then, where the source
+ * The source's placements the game had moved by 2006-07, each with where it went and the source: placed there instead
+ * (an NPC by the source's id, from the tile the source gives it). `becomes` names the 435 NPC that stood there instead,
+ * where a rework replaced it (it keeps the source's wander); `wander` is how far it wanders by then, where the source
  * says (0: it stands still). An NPC that only stopped wandering moves to its own tile.
  */
 export const MOVED_BY_2006: readonly {
@@ -83,7 +89,11 @@ export const MOVED_BY_2006: readonly {
     to: { x: number; y: number; level: number };
     becomes?: number;
     wander?: number;
+    /** Which way it faces, where that is not the import's south. */
+    face?: Direction;
     source: string;
+    /** What is not proven about it, carried into the spawn file as its `___unverified` note. */
+    unverified?: string;
 }[] = [
     {
         id: 458,
@@ -113,17 +123,33 @@ export const MOVED_BY_2006: readonly {
         source: "Ernest the Chicken, reworked 20 February 2006: Professor Oddenstein stands at his machine (2009scape's npc_spawns.json)",
     },
     {
-        id: 288,
-        from: { x: 3110, y: 3366, level: 2 },
-        to: { x: 3110, y: 3366, level: 2 },
-        wander: 0,
-        source: "Ernest the Chicken, reworked 20 February 2006: Ernest, a chicken, stands still by the machine (2009scape's npc_spawns.json)",
+        // Where the source has him, the middle of the field he roams, with the range the recordings show
+        id: 2024,
+        from: { x: 3565, y: 3288, level: 0 },
+        to: { x: 3565, y: 3288, level: 0 },
+        wander: 13,
+        source: 'the Strange Old Man roams the Barrows mounds: 522 sightings on 128 tiles, x 3553-3577, y 3275-3298, in OSRS recordings 86, 1764, 1885, 3275 and 3276; RuneScape Wiki, 17 September 2007: "can be found digging in the Barrows mounds"',
+        unverified:
+            "UNVERIFIED (NS-76): that he roams all the Barrows mounds is OSRS's recordings; no 2006 source gives his tile or range. A 2005-07 video would settle it.",
     },
+    // Father Lawrence's sleeping congregation, on the source's tiles, turned to the lectern
+    ...[
+        { id: 3326, at: { x: 3256, y: 3481, level: 0 } },
+        { id: 3327, at: { x: 3253, y: 3477, level: 0 } },
+    ].map(({ id, at }) => ({
+        id,
+        from: at,
+        to: at,
+        face: 'NORTH' as const,
+        source: "Romeo & Juliet, reworked 7 March 2006: the two asleep in Varrock church's pews, on Lost City 377's tiles",
+        unverified:
+            "UNVERIFIED (CQ-3): which way the two sleepers face; Lost City 377's map has their tiles only. A video would settle it.",
+    })),
 ];
 
 /**
- * NPCs the game added by 2006-07 that 2004scape's map does not have, each where it stood and with the source that
- * says so: placed as if 2004scape had them, checked like any placement (an NPC by its 435 id; no wander unless the
+ * NPCs the game added by 2006-07 that the source's map does not have, each where it stood and with the source that
+ * says so (skipped where the source does place it, in the same square): placed as if the source had them, checked like any placement (an NPC by its 435 id; no wander unless the
  * source gives one).
  */
 export const ADDED_BY_2006: readonly {
@@ -132,6 +158,11 @@ export const ADDED_BY_2006: readonly {
     wander?: number;
     source: string;
 }[] = [
+    {
+        id: 288,
+        at: { x: 3110, y: 3366, level: 2 },
+        source: "Ernest the Chicken, reworked 20 February 2006: Ernest, a chicken, stands still by the machine (2009scape's npc_spawns.json; not on Lost City 377's map)",
+    },
     {
         id: 3324,
         at: { x: 3159, y: 3433, level: 0 },
@@ -237,7 +268,7 @@ export const ADDED_BY_2006: readonly {
 /** A placement where the game had it by 2006: moved if MOVED_BY_2006 says so, with the source; as it is otherwise. */
 export const placedBy2006 = <P extends { id: number; x: number; y: number; level: number }>(
     placement: P,
-): P & { movedBy?: string; was?: number; wander?: number } => {
+): P & { movedBy?: string; was?: number; wander?: number; face?: Direction; unverified?: string } => {
     const move = MOVED_BY_2006.find(
         ({ id, from }) => id === placement.id && from.x === placement.x && from.y === placement.y && from.level === placement.level,
     );
@@ -250,6 +281,8 @@ export const placedBy2006 = <P extends { id: number; x: number; y: number; level
         movedBy: move.source,
         ...(move.becomes !== undefined ? { id: move.becomes, was: placement.id } : {}),
         ...(move.wander !== undefined ? { wander: move.wander } : {}),
+        ...(move.face !== undefined ? { face: move.face } : {}),
+        ...(move.unverified !== undefined ? { unverified: move.unverified } : {}),
     };
 };
 
@@ -265,8 +298,8 @@ export const HELD: readonly { from: { x: number; y: number }; to: { x: number; y
 ];
 
 /**
- * 2004scape placements that content spawns itself, so the world must not: an NPC a quest summons for each player in a
- * private copy of its scene (an NPC by its 2004scape id, on the tile 2004scape gives it), each with the content.
+ * The source's placements that content spawns itself, so the world must not: an NPC a quest summons for each player in a
+ * private copy of its scene (an NPC by the source's id, on the tile the source gives it), each with the content.
  */
 export const LEFT_TO_CONTENT: readonly { id: number; at: { x: number; y: number; level: number }; content: string }[] = [
     {
@@ -295,6 +328,7 @@ export interface PlacementFacts {
     idClass: IdClass;
     /** The 435 name, lower case. */
     name435: string | null;
+    /** False where the 435 map's floor blocks the tile and the source's own map does not: the area changed since. */
     walkable: boolean;
     /** A hand-placed spawn of the same NPC within DUPLICATE_DISTANCE, on the same level. */
     handSpawnNear: boolean;
@@ -342,3 +376,46 @@ export const exclusionOf = (facts: PlacementFacts): Exclusion | null => {
  */
 export const wanderOf = (props: Record<string, string>): number =>
     props.moverestrict === 'nomove' ? 0 : props.wanderrange !== undefined ? Number(props.wanderrange) : 5;
+
+/** Why a ground item placement is left out. */
+export type ItemExclusion = { reason: 'id' } | { reason: 'key' } | { reason: 'near-hand-spawn' } | { reason: 'floor' };
+
+export interface ItemPlacementFacts {
+    /** The source's name for the object, and the 435 item's of the same id. */
+    nameSource: string | null;
+    name435: string | null;
+    /** Whether the source's object and the 435 item of the id have the same inventory model: renamed, not another item. */
+    sameModel: boolean;
+    /** Whether our registry has a key for the id. */
+    hasKey: boolean;
+    /** A hand-placed spawn of the same item within a tile, on the same level. */
+    handSpawnNear: boolean;
+    /** The 435 map's floor blocks the tile and the source's map does not: the area changed since. */
+    floorChanged: boolean;
+}
+
+/** Whether the 435 item of the id is the source's object renamed: another name, the same inventory model. */
+export const itemRenamed = (facts: ItemPlacementFacts): boolean =>
+    !!facts.name435 && !!facts.nameSource && facts.name435.toLowerCase() !== facts.nameSource.toLowerCase() && facts.sameModel;
+
+/**
+ * Why a ground item placement is left out, or null when it is imported: an id that is another item in 435 (another
+ * name and model, or none), one with no key, a hand-placed spawn of the item beside it, or a floor that changed. A
+ * tile that scenery stands on is fine: items lie on tables.
+ */
+export const itemExclusionOf = (facts: ItemPlacementFacts): ItemExclusion | null => {
+    const sameName = !!facts.name435 && !!facts.nameSource && facts.name435.toLowerCase() === facts.nameSource.toLowerCase();
+    if (!sameName && !itemRenamed(facts)) {
+        return { reason: 'id' };
+    }
+    if (!facts.hasKey) {
+        return { reason: 'key' };
+    }
+    if (facts.handSpawnNear) {
+        return { reason: 'near-hand-spawn' };
+    }
+    if (facts.floorChanged) {
+        return { reason: 'floor' };
+    }
+    return null;
+};

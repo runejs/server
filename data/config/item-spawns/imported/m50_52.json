@@ -1,0 +1,23 @@
+[
+    {
+        "item": "rs:iron_dagger",
+        "spawn_x": 3242,
+        "spawn_y": 3383,
+        "spawn_level": 1,
+        "respawn": 500
+    },
+    {
+        "item": "rs:leather_gloves",
+        "spawn_x": 3242,
+        "spawn_y": 3385,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:leather_boots",
+        "spawn_x": 3244,
+        "spawn_y": 3386,
+        "spawn_level": 1,
+        "respawn": 100
+    }
+]

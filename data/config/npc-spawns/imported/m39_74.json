@@ -1,0 +1,23 @@
+[
+    {
+        "npc": "rs:evil_bob:2479",
+        "spawn_x": 2524,
+        "spawn_y": 4777,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:servant:2480",
+        "spawn_x": 2526,
+        "spawn_y": 4778,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:servant:2481",
+        "spawn_x": 2527,
+        "spawn_y": 4777,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

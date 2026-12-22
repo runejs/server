@@ -1,0 +1,9 @@
+[
+    {
+        "npc": "rs:tzhaar_mej_kah",
+        "spawn_x": 2399,
+        "spawn_y": 5178,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

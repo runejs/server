@@ -1,0 +1,44 @@
+[
+    {
+        "item": "rs:bronze_pickaxe",
+        "spawn_x": 2795,
+        "spawn_y": 4579,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_dagger",
+        "spawn_x": 2801,
+        "spawn_y": 4572,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_dagger",
+        "spawn_x": 2806,
+        "spawn_y": 4569,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_spear",
+        "spawn_x": 2808,
+        "spawn_y": 4572,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_pickaxe",
+        "spawn_x": 2811,
+        "spawn_y": 4572,
+        "respawn": 100
+    },
+    {
+        "item": "rs:steel_longsword",
+        "spawn_x": 2812,
+        "spawn_y": 4566,
+        "respawn": 100
+    },
+    {
+        "item": "rs:steel_pickaxe",
+        "spawn_x": 2812,
+        "spawn_y": 4571,
+        "respawn": 100
+    }
+]

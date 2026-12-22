@@ -1,0 +1,149 @@
+[
+    {
+        "npc": "rs:ugthanki",
+        "spawn_x": 3267,
+        "spawn_y": 3077,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ugthanki",
+        "spawn_x": 3269,
+        "spawn_y": 3110,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ugthanki",
+        "spawn_x": 3275,
+        "spawn_y": 3094,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3283,
+        "spawn_y": 3084,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3283,
+        "spawn_y": 3108,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ugthanki",
+        "spawn_x": 3291,
+        "spawn_y": 3078,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ugthanki",
+        "spawn_x": 3291,
+        "spawn_y": 3100,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shantay_guard",
+        "spawn_x": 3299,
+        "spawn_y": 3124,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:irena",
+        "spawn_x": 3303,
+        "spawn_y": 3113,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shantay_guard:838",
+        "spawn_x": 3303,
+        "spawn_y": 3118,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:camel",
+        "spawn_x": 3304,
+        "spawn_y": 3109,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shantay",
+        "spawn_x": 3304,
+        "spawn_y": 3123,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ugthanki",
+        "spawn_x": 3305,
+        "spawn_y": 3089,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shantay_guard",
+        "spawn_x": 3305,
+        "spawn_y": 3129,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shantay_guard",
+        "spawn_x": 3307,
+        "spawn_y": 3123,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3310,
+        "spawn_y": 3076,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey:2301",
+        "spawn_x": 3311,
+        "spawn_y": 3108,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rug_merchant",
+        "spawn_x": 3311,
+        "spawn_y": 3109,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ugthanki",
+        "spawn_x": 3318,
+        "spawn_y": 3078,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ugthanki",
+        "spawn_x": 3321,
+        "spawn_y": 3104,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3323,
+        "spawn_y": 3094,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

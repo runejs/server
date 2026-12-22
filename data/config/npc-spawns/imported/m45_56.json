@@ -1,0 +1,86 @@
+[
+    {
+        "npc": "rs:troll_spectator:1124",
+        "spawn_x": 2902,
+        "spawn_y": 3604,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mountain_troll:1138",
+        "spawn_x": 2904,
+        "spawn_y": 3642,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:troll_spectator",
+        "spawn_x": 2906,
+        "spawn_y": 3623,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mountain_troll:1109",
+        "spawn_x": 2909,
+        "spawn_y": 3641,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dad",
+        "spawn_x": 2911,
+        "spawn_y": 3612,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:troll_spectator:1123",
+        "spawn_x": 2916,
+        "spawn_y": 3601,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mountain_troll",
+        "spawn_x": 2916,
+        "spawn_y": 3631,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mountain_troll:1107",
+        "spawn_x": 2917,
+        "spawn_y": 3634,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:troll_spectator:1119",
+        "spawn_x": 2920,
+        "spawn_y": 3622,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:troll_spectator:1122",
+        "spawn_x": 2922,
+        "spawn_y": 3606,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:troll_spectator:1121",
+        "spawn_x": 2923,
+        "spawn_y": 3612,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:troll_spectator:1120",
+        "spawn_x": 2923,
+        "spawn_y": 3616,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    }
+]

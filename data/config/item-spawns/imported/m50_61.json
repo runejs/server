@@ -1,0 +1,41 @@
+[
+    {
+        "item": "rs:bones",
+        "spawn_x": 3232,
+        "spawn_y": 3948,
+        "respawn": 100
+    },
+    {
+        "item": "rs:headless_arrow",
+        "amount": 3,
+        "spawn_x": 3235,
+        "spawn_y": 3950,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3237,
+        "spawn_y": 3938,
+        "respawn": 100
+    },
+    {
+        "item": "rs:headless_arrow",
+        "amount": 2,
+        "spawn_x": 3237,
+        "spawn_y": 3949,
+        "respawn": 100
+    },
+    {
+        "item": "rs:headless_arrow",
+        "amount": 3,
+        "spawn_x": 3240,
+        "spawn_y": 3940,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3250,
+        "spawn_y": 3953,
+        "respawn": 100
+    }
+]

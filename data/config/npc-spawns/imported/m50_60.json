@@ -1,0 +1,9 @@
+[
+    {
+        "npc": "rs:william",
+        "spawn_x": 3218,
+        "spawn_y": 3879,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

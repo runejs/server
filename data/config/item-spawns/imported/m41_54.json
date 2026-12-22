@@ -1,0 +1,32 @@
+[
+    {
+        "item": "rs:dwellberries",
+        "spawn_x": 2633,
+        "spawn_y": 3496,
+        "respawn": 100
+    },
+    {
+        "item": "rs:dwellberries",
+        "spawn_x": 2638,
+        "spawn_y": 3479,
+        "respawn": 100
+    },
+    {
+        "item": "rs:dwellberries",
+        "spawn_x": 2645,
+        "spawn_y": 3498,
+        "respawn": 100
+    },
+    {
+        "item": "rs:dwellberries",
+        "spawn_x": 2664,
+        "spawn_y": 3476,
+        "respawn": 100
+    },
+    {
+        "item": "rs:dwellberries",
+        "spawn_x": 2667,
+        "spawn_y": 3494,
+        "respawn": 100
+    }
+]

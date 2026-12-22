@@ -358,6 +358,8 @@ export class NpcDetails extends NpcConfig {
     extends?: string | string[];
     blockWalk?: BlockWalk;
     key?: string;
+    /** The NPC whose config this is a variation of (`rs:man` for `rs:man:0`): its hooks answer for this one too. */
+    variationOf?: string;
     skills?: NpcSkills;
     killable?: boolean;
     respawnTime?: number;
@@ -662,7 +664,7 @@ export async function loadNpcConfigurations(
     }
 
     // Every NPC and variation, resolved: its key, its config, and the mod that defines it.
-    const entries: { key: string; config: NpcServerConfig; mod?: ModSource }[] = [];
+    const entries: { key: string; config: NpcServerConfig; mod?: ModSource; variationOf?: string }[] = [];
     for (const { files, mod } of sources) {
         for (const npcConfigs of files) {
             for (const key of Object.keys(npcConfigs)) {
@@ -699,6 +701,7 @@ export async function loadNpcConfigurations(
                         key: `${key}:${variation.suffix}`,
                         config: mergeRaw(inherited, resolveNpcExtends(variation, npcPresets)) as NpcServerConfig,
                         mod,
+                        variationOf: key,
                     });
                 }
             }
@@ -744,7 +747,7 @@ export async function loadNpcConfigurations(
         }
     }
 
-    for (const { key, config, mod } of entries) {
+    for (const { key, config, mod, variationOf } of entries) {
         let id: number | undefined;
         if (config.cache) {
             id = registry.idOf(key);
@@ -765,7 +768,11 @@ export async function loadNpcConfigurations(
             continue;
         }
         try {
-            npcs[key] = { ...translateNpcServerConfig(key, config, ref), ...npcConfigFromDefinition(definition) } as NpcDetails;
+            npcs[key] = {
+                ...translateNpcServerConfig(key, config, ref),
+                ...npcConfigFromDefinition(definition),
+                ...(variationOf ? { variationOf } : {}),
+            } as NpcDetails;
         } catch (error) {
             problems.push((error as Error).message);
         }

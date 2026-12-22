@@ -1,0 +1,401 @@
+[
+    {
+        "npc": "rs:vampire:1223",
+        "spawn_x": 3585,
+        "spawn_y": 3478,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampire:1223",
+        "spawn_x": 3586,
+        "spawn_y": 3480,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree:1226",
+        "spawn_x": 3586,
+        "spawn_y": 3482,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampire:1223",
+        "spawn_x": 3586,
+        "spawn_y": 3496,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:leech",
+        "spawn_x": 3588,
+        "spawn_y": 3461,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3588,
+        "spawn_y": 3471,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:leech",
+        "spawn_x": 3589,
+        "spawn_y": 3493,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:leech",
+        "spawn_x": 3590,
+        "spawn_y": 3509,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampire:1223",
+        "spawn_x": 3592,
+        "spawn_y": 3477,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampire:1223",
+        "spawn_x": 3593,
+        "spawn_y": 3458,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampire:1223",
+        "spawn_x": 3593,
+        "spawn_y": 3508,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampire:1223",
+        "spawn_x": 3595,
+        "spawn_y": 3491,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:leech",
+        "spawn_x": 3596,
+        "spawn_y": 3476,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree:1226",
+        "spawn_x": 3596,
+        "spawn_y": 3477,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampire:1223",
+        "spawn_x": 3597,
+        "spawn_y": 3479,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1221",
+        "spawn_x": 3597,
+        "spawn_y": 3489,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3598,
+        "spawn_y": 3509,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:leech",
+        "spawn_x": 3599,
+        "spawn_y": 3483,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3599,
+        "spawn_y": 3486,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree:1226",
+        "spawn_x": 3600,
+        "spawn_y": 3506,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:leech",
+        "spawn_x": 3607,
+        "spawn_y": 3460,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3607,
+        "spawn_y": 3462,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampire:1223",
+        "spawn_x": 3607,
+        "spawn_y": 3466,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree:1226",
+        "spawn_x": 3607,
+        "spawn_y": 3497,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree:1226",
+        "spawn_x": 3610,
+        "spawn_y": 3465,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1221",
+        "spawn_x": 3611,
+        "spawn_y": 3462,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3611,
+        "spawn_y": 3499,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3613,
+        "spawn_y": 3482,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree:1226",
+        "spawn_x": 3613,
+        "spawn_y": 3491,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:leech",
+        "spawn_x": 3613,
+        "spawn_y": 3499,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:leech",
+        "spawn_x": 3614,
+        "spawn_y": 3515,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampire:1223",
+        "spawn_x": 3617,
+        "spawn_y": 3477,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree:1226",
+        "spawn_x": 3617,
+        "spawn_y": 3514,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampire:1223",
+        "spawn_x": 3618,
+        "spawn_y": 3514,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree:1226",
+        "spawn_x": 3619,
+        "spawn_y": 3502,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:leech",
+        "spawn_x": 3620,
+        "spawn_y": 3472,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1221",
+        "spawn_x": 3620,
+        "spawn_y": 3500,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:leech",
+        "spawn_x": 3623,
+        "spawn_y": 3504,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:leech",
+        "spawn_x": 3626,
+        "spawn_y": 3475,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:leech",
+        "spawn_x": 3626,
+        "spawn_y": 3491,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3627,
+        "spawn_y": 3511,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3628,
+        "spawn_y": 3473,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree:1226",
+        "spawn_x": 3628,
+        "spawn_y": 3476,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree:1226",
+        "spawn_x": 3629,
+        "spawn_y": 3509,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:leech",
+        "spawn_x": 3629,
+        "spawn_y": 3511,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree:1226",
+        "spawn_x": 3630,
+        "spawn_y": 3489,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampire:1223",
+        "spawn_x": 3631,
+        "spawn_y": 3471,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampire:1223",
+        "spawn_x": 3631,
+        "spawn_y": 3499,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampire:1223",
+        "spawn_x": 3632,
+        "spawn_y": 3459,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampire:1223",
+        "spawn_x": 3632,
+        "spawn_y": 3475,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:leech",
+        "spawn_x": 3633,
+        "spawn_y": 3463,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3636,
+        "spawn_y": 3466,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1221",
+        "spawn_x": 3636,
+        "spawn_y": 3484,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampire:1223",
+        "spawn_x": 3638,
+        "spawn_y": 3472,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 3639,
+        "spawn_y": 3510,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:leech",
+        "spawn_x": 3644,
+        "spawn_y": 3498,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampire:1223",
+        "spawn_x": 3646,
+        "spawn_y": 3467,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

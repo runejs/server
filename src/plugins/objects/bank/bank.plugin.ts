@@ -385,6 +385,9 @@ const talkToBanker = async ({ player, npc }: { player: Player; npc: Npc }): Prom
     }
 };
 
+/** A banker is spoken to from two tiles away, with the booth between (Lost City 377's banker.rs2). */
+export const ACROSS_THE_BOOTH = 2;
+
 /**
  * Every Banker the cache gives Talk-to, by id, and the Gnome banker (166), whom Lost City 377 files with them
  * (category bank_teller, banker.rs2's talk_to_banker).
@@ -422,6 +425,7 @@ export default {
             walkTo: true,
             priority: -20,
             mayPass: true,
+            approachRange: ACROSS_THE_BOOTH,
             handler: talkToBanker,
         },
         // Any NPC that offers Bank (the bankers, Fadli, Arnold Lydspor) opens it: nothing answered that option before
@@ -429,6 +433,7 @@ export default {
             type: 'npc_interaction',
             options: 'bank',
             walkTo: true,
+            approachRange: ACROSS_THE_BOOTH,
             handler: ({ player }) => openBankInterface({ player } as Parameters<typeof openBankInterface>[0]),
         },
         {

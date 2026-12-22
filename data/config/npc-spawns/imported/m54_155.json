@@ -1,0 +1,51 @@
+[
+    {
+        "npc": "rs:experiment:1678",
+        "spawn_x": 3473,
+        "spawn_y": 9943,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:experiment:1677",
+        "spawn_x": 3474,
+        "spawn_y": 9933,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:experiment",
+        "spawn_x": 3481,
+        "spawn_y": 9943,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:experiment:1677",
+        "spawn_x": 3487,
+        "spawn_y": 9935,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:experiment:1678",
+        "spawn_x": 3488,
+        "spawn_y": 9945,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:experiment",
+        "spawn_x": 3493,
+        "spawn_y": 9925,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:experiment:1678",
+        "spawn_x": 3498,
+        "spawn_y": 9937,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

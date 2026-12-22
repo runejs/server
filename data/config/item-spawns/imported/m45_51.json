@@ -1,0 +1,85 @@
+[
+    {
+        "item": "rs:snape_grass",
+        "spawn_x": 2906,
+        "spawn_y": 3297,
+        "respawn": 30
+    },
+    {
+        "item": "rs:snape_grass",
+        "spawn_x": 2907,
+        "spawn_y": 3295,
+        "respawn": 30
+    },
+    {
+        "item": "rs:snape_grass",
+        "spawn_x": 2917,
+        "spawn_y": 3274,
+        "respawn": 30
+    },
+    {
+        "item": "rs:jug",
+        "spawn_x": 2928,
+        "spawn_y": 3289,
+        "respawn": 100
+    },
+    {
+        "item": "rs:amulet_mould",
+        "spawn_x": 2928,
+        "spawn_y": 3290,
+        "respawn": 200
+    },
+    {
+        "item": "rs:hammer",
+        "spawn_x": 2934,
+        "spawn_y": 3286,
+        "respawn": 100
+    },
+    {
+        "item": "rs:chisel",
+        "spawn_x": 2935,
+        "spawn_y": 3286,
+        "respawn": 100
+    },
+    {
+        "item": "rs:jug",
+        "spawn_x": 2936,
+        "spawn_y": 3292,
+        "respawn": 100
+    },
+    {
+        "item": "rs:shears",
+        "spawn_x": 2930,
+        "spawn_y": 3285,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:holy_mould",
+        "spawn_x": 2931,
+        "spawn_y": 3287,
+        "spawn_level": 1,
+        "respawn": 200
+    },
+    {
+        "item": "rs:necklace_mould",
+        "spawn_x": 2932,
+        "spawn_y": 3287,
+        "spawn_level": 1,
+        "respawn": 200
+    },
+    {
+        "item": "rs:tiara_mould",
+        "spawn_x": 2935,
+        "spawn_y": 3282,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:ring_mould",
+        "spawn_x": 2935,
+        "spawn_y": 3283,
+        "spawn_level": 1,
+        "respawn": 200
+    }
+]

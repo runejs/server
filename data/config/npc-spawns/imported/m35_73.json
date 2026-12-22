@@ -1,0 +1,9 @@
+[
+    {
+        "npc": "rs:king_black_dragon",
+        "spawn_x": 2269,
+        "spawn_y": 4697,
+        "movement_radius": 20,
+        "face": "SOUTH"
+    }
+]

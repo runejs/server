@@ -1,0 +1,193 @@
+[
+    {
+        "npc": "rs:rat",
+        "spawn_x": 1814,
+        "spawn_y": 4826,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 1815,
+        "spawn_y": 4832,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 1823,
+        "spawn_y": 4829,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate:3188",
+        "spawn_x": 1823,
+        "spawn_y": 4831,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 1823,
+        "spawn_y": 4837,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate:3189",
+        "spawn_x": 1824,
+        "spawn_y": 4834,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 1824,
+        "spawn_y": 4839,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 1825,
+        "spawn_y": 4831,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate:3190",
+        "spawn_x": 1825,
+        "spawn_y": 4836,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull:3197",
+        "spawn_x": 1807,
+        "spawn_y": 4836,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull:3197",
+        "spawn_x": 1809,
+        "spawn_y": 4839,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bill_teach:3158",
+        "spawn_x": 1814,
+        "spawn_y": 4836,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 1816,
+        "spawn_y": 4836,
+        "spawn_level": 1,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull:3197",
+        "spawn_x": 1818,
+        "spawn_y": 4819,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull:3197",
+        "spawn_x": 1819,
+        "spawn_y": 4844,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate:3195",
+        "spawn_x": 1822,
+        "spawn_y": 4835,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate:3193",
+        "spawn_x": 1823,
+        "spawn_y": 4827,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 1823,
+        "spawn_y": 4828,
+        "spawn_level": 1,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate:3191",
+        "spawn_x": 1823,
+        "spawn_y": 4833,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate:3194",
+        "spawn_x": 1825,
+        "spawn_y": 4827,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate:3192",
+        "spawn_x": 1825,
+        "spawn_y": 4830,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pirate:3196",
+        "spawn_x": 1825,
+        "spawn_y": 4836,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 1826,
+        "spawn_y": 4829,
+        "spawn_level": 1,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull:3197",
+        "spawn_x": 1830,
+        "spawn_y": 4817,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull:3197",
+        "spawn_x": 1831,
+        "spawn_y": 4820,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

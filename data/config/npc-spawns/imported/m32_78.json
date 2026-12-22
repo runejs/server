@@ -1,0 +1,9 @@
+[
+    {
+        "npc": "rs:zombie:3622",
+        "spawn_x": 2087,
+        "spawn_y": 5045,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

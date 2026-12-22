@@ -1,0 +1,229 @@
+[
+    {
+        "npc": "rs:bird",
+        "spawn_x": 2694,
+        "spawn_y": 2761,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bird",
+        "spawn_x": 2698,
+        "spawn_y": 2788,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider:1478",
+        "spawn_x": 2700,
+        "spawn_y": 2776,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake:1479",
+        "spawn_x": 2701,
+        "spawn_y": 2762,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake:1479",
+        "spawn_x": 2702,
+        "spawn_y": 2780,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake:1479",
+        "spawn_x": 2703,
+        "spawn_y": 2769,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider:1478",
+        "spawn_x": 2704,
+        "spawn_y": 2769,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider:1478",
+        "spawn_x": 2705,
+        "spawn_y": 2785,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey_archer:1457",
+        "spawn_x": 2713,
+        "spawn_y": 2753,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey_archer:1457",
+        "spawn_x": 2713,
+        "spawn_y": 2755,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey_archer:1457",
+        "spawn_x": 2713,
+        "spawn_y": 2757,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey_archer:1457",
+        "spawn_x": 2713,
+        "spawn_y": 2759,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey_archer:1457",
+        "spawn_x": 2713,
+        "spawn_y": 2761,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider:1478",
+        "spawn_x": 2714,
+        "spawn_y": 2781,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey_archer:1457",
+        "spawn_x": 2715,
+        "spawn_y": 2763,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake:1479",
+        "spawn_x": 2715,
+        "spawn_y": 2782,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider:1478",
+        "spawn_x": 2722,
+        "spawn_y": 2790,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bird",
+        "spawn_x": 2723,
+        "spawn_y": 2804,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake:1479",
+        "spawn_x": 2724,
+        "spawn_y": 2787,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:kruk",
+        "spawn_x": 2726,
+        "spawn_y": 2765,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey_archer:1457",
+        "spawn_x": 2727,
+        "spawn_y": 2763,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake:1479",
+        "spawn_x": 2727,
+        "spawn_y": 2791,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey_archer:1457",
+        "spawn_x": 2729,
+        "spawn_y": 2753,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey_archer:1457",
+        "spawn_x": 2729,
+        "spawn_y": 2755,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey_archer:1457",
+        "spawn_x": 2729,
+        "spawn_y": 2757,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey_archer:1457",
+        "spawn_x": 2729,
+        "spawn_y": 2759,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey_archer:1457",
+        "spawn_x": 2729,
+        "spawn_y": 2761,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:the_monkey_s_aunt",
+        "spawn_x": 2738,
+        "spawn_y": 2794,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey_child",
+        "spawn_x": 2743,
+        "spawn_y": 2795,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2734,
+        "spawn_y": 2792,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:the_monkey_s_uncle",
+        "spawn_x": 2737,
+        "spawn_y": 2793,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2749,
+        "spawn_y": 2768,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

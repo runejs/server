@@ -1,0 +1,241 @@
+[
+    {
+        "npc": "rs:rabbit:1404",
+        "spawn_x": 2560,
+        "spawn_y": 3869,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:1399",
+        "spawn_x": 2572,
+        "spawn_y": 3860,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:1399",
+        "spawn_x": 2576,
+        "spawn_y": 3850,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fisherman_frodi",
+        "spawn_x": 2576,
+        "spawn_y": 3852,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:1399",
+        "spawn_x": 2577,
+        "spawn_y": 3854,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull:1325",
+        "spawn_x": 2580,
+        "spawn_y": 3892,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sailor:1385",
+        "spawn_x": 2581,
+        "spawn_y": 3847,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull:1325",
+        "spawn_x": 2581,
+        "spawn_y": 3888,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:1399",
+        "spawn_x": 2582,
+        "spawn_y": 3851,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull:1325",
+        "spawn_x": 2585,
+        "spawn_y": 3896,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rabbit:1404",
+        "spawn_x": 2588,
+        "spawn_y": 3874,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rhazien",
+        "spawn_x": 2591,
+        "spawn_y": 3865,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pyrefiend",
+        "spawn_x": 2594,
+        "spawn_y": 3886,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tool_leprechaun",
+        "spawn_x": 2596,
+        "spawn_y": 3860,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken:1402",
+        "spawn_x": 2601,
+        "spawn_y": 3874,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken:1402",
+        "spawn_x": 2601,
+        "spawn_y": 3878,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:greengrocer",
+        "spawn_x": 2602,
+        "spawn_y": 3876,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken:1401",
+        "spawn_x": 2602,
+        "spawn_y": 3877,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull:1325",
+        "spawn_x": 2602,
+        "spawn_y": 3901,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ashild",
+        "spawn_x": 2603,
+        "spawn_y": 3858,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:matilda",
+        "spawn_x": 2603,
+        "spawn_y": 3871,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skraeling:1368",
+        "spawn_x": 2603,
+        "spawn_y": 3877,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:haming",
+        "spawn_x": 2604,
+        "spawn_y": 3881,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishmonger",
+        "spawn_x": 2605,
+        "spawn_y": 3876,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skraeling",
+        "spawn_x": 2605,
+        "spawn_y": 3877,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken:1402",
+        "spawn_x": 2606,
+        "spawn_y": 3867,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rooster:1403",
+        "spawn_x": 2606,
+        "spawn_y": 3877,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken:1401",
+        "spawn_x": 2612,
+        "spawn_y": 3897,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken:1401",
+        "spawn_x": 2612,
+        "spawn_y": 3900,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:helga",
+        "spawn_x": 2614,
+        "spawn_y": 3883,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:arnor",
+        "spawn_x": 2615,
+        "spawn_y": 3899,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken:1401",
+        "spawn_x": 2617,
+        "spawn_y": 3897,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:1360",
+        "spawn_x": 2620,
+        "spawn_y": 3895,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:queen_sigrid",
+        "spawn_x": 2612,
+        "spawn_y": 3877,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

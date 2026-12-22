@@ -1,0 +1,135 @@
+[
+    {
+        "npc": "rs:lesser_demon",
+        "spawn_x": 2630,
+        "spawn_y": 9867,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lesser_demon",
+        "spawn_x": 2630,
+        "spawn_y": 9880,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lesser_demon",
+        "spawn_x": 2632,
+        "spawn_y": 9874,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guardian_of_armadyl:275",
+        "spawn_x": 2636,
+        "spawn_y": 9910,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:93",
+        "spawn_x": 2637,
+        "spawn_y": 9891,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guardian_of_armadyl",
+        "spawn_x": 2638,
+        "spawn_y": 9899,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:93",
+        "spawn_x": 2641,
+        "spawn_y": 9889,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:93",
+        "spawn_x": 2645,
+        "spawn_y": 9891,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guardian_of_armadyl:275",
+        "spawn_x": 2646,
+        "spawn_y": 9906,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:93",
+        "spawn_x": 2648,
+        "spawn_y": 9890,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guardian_of_armadyl",
+        "spawn_x": 2648,
+        "spawn_y": 9901,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guardian_of_armadyl",
+        "spawn_x": 2649,
+        "spawn_y": 9912,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:93",
+        "spawn_x": 2653,
+        "spawn_y": 9892,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:winelda",
+        "spawn_x": 2656,
+        "spawn_y": 9875,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:93",
+        "spawn_x": 2657,
+        "spawn_y": 9894,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:93",
+        "spawn_x": 2658,
+        "spawn_y": 9888,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:93",
+        "spawn_x": 2660,
+        "spawn_y": 9885,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:93",
+        "spawn_x": 2660,
+        "spawn_y": 9890,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 2664,
+        "spawn_y": 9877,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    }
+]
