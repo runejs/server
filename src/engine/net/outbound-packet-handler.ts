@@ -107,6 +107,14 @@ export class OutboundPacketHandler {
         packet.putBytes(Buffer.from(message));
         this.queue(packet);
     }
+
+    /** The sender's own private message, delivered: the client writes "To <name>: ..." of it. */
+    public echoPrivateMessage(recipient: string, message: number[]): void {
+        const packet = new Packet(71, PacketType.DYNAMIC_SMALL);
+        packet.put(stringToLong(recipient), 'LONG');
+        packet.putBytes(Buffer.from(message));
+        this.queue(packet);
+    }
     //packet - 129 - freezes client?
 
     public sendProjectile(

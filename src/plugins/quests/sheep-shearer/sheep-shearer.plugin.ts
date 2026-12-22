@@ -58,7 +58,7 @@ const lost: DialogueTree = [
 const theThingTold = (player: Player): DialogueTree => [
     player => [Emote.SHOCKED, `Fred! Fred! I've seen The Thing!`],
     fred => [Emote.SHOCKED, `You ... you actually saw it?`],
-    fred => [Emote.SHOCKED, `Run for the hills! ${player.username} grab as many chickens as you can! We have to ...`],
+    fred => [Emote.SHOCKED, `Run for the hills! ${player.displayName} grab as many chickens as you can! We have to ...`],
     player => [Emote.ANGRY, `Fred!`],
     fred => [Emote.SHOCKED, `... flee! Oh, woe is me! The shapeshifter is coming! We're all ...`],
     player => [Emote.ANGRY, `FRED!`],

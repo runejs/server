@@ -41,6 +41,7 @@ import { activeWorld } from '@engine/world';
 import { isConversationBox } from '@engine/world/actor/dialogue';
 import type { Appearance, PlayerSettings } from '@engine/world/actor/player/player-data';
 import { defaultAppearance, defaultSettings, loadPlayerSave, playerExists, savePlayerData } from '@engine/world/actor/player/player-data';
+import { PrivateMessaging } from '@engine/world/actor/player/private-messaging';
 import { type Quest, meetsQuestRequirement, questPointsFor, questScrollPoints, questScrollTitle } from '@engine/world/actor/player/quest';
 import { UNMAPPED, readSaveItems } from '@engine/world/actor/player/saved-items';
 import type { Arena, PrivateArena } from '@engine/world/arena';
@@ -452,6 +453,15 @@ export class Player extends Actor {
         this.updateFlags.overheadText = text;
     }
 
+    /** The name as the client shows it, and so every message that names the player: "Harness 1" for "harness_1". */
+    public get displayName(): string {
+        return this.username
+            .split(/[_ ]+/)
+            .filter(Boolean)
+            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+            .join(' ');
+    }
+
     public logout(): void {
         if (!this.active) {
             return;
@@ -500,6 +510,7 @@ export class Player extends Actor {
         this.instance = null;
         activeWorld.chunkManager.getChunkForWorldPosition(this.position).removePlayer(this);
         activeWorld.deregisterPlayer(this);
+        PrivateMessaging.playerLoggedOut(this);
 
         logger.info(`${this.username} has logged out.`);
     }
@@ -518,6 +529,9 @@ export class Player extends Actor {
         }
 
         friendName = friendName.toLowerCase();
+        if (this.friendsList.includes(friendName)) {
+            return false;
+        }
         this.friendsList.push(friendName);
         return true;
     }

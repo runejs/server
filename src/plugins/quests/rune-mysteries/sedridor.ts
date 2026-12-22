@@ -94,7 +94,7 @@ const incredible = (player: Player): DialogueTree => [
     ],
     wizard => [
         Mood.neutral,
-        `I need time to study this, ${player.username}. Can you please do me this task while I study this talisman you have brought me? In the mighty town of Varrock, which`,
+        `I need time to study this, ${player.displayName}. Can you please do me this task while I study this talisman you have brought me? In the mighty town of Varrock, which`,
     ],
     wizard => [
         Mood.neutral,
@@ -112,7 +112,7 @@ const incredible = (player: Player): DialogueTree => [
         Mood.neutral,
         `original Wizards' Tower all of those centuries ago! My research, combined with this mysterious talisman... I cannot believe the answer to the mysteries is so close now!`,
     ],
-    wizard => [Mood.neutral, `Do this thing for me ${player.username}. Be rewarded in a way you can never imagine.`],
+    wizard => [Mood.neutral, `Do this thing for me ${player.displayName}. Be rewarded in a way you can never imagine.`],
     options => [
         `Yes, certainly.`,
         [
@@ -134,7 +134,7 @@ const incredible = (player: Player): DialogueTree => [
                 giveOrDrop(player, { itemId: gameId(PACKAGE), amount: 1 });
                 player.setQuestProgress(QUEST_ID, Stage.receivedPackage);
             }),
-            wizard => [Mood.neutral, `Best of luck with your quest, ${player.username}.`],
+            wizard => [Mood.neutral, `Best of luck with your quest, ${player.displayName}.`],
         ],
         `No, I'm busy.`,
         [
@@ -188,7 +188,7 @@ const lookingForTheHeadWizard = (player: Player): DialogueTree => [
                 Mood.quiz,
                 `Hmmm. Well, I admire your caution adventurer, perhaps I can prove myself? I will use my mental powers to discover...`,
             ],
-            wizard => [Mood.neutral, `Your name is... ${player.username}!`],
+            wizard => [Mood.neutral, `Your name is... ${player.displayName}!`],
             player => [Mood.shock, `You're right!`],
             wizard => [
                 Mood.neutral,
@@ -201,7 +201,10 @@ const lookingForTheHeadWizard = (player: Player): DialogueTree => [
 ];
 
 const deliveredYet = (player: Player): DialogueTree => [
-    wizard => [Mood.neutral, `Ah, ${player.username}. How goes your quest? Have you delivered the research notes to my friend Aubury yet?`],
+    wizard => [
+        Mood.neutral,
+        `Ah, ${player.displayName}. How goes your quest? Have you delivered the research notes to my friend Aubury yet?`,
+    ],
 ];
 
 const packageOut = (player: Player): DialogueTree =>
