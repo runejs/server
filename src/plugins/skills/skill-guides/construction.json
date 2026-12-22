@@ -108,7 +108,7 @@
             "lines": [
                 {
                     "item": "rs:clay_fireplace",
-                    "text": "Clay  fireplace",
+                    "text": "Clay fireplace",
                     "level": 3
                 },
                 {
@@ -245,21 +245,6 @@
                     "item": "rs:workbench_with_lathe",
                     "text": "Workbench with lathe",
                     "level": 77
-                },
-                {
-                    "item": "rs:ancient_altar",
-                    "text": "Ancient altar",
-                    "level": 80
-                },
-                {
-                    "item": "rs:lunar_altar",
-                    "text": "Lunar altar",
-                    "level": 80
-                },
-                {
-                    "item": "rs:dark_altar",
-                    "text": "Dark altar",
-                    "level": 80
                 }
             ]
         },
@@ -437,24 +422,19 @@
                     "level": 81
                 },
                 {
-                    "item": "rs:teak_kitchen_table",
-                    "text": "Teak kitchen table",
-                    "level": 52
-                },
-                {
-                    "item": "rs:teak_kitchen_table",
-                    "text": "Teak kitchen table",
-                    "level": 52
-                },
-                {
-                    "item": "rs:teak_kitchen_table",
-                    "text": "Teak kitchen table",
-                    "level": 52
-                },
-                {
                     "item": "rs:skeleton_throne",
                     "text": "Skeleton throne",
                     "level": 88
+                },
+                {
+                    "item": "rs:crystal_throne",
+                    "text": "Crystal throne",
+                    "level": 95
+                },
+                {
+                    "item": "rs:demonic_throne",
+                    "text": "Demonic throne",
+                    "level": 99
                 }
             ]
         },
@@ -528,7 +508,7 @@
                 },
                 {
                     "item": "rs:oak_chest_of_drawers",
-                    "text": "oak chest of drawers",
+                    "text": "Oak chest of drawers",
                     "level": 27
                 },
                 {
@@ -578,7 +558,7 @@
                 },
                 {
                     "item": "rs:oak_wardrobe_costume_room",
-                    "text": "Oak wardrobe (costtume room)",
+                    "text": "Oak wardrobe (costume room)",
                     "level": 15
                 },
                 {
@@ -657,18 +637,8 @@
                     "level": 56
                 },
                 {
-                    "item": "rs:servants_moneybag",
-                    "text": "Servant's moneybag",
-                    "level": 58
-                },
-                {
                     "item": "rs:teak_wardrobe_costume_room",
                     "text": "Teak wardrobe (costume room)",
-                    "level": 60
-                },
-                {
-                    "item": "rs:spice_rack",
-                    "text": "Spice Rack",
                     "level": 60
                 },
                 {
@@ -703,7 +673,7 @@
                 },
                 {
                     "item": "rs:teak_toy_box",
-                    "text": "Teak toyo boy",
+                    "text": "Teak toy box",
                     "level": 68
                 },
                 {
@@ -787,11 +757,6 @@
             "name": "Decorative",
             "lines": [
                 {
-                    "item": "rs:redberry_bushes",
-                    "text": "Redberry bushes\\nPayment: Cabbages(10) x4",
-                    "level": 10
-                },
-                {
                     "item": "rs:brown_rug",
                     "text": "Brown rug",
                     "level": 2
@@ -828,7 +793,7 @@
                 },
                 {
                     "item": "rs:globe",
-                    "text": "globe",
+                    "text": "Globe",
                     "level": 41
                 },
                 {
@@ -943,7 +908,7 @@
                 },
                 {
                     "item": "rs:mahoganys_scope",
-                    "text": "Mahogany's scope",
+                    "text": "Mahogany telescope",
                     "level": 84
                 },
                 {
@@ -982,38 +947,18 @@
                     "level": 16
                 },
                 {
-                    "item": "rs:trophy_pedestal",
-                    "text": "Trophy pedestal",
-                    "level": 27
-                },
-                {
                     "item": "rs:suit_of_armour",
                     "text": "Suit of armour",
                     "level": 28
                 },
                 {
-                    "item": "rs:banner_stand",
-                    "text": "Banner stand",
-                    "level": 30
-                },
-                {
-                    "item": "rs:oak_outfit_stand",
-                    "text": "Oak outfit stand",
-                    "level": 34
-                },
-                {
                     "item": "rs:small_potrait",
-                    "text": "Small potrait",
+                    "text": "Small portrait",
                     "level": 35
                 },
                 {
-                    "item": "rs:oak_trophy_case",
-                    "text": "Oak trophy case",
-                    "level": 36
-                },
-                {
                     "item": "rs:mounted_bass",
-                    "text": "mounted_bass",
+                    "text": "Mounted bass",
                     "level": 36
                 },
                 {
@@ -1062,18 +1007,8 @@
                     "level": 47
                 },
                 {
-                    "item": "rs:mounted_mythical_cape",
-                    "text": "Mounted Mythical Cape",
-                    "level": 47
-                },
-                {
-                    "item": "rs:leagues_accomplishment_scroll",
-                    "text": "Leaugues accomomplishment scroll",
-                    "level": 48
-                },
-                {
                     "item": "rs:large_potrait",
-                    "text": "Large potrait",
+                    "text": "Large portrait",
                     "level": 55
                 },
                 {
@@ -1107,11 +1042,6 @@
                     "level": 66
                 },
                 {
-                    "item": "rs:mahogany_outfit_stand",
-                    "text": "Mahogany outfit stand",
-                    "level": 74
-                },
-                {
                     "item": "rs:mounted_shark",
                     "text": "Mounted shark",
                     "level": 76
@@ -1122,11 +1052,6 @@
                     "level": 76
                 },
                 {
-                    "item": "rs:mahogany_trophy_case",
-                    "text": "Mahogany trophy case",
-                    "level": 78
-                },
-                {
                     "item": "rs:major_slayer_monster_head",
                     "text": "Major Slayer monster head",
                     "level": 78
@@ -1135,31 +1060,6 @@
                     "item": "rs:large_map",
                     "text": "Large map",
                     "level": 78
-                },
-                {
-                    "item": "rs:quest_list",
-                    "text": "Quest list",
-                    "level": 80
-                },
-                {
-                    "item": "rs:mounted_emblem",
-                    "text": "Mounted emblem",
-                    "level": 80
-                },
-                {
-                    "item": "rs:mounted_coins",
-                    "text": "Mounted coins",
-                    "level": 80
-                },
-                {
-                    "item": "rs:cape_hanger",
-                    "text": "Cape hanger",
-                    "level": 80
-                },
-                {
-                    "item": "rs:mounted_digsite_pendant",
-                    "text": "Mounted Digsite Pendant",
-                    "level": 82
                 }
             ]
         },
@@ -1183,7 +1083,7 @@
                 },
                 {
                     "item": "rs:oak_prize_chest",
-                    "text": "Oak pricechest",
+                    "text": "Oak prize chest",
                     "level": 34
                 },
                 {
@@ -1213,13 +1113,8 @@
                 },
                 {
                     "item": "rs:teak_prize_chest",
-                    "text": "Teak_prize_chest",
+                    "text": "Teak prize chest",
                     "level": 44
-                },
-                {
-                    "item": "rs:combat_dummy",
-                    "text": "Combat dummy",
-                    "level": 48
                 },
                 {
                     "item": "rs:treasure_hunt_fairy_house",
@@ -1232,13 +1127,8 @@
                     "level": 51
                 },
                 {
-                    "item": "rs:combat_dummy_undead_and_slayer",
-                    "text": "Combat dummy (Undead and slayer)",
-                    "level": 53
-                },
-                {
                     "item": "rs:dartboard",
-                    "text": "Dartboard)",
+                    "text": "Dartboard",
                     "level": 54
                 },
                 {
@@ -1283,7 +1173,7 @@
                 },
                 {
                     "item": "rs:archery_target",
-                    "text": "Archergy target",
+                    "text": "Archery target",
                     "level": 81
                 },
                 {
@@ -1308,7 +1198,7 @@
                 },
                 {
                     "item": "rs:decorative_rock",
-                    "text": "Decorative_rock",
+                    "text": "Decorative rock",
                     "level": 5
                 },
                 {
@@ -1397,16 +1287,6 @@
                     "level": 65
                 },
                 {
-                    "item": "rs:zen_theme",
-                    "text": "Zen theme",
-                    "level": 65
-                },
-                {
-                    "item": "rs:topiary_bush",
-                    "text": "Topiary bush",
-                    "level": 65
-                },
-                {
                     "item": "rs:sunflower",
                     "text": "Sunflower",
                     "level": 66
@@ -1414,11 +1294,6 @@
                 {
                     "item": "rs:rosemary",
                     "text": "Rosemary",
-                    "level": 66
-                },
-                {
-                    "item": "rs:teak_garden_bench",
-                    "text": "Teak garden bench",
                     "level": 66
                 },
                 {
@@ -1438,7 +1313,7 @@
                 },
                 {
                     "item": "rs:marigolds",
-                    "text": "marigolds",
+                    "text": "Marigolds",
                     "level": 71
                 },
                 {
@@ -1467,34 +1342,19 @@
                     "level": 75
                 },
                 {
-                    "item": "rs:otherwordly_theme",
-                    "text": "Otherworldly_theme",
-                    "level": 75
-                },
-                {
                     "item": "rs:large_fountain",
                     "text": "Large fountain",
                     "level": 75
                 },
                 {
                     "item": "rs:garden_fence",
-                    "text": "Garden_fence",
+                    "text": "Garden fence",
                     "level": 75
                 },
                 {
                     "item": "rs:tall_fancy_hedge",
                     "text": "Tall fancy hedge",
                     "level": 76
-                },
-                {
-                    "item": "rs:topiary_bush",
-                    "text": "Topiary bush",
-                    "level": 65
-                },
-                {
-                    "item": "rs:topiary_bush",
-                    "text": "Topiary bush",
-                    "level": 65
                 },
                 {
                     "item": "rs:roses",
@@ -1507,19 +1367,9 @@
                     "level": 76
                 },
                 {
-                    "item": "rs:gnome_bench",
-                    "text": "Gnome bench",
-                    "level": 77
-                },
-                {
                     "item": "rs:marble_wall",
-                    "text": "Marble wakk",
+                    "text": "Marble wall",
                     "level": 79
-                },
-                {
-                    "item": "rs:obelisk",
-                    "text": "Obelisk",
-                    "level": 80
                 },
                 {
                     "item": "rs:tall_box_hedge",
@@ -1530,11 +1380,6 @@
                     "item": "rs:posh_fountain",
                     "text": "Posh fountain",
                     "level": 81
-                },
-                {
-                    "item": "rs:marble_garden_bench",
-                    "text": "Marble garden bench (decoration only)",
-                    "level": 88
                 }
             ]
         },
@@ -1733,7 +1578,7 @@
                 },
                 {
                     "item": "rs:steel_dragon",
-                    "text": "steel_dragon",
+                    "text": "Steel dragon",
                     "level": 95
                 }
             ]
@@ -1853,7 +1698,7 @@
                 },
                 {
                     "item": "rs:medium_chapel_statue",
-                    "text": "Medium_chapel_statue",
+                    "text": "Medium chapel statue",
                     "level": 69
                 },
                 {
@@ -1878,7 +1723,7 @@
                 },
                 {
                     "item": "rs:icon_of_bob_the_cat",
-                    "text": "Icon of bob the Cat",
+                    "text": "Icon of Bob the Cat",
                     "level": 71
                 },
                 {

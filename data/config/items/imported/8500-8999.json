@@ -1389,6 +1389,7 @@
         }
     },
     "rs:whoopsie:8651": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -1458,6 +1459,7 @@
         }
     },
     "rs:whoopsie:8653": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -1525,6 +1527,7 @@
         }
     },
     "rs:whoopsie:8655": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -1592,6 +1595,7 @@
         }
     },
     "rs:whoopsie:8657": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -1659,6 +1663,7 @@
         }
     },
     "rs:whoopsie:8659": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -1726,6 +1731,7 @@
         }
     },
     "rs:whoopsie:8661": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -1793,6 +1799,7 @@
         }
     },
     "rs:whoopsie:8663": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -1860,6 +1867,7 @@
         }
     },
     "rs:whoopsie:8665": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -1927,6 +1935,7 @@
         }
     },
     "rs:whoopsie:8667": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -1994,6 +2003,7 @@
         }
     },
     "rs:whoopsie:8669": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -2061,6 +2071,7 @@
         }
     },
     "rs:whoopsie:8671": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -2128,6 +2139,7 @@
         }
     },
     "rs:whoopsie:8673": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -2196,6 +2208,7 @@
         }
     },
     "rs:whoopsie:8675": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -2263,6 +2276,7 @@
         }
     },
     "rs:whoopsie:8677": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -2330,6 +2344,7 @@
         }
     },
     "rs:whoopsie:8679": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -2397,6 +2412,7 @@
         }
     },
     "rs:whoopsie:8681": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -2483,6 +2499,7 @@
         }
     },
     "rs:whoopsie:8683": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -2569,6 +2586,7 @@
         }
     },
     "rs:whoopsie:8685": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -2655,6 +2673,7 @@
         }
     },
     "rs:whoopsie:8687": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -2741,6 +2760,7 @@
         }
     },
     "rs:whoopsie:8689": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -2827,6 +2847,7 @@
         }
     },
     "rs:whoopsie:8691": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -2913,6 +2934,7 @@
         }
     },
     "rs:whoopsie:8693": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -2999,6 +3021,7 @@
         }
     },
     "rs:whoopsie:8695": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -3085,6 +3108,7 @@
         }
     },
     "rs:whoopsie:8697": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -3171,6 +3195,7 @@
         }
     },
     "rs:whoopsie:8699": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -3257,6 +3282,7 @@
         }
     },
     "rs:whoopsie:8701": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -3343,6 +3369,7 @@
         }
     },
     "rs:whoopsie:8703": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -3429,6 +3456,7 @@
         }
     },
     "rs:whoopsie:8705": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -3515,6 +3543,7 @@
         }
     },
     "rs:whoopsie:8707": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -3601,6 +3630,7 @@
         }
     },
     "rs:whoopsie:8709": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -3687,6 +3717,7 @@
         }
     },
     "rs:whoopsie:8711": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -3773,6 +3804,7 @@
         }
     },
     "rs:whoopsie:8713": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -3848,6 +3880,7 @@
         }
     },
     "rs:whoopsie:8715": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -3923,6 +3956,7 @@
         }
     },
     "rs:whoopsie:8717": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -3998,6 +4032,7 @@
         }
     },
     "rs:whoopsie:8719": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -4073,6 +4108,7 @@
         }
     },
     "rs:whoopsie:8721": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -4148,6 +4184,7 @@
         }
     },
     "rs:whoopsie:8723": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -4229,6 +4266,7 @@
         }
     },
     "rs:whoopsie:8725": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -4304,6 +4342,7 @@
         }
     },
     "rs:whoopsie:8727": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -4379,6 +4418,7 @@
         }
     },
     "rs:whoopsie:8729": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -4454,6 +4494,7 @@
         }
     },
     "rs:whoopsie:8731": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -4529,6 +4570,7 @@
         }
     },
     "rs:whoopsie:8733": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -4604,6 +4646,7 @@
         }
     },
     "rs:whoopsie:8735": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -4679,6 +4722,7 @@
         }
     },
     "rs:whoopsie:8737": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -4754,6 +4798,7 @@
         }
     },
     "rs:whoopsie:8739": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -4829,6 +4874,7 @@
         }
     },
     "rs:whoopsie:8741": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -4904,6 +4950,7 @@
         }
     },
     "rs:whoopsie:8743": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -4979,6 +5026,7 @@
         }
     },
     "rs:whoopsie:8745": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -5054,6 +5102,7 @@
         }
     },
     "rs:whoopsie:8747": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -5129,6 +5178,7 @@
         }
     },
     "rs:whoopsie:8749": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -5204,6 +5254,7 @@
         }
     },
     "rs:whoopsie:8751": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -5279,6 +5330,7 @@
         }
     },
     "rs:whoopsie:8753": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -5354,6 +5406,7 @@
         }
     },
     "rs:whoopsie:8755": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -5435,6 +5488,7 @@
         }
     },
     "rs:whoopsie:8757": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -5510,6 +5564,7 @@
         }
     },
     "rs:whoopsie:8759": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -5585,6 +5640,7 @@
         }
     },
     "rs:whoopsie:8761": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -5660,6 +5716,7 @@
         }
     },
     "rs:whoopsie:8763": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -5735,6 +5792,7 @@
         }
     },
     "rs:whoopsie:8765": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -5810,6 +5868,7 @@
         }
     },
     "rs:whoopsie:8767": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -5885,6 +5944,7 @@
         }
     },
     "rs:whoopsie:8769": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -5960,6 +6020,7 @@
         }
     },
     "rs:whoopsie:8771": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -6035,6 +6096,7 @@
         }
     },
     "rs:whoopsie:8773": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -6110,6 +6172,7 @@
         }
     },
     "rs:whoopsie:8775": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -6185,6 +6248,7 @@
         }
     },
     "rs:whoopsie:8777": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -8096,6 +8160,7 @@
         }
     },
     "rs:warrior_guild_token": {
+        "tradable": false,
         "cache": {
             "name": "Warrior guild token",
             "stackable": true,
@@ -8181,6 +8246,7 @@
         }
     },
     "rs:defensive_shield": {
+        "tradable": false,
         "cache": {
             "name": "Defensive shield",
             "value": 1,
@@ -8217,6 +8283,7 @@
         }
     },
     "rs:shot": {
+        "tradable": false,
         "cache": {
             "name": "Shot",
             "members": true,
@@ -8240,6 +8307,7 @@
         }
     },
     "rs:18lb_shot": {
+        "tradable": false,
         "cache": {
             "name": "18lb shot",
             "members": true,
@@ -8263,6 +8331,7 @@
         }
     },
     "rs:22lb_shot": {
+        "tradable": false,
         "cache": {
             "name": "22lb shot",
             "members": true,
@@ -8286,6 +8355,7 @@
         }
     },
     "rs:one_barrel": {
+        "tradable": false,
         "cache": {
             "name": "One barrel",
             "members": true,
@@ -8314,6 +8384,7 @@
         }
     },
     "rs:two_barrels": {
+        "tradable": false,
         "cache": {
             "name": "Two barrels",
             "members": true,
@@ -8342,6 +8413,7 @@
         }
     },
     "rs:three_barrels": {
+        "tradable": false,
         "cache": {
             "name": "Three barrels",
             "members": true,
@@ -8370,6 +8442,7 @@
         }
     },
     "rs:four_barrels": {
+        "tradable": false,
         "cache": {
             "name": "Four barrels",
             "members": true,
@@ -8398,6 +8471,7 @@
         }
     },
     "rs:five_barrels": {
+        "tradable": false,
         "cache": {
             "name": "Five barrels",
             "members": true,
@@ -8426,6 +8500,7 @@
         }
     },
     "rs:ground_ashes": {
+        "tradable": false,
         "cache": {
             "name": "Ground ashes",
             "value": 2,
@@ -8447,6 +8522,7 @@
         }
     },
     "rs:steel_key": {
+        "tradable": false,
         "cache": {
             "name": "Steel key",
             "members": true,
@@ -8461,6 +8537,7 @@
         }
     },
     "rs:bronze_key:8867": {
+        "tradable": false,
         "cache": {
             "name": "Bronze key",
             "members": true,
@@ -8489,6 +8566,7 @@
         }
     },
     "rs:silver_key": {
+        "tradable": false,
         "cache": {
             "name": "Silver key",
             "members": true,
@@ -8517,6 +8595,7 @@
         }
     },
     "rs:iron_key:8869": {
+        "tradable": false,
         "cache": {
             "name": "Iron key",
             "value": 1,
@@ -8546,6 +8625,7 @@
         }
     },
     "rs:zanik": {
+        "tradable": false,
         "cache": {
             "name": "Zanik",
             "value": 1,
@@ -8561,6 +8641,7 @@
         }
     },
     "rs:crate_with_zanik": {
+        "tradable": false,
         "cache": {
             "name": "Crate with zanik",
             "members": true,
@@ -8944,7 +9025,11 @@
             }
         },
         "metadata": {
-            "wikiId": "Bone_bolts"
+            "wikiId": "Bone_bolts",
+            "projectile": {
+                "launch": 28,
+                "travel": 27
+            }
         }
     },
     "rs:bone_bolts:stack_2": {
@@ -9000,6 +9085,7 @@
         }
     },
     "rs:zanik:8887": {
+        "tradable": false,
         "cache": {
             "name": "Zanik",
             "value": 1,
@@ -9015,6 +9101,7 @@
         }
     },
     "rs:zanik_ham": {
+        "tradable": false,
         "cache": {
             "name": "Zanik (ham)",
             "value": 1,
@@ -9030,6 +9117,7 @@
         }
     },
     "rs:zanik_showdown": {
+        "tradable": false,
         "cache": {
             "name": "Zanik (showdown)",
             "value": 1,
@@ -9045,6 +9133,7 @@
         }
     },
     "rs:coins:8890": {
+        "tradable": false,
         "cache": {
             "name": "Coins",
             "stackable": true,
@@ -9206,6 +9295,7 @@
         }
     },
     "rs:cave_horror": {
+        "tradable": false,
         "cache": {
             "name": "Cave horror",
             "model": {
@@ -9678,6 +9768,7 @@
         }
     },
     "rs:rum": {
+        "tradable": true,
         "cache": {
             "name": "Rum",
             "value": 2,
@@ -9719,6 +9810,7 @@
         }
     },
     "rs:rum:8941": {
+        "tradable": true,
         "cache": {
             "name": "Rum",
             "value": 2,
@@ -9760,6 +9852,7 @@
         }
     },
     "rs:monkey:8942": {
+        "tradable": false,
         "cache": {
             "name": "Monkey",
             "members": true,
@@ -9781,6 +9874,7 @@
         }
     },
     "rs:blue_monkey": {
+        "tradable": false,
         "cache": {
             "name": "Blue monkey",
             "members": true,
@@ -9808,6 +9902,7 @@
         }
     },
     "rs:blue_monkey:8944": {
+        "tradable": false,
         "cache": {
             "name": "Blue monkey",
             "members": true,
@@ -9835,6 +9930,7 @@
         }
     },
     "rs:blue_monkey:8945": {
+        "tradable": false,
         "cache": {
             "name": "Blue monkey",
             "members": true,
@@ -9862,6 +9958,7 @@
         }
     },
     "rs:red_monkey": {
+        "tradable": false,
         "cache": {
             "name": "Red monkey",
             "members": true,
@@ -9889,6 +9986,7 @@
         }
     },
     "rs:red_monkey:8947": {
+        "tradable": false,
         "cache": {
             "name": "Red monkey",
             "members": true,
@@ -9916,6 +10014,7 @@
         }
     },
     "rs:red_monkey:8948": {
+        "tradable": false,
         "cache": {
             "name": "Red monkey",
             "members": true,
@@ -10087,6 +10186,7 @@
         }
     },
     "rs:pieces_of_eight": {
+        "tradable": false,
         "cache": {
             "name": "Pieces of eight",
             "stackable": true,
@@ -11847,6 +11947,7 @@
         }
     },
     "rs:bitternut": {
+        "tradable": false,
         "cache": {
             "name": "Bitternut",
             "members": true,
@@ -11958,6 +12059,7 @@
         }
     },
     "rs:bucket:8986": {
+        "tradable": false,
         "cache": {
             "name": "Bucket",
             "members": true,
@@ -11981,6 +12083,7 @@
         }
     },
     "rs:torch:8987": {
+        "tradable": false,
         "cache": {
             "name": "Torch",
             "members": true,
@@ -12009,6 +12112,7 @@
         }
     },
     "rs:the_stuff": {
+        "tradable": false,
         "cache": {
             "name": "The stuff",
             "value": 5,
@@ -12024,6 +12128,7 @@
         }
     },
     "rs:brewin_guide": {
+        "tradable": false,
         "cache": {
             "name": "Brewin' guide",
             "members": true,
@@ -12049,6 +12154,7 @@
         }
     },
     "rs:brewin_guide:8990": {
+        "tradable": false,
         "cache": {
             "name": "Brewin' guide",
             "members": true,

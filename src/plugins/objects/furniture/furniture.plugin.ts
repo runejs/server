@@ -1,13 +1,21 @@
 import type { ObjectRef } from '@engine/action/hook/hook-refs';
 import type { ObjectInteractionActionHook, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import { random } from '@engine/util/rng';
+import { dialogue } from '@engine/world/actor/dialogue';
+import type { Player } from '@engine/world/actor/player/player';
+import { dealDamage } from '@plugins/combat/core/hits';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { Mood } from '@plugins/quests/mesanim';
 import type { LandscapeObject } from '@runejs/filestore';
+import { opens, search } from '../../../../data/config/furniture.json';
 
 /**
- * The furniture of the game's houses and castles, with the game's own lines: bookcases, crates, boxes and sacks
- * that hold nothing, and chests, drawers and the spooky wardrobe that open, can be searched and shut. Ported from
- * 2004scape's `general_use` scripts; every crate there is an empty one. Its rare "find something nice" roll is
- * left out.
+ * The furniture of the game's houses and castles, with the game's own lines: crates, boxes, sacks, bookcases and hay
+ * that are searched, and chests, drawers, wardrobes and coffins that open and shut again. Which object is which is in
+ * data/config/furniture.json, with where each line comes from; furniture.test.ts holds that list to the cache, so no
+ * crate is forgotten. From the OSRS recordings where they have it, else 2004scape's and Lost City 377's `general_use`
+ * scripts. Their rare "find something nice" roll is left out: they say its odds and lines are guesses.
  *
  * Content gives one particular piece its own behaviour with an object hook pinned to its tile (`at`), which
  * replaces these hooks there: a quest's clue in a bookcase, a chest with something in it.
@@ -16,25 +24,27 @@ import type { LandscapeObject } from '@runejs/filestore';
 const OPEN_CHEST_ANIMATION = 536;
 const CLOSE_ANIMATION = 535;
 const OPEN_WARDROBE_ANIMATION = 545;
-const CHEST_OPEN_SOUND = 52;
-const CHEST_CLOSE_SOUND = 51;
-// How long a chest or drawer stays open before it shuts itself, and the wardrobe
+/** human_pickupfloor, bending into the hay (OSRS cap1718). */
+const SEARCH_HAY_ANIMATION = 827;
+const CHEST_SOUNDS = { open: 'rs:sound/chest_open', close: 'rs:sound/chest_close' };
+/** Recorded on Draynor Village's wardrobes, 5622 (OSRS cap3202). */
+// UNVERIFIED (SO-2): that the other spooky wardrobe, 388, sounds the same is by likeness. A recording of it would settle it.
+const WARDROBE_SOUNDS = { open: 'rs:sound/wardrobe_open', close: 'rs:sound/wardrobe_close' };
+const CUPBOARD_SOUNDS = { open: 'rs:sound/cupboard_open', close: 'rs:sound/cupboard_close' };
+/** Three cupboards say it otherwise: the Sorcerer's Tower's, the Fight Arena's and the Ranging Guild's (cupboards.rs2). */
+const CUPBOARDS_SEARCHED = [
+    { x: 2698, y: 3404, level: 0 },
+    { x: 2589, y: 3182, level: 0 },
+    { x: 2660, y: 3426, level: 0 },
+];
+const COFFIN_SOUNDS = { open: 'rs:sound/coffin_open', close: 'rs:sound/coffin_close' };
+// How long a chest or drawer stays open before it shuts itself, and a wardrobe or coffin
 const STAYS_OPEN_TICKS = 300;
 const WARDROBE_STAYS_OPEN_TICKS = 500;
 // One wardrobe in 21 has a skeleton in it
 const SKELETON_CHANCE = 21;
 
-const BOOKCASES = ['rs:object/380', 'rs:object/381'];
-const CRATES = ['rs:object/354', 'rs:object/355', 'rs:object/356', 'rs:object/357', 'rs:object/358', 'rs:object/366'];
-const BOXES = ['rs:object/359', 'rs:object/360', 'rs:object/361'];
-const SACKS = ['rs:object/365'];
-const CHEST = { closed: 375, open: 378 };
-const DRAWERS = [
-    { closed: 348, open: 349 },
-    { closed: 350, open: 351 },
-    { closed: 352, open: 353 },
-];
-const WARDROBE = { closed: 388, open: 389, skeleton: 390 };
+const refs = (ids: number[]): ObjectRef[] => ids.map(id => `rs:object/${id}`);
 
 const BOOKCASE_LINES = [
     'None of them look very interesting.',
@@ -48,14 +58,43 @@ const say =
     ({ player }) =>
         player.sendMessage(message);
 
-const searchBookcase: objectInteractionActionHandler = async ({ player }) => {
-    player.sendMessage('You search the bookcase...');
-    await player.delayManager.applyDelay(1);
+/** p_delay: the player is held for n ticks and one. */
+const pDelay = (player: Player, n: number): Promise<void> => player.delayManager.scriptDelay(n);
+
+const searchBooks: objectInteractionActionHandler = async ({ player }) => {
+    player.sendMessage('You search the books...');
+    await pDelay(player, 1);
     player.sendMessage(BOOKCASE_LINES[Math.floor(random() * BOOKCASE_LINES.length)]);
 };
 
+/** Mod Ash's odds, 25 October 2018 (the OSRS wiki's Haystack); 71 recorded searches gave 9 needles and 1 prick. */
+const SHARP_PERCENT = 2;
+const NEEDLE_PERCENT = 10;
+/** The sound of the one prick recorded (OSRS cap3179), and its delay in client cycles. */
+const PRICK_SOUND = { sound: 'rs:sound/human_hit_3', delay: 20 };
+
+/** Hay: a bend into it, and three ticks later a needle, something sharp, or nothing (OSRS caps 1718 and 3179). */
+const searchHay =
+    (what: string): objectInteractionActionHandler =>
+    async ({ player }) => {
+        player.sendMessage(`You search the ${what}...`);
+        player.playAnimation(SEARCH_HAY_ANIMATION);
+        await pDelay(player, 2);
+        const roll = Math.floor(random() * 100);
+        if (roll < SHARP_PERCENT) {
+            dealDamage(player, { damage: 1 });
+            player.playSound(PRICK_SOUND.sound, 1, PRICK_SOUND.delay);
+            await dialogue([player], [player => [Mood.sad, `Ow! There's something sharp in there!`]]);
+        } else if (roll < SHARP_PERCENT + NEEDLE_PERCENT) {
+            giveOrDrop(player, { itemId: gameId('rs:needle'), amount: 1 });
+            await dialogue([player], [player => [Mood.happy, `Wow! A needle!\nNow what are the chances of finding that?`]]);
+        } else {
+            player.sendMessage('You find nothing of interest.');
+        }
+    };
+
 const open =
-    (openId: (object: LandscapeObject) => number, animation: number, ticks: number, sound?: number): objectInteractionActionHandler =>
+    (openId: (object: LandscapeObject) => number, animation: number, ticks: number, sound?: string): objectInteractionActionHandler =>
     ({ player, object }) => {
         player.playAnimation(animation);
         if (sound !== undefined) {
@@ -65,11 +104,35 @@ const open =
     };
 
 const shut =
-    (closedId: number, sound?: number): objectInteractionActionHandler =>
+    (closedId: number, sound?: string): objectInteractionActionHandler =>
     ({ player, object }) => {
         player.playAnimation(CLOSE_ANIMATION);
         if (sound !== undefined) {
             player.playSound(sound);
+        }
+        player.instance.despawnGameObject(object);
+        player.instance.showGameObject({ ...object, objectId: closedId });
+    };
+
+/** Coffins: a line and a creak each way, and no animation (Lost City 377's coffins.rs2). */
+// UNVERIFIED (SO-4): the lines and the time it stays open are Lost City 377's; no recording has a coffin of these.
+const openCoffin =
+    (openId: number): objectInteractionActionHandler =>
+    ({ player, object }) => {
+        player.sendMessage('The coffin creaks open...');
+        player.playSound(COFFIN_SOUNDS.open);
+        void player.instance.replaceGameObject(openId, object, WARDROBE_STAYS_OPEN_TICKS);
+    };
+
+const closeCoffin =
+    (closedId: number): objectInteractionActionHandler =>
+    ({ player, object, cacheOriginal }) => {
+        player.sendMessage('You close the coffin.');
+        player.playSound(COFFIN_SOUNDS.close);
+        if (cacheOriginal) {
+            // One that stands open on the map (3096,3469) opens again by itself
+            void player.instance.replaceGameObject(closedId, object, WARDROBE_STAYS_OPEN_TICKS);
+            return;
         }
         player.instance.despawnGameObject(object);
         player.instance.showGameObject({ ...object, objectId: closedId });
@@ -99,43 +162,70 @@ const hook = (
 export default {
     pluginId: 'rs:furniture',
     hooks: [
-        hook(BOOKCASES, 'search', searchBookcase, 'arrive-delay'),
-        hook(CRATES, 'search', say('You search the crate but find nothing.')),
-        hook(BOXES, 'search', say('There is nothing interesting in these boxes.')),
-        hook(SACKS, 'search', say("There's nothing interesting in these sacks.")),
+        hook(refs(search.crate.objects), 'search', say('You search the crate but find nothing.')),
+        hook(refs(search.boxes.objects), 'search', say('There is nothing interesting in these boxes.')),
+        hook(refs(search.sacks.objects), 'search', say("There's nothing interesting in these sacks.")),
+        hook(refs(search.books.objects), 'search', searchBooks, 'arrive-delay'),
+        ...(['haystack', 'hay bale', 'hay bales'] as const).map(kind => hook(refs(search[kind].objects), 'search', searchHay(kind))),
 
-        hook(
-            [CHEST.closed],
-            'open',
-            open(() => CHEST.open, OPEN_CHEST_ANIMATION, STAYS_OPEN_TICKS, CHEST_OPEN_SOUND),
-            'arrive-delay',
-        ),
-        hook([CHEST.open], 'search', say('You find nothing.')),
-        hook([CHEST.open], 'shut', shut(CHEST.closed, CHEST_CLOSE_SOUND), 'arrive-delay'),
-
-        ...DRAWERS.flatMap(drawers => [
+        ...opens.chests.flatMap(chest => [
             hook(
-                [drawers.closed],
+                refs([chest.closed]),
+                'open',
+                open(() => chest.open, OPEN_CHEST_ANIMATION, STAYS_OPEN_TICKS, CHEST_SOUNDS.open),
+                'arrive-delay',
+            ),
+            hook(refs([chest.open]), 'search', say('You find nothing.')),
+            hook(refs([chest.open]), 'shut', shut(chest.closed, CHEST_SOUNDS.close), 'arrive-delay'),
+        ]),
+
+        ...opens.drawers.flatMap(drawers => [
+            hook(
+                refs([drawers.closed]),
                 'open',
                 open(() => drawers.open, OPEN_CHEST_ANIMATION, STAYS_OPEN_TICKS),
                 'arrive-delay',
             ),
-            hook([drawers.open], 'search', say('The drawers are empty.')),
-            hook([drawers.open], 'shut', shut(drawers.closed), 'arrive-delay'),
+            hook(refs([drawers.open]), 'search', say('The drawers are empty.')),
+            hook(refs([drawers.open]), 'shut', shut(drawers.closed), 'arrive-delay'),
         ]),
 
-        hook(
-            [WARDROBE.closed],
-            'open',
-            open(
-                () => (Math.floor(random() * SKELETON_CHANCE) === 0 ? WARDROBE.skeleton : WARDROBE.open),
-                OPEN_WARDROBE_ANIMATION,
-                WARDROBE_STAYS_OPEN_TICKS,
+        // UNVERIFIED (SO-6): what a cupboard says is Lost City 377's (cupboards.rs2); no recording has one of these. The two
+        // sounds, by these names in our cache, and the two animations are recorded together on a chest of drawers (OSRS cap739).
+        ...opens.cupboards.flatMap(cupboard => [
+            hook(
+                refs([cupboard.closed]),
+                'open',
+                open(() => cupboard.open, OPEN_CHEST_ANIMATION, STAYS_OPEN_TICKS, CUPBOARD_SOUNDS.open),
+                'arrive-delay',
             ),
-            'arrive-delay',
-        ),
-        hook([WARDROBE.open], 'search', say('The wardrobe is empty.'), 'arrive-delay'),
-        hook([WARDROBE.skeleton], 'search', say("Eek! There's a skeleton in there."), 'arrive-delay'),
-        hook([WARDROBE.open, WARDROBE.skeleton], 'close', shut(WARDROBE.closed), 'arrive-delay'),
+            hook(refs([cupboard.open]), 'search', say('The cupboard is empty.')),
+            { ...hook(refs([cupboard.open]), 'search', say('You search the cupboard but find nothing.')), at: CUPBOARDS_SEARCHED },
+            ...['shut', 'close'].map(option =>
+                hook(refs([cupboard.open]), option, shut(cupboard.closed, CUPBOARD_SOUNDS.close), 'arrive-delay'),
+            ),
+        ]),
+
+        ...opens.wardrobes.flatMap(wardrobe => [
+            hook(
+                refs([wardrobe.closed]),
+                'open',
+                open(
+                    () => (Math.floor(random() * SKELETON_CHANCE) === 0 ? wardrobe.skeleton : wardrobe.open),
+                    OPEN_WARDROBE_ANIMATION,
+                    WARDROBE_STAYS_OPEN_TICKS,
+                    WARDROBE_SOUNDS.open,
+                ),
+                'arrive-delay',
+            ),
+            hook(refs([wardrobe.open]), 'search', say('The wardrobe is empty.'), 'arrive-delay'),
+            hook(refs([wardrobe.skeleton]), 'search', say("Eek! There's a skeleton in there."), 'arrive-delay'),
+            hook(refs([wardrobe.open, wardrobe.skeleton]), 'close', shut(wardrobe.closed, WARDROBE_SOUNDS.close), 'arrive-delay'),
+        ]),
+
+        ...opens.coffins.flatMap(coffin => [
+            hook(refs([coffin.closed]), 'open', openCoffin(coffin.open)),
+            hook(refs([coffin.open]), 'close', closeCoffin(coffin.closed)),
+        ]),
     ],
 };

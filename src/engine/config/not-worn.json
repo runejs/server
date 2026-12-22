@@ -1,0 +1,87 @@
+{
+    "___": "The items that offer Wear or Wield in the 435's cache and have no equipment slot here, each with why. wearables.test.ts fails for any other: give a new one its slot and bonuses (data/EQUIPMENT.md), or a line here.",
+    "A joke in the empty half of a bank note's pair, which no player can hold": {
+        "names": ["Whoopsie"],
+        "items": [
+            "rs:double_helix",
+            "rs:enjifern",
+            "rs:elven_sheep",
+            "rs:pretty_girl",
+            "rs:brass_monkey",
+            "rs:blue_partyhat:2422",
+            "rs:orbital_knife",
+            "rs:firestarter",
+            "rs:box_of_delights",
+            "rs:lifeboat",
+            "rs:iodine",
+            "rs:nezikchened_s_mum",
+            "rs:olive_stuffer",
+            "rs:fishmonger",
+            "rs:sine_wave",
+            "rs:9mm_revolver",
+            "rs:mobile_phone",
+            "rs:sphinx_baby",
+            "rs:tax_relief"
+        ]
+    },
+    "A likeness shown in a cutscene of My Arm's Big Adventure, never a player's": {
+        "items": ["rs:dragon_chainbody", "rs:dragon_platelegs:4180", "rs:dragon_med_helm:6967", "rs:abyssal_whip:6968"]
+    },
+    "The picture of a small pile, which the client swaps in for the item itself": {
+        "items": ["rs:broad_arrows:stack_5", "rs:broad_arrows:stack_4", "rs:broad_arrows:stack_3", "rs:broad_arrows:stack_2"]
+    },
+    "Held only while an animation plays": {
+        "items": ["rs:mouth_grip", "rs:marionette_handle", "rs:paddle", "rs:torch:9665", "rs:stick:9702"]
+    },
+    "Never given out: made for a test, or for a quest or event that did not use it": {
+        "items": [
+            "rs:poisoned_dart_p",
+            "rs:poisoned_dagger_p",
+            "rs:poison_dagger_p_plus",
+            "rs:poison_dagger_p_plus_plus",
+            "rs:man_speak_amulet",
+            "rs:zaros_mjolnir",
+            "rs:ghost_buster_500",
+            "rs:ghost_buster_500:9907",
+            "rs:ghost_buster_500:9908",
+            "rs:ghost_buster_500:9909",
+            "rs:ghost_buster_500:9910",
+            "rs:ghost_buster_500:9911"
+        ]
+    },
+    "Too small for a human: Goblin Diplomacy refuses them": {
+        "items": [
+            "rs:goblin_mail",
+            "rs:orange_goblin_mail",
+            "rs:blue_goblin_mail",
+            "rs:red_goblin_mail",
+            "rs:black_goblin_mail",
+            "rs:yellow_goblin_mail",
+            "rs:green_goblin_mail",
+            "rs:purple_goblin_mail",
+            "rs:pink_goblin_mail"
+        ]
+    },
+    "A quest's item that refuses to be worn, with its own line for its quest to say (OSRS wiki): The Giant Dwarf, Devious Minds, Spirits of the Elid, Legends' Quest": {
+        "items": [
+            "rs:dwarven_battleaxe",
+            "rs:dwarven_battleaxe:5057",
+            "rs:dwarven_battleaxe:5058",
+            "rs:dwarven_battleaxe:5059",
+            "rs:left_boot",
+            "rs:right_boot",
+            "rs:exquisite_boots",
+            "rs:exquisite_clothes",
+            "rs:bow_sword",
+            "rs:torn_robe",
+            "rs:torn_robe:6789",
+            "rs:blue_hat"
+        ]
+    },
+    "To be turned into coins in the Mage Training Arena, not worn": {
+        "items": ["rs:leather_boots:6893", "rs:adamant_kiteshield:6894", "rs:adamant_med_helm:6895", "rs:rune_longsword:6897"]
+    },
+    "Worn in one place only, for what is not built yet to put on: the Warriors' Guild's catapult, Death to the Dorgeshuun": {
+        "items": ["rs:defensive_shield", "rs:crate_with_zanik"]
+    }
+}

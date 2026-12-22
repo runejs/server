@@ -507,7 +507,7 @@
         },
         {
             "slot": "main_hand",
-            "name": "warhammer|blackjack|torags hammers|tzhaar-ket-om",
+            "name": "warhammer|blackjack|torags hammer|tzhaar-ket-om",
             "sound": "rs:sound/equip_blunt"
         },
         {
@@ -545,9 +545,9 @@
         },
         {
             "slot": "main_hand",
-            "name": "mjolnir|toktz-mej-tal|rod of ivandis",
+            "name": "mjolnir|toktz-mej-tal|rod of ivandis|pharoah",
             "sound": "rs:sound/equip_staff",
-            "___unverified": "UNVERIFIED (FD-3): not recorded; as the staves."
+            "___unverified": "UNVERIFIED (FD-3): not recorded; as the staves (the Pharaoh's sceptre of 2022 is, and plays this)."
         },
         {
             "slot": "main_hand",

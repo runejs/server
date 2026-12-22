@@ -4,6 +4,15 @@ import { gameId } from '@engine/config/item-keys';
 import { soundIds } from '@engine/world/config/sound-ids';
 import { getItemFromContainer } from '@engine/world/items/item-container';
 
+/** What each is called as it is emptied, and what it leaves. */
+const CONTAINERS: Record<string, { name: string; leaves: string }> = {
+    'rs:bucket_of_milk': { name: 'bucket', leaves: 'rs:bucket' },
+    'rs:bucket_of_water': { name: 'bucket', leaves: 'rs:bucket' },
+    'rs:jug_of_water': { name: 'jug', leaves: 'rs:jug' },
+    'rs:bowl_of_water': { name: 'bowl', leaves: 'rs:bowl' },
+    'rs:vial:water': { name: 'vial', leaves: 'rs:vial' },
+};
+
 export const handler: itemInteractionActionHandler = details => {
     const { player, itemId, itemSlot } = details;
 
@@ -15,16 +24,17 @@ export const handler: itemInteractionActionHandler = details => {
         return;
     }
 
+    const container = Object.entries(CONTAINERS).find(([key]) => gameId(key) === itemId)?.[1];
+    if (!container) {
+        return;
+    }
+
     inventory.remove(itemSlot);
     player.playSound(soundIds.emptyBucket);
-    switch (itemId) {
-        case gameId('rs:jug_of_water'):
-            player.giveItem(gameId('rs:jug'));
-            break;
-        default:
-            player.giveItem(gameId('rs:bucket'));
-            break;
-    }
+    // Recorded for a bucket in OSRS. UNVERIFIED (WA-4): the same words for a jug, a bowl and a vial of water; a
+    // recording or 2005-07 video of one emptied would settle it
+    player.sendMessage(`You empty the contents of the ${container.name} on the floor.`);
+    player.giveItem(gameId(container.leaves));
 
     // @TODO only update necessary slots
     player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, inventory);
@@ -37,7 +47,7 @@ export default {
             type: 'item_interaction',
             widgets: widgets.inventory,
             options: 'empty',
-            itemIds: [gameId('rs:bucket_of_milk'), gameId('rs:bucket_of_water'), gameId('rs:jug_of_water')],
+            itemIds: Object.keys(CONTAINERS),
             handler,
             cancelOtherActions: false,
         },
