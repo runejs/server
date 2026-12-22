@@ -1,11 +1,13 @@
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import { findItem, widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
-import type { Player } from '@engine/world/actor/player/player';
+import { dialogue } from '@engine/world/actor/dialogue';
+import { FULL_RUN_ENERGY, type Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { animationIds } from '@engine/world/config/animation-ids';
 import { combatStateOf } from '@plugins/combat/core/combat-state';
 import { boostStat, drainCurrentStat, healStat } from '@plugins/combat/core/effects';
+import { Mood } from '@plugins/quests/mesanim';
 import * as data from '../../../../data/config/drinks.json';
 import { EAT_ATTACK_DELAY_TICKS, EAT_CLOCK_TICKS, type Eating, tell } from './eating.plugin';
 import type { StatChange } from './potions';
@@ -20,6 +22,8 @@ interface Drink extends Eating {
     boost?: StatChange[];
     heal?: StatChange[];
     drain?: StatChange[];
+    /** Percent of run energy given back, when the drink restored hitpoints. */
+    energy?: number;
     /** Its own animation, where it is not drunk from a glass. */
     animation?: number;
     /** Leaves the player so drunk that their view swings. */
@@ -84,11 +88,19 @@ const drink: itemInteractionActionHandler = ({ player, itemId, itemSlot }) => {
     it.boost?.forEach(change => boostStat(player, ...change));
     it.drain?.forEach(change => drainCurrentStat(player, ...change));
     it.heal?.forEach(change => healStat(player, ...change));
-    tell(player, findItem(itemId)?.name ?? '', it, player.skills.hitpoints.level > before);
+    const healed = player.skills.hitpoints.level > before;
+    if (healed && it.energy) {
+        player.setRunEnergy(player.runEnergy + (FULL_RUN_ENERGY * it.energy) / 100);
+    }
+    tell(player, findItem(itemId)?.name ?? '', it, healed);
     if (it.sways) {
         sway(player);
     }
 };
+
+/** Heroes' Quest's oil for a fishing rod, which nobody drinks (Lost City 377, its mood; the OSRS wiki has the same words). */
+const refuse: itemInteractionActionHandler = ({ player }) =>
+    void dialogue([player], [player => [Mood.confused, "You know... I'd really rather not."]]);
 
 export default {
     pluginId: 'rs:drinks',
@@ -99,6 +111,14 @@ export default {
             itemIds: Object.keys(drinks),
             options: 'drink',
             handler: drink,
+            cancelOtherActions: true,
+        },
+        {
+            type: 'item_interaction',
+            widgets: widgets.inventory,
+            itemIds: 'rs:blamish_oil',
+            options: 'drink',
+            handler: refuse,
             cancelOtherActions: true,
         },
     ],

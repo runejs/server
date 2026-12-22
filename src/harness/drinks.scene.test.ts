@@ -117,6 +117,23 @@ describe('drinks', () => {
         expect(held()[1]).toBe(gameId('rs:beer_glass'));
     });
 
+    it('drinks nettle tea for hitpoints and breath, and will not touch blamish oil', async () => {
+        await ready('rs:nettle_tea', 'rs:blamish_oil');
+        self().setRunEnergy(2000);
+        await player.click('item:0', 'Drink');
+        await time.advance(1);
+        expect(level('hitpoints')).toBe(63);
+        expect(self().runEnergy).toBeGreaterThanOrEqual(2500);
+        expect(held()[0]).toBe(gameId('rs:bowl'));
+        await time.advance(3);
+        await player.click('item:1', 'Drink');
+        await time.advance(2);
+        const said = ((await player.interfaces()).widgets.chatbox ?? []).map(widget => widget.text);
+        expect(said).toContain("You know... I'd really rather not.");
+        expect(held()[1]).toBe(gameId('rs:blamish_oil'));
+        self().interfaceState.closeAllSlots();
+    });
+
     it('chugs a keg, and sees the world swing for a minute', async () => {
         await ready('rs:keg_of_beer:3801');
         const shake = jest.spyOn(self().outgoingPackets, 'shakeCamera');
