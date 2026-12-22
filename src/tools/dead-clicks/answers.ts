@@ -8,6 +8,7 @@ import { unhandledActions } from '@engine/action/unhandled';
 import { widgets } from '@engine/config/config-handler';
 import type { NpcDetails } from '@engine/config/npc-config';
 import type { QuestKey } from '@engine/config/quest-config';
+import { actionHookMap } from '@engine/plugins/loader';
 import type { Player } from '@engine/world/actor/player/player';
 import { getItemOption } from '@engine/world/items/item';
 import type { Position } from '@engine/world/position';
@@ -84,9 +85,31 @@ const answer = (ask: Ask, gated: ActionHook[]): Answer => {
     return stagesOf(gated).some(stage => ask(stage)) ? 'quest' : 'never';
 };
 
+type Kind = 'object_interaction' | 'npc_interaction' | 'item_interaction';
+
+/**
+ * A hook that names no option and whose handler never mentions one does the same whichever is clicked: "Pray" at the Astral
+ * altar crafted runes. The first option is what it is for; for any other it is no answer.
+ */
+const tellsOptionsApart = (hook: ActionHook & { options?: string | string[] }): boolean =>
+    hook.options !== undefined || /\boption\b/.test(String(hook.handler));
+
+/** Asks with the hooks that could be meant by this option: all of them for a target's first, those that tell them apart for the rest. */
+const forOption = (type: Kind, first: boolean, ask: () => Answer): Answer => {
+    const all = actionHookMap[type];
+    if (first || !all) {
+        return ask();
+    }
+    actionHookMap[type] = all.filter(tellsOptionsApart);
+    try {
+        return ask();
+    } finally {
+        actionHookMap[type] = all;
+    }
+};
+
 /** Only hooks gated on a quest, kept per kind: the pipes themselves sort out which of them the click is for. */
-const gatedHooks = (type: 'object_interaction' | 'npc_interaction' | 'item_interaction'): ActionHook[] =>
-    getActionHooks<ActionHook>(type, hook => hook.questRequirement !== undefined);
+const gatedHooks = (type: Kind): ActionHook[] => getActionHooks<ActionHook>(type, hook => hook.questRequirement !== undefined);
 
 /** The objects some hook is for at one tile only: what answers them depends on where they stand. */
 export const pinnedObjectIds = (): Set<number> =>
@@ -96,30 +119,36 @@ export const pinnedObjectIds = (): Set<number> =>
         ),
     );
 
-/** An object's option, clicked where it stands; `option` as the packet sends it on, in lower case. */
-export const objectAnswer = (object: LandscapeObject, config: ObjectConfig, position: Position, option: string): Answer =>
-    answer(stage => {
-        const { player, interacted } = standIn(stage);
-        return objectPipe[1](player, object, config, position, option, true) !== null || interacted();
-    }, gatedHooks('object_interaction'));
+/** An object's option, clicked where it stands; `option` as the packet sends it on, in lower case; `first` when it is its first. */
+export const objectAnswer = (object: LandscapeObject, config: ObjectConfig, position: Position, option: string, first = true): Answer =>
+    forOption('object_interaction', first, () =>
+        answer(stage => {
+            const { player, interacted } = standIn(stage);
+            return objectPipe[1](player, object, config, position, option, true) !== null || interacted();
+        }, gatedHooks('object_interaction')),
+    );
 
 /** An NPC's option; `morphed` is the NPC it shows as, for one that turns into others. */
-export const npcAnswer = (npc: NpcDetails, morphed: NpcDetails | null, position: Position, option: string): Answer =>
-    answer(stage => {
-        const { player, interacted } = standIn(stage, morphed);
-        const answered = npcPipe[1](player, { key: npc.key, name: npc.name, position }, position, option);
-        return answered !== null || interacted();
-    }, gatedHooks('npc_interaction'));
+export const npcAnswer = (npc: NpcDetails, morphed: NpcDetails | null, position: Position, option: string, first = true): Answer =>
+    forOption('npc_interaction', first, () =>
+        answer(stage => {
+            const { player, interacted } = standIn(stage, morphed);
+            const answered = npcPipe[1](player, { key: npc.key, name: npc.name, position }, position, option);
+            return answered !== null || interacted();
+        }, gatedHooks('npc_interaction')),
+    );
 
 /** An item's option in the inventory, 1 to 5 as the packets number them; null where the item has none. */
-export const itemAnswer = (itemId: number, optionNumber: number): { option: string; answer: Answer } => {
+export const itemAnswer = (itemId: number, optionNumber: number, first = true): { option: string; answer: Answer } => {
     const { widgetId, containerId } = widgets.inventory;
     const option = getItemOption(itemId, optionNumber, { widgetId, containerId });
     return {
         option,
-        answer: answer(
-            stage => itemPipe[1](standIn(stage).player, itemId, 0, widgetId, containerId, option) !== null,
-            gatedHooks('item_interaction'),
+        answer: forOption('item_interaction', first, () =>
+            answer(
+                stage => itemPipe[1](standIn(stage).player, itemId, 0, widgetId, containerId, option) !== null,
+                gatedHooks('item_interaction'),
+            ),
         ),
     };
 };

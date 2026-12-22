@@ -129,8 +129,8 @@ interface QuestLock {
  * spell away for good, so the spell is open to any who have the level and the runes. A quest built under another id than the
  * one here must change it here too.
  *
- * UNVERIFIED (MF-31): Ardougne and Trollheim are open only because Plague City and Eadgar's Ruse are not built; in 2006 both
- * were locked. Registering the quest settles it.
+ * UNVERIFIED (MF-31): Ardougne, the Watchtower and Trollheim are open only because Plague City, Watchtower and Eadgar's Ruse
+ * are not built; in 2006 all three were locked. Registering the quest settles it.
  * UNVERIFIED (MF-30): Trollheim's and Ape Atoll's refusals are Lost City's sentence for the other two; their quests are
  * sourced, their words are not. A 2006 video would settle them.
  */
@@ -139,7 +139,6 @@ const TeleportQuest: Record<number, QuestLock> = {
     [Teleports.Watchtower]: {
         quest: 'rs:watchtower',
         refusal: 'You must have completed Watch Tower to use this spell.',
-        strands: true,
     },
     [Teleports.Trollheim]: { quest: 'rs:eadgars_ruse', refusal: "You must have completed Eadgar's Ruse to use this spell." },
     [Teleports.Ape_atoll]: {
@@ -149,14 +148,18 @@ const TeleportQuest: Record<number, QuestLock> = {
     },
 };
 
-/** Why a quest keeps the spell from the player, or undefined when none does. */
-const questRefusal = (player: Player, spell: Teleports): string | undefined => {
+/** Whether a quest keeps the place a spell goes to from the player, by the spell or by its tablet. */
+export const teleportQuestLocked = (player: Player, spell: Teleports): boolean => {
     const lock = TeleportQuest[spell];
     if (!lock || (!lock.strands && !findQuest(lock.quest))) {
-        return undefined;
+        return false;
     }
-    return questStageReached(questProgressOf(player, lock.quest), 'complete') ? undefined : lock.refusal;
+    return !questStageReached(questProgressOf(player, lock.quest), 'complete');
 };
+
+/** Why a quest keeps the spell from the player, or undefined when none does. */
+const questRefusal = (player: Player, spell: Teleports): string | undefined =>
+    teleportQuestLocked(player, spell) ? TeleportQuest[spell].refusal : undefined;
 
 const TeleportXP: Record<number, number> = {
     [Teleports.Varrock]: 35,
@@ -208,9 +211,12 @@ const asSpell = (spell: Teleports): CombatSpell =>
 const BANANA_TELEPORTS: number[] = [Teleports.Ape_atoll];
 
 /**
- * A teleport spell holds the player for this many ticks before they arrive.
+ * The ticks from a teleport spell's animation to the arrival, as OSRS records them on its ordinary worlds: three for every
+ * spell to a place (some 400 casts, to 40 places), as Lost City 377's p_delay(2) has it, and four into the player's own
+ * house (92 casts).
  */
-const TELEPORT_TICKS = 3;
+const ARRIVE_AT = 3;
+const ARRIVE_HOUSE_AT = 4;
 
 /**
  * The home teleport's stages, by the tick each begins on, and the tick the player leaves. Until then a player
@@ -400,7 +406,8 @@ const castTeleport = async (player: Player, spell: Teleports): Promise<void> => 
     player.playGraphics({ id: gfxIds.teleport, delay: 0, height: 100 });
 
     try {
-        await player.delayManager.applyDelay(TELEPORT_TICKS);
+        // Counted from the tick the click is played in, in which the animation shows
+        await player.delayManager.scriptDelay((spell === Teleports.House ? ARRIVE_HOUSE_AT : ARRIVE_AT) - 1);
     } catch {
         return;
     }

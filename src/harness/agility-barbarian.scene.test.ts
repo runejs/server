@@ -1,9 +1,14 @@
+import { findQuest } from '@engine/config/config-handler';
+import { questMap } from '@engine/plugins/loader';
+import type { Quest } from '@engine/world/actor/player/quest';
 import { Position } from '@engine/world/position';
 import * as obstacles from '@plugins/skills/agility/obstacles';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+
+const BARCRAWL = 'rs:alfred_grimhands_barcrawl';
 
 /**
  * The Barbarian Outpost agility course: the outpost's gate (Barcrawl), the pipe in (35), and a lap from the
@@ -54,10 +59,32 @@ describe('the Barbarian Outpost agility course', () => {
     }, 180_000);
 
     afterAll(async () => {
+        delete questMap[BARCRAWL];
         await scene.destroy();
     });
 
-    it("keeps out of the outpost anyone who hasn't done the Barcrawl", async () => {
+    it('lets anyone in and out by the gate while the Barcrawl is not on the server', async () => {
+        expect(findQuest(BARCRAWL)).toBeNull();
+        for (const [from, to] of [
+            [2544, 2546],
+            [2547, 2545],
+        ]) {
+            self().teleport(new Position(from, 3570, 0));
+            await time.advance(4);
+            const gate = (await player.look(8)).entities.find(entity => entity.type === 'object' && entity.id === 2115)!;
+            await clickInView(player, time, gate.ref, 'Open');
+            for (let tick = 0; tick < 8 && self().position.x !== to; tick++) {
+                await time.advance(1);
+            }
+            expect(where()).toBe(`${to},3570,0`);
+            await time.advance(4);
+        }
+        self().teleport(new Position(2543, 3570, 0));
+        await time.advance(4);
+    });
+
+    it("keeps out of the outpost anyone who hasn't done the Barcrawl, once it is on the server", async () => {
+        questMap[BARCRAWL] = { id: BARCRAWL } as Quest;
         const gate = (await player.look(15)).entities.find(entity => entity.type === 'object' && entity.id === 2115)!;
         await clickInView(player, time, gate.ref, 'Open');
         await time.advance(6);
@@ -67,7 +94,7 @@ describe('the Barbarian Outpost agility course', () => {
 
     it('lets a barcrawler through the gate', async () => {
         const { PlayerQuest } = await import('@engine/config/quest-config');
-        const barcrawl = new PlayerQuest('rs:alfred_grimhands_barcrawl');
+        const barcrawl = new PlayerQuest(BARCRAWL);
         barcrawl.complete = true;
         self().quests.push(barcrawl);
         const play = jest.spyOn(self().outgoingPackets, 'playSound');
@@ -128,11 +155,19 @@ describe('the Barbarian Outpost agility course', () => {
     it('swings over the pit', async () => {
         // The camera sees only a few tiles south: walk up to the rope first
         await walkTo(2551, 3555);
+        const footing = jest.spyOn(obstacles, 'keepsFooting');
         expect(await obstacle(2282, { x: 2551, y: 3550 }, 'Swing-on', [2551, 3549])).toBeCloseTo(22);
+        // Jagex's odds, by the OSRS wiki's chart
+        expect(footing).toHaveBeenCalledWith(self(), 200, 280);
+        footing.mockRestore();
     });
 
     it('walks the log over the water', async () => {
+        const footing = jest.spyOn(obstacles, 'keepsFooting');
         expect(await obstacle(2294, { x: 2550, y: 3546 }, 'Walk-across', [2541, 3546])).toBeCloseTo(13.7);
+        // Jagex's odds, by the OSRS wiki's chart
+        expect(footing).toHaveBeenCalledWith(self(), 180, 260);
+        footing.mockRestore();
     });
 
     it('climbs the net up to the ledge', async () => {
@@ -140,7 +175,11 @@ describe('the Barbarian Outpost agility course', () => {
     });
 
     it('edges along the ledge', async () => {
+        const footing = jest.spyOn(obstacles, 'keepsFooting');
         expect(await obstacle(2302, { x: 2535, y: 3547 }, 'Walk-across', [2532, 3546, 1])).toBeCloseTo(22);
+        // Jagex's odds, by the OSRS wiki's chart
+        expect(footing).toHaveBeenCalledWith(self(), 200, 280);
+        footing.mockRestore();
     });
 
     it('climbs down the ladder and over the three crumbling walls, the last for the lap bonus', async () => {

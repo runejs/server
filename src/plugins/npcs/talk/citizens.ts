@@ -1,8 +1,10 @@
+import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { Mood } from '@plugins/quests/mesanim';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 
 /**
  * What a man or a woman in the street says: one of 23 conversations, at random, each opened by the player's "Hello,
@@ -57,7 +59,7 @@ export const citizenTalk = (player: Player, npc: Npc): DialogueTree[] => {
         [npc => [Mood.neutral, `I'm a little worried - I've heard there's lots of people going about, killing citizens at random.`]],
         [npc => [Mood.angry, `No, I don't want to buy anything!`]],
         [npc => [Mood.neutral, `That is classified information.`]],
-        [execute(() => player.giveItem('rs:flier')), npc => [Mood.happy, `Have this flyer...`]],
+        [execute(() => giveOrDrop(player, { itemId: gameId('rs:flier'), amount: 1 })), npc => [Mood.happy, `Have this flyer...`]],
         [npc => [Mood.happy, `Yo, wassup!`]],
     ];
 };

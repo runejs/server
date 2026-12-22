@@ -5,7 +5,7 @@ import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { animationIds } from '@engine/world/config/animation-ids';
 import { schedule } from '@engine/world/task';
-import { TeleportLocations, Teleports, tooDeepInTheWilderness } from '@plugins/buttons/magic-teleports.plugin';
+import { TeleportLocations, Teleports, teleportQuestLocked, tooDeepInTheWilderness } from '@plugins/buttons/magic-teleports.plugin';
 import { teleportBlocked } from '@plugins/combat/core/teleblock';
 import { openHouse } from '@plugins/skills/construction/house';
 
@@ -15,7 +15,8 @@ import { openHouse } from '@plugins/skills/construction/house';
  * delay 15), two ticks on draws the magic in (4071, with 678 at their feet), and two more on arrives, the animation
  * cleared: a tick slower than the spell. No Magic level, no XP; the tablet goes only if the teleport does; the
  * Wilderness and Tele Block stop it as they stop the spell, with the spell's words. Each goes where its spell does.
- * The Ardougne tablet's Plague City lock and its 2006 wording are a needs-source row (TT-5), as the spell's is.
+ * A quest that keeps the spell keeps its tablet too: Ardougne's once Plague City is on the server, and the Watchtower's once
+ * Watchtower is.
  */
 const SMASH = 4069;
 const SMASH_SOUND = 965;
@@ -36,6 +37,15 @@ const TABLETS: [string, Teleports][] = [
 ];
 const spellOf = new Map(TABLETS.map(([key, spell]) => [findItem(key)!.gameId, spell]));
 
+/**
+ * UNVERIFIED (TT-5): 2009scape's line for the Ardougne tablet; the Watchtower's is that sentence with its own quest. A
+ * 2006 video of either tablet refused would settle them.
+ */
+const QUEST_REFUSALS: Partial<Record<Teleports, string>> = {
+    [Teleports.Ardougne]: 'You need to complete Plague City to use this tablet.',
+    [Teleports.Watchtower]: 'You need to complete Watch Tower to use this tablet.',
+};
+
 const isOnline = (player: Player): boolean => activeWorld.findPlayer(player.username) === player;
 
 const breakTablet: itemInteractionActionHandler = async ({ player, itemId, itemSlot }) => {
@@ -44,6 +54,11 @@ const breakTablet: itemInteractionActionHandler = async ({ player, itemId, itemS
         return;
     }
     if (teleportBlocked(player) || tooDeepInTheWilderness(player)) {
+        return;
+    }
+    if (teleportQuestLocked(player, spell)) {
+        const refusal = QUEST_REFUSALS[spell];
+        if (refusal) player.sendMessage(refusal);
         return;
     }
     const destination = TeleportLocations[spell];

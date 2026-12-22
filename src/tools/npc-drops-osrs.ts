@@ -84,6 +84,83 @@ const QUEST_DROPS: Record<string, string> = {
     // An always-drop from every scorpion: almost certainly a quest stage's that the wiki does not annotate
     'scorpion|book page 1': 'its "Book page 1" left out: a quest page',
 };
+// The bones the Odd Old Man of Rag and Bone Man wishes for (the wiki's category Unpolished bones): they drop only while
+// that quest asks for them, though the wiki lists them as always
+const WISH_LIST = new Set([
+    'angry giant rat bone',
+    'ankou bone',
+    'armoured zombie bone',
+    'aviansie wing',
+    'baby dragon bone',
+    'basilisk bone',
+    'bat wing',
+    'bear ribs',
+    'big frog leg',
+    'blue dragon bone',
+    'boar bone',
+    'catablepon ribs',
+    'cave goblin skull',
+    'cave horror bone',
+    'chicken wing',
+    "colonel radick's bone",
+    'cow bone',
+    'crawling hand bone',
+    'crocodile bone',
+    'cyclops bone',
+    'dagannoth ribs',
+    'desert lizard bone',
+    'druid ribs',
+    'experiment bone',
+    'fire giant bone',
+    'fox bone',
+    'frogeel spine',
+    'ghoul bone',
+    'giant bat wing',
+    'giant rat bone',
+    'gnome child bone',
+    'goat ribs',
+    'goblin skull',
+    'hill giant bone',
+    'ice giant ribs',
+    'infernal mage bone',
+    'jackal bone',
+    'jogre bone',
+    'lizardman bone',
+    'lynx bone',
+    'minotaur bone',
+    'mogre bone',
+    'monkey paw',
+    'moss giant bone',
+    'ogre ribs',
+    'ork skull',
+    'rabbit bone',
+    'ram skull',
+    'rat bone',
+    'seagull wing',
+    'snake spine',
+    'sorebones bone',
+    'terrorbird wing',
+    'tortoise bone',
+    'troll bone',
+    'turoth leg',
+    'ugthanki ribs',
+    'undead cow ribs',
+    'unicorn bone',
+    'vulture wing',
+    'wallasalki bone',
+    'werewolf bone',
+    'wolf bone',
+    'zogre bone',
+    'zombie bone',
+]);
+// What else drops only at a quest's stage, by its item's own page on the wiki
+const QUEST_ITEMS: Record<string, string> = {
+    'cavern key': "Creature of Fenkenstrain's",
+    'snake corpse': "Recipe for Disaster's",
+    'shaikahan bones': "after Tai Bwo Wannai Trio's start",
+};
+// What OSRS puts where a 2006 roll gave nothing: of tip.it's 701 pages of October 2006 only the Mr. Hyde random event drops one
+const LATER = /^energy potion/i;
 // Left out: there are no treasure trails
 const CLUE = /^clue scroll/i;
 
@@ -197,15 +274,28 @@ export const importOsrsDrops = (
             report.ambiguous.push(`${key} (${name} ${level}: ${variants.join(' / ')})`);
             return null;
         }
+        // A page with a section for the level ("#Level 90") and rows its levels share: both, the shared ones once, though the
+        // page lists them again for each level
+        const ofLevel = chosen.includes('#') ? undefined : variants.find(variant => variant === `${chosen}#Level ${level}`);
+        const shared = new Set<string>();
+        const chosenRows = rows.filter(row => {
+            if (row['Dropped from'] !== chosen) return row['Dropped from'] === ofLevel;
+            const same = JSON.stringify(row);
+            if (!ofLevel || !shared.has(same)) {
+                shared.add(same);
+                return true;
+            }
+            return false;
+        });
         const drops: DropTable[] = [];
         const notInCache = new Set<string>();
         const unnamed = new Set<string>();
         let clues = false;
         let freeOnly = false;
-        const questDrops = new Set<string>();
+        const leftOut = new Set<string>();
         let approximate = false;
         let rolls = 1;
-        for (const drop of rows.filter(row => row['Dropped from'] === chosen)) {
+        for (const drop of chosenRows) {
             const item = drop['Dropped item'];
             if (/^nothing$/i.test(item)) continue;
             // Ours is a members world: a drop the wiki marks free-to-play only does not come
@@ -219,7 +309,19 @@ export const importOsrsDrops = (
             }
             const quest = QUEST_DROPS[`${chosen.toLowerCase()}|${item.toLowerCase()}`];
             if (quest) {
-                questDrops.add(quest);
+                leftOut.add(quest);
+                continue;
+            }
+            if (LATER.test(item)) {
+                leftOut.add('its energy potions left out: in October 2006 none did (tip.it)');
+                continue;
+            }
+            if (WISH_LIST.has(item.toLowerCase())) {
+                leftOut.add(`its ${item} left out: it drops only for Rag and Bone Man`);
+                continue;
+            }
+            if (QUEST_ITEMS[item.toLowerCase()]) {
+                leftOut.add(`its ${item} left out: ${QUEST_ITEMS[item.toLowerCase()]}`);
                 continue;
             }
             const frequency = frequencyOf(drop.Rarity);
@@ -265,7 +367,7 @@ export const importOsrsDrops = (
             ...(approximate ? ['some rates the wiki marks approximate'] : []),
             ...(clues ? ['its clue scrolls left out: there are no treasure trails'] : []),
             ...(freeOnly ? ['its free-to-play-only drops left out: ours is a members world'] : []),
-            ...questDrops,
+            ...leftOut,
             ...(notInCache.size ? [`left out, not in the 435 cache: ${[...notInCache].join(', ')}`] : []),
             ...(unnamed.size ? [`left out, no item id on the wiki to match by: ${[...unnamed].join(', ')}`] : []),
         ].join('; ');

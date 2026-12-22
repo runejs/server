@@ -1,0 +1,109 @@
+{
+    "___note": "Scenery that is searched, by what it answers (src/plugins/objects/furniture). furniture.test.ts asks the 435 cache for every object of these names, so one that is in no list here fails. Names in brackets are Jagex's, from Lost City 377's pack and OSRS's gamevals.",
+    "search": {
+        "crate": {
+            "___source": "'You search the crate but find nothing.' is recorded 11 times (OSRS cap3202), on 16564 and 16565 where our map has them in Draynor Village. Lost City 377 scripts 354 to 12963 so.",
+            "___unverified": "UNVERIFIED (SO-1): that the crates neither of them has say it too (10379, 11745, 15030 to 15032, 16250 to 16252, 4300, 4301, 10378, 12103) is by likeness. A 2005-07 video of one searched would settle it.",
+            "objects": [
+                354, 355, 356, 357, 358, 366, 9533, 9534, 9535, 10381, 11485, 11486, 11600, 12104, 12105, 12546, 12547, 12548, 12963, 16564,
+                16565, 4300, 4301, 10378, 10379, 11745, 12103, 15030, 15031, 15032, 16250, 16251, 16252
+            ]
+        },
+        "boxes": {
+            "___source": "'There is nothing interesting in these boxes.' is recorded on Varrock's boxes (OSRS cap3219, fai_varrock_boxes). Lost City 377 scripts 359 to 361 and 3685 to 9536 so.",
+            "___unverified": "UNVERIFIED (SO-1): that 6176, 10380, 11744, 12545 and 17144 say it too is by likeness (Lost City has 10380 and 12545 answer as crates).",
+            "objects": [359, 360, 361, 3685, 3686, 3687, 9536, 6176, 10380, 11744, 12545, 17144]
+        },
+        "sacks": {
+            "objects": [365]
+        },
+        "books": {
+            "___source": "'You search the books...', and two ticks later one of the lines, is recorded on 380 and 9611 (OSRS cap365, cap3209).",
+            "___unverified": "UNVERIFIED (SO-1): that the bookcases of other houses say it too is by likeness.",
+            "objects": [380, 381, 393, 394, 9611, 4671, 6091, 8752, 8753, 8754, 8910, 9523, 9607, 9608, 9609, 11767, 12539, 12540, 18495]
+        },
+        "haystack": {
+            "___source": "Recorded on 300 (OSRS cap1718).",
+            "objects": [300]
+        },
+        "hay bale": {
+            "objects": [304]
+        },
+        "hay bales": {
+            "objects": [298, 299]
+        }
+    },
+    "opens": {
+        "___note": "What opens, can be searched and shuts again, by its pair of objects.",
+        "chests": [{ "closed": 375, "open": 378 }, { "closed": 376, "open": 379 }],
+        "drawers": [
+            { "closed": 348, "open": 349 },
+            { "closed": 350, "open": 351 },
+            { "closed": 352, "open": 353 },
+            { "closed": 5618, "open": 5619 }
+        ],
+        "cupboards": [{ "closed": 367, "open": 370 }, { "closed": 368, "open": 371 }, { "closed": 369, "open": 372 }],
+        "wardrobes": [{ "closed": 388, "open": 389, "skeleton": 390 }, { "closed": 5622, "open": 5623, "skeleton": 5624 }],
+        "coffins": [{ "closed": 398, "open": 399 }]
+    },
+    "left": [
+        { "owner": "Dwarf Cannon", "objects": [1, 15598, 15599, 15600] },
+        { "owner": "Shield of Arrav (built)", "objects": [2400] },
+        { "owner": "Vampire Slayer (built)", "objects": [2612] },
+        { "owner": "The Knight's Sword (built)", "objects": [2271] },
+        { "owner": "Plague City", "objects": [2524] },
+        { "owner": "The Grand Tree", "objects": [2434] },
+        { "owner": "Heroes' Quest", "objects": [2635] },
+        { "owner": "Witch's House", "objects": [2868] },
+        { "owner": "the Legends' Guild", "objects": [2885] },
+        { "owner": "Tutorial Island", "objects": [3040] },
+        {
+            "owner": "probably Rum Deal: Jagex's name for it is deal_broomcupboard",
+            "objects": [10162]
+        },
+        { "owner": "Nardah (Spirits of the Elid)", "objects": [10382, 10384] },
+        { "owner": "Ernest the Chicken (built)", "objects": [155, 156] },
+        { "owner": "Pirate's Treasure (built)", "objects": [2071] },
+        { "owner": "Waterfall Quest", "objects": [1989, 1990, 1999] },
+        { "owner": "Biohazard", "objects": [2056, 2062, 2064] },
+        { "owner": "The Dig Site", "objects": [2354, 2355, 2356, 2372, 2373, 17300, 17302, 17319, 17320, 17321] },
+        { "owner": "Gertrude's Cat", "objects": [2620] },
+        { "owner": "The Tourist Trap", "objects": [2678] },
+        { "owner": "The Hazeel Cult", "objects": [2850, 2858] },
+        { "owner": "Underground Pass", "objects": [3360] },
+        { "owner": "Elemental Workshop I", "objects": [3389, 3394, 3395, 3396, 3397, 3398, 3399, 3400, 3401] },
+        { "owner": "The Fremennik Trials", "objects": [4171, 4177, 4183, 4184, 4185, 4186] },
+        { "owner": "Horror from the Deep", "objects": [4617] },
+        {
+            "owner": "Monkey Madness",
+            "objects": [4714, 4715, 4716, 4717, 4718, 4719, 4720, 4721, 4722, 4723, 4724, 4725, 4726, 4727, 4746]
+        },
+        { "owner": "Haunted Mine", "objects": [4975] },
+        { "owner": "Creature of Fenkenstrain (recorded of 5166: 'It is a bookcase full of books.')", "objects": [5156, 5166] },
+        { "owner": "Ghosts Ahoy", "objects": [5330] },
+        { "owner": "The Golem", "objects": [6292] },
+        { "owner": "Zogre Flesh Eaters", "objects": [6894] },
+        { "owner": "The Lost Tribe", "objects": [6911, 6916] },
+        { "owner": "Recruitment Drive", "objects": [7327, 7328, 7329, 7330, 7347, 7348, 7349] },
+        { "owner": "Forgettable Tale of a Drunken Dwarf", "objects": [8913, 8914, 8915, 8916] },
+        { "owner": "A Tail of Two Cats", "objects": [9443] },
+        { "owner": "In Aid of the Myreque", "objects": [12766, 12767] },
+        { "owner": "Death to the Dorgeshuun", "objects": [15695, 15696, 15704, 15720, 15721] },
+        { "owner": "Goblin Diplomacy (built)", "objects": [16559, 16560, 16561] },
+        {
+            "owner": "Elemental Workshop II",
+            "objects": [17382, 18506, 18507, 18508, 18612, 18613, 18614, 18615, 18616, 18617, 18618, 18619]
+        },
+        {
+            "owner": "the Wise Old Man's house: three of his shelves hold a book to find (2009scape), so his need their own script",
+            "objects": [
+                7058, 7059, 7060, 7061, 7062, 7063, 7064, 7065, 7066, 7067, 7068, 7069, 7070, 7071, 7072, 7073, 7074, 7075, 7076, 7077,
+                7078, 7079, 7080, 7081, 7082, 7083, 7084, 7085, 7086, 7087, 7088, 7089, 9146, 9147
+            ]
+        },
+        {
+            "owner": "not identified: no source has a name for them, and players do not reach them",
+            "objects": [11698, 15520, 15521, 15522, 15523, 15524, 15525, 17100, 17101, 17987, 18502]
+        }
+    ]
+}

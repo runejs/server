@@ -744,11 +744,12 @@
             "rememberedTicks": 1000
         },
         {
+            "___source": "XP: tip.it's calculator and Salmoneus, late 2006 (research/TIPIT-2006.md); tip.it's guide rounds it to 81.",
             "object": "rs:object/2564",
             "owner": "rs:spice_seller",
             "guards": ["rs:guard:2", "rs:knight:0", "rs:knight:1", "rs:paladin", "rs:paladin:365"],
             "level": 65,
-            "xp": 81.0,
+            "xp": 81.3,
             "respawnTicks": 166,
             "loot": [
                 {
@@ -765,11 +766,12 @@
             "rememberedTicks": 600
         },
         {
+            "___source": "XP: tip.it's guide and calculator and Salmoneus, late 2006 (research/TIPIT-2006.md). OSRS raised it from 16 to 160 on 29 May 2014.",
             "object": "rs:object/2562",
             "owner": "rs:gem_merchant",
             "guards": ["rs:guard:2", "rs:knight:0", "rs:knight:1", "rs:paladin", "rs:paladin:365"],
             "level": 75,
-            "xp": 160.0,
+            "xp": 16.0,
             "respawnTicks": 600,
             "loot": [
                 {
@@ -1195,15 +1197,14 @@
     "lootedChest": "rs:object/2572",
     "openChest": "rs:object/2574",
     "lockedDoors": {
-        "___source": "Lost City 377's locked_door.dbrow and locked_door.rs2 for which doors, their open leaves, sides and lines; the OSRS wiki's Jagex success charts (low/high out of 256) for the rates, where Lost City rolls a flat 50% it calls arbitrary. The north East Ardougne door has no chart, so it takes the south's. The traps (Ross's house, the Chaos Druid tower, Ardougne Castle) are the OSRS wiki's rolls; their line is ours.",
+        "___source": "Lost City 377's locked_door.dbrow and locked_door.rs2 for which doors, their open leaves, sides and lines; the OSRS wiki's Jagex success charts (low/high out of 256) for the rates, where Lost City rolls a flat 50% it calls arbitrary. The traps (Ross's house, the Chaos Druid tower, Ardougne Castle) are the OSRS wiki's rolls; no source has a line for them (MF-23), so they spring in silence.",
         "messages": {
             "attempt": "You attempt to pick the lock.",
             "fail": "You fail to pick the lock.",
             "success": "You manage to pick the lock.",
             "locked": "This door is locked.",
             "through": "You go through the door.",
-            "unlocked": "The door is already unlocked.",
-            "trap": "You have activated a trap on the lock."
+            "unlocked": "The door is already unlocked."
         },
         "sounds": {
             "locked": "rs:sound/locked",
@@ -1212,6 +1213,7 @@
         },
         "doors": [
             {
+                "___unverified": "UNVERIFIED (MF-24): the south door's success chart; no source has one for this door. A Jagex chart would settle it.",
                 "object": 2550,
                 "at": [[2674, 3305, 0]],
                 "level": 1,

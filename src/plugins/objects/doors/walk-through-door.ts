@@ -144,6 +144,7 @@ export const walkThroughDoubleDoor = async (
     door: LandscapeObject,
     leaves: DoubleDoorLeaves,
     entering: boolean,
+    sound: CacheRef = soundIds.openDoor,
 ): Promise<void> => {
     const left = door.objectId === leaves.left;
     const [cx, cy] = doorCloseOffset(door);
@@ -152,7 +153,7 @@ export const walkThroughDoubleDoor = async (
     const { object: other } = activeWorld.findObjectAtLocation(player, otherId, otherAt);
     const doorway = new Position(door.x, door.y, door.level);
 
-    player.playSound(soundIds.openDoor);
+    player.playSound(sound);
     let destination = doorway;
     if (entering) {
         if (!player.position.equals(doorway) && !player.position.equals(otherAt)) {

@@ -19,9 +19,15 @@ export interface Staircase {
     where?: string;
     /** What it says, for the few that say something. */
     line?: string;
+    /** Ticks the player waits at it beyond the arrive delay, for one recorded so. */
+    pause?: number;
 }
 
-export const STAIRCASE_IDS = [1722, 1723, 1725, 1726, 1738, 1739, 1734, 1740, 2316, 2616, 2617, 9584, 11498, 11499, 11511];
+export const STAIRCASE_IDS = [
+    1722, 1723, 1725, 1726, 1736, 1737, 1742, 2522, 2523, 2539, 2540, 1743, 1744, 1738, 1739, 1733, 1734, 1740, 2316, 2616, 2617, 7056,
+    7057, 9470, 9471, 9582, 9584, 11498, 11499, 11511, 12536, 12537, 12538, 11724, 11725, 11729, 11731, 11732, 11733, 11734, 11735, 11736,
+    11737, 16173, 17143, 17155,
+];
 
 /**
  * Staircases this cache has that 2004scape gives no landing for (the Fremennik Province, the Warriors' Guild,
@@ -188,8 +194,138 @@ export const STAIRCASES: Staircase[] = [
     { id: 1734, at: [2569, 9522, 0], to: [2569, 3121, 0], where: 'Yanille dungeon, outside of town' },
     { id: 1734, at: [2603, 9478, 0], to: [2606, 3078, 0], where: 'Yanille town dungeon' },
     { id: 1734, at: [2724, 9774, 0], to: [2723, 3374, 0], where: "Legends' Guild dungeon" },
-    { id: 1734, at: [3187, 9833, 0], to: [3186, 3433, 0], where: 'Varrock West Bank basement' },
+    // Kept on the row they came by, as recorded (cap102 t120 to t136)
+    { id: 1734, at: [3187, 9833, 0], by: { dx: -4, dy: -6400, dlevel: 0 }, where: 'Varrock West Bank basement' },
     { id: 1734, at: [3044, 10324, 0], to: [3045, 3927, 0], where: 'Wilderness dungeon' },
     // Out of the pit under Yanille's dungeon, where a slip on the ledge or the monkey bars lands
     { id: 2316, at: [2578, 9584, 0], to: [2567, 9524, 0], where: 'Yanille dungeon pit', line: 'You go up the stairs...' },
+    // Falador's, from the 2006 rework, which no recording climbs: OSRS's landings (the Shortest Path data, by Jagex's names;
+    // the recorded climbs of Falador's ladders are where it has them). A broad staircase keeps the player on their side.
+    { id: 11724, at: [2968, 3347, 0], to: [2968, 3348, 1], where: 'Falador, the wall by the castle' },
+    { id: 11725, at: [2968, 3347, 1], to: [2971, 3347, 0], where: 'Falador, the wall by the castle' },
+    { id: 11729, at: [2954, 3338, 0], to: [2956, 3338, 1], where: "White Knights' Castle, spiral" },
+    { id: 11731, at: [2955, 3338, 1], to: [2955, 3337, 0], where: "White Knights' Castle, spiral" },
+    { id: 11729, at: [2960, 3338, 1], to: [2959, 3339, 2], where: "White Knights' Castle, spiral" },
+    { id: 11731, at: [2960, 3339, 2], to: [2960, 3340, 1], where: "White Knights' Castle, spiral" },
+    { id: 11729, at: [2957, 3338, 2], to: [2959, 3338, 3], where: "White Knights' Castle, spiral" },
+    { id: 11731, at: [2958, 3338, 3], to: [2958, 3337, 2], where: "White Knights' Castle, spiral" },
+    { id: 11729, at: [3011, 3338, 0], to: [3011, 3337, 1], where: 'Falador, spiral' },
+    { id: 11731, at: [3011, 3338, 1], to: [3010, 3338, 0], where: 'Falador, spiral' },
+    { id: 11732, at: [2973, 3384, 0], to: [2972, 3385, 1], where: 'Falador house, spiral' },
+    { id: 11733, at: [2973, 3385, 1], to: [2973, 3386, 0], where: 'Falador house, spiral' },
+    { id: 11732, at: [3034, 3363, 0], to: [3035, 3364, 1], where: 'Falador house, spiral' },
+    { id: 11733, at: [3035, 3363, 1], to: [3036, 3363, 0], where: 'Falador house, spiral' },
+    { id: 11732, at: [3048, 3352, 0], to: [3049, 3354, 1], where: 'Falador house, spiral' },
+    { id: 11733, at: [3049, 3353, 1], to: [3050, 3353, 0], where: 'Falador house, spiral' },
+    { id: 11734, at: [2984, 3337, 1], by: { dx: 0, dy: 4, dlevel: 1 }, where: 'Falador' },
+    { id: 11735, at: [2984, 3338, 2], by: { dx: 0, dy: -4, dlevel: -1 }, where: 'Falador' },
+    { id: 11734, at: [3018, 3343, 0], by: { dx: 4, dy: 0, dlevel: 1 }, where: 'Falador' },
+    { id: 11735, at: [3019, 3343, 1], by: { dx: -4, dy: 0, dlevel: -1 }, where: 'Falador' },
+    { id: 11734, at: [3021, 3332, 0], by: { dx: 4, dy: 0, dlevel: 1 }, where: 'Falador' },
+    { id: 11735, at: [3022, 3332, 1], by: { dx: -4, dy: 0, dlevel: -1 }, where: 'Falador' },
+    // UNVERIFIED (CW-25): the next two's landings, four tiles on as the others of their kind; OSRS's routes leave these out.
+    // A recording of one climb would settle it
+    { id: 11734, at: [3044, 3381, 0], by: { dx: 0, dy: 4, dlevel: 1 }, where: 'Falador' },
+    { id: 11735, at: [3044, 3382, 1], by: { dx: 0, dy: -4, dlevel: -1 }, where: 'Falador' },
+    { id: 11736, at: [2959, 3369, 0], by: { dx: 0, dy: 4, dlevel: 1 }, where: 'Falador house' },
+    { id: 11737, at: [2959, 3370, 1], by: { dx: 0, dy: -4, dlevel: -1 }, where: 'Falador house' },
+    { id: 11736, at: [2971, 3370, 0], by: { dx: 0, dy: 4, dlevel: 1 }, where: 'Falador house' },
+    { id: 11737, at: [2971, 3371, 1], by: { dx: 0, dy: -4, dlevel: -1 }, where: 'Falador house' },
+    { id: 11736, at: [3045, 3363, 0], by: { dx: 0, dy: 4, dlevel: 1 }, where: 'Falador house' },
+    { id: 11737, at: [3045, 3364, 1], by: { dx: 0, dy: -4, dlevel: -1 }, where: 'Falador house' },
+    // Port Sarim's and the Crafting Guild's spirals up, whose ways down (9584) are above, and Rimmington's: OSRS's landings
+    // (the Shortest Path data)
+    { id: 9582, at: [3023, 3261, 0], to: [3025, 3261, 1], where: 'Port Sarim' },
+    { id: 9582, at: [3026, 3248, 0], to: [3026, 3247, 1], where: 'Port Sarim' },
+    // UNVERIFIED (CW-26): beside the top, as Port Sarim's of the same turn; OSRS's routes leave the guild's out. A recording
+    // of one climb would settle it
+    { id: 9582, at: [2931, 3282, 0], to: [2933, 3282, 1], where: 'Crafting Guild' },
+    { id: 9470, at: [2965, 3215, 0], to: [2968, 3215, 1], where: 'Rimmington' },
+    { id: 9471, at: [2966, 3215, 1], to: [2964, 3215, 0], where: 'Rimmington' },
+    // Down into the cellars and dungeons whose ways up (1734) are above: OSRS's landings (the Shortest Path data), and Lost City
+    // 377's for the town dungeon of Yanille (stairs.rs2). Varrock's is OSRS's as recorded (cap102)
+    // UNVERIFIED (CW-29): Varrock's holds the player a tick more than others do, as recorded, but only the once. A second
+    // recording of it would settle it
+    { id: 1733, at: [3187, 3433, 0], by: { dx: 4, dy: 6400, dlevel: 0 }, pause: 1, where: 'Varrock West Bank' },
+    { id: 1733, at: [2724, 3374, 0], to: [2727, 9774, 0], where: "Legends' Guild" },
+    { id: 1733, at: [2603, 3078, 0], to: [2601, 9478, 0], where: 'Yanille, to the town dungeon' },
+    { id: 1733, at: [2569, 3122, 0], to: [2569, 9525, 0], where: 'Yanille, outside of town' },
+    { id: 1733, at: [3044, 3924, 0], to: [3044, 10322, 0], where: 'Wilderness' },
+    { id: 1733, at: [3058, 3376, 0], by: { dx: -3, dy: 6400, dlevel: 0 }, where: 'Falador, to the Dwarven Mine' },
+    { id: 16173, at: [3059, 9776, 0], by: { dx: 3, dy: -6400, dlevel: 0 }, where: 'Dwarven Mine' },
+    // The Wizards' Tower's, a tick after the player gets there, as recorded (cap1693 t4270 and t4405)
+    { id: 12536, at: [3103, 3159, 0], to: [3104, 3161, 1], where: "Wizards' Tower - level 0" },
+    { id: 12537, at: [3103, 3159, 1], to: [3104, 3161, 2], down: [3104, 3161, 0], where: "Wizards' Tower - level 1" },
+    { id: 12538, at: [3104, 3160, 2], to: [3104, 3161, 1], where: "Wizards' Tower - level 2" },
+    // OSRS's landings (the Shortest Path data)
+    { id: 7057, at: [3090, 3251, 0], to: [3093, 3251, 1], where: 'Draynor Village' },
+    { id: 7056, at: [3091, 3251, 1], to: [3089, 3251, 0], where: 'Draynor Village' },
+    // UNVERIFIED (CW-31): the Black Knights' Fortress's spirals, beside the top as Port Sarim's of the same turn, and beside the
+    // foot below it; neither OSRS's routes nor a recording has them. A recording of one climb would settle it
+    { id: 17143, at: [3010, 3515, 0], to: [3012, 3515, 1], where: "Black Knights' Fortress - level 0" },
+    { id: 17155, at: [3011, 3515, 1], to: [3012, 3515, 0], where: "Black Knights' Fortress - level 1" },
+    { id: 17143, at: [3010, 3516, 2], to: [3010, 3515, 3], where: "Black Knights' Fortress - level 2, west" },
+    { id: 17155, at: [3010, 3516, 3], to: [3010, 3515, 2], where: "Black Knights' Fortress - level 3, west" },
+    { id: 17143, at: [3029, 3506, 2], to: [3028, 3507, 3], where: "Black Knights' Fortress - level 2, east" },
+    { id: 17155, at: [3029, 3507, 3], to: [3028, 3507, 2], where: "Black Knights' Fortress - level 3, east" },
+    // West Ardougne's plague house and the Rehnisons' (Lost City 377, plaguehouse.rs2 and rehnisons.rs2; OSRS lands there too)
+    { id: 2522, at: [2536, 3268, 0], to: [2537, 9670, 0], where: 'West Ardougne plague house', line: 'You walk down the stairs...' },
+    { id: 2523, at: [2536, 9671, 0], to: [2536, 3271, 0], where: 'West Ardougne plague house', line: 'You walk up the stairs...' },
+    { id: 2539, at: [2527, 3332, 0], to: [2527, 3331, 1], where: 'the Rehnisons', line: 'You walk up the stairs.' },
+    { id: 2540, at: [2527, 3332, 1], to: [2527, 3331, 0], where: 'the Rehnisons', line: 'You walk down the stairs.' },
+    // Ardougne's, east and west (Lost City 377, stairs.rs2)
+    { id: 1736, at: [2662, 3291, 1], to: [2662, 3294, 0], where: 'Ardougne house' },
+    { id: 1736, at: [2647, 3302, 1], to: [2645, 3302, 0], where: 'Ardougne house' },
+    { id: 1736, at: [2648, 3295, 1], to: [2648, 3293, 0], where: 'Ardougne house' },
+    { id: 1736, at: [2530, 3317, 1], to: [2530, 3320, 0], where: 'West Ardougne house' },
+    { id: 1736, at: [2526, 3292, 1], to: [2526, 3290, 0], where: 'West Ardougne church' },
+    { id: 1736, at: [2516, 3425, 1], to: [2516, 3423, 0], where: 'Baxtorian Falls, the guide' },
+    { id: 1737, at: [2662, 3291, 0], to: [2661, 3291, 1], where: 'Ardougne house' },
+    { id: 1737, at: [2646, 3302, 0], to: [2648, 3301, 1], where: 'Ardougne house' },
+    { id: 1737, at: [2648, 3294, 0], to: [2649, 3296, 1], where: 'Ardougne house' },
+    { id: 1737, at: [2530, 3317, 0], to: [2529, 3317, 1], where: 'West Ardougne house' },
+    { id: 1737, at: [2526, 3291, 0], to: [2527, 3293, 1], where: 'West Ardougne church' },
+    { id: 1737, at: [2516, 3424, 0], to: [2517, 3426, 1], where: 'Baxtorian Falls, the guide' },
 ];
+
+type ByTurn = readonly (readonly [dx: number, dy: number])[];
+/**
+ * The Tree Gnome Stronghold's spirals, and Miscellania's: landing by the way each is turned (west, north, east, south), from its
+ * own tile (Lost City 377, stairs.rs2, loc_1742 and loc_1744).
+ */
+// UNVERIFIED (CW-36): Miscellania's middle floors (1743), which Lost City leaves out, land as the ones above and below them do.
+// A recording of one climb would settle it.
+const UP_BY_TURN: ByTurn = [
+    [2, 0],
+    [0, -1],
+    [-1, 1],
+    [1, 2],
+];
+const DOWN_BY_TURN: ByTurn = [
+    [0, -1],
+    [-1, 0],
+    [0, 1],
+    [1, 0],
+];
+/** The top stands a tile off the foot, by the turn too. */
+const TOP_FROM_FOOT: ByTurn = [
+    [1, 0],
+    [0, 0],
+    [0, 1],
+    [1, 1],
+];
+
+export const spiralLanding = (
+    { objectId, x, y, level, orientation }: { objectId: number; x: number; y: number; level: number; orientation: number },
+    way: 'up' | 'down',
+): [x: number, y: number, level: number] | null => {
+    const turn = orientation & 3;
+    if (way === 'up' && (objectId === 1742 || objectId === 1743)) {
+        return [x + UP_BY_TURN[turn][0], y + UP_BY_TURN[turn][1], level + 1];
+    }
+    if (way === 'down' && (objectId === 1744 || objectId === 1743)) {
+        const [fromX, fromY] = objectId === 1743 ? TOP_FROM_FOOT[turn] : [0, 0];
+        return [x + fromX + DOWN_BY_TURN[turn][0], y + fromY + DOWN_BY_TURN[turn][1], level - 1];
+    }
+    return null;
+};
