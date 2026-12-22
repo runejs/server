@@ -38,7 +38,15 @@ const talkToSalesman: npcInteractionActionHandler = async ({ player, npc }) => {
 export default {
     pluginId: 'rs:seers_and_poison',
     hooks: [
-        { type: 'npc_interaction', npcs: 'rs:seer', options: 'talk-to', walkTo: true, handler: talkToSeer },
-        { type: 'npc_interaction', npcs: 'rs:poison_salesman', options: 'talk-to', walkTo: true, handler: talkToSalesman },
+        { type: 'npc_interaction', npcs: 'rs:seer', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talkToSeer },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:poison_salesman',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talkToSalesman,
+        },
     ],
 };

@@ -439,9 +439,9 @@ export default {
     pluginId: 'rs:agility_brimhaven_arena',
     hooks: [
         { type: 'npc_init', npcs: CLERK, handler: ({ npc }: { npc: Npc }) => void keepTime(npc) },
-        { type: 'npc_interaction', npcs: CLERK, options: 'talk-to', walkTo: true, handler: clerkTalk },
+        { type: 'npc_interaction', npcs: CLERK, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: clerkTalk },
         { type: 'npc_interaction', npcs: CLERK, options: 'pay', walkTo: true, handler: clerkPay },
-        { type: 'npc_interaction', npcs: TRADER, options: 'talk-to', walkTo: true, handler: traderTalk },
+        { type: 'npc_interaction', npcs: TRADER, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: traderTalk },
         {
             type: 'npc_interaction',
             npcs: TRADER,

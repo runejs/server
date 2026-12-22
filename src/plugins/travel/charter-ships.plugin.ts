@@ -284,7 +284,7 @@ const DISEMBARK_PLANKS = [17393, 17395, 17397, 17399, 17401, 17403, 17405, 17407
 export default {
     pluginId: 'rs:charter_ships',
     hooks: [
-        { type: 'npc_interaction', npcs: CHARTER_CREW, options: 'talk-to', walkTo: true, handler: talk },
+        { type: 'npc_interaction', npcs: CHARTER_CREW, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talk },
         { type: 'npc_interaction', npcs: CHARTER_CREW, options: 'trade', walkTo: true, handler: openShop },
         { type: 'npc_interaction', npcs: CHARTER_CREW, options: 'charter', walkTo: true, handler: charter },
         { type: 'object_interaction', objectIds: DISEMBARK_PLANKS, options: 'cross', walkTo: true, handler: disembark },

@@ -38,8 +38,8 @@ describe('examining an item', () => {
     });
 
     it('has a bank note say what it is for, not what the item says', () => {
-        expect(examineItem(1512)).toBe('Swap this note at any bank for a Logs.');
-        expect(examineItem(1945)).toBe('Swap this note at any bank for an Egg.');
+        expect(examineItem(1512)).toBe('Swap this note at any bank for the equivalent item');
+        expect(examineItem(1945)).toBe('Swap this note at any bank for the equivalent item');
     });
 
     it("tells an admin the item's key on a line of its own, and nobody else", () => {

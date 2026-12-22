@@ -208,7 +208,7 @@ const readDisclaimer: itemInteractionActionHandler = async ({ player }) => {
 const plugin: ContentPlugin = {
     pluginId: 'rs:shantay_pass',
     hooks: [
-        { type: 'npc_interaction', npcs: GUARD, options: 'talk-to', walkTo: true, handler: talkToGuard },
+        { type: 'npc_interaction', npcs: GUARD, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talkToGuard },
         { type: 'object_interaction', objectIds: 'rs:object/4031', options: 'go-through', walkTo: true, handler: goThroughGate },
         { type: 'object_interaction', objectIds: 'rs:object/4031', options: 'look-at', walkTo: true, handler: lookAtGate },
         { type: 'object_interaction', objectIds: 'rs:object/2692', options: 'open', walkTo: true, handler: openCellDoor },

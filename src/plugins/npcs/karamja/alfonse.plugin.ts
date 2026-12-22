@@ -55,5 +55,15 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
 
 export default {
     pluginId: 'rs:alfonse_the_waiter',
-    hooks: [{ type: 'npc_interaction', npcs: 'rs:alfonse_the_waiter', options: 'talk-to', walkTo: true, handler: talk }],
+    hooks: [
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:alfonse_the_waiter',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talk,
+        },
+    ],
 };

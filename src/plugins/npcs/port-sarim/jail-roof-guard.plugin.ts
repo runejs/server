@@ -57,5 +57,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
 
 export default {
     pluginId: 'rs:jail_roof_guard',
-    hooks: [{ type: 'npc_interaction', npcs: 'rs:guard:2704', options: 'talk-to', walkTo: true, handler: talk }],
+    hooks: [
+        { type: 'npc_interaction', npcs: 'rs:guard:2704', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talk },
+    ],
 };

@@ -2,7 +2,6 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import * as configHandler from '@engine/config/config-handler';
-import { noteText } from '@engine/world/config/examine-data';
 import type { ObjectConfig } from '@runejs/filestore';
 import { isPlaceholder, lacks, objectForms } from './examined';
 import { type Met, reportOf, tsvOf } from './report';
@@ -75,11 +74,6 @@ describe('what can be examined', () => {
             null,
         ]);
         expect(isPlaceholder('Nonetheless.')).toBe(false);
-    });
-
-    it('is a bank note in the words of the client of 377', () => {
-        expect(noteText('Logs')).toBe('Swap this note at any bank for a Logs.');
-        expect(noteText('Egg')).toBe('Swap this note at any bank for an Egg.');
     });
 });
 

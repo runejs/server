@@ -28,6 +28,9 @@ export const shopkeeperTalk = (
     npcs,
     options: 'talk-to',
     walkTo: true,
+    // A quest that speaks through the keeper answers alone
+    priority: -20,
+    mayPass: true,
     handler: async ({ player, npc }) => {
         let opens = false;
         await dialogue([player, { npc, key: 'keeper' }], talk([execute(() => (opens = true))], player, npc));

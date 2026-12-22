@@ -58,6 +58,8 @@ export default {
             type: 'npc_interaction',
             npcs: ['rs:dwarf:382', 'rs:dwarf:3294', 'rs:dwarf:3295'],
             options: 'talk-to',
+            priority: -20,
+            mayPass: true,
             walkTo: true,
             handler: talk,
         },

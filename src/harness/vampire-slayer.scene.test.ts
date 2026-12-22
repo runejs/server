@@ -1,4 +1,5 @@
 import { findItem, findNpc } from '@engine/config/config-handler';
+import { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
@@ -164,10 +165,26 @@ describe('Vampire Slayer', () => {
     it('walks down the manor’s stairs to the basement', async () => {
         await goTo(BY_THE_MANOR_STAIRS);
         await player.click((await objectAt('Stairs', STAIRS_AT, 'Walk-Down')).ref, 'Walk-Down');
-        for (let tick = 0; tick < 10 && server().position.y < 9000; tick++) {
-            await time.advance(1);
-        }
+        const said = await messagesUntil('You walk down the stairs...', 10);
+        await time.advance(1);
+        expect(said).toContain('You walk down the stairs...');
         expect([server().position.x, server().position.y]).toEqual([BASEMENT_LANDING.x, BASEMENT_LANDING.y]);
+    }, 120_000);
+
+    it('burns the feet of a player crossing the middle of the candles, not of one at their edge', async () => {
+        const overhead = jest.spyOn(Player.prototype, 'overhead');
+        const crossing = async (x: number, y: number) => {
+            await player.walkTo(x, y);
+            return messages((await time.advance(4)).observations).filter(line => line === 'The candles burn your feet!').length;
+        };
+        // 3077,9772 has candles too, the outer ones (11473)
+        expect(await crossing(3077, 9772)).toBe(0);
+        const hitpoints = server().skills.hitpoints.level;
+        expect(await crossing(3076, 9772)).toBe(1);
+        expect(overhead.mock.calls).toEqual([[expect.stringMatching(/^(Ow!|Eeek!)$/)]]);
+        expect(server().skills.hitpoints.level).toBe(hitpoints);
+        expect(await crossing(3077, 9772)).toBe(0);
+        overhead.mockRestore();
     }, 120_000);
 
     /** What the player was told from the coffin's opening on: the garlic speaks as soon as the Count swings. */

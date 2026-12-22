@@ -141,9 +141,9 @@ const tryMaze: objectInteractionActionHandler = async ({ player }) => {
 const plugin: ContentPlugin = {
     pluginId: 'rs:rogues_den_people',
     hooks: [
-        { type: 'npc_interaction', npcs: MARTIN, options: 'talk-to', walkTo: true, handler: talkToMartin },
+        { type: 'npc_interaction', npcs: MARTIN, options: 'talk-to', walkTo: true, priority: -20, mayPass: true, handler: talkToMartin },
         { type: 'npc_interaction', npcs: MARTIN, options: 'trade', walkTo: true, handler: ({ player, npc }) => openShop(player, npc) },
-        { type: 'npc_interaction', npcs: EMERALD, options: 'talk-to', walkTo: true, handler: talkToEmerald },
+        { type: 'npc_interaction', npcs: EMERALD, options: 'talk-to', walkTo: true, priority: -20, mayPass: true, handler: talkToEmerald },
         { type: 'object_interaction', objectIds: MAZE_DOORWAY, options: 'open', walkTo: true, handler: tryMaze },
     ],
 };

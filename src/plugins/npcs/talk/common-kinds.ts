@@ -4,8 +4,8 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { hitpointsOf, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { turnOn } from '@plugins/combat/core/turn-on';
-import { Mood } from '@plugins/quests/mesanim';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { Mood } from '@plugins/quests/mesanim';
 
 /**
  * The common kinds of NPC that have a conversation of their own: monks, barbarians, gnomes and gnome women. Lines from
@@ -69,16 +69,6 @@ export const barbarianTalk = (player: Player, npc: Npc): DialogueTree[] => [
     [npc => [Mood.angry, `Grrr!`]],
     [npc => [Mood.quiz, `What you want?`]],
     [npc => [Mood.angry, `Go Away!`], execute(() => turnOn(npc, player))],
-];
-
-/**
- * A Tree Gnome Stronghold troop's one exchange, at random (2004scape's and LC 377's gnome_troop.rs2, the same; the OSRS
- * wiki has the last line in the Stronghold).
- */
-export const gnomeTroopTalk = (): DialogueTree[] => [
-    [player => [Mood.neutral, `Hello.`], npc => [Mood.angry, `Death to Khazard, and all who serve him.`]],
-    [player => [Mood.neutral, `Hi.`], npc => [Mood.angry, `Draw your sword warrior, and fight along side us.`]],
-    [player => [Mood.neutral, `Hello.`], npc => [Mood.angry, `I can't talk now, can't you see we're trying to win a battle here.`]],
 ];
 
 export const gnomeTalk = (): DialogueTree[] => [
@@ -159,5 +149,4 @@ const VILLAGE_BARBARIANS = Array.from({ length: 18 }, (_, i) => 3246 + i).filter
 export const BARBARIANS = ['rs:barbarian', ...VILLAGE_BARBARIANS.map(id => `rs:barbarian:${id}`)];
 export const GNOMES = ['rs:gnome', 'rs:gnome:67', 'rs:gnome:68'];
 /** The Stronghold's troops (479, and 480 the darker-skinned); the Battlefield's 2247/2248 offer no Talk-to. */
-export const GNOME_TROOPS = ['rs:gnome_troop', 'rs:gnome_troop:480'];
 export const GNOME_WOMEN = ['rs:gnome_woman', 'rs:gnome_woman:169'];

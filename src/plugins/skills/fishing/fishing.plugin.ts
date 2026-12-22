@@ -354,7 +354,15 @@ export default {
             approachRange: 1,
             handler: onLavaLoc,
         },
-        { type: 'npc_interaction', npcs: data.masterFisher.npc, options: 'talk-to', walkTo: true, handler: masterFisher },
+        {
+            type: 'npc_interaction',
+            npcs: data.masterFisher.npc,
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: masterFisher,
+        },
         { type: 'item_interaction', itemIds: 'rs:oyster', options: 'open', handler: openOyster },
         {
             type: 'npc_init',

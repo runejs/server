@@ -8,7 +8,6 @@ const config = (file: string) => JSON.parse(readFileSync(join(__dirname, '../../
 const WAITING = [
     // Quests' own
     'rs:asgoldian_ale',
-    'rs:braindeath_rum',
     'rs:bravery_potion',
     'rs:dirty_blast',
     'rs:kelda_stout',
@@ -19,7 +18,6 @@ const WAITING = [
     'rs:cadava_potion',
     // The cache's second set of cocktails, and its bottle of wine
     'rs:blurberry_special:9520',
-    'rs:bottle_of_wine',
     'rs:choc_saturday:9518',
     'rs:drunk_dragon:9516',
     'rs:fruit_blast:9514',
@@ -27,7 +25,6 @@ const WAITING = [
     'rs:short_green_guy:9510',
     'rs:wizard_blizzard:9508',
     // The cup on display comes with the world's items on the ground
-    'rs:cup_of_tea',
 ].sort();
 
 describe('the drinks', () => {
@@ -50,6 +47,7 @@ describe('the drinks', () => {
             'Bucket',
             'Cocktail glass',
             'Empty cup',
+            'Empty wine bottle',
             'Jug',
             'Tankard',
         ]);

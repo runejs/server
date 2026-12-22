@@ -26,6 +26,8 @@ export default {
             npcs: 'rs:varrock_wilough',
             type: 'npc_interaction',
             options: ['talk-to'],
+            priority: -20,
+            mayPass: true,
             walkTo: true,
             handler: talkTo,
         },

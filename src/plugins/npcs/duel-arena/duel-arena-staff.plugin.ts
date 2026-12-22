@@ -236,10 +236,18 @@ const healOption: npcInteractionActionHandler = async ({ player, npc }) => {
 export default {
     pluginId: 'rs:duel_arena_staff',
     hooks: [
-        { type: 'npc_interaction', npcs: ['rs:a_abla', 'rs:sabreen'], options: 'talk-to', walkTo: true, handler: nurse },
-        { type: 'npc_interaction', npcs: 'rs:jaraah', options: 'talk-to', walkTo: true, handler: jaraah },
+        {
+            type: 'npc_interaction',
+            npcs: ['rs:a_abla', 'rs:sabreen'],
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: nurse,
+        },
+        { type: 'npc_interaction', npcs: 'rs:jaraah', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: jaraah },
         { type: 'npc_interaction', npcs: ['rs:a_abla', 'rs:sabreen', 'rs:jaraah'], options: 'heal', walkTo: true, handler: healOption },
-        { type: 'npc_interaction', npcs: 'rs:mubariz', options: 'talk-to', walkTo: true, handler: mubariz },
-        { type: 'npc_interaction', npcs: 'rs:fadli', options: 'talk-to', walkTo: true, handler: fadli },
+        { type: 'npc_interaction', npcs: 'rs:mubariz', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: mubariz },
+        { type: 'npc_interaction', npcs: 'rs:fadli', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: fadli },
     ],
 };

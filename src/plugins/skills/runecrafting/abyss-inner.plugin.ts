@@ -164,6 +164,14 @@ export default {
     pluginId: 'rs:abyss_inner',
     hooks: [
         { type: 'object_interaction', objectIds: Object.keys(RIFTS), options: 'exit-through', walkTo: true, handler: exitThrough },
-        { type: 'npc_interaction', npcs: 'rs:dark_mage:2262', options: 'talk-to', walkTo: true, handler: talkToDarkMage },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:dark_mage:2262',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talkToDarkMage,
+        },
     ],
 };

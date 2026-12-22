@@ -20,7 +20,15 @@ import { woodsmanTutor } from './woodsman-tutor';
 /** The skill tutors of 27 September 2006 and Fritz the Glassblower: who says what is in each one's own file. */
 
 const talkTo = (npc: string, script: (talk: Talk) => Promise<void>) =>
-    ({ type: 'npc_interaction', npcs: npc, options: 'talk-to', walkTo: true, handler: conversation(script) }) as const;
+    ({
+        type: 'npc_interaction',
+        npcs: npc,
+        options: 'talk-to',
+        walkTo: true,
+        priority: -20,
+        mayPass: true,
+        handler: conversation(script),
+    }) as const;
 const claimFrom = (npc: string, script: (talk: Talk) => Promise<void>) =>
     ({ type: 'npc_interaction', npcs: npc, options: 'claim', walkTo: true, handler: conversation(script) }) as const;
 
@@ -30,10 +38,8 @@ export default {
     pluginId: 'rs:skill_tutors',
     hooks: [
         {
-            // On our own tutorial he is a step of it, and answers there (tutorial.plugin.ts)
+            // On our own tutorial he is a step of it, and passes to it: tutorial.plugin's hook stands right behind this one
             ...talkTo('rs:melee_combat_tutor', meleeTutor),
-            priority: 1,
-            mayPass: true,
             handler: (details: NpcInteractionAction) =>
                 serverConfig.tutorialEnabled && !details.player.savedMetadata.tutorialComplete ? PASS : harlan(details),
         },

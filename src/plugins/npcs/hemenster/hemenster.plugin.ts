@@ -183,9 +183,33 @@ const tryWoodGate: objectInteractionActionHandler = async ({ player, position })
 export default {
     pluginId: 'rs:hemenster',
     hooks: [
-        { type: 'npc_interaction', npcs: 'rs:morris', options: 'talk-to', walkTo: true, handler: talkToMorris },
-        { type: 'npc_interaction', npcs: 'rs:grandpa_jack', options: 'talk-to', walkTo: true, handler: talkToGrandpaJack },
-        { type: 'npc_interaction', npcs: FORESTER, options: 'talk-to', walkTo: true, handler: talkToForester },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:morris',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talkToMorris,
+        },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:grandpa_jack',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talkToGrandpaJack,
+        },
+        {
+            type: 'npc_interaction',
+            npcs: FORESTER,
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talkToForester,
+        },
         { type: 'object_interaction', objectIds: ['rs:object/52', 'rs:object/53'], options: 'open', walkTo: true, handler: tryWoodGate },
     ],
 };

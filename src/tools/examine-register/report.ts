@@ -1,3 +1,4 @@
+import { NOTE_TEXT } from '@engine/world/config/examine-data';
 import { TIERS, type Tier } from '../dead-clicks/places';
 import { type Examined, isNote, lacks } from './examined';
 import { type Kind, sameText } from './texts-377';
@@ -107,8 +108,8 @@ export const reportOf = (all: Met[]): string => {
         '|---|---|---|---|---|---|---|---|',
         ...summary,
         '',
-        `**Bank notes**: ${notes.length} kinds, of which ${silent} say nothing. One rule answers for them, with what the client of 377 made for each itself:`,
-        '"Swap this note at any bank for a <name>." (an before a vowel).',
+        `**Bank notes**: ${notes.length} kinds, of which ${silent} say nothing. One rule answers for them, with one text for all:`,
+        `"${NOTE_TEXT}", with no full stop (on film, 12 December 2006).`,
         '',
         '## How to read it',
         '',

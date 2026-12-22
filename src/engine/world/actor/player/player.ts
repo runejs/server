@@ -1373,8 +1373,9 @@ export class Player extends Actor {
         if (!requirements) return { equipable: missingRequirements.length === 0, missingRequirements };
 
         const levels = requirements.skills ?? {};
-        if (Object.entries(levels).some(([skill, level]) => !this.skills.hasLevel(skill as SkillName, level))) {
-            missingRequirements.push(...levelRefusal(levels));
+        // By the real level, as Lost City 377's stat_base: a potion lends no gear, and a curse takes none away
+        if (Object.entries(levels).some(([skill, level]) => !this.skills.hasLevel(skill as SkillName, level, true))) {
+            missingRequirements.push(...levelRefusal(item.key, levels));
         }
         missingRequirements.push(
             ...Object.entries(requirements.quests || {})

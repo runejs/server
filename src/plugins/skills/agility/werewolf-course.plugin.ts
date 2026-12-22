@@ -331,7 +331,7 @@ export default {
         hook(['rs:object/5132'], 'climb-down', climbDown),
         hook(['rs:object/5130'], 'climb-up', ladderUp),
         hook(['rs:object/5138'], 'jump-to', steppingStone, false),
-        { type: 'npc_interaction', npcs: WEREWOLF, options: 'talk-to', walkTo: true, handler: talkToGuard },
+        { type: 'npc_interaction', npcs: WEREWOLF, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talkToGuard },
         hook(['rs:object/5133', 'rs:object/5134', 'rs:object/5135'], 'jump', hurdle),
         hook(['rs:object/5152'], 'squeeze-through', pipe),
         hook(['rs:object/5136'], 'climb-up', skullSlope),

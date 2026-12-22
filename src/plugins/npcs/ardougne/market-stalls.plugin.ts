@@ -104,6 +104,8 @@ const hook = (npcs: string | string[], stall: Stall) => ({
     type: 'npc_interaction',
     npcs,
     options: 'talk-to',
+    priority: -20,
+    mayPass: true,
     walkTo: true,
     handler: talkFor(stall),
 });
