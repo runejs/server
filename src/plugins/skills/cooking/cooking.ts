@@ -19,6 +19,8 @@ export interface Food {
     range?: CookingOdds;
     lumbridge?: CookingOdds;
     gauntlets?: CookingOdds;
+    /** What a range can make of it instead: sinew, of raw meat. */
+    orOnRange?: Food;
     messages?: {
         cooked?: string | null;
         burnt?: string | null;

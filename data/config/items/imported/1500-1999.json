@@ -5758,6 +5758,14 @@
         }
     },
     "rs:chopped_tomato": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 2
+                }
+            }
+        },
         "cache": {
             "name": "Chopped tomato",
             "value": 3,
@@ -5780,6 +5788,14 @@
         }
     },
     "rs:chopped_onion": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 1
+                }
+            }
+        },
         "cache": {
             "name": "Chopped onion",
             "value": 3,
@@ -5817,6 +5833,14 @@
         }
     },
     "rs:onion_tomato": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 3
+                }
+            }
+        },
         "cache": {
             "name": "Onion & tomato",
             "value": 5,
@@ -6257,6 +6281,14 @@
         }
     },
     "rs:potato": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 1
+                }
+            }
+        },
         "cache": {
             "name": "Potato",
             "value": 1,
@@ -6446,6 +6478,14 @@
         }
     },
     "rs:onion": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 1
+                }
+            }
+        },
         "cache": {
             "name": "Onion",
             "value": 3,
@@ -6472,6 +6512,18 @@
         }
     },
     "rs:cabbage:1967": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "defence": {
+                        "base": 1,
+                        "percent": 2
+                    },
+                    "hitpoints": 1
+                }
+            }
+        },
         "cache": {
             "name": "Cabbage",
             "value": 1,

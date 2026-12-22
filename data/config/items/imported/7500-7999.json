@@ -389,6 +389,15 @@
         }
     },
     "rs:cooked_crab_meat": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "replaced_by": "rs:cooked_crab_meat:7523",
+                "skills": {
+                    "hitpoints": 2
+                }
+            }
+        },
         "cache": {
             "name": "Cooked crab meat",
             "value": 50,
@@ -413,6 +422,15 @@
     },
     "rs:cooked_crab_meat:7523": {
         "tradable": false,
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "replaced_by": "rs:cooked_crab_meat:7524",
+                "skills": {
+                    "hitpoints": 2
+                }
+            }
+        },
         "cache": {
             "name": "Cooked crab meat",
             "value": 40,
@@ -436,6 +454,15 @@
     },
     "rs:cooked_crab_meat:7524": {
         "tradable": false,
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "replaced_by": "rs:cooked_crab_meat:7525",
+                "skills": {
+                    "hitpoints": 2
+                }
+            }
+        },
         "cache": {
             "name": "Cooked crab meat",
             "value": 30,
@@ -459,6 +486,15 @@
     },
     "rs:cooked_crab_meat:7525": {
         "tradable": false,
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "replaced_by": "rs:cooked_crab_meat:7526",
+                "skills": {
+                    "hitpoints": 2
+                }
+            }
+        },
         "cache": {
             "name": "Cooked crab meat",
             "value": 20,
@@ -482,6 +518,14 @@
     },
     "rs:cooked_crab_meat:7526": {
         "tradable": false,
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 2
+                }
+            }
+        },
         "cache": {
             "name": "Cooked crab meat",
             "value": 10,
@@ -1346,6 +1390,14 @@
     },
     "rs:red_banana": {
         "tradable": false,
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 5
+                }
+            }
+        },
         "cache": {
             "name": "Red banana",
             "value": 5,
@@ -1401,6 +1453,14 @@
     },
     "rs:tchiki_monkey_nuts": {
         "tradable": false,
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 5
+                }
+            }
+        },
         "cache": {
             "name": "Tchiki monkey nuts",
             "value": 5,
@@ -1433,6 +1493,14 @@
     },
     "rs:sliced_red_banana": {
         "tradable": false,
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 5
+                }
+            }
+        },
         "cache": {
             "name": "Sliced red banana",
             "value": 5,
@@ -1463,6 +1531,14 @@
     },
     "rs:tchiki_nut_paste": {
         "tradable": false,
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 5
+                }
+            }
+        },
         "cache": {
             "name": "Tchiki nut paste",
             "value": 5,
@@ -1565,6 +1641,14 @@
     },
     "rs:stuffed_snake": {
         "tradable": false,
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 20
+                }
+            }
+        },
         "cache": {
             "name": "Stuffed snake",
             "value": 1,
@@ -10068,6 +10152,14 @@
         }
     },
     "rs:field_ration": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 10
+                }
+            }
+        },
         "cache": {
             "name": "Field ration",
             "value": 300,

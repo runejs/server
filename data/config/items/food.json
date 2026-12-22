@@ -3314,7 +3314,12 @@
         "extends": "rs:food",
         "metadata": {
             "consume_effects": {
-                "special": true
+                "skills": {
+                    "hitpoints": {
+                        "base": 1,
+                        "percent": 10
+                    }
+                }
             }
         },
         "cache": {
@@ -4292,6 +4297,14 @@
         }
     },
     "rs:baked_potato": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 4
+                }
+            }
+        },
         "tradable": true,
         "cache": {
             "name": "Baked potato",

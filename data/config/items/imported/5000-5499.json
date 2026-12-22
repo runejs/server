@@ -42,6 +42,14 @@
     },
     "rs:frog_spawn": {
         "tradable": false,
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": [3, 6]
+                }
+            }
+        },
         "cache": {
             "name": "Frog spawn",
             "value": 5,

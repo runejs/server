@@ -1565,6 +1565,14 @@
         }
     },
     "rs:equa_toad_s_legs": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 3
+                }
+            }
+        },
         "cache": {
             "name": "Equa toad's legs",
             "value": 2,
@@ -1588,6 +1596,14 @@
         }
     },
     "rs:spicy_toad_s_legs": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 3
+                }
+            }
+        },
         "cache": {
             "name": "Spicy toad's legs",
             "value": 2,
@@ -1611,6 +1627,14 @@
         }
     },
     "rs:seasoned_legs": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 3
+                }
+            }
+        },
         "cache": {
             "name": "Seasoned legs",
             "value": 2,
@@ -1634,6 +1658,14 @@
         }
     },
     "rs:spicy_worm": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 3
+                }
+            }
+        },
         "cache": {
             "name": "Spicy worm",
             "value": 2,
@@ -1657,6 +1689,14 @@
         }
     },
     "rs:king_worm": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 2
+                }
+            }
+        },
         "cache": {
             "name": "King worm",
             "value": 2,
@@ -1785,6 +1825,17 @@
         }
     },
     "rs:odd_gnomebowl": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "attack": -3,
+                    "strength": -3,
+                    "defence": -1,
+                    "hitpoints": 0
+                }
+            }
+        },
         "cache": {
             "name": "Odd gnomebowl",
             "value": 2,
@@ -1896,6 +1947,14 @@
         }
     },
     "rs:unfinished_bowl": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 0
+                }
+            }
+        },
         "cache": {
             "name": "Unfinished bowl",
             "members": true,
@@ -1931,6 +1990,14 @@
         }
     },
     "rs:unfinished_bowl:2181": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 0
+                }
+            }
+        },
         "cache": {
             "name": "Unfinished bowl",
             "members": true,
@@ -1962,6 +2029,14 @@
         }
     },
     "rs:unfinished_bowl:2183": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 0
+                }
+            }
+        },
         "cache": {
             "name": "Unfinished bowl",
             "members": true,
@@ -1993,6 +2068,14 @@
         }
     },
     "rs:chocolate_bomb": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 15
+                }
+            }
+        },
         "cache": {
             "name": "Chocolate bomb",
             "value": 2,
@@ -2021,6 +2104,14 @@
         }
     },
     "rs:tangled_toad_s_legs": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 15
+                }
+            }
+        },
         "cache": {
             "name": "Tangled toad's legs",
             "value": 2,
@@ -2043,6 +2134,14 @@
         }
     },
     "rs:unfinished_bowl:2189": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 0
+                }
+            }
+        },
         "cache": {
             "name": "Unfinished bowl",
             "members": true,
@@ -2064,6 +2163,14 @@
         }
     },
     "rs:worm_hole": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 12
+                }
+            }
+        },
         "cache": {
             "name": "Worm hole",
             "value": 2,
@@ -2086,6 +2193,14 @@
         }
     },
     "rs:unfinished_bowl:2193": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 0
+                }
+            }
+        },
         "cache": {
             "name": "Unfinished bowl",
             "members": true,
@@ -2113,6 +2228,14 @@
         }
     },
     "rs:veg_ball": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 12
+                }
+            }
+        },
         "cache": {
             "name": "Veg ball",
             "value": 2,
@@ -2145,6 +2268,17 @@
         }
     },
     "rs:odd_crunchies": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "attack": -3,
+                    "strength": -3,
+                    "defence": -1,
+                    "hitpoints": 0
+                }
+            }
+        },
         "cache": {
             "name": "Odd crunchies",
             "value": 2,
@@ -2246,6 +2380,14 @@
         }
     },
     "rs:unfinished_crunchy": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 0
+                }
+            }
+        },
         "cache": {
             "name": "Unfinished crunchy",
             "members": true,
@@ -2272,6 +2414,14 @@
         }
     },
     "rs:worm_crunchies": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 8
+                }
+            }
+        },
         "cache": {
             "name": "Worm crunchies",
             "value": 2,
@@ -2299,6 +2449,14 @@
         }
     },
     "rs:unfinished_crunchy:2207": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 0
+                }
+            }
+        },
         "cache": {
             "name": "Unfinished crunchy",
             "members": true,
@@ -2319,6 +2477,14 @@
         }
     },
     "rs:chocchip_crunchies": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 7
+                }
+            }
+        },
         "cache": {
             "name": "Chocchip crunchies",
             "value": 2,
@@ -2350,6 +2516,14 @@
         }
     },
     "rs:unfinished_crunchy:2211": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 0
+                }
+            }
+        },
         "cache": {
             "name": "Unfinished crunchy",
             "members": true,
@@ -2376,6 +2550,14 @@
         }
     },
     "rs:spicy_crunchies": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 7
+                }
+            }
+        },
         "cache": {
             "name": "Spicy crunchies",
             "value": 2,
@@ -2397,6 +2579,14 @@
         }
     },
     "rs:unfinished_crunchy:2215": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 0
+                }
+            }
+        },
         "cache": {
             "name": "Unfinished crunchy",
             "members": true,
@@ -2423,6 +2613,14 @@
         }
     },
     "rs:toad_crunchies": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 8
+                }
+            }
+        },
         "cache": {
             "name": "Toad crunchies",
             "value": 2,
@@ -2444,6 +2642,14 @@
         }
     },
     "rs:premade_w_m_batta": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 11
+                }
+            }
+        },
         "cache": {
             "name": "Premade w'm batta",
             "value": 120,
@@ -2477,6 +2683,14 @@
         }
     },
     "rs:premade_t_d_batta": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 11
+                }
+            }
+        },
         "cache": {
             "name": "Premade t'd batta",
             "value": 120,
@@ -2506,6 +2720,14 @@
         }
     },
     "rs:premade_c_plus_t_batta": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 11
+                }
+            }
+        },
         "cache": {
             "name": "Premade c+t batta",
             "value": 120,
@@ -2535,6 +2757,14 @@
         }
     },
     "rs:premade_fr_t_batta": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 11
+                }
+            }
+        },
         "cache": {
             "name": "Premade fr't batta",
             "value": 120,
@@ -2564,6 +2794,14 @@
         }
     },
     "rs:premade_veg_batta": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 10
+                }
+            }
+        },
         "cache": {
             "name": "Premade veg batta",
             "value": 120,
@@ -2597,6 +2835,14 @@
         }
     },
     "rs:premade_choc_bomb": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 15
+                }
+            }
+        },
         "cache": {
             "name": "Premade choc bomb",
             "value": 160,
@@ -2625,6 +2871,14 @@
         }
     },
     "rs:premade_ttl": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 15
+                }
+            }
+        },
         "cache": {
             "name": "Premade ttl",
             "value": 160,
@@ -2647,6 +2901,14 @@
         }
     },
     "rs:premade_worm_hole": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 12
+                }
+            }
+        },
         "cache": {
             "name": "Premade worm hole",
             "value": 150,
@@ -2669,6 +2931,14 @@
         }
     },
     "rs:premade_veg_ball": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 12
+                }
+            }
+        },
         "cache": {
             "name": "Premade veg ball",
             "value": 150,
@@ -2691,6 +2961,14 @@
         }
     },
     "rs:premade_w_m_crun": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 8
+                }
+            }
+        },
         "cache": {
             "name": "Premade w'm crun'",
             "value": 85,
@@ -2718,6 +2996,14 @@
         }
     },
     "rs:premade_ch_crunch": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 7
+                }
+            }
+        },
         "cache": {
             "name": "Premade ch' crunch",
             "value": 85,
@@ -2739,6 +3025,14 @@
         }
     },
     "rs:premade_s_y_crunch": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 7
+                }
+            }
+        },
         "cache": {
             "name": "Premade s'y crunch",
             "value": 85,
@@ -2766,6 +3060,14 @@
         }
     },
     "rs:premade_t_d_crunch": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 8
+                }
+            }
+        },
         "cache": {
             "name": "Premade t'd crunch",
             "value": 85,
@@ -2793,6 +3095,17 @@
         }
     },
     "rs:odd_batta": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "attack": -3,
+                    "strength": -3,
+                    "defence": -1,
+                    "hitpoints": 0
+                }
+            }
+        },
         "cache": {
             "name": "Odd batta",
             "value": 2,
@@ -2904,6 +3217,14 @@
         }
     },
     "rs:unfinished_batta": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 0
+                }
+            }
+        },
         "cache": {
             "name": "Unfinished batta",
             "members": true,
@@ -2936,6 +3257,14 @@
         }
     },
     "rs:worm_batta": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 11
+                }
+            }
+        },
         "cache": {
             "name": "Worm batta",
             "members": true,
@@ -2958,6 +3287,14 @@
         }
     },
     "rs:toad_batta": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 11
+                }
+            }
+        },
         "cache": {
             "name": "Toad batta",
             "value": 2,
@@ -2987,6 +3324,14 @@
         }
     },
     "rs:unfinished_batta:2257": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 0
+                }
+            }
+        },
         "cache": {
             "name": "Unfinished batta",
             "members": true,
@@ -3015,6 +3360,14 @@
         }
     },
     "rs:cheese_plus_tom_batta": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 11
+                }
+            }
+        },
         "cache": {
             "name": "Cheese+tom batta",
             "value": 2,
@@ -3044,6 +3397,14 @@
         }
     },
     "rs:unfinished_batta:2261": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 0
+                }
+            }
+        },
         "cache": {
             "name": "Unfinished batta",
             "members": true,
@@ -3076,6 +3437,14 @@
         }
     },
     "rs:unfinished_batta:2263": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 0
+                }
+            }
+        },
         "cache": {
             "name": "Unfinished batta",
             "members": true,
@@ -3108,6 +3477,14 @@
         }
     },
     "rs:unfinished_batta:2265": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 0
+                }
+            }
+        },
         "cache": {
             "name": "Unfinished batta",
             "members": true,
@@ -3140,6 +3517,14 @@
         }
     },
     "rs:unfinished_batta:2267": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 0
+                }
+            }
+        },
         "cache": {
             "name": "Unfinished batta",
             "members": true,
@@ -3172,6 +3557,14 @@
         }
     },
     "rs:unfinished_batta:2269": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 0
+                }
+            }
+        },
         "cache": {
             "name": "Unfinished batta",
             "members": true,
@@ -3204,6 +3597,14 @@
         }
     },
     "rs:unfinished_batta:2271": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 0
+                }
+            }
+        },
         "cache": {
             "name": "Unfinished batta",
             "members": true,
@@ -3236,6 +3637,14 @@
         }
     },
     "rs:unfinished_batta:2273": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 0
+                }
+            }
+        },
         "cache": {
             "name": "Unfinished batta",
             "members": true,
@@ -3268,6 +3677,14 @@
         }
     },
     "rs:unfinished_batta:2275": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 0
+                }
+            }
+        },
         "cache": {
             "name": "Unfinished batta",
             "members": true,
@@ -3296,6 +3713,14 @@
         }
     },
     "rs:fruit_batta": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 11
+                }
+            }
+        },
         "cache": {
             "name": "Fruit batta",
             "value": 2,
@@ -3325,6 +3750,14 @@
         }
     },
     "rs:unfinished_batta:2279": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 0
+                }
+            }
+        },
         "cache": {
             "name": "Unfinished batta",
             "members": true,
@@ -3357,6 +3790,14 @@
         }
     },
     "rs:vegetable_batta": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 10
+                }
+            }
+        },
         "cache": {
             "name": "Vegetable batta",
             "value": 2,

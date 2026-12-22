@@ -3988,6 +3988,14 @@
         }
     },
     "rs:edible_seaweed": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 4
+                }
+            }
+        },
         "cache": {
             "name": "Edible seaweed",
             "value": 2,
