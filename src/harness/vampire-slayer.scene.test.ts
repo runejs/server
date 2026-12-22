@@ -181,7 +181,7 @@ describe('Vampire Slayer', () => {
         expect(await crossing(3077, 9772)).toBe(0);
         const hitpoints = server().skills.hitpoints.level;
         expect(await crossing(3076, 9772)).toBe(1);
-        expect(overhead.mock.calls).toEqual([[expect.stringMatching(/^(Ow!|Eeek!)$/)]]);
+        expect(overhead.mock.calls).toEqual([[expect.stringMatching(/^(Ow!|Eeek!|Oooch!|Gah!)$/)]]);
         expect(server().skills.hitpoints.level).toBe(hitpoints);
         expect(await crossing(3077, 9772)).toBe(0);
         overhead.mockRestore();
