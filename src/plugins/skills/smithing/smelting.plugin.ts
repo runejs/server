@@ -102,6 +102,7 @@ export const smelt = async (player: Player, smeltable: Smeltable, amount: number
 
     if (!questAllows(player, bar)) {
         // Awaiting a source (review NS-SM-2): the wording of this refusal is our own
+        // UNVERIFIED (CQ-14): the rule is the 435's own skill guide's; the words are ours. A video of the refusal would settle them.
         void player.sendMessage(`You need to complete ${questMap[bar.quest!]?.name ?? 'a quest'} to smelt blurite bars.`, true);
         return;
     }

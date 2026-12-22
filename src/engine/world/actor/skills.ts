@@ -308,32 +308,21 @@ export class Skills extends SkillShortcuts {
                     return;
                 }
 
-                /**
-                 * Note: For skills like casting magic teleports, if the
-                 * level-up dialogue is shown too quickly, it interrupts the
-                 * task processing queue - the dialogue gets shown but the
-                 * teleport doesn't always finish.
-                 *
-                 * Queueing the level-up dialog 1 tick later will result in the
-                 * dialogue being shown after other events get processed on the
-                 * tick that the xp drop occurred.
-                 */
-                this.actor.tickQueue.requestTicks({ ticks: 1 }).then(
-                    () => {
-                        const player = this.actor as Player;
-                        const skillName = achievementDetails.name.toLowerCase();
-                        // "an attack level", "an agility level" (LC 377's levelup.dbrow)
-                        const article = /^[aeiou]/.test(skillName) ? 'an' : 'a';
-                        player.sendMessage(`Congratulations, you just advanced ${article} ${skillName} level.`);
-                        // The skill's jingle, or its other one on a level that unlocks something
-                        const jingle = jingleEvents.levelUp(Skill[this.getSkillId(skill)]?.toLowerCase() ?? '', finalLevel);
-                        if (jingle) {
-                            player.music.jingle(jingle);
-                        }
-                        this.showLevelUpDialogue(skill, finalLevel);
-                    },
-                    () => undefined,
-                );
+                // Not on this tick, where it would interrupt what gave the experience (a teleport), nor while a quest's
+                // scroll or a conversation is open: opened under the scroll, it was closed with it, unseen
+                const player = this.actor;
+                void player.showWhenFree(() => {
+                    const skillName = achievementDetails.name.toLowerCase();
+                    // "an attack level", "an agility level" (LC 377's levelup.dbrow)
+                    const article = /^[aeiou]/.test(skillName) ? 'an' : 'a';
+                    player.sendMessage(`Congratulations, you just advanced ${article} ${skillName} level.`);
+                    // The skill's jingle, or its other one on a level that unlocks something
+                    const jingle = jingleEvents.levelUp(Skill[this.getSkillId(skill)]?.toLowerCase() ?? '', finalLevel);
+                    if (jingle) {
+                        player.music.jingle(jingle);
+                    }
+                    this.showLevelUpDialogue(skill, finalLevel);
+                });
             }
         }
     }

@@ -1,4 +1,4 @@
-import { wrapText } from './strings';
+import { longToString, stringToLong, wrapText } from './strings';
 
 /** Every character 1 wide, so a line's width is its visible length. */
 jest.mock('@server/game/game-server', () => ({
@@ -38,5 +38,13 @@ describe('wrapText', () => {
         expect(lines[0].startsWith('<col=800000>')).toBe(true);
         expect(lines[1].startsWith('<col=800000>')).toBe(true);
         expect(lines.map(visible).join(' ')).toBe('a long red phrase that wraps then plain');
+    });
+});
+
+describe('a name packed into a long', () => {
+    it('comes back whole, up to the twelve characters a name may have', () => {
+        for (const name of ['a', 'zezima', 'some_scammer', 'zzzzzzzzzzz', '999999999999']) {
+            expect(longToString(stringToLong(name))).toBe(name);
+        }
     });
 });

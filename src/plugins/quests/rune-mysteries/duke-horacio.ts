@@ -1,7 +1,9 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import type { DialogueTree } from '@engine/world/actor/dialogue';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { QUEST_ID, Stage, ownsAnywhere, stageOf } from './stages';
 
@@ -33,7 +35,7 @@ const start = (player: Player): DialogueTree => [
             player => [Mood.happy, `Sure, no problem.`],
             execute(() => player.setQuestProgress(QUEST_ID, Stage.started)),
             duke => [Mood.happy, `Thank you very much, stranger. I am sure the head wizard will reward you for such an interesting find.`],
-            execute(() => player.giveItem(TALISMAN)),
+            execute(() => giveOrDrop(player, { itemId: gameId(TALISMAN), amount: 1 })),
             text => `The Duke hands you an @blu@air talisman.`,
         ],
         `Not right now.`,
@@ -61,7 +63,7 @@ const lostTalisman = (player: Player): DialogueTree => [
         Mood.neutral,
         `Ah, that would explain it. One of my servants found this outside, and it seemed too much of a coincidence that more than one strange object would appear on my land in such a short period of time. Please take this to the head wizard at the Wizards' Tower, south-west of here, and don't lose it this time.`,
     ],
-    execute(() => player.giveItem(TALISMAN)),
+    execute(() => giveOrDrop(player, { itemId: gameId(TALISMAN), amount: 1 })),
     text => `The Duke hands you an @blu@air talisman.`,
 ];
 

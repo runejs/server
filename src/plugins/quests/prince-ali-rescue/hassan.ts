@@ -1,8 +1,10 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
-import { COINS, JUG_OF_WATER, QUEST_ID, Stage, giveOrDrop, setStage, stageOf } from './stages';
+import { COINS, JUG_OF_WATER, QUEST_ID, Stage, setStage, stageOf } from './stages';
 
 /**
  * Hassan, Chancellor to the Emir, in Al Kharid's palace: 2004scape's hassan.rs2. He starts the quest, and pays the
@@ -82,4 +84,4 @@ export const talkToHassan: npcInteractionActionHandler = async ({ player, npc })
 };
 
 /** 2004scape's quest_prince completion: 700 coins, at the player's feet if they have no room. */
-export const payReward = (player: Player): void => giveOrDrop(player, COINS, player.position, REWARD_COINS);
+export const payReward = (player: Player): void => giveOrDrop(player, { itemId: gameId(COINS), amount: REWARD_COINS });

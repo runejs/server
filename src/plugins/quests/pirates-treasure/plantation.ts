@@ -3,6 +3,7 @@ import type { objectInteractionActionHandler } from '@engine/action/pipe/object-
 import { gameId } from '@engine/config/item-keys';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { showStage } from '@plugins/objects/staged-object';
 import {
     BANANA,
@@ -14,7 +15,6 @@ import {
     PICKUP_TABLE,
     Stage,
     carried,
-    giveOrDrop,
     stageOf,
     stateOf,
     updateState,
@@ -117,6 +117,7 @@ export const fillCrate: objectInteractionActionHandler = ({ player }) => {
         return;
     }
     if (!player.inventory.has(BANANA)) {
+        // UNVERIFIED (CQ-16): what Fill says without bananas; the game's usual answer.
         player.sendMessage('Nothing interesting happens.');
         return;
     }
@@ -143,7 +144,7 @@ export const pickBanana: objectInteractionActionHandler = ({ player, object }) =
         return;
     }
     void showStage(player.instance, object, next, REGROW_TICKS);
-    giveOrDrop(player, BANANA);
+    giveOrDrop(player, { itemId: gameId(BANANA), amount: 1 });
     player.sendMessage('You pick a banana.');
     player.playSound(PICK);
 };

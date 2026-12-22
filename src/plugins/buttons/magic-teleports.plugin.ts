@@ -218,6 +218,9 @@ const BANANA_TELEPORTS: number[] = [Teleports.Ape_atoll];
 const ARRIVE_AT = 3;
 const ARRIVE_HOUSE_AT = 4;
 
+/** Karamjan rum, broken by a teleport's landing. */
+const KARAMJAN_RUM = 'rs:karamjan_rum';
+
 /**
  * The home teleport's stages, by the tick each begins on, and the tick the player leaves. Until then a player
  * who walks off or starts something else interrupts it.
@@ -421,6 +424,21 @@ const castTeleport = async (player: Player, spell: Teleports): Promise<void> => 
     }
 
     player.teleport(TeleportLocations[spell]);
+    landedSafely(player);
+};
+
+/**
+ * What a teleport spell's landing does to what the player carries, as 2004scape's and Lost City's p_telejump_safe:
+ * Karamjan rum does not survive the crossing, which is why Pirate's Treasure has it smuggled off Karamja in a crate.
+ */
+const landedSafely = (player: Player): void => {
+    const rum = player.inventory.findAll(gameId(KARAMJAN_RUM)).length;
+    if (rum > 0) {
+        for (let i = 0; i < rum; i++) {
+            player.inventory.removeFirst(KARAMJAN_RUM);
+        }
+        player.sendMessage('Your Karamjan rum gets broken and spilled.');
+    }
 };
 
 export default {

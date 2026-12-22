@@ -3,9 +3,11 @@ import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { DialogueTree } from '@engine/world/actor/dialogue';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
+import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
-import { CADAVA_BERRIES, CADAVA_POTION, QUEST_ID, Stage, carries, carriesOrBanks, giveOrDrop, stageOf } from './stages';
+import { CADAVA_BERRIES, CADAVA_POTION, QUEST_ID, Stage, carries, carriesOrBanks, stageOf } from './stages';
 
 /**
  * The Apothecary in south-west Varrock: 2009scape's ApothecaryDialogue, which routes by stage, with 2004scape's
@@ -100,16 +102,28 @@ const lawrenceSentMe = (player: Player): DialogueTree => [
     player => [Mood.neutral, `Ok, thanks.`],
 ];
 
-const makesThePotion = (player: Player): DialogueTree => {
+/**
+ * The Apothecary mixes the potion (OSRS transcript: "The apothercary mixes the potion, creating a burst of smoke"):
+ * human_apothecary_create_potion, the 435 cache's sequence of this update, with a vial in his hand. The smoke is not
+ * played: no source names its spot animation, and the 435 cache has none made for it.
+ */
+const CREATE_POTION_ANIMATION = 3283;
+
+const makesThePotion = (player: Player, npc: Npc): DialogueTree => {
     let handedOver = false;
     return [
         apothecary => [Mood.happy, `Well done. You have the berries.`],
-        item => [CADAVA_BERRIES, `You hand over the berries.`],
-        execute(() => (handedOver = player.removeFirstItem(CADAVA_BERRIES) !== -1)),
+        item => [CADAVA_BERRIES, `You hand over the berries, which the Apothecary shakes up in a vial of strange liquid.`],
+        execute(() => {
+            handedOver = player.removeFirstItem(CADAVA_BERRIES) !== -1;
+            if (handedOver) {
+                npc.playAnimation(CREATE_POTION_ANIMATION);
+            }
+        }),
         apothecary => [Mood.neutral, `Phew! Here is what you need.`],
         execute(() => {
             if (handedOver) {
-                giveOrDrop(player, CADAVA_POTION, player.position);
+                giveOrDrop(player, { itemId: gameId(CADAVA_POTION), amount: 1 });
             }
         }),
         item => [CADAVA_POTION, `The Apothecary gives you a Cadava potion.`],
@@ -123,7 +137,7 @@ export const talkToApothecary: npcInteractionActionHandler = ({ player, npc }) =
         tree = lawrenceSentMe(player);
     } else if (stage === Stage.spokenApothecary && !carriesOrBanks(player, CADAVA_POTION)) {
         tree = carries(player, CADAVA_BERRIES)
-            ? makesThePotion(player)
+            ? makesThePotion(player, npc)
             : [apothecary => [Mood.neutral, `Keep searching for those Cadava berries. They're needed for the potion.`]];
     } else {
         tree = brewsPotions(player);

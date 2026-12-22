@@ -1,9 +1,11 @@
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { showLocAs } from '@plugins/quests/personal-locs';
-import { CHEST_KEY, PIRATE_MESSAGE, Stage, giveOrDrop, setStage, stageOf } from './stages';
+import { CHEST_KEY, PIRATE_MESSAGE, Stage, setStage, stageOf } from './stages';
 
 /**
  * One-Eyed Hector's chest in his old room upstairs in Varrock's Blue Moon Inn (2079, open 2080): 2004scape's
@@ -44,7 +46,7 @@ export const keyOnChest: itemOnObjectActionHandler = async ({ player, object }) 
     }
     player.sendMessage('You take the message from the chest.');
     if (player.removeFirstItem(CHEST_KEY) !== -1) {
-        giveOrDrop(player, PIRATE_MESSAGE);
+        giveOrDrop(player, { itemId: gameId(PIRATE_MESSAGE), amount: 1 });
     }
 };
 

@@ -16,5 +16,8 @@ export default {
     testMatch: ['**/*.scene.test.ts'],
     testPathIgnorePatterns: [],
     testTimeout: 120000,
+    testEnvironment: './src/harness/patient-environment.ts',
     maxWorkers: 1,
+    // A hook that ran out of time leaves its client connected, and jest would wait for it for ever
+    forceExit: true,
 };

@@ -107,6 +107,14 @@ export class OutboundPacketHandler {
         packet.putBytes(Buffer.from(message));
         this.queue(packet);
     }
+
+    /** The sender's own private message, delivered: the client writes "To <name>: ..." of it. */
+    public echoPrivateMessage(recipient: string, message: number[]): void {
+        const packet = new Packet(71, PacketType.DYNAMIC_SMALL);
+        packet.put(stringToLong(recipient), 'LONG');
+        packet.putBytes(Buffer.from(message));
+        this.queue(packet);
+    }
     //packet - 129 - freezes client?
 
     public sendProjectile(
@@ -564,11 +572,15 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
+    /**
+     * Moves a widget's child from where its interface lays it (RuneScript's if_setposition). The client reads x, then
+     * y; they were written the other way round, so every move went sideways by what was meant to be its height.
+     */
     public moveWidgetChild(widgetId: number, childId: number, offsetX: number, offsetY: number): void {
         const packet = new Packet(3);
         packet.put((widgetId << 16) | childId, 'INT');
-        packet.put(offsetY, 'SHORT', 'LITTLE_ENDIAN');
         packet.put(offsetX, 'SHORT', 'LITTLE_ENDIAN');
+        packet.put(offsetY, 'SHORT', 'LITTLE_ENDIAN');
 
         this.queue(packet);
     }

@@ -2,14 +2,14 @@ import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { Quest } from '@engine/world/actor/player/quest';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
-import { digWithSpade } from './dig';
+import { digWithSpade, openCasket } from './dig';
 import { openBackRoomDoor, searchBackRoomCrate, talkToWydin } from './food-store';
 import { keyOnChest, openChest, readMessage } from './hectors-chest';
 import { PIRATES_TREASURE_JOURNAL } from './journal';
 import { talkToLuthas } from './luthas';
 import { fillCrate, itemOnCrate, pickBanana, searchBareTree, searchCrate } from './plantation';
-import { rumOnFrank, talkToFrank } from './redbeard-frank';
-import { BANANA, CHEST_KEY, EMERALD, KARAMJAN_RUM, LUTHAS, PIRATE_MESSAGE, QUEST_ID, REDBEARD_FRANK, SPADE, WYDIN } from './stages';
+import { casketOnFrank, rumOnFrank, talkToFrank } from './redbeard-frank';
+import { BANANA, CASKET, CHEST_KEY, KARAMJAN_RUM, LUTHAS, PIRATE_MESSAGE, QUEST_ID, REDBEARD_FRANK, SPADE, WYDIN } from './stages';
 
 export default {
     pluginId: 'rs:pirates_treasure_quest',
@@ -22,9 +22,13 @@ export default {
             points: 2,
             journalHandler: PIRATES_TREASURE_JOURNAL,
             onComplete: {
-                // 2004scape's scroll shows the emerald at zoom 250; the reward line is Lost City 377's. The treasure
-                // itself is given by the dig.
-                questCompleteWidget: { rewardText: ["One-Eyed Hector's Treasure"], itemId: gameId(EMERALD), modelZoom: 250 },
+                // The rework's scroll: Hector's casket (2009scape's zoom) and a screenshot of early 2007's two lines;
+                // 2009scape's Pay-fare lines after them are later
+                questCompleteWidget: {
+                    rewardText: ["One-Eyed Hector's Treasure", 'Chest'],
+                    itemId: gameId(CASKET),
+                    modelZoom: 230,
+                },
             },
         }),
     ],
@@ -33,6 +37,8 @@ export default {
         ...classicTalkHooks(LUTHAS, QUEST_ID, talkToLuthas),
         ...classicTalkHooks(WYDIN, QUEST_ID, talkToWydin),
         { type: 'item_on_npc', npcs: REDBEARD_FRANK, itemIds: KARAMJAN_RUM, walkTo: true, handler: rumOnFrank },
+        { type: 'item_on_npc', npcs: REDBEARD_FRANK, itemIds: 'rs:casket:7956', walkTo: true, handler: casketOnFrank },
+        { type: 'item_interaction', itemIds: 'rs:casket:7956', widgets: widgets.inventory, options: 'open', handler: openCasket },
         // Luthas's export crate and the plantation's banana trees
         { type: 'object_interaction', objectIds: 'rs:object/2072', options: 'search', walkTo: true, handler: searchCrate },
         { type: 'object_interaction', objectIds: 'rs:object/2072', options: 'fill', walkTo: true, handler: fillCrate },
