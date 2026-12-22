@@ -12,7 +12,7 @@ import type { Lockstep } from './time';
  * the run at t6018 and t6022, they ran on; hit standing at t6028, they struck back at t6029. Hit on the very tick of
  * the last step, as six times in that recording, they did not answer that hit. Lost City 377's auto_retaliate.rs2
  * agrees (`busy2 = false`), for NPCs and players alike. One held where they stand loses the walk, and whatever they were
- * walking to, and hits back.
+ * walking to but a fight, and hits back.
  */
 
 const HEALTHY = { attack: 60, strength: 60, defence: 60, hitpoints: 99 };
@@ -109,18 +109,20 @@ describe('a player struck by an NPC', () => {
         expect([me.position.x, me.position.y]).toEqual([TO.x - 5, TO.y]);
     });
 
-    it('is told they cannot reach someone they attack while held, and does not set off once free', async () => {
+    it('is told why, every tick, when they attack someone out of reach while held, and goes for them once free', async () => {
         await standAt(me, time, { x: 3248, y: 3286 });
         const said = async () => (await player.look(1)).chat.map(line => line.text);
         const ref = (await player.look(4)).entities.find(entity => entity.type === 'npc' && entity.index === goblin.worldIndex)!.ref;
         me.freeze(6);
         await player.click(ref, 'Attack');
         await time.advance(3);
-        expect((await said()).slice(-2)).toEqual(['A magical force stops you from moving.', "I can't reach that!"]);
-        expect(fightsBack()).toBe(false);
+        const lines = (await said()).slice(-2);
+        expect(lines).toEqual(['A magical force stops you from moving.', 'A magical force stops you from moving.']);
+        expect([me.position.x, me.position.y]).toEqual([3248, 3286]);
+        expect(fightsBack()).toBe(true);
         await time.advance(8);
         expect(me.isFrozen()).toBe(false);
-        expect([me.position.x, me.position.y]).toEqual([3248, 3286]);
+        expect(me.position.x).toBeGreaterThan(3248);
     });
 
     it('gets away from an ogre that strikes them on the way, with one click', async () => {

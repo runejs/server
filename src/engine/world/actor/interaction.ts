@@ -439,20 +439,38 @@ export class Interaction {
     }
 
     /**
-     * A player held where they stand who still has a way to go is told so, and loses the walk and what they were
-     * walking to; they do not set off once free (Lost City 377: the walktrigger `pvp_frozen`, then processInteraction
-     * giving up on the spot). Following ends without a word. An NPC keeps its target until it can move again.
+     * A player held where they stand who still has a way to go is told so, by what they clicked. A fight is kept: the line
+     * comes once a tick, never "I can't reach that!", and they go on with it by themselves once free. On film, a player held by
+     * the King Black Dragon clicks Attack twice (video 7nY0kuIooZk, 14 September 2006, 3:23); OSRS repeats it every tick, 128
+     * of 130, until the hold ends and they strike (cap1857 t98 to t106), and Lost City 377 keeps the target too. An item is
+     * given up: the line twice, then "I can't reach that!" (OSRS, 34 of 35). Following ends with the line. An NPC keeps its
+     * target until it can move again.
      */
+    // UNVERIFIED (CW-52): scenery, and an NPC or a player clicked for anything but a fight, are answered as an item is: no
+    // recording has one clicked while held. A recording of it would settle it.
     private stopIfHeld(current: ActiveInteraction): void {
         if (!isPlayer(this.actor) || !this.actor.isFrozen() || !this.actor.walkingQueue.moving()) {
             return;
         }
-        this.actor.sendMessage(this.actor.frozenLine);
         this.actor.walkingQueue.clear();
+        this.actor.sendMessage(this.actor.frozenLine);
         if (current.pursuit === 'follow') {
             this.cancel();
-        } else {
+        } else if (!current.repeat) {
+            this.actor.sendMessage(this.actor.frozenLine);
             this.giveUp();
+        }
+    }
+
+    /**
+     * The actor is held where they stand: what a player was on their way to is let go of without a word, as OSRS shows of one
+     * running to an item (cap91); a fight is kept, and so is what they are already beside.
+     */
+    public hold(): void {
+        const { current } = this;
+        if (current && !current.repeat && isPlayer(this.actor) && !this.withinReach()) {
+            this.cancel();
+            current.lost?.();
         }
     }
 

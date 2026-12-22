@@ -319,6 +319,7 @@ export abstract class Actor {
         this.frozenUntil = this.tickQueue.currentTick + ticks;
         this.frozenLine = line;
         this.walkingQueue.clear();
+        this.interaction.hold();
     }
 
     /** What a player held by the last freeze is told when they try to walk. */
