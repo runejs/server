@@ -813,6 +813,10 @@
             "wikiId": "Bronze_bolts",
             "poison": {
                 "damage": 5
+            },
+            "projectile": {
+                "launch": 28,
+                "travel": 27
             }
         }
     },
@@ -885,6 +889,10 @@
             "wikiId": "Bronze_bolts",
             "poison": {
                 "damage": 6
+            },
+            "projectile": {
+                "launch": 28,
+                "travel": 27
             }
         }
     },
