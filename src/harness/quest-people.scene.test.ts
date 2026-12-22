@@ -203,23 +203,26 @@ describe('the quest people at every stage', () => {
         '$quest: $person',
         async ({ quest, person, stages }) => {
             expect(findNpc(person)).toBeTruthy();
-            const npc = await scene.world.spawnNpc(person, new Position(PERSON.x, PERSON.y, 0), 'SOUTH', 0, null, { respawn: false });
             const wrong: string[] = [];
-            try {
-                for (const stage of stages) {
-                    setStage(quest, stage);
+            for (const stage of stages) {
+                setStage(quest, stage);
+                // Someone new each time: the Weaponsmaster attacks a player who is no Phoenix, and would not stop to talk
+                const npc = await scene.world.spawnNpc(person, new Position(PERSON.x, PERSON.y, 0), 'SOUTH', 0, null, { respawn: false });
+                server().skills.setHitpoints(server().skills.hitpoints.levelForExp);
+                try {
                     const { said, ended } = await talkAt(npc);
                     if (process.env.QUEST_TALKS) {
                         appendFileSync(process.env.QUEST_TALKS, `## ${quest} ${stage}: ${person}\n${said.join('\n')}\n\n`);
                     }
                     if (said.length === 0) wrong.push(`${stage}: says nothing`);
                     if (said.some(line => line.includes('Nothing interesting happens'))) wrong.push(`${stage}: nothing interesting`);
+                    if (said.some(line => line.includes('you are dead'))) wrong.push(`${stage}: the player died`);
                     if (!ended) wrong.push(`${stage}: never ends`);
+                } finally {
+                    scene.world.deregisterNpc(npc);
                 }
-            } finally {
-                scene.world.deregisterNpc(npc);
-                setStage(quest, 0);
             }
+            setStage(quest, 0);
             expect(wrong).toEqual([]);
         },
         900_000,
