@@ -1328,7 +1328,14 @@ export class Player extends Actor {
         missingRequirements.push(
             ...Object.entries(requirements.skills || {})
                 .filter(([skill, level]) => !this.skills.hasLevel(skill as SkillName, level))
-                .map(([skill, level]) => `You need to be at least level ${level} ${skill} to equip this item.`),
+                // OSRS's line, recorded for Slayer items ("You need a Slayer level of 60 to use that item.", r227 #75): a
+                // capture outranks LC 377's two lines ("You are not a high enough level to use this item." / "You need to
+                // have an attack level of 40."), which are 2004's. Whether 2006 already had the one-line form, and how it
+                // read with two requirements, are needs-source rows (plans/server/review/needs-source.md)
+                .map(([skill, level]) => {
+                    const name = skill.charAt(0).toUpperCase() + skill.slice(1);
+                    return `You need ${/^[AEIOU]/.test(name) ? 'an' : 'a'} ${name} level of ${level} to use that item.`;
+                }),
             ...Object.entries(requirements.quests || {})
                 .filter(([quest, stage]) => !this.hasQuestRequirement(quest, stage))
                 .map(
