@@ -1,5 +1,6 @@
 {
     "rs:rogues_purse": {
+        "tradable": false,
         "cache": {
             "name": "Rogue's purse",
             "value": 5,
@@ -14,6 +15,7 @@
         }
     },
     "rs:snake_weed": {
+        "tradable": false,
         "cache": {
             "name": "Snake weed",
             "value": 5,

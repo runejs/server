@@ -1,5 +1,6 @@
 {
     "rs:arrow_shaft": {
+        "tradable": true,
         "cache": {
             "name": "Arrow shaft",
             "value": 1,
@@ -34,6 +35,7 @@
         }
     },
     "rs:broad_arrow": {
+        "tradable": false,
         "cache": {
             "name": "Broad arrows",
             "model": {

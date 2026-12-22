@@ -390,6 +390,7 @@
         }
     },
     "rs:logs:2511": {
+        "tradable": false,
         "cache": {
             "name": "Logs",
             "value": 4,
@@ -410,6 +411,7 @@
         }
     },
     "rs:box_of_delights": {
+        "tradable": false,
         "cache": {
             "name": "Box of delights",
             "value": 1,
@@ -435,6 +437,7 @@
         }
     },
     "rs:dragon_chainbody": {
+        "tradable": false,
         "cache": {
             "name": "Dragon chainbody",
             "value": 6,
@@ -697,6 +700,7 @@
         }
     },
     "rs:lamp": {
+        "tradable": false,
         "cache": {
             "name": "Lamp",
             "inventory_options": [
@@ -717,6 +721,7 @@
         }
     },
     "rs:orb_of_light:2529": {
+        "tradable": false,
         "cache": {
             "name": "Orb of light",
             "value": 1,
@@ -1565,6 +1570,7 @@
         }
     },
     "rs:sextant": {
+        "tradable": false,
         "cache": {
             "name": "Sextant",
             "value": 50,
@@ -1587,6 +1593,7 @@
         }
     },
     "rs:watch": {
+        "tradable": false,
         "cache": {
             "name": "Watch",
             "value": 100,
@@ -1601,6 +1608,7 @@
         }
     },
     "rs:chart": {
+        "tradable": false,
         "cache": {
             "name": "Chart",
             "value": 2,
@@ -4239,6 +4247,7 @@
         }
     },
     "rs:clue_scroll": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4260,6 +4269,7 @@
         }
     },
     "rs:clue_scroll:2678": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4281,6 +4291,7 @@
         }
     },
     "rs:clue_scroll:2679": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4302,6 +4313,7 @@
         }
     },
     "rs:clue_scroll:2680": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4323,6 +4335,7 @@
         }
     },
     "rs:clue_scroll:2681": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4344,6 +4357,7 @@
         }
     },
     "rs:clue_scroll:2682": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4365,6 +4379,7 @@
         }
     },
     "rs:clue_scroll:2683": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4386,6 +4401,7 @@
         }
     },
     "rs:clue_scroll:2684": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4407,6 +4423,7 @@
         }
     },
     "rs:clue_scroll:2685": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4428,6 +4445,7 @@
         }
     },
     "rs:clue_scroll:2686": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4449,6 +4467,7 @@
         }
     },
     "rs:clue_scroll:2687": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4470,6 +4489,7 @@
         }
     },
     "rs:clue_scroll:2688": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4491,6 +4511,7 @@
         }
     },
     "rs:clue_scroll:2689": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4512,6 +4533,7 @@
         }
     },
     "rs:clue_scroll:2690": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4533,6 +4555,7 @@
         }
     },
     "rs:clue_scroll:2691": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4554,6 +4577,7 @@
         }
     },
     "rs:clue_scroll:2692": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4575,6 +4599,7 @@
         }
     },
     "rs:clue_scroll:2693": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4596,6 +4621,7 @@
         }
     },
     "rs:clue_scroll:2694": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4617,6 +4643,7 @@
         }
     },
     "rs:clue_scroll:2695": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4638,6 +4665,7 @@
         }
     },
     "rs:clue_scroll:2696": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4659,6 +4687,7 @@
         }
     },
     "rs:clue_scroll:2697": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4680,6 +4709,7 @@
         }
     },
     "rs:clue_scroll:2698": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4701,6 +4731,7 @@
         }
     },
     "rs:clue_scroll:2699": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4722,6 +4753,7 @@
         }
     },
     "rs:clue_scroll:2700": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4743,6 +4775,7 @@
         }
     },
     "rs:clue_scroll:2701": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4764,6 +4797,7 @@
         }
     },
     "rs:clue_scroll:2702": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4785,6 +4819,7 @@
         }
     },
     "rs:clue_scroll:2703": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4806,6 +4841,7 @@
         }
     },
     "rs:clue_scroll:2704": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4827,6 +4863,7 @@
         }
     },
     "rs:clue_scroll:2705": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4848,6 +4885,7 @@
         }
     },
     "rs:clue_scroll:2706": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4869,6 +4907,7 @@
         }
     },
     "rs:clue_scroll:2707": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4890,6 +4929,7 @@
         }
     },
     "rs:clue_scroll:2708": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4911,6 +4951,7 @@
         }
     },
     "rs:clue_scroll:2709": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4932,6 +4973,7 @@
         }
     },
     "rs:clue_scroll:2710": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4953,6 +4995,7 @@
         }
     },
     "rs:clue_scroll:2711": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4974,6 +5017,7 @@
         }
     },
     "rs:clue_scroll:2712": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -4995,6 +5039,7 @@
         }
     },
     "rs:clue_scroll:2713": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -5016,6 +5061,7 @@
         }
     },
     "rs:casket:2714": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -5038,6 +5084,7 @@
         }
     },
     "rs:casket:2715": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -5061,6 +5108,7 @@
         }
     },
     "rs:clue_scroll:2716": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -5082,6 +5130,7 @@
         }
     },
     "rs:casket:2717": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -5104,6 +5153,7 @@
         }
     },
     "rs:casket:2718": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -5127,6 +5177,7 @@
         }
     },
     "rs:clue_scroll:2719": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -5148,6 +5199,7 @@
         }
     },
     "rs:casket:2720": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -5170,6 +5222,7 @@
         }
     },
     "rs:casket:2721": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -5193,6 +5246,7 @@
         }
     },
     "rs:clue_scroll:2722": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -5214,6 +5268,7 @@
         }
     },
     "rs:clue_scroll:2723": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -5235,6 +5290,7 @@
         }
     },
     "rs:casket:2724": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -5257,6 +5313,7 @@
         }
     },
     "rs:clue_scroll:2725": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -5278,6 +5335,7 @@
         }
     },
     "rs:casket:2726": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -5300,6 +5358,7 @@
         }
     },
     "rs:clue_scroll:2727": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -5321,6 +5380,7 @@
         }
     },
     "rs:casket:2728": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -5343,6 +5403,7 @@
         }
     },
     "rs:clue_scroll:2729": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -5364,6 +5425,7 @@
         }
     },
     "rs:casket:2730": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -5386,6 +5448,7 @@
         }
     },
     "rs:clue_scroll:2731": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -5407,6 +5470,7 @@
         }
     },
     "rs:casket:2732": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -5429,6 +5493,7 @@
         }
     },
     "rs:clue_scroll:2733": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -5450,6 +5515,7 @@
         }
     },
     "rs:casket:2734": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -5472,6 +5538,7 @@
         }
     },
     "rs:clue_scroll:2735": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -5493,6 +5560,7 @@
         }
     },
     "rs:casket:2736": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -5515,6 +5583,7 @@
         }
     },
     "rs:clue_scroll:2737": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -5536,6 +5605,7 @@
         }
     },
     "rs:casket:2738": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -5558,6 +5628,7 @@
         }
     },
     "rs:clue_scroll:2739": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -5579,6 +5650,7 @@
         }
     },
     "rs:casket:2740": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -5601,6 +5673,7 @@
         }
     },
     "rs:clue_scroll:2741": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -5622,6 +5695,7 @@
         }
     },
     "rs:casket:2742": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -5644,6 +5718,7 @@
         }
     },
     "rs:clue_scroll:2743": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -5665,6 +5740,7 @@
         }
     },
     "rs:casket:2744": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -5687,6 +5763,7 @@
         }
     },
     "rs:clue_scroll:2745": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -5708,6 +5785,7 @@
         }
     },
     "rs:casket:2746": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -5730,6 +5808,7 @@
         }
     },
     "rs:clue_scroll:2747": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -5751,6 +5830,7 @@
         }
     },
     "rs:casket:2748": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -5773,6 +5853,7 @@
         }
     },
     "rs:sliding_piece": {
+        "tradable": false,
         "cache": {
             "name": "Sliding piece",
             "members": true,
@@ -5793,6 +5874,7 @@
         }
     },
     "rs:sliding_piece:2750": {
+        "tradable": false,
         "cache": {
             "name": "Sliding piece",
             "members": true,
@@ -5813,6 +5895,7 @@
         }
     },
     "rs:sliding_piece:2751": {
+        "tradable": false,
         "cache": {
             "name": "Sliding piece",
             "members": true,
@@ -5833,6 +5916,7 @@
         }
     },
     "rs:sliding_piece:2752": {
+        "tradable": false,
         "cache": {
             "name": "Sliding piece",
             "members": true,
@@ -5853,6 +5937,7 @@
         }
     },
     "rs:sliding_piece:2753": {
+        "tradable": false,
         "cache": {
             "name": "Sliding piece",
             "members": true,
@@ -5873,6 +5958,7 @@
         }
     },
     "rs:sliding_piece:2754": {
+        "tradable": false,
         "cache": {
             "name": "Sliding piece",
             "members": true,
@@ -5893,6 +5979,7 @@
         }
     },
     "rs:sliding_piece:2755": {
+        "tradable": false,
         "cache": {
             "name": "Sliding piece",
             "members": true,
@@ -5913,6 +6000,7 @@
         }
     },
     "rs:sliding_piece:2756": {
+        "tradable": false,
         "cache": {
             "name": "Sliding piece",
             "members": true,
@@ -5933,6 +6021,7 @@
         }
     },
     "rs:sliding_piece:2757": {
+        "tradable": false,
         "cache": {
             "name": "Sliding piece",
             "members": true,
@@ -5953,6 +6042,7 @@
         }
     },
     "rs:sliding_piece:2758": {
+        "tradable": false,
         "cache": {
             "name": "Sliding piece",
             "members": true,
@@ -5973,6 +6063,7 @@
         }
     },
     "rs:sliding_piece:2759": {
+        "tradable": false,
         "cache": {
             "name": "Sliding piece",
             "members": true,
@@ -5993,6 +6084,7 @@
         }
     },
     "rs:sliding_piece:2760": {
+        "tradable": false,
         "cache": {
             "name": "Sliding piece",
             "members": true,
@@ -6013,6 +6105,7 @@
         }
     },
     "rs:sliding_piece:2761": {
+        "tradable": false,
         "cache": {
             "name": "Sliding piece",
             "members": true,
@@ -6033,6 +6126,7 @@
         }
     },
     "rs:sliding_piece:2762": {
+        "tradable": false,
         "cache": {
             "name": "Sliding piece",
             "members": true,
@@ -6053,6 +6147,7 @@
         }
     },
     "rs:sliding_piece:2763": {
+        "tradable": false,
         "cache": {
             "name": "Sliding piece",
             "members": true,
@@ -6073,6 +6168,7 @@
         }
     },
     "rs:sliding_piece:2764": {
+        "tradable": false,
         "cache": {
             "name": "Sliding piece",
             "members": true,
@@ -6093,6 +6189,7 @@
         }
     },
     "rs:sliding_piece:2765": {
+        "tradable": false,
         "cache": {
             "name": "Sliding piece",
             "members": true,
@@ -6113,6 +6210,7 @@
         }
     },
     "rs:sliding_piece:2766": {
+        "tradable": false,
         "cache": {
             "name": "Sliding piece",
             "members": true,
@@ -6133,6 +6231,7 @@
         }
     },
     "rs:sliding_piece:2767": {
+        "tradable": false,
         "cache": {
             "name": "Sliding piece",
             "members": true,
@@ -6153,6 +6252,7 @@
         }
     },
     "rs:sliding_piece:2768": {
+        "tradable": false,
         "cache": {
             "name": "Sliding piece",
             "members": true,
@@ -6173,6 +6273,7 @@
         }
     },
     "rs:sliding_piece:2769": {
+        "tradable": false,
         "cache": {
             "name": "Sliding piece",
             "members": true,
@@ -6193,6 +6294,7 @@
         }
     },
     "rs:sliding_piece:2770": {
+        "tradable": false,
         "cache": {
             "name": "Sliding piece",
             "members": true,
@@ -6213,6 +6315,7 @@
         }
     },
     "rs:sliding_piece:2771": {
+        "tradable": false,
         "cache": {
             "name": "Sliding piece",
             "members": true,
@@ -6233,6 +6336,7 @@
         }
     },
     "rs:sliding_piece:2772": {
+        "tradable": false,
         "cache": {
             "name": "Sliding piece",
             "members": true,
@@ -6253,6 +6357,7 @@
         }
     },
     "rs:clue_scroll:2773": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -6274,6 +6379,7 @@
         }
     },
     "rs:clue_scroll:2774": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -6295,6 +6401,7 @@
         }
     },
     "rs:casket:2775": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -6317,6 +6424,7 @@
         }
     },
     "rs:clue_scroll:2776": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -6338,6 +6446,7 @@
         }
     },
     "rs:casket:2777": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -6360,6 +6469,7 @@
         }
     },
     "rs:clue_scroll:2778": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -6381,6 +6491,7 @@
         }
     },
     "rs:casket:2779": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -6403,6 +6514,7 @@
         }
     },
     "rs:clue_scroll:2780": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -6424,6 +6536,7 @@
         }
     },
     "rs:casket:2781": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -6446,6 +6559,7 @@
         }
     },
     "rs:clue_scroll:2782": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -6467,6 +6581,7 @@
         }
     },
     "rs:clue_scroll:2783": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -6488,6 +6603,7 @@
         }
     },
     "rs:casket:2784": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -6510,6 +6626,7 @@
         }
     },
     "rs:clue_scroll:2785": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -6531,6 +6648,7 @@
         }
     },
     "rs:clue_scroll:2786": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -6552,6 +6670,7 @@
         }
     },
     "rs:casket:2787": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -6574,6 +6693,7 @@
         }
     },
     "rs:clue_scroll:2788": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -6595,6 +6715,7 @@
         }
     },
     "rs:casket:2789": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -6617,6 +6738,7 @@
         }
     },
     "rs:clue_scroll:2790": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -6638,6 +6760,7 @@
         }
     },
     "rs:casket:2791": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -6660,6 +6783,7 @@
         }
     },
     "rs:clue_scroll:2792": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -6681,6 +6805,7 @@
         }
     },
     "rs:clue_scroll:2793": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -6702,6 +6827,7 @@
         }
     },
     "rs:clue_scroll:2794": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -6723,6 +6849,7 @@
         }
     },
     "rs:puzzle_box": {
+        "tradable": false,
         "cache": {
             "name": "Puzzle box",
             "value": 100,
@@ -6744,6 +6871,7 @@
         }
     },
     "rs:clue_scroll:2796": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -6765,6 +6893,7 @@
         }
     },
     "rs:clue_scroll:2797": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -6786,6 +6915,7 @@
         }
     },
     "rs:puzzle_box:2798": {
+        "tradable": false,
         "cache": {
             "name": "Puzzle box",
             "value": 100,
@@ -6807,6 +6937,7 @@
         }
     },
     "rs:clue_scroll:2799": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -6828,6 +6959,7 @@
         }
     },
     "rs:puzzle_box:2800": {
+        "tradable": false,
         "cache": {
             "name": "Puzzle box",
             "value": 100,
@@ -6849,6 +6981,7 @@
         }
     },
     "rs:clue_scroll:2801": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -6870,6 +7003,7 @@
         }
     },
     "rs:casket:2802": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -6892,6 +7026,7 @@
         }
     },
     "rs:clue_scroll:2803": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -6913,6 +7048,7 @@
         }
     },
     "rs:casket:2804": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -6935,6 +7071,7 @@
         }
     },
     "rs:clue_scroll:2805": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -6956,6 +7093,7 @@
         }
     },
     "rs:casket:2806": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -6978,6 +7116,7 @@
         }
     },
     "rs:clue_scroll:2807": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -6999,6 +7138,7 @@
         }
     },
     "rs:casket:2808": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -7021,6 +7161,7 @@
         }
     },
     "rs:clue_scroll:2809": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -7042,6 +7183,7 @@
         }
     },
     "rs:casket:2810": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -7064,6 +7206,7 @@
         }
     },
     "rs:clue_scroll:2811": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -7085,6 +7228,7 @@
         }
     },
     "rs:casket:2812": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -7107,6 +7251,7 @@
         }
     },
     "rs:clue_scroll:2813": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -7128,6 +7273,7 @@
         }
     },
     "rs:casket:2814": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -7150,6 +7296,7 @@
         }
     },
     "rs:clue_scroll:2815": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -7171,6 +7318,7 @@
         }
     },
     "rs:casket:2816": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -7193,6 +7341,7 @@
         }
     },
     "rs:clue_scroll:2817": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -7214,6 +7363,7 @@
         }
     },
     "rs:casket:2818": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -7236,6 +7386,7 @@
         }
     },
     "rs:clue_scroll:2819": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -7257,6 +7408,7 @@
         }
     },
     "rs:casket:2820": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -7279,6 +7431,7 @@
         }
     },
     "rs:clue_scroll:2821": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -7300,6 +7453,7 @@
         }
     },
     "rs:casket:2822": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -7322,6 +7476,7 @@
         }
     },
     "rs:clue_scroll:2823": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -7343,6 +7498,7 @@
         }
     },
     "rs:casket:2824": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -7365,6 +7521,7 @@
         }
     },
     "rs:clue_scroll:2825": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -7386,6 +7543,7 @@
         }
     },
     "rs:casket:2826": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -7408,6 +7566,7 @@
         }
     },
     "rs:clue_scroll:2827": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -7429,6 +7588,7 @@
         }
     },
     "rs:casket:2828": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -7451,6 +7611,7 @@
         }
     },
     "rs:clue_scroll:2829": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -7472,6 +7633,7 @@
         }
     },
     "rs:casket:2830": {
+        "tradable": false,
         "cache": {
             "name": "Casket",
             "value": 50,
@@ -7494,6 +7656,7 @@
         }
     },
     "rs:clue_scroll:2831": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -7515,6 +7678,7 @@
         }
     },
     "rs:key:2832": {
+        "tradable": false,
         "cache": {
             "name": "Key",
             "value": 1,
@@ -7530,6 +7694,7 @@
         }
     },
     "rs:clue_scroll:2833": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -7551,6 +7716,7 @@
         }
     },
     "rs:key:2834": {
+        "tradable": false,
         "cache": {
             "name": "Key",
             "value": 1,
@@ -7566,6 +7732,7 @@
         }
     },
     "rs:clue_scroll:2835": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -7587,6 +7754,7 @@
         }
     },
     "rs:key:2836": {
+        "tradable": false,
         "cache": {
             "name": "Key",
             "value": 1,
@@ -7602,6 +7770,7 @@
         }
     },
     "rs:clue_scroll:2837": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -7623,6 +7792,7 @@
         }
     },
     "rs:key:2838": {
+        "tradable": false,
         "cache": {
             "name": "Key",
             "value": 1,
@@ -7638,6 +7808,7 @@
         }
     },
     "rs:clue_scroll:2839": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -7659,6 +7830,7 @@
         }
     },
     "rs:key:2840": {
+        "tradable": false,
         "cache": {
             "name": "Key",
             "value": 1,
@@ -7674,6 +7846,7 @@
         }
     },
     "rs:clue_scroll:2841": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -7695,6 +7868,7 @@
         }
     },
     "rs:challenge_scroll": {
+        "tradable": false,
         "cache": {
             "name": "Challenge scroll",
             "value": 1,
@@ -7716,6 +7890,7 @@
         }
     },
     "rs:clue_scroll:2843": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -7737,6 +7912,7 @@
         }
     },
     "rs:challenge_scroll:2844": {
+        "tradable": false,
         "cache": {
             "name": "Challenge scroll",
             "value": 1,
@@ -7758,6 +7934,7 @@
         }
     },
     "rs:clue_scroll:2845": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -7779,6 +7956,7 @@
         }
     },
     "rs:challenge_scroll:2846": {
+        "tradable": false,
         "cache": {
             "name": "Challenge scroll",
             "value": 1,
@@ -7800,6 +7978,7 @@
         }
     },
     "rs:clue_scroll:2847": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -7821,6 +8000,7 @@
         }
     },
     "rs:clue_scroll:2848": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -7842,6 +8022,7 @@
         }
     },
     "rs:clue_scroll:2849": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -7863,6 +8044,7 @@
         }
     },
     "rs:challenge_scroll:2850": {
+        "tradable": false,
         "cache": {
             "name": "Challenge scroll",
             "value": 1,
@@ -7884,6 +8066,7 @@
         }
     },
     "rs:clue_scroll:2851": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -7905,6 +8088,7 @@
         }
     },
     "rs:challenge_scroll:2852": {
+        "tradable": false,
         "cache": {
             "name": "Challenge scroll",
             "value": 1,
@@ -7926,6 +8110,7 @@
         }
     },
     "rs:clue_scroll:2853": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -7947,6 +8132,7 @@
         }
     },
     "rs:challenge_scroll:2854": {
+        "tradable": false,
         "cache": {
             "name": "Challenge scroll",
             "value": 1,
@@ -7968,6 +8154,7 @@
         }
     },
     "rs:clue_scroll:2855": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -7989,6 +8176,7 @@
         }
     },
     "rs:clue_scroll:2856": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -8010,6 +8198,7 @@
         }
     },
     "rs:clue_scroll:2857": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -8031,6 +8220,7 @@
         }
     },
     "rs:clue_scroll:2858": {
+        "tradable": false,
         "cache": {
             "name": "Clue scroll",
             "value": 1,
@@ -8052,6 +8242,7 @@
         }
     },
     "rs:wolfbone_arrowtips": {
+        "tradable": true,
         "cache": {
             "name": "Wolfbone arrowtips",
             "value": 3,
@@ -8082,6 +8273,7 @@
         }
     },
     "rs:ogre_arrow_shaft": {
+        "tradable": true,
         "cache": {
             "name": "Ogre arrow shaft",
             "value": 1,
@@ -8122,6 +8314,7 @@
         }
     },
     "rs:flighted_ogre_arrow": {
+        "tradable": true,
         "cache": {
             "name": "Flighted ogre arrow",
             "value": 1,
@@ -8288,6 +8481,7 @@
         }
     },
     "rs:ogre_bellows": {
+        "tradable": false,
         "cache": {
             "name": "Ogre bellows",
             "members": true,
@@ -8301,6 +8495,7 @@
         }
     },
     "rs:ogre_bellows_3": {
+        "tradable": false,
         "cache": {
             "name": "Ogre bellows (3)",
             "members": true,
@@ -8320,6 +8515,7 @@
         }
     },
     "rs:ogre_bellows_2": {
+        "tradable": false,
         "cache": {
             "name": "Ogre bellows (2)",
             "members": true,
@@ -8339,6 +8535,7 @@
         }
     },
     "rs:ogre_bellows_1": {
+        "tradable": false,
         "cache": {
             "name": "Ogre bellows (1)",
             "members": true,
@@ -8358,6 +8555,7 @@
         }
     },
     "rs:bloated_toad": {
+        "tradable": false,
         "cache": {
             "name": "Bloated toad",
             "members": true,
@@ -8420,6 +8618,7 @@
         }
     },
     "rs:seasoned_chompy": {
+        "tradable": false,
         "cache": {
             "name": "Seasoned chompy",
             "value": 10,
@@ -8452,6 +8651,7 @@
         }
     },
     "rs:whoopsie:2885": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -8477,6 +8677,7 @@
         }
     },
     "rs:battered_book": {
+        "tradable": false,
         "cache": {
             "name": "Battered book",
             "value": 10,
@@ -8522,6 +8723,7 @@
         }
     },
     "rs:battered_key": {
+        "tradable": false,
         "cache": {
             "name": "Battered key",
             "value": 1,
@@ -8537,6 +8739,7 @@
         }
     },
     "rs:a_stone_bowl": {
+        "tradable": false,
         "cache": {
             "name": "A stone bowl",
             "value": 1,
@@ -8575,6 +8778,7 @@
         }
     },
     "rs:a_stone_bowl:2889": {
+        "tradable": false,
         "cache": {
             "name": "A stone bowl",
             "value": 1,
@@ -8684,6 +8888,7 @@
         }
     },
     "rs:elemental_ore": {
+        "tradable": false,
         "cache": {
             "name": "Elemental ore",
             "value": 5,
@@ -8705,6 +8910,7 @@
         }
     },
     "rs:elemental_metal": {
+        "tradable": false,
         "cache": {
             "name": "Elemental metal",
             "value": 8,
@@ -10011,6 +10217,7 @@
         }
     },
     "rs:golden_key": {
+        "tradable": false,
         "cache": {
             "name": "Golden key",
             "value": 300,
@@ -10032,6 +10239,7 @@
         }
     },
     "rs:iron_key": {
+        "tradable": false,
         "cache": {
             "name": "Iron key",
             "value": 2,
@@ -10053,6 +10261,7 @@
         }
     },
     "rs:golden_tinderbox": {
+        "tradable": false,
         "cache": {
             "name": "Golden tinderbox",
             "value": 300,
@@ -10088,6 +10297,7 @@
         }
     },
     "rs:golden_candle": {
+        "tradable": false,
         "cache": {
             "name": "Golden candle",
             "value": 300,
@@ -10108,6 +10318,7 @@
         }
     },
     "rs:golden_pot": {
+        "tradable": false,
         "cache": {
             "name": "Golden pot",
             "value": 300,
@@ -10145,6 +10356,7 @@
         }
     },
     "rs:golden_hammer": {
+        "tradable": false,
         "cache": {
             "name": "Golden hammer",
             "value": 300,
@@ -10184,6 +10396,7 @@
         }
     },
     "rs:golden_feather": {
+        "tradable": false,
         "cache": {
             "name": "Golden feather",
             "value": 300,
@@ -10205,6 +10418,7 @@
         }
     },
     "rs:golden_needle": {
+        "tradable": false,
         "cache": {
             "name": "Golden needle",
             "value": 300,
@@ -10310,6 +10524,7 @@
         "___animations": "not yet watched"
     },
     "rs:bucket_of_water:2953": {
+        "tradable": false,
         "cache": {
             "name": "Bucket of water",
             "value": 6,
@@ -10324,6 +10539,7 @@
         }
     },
     "rs:bucket_of_water:2954": {
+        "tradable": false,
         "cache": {
             "name": "Bucket of water",
             "value": 6,
@@ -10338,6 +10554,7 @@
         }
     },
     "rs:druid_pouch": {
+        "tradable": false,
         "cache": {
             "name": "Druid pouch",
             "value": 5,
@@ -10370,6 +10587,7 @@
         }
     },
     "rs:druid_pouch:2958": {
+        "tradable": false,
         "cache": {
             "name": "Druid pouch",
             "value": 5,
@@ -10623,6 +10841,7 @@
         }
     },
     "rs:mirror": {
+        "tradable": false,
         "cache": {
             "name": "Mirror",
             "members": true,
@@ -10635,6 +10854,7 @@
         }
     },
     "rs:journal": {
+        "tradable": false,
         "cache": {
             "name": "Journal",
             "members": true,
@@ -10666,6 +10886,7 @@
         }
     },
     "rs:druidic_spell": {
+        "tradable": false,
         "cache": {
             "name": "Druidic spell",
             "members": true,
@@ -10725,6 +10946,7 @@
         }
     },
     "rs:a_used_spell": {
+        "tradable": false,
         "cache": {
             "name": "A used spell",
             "members": true,
@@ -12040,6 +12262,7 @@
         }
     },
     "rs:agility_arena_ticket": {
+        "tradable": false,
         "cache": {
             "name": "Agility arena ticket",
             "value": 1,
