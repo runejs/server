@@ -13,6 +13,11 @@ const CLIMBS = [
     { where: 'Crafting Guild, down', id: 9584, at: [2932, 3282, 1], from: [2933, 3282, 1], option: 'Climb-down', to: [2932, 3281, 0] },
     { where: 'Port Sarim, down', id: 9584, at: [3024, 3261, 1], from: [3025, 3261, 1], option: 'Climb-down', to: [3025, 3261, 0] },
     { where: 'Port Sarim, down (south)', id: 9584, at: [3026, 3248, 1], from: [3025, 3248, 1], option: 'Climb-down', to: [3025, 3248, 0] },
+    { where: "Draynor's copy, up", id: 7057, at: [2130, 4915, 0], from: [2129, 4915, 0], option: 'Climb-up', to: [2133, 4915, 1] },
+    { where: "Draynor's copy, down", id: 7056, at: [2131, 4915, 1], from: [2133, 4915, 1], option: 'Climb-down', to: [2129, 4915, 0] },
+    { where: 'square 44_79, up', id: 1722, at: [2841, 5093, 0], from: [2841, 5092, 0], option: 'Climb-up', to: [2841, 5096, 1] },
+    { where: 'square 44_79, down', id: 1723, at: [2841, 5094, 1], from: [2841, 5096, 1], option: 'Climb-down', to: [2841, 5092, 0] },
+    { where: "the lighthouse's copy, up", id: 4568, at: [2442, 4600, 0], from: [2442, 4602, 0], option: 'Climb-up', to: [2441, 4601, 1] },
 ] as const;
 
 describe('staircases landed from Lost City 377', () => {

@@ -3,7 +3,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { createCombatActor } from '../core/_testing';
 import { combatStateOf, hitpointsOf } from '../core/combat-state';
-import { REDEMPTION_GRAPHIC, RETRIBUTION_GRAPHIC, redeem, retribute, smite } from './overheads';
+import { REDEMPTION_GRAPHIC, REDEMPTION_SOUND, RETRIBUTION_GRAPHIC, redeem, retribute, smite } from './overheads';
 import { prayerStateOf } from './prayers';
 
 jest.mock('../core/hits', () => ({ queueHit: jest.fn() }));
@@ -57,6 +57,7 @@ describe('Redemption', () => {
         expect(player.skills.prayer.level).toBe(0);
         expect(prayerStateOf(player).active.size).toBe(0);
         expect(player.playGraphics).toHaveBeenCalledWith({ id: REDEMPTION_GRAPHIC, delay: 0, height: 0 });
+        expect(player.playSound).toHaveBeenCalledWith(REDEMPTION_SOUND);
     });
 
     it('waits while the hitpoints are a tenth or more, and cannot save the dead', () => {
