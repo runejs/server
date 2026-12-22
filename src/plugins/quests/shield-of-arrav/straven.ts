@@ -1,12 +1,13 @@
 import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.action';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { takeItems } from '@plugins/travel/fare';
-import { gameId } from '@engine/config/item-keys';
-import { Phoenix, REPORT, WEAPON_STORE_KEY, carried, gangsOf, giveOrDrop, isBlackArm, isPhoenix, owns, setPhoenix } from './stages';
+import { Phoenix, REPORT, WEAPON_STORE_KEY, carried, gangsOf, isBlackArm, isPhoenix, owns, setPhoenix } from './stages';
 
 /**
  * Straven, one of the Phoenix Gang's leaders, at the door of their hideout under Varrock (the "VTAM Corporation"):
@@ -99,7 +100,7 @@ export const mission = (player: Player): DialogueTree => {
         execute(() => {
             setPhoenix(player, Phoenix.joined);
             takeItems(player, gameId(REPORT), 1);
-            giveOrDrop(player, WEAPON_STORE_KEY);
+            giveOrDrop(player, { itemId: gameId(WEAPON_STORE_KEY), amount: 1 });
         }),
         item => [WEAPON_STORE_KEY, `Straven hands you a key.`],
         straven => [Mood.neutral, `This key will give you access to our weapons supply depot round the front of this building.`],
@@ -119,7 +120,7 @@ const gangMember = (player: Player): DialogueTree => {
                 Mood.neutral,
                 `You really need to be more careful. We don't want that key falling into the wrong hands. Ah well... Have this spare. Don't lose THIS one.`,
             ],
-            execute(() => giveOrDrop(player, WEAPON_STORE_KEY)),
+            execute(() => giveOrDrop(player, { itemId: gameId(WEAPON_STORE_KEY), amount: 1 })),
             item => [WEAPON_STORE_KEY, `Straven hands you a key.`],
         ];
     }

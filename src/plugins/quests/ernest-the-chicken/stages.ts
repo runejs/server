@@ -1,5 +1,5 @@
-import type { PlayerQuest, QuestVarpValue, QuestVarps } from '@engine/config/quest-config';
 import { gameId } from '@engine/config/item-keys';
+import type { PlayerQuest, QuestVarpValue, QuestVarps } from '@engine/config/quest-config';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Position } from '@engine/world/position';
 
@@ -104,15 +104,4 @@ export const ernestVarps: QuestVarps = quest => {
         values.push({ varbit: DOOR_VARBIT + bit, value: doorOpens(door.id, levers) ? 1 : 0 });
     }
     return values;
-};
-
-/** How long an item that did not fit the inventory lies on the ground for its owner. */
-const DROPPED_TICKS = 300;
-
-/** Gives an item, or puts it on the ground at `where` for the player when the inventory is full (2009scape's). */
-export const giveOrDrop = (player: Player, itemKey: string, where: Position, amount = 1): void => {
-    const given = amount === 1 ? player.giveItem(itemKey) : player.giveItem({ itemId: gameId(itemKey), amount });
-    if (!given) {
-        player.instance.spawnWorldItem({ itemId: gameId(itemKey), amount }, where.copy(), { owner: player, expires: DROPPED_TICKS });
-    }
 };

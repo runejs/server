@@ -4,20 +4,10 @@ import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { takeItems } from '@plugins/travel/fare';
-import {
-    BLACK_ARM_HALF,
-    CERTIFICATE,
-    COINS,
-    PHOENIX_HALF,
-    carried,
-    completeQuest,
-    giveOrDrop,
-    isBlackArm,
-    isComplete,
-    isPhoenix,
-} from './stages';
+import { BLACK_ARM_HALF, CERTIFICATE, COINS, PHOENIX_HALF, carried, completeQuest, isBlackArm, isComplete, isPhoenix } from './stages';
 
 /**
  * King Roald in Varrock's palace: 377's king_roald.rs2. He pays half the old bounty for the shield, 600 coins, to each
@@ -109,5 +99,5 @@ export const certificateOnKingRoald: itemOnNpcActionHandler = async ({ player, n
 /** The reward on completion (377's queue): one certificate handed over, 600 coins. */
 export const payReward = (player: Player): void => {
     takeItems(player, gameId(CERTIFICATE), 1);
-    giveOrDrop(player, COINS, REWARD_COINS);
+    giveOrDrop(player, { itemId: gameId(COINS), amount: REWARD_COINS });
 };

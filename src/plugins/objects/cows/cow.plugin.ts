@@ -10,7 +10,7 @@ import { soundIds } from '@engine/world/config/sound-ids';
 import type { ObjectConfig } from '@runejs/filestore';
 
 function milkCow(details: { objectConfig: ObjectConfig; player: Player }): void {
-    const { player, objectConfig } = details;
+    const { player } = details;
     const emptyBucketItem = findItem(gameId('rs:bucket'));
     // TODO: `findItem` should probably throw this error internally.
     if (emptyBucketItem === null) {
@@ -22,7 +22,8 @@ function milkCow(details: { objectConfig: ObjectConfig; player: Player }): void 
         player.playSound(soundIds.milkCow);
         player.removeFirstItem(gameId('rs:bucket'));
         player.giveItem(gameId('rs:bucket_of_milk'));
-        player.sendMessage(`You milk the ${objectConfig.name} and receive some milk.`);
+        // Lost City 377's cow_milking.rs2: OSRS's and RuneScape Classic's
+        player.sendMessage('You milk the cow.');
     } else {
         const gilleGroats = findNpc('rs:gillie_groats');
         const gillieId = gilleGroats.gameId;

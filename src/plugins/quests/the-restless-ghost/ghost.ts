@@ -8,7 +8,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { Mood } from '@plugins/quests/mesanim';
-import { GHOST_APPEAR, GHOST_VANISH, GHOST_VANISH_CYCLES, WHIRLWIND, WHIRLWIND_CYCLES, ticksOf } from './animations';
+import { GHOST_APPEAR, GHOST_VANISH, GHOST_VANISH_CYCLES, ticksOf } from './animations';
 import { AMULET, QUEST_ID, SKULL, Stage, stageOf } from './stages';
 
 /**
@@ -31,11 +31,8 @@ const VIEW_SIDE = 15;
 const GHOST_TICKS = 100;
 const APPROACH_SOUND = 'rs:sound/rg_ghost_approach';
 
-/** Ghosts on their way to the River Lum: no longer there to be raised, and gone by the ending's own clock. */
-const released = new WeakSet<Npc>();
-
 const ghostNear = (at: Position): Npc | undefined =>
-    activeWorld.findNpcsByKey(GHOST).find(npc => npc.exists && !released.has(npc) && npc.position.withinInteractionDistance(at, 4));
+    activeWorld.findNpcsByKey(GHOST).find(npc => npc.exists && npc.position.withinInteractionDistance(at, 4));
 
 /** The ghost by its coffin, if it is out. */
 export const presentGhost = (): Npc | undefined => ghostNear(GHOST_AT);
@@ -43,12 +40,12 @@ export const presentGhost = (): Npc | undefined => ghostNear(GHOST_AT);
 /** After its while out the ghost vanishes (restless_ghost_vanish) and is gone once the animation has run. */
 const vanishLater = async (ghost: Npc): Promise<void> => {
     await schedule(GHOST_TICKS);
-    if (!ghost.exists || released.has(ghost)) {
+    if (!ghost.exists) {
         return;
     }
     ghost.playAnimation(GHOST_VANISH);
     await schedule(ticksOf(GHOST_VANISH_CYCLES));
-    if (ghost.exists && !released.has(ghost)) {
+    if (ghost.exists) {
         ghost.despawn();
     }
 };
@@ -90,21 +87,6 @@ export const raiseGhost = async (player: Player): Promise<Npc | undefined> => {
     player.playSound(APPROACH_SOUND);
     void vanishLater(ghost);
     return ghost;
-};
-
-/**
- * The ghost freed: it turns into the whirlwind (restless_ghost_travel_spotanim) and is gone once the whirlwind's own
- * animation has run. Its flight into the River Lum has no source yet, so it leaves from where it stands.
- */
-export const releaseGhost = async (ghost: Npc): Promise<void> => {
-    released.add(ghost);
-    // UNVERIFIED (CQ-4): the ending is unrecorded. The height is ours, and each step lasts its own animation's length. A
-    // video or a recording of the ending would settle it.
-    ghost.playGraphics({ id: WHIRLWIND, delay: 0, height: 0 });
-    await schedule(ticksOf(WHIRLWIND_CYCLES));
-    if (ghost.exists) {
-        ghost.despawn();
-    }
 };
 
 const goodbye: DialogueTree = [player => [Mood.neutral, `Goodbye. Thanks for the chat.`], ghost => [Mood.neutral, `Wooo wooo?`]];

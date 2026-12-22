@@ -5,13 +5,13 @@ import { Position } from '@engine/world/position';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
-import { readJournal, talkThrough } from './talk';
+import { dialogueLine, readJournal, talkThrough } from './talk';
 import type { Lockstep } from './time';
 
 /**
  * The Restless Ghost played through the client, the 2006 rework: Father Aereck, Father Urhney's amulet worn, the coffin
  * opened and the ghost emerging and understood, then vanishing, a relog, the skull taken off the altar (its skeleton
- * getting up), the skull nearly dropped, the skull back in the coffin and the ghost gone as a whirlwind. The coffin,
+ * getting up), the skull nearly dropped, the skull back in the coffin and the ghost's release cutscene, as 2006's videos show it. The coffin,
  * altar and corner skeleton show the quest's stage through varp 728. The rework's own animations and sounds are the
  * 435 cache's (Jagex's names): seqs 4017-4019, spot anim 668, sounds 1743-1746.
  */
@@ -203,33 +203,52 @@ describe('The Restless Ghost', () => {
         await time.advance(1);
         const row = (await player.menuFor(coffin.ref)).menu.find(each => each.target.includes('Coffin') && each.option.startsWith('Use'))!;
         const graphics = jest.spyOn(Npc.prototype, 'playGraphics');
-        const recorded: Observation[] = [];
-        let atPlacing: { complete: boolean; head: number } | undefined;
-        const recording = {
-            advance: async (ticks = 1) => {
-                const advanced = await time.advance(ticks);
-                recorded.push(...advanced.observations);
-                if (!atPlacing && sounds(advanced.observations).includes(RG_PLACE_SKULL)) {
-                    atPlacing = { complete: server().getQuest(QUEST).complete, head: await varbit(2129) };
-                }
-                return advanced;
-            },
-        } as unknown as Lockstep;
         await player.click(coffin.ref, row.option);
-        const said = await talkThrough(player, recording, [], 60);
-        await recording.advance(2);
+
+        // Tick by tick, as two videos of 2006 show the ending
+        const seen: Array<{ observations: Observation[]; text: string; canContinue: boolean; view: string; complete: boolean }> = [];
+        for (let tick = 0; tick < 40; tick++) {
+            const { observations } = await time.advance(1);
+            const interfaces = await player.interfaces();
+            const camera = await player.cutsceneCamera();
+            const { x, y, heightAboveFloor } = camera?.position ?? { x: 0, y: 0, heightAboveFloor: 0 };
+            seen.push({
+                observations,
+                text: JSON.stringify(interfaces.widgets),
+                canContinue: dialogueLine(interfaces, 'Click here to continue') !== undefined,
+                view: camera?.active ? `${x},${y},${heightAboveFloor}` : 'own',
+                complete: server().getQuest(QUEST).complete,
+            });
+        }
         const whirlwinds = graphics.mock.calls.filter(([graphic]) => typeof graphic === 'object' && graphic.id === WHIRLWIND);
         graphics.mockRestore();
-        expect(said).toContain('Release! Thank you stranger..');
+        const on = (of: (observation: Observation) => boolean): number[] =>
+            seen.flatMap((each, tick) => (each.observations.some(of) ? [tick] : []));
+        const placed = on(o => o.type === 'message.ReceiveChatboxMessage' && o.message === 'You put the skull in the coffin.')[0];
+        expect(placed).toBeGreaterThanOrEqual(0);
+        expect(sounds(seen[placed].observations)).toContain(RG_PLACE_SKULL);
+        const says = (text: string) => on(o => o.type === 'npc.chat' && o.id === GHOST_ID && o.text === text)[0];
+        const thanks = says('Release! Thank you');
+        const inside = seen.findIndex(each => each.view === '3252,3193,350');
+        const outside = seen.findIndex(each => each.view === '3240,3193,1050');
+        const flights = on(o => o.type === 'message.CreateProjectile');
+
+        // "stranger.." three ticks after "Release! Thank you", the whirlwind after seven, and after nine the view from outside
+        expect(thanks - placed).toBeGreaterThanOrEqual(4);
+        expect(thanks - placed).toBeLessThanOrEqual(6);
+        expect(inside).toBe(thanks);
+        expect([says('stranger..'), outside, ...flights].map(tick => tick - thanks)).toEqual([3, 9, 9, 11]);
+        expect(on(o => o.type === 'npc.animation' && o.id === GHOST_ID && Number(o.animation) === GHOST_VANISH)).toEqual([thanks + 7]);
+        expect(whirlwinds).toEqual([[expect.objectContaining({ id: WHIRLWIND, height: 0 })]]);
+        // Its line stands in the chatbox all the while, with nothing to click
+        const playing = seen.slice(thanks, thanks + 15);
+        expect(playing.every(each => each.text.includes('Release! Thank you stranger..') && !each.canContinue)).toBe(true);
+        // The quest is done once the cutscene is over, the player's own view back, the coffin showing the skull
+        const done = seen.findIndex(each => each.complete);
+        expect(done - thanks).toBeGreaterThanOrEqual(15);
+        expect(seen[seen.length - 1].view).toBe('own');
         expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
+        expect(server().inventory.has(id('rs:ghosts_skull'))).toBe(false);
         expect(await varbit(2129)).toBe(1);
-        // The ending as the rework has it: the skull placed with RG_place_skull, the coffin showing its head before the
-        // quest is done; the ghost's thanks overhead; the whirlwind on the ghost (restless_ghost_travel_spotanim), and
-        // the ghost gone once it has run
-        expect(atPlacing).toEqual({ complete: false, head: 1 });
-        const overhead = recorded.filter(each => each.type === 'npc.chat' && each.id === GHOST_ID).map(each => String(each.text));
-        expect(overhead).toEqual(expect.arrayContaining(['Release! Thank you', 'stranger..']));
-        expect(whirlwinds).toEqual([[{ id: WHIRLWIND, delay: 0, height: 0 }]]);
-        expect(await npcSeen('Restless ghost')).toBe(false);
     }, 180_000);
 });

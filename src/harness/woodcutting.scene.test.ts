@@ -46,7 +46,6 @@ describe('woodcutting', () => {
         Oak: AXE_ITEM.black,
         Willow: AXE_ITEM.mithril,
         Teak: AXE_ITEM.steel,
-        'Dramen tree': AXE_ITEM.adamant,
         'Maple tree': AXE_ITEM.rune,
         'Hollow tree': AXE_ITEM.adamant,
         Mahogany: AXE_ITEM.rune,

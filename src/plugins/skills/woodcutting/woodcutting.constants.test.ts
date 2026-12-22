@@ -62,7 +62,6 @@ describe('the trees', () => {
             Oak: 15,
             Willow: 30,
             Teak: 35,
-            'Dramen tree': 36,
             'Maple tree': 45,
             'Hollow tree': 45,
             Mahogany: 50,
@@ -79,7 +78,6 @@ describe('the trees', () => {
             Oak: 37.5,
             Willow: 67.5,
             Teak: 85,
-            'Dramen tree': 0,
             'Maple tree': 100,
             'Hollow tree': 82.5,
             Mahogany: 125,
@@ -96,7 +94,6 @@ describe('the trees', () => {
             'rs:oak_logs',
             'rs:willow_logs',
             'rs:teak_logs',
-            'rs:dramen_branch',
             'rs:maple_logs',
             'rs:bark',
             'rs:mahogany_logs',
@@ -112,10 +109,6 @@ describe('the trees', () => {
         expect(byName['Magic tree'].fallChance).toBe(1 / 8);
     });
 
-    it('never fell the dramen tree', () => {
-        expect(byName['Dramen tree'].fallChance).toBe(0);
-    });
-
     it('list each standing tree once', () => {
         const ids = treeIds();
         expect(new Set(ids).size).toBe(ids.length);
@@ -129,8 +122,8 @@ describe('the trees', () => {
         }
     });
 
-    it('lists the dramen tree, which has no stump', () => {
-        expect(byName['Dramen tree'].objects.get(1292)).toBeNull();
+    it('leaves the Dramen tree to Lost City, whose tree it is', () => {
+        expect(treeFor(1292)).toBeUndefined();
     });
 
     it('include dead trees as normal trees', () => {
