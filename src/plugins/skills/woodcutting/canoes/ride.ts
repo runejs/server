@@ -57,7 +57,7 @@ const drift = async ({ instance }: Arena, { npc: id, from, enters, steps, leaves
  * banks in a copy of the river of their own, with the map black and most tabs put away. Returns whether they arrived, which
  * a player who logs out on the way does not: they are saved where they set off.
  */
-export const ride = async (player: Player, { seat, scenery }: Ride, type: CanoeType, landing: Position): Promise<boolean> => {
+export const ride = async (player: Player, { seat, ticks, scenery }: Ride, type: CanoeType, landing: Position): Promise<boolean> => {
     const hold = player.lock.hold('cutscene');
     let backToTabs: (() => void) | undefined;
     try {
@@ -73,7 +73,7 @@ export const ride = async (player: Player, { seat, scenery }: Ride, type: CanoeT
         for (const piece of scenery) {
             void drift(arena, piece);
         }
-        for (let tick = 1; tick <= Ticks.RIDE; tick++) {
+        for (let tick = 1; tick <= ticks; tick++) {
             await schedule(1);
             if (!arena.open) {
                 return false;
@@ -86,8 +86,8 @@ export const ride = async (player: Player, { seat, scenery }: Ride, type: CanoeT
                 player.playSound(CanoeSound.PADDLE, PADDLE_SOUND_PLAYS);
             } else if (tick === 2) {
                 setDarkness(player, 0);
-            } else if (tick >= Ticks.RIDE - Ticks.DARKEN) {
-                setDarkness(player, Math.min(4, tick - (Ticks.RIDE - Ticks.DARKEN) + 1) as 1 | 2 | 3 | 4);
+            } else if (tick >= ticks - Ticks.DARKEN) {
+                setDarkness(player, Math.min(4, tick - (ticks - Ticks.DARKEN) + 1) as 1 | 2 | 3 | 4);
             }
         }
         player.stopAnimation();

@@ -96,6 +96,8 @@ export const CANOE_STATIONS: readonly CanoeStation[] = [
         varbit: 1841,
         at: { x: 3110, y: 3409 },
         lands: { x: 3109, y: 3415 },
+        // Read off a video of March 2007 (l3pv7PYFCrk): just off the bank, level with the player, lying east to west
+        sinks: { x: 3106, y: 3415, orientation: 0 },
         travelButtons: destinationWidget.travel.barbarianVillage,
         ...destinationWidget.stations.barbarianVillage,
     },
@@ -124,10 +126,10 @@ export const WILDERNESS_INDEX = CANOE_STATIONS.length;
 
 const SINKS = 'Your canoe sinks into the water after the hard journey.';
 
-/** What the player is told on landing: the recorded lines, and the OSRS wiki's for the Wilderness. */
+/** What the player is told on landing: the recorded lines, and a video's of April 2007 for the Wilderness (7nkqivu7CmY). */
 export const arrivalLines = (to: number): string[] =>
     to === WILDERNESS_INDEX
-        ? ['You arrive in the Wilderness. There are no trees suitable to make a canoe.', `${SINKS} Looks like you're walking back.`]
+        ? ['You arrive in the wilderness. There are no trees suitable to make a canoe.', `${SINKS} Looks like you're walking back.`]
         : [`You arrive at ${CANOE_STATIONS[to].arrivalName}.`, SINKS];
 
 const layersOf = (entry: { litLayer: number; dimLayer: number | null; buttons: number[] }) => ({
@@ -175,9 +177,10 @@ export const Ticks = {
     CARVE_AGAIN: 2,
     /** From the push until the canoe lies in the water. */
     ROLL: 2,
-    /** From choosing where to go to being on the water, and from there to the landing. */
+    /** From choosing where to go to being on the water, and from there to the landing: down the river, or through the cave. */
     SET_OFF: 2,
     RIDE: 26,
+    CAVE_RIDE: 14,
     /** Before the landing the view starts to darken. */
     DARKEN: 3,
     SINK: 3,
@@ -195,32 +198,35 @@ export interface Scenery {
 export interface Ride {
     /** Where the player sits, in the boat (map object 12167, drawn as their own canoe through varbit 1843). */
     seat: Tile;
+    /** Ticks from the first sight of the water to the landing. */
+    ticks: number;
     scenery: readonly Scenery[];
 }
 
-/** Seven pieces in every recorded ride, the same to the tick: two kinds of trees and two of bullrushes, on the far bank. */
-const course = (seat: Tile, npcs: { trees: [number, number]; rushes: readonly number[] }): Ride => {
+/** Seven pieces in every recorded ride down the river, the same to the tick: two kinds of trees and two of bullrushes, on the far bank. */
+const course = (seat: Tile, ticks: number, npcs: { trees: [number, number]; rushes: readonly number[] }): Ride => {
     const at = (dx: number, dy: number): Tile => ({ x: seat.x + dx, y: seat.y + dy });
     const [first, second] = npcs.trees;
     const scenery: Scenery[] = [
-        { npc: second, from: at(4, -12), enters: 1, steps: 20, leaves: Ticks.RIDE },
+        { npc: second, from: at(4, -12), enters: 1, steps: 20, leaves: ticks },
         { npc: first, from: at(5, 1), enters: 1, steps: 6, leaves: 8 },
-        { npc: first, from: at(4, -15), enters: 8, steps: 17, leaves: Ticks.RIDE },
+        { npc: first, from: at(4, -15), enters: 8, steps: 17, leaves: ticks },
     ];
     npcs.rushes.forEach((npc, i) => {
         scenery.push(
             { npc, from: at(3 - i, 1), enters: 1, steps: 6, leaves: 8 },
-            { npc, from: at(3 - i, -14 + 4 * i), enters: 11, steps: 14, leaves: Ticks.RIDE },
+            { npc, from: at(3 - i, -14 + 4 * i), enters: 11, steps: 14, leaves: ticks },
         );
     });
-    return { seat, scenery };
+    return { seat, ticks, scenery };
 };
 
 export const RIDE_VARBIT = 1843;
-export const RIVER = course({ x: 1817, y: 4515 }, { trees: [3332, 3333], rushes: [3335, 3336] });
-// UNVERIFIED (MF-57): no recording goes into the Wilderness. The cave, its boat and these three are in the cache; the course and
-// the time are the river's. A recording of the trip would settle it.
-export const CAVE = course({ x: 1845, y: 4492 }, { trees: [3337, 3338], rushes: [3339] });
+export const RIVER = course({ x: 1817, y: 4515 }, Ticks.RIDE, { trees: [3332, 3333], rushes: [3335, 3336] });
+// UNVERIFIED (MF-57): the course. No recording goes into the Wilderness: the cave, its boat and these three are in the cache, and
+// they pass as the river's do. The time is a video's of April 2007 (7nkqivu7CmY), about 10 ticks before it darkens and 14 in
+// all. A recording of the trip would settle it.
+export const CAVE = course({ x: 1845, y: 4492 }, Ticks.CAVE_RIDE, { trees: [3337, 3338], rushes: [3339] });
 
 /** The camera stands five tiles west of the boat, low over the water, and looks at it. */
 export const CAMERA = { dx: -5, height: 255 };
