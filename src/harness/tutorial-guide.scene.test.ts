@@ -130,8 +130,9 @@ describe('who Tutorial Island is for', () => {
         const self = () => scene.world.findPlayer(scene.username)!;
         const character = () => ({
             at: [self().position.x, self().position.y],
-            held: self().inventory.items,
-            worn: self().equipment.items,
+            // An empty slot is undefined until the first save, and null after it
+            held: self().inventory.items.map(item => item ?? null),
+            worn: self().equipment.items.map(item => item ?? null),
             bank: self().bank.items.filter(Boolean),
             exp: self().skills.values.map(({ exp }) => exp),
         });
