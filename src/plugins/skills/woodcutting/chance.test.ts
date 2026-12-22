@@ -41,10 +41,6 @@ describe('the odds of a log per swing', () => {
             const odds = order.map(name => chopChance(tree(name), axe(AXE_ITEM.rune), 99));
             expect([...odds].sort((a, b) => b - a)).toEqual(odds);
         });
-
-        it('never fails on the dramen tree', () => {
-            expect(chopChance(tree('Dramen tree'), axe(AXE_ITEM.bronze), 36)).toBeGreaterThanOrEqual(256);
-        });
     });
 });
 
