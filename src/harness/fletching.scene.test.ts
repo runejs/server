@@ -116,8 +116,8 @@ describe('fletching', () => {
                 chosen = at();
             });
         try {
-            // The shortbow's Make 5, with three logs
-            await player.click(`widget:${(304 << 16) | 11}`);
+            // The shortbow's Make 5 in the four-choice chatbox, with three logs
+            await player.click(`widget:${(305 << 16) | 12}`);
             for (let tick = 0; tick < 15 && count('rs:logs') > 0; tick++) {
                 await time.advance(1);
             }
