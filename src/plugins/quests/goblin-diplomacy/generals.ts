@@ -10,7 +10,7 @@ import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { type GoTo, type Parts, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
 import { TRY_ONS } from './cutscenes';
-import { GENERALS, GOLD_BAR, QUEST_ID, Stage, type Wanted, stageOf, wantedAt } from './stages';
+import { GENERALS, GOLD_BAR, QUEST_ID, Stage, type Wanted, grubfootFor, stageOf, wantedAt } from './stages';
 
 /**
  * Generals Bentnoze and Wartface. Their talk is the OSRS wiki's transcript, each general with his own lines whoever is
@@ -324,17 +324,57 @@ export const goblinDiplomacyRewards = (player: Player): void => {
     giveOrDrop(player, { itemId: gameId(GOLD_BAR), amount: 1 });
 };
 
+/**
+ * After the quest, one of five picked at random (the OSRS wiki's transcript of them; its other three follow a quest of
+ * 2007).
+ */
+const AFTERWARDS: DialogueTree[] = [
+    [
+        bentnoze => [Mood.goblin, `Shut up Grubfoot!`],
+        grubfoot => [Mood.goblin, `But me not say anything!`],
+        wartface => [Mood.goblin, `Shut up Grubfoot!`],
+        bentnoze => [Mood.goblin, `Shut up Wartface!`],
+        wartface => [Mood.goblin, `Shut up Bentnoze!`],
+        grubfoot => [Mood.goblin, `Shut up generals!`],
+        bentnoze => [Mood.goblin, `Shut up Grubfoot!`],
+        wartface => [Mood.goblin, `Shut up Grubfoot!`],
+        player => [Mood.angry, `Shut up goblins!`],
+    ],
+    [
+        bentnoze => [Mood.goblin, `What we do now Wartface?`],
+        wartface => [Mood.goblin, `Me dunno... maybe we change armour colour again.`],
+        bentnoze => [Mood.goblin, `Human, what colour you think best?`],
+        player => [Mood.quiz, `What about brown?`],
+        wartface => [Mood.goblin, `Yeah brown is nice.`],
+        bentnoze => [Mood.goblin, `Thanks human.`],
+    ],
+    [
+        bentnoze => [Mood.goblin, `Our soldiers need better weapons. We give them all warhammers!`],
+        wartface => [Mood.goblin, `No no give them battleaxes!`],
+        bentnoze => [Mood.goblin, `Axes stupid! They things you cut wood with!`],
+        wartface => [Mood.goblin, `But hammers things you put nails in wood with! At least axes sharp!`],
+        bentnoze => [Mood.goblin, `You not need sharp when you have strong goblin swinging big lump of iron!`],
+        player => [Mood.neutral, `Do you want me to...`],
+        wartface => [Mood.goblin, `Shut up human, we sort this one out ourselves!`],
+    ],
+    [
+        wartface => [Mood.goblin, `Me tell Mudknuckles make worm stew for dinner.`],
+        bentnoze => [Mood.goblin, `Me not like worm stew! Tell him make beetle pie!`],
+        wartface => [Mood.goblin, `Beetle pie give you wind! You smell bad enough already!`],
+    ],
+    [
+        wartface => [Mood.goblin, `Now you've solved our argument, we gotta think of something else to do.`],
+        bentnoze => [Mood.goblin, `Yep, we bored now.`],
+    ],
+];
+
 export const talkToGenerals: npcInteractionActionHandler = async ({ player, npc }) => {
     const stage = stageOf(player);
     const participants = speakers(player, npc);
     if (stage === 'complete') {
-        const first = generalOf(npc).general === 'bentnoze';
-        const solved = `Now you've solved our argument we gotta think of something else to do.`;
         await dialogue(
-            participants,
-            first
-                ? [bentnoze => [Mood.goblin, solved], wartface => [Mood.goblin, `Yep, we bored now.`]]
-                : [wartface => [Mood.goblin, solved], bentnoze => [Mood.goblin, `Yep, we bored now.`]],
+            [...participants, { npc: grubfootFor(stage), key: 'grubfoot' }],
+            AFTERWARDS[randomBetween(0, AFTERWARDS.length - 1)],
         );
         return;
     }

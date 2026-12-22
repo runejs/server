@@ -197,17 +197,17 @@ describe('Goblin Diplomacy', () => {
     }, 120_000);
 
     it('finds a goblin mail in the crate behind the generals’ hut, once', async () => {
-        expect(await searchCrate({ x: 2959, y: 3514 })).toContain('You find some goblin armour.');
+        expect(await searchCrate({ x: 2959, y: 3514 })).toContain('You find some goblin mail in the crate.');
         expect(held('rs:goblin_mail')).toBe(1);
         await player.click((await object('Crate', { x: 2959, y: 3514 })).ref, 'Search');
-        expect(await messagesOver(8)).toContain('You search the crate but find nothing.');
+        expect(await talkThrough(player, time, [], 30)).toContain('You search the crate, but but find nothing of interest.');
         expect(held('rs:goblin_mail')).toBe(1);
         expect(await varbit(2379)).toBe(1);
     }, 120_000);
 
     it('finds another in the western hut', async () => {
         await goTo(BY_THE_WESTERN_HUT);
-        expect(await searchCrate({ x: 2951, y: 3508 })).toContain('You find some goblin armour.');
+        expect(await searchCrate({ x: 2951, y: 3508 })).toContain('You find some goblin mail in the crate.');
         expect(held('rs:goblin_mail')).toBe(2);
     }, 120_000);
 
@@ -216,7 +216,7 @@ describe('Goblin Diplomacy', () => {
         await player.click((await object('Ladder', { x: 2954, y: 3497 })).ref, 'Climb-up');
         await time.advance(4);
         expect(server().position.level).toBe(2);
-        expect(await searchCrate({ x: 2955, y: 3498 })).toContain('You find some goblin armour.');
+        expect(await searchCrate({ x: 2955, y: 3498 })).toContain('You find some goblin mail in the crate.');
         expect(held('rs:goblin_mail')).toBe(3);
         await player.click((await object('Ladder', { x: 2954, y: 3497 })).ref, 'Climb-down');
         await time.advance(4);
@@ -282,7 +282,9 @@ describe('Goblin Diplomacy', () => {
         expect(server().lock.has('cutscene')).toBe(false);
         expect(stage()).toBe(4);
         expect(held('rs:orange_goblin_mail')).toBe(0);
-        // The cutscene's Grubfoot came out to stand before Wartface; the world's now wears orange
+        // He is judged from beside the curtain, in full view, not from before Wartface; the world's now wears orange
+        const places = (staged.get('npc:Grubfoot') ?? []).map(({ x, y }) => `${x},${y}`);
+        expect(places[places.length - 1]).toBe('2954,3511');
         expect(seenAt('npc:Grubfoot', { x: 2957, y: 3511 })).toBe(true);
         expect(await varbit(2378)).toBe(4);
         expect(await talkTo('Grubfoot')).toContain('Me not like this orange armour. Make me look like that thing.');
@@ -292,7 +294,7 @@ describe('Goblin Diplomacy', () => {
         const said = await useOnNpc('rs:blue_goblin_mail', 'General Wartface');
         expect(said).toContain('I have some blue armour here.');
         expect(said).toContain('...And emerges wearing blue armour.');
-        expect(said).toContain('I thought that was the armour you were changing from. Never mind, anything is worth a try.');
+        expect(said).toContain('But I thought brown was the armour you were changing from... Never mind, anything is worth a try.');
         expect(stage()).toBe(5);
         expect(held('rs:blue_goblin_mail')).toBe(0);
         expect((await journal()).text).toContain('I have some Brown Goblin Armour. I should show it to the generals.');
@@ -303,7 +305,8 @@ describe('Goblin Diplomacy', () => {
         const said = await talkTo('General Wartface', [NOT_FAT, 'I have some brown armour here.']);
         expect(said).toContain('...And emerges wearing brown armour.');
         expect(said).toContain('It a deal then. Brown armour it is.');
-        expect(said).toContain('Thank you for sorting out our argument. Take this gold bar as reward!');
+        expect(said).toContain('Thank you for sorting out argument, human. You have reward now.');
+        expect(said).toContain('Thanks... I think...');
         expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
         expect(held('rs:goblin_mail')).toBe(0);
         expect(held('rs:gold_bar')).toBe(1);
@@ -323,6 +326,12 @@ describe('Goblin Diplomacy', () => {
         expect(((await player.interfaces()).widgets.screen ?? []).find(widget => widget.ref === last!.ref)!.visible).toBe(true);
         server().interfaceState.closeAllSlots();
         await time.advance(1);
-        expect(await talkTo('General Bentnoze')).toContain('Yep, we bored now.');
+        // One of their five talks for after, and one of Grubfoot's
+        expect(await talkTo('General Bentnoze')).toMatch(
+            /Shut up goblins!|Thanks human\.|we sort this one out ourselves!|Beetle pie give you wind!|Yep, we bored now\./,
+        );
+        expect(await talkTo('Grubfoot')).toMatch(
+            /left out of both groups|whenever I talk|never satisfied!|not even say anything!|weren't so small/,
+        );
     }, 240_000);
 });
