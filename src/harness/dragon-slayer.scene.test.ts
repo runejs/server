@@ -302,8 +302,8 @@ describe('Dragon Slayer', () => {
         await clickObject('Green door', GREEN_DOOR_AT, 'Open');
         expect(await messagesUntil('This door is securely locked.', 8)).toContain('This door is securely locked.');
         await useOnObject('rs:key:1548', 'Green door', GREEN_DOOR_AT, 'Open');
-        expect(await messagesUntil('The key disintegrates as it unlocks the door ..', 8)).toContain(
-            'The key disintegrates as it unlocks the door ..',
+        expect(await messagesUntil('The key disintegrates as it unlocks the door...', 8)).toContain(
+            'The key disintegrates as it unlocks the door...',
         );
         await time.advance(3);
         expect(at()).toEqual([GREEN_DOOR_AT.x, GREEN_DOOR_AT.y + 1, 0]);
