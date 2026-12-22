@@ -800,5 +800,60 @@
         "lines": ["You're the one who stole something from me!", "Guards guards!"],
         "range": 5,
         "guards": ["rs:guard:2", "rs:knight:0", "rs:knight:1", "rs:paladin", "rs:hero"]
+    },
+    "workmen": {
+        "___source": "The Digsite's workmen, 'Steal-from' (Lost City 377's digsite_workman.rs2; the OSRS wiki's Digsite workman: 25, 10.4 XP, a hit of 1, the loot out of 11). Timing, the two lines of a success, sounds and that he does not swing back: recorded, OSRS cap90. The animal skull (3 in 11) belongs to The Dig Site, which is not built: until then those three are coins, as after the quest.",
+        "___unverified": "UNVERIFIED (MF-32): the odds are Lost City's loan of the warrior woman's, and the lines are its own but for the rope's and the bucket's, which are recorded. A recording or a Jagex chart would settle them.",
+        "npcs": ["rs:digsite_workman", "rs:doug_deeping"],
+        "level": 25,
+        "xp": 10.4,
+        "chance": [100, 240],
+        "stunTicks": 8,
+        "stunDamage": 1,
+        "lootTotal": 11,
+        "loot": [
+            {
+                "item": "rs:coins",
+                "min": 10,
+                "max": 10,
+                "weight": 4,
+                "message": "You steal some money."
+            },
+            {
+                "item": "rs:specimen_brush",
+                "min": 1,
+                "max": 1,
+                "weight": 3,
+                "message": "You find a specimen brush."
+            },
+            {
+                "item": "rs:spade",
+                "min": 1,
+                "max": 1,
+                "weight": 1,
+                "message": "You steal a spade."
+            },
+            {
+                "item": "rs:leather_gloves",
+                "min": 1,
+                "max": 1,
+                "weight": 1,
+                "message": "You steal a pair of leather gloves."
+            },
+            {
+                "item": "rs:bucket",
+                "min": 1,
+                "max": 1,
+                "weight": 1,
+                "message": "You steal a bucket."
+            },
+            {
+                "item": "rs:rope",
+                "min": 1,
+                "max": 1,
+                "weight": 1,
+                "message": "You steal some rope."
+            }
+        ]
     }
 }
