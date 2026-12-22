@@ -291,7 +291,7 @@ describe('running behind a fence from a goblin', () => {
 
 /**
  * Dying: a player with one hitpoint stands where a scorpion will find them. The death animation plays on the
- * tick the killing hit lands, "Oh dear, you are dead!" is said, and the player is back in Lumbridge with full
+ * tick the killing hit lands, "Oh dear you are dead!" is said, and the player is back in Lumbridge with full
  * hitpoints and nothing lost.
  */
 describe('dying to a scorpion', () => {
@@ -331,7 +331,7 @@ describe('dying to a scorpion', () => {
 
     it('is told', async () => {
         const { chat } = await player.look(1);
-        expect(chat.some(line => line.text === 'Oh dear, you are dead!')).toBe(true);
+        expect(chat.some(line => line.text === 'Oh dear you are dead!')).toBe(true);
     });
 
     it('comes back in Lumbridge with full hitpoints and no fight', () => {
