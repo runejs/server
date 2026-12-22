@@ -11,12 +11,12 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 
 /**
- * The world's NPCs from 2004scape (data/config/npc-spawns/2004scape, written by `npm run npcs:spawns-2004scape`):
+ * The world's imported NPCs (data/config/npc-spawns/imported, written by `npm run npcs:spawns`):
  * every spawn of a few squares is in the world where its file puts it, and a player arriving sees them. NPCs far
  * from every player skip their turns (World.worldTick) and stand still, and take them again when one comes near;
  * a hurt one heals unwatched, and one killed unwatched comes back.
  */
-describe("the world's NPCs from 2004scape", () => {
+describe("the world's imported NPCs", () => {
     const LUMBRIDGE = { x: 3222, y: 3218 };
     const SQUARES = [
         ['Lumbridge', '50_50'],
@@ -25,7 +25,7 @@ describe("the world's NPCs from 2004scape", () => {
         ['Falador', '46_53'],
     ] as const;
     const spawnsOf = (square: string): NpcSpawnConfiguration[] =>
-        JSON.parse(readFileSync(join('data', 'config', 'npc-spawns', '2004scape', `m${square}.json`), 'utf8'));
+        JSON.parse(readFileSync(join('data', 'config', 'npc-spawns', 'imported', `m${square}.json`), 'utf8'));
     const ON_WATER = new Set(['fishing spot', 'duck', 'swan', 'seagull', 'gull']);
 
     let scene: Scene;

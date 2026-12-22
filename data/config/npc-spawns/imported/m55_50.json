@@ -1,0 +1,205 @@
+[
+    {
+        "npc": "rs:vampyre_juvinate:3525",
+        "spawn_x": 3540,
+        "spawn_y": 3206,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampyre_juvinate:3524",
+        "spawn_x": 3546,
+        "spawn_y": 3206,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampyre_juvinate:3522",
+        "spawn_x": 3546,
+        "spawn_y": 3218,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampyre_juvenile:3532",
+        "spawn_x": 3546,
+        "spawn_y": 3249,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampyre_juvenile",
+        "spawn_x": 3550,
+        "spawn_y": 3200,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampyre_juvinate:3523",
+        "spawn_x": 3550,
+        "spawn_y": 3213,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampyre_juvenile:3532",
+        "spawn_x": 3556,
+        "spawn_y": 3216,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampyre_juvenile:3532",
+        "spawn_x": 3559,
+        "spawn_y": 3200,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampyre_juvenile",
+        "spawn_x": 3561,
+        "spawn_y": 3246,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampyre_juvenile",
+        "spawn_x": 3562,
+        "spawn_y": 3229,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampyre_juvenile:3533",
+        "spawn_x": 3564,
+        "spawn_y": 3201,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampyre_juvenile",
+        "spawn_x": 3564,
+        "spawn_y": 3206,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampyre_juvenile",
+        "spawn_x": 3564,
+        "spawn_y": 3218,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampyre_juvinate:3525",
+        "spawn_x": 3564,
+        "spawn_y": 3232,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampyre_juvenile",
+        "spawn_x": 3564,
+        "spawn_y": 3253,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampyre_juvenile:3533",
+        "spawn_x": 3565,
+        "spawn_y": 3241,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampyre_juvinate:3523",
+        "spawn_x": 3567,
+        "spawn_y": 3214,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampyre_juvenile",
+        "spawn_x": 3567,
+        "spawn_y": 3236,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampyre_juvinate:3522",
+        "spawn_x": 3572,
+        "spawn_y": 3216,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampyre_juvinate:3524",
+        "spawn_x": 3575,
+        "spawn_y": 3240,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampyre_juvinate:3524",
+        "spawn_x": 3577,
+        "spawn_y": 3216,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampyre_juvinate:3525",
+        "spawn_x": 3578,
+        "spawn_y": 3221,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampyre_juvinate:3522",
+        "spawn_x": 3578,
+        "spawn_y": 3231,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampyre_juvinate:3523",
+        "spawn_x": 3579,
+        "spawn_y": 3207,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampyre_juvinate:3522",
+        "spawn_x": 3579,
+        "spawn_y": 3250,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampyre_juvinate:3525",
+        "spawn_x": 3581,
+        "spawn_y": 3210,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampyre_juvenile:3533",
+        "spawn_x": 3582,
+        "spawn_y": 3216,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampyre_juvinate:3523",
+        "spawn_x": 3582,
+        "spawn_y": 3242,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vampyre_juvenile:3533",
+        "spawn_x": 3583,
+        "spawn_y": 3200,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

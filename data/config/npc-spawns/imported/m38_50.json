@@ -1,0 +1,205 @@
+[
+    {
+        "npc": "rs:hill_giant",
+        "spawn_x": 2438,
+        "spawn_y": 3208,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hill_giant",
+        "spawn_x": 2438,
+        "spawn_y": 3218,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hill_giant",
+        "spawn_x": 2439,
+        "spawn_y": 3212,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hill_giant",
+        "spawn_x": 2441,
+        "spawn_y": 3217,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hill_giant",
+        "spawn_x": 2443,
+        "spawn_y": 3211,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hill_giant",
+        "spawn_x": 2445,
+        "spawn_y": 3209,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk_of_zamorak:189",
+        "spawn_x": 2454,
+        "spawn_y": 3247,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk_of_zamorak:189",
+        "spawn_x": 2455,
+        "spawn_y": 3240,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_bear",
+        "spawn_x": 2460,
+        "spawn_y": 3200,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost:491",
+        "spawn_x": 2460,
+        "spawn_y": 3223,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost:491",
+        "spawn_x": 2464,
+        "spawn_y": 3223,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost:491",
+        "spawn_x": 2465,
+        "spawn_y": 3220,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spirit_of_scorpius",
+        "spawn_x": 2465,
+        "spawn_y": 3227,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grave_scorpion",
+        "spawn_x": 2465,
+        "spawn_y": 3229,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk_of_zamorak:189",
+        "spawn_x": 2465,
+        "spawn_y": 3248,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grave_scorpion",
+        "spawn_x": 2467,
+        "spawn_y": 3228,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost:491",
+        "spawn_x": 2468,
+        "spawn_y": 3221,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk_of_zamorak:189",
+        "spawn_x": 2468,
+        "spawn_y": 3243,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost:491",
+        "spawn_x": 2469,
+        "spawn_y": 3226,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grave_scorpion",
+        "spawn_x": 2470,
+        "spawn_y": 3229,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk_of_zamorak:189",
+        "spawn_x": 2470,
+        "spawn_y": 3243,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grave_scorpion",
+        "spawn_x": 2471,
+        "spawn_y": 3222,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grave_scorpion",
+        "spawn_x": 2472,
+        "spawn_y": 3224,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk_of_zamorak:189",
+        "spawn_x": 2473,
+        "spawn_y": 3241,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk_of_zamorak:189",
+        "spawn_x": 2474,
+        "spawn_y": 3248,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost:491",
+        "spawn_x": 2476,
+        "spawn_y": 3223,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk_of_zamorak:189",
+        "spawn_x": 2477,
+        "spawn_y": 3238,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk_of_zamorak:189",
+        "spawn_x": 2477,
+        "spawn_y": 3244,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_bear",
+        "spawn_x": 2478,
+        "spawn_y": 3200,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    }
+]

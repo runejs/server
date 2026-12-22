@@ -1,0 +1,9 @@
+[
+    {
+        "npc": "rs:sergeant_damien",
+        "spawn_x": 3163,
+        "spawn_y": 4818,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

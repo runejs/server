@@ -1,0 +1,14 @@
+[
+    {
+        "item": "rs:skull",
+        "spawn_x": 2977,
+        "spawn_y": 3529,
+        "respawn": 100
+    },
+    {
+        "item": "rs:skull",
+        "spawn_x": 2978,
+        "spawn_y": 3531,
+        "respawn": 100
+    }
+]

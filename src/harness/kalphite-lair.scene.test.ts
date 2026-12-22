@@ -20,7 +20,7 @@ describe('the Kalphite Hive and Lair', () => {
     let counts: Record<string, number>;
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: 499 });
+        scene = await Scene.create({ seed: 499, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at: AT });
         await scene.begin();
         counts = {};

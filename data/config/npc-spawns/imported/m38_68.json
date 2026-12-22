@@ -1,0 +1,37 @@
+[
+    {
+        "npc": "rs:baby_black_dragon",
+        "spawn_x": 2438,
+        "spawn_y": 4393,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_dragon",
+        "spawn_x": 2448,
+        "spawn_y": 4359,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_dragon",
+        "spawn_x": 2454,
+        "spawn_y": 4370,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_dragon",
+        "spawn_x": 2459,
+        "spawn_y": 4359,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_dragon",
+        "spawn_x": 2460,
+        "spawn_y": 4376,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    }
+]

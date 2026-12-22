@@ -1,0 +1,32 @@
+[
+    {
+        "item": "rs:smashed_glass",
+        "spawn_x": 3481,
+        "spawn_y": 3277,
+        "respawn": 100
+    },
+    {
+        "item": "rs:vial",
+        "spawn_x": 3481,
+        "spawn_y": 3278,
+        "respawn": 100
+    },
+    {
+        "item": "rs:vial",
+        "spawn_x": 3481,
+        "spawn_y": 3279,
+        "respawn": 100
+    },
+    {
+        "item": "rs:smashed_glass",
+        "spawn_x": 3482,
+        "spawn_y": 3276,
+        "respawn": 100
+    },
+    {
+        "item": "rs:smashed_glass",
+        "spawn_x": 3482,
+        "spawn_y": 3279,
+        "respawn": 100
+    }
+]

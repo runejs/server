@@ -1,0 +1,32 @@
+[
+    {
+        "item": "rs:bones",
+        "spawn_x": 3354,
+        "spawn_y": 3426,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3357,
+        "spawn_y": 3428,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3361,
+        "spawn_y": 3411,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3368,
+        "spawn_y": 3411,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3369,
+        "spawn_y": 3412,
+        "respawn": 100
+    }
+]

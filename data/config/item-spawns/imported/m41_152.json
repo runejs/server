@@ -1,0 +1,14 @@
+[
+    {
+        "item": "rs:knife",
+        "spawn_x": 2653,
+        "spawn_y": 9767,
+        "respawn": 100
+    },
+    {
+        "item": "rs:boots_of_lightness",
+        "spawn_x": 2654,
+        "spawn_y": 9767,
+        "respawn": 100
+    }
+]

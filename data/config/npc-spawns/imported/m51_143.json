@@ -1,0 +1,93 @@
+[
+    {
+        "npc": "rs:unnamed_2011",
+        "spawn_x": 3277,
+        "spawn_y": 9170,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:2016",
+        "spawn_x": 3277,
+        "spawn_y": 9186,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:2015",
+        "spawn_x": 3279,
+        "spawn_y": 9176,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:2018",
+        "spawn_x": 3284,
+        "spawn_y": 9189,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:2018",
+        "spawn_x": 3287,
+        "spawn_y": 9177,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2004",
+        "spawn_x": 3304,
+        "spawn_y": 9195,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2003",
+        "spawn_x": 3304,
+        "spawn_y": 9196,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1987",
+        "spawn_x": 3305,
+        "spawn_y": 9193,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1987",
+        "spawn_x": 3305,
+        "spawn_y": 9197,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:2019",
+        "spawn_x": 3306,
+        "spawn_y": 9183,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1984",
+        "spawn_x": 3307,
+        "spawn_y": 9196,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1987",
+        "spawn_x": 3308,
+        "spawn_y": 9194,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:2017",
+        "spawn_x": 3310,
+        "spawn_y": 9171,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

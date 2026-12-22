@@ -1,0 +1,14 @@
+[
+    {
+        "item": "rs:ancestral_key",
+        "spawn_x": 3432,
+        "spawn_y": 2928,
+        "respawn": 100
+    },
+    {
+        "item": "rs:shoes",
+        "spawn_x": 3439,
+        "spawn_y": 2913,
+        "respawn": 100
+    }
+]

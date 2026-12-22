@@ -1,0 +1,205 @@
+[
+    {
+        "npc": "rs:snake:1479",
+        "spawn_x": 2755,
+        "spawn_y": 2708,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider:1478",
+        "spawn_x": 2756,
+        "spawn_y": 2705,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider:1478",
+        "spawn_x": 2756,
+        "spawn_y": 2716,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bird",
+        "spawn_x": 2760,
+        "spawn_y": 2711,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion:1477",
+        "spawn_x": 2762,
+        "spawn_y": 2749,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bird",
+        "spawn_x": 2764,
+        "spawn_y": 2694,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake:1479",
+        "spawn_x": 2766,
+        "spawn_y": 2715,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider:1478",
+        "spawn_x": 2767,
+        "spawn_y": 2703,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion:1477",
+        "spawn_x": 2769,
+        "spawn_y": 2734,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider:1478",
+        "spawn_x": 2770,
+        "spawn_y": 2709,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bird",
+        "spawn_x": 2771,
+        "spawn_y": 2737,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bird",
+        "spawn_x": 2772,
+        "spawn_y": 2704,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion:1477",
+        "spawn_x": 2772,
+        "spawn_y": 2740,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake:1479",
+        "spawn_x": 2774,
+        "spawn_y": 2702,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider:1478",
+        "spawn_x": 2779,
+        "spawn_y": 2707,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bird",
+        "spawn_x": 2779,
+        "spawn_y": 2743,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:1405",
+        "spawn_x": 2780,
+        "spawn_y": 2741,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:scorpion:1477",
+        "spawn_x": 2781,
+        "spawn_y": 2743,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bird",
+        "spawn_x": 2783,
+        "spawn_y": 2709,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake:1479",
+        "spawn_x": 2784,
+        "spawn_y": 2714,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bird",
+        "spawn_x": 2787,
+        "spawn_y": 2694,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider:1478",
+        "spawn_x": 2788,
+        "spawn_y": 2713,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bird",
+        "spawn_x": 2794,
+        "spawn_y": 2705,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bird",
+        "spawn_x": 2795,
+        "spawn_y": 2739,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bird",
+        "spawn_x": 2798,
+        "spawn_y": 2715,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dugopul",
+        "spawn_x": 2802,
+        "spawn_y": 2746,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lumdo",
+        "spawn_x": 2803,
+        "spawn_y": 2707,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bird",
+        "spawn_x": 2807,
+        "spawn_y": 2714,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bird",
+        "spawn_x": 2809,
+        "spawn_y": 2736,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

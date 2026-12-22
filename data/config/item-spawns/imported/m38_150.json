@@ -1,0 +1,14 @@
+[
+    {
+        "item": "rs:rock:1480",
+        "spawn_x": 2443,
+        "spawn_y": 9653,
+        "respawn": 100
+    },
+    {
+        "item": "rs:rock:1480",
+        "spawn_x": 2448,
+        "spawn_y": 9639,
+        "respawn": 100
+    }
+]

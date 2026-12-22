@@ -1,0 +1,51 @@
+[
+    {
+        "npc": "rs:black_unicorn_foal",
+        "spawn_x": 2707,
+        "spawn_y": 3670,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_unicorn",
+        "spawn_x": 2708,
+        "spawn_y": 3672,
+        "movement_radius": 17,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_unicorn_foal",
+        "spawn_x": 2710,
+        "spawn_y": 3672,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:svidi",
+        "spawn_x": 2714,
+        "spawn_y": 3672,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_unicorn_foal",
+        "spawn_x": 2728,
+        "spawn_y": 3661,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_unicorn",
+        "spawn_x": 2730,
+        "spawn_y": 3659,
+        "movement_radius": 17,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_unicorn_foal",
+        "spawn_x": 2732,
+        "spawn_y": 3659,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

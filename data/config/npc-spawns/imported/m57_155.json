@@ -1,0 +1,9 @@
+[
+    {
+        "npc": "rs:metarialus",
+        "spawn_x": 3680,
+        "spawn_y": 9958,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

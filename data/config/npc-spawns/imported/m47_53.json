@@ -1,0 +1,219 @@
+[
+    {
+        "npc": "rs:dwarf",
+        "spawn_x": 3008,
+        "spawn_y": 3436,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:engineer",
+        "spawn_x": 3008,
+        "spawn_y": 3442,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:nulodion",
+        "spawn_x": 3011,
+        "spawn_y": 3453,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_guard:3276",
+        "spawn_x": 3012,
+        "spawn_y": 3444,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:engineering_assistant:3281",
+        "spawn_x": 3013,
+        "spawn_y": 3449,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:engineering_assistant",
+        "spawn_x": 3013,
+        "spawn_y": 3451,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_guard:3279",
+        "spawn_x": 3014,
+        "spawn_y": 3447,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf",
+        "spawn_x": 3015,
+        "spawn_y": 3435,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_guard:3277",
+        "spawn_x": 3015,
+        "spawn_y": 3445,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf:3270",
+        "spawn_x": 3016,
+        "spawn_y": 3448,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf:3268",
+        "spawn_x": 3016,
+        "spawn_y": 3450,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf:3271",
+        "spawn_x": 3017,
+        "spawn_y": 3447,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_guard:3278",
+        "spawn_x": 3019,
+        "spawn_y": 3446,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf",
+        "spawn_x": 3021,
+        "spawn_y": 3437,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf:3269",
+        "spawn_x": 3021,
+        "spawn_y": 3447,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rolad",
+        "spawn_x": 3022,
+        "spawn_y": 3452,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:squirrel:3284",
+        "spawn_x": 3026,
+        "spawn_y": 3432,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf",
+        "spawn_x": 3029,
+        "spawn_y": 3445,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:squirrel:3285",
+        "spawn_x": 3033,
+        "spawn_y": 3436,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:squirrel",
+        "spawn_x": 3038,
+        "spawn_y": 3428,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:raccoon:3287",
+        "spawn_x": 3039,
+        "spawn_y": 3449,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:raccoon:3288",
+        "spawn_x": 3040,
+        "spawn_y": 3440,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:squirrel:3284",
+        "spawn_x": 3044,
+        "spawn_y": 3423,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:raccoon",
+        "spawn_x": 3044,
+        "spawn_y": 3447,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:squirrel:3285",
+        "spawn_x": 3048,
+        "spawn_y": 3418,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:squirrel",
+        "spawn_x": 3049,
+        "spawn_y": 3427,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:squirrel:3284",
+        "spawn_x": 3054,
+        "spawn_y": 3418,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:raccoon:3287",
+        "spawn_x": 3062,
+        "spawn_y": 3439,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:squirrel",
+        "spawn_x": 3063,
+        "spawn_y": 3422,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:raccoon",
+        "spawn_x": 3064,
+        "spawn_y": 3444,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:raccoon:3288",
+        "spawn_x": 3065,
+        "spawn_y": 3435,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

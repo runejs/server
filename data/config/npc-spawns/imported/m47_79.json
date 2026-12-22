@@ -1,0 +1,34 @@
+[
+    {
+        "npc": "rs:rogue_guard:2268",
+        "spawn_x": 3017,
+        "spawn_y": 5060,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rogue_guard",
+        "spawn_x": 3018,
+        "spawn_y": 5072,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spin_blades",
+        "spawn_x": 3044,
+        "spawn_y": 5105,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spin_blades:2273",
+        "spawn_x": 3059,
+        "spawn_y": 5090,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

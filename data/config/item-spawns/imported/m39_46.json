@@ -1,0 +1,62 @@
+[
+    {
+        "item": "rs:bones",
+        "spawn_x": 2496,
+        "spawn_y": 2965,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2499,
+        "spawn_y": 2958,
+        "respawn": 100
+    },
+    {
+        "item": "rs:death_rune",
+        "spawn_x": 2500,
+        "spawn_y": 2967,
+        "respawn": 200
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2506,
+        "spawn_y": 2952,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2508,
+        "spawn_y": 2982,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2512,
+        "spawn_y": 2982,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2522,
+        "spawn_y": 2983,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2542,
+        "spawn_y": 2983,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2552,
+        "spawn_y": 2984,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2552,
+        "spawn_y": 2986,
+        "respawn": 100
+    }
+]

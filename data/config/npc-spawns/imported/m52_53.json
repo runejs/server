@@ -1,0 +1,198 @@
+[
+    {
+        "npc": "rs:digsite_workman",
+        "spawn_x": 3347,
+        "spawn_y": 3412,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:student:617",
+        "spawn_x": 3348,
+        "spawn_y": 3424,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:digsite_workman",
+        "spawn_x": 3348,
+        "spawn_y": 3428,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:student:616",
+        "spawn_x": 3349,
+        "spawn_y": 3410,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:digsite_workman",
+        "spawn_x": 3350,
+        "spawn_y": 3401,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:digsite_workman",
+        "spawn_x": 3354,
+        "spawn_y": 3408,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:student",
+        "spawn_x": 3356,
+        "spawn_y": 3406,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:digsite_workman",
+        "spawn_x": 3357,
+        "spawn_y": 3415,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:student:617",
+        "spawn_x": 3358,
+        "spawn_y": 3420,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:digsite_workman",
+        "spawn_x": 3359,
+        "spawn_y": 3396,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:student",
+        "spawn_x": 3359,
+        "spawn_y": 3401,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:student:616",
+        "spawn_x": 3360,
+        "spawn_y": 3409,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:digsite_workman",
+        "spawn_x": 3362,
+        "spawn_y": 3408,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:digsite_workman",
+        "spawn_x": 3362,
+        "spawn_y": 3416,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:digsite_workman",
+        "spawn_x": 3362,
+        "spawn_y": 3423,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:student",
+        "spawn_x": 3363,
+        "spawn_y": 3397,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:student:617",
+        "spawn_x": 3364,
+        "spawn_y": 3410,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:digsite_workman",
+        "spawn_x": 3365,
+        "spawn_y": 3429,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:digsite_workman",
+        "spawn_x": 3366,
+        "spawn_y": 3407,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:digsite_workman",
+        "spawn_x": 3366,
+        "spawn_y": 3425,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:student:617",
+        "spawn_x": 3367,
+        "spawn_y": 3432,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:student:616",
+        "spawn_x": 3370,
+        "spawn_y": 3416,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:digsite_workman",
+        "spawn_x": 3372,
+        "spawn_y": 3401,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:student",
+        "spawn_x": 3373,
+        "spawn_y": 3412,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:digsite_workman",
+        "spawn_x": 3373,
+        "spawn_y": 3418,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:student:616",
+        "spawn_x": 3373,
+        "spawn_y": 3432,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:digsite_workman",
+        "spawn_x": 3374,
+        "spawn_y": 3430,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:elissa",
+        "spawn_x": 3376,
+        "spawn_y": 3429,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

@@ -1,0 +1,131 @@
+[
+    {
+        "item": "rs:coins",
+        "spawn_x": 2260,
+        "spawn_y": 4698,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "spawn_x": 2261,
+        "spawn_y": 4689,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "spawn_x": 2262,
+        "spawn_y": 4704,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "spawn_x": 2265,
+        "spawn_y": 4684,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "spawn_x": 2267,
+        "spawn_y": 4699,
+        "respawn": 100
+    },
+    {
+        "item": "rs:gold_ring",
+        "spawn_x": 2267,
+        "spawn_y": 4700,
+        "respawn": 500
+    },
+    {
+        "item": "rs:coins",
+        "spawn_x": 2268,
+        "spawn_y": 4696,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 2,
+        "spawn_x": 2269,
+        "spawn_y": 4701,
+        "respawn": 100
+    },
+    {
+        "item": "rs:uncut_sapphire",
+        "spawn_x": 2270,
+        "spawn_y": 4696,
+        "respawn": 500
+    },
+    {
+        "item": "rs:coins",
+        "spawn_x": 2270,
+        "spawn_y": 4702,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "spawn_x": 2272,
+        "spawn_y": 4695,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 3,
+        "spawn_x": 2273,
+        "spawn_y": 4698,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "spawn_x": 2273,
+        "spawn_y": 4699,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 7,
+        "spawn_x": 2273,
+        "spawn_y": 4701,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "spawn_x": 2274,
+        "spawn_y": 4687,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "spawn_x": 2274,
+        "spawn_y": 4696,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "spawn_x": 2274,
+        "spawn_y": 4706,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "spawn_x": 2280,
+        "spawn_y": 4692,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "spawn_x": 2280,
+        "spawn_y": 4705,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "spawn_x": 2283,
+        "spawn_y": 4698,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "spawn_x": 2284,
+        "spawn_y": 4687,
+        "respawn": 100
+    }
+]
