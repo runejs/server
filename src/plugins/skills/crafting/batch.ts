@@ -14,6 +14,8 @@ export const PIECE_TICKS = 3;
 const INPUT_TURN = 1;
 
 export interface Batch {
+    /** Ticks from the choice to the first piece, where the work's own rhythm differs from FIRST_PIECE_TICKS. */
+    firstPieceTicks?: number;
     /** Whether a piece can be made now, saying why not (the level, the materials). */
     ready: () => boolean;
     /** The work starting: its animation and, where it has one, its sound. */
@@ -36,7 +38,10 @@ export const makeInBatches = async (player: Player, amount: number, batch: Batch
         }
         batch.start();
         try {
-            await player.tickQueue.requestTicks({ ticks: made === 0 ? FIRST_PIECE_TICKS + INPUT_TURN : PIECE_TICKS, type: QueueType.WEAK });
+            await player.tickQueue.requestTicks({
+                ticks: made === 0 ? (batch.firstPieceTicks ?? FIRST_PIECE_TICKS) + INPUT_TURN : PIECE_TICKS,
+                type: QueueType.WEAK,
+            });
         } catch {
             return;
         }

@@ -689,6 +689,20 @@
             "tooLow": "You need a Crafting level of 44 to make studded chaps."
         }
     ],
+    "weaving": {
+        "___source": "Levels, materials and XP: Tip.It's Crafting calculator (7 Oct 2006) and guide (11 Oct 2006) and the RS wiki of 2006; the sack's 38 XP is the calculator's and the wiki's (the guide has 37.5). Loom 8717, animation 2270 farming_useloom and sound loom_weave (2587, delay 2) by Jagex name, every 3 ticks from the choice as recorded on an OSRS loom (dialogue/cap3467 t6724-6742).",
+        "___unverified": "UNVERIFIED (LO-1 to LO-3): the chooser is the cache's own box for three products (304), as no 2006 source shows the loom's; the first piece comes 3 ticks after the choice, as the OSRS wiki's '4 ticks, then 3' reads with the choice's tick counted; the recording has no item lines. Too low a level or too few materials says nothing: no source has the lines. A 2005-07 video of a loom would settle it.",
+        "looms": [8717],
+        "animation": 2270,
+        "sound": "rs:sound/loom_weave",
+        "soundDelay": 2,
+        "firstPieceTicks": 3,
+        "products": [
+            { "item": "rs:strip_of_cloth", "material": "rs:ball_of_wool", "amount": 4, "level": 10, "xp": 12 },
+            { "item": "rs:empty_sack", "material": "rs:jute_fibre", "amount": 4, "level": 21, "xp": 38 },
+            { "item": "rs:basket", "material": "rs:willow_branch", "amount": 6, "level": 36, "xp": 56 }
+        ]
+    },
     "silver": {
         "screen": 438,
         "links": {
