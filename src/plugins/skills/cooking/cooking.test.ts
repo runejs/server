@@ -26,6 +26,8 @@ describe('cooking', () => {
         expect(cookingOdds(food('rs:raw_shrimp'), 'range', { lumbridge: true })).toEqual([138, 532]);
         expect(cookingOdds(food('rs:raw_swordfish'), 'range')).toEqual([30, 310]);
         expect(cookingOdds(food('rs:raw_lobster'), 'fire', { gauntlets: true })).toEqual([55, 368]);
+        expect(cookingOdds(food('rs:raw_swordfish'), 'fire', { gauntlets: true })).toEqual([30, 310]);
+        expect(cookingOdds(food('rs:raw_monkfish'), 'fire', { gauntlets: true })).toEqual([24, 290]);
     });
 
     it('cooks on fires and ranges, the Lumbridge range among them', () => {

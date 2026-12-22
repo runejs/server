@@ -7,10 +7,16 @@ import type { Lockstep } from './time';
 
 /** A range two tiles long, used from its east side, beside the player's tile. */
 const RANGE = 2728;
+/** A fire, on the tile east of the player's. */
+const FIRE = 2732;
 /** "How many would you like to cook?", and its lines. */
 const HOW_MANY = 307;
 const COOK = { All: 3, '5': 5 };
 export const KITCHEN = { x: 3222, y: 3218 };
+const SOURCES: Record<string, string> = {
+    range: `object:${RANGE}@${KITCHEN.x},${KITCHEN.y + 1}`,
+    fire: `object:${FIRE}@${KITCHEN.x + 1},${KITCHEN.y}`,
+};
 
 /**
  * A cook in the client with a range at hand, for the scenes of what is made by hand and then baked: carries what a test
@@ -27,6 +33,7 @@ export class Kitchen {
         const scene = await Scene.create({ seed });
         scene.placePlayer({ at: KITCHEN, skills: { cooking: level } });
         scene.spawnObject({ id: RANGE, at: { x: KITCHEN.x, y: KITCHEN.y + 1 }, type: 10 });
+        scene.spawnObject({ id: FIRE, at: { x: KITCHEN.x + 1, y: KITCHEN.y } });
         const { player, time } = await scene.begin();
         await time.advance(2);
         await player.openTab(3);
@@ -72,10 +79,10 @@ export class Kitchen {
         return this.cook.inventory.items.findIndex(item => item?.itemId === id);
     }
 
-    /** Uses one carried item on another, or on the range, and gives what is said over the ticks after. */
-    public async use(item: string, on: string | 'range', ticks = 2): Promise<string[]> {
+    /** Uses one carried item on another, or on the range or the fire, and gives what is said over the ticks after. */
+    public async use(item: string, on: string, ticks = 2): Promise<string[]> {
         await this.player.click(`item:${this.slot(item)}`, 'Use');
-        const target = on === 'range' ? `object:${RANGE}@${KITCHEN.x},${KITCHEN.y + 1}` : `item:${this.slot(on)}`;
+        const target = SOURCES[on] ?? `item:${this.slot(on)}`;
         const row = (await this.player.menuFor(target)).menu.find(each => each.option.startsWith('Use'))!;
         await this.player.click(target, row.option);
         return this.wait(ticks);

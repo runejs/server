@@ -2,7 +2,7 @@ import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-obje
 import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
-import { Emote, MAKE_ALL, dialogue, itemSelectionDialogue } from '@engine/world/actor/dialogue';
+import { Emote, MAKE_ALL, type SelectableItem, dialogue, itemSelectionDialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
 import { QueueType } from '@engine/world/actor/tick-queue';
@@ -114,9 +114,13 @@ const cookAll = async (
     }
 };
 
+/** An item as a chatbox that asks about it shows it. */
+const asked = (key: string): SelectableItem => ({ itemId: gameId(key), itemName: findItem(key)!.name });
+
 /**
  * A raw food used on a fire or a range: refused with the game's reason where it cannot be cooked there; otherwise one
- * cooks at once, and more ask "How many would you like to cook?" (1, 5, X, All).
+ * cooks at once, and more ask "How many would you like to cook?" (1, 5, X, All). Meat on a range, which can be dried for
+ * sinew too, always asks "What would you like to make?" (1, 5, 10, X of either).
  */
 export const useOnSource: itemOnObjectActionHandler = async ({ player, item, object, position }) => {
     const source = sourceOf(object.objectId);
@@ -139,12 +143,17 @@ export const useOnSource: itemOnObjectActionHandler = async ({ player, item, obj
     }
 
     let amount = 1;
+    let making = food;
     const held = player.inventory.findAll(item.itemId).length;
-    if (held > 1) {
+    const or = source === 'range' ? food.orOnRange : undefined;
+    if (held > 1 || or) {
         const opened = player.tickQueue.currentTick;
         try {
-            const raw = findItem(item.itemId)!;
-            amount = (await itemSelectionDialogue(player, 'COOKING', [{ itemId: item.itemId, itemName: raw.name }])).amount;
+            const choice = await (or
+                ? itemSelectionDialogue(player, 'MAKING', [asked(food.cooked!), asked(or.cooked!)])
+                : itemSelectionDialogue(player, 'COOKING', [asked(key!)]));
+            ({ amount } = choice);
+            making = or && choice.itemId === gameId(or.cooked!) ? or : food;
         } catch {
             // The chatbox was closed, or the player did something else
             return;
@@ -156,7 +165,7 @@ export const useOnSource: itemOnObjectActionHandler = async ({ player, item, obj
             return;
         }
     }
-    await cookAll(player, food, item.itemId, source, lumbridge, { objectId: object.objectId, position }, amount);
+    await cookAll(player, making, item.itemId, source, lumbridge, { objectId: object.objectId, position }, amount);
 };
 
 export default {
