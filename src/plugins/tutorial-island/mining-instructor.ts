@@ -21,7 +21,7 @@ const replaceTools = (player: Player): DialogueTree => {
     const boxes: DialogueTree = [];
     if (step >= Step.mineRocks && !player.inventory.has(PICKAXE) && !player.equipment.has(PICKAXE)) {
         player.giveItem(PICKAXE);
-        boxes.push(item => [PICKAXE, `Dezzick gives you a ${blue('bronze pickaxe')}!`]);
+        boxes.push(item => [PICKAXE, `Dezzick gives you a ${blue('bronze pickaxe!')}`]);
     }
     if (step >= Step.smithDagger && !player.inventory.has(HAMMER)) {
         player.giveItem(HAMMER);
