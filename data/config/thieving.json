@@ -513,6 +513,193 @@
             "stall": "gem stall",
             "what": "a gem",
             "rememberedTicks": 1000
+        },
+        {
+            "___source": "Draynor's wine stall (Rag and Bone Man, 10 Apr 2006): the OSRS wiki's Market stall (wine), level, XP and loot; its bare stall is the cache's own (rag_market_stall_empty).",
+            "___unverified": "UNVERIFIED (MF-33): the ticks it stands bare (the OSRS wiki before May 2024; 2006 guides disagree), the ticks the owner remembers (the OSRS wiki) and the lines (the recorded pattern of other thefts). A recording or a 2006 video would settle them.",
+            "object": "rs:object/14011",
+            "empty": "rs:object/14012",
+            "owner": "rs:fortunato",
+            "guards": ["rs:market_guard:2236"],
+            "level": 22,
+            "xp": 27.0,
+            "respawnTicks": 16,
+            "loot": [
+                {
+                    "item": "rs:jug",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 39,
+                    "message": "a jug"
+                },
+                {
+                    "item": "rs:jug_of_water",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 20,
+                    "message": "a jug of water"
+                },
+                {
+                    "item": "rs:grapes",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 17,
+                    "message": "some grapes"
+                },
+                {
+                    "item": "rs:wine",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 13,
+                    "message": "a jug of wine"
+                },
+                {
+                    "item": "rs:bottle_of_wine",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 11,
+                    "message": "a bottle of wine"
+                }
+            ],
+            "lootTotal": 100,
+            "stall": "wine stall",
+            "what": null,
+            "rememberedTicks": 3000
+        },
+        {
+            "___source": "Draynor's two seed stalls (6 Jun 2005): the OSRS wiki's Seed Stall, level, XP and loot, out of 1000.",
+            "___unverified": "UNVERIFIED (MF-33): the ticks it stands bare (the OSRS wiki before May 2024; 2006 guides disagree), the ticks the owner remembers (the OSRS wiki) and the lines (the recorded pattern of other thefts). A recording or a 2006 video would settle them.",
+            "object": "rs:object/7053",
+            "owner": "rs:olivia",
+            "guards": ["rs:market_guard:2236"],
+            "level": 27,
+            "xp": 10.0,
+            "respawnTicks": 15,
+            "loot": [
+                {
+                    "item": "rs:hammerstone_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 120,
+                    "message": "a Hammerstone seed"
+                },
+                {
+                    "item": "rs:potato_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 119,
+                    "message": "a potato seed"
+                },
+                {
+                    "item": "rs:marigold_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 119,
+                    "message": "a marigold seed"
+                },
+                {
+                    "item": "rs:barley_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 118,
+                    "message": "a barley seed"
+                },
+                {
+                    "item": "rs:onion_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 89,
+                    "message": "an onion seed"
+                },
+                {
+                    "item": "rs:asgarnian_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 83,
+                    "message": "an Asgarnian seed"
+                },
+                {
+                    "item": "rs:cabbage_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 71,
+                    "message": "a cabbage seed"
+                },
+                {
+                    "item": "rs:yanillian_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 47,
+                    "message": "a Yanillian seed"
+                },
+                {
+                    "item": "rs:rosemary_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 36,
+                    "message": "a rosemary seed"
+                },
+                {
+                    "item": "rs:nasturtium_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 35,
+                    "message": "a nasturtium seed"
+                },
+                {
+                    "item": "rs:tomato_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 35,
+                    "message": "a tomato seed"
+                },
+                {
+                    "item": "rs:jute_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 35,
+                    "message": "a jute seed"
+                },
+                {
+                    "item": "rs:sweetcorn_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 30,
+                    "message": "a sweetcorn seed"
+                },
+                {
+                    "item": "rs:krandorian_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 24,
+                    "message": "a Krandorian seed"
+                },
+                {
+                    "item": "rs:strawberry_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 18,
+                    "message": "a strawberry seed"
+                },
+                {
+                    "item": "rs:wildblood_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 12,
+                    "message": "a Wildblood seed"
+                },
+                {
+                    "item": "rs:watermelon_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 9,
+                    "message": "a watermelon seed"
+                }
+            ],
+            "lootTotal": 1000,
+            "stall": "seed stall",
+            "what": null,
+            "rememberedTicks": 1000
         }
     ],
     "chests": [
@@ -799,6 +986,6 @@
     "stallOwnerAlert": {
         "lines": ["You're the one who stole something from me!", "Guards guards!"],
         "range": 5,
-        "guards": ["rs:guard:2", "rs:knight:0", "rs:knight:1", "rs:paladin", "rs:hero"]
+        "guards": ["rs:guard:2", "rs:knight:0", "rs:knight:1", "rs:paladin", "rs:hero", "rs:market_guard:2236"]
     }
 }

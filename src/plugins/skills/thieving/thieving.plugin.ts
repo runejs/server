@@ -77,7 +77,10 @@ const pickpocket = async ({ player, npc }: NpcInteractionAction): Promise<void> 
     robPocket(player, pocket);
 };
 
-type Stall = (typeof data.stalls)[number];
+type Stall = (typeof data.stalls)[number] & {
+    /** What a robbed stall stands as, when it is not the usual bare one. */
+    empty?: string;
+};
 const stalls = new Map<string, Stall>(data.stalls.map(stall => [stall.object, stall]));
 /** The bare market stall a robbed stall stands as until it is stocked again (2004Scape's `market`). */
 const MARKET_STALL = 634;
@@ -145,7 +148,7 @@ const stealFromStall = async ({ player, object }: ObjectInteractionAction): Prom
         player.sendMessage(`You steal ${loot.message}.`);
     }
     player.skills.addExp('thieving', stall.xp);
-    void player.instance.replaceGameObject(MARKET_STALL, object, stall.respawnTicks);
+    void player.instance.replaceGameObject(stall.empty ? objectId(stall.empty) : MARKET_STALL, object, stall.respawnTicks);
 };
 
 type Chest = (typeof data.chests)[number];
@@ -269,7 +272,8 @@ export default {
         {
             type: 'object_interaction',
             objectIds: data.stalls.map(stall => stall.object),
-            options: 'steal-from',
+            // The seed stall's is written without the hyphen
+            options: ['steal-from', 'steal from'],
             walkTo: true,
             handler: stealFromStall,
         },
