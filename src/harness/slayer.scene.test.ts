@@ -19,7 +19,7 @@ describe('Slayer masters and tasks', () => {
     let turael: string;
     let duradel: string;
     const goblins: string[] = [];
-    const jingles: unknown[] = [];
+    const jingles: { key: unknown; tick: number }[] = [];
     const self = () => scene.world.findPlayer(scene.username)!;
     const task = () => self().savedMetadata.slayerTask as { task: string; remaining: number; master: string } | undefined;
     const setTask = (value: { task: string; remaining: number; master: string } | undefined) => {
@@ -48,7 +48,7 @@ describe('Slayer masters and tasks', () => {
         const music = self().music;
         const jingle = music.jingle.bind(music);
         music.jingle = ((key: Parameters<typeof music.jingle>[0], ...rest: unknown[]) => {
-            jingles.push(key);
+            jingles.push({ key, tick: scene.world.currentTick });
             return (jingle as (...args: unknown[]) => unknown)(key, ...rest);
         }) as typeof music.jingle;
         await time.advance(2);
@@ -89,7 +89,15 @@ describe('Slayer masters and tasks', () => {
     it('counts kills with Slayer experience of their hitpoints, and ends the task with its message and jingle', async () => {
         setTask({ task: 'goblins', remaining: 2, master: 'turael' });
         jingles.length = 0;
+        let died = -1;
         for (const goblin of goblins) {
+            const actor = scene.world.npcList[Number(goblin.split(':')[1])]!;
+            const animate = actor.playAnimation.bind(actor);
+            actor.playAnimation = animation => {
+                // Its last animation is the death's
+                died = scene.world.currentTick;
+                animate(animation);
+            };
             const before = self().skills.get(Skill.SLAYER).exp;
             await player.click(goblin, 'Attack');
             for (let tick = 0; tick < 40 && self().skills.get(Skill.SLAYER).exp === before; tick++) {
@@ -100,14 +108,15 @@ describe('Slayer masters and tasks', () => {
         }
         expect(task()?.remaining).toBe(0);
         expect(await messages()).toContain("You've completed your task, return to a Slayer Master.");
-        expect(jingles).toEqual(['rs:advance_slayer']);
+        // In the tick the death begins (recorded, OSRS 1445), not when the goblin is gone
+        expect(jingles).toEqual([{ key: 'rs:advance_slayer', tick: died }]);
     });
 
     it("tells after a level what it opens, with the monster's picture", async () => {
         const slayer = self().skills;
         slayer.addExp(Skill.SLAYER, slayer.getExpForLevel(5) - slayer.get(Skill.SLAYER).exp);
         await chat.until('Your slayer level is now 5.');
-        expect(jingles.at(-1)).toBe('rs:advance_slayer2');
+        expect(jingles.at(-1)?.key).toBe('rs:advance_slayer2');
         await chat.click('Click here to continue');
         expect((await chat.until('You can now kill')).join(' ')).toContain('Crawling Hands');
         await chat.click('Click here to continue');

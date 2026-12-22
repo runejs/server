@@ -1,6 +1,6 @@
 import type { combatHitActionHandler } from '@engine/action/pipe/combat-hit.action';
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
-import type { npcDeathActionHandler } from '@engine/action/pipe/npc-death.action';
+import type { npcDyingActionHandler } from '@engine/action/pipe/npc-dying.action';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { findShop } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
@@ -345,10 +345,10 @@ const struck: combatHitActionHandler = ({ target, source }) => {
 
 /**
  * A kill counts for the player who did the most damage and for the one who struck last, their Slayer experience, the
- * monster's hitpoints, split between them (Jagex, 31 January 2005 and the FAQ of 2007). The last of a task says so,
- * with the jingle of a Slayer level (recorded, OSRS 1445, and Lost City 377).
+ * monster's hitpoints, split between them (Jagex, 31 January 2005 and the FAQ of 2007). It counts as the death begins:
+ * the last of a task says so with the jingle of a Slayer level in the tick of the death animation (recorded, OSRS 1445).
  */
-const kill: npcDeathActionHandler = ({ npc, killer }) => {
+const kill: npcDyingActionHandler = ({ npc, killer }) => {
     const slayers = [...new Set([killer, finalBlows.get(npc) ?? null])].filter((actor): actor is Player => !!actor && isPlayer(actor));
     for (const slayer of slayers) {
         const task = currentTask(slayer);
@@ -432,7 +432,7 @@ export default {
         { type: 'npc_interaction', npcs: masterNpcs, options: 'talk-to', walkTo: true, handler: talk },
         { type: 'npc_interaction', npcs: masterNpcs, options: 'trade', walkTo: true, handler: trade },
         { type: 'combat_hit', targets: 'npc', npcs: slayerNpcKeys(), handler: struck },
-        { type: 'npc_death', npcs: slayerNpcKeys(), handler: kill },
+        { type: 'npc_dying', npcs: slayerNpcKeys(), handler: kill },
         { type: 'item_interaction', itemIds: ENCHANTED_GEM, options: 'activate', handler: activateGem },
     ],
 };
