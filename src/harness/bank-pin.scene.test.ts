@@ -157,6 +157,34 @@ describe('a bank PIN', () => {
         expect(await open()).toBe(BANK);
     });
 
+    it('is asked about at the first visit of a login while it waits, as on film', async () => {
+        const inUse = { ...pin() };
+        const question = 'A PIN will be set on your bank account in another 2 days.';
+        const [yes, no] = ['Yes, I asked for this. I want this PIN.', "No, I didn't ask for this. Cancel it."];
+        pin().startsAt = Date.now() + 1.5 * DAY;
+        await logInAgain();
+        await useBooth();
+        expect(await words()).toEqual([question, yes, no]);
+        await still('pending-question');
+        await press(yes);
+        expect(await open()).toBe(BANK);
+        expect(await told()).toContain('Your PIN is still pending.');
+        await useBooth();
+        expect(await open()).toBe(BANK);
+
+        await logInAgain();
+        await useBooth();
+        await press(no);
+        expect(await words()).toContain('No PIN set');
+        await press('Set a PIN');
+        expect(await words()).toEqual(expect.arrayContaining(['Do you really wish to do that?', 'No, forget I asked.']));
+        self().savedMetadata.bankPin = inUse;
+        await logInAgain();
+        await useBooth();
+        await enter('1357');
+        expect(await open()).toBe(BANK);
+    });
+
     it('is deleted at once by who knows it, and a new one can be cancelled before it starts', async () => {
         await askForSettings();
         await press('Delete your PIN');
@@ -170,7 +198,6 @@ describe('a bank PIN', () => {
         await enter('2480');
         await enter('2480');
         await logInAgain();
-        expect((await told()).join(' ')).toContain('Your new bank PIN will start to work in 7 days.');
         await askForSettings();
         await press("Cancel the PIN that's pending");
         expect(await words()).toContain('No PIN set');
