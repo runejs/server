@@ -16,6 +16,24 @@ import type { LandscapeObject } from '@runejs/filestore';
  */
 const TRAPDOOR = 'rs:object/1568';
 const TRAPDOOR_OPEN = 'rs:object/1570';
+/** The Asgarnian Ice Dungeon's, south of Port Sarim: always open, and the same line (Lost City 377's loc_9472). */
+const ICE_DUNGEON = 'rs:object/9472';
+/** The Dwarven Mine's, in the dwarves' camp south of Ice Mountain (fai_dwarf_trapdoor_down): always open too. */
+const DWARVEN_MINE = 'rs:object/11867';
+
+/** Lumbridge Castle's, to the cellar: the bend two ticks after the player gets there, as recorded (cap1723 t8453 to t8456). */
+const CASTLE = 'rs:object/14879';
+const CASTLE_OPEN = 'rs:object/14880';
+/** The two to Draynor's sewers (vampire_trap1 and 2). The one by the bank comes out beside its ladder, from every side. */
+const SEWER = 'rs:object/6434';
+const SEWER_OPEN = 'rs:object/6435';
+const SEWER_LADDER = 'rs:object/6436';
+const BY_THE_BANK = { x: 3118, y: 3244 };
+/** Where they come out below and above (OSRS's, the Shortest Path data). */
+const BELOW_THE_BANK = new Position(3118, 9644, 0);
+const OUT_BY_THE_BANK = new Position(3118, 3243, 0);
+/** human_reachforladder. */
+const CLIMB_UP_ANIMATION = 828;
 
 /** How long a trapdoor stays open before the map has it shut again (2004Scape's 500). */
 export const TRAPDOOR_OPEN_TICKS = 500;
@@ -53,44 +71,79 @@ const shut = (instance: WorldInstance, key: string): void => {
     instance.showGameObject(trapdoor.original);
 };
 
-const open: objectInteractionActionHandler = async ({ player, object, cacheOriginal }) => {
-    const instance = player.instance;
-    const key = keyOf(instance, object);
-    if (!cacheOriginal || opened.has(key)) {
-        return;
-    }
-    player.sendMessage('The trapdoor opens...');
-    player.playSound(soundIds.openDoor);
-    const trapdoor = { opening: ++lastOpening, original: object, open: { ...object, objectId: objectNumber(TRAPDOOR_OPEN)! } };
-    opened.set(key, trapdoor);
-    instance.hideGameObject(object);
-    instance.spawnGameObject(trapdoor.open);
+/**
+ * Open for a trapdoor: the open one swapped in for {@link TRAPDOOR_OPEN_TICKS}, unless shut before, with its line and
+ * its sound. The plain trapdoor's and others' (the Werewolf course's) share it, each with its own open id and sound.
+ */
+export const openTrapdoor =
+    (openId: string, sound: number): objectInteractionActionHandler =>
+    async ({ player, object, cacheOriginal }) => {
+        const instance = player.instance;
+        const key = keyOf(instance, object);
+        if (!cacheOriginal || opened.has(key)) {
+            return;
+        }
+        player.sendMessage('The trapdoor opens...');
+        player.playSound(sound);
+        const trapdoor = { opening: ++lastOpening, original: object, open: { ...object, objectId: objectNumber(openId)! } };
+        opened.set(key, trapdoor);
+        instance.hideGameObject(object);
+        instance.spawnGameObject(trapdoor.open);
 
-    await schedule(TRAPDOOR_OPEN_TICKS);
-    if (opened.get(key)?.opening === trapdoor.opening) {
-        shut(instance, key);
-    }
-};
+        await schedule(TRAPDOOR_OPEN_TICKS);
+        if (opened.get(key)?.opening === trapdoor.opening) {
+            shut(instance, key);
+        }
+    };
 
-const close: objectInteractionActionHandler = ({ player, object }) => {
-    player.sendMessage('You close the trapdoor.');
-    player.playSound(soundIds.closeDoor);
-    shut(player.instance, keyOf(player.instance, object));
-};
+/** Close for an open trapdoor: shut again at once, with its line and its sound. */
+export const closeTrapdoor =
+    (sound: number): objectInteractionActionHandler =>
+    ({ player, object }) => {
+        player.sendMessage('You close the trapdoor.');
+        player.playSound(sound);
+        shut(player.instance, keyOf(player.instance, object));
+    };
 
-const climbDown: objectInteractionActionHandler = async ({ player }) => {
+const climbDown: objectInteractionActionHandler = async ({ player, object }) => {
     player.sendMessage('You climb down through the trapdoor...');
     player.playAnimation(CLIMB_DOWN_ANIMATION);
     await player.delayManager.applyDelay(CLIMB_TICKS);
+    if (object.x === BY_THE_BANK.x && object.y === BY_THE_BANK.y) {
+        player.teleport(BELOW_THE_BANK.copy());
+        return;
+    }
     const { x, y, level } = player.position;
     player.teleport(new Position(x, y + DUNGEON_OFFSET, level));
 };
 
+const climbOut: objectInteractionActionHandler = async ({ player }) => {
+    player.playAnimation(CLIMB_UP_ANIMATION);
+    await player.delayManager.applyDelay(CLIMB_TICKS);
+    player.teleport(OUT_BY_THE_BANK.copy());
+};
+
+/** A trapdoor's three clicks, for one that opens and shuts as the plain one does. */
+const trapdoor = (shutId: string, openId: string, scriptArriveDelay = false) => [
+    { type: 'object_interaction', objectIds: shutId, options: 'open', walkTo: true, handler: openTrapdoor(openId, soundIds.openDoor) },
+    { type: 'object_interaction', objectIds: openId, options: 'climb-down', walkTo: true, scriptArriveDelay, handler: climbDown },
+    { type: 'object_interaction', objectIds: openId, options: 'close', walkTo: true, handler: closeTrapdoor(soundIds.closeDoor) },
+];
+
 export default {
     pluginId: 'rs:trapdoors',
     hooks: [
-        { type: 'object_interaction', objectIds: TRAPDOOR, options: 'open', walkTo: true, handler: open },
-        { type: 'object_interaction', objectIds: TRAPDOOR_OPEN, options: 'climb-down', walkTo: true, handler: climbDown },
-        { type: 'object_interaction', objectIds: TRAPDOOR_OPEN, options: 'close', walkTo: true, handler: close },
+        ...trapdoor(TRAPDOOR, TRAPDOOR_OPEN),
+        ...trapdoor(CASTLE, CASTLE_OPEN, true),
+        ...trapdoor(SEWER, SEWER_OPEN),
+        { type: 'object_interaction', objectIds: [ICE_DUNGEON, DWARVEN_MINE], options: 'climb-down', walkTo: true, handler: climbDown },
+        {
+            type: 'object_interaction',
+            objectIds: SEWER_LADDER,
+            options: 'climb-up',
+            walkTo: true,
+            scriptArriveDelay: true,
+            handler: climbOut,
+        },
     ],
 };

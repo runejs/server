@@ -22,10 +22,7 @@ export const soundIds = {
     spinWool: 2590,
     inventoryFull: 2277,
     buryBones: 2738,
-    oreDepeleted: 3600,
-    pickaxeSwing: 3220,
     axeSwing: [88, 89, 90],
-    oreEmpty: 2661,
     smelting: 2725,
     eat: 2393,
     prayer: {
@@ -54,9 +51,6 @@ export const soundIds = {
         retribution: 2682,
         redemption: 2680,
         smite: 2686,
-        preserve: 2679,
-        chivalry: 3826,
-        piety: 3825,
     },
     herblore: {
         clean_herb: 3920,

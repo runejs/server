@@ -474,6 +474,11 @@
                 "itemKey": "rs:newcomer_map",
                 "amount": 5,
                 "restock": 100
+            },
+            {
+                "itemKey": "rs:security_book",
+                "amount": 5,
+                "restock": 100
             }
         ]
     },
@@ -531,6 +536,11 @@
             },
             {
                 "itemKey": "rs:newcomer_map",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:security_book",
                 "amount": 5,
                 "restock": 100
             }
@@ -592,6 +602,11 @@
                 "itemKey": "rs:newcomer_map",
                 "amount": 5,
                 "restock": 100
+            },
+            {
+                "itemKey": "rs:security_book",
+                "amount": 5,
+                "restock": 100
             }
         ]
     },
@@ -651,6 +666,11 @@
                 "itemKey": "rs:newcomer_map",
                 "amount": 5,
                 "restock": 100
+            },
+            {
+                "itemKey": "rs:security_book",
+                "amount": 5,
+                "restock": 100
             }
         ]
     },
@@ -708,6 +728,11 @@
             },
             {
                 "itemKey": "rs:newcomer_map",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:security_book",
                 "amount": 5,
                 "restock": 100
             }
@@ -1155,6 +1180,16 @@
             {
                 "itemKey": "rs:steel_arrow",
                 "amount": 1000,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:mithril_arrow",
+                "amount": 800,
+                "restock": 15
+            },
+            {
+                "itemKey": "rs:adamant_arrow",
+                "amount": 600,
                 "restock": 20
             },
             {

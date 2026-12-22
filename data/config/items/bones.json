@@ -339,7 +339,7 @@
         "tradable": false,
         "weight": 0.5,
         "metadata": {
-            "prayerBuryXp": 18,
+            "prayerBuryXp": 5,
             "wikiId": "Gorilla_bones"
         },
         "cache": {
@@ -364,7 +364,7 @@
         "tradable": false,
         "weight": 0.8,
         "metadata": {
-            "prayerBuryXp": 18,
+            "prayerBuryXp": 5,
             "wikiId": "Bearded_gorilla_bones"
         },
         "cache": {
@@ -389,7 +389,7 @@
         "tradable": false,
         "weight": 0.5,
         "metadata": {
-            "prayerBuryXp": 16,
+            "prayerBuryXp": 5,
             "wikiId": "Small_ninja_monkey_bones"
         },
         "cache": {
@@ -415,7 +415,7 @@
         "tradable": false,
         "weight": 0.5,
         "metadata": {
-            "prayerBuryXp": 18,
+            "prayerBuryXp": 5,
             "wikiId": "Medium_ninja_monkey_bones"
         },
         "cache": {
@@ -441,7 +441,7 @@
         "tradable": false,
         "weight": 0.5,
         "metadata": {
-            "prayerBuryXp": 3,
+            "prayerBuryXp": 4.5,
             "wikiId": "Bones_(Ape_Atoll)"
         },
         "cache": {

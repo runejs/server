@@ -1,49 +1,50 @@
 {
     "rs:auburys_rune_shop": {
         "name": "Aubury's Rune Shop.",
+        "___source": "The RuneScape wiki of 8 April 2007 and Lost City 377 (amounts and restock). The price step is what that page's lowest and highest prices come to: chaos 90 to 112, death 180 to 223.",
         "shop_sell_rate": 1.0,
         "shop_buy_rate": 0.55,
-        "rate_modifier": 0.01,
+        "rate_modifier": 0.001,
         "stock": [
             {
                 "itemKey": "rs:fire_rune",
-                "amount": 2000,
+                "amount": 5000,
                 "restock": 10
             },
             {
                 "itemKey": "rs:water_rune",
-                "amount": 2000,
+                "amount": 5000,
                 "restock": 10
             },
             {
                 "itemKey": "rs:air_rune",
-                "amount": 2000,
+                "amount": 5000,
                 "restock": 10
             },
             {
                 "itemKey": "rs:earth_rune",
-                "amount": 2000,
+                "amount": 5000,
                 "restock": 10
             },
             {
                 "itemKey": "rs:mind_rune",
-                "amount": 1000,
+                "amount": 5000,
                 "restock": 10
             },
             {
                 "itemKey": "rs:body_rune",
-                "amount": 1000,
+                "amount": 5000,
                 "restock": 10
             },
             {
                 "itemKey": "rs:chaos_rune",
-                "amount": 500,
-                "restock": 100
+                "amount": 250,
+                "restock": 10
             },
             {
                 "itemKey": "rs:death_rune",
-                "amount": 500,
-                "restock": 150
+                "amount": 250,
+                "restock": 15
             }
         ]
     }

@@ -2,7 +2,7 @@ import { randomBetween } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { dealDamage } from '@plugins/combat/core/hits';
-import { Glide, LOG_BALANCE, Sound, pDelay, tick, walkOver } from './obstacles';
+import { Glide, LOG_BALANCE, Sound, pDelay, tick, walkOver, walkOverTo } from './obstacles';
 
 /**
  * The moves the 2005 and 2006 shortcuts are made of, as OSRS was recorded making them (rune-js-research,
@@ -13,6 +13,10 @@ import { Glide, LOG_BALANCE, Sound, pDelay, tick, walkOver } from './obstacles';
 /** Animations, by the 435 cache's numbers. */
 export const Seq = {
     FENCE_JUMP: 1995,
+    HURDLE_JUMP: 1603,
+    CLIMB_DOWN_ROCKS: 740,
+    CLIMB_FALL: 739,
+    STUMBLE: 764,
     PIPE: 749,
     CLIMB_ROCKS: 1148,
     STONE_LEAP: 769,
@@ -41,6 +45,23 @@ export const towards = (from: Position, to: Position): [number, number] => [Math
 const offset = (player: Player, dx: number, dy: number): Position =>
     new Position(player.position.x + dx, player.position.y + dy, player.position.level);
 
+/**
+ * Walks the player by their own route to a tile a shortcut is used from, when that is not beside the object (a stone
+ * two tiles over water), and waits for them to stand on it: false when there is no way there or they never arrive.
+ */
+export const walkUpTo = async (player: Player, tile: Position, ticks = 20): Promise<boolean> => {
+    if (player.position.equals(tile)) {
+        return true;
+    }
+    if (!player.pathfinding.walkToReach((x, y) => x === tile.x && y === tile.y)) {
+        return false;
+    }
+    for (let waited = 0; waited < ticks && !player.position.equals(tile); waited++) {
+        await tick();
+    }
+    return player.position.equals(tile);
+};
+
 /** Whether the player has the level, and if not, tells them. */
 export const hasAgility = (player: Player, needed: number): boolean => {
     if (player.skills.getLevel('agility') >= needed) {
@@ -55,14 +76,24 @@ export const hurt = (player: Player, [min, max]: readonly [number, number]): voi
     dealDamage(player, { damage: randomBetween(min, max) });
 };
 
-/** The fence jump (1995, jump_blades): two ticks' run-up, then over to `to` in the next. */
+/**
+ * The fence jump, as OSRS records it (Varrock's fence, Burgh de Rott's, the Fremennik strange floor): from beside the
+ * fence the player walks back two tiles, and three ticks later runs the two back up (1995, jump_blades) and the next
+ * tick jumps two over, to `to` (1603, human_jump_hurdle), each glide 8 to 50 cycles. Resolves the tick after landing.
+ */
 export const jumpOver = async (player: Player, to: Position): Promise<void> => {
     const [dx, dy] = towards(player.position, to);
+    const direction = directionOf(dx, dy);
+    const beside = player.position;
+    await walkOverTo(player, new Position(beside.x - 2 * dx, beside.y - 2 * dy, beside.level));
     await pDelay(2);
     player.playAnimation(Seq.FENCE_JUMP);
     player.playSound(ShortcutSound.JUMP_BLADES);
-    player.exactMove(to, 50, directionOf(dx, dy), false, 8);
-    await pDelay(1);
+    player.exactMove(beside, 50, direction, false, 8);
+    await tick();
+    player.playAnimation(Seq.HURDLE_JUMP);
+    player.exactMove(to, 50, direction, false, 8);
+    await tick();
 };
 
 /** A pipe: through in squeezes of the given lengths (749, recorded as two of three tiles in the dungeon pipes). */
@@ -100,12 +131,20 @@ export const hopStones = async (player: Player, path: readonly Position[]): Prom
     }
 };
 
-/** A log: walked at a run's pace in the log-balance gait, as East Ardougne's. */
+/**
+ * A log: walked at a run's pace in the log-balance gait, as East Ardougne's, log_balance ×2 with each tick's two tiles
+ * (recorded twice, cap1444 t845, cap787 t697).
+ */
 export const balanceLog = async (player: Player, dx: number, dy: number): Promise<void> => {
     player.sendMessage('You attempt to walk across the slippery log.');
     player.overrideStance(LOG_BALANCE);
+    const [firstX, firstY] = [Math.sign(dx) * Math.min(2, Math.abs(dx)), Math.sign(dy) * Math.min(2, Math.abs(dy))];
     player.playSound(Sound.LOG_BALANCE, 2);
-    await walkOver(player, dx, dy, 'run');
+    await walkOver(player, firstX, firstY, 'run');
+    if (dx !== firstX || dy !== firstY) {
+        player.playSound(Sound.LOG_BALANCE, 2);
+        await walkOver(player, dx - firstX, dy - firstY, 'run');
+    }
     player.sendMessage('You make it across the log without any problems.');
     player.overrideStance(null);
 };

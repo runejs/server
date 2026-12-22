@@ -158,7 +158,7 @@ export interface ItemMetadata {
         replaced_by?: string;
         clock: string; // Name of timer to be used for cooldown
         skills?: {
-            [key in SkillName]: number | [number, number];
+            [key in SkillName]?: number | [number, number] | { base: number; percent: number };
         };
         energy?: number | [number, number];
         special: boolean;

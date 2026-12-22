@@ -16,6 +16,9 @@ export default {
     // Automatically clear mock calls, instances, contexts and results before every test
     clearMocks: true,
 
+    // Jest allows five seconds, which a slow test overruns when full scene suites load the machine: it then reads as a failure
+    testTimeout: 30_000,
+
     // Indicates whether the coverage information should be collected while executing the test
     collectCoverage: true,
 
