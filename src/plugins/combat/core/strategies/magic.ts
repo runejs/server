@@ -11,6 +11,7 @@ import { castAnimationFor } from '../attack-styles';
 import { clearAutocast } from '../autocast';
 import { hitpointsOf, isDying, maxHitpointsOf, setHitpoints } from '../combat-state';
 import { applySpellEffects, isImmuneToFreeze, spellEffectAllowed } from '../effects';
+import { FROZEN_BY_SPELL } from '../frozen';
 import { queueHit, showBlock } from '../hits';
 import { npcDetailsOf } from '../npc-details';
 import { fireProjectile, flightCycles, flightTicks, spellProfile } from '../projectiles';
@@ -120,6 +121,9 @@ const strike = async (caster: Player, target: Actor, spell: CombatSpell): Promis
         }
         if (spell.freezeOnHit && !target.isFrozen() && !isImmuneToFreeze(target)) {
             target.freeze(isNpc(target) ? spell.freezeOnHit + 1 : spell.freezeOnHit);
+            if (isPlayer(target)) {
+                hit.landed = () => void target.sendMessage(FROZEN_BY_SPELL);
+            }
         }
         hit.poison = spell.poison;
         if (spell.healOfDamage) {

@@ -1,3 +1,4 @@
+import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
@@ -123,6 +124,34 @@ describe('a player struck by an NPC', () => {
         await time.advance(8);
         expect(me.isFrozen()).toBe(false);
         expect(me.position.x).toBeGreaterThan(3248);
+    });
+
+    it('is told of an item out of reach as on film: as they are held on the way to it, and at a click while held', async () => {
+        const HELD = 'A magical force stops you from moving.';
+        const CANNOT = "I can't reach that!";
+        const bones = me.instance.spawnWorldItem(gameId('rs:bones'), new Position(TO.x, TO.y, 0));
+        const lines = async () => (await player.look(1)).chat.map(line => line.text).filter(text => text === HELD || text === CANNOT);
+        const take = async () => {
+            const item = (await player.look(12)).groundItems.find(({ at }) => at.x === TO.x && at.y === TO.y)!;
+            await player.click(item.ref, 'Take');
+        };
+        await time.advance(2);
+        const before = (await lines()).length;
+
+        await take();
+        await time.advance(3);
+        me.freeze(6);
+        const heldAt = [me.position.x, me.position.y];
+        await time.advance(2);
+        expect((await lines()).slice(before)).toEqual([CANNOT]);
+
+        await take();
+        await time.advance(2);
+        expect((await lines()).slice(before)).toEqual([CANNOT, HELD, CANNOT]);
+        await time.advance(8);
+        expect(me.isFrozen()).toBe(false);
+        expect([me.position.x, me.position.y]).toEqual(heldAt);
+        me.instance.despawnWorldItem(bones);
     });
 
     it('goes on with a chase it cut short once free, but not with a walk away from one', async () => {

@@ -405,13 +405,13 @@ describe('an interaction', () => {
         it.each([
             ['an item', () => ({ kind: 'item' as const, item: { position: new Position(3200, 3206, 0), removed: false } as WorldItem })],
             ['someone to talk to', () => ({ kind: 'actor' as const, actor: { size: 1, position: new Position(3200, 3206, 0) } as Actor })],
-        ])('should give up %s out of reach, saying why twice, and not set off once free', async (_, target) => {
+        ])('should give up %s out of reach, saying why once, and not set off once free', async (_, target) => {
             const lost = jest.fn();
             const run = harness.start({ target: target(), lost });
 
             await harness.advance(1);
 
-            expect(harness.sendMessage.mock.calls).toEqual([[HELD], [HELD], [CANNOT]]);
+            expect(harness.sendMessage.mock.calls).toEqual([[HELD], [CANNOT]]);
             expect(harness.interaction.active).toBe(false);
             expect(lost).toHaveBeenCalledTimes(1);
 
@@ -421,11 +421,11 @@ describe('an interaction', () => {
             expect(run).not.toHaveBeenCalled();
         });
 
-        it('should let go of what they were walking to as they are held, without a word', () => {
+        it('should give up what they were walking to as they are held, without saying why', () => {
             harness.start();
             harness.interaction.hold();
             expect(harness.interaction.active).toBe(false);
-            expect(harness.sendMessage).not.toHaveBeenCalled();
+            expect(harness.sendMessage.mock.calls).toEqual([[CANNOT]]);
         });
 
         it('should keep a fight they were walking to as they are held', () => {
