@@ -21,6 +21,12 @@ export const handler: itemInteractionActionHandler = details => {
         case gameId('rs:jug_of_water'):
             player.giveItem(gameId('rs:jug'));
             break;
+        case gameId('rs:bowl_of_water'):
+            player.giveItem(gameId('rs:bowl'));
+            break;
+        case gameId('rs:vial:water'):
+            player.giveItem(gameId('rs:vial'));
+            break;
         default:
             player.giveItem(gameId('rs:bucket'));
             break;
@@ -37,7 +43,13 @@ export default {
             type: 'item_interaction',
             widgets: widgets.inventory,
             options: 'empty',
-            itemIds: [gameId('rs:bucket_of_milk'), gameId('rs:bucket_of_water'), gameId('rs:jug_of_water')],
+            itemIds: [
+                gameId('rs:bucket_of_milk'),
+                gameId('rs:bucket_of_water'),
+                gameId('rs:jug_of_water'),
+                gameId('rs:bowl_of_water'),
+                gameId('rs:vial:water'),
+            ],
             handler,
             cancelOtherActions: false,
         },
