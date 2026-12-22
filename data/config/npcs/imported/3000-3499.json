@@ -9395,22 +9395,14 @@
     "rs:killerwatt:3202": {
         "cache": {
             "name": "Killerwatt",
-            "models": [
-                11263
-            ],
+            "models": [11263],
             "size": 1,
             "combat_level": 55,
             "animations": {
                 "stand": 3159,
                 "walk": 3159
             },
-            "options": [
-                null,
-                "Attack",
-                null,
-                null,
-                null
-            ],
+            "options": [null, "Attack", null, null, null],
             "turn_speed": 900
         },
         "killable": true,
@@ -17182,7 +17174,9 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Baby tanglefoot\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 45; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Baby tanglefoot\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 45; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "respawn_time": 25,
+        "___unverified": "UNVERIFIED (CB-28): no source has its respawn time; 25 ticks, the server's own default. A recording of one killed would settle it"
     },
     "rs:baby_tanglefoot:3320": {
         "cache": {
@@ -17242,7 +17236,9 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Baby tanglefoot\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 45; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Baby tanglefoot\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 45; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "respawn_time": 25,
+        "___unverified": "UNVERIFIED (CB-28): no source has its respawn time; 25 ticks, the server's own default. A recording of one killed would settle it"
     },
     "rs:gate_keeper:3321": {
         "cache": {
@@ -22066,7 +22062,9 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Big Snake\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 84; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Snake corpse left out: Recipe for Disaster's"
+        "drop_source": "OSRS wiki \"Big Snake\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 84; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Snake corpse left out: Recipe for Disaster's",
+        "respawn_time": 25,
+        "___unverified": "UNVERIFIED (CB-28): no source has its respawn time; 25 ticks, the server's own default. A recording of one killed would settle it"
     },
     "rs:culinaromancer:3485": {
         "cache": {

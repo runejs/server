@@ -15,10 +15,7 @@ export const monsterReader = (): ((key: string) => Monster | null) => {
     const folders = [dataPath('config', DEFAULT_CONFIG), ...modSources(activeMods, DEFAULT_CONFIG).map(({ dir }) => dir)];
     const origins = new Origins(folders.flatMap(folder => walk(folder, '.json')).map(file => JSON.parse(readFileSync(file, 'utf8'))));
     const examines = new ExamineCache();
-    return key => {
-        const monster = monsterOf(key, origins, null);
-        return monster && monsterOf(key, origins, examines.getNpc(monster.id));
-    };
+    return key => monsterOf(key, origins, id => examines.getNpc(id));
 };
 
 /** The attackable NPCs a spawn list places, a tile's twice-listed ones once. */
