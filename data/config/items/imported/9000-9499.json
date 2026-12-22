@@ -941,6 +941,14 @@
         }
     },
     "rs:locust_meat": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 3
+                }
+            }
+        },
         "cache": {
             "name": "Locust meat",
             "members": true,
@@ -15137,6 +15145,15 @@
         }
     },
     "rs:mint_cake": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 0
+                },
+                "energy": 50
+            }
+        },
         "cache": {
             "name": "Mint cake",
             "value": 250,
