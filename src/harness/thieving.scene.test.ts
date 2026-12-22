@@ -129,6 +129,38 @@ describe('thieving', () => {
         await time.advance(8);
     });
 
+    it('holds a caught thief from the attempt to the end of the stun, and says so when they try to walk', async () => {
+        const statRoll = jest.spyOn(thieving, 'pickpocketSucceeds').mockReturnValue(false);
+        const { x, y } = self().position;
+        const messages = jest.spyOn(self(), 'sendMessage');
+        const told = () => messages.mock.calls.map(([text]) => String(text));
+        try {
+            await clickNpc(woman, 'Pickpocket');
+            for (let tick = 0; tick < 8 && !told().includes("You attempt to pick the woman's pocket."); tick++) {
+                await time.advance(1);
+            }
+            const from = self().position;
+            // Between the attempt and being caught: the hand is in the pocket, and nothing is said of it
+            await player.walkTo(x, y - 3);
+            await time.advance(3);
+            expect(self().position).toEqual(from);
+            expect(told()).toContain("You've been stunned!");
+            expect(told()).not.toContain("You're stunned!");
+            // Recorded: OSRS cap3275 t10666
+            await player.walkTo(x, y - 3);
+            await time.advance(2);
+            expect(told().slice(-1)).toEqual(["You're stunned!"]);
+            expect(self().position).toEqual(from);
+        } finally {
+            statRoll.mockRestore();
+            messages.mockRestore();
+            await time.advance(10);
+        }
+        await player.walkTo(x, y);
+        await time.advance(3);
+        expect(self().position.x).toBe(x);
+    });
+
     it("will not try a hero's pocket under level 80", async () => {
         await clickNpc(hero, 'Pickpocket');
         await time.advance(3);

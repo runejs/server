@@ -96,30 +96,40 @@ const stunnedUntil = new WeakMap<Player, number>();
 /** Whether the player is still seeing birds. */
 export const isStunned = (player: Player): boolean => (stunnedUntil.get(player) ?? Number.NEGATIVE_INFINITY) > player.tickQueue.currentTick;
 
-/** Holds the player where they are, seeing birds, for a stun's ticks. */
+/**
+ * Holds the player where they are, seeing birds, for a stun's ticks. Trying to walk says so, once a tick however often they
+ * click (Lost City's movecheck.rs2; recorded, OSRS cap3275 t10666).
+ */
 export const holdStunned = (player: Player, ticks: number): void => {
     stunnedUntil.set(player, player.tickQueue.currentTick + ticks);
+    let said = Number.NEGATIVE_INFINITY;
+    player.walkTrigger = () => {
+        const now = player.tickQueue.currentTick;
+        if (isStunned(player) && now > said) {
+            said = now;
+            player.sendMessage("You're stunned!");
+        }
+    };
     void player.delayManager.applyDelay(ticks);
 };
+
+/**
+ * The script's `p_delay`: it goes on this many ticks later, and until then the thief can neither walk off nor start again.
+ */
+export const hold = (player: Player, ticks: number): Promise<void> => player.delayManager.scriptDelay(ticks - 1);
 
 /**
  * Caught: the NPC rounds on the thief, the birds go round, the hit lands and the player can do nothing for the
  * pocket's stun (2004Scape's fail_pick_pocket). Resolves when the hit has landed.
  */
-export const stun = async (
-    player: Player,
-    npc: Npc,
-    pocket: Pocket,
-    wait: (ticks: number) => Promise<void>,
-    { quiet = false }: { quiet?: boolean } = {},
-): Promise<void> => {
+export const stun = async (player: Player, npc: Npc, pocket: Pocket, { quiet = false }: { quiet?: boolean } = {}): Promise<void> => {
     // Content with its own lines for being caught has the NPC say those instead
     if (!quiet) {
         npc.say("What do you think you're doing?");
         npc.face(player, false);
     }
     player.sendMessage(`You fail to pick the ${pocket.pocket}.`);
-    await wait(1);
+    await hold(player, 1);
     player.playGraphics(STUNNED_GRAPHIC);
     player.playAnimation(blockAnimationFor(player));
     const attack = npcAttacksOf(npc)[0];
@@ -132,7 +142,7 @@ export const stun = async (
         player.playSound(attackSound);
     }
     player.playSound(ThievingSound.STUNNED);
-    await wait(1);
+    await hold(player, 1);
     dealDamage(player, { damage: pocket.stunDamage });
     player.sendMessage("You've been stunned!");
     holdStunned(player, pocket.stunTicks);
