@@ -19,6 +19,11 @@ export interface NpcInteractionActionHook extends ActionHook<NpcInteractionActio
     // Whether or not the player needs to walk to this NPC before performing the action.
     walkTo: boolean;
     /**
+     * How many tiles away the NPC can be used from, given a line of sight (2004Scape's ap-ops with p_aprange): 2 for a banker,
+     * across the booth. Beside it, square on, when unset.
+     */
+    approachRange?: number;
+    /**
      * The hook answers the click in turn with the other hooks that declare this: they run one after another in their
      * order (quest-gated first, then by descending `priority`) until one does not return {@link PASS}. Hooks without
      * it run alongside, as always (a hook that hands something back, say, whoever answers).
@@ -117,6 +122,7 @@ const npcInteractionActionPipe = (
             target: { kind: 'actor', actor: npc },
             // A moving entity is used the cycle the player reaches it, unlike scenery (2004scape's tryInteract)
             arriveDelay: false,
+            approachRange: walkToPlugins.find(plugin => plugin.approachRange !== undefined)?.approachRange,
             run: () => {
                 const action = { player, npc, position: npc.position, option };
                 const inTurn = walkToPlugins.filter(plugin => plugin.mayPass);

@@ -472,8 +472,7 @@
                     "animation": 1163,
                     "spell": "rs:confuse",
                     "attack_range": 10,
-                    "weight": 8,
-                    "max_hit": 20
+                    "weight": 8
                 },
                 {
                     "type": "magic",
@@ -481,8 +480,7 @@
                     "animation": 1165,
                     "spell": "rs:curse",
                     "attack_range": 10,
-                    "weight": 5,
-                    "max_hit": 20
+                    "weight": 5
                 },
                 {
                     "type": "magic",
@@ -490,8 +488,7 @@
                     "animation": 1164,
                     "spell": "rs:weaken",
                     "attack_range": 10,
-                    "weight": 4,
-                    "max_hit": 20
+                    "weight": 4
                 }
             ],
             "aggressive": true,
@@ -701,11 +698,7 @@
             ],
             "aggressive": true,
             "aggression_radius": 1,
-            "sounds": {
-                "attack": 2566,
-                "defend": 516,
-                "death": 512
-            }
+            "sounds": { "attack": 2695, "defend": 516, "death": 512 }
         },
         "block_walk": "none",
         "drop_table": [],
@@ -880,6 +873,7 @@
             "death": 2073
         },
         "combat": {
+            "sounds": { "attack": 604, "defend": 603, "death": 602 },
             "type": "melee",
             "attack_type": "stab",
             "attack_range": 1,
