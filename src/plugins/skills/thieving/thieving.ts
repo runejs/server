@@ -119,7 +119,7 @@ export const holdStunned = (player: Player, ticks: number): void => {
             player.sendMessage("You're stunned!");
         }
     };
-    void player.delayManager.applyDelay(ticks);
+    void player.delayManager.applyStun(ticks);
 };
 
 /**

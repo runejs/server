@@ -21,6 +21,7 @@ import { setAttackRule } from './core/attack-rules';
 import { combatStateOf, hitpointsOf, isDying, setHitpoints } from './core/combat-state';
 import { die } from './core/death';
 import { baseLevelOf, drainCurrentStat, setStat } from './core/effects';
+import { FROZEN, STILL_FROZEN } from './core/frozen';
 import { dealDamage, queueHit } from './core/hits';
 import { npcAttacksOf, setNpcAttackRule } from './core/npc-attacks';
 import { npcDetailsOf } from './core/npc-details';
@@ -546,7 +547,7 @@ const nechryaelTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
  * the breath, eleven ticks without a step or a swing, the first of each twelve ticks after it.
  *
  * UNVERIFIED (WY-1): one breath in four holds, from those four, and that this wyvern's hold is on walking too, seen only
- * on the later ones, whose lines ("You've been frozen!") are left out as OSRS's. UNVERIFIED (WY-2): 54 at most without protection,
+ * on the later ones; its lines are theirs, and the King Black Dragon's on film (frozen.ts). UNVERIFIED (WY-2): 54 at most without protection,
  * 2009scape's; the wiki says "50+". UNVERIFIED (WY-3): its sound, the iceball's, which is recorded. A recording of a
  * wyvern breathing on the player who records would settle the first and the last.
  */
@@ -579,10 +580,18 @@ const wyvernTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
         target.playGraphics(BREATH_IMPACT);
         playFightSound([target], BREATH_SOUND);
         const damage = randomBetween(0, icyBreathMaxHit(target));
-        queueHit(target, { source: npc, damage, kind: damage > 0 ? 'hit' : 'miss', delay: 1 });
-        if (random() < HOLD_CHANCE) {
+        const holds = random() < HOLD_CHANCE;
+        queueHit(target, {
+            source: npc,
+            damage,
+            kind: damage > 0 ? 'hit' : 'miss',
+            delay: 1,
+            // Told a tick after the breath (cap91)
+            landed: () => void (holds && target.sendMessage(FROZEN)),
+        });
+        if (holds) {
             // Held, a player neither walks nor strikes, but may eat
-            target.freeze(HOLD_TICKS);
+            target.freeze(HOLD_TICKS, STILL_FROZEN);
             const state = combatStateOf(target);
             state.nextAttackTick = Math.max(state.nextAttackTick, target.tickQueue.currentTick + HOLD_TICKS);
         }

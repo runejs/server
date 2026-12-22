@@ -166,6 +166,42 @@ describe('thieving', () => {
         expect(self().position.x).toBe(x);
     });
 
+    it('tells a caught thief who clicks away on every tick so once a tick, and lets them go by the click of the last', async () => {
+        const { x, y } = self().position;
+        const succeeds = jest.spyOn(thieving, 'pickpocketSucceeds').mockReturnValue(false);
+        const said: { tick: number; line: string }[] = [];
+        const say = jest.spyOn(self(), 'sendMessage').mockImplementation(line => {
+            said.push({ tick: scene.world.currentTick, line: String(line) });
+            return Promise.resolve(true);
+        });
+        try {
+            await clickNpc(man, 'Pickpocket');
+            for (let tick = 0; tick < 12 && !said.some(({ line }) => line === "You've been stunned!"); tick++) {
+                await time.advance(1);
+            }
+            const stunnedAt = said.find(({ line }) => line === "You've been stunned!")!.tick;
+            said.length = 0;
+            const from = self().position.copy();
+            let steppedAt = 0;
+            const steps = self().walkingQueue.movementEvent$.subscribe(() => (steppedAt ||= scene.world.currentTick));
+            for (let tick = 0; tick < 12 && !steppedAt; tick++) {
+                await player.clickTile(from.x, from.y - 2);
+                await player.clickTile(from.x, from.y - 2);
+                await time.advance(1);
+            }
+            steps.unsubscribe();
+            // Recorded: the first step on the eighth tick, by a click of that tick
+            expect(steppedAt - stunnedAt).toBe(8);
+            expect(said.length).toBeGreaterThanOrEqual(6);
+            expect(new Set(said.map(({ line }) => line))).toEqual(new Set(["You're stunned!"]));
+            expect(new Set(said.map(({ tick }) => tick)).size).toBe(said.length);
+        } finally {
+            succeeds.mockRestore();
+            say.mockRestore();
+        }
+        await put(x, y);
+    });
+
     it("will not try a hero's pocket under level 80", async () => {
         await clickNpc(hero, 'Pickpocket');
         await time.advance(3);
@@ -226,11 +262,13 @@ describe('thieving', () => {
         // Stocked again, and opened without a search: 12% of the hitpoints the player has now, and three
         await time.advance(16);
         expect(await objectAt(2673, 3307)).toContain(2566);
-        const hitpoints = self().skills.hitpoints.level;
         await clickObject(2566, 2673, 3307, 'Open');
-        await time.advance(6);
+        const { observations } = await time.advance(6);
         expect((await chat()).slice(-4)).toContain('You have activated a trap on the chest.');
-        expect(self().skills.hitpoints.level).toBe(hitpoints - (Math.floor((hitpoints * 12) / 100) + 3));
+        // By the blow and what it left: a hitpoint may come back meanwhile
+        const [hit] = observations.filter(({ type }) => type === 'self.hit');
+        const hitpoints = Number(hit.hitpoints) + Number(hit.damage);
+        expect(hit.damage).toBe(Math.floor((hitpoints * 12) / 100) + 3);
     });
 
     it("picks the lock of East Ardougne's south door, and goes back out through it", async () => {

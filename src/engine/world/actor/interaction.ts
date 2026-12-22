@@ -439,19 +439,38 @@ export class Interaction {
     }
 
     /**
-     * A player held where they stand who still has a way to go is told so, and loses the walk and what they were
-     * walking to; they do not set off once free (Lost City 377: the walktrigger `pvp_frozen`, then processInteraction
-     * giving up on the spot). Following ends without a word. An NPC keeps its target until it can move again.
+     * A player held where they stand who still has a way to go is told so, by what they clicked. A fight is kept: the line
+     * comes once a tick, never "I can't reach that!". On film, a player held by the King Black Dragon clicks Attack twice (video
+     * 7nY0kuIooZk, 14 September 2006, 3:23); OSRS repeats it every tick, 128 of 130, until the hold ends, and one within reach
+     * by then strikes without another click (cap1857 t98 to t106). An item is given up: the line once, then "I can't reach
+     * that!" (video BOtsghQGQEk, 21 December 2006, 5:43 and 5:47; OSRS says the line twice). Following ends with the line. An
+     * NPC keeps its target until it can move again.
      */
+    // UNVERIFIED (CW-52): scenery, and an NPC or a player clicked for anything but a fight, are answered as an item is: no
+    // recording or film has one clicked while held. One of it would settle it.
+    // UNVERIFIED (CW-53): once free, a player whose fight is still out of reach walks to it by themselves, as Lost City 377 has
+    // it (p_aprange keeps the target). No recording shows one: a player free with their target still away, and no other click.
     private stopIfHeld(current: ActiveInteraction): void {
         if (!isPlayer(this.actor) || !this.actor.isFrozen() || !this.actor.walkingQueue.moving()) {
             return;
         }
-        this.actor.sendMessage(this.actor.frozenLine);
         this.actor.walkingQueue.clear();
+        this.actor.sendMessage(this.actor.frozenLine);
         if (current.pursuit === 'follow') {
             this.cancel();
-        } else {
+        } else if (!current.repeat) {
+            this.giveUp();
+        }
+    }
+
+    /**
+     * The actor is held where they stand: what a player was on their way to is out of reach now, and they are told so and no
+     * more (an item, in video BOtsghQGQEk, 21 December 2006, 5:42; Lost City 377's engine too, and OSRS without the word). A
+     * fight is kept, and so is what they are already beside.
+     */
+    public hold(): void {
+        const { current } = this;
+        if (current && !current.repeat && isPlayer(this.actor) && !this.withinReach()) {
             this.giveUp();
         }
     }
