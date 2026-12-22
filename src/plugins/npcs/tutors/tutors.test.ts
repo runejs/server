@@ -11,7 +11,8 @@ const idOf = (key: string): number => {
 jest.mock('@engine/config/item-keys', () => ({ gameId: (key: string) => idOf(key) }));
 jest.mock('@engine/config/config-handler', () => ({ findItem: () => ({ groups: [] }), widgets: {} }));
 jest.mock('@engine/world/actor/dialogue', () => ({ dialogue: jest.fn(), execute: (run: () => void) => run }));
-jest.mock('@plugins/objects/bank/bank.plugin', () => ({ openBankInterface: jest.fn(), openPinSettings: jest.fn() }));
+jest.mock('@plugins/objects/bank/bank.plugin', () => ({ openBankInterface: jest.fn() }));
+jest.mock('@plugins/objects/bank/bank-pin-screens', () => ({ openPinSettings: jest.fn() }));
 jest.mock('@plugins/items/give-or-drop', () => ({
     giveOrDrop: (player: { giveItem: (item: object) => void }, item: object) => player.giveItem(item),
 }));
