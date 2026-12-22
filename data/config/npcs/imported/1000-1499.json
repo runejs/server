@@ -3343,12 +3343,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_3",
-                "frequency": "9/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:fishing_bait",
                 "frequency": "5/128",
                 "amount": 1,
@@ -3373,7 +3367,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Breoca\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Breoca\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its energy potions left out: in October 2006 none did (tip.it)"
     },
     "rs:ocga": {
         "cache": {
@@ -3567,12 +3561,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_3",
-                "frequency": "9/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:fishing_bait",
                 "frequency": "5/128",
                 "amount": 1,
@@ -3597,7 +3585,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Ocga\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Ocga\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its energy potions left out: in October 2006 none did (tip.it)"
     },
     "rs:man:1086": {
         "cache": {
@@ -3810,12 +3798,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_3",
-                "frequency": "9/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:fishing_bait",
                 "frequency": "5/128",
                 "amount": 1,
@@ -3845,7 +3827,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Penda\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Penda\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its energy potions left out: in October 2006 none did (tip.it)"
     },
     "rs:hygd": {
         "cache": {
@@ -4039,12 +4021,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_3",
-                "frequency": "9/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:fishing_bait",
                 "frequency": "5/128",
                 "amount": 1,
@@ -4069,7 +4045,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Hygd\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 4; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Hygd\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 4; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its energy potions left out: in October 2006 none did (tip.it)"
     },
     "rs:ceolburg": {
         "cache": {
@@ -4263,12 +4239,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_3",
-                "frequency": "9/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:fishing_bait",
                 "frequency": "5/128",
                 "amount": 1,
@@ -4293,7 +4263,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Ceolburg\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 4; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Ceolburg\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 4; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its energy potions left out: in October 2006 none did (tip.it)"
     },
     "rs:hild": {
         "cache": {
@@ -23063,12 +23033,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_3",
-                "frequency": "9/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:fishing_bait",
                 "frequency": "5/128",
                 "amount": 1,
@@ -23099,7 +23063,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Afflicted\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 37; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Afflicted\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 37; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its energy potions left out: in October 2006 none did (tip.it)"
     },
     "rs:afflicted:1258": {
         "cache": {
@@ -23292,12 +23256,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_3",
-                "frequency": "9/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:fishing_bait",
                 "frequency": "5/128",
                 "amount": 1,
@@ -23328,7 +23286,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Afflicted\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 34; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Afflicted\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 34; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its energy potions left out: in October 2006 none did (tip.it)"
     },
     "rs:mort_ton_local:1259": {
         "cache": {
@@ -23551,12 +23509,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_3",
-                "frequency": "9/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:fishing_bait",
                 "frequency": "5/128",
                 "amount": 1,
@@ -23587,7 +23539,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Afflicted\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 32; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Afflicted\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 32; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its energy potions left out: in October 2006 none did (tip.it)"
     },
     "rs:afflicted:1262": {
         "cache": {
@@ -23780,12 +23732,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_3",
-                "frequency": "9/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:fishing_bait",
                 "frequency": "5/128",
                 "amount": 1,
@@ -23816,7 +23762,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Afflicted\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 30; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Afflicted\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 30; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its energy potions left out: in October 2006 none did (tip.it)"
     },
     "rs:wizard:1263": {
         "cache": {

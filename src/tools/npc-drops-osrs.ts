@@ -188,6 +188,8 @@ const OTHERS_BONES: Record<string, string> = {
     'rs:monkey_guard:1459': 'bearded gorilla bones',
     'rs:monkey_guard:1460': 'gorilla bones',
 };
+// What OSRS puts where a 2006 roll gave nothing: of tip.it's 701 pages of October 2006 only the Mr. Hyde random event drops one
+const LATER = /^energy potion/i;
 // Left out: there are no treasure trails
 const CLUE = /^clue scroll/i;
 
@@ -319,7 +321,7 @@ export const importOsrsDrops = (
         const unnamed = new Set<string>();
         let clues = false;
         let freeOnly = false;
-        const questDrops = new Set<string>();
+        const leftOut = new Set<string>();
         let approximate = false;
         let rolls = 1;
         for (const drop of chosenRows) {
@@ -336,18 +338,22 @@ export const importOsrsDrops = (
             }
             const quest = QUEST_DROPS[`${chosen.toLowerCase()}|${item.toLowerCase()}`];
             if (quest) {
-                questDrops.add(quest);
+                leftOut.add(quest);
                 continue;
             }
-            if (OTHERS_BONES[key] === item.toLowerCase()) continue;
+            if (LATER.test(item)) {
+                leftOut.add('its energy potions left out: in October 2006 none did (tip.it)');
+                continue;
+            }
             if (WISH_LIST.has(item.toLowerCase())) {
-                questDrops.add(`its ${item} left out: it drops only for Rag and Bone Man`);
+                leftOut.add(`its ${item} left out: it drops only for Rag and Bone Man`);
                 continue;
             }
             if (QUEST_ITEMS[item.toLowerCase()]) {
-                questDrops.add(`its ${item} left out: ${QUEST_ITEMS[item.toLowerCase()]}`);
+                leftOut.add(`its ${item} left out: ${QUEST_ITEMS[item.toLowerCase()]}`);
                 continue;
             }
+            if (OTHERS_BONES[key] === item.toLowerCase()) continue;
             const frequency = frequencyOf(drop.Rarity);
             if (!frequency) {
                 report.wordRarity.push(`${key} (${chosen}: ${item} "${drop.Rarity}")`);
@@ -391,7 +397,7 @@ export const importOsrsDrops = (
             ...(approximate ? ['some rates the wiki marks approximate'] : []),
             ...(clues ? ['its clue scrolls left out: there are no treasure trails'] : []),
             ...(freeOnly ? ['its free-to-play-only drops left out: ours is a members world'] : []),
-            ...questDrops,
+            ...leftOut,
             ...(notInCache.size ? [`left out, not in the 435 cache: ${[...notInCache].join(', ')}`] : []),
             ...(unnamed.size ? [`left out, no item id on the wiki to match by: ${[...unnamed].join(', ')}`] : []),
         ].join('; ');

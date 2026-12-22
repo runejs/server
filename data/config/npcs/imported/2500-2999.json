@@ -5430,12 +5430,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_3",
-                "frequency": "9/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:fishing_bait",
                 "frequency": "5/128",
                 "amount": 1,
@@ -5460,7 +5454,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Hengel\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world"
+        "drop_source": "OSRS wiki \"Hengel\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; its energy potions left out: in October 2006 none did (tip.it)"
     },
     "rs:anja": {
         "cache": {
@@ -5653,12 +5647,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_3",
-                "frequency": "9/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:fishing_bait",
                 "frequency": "5/128",
                 "amount": 1,
@@ -5683,7 +5671,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Anja\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world"
+        "drop_source": "OSRS wiki \"Anja\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; its energy potions left out: in October 2006 none did (tip.it)"
     },
     "rs:hobgoblin:2685": {
         "cache": {
@@ -8585,10 +8573,10 @@
         "killable": true,
         "respawn_time": 70,
         "skills": {
-            "hitpoints": 17,
-            "attack": 24,
-            "strength": 24,
-            "defence": 24
+            "hitpoints": 29,
+            "attack": 15,
+            "strength": 18,
+            "defence": 17
         },
         "offensive_stats": {
             "speed": 4,
@@ -8780,10 +8768,10 @@
         "killable": true,
         "respawn_time": 70,
         "skills": {
-            "hitpoints": 17,
-            "attack": 24,
-            "strength": 24,
-            "defence": 24
+            "hitpoints": 29,
+            "attack": 15,
+            "strength": 18,
+            "defence": 17
         },
         "offensive_stats": {
             "speed": 4,

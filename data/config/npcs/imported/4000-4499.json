@@ -6650,10 +6650,10 @@
         "killable": true,
         "respawn_time": 60,
         "skills": {
-            "hitpoints": 55,
+            "hitpoints": 75,
             "attack": 47,
             "strength": 50,
-            "defence": 46
+            "defence": 26
         },
         "offensive_stats": {
             "speed": 4
