@@ -121,8 +121,8 @@
             "message": "You catch a slimy swamp eel."
         },
         "rs:raw_cave_eel": {
-            "___unverified": "UNVERIFIED (FI-1): level 38 and 80 XP are the OSRS wiki's, with no change logged; the RS wiki of 2006 has level 36. The rates are the OSRS wiki's curve. A fishing guide or calculator of late 2006 would settle it.",
-            "level": 38,
+            "___source": "Tip.It's fishing guide, archived 12 October 2006: level 36 and 80 XP (the RS wiki of 2006 has 36 too; the OSRS wiki 38, with no change logged). The rates are the OSRS wiki's curve.",
+            "level": 36,
             "xp": 80,
             "low": 10,
             "high": 80,
@@ -509,7 +509,8 @@
             "animation": 623
         },
         "swamp_cave_bait": {
-            "___unverified": "UNVERIFIED (FI-2): the caves' slimy eels give Mort Myre's 65 XP, as the RS wiki of 2006 has one figure for both; OSRS gives 80 here. The cast is the other bait spots'.",
+            "___source": "The slimy eel's 65 XP here as at Mort Myre: Tip.It's fishing guide, archived 12 October 2006, which names both places (OSRS gives 80 here).",
+            "___unverified": "UNVERIFIED (FI-2): the cast is the other bait spots'. A recording or 2005-07 video of these spots baited would settle it.",
             "tool": "rs:fishing_rod",
             "level": 28,
             "tooLow": "You need at least 28 Fishing to bait these fish.",
