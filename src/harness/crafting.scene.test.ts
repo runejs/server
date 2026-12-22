@@ -232,12 +232,11 @@ describe('crafting', () => {
             }
         });
         expect(count('rs:sapphire_ring')).toBe(1);
-        // Lost City's jewellery.rs2: the furnace's animation and sound as the choice is played, the ring p_delay(2) on,
-        // three ticks after that tick
+        // Recorded: the furnace's animation and sound as the choice is played, the ring two ticks on (cap1150 t17598)
         const [chosen] = ticksOf(events, 'anim', d => d === 899);
         expect(ticksOf(events, 'anim', d => d === 899)).toEqual([chosen]);
         expect(ticksOf(events, 'sound')).toEqual([chosen]);
-        expect(ticksOf(events, 'message', d => d === 'You make a sapphire ring.')).toEqual([chosen + 3]);
+        expect(ticksOf(events, 'message', d => d === 'You make a sapphire ring.')).toEqual([chosen + 2]);
         expect(count('rs:sapphire')).toBe(0);
         expect(count('rs:gold_bar')).toBe(1);
     });
@@ -298,10 +297,10 @@ describe('crafting', () => {
             }
         });
         expect(count('rs:tiara')).toBe(1);
-        // Lost City's craft_silver: the animation as the choice is played, the piece p_delay(2) on
+        // Recorded as the gold's (cap1846 t8851)
         const [chosen] = ticksOf(events, 'anim', d => d === 899);
         expect(ticksOf(events, 'anim', d => d === 899)).toEqual([chosen]);
-        expect(ticksOf(events, 'message', d => d === 'You make a tiara.')).toEqual([chosen + 3]);
+        expect(ticksOf(events, 'message', d => d === 'You make a tiara.')).toEqual([chosen + 2]);
         expect(count('rs:silver_bar')).toBe(0);
     });
 

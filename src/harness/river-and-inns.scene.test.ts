@@ -52,6 +52,8 @@ const crowd = (seed: number, spawns: Record<string, string>) => {
         /** Completes a quest and clicks away the levels its reward brings. */
         complete: async (quest: string): Promise<void> => {
             self().setQuestProgress(quest, 'complete');
+            // Its scroll opens first, and the levels wait for it to be closed
+            await time.advance(2);
             self().interfaceState.closeAllSlots();
             await talkThrough(player, time, [], 12);
         },
