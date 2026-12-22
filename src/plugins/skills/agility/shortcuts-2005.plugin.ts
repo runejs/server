@@ -259,11 +259,12 @@ const BRIMHAVEN_STONES = [
     [2647, 9557],
 ].map(([x, y]) => new Position(x, y, 0));
 const brimhavenStones = ({ player }: ObjectInteractionAction) => {
-    if (!hasAgility(player, 12)) {
+    // From the north end down the recorded path, or back up it from the south, which asks no level (Lost City 289's
+    // karam_dungeon_stone2)
+    const south = player.position.y > 9559;
+    if (south && !hasAgility(player, 12)) {
         return;
     }
-    // From the north end down the recorded path, or back up it from the south
-    const south = player.position.y > 9559;
     const path = south
         ? BRIMHAVEN_STONES
         : [...BRIMHAVEN_STONES]
@@ -461,7 +462,7 @@ export default {
         hook(['rs:object/5948', 'rs:object/5949'], 'jump-across', swampStone, false),
         hook(['rs:object/5099'], 'squeeze-through', brimhavenPipe),
         hook(['rs:object/3803', 'rs:object/3804'], 'climb', veryEasyRocks),
-        hook(['rs:object/5110'], 'jump-from', brimhavenStones),
+        hook(['rs:object/5110', 'rs:object/5111'], 'jump-from', brimhavenStones),
         { ...hook(['rs:object/9315'], 'jump-onto', championsStone), arriveDelay: true },
         hook(['rs:object/9328', 'rs:object/9329', 'rs:object/9330'], 'walk-across', log(33, 'x')),
         hook(['rs:object/9322', 'rs:object/9324'], 'walk-across', log(48, 'y')),

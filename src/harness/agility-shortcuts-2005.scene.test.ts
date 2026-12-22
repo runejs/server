@@ -55,8 +55,9 @@ describe('the 2005 and 2006 agility shortcuts', () => {
         expect(await shortcut([2872, 3671], 9303, [2871, 3671], 'Climb', [2869, 3671])).toBeCloseTo(8);
     });
 
-    it("crosses Brimhaven dungeon's stepping stones", async () => {
+    it("crosses Brimhaven dungeon's stepping stones, and back", async () => {
         expect(await shortcut([2649, 9562], 5110, [2649, 9561], 'Jump-from', [2647, 9557])).toBeCloseTo(7.5);
+        expect(await shortcut([2647, 9557], 5111, [2647, 9558], 'Jump-from', [2649, 9562])).toBeCloseTo(7.5);
     });
 
     it("walks East Ardougne's log", async () => {
