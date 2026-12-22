@@ -2,7 +2,6 @@ import { PASS } from '@engine/action/hook/action-hook';
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
-import { dialogue } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
@@ -56,7 +55,7 @@ const gardenerOf = (player: Player): Npc | undefined => {
 
 const isOnline = (player: Player): boolean => activeWorld.findPlayer(player.username) === player;
 
-/** He goes when the player is gone or has run off (checked every tick). */
+/** He goes when the player is gone or has run off (checked every tick); the arrow over him goes with him, or as he dies. */
 const watchGardener = async (gardener: Npc, player: Player): Promise<void> => {
     while (gardener.exists && !isDying(gardener)) {
         await activeWorld.ticks(1);
@@ -67,6 +66,9 @@ const watchGardener = async (gardener: Npc, player: Player): Promise<void> => {
         if (strayed && gardener.exists && !isDying(gardener)) {
             gardener.despawn();
         }
+    }
+    if (isOnline(player)) {
+        player.outgoingPackets.hideHintIcon();
     }
 };
 
@@ -79,6 +81,8 @@ const gardenerComes = async (player: Player): Promise<void> => {
     });
     gardeners.set(player, gardener);
     gardener.say('First moles, now this! Take this, vandal!');
+    // The yellow arrow over him until he dies: videos of 15 May and 18 November 2007 (SInMQzx1K1I, vR0OxHCkSeg)
+    player.outgoingPackets.showNpcHintIcon(gardener);
     turnOn(gardener, player, { leash: GARDENER_LEASH });
     void watchGardener(gardener, player);
 };
@@ -101,7 +105,7 @@ const findTreasure = async (player: Player): Promise<void> => {
     giveOrDrop(player, { itemId: gameId(CASKET), amount: 1 });
 };
 
-/** Opening Hector's casket: the treasure inside, in a box (OSRS transcript; 2009scape's rewards). */
+/** Opening Hector's casket: 2009scape's rewards, and the line in the chat, as on videos of 15 May and 18 November 2007. */
 export const openCasket: itemInteractionActionHandler = ({ player, itemSlot }) => {
     if (player.inventory.remove(itemSlot) === null) {
         return;
@@ -109,7 +113,7 @@ export const openCasket: itemInteractionActionHandler = ({ player, itemSlot }) =
     giveOrDrop(player, { itemId: gameId(COINS), amount: TREASURE_COINS });
     giveOrDrop(player, { itemId: gameId(GOLD_RING), amount: 1 });
     giveOrDrop(player, { itemId: gameId(EMERALD), amount: 1 });
-    dialogue([player], [text => `You open the casket, and find One-Eyed Hector's treasure.`]);
+    player.sendMessage(`You open the casket, and find One-Eyed Hector's treasure.`);
 };
 
 export const digWithSpade: itemInteractionActionHandler = async ({ player }) => {

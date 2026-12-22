@@ -250,5 +250,7 @@ describe('The Restless Ghost', () => {
         expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
         expect(server().inventory.has(id('rs:ghosts_skull'))).toBe(false);
         expect(await varbit(2129)).toBe(1);
+        // The altar's corner skeleton lies there again, as 168 of our OSRS recordings have it
+        expect([await varbit(2130), await varbit(2128)]).toEqual([1, 0]);
     }, 180_000);
 });

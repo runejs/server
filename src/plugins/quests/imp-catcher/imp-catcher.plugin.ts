@@ -95,17 +95,23 @@ const WORKING_OVER_THE_TABLE = 4285;
 const BEADS_JINGLE = 'rs:jingle_133';
 const PLACE_BEADS = 'rs:sound/mizgog_placebeads';
 const BEADS_SPELL = 'rs:sound/mizgog_beads';
+/** qip_imp_catcher_spotanim: blue stars circling twice. */
+const STARS = 714;
 
 /** The film's ticks, counted from the click on "You give four coloured beads to Wizard Mizgog.". */
 const LEANS_OVER = 3;
 const BEADS_APPEAR = 8;
+/** The stars' own animation waits some four ticks, so they are seen from two and a half before the scroll. */
+const STARS_RISE = 11;
+/** How high over the table: photographed at six heights, three stars in the film's places say so within some five. */
+const STARS_HEIGHT = 110;
 const LENGTH = 18;
 
 /**
  * The ending added on 4 July 2006, as a video uploaded 23 October 2007 shows it (its ticks read from stills, good to
  * about one either way): a fixed, steep view of the table from the south; Mizgog leaning over it, all four beads on it
- * at once, and the player's own view back together with the scroll. The cache's spot anim for it (714,
- * qip_imp_catcher_spotanim) is not shown: nothing is over the beads at any point.
+ * at once, and the player's own view back together with the scroll. That video is cut off above the beads; one of 1 August
+ * 2007 (HOrafaNsas4, 1:34) shows the stars over the table for the last second and a half.
  */
 const beadsScene = (at: { x: number; y: number; level: number }): Cutscene =>
     Cutscene.parse({
@@ -126,6 +132,7 @@ const beadsScene = (at: { x: number; y: number; level: number }): Cutscene =>
             { at: 0, jingle: BEADS_JINGLE },
             { at: LEANS_OVER, sound: { id: soundId(PLACE_BEADS) } },
             { at: BEADS_APPEAR, sound: { id: soundId(BEADS_SPELL) } },
+            { at: STARS_RISE, spotAnim: { id: STARS, at: { x: TABLE_POSITION.x, y: TABLE_POSITION.y, level: 2 }, height: STARS_HEIGHT } },
         ],
         length: LENGTH,
         end: 'stay',
@@ -267,7 +274,10 @@ const talkToGrayzag: npcInteractionActionHandler = ({ player, npc }) => {
     );
 };
 
-/** 2009scape's ImpCatcher journal ("gave me and Amulet" there read as "an"): each bead struck through once carried. */
+/**
+ * 2009scape's ImpCatcher journal ("gave me and Amulet" there read as "an"): each bead struck through once carried, with the
+ * full stops of a video of 12 July 2007 (0n2B8Pp9dQ0, 2:43).
+ */
 const IMP_CATCHER_JOURNAL: QuestJournalHandler = {
     0: journal(
         `I can start this quest by speaking to ${red('Wizard Mizgog')} who is in the ${red("Wizard's Tower")}`,
@@ -280,7 +290,7 @@ const IMP_CATCHER_JOURNAL: QuestJournalHandler = {
                 `I have collected all the missing beads and need to return them to ${red('Wizard Mizgog.')}`,
             );
         }
-        const bead = (key: string, name: string) => (player.inventory.has(gameId(key)) ? done(`1 ${name}`) : red(`1 ${name}`));
+        const bead = (key: string, name: string) => (player.inventory.has(gameId(key)) ? done(`1 ${name}.`) : red(`1 ${name}.`));
         return journal(
             done(`I have spoken to Wizard Mizgog.`),
             `I need to collect some items by killing ${red('Imps.')}`,

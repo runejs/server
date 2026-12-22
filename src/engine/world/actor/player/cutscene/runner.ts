@@ -8,15 +8,15 @@ import { Emote, dialogue } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Hold, HoldBreak } from '@engine/world/actor/player/lock';
 import type { Player } from '@engine/world/actor/player/player';
-import type { MusicHold } from '@engine/world/sound/player-music';
+import { projectileLockOn } from '@engine/world/actor/util';
 import { type Arena, type ArenaCloseReason, openArena } from '@engine/world/arena';
 import { type Direction, directionData } from '@engine/world/direction';
 import type { WorldInstance } from '@engine/world/instances';
 import type { WorldItem } from '@engine/world/items/world-item';
 import { areaContains } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
+import type { MusicHold } from '@engine/world/sound/player-music';
 import type { LandscapeObject } from '@runejs/filestore';
-import { projectileLockOn } from '@engine/world/actor/util';
 import { cutsceneLength, cutsceneProblems, isActorStep, stageLevel } from './problems';
 import { CYCLES_PER_TICK, projectileFlight } from './projectile';
 import { type ActorStep, type Cutscene, type DialogueLine, PLAYER, type Step, type Tile, type WorldStep } from './schema';
@@ -51,18 +51,39 @@ type Abort = HoldBreak | ArenaCloseReason;
  * A cutscene with structural problems (`cutsceneProblems`) is refused before it starts; ids are the content
  * validator's to check.
  */
-export const playCutscene = async (player: Player, cutscene: Cutscene, options: CutsceneOptions = {}): Promise<CutsceneOutcome> => {
-    if (player.lock.has('cutscene')) {
-        throw new Error(`${player.username} is already watching a cutscene.`);
+export const playCutscene = (player: Player, cutscene: Cutscene, options: CutsceneOptions = {}): Promise<CutsceneOutcome> =>
+    playCutscenes(player, [{ cutscene, options }]);
+
+/**
+ * Plays cutscenes one straight after the other, as one to the player: a minimap or tabs that one of them hid stay hidden
+ * into the next, and come back after the last. One cut short ends the row. All are checked before the first starts.
+ */
+export const playCutscenes = async (
+    player: Player,
+    row: ReadonlyArray<{ cutscene: Cutscene; options?: CutsceneOptions }>,
+): Promise<CutsceneOutcome> => {
+    for (const { cutscene } of row) {
+        const problems = cutsceneProblems(cutscene);
+        if (problems.length !== 0) {
+            throw new Error(`Cutscene ${cutscene.id} cannot be played: ${problems.join('; ')}`);
+        }
     }
-    // Content is checked when it loads; this catches a cutscene built in code, before it holds anyone
-    const problems = cutsceneProblems(cutscene);
-    if (problems.length !== 0) {
-        throw new Error(`Cutscene ${cutscene.id} cannot be played: ${problems.join('; ')}`);
+    let hidden: Hidden = { minimap: false, tabs: false };
+    for (const [index, { cutscene, options }] of row.entries()) {
+        const run = new CutsceneRun(player, cutscene, options ?? {}, hidden, index < row.length - 1);
+        if ((await run.play()) !== 'finished') {
+            return 'aborted';
+        }
+        hidden = run.hidden;
     }
-    const run = new CutsceneRun(player, cutscene, options);
-    return run.play();
+    return 'finished';
 };
+
+/** What of the player's own screen is hidden: a black or locked minimap, and the side tabs. */
+interface Hidden {
+    minimap: boolean;
+    tabs: boolean;
+}
 
 class CutsceneRun {
     private readonly hold: Hold;
@@ -83,8 +104,6 @@ class CutsceneRun {
     private signalAbort!: () => void;
     private darkness = 0;
     private fading: 'in' | 'out' | null = null;
-    private minimapChanged = false;
-    private tabsHidden = false;
     // The player's own NPC look before a `transform` step gave them another, put back when the cutscene is over
     private ownLook: { npc: number | undefined } | null = null;
     // The music a `song` step took, given back when the cutscene is over
@@ -94,7 +113,12 @@ class CutsceneRun {
         private readonly player: Player,
         private readonly cutscene: Cutscene,
         private readonly options: CutsceneOptions,
+        // As the cutscene before it in a row left them, and as this one does
+        public readonly hidden: Hidden,
+        // Whether another follows at once, and takes over what is hidden
+        private readonly followed: boolean,
     ) {
+        this.hidden = { ...hidden };
         this.start = player.position.copy();
         // The floor the checks gave the cutscene's tiles; a shared stage plays where the player is when it names none
         this.level = stageLevel(cutscene) ?? player.position.level;
@@ -410,7 +434,7 @@ class CutsceneRun {
         } else if ('minimap' in step) {
             const state = { normal: MinimapState.NORMAL, locked: MinimapState.UNCLICKABLE, black: MinimapState.BLACK }[step.minimap];
             player.outgoingPackets.setMinimapState(state);
-            this.minimapChanged = state !== MinimapState.NORMAL;
+            this.hidden.minimap = state !== MinimapState.NORMAL;
         } else if ('tabs' in step) {
             this.showTabs(step.tabs === 'shown');
         }
@@ -551,7 +575,7 @@ class CutsceneRun {
                 this.player.outgoingPackets.sendTabWidget(index, null);
             }
         }
-        this.tabsHidden = !shown;
+        this.hidden.tabs = !shown;
     }
 
     private position(tile: Tile): Position {
@@ -598,10 +622,11 @@ class CutsceneRun {
         player.camera.reset();
         this.music?.release({ lingerTicks: MUSIC_LINGER_TICKS });
         this.music = null;
-        if (this.minimapChanged) {
+        const handsOver = this.followed && reason === null;
+        if (this.hidden.minimap && !handsOver) {
             player.outgoingPackets.setMinimapState(MinimapState.NORMAL);
         }
-        if (this.tabsHidden) {
+        if (this.hidden.tabs && !handsOver) {
             this.showTabs(true);
         }
         this.restoreLook();

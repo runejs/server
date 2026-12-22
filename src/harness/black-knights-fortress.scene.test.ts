@@ -1,4 +1,6 @@
 import { findItem } from '@engine/config/config-handler';
+import { tabIndex } from '@engine/interface/interface-state';
+import { MinimapState } from '@engine/net/outbound-packet-handler';
 import { getVarbitMorphIndex } from '@engine/util/varbits';
 import { Position } from '@engine/world/position';
 import { filestore } from '@server/game/game-server';
@@ -8,6 +10,9 @@ import { Scene } from './scene';
 import { readJournal, talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+
+/** The fade's last cover, solid black. */
+const FULL_BLACK = 317;
 
 /**
  * Black Knights' Fortress, as the 7 August 2006 rework has it, played through the client: Sir Amik turning away a
@@ -393,6 +398,14 @@ describe("Black Knights' Fortress", () => {
 
     it('throws an ordinary cabbage down the hole and watches the potion ruined', async () => {
         expect(await cauldron()).toBe(0);
+        const minimap = jest.spyOn(server().outgoingPackets, 'setMinimapState');
+        const tabs = jest.spyOn(server().outgoingPackets, 'sendTabWidget');
+        const covers: { tick: number; black: boolean }[] = [];
+        const coverScreen = server().interfaceState.coverScreen.bind(server().interfaceState);
+        jest.spyOn(server().interfaceState, 'coverScreen').mockImplementation(widget => {
+            covers.push({ tick: scene.world.currentTick, black: widget === FULL_BLACK });
+            coverScreen(widget);
+        });
         const { result: lines, seen } = await observing(async () => {
             await useOn('rs:cabbage', 'Hole', { x: 3031, y: 3507 });
             let heard = '';
@@ -401,6 +414,22 @@ describe("Black Knights' Fortress", () => {
             }
             return heard;
         });
+        // Black between the throw and the scene, and again at the end; the minimap black and the tabs gone from the throw
+        // to the end, not back for a moment in between: three videos of 2007
+        const blacks: number[] = [];
+        covers.forEach((cover, index) => {
+            const lasts = (covers[index + 1]?.tick ?? cover.tick) - cover.tick;
+            if (cover.black && covers[index - 1]?.black) {
+                blacks[blacks.length - 1] += lasts;
+            } else if (cover.black) {
+                blacks.push(lasts);
+            }
+        });
+        expect(blacks).toEqual([2, 1]);
+        expect(minimap.mock.calls.map(([state]) => state)).toEqual([MinimapState.BLACK, MinimapState.BLACK, MinimapState.NORMAL]);
+        const tabsBack = tabs.mock.calls.findIndex(([, widget]) => widget !== null);
+        expect(tabsBack).toBe(2 * Object.values(tabIndex).length);
+        jest.restoreAllMocks();
         // As OSRS recorded it (via OpenRune): the throw, the cabbage flying to the hole, then down into the cauldron
         expect(ofType(seen, 'self.animation').map(shown => shown.id)).toContain(4553);
         expect(ofType(seen, 'self.graphic').map(shown => shown.id)).toContain(771);
