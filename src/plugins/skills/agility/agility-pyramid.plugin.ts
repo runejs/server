@@ -10,7 +10,6 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { scriptedStance } from '@engine/world/actor/player/sync/stance';
 import { Position } from '@engine/world/position';
-import { giveOrDrop } from '@plugins/items/give-or-drop';
 import * as data from '../../../../data/config/agility/agility-pyramid.json';
 import { Glide, LOG_BALANCE, Sound, onObstacle, pDelay, tick, walkOverTo } from './obstacles';
 
@@ -186,7 +185,7 @@ const topRocks = ({ player }: ObjectInteractionAction) => {
         await tick();
         player.music.jingle(TOP_JINGLE);
         player.savedMetadata[TOP_TAKEN] = true;
-        giveOrDrop(player, { itemId: gameId(PYRAMID_TOP), amount: 1 });
+        player.giveItem(gameId(PYRAMID_TOP));
         await dialogue([player], [item => [gameId(PYRAMID_TOP), 'You find a golden pyramid!']]);
     });
 };

@@ -10,7 +10,6 @@ import { Emote, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
-import { giveOrDrop } from '@plugins/items/give-or-drop';
 import * as data from '../../../../data/config/agility/brimhaven-arena.json';
 import { changePlanks, clockBetween, raiseTimedBlades } from './brimhaven-arena-traps.plugin';
 
@@ -157,7 +156,7 @@ const tagPillar = async ({ player, position }: ObjectInteractionAction): Promise
     }
     set(player, Bit.FIRST_TAGGED, false);
     player.music.jingle(AGILITY_COMPLETE);
-    giveOrDrop(player, { itemId: gameId(TICKET), amount: 1 });
+    player.giveItem({ itemId: gameId(TICKET), amount: 1 });
     player.sendMessage('You have received an Agility Arena Ticket!');
     await dialogue([player], [item => [gameId(TICKET), 'You have received an Agility Arena Ticket!']]);
 };
@@ -422,7 +421,7 @@ const exchange = ({ player, buttonId }: ButtonAction): void => {
         player.skills.addExp('agility', offer.xp);
         player.sendMessage('You have been granted some Agility experience!');
     } else if (offer.item) {
-        giveOrDrop(player, { itemId: gameId(offer.item), amount: 1 });
+        player.giveItem(gameId(offer.item));
     }
     player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
 };

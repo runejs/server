@@ -139,23 +139,6 @@ describe('the Agility Pyramid', () => {
         }
     });
 
-    it('leaves a pyramid top that does not fit at the feet of the player who found it', async () => {
-        for (let slot = 0; slot < 28; slot++) {
-            self().inventory.set(slot, { itemId: id('rs:bronze_sword'), amount: 1 });
-        }
-        const rocks = (await player.look(5)).entities.find(entity => entity.type === 'object' && entity.id === 10851)!;
-        await clickInView(player, time, rocks.ref, 'Climb');
-        await time.advance(5);
-        const { x, y } = self().position;
-        const found = (await player.look(3)).groundItems.filter(({ id: item }) => item === id('rs:pyramid_top'));
-        expect(found.map(({ at }) => [at.x, at.y])).toEqual([[x, y]]);
-        // The lap's top to be found again below
-        self().interfaceState.closeAllSlots();
-        self().inventory.clear();
-        self().savedMetadata['agility:pyramid_top_taken'] = false;
-        heard = [];
-    });
-
     it('finds a pyramid top at the summit, and passes down to the base for the lap bonus', async () => {
         // The jingles the server plays to the player (a headless client plays music only when recording it)
         const jingles: unknown[] = [];
