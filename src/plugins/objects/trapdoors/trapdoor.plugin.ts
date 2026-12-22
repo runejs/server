@@ -53,30 +53,39 @@ const shut = (instance: WorldInstance, key: string): void => {
     instance.showGameObject(trapdoor.original);
 };
 
-const open: objectInteractionActionHandler = async ({ player, object, cacheOriginal }) => {
-    const instance = player.instance;
-    const key = keyOf(instance, object);
-    if (!cacheOriginal || opened.has(key)) {
-        return;
-    }
-    player.sendMessage('The trapdoor opens...');
-    player.playSound(soundIds.openDoor);
-    const trapdoor = { opening: ++lastOpening, original: object, open: { ...object, objectId: objectNumber(TRAPDOOR_OPEN)! } };
-    opened.set(key, trapdoor);
-    instance.hideGameObject(object);
-    instance.spawnGameObject(trapdoor.open);
+/**
+ * Open for a trapdoor: the open one swapped in for {@link TRAPDOOR_OPEN_TICKS}, unless shut before, with its line and
+ * its sound. The plain trapdoor's and others' (the Werewolf course's) share it, each with its own open id and sound.
+ */
+export const openTrapdoor =
+    (openId: string, sound: number): objectInteractionActionHandler =>
+    async ({ player, object, cacheOriginal }) => {
+        const instance = player.instance;
+        const key = keyOf(instance, object);
+        if (!cacheOriginal || opened.has(key)) {
+            return;
+        }
+        player.sendMessage('The trapdoor opens...');
+        player.playSound(sound);
+        const trapdoor = { opening: ++lastOpening, original: object, open: { ...object, objectId: objectNumber(openId)! } };
+        opened.set(key, trapdoor);
+        instance.hideGameObject(object);
+        instance.spawnGameObject(trapdoor.open);
 
-    await schedule(TRAPDOOR_OPEN_TICKS);
-    if (opened.get(key)?.opening === trapdoor.opening) {
-        shut(instance, key);
-    }
-};
+        await schedule(TRAPDOOR_OPEN_TICKS);
+        if (opened.get(key)?.opening === trapdoor.opening) {
+            shut(instance, key);
+        }
+    };
 
-const close: objectInteractionActionHandler = ({ player, object }) => {
-    player.sendMessage('You close the trapdoor.');
-    player.playSound(soundIds.closeDoor);
-    shut(player.instance, keyOf(player.instance, object));
-};
+/** Close for an open trapdoor: shut again at once, with its line and its sound. */
+export const closeTrapdoor =
+    (sound: number): objectInteractionActionHandler =>
+    ({ player, object }) => {
+        player.sendMessage('You close the trapdoor.');
+        player.playSound(sound);
+        shut(player.instance, keyOf(player.instance, object));
+    };
 
 const climbDown: objectInteractionActionHandler = async ({ player }) => {
     player.sendMessage('You climb down through the trapdoor...');
@@ -89,8 +98,20 @@ const climbDown: objectInteractionActionHandler = async ({ player }) => {
 export default {
     pluginId: 'rs:trapdoors',
     hooks: [
-        { type: 'object_interaction', objectIds: TRAPDOOR, options: 'open', walkTo: true, handler: open },
+        {
+            type: 'object_interaction',
+            objectIds: TRAPDOOR,
+            options: 'open',
+            walkTo: true,
+            handler: openTrapdoor(TRAPDOOR_OPEN, soundIds.openDoor),
+        },
         { type: 'object_interaction', objectIds: TRAPDOOR_OPEN, options: 'climb-down', walkTo: true, handler: climbDown },
-        { type: 'object_interaction', objectIds: TRAPDOOR_OPEN, options: 'close', walkTo: true, handler: close },
+        {
+            type: 'object_interaction',
+            objectIds: TRAPDOOR_OPEN,
+            options: 'close',
+            walkTo: true,
+            handler: closeTrapdoor(soundIds.closeDoor),
+        },
     ],
 };

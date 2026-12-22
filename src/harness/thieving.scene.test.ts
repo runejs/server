@@ -226,6 +226,40 @@ describe('thieving', () => {
         expect(await chat()).toContain('You go through the door.');
     });
 
+    it("lets a player of any level pick their way out of Port Sarim's jail, for 4 XP, the door open two ticks", async () => {
+        self().skills.setLevel('thieving', 1);
+        await put(3017, 3182);
+        await clickObject(9565, 3018, 3182, 'Open');
+        await time.advance(3);
+        expect(self().position.y).toBe(3182);
+        expect(await chat()).toContain('This door is locked.');
+
+        const before = xp();
+        // The open leaf 9566: the world tick it is set and the tick it is taken away
+        const { instance } = self();
+        const set = jest.spyOn(instance, 'spawnGameObject');
+        const taken = jest.spyOn(instance, 'despawnGameObject');
+        const leaf: { open?: number; shut?: number } = {};
+        const ofLeaf = (spy: jest.SpyInstance) => spy.mock.calls.some(([object]) => object.objectId === 9566);
+        const watch = scene.world.tickComplete.subscribe(() => {
+            leaf.open ??= ofLeaf(set) ? scene.world.currentTick : undefined;
+            leaf.shut ??= ofLeaf(taken) ? scene.world.currentTick : undefined;
+        });
+        for (let tick = 0; tick < 600 && self().position.y === 3182; tick++) {
+            if (tick % 3 === 0) {
+                await clickObject(9565, 3018, 3182, 'Pick-lock');
+            }
+            await time.advance(1);
+        }
+        expect([self().position.x, self().position.y]).toEqual([3018, 3181]);
+        expect(xp() - before).toBe(4);
+        await time.advance(4);
+        watch.unsubscribe();
+        set.mockRestore();
+        taken.mockRestore();
+        expect(leaf.shut! - leaf.open!).toBe(2);
+    });
+
     it("wants a lockpick for the Magic axe hut's door", async () => {
         await put(3190, 3957);
         await clickObject(2557, 3190, 3957, 'Pick-lock');
