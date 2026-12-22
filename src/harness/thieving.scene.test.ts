@@ -1,10 +1,13 @@
-import { gameId } from '@engine/config/config-handler';
+import { gameId, soundId } from '@engine/config/config-handler';
 import type { Npc } from '@engine/world/actor/npc';
 import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import { Position } from '@engine/world/position';
 import { inCombat } from '@plugins/combat/core/combat-state';
+import { npcAttacksOf } from '@plugins/combat/core/npc-attacks';
+import { npcSoundsOf } from '@plugins/combat/core/sounds';
 import { standDown } from '@plugins/combat/core/turn-on';
 import { stallOwnerCatchesThief, stoleFromStallLately } from '@plugins/skills/thieving/stall-memory';
+import * as thieving from '@plugins/skills/thieving/thieving';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -19,6 +22,7 @@ describe('thieving', () => {
     let player: PlayerChannel;
     let time: Lockstep;
     let man: Npc;
+    let woman: Npc;
     let hero: Npc;
     let guard: Npc;
     let baker: Npc;
@@ -70,6 +74,7 @@ describe('thieving', () => {
     beforeAll(async () => {
         scene = await Scene.create({ seed: 81 });
         man = await scene.spawnNpc('rs:man', { x: 3222, y: 3221 }, 'SOUTH');
+        woman = await scene.spawnNpc('rs:woman', { x: 3220, y: 3221 }, 'SOUTH');
         hero = await scene.spawnNpc('rs:hero', { x: 3224, y: 3221 }, 'SOUTH');
         guard = await scene.spawnNpc('rs:guard:2', { x: 2655, y: 3313 }, 'SOUTH');
         baker = await scene.spawnNpc('rs:baker', { x: 2667, y: 3312 }, 'SOUTH');
@@ -101,6 +106,27 @@ describe('thieving', () => {
         if (stunned) {
             expect(await chat()).toContain("You fail to pick the man's pocket.");
         }
+    });
+
+    it("plays the woman's own attack sound with the stun, as her hand comes down", async () => {
+        const manAttack = npcSoundsOf(woman).attack ?? npcAttacksOf(woman)[0]?.sound;
+        expect(manAttack).toBeDefined();
+        const statRoll = jest.spyOn(thieving, 'pickpocketSucceeds').mockReturnValue(false);
+        const sounds = jest.spyOn(self().outgoingPackets, 'playSound');
+        try {
+            await clickNpc(woman, 'Pickpocket');
+            for (let tick = 0; tick < 6 && !(await chat()).slice(-2).includes("You've been stunned!"); tick++) {
+                await time.advance(1);
+            }
+            const heard = sounds.mock.calls.map(([id]) => id);
+            // The woman's attack sound (2566), then the stun (Lost City's thieving.rs2)
+            expect(heard).toContain(manAttack);
+            expect(heard.indexOf(manAttack!)).toBeLessThan(heard.lastIndexOf(soundId('rs:sound/stunned')));
+        } finally {
+            statRoll.mockRestore();
+            sounds.mockRestore();
+        }
+        await time.advance(8);
     });
 
     it("will not try a hero's pocket under level 80", async () => {

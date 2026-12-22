@@ -105,7 +105,8 @@ const plugin: ContentPlugin = {
     pluginId: 'rs:attack_styles',
     hooks: [
         { type: 'player_init', handler: onLogin },
-        { type: 'equipment_change', handler: onWeaponChange },
+        // Every equip and unequip, to follow the weapon: never the only hook, so an item's own equip hook still runs
+        { type: 'equipment_change', handler: onWeaponChange, multi: true },
         {
             type: 'button',
             widgetIds: Object.values(attackStyleTables).map(table => table.widget),

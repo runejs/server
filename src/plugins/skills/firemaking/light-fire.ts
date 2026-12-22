@@ -1,78 +1,110 @@
-import { randomBetween } from '@engine/util/num';
+import { findObject } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
+import { randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { objectIds } from '@engine/world/config/object-ids';
-import type { WorldItem } from '@engine/world/items/world-item';
-import type { Position } from '@engine/world/position';
+import { objectFootprint } from '@engine/world/map/object-footprint';
+import { canStandAt } from '@engine/world/map/standing';
+import { Position } from '@engine/world/position';
 import type { LandscapeObject } from '@runejs/filestore';
-import { gameId } from '@engine/config/item-keys';
+import * as data from '../../../../data/config/firemaking.json';
 
-const fireDurationTicks = (): number => {
-    return randomBetween(100, 200); // 1-2 minutes
+/** Lost City's 100 + random(100): how long a fire burns, in ticks. */
+const FIRE_MIN_TICKS = 100;
+const FIRE_MAX_TICKS = 199;
+/** Lost City's ashes stay 100 ticks. */
+const ASHES_TICKS = 100;
+
+/** Whether an object can be used (2004Scape's LocType.active: it has an option). */
+const active = (object: LandscapeObject): boolean => {
+    const config = findObject(object.objectId);
+    return !!config && (config.hasOptions || (config.options ?? []).some(option => !!option));
+};
+
+const covers = (object: LandscapeObject, tile: Position): boolean => {
+    const { x, y, width, height } = objectFootprint(object);
+    return tile.x >= x && tile.x < x + width && tile.y >= y && tile.y < y + height;
 };
 
 /**
- * Whether or not a fire can be lit at the player's position.
- *
- * This is `true` if there are no spawned objects at the specified position of type 10.
- *
- * Probably should be moved to a more generic location (maybe on WorldInstance)
- *
- * @param player The player attempting to light the fire.
- * @returns `true` if a fire can be lit at the specified position, `false` otherwise.
- *
- * @author jameskmonger
+ * 2004Scape's map_locaddunsafe: an object that can be used stands on the tile, its own or a big one reaching over from
+ * the chunks to the south and west; a closed wall that cannot be used does not count.
  */
-export const canLightFireAtCurrentPosition = (player: Player): boolean => {
-    const existingFire = player.instance
-        .getTileModifications(player.position)
-        .mods.spawnedObjects.find(
-            o => o.x === player.position.x && o.y === player.position.y && o.level === player.position.level && o.type === 10,
-        );
-
-    return existingFire === undefined;
-};
-
-/**
- * Light a fire at the specified position.
- *
- * @param player The player lighting the fire.
- * @param position The position to light the fire at.
- * @param worldItemLog The world item representing the log.
- * @param burnExp The experience gained for lighting the fire.
- */
-export const lightFire = (player: Player, position: Position, worldItemLog: WorldItem, burnExp: number): void => {
-    if (!canLightFireAtCurrentPosition(player)) {
-        player.sendMessage('You cannot light a fire here.');
-        return;
+const usableObjectOn = (player: Player, tile: Position): boolean => {
+    const mods = player.instance.getTileModifications(tile).mods;
+    if (mods.spawnedObjects.some(object => object.level === tile.level && active(object) && covers(object, tile))) {
+        return true;
     }
-
-    player.instance.despawnWorldItem(worldItemLog);
-    const fireObject: LandscapeObject = {
-        objectId: objectIds.fire,
-        x: position.x,
-        y: position.y,
-        level: position.level,
-        type: 10,
-        orientation: 0,
-    };
-
-    player.playAnimation(null);
-    player.sendMessage('The fire catches and the logs begin to burn.');
-    player.skills.firemaking.addExp(burnExp);
-
-    if (!player.walkingQueue.moveIfAble(-1, 0)) {
-        if (!player.walkingQueue.moveIfAble(1, 0)) {
-            if (!player.walkingQueue.moveIfAble(0, -1)) {
-                player.walkingQueue.moveIfAble(0, 1);
+    for (const [dx, dy] of [
+        [0, 0],
+        [-8, 0],
+        [0, -8],
+        [-8, -8],
+    ]) {
+        const chunk = activeWorld.chunkManager.getChunkForWorldPosition(new Position(tile.x + dx, tile.y + dy, tile.level));
+        for (const object of chunk.filestoreLandscapeObjects.values()) {
+            if (object.level !== tile.level || !active(object) || !covers(object, tile)) {
+                continue;
+            }
+            const hidden = player.instance
+                .getTileModifications(new Position(object.x, object.y, object.level))
+                .mods.hiddenObjects.some(each => each.objectId === object.objectId && each.x === object.x && each.y === object.y);
+            if (!hidden) {
+                return true;
             }
         }
     }
+    return false;
+};
 
-    player.instance.spawnTemporaryGameObject(fireObject, position, fireDurationTicks()).then(() => {
-        player.instance.spawnWorldItem({ itemId: gameId('rs:ashes'), amount: 1 }, position, { expires: 300 });
+const inBank = (tile: Position): boolean =>
+    data.bankZones.some(
+        ({ from, to }) =>
+            tile.x >= Math.min(from[0], to[0]) &&
+            tile.x <= Math.max(from[0], to[0]) &&
+            tile.y >= Math.min(from[1], to[1]) &&
+            tile.y <= Math.max(from[1], to[1]) &&
+            tile.level >= Math.min(from[2], to[2]) &&
+            tile.level <= Math.max(from[2], to[2]),
+    );
+
+/**
+ * 2004Scape's area_allow_loc_add: no usable object on the tile, the tile open, and no bank around it (Lost City's
+ * bank_zones).
+ */
+export const canLightFireAt = (player: Player, tile: Position): boolean =>
+    !usableObjectOn(player, tile) && canStandAt(player.instance, tile) && !inBank(tile);
+
+/**
+ * The step off the logs, the moment the fire catches: west, else east, south or north, as the way lies open; nowhere
+ * if none is (2004Scape's push_player; OSRS walks it, recorded).
+ */
+export const stepOffTheLogs = (player: Player): void => {
+    player.playAnimation(null);
+    for (const [dx, dy] of [
+        [-1, 0],
+        [1, 0],
+        [0, -1],
+        [0, 1],
+    ]) {
+        if (player.walkingQueue.moveIfAble(dx, dy)) {
+            return;
+        }
+    }
+};
+
+/**
+ * The fire on the logs' tile, 'The fire catches and the logs begin to burn.' and fire_lit; it burns 100 to 199 ticks
+ * and leaves ashes for everyone for 100 (Lost City's firemaking_success; the line and sound a tick after the step, as
+ * recorded).
+ */
+export const lightFire = (player: Player, tile: Position): void => {
+    const fire: LandscapeObject = { objectId: objectIds.fire, x: tile.x, y: tile.y, level: tile.level, type: 10, orientation: 1 };
+    player.sendMessage('The fire catches and the logs begin to burn.');
+    player.playSound('rs:sound/fire_lit');
+    player.face(tile, false);
+    void player.instance.spawnTemporaryGameObject(fire, tile, randomBetween(FIRE_MIN_TICKS, FIRE_MAX_TICKS)).then(() => {
+        player.instance.spawnWorldItem({ itemId: gameId('rs:ashes'), amount: 1 }, tile, { expires: ASHES_TICKS });
     });
-
-    player.face(position, false);
-    player.metadata.lastFireTick = activeWorld.currentTick;
 };
