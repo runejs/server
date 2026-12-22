@@ -50,8 +50,8 @@ describe("The free towns' ways", () => {
     });
 
     it('climbs every staircase, and back again from where each lands', async () => {
-        const stairs = placedIn(TOWNS, [12536, 12538, 7056, 7057]);
-        expect(stairs).toHaveLength(4);
+        const stairs = placedIn(TOWNS, [12536, 12538, 7056, 7057, 17143, 17155]);
+        expect(stairs).toHaveLength(10);
         expect(await thereAndBack(scene, time, stairs)).toEqual([]);
     }, 300_000);
 
@@ -138,6 +138,20 @@ describe("The free towns' ways", () => {
             await use(way, option, 8);
             expect([self().position.x, self().position.y]).toEqual(to);
         }
+    });
+
+    it('finds every cell door locked', async () => {
+        const cells = placedIn(TOWNS, [9563]);
+        expect(cells).toHaveLength(4);
+        const said = jest.spyOn(self(), 'sendMessage');
+        for (const cell of cells) {
+            self().teleport(at(cell));
+            await time.advance(1);
+            await use(cell, 'open', 4);
+            expect(seen(9563, at(cell)).cacheOriginal).toBe(true);
+        }
+        expect(said.mock.calls.filter(([line]) => line === 'The door is securely locked.')).toHaveLength(4);
+        said.mockRestore();
     });
 
     it('goes through the locked door by Edgeville with the brass key alone, both ways', async () => {

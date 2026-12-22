@@ -25,7 +25,7 @@ export interface Staircase {
 
 export const STAIRCASE_IDS = [
     1722, 1723, 1725, 1726, 1738, 1739, 1733, 1734, 1740, 2316, 2616, 2617, 7056, 7057, 9470, 9471, 9582, 9584, 11498, 11499, 11511, 12536,
-    12537, 12538, 11724, 11725, 11729, 11731, 11732, 11733, 11734, 11735, 11736, 11737, 16173,
+    12537, 12538, 11724, 11725, 11729, 11731, 11732, 11733, 11734, 11735, 11736, 11737, 16173, 17143, 17155,
 ];
 
 /**
@@ -259,4 +259,12 @@ export const STAIRCASES: Staircase[] = [
     // OSRS's landings (the Shortest Path data)
     { id: 7057, at: [3090, 3251, 0], to: [3093, 3251, 1], where: 'Draynor Village' },
     { id: 7056, at: [3091, 3251, 1], to: [3089, 3251, 0], where: 'Draynor Village' },
+    // UNVERIFIED (CW-31): the Black Knights' Fortress's spirals, beside the top as Port Sarim's of the same turn, and beside the
+    // foot below it; neither OSRS's routes nor a recording has them. A recording of one climb would settle it
+    { id: 17143, at: [3010, 3515, 0], to: [3012, 3515, 1], where: "Black Knights' Fortress - level 0" },
+    { id: 17155, at: [3011, 3515, 1], to: [3012, 3515, 0], where: "Black Knights' Fortress - level 1" },
+    { id: 17143, at: [3010, 3516, 2], to: [3010, 3515, 3], where: "Black Knights' Fortress - level 2, west" },
+    { id: 17155, at: [3010, 3516, 3], to: [3010, 3515, 2], where: "Black Knights' Fortress - level 3, west" },
+    { id: 17143, at: [3029, 3506, 2], to: [3028, 3507, 3], where: "Black Knights' Fortress - level 2, east" },
+    { id: 17155, at: [3029, 3507, 3], to: [3028, 3507, 2], where: "Black Knights' Fortress - level 3, east" },
 ];
