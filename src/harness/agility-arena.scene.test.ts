@@ -6,6 +6,7 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 import { Conversation } from './util/conversation';
+import { atFeet, fillPack } from './util/full-pack';
 
 const id = (key: string) => findItem(key)!.gameId;
 
@@ -121,6 +122,22 @@ describe("Brimhaven's Agility Arena", () => {
         await chat.click('Click here to continue');
     });
 
+    it('drops the ticket at the feet of a player with a full pack', async () => {
+        const held = tickets();
+        fillPack(self());
+        arena().movePillar(0);
+        const pillar = arena().currentPillar();
+        await put(pillar.x + 1, pillar.y, 3);
+        await clickInView(player, time, await object(3608, pillar.x, pillar.y), 'Tag');
+        await chat.until('You have received an Agility Arena Ticket!');
+        expect(tickets()).toBe(0);
+        expect(atFeet(self(), 'rs:agility_arena_ticket')).toBe(1);
+        await time.advance(1);
+        await chat.click('Click here to continue');
+        self().inventory.clear();
+        self().giveItem({ itemId: id('rs:agility_arena_ticket'), amount: held });
+    });
+
     it('climbs back up, the fee spent and the overlay gone', async () => {
         await put(2805, 9591, 3);
         await clickInView(player, time, await object(3618, 2805, 9590), 'Climb-up');
@@ -144,6 +161,23 @@ describe("Brimhaven's Agility Arena", () => {
         await time.advance(2);
         expect(self().skills.agility.exp - before).toBeCloseTo(240);
         expect(tickets()).toBe(0);
+    });
+
+    it('drops what is bought with tickets at the feet of a player with a full pack', async () => {
+        self().interfaceState.closeAllSlots();
+        fillPack(self(), { 'rs:agility_arena_ticket': 4 });
+        await time.advance(1);
+        await clickInView(player, time, await npc('Pirate Jackie the Fruit'), 'Trade');
+        for (let tick = 0; tick < 6 && (await player.look(0)).interfaces.screen !== 6; tick++) {
+            await time.advance(1);
+        }
+        // Toadflax, for three
+        await player.click(`widget:${(6 << 16) | 89}`);
+        await time.advance(2);
+        expect(tickets()).toBe(1);
+        expect(atFeet(self(), 'rs:toadflax')).toBe(1);
+        self().interfaceState.closeAllSlots();
+        self().inventory.clear();
     });
 
     describe('the obstacles between the platforms', () => {
