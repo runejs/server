@@ -100,7 +100,8 @@ const QUESTS: { quest: string; stages: number[]; people: string[] }[] = [
 describe('the quest people at every stage', () => {
     const PLAYER = { x: 3222, y: 3217 };
     const PERSON = { x: 3222, y: 3219 };
-    const LONGEST_TALK = 150;
+    /** The goblin generals' quarrel, read out to its last option, takes some 200 ticks. */
+    const LONGEST_TALK = 500;
 
     let scene: Scene;
     let player: PlayerChannel;
@@ -130,7 +131,10 @@ describe('the quest people at every stage', () => {
     };
 
     const boxLines = ({ widgets }: Interfaces): WidgetView[] =>
-        [...(widgets.dialogue ?? []), ...(widgets.chatbox ?? [])].filter(widget => widget.visible && widget.text);
+        [...(widgets.dialogue ?? []), ...(widgets.chatbox ?? [])]
+            .filter(widget => widget.visible && widget.text)
+            // Top to bottom as they read, as talkThrough has them
+            .sort((one, other) => one.y - other.y || one.x - other.x);
 
     /** Reads a talk to its end, taking at each menu the first option not taken yet. */
     const hearOut = async (): Promise<{ said: string[]; ended: boolean }> => {
@@ -140,7 +144,11 @@ describe('the quest people at every stage', () => {
         let idle = 0;
         for (let tick = 0; tick < LONGEST_TALK; tick++) {
             const { observations } = await time.advance(1);
-            said.push(...observations.filter(each => each.type === 'message.ReceiveChatboxMessage').map(each => String(each.message)));
+            said.push(
+                ...observations.filter(each => each.type === 'message.ReceiveChatboxMessage').map(each => String(each.message)),
+                // Shouted over their head, as Lady Keli does once she has been tied up
+                ...observations.filter(each => each.type === 'npc.chat').map(each => String(each.text)),
+            );
             const interfaces = await player.interfaces();
             const lines = boxLines(interfaces);
             const texts = lines.map(line => line.text!);
@@ -156,7 +164,9 @@ describe('the quest people at every stage', () => {
             const current = JSON.stringify(texts);
             if (current !== previous) {
                 previous = current;
-                said.push(texts.filter(text => text !== 'Click here to continue').join(' '));
+                const read = texts.filter(text => text !== 'Click here to continue').join(' ');
+                // Drawn once more after a click, until the next box is there
+                if (read !== said[said.length - 1]) said.push(read);
                 continue;
             }
             // Only what the client lets the player press: a menu's options, or "Click here to continue"; a timed line has none

@@ -80,6 +80,10 @@ describe('Goblin Diplomacy', () => {
         const said = [await talkThrough(player, time, choices, 200)];
         for (let round = 0; round < 200 && server().lock.has('cutscene'); round++) {
             said.push(await talkThrough(player, time, [], 4));
+            // Over meanwhile: what is in view now is the village again, with its own Grubfoot
+            if (!server().lock.has('cutscene')) {
+                break;
+            }
             for (const seen of (await player.look(12)).entities.filter(each => each.type === 'npc')) {
                 staged.set(`npc:${seen.name}`, [...(staged.get(`npc:${seen.name}`) ?? []), { x: seen.at.x, y: seen.at.y }]);
             }
