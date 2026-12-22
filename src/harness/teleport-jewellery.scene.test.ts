@@ -118,6 +118,36 @@ describe("a ring of dueling's last charge, rubbed for the Duel Arena", () => {
     });
 });
 
+/** Each says what it has left as the player lands: the ring's words are on film, the necklace's number as a word marked (TJ-4). */
+describe.each([
+    ['a ring of dueling', 'rs:ring_of_dueling_7', 'Castle Wars', 'rs:ring_of_dueling_6', 'Your ring of dueling has 6 uses left.'],
+    [
+        'a games necklace',
+        'rs:games_necklace_8',
+        'Burthorpe Games Rooms.',
+        'rs:games_necklace_7',
+        'Your games necklace has seven uses left.',
+    ],
+])('%s with charges to spare', (_, jewel, place, left, line) => {
+    let scene: Scene;
+    let rubbed: Rubbed;
+
+    beforeAll(async () => {
+        const started = await begin(473, LUMBRIDGE, jewel);
+        scene = started.scene;
+        rubbed = await rubAndChoose(scene, started.player, started.time, place);
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('loses one, and says how many are left', () => {
+        expect(rubbed.said).toContain(line);
+        expect(rubbed.holding).toBe(findItem(left)!.gameId);
+    });
+});
+
 describe('a games necklace rubbed, then Nowhere', () => {
     let scene: Scene;
     let rubbed: Rubbed;
