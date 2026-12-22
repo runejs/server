@@ -26,12 +26,12 @@ describe('the skill guides', () => {
         '%s opens its tab %s, with a line in each row it fills',
         async (_name, _tabName, guide, tab) => {
             const texts = new Map<number, string>();
-            const icons: number[][] = [];
+            const icons: (number | null)[][] = [];
             const player = {
                 metadata: {},
                 modifyWidget: (_widget: number, { childId, text }: { childId: number; text?: string }) =>
                     text !== undefined && texts.set(childId, text),
-                outgoingPackets: { sendUpdateAllWidgetItemsById: (_widget: unknown, items: number[]) => icons.push(items) },
+                outgoingPackets: { sendUpdateAllWidgetItemsById: (_widget: unknown, items: (number | null)[]) => icons.push(items) },
                 interfaceState: { openWidget: () => undefined },
             } as unknown as Player;
             await guideHandler({ player, buttonId: guide.id } as never);
