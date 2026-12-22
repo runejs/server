@@ -18,10 +18,10 @@ const action: commandActionHandler = details => {
         itemId = parseInt(itemSearch, 10);
     } else {
         // A key, or a key without its rs: prefix.
-        itemId = findItem(itemSearch.includes(':') ? itemSearch : `rs:${itemSearch}`)?.gameId || null;
+        itemId = findItem(itemSearch.includes(':') ? itemSearch : `rs:${itemSearch}`)?.gameId ?? null;
     }
 
-    if (!itemId || isNaN(itemId)) {
+    if (itemId === null || isNaN(itemId)) {
         throw new Error(`Item name not found.`);
     }
 

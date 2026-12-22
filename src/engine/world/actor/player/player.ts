@@ -1358,10 +1358,11 @@ export class Player extends Actor {
 
     public isItemEquipped(item: number | Item | string): boolean {
         if (typeof item === 'string') {
-            item = findItem(item)?.gameId || 0;
-            if (!item) {
+            const known = findItem(item);
+            if (!known) {
                 return false;
             }
+            item = known.gameId;
         }
         return this._equipment.has(item);
     }
