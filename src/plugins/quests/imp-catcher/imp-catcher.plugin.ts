@@ -107,16 +107,19 @@ const LENGTH = 18;
  * at once, and the player's own view back together with the scroll. The cache's spot anim for it (714,
  * qip_imp_catcher_spotanim) is not shown: nothing is over the beads at any point.
  */
-const beadsScene = (): Cutscene =>
+const beadsScene = (at: { x: number; y: number; level: number }): Cutscene =>
     Cutscene.parse({
         id: 'imp_catcher_beads',
         stage: 'shared',
+        // In the world, so it says where the player stands: where they are
+        player: { at },
         fade: false,
         steps: [
-            // UNVERIFIED (CQ-17): where the camera stands is fitted to the stills; a video has no coordinates
+            // UNVERIFIED (CQ-17): where the camera stands is fitted to the stills (about 785 up); a video has no coordinates.
+            // Under 800, from where the client draws the floors above too, and the tower's roof covers the room
             {
                 at: 0,
-                camera: { moveTo: { x: 3103, y: 3162, height: 700 }, lookAt: { x: 3103, y: 3164, height: 0 } },
+                camera: { moveTo: { x: 3103, y: 3161, height: 780 }, lookAt: { x: 3103, y: 3163, height: 0 } },
             },
             // UNVERIFIED (CQ-5): the cache has this jingle and these sounds by Jagex's names, but the video was read without
             // its sound: the jingle through the scene, each sound with what it is named for
@@ -142,16 +145,20 @@ const castOverTheBeads = async (player: Player, mizgog: Npc): Promise<void> => {
         mizgog.teleport(BESIDE_TABLE);
     }
     try {
-        const outcome = await playCutscene(player, beadsScene(), {
-            onTick: tick => {
-                if (tick === LEANS_OVER) {
-                    mizgog.face(TABLE_POSITION);
-                    mizgog.playAnimation(WORKING_OVER_THE_TABLE);
-                } else if (tick === BEADS_APPEAR) {
-                    void player.personalInstance.replaceGameObject(TABLE_AFTER, table, BEADS_ON_TABLE_TICKS);
-                }
+        const outcome = await playCutscene(
+            player,
+            beadsScene({ x: player.position.x, y: player.position.y, level: player.position.level }),
+            {
+                onTick: tick => {
+                    if (tick === LEANS_OVER) {
+                        mizgog.face(TABLE_POSITION);
+                        mizgog.playAnimation(WORKING_OVER_THE_TABLE);
+                    } else if (tick === BEADS_APPEAR) {
+                        void player.personalInstance.replaceGameObject(TABLE_AFTER, table, BEADS_ON_TABLE_TICKS);
+                    }
+                },
             },
-        });
+        );
         if (outcome !== 'finished' || beadsCarried(player) !== BEADS.length) {
             return;
         }
