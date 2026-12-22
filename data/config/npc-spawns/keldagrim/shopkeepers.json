@@ -1,0 +1,18 @@
+[
+    {
+        "npc": "rs:stonemason",
+        "spawn_x": 2849,
+        "spawn_y": 10185,
+        "movement_radius": 2,
+        "face": "SOUTH",
+        "___unverified": "UNVERIFIED (MF-60): the tile is the OSRS wiki's; the shop opened after Lost City 377 (2 May 2006). A picture of 2006 would settle it."
+    },
+    {
+        "npc": "rs:hirko",
+        "spawn_x": 2888,
+        "spawn_y": 10202,
+        "movement_radius": 2,
+        "face": "SOUTH",
+        "___unverified": "UNVERIFIED (MF-60): the tile is the OSRS wiki's; the shop opened after Lost City 377 (2 May 2006). A picture of 2006 would settle it."
+    }
+]
