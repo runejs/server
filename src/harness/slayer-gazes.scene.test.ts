@@ -176,7 +176,8 @@ describe.each([
             skills: SKILLS,
             equipment: shield ? { off_hand: { itemId: findItem('rs:mirror_shield')!.gameId, amount: 1 } } : {},
         });
-        await scene.spawnNpc('rs:cockatrice', { x: AT.x + 8, y: AT.y }, 'WEST', { respawn: false });
+        // North of the player, where the client's view reaches farthest
+        await scene.spawnNpc('rs:cockatrice', { x: AT.x, y: AT.y + 6 }, 'SOUTH', { respawn: false });
         const { player, time } = await scene.begin();
         const target = (await player.look(10)).entities.find(entity => entity.type === 'npc' && entity.name === 'Cockatrice')!;
         await player.click(target.ref, 'Attack');
