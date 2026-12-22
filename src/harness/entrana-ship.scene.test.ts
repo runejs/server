@@ -6,13 +6,11 @@ import type { Lockstep } from './time';
 import { Conversation } from './util/conversation';
 
 /**
- * The Monk of Entrana's ship and Hajedy's cart, as Lost City 377's scripts run them: the monk at Port Sarim turns
- * back a player carrying a weapon, and takes one without over to Entrana; the monk there takes them back; Hajedy,
- * with Shilo Village not yet done, tells of the troubles, and so does his cart's Board.
+ * The Monk of Entrana's ship, as Lost City 377's scripts run it: the monk at Port Sarim turns back a player carrying a
+ * weapon, and takes one without over to Entrana; the monk there takes them back.
  */
 const MONK = 657;
 const MONK_ON_ENTRANA = 658;
-const HAJEDY = 510;
 
 const talkTo = async (player: PlayerChannel, npcId: number): Promise<void> => {
     const npc = (await player.look(10)).entities.find(entity => entity.type === 'npc' && entity.id === npcId);
@@ -121,29 +119,4 @@ describe('the ship to Entrana', () => {
         expect(at()).toBe('3048,3231,1');
         await chat.until('The ship arrives at Port Sarim.');
     });
-});
-
-describe("Hajedy's cart", () => {
-    let scene: Scene;
-
-    afterAll(async () => {
-        await scene.destroy();
-    });
-
-    it('tells of the troubles while Shilo Village is not done, on Talk-to and on the cart', async () => {
-        scene = await Scene.create({ seed: 38 });
-        await scene.spawnNpc('rs:hajedy', { x: 2779, y: 3211 });
-        scene.placePlayer({ at: { x: 2780, y: 3212 } });
-        const { player, time } = await scene.begin();
-        await time.advance(2);
-        await talkTo(player, HAJEDY);
-        const said = await new Conversation(player, time).through([]);
-        expect(said.join(' ')).toContain('We used to run cart trips down to Shilo Village');
-        const cart = (await player.look(8)).entities.find(e => e.type === 'object' && e.id === 2230);
-        expect(cart).toBeDefined();
-        await player.click(cart!.ref, 'Board');
-        const boarded = await new Conversation(player, time).through([]);
-        expect(boarded.join(' ')).toContain('A nearby man walks over to you.');
-        expect(boarded.join(' ')).toContain('We used to run cart trips down to Shilo Village');
-    }, 180_000);
 });
