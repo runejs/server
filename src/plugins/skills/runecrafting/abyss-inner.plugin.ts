@@ -8,6 +8,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
 import { hasDegradedPouches, repairPouches } from '@plugins/skills/runecrafting/essence-pouches.plugin';
 import { altars } from '@plugins/skills/runecrafting/runecrafting-constants';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 
 /**
  * The Abyss's inner ring (13 June 2005): a rift to every altar but the Astral, no talisman or tiara needed (OSRS wiki:
@@ -123,7 +124,7 @@ const talkToDarkMage: npcInteractionActionHandler = async ({ player, npc }) => {
 
     const anotherBook: DialogueTree = [
         player => [Mood.neutral, `Can I have another Abyssal book? I seem to have misplaced the one I was given.`],
-        execute(() => player.giveItem(BOOK)),
+        execute(() => giveOrDrop(player, { itemId: gameId(BOOK), amount: 1 })),
         mage => [Mood.neutral, `Here, take it, it is important to pool our research. Now leave me be, I must concentrate!`],
     ];
     const repair: DialogueTree = [
@@ -153,11 +154,10 @@ const talkToDarkMage: npcInteractionActionHandler = async ({ player, npc }) => {
     }
     choices.push(`Ok, Sorry.`, okSorry);
 
-    await dialogue([player, { npc, key: 'mage' }], [
-        player => [Mood.neutral, `Hello there.`],
-        mage => [Mood.angry, `Quiet! You must not break my concentration!`],
-        options => choices,
-    ]);
+    await dialogue(
+        [player, { npc, key: 'mage' }],
+        [player => [Mood.neutral, `Hello there.`], mage => [Mood.angry, `Quiet! You must not break my concentration!`], options => choices],
+    );
 };
 
 export default {

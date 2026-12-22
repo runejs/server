@@ -20,7 +20,9 @@ import { baseLevelOf, drainCurrentStat, setStat } from './core/effects';
 import { dealDamage, queueHit } from './core/hits';
 import { npcAttacksOf, setNpcAttackRule } from './core/npc-attacks';
 import { npcDetailsOf } from './core/npc-details';
+import { poison } from './core/poison';
 import { fireProjectile, flightDistance } from './core/projectiles';
+import { npcSoundsOf, playFightSound } from './core/sounds';
 import { freeTileAround } from './core/squares';
 import { turnOn } from './core/turn-on';
 import { protectsFrom } from './prayer/prayers';
@@ -69,6 +71,8 @@ const dustDevilTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
     replace(() => {
         const animation = npcAttacksOf(npc)[0]?.animation;
         if (animation !== undefined) npc.playAnimation(animation);
+        // Its attack sound, as any swing of its plays it to the player it strikes
+        playFightSound([target], npcSoundsOf(npc).attack);
         target.playGraphics({ id: DUST, height: 92 });
         queueHit(target, { source: npc, damage: DUST_DEVIL_HIT, kind: 'hit', combatType: 'ranged', delay: 0 });
         for (const skill of ['attack', 'strength', 'ranged', 'magic'] as const) setStat(target, skill, 0);
@@ -125,6 +129,33 @@ export const leafBladed: combatModifierActionHandler = ({ attacker, defender, co
         (combatType === 'magic' && spell === 'rs:magic_dart');
     if (!allowed) {
         multipliers.push(0);
+    }
+};
+
+/**
+ * A harpie bug swarm is harmed only by a player wearing a lit bug lantern, whatever they strike with (the OSRS wiki;
+ * plans/server/review/combat-slayer-monsters.md SM-HARP-2): without it every blow does nothing. No message for such a
+ * blow is recorded (a needs-source row), so none is sent; lighting the lantern is NS-19.
+ */
+const HARPIE_SWARMS = keysOf('rs:harpie_bug_swarm');
+export const lanternLit: combatModifierActionHandler = ({ attacker, defender, multipliers }) => {
+    if (!isPlayer(attacker) || !isNpc(defender) || !HARPIE_SWARMS.includes(defender.key)) {
+        return;
+    }
+    if (!wears(attacker, 'rs:lit_bug_lantern')) {
+        multipliers.push(0);
+    }
+};
+
+/**
+ * A cave slime's blow poisons whether or not it does damage ("they poison regardless of whether they do damage or not",
+ * the RS wiki of September 2007; SM-SLIME-2), the poison hitting 3 at most: a severity of 15.
+ */
+const CAVE_SLIMES = keysOf('rs:cave_slime');
+const SLIME_POISON = 15;
+const slimePoisons: combatHitActionHandler = ({ source, target }) => {
+    if (source && isNpc(source) && CAVE_SLIMES.includes(source.key) && isPlayer(target)) {
+        poison(target, SLIME_POISON);
     }
 };
 
@@ -241,16 +272,19 @@ export const finishWithItem: itemOnNpcActionHandler = ({ player, npc }) => {
 
 /**
  * A banshee, cockatrice or basilisk at a player without what protects them (LC 377 skill_slayer (#148): banshee.rs2,
- * cockatrice.rs2, basilisk.rs2): from up to 5 tiles, every 4 ticks, no roll. It hits a share of the player's base
- * Hitpoints, rounded down, nothing under Protect from Melee, and drains a share of their current levels, rounded down,
+ * cockatrice.rs2, basilisk.rs2): from up to 5 tiles, every 4 ticks, no roll. It hits the banshee's 6 and the
+ * cockatrice's 11 (the OSRS wiki, which outranks LC's shares of base Hitpoints; plans/server/review/
+ * combat-slayer-monsters.md SM-BAN-4, SM-COCK-4), the basilisk LC's 13% of base Hitpoints (its damage, and every drain
+ * amount, still a needs-source row, F7 and F12), nothing under Protect from Melee, and drains a share of their current
+ * levels, rounded down,
  * whether or not the prayer is up; the hit lands at once, not with the projectile. With the item it closes in and
  * strikes as any other (its melee, the wiki's). Its gaze is the magic attack in its config, the only one it uses at an
  * unprotected player and never at a protected one (an attack rule); the flight is LC's, which LC marks TODO (GUESS).
  */
 interface Gaze {
     protection: string;
-    // Of base Hitpoints
-    damagePercent: number;
+    // A fixed hit, or a share of base Hitpoints
+    damage: { fixed: number } | { percent: number };
     // Of current levels: Attack, Strength, Ranged and Magic; Defence and Prayer; Agility
     drains: { offence: number; defence: number; agility: number };
     sound: number;
@@ -259,25 +293,25 @@ interface Gaze {
 }
 const GAZE_TICKS = 4;
 const GAZES: [string[], Gaze][] = [
-    // The sound: LC plays banshee_attack_earmuffs (283) for both; banshee_attack (282) unmuffled is a GUESS by name
+    // The screech's sound is banshee_attack_normal (284), by Jagex's name (the review's SM-BAN-5)
     [
         keysOf('rs:banshee'),
         {
             protection: 'rs:ear_muffs',
-            damagePercent: 10,
+            damage: { fixed: 6 },
             drains: { offence: 20, defence: 10, agility: 0 },
-            sound: 282,
+            sound: 284,
             playerAnimation: 1572,
         },
     ],
     [
         keysOf('rs:cockatrice'),
-        { protection: 'rs:mirror_shield', damagePercent: 12, drains: { offence: 40, defence: 20, agility: 20 }, sound: 363 },
+        { protection: 'rs:mirror_shield', damage: { fixed: 11 }, drains: { offence: 40, defence: 20, agility: 20 }, sound: 363 },
     ],
     // basilisk_attack2, which LC plays for the gaze rather than its attack sound
     [
         keysOf('rs:basilisk'),
-        { protection: 'rs:mirror_shield', damagePercent: 13, drains: { offence: 60, defence: 30, agility: 30 }, sound: 288 },
+        { protection: 'rs:mirror_shield', damage: { percent: 13 }, drains: { offence: 60, defence: 30, agility: 30 }, sound: 288 },
     ],
 ];
 const gazeOf = (npc: Npc): Gaze | undefined => GAZES.find(([keys]) => keys.includes(npc.key))?.[1];
@@ -306,7 +340,9 @@ const gazeTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
                 fireProjectile(npc, target, attack.projectile.travel, flightDistance(npc, target), attack.projectile.profile);
             }
             npc.playSound(gaze.sound);
-            const damage = protectsFrom(target, 'melee') ? 0 : Math.floor((baseLevelOf(target, 'hitpoints') * gaze.damagePercent) / 100);
+            const hits =
+                'fixed' in gaze.damage ? gaze.damage.fixed : Math.floor((baseLevelOf(target, 'hitpoints') * gaze.damage.percent) / 100);
+            const damage = protectsFrom(target, 'melee') ? 0 : hits;
             for (const skill of ['attack', 'strength', 'ranged', 'magic'] as const) drainCurrentStat(target, skill, 0, gaze.drains.offence);
             for (const skill of ['defence', 'prayer'] as const) drainCurrentStat(target, skill, 0, gaze.drains.defence);
             if (gaze.drains.agility > 0) drainCurrentStat(target, 'agility', 0, gaze.drains.agility);
@@ -395,6 +431,8 @@ const plugin: ContentPlugin = {
         { type: 'npc_attack', npcs: SPECTERS, handler: specterTurn },
         { type: 'combat_modifier', stages: ['accuracy', 'maxHit'], combatTypes: 'magic', handler: specterThroughPrayer },
         { type: 'combat_modifier', stages: 'damage', handler: leafBladed },
+        { type: 'combat_modifier', stages: 'damage', handler: lanternLit },
+        { type: 'combat_hit', sources: 'npc', targets: 'player', npcs: CAVE_SLIMES, handler: slimePoisons },
         ...FINISHERS.flatMap(([keys, finisher]): PluginHook[] => [
             { type: 'npc_defeat', npcs: keys, handler: standsAtAHitpoint },
             { type: 'item_on_npc', npcs: keys, itemIds: finisher.item, walkTo: true, handler: finishWithItem },

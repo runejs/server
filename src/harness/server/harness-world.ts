@@ -186,7 +186,10 @@ export const bootHarnessWorld = async (options: HarnessWorldOptions): Promise<Ha
         seedRandom(options.seed);
 
         const manual = options.clock !== 'realtime' ? new ManualTickDriver() : null;
-        const tickDriver: TickDriver = manual ?? new IntervalTickDriver(World.TICK_LENGTH);
+        // A world stepped by hand gives a tick's error to whoever stepped it. One on its own timer carries on past it, as
+        // the live server does: the error is kept, and closing the world gives it, so the test still fails.
+        const failedTicks: unknown[] = [];
+        const tickDriver: TickDriver = manual ?? new IntervalTickDriver(World.TICK_LENGTH, undefined, error => failedTicks.push(error));
         const world = await activateGameWorld(tickDriver);
         gateway = openGatewayServer(serverConfig.host, serverConfig.port);
 
@@ -210,6 +213,9 @@ export const bootHarnessWorld = async (options: HarnessWorldOptions): Promise<Ha
                     stopLoginServer(),
                     stopUpdateServer(),
                 ]);
+                if (failedTicks.length !== 0) {
+                    throw failedTicks[0];
+                }
             },
         };
     } catch (error) {
