@@ -7,7 +7,8 @@ import { clickInView } from './util/click-in-view';
 
 /** Objects that answered every click with "Nothing interesting happens.", each clicked once as a player would. */
 describe('skill objects that did nothing', () => {
-    const AT = { x: 3222, y: 3218 };
+    const AT = { x: 3222, y: 3214 };
+    /** Where the object of the test stands: a tile of its own each, since a picked one grows back on its tile. */
     const at = { x: AT.x + 1, y: AT.y };
     let scene: Scene;
     let player: PlayerChannel;
@@ -16,11 +17,19 @@ describe('skill objects that did nothing', () => {
     const count = (key: string) => self().inventory.items.filter(item => item?.itemId === gameId(key)).length;
     const chat = async () => (await player.look(0)).chat.map(line => line.text);
 
-    /** Puts an object beside the player, clicks its option and lets it play out. */
-    const click = async (id: number, option: string, ticks: number) => {
+    /** Puts an object on the next free tile, with the player beside it. */
+    const place = async (id: number) => {
         self().interfaceState.closeAllSlots();
+        at.y += 1;
+        self().teleport(new Position(AT.x, at.y, 0));
+        await time.advance(2);
         await self().instance.spawnGameObject({ objectId: id, ...at, level: 0, type: 10, orientation: 0 });
         await time.advance(1);
+    };
+
+    /** Places an object, clicks its option and lets it play out. */
+    const click = async (id: number, option: string, ticks: number) => {
+        await place(id);
         await clickInView(player, time, `object:${id}@${at.x},${at.y}`, option);
         await time.advance(ticks);
     };
@@ -51,8 +60,6 @@ describe('skill objects that did nothing', () => {
         await click(1181, 'Pick', 5);
         expect(count('rs:nettles')).toBe(1);
         expect((await player.look(0)).self.position).toMatchObject(at);
-        self().teleport(new Position(AT.x, AT.y, 0));
-        await time.advance(2);
         expect(await chat()).toContain('You pick a handful of nettles.');
     });
 
@@ -60,8 +67,6 @@ describe('skill objects that did nothing', () => {
         pack();
         await click(11494, 'Pick', 4);
         expect([count('rs:cabbage:1967'), count('rs:cabbage')]).toEqual([1, 0]);
-        self().teleport(new Position(AT.x, AT.y, 0));
-        await time.advance(2);
     });
 
     it('a dummy teaches a beginner five Attack experience a hit', async () => {
@@ -73,8 +78,7 @@ describe('skill objects that did nothing', () => {
 
     it('a cactus cut with a knife tops up a waterskin', async () => {
         pack('rs:knife', 'rs:waterskin_3');
-        await self().instance.spawnGameObject({ objectId: 2670, ...at, level: 0, type: 10, orientation: 0 });
-        await time.advance(1);
+        await place(2670);
         await player.openTab(3);
         await time.advance(1);
         await player.click(`item:${self().inventory.findIndex(gameId('rs:knife'))}`, 'Use');
