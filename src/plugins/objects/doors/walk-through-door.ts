@@ -95,6 +95,8 @@ export const swingDoor = async (
 export interface WalkThroughOptions {
     mirrored?: boolean;
     sound?: CacheRef;
+    /** How long it stands open, for a door recorded otherwise than {@link DOOR_SWING_TICKS}. */
+    ticks?: number;
 }
 
 /**
@@ -107,7 +109,7 @@ export const walkThroughDoor = async (
     door: LandscapeObject,
     leafId: number,
     entering: boolean,
-    { mirrored = false, sound = soundIds.openDoor }: WalkThroughOptions = {},
+    { mirrored = false, sound = soundIds.openDoor, ticks }: WalkThroughOptions = {},
 ): Promise<void> => {
     const doorTile = new Position(door.x, door.y, door.level);
     let destination = doorTile;
@@ -120,7 +122,7 @@ export const walkThroughDoor = async (
         destination = new Position(door.x + dx, door.y + dy, door.level);
     }
     player.teleport(destination);
-    void swingDoor(player.instance, door, leafId, (door.orientation + (mirrored ? 3 : 1)) & 3);
+    void swingDoor(player.instance, door, leafId, (door.orientation + (mirrored ? 3 : 1)) & 3, ticks);
     player.playSound(sound);
 };
 

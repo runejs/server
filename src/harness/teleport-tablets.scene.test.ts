@@ -76,3 +76,35 @@ describe('a teleport tablet past level 20 Wilderness', () => {
         expect(tabletsLeft).toBe(1);
     });
 });
+
+/** The Watchtower's landing has no way out while its quest is not built: its tablet goes nowhere, as its spell does. */
+describe('a Watchtower teleport tablet broken in Lumbridge', () => {
+    const WATCHTOWER_TABLET = 'rs:watchtower_t_port';
+    const START = { x: 3222, y: 3218 };
+    let scene: Scene;
+    let said: string[];
+    let tabletsLeft: number;
+    let at: { x: number; y: number };
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 607 });
+        scene.placePlayer({ at: START, inventory: [{ itemId: findItem(WATCHTOWER_TABLET)!.gameId, amount: 1 }] });
+        const { player, time } = await scene.begin();
+        await player.openTab(3);
+        await time.advance(1);
+        await player.click('item:0', 'Break');
+        said = (await time.advance(8)).observations.filter(o => o.type === 'message.ReceiveChatboxMessage').map(o => String(o.message));
+        tabletsLeft = scene.world.findPlayer(scene.username)!.inventory.amount(findItem(WATCHTOWER_TABLET)!.gameId);
+        at = scene.truth().player.position;
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('is refused, kept, and leaves the player where they are', () => {
+        expect(tabletsLeft).toBe(1);
+        expect(at).toEqual(expect.objectContaining(START));
+        expect(said).toContain('You need to complete Watch Tower to use this tablet.');
+    });
+});

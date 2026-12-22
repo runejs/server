@@ -28,8 +28,8 @@ export function createPlayerHarness(options: { inventory?: number[] } = {}) {
         sendMessage: jest.fn(),
         face: jest.fn(),
         teleport: jest.fn(),
-        giveItem: jest.fn((itemId: number) => {
-            inventory.push(itemId);
+        giveItem: jest.fn((item: number | { itemId: number }) => {
+            inventory.push(typeof item === 'number' ? item : item.itemId);
             return true;
         }),
         removeFirstItem: jest.fn((itemId: number) => {
