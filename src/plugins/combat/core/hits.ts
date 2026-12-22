@@ -11,7 +11,7 @@ import { blockAnimationFor } from './attack-styles';
 import { combatStateOf, hitpointsOf, markInCombat, maxHitpointsOf, setHitpoints, topDamageDealer } from './combat-state';
 import { die } from './death';
 import { departuresOf, isOutOfReach } from './departure';
-import { npcDetailsOf } from './npc-details';
+import { goesUnnoticed, npcDetailsOf } from './npc-details';
 import { wieldsRequiredWeapon } from './npc-rules';
 
 /**
@@ -168,10 +168,11 @@ export const land = async (target: Actor, hit: PendingHit): Promise<void> => {
     }
 
     if (hit.source) {
-        const now = target.tickQueue.currentTick;
-        state.attackers.set(hit.source, now);
         state.damageLog.set(hit.source, (state.damageLog.get(hit.source) ?? 0) + hit.damage);
-        markInCombat(target);
+        if (!goesUnnoticed(hit.source)) {
+            state.attackers.set(hit.source, target.tickQueue.currentTick);
+            markInCombat(target);
+        }
         markInCombat(hit.source);
     }
 

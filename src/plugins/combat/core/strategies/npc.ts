@@ -277,7 +277,11 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
 
         pursuit: 'direct',
 
-        holds: (_attacker: Actor, target: Actor): boolean => {
+        holds: (attacker: Actor, target: Actor): boolean => {
+            const interest = details?.combat?.losesInterestBeyond;
+            if (interest !== undefined && distanceToFootprint(target, attacker) > interest) {
+                return false;
+            }
             // The target has led the NPC too far from home: it lets go and goes back to what it was doing, asked
             // every tick whether it can get at the target or not, so one held off behind a fence gives up too. One
             // that shoots keeps a target as far as its max range and its attack range together, as the game does.

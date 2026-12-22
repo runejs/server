@@ -1,7 +1,10 @@
 import { findItem } from '@engine/config/config-handler';
+import * as rng from '@engine/util/rng';
 import type { Npc } from '@engine/world/actor/npc';
+import { Position } from '@engine/world/position';
 import { setHitpoints } from '@plugins/combat/core/combat-state';
 import { turnOn } from '@plugins/combat/core/turn-on';
+import { activatePrayer, prayerByKey } from '@plugins/combat/prayer/prayers';
 import type { Observation } from './clock';
 import { Scene } from './scene';
 
@@ -111,11 +114,15 @@ describe.each([
     it(cracks ? 'cracks apart and is gone' : 'is refused, and the gargoyle stands', () => {
         const said = seen.filter(o => o.type === 'message.ReceiveChatboxMessage').map(o => String(o.message));
         expect(seen.some(o => o.type === 'self.animation' && o.id === 401)).toBe(true);
+        // The hammer makes no sound (none in 642 recorded smashes)
+        expect(seen.some(o => o.type === 'message.PlaySound' && Number(o.soundId) === 2567)).toBe(false);
         if (cracks) {
             expect(said).toContain('The gargoyle cracks apart.');
-            // Crumbling for two ticks, then gone (recorded)
+            // Recorded: the line a tick after the pound, the crack another after that, gone two ticks on
+            const pound = seen.find(o => o.type === 'self.animation' && o.id === 401)!.tick;
+            const line = seen.find(o => o.type === 'message.ReceiveChatboxMessage' && o.message === 'The gargoyle cracks apart.')!.tick;
             const boom = seen.find(o => o.type === 'npc.animation' && o.animation === 1520)!.tick;
-            expect(gone! - boom).toBe(2);
+            expect([line - pound, boom - pound, gone! - pound]).toEqual([1, 2, 4]);
             expect(after).toEqual([]);
         } else {
             expect(said).toContain("The gargoyle isn't weak enough to be harmed by the hammer.");
@@ -177,6 +184,41 @@ describe.each([
         } else {
             expect(damage.every(d => d === 0)).toBe(true);
         }
+    });
+});
+
+/** Magic Dart asks for Slayer 55 as well as Magic 50, its staff already wielded or not (the RuneScape wiki of November 2007). */
+describe('Magic Dart from a player whose Slayer has fallen below 55', () => {
+    let scene: Scene;
+    let seen: Observation[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 293 });
+        const rune = (key: string) => ({ itemId: findItem(key)!.gameId, amount: 100 });
+        scene.placePlayer({
+            at: AT,
+            skills: { magic: 99, defence: 99, hitpoints: 99, slayer: 54 },
+            equipment: { main_hand: { itemId: findItem('rs:slayer_staff')!.gameId, amount: 1 } },
+            inventory: ['rs:death_rune', 'rs:mind_rune'].map(rune),
+        });
+        await scene.spawnNpc('rs:goblin', { x: AT.x + 3, y: AT.y }, 'WEST', { respawn: false });
+        const { player, time } = await scene.begin();
+        const target = (await player.look(5)).entities.find(entity => entity.type === 'npc' && entity.name === 'Goblin')!;
+        await player.openTab(6);
+        await time.advance(1);
+        await player.click(`widget:${(SPELLBOOK << 16) | 500}`);
+        await player.click(target.ref, 'Cast');
+        seen = (await time.advance(6)).observations;
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('is refused, and not cast', () => {
+        const said = seen.filter(o => o.type === 'message.ReceiveChatboxMessage').map(o => String(o.message));
+        expect(said).toContain('Your Slayer level is not high enough for this spell.');
+        expect(seen.some(o => o.type === 'self.animation' && o.id === 1576)).toBe(false);
     });
 });
 
@@ -258,34 +300,41 @@ describe.each([
 });
 
 /**
- * An abyssal demon struck (slayer.plugin.ts, LC 377 abyssal_demon.rs2): of the hits that land, about one in six
- * teleports it beside the player and, of the rest, one in three the player beside it, with its teleport graphic (409).
+ * An abyssal demon struck (slayer.plugin.ts), as recorded (OSRS 415): of its teleports, the demon's own begins the tick
+ * after the hit, with grim_reaper_appear (2398), and ends beside the player a tick later; the player's comes the tick
+ * after the hit, with the graphic (409) and no sound.
  */
 describe('an abyssal demon struck', () => {
+    interface Tick {
+        hit: boolean;
+        sound: boolean;
+        graphic: boolean;
+        demon: { x: number; y: number };
+        me: { x: number; y: number };
+    }
     let scene: Scene;
-    let teleports: number;
-    let besideAfterEach: boolean;
+    let ticks: Tick[];
+    const apart = (tick: Tick): number => Math.max(Math.abs(tick.demon.x - tick.me.x), Math.abs(tick.demon.y - tick.me.y));
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 317 });
         scene.placePlayer({ at: AT, skills: { attack: 99, strength: 1, defence: 99, hitpoints: 99, slayer: 99 } });
         const demon = await scene.spawnNpc('rs:abyssal_demon', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
         const { player, time } = await scene.begin();
-        scene.world.findPlayer(scene.username)!.skills.setLevel('hitpoints', 2000);
+        scene.world.findPlayer(scene.username)!.skills.setLevel('hitpoints', 5000);
         const target = (await player.look(3)).entities.find(entity => entity.type === 'npc' && entity.name === 'Abyssal demon')!;
         await player.click(target.ref, 'Attack');
-        teleports = 0;
-        besideAfterEach = true;
-        for (let tick = 0; tick < 40; tick++) {
-            const step = await time.advance(1);
-            // Either teleport sounds grim_reaper_appear (2398) to the player
-            if (step.observations.some(o => /PlaySound/.test(o.type) && o.soundId === 2398)) {
-                teleports++;
-                const truth = scene.truth();
-                const now = truth.npcs.find(n => n.index === demon.worldIndex)!.position;
-                const me = truth.player.position;
-                besideAfterEach &&= Math.max(Math.abs(now.x - me.x), Math.abs(now.y - me.y)) <= 1;
-            }
+        ticks = [];
+        for (let tick = 0; tick < 160; tick++) {
+            const { observations } = await time.advance(1);
+            const truth = scene.truth();
+            ticks.push({
+                hit: observations.some(o => o.type === 'npc.hit' && o.index === demon.worldIndex),
+                sound: observations.some(o => /PlaySound/.test(o.type) && o.soundId === 2398),
+                graphic: observations.some(o => o.type === 'self.graphic' && o.id === 409),
+                demon: { ...truth.npcs.find(n => n.index === demon.worldIndex)!.position },
+                me: { ...truth.player.position },
+            });
         }
     }, 300_000);
 
@@ -293,9 +342,24 @@ describe('an abyssal demon struck', () => {
         await scene.destroy();
     });
 
-    it('teleports itself or the player, and they land beside each other', () => {
-        expect(teleports).toBeGreaterThan(0);
-        expect(besideAfterEach).toBe(true);
+    it('goes the tick after the hit, and stands beside the player a tick later', () => {
+        const begun = ticks.flatMap((tick, i) => (tick.sound && i + 1 < ticks.length ? [i] : []));
+        expect(begun.length).toBeGreaterThan(0);
+        for (const i of begun) {
+            expect(ticks[i - 1].hit).toBe(true);
+            expect(ticks[i].demon).toEqual(ticks[i - 1].demon);
+            expect(apart(ticks[i + 1])).toBe(1);
+        }
+    });
+
+    it('takes the player to its side the tick after the hit, without a sound', () => {
+        const taken = ticks.flatMap((tick, i) => (tick.graphic ? [i] : []));
+        expect(taken.length).toBeGreaterThan(0);
+        for (const i of taken) {
+            expect(ticks[i - 1].hit).toBe(true);
+            expect(ticks[i].sound).toBe(false);
+            expect(apart(ticks[i])).toBe(1);
+        }
     });
 });
 
@@ -339,6 +403,120 @@ describe('a nechryael fighting', () => {
         expect(off).toBeGreaterThanOrEqual(1);
         expect(off).toBeLessThanOrEqual(3);
         expect(spawn!.target).toBe(scene.username);
+    });
+});
+
+/**
+ * Death spawns (slayer.plugin.ts and their combat config): a nechryael has two at most (the RuneScape wiki of November
+ * 2007), auto-retaliate has no effect on them, they put nobody in combat, and they lose interest in a player more than 7
+ * tiles away.
+ */
+describe('a nechryael fought long', () => {
+    let scene: Scene;
+    let most: number;
+    let strikes: number;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 331 });
+        scene.placePlayer({
+            at: AT,
+            skills: { attack: 1, strength: 1, defence: 99, hitpoints: 99, slayer: 99 },
+            settings: { autoRetaliateEnabled: false },
+        });
+        const nechryael = await scene.spawnNpc('rs:nechryael', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
+        const { time } = await scene.begin();
+        const me = scene.world.findPlayer(scene.username)!;
+        me.skills.setLevel('hitpoints', 9000);
+        turnOn(nechryael as Npc, me);
+        // Its odds made certain while the first spawns come, by asking for more turns than its spawns live
+        const odds = jest.spyOn(rng, 'random').mockReturnValue(0);
+        most = 0;
+        strikes = 0;
+        for (let tick = 0; tick < 40; tick++) {
+            const { observations } = await time.advance(1);
+            most = Math.max(most, scene.truth().npcs.filter(n => n.key === 'rs:death_spawn').length);
+            strikes += observations.filter(
+                o => o.type === 'npc.animation' && o.index === nechryael.worldIndex && o.animation === 1528,
+            ).length;
+        }
+        odds.mockRestore();
+    }, 300_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('has two death spawns out, and strikes while they last', () => {
+        expect(most).toBe(2);
+        expect(strikes).toBeGreaterThan(0);
+    });
+});
+
+describe('a death spawn at a player praying against melee', () => {
+    let scene: Scene;
+    let hits: number[];
+    let fought: boolean;
+    let after: { inCombat: boolean; target: string | null };
+    let far: string | null | undefined;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 337 });
+        scene.placePlayer({ at: AT, skills: { attack: 1, strength: 1, defence: 1, hitpoints: 99, prayer: 99, slayer: 99 } });
+        const spawn = await scene.spawnNpc('rs:death_spawn', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
+        const { time } = await scene.begin();
+        const me = scene.world.findPlayer(scene.username)!;
+        me.skills.setLevel('hitpoints', 2000);
+        activatePrayer(me, prayerByKey('protect_from_melee')!);
+        turnOn(spawn as Npc, me);
+        const { observations } = await time.advance(60);
+        hits = observations.filter(o => o.type === 'self.hit').map(o => Number(o.damage));
+        fought = observations.some(o => o.type === 'npc.hit');
+        const truth = scene.truth();
+        after = { inCombat: truth.player.combat.inCombat, target: truth.npcs.find(n => n.key === 'rs:death_spawn')!.target };
+        me.teleport(new Position(AT.x, AT.y + 9, 0));
+        await time.advance(2);
+        far = scene.truth().npcs.find(n => n.key === 'rs:death_spawn')!.target;
+    }, 300_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('hits through the prayer', () => {
+        expect(Math.max(...hits)).toBeGreaterThan(0);
+    });
+
+    it('is not fought back, and leaves the player out of combat', () => {
+        expect(fought).toBe(false);
+        expect(after).toEqual({ inCombat: false, target: scene.username });
+    });
+
+    it('lets go of a player more than seven tiles away', () => {
+        expect(far).toBeNull();
+    });
+});
+
+/** A hurt kurask heals a hitpoint every five ticks (Mod Ash, on the OSRS wiki), where most monsters take a minute. */
+describe('a hurt kurask left alone', () => {
+    let scene: Scene;
+    let healed: number;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 347 });
+        scene.placePlayer({ at: AT });
+        const kurask = (await scene.spawnNpc('rs:kurask', { x: AT.x + 6, y: AT.y }, 'WEST', { respawn: false })) as Npc;
+        const { time } = await scene.begin();
+        setHitpoints(kurask, 20);
+        await time.advance(50);
+        healed = scene.truth().npcs.find(n => n.key === 'rs:kurask')!.hitpoints - 20;
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('has ten hitpoints more after fifty ticks', () => {
+        expect(healed).toBe(10);
     });
 });
 

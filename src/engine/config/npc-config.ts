@@ -269,6 +269,15 @@ export interface NpcCombatServerConfig {
     // Fights whoever it is set upon though they are fighting something else outside a multi-way area (a nechryael's
     // death spawn, which LC 377's script runs with no in-combat checks)
     ignores_single_way?: boolean;
+    // Its blows put nobody in combat: whoever it strikes does not fight back by themselves, may be fought by others and
+    // may log out (a nechryael's death spawn)
+    unnoticed?: boolean;
+    // Protection prayers do nothing against its blows (death spawns, goraks)
+    ignores_protection_prayers?: boolean;
+    // Lets go of a target more than this many tiles from it, besides its leash
+    loses_interest_beyond?: number;
+    // Ticks to each hitpoint it heals; every NPC's 100 when unset
+    regeneration_ticks?: number;
 }
 
 export interface NpcCombatConfig {
@@ -304,6 +313,10 @@ export interface NpcCombatConfig {
     ignoresTolerance: boolean;
     huntsAnyLevel: boolean;
     ignoresSingleWay: boolean;
+    unnoticed: boolean;
+    ignoresProtectionPrayers: boolean;
+    losesInterestBeyond?: number;
+    regenerationTicks?: number;
 }
 
 /**
@@ -568,6 +581,10 @@ export function translateNpcServerConfig(
                   ignoresTolerance: config.combat.ignores_tolerance ?? false,
                   huntsAnyLevel: config.combat.hunts_any_level ?? false,
                   ignoresSingleWay: config.combat.ignores_single_way ?? false,
+                  unnoticed: config.combat.unnoticed ?? false,
+                  ignoresProtectionPrayers: config.combat.ignores_protection_prayers ?? false,
+                  losesInterestBeyond: config.combat.loses_interest_beyond,
+                  regenerationTicks: config.combat.regeneration_ticks,
               }
             : undefined,
         offensiveStats: config.offensive_stats

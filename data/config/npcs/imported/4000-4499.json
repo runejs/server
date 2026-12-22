@@ -14280,7 +14280,8 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2867
-            }
+            },
+            "ignores_protection_prayers": true
         }
     },
     "rs:cosmic_being": {
