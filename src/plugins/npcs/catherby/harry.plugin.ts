@@ -11,7 +11,7 @@ import { coinsHeld, payCoins } from '@plugins/travel/fare';
  * at once, and a player carrying a fishbowl of water (6668) or of water and seaweed (6669), which the 435 cache has, may
  * ask for a fish, buying a tiny net for 10 coins once the bowl has seaweed, or for fish food, getting an empty box.
  * Lost City 377's harry.rs2 (289's) has only the shop; its moods are kept for the greeting and the refusal, and the
- * fishbowl lines, which no script has, take the neutral face (needs-source). The aquarium itself is not here.
+ * fishbowl lines, which no script has, take the neutral face (needs-source). The aquarium is objects/aquarium.
  */
 const NET_PRICE = 10;
 
