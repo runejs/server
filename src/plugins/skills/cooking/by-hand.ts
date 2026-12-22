@@ -1,0 +1,51 @@
+import { dialogue } from '@engine/world/actor/dialogue';
+import type { Player } from '@engine/world/actor/player/player';
+import { Skill } from '@engine/world/actor/skills';
+
+/** Two items that become a third in the hand. */
+export interface Recipe {
+    use: string[];
+    makes: string;
+    /** What is left over beside it, as an emptied bowl. */
+    alsoGives?: string[];
+    level?: number;
+    /** What a cook below the level is told they cannot make: 'a Redberry Pie'. */
+    a?: string;
+    experience?: number;
+    says: string;
+}
+
+/** A line in a box to be read before going on. */
+export const box = async (player: Player, line: string): Promise<void> => {
+    try {
+        await dialogue([player], [text => line]);
+    } catch {
+        // Closed by doing something else, which reads it as well
+    }
+};
+
+/** Takes one of each, or nothing unless all are there: they may have gone while a question was open. */
+export const take = (player: Player, keys: string[]): boolean => {
+    if (!keys.every(key => player.inventory.has(key))) {
+        return false;
+    }
+    keys.forEach(key => player.removeFirstItem(key));
+    return true;
+};
+
+/** Makes one, and says so; false when the cook's level is too low or something is missing. */
+export const makeByHand = async (player: Player, recipe: Recipe): Promise<boolean> => {
+    if (recipe.level !== undefined && player.skills.getLevel(Skill.COOKING) < recipe.level) {
+        await box(player, `You need a Cooking level of ${recipe.level} to make ${recipe.a}.`);
+        return false;
+    }
+    if (!take(player, recipe.use)) {
+        return false;
+    }
+    [recipe.makes, ...(recipe.alsoGives ?? [])].forEach(key => player.giveItem(key));
+    if (recipe.experience) {
+        player.skills.addExp(Skill.COOKING, recipe.experience);
+    }
+    player.sendMessage(recipe.says);
+    return true;
+};

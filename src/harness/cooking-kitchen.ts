@@ -54,6 +54,11 @@ export class Kitchen {
         await this.time.advance(1);
     }
 
+    /** Logs out and in again. */
+    public relog(): Promise<void> {
+        return this.scene.relog(this.time);
+    }
+
     /** What is held, by key, in the order of the slots. */
     public get held(): string[] {
         return this.cook.inventory.items.filter(Boolean).map(item => findItem(item!.itemId)!.key);

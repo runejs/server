@@ -55,9 +55,164 @@
             "level": 30,
             "a": "an Apple Pie",
             "says": "You fill the pie with apple."
+        },
+        {
+            "use": ["rs:tomato", "rs:pizza_base"],
+            "makes": "rs:incomplete_pizza",
+            "level": 35,
+            "a": "a Pizza",
+            "says": "You add the tomato to the pizza."
+        },
+        {
+            "use": ["rs:cheese", "rs:incomplete_pizza"],
+            "makes": "rs:uncooked_pizza",
+            "level": 35,
+            "a": "a Pizza",
+            "says": "You add the cheese to the pizza."
+        },
+        {
+            "use": ["rs:cooked_meat", "rs:plain_pizza:0"],
+            "makes": "rs:meat_pizza:0",
+            "level": 45,
+            "a": "a Meat Pizza",
+            "experience": 26,
+            "says": "You add the meat to the pizza."
+        },
+        {
+            "use": ["rs:chicken", "rs:plain_pizza:0"],
+            "makes": "rs:meat_pizza:0",
+            "level": 45,
+            "a": "a Meat Pizza",
+            "experience": 26,
+            "says": "You add the meat to the pizza."
+        },
+        {
+            "use": ["rs:anchovies", "rs:plain_pizza:0"],
+            "makes": "rs:anchovy_pizza:0",
+            "level": 55,
+            "a": "a Anchovy Pizza",
+            "experience": 39,
+            "says": "You add the anchovies to the pizza."
+        },
+        {
+            "use": ["rs:pineapple_ring", "rs:plain_pizza:0"],
+            "makes": "rs:pineapple_pizza:0",
+            "level": 65,
+            "a": "a Pineapple Pizza",
+            "experience": 45,
+            "says": "You add the pineapple to the pizza."
+        },
+        {
+            "use": ["rs:pineapple_chunks", "rs:plain_pizza:0"],
+            "makes": "rs:pineapple_pizza:0",
+            "level": 65,
+            "a": "a Pineapple Pizza",
+            "experience": 45,
+            "says": "You add the pineapple to the pizza."
+        },
+        {
+            "use": ["rs:chocolate_bar", "rs:cake:0"],
+            "makes": "rs:chocolate_cake:0",
+            "level": 50,
+            "a": "a chocolate cake",
+            "experience": 30,
+            "says": "You make a chocolate cake."
+        },
+        {
+            "use": ["rs:chocolate_dust", "rs:cake:0"],
+            "makes": "rs:chocolate_cake:0",
+            "level": 50,
+            "a": "a chocolate cake",
+            "experience": 30,
+            "says": "You make a chocolate cake."
+        },
+        {
+            "use": ["rs:potato", "rs:bowl_of_water"],
+            "makes": "rs:incomplete_stew",
+            "level": 25,
+            "a": "a Stew",
+            "says": "You cut up the potato and put it into the bowl."
+        },
+        {
+            "use": ["rs:cooked_meat", "rs:bowl_of_water"],
+            "makes": "rs:incomplete_stew:1999",
+            "level": 25,
+            "a": "a Stew",
+            "says": "You cut up the meat and put it into the bowl."
+        },
+        {
+            "use": ["rs:chicken", "rs:bowl_of_water"],
+            "makes": "rs:incomplete_stew:1999",
+            "level": 25,
+            "a": "a Stew",
+            "says": "You cut up the meat and put it into the bowl."
+        },
+        {
+            "use": ["rs:cooked_meat", "rs:incomplete_stew"],
+            "makes": "rs:uncooked_stew",
+            "level": 25,
+            "a": "a Stew",
+            "says": "You cut up the meat and put it into the stew."
+        },
+        {
+            "use": ["rs:chicken", "rs:incomplete_stew"],
+            "makes": "rs:uncooked_stew",
+            "level": 25,
+            "a": "a Stew",
+            "says": "You cut up the meat and put it into the stew."
+        },
+        {
+            "use": ["rs:potato", "rs:incomplete_stew:1999"],
+            "makes": "rs:uncooked_stew",
+            "level": 25,
+            "a": "a Stew",
+            "says": "You cut up the potato and put it into the stew."
+        },
+        {
+            "use": ["rs:spice", "rs:uncooked_stew"],
+            "makes": "rs:uncooked_curry",
+            "says": "You add the spice to the stew and make a curry."
         }
     ],
+    "notYet": {
+        "___source": "Two items that make nothing together, and what the player is told: 2004scape's pizza.rs2 and stew.rs2.",
+        "I should add the tomato first.": [["rs:cheese", "rs:pizza_base"]],
+        "I need to add the tomato and cheese first.": [
+            ["rs:cooked_meat", "rs:pizza_base"],
+            ["rs:chicken", "rs:pizza_base"],
+            ["rs:anchovies", "rs:pizza_base"],
+            ["rs:pineapple_ring", "rs:pizza_base"]
+        ],
+        "I think it's already got enough tomato on.": [["rs:tomato", "rs:incomplete_pizza"]],
+        "I need to cook this pizza before I can add meat to it.": [
+            ["rs:cooked_meat", "rs:uncooked_pizza"],
+            ["rs:chicken", "rs:uncooked_pizza"]
+        ],
+        "I need to cook this pizza before I can add anchovies to it.": [["rs:anchovies", "rs:uncooked_pizza"]],
+        "I need to cook this pizza before I can add pineapple to it.": [
+            ["rs:pineapple_ring", "rs:uncooked_pizza"],
+            ["rs:pineapple_chunks", "rs:uncooked_pizza"]
+        ],
+        "I need some water before I can start making stew.": [
+            ["rs:potato", "rs:bowl"],
+            ["rs:cooked_meat", "rs:bowl"],
+            ["rs:chicken", "rs:bowl"]
+        ]
+    },
+    "cake": {
+        "___source": "2004scape's cakes.rs2: any of the three used on the tin, with the other two carried.",
+        "tin": "rs:cake_tin",
+        "mix": [
+            { "item": "rs:egg", "called": "egg" },
+            { "item": "rs:pot_of_flour", "called": "flour", "emptied": "rs:pot" },
+            { "item": "rs:bucket_of_milk", "called": "milk", "emptied": "rs:bucket" }
+        ],
+        "makes": "rs:uncooked_cake",
+        "says": "You mix the milk, flour, and egg together to make a raw cake mix."
+    },
     "emptied": {
-        "rs:burnt_pie": { "gives": "rs:pie_dish", "says": "You remove the burnt pie from the pie dish." }
+        "rs:burnt_pie": { "gives": "rs:pie_dish", "says": "You remove the burnt pie from the pie dish." },
+        "rs:burnt_stew": { "gives": "rs:bowl", "says": "You empty the burnt stew from the bowl." },
+        "rs:burnt_curry": { "gives": "rs:bowl", "says": "You empty the burnt curry from the bowl." }
     }
 }
