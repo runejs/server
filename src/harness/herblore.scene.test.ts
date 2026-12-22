@@ -87,4 +87,22 @@ describe('herblore', () => {
         await time.advance(2);
         expect(count(id('rs:vial'))).toBe(2);
     });
+
+    it("grinds a chocolate bar and a bird's nest, and mixes a Saradomin brew from the nest", async () => {
+        give(
+            gameId('rs:pestle_and_mortar'),
+            gameId('rs:chocolate_bar'),
+            gameId('rs:birds_nest_empty'),
+            gameId('rs:unfinished_potion:3002'),
+        );
+        self().skills.setLevel('herblore', 81);
+        await useOn(gameId('rs:pestle_and_mortar'), gameId('rs:chocolate_bar'));
+        expect(count(gameId('rs:chocolate_dust'))).toBe(1);
+        await useOn(gameId('rs:pestle_and_mortar'), gameId('rs:birds_nest_empty'));
+        expect(count(gameId('rs:crushed_nest'))).toBe(1);
+        const before = self().skills.herblore.exp;
+        await useOn(gameId('rs:crushed_nest'), gameId('rs:unfinished_potion:3002'));
+        expect(count(gameId('rs:saradomin_brew_3'))).toBe(1);
+        expect(self().skills.herblore.exp - before).toBeCloseTo(180);
+    });
 });

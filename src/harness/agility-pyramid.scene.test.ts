@@ -4,6 +4,8 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { Conversation } from './util/conversation';
+import { atFeet, fillPack } from './util/full-pack';
 
 const id = (key: string) => findItem(key)!.gameId;
 
@@ -50,9 +52,25 @@ const LAP: Lap[] = [
     { click: 10857, at: [3042, 4695, 2], option: 'Climb-up', from: [3043, 4694, 2], to: [3043, 4697, 3], xp: 0 },
 ];
 
+/** The sounds each obstacle plays in the recorded lap (cap1757), by what is clicked; the steps play none. */
+const SOUNDS: Record<string, number[]> = {
+    stone: [1396, 2455],
+    10865: [2453],
+    10860: [2451],
+    10886: [2451],
+    10888: [2451],
+    10868: [2470],
+    10882: [2450, 2455],
+    10884: [2450, 2455],
+    10861: [2450, 2455],
+    10859: [2465],
+    10857: [],
+};
+
 /**
- * The Agility Pyramid: a lap as OSRS recorded it, each obstacle's landing and XP, the pyramid top at the summit, the
- * passage down with the lap's 300, and Simon Templeton's 1,000 coins for the top.
+ * The Agility Pyramid: a lap as OSRS recorded it, each obstacle's landing, XP and sounds, the pyramid top at the summit
+ * with its jingle, the passage down with the lap's 300 and its message box, the moving block's grinding, and Simon
+ * Templeton's 1,000 coins for the top.
  */
 describe('the Agility Pyramid', () => {
     let scene: Scene;
@@ -70,11 +88,19 @@ describe('the Agility Pyramid', () => {
         self().teleport(new Position(x, y, level));
         await time.advance(3);
     };
+    /** Every sound the client is sent, from the moment it is cleared: kept by wrapping the clock's advance. */
+    let heard: Array<{ type: string; soundId?: number }> = [];
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 89 });
         scene.placePlayer({ at: { x: 3355, y: 2829 }, skills: { agility: 99, hitpoints: 99 } });
         ({ player, time } = await scene.begin());
+        const advance = time.advance.bind(time);
+        time.advance = async (ticks?: number) => {
+            const result = await advance(ticks);
+            heard.push(...(result.observations as typeof heard).filter(o => o.type.startsWith('message.PlaySound')));
+            return result;
+        };
         await time.advance(2);
     }, 180_000);
 
@@ -85,6 +111,7 @@ describe('the Agility Pyramid', () => {
     it('runs a lap from the ground to the summit, each obstacle landing where OSRS does', async () => {
         for (const step of LAP) {
             const before = xp();
+            heard = [];
             if ('stone' in step) {
                 const [x, y, level] = step.stone;
                 await put(step.behind[0], step.behind[1], level);
@@ -107,16 +134,48 @@ describe('the Agility Pyramid', () => {
             // Each obstacle pays as it finishes, a few ticks after the landing
             await time.advance(6);
             expect([xp() - before, JSON.stringify(step)]).toEqual([expect.closeTo(step.xp, 1), JSON.stringify(step)]);
+            const expected = SOUNDS['stone' in step ? 'stone' : step.click];
+            const played = heard.filter(o => o.type === 'message.PlaySound').map(o => o.soundId);
+            expect([played, JSON.stringify(step)]).toEqual([expect.arrayContaining(expected), JSON.stringify(step)]);
         }
     });
 
+    it('drops the pyramid top at the feet of a player with a full pack', async () => {
+        fillPack(self());
+        const rocks = (await player.look(5)).entities.find(entity => entity.type === 'object' && entity.id === 10851)!;
+        await clickInView(player, time, rocks.ref, 'Climb');
+        for (let tick = 0; tick < 8 && atFeet(self(), 'rs:pyramid_top') === 0; tick++) {
+            await time.advance(1);
+        }
+        expect(atFeet(self(), 'rs:pyramid_top')).toBe(1);
+        expect(self().inventory.has(id('rs:pyramid_top'))).toBe(false);
+        // As before the climb, for the next
+        self().interfaceState.closeAllSlots();
+        self().inventory.clear();
+        delete self().savedMetadata['agility:pyramid_top_taken'];
+        heard = [];
+        await time.advance(2);
+    });
+
     it('finds a pyramid top at the summit, and passes down to the base for the lap bonus', async () => {
+        // The jingles the server plays to the player (a headless client plays music only when recording it)
+        const jingles: unknown[] = [];
+        const music = self().music;
+        const jingle = music.jingle.bind(music);
+        music.jingle = ((key: Parameters<typeof music.jingle>[0], ...rest: unknown[]) => {
+            jingles.push(key);
+            return (jingle as (...args: unknown[]) => unknown)(key, ...rest);
+        }) as typeof music.jingle;
         const rocks = (await player.look(5)).entities.find(entity => entity.type === 'object' && entity.id === 10851)!;
         await clickInView(player, time, rocks.ref, 'Climb');
         for (let tick = 0; tick < 6 && !self().inventory.has(id('rs:pyramid_top')); tick++) {
             await time.advance(1);
         }
         expect(self().inventory.has(id('rs:pyramid_top'))).toBe(true);
+        // The climb's climbing_loop, and pyramid_top's jingle a tick after it (as recorded)
+        expect(heard.map(o => o.soundId)).toContain(2454);
+        expect(jingles).toEqual(['rs:jingle_151']);
+        music.jingle = jingle;
         self().interfaceState.closeAllSlots();
         await put(3045, 4696, 3);
         const before = xp();
@@ -125,29 +184,75 @@ describe('the Agility Pyramid', () => {
         await waitAt('3364,2830,0', 10);
         expect(where()).toBe('3364,2830,0');
         expect(xp() - before).toBeCloseTo(300);
+        // The passage told in a message box, as recorded, not in the chat
+        await time.advance(1);
+        const shown = Object.values((await player.interfaces()).widgets)
+            .flat()
+            .map(widget => (widget as { text?: string }).text ?? '')
+            .join(' ');
+        expect(shown).toContain('You climb down the steep passage. It leads to the base of the pyramid.');
+        self().interfaceState.closeAllSlots();
     });
 
     it('slides the moving block on the first level out two tiles and back, every 15 ticks', async () => {
         const { activeWorld } = await import('@engine/world');
         const block = activeWorld.npcList.find(npc => npc?.key === 'rs:pyramid_block')!;
         expect(block).toBeDefined();
+        // Beside its home, where its grinding is heard (radius 5, as recorded)
+        await put(3371, 2845, 1);
+        heard = [];
         const seen = new Set<number>();
         for (let tick = 0; tick < 16; tick++) {
             await time.advance(1);
             seen.add(block.position.x);
         }
         expect([...seen].sort()).toEqual([3372, 3373, 3374]);
+        expect(heard.filter(o => o.type === 'message.PlaySoundAtPosition').map(o => o.soundId)).toContain(1395);
     });
 
-    it('sells the pyramid top to Simon Templeton for 1,000 coins', async () => {
+    it('buys the pyramid top as Simon Templeton does: once he has had his say, 1,000 coins for it', async () => {
         await put(3346, 2827, 0);
+        const chat = new Conversation(player, time);
         const simon = (await player.look(8)).entities.find(entity => entity.type === 'npc' && entity.name === 'Simon Templeton');
         expect(simon).toBeDefined();
-        await clickInView(player, time, simon!.ref, 'Talk-to');
-        for (let tick = 0; tick < 10 && self().inventory.has(id('rs:pyramid_top')); tick++) {
+        const useTopOnSimon = async () => {
+            const slot = self().inventory.findIndex(id('rs:pyramid_top'));
+            await player.openTab(3);
             await time.advance(1);
-        }
+            await player.click(`item:${slot}`, 'Use');
+            await time.advance(1);
+            const row = (await player.menuFor(simon!.ref)).menu.find(each => each.option.startsWith('Use'))!;
+            await player.click(simon!.ref, row.option);
+        };
+        // Before he has explained himself, he will not take it (as recorded)
+        await useTopOnSimon();
+        await chat.until('Gimme a chat and lemme explain what these are all about first!');
+        expect(self().inventory.has(id('rs:pyramid_top'))).toBe(true);
+        await time.advance(1);
+        await chat.click('Click here to continue');
+        // His talk, as recorded, through to the end
+        await clickInView(player, time, simon!.ref, 'Talk-to');
+        const said = await chat.through([]);
+        expect(said.join(' ')).toContain("I'll give you 1000 coins for every artefact you get for me.");
+        expect(said.join(' ')).toContain('Good on ya, mate!');
+        // Talked to again with the top held (the transcript's second stage): sold for 1,000
+        await clickInView(player, time, simon!.ref, 'Talk-to');
+        const sold = await chat.through(['Sell it.']);
+        expect(sold.join(' ')).toContain('Hello, Simon.');
+        expect(sold.join(' ')).toContain('You hand over the artefact(s) and Simon hands you 1000 coins.');
+        expect(sold.join(' ')).toContain('Mind your own bizzo, mate.');
         expect(self().inventory.has(id('rs:pyramid_top'))).toBe(false);
         expect(self().inventory.amount(id('rs:coins'))).toBe(1000);
+        // A top used on him once he has explained himself: bought at once
+        self().giveItem(id('rs:pyramid_top'));
+        await useTopOnSimon();
+        await chat.until('You hand over the artefact(s) and Simon hands you 1000 coins.');
+        await chat.through([]);
+        expect(self().inventory.amount(id('rs:coins'))).toBe(2000);
+        // After a sale, with nothing to sell (the third stage)
+        await clickInView(player, time, simon!.ref, 'Talk-to');
+        const after = await chat.through([]);
+        expect(after.join(' ')).toContain('Got any new pyramid artefacts for me?');
+        expect(after.join(' ')).toContain('Well, keep my offer in mind if you do find one.');
     });
 });
