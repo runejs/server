@@ -180,7 +180,8 @@ const slimePoisons: combatHitActionHandler = ({ source, target }) => {
  * - Zygomites, fungicide: the line and zygo_spray (1967), and the death a tick after (recorded three times on OSRS's
  *   ancient ones, 86, which spray themselves); by hand the player pumps (3331, by its name). A charge goes either way.
  * - Lizards, the ice cooler (LC's slayer_icy_water) at 4 or fewer: the player throws (2779) and the water splashes on
- *   the lizard (456), with slayer_throwbucket (2716).
+ *   the lizard (456), with slayer_throwbucket (2716). UNVERIFIED (NS-82): both looks are LC's, and 2779 is a Hunter
+ *   animation of November 2006; a recording or a video of one thrown would settle them.
  */
 interface Finisher {
     // What it is finished with: one of these, a spray going down one charge a use to the last, which is empty
@@ -582,6 +583,35 @@ const wyvernTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
     });
 };
 
+/**
+ * A killerwatt at a player without insulated boots (needed "to fight them", the RS wiki of 2007): either of its attacks
+ * may hit 15 (the OSRS wiki; 8 its bolt and 6 its blow otherwise), and one that harms them shocks them.
+ *
+ * UNVERIFIED (KW-2): the shock's look and sound go by Jagex's names (human_killerwatt_electricshock 3170,
+ * skeleton_killerwatt_electricshock 560, killerwatt_electrocutes 577), and that both attacks give it; 2009scape has the
+ * bolt alone. UNVERIFIED (KW-3): its bolt flies as Wind Strike, 2009scape's. No recording has a killerwatt fighting.
+ */
+const KILLERWATTS = keysOf('rs:killerwatt');
+const SHOCKED_MAX_HIT = 15;
+const SHOCK = 560;
+const SHOCKED = 3170;
+const SHOCK_SOUND = 577;
+const bootless = (npc: Actor, player: Actor): player is Player =>
+    isNpc(npc) && KILLERWATTS.includes(npc.key) && isPlayer(player) && !wears(player, 'rs:insulated_boots');
+const killerwattUnbooted: combatModifierActionHandler = ({ attacker, defender, combatType, multipliers }) => {
+    if (bootless(attacker, defender)) {
+        const attack = npcAttacksOf(attacker as Npc).find(each => (combatType === 'melee') === (each.type === 'melee'));
+        if (attack?.maxHit) multipliers.push(SHOCKED_MAX_HIT / attack.maxHit);
+    }
+};
+const killerwattShock: combatHitActionHandler = ({ hit, source, target }) => {
+    if (hit.damage > 0 && source && bootless(source, target)) {
+        target.playAnimation(SHOCKED);
+        target.playGraphics({ id: SHOCK, delay: 0, height: 0 });
+        target.playSound(SHOCK_SOUND);
+    }
+};
+
 const plugin: ContentPlugin = {
     pluginId: 'rs:slayer',
     hooks: [
@@ -601,6 +631,8 @@ const plugin: ContentPlugin = {
         { type: 'combat_modifier', stages: ['accuracy', 'maxHit'], combatTypes: 'magic', handler: specterThroughPrayer },
         { type: 'combat_modifier', stages: 'damage', handler: leafBladed },
         { type: 'combat_modifier', stages: 'damage', handler: lanternLit },
+        { type: 'combat_modifier', stages: 'maxHit', handler: killerwattUnbooted },
+        { type: 'combat_hit', sources: 'npc', targets: 'player', npcs: KILLERWATTS, handler: killerwattShock },
         { type: 'combat_hit', sources: 'npc', targets: 'player', npcs: CAVE_SLIMES, handler: slimePoisons },
         ...FINISHERS.flatMap(([keys, finisher]): PluginHook[] => [
             { type: 'npc_defeat', npcs: keys, handler: standsAtAHitpoint },

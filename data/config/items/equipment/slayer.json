@@ -1,5 +1,6 @@
 {
-    "___animations": "Animations for magical_staff, spear, hammer are starting points from data/EQUIPMENT.md, not watched on a player.",
+    "___animations": "Animations for magical_staff, spear, hammer are starting points from data/EQUIPMENT.md, not watched on a player. UNVERIFIED (NS-83): the leaf-bladed spear's 2080 to 2082 and 2079 are named for the Barrows war spear; a recording or a 2005 to 2007 video of one swung would settle them.",
+    "___tradable": "The leaf-bladed spear could be traded until 22 January 2007 (OSRS wiki, its changes).",
     "rs:black_mask": {
         "examine": "An inert-seeming cave horror mask.",
         "tradable": true,
@@ -1174,7 +1175,7 @@
     },
     "rs:leaf_bladed_spear": {
         "examine": "A spear with a leaf-shaped point.",
-        "tradable": false,
+        "tradable": true,
         "weight": 2.267,
         "equippable": true,
         "groups": [

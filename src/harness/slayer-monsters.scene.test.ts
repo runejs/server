@@ -221,4 +221,62 @@ describe('Slayer monsters', () => {
         expect(freeze).toHaveBeenCalledWith(12);
         expect(freeze.mock.calls.length).toBeLessThan(20);
     });
+
+    describe("the killerwatts' plane", () => {
+        const RIFT = 'object:11355@3110,3362';
+
+        it('has no rift to enter before Ernest is himself again', async () => {
+            self().teleport(new Position(3110, 3364, 2));
+            await time.advance(4);
+            const menu = await player.menuFor(RIFT).catch(() => null);
+            expect(menu?.options ?? []).not.toContain('Enter');
+        });
+
+        it('lies through the rift, past two warnings for a player without boots', async () => {
+            self().setQuestProgress('rs:ernest_the_chicken', 'complete');
+            await time.advance(3);
+            self().interfaceState.closeAllSlots();
+            const { Conversation } = await import('./util/conversation');
+            await clickInView(player, time, RIFT, 'Enter');
+            const said = (
+                await new Conversation(player, time).through(
+                    ['Yes I still want to go in.', "Thanks for the warning, but I'm not scared of any monster."],
+                    120,
+                )
+            ).join(' ');
+            expect(said).toContain('there are flashing lights and strobe effects on the other side');
+            expect(said).toContain("Ok. Just don't say I didn't warn you");
+            await time.advance(2);
+            expect(self().position).toMatchObject({ x: 2677, y: 5215, level: 2 });
+        });
+
+        it('has a ball that turns on whoever strikes it, and shocks one without boots', async () => {
+            const at = new Position(self().position.x + 1, self().position.y, 2);
+            const ball = await scene.world.spawnNpc('rs:killerwatt:3202', at, 'WEST', 0, self().instance, { respawn: false });
+            const shocked = jest.spyOn(self(), 'playAnimation');
+            await time.advance(2);
+            await clickInView(player, time, ref(ball), 'Attack');
+            for (let tick = 0; tick < 12 && ball.key !== 'rs:killerwatt'; tick++) {
+                await time.advance(1);
+            }
+            expect(ball.key).toBe('rs:killerwatt');
+            let most = 0;
+            for (let tick = 0; tick < 200 && most <= 8; tick++) {
+                ball.skills.setLevel('hitpoints', 51);
+                self().skills.setLevel('hitpoints', 80);
+                await time.advance(1);
+                most = Math.max(most, 80 - self().skills.hitpoints.level);
+            }
+            expect(most).toBeGreaterThan(8);
+            expect(shocked.mock.calls.some(([animation]) => animation === 3170)).toBe(true);
+
+            // Left alone, it is a ball again
+            self().teleport(new Position(3110, 3363, 2));
+            for (let tick = 0; tick < 20 && ball.key !== 'rs:killerwatt:3202'; tick++) {
+                await time.advance(1);
+            }
+            expect(ball.key).toBe('rs:killerwatt:3202');
+            ball.despawn();
+        });
+    });
 });
