@@ -1,3 +1,4 @@
+import { findObject } from '@engine/config/config-handler';
 import { Position } from '@engine/world/position';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
@@ -113,6 +114,26 @@ describe('four ways in', () => {
             ]);
             await walk([3428, 3539]);
             await walk([3428, 3531]);
+        });
+
+        it('open from the arch over them too', async () => {
+            await put([3428, 3534]);
+            await swing(4491, 'Close');
+            const arch = scene.world.findObjectAtLocation(self(), 4489, new Position(3429, 3535, 0));
+            await self().actionPipeline.call(
+                'object_interaction',
+                self(),
+                arch.object,
+                findObject(4489),
+                new Position(3429, 3535, 0),
+                'open',
+                arch.cacheOriginal,
+            );
+            await time.advance(6);
+            expect([leaves(), statues()]).toEqual([
+                [false, true],
+                [false, true],
+            ]);
         });
 
         it('shut again, and the statues with them', async () => {

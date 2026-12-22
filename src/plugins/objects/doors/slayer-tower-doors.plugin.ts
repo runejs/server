@@ -53,24 +53,9 @@ const shutStatues = (instance: WorldInstance): void => {
     }
 };
 
-const swing = (details: ObjectInteractionAction): void => {
-    const { player, object } = details;
-    const leafId = ARCHES[object.objectId] ?? object.objectId;
-    const at = new Position(object.x, object.y, object.level);
-    const { object: leaf, cacheOriginal } = activeWorld.findObjectAtLocation(player, leafId, at);
-    if (!leaf) {
-        // An arch over a leaf that already stands open
-        return;
-    }
-    const opening = leafId === LEFT_LEAF.shut || leafId === RIGHT_LEAF.shut;
-    void swingDoubleDoor({
-        ...details,
-        object: leaf,
-        objectConfig: findObject(leafId)!,
-        position: at,
-        cacheOriginal,
-        option: opening ? 'open' : 'close',
-    });
+/** A leaf clicked: the double doors' plugin swings it; its statues move with it. */
+const moveStatues = ({ player, object }: ObjectInteractionAction): void => {
+    const opening = object.objectId === LEFT_LEAF.shut || object.objectId === RIGHT_LEAF.shut;
     if (opening) {
         openStatues(player.instance);
     } else {
@@ -82,17 +67,35 @@ const swing = (details: ObjectInteractionAction): void => {
     }
 };
 
+/** An arch clicked: the leaf below it, unless that stands open already. */
+const openBelowArch = (details: ObjectInteractionAction): void => {
+    const { player, object } = details;
+    const leafId = ARCHES[object.objectId];
+    const { object: leaf, cacheOriginal } = activeWorld.findObjectAtLocation(
+        player,
+        leafId,
+        new Position(object.x, object.y, object.level),
+    );
+    if (!leaf) {
+        return;
+    }
+    const below = { ...details, object: leaf, objectConfig: findObject(leafId)!, cacheOriginal };
+    void swingDoubleDoor(below);
+    moveStatues(below);
+};
+
+const hook = (ids: (number | string)[], options: string | string[], handler: (action: ObjectInteractionAction) => void) => ({
+    type: 'object_interaction',
+    objectIds: ids.map(id => `rs:object/${id}`),
+    options,
+    walkTo: true,
+    handler,
+});
+
 export default {
     pluginId: 'rs:slayer_tower_doors',
     hooks: [
-        {
-            type: 'object_interaction',
-            objectIds: [LEFT_LEAF.shut, RIGHT_LEAF.shut, LEFT_LEAF.open, RIGHT_LEAF.open, ...Object.keys(ARCHES)].map(
-                id => `rs:object/${id}`,
-            ),
-            options: ['open', 'close'],
-            walkTo: true,
-            handler: swing,
-        },
+        hook([LEFT_LEAF.shut, RIGHT_LEAF.shut, LEFT_LEAF.open, RIGHT_LEAF.open], ['open', 'close'], moveStatues),
+        hook(Object.keys(ARCHES), 'open', openBelowArch),
     ],
 };
