@@ -208,7 +208,10 @@ export const handleAdminRequest = async (request: AdminRequest): Promise<unknown
 
 const serve = (socket: Socket): void => {
     socket.setNoDelay(true);
-    createInterface({ input: socket }).on('line', async line => {
+    const lines = createInterface({ input: socket });
+    // It gives the socket's errors again, and one nobody listens for would end the process: a tunnel that drops, say
+    lines.on('error', () => undefined);
+    lines.on('line', async line => {
         if (line.trim().length === 0) {
             return;
         }

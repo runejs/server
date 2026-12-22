@@ -25,9 +25,27 @@ const doubleDoors = [
         open: [1560, 1561],
     },
     {
+        // The White Knights' Castle's, below and on its second floor
+        // UNVERIFIED (CW-24): their sound, the ordinary door's, as no recording or script of theirs is known. A recording of
+        // one opening would settle it
+        closed: [11716, 11721],
+        open: [11722, 11723],
+    },
+    {
+        closed: [11717, 11719],
+        open: [11718, 11720],
+    },
+    {
         // The Slayer Tower's (slayer-tower-doors.plugin.ts)
         closed: [4487, 4490],
         open: [4491, 4492],
+    },
+    {
+        // The Barbarian Village's longhall
+        // UNVERIFIED (CW-27): their sound, the ordinary door's, as no recording or script of theirs is known. A recording of
+        // one opening would settle it
+        closed: [11621, 11620],
+        open: [11625, 11624],
     },
 ];
 
@@ -142,6 +160,18 @@ export default {
                 'rs:object/1561',
                 'rs:object/1596',
                 'rs:object/1597',
+                'rs:object/11716',
+                'rs:object/11717',
+                'rs:object/11718',
+                'rs:object/11719',
+                'rs:object/11720',
+                'rs:object/11721',
+                'rs:object/11722',
+                'rs:object/11723',
+                'rs:object/11620',
+                'rs:object/11621',
+                'rs:object/11624',
+                'rs:object/11625',
                 'rs:object/4487',
                 'rs:object/4490',
                 'rs:object/4491',
