@@ -175,3 +175,25 @@ describe('a hand in a pocket', () => {
         expect(thief.delayManager.isDelayed()).toBe(false);
     });
 });
+
+describe('what is said of seeds, on film in November 2006', () => {
+    it.each([
+        ['rs:potato_seed', 3, 'You steal 3 potato seeds.'],
+        ['rs:nasturtium_seed', 1, 'You steal 1 nasturtium seed.'],
+    ])("a Master Farmer's %s, %i of them", (item, amount, line) => {
+        const pocket = pockets.pocketOf('rs:master_farmer')!;
+        const found = pocket.loot.find(loot => loot.item === item)! as pockets.Loot;
+        // Every roll comes out as the row and the amount asked for
+        jest.spyOn(pockets, 'rollOne').mockReturnValue({ ...found, min: amount, max: amount });
+        const thief = createThief(38);
+        pockets.robPocket(thief.player, pocket);
+        expect(thief.said).toEqual(["You pick the Master Farmer's pocket.", line]);
+    });
+
+    it("the attempt at Draynor's seed stall", async () => {
+        jest.spyOn(pockets, 'rollOne').mockReturnValue(null);
+        const thief = createThief(27);
+        await thief.steal(7053);
+        expect(thief.said).toEqual(["You attempt to steal some seeds from the seed merchant's stall."]);
+    });
+});

@@ -54,7 +54,8 @@
             "makes": "rs:uncooked_apple_pie",
             "level": 30,
             "a": "an Apple Pie",
-            "says": "You fill the pie with apple."
+            "___source": "On film: video kAOFpkKOjQo, 4 February 2007, at 1:22. Lost City 377 has 'apple'.",
+            "says": "You fill the pie with cooking apple."
         },
         {
             "use": ["rs:tomato", "rs:pizza_base"],
@@ -568,13 +569,22 @@
             ["rs:pineapple_ring", "rs:uncooked_pizza"],
             ["rs:pineapple_chunks", "rs:uncooked_pizza"]
         ],
-        "I need some water before I can start making stew.": [
-            ["rs:potato", "rs:bowl"],
-            ["rs:chicken", "rs:bowl"]
+        "I need some water before I can start making stew.": [["rs:potato", "rs:bowl"], ["rs:chicken", "rs:bowl"]],
+        "This mixture already contains enough tomato.": [
+            ["rs:tomato", "rs:chopped_tomato"],
+            ["rs:tomato", "rs:onion_tomato"],
+            ["rs:tomato", "rs:ugthanki_tomato"]
         ],
-        "This mixture already contains enough tomato.": [["rs:tomato", "rs:chopped_tomato"], ["rs:tomato", "rs:onion_tomato"], ["rs:tomato", "rs:ugthanki_tomato"]],
-        "This mixture already contains enough onion.": [["rs:onion", "rs:chopped_onion"], ["rs:onion", "rs:onion_tomato"], ["rs:onion", "rs:ugthanki_onion"]],
-        "This mixture already contains enough ugthanki meat.": [["rs:ugthanki_meat", "rs:chopped_ugthanki"], ["rs:ugthanki_meat", "rs:ugthanki_onion"], ["rs:ugthanki_meat", "rs:ugthanki_tomato"]]
+        "This mixture already contains enough onion.": [
+            ["rs:onion", "rs:chopped_onion"],
+            ["rs:onion", "rs:onion_tomato"],
+            ["rs:onion", "rs:ugthanki_onion"]
+        ],
+        "This mixture already contains enough ugthanki meat.": [
+            ["rs:ugthanki_meat", "rs:chopped_ugthanki"],
+            ["rs:ugthanki_meat", "rs:ugthanki_onion"],
+            ["rs:ugthanki_meat", "rs:ugthanki_tomato"]
+        ]
     },
     "kebab": {
         "___source": "2004scape's ugthanki_kebab.rs2; the roll is Mod Ash's too (46% at level 1, 193% at 99: the OSRS wiki).",

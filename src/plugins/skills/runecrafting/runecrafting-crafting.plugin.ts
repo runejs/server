@@ -25,8 +25,8 @@ const CRAFT_ANIMATION = 791; // human_runecraft
 const CRAFT_GRAPHIC = { id: 186, height: 92, delay: 0 }; // runecrafting
 const CRAFT_SOUND = 2710; // bind_runes
 /**
- * On film for nature runes: "You bind the temple's power into Nature Runes." (videos Zv7Wh3TIDOc, 22 October 2006, at 1:25, and
- * BWQlqL4C7U0, 12 December 2006). Lost City 377 names every rune the same way; OSRS's plain "into runes." is later.
+ * On film for nature and law runes: "You bind the temple's power into Nature Runes." (videos Zv7Wh3TIDOc, 22 October 2006, at
+ * 1:25, and iGeSi69jCvI, 9 June 2006, at 2:53). Lost City 377 names every rune the same way; OSRS's plain "into runes." is later.
  */
 const craftMessage = (runeName: string): string => `You bind the temple's power into ${runeName.replace(/ rune$/i, ' Runes')}.`;
 

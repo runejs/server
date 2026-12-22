@@ -72,12 +72,15 @@ export const rollOne = (loot: Loot[], total: number): Loot | null => {
     return null;
 };
 
-/** A picked pocket: its loot, the animation, the XP and the message. */
+/** A picked pocket: its loot, the animation, the XP and the message, and what was stolen from one that holds one thing of many. */
 export const robPocket = (player: Player, pocket: Pocket): void => {
+    let stolen: string | undefined;
     if (pocket.oneOf) {
         const found = rollOne(pocket.loot, pocket.oneOf);
         if (found) {
-            giveOrDrop(player, { itemId: gameId(found.item), amount: randomBetween(found.min, found.max) });
+            const amount = randomBetween(found.min, found.max);
+            giveOrDrop(player, { itemId: gameId(found.item), amount });
+            stolen = `You steal ${amount} ${found.message}${amount === 1 ? '' : 's'}.`;
         }
     } else {
         rollEach(player, pocket.loot);
@@ -86,6 +89,9 @@ export const robPocket = (player: Player, pocket: Pocket): void => {
     player.skills.addExp('thieving', pocket.xp);
     player.playSound(ThievingSound.PICK);
     player.sendMessage(`You pick the ${pocket.pocket}.`);
+    if (stolen) {
+        player.sendMessage(stolen);
+    }
 };
 
 /** Whether the player has fought too lately to pickpocket (2004Scape: within eight ticks of combat). */

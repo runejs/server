@@ -626,9 +626,12 @@
             "gauntlets": [30, 310]
         },
         "rs:raw_lobster": {
-            "___unverified": "UNVERIFIED (CK-40): the line is the recorded one for other fish; Lost City 377 has 'You roast a lobster.' and names no source. A recording or a 2005-07 video would settle it.",
+            "___source": "'You roast a lobster.' is on film: video yv-H5-IoRLs, 18 July 2006, at 0:32 (Lost City 377 the same).",
             "cooked": "rs:lobster",
             "burnt": "rs:burnt_lobster",
+            "messages": {
+                "cooked": "You roast a lobster."
+            },
             "level": 40,
             "experience": 120,
             "fire": [38, 332],
