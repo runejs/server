@@ -109,8 +109,8 @@ const itemOnObjectActionPipe = (
     if (walkToPlugins.length > 0) {
         player.interact({
             target: { kind: 'object', object: landscapeObject, position, size: objectSize(objectConfig) },
-            arriveDelayTicks: walkToPlugins.some(plugin => plugin.scriptArriveDelay) ? 2 : 1,
             approachRange: walkToPlugins.find(plugin => plugin.approachRange !== undefined)?.approachRange,
+            arriveDelayTicks: walkToPlugins.some(plugin => plugin.scriptArriveDelay) ? 2 : 1,
             run: () =>
                 settled(
                     runHooks(walkToPlugins, {
