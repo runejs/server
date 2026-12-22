@@ -1,0 +1,63 @@
+{
+    "___source": "2004scape's skill_cooking/cooking_inv scripts (Lost City 289 and 377 have the same lines), with OSRS recordings where they show a step: dough (cap75, cap1718, cap1858) and the pizza's tomato, cheese and pineapple (cap1858). Each recipe is two items used on one another, either way round: both go, `makes` and `alsoGives` come, and `says` is told.",
+    "dough": {
+        "___source": "2004scape's dough.rs2: a pot of flour and anything that holds water. OSRS asks the same question in a make box (cap1858), which the 435 does not have.",
+        "question": "What sort of dough do you wish to make?",
+        "flour": "rs:pot_of_flour",
+        "emptied": "rs:pot",
+        "water": {
+            "rs:bucket_of_water": "rs:bucket",
+            "rs:jug_of_water": "rs:jug",
+            "rs:bowl_of_water": "rs:bowl",
+            "rs:waterskin_4": "rs:waterskin_3",
+            "rs:waterskin_3": "rs:waterskin_2",
+            "rs:waterskin_2": "rs:waterskin_1",
+            "rs:waterskin_1": "rs:waterskin_0"
+        },
+        "noRoom": "You dont have enough inventory space to make any dough.",
+        "choices": [
+            { "choice": "Bread dough.", "makes": "rs:bread_dough", "says": "You mix the water and flour to make some bread dough." },
+            { "choice": "Pastry dough.", "makes": "rs:pastry_dough", "says": "You mix the water and flour to make some pastry dough." },
+            { "choice": "Pizza dough.", "makes": "rs:pizza_base", "says": "You mix the water and flour to make a pizza base." },
+            { "choice": "Pitta dough.", "makes": "rs:pitta_dough", "says": "You mix the water and flour to make some pitta dough." }
+        ]
+    },
+    "recipes": [
+        {
+            "use": ["rs:pastry_dough", "rs:pie_dish"],
+            "makes": "rs:pie_shell",
+            "says": "You put the pastry dough into the pie dish to make a pie shell."
+        },
+        {
+            "use": ["rs:redberries", "rs:pie_shell"],
+            "makes": "rs:uncooked_berry_pie",
+            "level": 10,
+            "a": "a Redberry Pie",
+            "says": "You fill the pie with redberries."
+        },
+        {
+            "use": ["rs:cooked_meat", "rs:pie_shell"],
+            "makes": "rs:uncooked_meat_pie",
+            "level": 20,
+            "a": "a Meat Pie",
+            "says": "You fill the pie with meat."
+        },
+        {
+            "use": ["rs:chicken", "rs:pie_shell"],
+            "makes": "rs:uncooked_meat_pie",
+            "level": 20,
+            "a": "a Meat Pie",
+            "says": "You fill the pie with meat."
+        },
+        {
+            "use": ["rs:cooking_apple", "rs:pie_shell"],
+            "makes": "rs:uncooked_apple_pie",
+            "level": 30,
+            "a": "an Apple Pie",
+            "says": "You fill the pie with apple."
+        }
+    ],
+    "emptied": {
+        "rs:burnt_pie": { "gives": "rs:pie_dish", "says": "You remove the burnt pie from the pie dish." }
+    }
+}

@@ -1,0 +1,106 @@
+import { findItem } from '@engine/config/config-handler';
+import { Skill } from '@engine/world/actor/skills';
+import type { Observation } from './clock';
+import type { PlayerChannel } from './player';
+import { Scene } from './scene';
+import type { Lockstep } from './time';
+
+/** A range two tiles long, used from its east side, beside the player's tile. */
+const RANGE = 2728;
+export const KITCHEN = { x: 3222, y: 3218 };
+
+/**
+ * A cook in the client with a range at hand, for the scenes of what is made by hand and then baked: carries what a test
+ * names, uses one item on another or on the range, and gives what was said and what is held after.
+ */
+export class Kitchen {
+    private constructor(
+        private readonly scene: Scene,
+        public readonly player: PlayerChannel,
+        public readonly time: Lockstep,
+    ) {}
+
+    public static async open(seed: number, level = 99): Promise<Kitchen> {
+        const scene = await Scene.create({ seed });
+        scene.placePlayer({ at: KITCHEN, skills: { cooking: level } });
+        scene.spawnObject({ id: RANGE, at: { x: KITCHEN.x, y: KITCHEN.y + 1 }, type: 10 });
+        const { player, time } = await scene.begin();
+        await time.advance(2);
+        await player.openTab(3);
+        return new Kitchen(scene, player, time);
+    }
+
+    public close(): Promise<void> {
+        return this.scene.destroy();
+    }
+
+    public get cook() {
+        return this.scene.world.findPlayer(this.scene.username)!;
+    }
+
+    public get experience(): number {
+        return this.cook.skills.get(Skill.COOKING).exp;
+    }
+
+    public setLevel(level: number): void {
+        this.cook.skills.setLevel(Skill.COOKING, level);
+    }
+
+    /** Empties the inventory and fills it with these, in order. */
+    public async carry(...keys: string[]): Promise<void> {
+        this.cook.interfaceState.closeAllSlots();
+        this.cook.inventory.clear();
+        keys.forEach(key => this.cook.giveItem(findItem(key)!.gameId));
+        await this.time.advance(1);
+    }
+
+    /** What is held, by key, in the order of the slots. */
+    public get held(): string[] {
+        return this.cook.inventory.items.filter(Boolean).map(item => findItem(item!.itemId)!.key);
+    }
+
+    private slot(key: string): number {
+        const id = findItem(key)!.gameId;
+        return this.cook.inventory.items.findIndex(item => item?.itemId === id);
+    }
+
+    /** Uses one carried item on another, or on the range, and gives what is said over the ticks after. */
+    public async use(item: string, on: string | 'range', ticks = 2): Promise<string[]> {
+        await this.player.click(`item:${this.slot(item)}`, 'Use');
+        const target = on === 'range' ? `object:${RANGE}@${KITCHEN.x},${KITCHEN.y + 1}` : `item:${this.slot(on)}`;
+        const row = (await this.player.menuFor(target)).menu.find(each => each.option.startsWith('Use'))!;
+        await this.player.click(target, row.option);
+        return this.wait(ticks);
+    }
+
+    /** Chooses an option of a carried item. */
+    public async choose(item: string, option: string): Promise<string[]> {
+        await this.player.click(`item:${this.slot(item)}`, option);
+        return this.wait(2);
+    }
+
+    /** What the chatbox says over these ticks. */
+    public async wait(ticks: number): Promise<string[]> {
+        const seen: Observation[] = [];
+        for (let tick = 0; tick < ticks; tick++) {
+            seen.push(...(await this.time.advance(1)).observations);
+        }
+        return seen.filter(each => each.type === 'message.ReceiveChatboxMessage').map(each => String(each.message));
+    }
+
+    /** The lines and choices of the box open in the chatbox. */
+    public async box(): Promise<string[]> {
+        const { widgets } = await this.player.interfaces();
+        return [...(widgets.dialogue ?? []), ...(widgets.chatbox ?? [])]
+            .filter(widget => widget.visible && widget.text)
+            .map(widget => widget.text!);
+    }
+
+    /** Clicks a line or a choice of that box. */
+    public async click(text: string): Promise<string[]> {
+        const { widgets } = await this.player.interfaces();
+        const line = [...(widgets.dialogue ?? []), ...(widgets.chatbox ?? [])].find(widget => widget.visible && widget.text === text)!;
+        await this.player.click(line.ref);
+        return this.wait(2);
+    }
+}
