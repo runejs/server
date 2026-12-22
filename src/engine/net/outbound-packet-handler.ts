@@ -692,9 +692,12 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
+    /**
+     * Sends the client to the login screen, after whatever is still queued: each packet was enciphered as it was queued,
+     * so one that is dropped leaves the client a step behind and it reads the logout as another packet.
+     */
     public logout(): void {
-        this.packetQueue = [];
-        this.updatingQueue = [];
+        this.flushQueue();
 
         this.socket.write(new Packet(181).toBuffer(this.player.outCipher));
     }
