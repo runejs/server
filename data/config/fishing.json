@@ -463,6 +463,8 @@
             "tool": "rs:small_fishing_net",
             "level": 1,
             "fish": ["rs:raw_shrimp", "rs:raw_karambwanji"],
+            "___says": "The shrimps of this spot alone (the OSRS wiki, Raw shrimps, its change log of November 2024).",
+            "says": { "rs:raw_shrimp": "You catch some shrimp." },
             "start": [
                 {
                     "at": 1,
@@ -764,7 +766,8 @@
             "items": {
                 "rs:small_fishing_net": "small_net",
                 "rs:fishing_rod": "sea_bait",
-                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net.",
+                "rs:fly_fishing_rod": null
             },
             "moves": "fishing_platform"
         },
@@ -778,7 +781,8 @@
             "items": {
                 "rs:small_fishing_net": "small_net",
                 "rs:fishing_rod": "sea_bait",
-                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net.",
+                "rs:fly_fishing_rod": null
             },
             "moves": "entrana2"
         },
@@ -792,7 +796,8 @@
             "items": {
                 "rs:small_fishing_net": "small_net",
                 "rs:fishing_rod": "sea_bait",
-                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net.",
+                "rs:fly_fishing_rod": null
             },
             "moves": "catherby"
         },
@@ -806,7 +811,8 @@
             "items": {
                 "rs:small_fishing_net": "small_net",
                 "rs:fishing_rod": "sea_bait",
-                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net.",
+                "rs:fly_fishing_rod": null
             },
             "moves": "musa_point"
         },
@@ -820,7 +826,8 @@
             "items": {
                 "rs:small_fishing_net": "small_net",
                 "rs:fishing_rod": "sea_bait",
-                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net.",
+                "rs:fly_fishing_rod": null
             },
             "moves": "rimmington"
         },
@@ -834,7 +841,8 @@
             "items": {
                 "rs:small_fishing_net": "small_net",
                 "rs:fishing_rod": "sea_bait",
-                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net.",
+                "rs:fly_fishing_rod": null
             },
             "moves": "wilderness_camp"
         },
@@ -848,7 +856,8 @@
             "items": {
                 "rs:small_fishing_net": "small_net",
                 "rs:fishing_rod": "sea_bait",
-                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net.",
+                "rs:fly_fishing_rod": null
             },
             "moves": "draynor_village"
         },
@@ -862,7 +871,8 @@
             "items": {
                 "rs:small_fishing_net": "small_net",
                 "rs:fishing_rod": "sea_bait",
-                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net.",
+                "rs:fly_fishing_rod": null
             },
             "moves": "lumbridge_swamp"
         },
@@ -876,7 +886,8 @@
             "items": {
                 "rs:small_fishing_net": "small_net",
                 "rs:fishing_rod": "sea_bait",
-                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net.",
+                "rs:fly_fishing_rod": null
             },
             "moves": "al_kharid"
         },
