@@ -1,6 +1,6 @@
 import { findItem } from '@engine/config/config-handler';
 import { activeWorld } from '@engine/world';
-import { noteText } from './examine-data';
+import { NOTE_TEXT } from './examine-data';
 
 /**
  * What examining an item says: a bank note's own words; its config's `examine` (quest items, and every static item that has
@@ -8,8 +8,8 @@ import { noteText } from './examine-data';
  */
 export const examineItem = (id: number): string | null => {
     const item = findItem(id);
-    if (item?.bankNoteTemplate && item.name) {
-        return noteText(item.name);
+    if (item?.bankNoteTemplate) {
+        return NOTE_TEXT;
     }
     return item?.examine || activeWorld.examine.getItem(id);
 };

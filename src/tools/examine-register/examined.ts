@@ -1,6 +1,6 @@
 import { findItem, findObject, itemMap, npcDefinition, npcSpawns } from '@engine/config/config-handler';
 import type { NpcSpawn } from '@engine/config/npc-spawn-config';
-import { type ExamineCache, noteText } from '@engine/world/config/examine-data';
+import { type ExamineCache, NOTE_TEXT } from '@engine/world/config/examine-data';
 import type { ObjectConfig } from '@runejs/filestore';
 import { definedNpc } from '../hollow-monsters/npcs';
 import type { Kind } from './texts-377';
@@ -62,7 +62,7 @@ export const examinedNpcs = (key: string, texts: ExamineCache): Examined[] => {
 /** An item as item-examine.ts answers for it: a bank note's own words, else its config's, else the data file's. */
 export const examinedItem = (key: string, texts: ExamineCache): Examined => {
     const { gameId: id, name, examine, bankNoteTemplate } = itemMap[key];
-    const text = bankNoteTemplate && name ? noteText(name) : examine || texts.getItem(id);
+    const text = bankNoteTemplate ? NOTE_TEXT : examine || texts.getItem(id);
     return { kind: 'item', id, name: name ?? key, text, key };
 };
 
