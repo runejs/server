@@ -1,5 +1,6 @@
+import { MAX_STACK } from '@engine/world/actor/player/item-amount';
 import type { Item } from '@engine/world/items/item';
-import { MAX_STACK, inventoryLessOffer, offerItems, offerLess, offerMore, offerStillHeld, settle } from './trade-offer';
+import { inventoryLessOffer, offerItems, offerLess, offerMore, offerStillHeld, settle } from './trade-offer';
 
 const COINS = 995;
 const SWORD = 1277;

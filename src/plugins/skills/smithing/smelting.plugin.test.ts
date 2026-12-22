@@ -10,8 +10,10 @@ import {
     questAllows,
     smelt,
     smeltCannonballs,
+    smeltOre,
 } from './smelting.plugin';
-import { furnaceIds, smeltingBars, widgetButtonIds, widgetItems } from './smelting-constants';
+import { furnaceIds } from './furnaces';
+import { smeltingBars, widgetButtonIds, widgetItems } from './smelting-constants';
 import type { Bar, Smeltable } from './smelting-types';
 
 jest.mock('@engine/config/config-handler', () => ({
@@ -195,6 +197,44 @@ describe('gold', () => {
         void smelt(gloved.player, smeltable('rs:gold_bar'), 1);
         await gloved.advance(PLAYED + SMELT_PRODUCT_TICKS);
         expect(gloved.player.skills.addExp).toHaveBeenCalledWith(expect.anything(), GOLDSMITH_GAUNTLETS_GOLD_XP);
+    });
+});
+
+describe('an ore used on a furnace', () => {
+    const use = (smelter: ReturnType<typeof createSmelter>, key: string) =>
+        void smeltOre({ player: smelter.player, item: { itemId: gameId(key), amount: 1 } } as unknown as Parameters<typeof smeltOre>[0]);
+
+    it('smelts one bar and no more', async () => {
+        const smelter = createSmelter(ores(2, 'rs:copper_ore', 'rs:tin_ore'), 1);
+        use(smelter, 'rs:tin_ore');
+        await smelter.advance(15);
+        expect([smelter.held('rs:bronze_bar'), smelter.held('rs:copper_ore')]).toEqual([1, 1]);
+    });
+
+    it('makes steel of iron with two coal at level 30, and iron without them', async () => {
+        const made = async (level: number, ...held: string[]) => {
+            const smelter = createSmelter(held, level);
+            use(smelter, 'rs:iron_ore');
+            await smelter.advance(6);
+            return [smelter.held('rs:steel_bar'), smelter.held('rs:iron_bar')];
+        };
+        expect(await made(30, 'rs:iron_ore', 'rs:coal', 'rs:coal')).toEqual([1, 0]);
+        expect(await made(29, 'rs:iron_ore', 'rs:coal', 'rs:coal')).toEqual([0, 1]);
+        expect(await made(30, 'rs:iron_ore', 'rs:coal')).toEqual([0, 1]);
+    });
+
+    it('takes coal to mean steel, and says what it lacks', async () => {
+        const smelter = createSmelter(['rs:coal', 'rs:coal']);
+        use(smelter, 'rs:coal');
+        expect(smelter.messages()).toEqual(['You need at least 1 Iron ore and 2 Coal to smelt a steel bar.']);
+    });
+
+    it("smelts the Family Crest's perfect gold, 22.5 experience even in the gauntlets", async () => {
+        const smelter = createSmelter(['rs:perfect_gold_ore'], 40, { hands: 'rs:goldsmith_gauntlet' });
+        use(smelter, 'rs:perfect_gold_ore');
+        await smelter.advance(6);
+        expect(smelter.held('rs:perfect_gold_bar')).toBe(1);
+        expect(smelter.player.skills.addExp).toHaveBeenCalledWith(expect.anything(), 22.5);
     });
 });
 
