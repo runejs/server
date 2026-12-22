@@ -56,6 +56,7 @@ describe('songs placed by their unlock areas', () => {
     });
 
     it.each(PLACES)('tells the client $song is unlocked', ({ song }) => {
-        expect(chat.some(text => text.includes('You have unlocked a new music track') && text.includes(song))).toBe(true);
+        const unlocked = chat.filter(text => text.includes('You have unlocked a new music track'));
+        expect(unlocked.map(text => text.replace(/<[^>]*>/g, ''))).toContain(`You have unlocked a new music track: ${song}`);
     });
 });

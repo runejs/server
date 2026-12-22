@@ -27,6 +27,8 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
         options => [
             ...(isMaster(player, 'fletching')
                 ? [
+                      // UNVERIFIED (MT-2): the sale is 2009scape's (the 2009 game), its faces neutral: no source of 2006 has it. A 2006-07
+                      // screenshot or guide would settle it.
                       `Can I buy a Skillcape of Fletching?`,
                       [
                           player => [Mood.neutral, `Can I buy a Skillcape of Fletching?`],

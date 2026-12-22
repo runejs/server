@@ -72,9 +72,10 @@ const stepAway = (npc: Npc, from: Actor, maxRange: number): boolean => {
  * Runs from the attacker a tile a tick, staying within reach of home, until far enough away, until the
  * attacker is gone, until it has had no step to take for five ticks short of its max range both ways, or until
  * death; then wanders again (Lost City 377's playerEscapeMode). The NPC does not fight while it runs: its combat
- * loop sees it retreating and ends on its next check.
+ * loop sees it retreating and ends on its next check. `range` is how far from home it may run, for an NPC with no
+ * combat config to say so (Hans).
  */
-export const retreat = async (npc: Npc, from: Actor): Promise<void> => {
+export const retreat = async (npc: Npc, from: Actor, range?: number): Promise<void> => {
     if (retreating.has(npc)) {
         return;
     }
@@ -83,7 +84,7 @@ export const retreat = async (npc: Npc, from: Actor): Promise<void> => {
     const running = (): boolean => retreating.get(npc) === run;
     let calledOff = false;
     npc.haltRandomMovement();
-    const maxRange = npcDetailsOf(npc)?.combat?.maxRange ?? npc.movementRadius + MAX_RANGE_BEYOND_WANDER;
+    const maxRange = range ?? npcDetailsOf(npc)?.combat?.maxRange ?? npc.movementRadius + MAX_RANGE_BEYOND_WANDER;
 
     let stuck = 0;
     try {

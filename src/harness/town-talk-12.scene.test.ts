@@ -91,6 +91,7 @@ describe('town talk from research answers', () => {
 
     it('has the zoo keeper talk of his Cyclops', async () => {
         const said = await talkTo(npcs.zoo, ['Where did you get the animals from?']);
+        expect(said).toContain('Where on RuneScape did you get that scary looking Cyclops?!');
         expect(said).toContain('Yes he is scary looking!');
     });
 

@@ -88,6 +88,7 @@ const talkFor =
             const { yes, yesSaid, no } = stall.choices;
             tree.push(options => [
                 yes,
+                // UNVERIFIED (MT-1): no source has a face for the silver merchant's customer here; it is neutral. A recording would settle it.
                 [...(yesSaid ? [player => [Mood.neutral, yes]] : []), execute(() => (shop = true))],
                 no,
                 [player => [Mood.neutral, no]],
