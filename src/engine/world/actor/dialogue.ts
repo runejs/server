@@ -265,6 +265,8 @@ interface TitledTextDialogueAction extends DialogueAction {
 }
 
 interface OptionsDialogueAction extends DialogueAction {
+    /** What stands over the options in place of "Select an Option". */
+    heading?: string;
     options: { [key: string]: ParsedDialogueTree };
 }
 
@@ -340,9 +342,13 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
             }
 
             if (isOptions) {
-                const options = (result as any[]).filter((option, index) => index % 2 === 0);
-                const trees = (result as any[]).filter((option, index) => index % 2 !== 0);
+                // Labels and trees come in pairs: one entry over is the menu's own heading, first
+                const heading = (result as any[]).length % 2 === 1 ? (result as any[])[0] : undefined;
+                const pairs = heading === undefined ? (result as any[]) : (result as any[]).slice(1);
+                const options = pairs.filter((option, index) => index % 2 === 0);
+                const trees = pairs.filter((option, index) => index % 2 !== 0);
                 const optionsDialogueAction: OptionsDialogueAction = {
+                    heading,
                     options: {},
                     tag: tag || '',
                     type: 'OPTIONS',
@@ -475,6 +481,21 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
     return parsedDialogueTree;
 }
 
+/** The menus whose heading a player's client has been told to change: it keeps the words until told otherwise. */
+const changedHeadings = new WeakMap<Player, Set<number>>();
+const DEFAULT_HEADING = 'Select an Option';
+
+const writeHeading = (player: Player, widgetId: number, heading?: string): void => {
+    const changed = changedHeadings.get(player) ?? new Set<number>();
+    changedHeadings.set(player, changed);
+    if (heading !== undefined) {
+        player.outgoingPackets.updateWidgetString(widgetId, 0, heading);
+        changed.add(widgetId);
+    } else if (changed.delete(widgetId)) {
+        player.outgoingPackets.updateWidgetString(widgetId, 0, DEFAULT_HEADING);
+    }
+};
+
 async function runDialogueAction(
     player: Player,
     dialogueAction: string | DialogueFunction | DialogueAction,
@@ -514,6 +535,7 @@ async function runDialogueAction(
             tag = undefined;
 
             widgetId = optionWidgetIds[options.length - 2];
+            writeHeading(player, widgetId, optionsAction.heading);
 
             for (let i = 0; i < options.length; i++) {
                 player.outgoingPackets.updateWidgetString(widgetId, 1 + i, options[i]);
