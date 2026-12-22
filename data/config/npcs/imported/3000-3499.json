@@ -9007,7 +9007,7 @@
         },
         "animations": {
             "defend": 3159,
-            "death": 3162
+            "death": 3159
         },
         "combat": {
             "type": "melee",
