@@ -197,8 +197,10 @@ describe('the Shantay Pass', () => {
         await chat.click('No, do your worst!');
         const parting = await readOn();
         expect(parting).not.toContain('No, do your worst! Click');
-        expect(parting).toContain('You are to be transported to a maximum security prison in Port Sarim.');
-        expect(parting).toContain("I hope you've learnt an important lesson from this.");
+        // One box: between two there would be a "Click here to continue"
+        expect(parting).toContain(
+            "You are to be transported to a maximum security prison in Port Sarim. I hope you've learnt an important lesson from this.",
+        );
         await time.advance(2);
         expect(at()).toEqual([3017, 3182]);
         delete self().savedMetadata.shantay;

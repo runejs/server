@@ -78,15 +78,18 @@ const buyPass = async (player: Player, npc: Npc, said = true): Promise<void> => 
     await dialogue([player], [item => [gameId(PASS), 'You purchase a Shantay Pass.']]);
 };
 
-// UNVERIFIED (MF-4): what he says before Port Sarim, here and in refuseBank, is OSRS's, from the wiki's transcript; Lost City
-// 377 words it differently. A 2005-07 video would settle it.
-/** Off to Port Sarim's prison, with his parting words (the OSRS transcript's; they are said on every way there but one). */
+/**
+ * Off to Port Sarim's prison, with his parting words, said on every way there but one: one box, as filmed on 22 December 2007
+ * (video musebDgKTpU) and in Lost City 377.
+ */
 const transport = async (player: Player, npc: Npc): Promise<void> => {
     const heard = await dialogue(
         [player, { npc, key: 'shantay' }],
         [
-            shantay => [Mood.neutral, 'You are to be transported to a maximum security prison in Port Sarim.'],
-            shantay => [Mood.neutral, "I hope you've learnt an important lesson from this."],
+            shantay => [
+                Mood.neutral,
+                "You are to be transported to a maximum security prison in Port Sarim. I hope you've learnt an important lesson from this.",
+            ],
         ],
     );
     if (!heard) {
@@ -114,6 +117,8 @@ const payFromBank = async (player: Player, npc: Npc): Promise<void> => {
 };
 
 /** "No thanks, you're not having my money.", asked whether to pay from the bank: straight to Port Sarim. */
+// UNVERIFIED (MF-4): "Very well, I grow tired of you…" is OSRS's, from the wiki's transcript; Lost City 377 repeats "You have a
+// choice…" here. A 2005-07 video of a player with the fine only in the bank would settle it.
 const refuseBank = async (player: Player, npc: Npc): Promise<void> => {
     const heard = await dialogue(
         [player, { npc, key: 'shantay' }],
