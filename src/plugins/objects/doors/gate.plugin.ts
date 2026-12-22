@@ -34,6 +34,14 @@ const gates = [
         secondary: 1599,
         secondaryOpen: 1556,
     },
+    {
+        // The farms' gates (Lost City 377, categories gate_main_closed and gate_outer_closed)
+        main: 7049,
+        mainOpen: 7051,
+        hinge: 'LEFT',
+        secondary: 7050,
+        secondaryOpen: 7052,
+    },
 ];
 
 /** Each gate's latest opening, by its main leaf's tile, so that only the latest opening's timer shuts it. */
@@ -293,6 +301,10 @@ export default {
                 'rs:object/12989',
                 'rs:object/1598',
                 'rs:object/1599',
+                'rs:object/7049',
+                'rs:object/7050',
+                'rs:object/7051',
+                'rs:object/7052',
             ],
             options: ['open', 'close'],
             walkTo: true,

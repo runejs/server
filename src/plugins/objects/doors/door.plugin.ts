@@ -128,6 +128,45 @@ export const doors: DoorConfig[] = [
         hinge: 'RIGHT',
         sounds: IRON_DOOR,
     },
+    {
+        // Falador's houses and the farms south of it, from the 2006 rework: Jagex's names pair them (24056 and 24055, 24057
+        // and 24058 in OSRS), and recordings show both swing (cap4101 t9078 and t9136, cap359 t72)
+        closed: 11713,
+        open: 11712,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 11714,
+        open: 11715,
+        hinge: 'RIGHT',
+    },
+    {
+        // farmdoor (Lost City 377, category door_closed)
+        closed: 8695,
+        open: 8696,
+        hinge: 'RIGHT',
+    },
+    {
+        // The White Knights' Castle's double doors, by Jagex's names (castledoubledoorl and r, double_door_l and r)
+        closed: 11716,
+        open: 11722,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 11721,
+        open: 11723,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 11717,
+        open: 11718,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 11719,
+        open: 11720,
+        hinge: 'RIGHT',
+    },
 ];
 
 /** Whether the map itself has the object on the tile. */
@@ -262,6 +301,12 @@ export default {
                 'rs:object/1515',
                 'rs:object/14749',
                 'rs:object/14750',
+                'rs:object/8695',
+                'rs:object/8696',
+                'rs:object/11712',
+                'rs:object/11713',
+                'rs:object/11714',
+                'rs:object/11715',
             ],
             options: ['open', 'close'],
             walkTo: true,
