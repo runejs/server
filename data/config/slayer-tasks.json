@@ -1571,8 +1571,7 @@
                 "rs:seagull:2707",
                 "rs:seagull:2708",
                 "rs:terrorbird",
-                "rs:undead_chicken",
-                "rs:duckling"
+                "rs:undead_chicken"
             ],
             "tip": "Birds aren't the most intelligent of creatures, but watch out for their sharp stabbing beaks."
         },
@@ -2650,8 +2649,7 @@
                 "rs:zombie:751",
                 "rs:zombie:76",
                 "rs:undead_one:504",
-                "rs:undead_one:505",
-                "rs:summoned_zombie"
+                "rs:undead_one:505"
             ],
             "combatLevel": 10,
             "tip": "Zombies are undead so magic is your best bet against them, there is even a spell specially for fighting the undead."
