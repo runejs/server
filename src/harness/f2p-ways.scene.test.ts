@@ -1,4 +1,5 @@
-import { findObject } from '@engine/config/config-handler';
+import { findObject, widgets } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import { Position } from '@engine/world/position';
 import type { LandscapeObject } from '@runejs/filestore';
 import { Scene } from './scene';
@@ -122,4 +123,41 @@ describe("The free towns' ways", () => {
         }
         expect(wrong).toEqual([]);
     }, 120_000);
+
+    it.each([
+        ['climbs the broken fence into the lumber yard', 2618, 'climb-over', [3305, 3492], [3305, 3493]],
+        ["walks through the door of the swamp's shed", 2406, 'open', [3201, 3169], [3202, 3169]],
+    ] as [string, number, string, number[], number[]][])('%s, and back', async (_, id, option, outside, inside) => {
+        const [way] = placedIn(TOWNS, [id]);
+        for (const [from, to] of [
+            [outside, inside],
+            [inside, outside],
+        ]) {
+            self().teleport(new Position(from[0], from[1], 0));
+            await time.advance(1);
+            await use(way, option, 8);
+            expect([self().position.x, self().position.y]).toEqual(to);
+        }
+    });
+
+    it('goes through the locked door by Edgeville with the brass key alone, both ways', async () => {
+        const [door] = placedIn(TOWNS, [1804]);
+        const [inside, outside] = [new Position(3115, 3450, 0), new Position(3115, 3449, 0)];
+        const withItem = async (itemId: number) => {
+            const item = { itemId, amount: 1 };
+            const config = findObject(door.objectId);
+            await self().actionPipeline.call('item_on_object', self(), door, config, at(door), item, widgets.inventory.widgetId, 0, true);
+            await time.advance(8);
+        };
+        self().teleport(outside.copy());
+        await time.advance(1);
+        await use(door, 'open', 6);
+        expect(self().position.equals(outside)).toBe(true);
+        await withItem(gameId('rs:knife'));
+        expect(self().position.equals(outside)).toBe(true);
+        await withItem(gameId('rs:brass_key'));
+        expect(self().position.equals(inside)).toBe(true);
+        await withItem(gameId('rs:brass_key'));
+        expect(self().position.equals(outside)).toBe(true);
+    });
 });
