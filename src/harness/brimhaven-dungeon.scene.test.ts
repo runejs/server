@@ -1,6 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
+import * as obstacles from '@plugins/skills/agility/obstacles';
 import * as chance from '@plugins/skills/woodcutting/chance';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -22,6 +23,7 @@ describe('Brimhaven Dungeon', () => {
     let said: jest.SpyInstance;
     let played: jest.SpyInstance;
     let chops: jest.SpyInstance;
+    let footing: jest.SpyInstance;
     const self = () => scene.world.findPlayer(scene.username)!;
     const at = () => [self().position.x, self().position.y, self().position.level];
     const coins = () => self().inventory.amount(gameId('rs:coins'));
@@ -50,12 +52,15 @@ describe('Brimhaven Dungeon', () => {
         said = jest.spyOn(self().outgoingPackets, 'chatboxMessage');
         played = jest.spyOn(self(), 'playAnimation');
         chops = jest.spyOn(chance, 'rollChop');
+        // A fall off the stones into the lava is agility-falls' to test
+        footing = jest.spyOn(obstacles, 'keepsFooting').mockReturnValue(true);
     }, 240_000);
 
     afterAll(async () => {
         said.mockRestore();
         played.mockRestore();
         chops.mockRestore();
+        footing.mockRestore();
         await scene.destroy();
     });
 
