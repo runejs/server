@@ -126,9 +126,18 @@ const itemWidgets = [
     { widgetId: 253, lineChildren: [2, 1, 4] },
     { widgetId: 255, lineChildren: [2, 1, 4, 5] },
 ];
+/**
+ * The same with two items, one over the other (Lost City's doubleobjbox): the second model's child follows the lines.
+ */
+const twoItemWidgets = [
+    { widgetId: 101, lineChildren: [1], secondItem: 3 },
+    { widgetId: 102, lineChildren: [2, 1], secondItem: 4 },
+    { widgetId: 103, lineChildren: [2, 1, 4], secondItem: 5 },
+    { widgetId: 104, lineChildren: [2, 1, 4, 5], secondItem: 6 },
+];
 /** How large the item is drawn, in percent of its inventory size. */
 const itemDialogueZoom = 150;
-export const itemDialogueWidgetIds = itemWidgets.map(widget => widget.widgetId);
+export const itemDialogueWidgetIds = [...itemWidgets, ...twoItemWidgets].map(widget => widget.widgetId);
 
 /**
  * Wraps dialogue text into multiple lines.
@@ -259,6 +268,8 @@ interface TextDialogueAction extends DialogueAction {
 
 interface ItemDialogueAction extends DialogueAction {
     itemId: number;
+    /** A second item, drawn under the first. */
+    secondItemId?: number;
     lines: string[];
 }
 
@@ -409,6 +420,21 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
             const lines = wrapDialogueText(text, 'ACTOR');
             for (let start = 0; start < lines.length; start += 4) {
                 parsedDialogueTree.push({ itemId, lines: lines.slice(start, start + 4), tag, type: 'ITEM' } as ItemDialogueAction);
+            }
+        } else if (dialogueType === 'items') {
+            // Text beside the pictures of two items: `items => ['rs:coins', 'rs:rusty_sword', 'You hand them over.']`.
+
+            const [first, second, text]: [number | string, number | string, string] = dialogueAction();
+            const [itemId, secondItemId] = [first, second].map(item => (typeof item === 'number' ? item : findItem(item)?.gameId));
+            if (itemId === undefined || secondItemId === undefined) {
+                logger.error(`Item dialogue names an unknown item: ${first}, ${second}`);
+                continue;
+            }
+
+            const lines = wrapDialogueText(text, 'ACTOR');
+            for (let start = 0; start < lines.length; start += 4) {
+                const page = lines.slice(start, start + 4);
+                parsedDialogueTree.push({ itemId, secondItemId, lines: page, tag, type: 'ITEM' } as ItemDialogueAction);
             }
         } else if (dialogueType === 'titled') {
             // Text-only dialogue (no option to continue).
@@ -582,11 +608,19 @@ async function runDialogueAction(
         if (tag === undefined || dialogueAction.tag === tag) {
             tag = undefined;
 
-            const { itemId, lines } = dialogueAction as ItemDialogueAction;
-            const widget = itemWidgets[lines.length - 1];
+            const { itemId, secondItemId, lines } = dialogueAction as ItemDialogueAction;
+            const widget = (secondItemId === undefined ? itemWidgets : twoItemWidgets)[lines.length - 1];
             widgetId = widget.widgetId;
 
             player.outgoingPackets.setItemOnWidget(widgetId, 0, itemId, itemDialogueZoom);
+            if (secondItemId !== undefined) {
+                player.outgoingPackets.setItemOnWidget(
+                    widgetId,
+                    twoItemWidgets[lines.length - 1].secondItem,
+                    secondItemId,
+                    itemDialogueZoom,
+                );
+            }
             lines.forEach((line, index) => player.outgoingPackets.updateWidgetString(widgetId, widget.lineChildren[index], line));
         }
     } else if (dialogueAction.type === 'TITLED') {
