@@ -12270,7 +12270,8 @@
             "hitpoints": 10,
             "attack": 25,
             "strength": 25,
-            "defence": 25
+            "defence": 25,
+            "magic": 30
         },
         "offensive_stats": {
             "speed": 4
@@ -12294,7 +12295,7 @@
                 },
                 {
                     "type": "magic",
-                    "spell": "rs:earth_strike",
+                    "spell": "rs:fire_strike",
                     "weight": 1,
                     "animation": 711
                 }
@@ -12347,13 +12348,27 @@
             "magic": 3
         },
         "animations": {
-            "attack": 423,
             "defend": 425,
             "death": 836
         },
         "combat": {
-            "type": "melee",
-            "attack_type": "crush",
+            "type": "magic",
+            "attack_type": "magic",
+            "attacks": [
+                {
+                    "type": "magic",
+                    "spell": "rs:weaken",
+                    "weight": 1,
+                    "animation": 717
+                },
+                {
+                    "type": "magic",
+                    "spell": "rs:fire_strike",
+                    "weight": 1,
+                    "animation": 711
+                }
+            ],
+            "attack_range": 5,
             "max_range": 7,
             "sounds": {
                 "attack": 2565,

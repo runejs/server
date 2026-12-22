@@ -173,6 +173,22 @@ describe("the members' monsters", () => {
     });
 });
 
+/** The OSRS wiki's "Witch (monster)", whose page has her as she was from February to December 2006, and Port Sarim's jail. */
+describe('the witches and the jail', () => {
+    it.each(['rs:witch', 'rs:witch:177', 'rs:witch:3292'])('%s casts Weaken and Fire Strike', key => {
+        const { skills, combat } = configOf(key);
+        expect(skills).toMatchObject({ hitpoints: 10, attack: 25, strength: 25, defence: 25, magic: 30 });
+        expect(combat?.attacks?.map(({ spell }) => spell)).toEqual(['rs:weaken', 'rs:fire_strike']);
+    });
+
+    it('has the jailed mugger pick fights, and him and the Black Knight leave bones only', () => {
+        expect(configOf('rs:mugger:2697').combat?.aggressive).toBe(true);
+        for (const key of ['rs:mugger:2697', 'rs:black_knight:2698']) {
+            expect(configOf(key).drop_table?.map(({ itemKey }) => itemKey)).toEqual(['rs:bones']);
+        }
+    });
+});
+
 describe('every imported monster', () => {
     it('keeps the bones Rag and Bone Man wishes for until that quest asks for them', () => {
         const wished =

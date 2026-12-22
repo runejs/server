@@ -15640,7 +15640,7 @@
                 },
                 {
                     "type": "magic",
-                    "spell": "rs:earth_strike",
+                    "spell": "rs:fire_strike",
                     "weight": 1,
                     "animation": 711
                 }
