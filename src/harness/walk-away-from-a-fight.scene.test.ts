@@ -125,6 +125,39 @@ describe('a player struck by an NPC', () => {
         expect(me.position.x).toBeGreaterThan(3248);
     });
 
+    it('goes on with a chase it cut short once free, but not with a walk away from one', async () => {
+        const goblinRef = async () =>
+            (await player.look(8)).entities.find(entity => entity.type === 'npc' && entity.index === goblin.worldIndex)!.ref;
+        // Kept where it is, for the chase to have a way to go
+        goblin.freeze(100);
+        const start = async () => {
+            await standAt(me, time, FROM);
+            await player.click(await goblinRef(), 'Attack');
+            await time.advance(2);
+            expect(fightsBack()).toBe(true);
+            expect(me.position.x).toBeGreaterThan(FROM.x);
+        };
+
+        await start();
+        me.freeze(4);
+        const heldAt = me.position.x;
+        await time.advance(3);
+        expect(me.position.x).toBe(heldAt);
+        await time.advance(6);
+        expect(me.position.x).toBeGreaterThan(heldAt);
+
+        await start();
+        await player.walkTo(FROM.x - 4, FROM.y);
+        await time.advance(2);
+        me.freeze(4);
+        const stoodAt = [me.position.x, me.position.y];
+        expect(stoodAt[0]).toBeGreaterThan(FROM.x - 4);
+        await time.advance(10);
+        expect(me.isFrozen()).toBe(false);
+        expect([me.position.x, me.position.y]).toEqual(stoodAt);
+        expect(fightsBack()).toBe(false);
+    });
+
     it('gets away from an ogre that strikes them on the way, with one click', async () => {
         const ogre = await scene.world.spawnNpc('rs:ogre', new Position(3249, 3285, 0), 'SOUTH', 0, null, { respawn: false });
         const before = me.skills.getLevel('hitpoints');
