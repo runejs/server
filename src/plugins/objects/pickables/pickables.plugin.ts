@@ -26,6 +26,14 @@ const CROPS: Record<string, { item: string; picked: string; noRoom: string }> = 
     Flax: { item: 'rs:flax', picked: 'You pick some flax.', noRoom: "You can't carry any more flax." },
 };
 
+/**
+ * The cabbages in Draynor Manor's grounds: an item of their own, that tastes better (OSRS wiki, whose hundred ticks to grow
+ * again this is).
+ */
+const MANOR_CABBAGE = 11494;
+const MANOR_CABBAGE_ITEM = 'rs:cabbage:1967';
+const MANOR_REGROW_TICKS = 100;
+
 export const action: objectInteractionActionHandler = async ({ player, objectConfig, object }) => {
     const crop = CROPS[objectConfig.name ?? ''];
     if (!crop) {
@@ -37,15 +45,17 @@ export const action: objectInteractionActionHandler = async ({ player, objectCon
         return;
     }
 
+    const fromManor = object.objectId === MANOR_CABBAGE;
+
     player.playAnimation(PICK_ANIMATION);
     await player.delayManager.applyDelay(PICK_TICKS);
 
     player.sendMessage(crop.picked);
     player.playSound(PICK_SOUND);
     if (objectConfig.name !== 'Flax' || random() < FLAX_DEPLETION_CHANCE) {
-        player.instance.hideGameObjectTemporarily(object, REGROW_TICKS);
+        player.instance.hideGameObjectTemporarily(object, fromManor ? MANOR_REGROW_TICKS : REGROW_TICKS);
     }
-    giveOrDrop(player, { itemId: gameId(crop.item), amount: 1 });
+    giveOrDrop(player, { itemId: gameId(fromManor ? MANOR_CABBAGE_ITEM : crop.item), amount: 1 });
 };
 
 export default {
@@ -54,7 +64,7 @@ export default {
         {
             // Wheat, cabbage, onion and potato wait the arrive delay themselves, as 2004Scape's scripts do
             type: 'object_interaction',
-            objectIds: ['rs:object/313', 'rs:object/1161', 'rs:object/3366', 'rs:object/312'],
+            objectIds: ['rs:object/313', 'rs:object/1161', 'rs:object/11494', 'rs:object/3366', 'rs:object/312'],
             options: ['pick'],
             walkTo: true,
             scriptArriveDelay: true,
