@@ -39,6 +39,8 @@ const bestTool = (player: Player, tree: Tree): Axe | null => {
     }
     const axe = bestAxe(player);
     if (!axe) {
+        // OSRS sends both lines (one message with a break); Lost City two. The 435 chat takes them as two
+        player.sendMessage('You need an axe to chop down this tree.');
         player.sendMessage('You do not have an axe which you have the woodcutting level to use.');
     }
     return axe;
