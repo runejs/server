@@ -86,7 +86,10 @@ export class InterfaceState {
     public readonly widgetSlots: { [key: string]: Widget | null };
     public readonly closed: Subject<WidgetClosedEvent> = new Subject<WidgetClosedEvent>();
     private readonly player: Player;
-    private _screenOverlayWidget: number | null;
+    /** What the place the player is in shows over the game view: a run's count, the Wilderness level. */
+    private placeOverlay: number | null;
+    /** What lies over that for a while: a step of a fade, or darkness. */
+    private screenCover: number | null;
     private _chatOverlayWidget: number | null;
     /**
      * Whether the client is showing a chat dialogue (a level-up box), which it keeps in a slot of its own that
@@ -112,7 +115,8 @@ export class InterfaceState {
         };
 
         this.widgetSlots = {};
-        this._screenOverlayWidget = null;
+        this.placeOverlay = null;
+        this.screenCover = null;
         this._chatOverlayWidget = null;
         this.clearSlots();
 
@@ -129,14 +133,34 @@ export class InterfaceState {
         this.player.outgoingPackets.showChatDialogue(-1);
     }
 
+    /** Shows a place's overlay over the game view. The client has room for one: under a cover it waits its turn. */
     public openScreenOverlayWidget(widgetId: number): void {
-        this._screenOverlayWidget = widgetId;
-        this.player.outgoingPackets.showScreenOverlayWidget(widgetId);
+        this.setOverlay(() => (this.placeOverlay = widgetId));
     }
 
-    public closeScreenOverlayWidget(): void {
-        this._screenOverlayWidget = null;
-        this.player.outgoingPackets.showScreenOverlayWidget(-1);
+    /** Takes a place's overlay away, if it is the one there: the place the player went to may have shown its own. */
+    public closeScreenOverlayWidget(widgetId: number): void {
+        if (this.placeOverlay === widgetId) {
+            this.setOverlay(() => (this.placeOverlay = null));
+        }
+    }
+
+    /** Covers the game view and the place's overlay, for a fade or darkness. */
+    public coverScreen(widgetId: number): void {
+        this.setOverlay(() => (this.screenCover = widgetId));
+    }
+
+    /** Takes the cover off, and the place's overlay is back. */
+    public uncoverScreen(): void {
+        this.setOverlay(() => (this.screenCover = null));
+    }
+
+    private setOverlay(change: () => void): void {
+        const before = this.screenOverlayWidget;
+        change();
+        if (this.screenOverlayWidget !== before) {
+            this.player.outgoingPackets.showScreenOverlayWidget(this.screenOverlayWidget ?? -1);
+        }
     }
 
     public async widgetClosed(slot: GameInterfaceSlot): Promise<WidgetClosedEvent> {
@@ -354,6 +378,6 @@ export class InterfaceState {
     }
 
     public get screenOverlayWidget(): number | null {
-        return this._screenOverlayWidget;
+        return this.screenCover ?? this.placeOverlay;
     }
 }

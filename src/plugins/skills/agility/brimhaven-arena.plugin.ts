@@ -76,7 +76,7 @@ const enterArena = (player: Player): void => {
 
 /** Out of it: the lights off and the fee spent (~clear_agilityarena_timer clears bits 0 to 3). */
 const leaveArena = (player: Player): void => {
-    player.interfaceState.closeScreenOverlayWidget();
+    player.interfaceState.closeScreenOverlayWidget(OVERLAY);
     player.outgoingPackets.hideHintIcon();
     for (const bit of [Bit.TAGGED, Bit.PAID, Bit.ELIGIBLE, Bit.FIRST_TAGGED]) {
         set(player, bit, false);
