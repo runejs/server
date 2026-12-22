@@ -317,12 +317,13 @@
             "message": "You mix the unicorn horn dust into your potion."
         },
         {
+            "___source": "107.5 XP: Tip.It's herblore guide and calculator (October and November 2006) and Salmoneus's (November 2006). OSRS gives 106.3.",
             "name": "3dose2antipoison",
             "ingredient": "rs:unicorn_horn_dust",
             "solvent": "rs:unfinished_potion:101",
             "product": "rs:superantipoison_3",
             "level": 48,
-            "xp": 106.3,
+            "xp": 107.5,
             "message": "You mix the unicorn horn dust into your potion."
         },
         {
@@ -344,12 +345,13 @@
             "message": "You mix the white berries into your potion."
         },
         {
+            "___source": "137.5 XP: Tip.It's herblore guide and calculator (October and November 2006), Salmoneus's (November 2006) and OSRS. Lost City has 127.5.",
             "name": "weapon_poison",
             "ingredient": "rs:dragon_scale_dust",
             "solvent": "rs:unfinished_potion:105",
             "product": "rs:weapon_poison",
             "level": 60,
-            "xp": 127.5,
+            "xp": 137.5,
             "message": "You mix the dragon scale dust into your potion."
         },
         {
