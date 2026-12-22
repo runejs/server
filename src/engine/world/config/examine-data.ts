@@ -10,13 +10,10 @@ interface Examine {
 }
 
 /**
- * What a bank note says, whatever it is a note of.
- *
- * UNVERIFIED (EX-1): the client of revision 377 (May 2006) made this text itself (Lost City's engine, ObjType.toCertificate);
- * that the server said the same once it sent the examines is likely, not shown. A video of late 2006 with a note examined
- * would settle it.
+ * What a bank note says, whatever it is a note of, with no full stop (EX-1). On film: video BWQlqL4C7U0, 12 December 2006, at
+ * 1:26; OSRS sends the same words.
  */
-export const noteText = (name: string): string => `Swap this note at any bank for ${/^[aeiou]/i.test(name) ? 'an' : 'a'} ${name}.`;
+export const NOTE_TEXT = 'Swap this note at any bank for the equivalent item';
 
 /**
  * What examining things says, from data files written against the 435 cache's ids. Items and NPCs are looked up by
