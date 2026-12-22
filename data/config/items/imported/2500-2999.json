@@ -796,7 +796,7 @@
                 }
             ]
         },
-        "examine": "Arrows with iron heads wrapped in oily cloth.",
+        "examine": "Arrows with iron heads and oil soaked cloth.",
         "tradable": true,
         "weight": 0,
         "metadata": {
@@ -842,7 +842,7 @@
                 }
             ]
         },
-        "examine": "Arrows with steel heads wrapped in oily cloth.",
+        "examine": "Arrows with steel heads and oil soaked cloth.",
         "tradable": true,
         "weight": 0,
         "metadata": {
@@ -888,7 +888,7 @@
                 }
             ]
         },
-        "examine": "Arrows with mithril heads wrapped in oily cloth.",
+        "examine": "Arrows with mithril heads and oil soaked cloth.",
         "tradable": true,
         "weight": 0,
         "metadata": {
@@ -934,7 +934,7 @@
                 }
             ]
         },
-        "examine": "Arrows with adamant heads wrapped in oily cloth.",
+        "examine": "Arrows with adamant heads and oil soaked cloth.",
         "tradable": true,
         "weight": 0,
         "metadata": {
@@ -980,7 +980,7 @@
                 }
             ]
         },
-        "examine": "Arrows with rune heads wrapped in oily cloth.",
+        "examine": "Arrows with rune heads and oil soaked cloth.",
         "tradable": true,
         "weight": 0,
         "metadata": {
@@ -1533,7 +1533,7 @@
             ],
             "noted": true
         },
-        "examine": "It can be charged at the Fountain of Rune.",
+        "examine": "An enchanted ring.",
         "tradable": true,
         "weight": 0.006,
         "equippable": true,
@@ -1938,7 +1938,7 @@
             ],
             "noted": true
         },
-        "examine": "Black platebody with trim.",
+        "examine": "Black plate body with trim.",
         "weight": 9.979,
         "metadata": {
             "wikiId": "Black_platebody_(t)"
@@ -2058,7 +2058,7 @@
             ],
             "noted": true
         },
-        "examine": "Black full helmet with trim.",
+        "examine": "Black full helm with trim.",
         "weight": 2.721,
         "metadata": {
             "wikiId": "Black_full_helm_(t)"
@@ -2298,7 +2298,7 @@
             ],
             "noted": true
         },
-        "examine": "Black full helmet with gold trim.",
+        "examine": "Black full helm with gold trim.",
         "weight": 2.721,
         "metadata": {
             "wikiId": "Black_full_helm_(g)"
@@ -2588,7 +2588,7 @@
             ],
             "noted": true
         },
-        "examine": "Adamant full helmet with trim.",
+        "examine": "Adamant full helm with trim.",
         "tradable": true,
         "weight": 3.175,
         "metadata": {
@@ -2817,7 +2817,7 @@
             ],
             "noted": true
         },
-        "examine": "Adamant full helmet with gold trim.",
+        "examine": "Adamant full helm with gold trim.",
         "tradable": true,
         "weight": 3.175,
         "metadata": {
@@ -2876,7 +2876,7 @@
             ],
             "noted": true
         },
-        "examine": "Rune platebody with gold trim.",
+        "examine": "Rune plate body with gold trim.",
         "weight": 9.979,
         "metadata": {
             "wikiId": "Rune_platebody_(g)"
@@ -2996,7 +2996,7 @@
             ],
             "noted": true
         },
-        "examine": "Rune full helmet with gold trim.",
+        "examine": "Rune full helm with gold trim.",
         "weight": 2.721,
         "metadata": {
             "wikiId": "Rune_full_helm_(g)"
@@ -3234,7 +3234,7 @@
             ],
             "noted": true
         },
-        "examine": "Rune full helmet with trim.",
+        "examine": "Rune full helm with trim.",
         "weight": 2.721,
         "metadata": {
             "wikiId": "Rune_full_helm_(t)"
@@ -11068,7 +11068,7 @@
                 "female_offset": 0
             }
         },
-        "examine": "A symbol of your chompy bird hunting prowess: Ogre Bowman",
+        "examine": "A symbol of your chompy bird hunting prowess.",
         "tradable": false,
         "weight": 0.453,
         "metadata": {
@@ -11143,7 +11143,7 @@
                 ]
             ]
         },
-        "examine": "A symbol of your chompy bird hunting prowess: Bowman",
+        "examine": "A symbol of your chompy bird hunting prowess.",
         "tradable": false,
         "weight": 0.453,
         "metadata": {
@@ -11214,7 +11214,7 @@
                 ]
             ]
         },
-        "examine": "A symbol of your chompy bird hunting prowess: Ogre Yeoman",
+        "examine": "A symbol of your chompy bird hunting prowess.",
         "tradable": false,
         "weight": 0.453,
         "metadata": {
@@ -11285,7 +11285,7 @@
                 ]
             ]
         },
-        "examine": "A symbol of your chompy bird hunting prowess: Yeoman",
+        "examine": "A symbol of your chompy bird hunting prowess.",
         "tradable": false,
         "weight": 0.453,
         "metadata": {
@@ -11356,7 +11356,7 @@
                 ]
             ]
         },
-        "examine": "A symbol of your chompy bird hunting prowess: Ogre Marksman",
+        "examine": "A symbol of your chompy bird hunting prowess.",
         "tradable": false,
         "weight": 0.453,
         "metadata": {
@@ -11427,7 +11427,7 @@
                 ]
             ]
         },
-        "examine": "A symbol of your chompy bird hunting prowess: Marksman",
+        "examine": "A symbol of your chompy bird hunting prowess.",
         "tradable": false,
         "weight": 0.453,
         "metadata": {
@@ -11480,7 +11480,7 @@
                 "female_offset": 0
             }
         },
-        "examine": "A symbol of your chompy bird hunting prowess: Ogre Woodsman",
+        "examine": "A symbol of your chompy bird hunting prowess.",
         "tradable": false,
         "weight": 0.453,
         "metadata": {
@@ -11555,7 +11555,7 @@
                 ]
             ]
         },
-        "examine": "A symbol of your chompy bird hunting prowess: Woodsman",
+        "examine": "A symbol of your chompy bird hunting prowess.",
         "tradable": false,
         "weight": 0.453,
         "metadata": {
@@ -11626,7 +11626,7 @@
                 ]
             ]
         },
-        "examine": "A symbol of your chompy bird hunting prowess: Ogre Forester",
+        "examine": "A symbol of your chompy bird hunting prowess.",
         "tradable": false,
         "weight": 0.453,
         "metadata": {
@@ -11697,7 +11697,7 @@
                 ]
             ]
         },
-        "examine": "A symbol of your chompy bird hunting prowess: Forester",
+        "examine": "A symbol of your chompy bird hunting prowess.",
         "tradable": false,
         "weight": 0.453,
         "metadata": {
@@ -11768,7 +11768,7 @@
                 ]
             ]
         },
-        "examine": "A symbol of your chompy bird hunting prowess: Ogre Bowmaster",
+        "examine": "A symbol of your chompy bird hunting prowess.",
         "tradable": false,
         "weight": 0.453,
         "metadata": {
@@ -11839,7 +11839,7 @@
                 ]
             ]
         },
-        "examine": "A symbol of your chompy bird hunting prowess: Bowmaster",
+        "examine": "A symbol of your chompy bird hunting prowess.",
         "tradable": false,
         "weight": 0.453,
         "metadata": {
@@ -11892,7 +11892,7 @@
                 "female_offset": 0
             }
         },
-        "examine": "A symbol of your chompy bird hunting prowess: Ogre Expert",
+        "examine": "A symbol of your chompy bird hunting prowess.",
         "tradable": false,
         "weight": 0.453,
         "metadata": {
@@ -11967,7 +11967,7 @@
                 ]
             ]
         },
-        "examine": "A symbol of your chompy bird hunting prowess: Expert",
+        "examine": "A symbol of your chompy bird hunting prowess.",
         "tradable": false,
         "weight": 0.453,
         "metadata": {
@@ -12038,7 +12038,7 @@
                 ]
             ]
         },
-        "examine": "A symbol of your chompy bird hunting prowess: Ogre Dragon Archer",
+        "examine": "A symbol of your chompy bird hunting prowess.",
         "tradable": false,
         "weight": 0.453,
         "metadata": {
@@ -12109,7 +12109,7 @@
                 ]
             ]
         },
-        "examine": "A symbol of your chompy bird hunting prowess: Dragon Archer",
+        "examine": "A symbol of your chompy bird hunting prowess.",
         "tradable": false,
         "weight": 0.453,
         "metadata": {
@@ -12180,7 +12180,7 @@
                 ]
             ]
         },
-        "examine": "A symbol of your chompy bird hunting prowess: Expert Ogre Dragon Archer",
+        "examine": "A symbol of your chompy bird hunting prowess.",
         "tradable": false,
         "weight": 0.453,
         "metadata": {
@@ -12251,7 +12251,7 @@
                 ]
             ]
         },
-        "examine": "A symbol of your chompy bird hunting prowess: Expert Dragon Archer",
+        "examine": "A symbol of your chompy bird hunting prowess.",
         "tradable": false,
         "weight": 0.453,
         "metadata": {
@@ -12393,7 +12393,7 @@
                 }
             ]
         },
-        "examine": "These iron-headed arrows are ablaze with fire.",
+        "examine": "These iron headed arrows are ablaze with fire.",
         "tradable": true,
         "weight": 0,
         "groups": [
@@ -12442,7 +12442,7 @@
                 }
             ]
         },
-        "examine": "These steel-headed arrows are ablaze with fire.",
+        "examine": "These steel headed arrows are ablaze with fire.",
         "tradable": true,
         "weight": 0,
         "groups": [
@@ -12491,7 +12491,7 @@
                 }
             ]
         },
-        "examine": "These mithril-headed arrows are ablaze with fire.",
+        "examine": "These mithril headed arrows are ablaze with fire.",
         "tradable": true,
         "weight": 0,
         "groups": [
@@ -12540,7 +12540,7 @@
                 }
             ]
         },
-        "examine": "These adamant-headed arrows are ablaze with fire.",
+        "examine": "These adamant headed arrows are ablaze with fire.",
         "tradable": true,
         "weight": 0,
         "groups": [
@@ -12589,7 +12589,7 @@
                 }
             ]
         },
-        "examine": "These rune-headed arrows are ablaze with fire.",
+        "examine": "These rune headed arrows are ablaze with fire.",
         "tradable": true,
         "weight": 0,
         "groups": [

@@ -1,0 +1,30 @@
+[
+    {
+        "npc": "rs:frincos",
+        "spawn_x": 2808,
+        "spawn_y": 3342,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_bear",
+        "spawn_x": 2809,
+        "spawn_y": 3376,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tool_leprechaun",
+        "spawn_x": 2812,
+        "spawn_y": 3332,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:francis",
+        "spawn_x": 2814,
+        "spawn_y": 3337,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

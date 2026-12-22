@@ -156,7 +156,7 @@
         }
     },
     "rs:goat_horn_dust": {
-        "examine": "Finely ground desert goat horn.",
+        "examine": "Finely ground goat horn.",
         "tradable": true,
         "weight": 0.453,
         "metadata": {
@@ -475,7 +475,7 @@
         }
     },
     "rs:red_spiders_eggs": {
-        "examine": "Eewww.",
+        "examine": "Ewww!",
         "tradable": true,
         "weight": 0.007,
         "metadata": {
@@ -495,7 +495,7 @@
         }
     },
     "rs:snape_grass": {
-        "examine": "Strange spikey grass.",
+        "examine": "Strange spiky grass.",
         "tradable": true,
         "weight": 0.007,
         "metadata": {

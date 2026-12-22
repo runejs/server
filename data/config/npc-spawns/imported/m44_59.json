@@ -1,0 +1,18 @@
+[
+    {
+        "npc": "rs:unnamed_1943",
+        "spawn_x": 2825,
+        "spawn_y": 3807,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1945",
+        "spawn_x": 2825,
+        "spawn_y": 3811,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

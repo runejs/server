@@ -1,0 +1,62 @@
+{
+    "rs:shop/shop_pies": {
+        "name": "Pie Shop",
+        "___source": "Stock: Lost City 377. What it pays and how prices move: OSRS (1000/550/10). Review shops.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.55,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:pie_recipe_book",
+                "amount": 50,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:redberry_pie:0",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:meat_pie:0",
+                "amount": 4,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:mud_pie",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:apple_pie:0",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:garden_pie:0",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:fish_pie:0",
+                "amount": 1,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:admiral_pie:0",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:wild_pie:0",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:summer_pie:0",
+                "amount": 0,
+                "restock": 100
+            }
+        ]
+    }
+}

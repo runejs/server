@@ -162,6 +162,8 @@ describe('a staff of air set to autocast Wind Strike', () => {
     const PLAYER = { x: 3222, y: 3218 };
     const GOBLIN_TILE = { x: 3222, y: 3222 };
     const STAFF_OF_AIR = 1381;
+    // human_caststrike_staff
+    const STAFF_CAST = 1162;
     const STAFF_TAB = 90;
     const SPELL_STYLE_BUTTON = 5;
     const SPELL_LIST = 319;
@@ -209,7 +211,7 @@ describe('a staff of air set to autocast Wind Strike', () => {
 
     it('keeps casting, five ticks apart, using only mind runes', async () => {
         const casts = fight
-            .filter(observation => observation.type === 'self.animation' && observation.id === CAST)
+            .filter(observation => observation.type === 'self.animation' && observation.id === STAFF_CAST)
             .map(o => Number(o.tick));
         expect(casts.length).toBeGreaterThanOrEqual(3);
         for (let i = 1; i < casts.length; i++) {

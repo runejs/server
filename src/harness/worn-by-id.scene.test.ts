@@ -1,3 +1,4 @@
+import { rollAlways } from '@engine/util/rng';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -103,7 +104,7 @@ describe('items once configured without equipment data', () => {
 /**
  * A stack of opal bolts, one of the items above, fired from a crossbow: the bolts the player is given take a single
  * slot, go to the quiver whole, are spent one a shot, and the ones that land under the goblin come back up as a
- * stack.
+ * stack. One bolt in five breaks, so the dice are fixed: every roll half-way, at which each bolt hits and none breaks.
  */
 describe('a stack of opal bolts fired from a crossbow', () => {
     const OPAL_BOLTS = 879;
@@ -140,6 +141,7 @@ describe('a stack of opal bolts fired from a crossbow', () => {
         await time.advance(2);
         quivered = self().getEquippedItem('quiver')?.amount;
         const target = (await player.look(5)).entities.find(entity => entity.type === 'npc' && entity.index === goblin.worldIndex)!;
+        rollAlways(0.5);
         await player.click(target.ref, 'Attack');
         const { observations } = await time.advance(16);
         struck = observations.some(observation => observation.type === 'npc.hit' && observation.index === goblin.worldIndex);
@@ -163,7 +165,7 @@ describe('a stack of opal bolts fired from a crossbow', () => {
 
     it('comes back up from the ground as one stack', async () => {
         const dropped = (await player.look(6)).groundItems.filter(item => item.id === OPAL_BOLTS);
-        expect(dropped.length).toBeGreaterThan(0);
+        expect(dropped.reduce((sum, pile) => sum + pile.amount, 0)).toBe(GIVEN - left!);
         for (const pile of dropped) {
             await player.click(pile.ref, 'Take');
             await time.advance(6);

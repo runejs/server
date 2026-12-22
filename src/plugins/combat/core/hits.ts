@@ -10,6 +10,7 @@ import { logger } from '@runejs/common';
 import { blockAnimationFor } from './attack-styles';
 import { combatStateOf, hitpointsOf, markInCombat, maxHitpointsOf, setHitpoints, topDamageDealer } from './combat-state';
 import { die } from './death';
+import { departuresOf, isOutOfReach } from './departure';
 import { npcDetailsOf } from './npc-details';
 import { wieldsRequiredWeapon } from './npc-rules';
 
@@ -50,17 +51,33 @@ const splatType = (kind: CombatHit['kind']): DamageType => {
  * Soft, not strong, though OSRS queues damage as strong. What strong adds there is already done: our queue closes a
  * player's modal interface when a soft task is requested, so a hit closes the bank at the attack, not when its
  * projectile lands (measured in the client). Strong here would also clear the player's weak tasks, which our skilling
- * loops are (woodcutting, mining, cooking and the rest), so every hit would stop them; and it would hold the damage
- * through a delay, which no recording shows. Content that a hit should break listens for `combat_hit` (the home
- * teleport). A ring of recoil's return blow is a hit like any other: the recordings show every hit that lands closing
- * the player's open interface (85 of 85, plans/server/review/combat-hits.md UA-1). That ours closes it at the attack
- * rather than the landing is that review's medium, still open.
+ * loops are (woodcutting, mining, cooking and the rest), so every hit would stop them. Content that a hit should break
+ * listens for `combat_hit` (the home teleport). A ring of recoil's return blow is a hit like any other: the recordings
+ * show every hit that lands closing the player's open interface (85 of 85, plans/server/review/combat-hits.md UA-1), and
+ * a shot closing it as it is made, never in flight or as it lands (21 of 21).
+ *
+ * A player who teleports leaves the blow behind (departure.ts).
  */
 export const queueHit = (target: Actor, hit: PendingHit): void => {
+    const departures = departuresOf(target);
     target.tickQueue.requestTicks({ ticks: Math.max(0, hit.delay), type: QueueType.SOFT }).then(
-        () => land(target, hit).catch(error => logger.error('Error landing a hit', error)),
+        () => arrive(target, hit, departures).catch(error => logger.error('Error landing a hit', error)),
         () => undefined,
     );
+};
+
+/**
+ * Lands a hit that has come due, unless its target has teleported from under it; damage no one dealt waits for them.
+ */
+const arrive = async (target: Actor, hit: PendingHit, departures: number): Promise<void> => {
+    if (hit.source && departures !== departuresOf(target)) {
+        return;
+    }
+    if (!isOutOfReach(target)) {
+        await land(target, hit);
+    } else if (!hit.source) {
+        queueHit(target, { ...hit, delay: 1 });
+    }
 };
 
 export interface DamageOptions {
@@ -85,9 +102,10 @@ export const dealDamage = (target: Actor, { damage, source = null, kind = 'hit',
 };
 
 /**
- * The target's block, shown the moment the swing is made rather than when the hit lands, unless the target is
- * already animating this tick: an attack animation outranks a block. `clientDelay` is in client cycles; the
- * game gives an NPC's block a 20-cycle delay behind a player's swing.
+ * The target's block, shown as the attack is made: at once for a blow, and `clientDelay` client cycles on for anything that
+ * flies, when it comes in. Recorded: 12,344 of 12,467 delayed blocks carry their projectile's own landing cycle, and an NPC
+ * struck hand to hand blocks undelayed in the tick of the swing, its hit a tick later. Not shown while the target is
+ * animating this tick already: an attack outranks a block.
  */
 export const showBlock = (target: Actor, clientDelay = 0): void => {
     if (target.updateFlags.animation !== null) {
@@ -100,14 +118,13 @@ export const showBlock = (target: Actor, clientDelay = 0): void => {
 };
 
 /**
- * Shows the splat and the health bar. The client draws two a tick on a player and one on an NPC; a hit that
- * finds no free slot keeps its damage and shows its splat on the next tick.
+ * Shows the splat and the health bar. The client draws two a tick on an actor; a hit that finds no free slot keeps its
+ * damage and shows its splat on the next tick.
  */
 const showSplat = (target: Actor, hit: PendingHit, remaining: number): void => {
     const type = splatType(hit.kind);
     const max = maxHitpointsOf(target);
-    const slot = target.updateFlags.addDamage(hit.damage, type, remaining, max);
-    if (slot === 'first' || (slot === 'second' && !isNpc(target))) {
+    if (target.updateFlags.addDamage(hit.damage, type, remaining, max) !== null) {
         return;
     }
     target.tickQueue.requestTicks({ ticks: 1, type: QueueType.SOFT }).then(
@@ -133,6 +150,10 @@ const blockAnimationOf = (target: Actor): number | undefined => {
 export const land = async (target: Actor, hit: PendingHit): Promise<void> => {
     const state = combatStateOf(target);
     if (state.dying) {
+        return;
+    }
+    // Someone's blow at a player a hold keeps unhurt; a fall or a trap, which is no one's, still hurts them
+    if (hit.source && isPlayer(target) && target.lock.unhurt) {
         return;
     }
 

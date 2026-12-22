@@ -1,0 +1,385 @@
+{
+    "rs:shop/generalshopnardah": {
+        "___source": "stock: Lost City 377's generalshopnardah (scripts/_unpack/727/all.inv:3816)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Nardah General Store.",
+        "general_store": true,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:pot",
+                "amount": 5,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:jug",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:shears",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bucket",
+                "amount": 3,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:bowl",
+                "amount": 2,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:cake_tin",
+                "amount": 2,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:chisel",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hammer",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:cooked_meat",
+                "amount": 4,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/chociceshopnardah": {
+        "___source": "stock: Lost City 377's chociceshopnardah (scripts/_unpack/727/all.inv:3847); selling prices: the RuneScape wiki's page of 15 August 2007",
+        "___unverified": "UNVERIFIED (MF-60): what it pays and its price step are the OSRS wiki's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Rok's Chocs Box.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.65,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:choc_ice",
+                "amount": 30,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:chocolate_bar",
+                "amount": 25,
+                "restock": 20
+            }
+        ]
+    },
+    "rs:shop/armourshopnardah": {
+        "___source": "stock: Lost City 377's armourshopnardah (scripts/_unpack/727/all.inv:3833); selling prices: the RuneScape wiki's page of 15 August 2007",
+        "___unverified": "UNVERIFIED (MF-60): what it pays and its price step are the OSRS wiki's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Seddu's Adventurer's Store.",
+        "general_store": false,
+        "shop_sell_rate": 0.95,
+        "shop_buy_rate": 0.65,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:rune_plateskirt",
+                "amount": 1,
+                "restock": 12000
+            },
+            {
+                "itemKey": "rs:rune_platelegs",
+                "amount": 1,
+                "restock": 11500
+            },
+            {
+                "itemKey": "rs:rune_chainbody",
+                "amount": 1,
+                "restock": 15000
+            },
+            {
+                "itemKey": "rs:green_d_hide_chaps",
+                "amount": 1,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:green_d_hide_vamb",
+                "amount": 1,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:steel_kiteshield",
+                "amount": 1,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:black_med_helm",
+                "amount": 1,
+                "restock": 400
+            }
+        ]
+    },
+    "rs:shop/pollnivneach_generalstore": {
+        "___source": "stock: Lost City 377's pollnivneach_generalstore (scripts/_unpack/727/all.inv:2786); selling prices: the RuneScape wiki's page of 15 August 2007",
+        "___unverified": "UNVERIFIED (MF-60): what it pays and its price step are the OSRS wiki's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Pollnivneach general store.",
+        "general_store": true,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.55,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:pot",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:jug",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:waterskin_3",
+                "amount": 20,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:desert_shirt",
+                "amount": 3,
+                "restock": 12
+            },
+            {
+                "itemKey": "rs:desert_boots",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bucket",
+                "amount": 12,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:fake_beard",
+                "amount": 11,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:karidian_headpiece",
+                "amount": 12,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:cheese",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:lime",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:orange",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:tomato",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:jug_of_water",
+                "amount": 5,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:bowl_of_water",
+                "amount": 7,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:bucket_of_water",
+                "amount": 8,
+                "restock": 10
+            }
+        ]
+    },
+    "rs:shop/feud_alispub": {
+        "___source": "stock: Lost City 377's feud_alispub (scripts/_unpack/727/all.inv:2772); selling prices: the RuneScape wiki's page of 2 February 2007",
+        "___unverified": "UNVERIFIED (MF-60): what it pays and its price step are the OSRS wiki's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "The Asp & Snake Bar.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.55,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:beer",
+                "amount": 83,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:whisky",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:wine",
+                "amount": 13,
+                "restock": 150
+            },
+            {
+                "itemKey": "rs:vodka",
+                "amount": 5,
+                "restock": 5
+            },
+            {
+                "itemKey": "rs:brandy",
+                "amount": 4,
+                "restock": 1500
+            },
+            {
+                "itemKey": "rs:grog",
+                "amount": 12,
+                "restock": 2500
+            }
+        ]
+    },
+    "rs:shop/dt_bandit_shop": {
+        "___source": "stock: Lost City 377's dt_bandit_shop (scripts/_unpack/727/all.inv:2808)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Bandit Bargains",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.7,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:waterskin_4",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:waterskin_0",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:jug_of_water",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bowl_of_water",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bucket_of_water",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:jug",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bowl",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bucket",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:desert_boots",
+                "amount": 5,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:desert_shirt",
+                "amount": 5,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:desert_robe",
+                "amount": 5,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:knife",
+                "amount": 5,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/fd_bandit_bar": {
+        "___source": "stock: Lost City 377's fd_bandit_bar (scripts/_unpack/727/all.inv:2859); selling prices: the RuneScape wiki's page of 2 February 2007",
+        "___unverified": "UNVERIFIED (MF-60): what it pays and its price step are the OSRS wiki's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "The Big Heist Lodge",
+        "general_store": false,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.7,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:bandit_s_brew",
+                "amount": 10,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/sophanem_cloth_store": {
+        "___source": "stock: Lost City 377's sophanem_cloth_store (scripts/_unpack/727/all.inv:2867); the shop as it was before Contact! (10 January 2007); its title has no full stop (Transcript:Raetul)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Raetul and Co's Cloth Store",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.55,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:linen",
+                "amount": 14,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:desert_shirt",
+                "amount": 12,
+                "restock": 12
+            },
+            {
+                "itemKey": "rs:desert_robe",
+                "amount": 9,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:silk",
+                "amount": 7,
+                "restock": 22
+            },
+            {
+                "itemKey": "rs:thread",
+                "amount": 10,
+                "restock": 30
+            },
+            {
+                "itemKey": "rs:needle",
+                "amount": 15,
+                "restock": 28
+            }
+        ]
+    }
+}

@@ -88,6 +88,11 @@
         "message": "You drink some of your dragon potion.",
         "antifire": true
     },
+    "rs:fishing_potion": {
+        "doses": [2438, 151, 153, 155],
+        "message": "You drink some of your fishing potion.",
+        "boost": [["fishing", 3, 0]]
+    },
     "rs:energy_potion": {
         "doses": [3008, 3010, 3012, 3014],
         "message": "You drink some of your energy potion.",

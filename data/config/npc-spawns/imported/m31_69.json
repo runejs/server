@@ -1,0 +1,55 @@
+[
+    {
+        "npc": "rs:ronan",
+        "spawn_x": 2003,
+        "spawn_y": 4445,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fionn",
+        "spawn_x": 2005,
+        "spawn_y": 4435,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cormac",
+        "spawn_x": 2012,
+        "spawn_y": 4443,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sorcha",
+        "spawn_x": 1993,
+        "spawn_y": 4442,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:donnacha",
+        "spawn_x": 1996,
+        "spawn_y": 4439,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rosie",
+        "spawn_x": 2007,
+        "spawn_y": 4427,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cait",
+        "spawn_x": 2022,
+        "spawn_y": 4435,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

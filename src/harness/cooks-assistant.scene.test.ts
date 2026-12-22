@@ -29,7 +29,7 @@ describe("Cook's Assistant", () => {
     };
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: SEED });
+        scene = await Scene.create({ seed: SEED, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at: IN_THE_KITCHEN, inventory: [id('rs:bucket_of_milk')] });
         ({ player, time } = await scene.begin());
     }, 240_000);

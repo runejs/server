@@ -1,0 +1,58 @@
+[
+    {
+        "npc": "rs:halla:3921",
+        "spawn_x": 2511,
+        "spawn_y": 10251,
+        "movement_radius": 2,
+        "face": "SOUTH",
+        "___unverified": "UNVERIFIED (MF-60): the tile is by the OSRS wiki's map; the shop opened after Lost City 377 (2 May 2006). A picture of 2006 would settle it."
+    },
+    {
+        "npc": "rs:finn",
+        "spawn_x": 2509,
+        "spawn_y": 10260,
+        "movement_radius": 2,
+        "face": "SOUTH",
+        "___unverified": "UNVERIFIED (MF-60): the tile is by the OSRS wiki's map; the shop opened after Lost City 377 (2 May 2006). A picture of 2006 would settle it."
+    },
+    {
+        "npc": "rs:osvald",
+        "spawn_x": 2521,
+        "spawn_y": 10252,
+        "movement_radius": 2,
+        "face": "SOUTH",
+        "___unverified": "UNVERIFIED (MF-60): the tile is by the OSRS wiki's map; the shop opened after Lost City 377 (2 May 2006). A picture of 2006 would settle it."
+    },
+    {
+        "npc": "rs:runa",
+        "spawn_x": 2528,
+        "spawn_y": 10257,
+        "movement_radius": 2,
+        "face": "SOUTH",
+        "___unverified": "UNVERIFIED (MF-60): the tile is by the OSRS wiki's map; the shop opened after Lost City 377 (2 May 2006). A picture of 2006 would settle it."
+    },
+    {
+        "npc": "rs:baba_yaga",
+        "spawn_x": 2088,
+        "spawn_y": 3931,
+        "movement_radius": 2,
+        "face": "SOUTH",
+        "___unverified": "UNVERIFIED (MF-60): the tile is by the OSRS wiki's map; the shop opened after Lost City 377 (2 May 2006). A picture of 2006 would settle it."
+    },
+    {
+        "npc": "rs:melana_moonlander",
+        "spawn_x": 2096,
+        "spawn_y": 3907,
+        "movement_radius": 2,
+        "face": "SOUTH",
+        "___unverified": "UNVERIFIED (MF-60): the tile is by the OSRS wiki's map; the shop opened after Lost City 377 (2 May 2006). A picture of 2006 would settle it."
+    },
+    {
+        "npc": "rs:rimae_sirsalis",
+        "spawn_x": 2105,
+        "spawn_y": 3908,
+        "movement_radius": 2,
+        "face": "SOUTH",
+        "___unverified": "UNVERIFIED (MF-60): the tile is by the OSRS wiki's map; the shop opened after Lost City 377 (2 May 2006). A picture of 2006 would settle it."
+    }
+]

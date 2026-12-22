@@ -601,7 +601,7 @@
     },
     "rs:adamant_arrow": {
         "extends": "rs:arrow_base",
-        "examine": "Arrows with adamant heads.",
+        "examine": "Arrows with adamantite heads.",
         "weight": 0,
         "groups": [
             "arrow"

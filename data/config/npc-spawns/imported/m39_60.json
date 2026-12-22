@@ -1,0 +1,323 @@
+[
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2499,
+        "spawn_y": 3893,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2499,
+        "spawn_y": 3896,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2500,
+        "spawn_y": 3895,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:einar",
+        "spawn_x": 2501,
+        "spawn_y": 3868,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2501,
+        "spawn_y": 3896,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2501,
+        "spawn_y": 3897,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thorhild",
+        "spawn_x": 2502,
+        "spawn_y": 3852,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2503,
+        "spawn_y": 3898,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2505,
+        "spawn_y": 3897,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penguin",
+        "spawn_x": 2505,
+        "spawn_y": 3899,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:valgerd",
+        "spawn_x": 2511,
+        "spawn_y": 3854,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thora",
+        "spawn_x": 2511,
+        "spawn_y": 3871,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken:1401",
+        "spawn_x": 2512,
+        "spawn_y": 3862,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken:1401",
+        "spawn_x": 2512,
+        "spawn_y": 3867,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:broddi",
+        "spawn_x": 2512,
+        "spawn_y": 3871,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rannveig",
+        "spawn_x": 2513,
+        "spawn_y": 3865,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skraeling:1389",
+        "spawn_x": 2513,
+        "spawn_y": 3866,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:alrik",
+        "spawn_x": 2514,
+        "spawn_y": 3855,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken:1402",
+        "spawn_x": 2514,
+        "spawn_y": 3859,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:flower_girl",
+        "spawn_x": 2514,
+        "spawn_y": 3866,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skraeling:1391",
+        "spawn_x": 2515,
+        "spawn_y": 3863,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:greengrocer:1394",
+        "spawn_x": 2516,
+        "spawn_y": 3864,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken:1402",
+        "spawn_x": 2516,
+        "spawn_y": 3865,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ragnar",
+        "spawn_x": 2518,
+        "spawn_y": 3859,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rooster:1403",
+        "spawn_x": 2518,
+        "spawn_y": 3865,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishmonger:1393",
+        "spawn_x": 2518,
+        "spawn_y": 3866,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ragnvald",
+        "spawn_x": 2518,
+        "spawn_y": 3867,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gardener_gunnhild",
+        "spawn_x": 2525,
+        "spawn_y": 3850,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:miner_magnus",
+        "spawn_x": 2526,
+        "spawn_y": 3893,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken:1401",
+        "spawn_x": 2537,
+        "spawn_y": 3892,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:farmer:1377",
+        "spawn_x": 2538,
+        "spawn_y": 3852,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken:1401",
+        "spawn_x": 2539,
+        "spawn_y": 3893,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:halla",
+        "spawn_x": 2541,
+        "spawn_y": 3896,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken:1401",
+        "spawn_x": 2545,
+        "spawn_y": 3893,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken:1401",
+        "spawn_x": 2547,
+        "spawn_y": 3893,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rabbit:1404",
+        "spawn_x": 2549,
+        "spawn_y": 3869,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lumberjack_leif",
+        "spawn_x": 2550,
+        "spawn_y": 3869,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:derrik",
+        "spawn_x": 2551,
+        "spawn_y": 3897,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rabbit:1404",
+        "spawn_x": 2552,
+        "spawn_y": 3866,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:advisor_ghrim",
+        "spawn_x": 2499,
+        "spawn_y": 3857,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:king_vargas",
+        "spawn_x": 2501,
+        "spawn_y": 3859,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:prince_brand",
+        "spawn_x": 2502,
+        "spawn_y": 3852,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:princess_astrid",
+        "spawn_x": 2502,
+        "spawn_y": 3868,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:1374",
+        "spawn_x": 2505,
+        "spawn_y": 3856,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:1374",
+        "spawn_x": 2505,
+        "spawn_y": 3864,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

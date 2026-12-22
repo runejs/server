@@ -1,4 +1,5 @@
 import type { Npc } from '@engine/world/actor/npc';
+import { Position } from '@engine/world/position';
 import type { Observation } from './clock';
 import type { EntityView, PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -22,9 +23,10 @@ describe('fighting a goblin with a bronze dagger', () => {
     /**
      * Where seed 11 lands the killing blow; the rolls are the seed's, so any other tick is a change in the engine. The
      * world's wandering NPCs draw on the same rolls, so a change to how they wander moves it too: 2004Scape's wander
-     * (a one-in-eight chance a tick, round the spawn) moved it from tick 12
+     * (a one-in-eight chance a tick, round the spawn) moved it from tick 12 to 32, and taking the old hand-placed
+     * NPCs out of the world, for Lost City 377's (which a scene leaves out), to 40
      */
-    const DEATH_TICK = 32;
+    const DEATH_TICK = 40;
 
     let scene: Scene;
     let player: PlayerChannel;
@@ -291,7 +293,7 @@ describe('running behind a fence from a goblin', () => {
 
 /**
  * Dying: a player with one hitpoint stands where a scorpion will find them. The death animation plays on the
- * tick the killing hit lands, "Oh dear, you are dead!" is said, and the player is back in Lumbridge with full
+ * tick the killing hit lands, "Oh dear you are dead!" is said, and the player is back in Lumbridge with full
  * hitpoints and nothing lost.
  */
 describe('dying to a scorpion', () => {
@@ -310,10 +312,11 @@ describe('dying to a scorpion', () => {
     beforeAll(async () => {
         scene = await Scene.create({ seed: SEED });
         scene.placePlayer({ at: START, skills: { hitpoints: 1 } });
-        await scene.spawnNpc('rs:scorpion', SCORPION_TILE);
         const begun = await scene.begin();
         player = begun.player;
         time = begun.time;
+        // Only now: it strikes in the first tick it sees the player, and could have killed them before the login was over
+        await scene.world.spawnNpc('rs:scorpion', new Position(SCORPION_TILE.x, SCORPION_TILE.y, 0), 'SOUTH');
         died = (await time.until({ observation: 'self.animation', where: { id: DEATH }, maxTicks: 60 })).observations;
         await time.advance(8);
     }, 180_000);
@@ -331,7 +334,7 @@ describe('dying to a scorpion', () => {
 
     it('is told', async () => {
         const { chat } = await player.look(1);
-        expect(chat.some(line => line.text === 'Oh dear, you are dead!')).toBe(true);
+        expect(chat.some(line => line.text === 'Oh dear you are dead!')).toBe(true);
     });
 
     it('comes back in Lumbridge with full hitpoints and no fight', () => {

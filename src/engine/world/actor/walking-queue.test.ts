@@ -1,4 +1,5 @@
 import type { Actor } from '@engine/world/actor/actor';
+import { turnClock } from '@engine/world/actor/tick-queue';
 import { WalkingQueue } from '@engine/world/actor/walking-queue';
 import { Position } from '@engine/world/position';
 
@@ -77,6 +78,54 @@ describe('a walking queue', () => {
             walk([3204, 3200], [3204, 3203]);
 
             expect(queue.getLastPosition()).toEqual(new Position(3201, 3200, 0));
+        });
+    });
+
+    describe("a script's own step", () => {
+        const EAST = 4;
+        beforeEach(() => {
+            turnClock.tick = 100;
+            turnClock.inProgress = true;
+        });
+        afterEach(() => {
+            turnClock.tick = 0;
+            turnClock.inProgress = false;
+        });
+
+        it('is taken at once, and still to be sent after the turn has processed the walk of an actor now held', () => {
+            const { actor, queue } = createWalker();
+            expect(queue.stepOnto(new Position(3201, 3200, 0))).toBe(true);
+            expect(actor.position.x).toBe(3201);
+
+            actor.delayManager.isDelayed = () => true;
+            queue.process();
+            expect(actor.walkDirection).toBe(EAST);
+
+            turnClock.tick++;
+            queue.process();
+            expect(actor.walkDirection).toBe(-1);
+        });
+
+        it('goes over a wall, and past whoever stands there', () => {
+            const { actor, queue, walk } = createWalker();
+            walk([3201, 3200]);
+            queue.process();
+            turnClock.tick++;
+            actor.pathfinding.canStep = () => false;
+
+            expect(queue.stepOnto(new Position(3202, 3200, 0))).toBe(true);
+            expect(actor.position.x).toBe(3202);
+        });
+
+        it('is refused in a tick that has had its step, and onto a tile further off', () => {
+            const { actor, queue, walk } = createWalker();
+            expect(queue.stepOnto(new Position(3202, 3200, 0))).toBe(false);
+            walk([3201, 3200]);
+            queue.process();
+
+            expect(queue.stepOnto(new Position(3202, 3200, 0))).toBe(false);
+            expect(actor.position.x).toBe(3201);
+            expect(actor.walkDirection).toBe(EAST);
         });
     });
 });

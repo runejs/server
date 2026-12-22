@@ -1,0 +1,158 @@
+[
+    {
+        "item": "rs:snape_grass",
+        "spawn_x": 2500,
+        "spawn_y": 3730,
+        "respawn": 30
+    },
+    {
+        "item": "rs:snape_grass",
+        "spawn_x": 2501,
+        "spawn_y": 3727,
+        "respawn": 30
+    },
+    {
+        "item": "rs:snape_grass",
+        "spawn_x": 2501,
+        "spawn_y": 3729,
+        "respawn": 30
+    },
+    {
+        "item": "rs:snape_grass",
+        "spawn_x": 2501,
+        "spawn_y": 3732,
+        "respawn": 30
+    },
+    {
+        "item": "rs:snape_grass",
+        "spawn_x": 2502,
+        "spawn_y": 3726,
+        "respawn": 30
+    },
+    {
+        "item": "rs:snape_grass",
+        "spawn_x": 2502,
+        "spawn_y": 3753,
+        "respawn": 30
+    },
+    {
+        "item": "rs:snape_grass",
+        "spawn_x": 2502,
+        "spawn_y": 3756,
+        "respawn": 30
+    },
+    {
+        "item": "rs:snape_grass",
+        "spawn_x": 2502,
+        "spawn_y": 3757,
+        "respawn": 30
+    },
+    {
+        "item": "rs:snape_grass",
+        "spawn_x": 2503,
+        "spawn_y": 3733,
+        "respawn": 30
+    },
+    {
+        "item": "rs:snape_grass",
+        "spawn_x": 2503,
+        "spawn_y": 3758,
+        "respawn": 30
+    },
+    {
+        "item": "rs:snape_grass",
+        "spawn_x": 2503,
+        "spawn_y": 3759,
+        "respawn": 30
+    },
+    {
+        "item": "rs:snape_grass",
+        "spawn_x": 2504,
+        "spawn_y": 3732,
+        "respawn": 30
+    },
+    {
+        "item": "rs:snape_grass",
+        "spawn_x": 2504,
+        "spawn_y": 3753,
+        "respawn": 30
+    },
+    {
+        "item": "rs:snape_grass",
+        "spawn_x": 2506,
+        "spawn_y": 3731,
+        "respawn": 30
+    },
+    {
+        "item": "rs:snape_grass",
+        "spawn_x": 2525,
+        "spawn_y": 3751,
+        "respawn": 30
+    },
+    {
+        "item": "rs:snape_grass",
+        "spawn_x": 2527,
+        "spawn_y": 3746,
+        "respawn": 30
+    },
+    {
+        "item": "rs:snape_grass",
+        "spawn_x": 2528,
+        "spawn_y": 3716,
+        "respawn": 30
+    },
+    {
+        "item": "rs:snape_grass",
+        "spawn_x": 2529,
+        "spawn_y": 3735,
+        "respawn": 30
+    },
+    {
+        "item": "rs:snape_grass",
+        "spawn_x": 2531,
+        "spawn_y": 3735,
+        "respawn": 30
+    },
+    {
+        "item": "rs:snape_grass",
+        "spawn_x": 2532,
+        "spawn_y": 3762,
+        "respawn": 30
+    },
+    {
+        "item": "rs:snape_grass",
+        "spawn_x": 2540,
+        "spawn_y": 3765,
+        "respawn": 30
+    },
+    {
+        "item": "rs:snape_grass",
+        "spawn_x": 2542,
+        "spawn_y": 3765,
+        "respawn": 30
+    },
+    {
+        "item": "rs:snape_grass",
+        "spawn_x": 2546,
+        "spawn_y": 3763,
+        "respawn": 30
+    },
+    {
+        "item": "rs:snape_grass",
+        "spawn_x": 2552,
+        "spawn_y": 3757,
+        "respawn": 30
+    },
+    {
+        "item": "rs:snape_grass",
+        "spawn_x": 2553,
+        "spawn_y": 3751,
+        "respawn": 30
+    },
+    {
+        "item": "rs:snape_grass",
+        "spawn_x": 2553,
+        "spawn_y": 3754,
+        "respawn": 30
+    }
+]

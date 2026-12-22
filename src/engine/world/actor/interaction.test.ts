@@ -67,6 +67,7 @@ function createInteractionHarness() {
     const face = jest.fn();
     const clearFaceActor = jest.fn();
     const sendMessage = jest.fn();
+    const isFrozen = jest.fn(() => false);
 
     const actor = Object.assign(harness.actor, {
         position: new Position(3200, 3200, 0),
@@ -75,6 +76,7 @@ function createInteractionHarness() {
         face,
         clearFaceActor,
         sendMessage,
+        isFrozen,
         active: true,
     }) as unknown as Actor & { position: Position };
     Object.assign(actor.walkingQueue, {
@@ -119,7 +121,21 @@ function createInteractionHarness() {
         return run;
     };
 
-    return { ...harness, actor, interaction, advance, start, walkTo, walkToReach, canMoveTo, face, clearFaceActor, sendMessage, steps };
+    return {
+        ...harness,
+        actor,
+        interaction,
+        advance,
+        start,
+        walkTo,
+        walkToReach,
+        canMoveTo,
+        face,
+        clearFaceActor,
+        sendMessage,
+        isFrozen,
+        steps,
+    };
 }
 
 describe('an interaction', () => {
@@ -355,6 +371,43 @@ describe('an interaction', () => {
 
             expect(run).not.toHaveBeenCalled();
             expect(harness.interaction.active).toBe(false);
+        });
+    });
+
+    describe('of a player held where they stand', () => {
+        const HELD = "You're frozen and can't move!";
+
+        beforeEach(() => {
+            harness.isFrozen.mockReturnValue(true);
+            Object.assign(harness.actor, { frozenLine: HELD });
+        });
+
+        it.each(['route', 'direct'] as const)('should end on the spot, saying why, with someone out of reach (%s)', async pursuit => {
+            const other = { size: 1, position: new Position(3200, 3206, 0) } as Actor;
+            const lost = jest.fn();
+            const run = harness.start({ target: { kind: 'actor', actor: other }, pursuit, lost });
+
+            await harness.advance(1);
+
+            expect(harness.sendMessage.mock.calls).toEqual([[HELD], ["I can't reach that!"]]);
+            expect(harness.interaction.active).toBe(false);
+            expect(lost).toHaveBeenCalledTimes(1);
+
+            // Free again, they do not set off by themselves
+            harness.isFrozen.mockReturnValue(false);
+            await harness.advance(5);
+            expect(harness.actor.position).toEqual(new Position(3200, 3200, 0));
+            expect(run).not.toHaveBeenCalled();
+        });
+
+        it('should go on with someone already within reach', async () => {
+            const other = { size: 1, position: new Position(3200, 3201, 0) } as Actor;
+            const run = harness.start({ target: { kind: 'actor', actor: other } });
+
+            await harness.advance(1);
+
+            expect(run).toHaveBeenCalled();
+            expect(harness.sendMessage).not.toHaveBeenCalled();
         });
     });
 

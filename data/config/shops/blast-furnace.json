@@ -1,0 +1,48 @@
+{
+    "rs:shop/smithing_guild_ore_seller": {
+        "___source": "stock: Lost City 377's smithing_guild_ore_seller (scripts/_unpack/727/all.inv:3558); restock and price step: the OSRS wiki's page of March 2022, before the changes of 30 November 2022 (one ore had taken 16 hours 40 minutes) and 11 January 2023 (flat prices); dwarven miners bring the rest",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Ore seller.",
+        "general_store": false,
+        "shop_sell_rate": 1.5,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:copper_ore",
+                "amount": 100,
+                "restock": 100000
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "amount": 100,
+                "restock": 100000
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "amount": 100,
+                "restock": 100000
+            },
+            {
+                "itemKey": "rs:mithril_ore",
+                "amount": 100,
+                "restock": 100000
+            },
+            {
+                "itemKey": "rs:silver_ore",
+                "amount": 100,
+                "restock": 100000
+            },
+            {
+                "itemKey": "rs:gold_ore",
+                "amount": 100,
+                "restock": 100000
+            },
+            {
+                "itemKey": "rs:coal",
+                "amount": 100,
+                "restock": 100000
+            }
+        ]
+    }
+}

@@ -1,0 +1,16 @@
+[
+    {
+        "npc": "rs:leo",
+        "spawn_x": 1928,
+        "spawn_y": 5002,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pious_pete",
+        "spawn_x": 1973,
+        "spawn_y": 5002,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

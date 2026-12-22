@@ -5,8 +5,15 @@ import type { NpcDetails } from '@engine/config/npc-config';
 import { Shop } from '@engine/config/shop-config';
 import { actionHookMap } from '@engine/plugins/loader';
 import { type ShopFile, faultsIn, listOf, newFaults, written } from './faults';
+import { openedInTalk } from './shops';
 import { Stocks377, differences } from './stocks-377';
 import { isTrade, shopsOpenedBy } from './trade';
+
+// The pipe asks the configs whether the NPC is a variation of another; the keeper here is in none
+jest.mock('@engine/config/config-handler', () => ({
+    ...jest.requireActual<object>('@engine/config/config-handler'),
+    findNpc: () => null,
+}));
 
 const shop = (stock: ShopFile['stock'], given: Partial<ShopFile> = {}): ShopFile => ({
     ___source: 'the wiki',
@@ -58,6 +65,13 @@ describe('an option to trade', () => {
         expect(failed).toEqual({ shops: [], failure: 'no world' });
         actionHookMap.npc_interaction = [];
         expect(await shopsOpenedBy(keeper, keeper, 'trade')).toEqual({ shops: [] });
+    });
+});
+
+describe('a shop opened in talk', () => {
+    it('is opened by a keeper who is about, and by no other', () => {
+        const byTalk = { ___source: 'the cache', 'rs:barman': 'rs:shop/bar', 'rs:afflicted': 'rs:shop/store' };
+        expect(openedInTalk(byTalk, new Set(['rs:barman', 'rs:guard']))).toEqual(['rs:shop/bar']);
     });
 });
 

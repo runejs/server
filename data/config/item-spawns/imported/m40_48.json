@@ -1,0 +1,22 @@
+[
+    {
+        "item": "rs:jug_of_water",
+        "spawn_x": 2568,
+        "spawn_y": 3102,
+        "respawn": 100
+    },
+    {
+        "item": "rs:vial",
+        "spawn_x": 2587,
+        "spawn_y": 3090,
+        "spawn_level": 2,
+        "respawn": 100
+    },
+    {
+        "item": "rs:vial",
+        "spawn_x": 2588,
+        "spawn_y": 3090,
+        "spawn_level": 2,
+        "respawn": 100
+    }
+]

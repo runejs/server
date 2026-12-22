@@ -2,6 +2,7 @@ import { randomBetween } from '@engine/util/rng';
 import { Emote, dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { type SkillName, skillDetails } from '@engine/world/actor/skills';
+import { drainCurrentStat } from '@plugins/combat/core/effects';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { curePoison } from '@plugins/combat/core/poison';
 
@@ -64,8 +65,26 @@ const dodgy = (player: Player): void => {
     }
 };
 
+/** What a very dodgy chalice does to a player with more hitpoints than the first number. */
+const VERY_DODGY: [number, number][] = [
+    [50, 49],
+    [40, 39],
+    [30, 29],
+    [20, 19],
+    [10, 9],
+    [9, 6],
+];
+
+/** Damage from a drink, which never leaves less than two hitpoints. */
+const hurtBy = (player: Player, damage: number): void => {
+    const most = player.skills.hitpoints.level - 2;
+    if (most > 0) {
+        dealDamage(player, { damage: Math.min(damage, most) });
+    }
+};
+
 /**
- * What the foods with an effect of their own do, by the name eating.json gives it; the food is gone and the bite shown
+ * What the foods and drinks with an effect of their own do, by the name eating.json or drinks.json gives it; the food is gone and the bite shown
  * before. The kebabs' chances, amounts and lines are the OSRS wiki's, which has them of Mod Ash and of counted kebabs; the
  * worst kebab is recorded (OSRS cap1104).
  */
@@ -132,5 +151,38 @@ export const foodEffects: Record<string, (player: Player) => void> = {
         player.sendMessage('It tastes great, some of your energy is restored!');
         player.setRunEnergy(player.runEnergy + 3000);
         curePoison(player, 1);
+    },
+    // UNVERIFIED (MT-28): the chances are the OSRS wiki's, from Mod Ash in 2020. The healing is Lost City 377's (6 and 14%, 7 and
+    // 24%) and the RuneScape wiki's, which has the least of it, 3 and 7%, where Lost City has 6; the damage is Lost City's, which
+    // leaves two hitpoints. A film or recording of 2006 of chalices drunk would test them
+    'poison chalice': player => {
+        player.sendMessage('You drink the strange green liquid.');
+        const roll = randomBetween(1, 32);
+        if (roll <= 9) {
+            player.sendMessage('You feel a lot better.');
+            changeSkill(player, 'hitpoints', { base: 6, percent: 14 });
+            changeSkill(player, 'thieving', 1);
+        } else if (roll <= 17) {
+            player.sendMessage('You feel a little strange.');
+            MELEE.forEach(skill => drainCurrentStat(player, skill, 1, 0));
+            changeSkill(player, 'crafting', 1);
+        } else if (roll <= 24) {
+            player.sendMessage('It has a slight taste of apricot.');
+        } else if (roll <= 28) {
+            player.sendMessage('It heals some health.');
+            changeSkill(player, 'hitpoints', { base: 3, percent: 7 });
+        } else if (roll <= 30) {
+            player.sendMessage('That tasted a bit dodgy.  You feel a bit ill.');
+            hurtBy(player, 4);
+        } else if (roll === 31) {
+            player.sendMessage('That tasted very dodgy. You feel very ill.');
+            const { level } = player.skills.hitpoints;
+            hurtBy(player, VERY_DODGY.find(([over]) => level > over)?.[1] ?? 4);
+            MELEE.forEach(skill => drainCurrentStat(player, skill, 1, 3));
+        } else {
+            player.sendMessage('Wow! That was amazing! You feel really invigorated.');
+            changeSkill(player, 'hitpoints', { base: 7, percent: 24 });
+            MELEE.forEach(skill => changeSkill(player, skill, 4));
+        }
     },
 };

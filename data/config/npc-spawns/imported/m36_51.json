@@ -1,0 +1,128 @@
+[
+    {
+        "npc": "rs:dire_wolf",
+        "spawn_x": 2311,
+        "spawn_y": 3271,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dire_wolf",
+        "spawn_x": 2317,
+        "spawn_y": 3271,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dire_wolf",
+        "spawn_x": 2320,
+        "spawn_y": 3266,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mourner:2350",
+        "spawn_x": 2331,
+        "spawn_y": 3322,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dire_wolf",
+        "spawn_x": 2335,
+        "spawn_y": 3276,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 2337,
+        "spawn_y": 3311,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 2337,
+        "spawn_y": 3314,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 2338,
+        "spawn_y": 3310,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dire_wolf",
+        "spawn_x": 2339,
+        "spawn_y": 3272,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dire_wolf",
+        "spawn_x": 2339,
+        "spawn_y": 3279,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 2341,
+        "spawn_y": 3309,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 2342,
+        "spawn_y": 3311,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 2343,
+        "spawn_y": 3309,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 2344,
+        "spawn_y": 3318,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 2345,
+        "spawn_y": 3310,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 2345,
+        "spawn_y": 3312,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:deadly_red_spider",
+        "spawn_x": 2350,
+        "spawn_y": 3310,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mourner:2351",
+        "spawn_x": 2359,
+        "spawn_y": 3319,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

@@ -174,7 +174,7 @@ const plugin: ContentPlugin = {
     pluginId: 'rs:leaflet_dropper',
     hooks: [
         { type: 'npc_init', npcs: LEAFLET_DROPPER, handler: shout },
-        { type: 'npc_interaction', npcs: LEAFLET_DROPPER, options: 'talk-to', walkTo: true, handler: talk },
+        { type: 'npc_interaction', npcs: LEAFLET_DROPPER, options: 'talk-to', walkTo: true, priority: -20, mayPass: true, handler: talk },
         { type: 'npc_interaction', npcs: LEAFLET_DROPPER, options: 'take-flyer', walkTo: true, handler: takeFlyer },
         { type: 'item_interaction', widgets: widgets.inventory, itemIds: FLYER, options: 'read', handler: read },
         { type: 'item_on_npc', npcs: LEAFLET_DROPPER, itemIds: FLYER, walkTo: true, handler: giveBack },

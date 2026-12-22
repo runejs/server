@@ -1,0 +1,415 @@
+[
+    {
+        "npc": "rs:tzhaar_ket:2625",
+        "spawn_x": 2436,
+        "spawn_y": 5122,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_xil:2608",
+        "spawn_x": 2436,
+        "spawn_y": 5171,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_xil:2609",
+        "spawn_x": 2437,
+        "spawn_y": 5128,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_xil:2609",
+        "spawn_x": 2438,
+        "spawn_y": 5123,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_mej_jal",
+        "spawn_x": 2438,
+        "spawn_y": 5169,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_ket:2615",
+        "spawn_x": 2439,
+        "spawn_y": 5133,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_xil:2608",
+        "spawn_x": 2440,
+        "spawn_y": 5141,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_xil:2608",
+        "spawn_x": 2441,
+        "spawn_y": 5138,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_ket:2615",
+        "spawn_x": 2443,
+        "spawn_y": 5145,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_ket:2614",
+        "spawn_x": 2445,
+        "spawn_y": 5169,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_ket_zuh",
+        "spawn_x": 2445,
+        "spawn_y": 5180,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_ket:2614",
+        "spawn_x": 2447,
+        "spawn_y": 5143,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_ket:2625",
+        "spawn_x": 2450,
+        "spawn_y": 5121,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_xil:2608",
+        "spawn_x": 2450,
+        "spawn_y": 5147,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_xil:2607",
+        "spawn_x": 2451,
+        "spawn_y": 5167,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_hur:2600",
+        "spawn_x": 2452,
+        "spawn_y": 5123,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_ket:2616",
+        "spawn_x": 2452,
+        "spawn_y": 5151,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_mej:2597",
+        "spawn_x": 2455,
+        "spawn_y": 5122,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_hur:2600",
+        "spawn_x": 2455,
+        "spawn_y": 5139,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_xil:2607",
+        "spawn_x": 2455,
+        "spawn_y": 5154,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_ket:2625",
+        "spawn_x": 2457,
+        "spawn_y": 5121,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_ket:2616",
+        "spawn_x": 2457,
+        "spawn_y": 5129,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_xil:2606",
+        "spawn_x": 2457,
+        "spawn_y": 5158,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_hur:2601",
+        "spawn_x": 2458,
+        "spawn_y": 5124,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_hur:2601",
+        "spawn_x": 2458,
+        "spawn_y": 5126,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_ket:2615",
+        "spawn_x": 2459,
+        "spawn_y": 5161,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_xil:2607",
+        "spawn_x": 2460,
+        "spawn_y": 5162,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_mej:2595",
+        "spawn_x": 2461,
+        "spawn_y": 5142,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_mej_roh",
+        "spawn_x": 2462,
+        "spawn_y": 5125,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_hur:2601",
+        "spawn_x": 2462,
+        "spawn_y": 5141,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_hur_lek",
+        "spawn_x": 2464,
+        "spawn_y": 5149,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_ket:2615",
+        "spawn_x": 2464,
+        "spawn_y": 5162,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_ket:2616",
+        "spawn_x": 2467,
+        "spawn_y": 5142,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_hur:2602",
+        "spawn_x": 2469,
+        "spawn_y": 5146,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_xil:2606",
+        "spawn_x": 2470,
+        "spawn_y": 5165,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_ket:2624",
+        "spawn_x": 2472,
+        "spawn_y": 5139,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_hur:2602",
+        "spawn_x": 2472,
+        "spawn_y": 5143,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_ket:2616",
+        "spawn_x": 2472,
+        "spawn_y": 5166,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_ket:2616",
+        "spawn_x": 2473,
+        "spawn_y": 5147,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_ket:2624",
+        "spawn_x": 2474,
+        "spawn_y": 5141,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_hur:2603",
+        "spawn_x": 2475,
+        "spawn_y": 5153,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_hur_tel",
+        "spawn_x": 2478,
+        "spawn_y": 5146,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_xil:2607",
+        "spawn_x": 2479,
+        "spawn_y": 5166,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_ket:2616",
+        "spawn_x": 2479,
+        "spawn_y": 5168,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_mej:2592",
+        "spawn_x": 2480,
+        "spawn_y": 5154,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_ket:2616",
+        "spawn_x": 2482,
+        "spawn_y": 5154,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_ket:2615",
+        "spawn_x": 2482,
+        "spawn_y": 5159,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_hur:2603",
+        "spawn_x": 2484,
+        "spawn_y": 5157,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_xil:2606",
+        "spawn_x": 2487,
+        "spawn_y": 5171,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_hur:2603",
+        "spawn_x": 2488,
+        "spawn_y": 5156,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_xil:2607",
+        "spawn_x": 2490,
+        "spawn_y": 5175,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_mej",
+        "spawn_x": 2491,
+        "spawn_y": 5157,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_hur:2603",
+        "spawn_x": 2491,
+        "spawn_y": 5159,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_ket:2615",
+        "spawn_x": 2491,
+        "spawn_y": 5173,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_ket:2625",
+        "spawn_x": 2492,
+        "spawn_y": 5173,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_ket:2625",
+        "spawn_x": 2492,
+        "spawn_y": 5176,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_hur:2603",
+        "spawn_x": 2493,
+        "spawn_y": 5155,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_ket:2625",
+        "spawn_x": 2493,
+        "spawn_y": 5156,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tzhaar_ket:2625",
+        "spawn_x": 2493,
+        "spawn_y": 5159,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

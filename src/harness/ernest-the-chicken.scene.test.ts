@@ -254,11 +254,14 @@ describe('Ernest the Chicken', () => {
         expect(at().y).toBe(3354);
     }, 120_000);
 
+    const chickenInRoom = async () => (await player.look(10)).entities.some(seen => seen.type === 'npc' && seen.name === 'Chicken');
+
     it('finds Ernest a chicken, and the professor short of three parts', async () => {
         await goTo(IN_ODDENSTEINS_ROOM);
         const said = await talkTo('Professor Oddenstein', ["I'm looking for a guy called Ernest.", 'Change him back this instant!']);
         expect(said).toContain("Be careful in here, there's lots of dangerous equipment.");
         expect(said).toContain("He's that chicken over there.");
+        expect(await chickenInRoom()).toBe(true);
         expect(said).toContain('My machine is broken, and the house gremlins have run off with some vital bits.');
         expect(said).toContain("They've also taken my oil can, which I'm going to need to get this thing started again.");
         expect(stage()).toBe(2);
@@ -435,6 +438,8 @@ describe('Ernest the Chicken', () => {
                 'Ernest hands you 300 coins.',
             ]),
         );
+        // The room's chicken, multi-NPC 3290 on varp 32, is gone for good
+        expect(await chickenInRoom()).toBe(false);
         expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
         expect([held('rs:pressure_gauge'), held('rs:rubber_tube'), held('rs:oil_can')]).toEqual([0, 0, 0]);
         expect(held('rs:coins') - coins).toBe(300);
@@ -443,6 +448,12 @@ describe('Ernest the Chicken', () => {
         expect(read.text).toContain('We turned Ernest back to normal and he rewarded me');
         expect(read.text).toContain('QUEST COMPLETE!');
     }, 240_000);
+
+    it('keeps the chicken away over a relog', async () => {
+        await scene.relog(time);
+        await time.advance(3);
+        expect(await chickenInRoom()).toBe(false);
+    }, 120_000);
 
     it('has the professor’s and Veronica’s lines for after', async () => {
         expect(await talkTo('Professor Oddenstein', ['Is this your house?'])).toContain(

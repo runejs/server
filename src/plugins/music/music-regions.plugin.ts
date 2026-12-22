@@ -3,10 +3,18 @@ import type { areaLeaveActionHandler } from '@engine/action/pipe/area-leave.acti
 import type { playerInitActionHandler } from '@engine/action/pipe/player-init.action';
 import type { regionChangeActionHandler } from '@engine/action/pipe/region-change.action';
 import { findMusicTrack, findSongIdAt, musicPlaces, widgets } from '@engine/config/config-handler';
+import { colors } from '@engine/util/colors';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Position } from '@engine/world/position';
-import { colors } from '@engine/util/colors';
 import { MusicPlayerMode } from '@engine/world/sound/music';
+
+/**
+ * The new song's name in the unlock message, with no full stop after it: 1,250 of the 1,376 in OSRS's recordings (research
+ * NS-22; the rest are e00a19).
+ */
+// UNVERIFIED (NS-22): no source of 2006 shows the colour; fan guides of 2008 quote the words with none. A screenshot of
+// 2006 would settle it.
+const NEW_SONG_COLOUR = 'ff3045';
 
 // The song of the place each player is in, as last played or unlocked: a step plays a song only when this changes
 const placeSongs = new WeakMap<Player, number | null>();
@@ -28,7 +36,7 @@ const arrive = (player: Player, position: Position): void => {
     const musicTrack = findMusicTrack(songId);
     if (musicTrack && !player.musicTracks.includes(songId)) {
         player.musicTracks.push(songId);
-        player.sendMessage('You have unlocked a new music track: <col=ef101f>' + musicTrack.songName + '.</col>');
+        player.sendMessage(`You have unlocked a new music track: <col=${NEW_SONG_COLOUR}>${musicTrack.songName}</col>`);
         player.modifyWidget(widgets.musicPlayerTab, { childId: musicTrack.musicTabButtonId, textColor: colors.green });
     }
     if (player.settings.musicPlayerMode === MusicPlayerMode.AUTO) {

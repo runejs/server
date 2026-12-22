@@ -1,0 +1,122 @@
+[
+    {
+        "npc": "rs:achietties",
+        "spawn_x": 2903,
+        "spawn_y": 3510,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:nora_t_hagg",
+        "spawn_x": 2904,
+        "spawn_y": 3463,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:druid",
+        "spawn_x": 2919,
+        "spawn_y": 3486,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:white_knight:1092",
+        "spawn_x": 2921,
+        "spawn_y": 3514,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:druid",
+        "spawn_x": 2923,
+        "spawn_y": 3478,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:kaqemeex",
+        "spawn_x": 2925,
+        "spawn_y": 3486,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:boy",
+        "spawn_x": 2928,
+        "spawn_y": 3456,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:druid",
+        "spawn_x": 2929,
+        "spawn_y": 3490,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:druid",
+        "spawn_x": 2930,
+        "spawn_y": 3484,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:druid",
+        "spawn_x": 2931,
+        "spawn_y": 3480,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk_of_zamorak:189",
+        "spawn_x": 2931,
+        "spawn_y": 3516,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk_of_zamorak:189",
+        "spawn_x": 2933,
+        "spawn_y": 3514,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk_of_zamorak",
+        "spawn_x": 2934,
+        "spawn_y": 3515,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk_of_zamorak",
+        "spawn_x": 2934,
+        "spawn_y": 3516,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk_of_zamorak:189",
+        "spawn_x": 2936,
+        "spawn_y": 3515,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk_of_zamorak:189",
+        "spawn_x": 2940,
+        "spawn_y": 3517,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:helemos",
+        "spawn_x": 2894,
+        "spawn_y": 3510,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

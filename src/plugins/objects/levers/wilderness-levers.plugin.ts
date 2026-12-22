@@ -17,7 +17,7 @@ const IN_LEVER = 'rs:object/1814';
 const OUT_LEVER = 'rs:object/1815';
 // hauntedleverdown, shown for 7 ticks
 const LEVER_DOWN = { objectId: 161, ticks: 7 };
-const PULL = { animation: 2140, pulledDown: LEVER_DOWN, soundAt: 0, messageAt: 2, castAt: 3, arriveAt: 6 };
+export const PULL = { animation: 2140, pulledDown: LEVER_DOWN, soundAt: 0, messageAt: 2, castAt: 3, arriveAt: 6 };
 const WARNING_OFF = 'wildernessLeverWarningOff';
 
 const INTO_WILDERNESS: LeverPull = { ...PULL, destination: new Position(3154, 3924, 0), arrival: '...And teleport into the wilderness.' };

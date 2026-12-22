@@ -1,5 +1,8 @@
+import { readFileSync } from 'fs';
+import { relative, sep } from 'path';
 import { Position } from '@engine/world/position';
-import { loadConfigurationFiles } from '@runejs/common/fs';
+import { logger } from '@runejs/common';
+import { getFiles } from '@runejs/common/fs';
 
 export interface ItemSpawnConfiguration {
     item: string;
@@ -19,6 +22,8 @@ export class ItemSpawn {
     public instance: 'global' | 'player' = 'global';
     public respawn: number = 30;
     public metadata: { [key: string]: unknown } = {};
+    /** The file under data/config/item-spawns it came from, `/`-separated (`imported/m50_50.json`). */
+    public source?: string;
 
     public constructor(itemKey: string, position: Position) {
         this.itemKey = itemKey;
@@ -47,8 +52,24 @@ export function translateItemSpawnConfig(config: ItemSpawnConfiguration): ItemSp
 export async function loadItemSpawnConfigurations(path: string): Promise<ItemSpawn[]> {
     const itemSpawns: ItemSpawn[] = [];
 
-    const files = await loadConfigurationFiles<ItemSpawnConfiguration[]>(path);
-    files.forEach(spawns => spawns.forEach(itemSpawn => itemSpawns.push(translateItemSpawnConfig(itemSpawn))));
+    for await (const file of getFiles(path)) {
+        if (!file.endsWith('.json')) {
+            continue;
+        }
+        let spawns: ItemSpawnConfiguration[];
+        try {
+            spawns = JSON.parse(readFileSync(file, 'utf8'));
+        } catch (error) {
+            logger.error(`Error loading configuration file at ${file}:`, error);
+            continue;
+        }
+        const source = relative(path, file).split(sep).join('/');
+        for (const config of spawns ?? []) {
+            const spawn = translateItemSpawnConfig(config);
+            spawn.source = source;
+            itemSpawns.push(spawn);
+        }
+    }
 
     return itemSpawns;
 }

@@ -1,0 +1,1015 @@
+{
+    "rs:shop/mm_scimitar_shop": {
+        "___source": "stock: Lost City 377's mm_scimitar_shop (scripts/_unpack/727/all.inv:2490); the stock from before Monkey Madness, which is not built: no dragon scimitars",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Daga's Scimitar Smithy",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.5,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:bronze_scimitar",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:iron_scimitar",
+                "amount": 10,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:steel_scimitar",
+                "amount": 8,
+                "restock": 600
+            },
+            {
+                "itemKey": "rs:mithril_scimitar",
+                "amount": 6,
+                "restock": 400
+            }
+        ]
+    },
+    "rs:shop/mm_crafting_shop": {
+        "___source": "stock: Lost City 377's mm_crafting_shop (scripts/_unpack/727/all.inv:2512)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Hamab's Crafting Emporium",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.5,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:chisel",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:ring_mould",
+                "amount": 4,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:necklace_mould",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:m_amulet_mould",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:needle",
+                "amount": 3,
+                "restock": 5
+            },
+            {
+                "itemKey": "rs:thread",
+                "amount": 100,
+                "restock": 5
+            },
+            {
+                "itemKey": "rs:ball_of_wool",
+                "amount": 100,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/mm_general_shop": {
+        "___source": "stock: the OSRS wiki's Ifaba's General Store; the RuneScape wiki of August 2009 has the same kinds; Lost City's list is a pot and a jug, its restock a guess by its own note",
+        "___unverified": "UNVERIFIED (MF-60): the stock and prices are the OSRS wiki's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Ifaba's General Store",
+        "general_store": true,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.5,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:pot",
+                "amount": 3,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:jug",
+                "amount": 2,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:rope",
+                "amount": 8,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:bucket",
+                "amount": 2,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 2,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:hammer",
+                "amount": 5,
+                "restock": 50
+            }
+        ]
+    },
+    "rs:shop/mm_food_shop": {
+        "___source": "stock: Lost City 377's mm_food_shop (scripts/_unpack/727/all.inv:2501)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Solihib's Food Stall",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.5,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:monkey_nuts",
+                "amount": 200,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:banana",
+                "amount": 1000,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:banana_stew",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:monkey_bar",
+                "amount": 20,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/mm_magic_shop": {
+        "___source": "stock: Lost City 377's mm_magic_shop (scripts/_unpack/727/all.inv:2475)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Tutab's Magical Market",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.001,
+        "stock": [
+            {
+                "itemKey": "rs:fire_rune",
+                "amount": 1000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:water_rune",
+                "amount": 1000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:air_rune",
+                "amount": 1000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "amount": 1000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "amount": 250,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:eye_of_gnome",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:monkey_dentures",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:monkey_talisman",
+                "amount": 50,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/lletyaarcheryshop1": {
+        "___source": "stock: Lost City 377's lletyaarcheryshop1 (scripts/_unpack/727/all.inv:3377); selling prices: the RuneScape wiki's page of 15 August 2007",
+        "___unverified": "UNVERIFIED (MF-60): what it pays and its price step are the OSRS wiki's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Lletya Archery Shop",
+        "general_store": false,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:iron_arrow",
+                "amount": 2000,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:steel_arrow",
+                "amount": 500,
+                "restock": 40
+            },
+            {
+                "itemKey": "rs:mithril_arrow",
+                "amount": 500,
+                "restock": 60
+            },
+            {
+                "itemKey": "rs:adamant_arrow",
+                "amount": 450,
+                "restock": 120
+            },
+            {
+                "itemKey": "rs:rune_arrow",
+                "amount": 400,
+                "restock": 130
+            },
+            {
+                "itemKey": "rs:bronze_bolt",
+                "amount": 1500,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:oak_shortbow",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:oak_longbow",
+                "amount": 5,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:crossbow",
+                "amount": 5,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:willow_shortbow",
+                "amount": 5,
+                "restock": 70
+            },
+            {
+                "itemKey": "rs:willow_longbow",
+                "amount": 5,
+                "restock": 70
+            }
+        ]
+    },
+    "rs:shop/lletyafoodshop1": {
+        "___source": "stock: Lost City 377's lletyafoodshop1 (scripts/_unpack/727/all.inv:3395)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Lletya Food Store",
+        "general_store": false,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:bread",
+                "amount": 10,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:lobster",
+                "amount": 15,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:wine",
+                "amount": 3,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:cheese",
+                "amount": 10,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:cake:0",
+                "amount": 5,
+                "restock": 200
+            }
+        ]
+    },
+    "rs:shop/lletyageneralshop1": {
+        "___source": "stock: Lost City 377's lletyageneralshop1 (scripts/_unpack/727/all.inv:3345); it buys everything, as both wikis have it; Lost City marks it as a plain shop",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Lletya General Store",
+        "general_store": true,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:pot",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:jug",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:shears",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bucket",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:chisel",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hammer",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:spade",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:knife",
+                "amount": 4,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/lletyaseamstressshop1": {
+        "___source": "stock: Lost City 377's lletyaseamstressshop1 (scripts/_unpack/727/all.inv:3361); selling prices: the RuneScape wiki's page of 15 August 2007",
+        "___unverified": "UNVERIFIED (MF-60): what it pays and its price step are the OSRS wiki's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Lletya Seamstress",
+        "general_store": false,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.55,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:thread",
+                "amount": 8,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:needle",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:ball_of_wool",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:red_dye",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:yellow_dye",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:blue_dye",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:orange_dye",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:green_dye",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:purple_dye",
+                "amount": 10,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/regicide_general_shop": {
+        "___source": "stock: Lost City 377's regicide_general_shop (scripts/_unpack/727/all.inv:2018); the stock from before Regicide, which is not built: no dragon halberds",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Quartermaster's Stores",
+        "general_store": true,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:pot",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:jug",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:shears",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bread",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bronze_halberd",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:iron_halberd",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:steel_halberd",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:black_halberd",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:mithril_halberd",
+                "amount": 7,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:adamant_halberd",
+                "amount": 7,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:rune_halberd",
+                "amount": 7,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/tai_bwo_wannai_cooperative": {
+        "___source": "stock: Lost City 377's tai_bwo_wannai_cooperative (scripts/_unpack/727/all.inv:3410)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Gabooty's Tai Bwo Wannai Cooperative.",
+        "general_store": false,
+        "shop_sell_rate": 1.2,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.02,
+        "currency": {
+            "item": "rs:trading_sticks",
+            "one": "trade stick",
+            "many": "trade sticks"
+        },
+        "stock": [
+            {
+                "itemKey": "rs:tribal_top",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:villager_robe",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:villager_hat",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:villager_sandals",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:villager_armband",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:opal_machete",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:jade_machete",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:red_topaz_machete",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:tribal_top:6351",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:villager_robe:6353",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:villager_hat:6355",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:villager_sandals:6357",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:villager_armband:6359",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:uncut_opal",
+                "amount": 0,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:uncut_jade",
+                "amount": 0,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:uncut_red_topaz",
+                "amount": 0,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:tribal_top:6361",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:villager_robe:6363",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:villager_hat:6365",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:villager_sandals:6367",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:villager_armband:6369",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:opal",
+                "amount": 0,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:jade",
+                "amount": 0,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:red_topaz",
+                "amount": 0,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:tribal_top:6371",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:villager_robe:6373",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:villager_hat:6375",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:villager_sandals:6377",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:villager_armband:6379",
+                "amount": 50,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:gout_tuber",
+                "amount": 0,
+                "restock": 15
+            }
+        ]
+    },
+    "rs:shop/tai_bwo_wannai_drinksies": {
+        "___source": "stock: Lost City 377's tai_bwo_wannai_drinksies (scripts/_unpack/727/all.inv:3447)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Gabooty's Tai Bwo Wannai Drinky Store.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.02,
+        "currency": {
+            "item": "rs:trading_sticks",
+            "one": "trade stick",
+            "many": "trade sticks"
+        },
+        "stock": [
+            {
+                "itemKey": "rs:fruit_blast",
+                "amount": 0,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:drunk_dragon",
+                "amount": 0,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:pineapple_punch",
+                "amount": 0,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:wizard_blizzard",
+                "amount": 0,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:blurberry_special",
+                "amount": 0,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:choc_saturday",
+                "amount": 0,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:short_green_guy",
+                "amount": 0,
+                "restock": 50
+            }
+        ]
+    },
+    "rs:shop/tbwt_tamayu_final_inventory": {
+        "___source": "stock: Lost City 377's tbwt_tamayu_final_inventory (scripts/_unpack/727/all.inv:2004)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Tamayu's Spear Stall",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.75,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:bronze_spear_kp",
+                "amount": 10,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:iron_spear_kp",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:steel_spear_kp",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:mithril_spear_kp",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:adamant_spear_kp",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:rune_spear_kp",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:cleaning_cloth",
+                "amount": 10,
+                "restock": 5
+            }
+        ]
+    },
+    "rs:shop/tbwt_tiadeche_final_inventory": {
+        "___source": "stock: Lost City 377's tbwt_tiadeche_final_inventory (scripts/_unpack/727/all.inv:1982)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Tiadeche's Karambwan Stall",
+        "general_store": false,
+        "shop_sell_rate": 0.55,
+        "shop_buy_rate": 0.45,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:raw_karambwan",
+                "amount": 10,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:karambwan_vessel",
+                "amount": 2,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/tzhaar_shop_rune": {
+        "___source": "stock: the OSRS wiki's TzHaar-Mej-Roh's Rune Store; its name, price multipliers and step: Lost City 377's; the RuneScape wiki's page of October 2008 has the selling prices",
+        "___unverified": "UNVERIFIED (MF-60): the stock and restock are the OSRS wiki's; some runes came back faster until 31 May 2013, how fast is not known. A guide of 2006 with his stock would settle it.",
+        "name": "TzHaar-Mej-Roh's Rune Store.",
+        "general_store": false,
+        "shop_sell_rate": 1.5,
+        "shop_buy_rate": 0.15,
+        "rate_modifier": 0.02,
+        "currency": {
+            "item": "rs:tokkul",
+            "one": "TokKul",
+            "many": "TokKul"
+        },
+        "stock": [
+            {
+                "itemKey": "rs:fire_rune",
+                "amount": 5000,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:water_rune",
+                "amount": 5000,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:air_rune",
+                "amount": 5000,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "amount": 5000,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:mind_rune",
+                "amount": 5000,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:body_rune",
+                "amount": 5000,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "amount": 2500,
+                "restock": 95
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "amount": 2500,
+                "restock": 105
+            }
+        ]
+    },
+    "rs:shop/pest_archery_store": {
+        "___source": "stock: Lost City 377's pest_archery_store (scripts/_unpack/727/all.inv:4541); selling prices: the RuneScape wiki's page of 21 July 2007",
+        "___unverified": "UNVERIFIED (MF-60): what it pays and its price step are the OSRS wiki's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Void Knight Archery Store",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.001,
+        "stock": [
+            {
+                "itemKey": "rs:bronze_javelin",
+                "amount": 10,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:iron_javelin",
+                "amount": 10,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:steel_javelin",
+                "amount": 10,
+                "restock": 40
+            },
+            {
+                "itemKey": "rs:mithril_javelin",
+                "amount": 5,
+                "restock": 60
+            },
+            {
+                "itemKey": "rs:adamant_javelin",
+                "amount": 5,
+                "restock": 80
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bronze_arrowtips",
+                "amount": 10,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:iron_arrowtips",
+                "amount": 10,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:steel_arrowtips",
+                "amount": 10,
+                "restock": 40
+            },
+            {
+                "itemKey": "rs:mithril_arrowtips",
+                "amount": 5,
+                "restock": 40
+            },
+            {
+                "itemKey": "rs:adamant_arrowtips",
+                "amount": 5,
+                "restock": 40
+            },
+            {
+                "itemKey": "rs:rune_arrowtips",
+                "amount": 5,
+                "restock": 40
+            }
+        ]
+    },
+    "rs:shop/pest_general_store": {
+        "___source": "stock: Lost City 377's pest_general_store (scripts/_unpack/727/all.inv:4575)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Void Knight General Store",
+        "general_store": true,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.003,
+        "stock": [
+            {
+                "itemKey": "rs:pot",
+                "amount": 5,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:jug",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:shears",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bucket",
+                "amount": 3,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:bowl",
+                "amount": 2,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:cake_tin",
+                "amount": 2,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:chisel",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hammer",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bronze_axe",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:field_ration",
+                "amount": 25,
+                "restock": 10
+            }
+        ]
+    },
+    "rs:shop/pest_rune_store": {
+        "___source": "stock: Lost City 377's pest_rune_store (scripts/_unpack/727/all.inv:4560)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Void Knight Magic Store",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.001,
+        "stock": [
+            {
+                "itemKey": "rs:fire_rune",
+                "amount": 5000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:water_rune",
+                "amount": 5000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:air_rune",
+                "amount": 5000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "amount": 5000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:mind_rune",
+                "amount": 5000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:body_rune",
+                "amount": 5000,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "amount": 250,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "amount": 250,
+                "restock": 15
+            }
+        ]
+    }
+}

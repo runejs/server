@@ -346,7 +346,7 @@
         }
     },
     "rs:pure_essence": {
-        "examine": "An unimbued rune of extra capability.",
+        "examine": "An uncharged Rune Stone of extra capability.",
         "tradable": true,
         "weight": 0.002,
         "equippable": false,

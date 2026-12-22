@@ -11,7 +11,7 @@ import { CHICKEN, ERNEST, ODDENSTEIN } from './stages';
  * with Jagex's chicken_into_human sound (1564). Oddenstein's "Let's get this fixed then." is the OSRS transcript's.
  *
  * 2009scape plays it in the world, hiding its chicken from the player for good; here it is a private stage of the
- * room, so the world's chicken stays (288 is no multi-NPC in the 435 cache). Tiles: 2009scape's for the professor
+ * room, and the world's chicken, multi-NPC 3290, is gone for the player once the quest is done (stages.ts). Tiles: 2009scape's for the professor
  * (3111,3367, in the machine's nook) and the chicken (3110,3366); the player stands west of the chicken.
  */
 const CASTING = 105;
@@ -36,6 +36,7 @@ export const machineCutscene = (male: boolean): Cutscene =>
             chicken: { npc: CHICKEN, at: { x: 3110, y: 3366 }, face: 'WEST' },
         },
         steps: [
+            // UNVERIFIED (MR-13): the camera, ours; no source has it move here. A film of the scene would settle it
             { at: 0, camera: { moveTo: { x: 3106, y: 3363, height: 520 }, lookAt: { x: 3111, y: 3367, height: 150 } } },
             { at: 0, actor: 'player', face: 'oddenstein' },
             { at: 4, dialogue: [{ who: 'npc', actor: 'oddenstein', emote: Mood.happy, text: `Let's get this fixed then.` }] },

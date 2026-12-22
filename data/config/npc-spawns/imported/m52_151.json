@@ -1,0 +1,192 @@
+[
+    {
+        "npc": "rs:telekinetic_guardian",
+        "spawn_x": 3333,
+        "spawn_y": 9719,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:flying_book",
+        "spawn_x": 3335,
+        "spawn_y": 9678,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:telekinetic_guardian",
+        "spawn_x": 3347,
+        "spawn_y": 9687,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:charmed_warrior",
+        "spawn_x": 3349,
+        "spawn_y": 9701,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:flying_book",
+        "spawn_x": 3351,
+        "spawn_y": 9720,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:charmed_warrior:3107",
+        "spawn_x": 3362,
+        "spawn_y": 9709,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:charmed_warrior:3105",
+        "spawn_x": 3365,
+        "spawn_y": 9669,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:telekinetic_guardian",
+        "spawn_x": 3370,
+        "spawn_y": 9697,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:telekinetic_guardian",
+        "spawn_x": 3378,
+        "spawn_y": 9718,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:charmed_warrior:3106",
+        "spawn_x": 3383,
+        "spawn_y": 9669,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:flying_book",
+        "spawn_x": 3337,
+        "spawn_y": 9720,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:charmed_warrior:3105",
+        "spawn_x": 3339,
+        "spawn_y": 9675,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:flying_book:3095",
+        "spawn_x": 3339,
+        "spawn_y": 9692,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:telekinetic_guardian",
+        "spawn_x": 3353,
+        "spawn_y": 9712,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:telekinetic_guardian",
+        "spawn_x": 3361,
+        "spawn_y": 9690,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:charmed_warrior:3107",
+        "spawn_x": 3374,
+        "spawn_y": 9699,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:telekinetic_guardian",
+        "spawn_x": 3380,
+        "spawn_y": 9690,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:telekinetic_guardian",
+        "spawn_x": 3387,
+        "spawn_y": 9710,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:charmed_warrior:3106",
+        "spawn_x": 3387,
+        "spawn_y": 9722,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:charmed_warrior",
+        "spawn_x": 3343,
+        "spawn_y": 9688,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:flying_book:3095",
+        "spawn_x": 3349,
+        "spawn_y": 9721,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:maze_guardian",
+        "spawn_x": 3354,
+        "spawn_y": 9679,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:maze_guardian",
+        "spawn_x": 3357,
+        "spawn_y": 9707,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:charmed_warrior:3106",
+        "spawn_x": 3363,
+        "spawn_y": 9683,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:charmed_warrior",
+        "spawn_x": 3367,
+        "spawn_y": 9713,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

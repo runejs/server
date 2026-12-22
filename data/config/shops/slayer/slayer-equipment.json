@@ -1,9 +1,9 @@
 {
     "rs:slayer_equipment": {
-        "___source": "The Slayer masters' shop: the OSRS wiki's 'Slayer Equipment' stock and amounts (the page has no revision before 2015), less what the 435 cache lacks (the Slayer bell, broad arrowheads and unfinished broad bolts and their packs, the rock thrownhammer, boots of stone) and the unlocks. Jagex's knowledge base of 2007 lists this equipment; the old RuneScape wiki of Nov 2006 has gems at 1 coin. Prices are the items' values (OSRS's shop prices equal them); the gem and ice cooler, of value 0 in the 435 cache, sell at the shop minimum of 1.",
+        "___source": "The Slayer masters' one shop: Lost City 377's stock, amounts and restocking, which it takes from December 2007, and the witchwood icon, which that lacks but Jagex's knowledge base of June 2007 lists among what a master provides. What the 435 cache lacks is left out. The old RuneScape wiki of November 2006 has gems at 1 coin. UNVERIFIED (SL-8): that the amounts, the restocking and the 60% paid for what is sold back (Lost City and OSRS) were the same in 2006, and that the icon was sold. A 2006 picture of the shop would settle it. Prices are the items' values; the gem and the ice cooler, of value 0 in the 435 cache, sell at the shop minimum of 1.",
         "name": "Slayer Equipment",
         "shop_sell_rate": 1.0,
-        "shop_buy_rate": 0.55,
+        "shop_buy_rate": 0.6,
         "rate_modifier": 0.0,
         "stock": [
             {
@@ -13,7 +13,7 @@
             },
             {
                 "itemKey": "rs:mirror_shield",
-                "amount": 100,
+                "amount": 50,
                 "restock": 100
             },
             {
@@ -24,12 +24,12 @@
             {
                 "itemKey": "rs:broad_arrows",
                 "amount": 50000,
-                "restock": 100
+                "restock": 5
             },
             {
                 "itemKey": "rs:bag_of_salt",
                 "amount": 5000,
-                "restock": 100
+                "restock": 5
             },
             {
                 "itemKey": "rs:rock_hammer",
@@ -64,17 +64,17 @@
             {
                 "itemKey": "rs:fishing_explosive:6664",
                 "amount": 5000,
-                "restock": 100
+                "restock": 50
             },
             {
                 "itemKey": "rs:ice_cooler",
                 "amount": 5000,
-                "restock": 100
+                "restock": 5
             },
             {
                 "itemKey": "rs:slayer_gloves:6720",
                 "amount": 50,
-                "restock": 100
+                "restock": 16
             },
             {
                 "itemKey": "rs:harpie_bug_lanterns",
@@ -94,7 +94,7 @@
             {
                 "itemKey": "rs:fungicide",
                 "amount": 5000,
-                "restock": 100
+                "restock": 5
             },
             {
                 "itemKey": "rs:witchwood_icon",

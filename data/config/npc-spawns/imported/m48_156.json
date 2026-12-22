@@ -1,0 +1,58 @@
+[
+    {
+        "npc": "rs:earth_warrior",
+        "spawn_x": 3116,
+        "spawn_y": 9992,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:earth_warrior",
+        "spawn_x": 3118,
+        "spawn_y": 9989,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2396",
+        "spawn_x": 3119,
+        "spawn_y": 9996,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:earth_warrior",
+        "spawn_x": 3121,
+        "spawn_y": 9992,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:earth_warrior",
+        "spawn_x": 3122,
+        "spawn_y": 9996,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:earth_warrior",
+        "spawn_x": 3123,
+        "spawn_y": 9988,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:earth_warrior",
+        "spawn_x": 3125,
+        "spawn_y": 9994,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:earth_warrior",
+        "spawn_x": 3126,
+        "spawn_y": 9992,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    }
+]

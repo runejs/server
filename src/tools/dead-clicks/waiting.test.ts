@@ -1,0 +1,26 @@
+import { readFileSync } from 'fs';
+import { WAITING_ITEMS, type WaitingItems, givenTwice, stillWaiting, withoutReason } from './waiting';
+
+describe('the options that wait for something', () => {
+    const waiting: WaitingItems = { 'The dwarf cannon': ['rs:cannon_base set-up'], Farming: ['rs:basket fill', 'rs:compost empty'] };
+
+    it('asks a reason for each that has none, once', () => {
+        const held = [
+            { key: 'rs:basket', option: 'fill' },
+            { key: 'rs:basket', option: 'empty' },
+            { key: 'rs:basket', option: 'empty' },
+        ];
+        expect(withoutReason(held, waiting)).toEqual(['rs:basket empty']);
+    });
+
+    it('drops what works by now, and a reason with nothing left', () => {
+        expect(stillWaiting(waiting, entry => entry === 'rs:compost empty')).toEqual({ Farming: ['rs:compost empty'] });
+        expect(givenTwice({ ...waiting, 'Something else': ['rs:basket fill'] })).toEqual(['rs:basket fill']);
+    });
+
+    it('each have one reason, in words', () => {
+        const list: WaitingItems = JSON.parse(readFileSync(WAITING_ITEMS, 'utf8'));
+        expect(givenTwice(list)).toEqual([]);
+        expect(Object.keys(list).filter(reason => reason.split(' ').length < 3)).toEqual([]);
+    });
+});

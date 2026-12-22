@@ -1,0 +1,275 @@
+[
+    {
+        "npc": "rs:hopeless_creature:3667",
+        "spawn_x": 3269,
+        "spawn_y": 9798,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hopeless_creature:3667",
+        "spawn_x": 3269,
+        "spawn_y": 9806,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hopeless_creature:3667",
+        "spawn_x": 3269,
+        "spawn_y": 9814,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:angry_bear:3664",
+        "spawn_x": 3269,
+        "spawn_y": 9843,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:angry_goblin:3663",
+        "spawn_x": 3269,
+        "spawn_y": 9849,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hopeless_creature:3667",
+        "spawn_x": 3275,
+        "spawn_y": 9817,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:angry_bear:3664",
+        "spawn_x": 3275,
+        "spawn_y": 9833,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hopeless_creature:3667",
+        "spawn_x": 3276,
+        "spawn_y": 9809,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:angry_unicorn:3661",
+        "spawn_x": 3276,
+        "spawn_y": 9836,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hopeless_creature:3667",
+        "spawn_x": 3280,
+        "spawn_y": 9803,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:angry_giant_rat:3662",
+        "spawn_x": 3280,
+        "spawn_y": 9849,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hopeless_creature:3667",
+        "spawn_x": 3282,
+        "spawn_y": 9797,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hopeless_creature:3667",
+        "spawn_x": 3285,
+        "spawn_y": 9812,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:angry_giant_rat:3662",
+        "spawn_x": 3286,
+        "spawn_y": 9830,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:angry_unicorn:3661",
+        "spawn_x": 3287,
+        "spawn_y": 9840,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hopeless_creature:3667",
+        "spawn_x": 3288,
+        "spawn_y": 9819,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hopeless_creature:3667",
+        "spawn_x": 3289,
+        "spawn_y": 9809,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hopeless_creature:3667",
+        "spawn_x": 3290,
+        "spawn_y": 9797,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:angry_goblin:3663",
+        "spawn_x": 3291,
+        "spawn_y": 9843,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:confusion_beast:3666",
+        "spawn_x": 3302,
+        "spawn_y": 9806,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:confusion_beast:3666",
+        "spawn_x": 3302,
+        "spawn_y": 9816,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:confusion_beast:3666",
+        "spawn_x": 3304,
+        "spawn_y": 9801,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fear_reaper:3665",
+        "spawn_x": 3305,
+        "spawn_y": 9832,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fear_reaper:3665",
+        "spawn_x": 3305,
+        "spawn_y": 9843,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:confusion_beast:3666",
+        "spawn_x": 3310,
+        "spawn_y": 9796,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fear_reaper:3665",
+        "spawn_x": 3311,
+        "spawn_y": 9850,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:confusion_beast:3666",
+        "spawn_x": 3312,
+        "spawn_y": 9811,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fear_reaper:3665",
+        "spawn_x": 3312,
+        "spawn_y": 9845,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:confusion_beast:3666",
+        "spawn_x": 3313,
+        "spawn_y": 9805,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:confusion_beast:3666",
+        "spawn_x": 3313,
+        "spawn_y": 9817,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fear_reaper:3665",
+        "spawn_x": 3313,
+        "spawn_y": 9827,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:confusion_beast:3666",
+        "spawn_x": 3314,
+        "spawn_y": 9797,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fear_reaper:3665",
+        "spawn_x": 3315,
+        "spawn_y": 9837,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:confusion_beast:3666",
+        "spawn_x": 3319,
+        "spawn_y": 9800,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:confusion_beast:3666",
+        "spawn_x": 3319,
+        "spawn_y": 9806,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fear_reaper:3665",
+        "spawn_x": 3319,
+        "spawn_y": 9832,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fear_reaper:3665",
+        "spawn_x": 3319,
+        "spawn_y": 9849,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:confusion_beast:3666",
+        "spawn_x": 3321,
+        "spawn_y": 9811,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fear_reaper:3665",
+        "spawn_x": 3323,
+        "spawn_y": 9842,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

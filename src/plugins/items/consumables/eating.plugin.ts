@@ -15,14 +15,14 @@ import { changeSkill, foodEffects } from './food-effects';
  * then nothing else on the same clock can be eaten. Kept as the tick the next bite is allowed, as 2004scape keeps
  * %eat_delay against map_clock, so it does not hang on where in the tick the click is handled.
  */
-const EAT_CLOCK_TICKS = 3;
+export const EAT_CLOCK_TICKS = 3;
 
 /**
  * A food's lines and bite from `data/config/eating.json` (2004scape's consume_messages): `first` and `second` are its
  * two lines, null for none; `healedFirst` replaces the first and `healed` is the second when it restored hitpoints;
  * `said` speaks the second aloud; `ticks` is how soon the next bite may follow.
  */
-interface Eating {
+export interface Eating {
     first?: string | null;
     second?: string | null;
     healedFirst?: string | null;
@@ -44,7 +44,7 @@ const eatingOf = (key: string | undefined): Eating => (key ? ((eating as Record<
  * food has its own), then, when it restored hitpoints, "It heals some health." (or its own); a second line of the
  * food's own shows when no healing line does, or is said aloud.
  */
-const tell = (player: Player, name: string, food: Eating, healed: boolean): void => {
+export const tell = (player: Player, name: string, food: Eating, healed: boolean): void => {
     if (healed && food.healedFirst) {
         player.sendMessage(food.healedFirst);
     } else if (food.first !== null) {
@@ -64,7 +64,7 @@ const tell = (player: Player, name: string, food: Eating, healed: boolean): void
 /**
  * Eating pushes the next attack back three ticks, added to the attack timer as it stands (`player_consume_item`).
  */
-const EAT_ATTACK_DELAY_TICKS = 3;
+export const EAT_ATTACK_DELAY_TICKS = 3;
 
 export const action: itemInteractionActionHandler = details => {
     const { player, itemId, itemSlot, itemDetails } = details;

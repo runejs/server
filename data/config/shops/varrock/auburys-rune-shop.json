@@ -1,9 +1,10 @@
 {
     "rs:auburys_rune_shop": {
+        "___source": "stock: Lost City 377's runeshop, the OSRS wiki and the RuneScape wiki of 8 April 2007, whose lowest and highest prices (chaos 90 to 112, death 180 to 223) give the price step",
+        "___unverified": "UNVERIFIED (MF-65): what he pays is the OSRS wiki's 0.6 of value; Lost City has 0.55. A dated selling price would settle it.",
         "name": "Aubury's Rune Shop.",
-        "___source": "The RuneScape wiki of 8 April 2007 and Lost City 377 (amounts and restock). The price step is what that page's lowest and highest prices come to: chaos 90 to 112, death 180 to 223.",
         "shop_sell_rate": 1.0,
-        "shop_buy_rate": 0.55,
+        "shop_buy_rate": 0.6,
         "rate_modifier": 0.001,
         "stock": [
             {

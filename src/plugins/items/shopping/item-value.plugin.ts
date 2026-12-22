@@ -4,8 +4,9 @@ import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { openShop, shopTakes, unnoted } from './shop-trade';
 
 /**
- * Value on the shop's side: what one costs at the stock now.
- * UNVERIFIED (MF-11): 'coins' is OSRS's, recorded; Lost City 377 has 'gp'. A 2005-07 video of a shop would settle it.
+ * Value on the shop's side: what one costs at the stock now, in the shop's currency.
+ * UNVERIFIED (MF-11): 'coins', and '1 coin', are OSRS's, recorded; Lost City 377 has 'gp'. A 2005-07 video of a shop would
+ * settle it. 'TokKul' and 'trade sticks' are recorded too (MF-64).
  */
 export const shopSellValueHandler: itemInteractionActionHandler = ({ player, itemId, itemSlot }) => {
     const shop = openShop(player);
@@ -14,7 +15,7 @@ export const shopSellValueHandler: itemInteractionActionHandler = ({ player, ite
     if (!shop || !listed || listed.itemId !== itemId || !item) {
         return;
     }
-    player.sendMessage(`${item.name}: currently costs ${shop.getBuyFromShopPrice(item)} coins.`);
+    player.sendMessage(`${item.name}: currently costs ${shop.inWords(shop.getBuyFromShopPrice(item))}.`);
 };
 
 /** Value on the inventory side: what the shop would pay for one now, or why it will not take it (review shops M7). */
@@ -24,7 +25,7 @@ export const shopPurchaseValueHandler: itemInteractionActionHandler = ({ player,
         return;
     }
     const real = unnoted(itemDetails);
-    player.sendMessage(`${real.name}: shop will buy for ${shop.getSellToShopPrice(real)} coins.`);
+    player.sendMessage(`${real.name}: shop will buy for ${shop.inWords(shop.getSellToShopPrice(real))}.`);
 };
 
 const plugin: ContentPlugin = {

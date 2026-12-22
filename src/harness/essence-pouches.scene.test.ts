@@ -8,7 +8,7 @@ import type { Lockstep } from './time';
  * Essence pouches: Fill, Empty and Check (their options in the 435 cache). A small pouch holds 3, a giant one 12 from
  * Runecraft 75 (OSRS wiki: Essence pouch); a pouch holds one kind of essence at a time; a medium, large or giant
  * pouch wears as it is filled and, past OSRS's thresholds, holds less and takes on its degraded look, then crumbles.
- * Lines are Lost City 377's.
+ * The lines are the ones OSRS recordings have, but for those the plugin marks.
  */
 const id = (key: string): number => findItem(key)!.gameId;
 const said = (observations: Observation[]) =>
@@ -51,7 +51,8 @@ describe('essence pouches', () => {
     });
 
     it('needs Runecraft 75 to fill a giant pouch', async () => {
-        expect(await op('rs:giant_pouch', 'Fill')).toContain('You need level 75 Runecraft to fill a giant pouch.');
+        // Nothing is said: what 2006 said is not known
+        expect(await op('rs:giant_pouch', 'Fill')).toEqual([]);
         expect(count('rs:pure_essence')).toBe(2);
     });
 

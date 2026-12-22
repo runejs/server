@@ -24,9 +24,9 @@ export interface Staircase {
 }
 
 export const STAIRCASE_IDS = [
-    1722, 1723, 1725, 1726, 1736, 1737, 1742, 2522, 2523, 2539, 2540, 1743, 1744, 1738, 1739, 1733, 1734, 1740, 2316, 2616, 2617, 7056,
-    7057, 9470, 9471, 9582, 9584, 11498, 11499, 11511, 12536, 12537, 12538, 11724, 11725, 11729, 11731, 11732, 11733, 11734, 11735, 11736,
-    11737, 16173, 17143, 17155,
+    1722, 1723, 1725, 1726, 1736, 1737, 1742, 2522, 2523, 2539, 2540, 4568, 4569, 4570, 1743, 1744, 1738, 1739, 1733, 1734, 1740, 2316,
+    2616, 2617, 7056, 7057, 9470, 9471, 9582, 9584, 11498, 11499, 11511, 12536, 12537, 12538, 11724, 11725, 11729, 11731, 11732, 11733,
+    11734, 11735, 11736, 11737, 16173, 17143, 17155,
 ];
 
 /**
@@ -187,9 +187,9 @@ export const STAIRCASES: Staircase[] = [
     { id: 9584, at: [3024, 3261, 1], to: [3025, 3261, 0], where: 'Port Sarim - level 1' },
     { id: 9584, at: [3026, 3248, 1], to: [3025, 3248, 0], where: 'Port Sarim - level 1' },
     // The manor's stairs to the vampire's crypt and back (2004Scape's cryptstairsdown and cryptstairsup), walked rather
-    // than climbed, and without a word
-    { id: 2616, at: [3115, 3357, 0], to: [3077, 9771, 0], where: 'Draynor Manor - to the basement' },
-    { id: 2617, at: [3077, 9768, 0], to: [3115, 3356, 0], where: 'Draynor Manor - basement, up' },
+    // than climbed. What they say is on a video uploaded 21 October 2006 (LfUTWKG5Ey4, 2:22 and 2:43)
+    { id: 2616, at: [3115, 3357, 0], to: [3077, 9771, 0], where: 'Draynor Manor - to the basement', line: 'You walk down the stairs...' },
+    { id: 2617, at: [3077, 9768, 0], to: [3115, 3356, 0], where: 'Draynor Manor - basement, up', line: 'You walk up the stairs...' },
     // Up out of the dungeons (Lost City 377's stairs.rs2)
     { id: 1734, at: [2569, 9522, 0], to: [2569, 3121, 0], where: 'Yanille dungeon, outside of town' },
     { id: 1734, at: [2603, 9478, 0], to: [2606, 3078, 0], where: 'Yanille town dungeon' },
@@ -268,6 +268,11 @@ export const STAIRCASES: Staircase[] = [
     { id: 17155, at: [3010, 3516, 3], to: [3010, 3515, 2], where: "Black Knights' Fortress - level 3, west" },
     { id: 17143, at: [3029, 3506, 2], to: [3028, 3507, 3], where: "Black Knights' Fortress - level 2, east" },
     { id: 17155, at: [3029, 3507, 3], to: [3028, 3507, 2], where: "Black Knights' Fortress - level 3, east" },
+    // The lighthouse's north of the Barbarian Outpost, a tick after the player gets there, as recorded (cap90 t4603); OSRS's
+    // landings (the Shortest Path data)
+    { id: 4568, at: [2506, 3640, 0], to: [2505, 3641, 1], where: 'the lighthouse - level 0' },
+    { id: 4569, at: [2506, 3640, 1], to: [2505, 3641, 2], down: [2506, 3642, 0], where: 'the lighthouse - level 1' },
+    { id: 4570, at: [2506, 3641, 2], to: [2506, 3642, 1], where: 'the lighthouse - level 2' },
     // West Ardougne's plague house and the Rehnisons' (Lost City 377, plaguehouse.rs2 and rehnisons.rs2; OSRS lands there too)
     { id: 2522, at: [2536, 3268, 0], to: [2537, 9670, 0], where: 'West Ardougne plague house', line: 'You walk down the stairs...' },
     { id: 2523, at: [2536, 9671, 0], to: [2536, 3271, 0], where: 'West Ardougne plague house', line: 'You walk up the stairs...' },

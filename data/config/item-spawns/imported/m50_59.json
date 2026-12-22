@@ -1,0 +1,136 @@
+[
+    {
+        "item": "rs:bones_burnt",
+        "spawn_x": 3213,
+        "spawn_y": 3821,
+        "respawn": 100
+    },
+    {
+        "item": "rs:white_berries",
+        "spawn_x": 3214,
+        "spawn_y": 3809,
+        "respawn": 10
+    },
+    {
+        "item": "rs:bones_burnt",
+        "spawn_x": 3214,
+        "spawn_y": 3820,
+        "respawn": 100
+    },
+    {
+        "item": "rs:white_berries",
+        "spawn_x": 3218,
+        "spawn_y": 3814,
+        "respawn": 10
+    },
+    {
+        "item": "rs:bones_burnt",
+        "spawn_x": 3218,
+        "spawn_y": 3818,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones_burnt",
+        "spawn_x": 3219,
+        "spawn_y": 3816,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 6,
+        "spawn_x": 3220,
+        "spawn_y": 3826,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 8,
+        "spawn_x": 3221,
+        "spawn_y": 3829,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 25,
+        "spawn_x": 3229,
+        "spawn_y": 3821,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "spawn_x": 3229,
+        "spawn_y": 3823,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones_burnt",
+        "spawn_x": 3230,
+        "spawn_y": 3820,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 2,
+        "spawn_x": 3230,
+        "spawn_y": 3822,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones_burnt",
+        "spawn_x": 3230,
+        "spawn_y": 3825,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones_burnt",
+        "spawn_x": 3231,
+        "spawn_y": 3823,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 21,
+        "spawn_x": 3231,
+        "spawn_y": 3824,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 11,
+        "spawn_x": 3232,
+        "spawn_y": 3819,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 2,
+        "spawn_x": 3232,
+        "spawn_y": 3824,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 2,
+        "spawn_x": 3232,
+        "spawn_y": 3826,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones_burnt",
+        "spawn_x": 3233,
+        "spawn_y": 3822,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "spawn_x": 3233,
+        "spawn_y": 3825,
+        "respawn": 100
+    },
+    {
+        "item": "rs:iron_kiteshield",
+        "spawn_x": 3247,
+        "spawn_y": 3795,
+        "respawn": 100
+    }
+]

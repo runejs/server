@@ -1,0 +1,184 @@
+[
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 3075,
+        "spawn_y": 3366,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tool_leprechaun",
+        "spawn_x": 3087,
+        "spawn_y": 3352,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3099,
+        "spawn_y": 3366,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:witch:3292",
+        "spawn_x": 3099,
+        "spawn_y": 3370,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3101,
+        "spawn_y": 3355,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree",
+        "spawn_x": 3103,
+        "spawn_y": 3347,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree",
+        "spawn_x": 3107,
+        "spawn_y": 3337,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree",
+        "spawn_x": 3107,
+        "spawn_y": 3342,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree",
+        "spawn_x": 3107,
+        "spawn_y": 3344,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree",
+        "spawn_x": 3108,
+        "spawn_y": 3346,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:veronica",
+        "spawn_x": 3110,
+        "spawn_y": 3330,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:3291",
+        "spawn_x": 3110,
+        "spawn_y": 3367,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree",
+        "spawn_x": 3111,
+        "spawn_y": 3339,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree",
+        "spawn_x": 3111,
+        "spawn_y": 3348,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree",
+        "spawn_x": 3115,
+        "spawn_y": 3344,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree",
+        "spawn_x": 3120,
+        "spawn_y": 3344,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tree",
+        "spawn_x": 3122,
+        "spawn_y": 3335,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider",
+        "spawn_x": 3135,
+        "spawn_y": 3340,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost:104",
+        "spawn_x": 3094,
+        "spawn_y": 3356,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost:104",
+        "spawn_x": 3098,
+        "spawn_y": 3359,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost:104",
+        "spawn_x": 3101,
+        "spawn_y": 3356,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost:104",
+        "spawn_x": 3108,
+        "spawn_y": 3358,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost:104",
+        "spawn_x": 3123,
+        "spawn_y": 3356,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_3290",
+        "spawn_x": 3110,
+        "spawn_y": 3366,
+        "spawn_level": 2,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:professor_oddenstein",
+        "spawn_x": 3111,
+        "spawn_y": 3367,
+        "spawn_level": 2,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    }
+]

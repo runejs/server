@@ -1,0 +1,205 @@
+[
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3010,
+        "spawn_y": 9578,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3010,
+        "spawn_y": 9593,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3010,
+        "spawn_y": 9595,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3011,
+        "spawn_y": 9579,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3016,
+        "spawn_y": 9578,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 3016,
+        "spawn_y": 9594,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin:123",
+        "spawn_x": 3019,
+        "spawn_y": 9591,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeletal_wyvern",
+        "spawn_x": 3025,
+        "spawn_y": 9543,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeletal_wyvern:3069",
+        "spawn_x": 3025,
+        "spawn_y": 9553,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeletal_wyvern:3070",
+        "spawn_x": 3033,
+        "spawn_y": 9554,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeletal_wyvern:3071",
+        "spawn_x": 3039,
+        "spawn_y": 9541,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 3044,
+        "spawn_y": 9581,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeletal_wyvern:3070",
+        "spawn_x": 3045,
+        "spawn_y": 9553,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 3046,
+        "spawn_y": 9575,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 3048,
+        "spawn_y": 9583,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 3049,
+        "spawn_y": 9590,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 3053,
+        "spawn_y": 9576,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior:3073",
+        "spawn_x": 3056,
+        "spawn_y": 9572,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 3056,
+        "spawn_y": 9583,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 3056,
+        "spawn_y": 9587,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeletal_wyvern:3069",
+        "spawn_x": 3057,
+        "spawn_y": 9539,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_giant:3072",
+        "spawn_x": 3057,
+        "spawn_y": 9573,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior:3073",
+        "spawn_x": 3060,
+        "spawn_y": 9572,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_giant:3072",
+        "spawn_x": 3061,
+        "spawn_y": 9573,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeletal_wyvern",
+        "spawn_x": 3062,
+        "spawn_y": 9554,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 3062,
+        "spawn_y": 9576,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_warrior",
+        "spawn_x": 3062,
+        "spawn_y": 9581,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_giant:3072",
+        "spawn_x": 3065,
+        "spawn_y": 9571,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeletal_wyvern:3071",
+        "spawn_x": 3066,
+        "spawn_y": 9545,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

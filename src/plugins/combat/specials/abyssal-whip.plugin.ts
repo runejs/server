@@ -15,7 +15,6 @@ const ANIMATION = 1658;
 const GRAPHIC = 341;
 const GRAPHIC_HEIGHT = 96;
 const ACCURACY = 1.25;
-const NPC_BLOCK_DELAY = 20;
 const RUN_ENERGY_DRAINED = FULL_RUN_ENERGY / 10;
 
 const energyDrain = async (attacker: Player, target: Actor): Promise<void> => {
@@ -30,7 +29,7 @@ const energyDrain = async (attacker: Player, target: Actor): Promise<void> => {
         };
     }
     queueHit(target, hit);
-    showBlock(target, NPC_BLOCK_DELAY);
+    showBlock(target);
 };
 
 registerSpecialAttack('rs:abyssal_whip', energyDrain);

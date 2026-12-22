@@ -58,7 +58,7 @@ describe('the shops', () => {
         await click(falador, 'Talk-to');
         const said = await talkThrough(player, time, ['Yes please. What are you selling?']);
         expect(said).toContain('Can I help you at all?');
-        expect(said).toContain('Take a look.');
+        expect(said).not.toContain('Take a look.');
         expect(await shopTitle()).toContain('Falador General Store');
     });
 });

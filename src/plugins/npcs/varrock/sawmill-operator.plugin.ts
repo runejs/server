@@ -100,7 +100,7 @@ const talkTo: npcInteractionActionHandler = async ({ player, npc }) => {
 const plugin: ContentPlugin = {
     pluginId: 'rs:varrock_sawmill_operator',
     hooks: [
-        { type: 'npc_interaction', npcs: OPERATOR, options: 'talk-to', walkTo: true, handler: talkTo },
+        { type: 'npc_interaction', npcs: OPERATOR, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talkTo },
         { type: 'npc_interaction', npcs: OPERATOR, options: 'buy-plank', walkTo: true, handler: ({ player }) => openPlanks(player) },
         { type: 'npc_interaction', npcs: OPERATOR, options: 'trade', walkTo: true, handler: ({ player }) => openSupplies(player) },
         ...PLANK_TYPES.map(

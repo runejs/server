@@ -3,7 +3,7 @@ import { tmpdir } from 'os';
 import { join } from 'path';
 import * as configHandler from '@engine/config/config-handler';
 import type { ObjectConfig } from '@runejs/filestore';
-import { isPlaceholder, lacks, noteText, objectForms } from './examined';
+import { isPlaceholder, lacks, objectForms } from './examined';
 import { type Met, reportOf, tsvOf } from './report';
 import { Texts377, sameText } from './texts-377';
 
@@ -17,7 +17,8 @@ describe('Jagex’s texts of May 2006', () => {
             'pack/npc.pack': '1=rat\n',
             'pack/obj.pack': '1=egg\n',
             'scripts/_unpack/377/all.loc': '[door]\nname=Door\ndesc=The door is closed.\n\n[chest]\nname=Chest\n\n[wall]\ndesc=A wall.\n',
-            'scripts/_unpack/377/all.npc': '[rat]\nname=Rat\ndesc=Eek!\n',
+            'scripts/_unpack/727/all.npc': '[rat]\nname=Rat\ndesc=A later rat.\n',
+            'scripts/npc/configs/rats.npc': '[rat]\nname=Rat\ndesc=Eek!\n',
             'scripts/_unpack/377/all.obj': '[egg]\nname=Egg\ndesc=A fresh egg.\n',
         };
         for (const [name, text] of Object.entries(files)) {
@@ -73,11 +74,6 @@ describe('what can be examined', () => {
             null,
         ]);
         expect(isPlaceholder('Nonetheless.')).toBe(false);
-    });
-
-    it('is a bank note in the words of the client of 377', () => {
-        expect(noteText('Logs')).toBe('Swap this note at any bank for a Logs.');
-        expect(noteText('Egg')).toBe('Swap this note at any bank for an Egg.');
     });
 });
 

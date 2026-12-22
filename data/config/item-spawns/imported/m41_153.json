@@ -1,0 +1,56 @@
+[
+    {
+        "item": "rs:lever",
+        "spawn_x": 2637,
+        "spawn_y": 9819,
+        "respawn": 100
+    },
+    {
+        "item": "rs:broken_arrow",
+        "spawn_x": 2643,
+        "spawn_y": 9853,
+        "respawn": 100
+    },
+    {
+        "item": "rs:broken_arrow",
+        "spawn_x": 2644,
+        "spawn_y": 9851,
+        "respawn": 100
+    },
+    {
+        "item": "rs:broken_arrow",
+        "spawn_x": 2649,
+        "spawn_y": 9854,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2670,
+        "spawn_y": 9821,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2671,
+        "spawn_y": 9831,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2672,
+        "spawn_y": 9823,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2673,
+        "spawn_y": 9822,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2673,
+        "spawn_y": 9829,
+        "respawn": 100
+    }
+]

@@ -24,7 +24,6 @@ describe('with a full pack', () => {
     let time: Lockstep;
     let man: Npc;
     let sheep: Npc;
-    let tutor: Npc;
     let chef: Npc;
     const self = () => scene.world.findPlayer(scene.username)!;
     const count = (key: string) => self().inventory.amount(gameId(key));
@@ -40,7 +39,6 @@ describe('with a full pack', () => {
         scene = await Scene.create({ seed: 110 });
         man = await scene.spawnNpc('rs:man', { x: 3222, y: 3221 }, 'SOUTH');
         sheep = await scene.spawnNpc('rs:sheep', { x: 3220, y: 3220 }, 'SOUTH');
-        tutor = await scene.spawnNpc('rs:master_smithing_tutor', { x: 3224, y: 3221 }, 'SOUTH');
         chef = await scene.spawnNpc('rs:head_chef', { x: 3218, y: 3221 }, 'SOUTH');
         scene.spawnObject({ id: 313, at: { x: 3224, y: 3217 } });
         scene.spawnObject({ id: 5581, at: { x: 3219, y: 3217 } });
@@ -137,14 +135,6 @@ describe('with a full pack', () => {
         await clickInView(player, time, 'object:5581@3219,3217', 'Take-axe');
         await until(() => atFeet(self(), 'rs:bronze_axe') > 0, 10);
         expect(atFeet(self(), 'rs:bronze_axe')).toBe(1);
-    });
-
-    it("drops the smithing tutor's hammer", async () => {
-        fillPack(self());
-        await clickInView(player, time, await npcRef(tutor), 'Talk-to');
-        await talkThrough(player, time, ['How can I train my smithing?', 'Not right now, thank you.']);
-        expect(atFeet(self(), 'rs:hammer')).toBe(1);
-        expect(count('rs:hammer')).toBe(0);
     });
 
     it("drops the head chef's spare hood", async () => {

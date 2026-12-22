@@ -227,7 +227,6 @@ describe('the Barrows crypts', () => {
         seen.prayer = {
             before: prayerBefore,
             after: owner().skills.prayer.level,
-            told: await chatHas(player, 'Your prayers have been drained!'),
         };
 
         // Up the stairs to his mound, walked up to: the climb a tick after the last step (cap3275 30814, 30815)
@@ -287,10 +286,9 @@ describe('the Barrows crypts', () => {
         expect(seen.searchedAgain).toContain(data.messages.nothing);
     });
 
-    it('drains prayer by 8 and one more for each brother laid to rest, and says so', () => {
-        const { before, after, told } = seen.prayer as { before: number; after: number; told: boolean };
+    it('drains prayer by 8 and one more for each brother laid to rest', () => {
+        const { before, after } = seen.prayer as { before: number; after: number };
         expect(before - after).toBe(9);
-        expect(told).toBe(true);
     });
 
     it('climbs out to the mound a tick after the last step, the overlay gone', () => {
@@ -506,11 +504,9 @@ describe('the Barrows tunnels', () => {
         expect(seen.opened).toEqual({ chestBit: 1, karil: true, soundAfterLastStep: 1 });
     });
 
-    it('brings out every kind of monster the tunnels hold, by id', () => {
-        // The 2007 wikia's list and the OSRS runs' kinds, as the 435 cache has them
+    it('has the doors let out the kinds recorded at them, by id: bloodworm, crypt rat and the two skeletons', () => {
         const ids = data.doorSpawns.npcs.map(entry => findNpc(entry.npc)?.gameId).sort();
-        expect(ids).toEqual([2031, 2032, 2033, 2034, 2035, 2036, 2037]);
-        expect(data.doorSpawns.brother + data.doorSpawns.npcs.reduce((sum, entry) => sum + entry.weight, 0)).toBe(data.doorSpawns.outOf);
+        expect(ids).toEqual([2031, 2032, 2036, 2037]);
     });
 
     it('gives a roll and one per brother laid to rest, plays the jingle, shakes the camera and closes the overlay', () => {

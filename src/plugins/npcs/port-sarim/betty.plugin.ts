@@ -47,6 +47,8 @@ export default {
             type: 'npc_interaction',
             npcs: 'rs:betty',
             options: 'talk-to',
+            priority: -20,
+            mayPass: true,
             walkTo: true,
             handler: dialogueAction,
         },

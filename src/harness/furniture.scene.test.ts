@@ -156,7 +156,7 @@ describe('furniture about F2P towns', () => {
     let time: Lockstep;
 
     let crate: Observation[];
-    let hay: { observations: Observation[]; ticks: number };
+    let hay: { observations: Observation[]; ticks: number } | undefined;
     let needles: number;
     let wardrobe: { opened: Observation[]; searched: Observation[]; closed: Observation[] };
     let coffin: Observation[];
@@ -191,23 +191,30 @@ describe('furniture about F2P towns', () => {
         wardrobe = { opened, searched, closed: await click([5623, 5624], 'Close', 6) };
 
         await standAt(3150, 3303);
-        const target = (await player.look(4)).entities.find(e => e.type === 'object' && e.id === 300);
-        await player.click(target!.ref, 'Search');
-        const observations: Observation[] = [];
-        let ticks = -1;
-        for (let tick = 0; tick < 10; tick++) {
-            const seen = (await time.advance(1)).observations;
-            observations.push(...seen);
-            if (ticks >= 0) {
-                ticks++;
-            } else if (chat(seen).includes('You search the haystack...')) {
-                ticks = 0;
+        // One search in ten finds a needle, and one in fifty pricks (haystack.test.ts): this is about one that finds nothing
+        for (let search = 0; search < 6 && !(hay && chat(hay.observations).includes('You find nothing of interest.')); search++) {
+            const self = scene.world.findPlayer(scene.username)!;
+            self.interfaceState.closeAllSlots();
+            self.inventory.clear();
+            await time.advance(1);
+            const target = (await player.look(4)).entities.find(e => e.type === 'object' && e.id === 300);
+            await player.click(target!.ref, 'Search');
+            const observations: Observation[] = [];
+            let ticks = -1;
+            for (let tick = 0; tick < 10; tick++) {
+                const seen = (await time.advance(1)).observations;
+                observations.push(...seen);
+                if (ticks >= 0) {
+                    ticks++;
+                } else if (chat(seen).includes('You search the haystack...')) {
+                    ticks = 0;
+                }
+                if (chat(seen).includes('You find nothing of interest.')) {
+                    break;
+                }
             }
-            if (chat(seen).includes('You find nothing of interest.')) {
-                break;
-            }
+            hay = { observations, ticks };
         }
-        hay = { observations, ticks };
         needles = scene.world.findPlayer(scene.username)!.inventory.items.filter(Boolean).length;
 
         await standAt(3095, 3476);
@@ -244,9 +251,9 @@ describe('furniture about F2P towns', () => {
     });
 
     it('bends into the haystack and finds nothing of interest three ticks later', () => {
-        expect(hay.observations.some(o => o.type === 'self.animation' && o.id === BEND)).toBe(true);
-        expect(chat(hay.observations)).toEqual(['You search the haystack...', 'You find nothing of interest.']);
-        expect([hay.ticks, needles]).toEqual([3, 0]);
+        expect(hay!.observations.some(o => o.type === 'self.animation' && o.id === BEND)).toBe(true);
+        expect(chat(hay!.observations)).toEqual(['You search the haystack...', 'You find nothing of interest.']);
+        expect([hay!.ticks, needles]).toEqual([3, 0]);
     });
 
     it("creaks Edgeville's coffin open", () => {

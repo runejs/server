@@ -1,0 +1,310 @@
+[
+    {
+        "npc": "rs:shadow_warrior",
+        "spawn_x": 2693,
+        "spawn_y": 9776,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow_warrior",
+        "spawn_x": 2697,
+        "spawn_y": 9773,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow_warrior",
+        "spawn_x": 2697,
+        "spawn_y": 9779,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow_warrior",
+        "spawn_x": 2700,
+        "spawn_y": 9770,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow_warrior",
+        "spawn_x": 2700,
+        "spawn_y": 9774,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow_warrior",
+        "spawn_x": 2700,
+        "spawn_y": 9777,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow_warrior",
+        "spawn_x": 2701,
+        "spawn_y": 9781,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2703,
+        "spawn_y": 9734,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow_warrior",
+        "spawn_x": 2703,
+        "spawn_y": 9770,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow_warrior",
+        "spawn_x": 2703,
+        "spawn_y": 9774,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow_warrior",
+        "spawn_x": 2703,
+        "spawn_y": 9779,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow_warrior",
+        "spawn_x": 2705,
+        "spawn_y": 9757,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow_warrior",
+        "spawn_x": 2705,
+        "spawn_y": 9760,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow_warrior",
+        "spawn_x": 2705,
+        "spawn_y": 9766,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow_warrior",
+        "spawn_x": 2706,
+        "spawn_y": 9753,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow_warrior",
+        "spawn_x": 2706,
+        "spawn_y": 9763,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow_warrior",
+        "spawn_x": 2706,
+        "spawn_y": 9772,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow_warrior",
+        "spawn_x": 2707,
+        "spawn_y": 9756,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow_warrior",
+        "spawn_x": 2707,
+        "spawn_y": 9761,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow_warrior",
+        "spawn_x": 2708,
+        "spawn_y": 9758,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pit_scorpion",
+        "spawn_x": 2710,
+        "spawn_y": 9753,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pit_scorpion",
+        "spawn_x": 2711,
+        "spawn_y": 9746,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pit_scorpion",
+        "spawn_x": 2712,
+        "spawn_y": 9741,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pit_scorpion",
+        "spawn_x": 2712,
+        "spawn_y": 9749,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pit_scorpion",
+        "spawn_x": 2712,
+        "spawn_y": 9754,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pit_scorpion",
+        "spawn_x": 2713,
+        "spawn_y": 9742,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pit_scorpion",
+        "spawn_x": 2715,
+        "spawn_y": 9749,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pit_scorpion",
+        "spawn_x": 2716,
+        "spawn_y": 9744,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pit_scorpion",
+        "spawn_x": 2718,
+        "spawn_y": 9751,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pit_scorpion",
+        "spawn_x": 2720,
+        "spawn_y": 9742,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pit_scorpion",
+        "spawn_x": 2720,
+        "spawn_y": 9759,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pit_scorpion",
+        "spawn_x": 2721,
+        "spawn_y": 9746,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pit_scorpion",
+        "spawn_x": 2721,
+        "spawn_y": 9754,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pit_scorpion",
+        "spawn_x": 2723,
+        "spawn_y": 9738,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pit_scorpion",
+        "spawn_x": 2723,
+        "spawn_y": 9744,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pit_scorpion",
+        "spawn_x": 2724,
+        "spawn_y": 9749,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pit_scorpion",
+        "spawn_x": 2725,
+        "spawn_y": 9758,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pit_scorpion",
+        "spawn_x": 2727,
+        "spawn_y": 9741,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pit_scorpion",
+        "spawn_x": 2727,
+        "spawn_y": 9747,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pit_scorpion",
+        "spawn_x": 2728,
+        "spawn_y": 9744,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2730,
+        "spawn_y": 9769,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2731,
+        "spawn_y": 9763,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2731,
+        "spawn_y": 9774,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2734,
+        "spawn_y": 9770,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    }
+]
