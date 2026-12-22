@@ -21367,7 +21367,62 @@
             "options": [null, "Attack", null, null, null],
             "scale_x": 160,
             "scale_y": 160
-        }
+        },
+        "killable": true,
+        "respawn_time": 10,
+        "skills": {
+            "hitpoints": 120,
+            "attack": 60,
+            "strength": 60,
+            "defence": 60,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 66,
+            "strength": 62
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 4657,
+            "death": 4659
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 4658,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 14
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 449,
+                "defend": 451,
+                "death": 450
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Moss Guardian\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 84; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Long bone, Curved bone; its quest item left out: it drops only at that quest's stage"
     },
     "rs:golrie:1682": {
         "cache": {
@@ -29265,7 +29320,50 @@
                 "varp": null,
                 "children": ["rs:bandit:1880", "rs:bandit:1880", "rs:bandit:1881"]
             }
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 30,
+            "attack": 59,
+            "strength": 70,
+            "defence": 30,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 9,
+            "strength": 9
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 9,
+            "crush": 8,
+            "magic": 10
+        },
+        "animations": {
+            "attack": 390,
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "slash",
+            "sounds": {
+                "attack": 2566,
+                "defend": 516,
+                "death": 512
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it's bestiary, October 2006: bones only"
     },
     "rs:bandit:1880": {
         "cache": {
@@ -29304,7 +29402,50 @@
                 "varp": null,
                 "children": ["rs:bandit:1883", "rs:bandit:1883", "rs:bandit:1884"]
             }
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 30,
+            "attack": 40,
+            "strength": 50,
+            "defence": 20,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 9,
+            "strength": 9
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 9,
+            "crush": 8,
+            "magic": 10
+        },
+        "animations": {
+            "attack": 390,
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "slash",
+            "sounds": {
+                "attack": 2566,
+                "defend": 516,
+                "death": 512
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it's bestiary, October 2006: bones only"
     },
     "rs:bandit:1883": {
         "cache": {
@@ -29732,7 +29873,50 @@
                 "varp": null,
                 "children": ["rs:menaphite_thug", "rs:menaphite_thug", "rs:menaphite_thug:1905"]
             }
-        }
+        },
+        "killable": true,
+        "respawn_time": 5,
+        "skills": {
+            "hitpoints": 60,
+            "attack": 60,
+            "strength": 50,
+            "defence": 20,
+            "ranged": 0,
+            "magic": 0
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 4,
+            "strength": 9
+        },
+        "defensive_stats": {
+            "stab": 9,
+            "slash": 8,
+            "crush": 10,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 395,
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 2566,
+                "defend": 516,
+                "death": 512
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "as rs:menaphite_thug:1905"
     },
     "rs:menaphite_thug": {
         "cache": {
@@ -36622,7 +36806,44 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[15013, 11707], [15017, 11707]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 10,
+            "attack": 18,
+            "strength": 10,
+            "defence": 1,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 1019,
+            "death": 1022
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 842,
+                "defend": 844,
+                "death": 843
+            }
+        },
+        "___unverified": "UNVERIFIED (CB-21): its blow (1019). Its skeleton's five sequences are a stand, a walk, a swelling, a swollen stand and a death, and the swelling is the only one a blow could be. A video of 2006-07 would settle it"
     },
     "rs:plagued_cow": {
         "cache": {

@@ -70,8 +70,41 @@ const PLACED_PAGES: Record<string, string> = {
     'desert snake|5': 'Snake (desert)',
 };
 
+/** The wiki's page of an NPC it calls otherwise, by the identity Jagex's names give the two (npc-looks.ts). */
+const PAGES: Record<string, string> = {
+    'rs:man:1024': 'Boris',
+    'rs:man:1025': 'Imre',
+    'rs:man:1026': 'Yuri',
+    'rs:woman:1027': 'Svetlana',
+    'rs:woman:1028': 'Irina',
+    'rs:woman:1029': 'Alexis',
+    'rs:wolfman': 'Werewolf',
+    'rs:wolfman:1031': 'Werewolf',
+    'rs:wolfman:1032': 'Werewolf',
+    'rs:wolfwoman': 'Werewolf',
+    'rs:wolfwoman:1034': 'Werewolf',
+    'rs:wolfwoman:1035': 'Werewolf',
+    'rs:monk_of_zamorak:1046': 'Monk of Zamorak (Paterdomus)',
+    'rs:archer:1073': 'Archer (Burthorpe)',
+    'rs:archer:1074': 'Archer (Burthorpe)',
+    'rs:archer:1075': 'Archer (Burthorpe)',
+    'rs:elf_warrior': 'Iorwerth Archer',
+    'rs:elf_warrior:1184': 'Iorwerth Warrior',
+    'rs:elf_warrior:2361': 'Elf Archer',
+    'rs:elf_warrior:2362': 'Elf Archer',
+    'rs:moss_giant:1681': 'Moss Guardian',
+    'rs:skeleton:2036': 'Skeleton (Barrows)',
+    'rs:skeleton:2037': 'Skeleton (Barrows)',
+    'rs:tarik': 'Tarik (Nardah)',
+    'rs:radat': 'Tarik (Nardah)',
+    ...Object.fromEntries(
+        ['', ':2838', ':2839', ':2840', ':2841', ':2842'].map(suffix => [`rs:zombie_pirate${suffix}`, 'Zombie pirate (Braindeath Island)']),
+    ),
+};
+
 /** The page's section an NPC is, by Jagex's name for it (mmsnailround, mmsnailpoint), where its level alone fits several. */
 const SECTIONS: Record<string, string> = {
+    'rs:elf_warrior:1184': 'Iorwerth Warrior#Iorwerth Camp',
     'rs:blood_blamish_snail': 'Blood Blamish Snail#Round',
     'rs:blood_blamish_snail:1233': 'Blood Blamish Snail#Pointed',
     'rs:bruise_blamish_snail': 'Bruise Blamish Snail#Round',
@@ -197,6 +230,10 @@ const WISH_LIST = new Set([
 // What else drops only at a quest's stage, by its item's own page on the wiki
 const QUEST_ITEMS: Record<string, string> = {
     'cavern key': "Creature of Fenkenstrain's",
+    'golden key': "Priest in Peril's",
+    'consecration seed': "Roving Elves'",
+    'bloody mourner top': "Mourning's End Part I's",
+    'mourner letter': "Mourning's End Part I's",
     'snake corpse': "Recipe for Disaster's",
     'shaikahan bones': "after Tai Bwo Wannai Trio's start",
 };
@@ -213,6 +250,8 @@ const OTHERS_BONES: Record<string, string> = {
 };
 // What OSRS puts where a 2006 roll gave nothing: of tip.it's 701 pages of October 2006 only the Mr. Hyde random event drops one
 const LATER = /^energy potion/i;
+/** West Ardougne's Mourners left bones and nothing else for certain in October 2006 (tip.it); their outfit is the hideout's. */
+const BONES_ONLY = /^rs:mourner(:23(49|50|51))?$/;
 // Left out: there are no treasure trails
 const CLUE = /^clue scroll/i;
 
@@ -323,18 +362,19 @@ export const importOsrsDrops = (
         const chosen =
             variants.length === 1
                 ? variants[0]
-                : variants.includes(SECTIONS[key])
-                  ? SECTIONS[key]
-                  : (variants.find(variant => /#(standard|regular)$/i.test(variant) || !variant.includes('#')) ??
-                    variants.find(variant => /#members-only$/i.test(variant)) ??
-                    null);
+                : (variants.find(variant => /#(standard|regular)$/i.test(variant) || !variant.includes('#')) ??
+                  variants.find(variant => variant === SECTIONS[key]) ??
+                  variants.find(variant => /#members-only$/i.test(variant)) ??
+                  null);
         if (!chosen) {
             report.ambiguous.push(`${key} (${name} ${level}: ${variants.join(' / ')})`);
             return null;
         }
         // A page with a section for the level ("#Level 90") and rows its levels share: both, the shared ones once, though the
         // page lists them again for each level
-        const ofLevel = chosen.includes('#') ? undefined : variants.find(variant => variant === `${chosen}#Level ${level}`);
+        const ofLevel = chosen.includes('#')
+            ? undefined
+            : variants.find(variant => variant === (SECTIONS[key] ?? `${chosen}#Level ${level}`));
         const shared = new Set<string>();
         const chosenRows = rows.filter(row => {
             if (row['Dropped from'] !== chosen) return row['Dropped from'] === ofLevel;
@@ -383,6 +423,10 @@ export const importOsrsDrops = (
                 continue;
             }
             if (OTHERS_BONES[key] === item.toLowerCase()) continue;
+            if (BONES_ONLY.test(key) && drop.Rarity === 'Always' && item !== 'Bones') {
+                leftOut.add('its outfit left out: in October 2006 it left bones (tip.it)');
+                continue;
+            }
             const frequency = frequencyOf(drop.Rarity);
             if (!frequency) {
                 report.wordRarity.push(`${key} (${chosen}: ${item} "${drop.Rarity}")`);
@@ -469,7 +513,11 @@ export const importOsrsDrops = (
             }
             // By OSRS's spelling where our 2006 cache spells the name otherwise
             const name = cache.name.toLowerCase();
-            return tableFor(PLACED_PAGES[`${name}|${cache.combat_level}`] ?? OSRS_NAMES[name] ?? cache.name, cache.combat_level, key);
+            return tableFor(
+                PAGES[key] ?? PLACED_PAGES[`${name}|${cache.combat_level}`] ?? OSRS_NAMES[name] ?? cache.name,
+                cache.combat_level,
+                key,
+            );
         };
         const write = (key: string, target: Record<string, unknown>, found: { drops: DropTable[]; source: string } | null) => {
             if (!found) return;

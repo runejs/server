@@ -69,6 +69,25 @@ const FAMILIES: [name: string, key: string, hitpoints: number, attack: number, d
     ['Wallasalki 98', 'rs:wallasalki', 120, 2365, 2367, ['rs:bones']],
     ['TzHaar-Mej 103', 'rs:tzhaar_mej', 100, 2613, 2608, []],
     ['TzHaar-Xil 133', 'rs:tzhaar_xil:2606', 120, 2611, 2607, []],
+    ['Monk of Zamorak 30', 'rs:monk_of_zamorak:1046', 25, 422, 836, ['rs:bones']],
+    ['Archer 42', 'rs:archer:1073', 50, 426, 836, ['rs:bones']],
+    ['Elf warrior 90', 'rs:elf_warrior', 105, 426, 836, ['rs:bones']],
+    ['Elf warrior 108', 'rs:elf_warrior:1184', 105, 428, 836, ['rs:bones']],
+    ['Mourner 108', 'rs:mourner:2373', 105, 428, 836, ['rs:bones', 'rs:gas_mask', 'rs:mourner_top', 'rs:mourner_cloak']],
+    ['Tyras guard 110', 'rs:tyras_guard:1204', 110, 428, 836, ['rs:bones']],
+    ['Lanzig 48', 'rs:lanzig', 50, 422, 836, ['rs:bones']],
+    ['Freygerd 48', 'rs:freygerd', 50, 422, 836, ['rs:bones']],
+    ['Bardur 94', 'rs:bardur', 99, 390, 836, ['rs:bones']],
+    ['Padulah 149', 'rs:padulah', 130, 1392, 1384, ['rs:bones_monkey_medium_ninja']],
+    ['Monkey Archer 86', 'rs:monkey_archer', 50, 1394, 1384, ['rs:bones_monkey_small_ninja']],
+    ['Bandit 56, by his shell', 'rs:unnamed_1879', 30, 390, 836, ['rs:bones']],
+    ['Menaphite Thug 55, by his shell', 'rs:unnamed_1903', 60, 395, 836, ['rs:bones']],
+    ['Plague Frog 11', 'rs:plague_frog', 10, 1019, 1022, []],
+    ['Skeleton 77', 'rs:skeleton:2037', 51, 422, 836, ['rs:bones']],
+    ['Skeleton Mage 83', 'rs:skeleton_mage:3851', 80, 711, 836, ['rs:ashes']],
+    ['Dark beast 182', 'rs:dark_beast', 220, 2733, 2732, ['rs:bones_big']],
+    ['Zombie Pirate 57', 'rs:zombie_pirate', 52, 422, 836, ['rs:bones']],
+    ['Tarik 21', 'rs:tarik', 22, 412, 836, ['rs:bones']],
 ];
 
 describe("the members' monsters", () => {
@@ -89,8 +108,8 @@ describe("the members' monsters", () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 769 });
-        // Fists and no strength: the monster has time to swing back
-        scene.placePlayer({ at: AT, skills: { attack: 99, hitpoints: 99, defence: 1 } });
+        // Fists and no strength: the monster has time to swing back. Slayer for the dark beast
+        scene.placePlayer({ at: AT, skills: { attack: 99, hitpoints: 99, defence: 1, slayer: 99 } });
         scene.removeNpcsInView(AT);
         ({ player, time } = await scene.begin());
         await time.advance(2);

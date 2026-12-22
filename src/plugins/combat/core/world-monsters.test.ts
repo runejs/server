@@ -158,9 +158,63 @@ const MONSTERS: [key: string, level: number, hitpoints: number][] = [
     ['rs:tzhaar_xil:2606', 133, 120],
     ['rs:tzhaar_xil:2609', 133, 120],
     ['rs:wallasalki:2884', 98, 120],
+    ['rs:man:1024', 24, 60],
+    ['rs:man:1025', 24, 60],
+    ['rs:man:1026', 24, 60],
+    ['rs:woman:1027', 24, 60],
+    ['rs:woman:1028', 24, 60],
+    ['rs:woman:1029', 24, 60],
+    ['rs:wolfman', 88, 100],
+    ['rs:wolfman:1031', 88, 100],
+    ['rs:wolfman:1032', 88, 100],
+    ['rs:wolfwoman', 88, 100],
+    ['rs:wolfwoman:1034', 88, 100],
+    ['rs:wolfwoman:1035', 88, 100],
+    ['rs:monk_of_zamorak:1046', 30, 25],
+    ['rs:archer:1073', 42, 50],
+    ['rs:archer:1074', 42, 50],
+    ['rs:archer:1075', 42, 50],
+    ['rs:elf_warrior', 90, 105],
+    ['rs:elf_warrior:1184', 108, 105],
+    ['rs:elf_warrior:2361', 90, 105],
+    ['rs:elf_warrior:2362', 90, 105],
+    ['rs:mourner:2373', 108, 105],
+    ['rs:tyras_guard:1203', 110, 110],
+    ['rs:tyras_guard:1204', 110, 110],
+    ['rs:loar_shade', 40, 38],
+    ['rs:phrin_shade', 60, 56],
+    ['rs:riyl_shade', 80, 76],
+    ['rs:asyn_shade', 100, 90],
+    ['rs:fiyr_shade', 120, 110],
+    ['rs:lanzig', 48, 50],
+    ['rs:freygerd', 48, 50],
+    ['rs:ragnvald', 2, 1],
+    ['rs:bardur', 94, 99],
+    ['rs:padulah', 149, 130],
+    ['rs:monkey_archer', 86, 50],
+    ['rs:monkey_archer:1457', 86, 50],
+    ['rs:monkey_archer:1458', 86, 50],
+    ['rs:moss_giant:1681', 84, 120],
+    ['rs:unnamed_1879', 56, 30],
+    ['rs:unnamed_1882', 41, 30],
+    ['rs:unnamed_1903', 55, 60],
+    ['rs:plague_frog', 11, 10],
+    ['rs:skeleton:2036', 77, 51],
+    ['rs:skeleton:2037', 77, 51],
+    ['rs:skeleton_mage:3851', 83, 80],
+    ['rs:dark_beast', 182, 220],
+    ['rs:zombie_pirate', 57, 52],
+    ['rs:zombie_pirate:2838', 57, 52],
+    ['rs:zombie_pirate:2839', 57, 52],
+    ['rs:zombie_pirate:2840', 57, 52],
+    ['rs:zombie_pirate:2841', 57, 52],
+    ['rs:zombie_pirate:2842', 57, 52],
+    ['rs:tarik', 21, 22],
+    ['rs:poltenip', 21, 22],
+    ['rs:radat', 21, 22],
 ];
 /** No block on their skeleton. */
-const NO_BLOCK = /^rs:monkey_zombie/;
+const NO_BLOCK = /^rs:(monkey_zombie|plague_frog)/;
 /** No sound of theirs has a name. */
 const SILENT = /^rs:(experiment:\d+|the_shaikahan|temple_guardian|fear_reaper:\d+|confusion_beast:\d+)$/;
 
@@ -187,8 +241,62 @@ describe("the members' monsters", () => {
             } = configOf(key).skills as Record<string, number>;
             return combatLevelOf({ hitpoints, attack, strength, defence, ranged, magic, prayer: 1 }) !== level;
         });
-        // The wiki's own: 100 hitpoints and defence 30 at level 25; 45 and 20s, Lost City 377's too, at level 30
-        expect(others.map(([key]) => key)).toEqual(['rs:experiment:1677', 'rs:experiment:1678', 'rs:temple_guardian']);
+        // The wiki's own: 100 hitpoints and defence 30 at level 25; 45 and 20s, Lost City 377's too, at level 30; the monk's
+        // magic 40, which he never uses; the Tyras guards one level over
+        expect(others.map(([key]) => key)).toEqual([
+            'rs:experiment:1677',
+            'rs:experiment:1678',
+            'rs:temple_guardian',
+            'rs:monk_of_zamorak:1046',
+            'rs:tyras_guard:1203',
+            'rs:tyras_guard:1204',
+        ]);
+    });
+});
+
+/** The OSRS wiki: "Dark beasts do not follow tolerance rules". */
+it('has the dark beast never get used to a player, and cast only where it cannot bite', () => {
+    const { combat } = configOf('rs:dark_beast');
+    expect([combat?.aggressive, combat?.ignores_tolerance]).toEqual([true, true]);
+    expect(combat?.attacks?.map(({ type, weight, max_hit }) => [type, weight, max_hit])).toEqual([
+        ['melee', 1, 17],
+        ['magic', 0, 8],
+    ]);
+});
+
+/** Shadows turn into their shades to fight (shades.plugin.ts). */
+describe("the shadows of Mort'ton", () => {
+    it.each([
+        ['loar', 40, 38],
+        ['phrin', 60, 56],
+        ['riyl', 80, 76],
+        ['asyn', 100, 90],
+        ['fiyr', 120, 110],
+    ])("%s: has its shade's hitpoints, picks fights, and none of its sequences", (kind, level, hitpoints) => {
+        const { cache, killable, skills, combat, animations, drop_table } = configOf(`rs:${kind}_shadow`);
+        expect([cache?.combat_level, killable, skills?.hitpoints, combat?.aggressive]).toEqual([level, true, hitpoints, true]);
+        expect(animations).toBeUndefined();
+        expect(drop_table).toBeUndefined();
+        expect(configOf(`rs:${kind}_shade`).drop_table?.map(({ itemKey }) => itemKey)).toEqual([`rs:${kind}_remains`]);
+    });
+});
+
+/** tip.it, October 2006. */
+describe('the Mourners', () => {
+    it.each(['rs:mourner', 'rs:mourner:2349', 'rs:mourner:2350', 'rs:mourner:2351'])('%s leaves bones for certain, not its outfit', key => {
+        const certain = configOf(key).drop_table?.filter(({ frequency }) => frequency === 'always');
+        expect(certain?.map(({ itemKey }) => itemKey)).toEqual(['rs:bones']);
+    });
+
+    it("has the hideout's leave the whole outfit", () => {
+        const left = configOf('rs:mourner:2373').drop_table?.map(({ itemKey }) => itemKey);
+        expect(left).toEqual(
+            expect.arrayContaining(
+                ['gas_mask', 'mourner_top', 'mourner_trousers:6067', 'mourner_gloves', 'mourner_boots', 'mourner_cloak'].map(
+                    name => `rs:${name}`,
+                ),
+            ),
+        );
     });
 });
 

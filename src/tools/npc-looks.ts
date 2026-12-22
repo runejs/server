@@ -8,11 +8,14 @@
  */
 export interface Looks {
     of: RegExp;
-    attack: string | number;
+    // Unset for one that never strikes as itself, as a shadow, which rises as a shade first
+    attack?: string | number;
     // None where the skeleton has no block of its own
     defend?: string | number;
-    death: string | number;
+    death?: string | number;
     sounds?: { attack?: string; defend?: string; death?: string };
+    // How far its blow reaches, where it is more than the tile beside it: a halberd's two
+    reach?: number;
 }
 
 const named = (stem: string) => ({ attack: `${stem}_attack`, defend: `${stem}_defend`, death: `${stem}_death` });
@@ -133,6 +136,120 @@ export const LOOKS: readonly Looks[] = [
     { of: /^rag_vulture$/, ...named('vulture_ground'), defend: 'vulture_ground_block', sounds: heard('vulture') },
     { of: /^battle_tortoise$/, ...named('battle_tortoise'), sounds: heard('gnome_tortoise') },
     { of: /^tbwt_beast$/, ...named('lion'), defend: 'lion_block' },
+    // Recorded, as people and as the werewolves they turn into (canifis-werewolves.plugin.ts)
+    {
+        of: /^canafis_(man|woman)\d$/,
+        attack: 'human_unarmedpunch',
+        defend: 'human_unarmed_def',
+        death: 'human_death',
+        sounds: heard('half_werewolf'),
+    },
+    { of: /^canafis_werewolf_/, ...named('werewolf'), defend: 'werewolf_block', sounds: heard('wolf') },
+    // Recorded; a shadow turns into its shade to fight (shades.plugin.ts), and has none of the shade's sequences on its own model
+    { of: /^shadeshadow_level\d$/, sounds: heard('shade') },
+    { of: /^shade_level\d$/, ...named('shade'), defend: 'shade_block', death: 'shade_sink', sounds: heard('shade') },
+    // Recorded, bare-handed; Ragnvald is the same man by his models
+    {
+        of: /^(viking_man4|misc_man_7)$/,
+        attack: 'human_unarmedpunch',
+        defend: 'human_unarmedblock',
+        death: 'human_death',
+        sounds: { attack: 'unarmed_punch', defend: 'human_hit', death: 'human_death' },
+    },
+    // By their weapons as the client draws them: the elves' and the hideout's Mourners' polearm, the Tyras guards' halberd,
+    // from two tiles (the OSRS wiki; tip.it, October 2006), and the staves of Nardah's guards
+    {
+        of: /^(regicide_darkelf2|mourner_hideout_guard)$/,
+        attack: 'human_spear_spike',
+        defend: 'human_spear_block',
+        death: 'human_death',
+        sounds: { attack: 'crystal_polearm', defend: 'elf_hit', death: 'elf_death' },
+        reach: 2,
+    },
+    {
+        of: /^regicide_tyras_(camp_)?guard$/,
+        attack: 'human_spear_spike',
+        defend: 'human_spear_block',
+        death: 'human_death',
+        sounds: { attack: 'halberd_swipe', defend: 'human_hit', death: 'human_death' },
+        reach: 2,
+    },
+    {
+        of: /^elid_mayor_guard_\d$/,
+        attack: 'human_staff_spike',
+        defend: 'human_staff_block',
+        death: 'human_death',
+        sounds: { attack: 'staff_stab', defend: 'human_hit', death: 'human_death' },
+    },
+    // Their shots are npc-combat-osrs.ts's
+    {
+        of: /^(regicide_darkelf|mourning_guard_range2?)$/,
+        attack: 'human_bow',
+        defend: 'human_unarmedblock',
+        death: 'human_death',
+        sounds: { attack: 'crystal_bow2', defend: 'elf_hit', death: 'elf_death' },
+    },
+    {
+        of: /^death_archer/,
+        attack: 'human_bow',
+        defend: 'human_unarmedblock',
+        death: 'human_death',
+        sounds: { attack: 'arrowlaunch2', defend: 'human_hit', death: 'human_death' },
+    },
+    {
+        of: /^mm_(monkey|ravine|posted)_archer$/,
+        attack: 'm_monkey_attack_bow',
+        defend: 'm_monkey_block_bow',
+        death: 'm_monkey_death',
+        sounds: { attack: 'arrowlaunch2', defend: 'monkey_hit', death: 'monkey_death' },
+    },
+    {
+        of: /^mm_padulah$/,
+        attack: 'm_monkey_attack_scimitar',
+        defend: 'm_monkey_block_scimitar',
+        death: 'm_monkey_death',
+        sounds: heard('monkey'),
+    },
+    // Recorded, bare-handed though the wiki has it cast as well: 14 attacks, not one spell
+    {
+        of: /^priestperilevilmonk3$/,
+        attack: 'human_unarmedpunch',
+        defend: 'human_unarmed_def',
+        death: 'human_death',
+        sounds: { attack: 'unarmed_punch', defend: 'human_hit', death: 'human_death' },
+    },
+    // Recorded sounds; OSRS has since made them their own blows, where the 435 has a person's
+    {
+        of: /^deal_zombie_pirates_/,
+        attack: 'human_unarmedpunch',
+        defend: 'human_unarmed_def',
+        death: 'human_death',
+        sounds: heard('zombie_pirate'),
+    },
+    {
+        of: /^barrows_skeleton_(un)?armed$/,
+        attack: 'human_unarmedpunch',
+        defend: 'human_unarmedblock',
+        death: 'human_death',
+        sounds: { attack: 'skeleton_attack', defend: 'skelly_hit', death: 'skeleton_death' },
+    },
+    {
+        of: /^swan_skeleton_training$/,
+        attack: 'human_caststrike',
+        defend: 'human_unarmed_def',
+        death: 'human_death',
+        sounds: { defend: 'skelly_hit', death: 'skeleton_death' },
+    },
+    {
+        of: /^roving_mossgiant$/,
+        ...named('giant_update_moss'),
+        sounds: { attack: 'moss_giant_attack', defend: 'giant_hit', death: 'giant_death' },
+    },
+    // Our cache's own three, by their frames (research's SLAYER-FAMILIES.md): OSRS remade it at the same numbers
+    { of: /^mourning_dark_beast$/, attack: 2733, defend: 2730, death: 2732, sounds: heard('dark_beast') },
+    // UNVERIFIED (CB-21): its blow. The five sequences on its skeleton are its stand, walk, swelling, swollen stand and death;
+    // the swelling is the only one a blow could be. A video of 2006-07 would settle it
+    { of: /^ics_little_plague_frog$/, attack: 'chompy_toad_inflate', death: 'chompy_toad_death', sounds: heard('toad') },
     // The models our other scorpions, spiders and snakes fight with
     { of: /^mm_jungle_scorpion$/, attack: 246, defend: 247, death: 248, sounds: heard('insect') },
     { of: /^mm_jungle_spider$/, attack: 143, defend: 144, death: 146, sounds: heard('insect') },

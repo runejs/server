@@ -183,6 +183,8 @@ interface CapturedNpc {
     always?: boolean;
     // The wiki row to take where several of its name and level differ, by its OSRS id: the one another source matches
     prefer_row?: string;
+    /** Set upon a player however long they have been about. */
+    ignores_tolerance?: boolean;
 }
 
 // A melee attack; `magic` for the magical melee of the slayer monsters, a blow rolled against magic defence
@@ -507,6 +509,73 @@ const CAPTURED: Record<string, CapturedNpc> = {
                 },
             },
         ],
+    },
+    // Lost City 377's iron arrow, at a bow's recorded flight (46+5 per tile)
+    archer: {
+        attacks: [
+            {
+                style: 'ranged',
+                attack_type: 'ranged',
+                animation: 426,
+                attack_range: 8,
+                projectile: {
+                    launch: 18,
+                    travel: 9,
+                    profile: { start_height: 40, end_height: 36, delay: 41, slope: 15, length: 5, offset: 11, step: 5, launch_height: 96 },
+                },
+            },
+        ],
+    },
+    // The crystal bow in their hands, by the cache's graphics for it. UNVERIFIED (CB-22): its flight is another bow's. A
+    // recording of one shooting would settle it
+    'elf warrior': {
+        attacks: [
+            {
+                style: 'ranged',
+                attack_type: 'ranged',
+                animation: 426,
+                attack_range: 8,
+                projectile: {
+                    launch: 250,
+                    travel: 249,
+                    profile: { start_height: 40, end_height: 36, delay: 41, slope: 15, length: 5, offset: 11, step: 5, launch_height: 96 },
+                },
+            },
+        ],
+    },
+    // UNVERIFIED (CB-22): which arrow, and its flight: an archer's iron one. A recording of one shooting would settle it
+    'monkey archer': {
+        attacks: [
+            {
+                style: 'ranged',
+                attack_type: 'ranged',
+                animation: 1394,
+                attack_range: 8,
+                projectile: {
+                    launch: 18,
+                    travel: 9,
+                    profile: { start_height: 40, end_height: 36, delay: 41, slope: 15, length: 5, offset: 11, step: 5, launch_height: 96 },
+                },
+            },
+        ],
+    },
+    'monk of zamorak': { attacks: [melee('crush', 422)] },
+    // The level 83 of Swan Song casts a Fire Strike's look and sometimes Vulnerability (the OSRS wiki)
+    // UNVERIFIED (CB-23): one Vulnerability to three strikes. Recordings would settle it
+    'skeleton mage': {
+        attacks: [
+            { style: 'magic', attack_type: 'magic', animation: 711, spell: 'rs:fire_strike', weight: 3, attack_range: 8 },
+            { style: 'magic', attack_type: 'magic', animation: 718, spell: 'rs:vulnerability', weight: 1, attack_range: 8 },
+        ],
+    },
+    // Glarial's Moss Guardian: a blow, and where it misses a magic one (moss-guardian.plugin.ts)
+    'moss giant': { attacks: [melee('crush', 4658)] },
+    // Both in 2006 (tip.it, 12 October; the RuneScape wiki, 2 September 2007), with the one blow its model has; its magic where it cannot bite
+    // (the OSRS wiki). UNVERIFIED (CB-24): the spell shows nothing in the air. A video of the old model would settle it
+    'dark beast': {
+        // "Always aggressive to the player regardless of how long they have stayed" (the OSRS wiki)
+        ignores_tolerance: true,
+        attacks: [melee('crush', 2733), { style: 'magic', attack_type: 'magic', animation: 2733, attack_range: 8, weight: 0 }],
     },
     // tzhaar_mej5 and mej7 (8 casts): 46+10 per tile. How often the staff strikes instead is not recorded
     // UNVERIFIED (CB-17): as often as the spell. Recordings of a city Mej fought hand to hand would settle it
@@ -1360,6 +1429,7 @@ export const importOsrsCombat = (
         }
         return {
             osrsId: String(osrsIds.get(name!)),
+            reach: looks.reach,
             looks: {
                 animations: pruned({
                     attack: idOf(sequences, looks.attack),
@@ -1413,11 +1483,11 @@ export const importOsrsCombat = (
         // By OSRS's spelling where our 2006 cache spells the name otherwise
         const ourName = (cache.name ?? '').toLowerCase();
         const sameName = (byName.get(OSRS_NAMES[ourName] ?? ourName) ?? []).filter(row => row.combat_level === cache.combat_level);
-        const exact = identity ? sameName.filter(row => row.id?.includes(identity.osrsId)) : [];
-        // The same creature under another name there (our Desert snake is a Snake)
-        const renamed = () =>
-            identity ? monsters.filter(row => row.id?.includes(identity.osrsId) && row.combat_level === cache.combat_level) : [];
-        const rows = exact.length > 0 ? exact : sameName.length > 0 ? sameName : renamed();
+        // The same creature by its id there, whatever it is called (our Desert snake is a Snake, Canifis's Men have names)
+        const exact = identity
+            ? monsters.filter(row => row.id?.includes(identity.osrsId) && row.combat_level === cache.combat_level && row.hitpoints)
+            : [];
+        const rows = exact.length > 0 ? exact : sameName;
         if (rows.length === 0) {
             report.unmatched.push(`${key} (${cache.name} ${cache.combat_level})`);
             return null;
@@ -1494,7 +1564,8 @@ export const importOsrsCombat = (
             combat: prune({
                 type: captured ? captured.attacks[0].style : 'melee',
                 attack_type: captured ? captured.attacks[0].attack_type : MELEE[meleeStyles[0]],
-                attack_range: captured ? Math.max(...captured.attacks.map(attack => attack.attack_range ?? 1)) : undefined,
+                ignores_tolerance: captured?.ignores_tolerance,
+                attack_range: captured ? Math.max(...captured.attacks.map(attack => attack.attack_range ?? 1)) : identity?.reach,
                 attacks: captured?.attacks.map(({ style, weight, ...attack }) =>
                     // The wiki's max hit for its style, over a spell's own where it gives one (a low dark wizard's
                     // Water Strike hits up to 2)

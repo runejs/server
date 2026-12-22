@@ -697,7 +697,50 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[25238, 10508], [8741, 6930], [61, 5652], [25238, 54317], [8078, 289], [4550, 3489]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 22,
+            "attack": 19,
+            "strength": 18,
+            "defence": 14,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 4,
+            "strength": 5
+        },
+        "defensive_stats": {
+            "stab": 18,
+            "slash": 25,
+            "crush": 19,
+            "magic": -4
+        },
+        "animations": {
+            "attack": 412,
+            "defend": 415,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 2562,
+                "defend": 513,
+                "death": 512
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Tarik (Nardah)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 21; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:poltenip": {
         "cache": {
@@ -714,7 +757,50 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[25238, 10508], [8741, 6930], [61, 5652], [25238, 54317], [8078, 289], [4550, 3489]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 22,
+            "attack": 19,
+            "strength": 18,
+            "defence": 14,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 4,
+            "strength": 5
+        },
+        "defensive_stats": {
+            "stab": 18,
+            "slash": 25,
+            "crush": 19,
+            "magic": -4
+        },
+        "animations": {
+            "attack": 412,
+            "defend": 415,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 2562,
+                "defend": 513,
+                "death": 512
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Poltenip\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 21; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:radat": {
         "cache": {
@@ -731,7 +817,50 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[25238, 10508], [8741, 6930], [61, 5652], [25238, 54317], [8078, 289], [4550, 3489]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 22,
+            "attack": 19,
+            "strength": 18,
+            "defence": 14,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 4,
+            "strength": 5
+        },
+        "defensive_stats": {
+            "stab": 18,
+            "slash": 25,
+            "crush": 19,
+            "magic": -4
+        },
+        "animations": {
+            "attack": 412,
+            "defend": 415,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 2562,
+                "defend": 513,
+                "death": 512
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Tarik (Nardah)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 21; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:shiratti_the_custodian": {
         "cache": {
