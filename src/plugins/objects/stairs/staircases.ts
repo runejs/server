@@ -22,8 +22,8 @@ export interface Staircase {
 }
 
 export const STAIRCASE_IDS = [
-    1722, 1723, 1725, 1726, 1738, 1739, 1734, 1740, 2316, 2616, 2617, 9584, 11498, 11499, 11511, 11724, 11725, 11729, 11731, 11732, 11733,
-    11734, 11735, 11736, 11737,
+    1722, 1723, 1725, 1726, 1738, 1739, 1734, 1740, 2316, 2616, 2617, 9470, 9471, 9582, 9584, 11498, 11499, 11511, 11724, 11725, 11729,
+    11731, 11732, 11733, 11734, 11735, 11736, 11737,
 ];
 
 /**
@@ -227,4 +227,13 @@ export const STAIRCASES: Staircase[] = [
     { id: 11737, at: [2971, 3371, 1], by: { dx: 0, dy: -4, dlevel: -1 }, where: 'Falador house' },
     { id: 11736, at: [3045, 3363, 0], by: { dx: 0, dy: 4, dlevel: 1 }, where: 'Falador house' },
     { id: 11737, at: [3045, 3364, 1], by: { dx: 0, dy: -4, dlevel: -1 }, where: 'Falador house' },
+    // Port Sarim's and the Crafting Guild's spirals up, whose ways down (9584) are above, and Rimmington's: OSRS's landings
+    // (the Shortest Path data)
+    { id: 9582, at: [3023, 3261, 0], to: [3025, 3261, 1], where: 'Port Sarim' },
+    { id: 9582, at: [3026, 3248, 0], to: [3026, 3247, 1], where: 'Port Sarim' },
+    // UNVERIFIED (CW-26): beside the top, as Port Sarim's of the same turn; OSRS's routes leave the guild's out. A recording
+    // of one climb would settle it
+    { id: 9582, at: [2931, 3282, 0], to: [2933, 3282, 1], where: 'Crafting Guild' },
+    { id: 9470, at: [2965, 3215, 0], to: [2968, 3215, 1], where: 'Rimmington' },
+    { id: 9471, at: [2966, 3215, 1], to: [2964, 3215, 0], where: 'Rimmington' },
 ];
