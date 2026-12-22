@@ -2,6 +2,7 @@ import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-intera
 import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import { Mood } from '@plugins/quests/mesanim';
+import { stallOwnerCatchesThief } from '@plugins/skills/thieving/stall-memory';
 import { takeItems } from '@plugins/travel/fare';
 
 /**
@@ -11,12 +12,16 @@ import { takeItems } from '@plugins/travel/fare';
  * Transcript:Silk merchant (rev 15284219, created 2023) matches but for "fine silk from far away"; research NS-37 found
  * "from Al-Kharid" in Lost City, 2009scape's older code and the RuneScape wiki's transcript, so that line is theirs.
  * The price agreed is paid for every piece of silk the player carries. Noted silk is not silk to him (the script counts
- * silk only); the transcript's lines for noted silk are not in any earlier source. The moods are the script's. Not
- * here: the owner's "You're the one who stole something from me!" after a theft, which needs thieving to remember it.
+ * silk only); the transcript's lines for noted silk are not in any earlier source. The moods are the script's. A
+ * player he remembers robbing his stall gets his alarm instead (silk_merchant.rs2's stall_owner_alert_guards, thieving's
+ * stall-memory).
  */
 const SILK = gameId('rs:silk');
 
 const talk: npcInteractionActionHandler = async ({ player, npc }) => {
+    if (await stallOwnerCatchesThief(player, npc)) {
+        return;
+    }
     const participants = [player, { npc, key: 'merchant' }];
     if (!player.inventory.has(SILK)) {
         await dialogue(participants, [merchant => [Mood.happy, `I buy silk. If you get any silk to sell bring it here.`]]);
