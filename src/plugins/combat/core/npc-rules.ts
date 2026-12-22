@@ -44,7 +44,8 @@ export const mayAttackNpc = (player: Player, npc: Npc): boolean => {
     // Single-way combat, the rule everywhere but the multi-way areas, judged where the NPC stands
     if (!inMultiwayArea(npc.position)) {
         if (underAttackBy(player).some(attacker => attacker !== npc)) {
-            player.sendMessage("I'm already under attack!");
+            // With a full stop, the 2006 form (recorded 460 times; the "!" was 2004's)
+            player.sendMessage("I'm already under attack.");
             return false;
         }
         if (underAttackBy(npc).some(attacker => attacker !== player)) {

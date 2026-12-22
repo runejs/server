@@ -21,6 +21,8 @@ export interface Prayer {
     drain: number;
     // Prayers of one group are exclusive: turning one on turns the others off
     group: string;
+    // Its own sound as it is turned on (plans/server/review/prayer.md PR-13..PR-36, Jagex's names)
+    sound: number;
     boost?: { skill: PrayerBoostSkill; multiplier: number };
     protects?: CombatType;
     effect?: 'rapid_restore' | 'rapid_heal' | 'protect_item' | 'retribution' | 'redemption' | 'smite';
@@ -120,9 +122,30 @@ const applyEffectTimers = (player: Player, prayer: Prayer): void => {
     }
 };
 
+/** `cancel_prayer`, `prayer_drain`, `prayer_recharge`, `prayer_boost` (plans/server/review/prayer.md PR-37, -41, -9, -11). */
+const CANCEL_SOUND = 2663;
+const DRAINED_SOUND = 2672;
+const RECHARGE_SOUND = 2674;
+const BOOST_SOUND = 2671;
+
+/**
+ * Groups a group also turns off, besides its own: an Eye prayer the Mystic, Strength and Attack ones; a Mystic prayer
+ * the Eye, Strength and Attack ones; a Strength or Attack prayer the Eye and Mystic ones (plans/server/review/prayer.md
+ * PR-14..17, PR-24/25, PR-32/33).
+ */
+const ALSO_EXCLUDES: Record<string, string[]> = {
+    ranged: ['magic', 'strength', 'attack'],
+    magic: ['ranged', 'strength', 'attack'],
+    strength: ['ranged', 'magic'],
+    attack: ['ranged', 'magic'],
+};
+const excludes = (prayer: Prayer, other: Prayer): boolean =>
+    other.key !== prayer.key && (other.group === prayer.group || (ALSO_EXCLUDES[prayer.group] ?? []).includes(other.group));
+
 /**
  * Turns a prayer off. Quiet: the tab and the head reflect it, nothing is said. The drain timer is cleared
- * with the last prayer; the counter keeps whatever it has run up.
+ * with the last prayer; the counter keeps whatever it has run up. A prayer the player clicks off makes the cancel
+ * sound (`togglePrayer`); one another turns off, or the drain ends, does not.
  */
 export const deactivatePrayer = (player: Player, prayer: Prayer): void => {
     const state = prayerStateOf(player);
@@ -183,6 +206,7 @@ export const takePrayerPoints = (player: Player, points: number): void => {
     player.skills.setLevel(Skill.PRAYER, left);
     player.outgoingPackets.updateSkill(Skill.PRAYER, left, player.skills.prayer.exp);
     if (left === 0) {
+        player.playSound(DRAINED_SOUND);
         player.sendMessage('You have run out of prayer points, you must recharge at an altar.');
         deactivateAllPrayers(player);
     }
@@ -209,11 +233,12 @@ export const activatePrayer = (player: Player, prayer: Prayer): boolean => {
 
     const state = prayerStateOf(player);
     for (const other of activePrayers(player)) {
-        if (other.group === prayer.group && other.key !== prayer.key) {
+        if (excludes(prayer, other)) {
             deactivatePrayer(player, other);
         }
     }
     state.active.add(prayer.key);
+    player.playSound(prayer.sound);
     showPrayer(player, prayer, true);
     showHeadIcon(player);
     applyEffectTimers(player, prayer);
@@ -227,6 +252,7 @@ export const activatePrayer = (player: Player, prayer: Prayer): boolean => {
 export const togglePrayer = (player: Player, prayer: Prayer): void => {
     if (isPraying(player, prayer.key)) {
         deactivatePrayer(player, prayer);
+        player.playSound(CANCEL_SOUND);
     } else {
         activatePrayer(player, prayer);
     }
@@ -242,8 +268,10 @@ export const prayAtAltar = (player: Player, animation: number, amount = player.s
         player.sendMessage('You already have full prayer points.');
         return;
     }
-    player.sendMessage(current >= player.skills.prayer.levelForExp ? 'You boost your prayer points.' : 'You recharge your prayer points.');
+    const boosting = current >= player.skills.prayer.levelForExp;
+    player.sendMessage(boosting ? 'You boost your prayer points.' : 'You recharge your prayer points.');
     player.playAnimation(animation);
+    player.playSound(boosting ? BOOST_SOUND : RECHARGE_SOUND);
     player.skills.setLevel(Skill.PRAYER, amount);
     player.outgoingPackets.updateSkill(Skill.PRAYER, amount, player.skills.prayer.exp);
 };
