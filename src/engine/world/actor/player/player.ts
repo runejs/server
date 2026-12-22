@@ -690,9 +690,6 @@ export class Player extends Actor {
                     logger.warn(`Player ${this.username} is in custom map area but has no custom map set.`);
                 }
             } else {
-                // The region is built around where the player stands now, which a move later in the tick than the
-                // one that asked for it may have changed: the client reads every tile against this one
-                this.lastMapRegionUpdatePosition = this.position;
                 this.outgoingPackets.updateCurrentMapChunk();
             }
         }
@@ -1032,7 +1029,6 @@ export class Player extends Actor {
         // not cancel one an earlier move this tick asked for
         if (updateRegion) {
             this.updateFlags.mapRegionUpdateRequired = true;
-            this.lastMapRegionUpdatePosition = newPosition;
         }
 
         const oldChunk = activeWorld.chunkManager.getChunkForWorldPosition(originalPosition);
