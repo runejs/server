@@ -278,7 +278,9 @@ export interface NpcCombatServerConfig {
     loses_interest_beyond?: number;
     // Ticks to each hitpoint it heals; every NPC's 100 when unset
     regeneration_ticks?: number;
-    // The share of the usual combat experience it gives, 0 to 1: a quarter for the Abyss's creatures
+    // The share of the usual combat experience it gives, 0 to 1: a quarter for the Abyss's creatures, and for the random events' guardians.
+    // UNVERIFIED (SV-6): the guardians' quarter is Lost City 377's; the OSRS wiki has a fortieth for some and all of it for
+    // the watchman. A film of 2005-07 with the experience in view would settle it.
     experience_share?: number;
 }
 

@@ -20243,7 +20243,8 @@
             "type": "melee",
             "attack_type": "crush",
             "max_range": 5,
-            "sounds": {}
+            "sounds": {},
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -20384,7 +20385,8 @@
             "type": "melee",
             "attack_type": "crush",
             "max_range": 5,
-            "sounds": {}
+            "sounds": {},
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -20525,7 +20527,8 @@
             "type": "melee",
             "attack_type": "crush",
             "max_range": 5,
-            "sounds": {}
+            "sounds": {},
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -20666,7 +20669,8 @@
             "type": "melee",
             "attack_type": "crush",
             "max_range": 5,
-            "sounds": {}
+            "sounds": {},
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -20807,7 +20811,8 @@
             "type": "melee",
             "attack_type": "crush",
             "max_range": 5,
-            "sounds": {}
+            "sounds": {},
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -20948,7 +20953,8 @@
             "type": "melee",
             "attack_type": "crush",
             "max_range": 5,
-            "sounds": {}
+            "sounds": {},
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -21318,7 +21324,8 @@
             "sounds": {
                 "attack": 2321,
                 "death": 512
-            }
+            },
+            "experience_share": 0.25
         }
     },
     "rs:genie": {
@@ -21754,7 +21761,8 @@
                 "attack": 918,
                 "defend": 923,
                 "death": 922
-            }
+            },
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -21806,7 +21814,8 @@
                 "attack": 918,
                 "defend": 923,
                 "death": 922
-            }
+            },
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -21858,7 +21867,8 @@
                 "attack": 918,
                 "defend": 923,
                 "death": 922
-            }
+            },
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -21910,7 +21920,8 @@
                 "attack": 918,
                 "defend": 923,
                 "death": 922
-            }
+            },
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -21962,7 +21973,8 @@
                 "attack": 918,
                 "defend": 923,
                 "death": 922
-            }
+            },
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -22014,7 +22026,8 @@
                 "attack": 918,
                 "defend": 923,
                 "death": 922
-            }
+            },
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -22067,7 +22080,8 @@
                 "attack": 436,
                 "defend": 439,
                 "death": 438
-            }
+            },
+            "experience_share": 0.25
         }
     },
     "rs:shade:426": {
@@ -22113,7 +22127,8 @@
                 "attack": 436,
                 "defend": 439,
                 "death": 438
-            }
+            },
+            "experience_share": 0.25
         }
     },
     "rs:shade:427": {
@@ -22159,7 +22174,8 @@
                 "attack": 436,
                 "defend": 439,
                 "death": 438
-            }
+            },
+            "experience_share": 0.25
         }
     },
     "rs:shade:428": {
@@ -22205,7 +22221,8 @@
                 "attack": 436,
                 "defend": 439,
                 "death": 438
-            }
+            },
+            "experience_share": 0.25
         }
     },
     "rs:shade:429": {
@@ -22251,7 +22268,8 @@
                 "attack": 436,
                 "defend": 439,
                 "death": 438
-            }
+            },
+            "experience_share": 0.25
         }
     },
     "rs:shade:430": {
@@ -22297,7 +22315,8 @@
                 "attack": 436,
                 "defend": 439,
                 "death": 438
-            }
+            },
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -22359,7 +22378,8 @@
                 "attack": 2508,
                 "defend": 516,
                 "death": 512
-            }
+            },
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -22413,7 +22433,8 @@
                 "attack": 2508,
                 "defend": 516,
                 "death": 512
-            }
+            },
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -22467,7 +22488,8 @@
                 "attack": 2508,
                 "defend": 516,
                 "death": 512
-            }
+            },
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -22521,7 +22543,8 @@
                 "attack": 2508,
                 "defend": 516,
                 "death": 512
-            }
+            },
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -22575,7 +22598,8 @@
                 "attack": 2508,
                 "defend": 516,
                 "death": 512
-            }
+            },
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -22629,7 +22653,8 @@
                 "attack": 2508,
                 "defend": 516,
                 "death": 512
-            }
+            },
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -22694,7 +22719,8 @@
             "type": "melee",
             "attack_type": "crush",
             "max_range": 5,
-            "sounds": {}
+            "sounds": {},
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -23008,7 +23034,8 @@
             "type": "melee",
             "attack_type": "crush",
             "max_range": 5,
-            "sounds": {}
+            "sounds": {},
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -23322,7 +23349,8 @@
             "type": "melee",
             "attack_type": "crush",
             "max_range": 5,
-            "sounds": {}
+            "sounds": {},
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -23636,7 +23664,8 @@
             "type": "melee",
             "attack_type": "crush",
             "max_range": 5,
-            "sounds": {}
+            "sounds": {},
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -23950,7 +23979,8 @@
             "type": "melee",
             "attack_type": "crush",
             "max_range": 5,
-            "sounds": {}
+            "sounds": {},
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -24264,7 +24294,8 @@
             "type": "melee",
             "attack_type": "crush",
             "max_range": 5,
-            "sounds": {}
+            "sounds": {},
+            "experience_share": 0.25
         },
         "drop_table": [
             {

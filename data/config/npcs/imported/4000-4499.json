@@ -16371,7 +16371,8 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -16692,7 +16693,8 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -17013,7 +17015,8 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -17334,7 +17337,8 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -17655,7 +17659,8 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -17976,7 +17981,8 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "experience_share": 0.25
         },
         "drop_table": [
             {
