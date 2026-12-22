@@ -1,20 +1,22 @@
 import type { ItemOnObjectAction } from '@engine/action/pipe/item-on-object.action';
-import { furnacesToUse } from '@plugins/skills/smithing/furnaces';
 import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import type { Player } from '@engine/world/actor/player/player';
-import { QueueType } from '@engine/world/actor/tick-queue';
+import { furnacesToUse } from '@plugins/skills/smithing/furnaces';
 import { take } from 'rxjs/operators';
 import * as data from '../../../../data/config/crafting.json';
+import { makeInBatches } from './batch';
 
 /**
  * Gold jewellery at a furnace (data/config/crafting.json, from Lost City 377, on the 435's own screen 446): a gold bar
  * on a furnace opens the screen, a row of seven for each mould held (gold, then sapphire to onyx, each shown when its
- * gem is held), and a link makes X, ten, five or one, three ticks at the furnace each. A silver bar opens the silver
- * casting screen (438): symbols, sickle, lightning rod, tiara, silvthrill rod, demonic sigil and bolts, by mould.
- * Unrecorded: the furnace's animation and sound on the tick of the choice and the piece three ticks later are Lost
- * City 377's jewellery.rs2 (`anim`, `sound_synth`, then `p_delay(2)`, three ticks on from the tick it runs in).
+ * gem is held), and a link makes X, ten, five or one. A silver bar opens the silver casting screen (438): symbols, sickle,
+ * lightning rod, tiara, silvthrill rod, demonic sigil and bolts, by mould.
+ *
+ * Both go at the rhythm of Crafting's other batches: the furnace's animation and sound on the tick of the choice, again two
+ * ticks on, then every three (OSRS: gold cap1150 t17598 and twelve more, silver cap1846 t8851). A piece comes with each
+ * from the second on, as the wheel's and the needle's do. Lost City 377 has the first at three (`p_delay(2)`).
  */
 
 const screen = data.jewellery;
@@ -52,9 +54,17 @@ const askHowMany = (player: Player): Promise<number> =>
         player.outgoingPackets.showNumberInputDialogue();
     });
 
+const atFurnace = (player: Player): void => {
+    player.playAnimation(data.animations.oven);
+    player.playSound(data.sounds.furnace);
+};
+
+const canCast = (player: Player, row: Row, piece: Piece): boolean =>
+    holds(player, row.mould) && holds(player, piece.gem) && player.inventory.has(gameId('rs:gold_bar'));
+
 /** One piece: a gold bar and its gem into it, or false when the bar, the gem or the mould has run out. */
 const castOnce = (player: Player, row: Row, piece: Piece): boolean => {
-    if (!holds(player, row.mould) || !holds(player, piece.gem) || !player.inventory.has(gameId('rs:gold_bar'))) {
+    if (!canCast(player, row, piece)) {
         return false;
     }
     player.removeFirstItem(gameId('rs:gold_bar'));
@@ -91,18 +101,11 @@ const pickPiece = async ({ player, childId }: { player: Player; childId: number 
     } catch {
         return;
     }
-    for (let made = 0; made < amount; made++) {
-        player.playAnimation(data.animations.oven);
-        player.playSound(data.sounds.furnace);
-        try {
-            await player.tickQueue.requestTicks({ ticks: screen.ticks, type: QueueType.WEAK });
-        } catch {
-            return;
-        }
-        if (!castOnce(player, row, piece)) {
-            return;
-        }
-    }
+    await makeInBatches(player, amount, {
+        ready: () => canCast(player, row, piece),
+        start: () => atFurnace(player),
+        make: () => castOnce(player, row, piece),
+    });
 };
 
 const silver = data.silver;
@@ -129,8 +132,11 @@ const openSilver = ({ player }: ItemOnObjectAction): void => {
     player.interfaceState.openWidget(silver.screen, { slot: 'screen' });
 };
 
+const canCastSilver = (player: Player, piece: SilverPiece): boolean =>
+    holds(player, piece.mould) && player.inventory.has(gameId('rs:silver_bar')) && holdsRest(player, piece);
+
 const castSilver = (player: Player, piece: SilverPiece): boolean => {
-    if (!holds(player, piece.mould) || !player.inventory.has(gameId('rs:silver_bar')) || !holdsRest(player, piece)) {
+    if (!canCastSilver(player, piece)) {
         return false;
     }
     ['rs:silver_bar', ...(piece.with ?? [])].forEach(key => player.removeFirstItem(gameId(key)));
@@ -166,18 +172,11 @@ const pickSilver = async ({ player, childId }: { player: Player; childId: number
     } catch {
         return;
     }
-    for (let made = 0; made < amount; made++) {
-        player.playAnimation(data.animations.oven);
-        player.playSound(data.sounds.furnace);
-        try {
-            await player.tickQueue.requestTicks({ ticks: silver.ticks, type: QueueType.WEAK });
-        } catch {
-            return;
-        }
-        if (!castSilver(player, piece)) {
-            return;
-        }
-    }
+    await makeInBatches(player, amount, {
+        ready: () => canCastSilver(player, piece),
+        start: () => atFurnace(player),
+        make: () => castSilver(player, piece),
+    });
 };
 
 const silverLinks = silver.items.flatMap((_, index) => [0, 1, 2, 3].map(offset => silver.links.first + index * silver.links.step + offset));
