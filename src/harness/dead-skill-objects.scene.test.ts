@@ -98,6 +98,8 @@ describe('skill objects that did nothing', () => {
 
     it("a pottery oven's Fire asks what to fire", async () => {
         pack('rs:unfired_pot');
+        // An oven is used from its east side only, two tiles long as it lies
+        at.x = AT.x - 1;
         await click(11601, 'Fire', 1);
         const asked = async () => (await player.look(0)).interfaces.chatbox === 306;
         for (let tick = 0; tick < 10 && !(await asked()); tick++) {
