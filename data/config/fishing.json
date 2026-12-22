@@ -119,6 +119,21 @@
             "low": 10,
             "high": 80,
             "message": "You catch a slimy swamp eel."
+        },
+        "rs:raw_cave_eel": {
+            "___unverified": "UNVERIFIED (FI-1): level 38 and 80 XP are the OSRS wiki's, with no change logged; the RS wiki of 2006 has level 36. The rates are the OSRS wiki's curve. A fishing guide or calculator of late 2006 would settle it.",
+            "level": 38,
+            "xp": 80,
+            "low": 10,
+            "high": 80,
+            "message": "You catch a cave eel."
+        },
+        "rs:frog_spawn": {
+            "___unverified": "UNVERIFIED (FI-3): no line on a catch, as no source has it. A 2005-07 video of frog spawn being netted would settle it.",
+            "level": 33,
+            "xp": 75,
+            "low": 16,
+            "high": 96
         }
     },
     "tools": {
@@ -492,6 +507,45 @@
             "firstRoll": 4,
             "period": 5,
             "animation": 623
+        },
+        "swamp_cave_bait": {
+            "___unverified": "UNVERIFIED (FI-2): the caves' slimy eels give Mort Myre's 65 XP, as the RS wiki of 2006 has one figure for both; OSRS gives 80 here. The cast is the other bait spots'.",
+            "tool": "rs:fishing_rod",
+            "level": 28,
+            "tooLow": "You need at least 28 Fishing to bait these fish.",
+            "fish": ["rs:raw_slimy_eel", "rs:raw_cave_eel"],
+            "start": [
+                {
+                    "at": 1,
+                    "message": "You cast out your line...",
+                    "animation": 622
+                },
+                {
+                    "at": 2,
+                    "message": "You attempt to catch a fish.",
+                    "sound": "rs:sound/fishing_cast"
+                }
+            ],
+            "firstRoll": 4,
+            "period": 5,
+            "animation": 623
+        },
+        "swamp_cave_net": {
+            "tool": "rs:small_fishing_net",
+            "level": 33,
+            "tooLow": "You need at least 33 Fishing to catch these fish.",
+            "fish": ["rs:frog_spawn"],
+            "start": [
+                {
+                    "at": 1,
+                    "message": "You cast out your net...",
+                    "animation": 621,
+                    "sound": "rs:sound/net"
+                }
+            ],
+            "firstRoll": 4,
+            "period": 6,
+            "animation": 621
         }
     },
     "moves": {
@@ -1103,6 +1157,32 @@
             },
             "items": {
                 "rs:fishing_rod": "mort_myre_bait"
+            },
+            "moves": ""
+        },
+        {
+            "kind": "swamp_cave",
+            "npc": "rs:fishing_spot:2067",
+            "options": {
+                "net": "swamp_cave_net",
+                "bait": "swamp_cave_bait"
+            },
+            "items": {
+                "rs:small_fishing_net": "swamp_cave_net",
+                "rs:fishing_rod": "swamp_cave_bait"
+            },
+            "moves": ""
+        },
+        {
+            "kind": "swamp_cave",
+            "npc": "rs:fishing_spot:2068",
+            "options": {
+                "net": "swamp_cave_net",
+                "bait": "swamp_cave_bait"
+            },
+            "items": {
+                "rs:small_fishing_net": "swamp_cave_net",
+                "rs:fishing_rod": "swamp_cave_bait"
             },
             "moves": ""
         }
