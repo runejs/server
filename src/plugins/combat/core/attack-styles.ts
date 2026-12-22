@@ -116,6 +116,29 @@ export const attackAnimationFor = (player: Player, style: AttackStyle): number =
     return animations.attack[style.animation] ?? Object.values(animations.attack)[0] ?? UNARMED_ANIMATIONS.attack.punch;
 };
 
+/** Each casting animation by the one a player with a staff in hand has in its place (the cache pairs them by name). */
+const STAFF_CASTS: Record<number, number> = {
+    710: 1161, // human_castentangle
+    711: 1162, // human_caststrike
+    716: 1163, // human_castconfuse
+    717: 1164, // human_castweaken
+    718: 1165, // human_castcurse
+    724: 1166, // human_castcrumbleundead
+    727: 1167, // human_castwave
+    728: 1168, // human_castenfeeble
+    729: 1169, // human_caststun
+    1819: 1820, // human_casting_tele_block
+};
+
+/**
+ * The animation a spell is cast with: with a staff that has the Spell styles in hand, the staff's form of it. Of the
+ * recorded strikes and waves whose caster's weapon is known, 7,144 have the staff's form, all with a staff, a wand or a
+ * trident, and 278 the empty-handed one, none with a staff but the Dramen staff (134), which is on the hammer's tab. The
+ * other spells follow by the names.
+ */
+export const castAnimationFor = (player: Player, animation: number): number =>
+    (weaponStyleOf(player) === 'magical_staff' ? STAFF_CASTS[animation] : undefined) ?? animation;
+
 /** A shield blocks with the shield block, a defender with the parry (live captures of OSRS; neither is in 2004scape). */
 const SHIELD_BLOCK = 1156;
 const DEFENDER_BLOCK = 4177;

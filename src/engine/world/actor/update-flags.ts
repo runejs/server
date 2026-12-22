@@ -105,9 +105,8 @@ export class UpdateFlags {
     }
 
     /**
-     * Records a hit to show this tick. The client draws two splats on a player and one on an NPC, so the
-     * player sync sends both slots and the NPC sync only the first; a caller that gets `null` back, or
-     * `'second'` for an NPC, has a splat to show on a later tick.
+     * Records a hit to show this tick. The client draws two splats on a player or an NPC, and the syncs send both; a
+     * caller that gets `null` back has a splat to show on a later tick.
      *
      * @returns The slot the hit took, or `null` when both are taken this tick.
      */

@@ -21,8 +21,9 @@ export const CYCLES_PER_TICK = 30;
 
 /**
  * Spells whose projectile flies otherwise, as their magic.dbtable rows have it: the other curses and Iban Blast leave
- * lower, the binding spells come down to the ground, Crumble Undead flies low and slow. Spells 2004scape does not
- * have (the Ancient Magicks, Magic Dart) fly as a strike does.
+ * lower, the binding spells come down to the ground, Crumble Undead flies low and slow. The Ancient Magicks (2005, not in
+ * 2004scape) fly in a strike's time and curve in the recordings, the ice, blood and shadow spells down to the ground.
+ * Blood Rush's own flight is not recorded, nor Magic Dart's, which flies as a strike does.
  */
 const SPELL_PROFILES: Record<string, ProjectileProfile> = {
     'rs:confuse': { ...SPELL, startHeight: 36 },
@@ -35,6 +36,12 @@ const SPELL_PROFILES: Record<string, ProjectileProfile> = {
     'rs:snare': { ...SPELL, startHeight: 45, endHeight: 0 },
     'rs:entangle': { ...SPELL, startHeight: 45, endHeight: 0 },
     'rs:crumble_undead': { startHeight: 31, endHeight: 31, delay: 46, slope: 16, length: 0, offset: 64, step: 5 },
+    ...Object.fromEntries(
+        ['ice_rush', 'ice_burst', 'ice_barrage', 'blood_rush', 'blood_blitz', 'shadow_rush', 'shadow_blitz'].map(spell => [
+            `rs:${spell}`,
+            { ...SPELL, endHeight: 0 },
+        ]),
+    ),
     // Tele Block (2005, not in 2004scape), from five live OSRS casts: the same 85 cycles at one, five and six tiles
     'rs:tele_block': { startHeight: 43, endHeight: 31, delay: 46, slope: 16, length: 39, offset: 64, step: 0 },
 };
@@ -89,6 +96,15 @@ export const flightCycles = (profile: ProjectileProfile, distance: number): numb
  * The ticks until a hit carried by a projectile lands: the whole ticks of its flight, as 2004scape queues it.
  */
 export const flightTicks = (cycles: number): number => Math.floor(cycles / CYCLES_PER_TICK);
+
+/**
+ * The tick a player's arrow, bolt or thrown weapon lands: a tick after its flight's whole ticks, OSRS's processing tick,
+ * as a player's spell does. Recorded (plans/server/review/combat-hits.md HQ-5/HQ-6, 226 + 240 shots): arrows and bolts
+ * at +(2 + ⌊(3 + d) / 6⌋), thrown weapons at +(2 + ⌊d / 6⌋), which the flights here give with the extra tick.
+ */
+export const PLAYER_RANGED_EXTRA_TICKS = 1;
+export const playerShotTicks = (profile: ProjectileProfile, distance: number): number =>
+    flightTicks(flightCycles(profile, distance)) + PLAYER_RANGED_EXTRA_TICKS;
 
 /**
  * Shows every player in view a projectile flying from the attacker's origin to the target as the profile says,

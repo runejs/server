@@ -103,6 +103,9 @@ export class NpcSyncTask extends SyncTask<void> {
         if (updateFlags.damage !== null) {
             mask |= 0x1;
         }
+        if (updateFlags.secondaryDamage !== null) {
+            mask |= 0x2;
+        }
         if (updateFlags.appearanceUpdateRequired) {
             mask |= 0x80;
         }
@@ -166,6 +169,11 @@ export class NpcSyncTask extends SyncTask<void> {
                 updateMaskData.put(worldIndex, 'SHORT');
             }
 
+            putWorldIndex();
+        }
+
+        if (updateFlags.secondaryDamage !== null) {
+            putHit(updateMaskData, updateFlags.secondaryDamage);
             putWorldIndex();
         }
 
