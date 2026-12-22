@@ -118,16 +118,10 @@ describe("a ring of dueling's last charge, rubbed for the Duel Arena", () => {
     });
 });
 
-/** Each says what it has left as the player lands: the ring's words are on film, the necklace's number as a word marked (TJ-4). */
+/** Each says what it has left as the player lands: the ring in small letters and the necklace in capitals, both on film (TJ-4). */
 describe.each([
     ['a ring of dueling', 'rs:ring_of_dueling_7', 'Castle Wars', 'rs:ring_of_dueling_6', 'Your ring of dueling has 6 uses left.'],
-    [
-        'a games necklace',
-        'rs:games_necklace_8',
-        'Burthorpe Games Rooms.',
-        'rs:games_necklace_7',
-        'Your games necklace has seven uses left.',
-    ],
+    ['a games necklace', 'rs:games_necklace_8', 'Burthorpe Games Rooms.', 'rs:games_necklace_7', 'Your Games Necklace has 7 uses left.'],
 ])('%s with charges to spare', (_, jewel, place, left, line) => {
     let scene: Scene;
     let rubbed: Rubbed;
