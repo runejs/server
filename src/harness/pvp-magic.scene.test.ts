@@ -96,7 +96,8 @@ describe('an ice spell cast on another player in the Wilderness', () => {
         scene = await Scene.create({ seed: 49 });
         scene.placePlayer({
             at: FIRST,
-            skills: { magic: 99 },
+            // As strong as the other: this far south only a level or two may lie between them
+            skills: { magic: 99, hitpoints: 99 },
             inventory: [WATER_RUNE, DEATH_RUNE, CHAOS_RUNE].map(itemId => ({ itemId, amount: RUNES })),
         });
         scene.placeSecondPlayer({ at: SECOND, skills: { magic: 99, hitpoints: 99 }, settings: { autoRetaliateEnabled: false } });
