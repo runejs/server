@@ -1,4 +1,5 @@
-import { openBankInterface, openPinSettings } from '@plugins/objects/bank/bank.plugin';
+import { openPinSettings } from '@plugins/objects/bank/bank-pin-screens';
+import { openBankInterface } from '@plugins/objects/bank/bank.plugin';
 import { Mood } from '@plugins/quests/mesanim';
 import { type Talk, goodbye, player, tutor } from './talk';
 
@@ -116,8 +117,9 @@ export const bankerTutor: Topic = async talk => {
     ]);
     if (topic === 'use') {
         await howToUse(talk);
+    } else if (topic === 'bank') {
+        openBankInterface({ player: talk.player } as Parameters<typeof openBankInterface>[0]);
     } else {
-        const open = topic === 'bank' ? openBankInterface : openPinSettings;
-        open({ player: talk.player } as Parameters<typeof open>[0]);
+        openPinSettings(talk.player);
     }
 };
