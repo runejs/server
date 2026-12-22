@@ -91,6 +91,10 @@ describe('binding runes at an altar', () => {
         const target = await altar();
         await player.click(target.ref, 'Craft-rune');
         await time.advance(5);
+        const shown = Object.values((await player.interfaces()).widgets).flat().filter(w => w?.visible && w.text).map(w => w!.text);
+        expect(shown.join(' ')).toContain('You need a Runecrafting level of at least 2 to craft Mind rune.');
+        self().interfaceState.closeAllSlots();
+        await time.advance(1);
         expect(count('rs:mind_rune')).toBe(0);
         expect(count('rs:rune_essence')).toBe(1);
         // At level 2 the same click binds it
