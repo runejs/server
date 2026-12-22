@@ -10,6 +10,9 @@ import { clickInView } from './util/click-in-view';
 const NET = 303;
 const FISHING_ROD = 307;
 const BAIT = 313;
+const SLIMY_EEL = 3379;
+const CAVE_EEL = 5001;
+const FROG_SPAWN = 5004;
 const LOBSTER_POT = 301;
 const HARPOON = 311;
 const SHRIMPS = 317;
@@ -112,6 +115,8 @@ describe('fishing', () => {
         // Likewise a karambwan spot and a Mort Myre eel spot, by the same water
         await scene.spawnNpc('rs:fishing_spot:1176', { x: 2996, y: 3155 }, 'SOUTH');
         await scene.spawnNpc('rs:fishing_spot:1236', { x: 2996, y: 3156 }, 'SOUTH');
+        // And one of the Lumbridge Swamp Caves
+        await scene.spawnNpc('rs:fishing_spot:2067', { x: 2996, y: 3158 }, 'SOUTH');
         await scene.spawnNpc('rs:master_fisher', { x: 2990, y: 3176 }, 'SOUTH');
         // A Lava Maze lava loc on open ground, where the test can stand by it
         scene.spawnObject({ id: 2630, at: { x: 3219, y: 3219 } });
@@ -274,6 +279,33 @@ describe('fishing', () => {
         await until(() => count(3379) >= 1, 120);
         expect(count(3379)).toBeGreaterThanOrEqual(1);
         expect(await chat()).toContain('You catch a slimy swamp eel.');
+    });
+
+    it('nets frog spawn and baits both eels at a Lumbridge Swamp Caves spot', async () => {
+        const { fishing } = self().skills;
+        self().skills.setLevel('fishing', 33);
+        give(303);
+        await put(2998, 3158);
+        const before = fishing.exp;
+        await fishAt(2067, 'Net');
+        await until(() => count(FROG_SPAWN) >= 1, 200);
+        expect(count(FROG_SPAWN)).toBe(1);
+        expect(fishing.exp - before).toBeCloseTo(75);
+
+        // Under 38 only the slimy eel bites
+        self().skills.setLevel('fishing', 37);
+        give(FISHING_ROD, BAIT);
+        self().inventory.set(self().inventory.findIndex(BAIT), { itemId: BAIT, amount: 50 });
+        await fishAt(2067, 'Bait');
+        await until(() => count(SLIMY_EEL) >= 2, 200);
+        expect(count(SLIMY_EEL)).toBeGreaterThanOrEqual(2);
+        expect(count(CAVE_EEL)).toBe(0);
+
+        // At 38 both do
+        self().skills.setLevel('fishing', 38);
+        await until(() => count(CAVE_EEL) >= 1, 200);
+        expect(count(CAVE_EEL)).toBe(1);
+        expect(await chat()).toContain('You catch a cave eel.');
     });
 
     it("baits lava eels at the lava loc, as at Taverley's spot", async () => {
