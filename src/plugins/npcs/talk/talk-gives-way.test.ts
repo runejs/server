@@ -40,6 +40,10 @@ describe('ordinary talk', () => {
         expect(inTheWay.map(({ who }) => who)).toEqual([]);
     });
 
+    it('answers Talk-to, and not whatever else is clicked', () => {
+        expect(hooks.filter(({ hook }) => hook.options === undefined).map(({ who }) => who)).toEqual([]);
+    });
+
     it('is walked to, not called across the room', () => {
         expect(hooks.filter(({ hook }) => !hook.walkTo).map(({ who }) => who)).toEqual([]);
     });
