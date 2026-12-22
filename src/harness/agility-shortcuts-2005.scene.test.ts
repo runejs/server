@@ -1,3 +1,4 @@
+import { SeededRandomSource } from '@engine/util/rng';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { shortcutUser } from './util/use-shortcut';
@@ -55,12 +56,16 @@ describe('the 2005 and 2006 agility shortcuts', () => {
         expect(await shortcut([2872, 3671], 9303, [2871, 3671], 'Climb', [2869, 3671])).toBeCloseTo(8);
     });
 
-    it("crosses Brimhaven dungeon's stepping stones", async () => {
+    it("crosses Brimhaven dungeon's stepping stones, and back", async () => {
         expect(await shortcut([2649, 9562], 5110, [2649, 9561], 'Jump-from', [2647, 9557])).toBeCloseTo(7.5);
+        expect(await shortcut([2647, 9557], 5111, [2647, 9558], 'Jump-from', [2649, 9562])).toBeCloseTo(7.5);
     });
 
     it("walks East Ardougne's log", async () => {
-        expect(await shortcut([2598, 3336], 9328, [2599, 3336], 'Walk-across', [2602, 3336])).toBeCloseTo(4);
+        // This can be fallen off: the lowest roll keeps the player on their feet
+        const roll = jest.spyOn(SeededRandomSource.prototype, 'next').mockReturnValue(0);
+        const paid = await shortcut([2598, 3336], 9328, [2599, 3336], 'Walk-across', [2602, 3336]).finally(() => roll.mockRestore());
+        expect(paid).toBeCloseTo(4);
         // log_balance with each tick's two tiles, as recorded
         expect(seen.sounds.filter(id => id === 2470)).toHaveLength(2);
     });
@@ -163,7 +168,10 @@ describe('the 2005 and 2006 agility shortcuts', () => {
 
     it("climbs over Cairn Isle's rock slide", async () => {
         // XP as the slide ends (recorded; Lost City's 1)
-        expect(await shortcut([2795, 2979], 2231, [2794, 2979], 'Climb', [2791, 2979])).toBeCloseTo(1);
+        // This can be fallen off: the lowest roll keeps the player on their feet
+        const roll = jest.spyOn(SeededRandomSource.prototype, 'next').mockReturnValue(0);
+        const paid = await shortcut([2795, 2979], 2231, [2794, 2979], 'Climb', [2791, 2979]).finally(() => roll.mockRestore());
+        expect(paid).toBeCloseTo(1);
     });
 
     it("squeezes through the Salve's north railing", async () => {

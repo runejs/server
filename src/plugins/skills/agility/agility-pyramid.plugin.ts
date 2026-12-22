@@ -10,9 +10,9 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { scriptedStance } from '@engine/world/actor/player/sync/stance';
 import { Position } from '@engine/world/position';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import * as data from '../../../../data/config/agility/agility-pyramid.json';
 import { Glide, LOG_BALANCE, Sound, onObstacle, pDelay, tick, walkOverTo } from './obstacles';
-import { giveOrDrop } from '@plugins/items/give-or-drop';
 
 /**
  * The Agility Pyramid (30, released 16 January 2006), as OSRS was recorded running a lap (rune-js-research,

@@ -128,11 +128,19 @@ describe('the Barbarian Outpost agility course', () => {
     it('swings over the pit', async () => {
         // The camera sees only a few tiles south: walk up to the rope first
         await walkTo(2551, 3555);
+        const footing = jest.spyOn(obstacles, 'keepsFooting');
         expect(await obstacle(2282, { x: 2551, y: 3550 }, 'Swing-on', [2551, 3549])).toBeCloseTo(22);
+        // Jagex's odds, by the OSRS wiki's chart
+        expect(footing).toHaveBeenCalledWith(self(), 200, 280);
+        footing.mockRestore();
     });
 
     it('walks the log over the water', async () => {
+        const footing = jest.spyOn(obstacles, 'keepsFooting');
         expect(await obstacle(2294, { x: 2550, y: 3546 }, 'Walk-across', [2541, 3546])).toBeCloseTo(13.7);
+        // Jagex's odds, by the OSRS wiki's chart
+        expect(footing).toHaveBeenCalledWith(self(), 180, 260);
+        footing.mockRestore();
     });
 
     it('climbs the net up to the ledge', async () => {
@@ -140,7 +148,11 @@ describe('the Barbarian Outpost agility course', () => {
     });
 
     it('edges along the ledge', async () => {
+        const footing = jest.spyOn(obstacles, 'keepsFooting');
         expect(await obstacle(2302, { x: 2535, y: 3547 }, 'Walk-across', [2532, 3546, 1])).toBeCloseTo(22);
+        // Jagex's odds, by the OSRS wiki's chart
+        expect(footing).toHaveBeenCalledWith(self(), 200, 280);
+        footing.mockRestore();
     });
 
     it('climbs down the ladder and over the three crumbling walls, the last for the lap bonus', async () => {
