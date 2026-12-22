@@ -206,9 +206,6 @@
             "colours": [[50467, 557], [25238, 59934], [8621, 10805], [5904, 30100], [4550, 4544], [4626, 49420]]
         }
     },
-    "rs:varrock_shop_keeper": {
-        "as": "rs:shop_keeper"
-    },
     "rs:varrock_shop_assistant": {
         "cache": {
             "name": "Shop assistant",
