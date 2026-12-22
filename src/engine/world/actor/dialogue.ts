@@ -266,7 +266,22 @@ interface TitledTextDialogueAction extends DialogueAction {
 
 interface OptionsDialogueAction extends DialogueAction {
     options: { [key: string]: ParsedDialogueTree };
+    /** The menu's own title (RuneScript's p_choice…_header); the interface's "Select an Option" otherwise. */
+    title?: string;
 }
+
+/** The options interfaces' own title, which a titled menu replaces. */
+const UNTITLED_OPTIONS = 'Select an Option';
+
+/** An options menu with its own title: `options => titled('Do you want to take a banana?', ['Yes.', [...], 'No.', [...]])`. */
+export class TitledOptions {
+    constructor(
+        public readonly title: string,
+        public readonly choices: unknown[],
+    ) {}
+}
+
+export const titled = (title: string, choices: unknown[]): TitledOptions => new TitledOptions(title, choices);
 
 interface SubDialogueTreeAction extends DialogueAction {
     subTree: DialogueTree;
@@ -340,12 +355,18 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
             }
 
             if (isOptions) {
+                let title: string | undefined;
+                if (result instanceof TitledOptions) {
+                    title = result.title;
+                    result = result.choices;
+                }
                 const options = (result as any[]).filter((option, index) => index % 2 === 0);
                 const trees = (result as any[]).filter((option, index) => index % 2 !== 0);
                 const optionsDialogueAction: OptionsDialogueAction = {
                     options: {},
                     tag: tag || '',
                     type: 'OPTIONS',
+                    title,
                 };
 
                 if (!tag) {
@@ -515,6 +536,8 @@ async function runDialogueAction(
 
             widgetId = optionWidgetIds[options.length - 2];
 
+            // Sent every time: the client keeps a changed title for the next menu on the same interface
+            player.outgoingPackets.updateWidgetString(widgetId, 0, optionsAction.title ?? UNTITLED_OPTIONS);
             for (let i = 0; i < options.length; i++) {
                 player.outgoingPackets.updateWidgetString(widgetId, 1 + i, options[i]);
             }

@@ -290,7 +290,8 @@ describe("Pirate's Treasure", () => {
         expect(await messagesUntil('You find your bottle of rum amongst the bananas.', 15)).toEqual(
             expect.arrayContaining(['There are a lot of bananas in the crate.', 'You find your bottle of rum amongst the bananas.']),
         );
-        await talkThrough(player, time, ['No'], 20);
+        // The menu under its own heading, as 2004scape's p_choice2_header gives it
+        expect(await talkThrough(player, time, ['No'], 20)).toContain('Do you want to take a banana?');
         expect(held('rs:karamjan_rum')).toBe(1);
         expect(held('rs:banana')).toBe(0);
         expect(quest().metadata.crateRum).toBe(0);
