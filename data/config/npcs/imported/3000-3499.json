@@ -16101,14 +16101,15 @@
             "options": [null, "Attack", null, null, null],
             "colours": [[27548, 7490], [4550, 7490], [25238, 152], [8741, 3350], [40241, 3350], [40233, 3346]]
         },
-        "___unverified": "UNVERIFIED (MF-59): no source has her stats: she fights as the other level 25 Witch (rs:witch), whose place in Draynor Manor she takes. A page of 2006 would settle it.",
+        "___unverified": "UNVERIFIED (MF-59): no source has her stats: she fights as the other level 25 Witch (rs:witch), whose place in Draynor Manor she takes. Her Magic level is 2004scape's for the second of those. A page of 2006 would settle it.",
         "killable": true,
         "respawn_time": 100,
         "skills": {
             "hitpoints": 10,
             "attack": 25,
             "strength": 25,
-            "defence": 25
+            "defence": 25,
+            "magic": 30
         },
         "offensive_stats": {
             "speed": 4
