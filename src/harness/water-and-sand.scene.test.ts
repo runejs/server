@@ -169,12 +169,13 @@ describe('water and sand', () => {
         expect(await chat()).toContain('Nothing interesting happens.');
     });
 
-    it('fills a bowl and a jug at a sink, pours from one to another, and empties a bowl and a vial', async () => {
+    it('fills a bowl, a jug and a fishbowl at a sink, pours from one to another, and empties a bowl, a vial and a fishbowl', async () => {
         const [, id, x, y] = SOURCES[0];
         await goNear(x, y);
         for (const [empty, full] of [
             ['rs:bowl', 'rs:bowl_of_water'],
             ['rs:jug', 'rs:jug_of_water'],
+            ['rs:fishbowl', 'rs:fishbowl:6668'],
         ]) {
             give(empty);
             await useOn(empty, id, x, y);
@@ -193,10 +194,12 @@ describe('water and sand', () => {
         expect([count('rs:jug'), count('rs:bowl_of_water')]).toEqual([1, 1]);
 
         self().giveItem(gameId('rs:vial:water'));
+        self().giveItem(gameId('rs:fishbowl:6668'));
         await time.advance(1);
         for (const [full, empty] of [
             ['rs:bowl_of_water', 'rs:bowl'],
             ['rs:vial:water', 'rs:vial'],
+            ['rs:fishbowl:6668', 'rs:fishbowl'],
         ]) {
             await player.click(`item:${self().inventory.findIndex(gameId(full))}`, 'Empty');
             await time.advance(2);
