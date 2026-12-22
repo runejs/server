@@ -11,7 +11,6 @@ import { filestore, loadServerConfiguration } from '@server/game/game-server';
 import { walk } from '../npc-combat-import';
 import { type Answer, keepOutOfTheCatalogue } from './answers';
 import { type Option, itemOptions, npcOptions, objectOptions } from './dead';
-import { KNOWN_DEAD, type KnownDead, listOf, written } from './known';
 import { Places } from './places';
 import { type DeadClick, groupClicks, groupLaterForms } from './register';
 import { type DeadItem, itemSources, reportOf, tsvOf } from './report';
@@ -29,8 +28,7 @@ import { type PlacedObject, Reach, landings } from './walk';
  *
  * --tsv lists each placed one that players reach, a line each, tile by tile.
  *
- * --trim-known takes what is answered by now out of known-dead.json, the list dead-clicks.test.ts lets pass; run it after
- * a merge that fixed some. --rewrite-known writes the list anew, longer if need be: only for ground or NPCs that are new.
+ * `npm run clicks:check` (check.ts) is the short form for the merge gate: any dead click that is new?
  *
  * What it cannot see: a hook that answers and then does nothing, or says so itself; objects content puts in the
  * world; map squares whose scenery the cache's keys do not open (counted in the report).
@@ -172,22 +170,6 @@ const main = async (): Promise<void> => {
                   },
               ],
     );
-
-    if (process.argv.includes('--trim-known') || process.argv.includes('--rewrite-known')) {
-        const all = [
-            ...dead
-                .filter(({ answer }) => answer === 'never')
-                .map(({ placed: each, name, option }) => ({ kind: 'objects' as const, id: each.object.objectId, name, option })),
-            ...[...npcs].flatMap(([id, options]) =>
-                options.filter(({ answer }) => answer === 'never').map(({ name, option }) => ({ kind: 'npcs' as const, id, name, option })),
-            ),
-            ...items
-                .filter(({ answer }) => answer === 'never')
-                .map(({ key: id, name, option }) => ({ kind: 'items' as const, id, name, option })),
-        ];
-        const known = process.argv.includes('--rewrite-known') ? undefined : (JSON.parse(readFileSync(KNOWN_DEAD, 'utf8')) as KnownDead);
-        writeFileSync(KNOWN_DEAD, written(listOf(all, known)));
-    }
 
     const report = reportOf({
         never: groupClicks(clicks.filter(click => click.answer === 'never' && !click.later)),

@@ -2,7 +2,7 @@ import { join } from 'path';
 
 /**
  * The dead clicks everybody knows of (known-dead.json): options on the map's objects, the spawned NPCs and the items that
- * nothing answers yet. dead-clicks.test.ts fails on one that is not among them, so none is added unnoticed. The whole
+ * nothing answers yet. `npm run clicks:check` fails on one that is not among them, so none is added unnoticed. The whole
  * map is in it, whether players get there or not: the map does not change, so the list only gets shorter.
  */
 export const KNOWN_DEAD = join('src', 'tools', 'dead-clicks', 'known-dead.json');
@@ -40,15 +40,28 @@ export const notKnown = (dead: Dead[], known: KnownDead): string[] => {
     ].sort();
 };
 
-/** The list as it should be written: the dead ones, and of them only what it had already when it may only shrink. */
-export const listOf = (dead: Dead[], shrinkingFrom?: KnownDead): KnownDead => {
-    const keys = shrinkingFrom && keysOf(shrinkingFrom);
-    const list: KnownDead = { objects: {}, npcs: {}, items: {} };
-    const seen = new Set<string>();
+/** The list without what is answered by now: nothing is added, and with nothing to take out it is the list as it was. */
+export const trimmed = (known: KnownDead, isDead: (kind: Kind, id: string | number, option: string) => boolean): KnownDead => {
+    const kept = (kind: Kind): Record<string, (string | number)[]> =>
+        Object.fromEntries(
+            Object.entries(known[kind])
+                .map(([heading, ids]) => [heading, ids.filter(id => isDead(kind, id, optionOf(heading)))] as const)
+                .filter(([, ids]) => ids.length),
+        );
+    return { objects: kept('objects'), npcs: kept('npcs'), items: kept('items') };
+};
+
+const inOrder = (a: string | number, b: string | number): number =>
+    typeof a === 'number' && typeof b === 'number' ? a - b : String(a) < String(b) ? -1 : 1;
+
+/** The list with the dead ones it did not have, each under its name and option. */
+export const extended = (known: KnownDead, dead: Dead[]): KnownDead => {
+    const keys = keysOf(known);
+    const list: KnownDead = JSON.parse(JSON.stringify(known));
     for (const { kind, id, name, option } of dead) {
         const key = keyOf(kind, id, option);
-        if (!seen.has(key) && (!keys || keys.has(key))) {
-            seen.add(key);
+        if (!keys.has(key)) {
+            keys.add(key);
             (list[kind][`${name}: ${option}`] ??= []).push(id);
         }
     }
@@ -56,10 +69,7 @@ export const listOf = (dead: Dead[], shrinkingFrom?: KnownDead): KnownDead => {
         list[kind] = Object.fromEntries(
             Object.entries(list[kind])
                 .sort(([a], [b]) => (a < b ? -1 : 1))
-                .map(([heading, ids]) => [
-                    heading,
-                    ids.sort((a, b) => (typeof a === 'number' && typeof b === 'number' ? a - b : String(a) < String(b) ? -1 : 1)),
-                ]),
+                .map(([heading, ids]) => [heading, ids.sort(inOrder)]),
         );
     }
     return list;
