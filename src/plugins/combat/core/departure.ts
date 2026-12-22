@@ -15,6 +15,16 @@ export interface Departure {
     arrivedAt: number;
 }
 
+const watchers = new WeakMap<Player, () => void>();
+
+/** Has `run` called if the player starts a teleport; what it returns stops that. */
+export const onDeparture = (player: Player, run: () => void): (() => void) => {
+    watchers.set(player, run);
+    return () => {
+        watchers.delete(player);
+    };
+};
+
 /**
  * Starts a teleport. What it returns is called as the player arrives, or if they never leave after all.
  */
@@ -22,6 +32,7 @@ export const depart = (player: Player): (() => void) => {
     const state = combatStateOf(player);
     const departure = (state.departure ??= { away: false, made: 0, arrivedAt: Number.NEGATIVE_INFINITY });
     departure.away = true;
+    watchers.get(player)?.();
     return () => {
         departure.away = false;
         departure.made++;
