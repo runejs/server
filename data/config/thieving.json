@@ -11,7 +11,13 @@
                 "rs:drunken_man",
                 "rs:man:3223",
                 "rs:man:3224",
-                "rs:man:3225"
+                "rs:man:3225",
+                "rs:man:1086",
+                "rs:man:2675",
+                "rs:cuffs",
+                "rs:narf",
+                "rs:rusty",
+                "rs:jeff"
             ],
             "level": 1,
             "xp": 8.0,
@@ -48,7 +54,7 @@
             "pocket": "woman's pocket"
         },
         {
-            "npcs": ["rs:farmer"],
+            "npcs": ["rs:farmer", "rs:farmer:1757", "rs:farmer:1758"],
             "level": 10,
             "xp": 14.5,
             "stunTicks": 8,
@@ -126,6 +132,273 @@
             "pocket": "rogue's pocket"
         },
         {
+            "___source": "The Master Farmers (Farming, 11 Jul 2005): level, XP and stun from the 2006 guides, a hit of 3 recorded (OSRS 1098); the odds the OSRS wiki's chart (Jagex's).",
+            "___unverified": "UNVERIFIED (MF-50): the seeds' rates are the OSRS wiki's of June 2020, from before herb seeds were tied to Farming, without what came after 2006; the amounts are today's. A 2006 table would settle them.",
+            "npcs": ["rs:master_farmer", "rs:master_farmer:2235", "rs:martin_the_master_gardener"],
+            "level": 38,
+            "xp": 43,
+            "stunTicks": 8,
+            "stunDamage": 3,
+            "low": 90,
+            "high": 240,
+            "pocket": "Master Farmer's pocket",
+            "oneOf": 100058,
+            "loot": [
+                {
+                    "item": "rs:potato_seed",
+                    "min": 1,
+                    "max": 4,
+                    "weight": 17857
+                },
+                {
+                    "item": "rs:onion_seed",
+                    "min": 1,
+                    "max": 3,
+                    "weight": 13387
+                },
+                {
+                    "item": "rs:cabbage_seed",
+                    "min": 1,
+                    "max": 3,
+                    "weight": 6993
+                },
+                {
+                    "item": "rs:tomato_seed",
+                    "min": 1,
+                    "max": 2,
+                    "weight": 6410
+                },
+                {
+                    "item": "rs:barley_seed",
+                    "min": 1,
+                    "max": 12,
+                    "weight": 5556
+                },
+                {
+                    "item": "rs:hammerstone_seed",
+                    "min": 1,
+                    "max": 9,
+                    "weight": 5556
+                },
+                {
+                    "item": "rs:marigold_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 4587
+                },
+                {
+                    "item": "rs:asgarnian_seed",
+                    "min": 1,
+                    "max": 6,
+                    "weight": 4184
+                },
+                {
+                    "item": "rs:jute_seed",
+                    "min": 1,
+                    "max": 9,
+                    "weight": 4149
+                },
+                {
+                    "item": "rs:redberry_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 3876
+                },
+                {
+                    "item": "rs:nasturtium_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 3040
+                },
+                {
+                    "item": "rs:yanillian_seed",
+                    "min": 1,
+                    "max": 6,
+                    "weight": 2770
+                },
+                {
+                    "item": "rs:cadavaberry_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 2717
+                },
+                {
+                    "item": "rs:sweetcorn_seed",
+                    "min": 1,
+                    "max": 2,
+                    "weight": 2232
+                },
+                {
+                    "item": "rs:rosemary_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 1965
+                },
+                {
+                    "item": "rs:dwellberry_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 1942
+                },
+                {
+                    "item": "rs:guam_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 1536
+                },
+                {
+                    "item": "rs:woad_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 1451
+                },
+                {
+                    "item": "rs:krandorian_seed",
+                    "min": 1,
+                    "max": 6,
+                    "weight": 1312
+                },
+                {
+                    "item": "rs:strawberry_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 1212
+                },
+                {
+                    "item": "rs:limpwurt_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 1159
+                },
+                {
+                    "item": "rs:marrentill_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 1046
+                },
+                {
+                    "item": "rs:jangerberry_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 775
+                },
+                {
+                    "item": "rs:tarromin_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 714
+                },
+                {
+                    "item": "rs:wildblood_seed",
+                    "min": 1,
+                    "max": 3,
+                    "weight": 704
+                },
+                {
+                    "item": "rs:watermelon_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 535
+                },
+                {
+                    "item": "rs:harralander_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 485
+                },
+                {
+                    "item": "rs:ranarr_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 331
+                },
+                {
+                    "item": "rs:whiteberry_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 282
+                },
+                {
+                    "item": "rs:mushroom_spore",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 250
+                },
+                {
+                    "item": "rs:toadflax_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 226
+                },
+                {
+                    "item": "rs:irit_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 154
+                },
+                {
+                    "item": "rs:belladonna_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 150
+                },
+                {
+                    "item": "rs:poison_ivy_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 107
+                },
+                {
+                    "item": "rs:avantoe_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 106
+                },
+                {
+                    "item": "rs:cactus_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 100
+                },
+                {
+                    "item": "rs:kwuarm_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 72
+                },
+                {
+                    "item": "rs:snapdragon_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 48
+                },
+                {
+                    "item": "rs:cadantine_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 34
+                },
+                {
+                    "item": "rs:lantadyme_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 24
+                },
+                {
+                    "item": "rs:dwarf_weed_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 14
+                },
+                {
+                    "item": "rs:torstol_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 10
+                }
+            ]
+        },
+        {
             "npcs": [
                 "rs:guard:0",
                 "rs:guard:1",
@@ -135,7 +408,8 @@
                 "rs:guard:3230",
                 "rs:guard:3231",
                 "rs:guard:3232",
-                "rs:guard:3233"
+                "rs:guard:3233",
+                "rs:guard:3241"
             ],
             "level": 40,
             "xp": 46.8,
@@ -196,7 +470,7 @@
             "pocket": "watchman's pocket"
         },
         {
-            "npcs": ["rs:paladin"],
+            "npcs": ["rs:paladin", "rs:paladin:2256"],
             "level": 70,
             "xp": 151.8,
             "stunTicks": 8,
