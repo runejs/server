@@ -2779,7 +2779,18 @@
         "werewolves": {
             "name": "werewolves",
             "npcs": [
-                "rs:werewolf"
+                "rs:man:1024",
+                "rs:man:1025",
+                "rs:man:1026",
+                "rs:woman:1027",
+                "rs:woman:1028",
+                "rs:woman:1029",
+                "rs:wolfman",
+                "rs:wolfman:1031",
+                "rs:wolfman:1032",
+                "rs:wolfwoman",
+                "rs:wolfwoman:1034",
+                "rs:wolfwoman:1035"
             ],
             "combatLevel": 60,
             "quest": "Priest in Peril",

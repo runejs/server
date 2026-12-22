@@ -2,7 +2,7 @@ import type { objectInteractionActionHandler } from '@engine/action/pipe/object-
 import { activeWorld } from '@engine/world';
 import { WNES } from '@engine/world/direction';
 import { Position } from '@engine/world/position';
-import { action as doorAction } from '@plugins/objects/doors/door.plugin';
+import { swingDoor } from '@plugins/objects/doors/door.plugin';
 import { logger } from '@runejs/common';
 
 /**
@@ -17,6 +17,11 @@ const doubleDoors = [
     {
         // The wrought-iron double gates, Camelot's main gate among them
         closed: [1557, 1558],
+        open: [1560, 1561],
+    },
+    {
+        // The members' gates, open to the same leaves (Lost City 377's membergatel and membergater)
+        closed: [1596, 1597],
         open: [1560, 1561],
     },
 ];
@@ -90,7 +95,7 @@ const action: objectInteractionActionHandler = details => {
     );
 
     // TODO (Jameskmonger) fix the 'as any' here, I used it to satisfy TypeScript strict checks
-    doorAction({
+    const sound = swingDoor({
         player,
         object: door,
         objectConfig: null as any,
@@ -100,7 +105,7 @@ const action: objectInteractionActionHandler = details => {
     });
     // The game swings the partner leaf only when it is where it should be: the clicked one swings regardless
     if (otherDoor) {
-        doorAction({
+        swingDoor({
             player,
             object: otherDoor,
             objectConfig: null as any,
@@ -108,6 +113,10 @@ const action: objectInteractionActionHandler = details => {
             cacheOriginal: otherCacheOriginal,
             option: opening ? 'open' : 'close',
         });
+    }
+    // One sound for the pair, as Lost City 377's open_double_doors plays it
+    if (sound !== null) {
+        player.playSound(sound);
     }
 };
 
@@ -125,6 +134,8 @@ export default {
                 'rs:object/1558',
                 'rs:object/1560',
                 'rs:object/1561',
+                'rs:object/1596',
+                'rs:object/1597',
             ],
             options: ['open', 'close'],
             walkTo: true,

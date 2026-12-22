@@ -5,6 +5,7 @@ import { random, randomBetween } from '@engine/util/rng';
 import type { Npc } from '@engine/world/actor/npc';
 import { animationIds } from '@engine/world/config/animation-ids';
 import { soundIds } from '@engine/world/config/sound-ids';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 
 /**
  * Shearing takes a tick, during which the player is delayed; the sheep gets away one time in three.
@@ -61,7 +62,7 @@ export const shearAction: itemOnNpcActionHandler = async ({ player, npc }) => {
     }
 
     player.sendMessage('You get some wool.');
-    player.giveItem(gameId('rs:wool'));
+    giveOrDrop(player, { itemId: gameId('rs:wool'), amount: 1 });
     npc.say('Baa!');
     npc.playSound(soundIds.sheepBaa);
     npc.transformInto('rs:naked_sheep');

@@ -3,10 +3,13 @@
     "builds": {
         "objects": {
             "seeded": 188,
-            "65f132a3f399f4f26948da5dbcb82fceb69b48d4": 189
+            "65f132a3f399f4f26948da5dbcb82fceb69b48d4": 189,
+            "fdd5d59e2ab0913d99f2ac6721a2d0a358dbf224": 190
         }
     },
     "ids": {
+        "gwd:object_26506": 19122,
+        "gwd:object_26507": 19123,
         "gwd:object_21804": 21804,
         "gwd:battle_tower": 26306,
         "gwd:broken_catapult": 26307,

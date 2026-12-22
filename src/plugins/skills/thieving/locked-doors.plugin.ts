@@ -20,6 +20,7 @@ type LockedDoor = (typeof data.lockedDoors.doors)[number] & {
     gate?: boolean;
     mirror?: boolean;
     inversed?: boolean;
+    swingTicks?: number;
     trap?: { chance: number[]; percent: number; of: string; above?: number };
 };
 
@@ -37,6 +38,7 @@ const goThrough = (player: Player, object: LandscapeObject, door: LockedDoor, en
     walkThroughDoor(player, object, door.leaf, entering, {
         mirrored: door.mirror ?? false,
         sound: door.gate ? sounds.gate : sounds.door,
+        ticks: door.swingTicks,
     });
 
 /** A trap on the lock, sprung on a missed roll: a share of the player's current or full hitpoints. */
