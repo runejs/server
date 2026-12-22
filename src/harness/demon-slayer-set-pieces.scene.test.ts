@@ -335,7 +335,20 @@ describe('Delrith at the stone circle', () => {
 
         // The summoning, read through to the fight
         const read: string[] = [];
+        await readThrough(chat, time, () => read.includes("I've got to get out of here..."), read, 120);
+        // A slow reader sees Denath run out of the picture, the clock held by his line
+        // The cutscene's actors are in the player's own instance, over the fight's
+        const denath = () =>
+            scene.world.npcList.find(npc => npc?.key === 'rs:denath:4663' && npc.instanceId === owner().personalInstance.instanceId);
+        const run: { x: number; y: number }[] = [];
+        for (let tick = 0; tick < 6; tick++) {
+            const { x, y } = denath()!.position;
+            run.push({ x, y });
+            await time.advance(1);
+        }
         await readThrough(chat, time, () => inFight('rs:delrith') !== undefined, read, 120);
+        // The client hears of the cutscene's actors leaving a tick later
+        await time.advance(1);
         const entities = (await player.look(10)).entities;
         seen.summoned = {
             denath: readIn(read, 'Arise, O mighty Delrith! Bring destruction to this soft, weak city!'),
@@ -345,6 +358,8 @@ describe('Delrith at the stone circle', () => {
             delrith: entities.some(entity => entity.name === 'Delrith'),
             wizards: entities.filter(entity => entity.name === 'Dark wizard').length,
             denathStands: entities.some(entity => entity.name === 'Denath'),
+            ranTo: run[run.length - 1],
+            ran: run.some(({ x }) => x > 3229 && x < 3237) && run.every(({ y }) => y === 3368),
         };
 
         // cap1843 t10110-10135: the player stands at 3225,3375 throughout and is never moved after
@@ -414,7 +429,7 @@ describe('Delrith at the stone circle', () => {
             ),
         };
 
-        // The fight: the summoning's wizards and Denath where they stood; only the first wizard is set on the player
+        // The fight: the summoning's wizards where they stood; only the first is set on the player, and Denath is gone
         const standing = (key: string) => {
             const npc = inFight(key);
             return npc
@@ -486,6 +501,7 @@ describe('Delrith at the stone circle', () => {
         const strings = sent.strings.slice(askedFrom);
         const spokenAt = words.map((word, place) => strings.find(({ text }) => text === `${word}${place === 4 ? '!' : '...'}`)!);
         const nextAfter = (tick: number, text: string) => strings.find(each => each.tick > tick && each.text === text)!.tick - tick;
+        seen.aloud = [wrongOrder, words].flatMap(order => order.map((word, place) => `${word}${place === 4 ? '!' : '...'}`));
         seen.words = {
             held: spokenAt.every(line =>
                 strings.some(({ tick, widget, text }) => tick === line.tick && widget === line.widget && text === ''),
@@ -502,9 +518,8 @@ describe('Delrith at the stone circle', () => {
             outcome,
             sucked: readIn(said, 'Delrith is sucked into the vortex...'),
             dimension: readIn(said, '...back into the dark dimension from which he came.'),
-            scurry: (await player.look(1)).chat.some(
-                line => line.text === 'You scurry away from the enraged dark wizards having defeated the demon.',
-            ),
+            // From the last word straight to the quest's end, as filmed: nothing about scurrying away
+            scurry: (await player.look(1)).chat.some(line => line.text.startsWith('You scurry away')),
             shared: owner().instance.instanceId === scene.world.globalInstance.instanceId,
             at: { x: owner().position.x, y: owner().position.y },
         };
@@ -531,9 +546,15 @@ describe('Delrith at the stone circle', () => {
         await scene?.destroy();
     });
 
-    it('summons Delrith: Denath and the wizards chant, the spell is cast, Denath turns, the wizards and Denath stay', () => {
+    it('summons Delrith: Denath and the wizards chant, the spell is cast, Denath runs off, the wizards stay', () => {
         expect(seen.failed).toBeUndefined();
-        expect(seen.summoned).toEqual({ denath: true, spell: true, fled: true, song: true, delrith: true, wizards: 3, denathStands: true });
+        expect(seen.summoned).toEqual({
+            ...{ denath: true, spell: true, fled: true, song: true, delrith: true, wizards: 3 },
+            // Out between the arches, as filmed (25 December 2006)
+            denathStands: false,
+            ran: true,
+            ranTo: { x: 3237, y: 3368 },
+        });
     });
 
     it('leaves the player where they watch from, moves the camera as recorded, and hides the minimap and tabs', () => {
@@ -588,12 +609,12 @@ describe('Delrith at the stone circle', () => {
         expect(heads.chorus).toBe(true);
     });
 
-    it("keeps the summoning's wizards and Denath where they stood, only the first wizard set on the player", () => {
+    it("keeps the summoning's wizards where they stood, only the first set on the player, and no Denath", () => {
         expect(seen.fight).toEqual({
             first: { x: 3226, y: 3371, onPlayer: true, spawnFacing: directionData.SOUTHEAST.index },
             second: { x: 3229, y: 3371, onPlayer: false, spawnFacing: directionData.SOUTHWEST.index },
             third: { x: 3226, y: 3368, onPlayer: false, spawnFacing: directionData.NORTHEAST.index },
-            denath: { x: 3229, y: 3368, onPlayer: false, spawnFacing: directionData.NORTHWEST.index },
+            denath: null,
         });
     });
 
@@ -618,7 +639,7 @@ describe('Delrith at the stone circle', () => {
             outcome: 'won',
             sucked: true,
             dimension: true,
-            scurry: true,
+            scurry: false,
             shared: true,
             at: { x: 3226, y: 3368 },
         });
@@ -632,8 +653,8 @@ describe('Delrith at the stone circle', () => {
             replaced: true,
             lastBox: true,
             pose: { at: { x: 3226, y: 3368 }, glint: true, sound: true },
-            // The incantation's words are said in the chatbox only
-            overheads: [],
+            // Each word over the player's head too, the wrong incantation's and then the right one's (films of 2006)
+            overheads: seen.aloud,
         });
     });
 });
@@ -792,7 +813,7 @@ describe('the stone circle cut short', () => {
             delrith: true,
             box: null,
             said: [],
-            others: ['rs:dark_wizard:4659', 'rs:dark_wizard:4660', 'rs:denath:4663'],
+            others: ['rs:dark_wizard:4659', 'rs:dark_wizard:4660'],
             table: 1,
             killed: 1,
         });

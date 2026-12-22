@@ -75,6 +75,16 @@ describe("Demon Slayer's cutscenes", () => {
         expect(facings).toEqual({ first: 'SOUTHEAST', second: 'SOUTHWEST', third: 'NORTHEAST', denath: 'NORTHWEST', delrith: 'SOUTH' });
     });
 
+    it('have Denath run off as his last line comes up, the clock held while it is read (film of 25 December 2006)', () => {
+        const { steps } = delrithSummoned;
+        const line = steps.findIndex(step => 'dialogue' in step && step.dialogue[0].text === "I've got to get out of here...");
+        const run = steps.findIndex(step => 'actor' in step && step.actor === 'denath' && step.run !== undefined);
+        expect(run).toBeGreaterThan(-1);
+        expect(run).toBeLessThan(line);
+        expect(steps[run].at).toBe(steps[line].at);
+        expect(steps.slice(run, line).some(step => 'dialogue' in step && step.dialogue[0].text.startsWith('Noo!'))).toBe(false);
+    });
+
     it('stop the chanting as Denath laughs, not before (cap1843 t10129)', () => {
         const steps = delrithSummoned.steps;
         const laugh = steps.findIndex(step => 'dialogue' in step && step.dialogue[0].text.startsWith('Ha ha ha!'));

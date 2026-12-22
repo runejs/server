@@ -434,9 +434,12 @@ describe('Demon Slayer', () => {
         await readThrough(() => quest().complete, said, 60);
         await time.advance(2);
         expect(said.join(' ')).toContain('Delrith is sucked into the vortex...');
-        expect((await player.look(1)).chat.map(line => line.text)).toContain(
-            'You scurry away from the enraged dark wizards having defeated the demon.',
-        );
+        // The words in the player's own chat, and the quest's end straight after the last (film of 25 December 2006)
+        const lines = (await player.look(1)).chat.map(line => line.text);
+        const last = lines.indexOf(`${incantationOf(server())[4]}!`);
+        expect(last).toBeGreaterThan(-1);
+        expect(lines).toContain('Congratulations! Quest complete!');
+        expect(lines.some(line => line.startsWith('You scurry away'))).toBe(false);
         expect(quest()).toMatchObject({ progress: 'complete', complete: true });
         expect(server().getQuestPoints()).toBe(3);
         expect(server().instance.instanceId).toBe(scene.world.globalInstance.instanceId);

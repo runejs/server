@@ -210,6 +210,7 @@ shout and turn at once. A step must do at least one thing, and may only use one 
 | `run`       | array of Tile                               | 1 to 16 tiles | The same, running two tiles a tick. |
 | `ticks`     | integer                                     | 1 to 200; only with `walk` or `run` | The walk's budget: when it runs out the actor is put on the last tile if they have not reached it (a forced walk is not). |
 | `forced`    | `true`                                      | only with `walk` or `run` | Take every step as given, through walls, doors and tiles the map refuses, and never put the actor on the last tile: Lost City's `~forcemove`, which "doesnt respect clipping" (content-377 skill_agility/scripts/agility.rs2:123-128). |
+| `cutShort`  | `true`                                      | only with `walk` or `run` | The walk may still be going when the cutscene ends: an actor who runs off while the last words are read, which a quick reader cuts short. |
 | `face`      | Tile or actor reference                     |        | Turn to a tile, or to an actor or the player. |
 | `anim`      | integer or `null`                           | 0 to 65534 | Play an animation (sequence) id; `null` stops the one playing. |
 | `gfx`       | `{ id, height?, delay? }`                   | `id` 0 to 65534; `height` and `delay` 0 to 65535, default 0 | A spot animation on the actor. |
@@ -474,7 +475,7 @@ Besides field types and limits, the schema refuses:
 
 - an actor step that does nothing;
 - an actor step with more than one of `walk`, `run`, `teleport` and `exactMove`;
-- `ticks` or `forced` on an actor step without `walk` or `run`;
+- `ticks`, `forced` or `cutShort` on an actor step without `walk` or `run`;
 - a projectile with both `ticks` and `duration`, or a `duration` not past its `delay`;
 - a camera step with neither `moveTo` nor `lookAt`;
 - a dialogue line whose `actor` is present on a line that is not `npc`, or missing on an `npc` line;

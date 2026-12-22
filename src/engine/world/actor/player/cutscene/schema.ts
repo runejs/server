@@ -1,5 +1,5 @@
-import { Emote } from '@engine/world/actor/dialogue';
 import { SongKeySchema } from '@engine/config/song-registry';
+import { Emote } from '@engine/world/actor/dialogue';
 import { z } from 'zod';
 
 /**
@@ -92,6 +92,11 @@ export const ActorStep = z
          * (content-377 skill_agility/scripts/agility.rs2:18-43, 123-128).
          */
         forced: z.literal(true).optional(),
+        /**
+         * The walk need not be over when the cutscene is: someone running off while the last words are read, which a quick
+         * reader cuts short.
+         */
+        cutShort: z.literal(true).optional(),
         /** Turn to a tile or to another actor (or the player). */
         face: z.union([Tile, ActorRef]).optional(),
         /** An animation (sequence) id; null stops the one playing. */
@@ -153,6 +158,10 @@ export const ActorStep = z
     .refine(step => step.forced === undefined || step.walk !== undefined || step.run !== undefined, {
         message: 'forced is a kind of walk or run',
         path: ['forced'],
+    })
+    .refine(step => step.cutShort === undefined || step.walk !== undefined || step.run !== undefined, {
+        message: 'only a walk or run can be cut short',
+        path: ['cutShort'],
     });
 
 export const DialogueLine = z

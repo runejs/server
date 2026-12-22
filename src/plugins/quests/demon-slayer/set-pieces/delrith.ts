@@ -32,10 +32,13 @@ import { DEMON_SLAYER, INCANTATION_WORDS, ensureIncantation, incantationOf } fro
  * gives up the fight when the player is more than eight tiles from the middle. The recording enters it and leaves it
  * without a fade (t10110, t10227).
  *
+ * Where films of 2006 differ from the recording, they win: Denath runs off, and the incantation is said aloud (YouTube,
+ * w7uLKC_rYfc of 25 December 2006, and 7J-eNJ66auE of 3 November).
+ *
  * The summoning plays once: a player who leaves, or dies, comes back to the broken table and the wizards still alive (stages.ts).
  *
  * UNVERIFIED (DS-3): how they come back. That it plays once and the dead stay dead are the game's own two varbits and the OSRS
- * wiki's; nobody has recorded a second walk in. Ours: Delrith whole again, Denath still there, each wizard left where he stood
+ * wiki's; nobody has recorded a second walk in. Ours: Delrith whole again, each wizard left where he stood
  * and the first, if he lives, setting on the player; which wizards died is remembered, where the game has only their number. A
  * recording or a 2006-07 video of a player returning would settle it.
  */
@@ -53,6 +56,8 @@ const WIZARD_1 = { x: 3226, y: 3371 };
 const WIZARD_2 = { x: 3229, y: 3371 };
 const WIZARD_3 = { x: 3226, y: 3368 };
 const DENATH = { x: 3229, y: 3368 };
+// Between the circle's southeast and east arches, and out of the picture
+const DENATH_RUNS_TO = { x: 3237, y: 3368 };
 // Each faces the middle from their corner (the spawn facing in the same NPC_ADD)
 const FACING = { first: 'SOUTHEAST', second: 'SOUTHWEST', third: 'NORTHEAST', denath: 'NORTHWEST' } as const;
 // The explosion's four rocks fly from the table's corners three tiles out, and burst where they land (t10117, t10118)
@@ -171,7 +176,9 @@ export const delrithSummoned: Cutscene = Cutscene.parse({
         { at: 15, actor: 'delrith', face: 'player' },
         { at: 15, dialogue: [{ who: 'npc', actor: 'first', emote: 'SHOCKED', text: "Who's that?" }] },
         { at: 15, dialogue: [{ who: 'npc', actor: 'denath', emote: 'WORRIED', text: 'Noo! Not Silverlight! Delrith is not ready yet!' }] },
-        // t10134: Denath does not run; the camera pulls slowly back and up
+        // t10134: the camera pulls slowly back and up. As his line comes up Denath runs out of the picture to the left, within a
+        // second and a half (w7uLKC_rYfc, 0:29); in the recording he stands there through the fight
+        { at: 15, actor: 'denath', run: [DENATH_RUNS_TO], cutShort: true },
         { at: 15, camera: { moveTo: { x: 3226, y: 3383, height: 1000 }, speed: { base: 1, scale: 1 } } },
         { at: 15, dialogue: [{ who: 'npc', actor: 'denath', emote: 'SKEPTICAL', text: "I've got to get out of here..." }] },
     ],
@@ -182,8 +189,8 @@ export const delrithSummoned: Cutscene = Cutscene.parse({
 
 /**
  * "Now what was that incantation again?" (angry, as the recording's chat head and Lost City 377's `<p,angry>` have it),
- * then a word at a time, as the player chooses them. The words are said in the chatbox only, never overhead (cap1843
- * t10168-10206).
+ * then a word at a time, as the player chooses them (cap1843 t10168-10206). Each is said over the player's head as well, and so in their
+ * own chat (four films of 2006 and 2007, w7uLKC_rYfc at 1:17); the recording has the chatbox alone.
  */
 const sayIncantation = async (player: Player): Promise<boolean | null> => {
     const said = await dialogue([player], [(player: unknown) => [Emote.ANGRY, 'Now what was that incantation again?']]);
@@ -200,6 +207,7 @@ const sayIncantation = async (player: Player): Promise<boolean | null> => {
             return null;
         }
         const line = `${word}${place === INCANTATION_WORDS.length - 1 ? '!' : '...'}`;
+        player.overhead(line);
         // A box the game times: the next menu, or the vortex, comes three ticks on without a click
         await dialogue([player], [(player: unknown) => [Emote.GENERIC, line]], { held: true });
         chosen.push(word);
@@ -266,10 +274,9 @@ export const onWizardDeath: npcDeathActionHandler = ({ npc }) => {
 };
 
 /**
- * The fight after the summoning: the broken table stays, and so do the summoning's wizards and Denath, where they
- * stood (the recording's NPCs go on into the fight, t10135-10227). Only the first wizard turns on the player at once,
- * casting; the other two are left to their own aggression, and Denath stands until the fight is over. A wizard killed
- * in an earlier fight is not there.
+ * The fight after the summoning: the broken table stays, and so do the summoning's wizards, where they stood (the
+ * recording's NPCs go on into the fight, t10135-10227). Only the first wizard turns on the player at once, casting; the
+ * other two are left to their own aggression. A wizard killed in an earlier fight is not there.
  */
 const afterSummoning = async (arena: Arena, player: Player): Promise<void> => {
     placeTable(arena.instance, BROKEN_STONE_TABLE);
@@ -283,7 +290,6 @@ const afterSummoning = async (arena: Arena, player: Player): Promise<void> => {
             turnOn(wizard, player);
         }
     }
-    await stand('rs:denath:4663', DENATH, FACING.denath);
 };
 
 /** The quest's end, back in the world: the player on the circle, raising Silverlight with its glint and sound (t10227). */
@@ -318,9 +324,6 @@ export const startDelrithEncounter = async (player: Player): Promise<BossOutcome
     const outcome = await fight.outcome;
     if (outcome === 'won') {
         raiseSilverlight(player);
-        // UNVERIFIED (DS-2): the OSRS wiki's transcript has this line, the recording of the quest's end does not. A video of
-        // 2006-07 would settle it
-        player.sendMessage('You scurry away from the enraged dark wizards having defeated the demon.');
     }
     return outcome;
 };
