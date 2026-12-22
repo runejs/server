@@ -1,4 +1,4 @@
-import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import type { ObjectInteractionAction, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { soundIds } from '@engine/world/config/sound-ids';
 import { WNES, directionData } from '@engine/world/direction';
 import type { WorldInstance } from '@engine/world/instances';
@@ -11,10 +11,15 @@ interface DoorConfig {
     open: number;
     hinge: 'LEFT' | 'RIGHT';
     /**
-     * A gate creaks rather than a door's knock when it swings.
+     * The wrought-iron gates grate as they swing, rather than a door's knock (Lost City 377's doubledoors.loc:
+     * open_sound grate_open, close_sound grate_close).
      */
-    gate?: boolean;
+    grate?: boolean;
 }
+
+/** The grate's sounds (grate_open, grate_close: the 435 cache's numbers, as the OSRS gamevals name them). */
+const GRATE_OPEN = 69;
+const GRATE_CLOSE = 68;
 
 /**
  * How long a door the player swung stays that way before it swings back by itself: the duration 2004Scape's door
@@ -92,13 +97,13 @@ const doors: DoorConfig[] = [
         closed: 1557,
         open: 1560,
         hinge: 'LEFT',
-        gate: true,
+        grate: true,
     },
     {
         closed: 1558,
         open: 1561,
         hinge: 'RIGHT',
-        gate: true,
+        grate: true,
     },
 ];
 
@@ -146,7 +151,11 @@ const rightHingeDir: { [key: string]: string } = {
     EAST: 'SOUTH',
 };
 
-export const action: objectInteractionActionHandler = ({ player, object: door, position, cacheOriginal }): void => {
+/**
+ * Swings a door or one leaf of a double door, without a sound, and says what sound the swing makes; nothing for an
+ * object that is no door.
+ */
+export const swingDoor = ({ player, object: door, position, cacheOriginal }: ObjectInteractionAction): number | null => {
     let opening = true;
     let doorConfig = doors.find(d => d.closed === door.objectId);
     let hingeConfig;
@@ -154,7 +163,7 @@ export const action: objectInteractionActionHandler = ({ player, object: door, p
     if (!doorConfig) {
         doorConfig = doors.find(d => d.open === door.objectId);
         if (!doorConfig) {
-            return;
+            return null;
         }
 
         opening = false;
@@ -188,10 +197,16 @@ export const action: objectInteractionActionHandler = ({ player, object: door, p
         swings.delete(swingKey(instance, replacementDoor));
     }
 
-    if (doorConfig.gate) {
-        player.playSound(opening ? soundIds.openGate : soundIds.closeGate);
-    } else {
-        player.playSound(opening ? soundIds.openDoor : soundIds.closeDoor);
+    if (doorConfig.grate) {
+        return opening ? GRATE_OPEN : GRATE_CLOSE;
+    }
+    return opening ? soundIds.openDoor : soundIds.closeDoor;
+};
+
+export const action: objectInteractionActionHandler = details => {
+    const sound = swingDoor(details);
+    if (sound !== null) {
+        details.player.playSound(sound);
     }
 };
 

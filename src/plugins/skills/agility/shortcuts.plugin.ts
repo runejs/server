@@ -87,8 +87,8 @@ const faladorWall = ({ player, position }: ObjectInteractionAction) => {
         const end = new Position(position.x + (west ? -1 : 1), position.y, position.level);
         await glide(player, CRUMBLED_WALL, 20, end, 45, 70, west ? Glide.WEST : Glide.EAST, 0);
         player.skills.addExp('agility', data.faladorWall.xp);
+        // No message: OSRS records none on the crossing (cap1437, cap1551, cap3279)
         player.playSound(Sound.CLIMB_WALL);
-        player.sendMessage('You climb over the wall.');
     });
 };
 
@@ -270,6 +270,9 @@ const monkeybars =
         });
     };
 
+/** The splash of a fall into water (spot anim watersplash). */
+const WATERSPLASH = 68;
+
 /** The stepping stones over the river east of Shilo Village, a stone at a time. */
 const karamjaStone = ({ player, position }: ObjectInteractionAction) => {
     if (player.position.equals(position)) {
@@ -298,6 +301,8 @@ const karamjaStone = ({ player, position }: ObjectInteractionAction) => {
             player.playSound(Sound.POOL_PLOP);
             player.teleport(new Position(swept.x + 2, swept.y, swept.level));
             await pDelay(0);
+            // The splash where they fell in (Lost City 377's spotanim_map watersplash, a cycle on)
+            player.instance.playGraphic(swept, WATERSPLASH, 0, 1);
             await pDelay(0);
             player.overrideStance(SWIMMING);
             player.teleport(new Position(player.position.x + 1, player.position.y + 2 * way, level));

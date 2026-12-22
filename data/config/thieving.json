@@ -781,6 +781,18 @@
                 "tool": "rs:lockpick",
                 "inversed": true,
                 "place": "Yanille agility dungeon"
+            },
+            {
+                "___unverified": "UNVERIFIED (MF-29): the success chart is the H.A.M. trapdoor's, the OSRS wiki having none for this lock, and the sound the bar gates'. A Jagex chart or a recording would settle them.",
+                "object": 9565,
+                "at": [[3014, 3182, 0], [3018, 3182, 0], [3018, 3187, 0]],
+                "level": 1,
+                "xp": 4,
+                "chance": [10, 250],
+                "leaf": 9566,
+                "gate": true,
+                "swingTicks": 2,
+                "place": "Port Sarim jail's cells, where Shantay sends an outlaw (the OSRS wiki's Shantay: any level, 4 XP; leaf and swing recorded, OSRS cap3843)"
             }
         ]
     },

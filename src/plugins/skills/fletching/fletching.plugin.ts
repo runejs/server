@@ -7,6 +7,7 @@ import { randomBetween } from '@engine/util/rng';
 import { itemSelectionDialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import * as data from '../../../../data/config/fletching.json';
 
 /**
@@ -143,10 +144,31 @@ const takeFrom = (player: Player, key: string, amount: number): void => {
 
 const held = (player: Player, key: string): number => player.inventory.amount(gameId(key));
 
+/**
+ * Whether there is room for what two stacks make, saying so when not, before anything is taken: none while the pack is
+ * full and either stack is more than the set uses (Lost City's check, the same at each of the four places that have it).
+ */
+const roomFor = (player: Player, product: string, count: number, stacks: [key: string, uses: number][], refusal: string[]): boolean => {
+    if (player.inventory.canFit({ itemId: gameId(product), amount: count }) || stacks.every(([key, uses]) => held(player, key) <= uses)) {
+        return true;
+    }
+    refusal.forEach(line => player.sendMessage(line));
+    return false;
+};
+
+const HEADLESS_SET = 15;
+
 /** Feathers on arrow shafts: up to fifteen headless arrows, an XP each. */
 const headlessArrows = ({ player }: ItemOnItemAction): void => {
-    const count = Math.min(held(player, FEATHER), held(player, ARROW_SHAFT), 15);
+    const count = Math.min(held(player, FEATHER), held(player, ARROW_SHAFT), HEADLESS_SET);
     if (count < 1) {
+        return;
+    }
+    const stacks: [string, number][] = [
+        [FEATHER, HEADLESS_SET],
+        [ARROW_SHAFT, HEADLESS_SET],
+    ];
+    if (!roomFor(player, HEADLESS_ARROW, count, stacks, ['You do not have enough inventory space for the headless arrows.'])) {
         return;
     }
     takeFrom(player, FEATHER, count);
@@ -157,9 +179,12 @@ const headlessArrows = ({ player }: ItemOnItemAction): void => {
     player.sendMessage(count > 1 ? `You attach feathers to ${count} arrow shafts.` : 'You attach a feather to an arrow shaft.');
 };
 
-/** A set made from two stacks, up to the set's size: arrowheads on headless arrows, feathers on dart tips. */
+/**
+ * A set made from two stacks, up to the set's size: arrowheads on headless arrows, feathers on dart tips. `noRoom` is
+ * what is said, and nothing made, with no room for it; a set without one falls to the ground, as Lost City's arrows do.
+ */
 const makeSet =
-    (made: Made, other: string, message: (count: number) => string) =>
+    (made: Made, other: string, message: (count: number) => string, noRoom?: string[]) =>
     ({ player }: ItemOnItemAction): void => {
         const product = nameOf(made.product).toLowerCase();
         if (level(player) < made.level) {
@@ -170,9 +195,16 @@ const makeSet =
         if (count < 1) {
             return;
         }
+        const stacks: [string, number][] = [
+            [made.item, made.count],
+            [other, made.count],
+        ];
+        if (noRoom && !roomFor(player, made.product, count, stacks, noRoom)) {
+            return;
+        }
         takeFrom(player, made.item, count);
         takeFrom(player, other, count);
-        player.giveItem({ itemId: gameId(made.product), amount: count });
+        giveOrDrop(player, { itemId: gameId(made.product), amount: count });
         player.skills.addExp('fletching', count * made.xp);
         player.playSound(data.sounds.fletch);
         player.sendMessage(message(count));
@@ -258,6 +290,13 @@ const flightOgreArrows = ({ player }: ItemOnItemAction): void => {
         player.sendMessage('You need at least 4 matching feathers to make an ogre arrow.');
         return;
     }
+    const stacks: [string, number][] = [
+        [FEATHER, feathersEach],
+        ['rs:ogre_arrow_shaft', 1],
+    ];
+    if (!roomFor(player, 'rs:flighted_ogre_arrow', count, stacks, ["You don't have enough inventory space to feather any shafts."])) {
+        return;
+    }
     takeFrom(player, FEATHER, count * feathersEach);
     takeFrom(player, 'rs:ogre_arrow_shaft', count);
     player.giveItem({ itemId: gameId('rs:flighted_ogre_arrow'), amount: count });
@@ -281,7 +320,8 @@ const ogreArrows = ({ player }: ItemOnItemAction): void => {
     }
     takeFrom(player, 'rs:flighted_ogre_arrow', count);
     takeFrom(player, tips, count);
-    player.giveItem({ itemId: gameId('rs:ogre_arrow'), amount: count });
+    // No check for room in Lost City's script either
+    giveOrDrop(player, { itemId: gameId('rs:ogre_arrow'), amount: count });
     player.skills.addExp('fletching', count * xpEach);
     player.sendMessage(count > 1 ? `You make ${count} ogre arrows.` : 'You make an ogre arrow.');
 };
@@ -386,7 +426,9 @@ export default {
                 ({
                     type: 'item_on_item',
                     items: [pair(tipped.tips, tipped.bolts)],
-                    handler: makeSet({ ...tipped, item: tipped.tips }, tipped.bolts, count => `You fletch ${count} bolts.`),
+                    handler: makeSet({ ...tipped, item: tipped.tips }, tipped.bolts, count => `You fletch ${count} bolts.`, [
+                        'You do not have enough inventory space for the tipped bolts.',
+                    ]),
                 }) as ItemOnItemActionHook,
         ),
         { type: 'item_on_item', items: [pair(KNIFE, data.ogre.shafts.log)], handler: ogreShafts } as ItemOnItemActionHook,
@@ -402,8 +444,11 @@ export default {
                 ({
                     type: 'item_on_item',
                     items: [pair(FEATHER, dart.item)],
-                    handler: makeSet(dart, FEATHER, count =>
-                        count > 1 ? `You finish making ${count} darts.` : 'You finish making one dart.',
+                    handler: makeSet(
+                        dart,
+                        FEATHER,
+                        count => (count > 1 ? `You finish making ${count} darts.` : 'You finish making one dart.'),
+                        ["You'll need to clear some space in your inventory for the darts before you start", 'fletching.'],
                     ),
                 }) as ItemOnItemActionHook,
         ),
