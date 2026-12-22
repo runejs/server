@@ -349,8 +349,8 @@ const homeTeleport = async (player: Player): Promise<void> => {
     };
     try {
         stand();
-        // The click is handled before its tick's queue runs, so the first wait counts that tick too
-        let tick = -1;
+        // Counted from the tick the click is played in, as the queue counts a wait asked by a click
+        let tick = 0;
         for (const stage of HOME_TELEPORT_STAGES) {
             if (stage.at > tick) {
                 await wait(stage.at - tick);

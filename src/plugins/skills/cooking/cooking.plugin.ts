@@ -7,6 +7,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import type { Position } from '@engine/world/position';
+import { give, take } from './by-hand';
 import {
     type CookingSource,
     type Food,
@@ -20,7 +21,6 @@ import {
     foodFor,
     sourceOf,
 } from './cooking';
-import { give, take } from './by-hand';
 
 /** `human_firecooking` on a fire; `human_cooking` on a range (OSRS; 2004scape uses the pottery wheel's). */
 const FIRE_ANIMATION = 897;
@@ -162,8 +162,10 @@ export const useOnSource: itemOnObjectActionHandler = async ({ player, item, obj
         }
         // All is what is held, so it never runs out; five or a number may
         amount = amount === MAKE_ALL ? held : amount;
-        const left = opened + FIRST_TICKS - player.tickQueue.currentTick;
-        if (left > 0 && !(await wait(player, left))) {
+        // The choice is played in the coming tick, which the player's clock has not counted yet; a wait counts from there
+        const chosen = player.tickQueue.currentTick + 1;
+        const left = opened + FIRST_TICKS - chosen;
+        if (left >= 0 && !(await wait(player, left))) {
             return;
         }
     }

@@ -98,7 +98,11 @@ describe('Imp Catcher', () => {
                 previous = current;
                 continue;
             }
-            const next = dialogueLine(interfaces, 'Click here to continue')!;
+            const next = dialogueLine(interfaces, 'Click here to continue');
+            if (!next) {
+                // Mizgog has not begun to speak yet
+                continue;
+            }
             const box = dialogueLine(interfaces, 'You give four coloured beads to Wizard Mizgog.');
             await player.click(next.ref);
             previous = '';
