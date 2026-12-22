@@ -82,13 +82,17 @@ const RUN_ENERGY_COST = 67;
 const RUN_ENERGY_RECOVERY = 8;
 const RUN_WEIGHT_CAP_KG = 64;
 
-export const playerOptions: { option: string; index: number; placement: 'TOP' | 'BOTTOM' }[] = [
-    {
-        // The client itself puts Attack on the left click for players of no higher combat level
-        option: 'Attack',
-        index: 1,
-        placement: 'TOP',
-    },
+/** A row in the menu of every other player. The client has five places for them. */
+export interface PlayerOption {
+    option: string;
+    /** Its place, from 0. */
+    index: number;
+    placement: 'TOP' | 'BOTTOM';
+    /** Not there from login: content gives and takes it by where the player is (`showPlayerOption`). */
+    onlyWhenShown?: boolean;
+}
+
+export const playerOptions: PlayerOption[] = [
     {
         option: 'Follow',
         index: 0,
@@ -100,7 +104,7 @@ export const playerOptions: { option: string; index: number; placement: 'TOP' | 
  * Offers another option on players, from content (a plugin's "Trade with"): players logging in from then on are shown
  * it in its place in the menu. A place already taken keeps what it has.
  */
-export const registerPlayerOption = (option: { option: string; index: number; placement: 'TOP' | 'BOTTOM' }): void => {
+export const registerPlayerOption = (option: PlayerOption): void => {
     if (!playerOptions.some(existing => existing.index === option.index)) {
         playerOptions.push(option);
     }
@@ -162,6 +166,7 @@ export const LINK_DEAD_TICKS = 100;
 export class Player extends Actor {
     public readonly clientUuid: number;
     public readonly username: string;
+    private readonly shownPlayerOptions = new Set<string>();
     public readonly passwordHash: string;
     public readonly playerUpdateTask: PlayerSyncTask;
     public readonly npcUpdateTask: NpcSyncTask;
@@ -351,7 +356,7 @@ export class Player extends Actor {
             });
         }
 
-        for (const playerOption of playerOptions) {
+        for (const playerOption of playerOptions.filter(({ onlyWhenShown }) => !onlyWhenShown)) {
             this.outgoingPackets.updatePlayerOption(playerOption.option, playerOption.index, playerOption.placement);
         }
 
@@ -1144,6 +1149,23 @@ export class Player extends Actor {
     public overrideStance(stance: readonly number[] | null): void {
         this.stanceOverride = stance ? [...stance] : null;
         this.updateFlags.appearanceUpdateRequired = true;
+    }
+
+    /** Gives the player an option on other players that is not there from login, or takes it away. */
+    public showPlayerOption(option: string, shown: boolean): void {
+        const playerOption = playerOptions.find(({ option: name }) => name === option);
+        if (!playerOption) {
+            throw new Error(`There is no player option "${option}".`);
+        }
+        if (this.shownPlayerOptions.has(option) === shown) {
+            return;
+        }
+        if (shown) {
+            this.shownPlayerOptions.add(option);
+        } else {
+            this.shownPlayerOptions.delete(option);
+        }
+        this.outgoingPackets.updatePlayerOption(shown ? option : null, playerOption.index, playerOption.placement);
     }
 
     /**

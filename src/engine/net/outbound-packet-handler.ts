@@ -847,9 +847,11 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
-    public updatePlayerOption(option: string, index: number = 0, placement: 'TOP' | 'BOTTOM' = 'BOTTOM'): void {
+    /** Sets the option in one of the five places of other players' menu, or with `null` empties the place. */
+    public updatePlayerOption(option: string | null, index: number = 0, placement: 'TOP' | 'BOTTOM' = 'BOTTOM'): void {
         const packet = new Packet(223, PacketType.DYNAMIC_SMALL);
-        packet.putString(!option ? 'hidden' : option);
+        // The client empties a place on the word "null"
+        packet.putString(option ?? 'null');
         packet.put(placement === 'TOP' ? 1 : 0);
         packet.put(index + 1);
 
