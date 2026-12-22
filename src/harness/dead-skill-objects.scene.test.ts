@@ -101,7 +101,8 @@ describe('skill objects that did nothing', () => {
         // An oven is used from its east side only, two tiles long as it lies
         at.x = AT.x - 1;
         await click(11601, 'Fire', 1);
-        const asked = async () => (await player.look(0)).interfaces.chatbox === 306;
+        // The choice of what to make stands in the slot of the level boxes, not of the conversations
+        const asked = async () => (await player.look(0)).interfaces.dialogue === 306;
         for (let tick = 0; tick < 10 && !(await asked()); tick++) {
             await time.advance(1);
         }
