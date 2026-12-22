@@ -5,7 +5,12 @@
             "respawn_time": 25,
             "combat": {
                 "type": "melee",
-                "attack_type": "crush"
+                "attack_type": "crush",
+                "sounds": {
+                    "attack": 2566,
+                    "defend": 516,
+                    "death": 512
+                }
             },
             "skills": {
                 "hitpoints": 7

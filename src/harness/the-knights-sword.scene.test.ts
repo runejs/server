@@ -132,6 +132,7 @@ describe("The Knight's Sword", () => {
         server().giveItem('rs:redberry_pie:0');
         await time.advance(1);
         let said = await talkTo('Thurgo', ['Would you like a redberry pie?']);
+        expect(said).toContain('Would you like some redberry pie?');
         expect(said).toContain("You see Thurgo's eyes light up.");
         expect(said).toContain('By Guthix! THAT was good pie!');
         expect([held('rs:redberry_pie:0'), stage()]).toEqual([0, 3]);

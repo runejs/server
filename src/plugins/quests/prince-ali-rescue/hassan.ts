@@ -64,7 +64,12 @@ const treeFor = (player: Player): DialogueTree => {
                 Mood.happy,
                 `You have the eternal gratitude of the Emir for rescuing his son. I am authorised to pay you 700 coins.`,
             ],
-            execute(() => player.setQuestProgress(QUEST_ID, 'complete')),
+            execute(() => {
+                // UNVERIFIED (CQ-32): in a video of 18 February 2007 (AYgahiNzRkw, 6:54), right before "Congratulations! Quest
+                // complete!"; Lost City 377 has no such line. One of 2006 would settle it.
+                player.sendMessage(`The chancellor pays you ${REWARD_COINS} coins.`);
+                player.setQuestProgress(QUEST_ID, 'complete');
+            }),
         ];
     }
     if (stage === 'complete') {

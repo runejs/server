@@ -3,7 +3,6 @@ import type { Npc } from '@engine/world/actor/npc';
 import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import { Position } from '@engine/world/position';
 import { inCombat } from '@plugins/combat/core/combat-state';
-import { npcAttacksOf } from '@plugins/combat/core/npc-attacks';
 import { npcSoundsOf } from '@plugins/combat/core/sounds';
 import { standDown } from '@plugins/combat/core/turn-on';
 import { stallOwnerCatchesThief, stoleFromStallLately } from '@plugins/skills/thieving/stall-memory';
@@ -108,25 +107,31 @@ describe('thieving', () => {
         }
     });
 
-    it("plays the woman's own attack sound with the stun, as her hand comes down", async () => {
-        const manAttack = npcSoundsOf(woman).attack ?? npcAttacksOf(woman)[0]?.sound;
-        expect(manAttack).toBeDefined();
+    it.each([
+        ['man', () => man],
+        ['woman', () => woman],
+    ] as const)('is caught by a %s to the sound of the stun alone, though they strike', async (_, victim) => {
         const statRoll = jest.spyOn(thieving, 'pickpocketSucceeds').mockReturnValue(false);
         const sounds = jest.spyOn(self().outgoingPackets, 'playSound');
+        const swing = jest.spyOn(victim(), 'playAnimation');
         try {
-            await clickNpc(woman, 'Pickpocket');
-            for (let tick = 0; tick < 6 && !(await chat()).slice(-2).includes("You've been stunned!"); tick++) {
+            await clickNpc(victim(), 'Pickpocket');
+            for (let tick = 0; tick < 8 && !sounds.mock.calls.some(([id]) => id === soundId('rs:sound/stunned')); tick++) {
                 await time.advance(1);
             }
+            await time.advance(2);
             const heard = sounds.mock.calls.map(([id]) => id);
-            // The woman's attack sound (2566), then the stun (Lost City's thieving.rs2)
-            expect(heard).toContain(manAttack);
-            expect(heard.indexOf(manAttack!)).toBeLessThan(heard.lastIndexOf(soundId('rs:sound/stunned')));
+            expect(heard.filter(id => id === soundId('rs:sound/stunned'))).toHaveLength(1);
+            // human_unarmedpunch
+            expect(swing).toHaveBeenCalledWith(422);
+            // They have one, for a fight
+            expect(npcSoundsOf(victim()).attack).toBe(soundId('rs:sound/unarmed_punch'));
+            expect(heard).not.toContain(npcSoundsOf(victim()).attack);
         } finally {
-            statRoll.mockRestore();
-            sounds.mockRestore();
+            [statRoll, sounds, swing].forEach(spy => spy.mockRestore());
+            // Out of the stun again, for the next
+            await time.advance(9);
         }
-        await time.advance(8);
     });
 
     it("will not try a hero's pocket under level 80", async () => {

@@ -38,7 +38,9 @@ const rescue = (player: Player, prince: Npc): DialogueTree => [
     ...(hasEscapeKit(player.inventory)
         ? [
               player => [Mood.neutral, `Take this disguise, and this key.`],
-              text => `You hand over the disguise and key over to Prince Ali.`,
+              // UNVERIFIED (CQ-32): a video of 18 February 2007 (AYgahiNzRkw, 4:05); Lost City 377 has "You hand over the
+              // disguise and key over to Prince Ali." One of 2006 would settle it.
+              text => `You hand the disguise and the key to the prince.`,
               execute(() => handOver(player, prince)),
               disguised => [Mood.happy, `Thank you my friend, I must leave you now. My father will pay you well for this.`],
               player => [Mood.happy, `Go to Leela, she is close to here.`],
