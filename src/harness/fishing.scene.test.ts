@@ -189,12 +189,16 @@ describe('fishing', () => {
         const spots = () =>
             activeWorld.npcList.filter(npc => npc?.key === 'rs:fishing_spot:325').map(npc => `${npc!.position.x},${npc!.position.y}`);
         const before = spots();
-        await time.advance(1100);
-        const after = spots();
+        // Looked at along the way: over so long a spot may well be back where it began
+        const seen: string[][] = [];
+        for (let hundred = 0; hundred < 11; hundred++) {
+            await time.advance(100);
+            seen.push(spots());
+        }
         const water = (fishing.moves.rimmington as number[][]).map(([x, y]) => `${x},${y}`);
-        expect(after.every(tile => water.includes(tile))).toBe(true);
-        expect(after).not.toEqual(before);
-        expect(new Set(after).size).toBe(after.length);
+        expect(seen.flat().every(tile => water.includes(tile))).toBe(true);
+        expect(seen.map(String).filter(tiles => tiles !== String(before))).not.toEqual([]);
+        expect(seen.every(tiles => new Set(tiles).size === tiles.length)).toBe(true);
     });
 
     it('fishes with a net used on the spot', async () => {
