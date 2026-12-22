@@ -1,5 +1,5 @@
 {
-    "___source": "Lost City 377's skill_herblore (2004 behaviour carried over, ranked with 2004scape): identifying (the 435 cache's herbs are 'Herb' with Identify), the brews (unfinished and finished potions: ingredient, solvent, product, level, whole XP, message), grinding with a pestle and mortar, emptying vials. Review herblore F1, F2, F4: the chocolate bar and bat bones ground as Lost City has them (cakes.obj, bones.obj); a bird's nest ground to a crushed nest with OSRS's recorded line (24 Oct 2005, not in Lost City); the Saradomin brew (toadflax unfinished + crushed nest, 81, 180 XP, the OSRS wiki). Its mixing line follows the other secondaries' pattern: OSRS's own wording for it is not recorded (review herblore N4, with research).",
+    "___source": "Lost City 377's skill_herblore (2004 behaviour carried over, ranked with 2004scape): identifying (the 435 cache's herbs are 'Herb' with Identify), the brews (unfinished and finished potions: ingredient, solvent, product, level, whole XP, message), grinding with a pestle and mortar, emptying vials. Review herblore F1, F2, F4: the chocolate bar and bat bones ground as Lost City has them (cakes.obj, bones.obj); a bird's nest ground to a crushed nest with OSRS's recorded line (24 Oct 2005, not in Lost City); the Saradomin brew (toadflax unfinished + crushed nest, 81, 180 XP, the OSRS wiki). Its mixing line is recorded (OSRS, 'You mix the crushed bird nest into your potion.', review herblore N4).",
     "identify": [
         {
             "herb": "rs:grimy_guam",
@@ -476,7 +476,7 @@
             "product": "rs:saradomin_brew_3",
             "level": 81,
             "xp": 180,
-            "message": "You mix the crushed nest into your potion."
+            "message": "You mix the crushed bird nest into your potion."
         }
     ],
     "grind": [
