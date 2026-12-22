@@ -4,8 +4,10 @@ import type { InteractionOutcome } from '@engine/world/actor/interaction';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
+import { QueueType } from '@engine/world/actor/tick-queue';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { inMultiwayArea } from '../areas';
+import { castAnimationFor } from '../attack-styles';
 import { clearAutocast } from '../autocast';
 import { hitpointsOf, isDying, maxHitpointsOf, setHitpoints } from '../combat-state';
 import { applySpellEffects, isImmuneToFreeze, spellEffectAllowed } from '../effects';
@@ -108,7 +110,11 @@ const strike = async (caster: Player, target: Actor, spell: CombatSpell): Promis
         }
         applySpellEffects(target, spell);
         if (spell.teleblock && isPlayer(target)) {
-            teleblock(target, caster);
+            // It takes as it lands, and follows a target who teleports, as a blow does not (the RuneScape wiki)
+            target.tickQueue.requestTicks({ ticks: delay, type: QueueType.SOFT }).then(
+                () => teleblock(target, caster),
+                () => undefined,
+            );
         }
         if (spell.freezeOnHit && !target.isFrozen() && !isImmuneToFreeze(target)) {
             target.walkingQueue.clear();
@@ -152,7 +158,7 @@ export const magic = (spell: CombatSpell, options: MagicOptions = {}): AttackStr
         consumeRunes(attacker, spell);
         attacker.skills.addExp(Skill.MAGIC, spell.experience);
 
-        attacker.playAnimation(spell.animation ?? CAST_ANIMATION);
+        attacker.playAnimation(castAnimationFor(attacker, spell.animation ?? CAST_ANIMATION));
         if (spell.graphics.cast !== undefined) {
             attacker.playGraphics({ id: spell.graphics.cast, delay: 0, height: CAST_HEIGHT });
         }

@@ -1,4 +1,5 @@
 import type { Player } from '@engine/world/actor/player/player';
+import { Position } from '@engine/world/position';
 import { prayerStateOf } from '../prayer/prayers';
 import {
     TELEBLOCK_TICKS,
@@ -17,7 +18,13 @@ import {
 describe('Tele Block', () => {
     const playerNamed = (username: string) => {
         const messages: string[] = [];
-        const player = { username, savedMetadata: {}, metadata: {}, sendMessage: (text: string) => messages.push(text) };
+        const player = {
+            username,
+            savedMetadata: {},
+            metadata: {},
+            position: new Position(3090, 3530),
+            sendMessage: (text: string) => messages.push(text),
+        };
         return { player: player as unknown as Player, messages };
     };
     const caster = playerNamed('Caster').player;
@@ -57,6 +64,16 @@ describe('Tele Block', () => {
         expect(isTeleblocked(player)).toBe(false);
         expect(teleportBlocked(player)).toBe(false);
         expect('teleblock' in (player.savedMetadata as object)).toBe(false);
+    });
+
+    it('ends on leaving the Wilderness', () => {
+        const { player } = playerNamed('target');
+        teleblock(player, caster);
+        countDownTeleblock(player);
+        expect(isTeleblocked(player)).toBe(true);
+        player.position = new Position(3090, 3500);
+        countDownTeleblock(player);
+        expect(isTeleblocked(player)).toBe(false);
     });
 
     it('is kept in the save, so a logout does not end it', () => {
