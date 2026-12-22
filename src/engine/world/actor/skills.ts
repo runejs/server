@@ -368,7 +368,7 @@ export class Skills extends SkillShortcuts {
             multi: true,
         });
 
-        player.playGraphics({ id: gfxIds.levelUpFireworks, delay: 0, height: 125 });
+        player.playGraphics({ id: gfxIds.levelUpFireworks, delay: 0, height: 124 });
         // @TODO sounds
     }
 

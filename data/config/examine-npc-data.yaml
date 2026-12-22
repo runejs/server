@@ -2602,6 +2602,8 @@
   examine: "Looks like he wants money."
 - id: 1596 # Mazchna, wiki, by name
   examine: "He looks dangerous!"
+- id: 1597 # Vannaka, Lost City 377
+  examine: "He looks dangerous!"
 - id: 1598 # Chaeldar, wiki, by name
   examine: "She looks dangerous!"
 - id: 1599 # Duradel, wiki, by name
