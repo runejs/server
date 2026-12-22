@@ -19,6 +19,8 @@ export interface Option {
 
 const real = (option: string | null | undefined): option is string => !!option && option.toLowerCase() !== 'hidden';
 
+const isFirst = (options: (string | null)[], index: number): boolean => options.findIndex(real) === index;
+
 /** What an object or NPC can show as: itself, or each of the forms a varbit or varp turns it into; the first is a new player's. */
 const formsOf = <T>(
     self: T,
@@ -57,7 +59,7 @@ export const objectOptions = (): ((object: LandscapeObject, at: Tile) => Option[
                                     {
                                         option: given.toLowerCase(),
                                         index,
-                                        answer: objectAnswer(object, form, position, given.toLowerCase()),
+                                        answer: objectAnswer(object, form, position, given.toLowerCase(), isFirst(form.options, index)),
                                         name: form.name ?? '(no name)',
                                         later,
                                     },
@@ -88,13 +90,19 @@ export const npcOptions = (key: string): (Option & { npc: NpcDetails; shown: Npc
     // As the NPC in the world has them (Npc.applyDetails): its forms and options are its cache definition's
     const definition = npcDefinition(npc.gameId);
     return formsOf(npc, definition?.childrenIds, npcOf).flatMap(({ form, later, morphed }) =>
-        ((morphed ? form.options : undefined) ?? definition?.options ?? npc.options ?? []).flatMap((given, index) =>
+        ((morphed ? form.options : undefined) ?? definition?.options ?? npc.options ?? []).flatMap((given, index, options) =>
             real(given)
                 ? [
                       {
                           option: given.toLowerCase(),
                           index,
-                          answer: npcAnswer(npc, morphed ? form : null, new Position(0, 0, 0), given.toLowerCase()),
+                          answer: npcAnswer(
+                              npc,
+                              morphed ? form : null,
+                              new Position(0, 0, 0),
+                              given.toLowerCase(),
+                              isFirst(options, index),
+                          ),
                           name: form.name ?? '(no name)',
                           later,
                           npc,
@@ -113,7 +121,15 @@ export const itemOptions = (): (Omit<Option, 'later'> & { key: string; id: numbe
         .flatMap(item =>
             (item.inventoryOptions ?? []).flatMap((given, index) =>
                 real(given)
-                    ? [{ ...itemAnswer(item.gameId, index + 1), index, name: item.name ?? item.key, key: item.key, id: item.gameId }]
+                    ? [
+                          {
+                              ...itemAnswer(item.gameId, index + 1, isFirst(item.inventoryOptions!, index)),
+                              index,
+                              name: item.name ?? item.key,
+                              key: item.key,
+                              id: item.gameId,
+                          },
+                      ]
                     : [],
             ),
         );
