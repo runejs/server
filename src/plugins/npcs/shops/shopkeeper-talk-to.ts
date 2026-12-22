@@ -23,7 +23,7 @@ const shopOf = (keeper: Keeper): string => {
 export const shopkeeperTalk = (
     npcs: Keeper,
     talk: (shop: DialogueTree, player: Player, npc: Npc) => DialogueTree,
-): NpcInteractionActionHook => ({
+): NpcInteractionActionHook & { type: 'npc_interaction' } => ({
     type: 'npc_interaction',
     npcs,
     options: 'talk-to',
