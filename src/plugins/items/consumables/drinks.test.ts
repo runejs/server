@@ -24,11 +24,23 @@ describe('the drinks', () => {
             'Cocktail glass',
             'Empty cup',
             'Jug',
+            'Tankard',
         ]);
     });
 
     it('are not potions as well, nor foods', () => {
         const potions = Object.values(config('potions.json') as Record<string, { doses?: number[] }>).flatMap(potion => potion.doses ?? []);
         expect(drinks.filter(([key]) => potions.includes(ids[key]))).toEqual([]);
+    });
+
+    it("are brewed ales, mature ones and the longhall's too, with the effects of 2006 and 2007", () => {
+        const effects = Object.fromEntries(drinks.map(([key, { boost, heal }]) => [key, [boost, heal]]));
+        expect(effects).toMatchObject({
+            'rs:slayers_respite': [[['slayer', 1, 0]], [['hitpoints', 1, 0]]],
+            'rs:slayer_s_respite_m': [[['slayer', 2, 0]], [['hitpoints', 1, 0]]],
+            'rs:cider': [[['farming', 1, 0]], [['hitpoints', 2, 0]]],
+            'rs:beer:3803': [[['strength', 2, 4]], [['hitpoints', 4, 0]]],
+            'rs:keg_of_beer:3801': [[['strength', 2, 10]], [['hitpoints', 15, 0]]],
+        });
     });
 });

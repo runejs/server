@@ -1,6 +1,8 @@
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import { findItem, widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
+import type { Player } from '@engine/world/actor/player/player';
+import { QueueType } from '@engine/world/actor/tick-queue';
 import { animationIds } from '@engine/world/config/animation-ids';
 import { combatStateOf } from '@plugins/combat/core/combat-state';
 import { boostStat, drainCurrentStat, healStat } from '@plugins/combat/core/effects';
@@ -18,26 +20,55 @@ interface Drink extends Eating {
     boost?: StatChange[];
     heal?: StatChange[];
     drain?: StatChange[];
+    /** Its own animation, where it is not drunk from a glass. */
+    animation?: number;
+    /** Leaves the player so drunk that their view swings. */
+    sways?: boolean;
 }
 
 const { ___source: _source, ___unverified: _unverified, ...drinks } = data as unknown as Record<string, Drink>;
 const DRINK_SOUND = 'rs:sound/liquid';
 const FOOD_CLOCK = 'clock_food';
 
+/**
+ * A keg's drunkenness: the view swings from side to side (Lost City 289's `cam_shake(3, 0, 20, 2)`) for a minute, as the
+ * RuneScape wiki has it in June 2007; Lost City has sixty ticks.
+ */
+const SWAY = { amplitude: 20, frequency: 2 };
+const SWAY_TICKS = 100;
+const lastSway = new WeakMap<Player, symbol>();
+
+const sway = (player: Player): void => {
+    const run = Symbol('sway');
+    lastSway.set(player, run);
+    player.camera.shake('yaw', 0, SWAY.amplitude, SWAY.frequency);
+    player.tickQueue.requestTicks({ ticks: SWAY_TICKS, type: QueueType.SOFT }).then(
+        () => {
+            // Another keg meanwhile has a minute of its own
+            if (lastSway.get(player) === run) {
+                player.camera.shake('yaw', 0, 0, 0);
+            }
+        },
+        () => undefined,
+    );
+};
+
 const drink: itemInteractionActionHandler = ({ player, itemId, itemSlot }) => {
     const it = Object.entries(drinks).find(([key]) => gameId(key) === itemId)?.[1];
     if (!it || player.inventory.items[itemSlot]?.itemId !== itemId) {
         return;
     }
-    const now = player.tickQueue.currentTick;
-    const clock = player.metadata[FOOD_CLOCK];
-    if (typeof clock === 'number' && now < clock) {
-        return;
-    }
-    player.metadata[FOOD_CLOCK] = now + EAT_CLOCK_TICKS;
-    const combat = combatStateOf(player);
-    if (Number.isFinite(combat.nextAttackTick)) {
-        combat.nextAttackTick += EAT_ATTACK_DELAY_TICKS;
+    if (!it.quick) {
+        const now = player.tickQueue.currentTick;
+        const clock = player.metadata[FOOD_CLOCK];
+        if (typeof clock === 'number' && now < clock) {
+            return;
+        }
+        player.metadata[FOOD_CLOCK] = now + EAT_CLOCK_TICKS;
+        const combat = combatStateOf(player);
+        if (Number.isFinite(combat.nextAttackTick)) {
+            combat.nextAttackTick += EAT_ATTACK_DELAY_TICKS;
+        }
     }
 
     player.inventory.set(itemSlot, null);
@@ -46,7 +77,7 @@ const drink: itemInteractionActionHandler = ({ player, itemId, itemSlot }) => {
         player.inventory.set(slot, { itemId: gameId(it.leaves), amount: 1 });
     }
     player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
-    player.playAnimation(animationIds.eat);
+    player.playAnimation(it.animation ?? animationIds.eat);
     player.playSound(DRINK_SOUND);
 
     const before = player.skills.hitpoints.level;
@@ -54,6 +85,9 @@ const drink: itemInteractionActionHandler = ({ player, itemId, itemSlot }) => {
     it.drain?.forEach(change => drainCurrentStat(player, ...change));
     it.heal?.forEach(change => healStat(player, ...change));
     tell(player, findItem(itemId)?.name ?? '', it, player.skills.hitpoints.level > before);
+    if (it.sways) {
+        sway(player);
+    }
 };
 
 export default {

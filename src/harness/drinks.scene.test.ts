@@ -116,4 +116,27 @@ describe('drinks', () => {
         await time.advance(1);
         expect(held()[1]).toBe(gameId('rs:beer_glass'));
     });
+
+    it('chugs a keg, and sees the world swing for a minute', async () => {
+        await ready('rs:keg_of_beer:3801');
+        const shake = jest.spyOn(self().outgoingPackets, 'shakeCamera');
+        try {
+            await player.click('item:0', 'Drink');
+            await time.advance(2);
+            // 2 and 10% of 70 up, 5 and 50% down
+            expect([level('strength'), level('attack'), level('hitpoints')]).toEqual([79, 30, 70]);
+            expect(held()[0]).toBeNull();
+            expect(await chat()).toEqual(
+                expect.arrayContaining(['You chug the keg. You feel reinvigorated...', '...but extremely drunk, too.']),
+            );
+            expect(shake.mock.calls).toEqual([[3, 0, 20, 2]]);
+            await time.advance(100);
+            expect(shake.mock.calls).toEqual([
+                [3, 0, 20, 2],
+                [3, 0, 0, 0],
+            ]);
+        } finally {
+            shake.mockRestore();
+        }
+    });
 });
