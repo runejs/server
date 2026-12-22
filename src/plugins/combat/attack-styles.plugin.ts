@@ -9,7 +9,7 @@ import { SidebarTab } from '@engine/world/actor/player/player';
 import { widgetScripts } from '@engine/world/config/widget';
 import { serverConfig } from '@server/game/game-server';
 import { attackStyleTables, selectStyle, selectedStyle } from './core/attack-styles';
-import { STAFF_SPELL_TEXT, autocastListFor, autocastSpellOf, clearAutocast, openedSpellList, showDefensiveCasting } from './core/autocast';
+import { autocastListFor, clearAutocast, openedSpellList, showAutocast, showDefensiveCasting } from './core/autocast';
 import { showSpecialBar, toggleSpecial } from './core/specials';
 
 /**
@@ -30,9 +30,8 @@ export const showAttackStyleTab = (player: Player): void => {
     showSpecialBar(player);
 
     // A staff that can autocast shows the spell it is set to; anything else forgets one
-    const spell = autocastSpellOf(player);
-    if (spell && table.styles.some(candidate => candidate.stance === 'autocast')) {
-        player.outgoingPackets.updateWidgetString(table.widget, STAFF_SPELL_TEXT, spell.name);
+    if (table.styles.some(candidate => candidate.stance === 'autocast')) {
+        showAutocast(player);
     } else {
         clearAutocast(player);
     }

@@ -12,11 +12,7 @@ import { wieldedWeapon } from './weapons';
  */
 export const DEFENSIVE_CASTING_VARBIT = 2668;
 
-/**
- * The staff tab's text that names the chosen spell.
- */
-export const STAFF_TAB_WIDGET = 90;
-export const STAFF_SPELL_TEXT = 11;
+const STAFF_TAB_WIDGET = 90;
 
 /**
  * A staff's spell list, as `data/config/combat-spells.json` writes it: the interface, its Cancel, and which spell
@@ -32,6 +28,13 @@ export interface AutocastList {
 }
 
 export const autocastLists: readonly AutocastList[] = (table as unknown as { autocastLists: AutocastList[] }).autocastLists;
+
+/** Where the staff tab shows the chosen spell on its lower Spell button, and how much further on the upper one's are. */
+export const staffTab = (
+    table as unknown as {
+        staffTab: { book: number; text: number; upperLayers: number; upperText: number; layers: Record<string, number> };
+    }
+).staffTab;
 
 const STANDARD_LIST = autocastLists.find(list => list.weapons === undefined)!;
 
@@ -85,12 +88,39 @@ export const showDefensiveCasting = (player: Player): void => {
 };
 
 /**
- * Sets the staff to cast the spell: the tab shows it, and the Spell style that opened the list is selected.
+ * Shows the spell on the button it was chosen with, or takes it off again: its icon and hover text for the plain book's, and its
+ * name (Lost City 377's auto_cast.rs2). The client builds the tab anew whenever another stands in its place.
+ *
+ * UNVERIFIED (CB-30): that the other button keeps its book and the word "Spell", which is 2009scape's (WeaponInterface.java,
+ * selectAutoSpell). A film of the staff tab after 31 October 2006 with a spell chosen would settle it.
+ */
+const showOnButton = (player: Player, spell: CombatSpell, shown: boolean): void => {
+    const upper = player.savedMetadata.autocastDefensively === true;
+    const further = upper ? staffTab.upperLayers : 0;
+    const layer = staffTab.layers[spell.key];
+    if (layer !== undefined) {
+        player.outgoingPackets.toggleWidgetVisibility(STAFF_TAB_WIDGET, staffTab.book + further, shown);
+        player.outgoingPackets.toggleWidgetVisibility(STAFF_TAB_WIDGET, layer + further, !shown);
+    }
+    player.outgoingPackets.updateWidgetString(STAFF_TAB_WIDGET, upper ? staffTab.upperText : staffTab.text, shown ? spell.name : 'Spell');
+};
+
+/** Shows the spell the staff is set to on its tab, which has just been put up. */
+export const showAutocast = (player: Player): void => {
+    const spell = autocastSpellOf(player);
+    if (spell) {
+        showOnButton(player, spell, true);
+    }
+};
+
+/**
+ * Sets the staff to cast the spell, by the Spell style that opened the list. The tab shows it when it is put up again.
  */
 export const setAutocast = (player: Player, spell: CombatSpell): void => {
     player.savedMetadata.autocastSpell = spell.key;
     const weaponStyle = weaponStyleOf(player);
     const defensive = listOpenedDefensively.has(player);
+    player.savedMetadata.autocastDefensively = defensive;
     const index = attackStyleTables[weaponStyle].styles.findIndex(
         style => style.stance === 'autocast' && (style.defensive ?? false) === defensive,
     );
@@ -98,16 +128,16 @@ export const setAutocast = (player: Player, spell: CombatSpell): void => {
         selectStyle(player, weaponStyle, index);
     }
     showDefensiveCasting(player);
-    player.outgoingPackets.updateWidgetString(STAFF_TAB_WIDGET, STAFF_SPELL_TEXT, spell.name);
 };
 
 /**
  * Forgets the autocast spell, as putting the staff down or running out of runes does.
  */
 export const clearAutocast = (player: Player): void => {
-    if (player.savedMetadata.autocastSpell === undefined) {
-        return;
+    const spell = autocastSpellOf(player);
+    if (spell) {
+        showOnButton(player, spell, false);
     }
     delete player.savedMetadata.autocastSpell;
-    player.outgoingPackets.updateWidgetString(STAFF_TAB_WIDGET, STAFF_SPELL_TEXT, 'Spell');
+    delete player.savedMetadata.autocastDefensively;
 };

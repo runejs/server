@@ -3,7 +3,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import attackStyles from './attack-styles.plugin';
 import autocast from './autocast.plugin';
 import { createCombatActor } from './core/_testing';
-import { isAutocasting } from './core/autocast';
+import { clearAutocast, isAutocasting } from './core/autocast';
 import { playerMagicRoll } from './core/rolls';
 
 const STAFF = { name: 'Staff of fire', key: 'rs:staff_of_fire', equipmentData: { weaponInfo: { style: 'magical_staff' } } };
@@ -24,6 +24,17 @@ const FOCUS = 3;
 const DEFENSIVE_SPELL = 4;
 const SPELL = 5;
 const FIRE_STRIKE = 3;
+/** Fire Strike chosen, in the tab's children: the book's layer, the spell's, and the name. */
+const LOWER = new Map<number, string | boolean>([
+    [83, false],
+    [51, true],
+    [11, 'Fire Strike'],
+]);
+const UPPER = new Map<number, string | boolean>([
+    [176, false],
+    [144, true],
+    [105, 'Fire Strike'],
+]);
 
 /** What the client makes of the varp and the varbit: whether each of widget 90's two Spell buttons is lit. */
 const lit = (player: Player): { upper: boolean; lower: boolean } => {
@@ -34,6 +45,8 @@ const lit = (player: Player): { upper: boolean; lower: boolean } => {
 describe('the staff tab', () => {
     let player: Player;
     let wields: number;
+    /** What the tab's children were last told: a text, or whether a layer shows. */
+    const shown = new Map<number, string | boolean>();
     const press = (plugin: typeof autocast, widgetId: number, buttonId: number): void => {
         const hook = plugin.hooks!.find(({ type }) => type === 'button') as unknown as { handler: (action: object) => void };
         hook.handler({ player, widgetId, buttonId });
@@ -55,7 +68,11 @@ describe('the staff tab', () => {
             inventory: { amount: () => 1000, amountInStack: () => 1000, has: () => true, items: [] },
             equipment: { items: [] },
         }) as unknown as Player;
-        Object.assign(player.outgoingPackets, { updateWidgetString: jest.fn() });
+        shown.clear();
+        Object.assign(player.outgoingPackets, {
+            updateWidgetString: jest.fn((_widget: number, child: number, text: string) => shown.set(child, text)),
+            toggleWidgetVisibility: jest.fn((_widget: number, child: number, hidden: boolean) => shown.set(child, !hidden)),
+        });
     });
 
     it('lights the lower Spell button for a spell chosen there, and trains Magic alone', () => {
@@ -70,6 +87,28 @@ describe('the staff tab', () => {
         expect(isAutocasting(player)).toBe(true);
         expect(lit(player)).toEqual({ upper: true, lower: false });
         expect(playerMagicRoll(player, 8).stance).toBe('defensive');
+    });
+
+    it('shows the spell on the button it was chosen with: its layer for the book, and its name', () => {
+        chooseSpell(SPELL);
+        expect([...shown].sort()).toEqual([...LOWER].sort());
+        shown.clear();
+        chooseSpell(DEFENSIVE_SPELL);
+        expect([...shown].sort()).toEqual([...UPPER].sort());
+    });
+
+    it('brings the book back once the spell is forgotten', () => {
+        chooseSpell(DEFENSIVE_SPELL);
+        clearAutocast(player);
+        expect([...shown].sort()).toEqual(
+            [
+                ...new Map<number, string | boolean>([
+                    [176, true],
+                    [144, false],
+                    [105, 'Spell'],
+                ]),
+            ].sort(),
+        );
     });
 
     it('goes from one to the other and back', () => {

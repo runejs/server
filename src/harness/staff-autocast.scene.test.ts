@@ -96,6 +96,7 @@ describe.each([
 ])('the %s Spell button', (_name, button, defensively, trainsDefence) => {
     let scene: Scene;
     let gained: { magic: number; defence: number };
+    let names: (string | undefined)[];
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 173 });
@@ -115,6 +116,8 @@ describe.each([
         await openSpellList(player, time, button);
         await player.click(`widget:${(STANDARD_LIST << 16) | FIRE_STRIKE}`);
         await time.advance(2);
+        const tab = (await player.interfaces()).widgets.tabArea ?? [];
+        names = tab.filter(({ visible, text }) => visible && (text === 'Spell' || text === 'Fire Strike')).map(({ text }) => text);
         const before = { magic: me.skills.magic.exp, defence: me.skills.defence.exp };
         const knight = (await player.look(6)).entities.find(entity => entity.type === 'npc' && entity.name === 'Black Knight')!;
         await player.click(knight.ref, 'Attack');
@@ -130,6 +133,11 @@ describe.each([
         const me = activeWorld.findPlayer('harness')!;
         expect(me.settings.attackStyle).toBe(3);
         expect(getVarbitMorphIndex(DEFENSIVE_CASTING_VARBIT, me.metadata.configs)).toBe(defensively);
+    });
+
+    it('carries the name of the spell, and the other does not', () => {
+        // The upper button's text comes last in the tab
+        expect(names).toEqual(defensively ? ['Spell', 'Fire Strike'] : ['Fire Strike', 'Spell']);
     });
 
     it(`trains Magic${trainsDefence ? ' and Defence' : ' alone'}`, () => {
