@@ -2,7 +2,7 @@ import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-obje
 import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
-import { Emote, dialogue, itemSelectionDialogue } from '@engine/world/actor/dialogue';
+import { Emote, MAKE_ALL, dialogue, itemSelectionDialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
 import { QueueType } from '@engine/world/actor/tick-queue';
@@ -26,8 +26,12 @@ const FIRE_ANIMATION = 897;
 const RANGE_ANIMATION = 896;
 /** `fry`. */
 const FRY_SOUND = 2577;
-/** The food is done a tick after it goes on; the next goes on four ticks after the last. */
-const COOK_TICKS = 1;
+/**
+ * The ticks before each food of a batch, as OSRS recordings cap559 and cap1102 have them: two from the choice to the
+ * first, three to the second (38 of 39), four to every one after (510 of 510).
+ */
+const FIRST_TICKS = 2;
+const SECOND_TICKS = 3;
 const NEXT_TICKS = 4;
 
 const COOKS_ASSISTANT = 'rs:cooks_assistant';
@@ -56,9 +60,9 @@ const stillThere = (player: Player, objectId: number, position: Position): boole
     activeWorld.findObjectAtLocation(player, objectId, position).object !== null;
 
 /**
- * Cooks `amount` of a raw food, one after another: each goes on with its line, animation and sound, and comes off a
- * tick later cooked (with experience) or burnt, as the stat roll falls. Stops when the raw food runs out, the fire
- * goes, or the player does something else.
+ * Cooks `amount` of a raw food, one after another: the animation, the sound, and the food cooked (with experience) or
+ * burnt, as the stat roll falls, all come on the one tick. Stops when the raw food runs out, which is said, when the fire
+ * goes, or when the player does something else.
  */
 const cookAll = async (
     player: Player,
@@ -72,7 +76,14 @@ const cookAll = async (
     const cookedName = findItem(food.cooked!)?.name ?? 'food';
     const lines = cookingLines(food, source, cookedName);
     for (let cooked = 0; cooked < amount; cooked++) {
-        if (!player.inventory.has(rawId) || !stillThere(player, where.objectId, where.position)) {
+        if (cooked > 0 && !(await wait(player, cooked === 1 ? SECOND_TICKS : NEXT_TICKS))) {
+            return;
+        }
+        if (!stillThere(player, where.objectId, where.position)) {
+            return;
+        }
+        if (player.removeFirstItem(rawId) === -1) {
+            player.sendMessage(`You don't have any more ${cookedName.toLowerCase()} to cook.`);
             return;
         }
         if (lines.cooking) {
@@ -80,9 +91,6 @@ const cookAll = async (
         }
         player.playAnimation(source === 'fire' ? FIRE_ANIMATION : RANGE_ANIMATION);
         player.playSound(FRY_SOUND);
-        if (!(await wait(player, COOK_TICKS)) || player.removeFirstItem(rawId) === -1) {
-            return;
-        }
 
         const odds = cookingOdds(food, source, { lumbridge, gauntlets: player.equipment.has(gameId(COOKING_GAUNTLETS)) });
         if (cooks(player.skills.getLevel(Skill.COOKING), odds)) {
@@ -99,10 +107,6 @@ const cookAll = async (
         }
         if (food.also) {
             player.giveItem(gameId(food.also));
-        }
-
-        if (cooked + 1 < amount && !(await wait(player, NEXT_TICKS - COOK_TICKS))) {
-            return;
         }
     }
 };
@@ -132,12 +136,18 @@ export const useOnSource: itemOnObjectActionHandler = async ({ player, item, obj
     }
 
     let amount = 1;
-    if (player.inventory.findAll(item.itemId).length > 1) {
+    const held = player.inventory.findAll(item.itemId).length;
+    if (held > 1) {
         try {
             const raw = findItem(item.itemId)!;
             amount = (await itemSelectionDialogue(player, 'COOKING', [{ itemId: item.itemId, itemName: raw.name }])).amount;
         } catch {
             // The chatbox was closed, or the player did something else
+            return;
+        }
+        // All is what is held, so it never runs out; five or a number may
+        amount = amount === MAKE_ALL ? held : amount;
+        if (!(await wait(player, FIRST_TICKS))) {
             return;
         }
     }

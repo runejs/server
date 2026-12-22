@@ -7,6 +7,9 @@ import type { Lockstep } from './time';
 
 /** A range two tiles long, used from its east side, beside the player's tile. */
 const RANGE = 2728;
+/** "How many would you like to cook?", and its lines. */
+const HOW_MANY = 307;
+const COOK = { All: 3, '5': 5 };
 export const KITCHEN = { x: 3222, y: 3218 };
 
 /**
@@ -82,6 +85,15 @@ export class Kitchen {
     public async choose(item: string, option: string): Promise<string[]> {
         await this.player.click(`item:${this.slot(item)}`, option);
         return this.wait(2);
+    }
+
+    /** Chooses how many of several to cook: a line of "How many would you like to cook?". */
+    public async cookMany(raw: string, amount: 'All' | '5'): Promise<void> {
+        await this.use(raw, 'range', 0);
+        for (let tick = 0; tick < 5 && (await this.player.look(0)).interfaces.dialogue !== HOW_MANY; tick++) {
+            await this.time.advance(1);
+        }
+        await this.player.click(`widget:${(HOW_MANY << 16) | COOK[amount]}`, `Cook ${amount}`);
     }
 
     /** What the chatbox says over these ticks. */
