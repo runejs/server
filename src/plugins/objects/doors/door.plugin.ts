@@ -36,13 +36,15 @@ const IRON_DOOR = { open: 71, close: 70 };
 export const DOOR_RESET_TICKS = 500;
 
 // @TODO move to yaml config
-const doors: DoorConfig[] = [
+/** Every door that swings, each hooked below or as a leaf of a double door (doors.test.ts holds the two to each other). */
+export const doors: DoorConfig[] = [
     {
         closed: 1530,
         open: 1531,
         hinge: 'RIGHT',
     },
     {
+        // Falador's houses, among others (Lost City 377's loc_11707, an ordinary door_closed opening as loc_11708)
         closed: 11707,
         open: 11708,
         hinge: 'RIGHT',
@@ -243,18 +245,13 @@ export default {
             type: 'object_interaction',
             objectIds: [
                 'rs:object/1530',
-                'rs:object/4465',
-                'rs:object/4467',
-                'rs:object/3014',
-                'rs:object/3017',
-                'rs:object/3018',
-                'rs:object/3019',
+                'rs:object/11707',
+                'rs:object/11708',
                 'rs:object/1536',
                 'rs:object/1537',
                 'rs:object/1533',
                 'rs:object/1531',
                 'rs:object/1534',
-                'rs:object/12348',
                 'rs:object/11993',
                 'rs:object/11994',
                 'rs:object/13001',
