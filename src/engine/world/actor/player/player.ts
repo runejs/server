@@ -66,7 +66,6 @@ import { BLOCKS_PLAYERS, OCCUPIED_BY_ACTOR } from '@engine/world/map/occupancy';
 import { Position } from '@engine/world/position';
 import { MusicPlayerMode } from '@engine/world/sound/music';
 import { PlayerMusic } from '@engine/world/sound/player-music';
-import type { QuadtreeKey } from '@engine/world/world';
 import { logger } from '@runejs/common';
 import { filestore, serverConfig } from '@server/game/game-server';
 import { Subject } from 'rxjs';
@@ -239,7 +238,6 @@ export class Player extends Actor {
     private _settings: PlayerSettings;
     private _nearbyChunks: Chunk[];
     private _arena: PrivateArena | null = null;
-    private quadtreeKey: QuadtreeKey | null = null;
 
     public constructor(
         socket: Socket,
@@ -477,17 +475,6 @@ export class Player extends Actor {
             return;
         }
 
-        if (this.position.level > 3) {
-            this.position.level = 0;
-        }
-
-        if (this.quadtreeKey) {
-            activeWorld.playerTree.remove(this.quadtreeKey);
-        } else {
-            // TODO (Jameskmonger) remove this log if it isn't a problem state
-            logger.warn(`Player ${this.username} has no quadtree key on logout.`);
-        }
-
         // Each step is on its own: one that fails must not keep the player's save from being written, nor their slot
         const attempt = (what: string, work: () => void): void => {
             try {
@@ -511,7 +498,14 @@ export class Player extends Actor {
         const arena = this._arena;
         if (arena) {
             attempt('leaving the arena', () => arena.leave('logout'));
+        }
+        // Where they stand to the world's lists, before they are said to be elsewhere for the save
+        const chunk = activeWorld.chunkManager.getChunkForWorldPosition(this.position);
+        if (arena) {
             this.position = arena.returnPosition;
+        }
+        if (this.position.level > 3) {
+            this.position.level = 0;
         }
 
         attempt('saving', () => this.save());
@@ -528,7 +522,7 @@ export class Player extends Actor {
         attempt('ending their walk', () => this.walkingQueue.movementEvent.complete());
         attempt('telling their client', () => this.outgoingPackets.logout());
         attempt('leaving their instance', () => (this.instance = null));
-        attempt('leaving the map', () => activeWorld.chunkManager.getChunkForWorldPosition(this.position).removePlayer(this));
+        attempt('leaving the map', () => chunk.removePlayer(this));
         activeWorld.deregisterPlayer(this);
         activeWorld.social.loggedOut(this.social);
 
@@ -1827,21 +1821,6 @@ export class Player extends Actor {
         if (!this._settings) {
             this._settings = defaultSettings();
         }
-    }
-
-    public set position(position: Position) {
-        super.position = position;
-
-        if (this.quadtreeKey !== null) {
-            activeWorld.playerTree.remove(this.quadtreeKey);
-        }
-
-        this.quadtreeKey = { x: position.x, y: position.y, actor: this };
-        activeWorld.playerTree.push(this.quadtreeKey);
-    }
-
-    public get position(): Position {
-        return super.position;
     }
 
     public get socket(): Socket {

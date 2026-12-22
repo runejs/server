@@ -832,6 +832,7 @@ export class World {
         this.lastPlayerSlot = index;
         player.worldIndex = index;
         this.playerList[index] = player;
+        player.enterMap(this.playerTree);
         return true;
     }
 
@@ -844,6 +845,7 @@ export class World {
         if (this.playerList[player.worldIndex] === player) {
             this.playerList[player.worldIndex] = null!;
         }
+        player.leaveMap();
     }
 
     public npcExists(npc: Npc): boolean {
@@ -870,6 +872,7 @@ export class World {
         this.lastNpcSlot = index;
         npc.worldIndex = index;
         this.npcList[index] = npc;
+        npc.enterMap(this.npcTree);
         await npc.init();
         return true;
     }

@@ -135,9 +135,10 @@ export class AmbientRunner {
     private waiting: { reject: (error: Interrupted) => void } | null = null;
     private readonly cooldowns = new Cooldowns();
     private readonly marks = new Map<string, number>();
-    private readonly noticed = new Map<Player, number>();
-    private readonly noticedTimes = new Map<Player, number>();
-    private readonly reactedAt = new Map<Player, number>();
+    // Weakly: the character outlives the visits of every player it notices
+    private readonly noticed = new WeakMap<Player, number>();
+    private readonly noticedTimes = new WeakMap<Player, number>();
+    private readonly reactedAt = new WeakMap<Player, number>();
     private reaction: { beats: SoloBeat[]; player: Player } | null = null;
     private readonly front: Direction;
     private readonly roll: () => number;

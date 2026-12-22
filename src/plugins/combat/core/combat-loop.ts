@@ -2,8 +2,7 @@ import type { Actor } from '@engine/world/actor/actor';
 import { ambientOf } from '@engine/world/actor/ambient/runner';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { take } from 'rxjs/operators';
-import { combatStateOf, isDying, markInCombat } from './combat-state';
-import { goesUnnoticed } from './npc-details';
+import { combatStateOf, isDying, markInCombat, rememberAttack } from './combat-state';
 import type { AttackStrategy } from './strategy';
 
 /**
@@ -33,11 +32,18 @@ export const startCombat = (attacker: Actor, target: Actor, strategy: AttackStra
     }
 
     let ended = false;
+    let hooks: (() => void)[] = [];
+    /** Takes the fight's listeners off both fighters: left on one who stays, they would keep the other for good. */
+    const letGo = (): void => {
+        hooks.forEach(off => off());
+        hooks = [];
+    };
     const end = (): void => {
         if (ended) {
             return;
         }
         ended = true;
+        letGo();
         if (state.target === target) {
             state.target = null;
         }
@@ -85,9 +91,7 @@ export const startCombat = (attacker: Actor, target: Actor, strategy: AttackStra
             state.nextAttackTick = now + strategy.speed(attacker);
             markInCombat(attacker);
             // The target counts as attacked from the swing, hit or miss, which is what the single-way rules read
-            if (!goesUnnoticed(attacker)) {
-                combatStateOf(target).attackers.set(attacker, target.tickQueue.currentTick);
-            }
+            rememberAttack(target, attacker);
             const outcome = strategy.perform(attacker, target);
             if (outcome instanceof Promise) {
                 return outcome.then(result => {
@@ -118,5 +122,19 @@ export const startCombat = (attacker: Actor, target: Actor, strategy: AttackStra
         ambientOf(attacker)?.pause();
     }
     // Whatever the attacker does next on their own initiative drops the interaction, and with it the fight
-    attacker.interrupted$.pipe(take(1)).subscribe(end);
+    const interruption = attacker.interrupted$.pipe(take(1)).subscribe(end);
+    hooks = [
+        () => interruption.unsubscribe(),
+        attacker.onLeave(letGo),
+        // The turn that would find the target gone may not come for hours, with nobody near the attacker
+        target.onLeave(() => {
+            letGo();
+            if (state.target === target) {
+                state.target = null;
+            }
+        }),
+    ];
+    if (ended) {
+        letGo();
+    }
 };
