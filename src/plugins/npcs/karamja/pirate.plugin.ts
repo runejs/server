@@ -22,6 +22,8 @@ const tree = (lines: Line[], guard: boolean): DialogueTree =>
         if (who === 'player') {
             return player => [mood, text];
         }
+        // UNVERIFIED (NS-33): Lost City 377 gives the guard 18 of the thirty sayings, angry; the other twelve are the OSRS
+        // wiki's, copied from the pirates' list, and angry by analogy. A recording of a guard would settle it.
         const face = guard && mood === Mood.neutral ? Mood.angry : mood;
         return pirate => [face, text];
     });
