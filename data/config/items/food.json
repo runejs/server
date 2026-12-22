@@ -620,6 +620,7 @@
         }
     },
     "rs:fish_cake": {
+        "tradable": false,
         "extends": "rs:food",
         "metadata": {
             "consume_effects": {
@@ -858,6 +859,7 @@
         }
     },
     "rs:lava_eel": {
+        "tradable": false,
         "extends": "rs:food",
         "metadata": {
             "consume_effects": {
@@ -1134,7 +1136,7 @@
                     }
                 },
                 "suffix": "1",
-                "tradable": false,
+                "tradable": true,
                 "cache": {
                     "name": "Half a redberry pie",
                     "value": 6,
@@ -1241,7 +1243,7 @@
                     }
                 },
                 "suffix": "1",
-                "tradable": false,
+                "tradable": true,
                 "cache": {
                     "name": "Half a meat pie",
                     "value": 8,
@@ -1348,7 +1350,7 @@
                     }
                 },
                 "suffix": "1",
-                "tradable": false,
+                "tradable": true,
                 "cache": {
                     "name": "Half an apple pie",
                     "value": 15,
@@ -1461,7 +1463,7 @@
                     }
                 },
                 "suffix": "1",
-                "tradable": false,
+                "tradable": true,
                 "cache": {
                     "name": "Half a garden pie",
                     "value": 12,
@@ -1575,7 +1577,7 @@
                     }
                 },
                 "suffix": "1",
-                "tradable": false,
+                "tradable": true,
                 "cache": {
                     "name": "Half a fish pie",
                     "value": 50,
@@ -1697,7 +1699,7 @@
                     }
                 },
                 "suffix": "1",
-                "tradable": false,
+                "tradable": true,
                 "cache": {
                     "name": "Half an admiral pie",
                     "value": 155,
@@ -1812,7 +1814,7 @@
                     }
                 },
                 "suffix": "1",
-                "tradable": false,
+                "tradable": true,
                 "cache": {
                     "name": "Half a wild pie",
                     "value": 91,
@@ -1914,7 +1916,7 @@
             },
             {
                 "suffix": "1",
-                "tradable": false,
+                "tradable": true,
                 "metadata": {
                     "consume_effects": {
                         "replaced_by": "rs:pie_dish"
@@ -2033,6 +2035,7 @@
         }
     },
     "rs:spicy_stew": {
+        "tradable": false,
         "extends": "rs:food",
         "metadata": {
             "consume_effects": {
@@ -2118,7 +2121,7 @@
                     }
                 },
                 "suffix": "1",
-                "tradable": false,
+                "tradable": true,
                 "cache": {
                     "name": "1/2 plain pizza",
                     "value": 20,
@@ -2210,7 +2213,7 @@
                     }
                 },
                 "suffix": "1",
-                "tradable": false,
+                "tradable": true,
                 "cache": {
                     "name": "1/2 meat pizza",
                     "value": 25,
@@ -2306,7 +2309,7 @@
                     }
                 },
                 "suffix": "1",
-                "tradable": false,
+                "tradable": true,
                 "cache": {
                     "name": "1/2 anchovy pizza",
                     "value": 30,
@@ -2403,7 +2406,7 @@
                     }
                 },
                 "suffix": "1",
-                "tradable": false,
+                "tradable": true,
                 "cache": {
                     "name": "1/2 p'apple pizza",
                     "value": 50,
@@ -2486,7 +2489,7 @@
                     }
                 },
                 "suffix": "1",
-                "tradable": false,
+                "tradable": true,
                 "cache": {
                     "name": "2/3 cake",
                     "value": 30,
@@ -2524,7 +2527,7 @@
                     }
                 },
                 "suffix": "2",
-                "tradable": false,
+                "tradable": true,
                 "cache": {
                     "name": "Slice of cake",
                     "value": 10,
@@ -2616,7 +2619,7 @@
                     }
                 },
                 "suffix": "1",
-                "tradable": false,
+                "tradable": true,
                 "cache": {
                     "name": "2/3 chocolate cake",
                     "value": 50,
@@ -2658,7 +2661,7 @@
                     }
                 },
                 "suffix": "2",
-                "tradable": false,
+                "tradable": true,
                 "cache": {
                     "name": "Chocolate slice",
                     "value": 30,
@@ -2734,6 +2737,7 @@
         }
     },
     "rs:nettle_tea": {
+        "tradable": false,
         "extends": "rs:beverage",
         "metadata": {
             "consume_effects": {
@@ -3714,6 +3718,7 @@
         }
     },
     "rs:raw_karambwanji": {
+        "tradable": false,
         "extends": "rs:food",
         "cache": {
             "name": "Raw karambwanji",
@@ -4037,6 +4042,7 @@
         }
     },
     "rs:raw_lava_eel": {
+        "tradable": false,
         "extends": "rs:food",
         "cache": {
             "name": "Raw lava eel",
@@ -4286,7 +4292,7 @@
         }
     },
     "rs:baked_potato": {
-        "tradable": "true",
+        "tradable": true,
         "cache": {
             "name": "Baked potato",
             "value": 4,
@@ -4312,6 +4318,7 @@
     "rs:giant_carp": {
         "extends": "rs:food",
         "examine": "Some nicely cooked fish.",
+        "tradable": false,
         "metadata": {
             "consume_effects": {
                 "skills": {

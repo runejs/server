@@ -1,176 +1,123 @@
 import { findItem, findNpc } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import { PLANK_TYPES } from '@plugins/npcs/varrock/sawmill.constants';
-import type { Observation, Until } from './clock';
-import { type Interfaces, PlayerChannel, type WidgetView } from './player';
+import { PlayerChannel } from './player';
 import { Scene } from './scene';
+import type { Lockstep } from './time';
+import { Conversation } from './util/conversation';
 
 /**
- * The Varrock sawmill through the client: the operator is clicked for "Buy-plank", the wood and the quantity are
- * chosen from the dialogue as a person would, and planks replace logs while coins leave the purse. Also checks
- * that the operator's definition in data/config is the cache NPC that really offers "Buy-plank".
+ * The Varrock sawmill through the client: the operator's own screen in the 435 (403) lists the four woods with their
+ * prices, and its Buy buttons turn that many logs into planks for the coins. His words are the OSRS wiki's transcript.
  */
 describe('the Varrock sawmill', () => {
-    const SEED = 1337;
-    const BESIDE_THE_OPERATOR = { x: 3303, y: 3492 };
-    const gameId = (tag: string): number => findItem(tag)!.gameId;
-    const ofType = (observations: Observation[], type: string): Observation[] => observations.filter(o => o.type === type);
-    const messages = (observations: Observation[]): string[] =>
-        observations.filter(o => o.type === 'message.ReceiveChatboxMessage').map(o => String(o.message));
+    const SCREEN = 403;
+    const OAK_ALL = 94;
+    const TEAK_ALL = 95;
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+    let chat: Conversation;
+    let operator: string;
+    const self = () => scene.world.findPlayer(scene.username)!;
+    const count = (key: string) => self().inventory.amount(gameId(key));
+    const button = (id: number) => `widget:${(SCREEN << 16) | id}`;
 
-    /**
-     * The dialogue widget showing `text`, wherever the client has drawn it.
-     */
-    const dialogueLine = (interfaces: Interfaces, text: string): WidgetView | undefined =>
-        Object.values(interfaces.widgets)
-            .flat()
-            .find(widget => widget !== undefined && widget.visible && widget.text === text);
-
-    const chooseFromDialogue = async (player: PlayerChannel, text: string): Promise<void> => {
-        const line = dialogueLine(await player.interfaces(), text);
-        if (!line) {
-            throw new Error(`No dialogue line reads "${text}"`);
+    const give = async (items: Record<string, number>) => {
+        self().interfaceState.closeAllSlots();
+        self().inventory.clear();
+        for (const [key, amount] of Object.entries(items)) {
+            for (let each = 0; each < (key === 'rs:coins' ? 1 : amount); each++) {
+                self().giveItem({ itemId: gameId(key), amount: key === 'rs:coins' ? amount : 1 });
+            }
         }
-        await player.click(line.ref);
+        await time.advance(2);
     };
 
-    describe('the operator', () => {
-        let scene: Scene;
+    const screenUp = async (screen = SCREEN) => {
+        for (let tick = 0; tick < 8 && (await player.look(0)).interfaces.screen !== screen; tick++) {
+            await time.advance(1);
+        }
+        expect((await player.look(1)).interfaces.screen).toBe(screen);
+    };
 
-        beforeAll(async () => {
-            scene = await Scene.create({ seed: SEED });
-        });
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 1337 });
+        scene.placePlayer({ at: { x: 3303, y: 3492 } });
+        ({ player, time } = await scene.begin());
+        chat = new Conversation(player, time);
+        operator = PlayerChannel.find(await player.look(), 'Sawmill operator')!.ref;
+    }, 180_000);
 
-        afterAll(async () => {
-            await scene.destroy();
-        });
-
-        it('is the cache NPC that offers Buy-plank', () => {
-            const npc = findNpc('rs:sawmill_operator');
-            expect(npc.gameId).toBe(4250);
-            expect(npc.options).toContain('Buy-plank');
-        });
-
-        it('cuts every plank type from a real log item into a real plank item', () => {
-            for (const type of PLANK_TYPES) {
-                expect(findItem(type.logs)?.name.toLowerCase()).toContain('logs');
-                expect(findItem(type.plank)?.name.toLowerCase()).toContain('plank');
-            }
-        });
+    afterAll(async () => {
+        await scene.destroy();
     });
 
-    describe('buying five oak planks with logs and coins to spare', () => {
-        const OAK = PLANK_TYPES.find(type => type.name === 'Oak')!;
-        let scene: Scene;
-        let operator: ReturnType<typeof PlayerChannel.find>;
-        let cut: Until;
-        let truth: ReturnType<Scene['truth']>;
-
-        beforeAll(async () => {
-            scene = await Scene.create({ seed: SEED });
-            scene.placePlayer({
-                at: BESIDE_THE_OPERATOR,
-                inventory: [{ itemId: gameId('rs:coins'), amount: 2000 }, ...new Array(6).fill(gameId(OAK.logs))],
-            });
-            const { player, time } = await scene.begin();
-            operator = PlayerChannel.find(await player.look(), 'Sawmill operator');
-            await player.click(operator!.ref, 'Buy-plank');
-            await time.advance(3);
-            await chooseFromDialogue(player, `${OAK.name} (${OAK.price} coins each)`);
-            await time.advance(2);
-            await chooseFromDialogue(player, '5');
-            cut = await time.until({ observation: 'inventory.gained', where: { id: gameId(OAK.plank) }, maxTicks: 6 });
-            truth = scene.truth();
-        });
-
-        afterAll(async () => {
-            await scene.destroy();
-        });
-
-        it('finds the operator offering Buy-plank', () => {
-            expect(operator?.options).toContain('Buy-plank');
-        });
-
-        it('hands over five oak planks', () => {
-            expect(cut.matched).toBe(true);
-            expect(truth.player.inventory.filter(item => item.itemId === gameId(OAK.plank)).length).toBe(5);
-        });
-
-        it('takes five oak logs and leaves the sixth', () => {
-            expect(truth.player.inventory.filter(item => item.itemId === gameId(OAK.logs)).length).toBe(1);
-        });
-
-        it('charges 250 coins a plank', () => {
-            expect(truth.player.inventory.find(item => item.itemId === gameId('rs:coins'))?.amount).toBe(2000 - 5 * OAK.price);
-        });
-
-        it('says what it cut and for how much', () => {
-            expect(messages(cut.observations)).toContain(`The sawmill operator cuts 5 oak planks for ${5 * OAK.price} coins.`);
-        });
+    it('is run by the cache NPC that offers Buy-plank, for real logs and planks', () => {
+        expect(findNpc('rs:sawmill_operator').gameId).toBe(4250);
+        expect(findNpc('rs:sawmill_operator').options).toContain('Buy-plank');
+        for (const type of PLANK_TYPES) {
+            expect(findItem(type.logs)?.name.toLowerCase()).toContain('logs');
+            expect(findItem(type.plank)?.name.toLowerCase()).toContain('plank');
+        }
     });
 
-    describe('asking for ten planks with coins for only two', () => {
-        const WOOD = PLANK_TYPES.find(type => type.name === 'Wood')!;
-        let scene: Scene;
-        let cut: Until;
-        let truth: ReturnType<Scene['truth']>;
-
-        beforeAll(async () => {
-            scene = await Scene.create({ seed: SEED });
-            scene.placePlayer({
-                at: BESIDE_THE_OPERATOR,
-                inventory: [{ itemId: gameId('rs:coins'), amount: 2 * WOOD.price + 50 }, ...new Array(10).fill(gameId(WOOD.logs))],
-            });
-            const { player, time } = await scene.begin();
-            const operator = PlayerChannel.find(await player.look(), 'Sawmill operator');
-            await player.click(operator!.ref, 'Buy-plank');
-            await time.advance(3);
-            await chooseFromDialogue(player, `${WOOD.name} (${WOOD.price} coins each)`);
-            await time.advance(2);
-            await chooseFromDialogue(player, '10');
-            cut = await time.until({ observation: 'inventory.gained', where: { id: gameId(WOOD.plank) }, maxTicks: 6 });
-            truth = scene.truth();
-        });
-
-        afterAll(async () => {
-            await scene.destroy();
-        });
-
-        it('cuts only what the coins stretch to', () => {
-            expect(cut.matched).toBe(true);
-            expect(truth.player.inventory.filter(item => item.itemId === gameId(WOOD.plank)).length).toBe(2);
-            expect(truth.player.inventory.filter(item => item.itemId === gameId(WOOD.logs)).length).toBe(8);
-        });
-
-        it('leaves the change', () => {
-            expect(truth.player.inventory.find(item => item.itemId === gameId('rs:coins'))?.amount).toBe(50);
-        });
+    it('makes five oak planks on Buy 5, and the rest on Buy All, for 250 coins each', async () => {
+        await give({ 'rs:coins': 2000, 'rs:oak_logs': 7 });
+        await player.click(operator, 'Buy-plank');
+        await screenUp();
+        const shown = ((await player.interfaces()).widgets.screen ?? []).map(widget => widget.text);
+        expect(shown).toContain('What wood do you want converting to planks?');
+        await player.click(button(110));
+        await time.advance(2);
+        expect([count('rs:oak_plank'), count('rs:oak_logs'), count('rs:coins')]).toEqual([5, 2, 750]);
+        await player.click(operator, 'Buy-plank');
+        await screenUp();
+        await player.click(button(OAK_ALL));
+        await time.advance(2);
+        expect([count('rs:oak_plank'), count('rs:oak_logs'), count('rs:coins')]).toEqual([7, 0, 250]);
     });
 
-    describe('with no logs of the kind asked for', () => {
-        const TEAK = PLANK_TYPES.find(type => type.name === 'Teak')!;
-        let scene: Scene;
-        let outcome: Until;
+    it('asks how many on Buy X', async () => {
+        await give({ 'rs:coins': 2000, 'rs:logs': 6 });
+        await player.click(operator, 'Buy-plank');
+        await screenUp();
+        await player.click(button(102));
+        await time.advance(1);
+        self().numericInputEvent.next(4);
+        await time.advance(2);
+        expect([count('rs:plank'), count('rs:logs'), count('rs:coins')]).toEqual([4, 2, 1600]);
+    });
 
-        beforeAll(async () => {
-            scene = await Scene.create({ seed: SEED });
-            scene.placePlayer({ at: BESIDE_THE_OPERATOR, inventory: [{ itemId: gameId('rs:coins'), amount: 5000 }] });
-            const { player, time } = await scene.begin();
-            const operator = PlayerChannel.find(await player.look(), 'Sawmill operator');
-            await player.click(operator!.ref, 'Buy-plank');
-            await time.advance(3);
-            await chooseFromDialogue(player, `${TEAK.name} (${TEAK.price} coins each)`);
-            await time.advance(2);
-            await chooseFromDialogue(player, '1');
-            outcome = await time.until({ observation: 'message.ReceiveChatboxMessage', maxTicks: 6 });
-        });
+    it('makes none when the coins do not cover them all, or there are no such logs', async () => {
+        await give({ 'rs:coins': 250, 'rs:logs': 10 });
+        await player.click(operator, 'Buy-plank');
+        await screenUp();
+        await player.click(button(103));
+        await chat.until("Those planks cost 1000 coins. You don't have enough money for all of them.");
+        expect([count('rs:plank'), count('rs:logs'), count('rs:coins')]).toEqual([0, 10, 250]);
+        await give({ 'rs:coins': 5000 });
+        await player.click(operator, 'Buy-plank');
+        await screenUp();
+        await player.click(button(TEAK_ALL));
+        await chat.until("You'll need to bring me some more logs.");
+        expect(count('rs:coins')).toBe(5000);
+    });
 
-        afterAll(async () => {
-            await scene.destroy();
-        });
-
-        it('is told there is nothing to cut', () => {
-            expect(messages(outcome.observations)).toContain("You don't have any teak logs for me to cut.");
-            expect(ofType(outcome.observations, 'inventory.gained')).toEqual([]);
-        });
+    it('offers planks, the housing supplies or neither when talked to', async () => {
+        await give({});
+        await player.click(operator, 'Talk-to');
+        expect((await chat.through(["I'm good, thanks."])).join(' ')).toContain(
+            "You'll struggle to find quality planks anywhere but here!",
+        );
+        await player.click(operator, 'Talk-to');
+        const greeting = (await chat.through(['Yes, please make me some planks.'])).join(' ');
+        expect(greeting).toContain('I can make planks from wood, oak, teak and mahogany logs.');
+        await screenUp();
+        self().interfaceState.closeAllSlots();
+        await time.advance(2);
+        await player.click(operator, 'Talk-to');
+        expect((await chat.through(['Can I buy some housing supplies?'])).join(' ')).toContain('Of course!');
+        await screenUp(300);
     });
 });

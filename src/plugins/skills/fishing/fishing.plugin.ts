@@ -54,9 +54,9 @@ const level = (player: Player): number => player.skills.getLevel('fishing');
 
 /** Whether the player can fish this way now: the level, the tool, the bait and room for a catch. Says why not. */
 const ready = (player: Player, method: Method): boolean => {
-    const quest = (method as { quest?: { id: string; stage: string; refusal: string } }).quest;
+    const quest = (method as { quest?: { id: string; stage: string } }).quest;
     if (quest && !questStageReached(questProgressOf(player, quest.id), quest.stage === 'complete' ? 'complete' : 1)) {
-        player.sendMessage(quest.refusal, true);
+        // What such a player was told is not known (operator-rulings MF-20): nothing is said
         return false;
     }
     if (level(player) < method.level) {
