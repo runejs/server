@@ -149,14 +149,18 @@ const TeleportQuest: Record<number, QuestLock> = {
     },
 };
 
-/** Why a quest keeps the spell from the player, or undefined when none does. */
-const questRefusal = (player: Player, spell: Teleports): string | undefined => {
+/** Whether a quest keeps the place a spell goes to from the player, by the spell or by its tablet. */
+export const teleportQuestLocked = (player: Player, spell: Teleports): boolean => {
     const lock = TeleportQuest[spell];
     if (!lock || (!lock.strands && !findQuest(lock.quest))) {
-        return undefined;
+        return false;
     }
-    return questStageReached(questProgressOf(player, lock.quest), 'complete') ? undefined : lock.refusal;
+    return !questStageReached(questProgressOf(player, lock.quest), 'complete');
 };
+
+/** Why a quest keeps the spell from the player, or undefined when none does. */
+const questRefusal = (player: Player, spell: Teleports): string | undefined =>
+    teleportQuestLocked(player, spell) ? TeleportQuest[spell].refusal : undefined;
 
 const TeleportXP: Record<number, number> = {
     [Teleports.Varrock]: 35,
@@ -208,9 +212,12 @@ const asSpell = (spell: Teleports): CombatSpell =>
 const BANANA_TELEPORTS: number[] = [Teleports.Ape_atoll];
 
 /**
- * A teleport spell holds the player for this many ticks before they arrive.
+ * The ticks from a teleport spell's animation to the arrival, as OSRS records them on its ordinary worlds: three for every
+ * spell to a place (some 400 casts, to 40 places), as Lost City 377's p_delay(2) has it, and four into the player's own
+ * house (92 casts).
  */
-const TELEPORT_TICKS = 3;
+const ARRIVE_AT = 3;
+const ARRIVE_HOUSE_AT = 4;
 
 /**
  * The home teleport's stages, by the tick each begins on, and the tick the player leaves. Until then a player
@@ -400,7 +407,8 @@ const castTeleport = async (player: Player, spell: Teleports): Promise<void> => 
     player.playGraphics({ id: gfxIds.teleport, delay: 0, height: 100 });
 
     try {
-        await player.delayManager.applyDelay(TELEPORT_TICKS);
+        // Counted from the tick the click is played in, in which the animation shows
+        await player.delayManager.scriptDelay((spell === Teleports.House ? ARRIVE_HOUSE_AT : ARRIVE_AT) - 1);
     } catch {
         return;
     }
