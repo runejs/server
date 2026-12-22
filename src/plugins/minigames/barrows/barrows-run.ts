@@ -52,6 +52,8 @@ export interface BarrowsData {
         ladders: { loc: number; room: number; bit: number; landing: Tile }[];
         connections: { name: string; bit: number; rooms: [number, number] }[];
         doorLocs: { first: number; last: number; secondFirst: number; secondLast: number };
+        /** The leaves a door swings to as the player goes through: the right leaves' and the left leaves'. */
+        openLeaves: { right: number; left: number };
         chest: { loc: number; bit: number };
         hiddenBrotherSpawn: Tile;
     };
@@ -69,7 +71,6 @@ export interface BarrowsData {
         table: ChestEntry[];
         jingle: string;
     };
-    collapse: { everyTicks: number; minDamage: number; maxDamage: number };
 }
 
 export const loadBarrowsData = (): BarrowsData => JSON.parse(readFileSync(dataPath('config', 'barrows.json'), 'utf8'));

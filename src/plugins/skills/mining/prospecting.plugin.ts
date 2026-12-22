@@ -1,31 +1,32 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
-import { findItem } from '@engine/config/config-handler';
-import { getAllOreIds, getOreFromRock } from '@engine/world/config/harvestable-object';
-import { soundIds } from '@engine/world/config/sound-ids';
+import type { ContentPlugin } from '@engine/plugins/plugin.types';
+import { MINING_SOUNDS, PROSPECT_MESSAGES } from './mining.constants';
+import { emptyRockIds, rockFor, rockIds } from './rocks';
 
 /**
- * Examining a rock takes a few ticks, during which the player is delayed, before the answer comes.
+ * Prospecting, after Lost City 377's `skill_mining/scripts/prospect.rs2`: the line at once, the sound the next tick
+ * (`p_delay(0)`), the answer two ticks after that (`p_delay(1)`), the player held throughout. Prospect existed until
+ * OSRS removed it on 15 March 2023 (the 2023 "Mining" page's changes).
  */
-const PROSPECT_TICKS = 3;
-
-const action: objectInteractionActionHandler = async details => {
-    const { player } = details;
-    const ore = getOreFromRock(details.object.objectId);
-    const itemConfigId = typeof ore.items === 'string' ? ore.items : ore.items[0].itemConfigId;
-    const oreItem = findItem(itemConfigId);
-
-    if (!oreItem) {
-        player.sendMessage('Sorry, something went wrong. Please report this to a developer.');
+const prospect: objectInteractionActionHandler = async ({ player, object, position }) => {
+    player.face(position);
+    player.sendMessage(PROSPECT_MESSAGES.START);
+    try {
+        await player.delayManager.scriptDelay(0);
+        player.playSound(MINING_SOUNDS.PROSPECT);
+        await player.delayManager.scriptDelay(1);
+    } catch {
         return;
     }
 
-    player.sendMessage('You examine the rock for ores.');
-    player.face(details.position);
-    player.playSound(soundIds.oreEmpty);
-    await player.delayManager.applyDelay(PROSPECT_TICKS);
-
-    const oreName = oreItem.name.toLowerCase().replace(' ore', '');
-    player.sendMessage(`This rock contains ${oreName}.`);
+    const rock = rockFor(object.objectId);
+    if (!rock) {
+        player.sendMessage(PROSPECT_MESSAGES.EMPTY);
+    } else if (rock.kind === 'essence') {
+        player.sendMessage(PROSPECT_MESSAGES.ESSENCE);
+    } else {
+        player.sendMessage(`This rock contains ${rock.oreName}.`);
+    }
 };
 
 export default {
@@ -34,9 +35,9 @@ export default {
         {
             type: 'object_interaction',
             options: ['prospect'],
-            objectIds: getAllOreIds(),
+            objectIds: [...rockIds(), ...emptyRockIds()],
             walkTo: true,
-            handler: action,
+            handler: prospect,
         },
     ],
-};
+} as ContentPlugin;

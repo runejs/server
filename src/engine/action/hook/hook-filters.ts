@@ -31,7 +31,8 @@ export const numberHookFilter = (expected: number | number[], input: number): bo
 };
 
 export const advancedNumberHookFilter = (
-    expected: number | number[],
+    // undefined: any (a hook that names none)
+    expected: number | number[] | undefined,
     input: number,
     options?: string | string[],
     searchOption?: string,
