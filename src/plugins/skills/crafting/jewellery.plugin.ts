@@ -13,6 +13,8 @@ import * as data from '../../../../data/config/crafting.json';
  * on a furnace opens the screen, a row of seven for each mould held (gold, then sapphire to onyx, each shown when its
  * gem is held), and a link makes X, ten, five or one, three ticks at the furnace each. A silver bar opens the silver
  * casting screen (438): symbols, sickle, lightning rod, tiara, silvthrill rod, demonic sigil and bolts, by mould.
+ * Unrecorded: the furnace's animation and sound on the tick of the choice and the piece three ticks later are Lost
+ * City 377's jewellery.rs2 (`anim`, `sound_synth`, then `p_delay(2)`, three ticks on from the tick it runs in).
  */
 
 const screen = data.jewellery;

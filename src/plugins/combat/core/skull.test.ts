@@ -20,8 +20,9 @@ describe('the skull', () => {
 
     it('counts down a tick at a time and comes off when it runs out', async () => {
         const { player, advance } = skulledPlayer();
+        // Skulled between ticks: the count starts with the coming tick
         skull(player, 3);
-        await advance(2);
+        await advance(3);
         expect(player.savedMetadata.skullTicks).toBe(1);
         expect(isSkulled(player)).toBe(true);
         await advance(2);

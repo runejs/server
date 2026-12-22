@@ -1,5 +1,5 @@
 import { DamageType } from '@engine/world/actor/update-flags';
-import { flushPromises } from '@engine/world/actor/utils/_testing';
+import { flushPromises, playTick } from '@engine/world/actor/utils/_testing';
 import { createCombatActor } from './_testing';
 import { combatStateOf, hitpointsOf } from './combat-state';
 import { type PendingHit, land, queueHit, showBlock } from './hits';
@@ -23,6 +23,18 @@ describe('a hit on a goblin', () => {
         delay: 0,
         ...overrides,
     });
+
+    /**
+     * A hit landing as the world lands one: in a tick, once the goblin has had its turn (an attacker's own turn, or
+     * the goblin's queue taking a delayed hit).
+     */
+    const inTurn = (then: () => unknown) =>
+        playTick(
+            () => goblin.tick(),
+            async () => {
+                await then();
+            },
+        );
 
     beforeEach(() => {
         goblin = createCombatActor('npc');
@@ -101,8 +113,10 @@ describe('a hit on a goblin', () => {
 
     describe('two hits in one tick', () => {
         beforeEach(async () => {
-            await land(goblin.actor, hit({ damage: 1 }));
-            await land(goblin.actor, hit({ damage: 1 }));
+            await inTurn(async () => {
+                await land(goblin.actor, hit({ damage: 1 }));
+                await land(goblin.actor, hit({ damage: 1 }));
+            });
         });
 
         it('should take both at once', () => {
@@ -139,7 +153,7 @@ describe('a hit on a goblin', () => {
     describe('queued with a delay of one', () => {
         it('should land on the next tick, even while the goblin is delayed', async () => {
             goblin.delayManager.applyDelay(5);
-            queueHit(goblin.actor, hit({ delay: 1 }));
+            await inTurn(() => queueHit(goblin.actor, hit({ delay: 1 })));
 
             await flushPromises();
             expect(hitpointsOf(goblin.actor)).toBe(5);
@@ -151,7 +165,7 @@ describe('a hit on a goblin', () => {
 
     describe('that takes the last hitpoint', () => {
         beforeEach(async () => {
-            await land(goblin.actor, hit({ damage: 5 }));
+            await inTurn(() => land(goblin.actor, hit({ damage: 5 })));
         });
 
         it('should start the death: dying, held, playing the death animation', () => {
