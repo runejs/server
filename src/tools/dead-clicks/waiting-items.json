@@ -1,0 +1,109 @@
+{
+    "Built on fix/drinks, not merged yet": [
+        "rs:asgarnian_ale drink",
+        "rs:beer drink",
+        "rs:brandy drink",
+        "rs:cup_of_tea:1978 drink",
+        "rs:dragon_bitter drink",
+        "rs:dwarven_stout drink",
+        "rs:gin drink",
+        "rs:greenman_s_ale drink",
+        "rs:grog drink",
+        "rs:karamjan_rum drink",
+        "rs:keg_of_beer:3801 drink",
+        "rs:premade_burb_sp drink",
+        "rs:premade_choc_s_dy drink",
+        "rs:premade_dr_dragon drink",
+        "rs:premade_fr_blast drink",
+        "rs:premade_p_punch drink",
+        "rs:premade_sgg drink",
+        "rs:premade_wiz_blz_d drink",
+        "rs:vodka drink",
+        "rs:whisky drink",
+        "rs:wine drink",
+        "rs:wizards_mind_bomb drink"
+    ],
+    "Built on fix/water-and-sand, not merged yet": [
+        "rs:bowl_of_water empty",
+        "rs:bucket_of_sand empty",
+        "rs:vial:water empty"
+    ],
+    "Built on fix/toys-and-map, not merged yet": [
+        "rs:newcomer_map read",
+        "rs:spinning_plate spin",
+        "rs:toy_horsey play-with",
+        "rs:toy_horsey:2522 play-with",
+        "rs:toy_horsey:2524 play-with",
+        "rs:toy_horsey:2526 play-with",
+        "rs:zombie_head display",
+        "rs:zombie_head question",
+        "rs:zombie_head talk-at"
+    ],
+    "Built on fix/wind-up-toys, not merged yet": [
+        "rs:toy_doll wind",
+        "rs:toy_mouse wind",
+        "rs:toy_soldier wind"
+    ],
+    "Built on fix/security-book, not merged yet": [
+        "rs:security_book read"
+    ],
+    "Built on fix/members-items-1 and fix/members-items-2, not merged yet": [
+        "rs:abyssal_book read",
+        "rs:bailing_bucket bail-with",
+        "rs:blamish_oil drink",
+        "rs:bones_to_bananas break",
+        "rs:book_of_balance preach",
+        "rs:bucket_of_slime empty",
+        "rs:champion_scroll:6801 read",
+        "rs:champion_scroll:6806 read",
+        "rs:champion_scroll:6807 read",
+        "rs:cocktail_guide read",
+        "rs:fishbowl:6668 empty",
+        "rs:fishbowl:6669 empty",
+        "rs:gianne_s_cook_book read",
+        "rs:holy_book preach",
+        "rs:mithril_seeds plant",
+        "rs:olive_oil_3 empty",
+        "rs:plant_cure empty",
+        "rs:scrumpled_paper read",
+        "rs:swamp_toad remove-legs",
+        "rs:unholy_book preach",
+        "rs:weapon_poison empty"
+    ],
+    "The admins' tool, no player's": [
+        "rs:rotten_potato mash",
+        "rs:rotten_potato slice"
+    ],
+    "The dwarf multicannon, which is not built": [
+        "rs:cannon_base set-up",
+        "rs:instruction_manual read"
+    ],
+    "Mixing cocktails, which is not built": [
+        "rs:cocktail_shaker mix-cocktail"
+    ],
+    "Farming's containers, with Farming": [
+        "rs:basket fill",
+        "rs:compost empty",
+        "rs:empty_sack fill"
+    ],
+    "Castle Wars, which is not built": [
+        "rs:barricade set-up"
+    ],
+    "Light sources, which are not built": [
+        "rs:lit_bug_lantern extinguish"
+    ],
+    "Chompy birds and the quests of the ogres, which are not built": [
+        "rs:balloon_toad release",
+        "rs:balloon_toad release-all",
+        "rs:comp_ogre_bow check-kills"
+    ],
+    "Their own quests, which are not built": [
+        "rs:blue_monkey talk-to",
+        "rs:crate search",
+        "rs:lyre play",
+        "rs:magic_whistle blow",
+        "rs:monkey poke",
+        "rs:red_monkey talk-to",
+        "rs:teleport_crystal_1 activate"
+    ]
+}

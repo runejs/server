@@ -1,4 +1,5 @@
-import { readFileSync, writeFileSync } from 'fs';
+import { readFileSync, readdirSync, writeFileSync } from 'fs';
+import { join } from 'path';
 import { itemSpawns, npcSpawns } from '@engine/config/config-handler';
 import { activateGameWorld } from '@engine/world';
 import { ManualTickDriver } from '@engine/world/tick-driver';
@@ -7,6 +8,8 @@ import { filestore, loadServerConfiguration } from '@server/game/game-server';
 import { keepOutOfTheCatalogue } from './answers';
 import { itemOptions, npcOptions, objectOptions } from './dead';
 import { type Dead, KNOWN_DEAD, type KnownDead, extended, notKnown, trimmed, written } from './known';
+import { itemSources } from './report';
+import { WAITING_ITEMS, type WaitingItems, stillWaiting, withoutReason } from './waiting';
 
 /**
  * `npm run clicks:check [-- --trim | --add]`, after `npm run build`: whether every option on the map's objects, the spawned
@@ -17,8 +20,17 @@ import { type Dead, KNOWN_DEAD, type KnownDead, extended, notKnown, trimmed, wri
  * the list has that this checkout does not spawn (a branch's, before its merge) while nothing answers it, and writes the
  * file only when something goes.
  *
+ * An option on an item players can come by (a shop, a drop, the ground, a plugin that names it) must work or have its reason in
+ * waiting-items.json as well, which --trim shortens and nothing adds to: the reason is for a person to write.
+ *
  * --add puts the new ones in, for an NPC or item whose content comes later: say so in the merge. Then it exits 0.
  */
+
+/** The data's files under a folder, by their ending. */
+const files = (folder: string, ending: string): string[] =>
+    readdirSync(folder, { recursive: true, encoding: 'utf-8' })
+        .filter(file => file.endsWith(ending) && !file.endsWith('.test.ts'))
+        .map(file => join(folder, file));
 
 /** The whole world of map squares, far past the 435's last one, and how many objects it has: fewer, and the map did not load. */
 const SQUARES = { x: 128, y: 256 };
@@ -106,18 +118,42 @@ const main = async (): Promise<number> => {
         console.log(`Dead clicks: ${gone - left} answered since the list was written, ${left} left.`);
     }
     const added = notKnown(dead, known);
+    const waiting: WaitingItems = JSON.parse(readFileSync(WAITING_ITEMS, 'utf8'));
+    const deadItems = dead.filter(({ kind }) => kind === 'items').map(({ id, option }) => ({ key: String(id), option }));
+    if (process.argv.includes('--trim')) {
+        const now = new Set(deadItems.map(({ key, option }) => `${key} ${option}`));
+        const left = stillWaiting(waiting, entry => now.has(entry));
+        if (JSON.stringify(left) !== JSON.stringify(waiting)) {
+            writeFileSync(WAITING_ITEMS, `${JSON.stringify(left, null, 4)}\n`);
+        }
+    }
+    const sources = itemSources({
+        shop: files(join('data', 'config', 'shops'), '.json'),
+        drop: files(join('data', 'config', 'npcs'), '.json'),
+        ground: files(join('data', 'config', 'item-spawns'), '.json'),
+        content: files(join('src', 'plugins'), '.ts'),
+    });
+    const unexplained = withoutReason(
+        deadItems.filter(({ key }) => sources(key).length),
+        waiting,
+    );
     if (process.argv.includes('--add')) {
         list = extended(list, dead);
     }
     if (written(list) !== written(known)) {
         writeFileSync(KNOWN_DEAD, written(list));
     }
+    if (unexplained.length) {
+        console.log(
+            `Items players can come by, with an option that does nothing and no reason in ${WAITING_ITEMS}:\n${unexplained.map(line => `  ${line}`).join('\n')}`,
+        );
+    }
     if (!added.length) {
         console.log('Dead clicks: no new ones.');
-        return 0;
+        return unexplained.length ? 1 : 0;
     }
     console.log(`Dead clicks: ${added.length} new, which nothing answers:\n${added.map(line => `  ${line}`).join('\n')}`);
-    return process.argv.includes('--add') ? 0 : 1;
+    return process.argv.includes('--add') && !unexplained.length ? 0 : 1;
 };
 
 main().then(
