@@ -5,9 +5,9 @@ import { type Talk, goodbye, player, tutor } from './talk';
 /**
  * The banker tutor, behind the counter at the top of Lumbridge Castle: the same in OSRS and on the server of 2009 (TU-1),
  * but for the three questions about a PIN, OSRS's (TU-2). Left out: collecting items from the Grand Exchange and buying
- * bank space, both later. What she says of the PIN fits Jagex's Bank PIN FAQ of February 2006, but for one thing:
- * UNVERIFIED (TU-6) "you will need to wait for your recovery delay to expire" to remove it. The FAQ has that wait only
- * for a PIN one cannot enter; it is kept as both games' banker says it.
+ * bank space, both later. Her answers on a forgotten PIN and on the recovery delay are nearly word for word Jagex's Bank
+ * PIN FAQ of 8 February 2006. UNVERIFIED (TU-6): her answer on removing one is cut short. She goes on that one must wait
+ * out the recovery delay, which the FAQ has only for a PIN one cannot enter: one that is known goes at once.
  */
 
 type Topic = (talk: Talk) => Promise<void>;
@@ -59,9 +59,7 @@ const setPin: Topic = talk =>
 const removePin: Topic = talk =>
     talk.say(
         player('How do I remove my PIN?'),
-        tutor(
-            'Talking to any banker will enable you to access your PIN settings. There you can cancel or change your PIN, but you will need to wait for your recovery delay to expire to be able to access your bank. This can be set in the settings page and will protect your items should your account be stolen.',
-        ),
+        tutor('Talking to any banker will enable you to access your PIN settings. There you can cancel or change your PIN.'),
     );
 const forgottenPin: Topic = talk =>
     talk.say(
