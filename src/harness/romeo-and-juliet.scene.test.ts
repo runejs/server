@@ -178,7 +178,24 @@ describe('Romeo & Juliet', () => {
             overheads.push(text);
             overhead(text);
         };
-        const said = await talkTo('Father Lawrence');
+        // The view cuts to the pews while the congregation snores, and comes back
+        const cameras: [number, number][] = [];
+        const { moveTo, reset } = server().camera;
+        server().camera.moveTo = function (target, ...speed) {
+            cameras.push([target.x, target.y]);
+            moveTo.call(this, target, ...speed);
+        };
+        let resets = 0;
+        server().camera.reset = function () {
+            resets++;
+            reset.call(this);
+        };
+        let said = await talkTo('Father Lawrence');
+        // Two lines without a click: the talk is read on until it has passed them
+        for (let tries = 0; tries < 6 && !said.includes("'Cadava' potion."); tries++) {
+            said += ` ${await talkThrough(player, time, [], 60)}`;
+        }
+        expect([cameras, resets]).toEqual([[[3254, 3486]], 1]);
         expect(said).toContain('Congregation Zzzzzzzzz');
         expect(said.indexOf('Zzzzzzzzz')).toBeLessThan(said.indexOf('captive audience!'));
         expect(said).toContain("you'll need a 'Cadava' potion.");

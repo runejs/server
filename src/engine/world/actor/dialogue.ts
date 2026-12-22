@@ -32,6 +32,8 @@ export enum Emote {
     SINGLE_WORD = 'SINGLE_WORD',
     EVIL_STARE = 'EVIL_STARE',
     LAUGH_EVIL = 'LAUGH_EVIL',
+    /** Eyes shut: Jagex's chat_human_sleep. */
+    ASLEEP = 'ASLEEP',
     /** A head shown still: for a speaker whose head animation in 2006 no source gives. */
     NONE = 'NONE',
 }
@@ -94,6 +96,7 @@ enum EmoteAnimation {
     LAUGH_3LINE = 607,
     LAUGH_4LINE = 608,
     LAUGH_EVIL = 609,
+    ASLEEP = 3321,
     NONE = -1,
     SAD_1LINE = 610,
     SAD_2LINE = 611,
@@ -109,7 +112,7 @@ enum EmoteAnimation {
     EASTER_BUNNY_4LINE = 1827,
 }
 
-const nonLineEmotes = [Emote.BLANK_STARE, Emote.SINGLE_WORD, Emote.EVIL_STARE, Emote.LAUGH_EVIL, Emote.NONE];
+const nonLineEmotes = [Emote.BLANK_STARE, Emote.SINGLE_WORD, Emote.EVIL_STARE, Emote.LAUGH_EVIL, Emote.ASLEEP, Emote.NONE];
 
 /** The chathead animation for a mood said over a page of so many lines (1-4); every mood has one, NONE's being none (-1). */
 export const emoteAnimation = (emote: Emote, lines: number): number => {
