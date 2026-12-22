@@ -19,6 +19,11 @@ const doubleDoors = [
         closed: [1557, 1558],
         open: [1560, 1561],
     },
+    {
+        // The members' gates, open to the same leaves (Lost City 377's membergatel and membergater)
+        closed: [1596, 1597],
+        open: [1560, 1561],
+    },
 ];
 
 const closingDelta = {
@@ -129,6 +134,8 @@ export default {
                 'rs:object/1558',
                 'rs:object/1560',
                 'rs:object/1561',
+                'rs:object/1596',
+                'rs:object/1597',
             ],
             options: ['open', 'close'],
             walkTo: true,
