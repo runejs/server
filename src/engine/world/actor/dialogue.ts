@@ -690,7 +690,7 @@ async function runDialogueAction(
             } else {
                 widgetId = playerWidgetIds[lines.length - 1];
                 player.outgoingPackets.setWidgetPlayerHead(widgetId, 0);
-                player.outgoingPackets.updateWidgetString(widgetId, 1, player.username);
+                player.outgoingPackets.updateWidgetString(widgetId, 1, player.displayName);
             }
             player.outgoingPackets.playWidgetAnimation(widgetId, 0, animation);
 

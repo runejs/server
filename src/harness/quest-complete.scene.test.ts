@@ -74,7 +74,7 @@ describe('after a quest is complete', () => {
             }
             const lines = await chatbox();
             const current = JSON.stringify(lines.map(line => line.text));
-            conversation.push(...lines.map(line => line.text!).filter(text => text !== 'harness' && !conversation.includes(text)));
+            conversation.push(...lines.map(line => line.text!).filter(text => text !== 'Harness' && !conversation.includes(text)));
             const next = lines.find(line => line.text === 'Click here to continue');
             if (next && current === previous) {
                 await player.click(next.ref);

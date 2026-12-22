@@ -1,7 +1,7 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
-import type { QuestJournalHandler } from '@engine/config/quest-config';
-import { gameId } from '@engine/config/item-keys';
 import { objectId } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
+import type { QuestJournalHandler } from '@engine/config/quest-config';
 import { activeWorld } from '@engine/world';
 import type { DialogueTree } from '@engine/world/actor/dialogue';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
@@ -200,7 +200,7 @@ const talkToGrayzag: npcInteractionActionHandler = ({ player, npc }) => {
         [
             grayzag => [
                 Mood.laugh,
-                `You're a fool, ${player.username}. Do you really think you'll find four imps out of thousands? Good luck. Ha!`,
+                `You're a fool, ${player.displayName}. Do you really think you'll find four imps out of thousands? Good luck. Ha!`,
             ],
         ],
     );

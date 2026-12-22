@@ -1,8 +1,8 @@
-import { completeTutorial, setTutorialProgress, type TutorialDialogueHandler } from './progress';
 import { Emote, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { defaultPlayerTabWidgets } from '@engine/world/actor/player/player';
 import { showAttackStyleTab } from '@plugins/combat/attack-styles.plugin';
+import { type TutorialDialogueHandler, completeTutorial, setTutorialProgress } from './progress';
 
 export const runescapeGuideDialogueHandler: TutorialDialogueHandler = {
     5: async (player: Player, npc) => {
@@ -89,7 +89,7 @@ export const runescapeGuideDialogueHandler: TutorialDialogueHandler = {
             [player, { npc, key: 'guide' }],
             [
                 player => [Emote.HAPPY, `I've gone through the Friends List and everything. When do I get to kill things?`],
-                guide => [Emote.LAUGH, `All in good time, ${player.username}. We've a little more to discuss yet - like music!`],
+                guide => [Emote.LAUGH, `All in good time, ${player.displayName}. We've a little more to discuss yet - like music!`],
                 player => [Emote.SKEPTICAL, `Music? Doesn't everyone turn that off?`],
                 guide => [Emote.SAD, `Some people find it nostalgic.`],
                 player => [Emote.SAD, `Sorry, go on...`],
