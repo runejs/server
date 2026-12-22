@@ -52,7 +52,7 @@ describe('Tele Block', () => {
             countDownTeleblock(player);
         }
         expect(teleportBlocked(player)).toBe(true);
-        expect(messages[messages.length - 1]).toBe('A magical force stops you from teleporting.');
+        expect(messages[messages.length - 1]).toBe('A teleport block has been cast on you.');
         countDownTeleblock(player);
         expect(isTeleblocked(player)).toBe(false);
         expect(teleportBlocked(player)).toBe(false);

@@ -403,6 +403,12 @@ export const exclusionOf = (facts: PlacementFacts): Exclusion | null => {
 };
 
 /**
+ * NPCs that never take a step, whatever the source says, by id: the Dagannoth Kings' Spinolyps and the water they hide in. 244
+ * of them in 14 recordings of the lair, 982 updates, and not one step, where Rex took 217.
+ */
+export const STANDS_STILL: ReadonlySet<number> = new Set([2891, 2892, 2893, 2894, 2895, 2896]);
+
+/**
  * How far an NPC wanders from its spawn: 2004scape's `wanderrange` (5 when unset), and none at all for a type that
  * may not move (`moverestrict=nomove`: shopkeepers, guards at their posts), as 2004scape's random walk skips them.
  */

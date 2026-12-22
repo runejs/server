@@ -447,7 +447,8 @@
             "stab": 103,
             "slash": 85,
             "crush": 117,
-            "magic": 73
+            "magic": 73,
+            "ranged": 0
         },
         "animations": {
             "defend": 2079
@@ -531,7 +532,8 @@
             "stab": 252,
             "slash": 250,
             "crush": 244,
-            "magic": -11
+            "magic": -11,
+            "ranged": 249
         },
         "animations": {
             "defend": 424,
@@ -598,7 +600,8 @@
             "stab": 259,
             "slash": 257,
             "crush": 241,
-            "magic": -11
+            "magic": -11,
+            "ranged": 250
         },
         "animations": {
             "defend": 430,
@@ -664,7 +667,8 @@
             "stab": 79,
             "slash": 71,
             "crush": 90,
-            "magic": 106
+            "magic": 106,
+            "ranged": 100
         },
         "animations": {
             "defend": 424,
@@ -680,6 +684,7 @@
                     "attack_type": "ranged",
                     "animation": 2075,
                     "attack_range": 8,
+                    "sound_radius": 5,
                     "projectile": {
                         "travel": 27,
                         "profile": {
@@ -742,7 +747,8 @@
             "stab": 221,
             "slash": 235,
             "crush": 222,
-            "magic": 0
+            "magic": 0,
+            "ranged": 221
         },
         "animations": {
             "defend": 424,
@@ -804,7 +810,8 @@
             "stab": 227,
             "slash": 230,
             "crush": 221,
-            "magic": 0
+            "magic": 0,
+            "ranged": 225
         },
         "animations": {
             "defend": 2063,
@@ -866,7 +873,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "defend": 2072,
@@ -923,7 +931,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 240,
@@ -1012,7 +1021,8 @@
             "stab": 20,
             "slash": 20,
             "crush": 10,
-            "magic": 17
+            "magic": 17,
+            "ranged": 20
         },
         "animations": {
             "attack": 143,
@@ -1383,7 +1393,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 359,
@@ -1463,7 +1474,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 299,
@@ -2596,7 +2608,8 @@
             "stab": 40,
             "slash": 40,
             "crush": 40,
-            "magic": 0
+            "magic": 0,
+            "ranged": 40
         },
         "animations": {
             "attack": 99,
@@ -2888,7 +2901,8 @@
             "stab": 40,
             "slash": 40,
             "crush": 40,
-            "magic": 0
+            "magic": 0,
+            "ranged": 40
         },
         "animations": {
             "attack": 99,
@@ -3178,7 +3192,8 @@
             "stab": 40,
             "slash": 40,
             "crush": 40,
-            "magic": 0
+            "magic": 0,
+            "ranged": 40
         },
         "animations": {
             "attack": 99,
@@ -3468,7 +3483,8 @@
             "stab": 40,
             "slash": 40,
             "crush": 40,
-            "magic": 0
+            "magic": 0,
+            "ranged": 40
         },
         "animations": {
             "attack": 99,
@@ -3759,7 +3775,8 @@
             "stab": 60,
             "slash": 60,
             "crush": 60,
-            "magic": 0
+            "magic": 0,
+            "ranged": 60
         },
         "animations": {
             "attack": 99,
@@ -4044,7 +4061,8 @@
             "stab": 60,
             "slash": 60,
             "crush": 60,
-            "magic": 0
+            "magic": 0,
+            "ranged": 60
         },
         "animations": {
             "attack": 99,
@@ -4329,7 +4347,8 @@
             "stab": 60,
             "slash": 60,
             "crush": 60,
-            "magic": 0
+            "magic": 0,
+            "ranged": 60
         },
         "animations": {
             "attack": 99,
@@ -6103,7 +6122,8 @@
             "stab": 24,
             "slash": 14,
             "crush": 19,
-            "magic": 4
+            "magic": 4,
+            "ranged": 16
         },
         "animations": {
             "attack": 422,
@@ -6118,7 +6138,15 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Market Guard (Draynor)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 20; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:gee": {
         "cache": {
@@ -6391,13 +6419,15 @@
         "offensive_stats": {
             "speed": 4,
             "attack": 2,
-            "strength": 3
+            "strength": 3,
+            "ranged": 2
         },
         "defensive_stats": {
             "stab": 3,
             "slash": 4,
             "crush": 5,
-            "magic": 2
+            "magic": 2,
+            "ranged": 4
         },
         "animations": {
             "defend": 193,
@@ -6406,13 +6436,13 @@
         "combat": {
             "type": "ranged",
             "attack_type": "ranged",
-            "attack_range": 7,
+            "attack_range": 6,
             "attacks": [
                 {
                     "type": "ranged",
                     "attack_type": "ranged",
                     "animation": 190,
-                    "attack_range": 7,
+                    "attack_range": 6,
                     "projectile": {
                         "launch": 18,
                         "travel": 9,
@@ -6473,13 +6503,15 @@
         "offensive_stats": {
             "speed": 4,
             "attack": 2,
-            "strength": 3
+            "strength": 3,
+            "ranged": 2
         },
         "defensive_stats": {
             "stab": 3,
             "slash": 4,
             "crush": 5,
-            "magic": 2
+            "magic": 2,
+            "ranged": 4
         },
         "animations": {
             "defend": 193,
@@ -6488,13 +6520,13 @@
         "combat": {
             "type": "ranged",
             "attack_type": "ranged",
-            "attack_range": 7,
+            "attack_range": 6,
             "attacks": [
                 {
                     "type": "ranged",
                     "attack_type": "ranged",
                     "animation": 190,
-                    "attack_range": 7,
+                    "attack_range": 6,
                     "projectile": {
                         "launch": 18,
                         "travel": 9,
@@ -6561,7 +6593,8 @@
             "stab": -42,
             "slash": -42,
             "crush": -42,
-            "magic": -42
+            "magic": -42,
+            "ranged": -42
         },
         "animations": {
             "defend": 193,
@@ -6570,7 +6603,7 @@
         "combat": {
             "type": "melee",
             "attack_type": "crush",
-            "attack_range": 7,
+            "attack_range": 6,
             "attacks": [
                 {
                     "type": "melee",
@@ -6584,7 +6617,7 @@
                     "type": "ranged",
                     "attack_type": "ranged",
                     "animation": 190,
-                    "attack_range": 7,
+                    "attack_range": 6,
                     "projectile": {
                         "launch": 18,
                         "travel": 9,
@@ -6707,7 +6740,8 @@
             "stab": -42,
             "slash": -42,
             "crush": -42,
-            "magic": -42
+            "magic": -42,
+            "ranged": -42
         },
         "animations": {
             "defend": 193,
@@ -6716,7 +6750,7 @@
         "combat": {
             "type": "melee",
             "attack_type": "crush",
-            "attack_range": 7,
+            "attack_range": 6,
             "attacks": [
                 {
                     "type": "melee",
@@ -6730,7 +6764,7 @@
                     "type": "ranged",
                     "attack_type": "ranged",
                     "animation": 190,
-                    "attack_range": 7,
+                    "attack_range": 6,
                     "projectile": {
                         "launch": 18,
                         "travel": 9,
@@ -6898,7 +6932,8 @@
             "stab": 87,
             "slash": 84,
             "crush": 76,
-            "magic": -10
+            "magic": -10,
+            "ranged": 79
         },
         "animations": {
             "attack": 422,
@@ -7157,8 +7192,9 @@
         "defensive_stats": {
             "stab": 50,
             "slash": 50,
-            "crush": 0,
-            "magic": 50
+            "crush": 100,
+            "magic": 50,
+            "ranged": 10
         },
         "animations": {
             "defend": 2182,
@@ -7166,12 +7202,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush",
+            "attack_type": "slash",
             "attack_range": 1,
             "attacks": [
                 {
                     "type": "melee",
-                    "attack_type": "crush",
+                    "attack_type": "slash",
                     "animation": 2181,
                     "attack_range": 1,
                     "weight": 1,
@@ -7181,7 +7217,9 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 232
+                "attack": 232,
+                "defend": 231,
+                "death": 230
             }
         },
         "drop_table": [
@@ -7337,8 +7375,9 @@
         "defensive_stats": {
             "stab": 70,
             "slash": 70,
-            "crush": 0,
-            "magic": 150
+            "crush": 70,
+            "magic": 150,
+            "ranged": 70
         },
         "animations": {
             "defend": 2188,
@@ -7353,6 +7392,7 @@
                     "type": "melee",
                     "attack_type": "stab",
                     "animation": 2187,
+                    "sound": 236,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 11
@@ -7361,6 +7401,7 @@
                     "type": "ranged",
                     "attack_type": "ranged",
                     "animation": 2186,
+                    "sound": 239,
                     "attack_range": 7,
                     "projectile": {
                         "travel": 407
@@ -7370,7 +7411,11 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "defend": 238,
+                "death": 237
+            }
         },
         "drop_table": [
             {
@@ -7525,8 +7570,9 @@
         "defensive_stats": {
             "stab": 75,
             "slash": 75,
-            "crush": 0,
-            "magic": 75
+            "crush": 10,
+            "magic": 75,
+            "ranged": 75
         },
         "animations": {
             "defend": 2193,
@@ -7549,7 +7595,9 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 233
+                "attack": 233,
+                "defend": 235,
+                "death": 234
             }
         }
     },
@@ -9010,7 +9058,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -9504,7 +9553,8 @@
             "stab": -42,
             "slash": -42,
             "crush": -42,
-            "magic": -42
+            "magic": -42,
+            "ranged": -42
         },
         "animations": {
             "attack": 55,
@@ -9586,7 +9636,8 @@
             "stab": -42,
             "slash": -42,
             "crush": -42,
-            "magic": -42
+            "magic": -42,
+            "ranged": -42
         },
         "animations": {
             "attack": 55,
@@ -9668,7 +9719,8 @@
             "stab": -42,
             "slash": -42,
             "crush": -42,
-            "magic": -42
+            "magic": -42,
+            "ranged": -42
         },
         "animations": {
             "attack": 55,
@@ -10255,7 +10307,8 @@
         "defensive_stats": {
             "stab": 6,
             "slash": 6,
-            "crush": 9
+            "crush": 9,
+            "ranged": 0
         },
         "animations": {
             "attack": 414,
@@ -10375,7 +10428,8 @@
         "defensive_stats": {
             "stab": 6,
             "slash": 6,
-            "crush": 9
+            "crush": 9,
+            "ranged": 0
         },
         "animations": {
             "attack": 414,
@@ -10495,7 +10549,8 @@
         "defensive_stats": {
             "stab": 6,
             "slash": 6,
-            "crush": 9
+            "crush": 9,
+            "ranged": 0
         },
         "animations": {
             "attack": 414,
@@ -10752,7 +10807,8 @@
             "stab": 50,
             "slash": 70,
             "crush": 70,
-            "magic": 60
+            "magic": 60,
+            "ranged": 50
         },
         "animations": {
             "attack": 422,
@@ -11054,7 +11110,8 @@
             "stab": 50,
             "slash": 70,
             "crush": 70,
-            "magic": 60
+            "magic": 60,
+            "ranged": 50
         },
         "animations": {
             "attack": 422,
@@ -12791,7 +12848,8 @@
             "stab": 10,
             "slash": 10,
             "crush": 90,
-            "magic": 200
+            "magic": 200,
+            "ranged": 150
         },
         "animations": {
             "death": 1342
@@ -13386,7 +13444,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 275,
@@ -13465,7 +13524,8 @@
             "stab": 20,
             "slash": 20,
             "crush": 10,
-            "magic": 17
+            "magic": 17,
+            "ranged": 20
         },
         "animations": {
             "attack": 143,
@@ -13598,7 +13658,8 @@
         "defensive_stats": {
             "stab": 4,
             "slash": 6,
-            "crush": 6
+            "crush": 6,
+            "ranged": 0
         },
         "animations": {
             "attack": 428,
@@ -13814,7 +13875,8 @@
             "stab": 20,
             "slash": 20,
             "crush": 20,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {},
         "combat": {

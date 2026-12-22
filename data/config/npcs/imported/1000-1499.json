@@ -25,7 +25,8 @@
             "speed": 4
         },
         "defensive_stats": {
-            "magic": -10
+            "magic": -10,
+            "ranged": 0
         },
         "animations": {
             "attack": 64,
@@ -100,7 +101,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 422,
             "defend": 425,
@@ -243,7 +246,8 @@
             "speed": 4
         },
         "defensive_stats": {
-            "magic": 3
+            "magic": 3,
+            "ranged": 0
         },
         "animations": {
             "defend": 425,
@@ -581,7 +585,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 1011,
             "defend": 1012,
@@ -664,7 +670,8 @@
             "stab": -42,
             "slash": -42,
             "crush": -42,
-            "magic": -42
+            "magic": -42,
+            "ranged": -42
         },
         "animations": {
             "attack": 55,
@@ -745,7 +752,8 @@
             "stab": -42,
             "slash": -42,
             "crush": -42,
-            "magic": -42
+            "magic": -42,
+            "ranged": -42
         },
         "animations": {
             "attack": 55,
@@ -1214,7 +1222,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 422,
             "defend": 425,
@@ -1281,7 +1291,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 422,
             "defend": 425,
@@ -1670,7 +1682,8 @@
             "stab": 15,
             "slash": 23,
             "crush": 21,
-            "magic": 6
+            "magic": 6,
+            "ranged": 14
         },
         "animations": {
             "attack": 422,
@@ -1845,7 +1858,8 @@
             "stab": -12,
             "slash": -12,
             "crush": -12,
-            "magic": -12
+            "magic": -12,
+            "ranged": -12
         },
         "animations": {
             "attack": 422,
@@ -2158,7 +2172,8 @@
             "stab": -12,
             "slash": -12,
             "crush": -12,
-            "magic": -12
+            "magic": -12,
+            "ranged": -12
         },
         "animations": {
             "attack": 422,
@@ -2251,7 +2266,8 @@
             "stab": -12,
             "slash": -12,
             "crush": -12,
-            "magic": -12
+            "magic": -12,
+            "ranged": -12
         },
         "animations": {
             "attack": 422,
@@ -2475,7 +2491,8 @@
             "stab": -12,
             "slash": -12,
             "crush": -12,
-            "magic": -12
+            "magic": -12,
+            "ranged": -12
         },
         "animations": {
             "attack": 422,
@@ -2718,7 +2735,8 @@
             "stab": -12,
             "slash": -12,
             "crush": -12,
-            "magic": -12
+            "magic": -12,
+            "ranged": -12
         },
         "animations": {
             "attack": 422,
@@ -2947,7 +2965,8 @@
             "stab": -12,
             "slash": -12,
             "crush": -12,
-            "magic": -12
+            "magic": -12,
+            "ranged": -12
         },
         "animations": {
             "attack": 422,
@@ -3171,7 +3190,8 @@
             "stab": -12,
             "slash": -12,
             "crush": -12,
-            "magic": -12
+            "magic": -12,
+            "ranged": -12
         },
         "animations": {
             "attack": 422,
@@ -3855,7 +3875,8 @@
             "stab": 30,
             "slash": 30,
             "crush": 50,
-            "magic": 200
+            "magic": 200,
+            "ranged": 200
         },
         "animations": {
             "attack": 284,
@@ -4230,7 +4251,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 200
+            "magic": 200,
+            "ranged": 200
         },
         "animations": {
             "defend": 285,
@@ -4693,7 +4715,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 200
+            "magic": 200,
+            "ranged": 200
         },
         "animations": {
             "defend": 285,
@@ -5156,7 +5179,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 200
+            "magic": 200,
+            "ranged": 200
         },
         "animations": {
             "defend": 285,
@@ -5619,7 +5643,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 200
+            "magic": 200,
+            "ranged": 200
         },
         "animations": {
             "defend": 285,
@@ -6082,7 +6107,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 200
+            "magic": 200,
+            "ranged": 200
         },
         "animations": {
             "defend": 285,
@@ -6545,7 +6571,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 10,
-            "magic": 200
+            "magic": 200,
+            "ranged": 200
         },
         "animations": {
             "attack": 284,
@@ -6990,7 +7017,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 10,
-            "magic": 200
+            "magic": 200,
+            "ranged": 200
         },
         "animations": {
             "attack": 284,
@@ -7451,7 +7479,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 10,
-            "magic": 200
+            "magic": 200,
+            "ranged": 200
         },
         "animations": {
             "attack": 284,
@@ -7912,7 +7941,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 10,
-            "magic": 200
+            "magic": 200,
+            "ranged": 200
         },
         "animations": {
             "attack": 284,
@@ -8357,7 +8387,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 10,
-            "magic": 200
+            "magic": 200,
+            "ranged": 200
         },
         "animations": {
             "attack": 284,
@@ -8890,7 +8921,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 10,
-            "magic": 200
+            "magic": 200,
+            "ranged": 200
         },
         "animations": {
             "attack": 284,
@@ -9322,7 +9354,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 10,
-            "magic": 200
+            "magic": 200,
+            "ranged": 200
         },
         "animations": {
             "attack": 284,
@@ -9770,7 +9803,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 10,
-            "magic": 200
+            "magic": 200,
+            "ranged": 200
         },
         "animations": {
             "attack": 284,
@@ -10218,7 +10252,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 10,
-            "magic": 200
+            "magic": 200,
+            "ranged": 200
         },
         "animations": {
             "attack": 284,
@@ -10650,7 +10685,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 10,
-            "magic": 200
+            "magic": 200,
+            "ranged": 200
         },
         "animations": {
             "attack": 284,
@@ -11099,7 +11135,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 10,
-            "magic": 200
+            "magic": 200,
+            "ranged": 200
         },
         "animations": {
             "attack": 284,
@@ -11541,7 +11578,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 10,
-            "magic": 200
+            "magic": 200,
+            "ranged": 200
         },
         "animations": {
             "attack": 284,
@@ -12017,7 +12055,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 200
+            "magic": 200,
+            "ranged": 200
         },
         "animations": {
             "defend": 285,
@@ -12089,7 +12128,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 200
+            "magic": 200,
+            "ranged": 200
         },
         "animations": {
             "defend": 285,
@@ -12161,7 +12201,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 200
+            "magic": 200,
+            "ranged": 200
         },
         "animations": {
             "defend": 285,
@@ -12233,7 +12274,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 200
+            "magic": 200,
+            "ranged": 200
         },
         "animations": {
             "defend": 285,
@@ -12305,7 +12347,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 200
+            "magic": 200,
+            "ranged": 200
         },
         "animations": {
             "defend": 285,
@@ -12422,7 +12465,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 10,
-            "magic": 200
+            "magic": 200,
+            "ranged": 200
         },
         "animations": {
             "attack": 284,
@@ -13061,7 +13105,316 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[10659, 20364], [22412, 11160]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 25,
+        "skills": {
+            "hitpoints": 40,
+            "attack": 20,
+            "strength": 20,
+            "defence": 20,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 5,
+            "slash": 5,
+            "crush": 1,
+            "magic": 10,
+            "ranged": 10
+        },
+        "animations": {
+            "defend": 1186,
+            "death": 1190
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 1184,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 3
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 1185,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 3
+                }
+            ],
+            "sounds": {
+                "attack": 571,
+                "defend": 573,
+                "death": 572
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:iron_sword",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_javelin",
+                "frequency": "1/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_dagger",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_longsword",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:hardleather_body",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:body_rune",
+                "frequency": "2/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "2/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "2/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:water_rune",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "3/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "2/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_guam",
+                "frequency": "1/73.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_marrentill",
+                "frequency": "1/97.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_tarromin",
+                "frequency": "1/130",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_harralander",
+                "frequency": "1/167.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_ranarr",
+                "frequency": "1/212.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_irit",
+                "frequency": "1/292.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_avantoe",
+                "frequency": "1/390.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_kwuarm",
+                "frequency": "1/468.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_cadantine",
+                "frequency": "1/585.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_lantadyme",
+                "frequency": "1/780.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_dwarf_weed",
+                "frequency": "1/780.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "8/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "12/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "34/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "12/128",
+                "amount": 28,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "3/128",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "4/128",
+                "amount": 62,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:waterskin_4",
+                "frequency": "21/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/1024",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_talisman",
+                "frequency": "1/2730.67",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/2730.67",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/4096",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/8192",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/8192",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/8192",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/131072",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/262144",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/349525.33",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Kalphite Worker\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 28; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Ensouled kalphite head, Brimstone key; the same items as tip.it's bestiary of late 2006, but for a few it lists and the wiki does not"
     },
     "rs:kalphite_soldier": {
         "cache": {
@@ -13077,7 +13430,309 @@
             "colours": [[10659, 26506], [22412, 10894]],
             "scale_x": 172,
             "scale_y": 172
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 90,
+            "attack": 70,
+            "strength": 70,
+            "defence": 70,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 25,
+            "slash": 25,
+            "crush": 5,
+            "magic": 50,
+            "ranged": 50
+        },
+        "animations": {
+            "defend": 1186,
+            "death": 1190
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 1184,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 8
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 1185,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 8
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 567,
+                "defend": 569,
+                "death": 568
+            },
+            "poison_severity": 20
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:steel_full_helm",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_scimitar",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_axe",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_chainbody",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_sq_shield",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_med_helm",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "1/128",
+                "amount": 30,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "8/128",
+                "amount": 60,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "5/128",
+                "amount": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "3/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "2/128",
+                "amount": 1,
+                "amountMax": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_guam",
+                "frequency": "1/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_marrentill",
+                "frequency": "1/682.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_tarromin",
+                "frequency": "1/910.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_harralander",
+                "frequency": "1/1170.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_ranarr",
+                "frequency": "1/1489.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_irit",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_avantoe",
+                "frequency": "1/2730.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_kwuarm",
+                "frequency": "1/3276.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_cadantine",
+                "frequency": "1/4096",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_lantadyme",
+                "frequency": "1/5461.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_dwarf_weed",
+                "frequency": "1/5461.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "7/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "29/128",
+                "amount": 40,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "40/128",
+                "amount": 120,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "10/128",
+                "amount": 200,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "1/128",
+                "amount": 450,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:waterskin_4",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_talisman",
+                "frequency": "1/1365.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/1365.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/4096",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/4096",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/4096",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/65536",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/131072",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/174762.67",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Kalphite Soldier\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 85; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Ensouled kalphite head, Brimstone key; the same items as tip.it's bestiary of late 2006, but for a few it lists and the wiki does not",
+        "respawn_time": 25,
+        "___unverified": "UNVERIFIED (CB-20): the respawn time is the Kalphite Worker's. A recording of one killed would settle it"
     },
     "rs:kalphite_guardian": {
         "cache": {
@@ -13093,7 +13748,409 @@
             "colours": [[10659, 27528]],
             "scale_x": 256,
             "scale_y": 256
-        }
+        },
+        "killable": true,
+        "respawn_time": 20,
+        "skills": {
+            "hitpoints": 170,
+            "attack": 110,
+            "strength": 110,
+            "defence": 110,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 25,
+            "slash": 25,
+            "crush": 5,
+            "magic": 50,
+            "ranged": 50
+        },
+        "animations": {
+            "defend": 1186,
+            "death": 1190
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 1184,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 12
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 1185,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 12
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 560,
+                "defend": 562,
+                "death": 561
+            },
+            "poison_severity": 30
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:mithril_sword",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_battleaxe",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_axe",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_dagger",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_kiteshield",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_med_helm",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_chainbody",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:air_rune",
+                "frequency": "8/128",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "7/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "4/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "1/128",
+                "amount": 37,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "1/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_guam",
+                "frequency": "1/22.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_marrentill",
+                "frequency": "1/29.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_tarromin",
+                "frequency": "1/39.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_harralander",
+                "frequency": "1/50.9",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_ranarr",
+                "frequency": "1/64.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_irit",
+                "frequency": "1/89",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_avantoe",
+                "frequency": "1/118.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_kwuarm",
+                "frequency": "1/142.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_cadantine",
+                "frequency": "1/178.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_lantadyme",
+                "frequency": "1/237.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_dwarf_weed",
+                "frequency": "1/237.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "40/128",
+                "amount": 132,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "7/128",
+                "amount": 30,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "6/128",
+                "amount": 44,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "6/128",
+                "amount": 220,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "1/128",
+                "amount": 460,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lobster",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:defence_potion_3",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "1/780.19",
+                "amount": 3000,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/99.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/651.29",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/651.29",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/198.59",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/397.19",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:runite_bar",
+                "frequency": "1/3276.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "1/5461.33",
+                "amount": 67,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_2h_sword",
+                "frequency": "1/5461.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_battleaxe",
+                "frequency": "1/5461.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "1/8192",
+                "amount": 45,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "1/8192",
+                "amount": 45,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_arrow",
+                "frequency": "1/8192",
+                "amount": 150,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_arrow",
+                "frequency": "1/8192",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_javelin",
+                "frequency": "1/8192",
+                "amount": 20,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_sq_shield",
+                "frequency": "1/8192",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragonstone",
+                "frequency": "1/8192",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:silver_ore:noted",
+                "frequency": "1/8192",
+                "amount": 100,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_talisman",
+                "frequency": "1/1059.17",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/1059.17",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/1588.75",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_kiteshield",
+                "frequency": "1/16384",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_med_helm",
+                "frequency": "1/16384",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/13005.59",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/3177.5",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/26011.19",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/34681.58",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Kalphite Guardian\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 141; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Ensouled kalphite head, Brimstone key; the same items as tip.it's bestiary of late 2006, but for a few it lists and the wiki does not"
     },
     "rs:kalphite_worker:1156": {
         "cache": {
@@ -13107,7 +14164,318 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[10659, 20364], [22412, 11160]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 25,
+        "skills": {
+            "hitpoints": 40,
+            "attack": 20,
+            "strength": 20,
+            "defence": 20,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 5,
+            "slash": 5,
+            "crush": 1,
+            "magic": 10,
+            "ranged": 10
+        },
+        "animations": {
+            "defend": 1186,
+            "death": 1190
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 1184,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 3
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 1185,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 3
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 571,
+                "defend": 573,
+                "death": 572
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:iron_sword",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_javelin",
+                "frequency": "1/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_dagger",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_longsword",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:hardleather_body",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:body_rune",
+                "frequency": "2/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "2/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "2/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:water_rune",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "3/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "2/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_guam",
+                "frequency": "1/73.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_marrentill",
+                "frequency": "1/97.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_tarromin",
+                "frequency": "1/130",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_harralander",
+                "frequency": "1/167.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_ranarr",
+                "frequency": "1/212.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_irit",
+                "frequency": "1/292.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_avantoe",
+                "frequency": "1/390.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_kwuarm",
+                "frequency": "1/468.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_cadantine",
+                "frequency": "1/585.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_lantadyme",
+                "frequency": "1/780.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_dwarf_weed",
+                "frequency": "1/780.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "8/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "12/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "34/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "12/128",
+                "amount": 28,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "3/128",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "4/128",
+                "amount": 62,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:waterskin_4",
+                "frequency": "21/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/1024",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_talisman",
+                "frequency": "1/2730.67",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/2730.67",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/4096",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/8192",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/8192",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/8192",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/131072",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/262144",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/349525.33",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Kalphite Worker\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 28; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Ensouled kalphite head, Brimstone key; the same items as tip.it's bestiary of late 2006, but for a few it lists and the wiki does not"
     },
     "rs:kalphite_guardian:1157": {
         "cache": {
@@ -13123,9 +14491,412 @@
             "colours": [[10659, 27528]],
             "scale_x": 256,
             "scale_y": 256
-        }
+        },
+        "killable": true,
+        "respawn_time": 20,
+        "skills": {
+            "hitpoints": 170,
+            "attack": 110,
+            "strength": 110,
+            "defence": 110,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 25,
+            "slash": 25,
+            "crush": 5,
+            "magic": 50,
+            "ranged": 50
+        },
+        "animations": {
+            "defend": 1186,
+            "death": 1190
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 1184,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 12
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 1185,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 12
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 560,
+                "defend": 562,
+                "death": 561
+            },
+            "poison_severity": 30
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:mithril_sword",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_battleaxe",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_axe",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_dagger",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_kiteshield",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_med_helm",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_chainbody",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:air_rune",
+                "frequency": "8/128",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "7/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "4/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "1/128",
+                "amount": 37,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "1/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_guam",
+                "frequency": "1/22.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_marrentill",
+                "frequency": "1/29.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_tarromin",
+                "frequency": "1/39.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_harralander",
+                "frequency": "1/50.9",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_ranarr",
+                "frequency": "1/64.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_irit",
+                "frequency": "1/89",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_avantoe",
+                "frequency": "1/118.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_kwuarm",
+                "frequency": "1/142.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_cadantine",
+                "frequency": "1/178.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_lantadyme",
+                "frequency": "1/237.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_dwarf_weed",
+                "frequency": "1/237.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "40/128",
+                "amount": 132,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "7/128",
+                "amount": 30,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "6/128",
+                "amount": 44,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "6/128",
+                "amount": 220,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "1/128",
+                "amount": 460,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lobster",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:defence_potion_3",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "1/780.19",
+                "amount": 3000,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/99.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/651.29",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/651.29",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/198.59",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/397.19",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:runite_bar",
+                "frequency": "1/3276.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "1/5461.33",
+                "amount": 67,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_2h_sword",
+                "frequency": "1/5461.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_battleaxe",
+                "frequency": "1/5461.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "1/8192",
+                "amount": 45,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "1/8192",
+                "amount": 45,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_arrow",
+                "frequency": "1/8192",
+                "amount": 150,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_arrow",
+                "frequency": "1/8192",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_javelin",
+                "frequency": "1/8192",
+                "amount": 20,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_sq_shield",
+                "frequency": "1/8192",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragonstone",
+                "frequency": "1/8192",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:silver_ore:noted",
+                "frequency": "1/8192",
+                "amount": 100,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_talisman",
+                "frequency": "1/1059.17",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/1059.17",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/1588.75",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_kiteshield",
+                "frequency": "1/16384",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_med_helm",
+                "frequency": "1/16384",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/13005.59",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/3177.5",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/26011.19",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/34681.58",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Kalphite Guardian\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 141; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Ensouled kalphite head, Brimstone key; the same items as tip.it's bestiary of late 2006, but for a few it lists and the wiki does not"
     },
     "rs:kalphite_queen": {
+        "___unverified": "UNVERIFIED (NS-61b): the respawn, 50 ticks, is OSRS's. A 2005-07 video of two kills would settle it.",
         "cache": {
             "name": "Kalphite Queen",
             "models": [3850],
@@ -13138,7 +14909,209 @@
             "options": [null, "Attack", null, null, null],
             "head_icon": 6
         },
-        "block_walk": "none"
+        "block_walk": "none",
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 255,
+            "attack": 300,
+            "strength": 300,
+            "defence": 300,
+            "ranged": 1,
+            "magic": 150
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 50,
+            "slash": 50,
+            "crush": 10,
+            "magic": 100,
+            "ranged": 100
+        },
+        "animations": {
+            "defend": 1186,
+            "death": 1190
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "attack_range": 15,
+            "max_range": 25,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 1184,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 31
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 1185,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 31
+                },
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 1251,
+                    "attack_range": 15,
+                    "weight": 2,
+                    "max_hit": 31
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 1172,
+                    "attack_range": 15,
+                    "weight": 2,
+                    "max_hit": 31
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 15,
+            "hunts_any_level": true,
+            "projectile_origin": "centre",
+            "sounds": {
+                "attack": 563,
+                "defend": 565,
+                "death": 564
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:rune_chainbody",
+                "frequency": "14/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lava_battlestaff",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_warhammer",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_axe",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_spear",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_arrow",
+                "frequency": "10/128",
+                "amount": 500,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_arrow",
+                "frequency": "3/128",
+                "amount": 1,
+                "amountMax": 335,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_arrow",
+                "frequency": "2/128",
+                "amount": 100,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:oyster_pearls:noted",
+                "frequency": "3/128",
+                "amount": 40,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "20/128",
+                "amount": 19,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "14/128",
+                "amount": 75,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "10/128",
+                "amount": 600,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "5/128",
+                "amount": 20,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "3/128",
+                "amount": 30,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:wine_of_zamorak:noted",
+                "frequency": "10/128",
+                "amount": 20,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:amulet_of_power",
+                "frequency": "7/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lobster",
+                "frequency": "2/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "table": "rs:rare_drop_table",
+                "frequency": "7/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_chainbody:3140",
+                "frequency": "1/128",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:kq_head",
+                "frequency": "1/128",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:dragon_2h_sword",
+                "frequency": "1/256",
+                "amount": 1
+            }
+        ],
+        "drop_source": "Lost City 377 \"drop_tables/scripts/kalphite_queen.rs2\", from a log of 201 kills of 2006 (RuneHQ and RuneScape Community, archived April and May 2006), all its items in tip.it's bestiary of 12 October 2006; the rare drop table for its gem table, as the log has javelins and coins only that table gives; the dragon chainbody and the head 1/128 and the dragon 2h sword 1/256 of the OSRS wiki (2014); no treasure trails. tip.it's dragon bones (5) and sharks (4) left out: no source says how often",
+        "___unverified": "UNVERIFIED (CB-18): the shares are Lost City's, rounded from that log. A longer log of 2005-07 would settle them"
     },
     "rs:kalphite_queen:1159": {
         "cache": {
@@ -13168,7 +15141,209 @@
             "scale_y": 256,
             "head_icon": 0
         },
-        "block_walk": "none"
+        "block_walk": "none",
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 255,
+            "attack": 300,
+            "strength": 300,
+            "defence": 300,
+            "ranged": 1,
+            "magic": 150
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 100,
+            "slash": 100,
+            "crush": 100,
+            "magic": 10,
+            "ranged": 10
+        },
+        "animations": {
+            "defend": 1179,
+            "death": 1182
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "attack_range": 10,
+            "max_range": 25,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 1177,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 31
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 1178,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 31
+                },
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 1250,
+                    "attack_range": 10,
+                    "weight": 2,
+                    "max_hit": 31
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 1170,
+                    "attack_range": 10,
+                    "weight": 2,
+                    "max_hit": 31
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 10,
+            "hunts_any_level": true,
+            "projectile_origin": "centre",
+            "sounds": {
+                "attack": 551,
+                "defend": 554,
+                "death": 553
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:rune_chainbody",
+                "frequency": "14/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lava_battlestaff",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_warhammer",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_axe",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_spear",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_arrow",
+                "frequency": "10/128",
+                "amount": 500,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_arrow",
+                "frequency": "3/128",
+                "amount": 1,
+                "amountMax": 335,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_arrow",
+                "frequency": "2/128",
+                "amount": 100,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:oyster_pearls:noted",
+                "frequency": "3/128",
+                "amount": 40,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "20/128",
+                "amount": 19,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "14/128",
+                "amount": 75,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "10/128",
+                "amount": 600,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "5/128",
+                "amount": 20,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "3/128",
+                "amount": 30,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:wine_of_zamorak:noted",
+                "frequency": "10/128",
+                "amount": 20,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:amulet_of_power",
+                "frequency": "7/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lobster",
+                "frequency": "2/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "table": "rs:rare_drop_table",
+                "frequency": "7/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_chainbody:3140",
+                "frequency": "1/128",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:kq_head",
+                "frequency": "1/128",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:dragon_2h_sword",
+                "frequency": "1/256",
+                "amount": 1
+            }
+        ],
+        "drop_source": "Lost City 377 \"drop_tables/scripts/kalphite_queen.rs2\", from a log of 201 kills of 2006 (RuneHQ and RuneScape Community, archived April and May 2006), all its items in tip.it's bestiary of 12 October 2006; the rare drop table for its gem table, as the log has javelins and coins only that table gives; the dragon chainbody and the head 1/128 and the dragon 2h sword 1/256 of the OSRS wiki (2014); no treasure trails. tip.it's dragon bones (5) and sharks (4) left out: no source says how often",
+        "___unverified": "UNVERIFIED (CB-18): the shares are Lost City's, rounded from that log. A longer log of 2005-07 would settle them"
     },
     "rs:kalphite_larva": {
         "cache": {
@@ -13781,7 +15956,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 75,
@@ -13867,7 +16043,8 @@
             "stab": 87,
             "slash": 84,
             "crush": 76,
-            "magic": -10
+            "magic": -10,
+            "ranged": 79
         },
         "animations": {
             "attack": 422,
@@ -14364,7 +16541,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -14553,7 +16731,8 @@
             "stab": 5,
             "slash": 5,
             "crush": 30,
-            "magic": 5
+            "magic": 5,
+            "ranged": 50
         },
         "animations": {
             "defend": 1278,
@@ -14646,7 +16825,8 @@
             "stab": 5,
             "slash": 5,
             "crush": 30,
-            "magic": 5
+            "magic": 5,
+            "ranged": 50
         },
         "animations": {
             "defend": 1278,
@@ -14739,7 +16919,8 @@
             "stab": 5,
             "slash": 5,
             "crush": 30,
-            "magic": 5
+            "magic": 5,
+            "ranged": 30
         },
         "animations": {
             "defend": 1278,
@@ -14823,7 +17004,8 @@
             "stab": 5,
             "slash": 5,
             "crush": 30,
-            "magic": 5
+            "magic": 5,
+            "ranged": 50
         },
         "animations": {
             "defend": 1278,
@@ -14916,7 +17098,8 @@
             "stab": 5,
             "slash": 5,
             "crush": 30,
-            "magic": 5
+            "magic": 5,
+            "ranged": 50
         },
         "animations": {
             "defend": 1278,
@@ -15055,7 +17238,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -15364,7 +17548,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -15593,7 +17778,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -15852,7 +18038,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -16081,7 +18268,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -16328,7 +18516,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 30
+            "magic": 30,
+            "ranged": 0
         },
         "animations": {
             "defend": 378,
@@ -16777,7 +18966,8 @@
             "stab": 100,
             "slash": 100,
             "crush": 100,
-            "magic": 500
+            "magic": 500,
+            "ranged": 500
         },
         "animations": {
             "attack": 422,
@@ -17290,7 +19480,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -17633,7 +19824,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -18030,7 +20222,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -18373,7 +20566,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -18768,7 +20962,313 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[8741, 6550], [25238, 7566], [8078, 7725], [6798, 6713], [7952, 13072], [7073, 5404]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 30,
+        "skills": {
+            "hitpoints": 50,
+            "attack": 40,
+            "strength": 40,
+            "defence": 40,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 3,
+            "attack": 40,
+            "strength": 40
+        },
+        "defensive_stats": {
+            "stab": 50,
+            "slash": 50,
+            "crush": 50,
+            "magic": 50
+        },
+        "animations": {
+            "attack": 390,
+            "defend": 388,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 2500,
+                "defend": 516,
+                "death": 512
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bronze_warhammer",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_warhammer",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_warhammer",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:black_warhammer",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fremennik_helm",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fremennik_blade",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fremennik_shield",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_guam",
+                "frequency": "1/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_marrentill",
+                "frequency": "1/341.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_tarromin",
+                "frequency": "1/455.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_harralander",
+                "frequency": "1/585.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_ranarr",
+                "frequency": "1/744.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_irit",
+                "frequency": "1/1024",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_avantoe",
+                "frequency": "1/1365.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_kwuarm",
+                "frequency": "1/1638.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_cadantine",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_lantadyme",
+                "frequency": "1/2730.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_dwarf_weed",
+                "frequency": "1/2730.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "42/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "5/128",
+                "amount": 17,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "9/128",
+                "amount": 22,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "3/128",
+                "amount": 27,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bucket_of_water",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bear_fur",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:keg_of_beer:3801",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "2/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "3/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_sardine",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:beer",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cake:0",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:ring_mould",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/1024",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/5461.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/8192",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/16384",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/16384",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/16384",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/262144",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/524288",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/699050.67",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:key:2832",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Market Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
     },
     "rs:warrior:1318": {
         "cache": {
@@ -18806,7 +21306,8 @@
             "stab": 50,
             "slash": 50,
             "crush": 50,
-            "magic": 50
+            "magic": 50,
+            "ranged": 50
         },
         "animations": {
             "attack": 422,
@@ -18821,7 +21322,273 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bronze_warhammer",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_warhammer",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_warhammer",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:black_warhammer",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fremennik_helm",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fremennik_blade",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fremennik_shield",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_guam",
+                "frequency": "1/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_marrentill",
+                "frequency": "1/341.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_tarromin",
+                "frequency": "1/455.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_harralander",
+                "frequency": "1/585.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_ranarr",
+                "frequency": "1/744.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_irit",
+                "frequency": "1/1024",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_avantoe",
+                "frequency": "1/1365.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_kwuarm",
+                "frequency": "1/1638.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_cadantine",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_lantadyme",
+                "frequency": "1/2730.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_dwarf_weed",
+                "frequency": "1/2730.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "42/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "5/128",
+                "amount": 17,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "9/128",
+                "amount": 22,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "3/128",
+                "amount": 27,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bucket_of_water",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bear_fur",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:keg_of_beer:3801",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "2/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "3/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_sardine",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:beer",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cake:0",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:ring_mould",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/1024",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/5461.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/8192",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/16384",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/16384",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/16384",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/262144",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/524288",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/699050.67",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Warrior (Rellekka)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
     },
     "rs:fox": {
         "cache": {
@@ -18989,7 +21756,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 289,
@@ -19047,7 +21815,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 289,
@@ -19103,7 +21872,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 75,
@@ -19756,7 +22526,8 @@
             "stab": -12,
             "slash": -12,
             "crush": -12,
-            "magic": -12
+            "magic": -12,
+            "ranged": -12
         },
         "animations": {
             "attack": 422,
@@ -19809,7 +22580,8 @@
             "stab": -12,
             "slash": -12,
             "crush": -12,
-            "magic": -12
+            "magic": -12,
+            "ranged": -12
         },
         "animations": {
             "attack": 422,
@@ -20041,7 +22813,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -20094,7 +22867,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -20155,7 +22929,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -20208,7 +22983,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -20269,7 +23045,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -20358,7 +23135,8 @@
             "stab": -12,
             "slash": -12,
             "crush": -12,
-            "magic": -12
+            "magic": -12,
+            "ranged": -12
         },
         "animations": {
             "attack": 422,
@@ -20419,7 +23197,8 @@
             "stab": -12,
             "slash": -12,
             "crush": -12,
-            "magic": -12
+            "magic": -12,
+            "ranged": -12
         },
         "animations": {
             "attack": 422,
@@ -20472,7 +23251,8 @@
             "stab": -12,
             "slash": -12,
             "crush": -12,
-            "magic": -12
+            "magic": -12,
+            "ranged": -12
         },
         "animations": {
             "attack": 422,
@@ -20533,7 +23313,8 @@
             "stab": -12,
             "slash": -12,
             "crush": -12,
-            "magic": -12
+            "magic": -12,
+            "ranged": -12
         },
         "animations": {
             "attack": 422,
@@ -20586,7 +23367,8 @@
             "stab": -12,
             "slash": -12,
             "crush": -12,
-            "magic": -12
+            "magic": -12,
+            "ranged": -12
         },
         "animations": {
             "attack": 422,
@@ -20647,7 +23429,8 @@
             "stab": -12,
             "slash": -12,
             "crush": -12,
-            "magic": -12
+            "magic": -12,
+            "ranged": -12
         },
         "animations": {
             "attack": 422,
@@ -20851,7 +23634,8 @@
             "stab": -42,
             "slash": -42,
             "crush": -42,
-            "magic": -42
+            "magic": -42,
+            "ranged": -42
         },
         "animations": {
             "attack": 55,
@@ -20930,7 +23714,8 @@
             "stab": -42,
             "slash": -42,
             "crush": -42,
-            "magic": -42
+            "magic": -42,
+            "ranged": -42
         },
         "animations": {
             "attack": 55,
@@ -21011,7 +23796,8 @@
             "stab": -42,
             "slash": -42,
             "crush": -42,
-            "magic": -42
+            "magic": -42,
+            "ranged": -42
         },
         "animations": {
             "attack": 55,
@@ -22044,7 +24830,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 260,

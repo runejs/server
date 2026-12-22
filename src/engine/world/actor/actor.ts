@@ -311,11 +311,15 @@ export abstract class Actor {
 
     /**
      * Holds the actor where they stand for the given ticks, as a binding spell does. They may still act and
-     * fight; only their feet are held.
+     * fight; only their feet are held. A player who tries to walk is told `line`, the binding spells' unless given.
      */
-    public freeze(ticks: number): void {
+    public freeze(ticks: number, line: string = 'A magical force stops you from moving.'): void {
         this.frozenUntil = this.tickQueue.currentTick + ticks;
+        this.frozenLine = line;
     }
+
+    /** What a player held by the last freeze is told when they try to walk. */
+    public frozenLine: string = '';
 
     public isFrozen(): boolean {
         return this.tickQueue.currentTick < this.frozenUntil;

@@ -503,7 +503,9 @@
             "attack": 5,
             "strength": 6
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 433,
             "defend": 434,
@@ -657,7 +659,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 422,
             "defend": 425,
@@ -1045,7 +1049,8 @@
             "speed": 4
         },
         "defensive_stats": {
-            "magic": 3
+            "magic": 3,
+            "ranged": 0
         },
         "animations": {
             "defend": 425,
@@ -1258,7 +1263,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 422,
             "defend": 425,
@@ -1474,7 +1481,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 422,
             "defend": 425,
@@ -1941,7 +1950,8 @@
         "defensive_stats": {
             "stab": 4,
             "slash": 3,
-            "crush": 5
+            "crush": 5,
+            "ranged": 0
         },
         "animations": {
             "attack": 395,
@@ -2731,7 +2741,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 422,
             "defend": 425,
@@ -2787,7 +2799,9 @@
             "attack": 6,
             "strength": 6
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 401,
             "defend": 403,
@@ -2991,7 +3005,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 55,
             "defend": 56,
@@ -3044,7 +3060,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 158,
             "defend": 159,
@@ -3072,6 +3090,7 @@
         "drop_source": "2004scape \"drop tables/scripts/hellhound.rs2\" [ai_queue3,hellhound]; members; its hard clue scroll (1/64) left out: there are no treasure trails"
     },
     "rs:king_black_dragon": {
+        "___unverified": "UNVERIFIED (NS-60): the respawn, 150 ticks, has no source; OSRS's 16 dates from 2017. A 2005-07 video of two kills would settle it.",
         "cache": {
             "name": "King Black Dragon",
             "models": [17414, 17415, 17429, 17422, 17423],
@@ -3104,13 +3123,17 @@
         },
         "animations": {
             "attack": 80,
-            "defend": 89,
+            "defend": 4638,
             "death": 92
         },
         "combat": {
             "type": "melee",
             "attack_type": "stab",
             "attack_range": 15,
+            "attacks": [
+                { "type": "melee", "attack_type": "stab", "animation": 80, "attack_range": 1, "weight": 1, "max_hit": 25 },
+                { "type": "magic", "attack_type": "magic", "animation": 81, "attack_range": 15, "weight": 1, "max_hit": 65 }
+            ],
             "max_range": 20,
             "aggressive": true,
             "aggression_radius": 20,
@@ -4027,7 +4050,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 143,
             "defend": 144,
@@ -4253,6 +4278,7 @@
         }
     },
     "rs:leprechaun": {
+        "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
         "cache": {
             "name": "Leprechaun",
             "models": [2909, 2896, 2915],
@@ -4590,7 +4616,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 299,
             "defend": 300,
@@ -4748,7 +4776,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 299,
             "defend": 300,
@@ -5207,7 +5237,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 299,
             "defend": 300,
@@ -5319,7 +5351,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4915,
             "defend": 4916,
@@ -5381,7 +5415,8 @@
             "speed": 4
         },
         "defensive_stats": {
-            "magic": -10
+            "magic": -10,
+            "ranged": 0
         },
         "animations": {
             "attack": 64,
@@ -5554,7 +5589,8 @@
             "speed": 4
         },
         "defensive_stats": {
-            "magic": -10
+            "magic": -10,
+            "ranged": 0
         },
         "animations": {
             "attack": 64,
@@ -5721,7 +5757,8 @@
             "speed": 4
         },
         "defensive_stats": {
-            "magic": -10
+            "magic": -10,
+            "ranged": 0
         },
         "animations": {
             "attack": 64,
@@ -5905,7 +5942,8 @@
         "defensive_stats": {
             "stab": 30,
             "slash": 40,
-            "crush": 20
+            "crush": 20,
+            "ranged": 0
         },
         "animations": {
             "attack": 153,
@@ -5946,7 +5984,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4933,
             "defend": 4934,
@@ -6002,7 +6042,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4933,
             "defend": 4934,
@@ -6052,7 +6094,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 289,
             "defend": 290,
@@ -6827,7 +6871,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "defend": 425,
             "death": 836
@@ -6984,7 +7030,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 75,
             "defend": 76,
@@ -7040,7 +7088,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 75,
             "defend": 76,
@@ -7096,7 +7146,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 75,
             "defend": 76,
@@ -7163,7 +7215,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 75,
             "defend": 76,
@@ -7313,7 +7367,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4925,
             "defend": 4927,
@@ -7373,7 +7429,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4925,
             "defend": 4927,
@@ -7435,7 +7493,8 @@
         },
         "defensive_stats": {
             "slash": 5,
-            "crush": 5
+            "crush": 5,
+            "ranged": 0
         },
         "animations": {
             "attack": 270,
@@ -7486,7 +7545,8 @@
         },
         "defensive_stats": {
             "slash": 3,
-            "crush": 2
+            "crush": 2,
+            "ranged": 0
         },
         "animations": {
             "attack": 4666,
@@ -7664,7 +7724,8 @@
         },
         "defensive_stats": {
             "slash": 3,
-            "crush": 2
+            "crush": 2,
+            "ranged": 0
         },
         "animations": {
             "attack": 4672,
@@ -7866,7 +7927,9 @@
             "attack": 33,
             "strength": 31
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4658,
             "defend": 4657,
@@ -8067,7 +8130,9 @@
             "attack": 22,
             "strength": 20
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 128,
             "defend": 129,
@@ -8213,7 +8278,9 @@
             "attack": 22,
             "strength": 20
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 359,
             "defend": 360,
@@ -8408,7 +8475,9 @@
             "attack": 22,
             "strength": 20
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 359,
             "defend": 360,
@@ -8601,7 +8670,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 128,
             "defend": 129,
@@ -8655,7 +8726,9 @@
             "attack": 18,
             "strength": 16
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4652,
             "defend": 4651,
@@ -8851,7 +8924,8 @@
             "strength": 7
         },
         "defensive_stats": {
-            "magic": 5
+            "magic": 5,
+            "ranged": 0
         },
         "animations": {
             "attack": 99,
@@ -9207,7 +9281,8 @@
             "strength": 9
         },
         "defensive_stats": {
-            "magic": 5
+            "magic": 5,
+            "ranged": 0
         },
         "animations": {
             "attack": 99,
@@ -9342,6 +9417,7 @@
         "drop_source": "2004scape \"drop tables/scripts/dwarf.rs2\" [ai_queue3,dwarf_mountain] → [label,dwarf_drop_table]; members"
     },
     "rs:dwarf:121": {
+        "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
         "cache": {
             "name": "Dwarf",
             "models": [2970, 2980, 2978, 2984, 2985, 2993],
@@ -9524,7 +9600,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 164,
             "defend": 165,
@@ -9714,7 +9792,8 @@
         },
         "defensive_stats": {
             "stab": 1,
-            "slash": 1
+            "slash": 1,
+            "ranged": 0
         },
         "animations": {
             "attack": 163,
@@ -10357,7 +10436,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 275,
             "defend": 276,
@@ -10390,6 +10471,7 @@
         "drop_source": "OSRS wiki \"Snake\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:skavid": {
+        "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
         "cache": {
             "name": "Skavid",
             "models": [2999],
@@ -10456,7 +10538,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 294,
             "defend": 295,
@@ -10502,7 +10586,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 237,
             "defend": 238,
@@ -10549,7 +10635,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 220,
             "defend": 221,
@@ -10597,7 +10685,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 289,
             "defend": 290,
@@ -10715,7 +10805,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 322,
             "defend": 323,
@@ -10930,7 +11022,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 338,
             "defend": 339,
@@ -10983,7 +11077,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 75,
             "defend": 76,
@@ -11039,7 +11135,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 75,
             "defend": 76,
@@ -11095,7 +11193,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 75,
             "defend": 76,
@@ -11815,7 +11915,9 @@
             "attack": 8,
             "strength": 13
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 192,
             "defend": 193,
@@ -12110,7 +12212,8 @@
             "speed": 4
         },
         "defensive_stats": {
-            "magic": 3
+            "magic": 3,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -12164,7 +12267,9 @@
             "speed": 4,
             "strength": -21
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 422,
             "defend": 424,
@@ -12296,7 +12401,8 @@
             "speed": 4
         },
         "defensive_stats": {
-            "magic": 3
+            "magic": 3,
+            "ranged": 0
         },
         "animations": {
             "defend": 425,
@@ -12364,7 +12470,8 @@
             "speed": 4
         },
         "defensive_stats": {
-            "magic": 3
+            "magic": 3,
+            "ranged": 0
         },
         "animations": {
             "attack": 423,
@@ -12484,7 +12591,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 422,
             "defend": 425,
@@ -12641,7 +12750,8 @@
             "strength": 9
         },
         "defensive_stats": {
-            "slash": 1
+            "slash": 1,
+            "ranged": 0
         },
         "animations": {
             "attack": 390,
@@ -12824,7 +12934,8 @@
         },
         "defensive_stats": {
             "stab": 3,
-            "slash": 2
+            "slash": 2,
+            "ranged": 0
         },
         "animations": {
             "attack": 390,
@@ -13007,7 +13118,8 @@
         },
         "defensive_stats": {
             "stab": 3,
-            "slash": 2
+            "slash": 2,
+            "ranged": 0
         },
         "animations": {
             "attack": 390,
@@ -13191,7 +13303,8 @@
             "strength": 9
         },
         "defensive_stats": {
-            "slash": 1
+            "slash": 1,
+            "ranged": 0
         },
         "animations": {
             "attack": 390,
@@ -13374,7 +13487,8 @@
         "defensive_stats": {
             "stab": 2,
             "slash": 3,
-            "crush": 3
+            "crush": 3,
+            "ranged": 0
         },
         "animations": {
             "attack": 386,
@@ -13529,7 +13643,8 @@
         "defensive_stats": {
             "stab": 6,
             "slash": 9,
-            "crush": 11
+            "crush": 11,
+            "ranged": 0
         },
         "animations": {
             "attack": 386,
@@ -13685,7 +13800,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 422,
             "defend": 425,
@@ -13752,7 +13869,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 422,
             "defend": 425,
@@ -13819,7 +13938,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 422,
             "defend": 425,
@@ -13890,7 +14011,8 @@
         "defensive_stats": {
             "stab": 4,
             "slash": 6,
-            "crush": 6
+            "crush": 6,
+            "ranged": 0
         },
         "animations": {
             "attack": 428,
@@ -14086,7 +14208,8 @@
         "defensive_stats": {
             "stab": 96,
             "slash": 79,
-            "crush": 59
+            "crush": 59,
+            "ranged": 0
         },
         "animations": {
             "attack": 390,
@@ -14433,7 +14556,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 422,
             "defend": 425,
@@ -14645,7 +14770,8 @@
         },
         "defensive_stats": {
             "slash": 3,
-            "crush": 2
+            "crush": 2,
+            "ranged": 0
         },
         "animations": {
             "attack": 386,
@@ -15158,7 +15284,8 @@
         "defensive_stats": {
             "stab": 79,
             "slash": 63,
-            "crush": 47
+            "crush": 47,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -15221,7 +15348,8 @@
         "defensive_stats": {
             "stab": 9,
             "slash": 8,
-            "crush": 10
+            "crush": 10,
+            "ranged": 0
         },
         "animations": {
             "attack": 390,
@@ -15385,7 +15513,8 @@
         "defensive_stats": {
             "stab": 9,
             "slash": 8,
-            "crush": 10
+            "crush": 10,
+            "ranged": 0
         },
         "animations": {
             "attack": 390,
@@ -15549,7 +15678,8 @@
         "defensive_stats": {
             "stab": 9,
             "slash": 8,
-            "crush": 10
+            "crush": 10,
+            "ranged": 0
         },
         "animations": {
             "attack": 390,
@@ -15708,7 +15838,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 422,
             "defend": 425,
@@ -16058,7 +16190,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 422,
             "defend": 425,
@@ -16132,7 +16266,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4933,
             "defend": 4934,
@@ -16384,7 +16520,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 123,
             "defend": 124,
@@ -16435,7 +16573,8 @@
         "defensive_stats": {
             "stab": 44,
             "slash": 38,
-            "crush": 30
+            "crush": 30,
+            "ranged": 0
         },
         "animations": {
             "attack": 395,
@@ -16494,7 +16633,8 @@
         "defensive_stats": {
             "stab": 44,
             "slash": 38,
-            "crush": 30
+            "crush": 30,
+            "ranged": 0
         },
         "animations": {
             "attack": 395,
@@ -16553,7 +16693,8 @@
         "defensive_stats": {
             "stab": 35,
             "slash": 29,
-            "crush": 21
+            "crush": 21,
+            "ranged": 0
         },
         "animations": {
             "attack": 395,
@@ -16612,7 +16753,8 @@
         "defensive_stats": {
             "stab": 35,
             "slash": 29,
-            "crush": 21
+            "crush": 21,
+            "ranged": 0
         },
         "animations": {
             "attack": 395,
@@ -16683,7 +16825,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 406,
             "defend": 411,
@@ -16904,7 +17048,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 158,
             "defend": 159,
@@ -16951,7 +17097,9 @@
             "attack": 22,
             "strength": 20
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 359,
             "defend": 360,
@@ -17373,7 +17521,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 422,
             "defend": 425,
@@ -18540,7 +18690,8 @@
         "defensive_stats": {
             "stab": 6,
             "slash": 6,
-            "crush": 9
+            "crush": 9,
+            "ranged": 0
         },
         "animations": {
             "attack": 414,
@@ -18658,7 +18809,8 @@
         "defensive_stats": {
             "stab": 3,
             "slash": 2,
-            "crush": 4
+            "crush": 4,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -18748,7 +18900,8 @@
         "defensive_stats": {
             "stab": 1,
             "slash": 1,
-            "crush": 1
+            "crush": 1,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -18802,7 +18955,8 @@
         "defensive_stats": {
             "stab": 1,
             "slash": 1,
-            "crush": 1
+            "crush": 1,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -18856,7 +19010,8 @@
         "defensive_stats": {
             "stab": 1,
             "slash": 1,
-            "crush": 1
+            "crush": 1,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -18910,7 +19065,8 @@
         "defensive_stats": {
             "stab": 1,
             "slash": 1,
-            "crush": 1
+            "crush": 1,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -18966,6 +19122,7 @@
         }
     },
     "rs:mourner:357": {
+        "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
         "cache": {
             "name": "Mourner",
             "models": [212, 295, 150, 273, 185, 323, 553],
@@ -19087,7 +19244,8 @@
         "defensive_stats": {
             "stab": 1,
             "slash": 1,
-            "crush": 1
+            "crush": 1,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -19140,7 +19298,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 422,
             "defend": 425,
@@ -19190,7 +19350,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 422,
             "defend": 425,
@@ -19242,7 +19404,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 422,
             "defend": 425,
@@ -19315,7 +19479,8 @@
         "defensive_stats": {
             "stab": 60,
             "slash": 50,
-            "crush": 42
+            "crush": 42,
+            "ranged": 79
         },
         "animations": {
             "attack": 390,
@@ -19406,7 +19571,8 @@
         "defensive_stats": {
             "stab": 2,
             "slash": 1,
-            "crush": 3
+            "crush": 3,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -19462,7 +19628,8 @@
         "defensive_stats": {
             "stab": 3,
             "slash": 2,
-            "crush": 4
+            "crush": 4,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -19488,6 +19655,7 @@
         ]
     },
     "rs:mourner:371": {
+        "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
         "cache": {
             "name": "Mourner",
             "models": [212, 295, 150, 273, 185, 323],
@@ -19607,7 +19775,8 @@
         "defensive_stats": {
             "stab": 19,
             "slash": 23,
-            "crush": 24
+            "crush": 24,
+            "ranged": 0
         },
         "animations": {
             "attack": 359,
@@ -20068,7 +20237,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 284,
             "defend": 285,
@@ -20212,7 +20383,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 284,
             "defend": 285,
@@ -20356,7 +20529,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 284,
             "defend": 285,
@@ -20500,7 +20675,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 284,
             "defend": 285,
@@ -20644,7 +20821,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 284,
             "defend": 285,
@@ -20788,7 +20967,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 284,
             "defend": 285,
@@ -21158,7 +21339,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 353,
             "defend": 354,
@@ -21267,7 +21450,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 153,
             "defend": 154,
@@ -21312,7 +21497,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 153,
             "defend": 154,
@@ -21357,7 +21544,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 153,
             "defend": 154,
@@ -21402,7 +21591,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 153,
             "defend": 154,
@@ -21447,7 +21638,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 153,
             "defend": 154,
@@ -21492,7 +21685,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 153,
             "defend": 154,
@@ -21534,7 +21729,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 299,
             "defend": 300,
@@ -21584,7 +21781,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 299,
             "defend": 300,
@@ -21634,7 +21833,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 299,
             "defend": 300,
@@ -21684,7 +21885,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 299,
             "defend": 300,
@@ -21734,7 +21937,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 299,
             "defend": 300,
@@ -21784,7 +21989,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 299,
             "defend": 300,
@@ -21835,7 +22042,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 391,
             "defend": 389,
@@ -21879,7 +22088,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 391,
             "defend": 389,
@@ -21923,7 +22134,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 391,
             "defend": 389,
@@ -21967,7 +22180,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 391,
             "defend": 389,
@@ -22011,7 +22226,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 391,
             "defend": 389,
@@ -22055,7 +22272,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 391,
             "defend": 389,
@@ -22116,7 +22335,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 401,
             "defend": 404,
@@ -22168,7 +22389,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 401,
             "defend": 404,
@@ -22220,7 +22443,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 401,
             "defend": 404,
@@ -22272,7 +22497,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 401,
             "defend": 404,
@@ -22324,7 +22551,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 401,
             "defend": 404,
@@ -22376,7 +22605,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 401,
             "defend": 404,
@@ -22443,7 +22674,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 94,
             "defend": 95,
@@ -22755,7 +22988,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 94,
             "defend": 95,
@@ -23067,7 +23302,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 94,
             "defend": 95,
@@ -23379,7 +23616,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 94,
             "defend": 95,
@@ -23691,7 +23930,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 94,
             "defend": 95,
@@ -24003,7 +24244,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 94,
             "defend": 95,
@@ -25140,7 +25383,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 401,
             "defend": 404,
@@ -25197,7 +25442,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 428,
             "defend": 430,
@@ -25268,13 +25515,13 @@
         "combat": {
             "type": "ranged",
             "attack_type": "ranged",
-            "attack_range": 7,
+            "attack_range": 6,
             "attacks": [
                 {
                     "type": "ranged",
                     "attack_type": "ranged",
                     "animation": 190,
-                    "attack_range": 7,
+                    "attack_range": 6,
                     "projectile": {
                         "launch": 18,
                         "travel": 9,
@@ -25349,13 +25596,13 @@
         "combat": {
             "type": "ranged",
             "attack_type": "ranged",
-            "attack_range": 7,
+            "attack_range": 6,
             "attacks": [
                 {
                     "type": "ranged",
                     "attack_type": "ranged",
                     "animation": 190,
-                    "attack_range": 7,
+                    "attack_range": 6,
                     "projectile": {
                         "launch": 18,
                         "travel": 9,
@@ -25555,7 +25802,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 123,
             "defend": 124,
@@ -25612,7 +25861,8 @@
         },
         "defensive_stats": {
             "slash": 3,
-            "crush": 3
+            "crush": 3,
+            "ranged": 0
         },
         "animations": {
             "attack": 270,

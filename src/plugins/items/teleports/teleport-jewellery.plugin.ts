@@ -22,6 +22,9 @@ import { teleportBlocked } from '@plugins/combat/core/teleblock';
  * teleport (sound 200, 714, 111 at height 92) lands three ticks on (recorded for the ring and the necklace). The glory
  * says its charges before it goes and loses one as the player lands; the ring and the necklace lose theirs and say so
  * as the player lands, in 377's capitalised words (their 2006 case and colour are a needs-source row, TJ-4).
+ *
+ * UNVERIFIED (TJ-4): the ring's and the necklace's lines, their capitals and colour, and when they come, are Lost City
+ * 377's; OSRS has lower case. A 2005-07 video of a ring of dueling used would settle them.
  */
 const MENU_TITLE = 'Where would you like to teleport to ?';
 const NOWHERE = 'Nowhere.';

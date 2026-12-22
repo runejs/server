@@ -4,10 +4,21 @@ import { randomBetween } from '@engine/util/rng';
 import { type DialogueTree, dialogue } from '@engine/world/actor/dialogue';
 import { Mood } from '@plugins/quests/mesanim';
 import { CITIZENS, citizenTalk } from './citizens';
-import { BARBARIANS, GNOMES, GNOME_WOMEN, MONKS, barbarianTalk, gnomeTalk, gnomeWomanTalk, monkTalk } from './common-kinds';
+import {
+    BARBARIANS,
+    GNOMES,
+    GNOME_TROOPS,
+    GNOME_WOMEN,
+    MONKS,
+    barbarianTalk,
+    gnomeTalk,
+    gnomeTroopTalk,
+    gnomeWomanTalk,
+    monkTalk,
+} from './common-kinds';
 
 /**
- * What the common people of 2006 say when spoken to: the towns' men and women, monks, barbarians and gnomes. Each is
+ * What the common people of 2006 say when spoken to: the towns' men and women, monks, barbarians, gnomes and gnome troops. Each is
  * heard last, after anything a quest (classic or dynamic) has to say through the same NPC, as classic-talk orders
  * them; an NPC with lines of its own elsewhere keeps them.
  */
@@ -51,6 +62,10 @@ export default {
         lastWord(
             GNOMES,
             talk(hello('Hello.', Mood.neutral), () => pick(gnomeTalk())),
+        ),
+        lastWord(
+            GNOME_TROOPS,
+            talk([], () => pick(gnomeTroopTalk())),
         ),
         lastWord(
             GNOME_WOMEN,

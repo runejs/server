@@ -141,6 +141,9 @@ export const leafBladed: combatModifierActionHandler = ({ attacker, defender, co
  * A harpie bug swarm is harmed only by a player wearing a lit bug lantern, whatever they strike with (the OSRS wiki;
  * plans/server/review/combat-slayer-monsters.md SM-HARP-2): without it every blow does nothing. No message for such a
  * blow is recorded (a needs-source row), so none is sent; lighting the lantern is NS-19.
+ *
+ * UNVERIFIED (NS-18): that such a blow is silent is 2009scape's. A 2006 video of one struck without the lantern lit
+ * would settle it.
  */
 const HARPIE_SWARMS = keysOf('rs:harpie_bug_swarm');
 export const lanternLit: combatModifierActionHandler = ({ attacker, defender, multipliers }) => {
@@ -181,6 +184,9 @@ const slimePoisons: combatHitActionHandler = ({ source, target }) => {
  *   ancient ones, 86, which spray themselves); by hand the player pumps (3331, by its name). A charge goes either way.
  * - Lizards, the ice cooler (LC's slayer_icy_water) at 4 or fewer: the player throws (2779) and the water splashes on
  *   the lizard (456), with slayer_throwbucket (2716).
+ *
+ * UNVERIFIED (CB-5): the line for an item used too early is Lost City's and 2009scape's, with no source named. A
+ * 2005-07 video would settle it.
  */
 interface Finisher {
     // What it is finished with: one of these, a spray going down one charge a use to the last, which is empty
@@ -387,7 +393,10 @@ const howlTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
  * levels, rounded down,
  * whether or not the prayer is up; the hit lands at once, not with the projectile. With the item it closes in and
  * strikes as any other (its melee, the wiki's). Its gaze is the magic attack in its config, the only one it uses at an
- * unprotected player and never at a protected one (an attack rule); the flight is LC's, which LC marks TODO (GUESS).
+ * unprotected player and never at a protected one (an attack rule); the flight is LC's.
+ *
+ * UNVERIFIED (CB-4): the basilisk's 13%, every drain and the gaze's flight are Lost City 377's; it marks the flight
+ * TODO. A recording, or a 2005-07 page with the numbers, would settle them.
  */
 interface Gaze {
     protection: string;

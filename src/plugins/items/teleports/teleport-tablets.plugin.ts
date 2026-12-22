@@ -17,6 +17,9 @@ import { openHouse } from '@plugins/skills/construction/house';
  * Wilderness and Tele Block stop it as they stop the spell, with the spell's words. Each goes where its spell does.
  * A quest that keeps the spell keeps its tablet too: the Watchtower's always, as its landing has no way out yet, and
  * Ardougne's once Plague City is on the server.
+ *
+ * UNVERIFIED (TT-6): that the house tablet arrives when the others do. All seven recorded go to a place, and the house's
+ * spell takes a tick more than the other spells. A recording of one broken would settle it.
  */
 const SMASH = 4069;
 const SMASH_SOUND = 965;

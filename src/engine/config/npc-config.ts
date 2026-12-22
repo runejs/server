@@ -128,6 +128,11 @@ export interface NpcAttackServerConfig {
      * melee only, none with his smash), by number or key.
      */
     sound?: CacheRef;
+    /**
+     * How far around the NPC, in tiles, everyone hears that sound, fading with distance, in place of the target alone: ten
+     * for Steelwill's cast and Grimspike's axe, as recorded.
+     */
+    sound_radius?: number;
     /** The sound the target hears when the attack misses, as it lands (227, the spell fail, for Graardor's rock), by number or key. */
     miss_sound?: CacheRef;
     ammunition?: string;
@@ -152,8 +157,10 @@ export interface NpcAttackServerConfig {
      * a max hit it does no damage. It is not made while any of them is already lowered: the NPC attacks another way.
      */
     drains?: NpcStatDrain[];
-    /** The sound the target hears when the attack lands (the spell's success sound, at the cast), by number or key. */
+    /** The sound the target hears when the attack hits, as it lands, by number or key. */
     impact_sound?: CacheRef;
+    /** How far around the target, in tiles, everyone hears the hit or the miss, in place of the target alone. */
+    impact_sound_radius?: number;
     /** What the NPC says as it makes the attack ("I infect your body with rot..."). */
     say?: string;
     /**
@@ -181,6 +188,7 @@ export interface NpcAttackConfig {
     missImpact?: number;
     /** The sound as the attack is made, in place of the NPC's attack sound. */
     sound?: number;
+    soundRadius?: number;
     missSound?: number;
     ammunition?: string;
     animation?: number;
@@ -190,6 +198,7 @@ export interface NpcAttackConfig {
     minHit?: number;
     drains?: NpcStatDrain[];
     impactSound?: number;
+    impactSoundRadius?: number;
     say?: string;
     minRange?: number;
 }
@@ -445,8 +454,10 @@ const translateNpcAttacks = (combat: NpcCombatServerConfig, ref: RefResolver, wh
         maxHit: attack.max_hit,
         minHit: attack.min_hit,
         sound: attack.sound === undefined ? undefined : ref('sounds', attack.sound, `${where}'s attack sound`),
+        soundRadius: attack.sound_radius,
         missSound: attack.miss_sound === undefined ? undefined : ref('sounds', attack.miss_sound, `${where}'s miss sound`),
         drains: attack.drains,
+        impactSoundRadius: attack.impact_sound_radius,
         impactSound: attack.impact_sound === undefined ? undefined : ref('sounds', attack.impact_sound, `${where}'s impact sound`),
         say: attack.say,
         minRange: attack.min_range,
