@@ -378,7 +378,9 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
         jest.restoreAllMocks();
         const dying = listen();
         void die(graardor, me());
-        // His death runs 8 ticks before he is gone (captured, 76 of 76), his 7020 played out
+        // His death runs 8 ticks from its sequence before he is gone (captured, 76 of 76), his 7020 played out
+        const falling = (await time.advance(1)).observations;
+        expect(falling.some(o => o.type === 'npc.animation' && o.index === graardor.worldIndex)).toBe(true);
         let gone = 0;
         while (graardor.exists && gone < 12) {
             await time.advance(1);
@@ -414,6 +416,14 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
         expect(heard).toContain(471);
         expect(await until(() => npcOf('gwd:sergeant_steelwill') !== undefined, 3)).toBe(true);
         expect(scene.world.currentTick - diedAt).toBeLessThan(findNpc('gwd:sergeant_steelwill')!.respawnTime!);
+    });
+
+    it('takes the kill count off the screen as the player leaves the dungeon', async () => {
+        expect((await player.interfaces()).interfaces.walkable).toBe(KILL_COUNT_OVERLAY);
+        me().teleport(new Position(3222, 3218, 0));
+        await time.advance(3);
+        expect((await player.interfaces()).interfaces.walkable ?? -1).toBe(-1);
+        expect(killCount()).toBe(0);
     });
 });
 

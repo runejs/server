@@ -454,7 +454,7 @@
     },
     "rs:shop/pillory_rottenfruitshop": {
         "___source": "stock: the OSRS wiki's Pelters' Veg Stall; its name: Lost City 377 and the RuneScape wiki of August 2009",
-        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; so is its stock, for a shop opened after Lost City 377 (2 May 2006). A dated price list or screenshot of 2006 would settle them.",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; so is its stock, for a shop opened after Lost City 377 (2 May 2006). OSRS has 2000 tomatoes, a 2012 cache in Lost City 377 has 100 (OO-3). A dated price list or screenshot of 2006 would settle them.",
         "name": "Pelter's Veg Stall",
         "general_store": false,
         "shop_sell_rate": 1.0,
