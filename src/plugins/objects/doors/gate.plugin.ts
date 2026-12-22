@@ -42,6 +42,14 @@ const gates = [
         secondary: 7050,
         secondaryOpen: 7052,
     },
+    {
+        // The Duel Arena's gate (Lost City 377's loc_3197 and loc_3198, misc_locs.rs2): open to all on a members' world
+        main: 3197,
+        mainOpen: 4139,
+        hinge: 'LEFT',
+        secondary: 3198,
+        secondaryOpen: 4140,
+    },
 ];
 
 /** Each gate's latest opening, by its main leaf's tile, so that only the latest opening's timer shuts it. */
@@ -305,6 +313,10 @@ export default {
                 'rs:object/7050',
                 'rs:object/7051',
                 'rs:object/7052',
+                'rs:object/3197',
+                'rs:object/3198',
+                'rs:object/4139',
+                'rs:object/4140',
             ],
             options: ['open', 'close'],
             walkTo: true,
