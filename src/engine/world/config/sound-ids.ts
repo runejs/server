@@ -51,9 +51,6 @@ export const soundIds = {
         retribution: 2682,
         redemption: 2680,
         smite: 2686,
-        preserve: 2679,
-        chivalry: 3826,
-        piety: 3825,
     },
     herblore: {
         clean_herb: 3920,

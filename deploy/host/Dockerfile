@@ -35,6 +35,8 @@ RUN mkdir -p data/saves data/quests/dynamic .dq-staging .cache && chown -R node:
 # Item ids are assigned where the registry is committed, never here: a write here would be lost on the next deploy
 # while saves already hold the ids it handed out.
 ENV RUNEJS_REGISTRY_READONLY=1
+# A world that has not ticked for a minute ends its process, start.sh the container, and Docker starts it again.
+ENV RUNEJS_RESTART_WHEN_STOPPED=1
 USER node
 
 EXPOSE 43594 43590
