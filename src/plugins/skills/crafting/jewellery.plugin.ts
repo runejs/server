@@ -1,10 +1,10 @@
 import type { ItemOnObjectAction } from '@engine/action/pipe/item-on-object.action';
+import { furnacesToUse } from '@plugins/skills/smithing/furnaces';
 import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import type { Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
-import { objectIds } from '@engine/world/config/object-ids';
 import { take } from 'rxjs/operators';
 import * as data from '../../../../data/config/crafting.json';
 
@@ -182,7 +182,7 @@ export default {
     hooks: [
         {
             type: 'item_on_object',
-            objectIds: [objectIds.furnace, 'rs:object/11666'],
+            objectIds: furnacesToUse,
             itemIds: 'rs:gold_bar',
             walkTo: true,
             handler: openJewellery,
@@ -190,7 +190,7 @@ export default {
         { type: 'widget_interaction', widgetIds: screen.screen, childIds: links, handler: pickPiece },
         {
             type: 'item_on_object',
-            objectIds: [objectIds.furnace, 'rs:object/11666'],
+            objectIds: furnacesToUse,
             itemIds: 'rs:silver_bar',
             walkTo: true,
             handler: openSilver,

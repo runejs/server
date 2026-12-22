@@ -250,7 +250,7 @@ describe('forging iron arrowtips', () => {
         expect(smith.made('rs:iron_arrowtips')).toBe(0);
         await smith.advance(1);
         expect(smith.made('rs:iron_arrowtips')).toBe(15);
-        expect(smith.messages()).toEqual(['You hammer the iron and make fifteen arrowtips.']);
+        expect(smith.messages()).toEqual(['You hammer the iron and make fifteen arrow heads.']);
         expect(smith.player.skills.addExp).toHaveBeenCalledWith(expect.anything(), 25);
         // The swing starts again for the next
         expect(smith.player.playAnimation).toHaveBeenLastCalledWith({ id: HAMMER_ANIMATION, delay: 15 });
