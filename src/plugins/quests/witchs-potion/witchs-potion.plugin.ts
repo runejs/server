@@ -138,19 +138,23 @@ const drinkFromCauldron: objectInteractionActionHandler = async ({ player }) => 
 };
 
 const asked = done(
-    `I spoke to Hetty in her house at Rimmington. Hetty told me she could increase my magic power if I can bring her certain ingredients for a potion.`,
+    `I spoke to Hetty in her house at Rimmington. Hetty told me\nshe could increase my magic power if I can bring her\ncertain ingredients for a potion.`,
 );
-const brought = done(`I brought her an onion, a rat's tail, a piece of burnt meat and an eye of newt which she used to make a potion.`);
+const brought = done(`I brought her an onion, a rat's tail, a piece of burnt meat\nand an eye of newt which she used to make a potion.`);
 
-/** 2009scape's WitchsPotion journal (its "told me." mid-sentence read as "told me"). */
+/**
+ * 2009scape's WitchsPotion journal (its "told me." mid-sentence read as "told me"); the ingredients' page line for line as
+ * videos of 9 July and 9 October 2007 show it (CAPfy7F-sPk, 2:48, and 8oy3aAc0JvQ, 0:32).
+ */
 const WITCHS_POTION_JOURNAL: QuestJournalHandler = {
     0: journal(
-        `I can start this quest by speaking to ${red('Hetty')} who in her house in ${red('Rimmington')}, West of ${red('Port Sarim')}.`,
+        `I can start this quest by speaking to ${red('Hetty')} who in her\nhouse in ${red('Rimmington')}, West of ${red('Port Sarim')}.`,
     ),
     [STARTED]: (player: Player) => {
         const item = (key: string, have: string, need: string) => (player.inventory.has(gameId(key)) ? done(have) : red(need));
         return journal(
             asked,
+            '',
             `Hetty needs me to bring her the following:`,
             item('rs:onion', 'I have an onion with me', 'An onion'),
             item('rs:rats_tail', "I have a rat's tail with me", "A rat's tail"),

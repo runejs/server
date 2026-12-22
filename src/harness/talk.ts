@@ -1,3 +1,4 @@
+import { WIDEST_JOURNAL_LINE } from '@plugins/quests/quest-journal.plugin';
 import type { Interfaces, PlayerChannel, WidgetView } from './player';
 import type { Lockstep } from './time';
 
@@ -45,7 +46,8 @@ export const talkThrough = async (player: PlayerChannel, time: Lockstep, choices
 
 /**
  * Opens a quest's journal as a player does, from its line in the quest tab, and returns its lines as the client holds
- * them, scrolled-off ones too, with those that do not fit their widget (the client clips a centred line at both ends).
+ * them, scrolled-off ones too, with those the client clips at both ends (a little wider than
+ * their widget still fits the scrolling layer).
  */
 export const readJournal = async (
     player: PlayerChannel,
@@ -71,6 +73,6 @@ export const readJournal = async (
     );
     return {
         text: lines.map(line => line.text).join(' '),
-        clipped: lines.filter(line => line.textWidth! > line.width).map(line => line.text!),
+        clipped: lines.filter(line => line.textWidth! > WIDEST_JOURNAL_LINE).map(line => line.text!),
     };
 };
