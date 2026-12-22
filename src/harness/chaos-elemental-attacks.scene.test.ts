@@ -32,7 +32,7 @@ const packOf = (player: Player): number => player.inventory.items.filter(Boolean
 
 /** Fights it for a while, doing nothing back, noting each tick on which something worn came off or the player was moved. */
 const fight = async (seed: number, inventory: { itemId: number; amount: number }[]): Promise<Fight> => {
-    const scene = await Scene.create({ seed });
+    const scene = await Scene.create({ seed, leaveOutNpcSpawns: [] });
     const equipment = Object.fromEntries(Object.entries(WORN).map(([slot, itemId]) => [slot, { itemId, amount: 1 }]));
     scene.placePlayer({
         at: NEAR,

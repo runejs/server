@@ -37,7 +37,7 @@ describe('the Giant Mole struck in her hole', () => {
     };
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: 659 });
+        scene = await Scene.create({ seed: 659, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at: { x: 1757, y: 5189 }, skills: { hitpoints: 99, defence: 99 }, settings: { autoRetaliateEnabled: false } });
         ({ time } = await scene.begin());
         me = scene.world.findPlayer(scene.username)!;
