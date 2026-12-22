@@ -153,7 +153,7 @@ export const ROCKS: readonly Rock[] = [
     ore('adamantite', [2104, 2105], 'rs:adamantite_ore', 70, 95, [2, 25], 800),
     ore('runite', [2106, 2107], 'rs:runite_ore', 85, 125, [1, 18], 2400),
     {
-        // Lost City marks these odds a guess from limestone's; the review (MN-7) takes them
+        // UNVERIFIED (MR-15): the odds, a guess of Lost City's from limestone's. OSRS's own, or a long recording, would settle them
         oreName: 'blurite',
         kind: 'normal',
         // Three shapes of one stone. Lost City empties 2110 to the plain `rocks2`; the cache has its own empty form

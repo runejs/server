@@ -232,6 +232,7 @@ const packageOut = (player: Player): DialogueTree =>
                   Mood.neutral,
                   `Ok, I have retrieved it. Luckily it doesn't appear to have been damaged. Now please take it to Aubury, and try not to lose it again.`,
               ],
+              // UNVERIFIED (MR-12): that he shows nothing as he does it; no source says whether he casts
               execute(() => giveOrDrop(player, { itemId: gameId(PACKAGE), amount: 1 })),
           ];
 

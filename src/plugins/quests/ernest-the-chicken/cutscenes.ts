@@ -36,6 +36,7 @@ export const machineCutscene = (male: boolean): Cutscene =>
             chicken: { npc: CHICKEN, at: { x: 3110, y: 3366 }, face: 'WEST' },
         },
         steps: [
+            // UNVERIFIED (MR-13): the camera, ours; no source has it move here. A film of the scene would settle it
             { at: 0, camera: { moveTo: { x: 3106, y: 3363, height: 520 }, lookAt: { x: 3111, y: 3367, height: 150 } } },
             { at: 0, actor: 'player', face: 'oddenstein' },
             { at: 4, dialogue: [{ who: 'npc', actor: 'oddenstein', emote: Mood.happy, text: `Let's get this fixed then.` }] },

@@ -432,6 +432,7 @@
                     "sound": "rs:sound/enchant_onyx_amulet"
                 }
             ],
+            "___unverified": "UNVERIFIED (MR-10): wrongItem, in the pattern of levels 1 to 5. A film or recording would settle it.",
             "wrongItem": "This spell can only be cast on onyx rings and amulets."
         },
         "rs:bones_to_peaches": {

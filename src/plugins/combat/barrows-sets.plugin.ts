@@ -101,6 +101,10 @@ const verac: combatModifierActionHandler = action => {
 /**
  * A proc after a blow that did damage (an inference: the 2007 pages say only "a chance" of each), its graphic on
  * whoever it is played on.
+ *
+ * UNVERIFIED (MR-4): the three inferences here: only a blow that does damage has its effect, Guthan's set heals to the
+ * hitpoints level and no further, and Guthan heals through a prayer by a fresh roll. OSRS recordings of the sets, or a
+ * page of 2006 that says more than "a chance", would settle them.
  */
 export const barrowsHitEffects: combatHitActionHandler = ({ hit, source, target }) => {
     if (!source || hit.recoil) {
