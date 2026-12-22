@@ -182,7 +182,18 @@ export interface AdditionalOptions {
     closeOnWalk?: boolean;
     permanent?: boolean;
     title?: string;
+    /**
+     * A box without "Click here to continue", not waited for: the dialogue settles as soon as the box is up, and the
+     * box stays in the chatbox while the script goes on, until the next dialogue or a close replaces it. A line the
+     * game times itself: a cutscene's narration while an explosion plays, Delrith sucked into the vortex. For one
+     * line; a text line shows in the chatbox's plain boxes (215-219), a speaker's line with its continue line blank.
+     */
+    held?: boolean;
 }
+
+/** The chathead boxes whose "Click here to continue" a held line blanked, to be written back before the next use. */
+const blankedContinues = new WeakMap<Player, Set<number>>();
+const CONTINUE_TEXT = 'Click here to continue';
 
 interface NpcParticipant {
     npc: Npc | number | string;
@@ -555,7 +566,8 @@ async function runDialogueAction(
                 );
             }
 
-            widgetId = (textDialogueAction.canContinue ? continuableTextWidgetIds : textWidgetIds)[lines.length - 1];
+            const continues = textDialogueAction.canContinue && !additionalOptions?.held;
+            widgetId = (continues ? continuableTextWidgetIds : textWidgetIds)[lines.length - 1];
 
             for (let i = 0; i < lines.length; i++) {
                 player.outgoingPackets.updateWidgetString(widgetId, i, lines[i]);
@@ -682,6 +694,20 @@ async function runDialogueAction(
             for (let i = 0; i < lines.length; i++) {
                 player.outgoingPackets.updateWidgetString(widgetId, 2 + i, lines[i]);
             }
+
+            // The continue line follows the text lines: blanked for a held line, written back for the next one
+            const continueChild = 2 + lines.length;
+            let blanked = blankedContinues.get(player);
+            if (additionalOptions?.held) {
+                player.outgoingPackets.updateWidgetString(widgetId, continueChild, '');
+                if (!blanked) {
+                    blanked = new Set();
+                    blankedContinues.set(player, blanked);
+                }
+                blanked.add(widgetId);
+            } else if (blanked?.delete(widgetId)) {
+                player.outgoingPackets.updateWidgetString(widgetId, continueChild, CONTINUE_TEXT);
+            }
         }
     }
 
@@ -695,6 +721,9 @@ async function runDialogueAction(
                 slot: 'chatbox',
                 multi: false,
             });
+            if (additionalOptions?.held) {
+                return tag;
+            }
 
             const widgetClosedEvent = await player.interfaceState.widgetClosed('chatbox');
             if (widgetClosedEvent.data !== undefined) {
@@ -755,7 +784,10 @@ export async function dialogue(
         // False when the player closed the chatbox before the end (walked off, clicked something else), so that
         // callers do not treat an abandoned conversation as a finished one.
         const finished = await runParsedDialogue(player, parsedDialogueTree, undefined, additionalOptions);
-        player.interfaceState.closeAllSlots();
+        // A held box stays up for the script to replace
+        if (!additionalOptions?.held) {
+            player.interfaceState.closeAllSlots();
+        }
         return finished;
     } catch (error) {
         player.interfaceState.closeAllSlots();

@@ -385,8 +385,12 @@ const talkToBanker = async ({ player, npc }: { player: Player; npc: Npc }): Prom
     }
 };
 
-/** Every Banker the cache gives Talk-to, by id. */
+/**
+ * Every Banker the cache gives Talk-to, by id, and the Gnome banker (166), whom Lost City 377 files with them
+ * (category bank_teller, banker.rs2's talk_to_banker).
+ */
 const BANKERS = [
+    'rs:gnome_banker',
     'rs:banker',
     'rs:banker:495',
     'rs:banker:496',

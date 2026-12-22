@@ -1,167 +1,208 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
-import { findItem } from '@engine/config/config-handler';
-import { equipmentIndices } from '@engine/config/item-config';
-import { colors } from '@engine/util/colors';
-import { randomBetween } from '@engine/util/num';
-import { colorText } from '@engine/util/strings';
+import { gameId } from '@engine/config/item-keys';
+import type { ContentPlugin } from '@engine/plugins/plugin.types';
+import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
-import { QueueType } from '@engine/world/actor/tick-queue';
-import { type HarvestTool, getBestPickaxe } from '@engine/world/config/harvest-tool';
-import { type IHarvestable, getAllOreIds, getOreFromRock, selectWeightedItem } from '@engine/world/config/harvestable-object';
-import { soundIds } from '@engine/world/config/sound-ids';
+import { QueueType, turnClock } from '@engine/world/actor/tick-queue';
 import { objectStillThere } from '@engine/world/map/object-presence';
-import { checkForGemBoost } from '@engine/world/skill-util/glory-boost';
-import { rollGemType } from '@engine/world/skill-util/harvest-roll';
-import { statRandom } from '@engine/world/skill-util/stat-random';
 import type { LandscapeObject } from '@runejs/filestore';
-import { canMine } from './chance';
-import { type Rock, pluginRockFor, pluginRockIds } from './rocks';
+import { rollForGem, rollGemRock, rollGemRockGem, rollMiningGem, rollOre } from './chance';
+import { MINING_MESSAGES, MINING_SOUNDS } from './mining.constants';
+import { type Pickaxe, bestPickaxe } from './pickaxes';
+import { PERFECT_GOLD_ORE, PURE_ESSENCE, type Rock, emptyRockIds, inCrestMine, respawnTicks, rockFor, rockIds } from './rocks';
 
 /**
- * One swing of the pickaxe every three ticks.
+ * Mining, after Lost City 377's `skill_mining/scripts/mining.rs2` (2004 behaviour), with OSRS's wording where the two
+ * differ. Clicking "Mine" runs `mining_firstswing` and then `mining_continue` once a tick until the ore comes, the
+ * inventory fills or the player does something else.
+ *
+ * Not built, awaiting a source (see the mining review's NEEDS-SOURCE list):
+ * - NS-MN-7: the stall after an ore. Lost City holds the player a tick (`p_delay(0)`) after ore from a normal rock,
+ *   citing a 2022 OSRS update; whether 2006 had it, or a random one, is unknown.
+ * - NS-MN-8: the mining random events (pickaxe head flying off, exploding gas, rock golem) that Lost City jumps to
+ *   from `mining_firstswing`.
+ * - NS-MN-9: faster respawns inside the Mining Guild.
  */
-export const MINE_CYCLE_TICKS = 3;
 
-const GEM_ROCK = 2111;
+/**
+ * Lost City's `%action_delay`: the world tick of the player's next roll. It outlives one rock, so a player who moves to
+ * the next rock before the roll comes keeps the swing they were in.
+ */
+const nextRoll = new WeakMap<Player, number>();
 
-const isGemRock = (rock: LandscapeObject): boolean => rock.objectId === GEM_ROCK;
+const CHARGED_GLORIES = [1, 2, 3, 4].map(charges => gameId(`rs:amulet_of_glory:charged_${charges}`));
 
-const hasChargedGlory = (player: Player): boolean => {
-    const neckItem = player.equipment.items[equipmentIndices.neck];
-    if (!neckItem) {
+/**
+ * A charged amulet of glory worn (Lost City's `category_557`, `amulet_of_glory_1` to `_4`), on a members' world. This
+ * server has no free world, so `map_members` is always true.
+ */
+const wearsChargedGlory = (player: Player): boolean => {
+    const neck = player.getEquippedItem('neck');
+    return !!neck && CHARGED_GLORIES.includes(neck.itemId);
+};
+
+const playersOnline = (): number => activeWorld?.playerList.filter(Boolean).length ?? 0;
+
+/** A check failed: the animation stops, and a mesbox says why. */
+const refuse = (player: Player, message: string): null => {
+    player.stopAnimation();
+    void player.sendMessage(message, true);
+    return null;
+};
+
+/**
+ * The checks Lost City runs before every swing, in its order: room for the ore, the level, a pickaxe. The pickaxe is
+ * looked for afresh each time, so one wielded or put away between swings counts from the next.
+ */
+const readyToSwing = (player: Player, rock: Rock): Pickaxe | null => {
+    if (!player.inventory.hasSpace()) {
+        return refuse(player, MINING_MESSAGES.inventoryFull(rock));
+    }
+    if (player.skills.getLevel(Skill.MINING) < rock.level) {
+        return refuse(player, MINING_MESSAGES.level(rock));
+    }
+    return bestPickaxe(player) ?? refuse(player, MINING_MESSAGES.NO_PICKAXE);
+};
+
+/** The rock empties for its respawn time, shorter on a busy world. */
+const empty = (player: Player, object: LandscapeObject, rock: Rock): void => {
+    const emptied = rock.objects.get(object.objectId);
+    if (emptied !== undefined && emptied !== null) {
+        void player.instance.replaceGameObject(emptied, object, respawnTicks(rock.respawn, playersOnline()));
+    }
+};
+
+/**
+ * A roll is due: Lost City's `get_ore_*` labels. True when the ore came and the action is over.
+ */
+const roll = (player: Player, object: LandscapeObject, rock: Rock): boolean => {
+    const level = player.skills.getLevel(Skill.MINING);
+
+    if (rock.kind === 'essence') {
+        // Every roll yields and the rock stays. NEEDS-SOURCE (NS-MN-3): Lost City sends no line here, noting "You
+        // manage to mine an unbound rune stone." was probably removed with the law altar; none is sent
+        const pure = player.skills.getLevel(Skill.MINING, true) >= PURE_ESSENCE.level;
+        player.giveItem(pure ? PURE_ESSENCE.item : (rock.ore as string));
+        player.skills.addExp(Skill.MINING, rock.experience);
         return false;
     }
-    const itemConfig = findItem(neckItem.itemId);
-    return !!itemConfig && itemConfig.key.startsWith('rs:amulet_of_glory:charged_');
-};
 
-/**
- * A gem rock's odds scale with the player's level from 28 to 70, and a charged glory triples them.
- */
-const gemMiningChance = (player: Player, rock: LandscapeObject, ore: IHarvestable): number => {
-    if (!isGemRock(rock)) {
-        return ore.baseChance;
+    if (rock.kind === 'gem') {
+        if (!rollGemRock(rock, level, wearsChargedGlory(player))) {
+            return false;
+        }
+        empty(player, object, rock);
+        player.playSound(MINING_SOUNDS.GEM);
+        player.stopAnimation();
+        const gem = rollGemRockGem();
+        player.giveItem(gem.item);
+        player.skills.addExp(Skill.MINING, rock.experience);
+        player.sendMessage(gem.message);
+        return true;
     }
 
-    const chance = ore.baseChance + ((player.skills.mining.level - ore.level) * (70 - 28)) / (99 - 40);
-    return hasChargedGlory(player) ? chance * 3 : chance;
-};
-
-/**
- * The tool level the roll uses. An iron pickaxe or hatchet counts as level 2, as the original plugin had it.
- */
-const toolLevelFor = (tool: HarvestTool): number => (tool.itemId === 1349 || tool.itemId === 1267 ? 2 : tool.level - 1);
-
-const oreName = (ore: IHarvestable): string => {
-    const itemConfigId = typeof ore.items === 'string' ? ore.items : selectWeightedItem(ore.items);
-    const item = findItem(itemConfigId);
-    if (!item) {
-        throw new Error(`Could not find item with ID ${itemConfigId}`);
-    }
-    return item.name.toLowerCase().replace(' ore', '');
-};
-
-/**
- * Swing after swing, three ticks apart, until the inventory fills, the rock is mined out, or something
- * interrupts the player. Every swing rolls for ore.
- */
-const mine = async (player: Player, rock: LandscapeObject, ore: IHarvestable | Rock, tool: HarvestTool): Promise<void> => {
-    const own = 'odds' in ore ? ore : null;
-    const targetName = oreName(ore);
-
-    while (objectStillThere(player, rock)) {
-        if (!player.skills.hasLevel(Skill.MINING, ore.level)) {
-            player.sendMessage(`You need a Mining level of ${ore.level} to mine this rock.`, true);
-            break;
+    if (rollForGem(wearsChargedGlory(player))) {
+        // The gem roll takes the place of the ore roll: no experience, and the rock stays
+        const gem = rollMiningGem();
+        if (gem) {
+            player.giveItem(gem.item);
+            player.sendMessage(gem.message);
         }
-
-        if (!player.inventory.has(tool.itemId)) {
-            player.sendMessage('You do not have a pickaxe for which you have the level to use.');
-            break;
-        }
-
-        if (!player.inventory.hasSpace()) {
-            player.sendMessage(`Your inventory is too full to hold any more ${targetName}.`, true);
-            player.playSound(soundIds.inventoryFull);
-            break;
-        }
-
-        player.playSound(soundIds.pickaxeSwing);
-        player.playAnimation(tool.animation);
-
-        const level = player.skills.mining.level;
-        const success = own
-            ? statRandom(level, own.odds[0], own.odds[1])
-            : canMine({ ...ore, baseChance: gemMiningChance(player, rock, ore) }, toolLevelFor(tool), level);
-        if (success) {
-            if (!own?.noGems && randomBetween(1, checkForGemBoost(player)) === 1) {
-                player.sendMessage(colorText('You found a rare gem.', colors.red));
-                player.giveItem(rollGemType());
-            } else {
-                player.sendMessage(own?.message ?? `You manage to mine some ${targetName}.`);
-                const better = own?.better && level >= own.better.level ? own.better.items : null;
-                player.giveItem(better ?? (typeof ore.items === 'string' ? ore.items : selectWeightedItem(ore.items)));
-            }
-
-            player.skills.addExp(Skill.MINING, ore.experience);
-
-            if (!own?.permanent && randomBetween(0, 100) <= ore.break) {
-                player.playSound(soundIds.oreDepeleted);
-                const replacement = ore.objects.get(rock.objectId);
-                if (replacement) {
-                    player.instance.replaceGameObject(replacement, rock, randomBetween(ore.respawnLow, ore.respawnHigh));
-                }
-                break;
-            }
-        }
-
-        try {
-            await player.tickQueue.requestTicks({ ticks: MINE_CYCLE_TICKS, type: QueueType.WEAK });
-        } catch {
-            break;
-        }
+        return false;
     }
 
+    if (!rollOre(rock, level)) {
+        return false;
+    }
+    empty(player, object, rock);
+    player.playSound(MINING_SOUNDS.ORE);
     player.stopAnimation();
+    const ore = rock.oreName === 'gold' && inCrestMine(player.position) ? PERFECT_GOLD_ORE : (rock.ore as string);
+    player.giveItem(ore);
+    player.skills.addExp(Skill.MINING, rock.experience);
+    player.sendMessage(MINING_MESSAGES.ore(rock));
+    return true;
+};
+
+const nextTick = async (player: Player): Promise<boolean> => {
+    try {
+        await player.tickQueue.requestTicks({ ticks: 1, type: QueueType.WEAK });
+        return true;
+    } catch {
+        return false;
+    }
 };
 
 /**
- * The tick between deciding to mine and the first swing (2004Scape's p_oploc(1) in mining_firstswing).
+ * Lost City's `mining_firstswing`. With no roll pending, it sets the next roll a pickaxe's `ticksPerRoll - 1` ticks on
+ * and comes back the next tick (`p_oploc(1)`), checking everything again; then the pick swings with its line. So the
+ * first swing is a tick after the op, and the first roll `ticksPerRoll - 1` ticks after it (bronze 7, rune 2).
+ *
+ * @returns Whether mining goes on.
  */
-const FIRST_SWING_DELAY_TICKS = 1;
+const firstSwing = async (player: Player, object: LandscapeObject, rock: Rock): Promise<boolean> => {
+    for (;;) {
+        const pickaxe = readyToSwing(player, rock);
+        if (!pickaxe) {
+            return false;
+        }
+        const now = turnClock.tick;
+        const due = nextRoll.get(player) ?? Number.NEGATIVE_INFINITY;
+        if (due < now) {
+            nextRoll.set(player, now + pickaxe.ticksPerRoll - 1);
+            if (!(await nextTick(player)) || !objectStillThere(player, object)) {
+                return false;
+            }
+            continue;
+        }
+        player.playAnimation(pickaxe.animation);
+        player.sendMessage(MINING_MESSAGES.SWING);
+        return !(due === now && roll(player, object, rock));
+    }
+};
 
-const action: objectInteractionActionHandler = async details => {
-    const { player, object: rock, position } = details;
-    const ore = pluginRockFor(rock.objectId) ?? getOreFromRock(rock.objectId);
+/**
+ * Lost City's `mining_continue`, once a tick: the checks, the pick's sound, and on the roll's tick the animation again
+ * and the roll. The tick after a roll sets the next one, so rolls come `ticksPerRoll` apart.
+ */
+const keepMining = async (player: Player, object: LandscapeObject, rock: Rock): Promise<void> => {
+    while ((await nextTick(player)) && objectStillThere(player, object)) {
+        const pickaxe = readyToSwing(player, rock);
+        if (!pickaxe) {
+            return;
+        }
+        player.playSound(MINING_SOUNDS.SWING);
+        const now = turnClock.tick;
+        const due = nextRoll.get(player) ?? Number.NEGATIVE_INFINITY;
+        if (due < now) {
+            nextRoll.set(player, now + pickaxe.ticksPerRoll - 1);
+        } else if (due === now) {
+            player.playAnimation(pickaxe.animation);
+            if (roll(player, object, rock)) {
+                return;
+            }
+        }
+    }
+};
 
-    if (!ore) {
-        player.sendMessage('There is current no ore available in this rock.');
-        player.playSound(soundIds.oreEmpty);
+const mine: objectInteractionActionHandler = async ({ player, object, position }) => {
+    const rock = rockFor(object.objectId);
+    if (!rock) {
         return;
     }
-
-    if (!player.skills.hasLevel(Skill.MINING, ore.level)) {
-        player.sendMessage(`You need a Mining level of ${ore.level} to mine this rock.`, true);
-        return;
-    }
-
-    const tool = getBestPickaxe(player);
-    if (!tool) {
-        player.sendMessage('You do not have a pickaxe for which you have the level to use.');
-        return;
-    }
-
-    // The first swing comes a tick after the checks: 2004Scape's mining_firstswing sets the skill clock and queues the
-    // op again (p_oploc(1)), so the swing is two ticks after a walk ends and one when the player already stands there
-    try {
-        await player.tickQueue.requestTicks({ ticks: FIRST_SWING_DELAY_TICKS, type: QueueType.WEAK });
-    } catch {
-        return;
-    }
-    player.sendMessage('You swing your pick at the rock.');
     player.face(position);
-    await mine(player, rock, ore, tool);
+    if (await firstSwing(player, object, rock)) {
+        await keepMining(player, object, rock);
+    }
+};
+
+/** An empty rock keeps its "Mine" option, which only says so (Lost City's `mining_rock_empty` check). */
+const mineEmpty: objectInteractionActionHandler = ({ player, position }) => {
+    player.face(position);
+    player.stopAnimation();
+    player.sendMessage(MINING_MESSAGES.EMPTY);
+    player.playSound(MINING_SOUNDS.PROSPECT);
 };
 
 export default {
@@ -170,9 +211,16 @@ export default {
         {
             type: 'object_interaction',
             options: ['mine'],
-            objectIds: [...getAllOreIds(), ...pluginRockIds()],
+            objectIds: rockIds(),
             walkTo: true,
-            handler: action,
+            handler: mine,
+        },
+        {
+            type: 'object_interaction',
+            options: ['mine'],
+            objectIds: emptyRockIds(),
+            walkTo: true,
+            handler: mineEmpty,
         },
     ],
-};
+} as ContentPlugin;
