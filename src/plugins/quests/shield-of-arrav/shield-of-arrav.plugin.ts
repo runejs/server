@@ -54,7 +54,13 @@ export default {
             journalHandler: SHIELD_OF_ARRAV_JOURNAL,
             onComplete: {
                 // 377's scroll: coins at zoom 250, and its reward line
-                questCompleteWidget: { rewardText: ['600 Coins'], itemId: gameId(COINS), modelZoom: 250 },
+                questCompleteWidget: {
+                    // The game's own slip: a screenshot of early 2007 reads "1 Quest Points"
+                    pointsText: `1 Quest Points`,
+                    rewardText: ['600 coins'],
+                    itemId: gameId(COINS),
+                    modelZoom: 250,
+                },
                 giveRewards: payReward,
             },
         }),

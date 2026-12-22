@@ -17,8 +17,8 @@ import type { LandscapeObject, ObjectConfig } from '@runejs/filestore';
 export interface ItemOnObjectActionHook extends ActionHook<ItemOnObjectAction, itemOnObjectActionHandler> {
     // A single game object ID or a list of object IDs that this action applies to.
     objectIds: ObjectRef | ObjectRef[];
-    // A single game item ID or a list of item IDs that this action applies to.
-    itemIds: ItemRef | ItemRef[];
+    // [optional] A single game item ID or a list of item IDs that this action applies to: any item when left out.
+    itemIds?: ItemRef | ItemRef[];
     // Whether or not the player needs to walk to this object before performing the action.
     walkTo: boolean;
     // Whether the object's own script waits the arrive delay on top of the tick after arrival that scenery is used

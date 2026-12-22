@@ -1,6 +1,9 @@
+// First, as the families and the config read each other
+import '@engine/config/config-handler';
 import { readFileSync } from 'node:fs';
 import { type ItemDetails, loadItemConfigurations } from '@engine/config/item-config';
 import { ItemRegistry } from '@engine/config/item-registry';
+import { loadItemFamilies } from '@engine/world/items/item-families';
 import * as data from '../../../../data/config/equip-sounds.json';
 import { equipSound } from './equip-sounds';
 
@@ -12,7 +15,10 @@ describe('the sound of wearing an item', () => {
 
     beforeAll(async () => {
         const registry = new ItemRegistry(JSON.parse(readFileSync('data/config/item-registry.json', 'utf8')));
-        items = Object.values((await loadItemConfigurations('data/config/items', registry)).items);
+        const loaded = (await loadItemConfigurations('data/config/items', registry)).items;
+        // The worn stages of a Barrows piece take their slot from the whole one as the server loads
+        loadItemFamilies('data/config/item-families.json', loaded);
+        items = Object.values(loaded);
     }, 60_000);
 
     it('is there for every item that can be worn, and only for those', () => {
@@ -38,6 +44,7 @@ describe('the sound of wearing an item', () => {
         expect(soundOf('rs:rune_longsword')).toBe('rs:sound/equip_sword');
         expect(soundOf('rs:magic_longbow')).toBe('rs:sound/equip_ranged');
         expect(soundOf('rs:iron_sq_shield')).toBe('rs:sound/equip_shield');
+        expect(soundOf('rs:torags_hammer_50')).toBe(soundOf('rs:torags_hammers'));
         expect(soundOf('rs:ring_of_wealth')).toBe('rs:sound/equip_fun');
     });
 });

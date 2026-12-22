@@ -564,7 +564,7 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
-    /** Puts a widget this far right and down of where the cache has it, whatever it was moved by before. */
+    /** Moves a widget's child this far right and down of where the cache has it, whatever it was moved by before. */
     public moveWidgetChild(widgetId: number, childId: number, offsetX: number, offsetY: number): void {
         const packet = new Packet(3);
         packet.put((widgetId << 16) | childId, 'INT');

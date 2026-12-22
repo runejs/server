@@ -124,6 +124,7 @@ export const fishFoodOnFountain: itemOnObjectActionHandler = async ({ player }) 
         player.sendMessage('The piranhas are dead already.');
         return;
     }
+    // UNVERIFIED (CQ-9): that the food is used up; the OSRS transcript has only the lines.
     if (player.removeFirstItem(FISH_FOOD) === -1) {
         return;
     }

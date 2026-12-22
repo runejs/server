@@ -38,7 +38,7 @@ export default {
             journalHandler: RUNE_MYSTERIES_JOURNAL,
             onComplete: {
                 questCompleteWidget: {
-                    rewardText: ['Runecrafting skill', 'Air Talisman'],
+                    rewardText: ['Runecrafting skill', 'Air talisman'],
                     itemId: gameId('rs:air_talisman'),
                     modelZoom: 250,
                 },

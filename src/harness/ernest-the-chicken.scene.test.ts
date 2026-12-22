@@ -231,10 +231,24 @@ describe('Ernest the Chicken', () => {
     it('goes in by the front doors, which slam shut and will not open again from inside', async () => {
         await goTo(OUTSIDE_THE_FRONT_DOORS);
         await player.click((await object('Large door', { x: 3108, y: 3353 })).ref, 'Open');
-        expect(await messagesUntil('The doors slam shut behind you.')).toContain('The doors slam shut behind you.');
+        // Tick by tick, as OSRS recording 3209 has it: in with bigdoor_open (46); the next tick the slam's message
+        // with bigdoor_close (45)
+        const ticks: { sounds: number[]; messages: string[]; inside: boolean }[] = [];
+        for (let tick = 0; tick < 8 && !ticks.some(each => each.messages.length); tick++) {
+            const { observations } = await time.advance(1);
+            ticks.push({
+                sounds: observations.filter(each => each.type === 'message.PlaySound').map(each => Number(each.soundId)),
+                messages: observations.filter(each => each.type === 'message.ReceiveChatboxMessage').map(each => String(each.message)),
+                inside: at().y === 3354,
+            });
+        }
+        const opened = ticks.findIndex(each => each.sounds.includes(46));
+        expect(opened).toBeGreaterThanOrEqual(0);
+        expect(ticks[opened].inside).toBe(true);
+        expect(ticks[opened + 1]).toEqual({ sounds: [45], messages: ['The doors slam shut behind you.'], inside: true });
         expect([at().x, at().y]).toEqual([3108, 3354]);
-        // The doors stand open four ticks
-        await time.advance(2);
+        // Shut again the tick after the slam: from inside they will not open
+        await time.advance(1);
         await player.click((await object('Large door', { x: 3109, y: 3353 })).ref, 'Open');
         expect(await messagesOver(4)).toContain("The doors won't open.");
         expect(at().y).toBe(3354);
