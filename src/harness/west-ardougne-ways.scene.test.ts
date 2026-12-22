@@ -84,6 +84,36 @@ describe("West Ardougne's ways", () => {
         },
     );
 
+    it.each([
+        [
+            'the door upstairs in the headquarters',
+            2034,
+            'open',
+            [2547, 3325, 1],
+            'rs:biohazard',
+            'The mourner is refusing to open the door.',
+        ],
+        ['the sewer pipe', 2542, 'climb-up', [2514, 9740], 'rs:plague_city', 'Nothing interesting happens.'],
+    ] as [string, number, string, Tile, string, string][])(
+        'with its quest on the server, is kept from %s until it is done',
+        async (_, id, option, start, quest, refusal) => {
+            const find = jest.spyOn(config, 'findQuest').mockImplementation(key => (key === quest ? ({ id: quest } as never) : null));
+            const said = jest.spyOn(self(), 'sendMessage');
+            try {
+                const area = { west: start[0] - 3, east: start[0] + 3, south: start[1] - 4, north: start[1] + 4 };
+                self().teleport(tile(start));
+                await time.advance(1);
+                await use(placedIn(area, [id])[0], option);
+                expect(self().position.level).toBe(start[2] ?? 0);
+                expect(Math.abs(self().position.y - start[1])).toBeLessThanOrEqual(2);
+                expect(said.mock.calls.map(([line]) => line)).toContain(refusal);
+            } finally {
+                said.mockRestore();
+                find.mockRestore();
+            }
+        },
+    );
+
     it("goes about the mourners' headquarters: the back door, the fence behind it and the door upstairs", async () => {
         expect(await from([2551, 3328], 2036, 'open')).toEqual([2551, 3327]);
         expect(await from([2551, 3327], 2036, 'open')).toEqual([2551, 3328]);
