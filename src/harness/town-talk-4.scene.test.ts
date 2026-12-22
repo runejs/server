@@ -1,5 +1,6 @@
 import type { Npc } from '@engine/world/actor/npc';
 import { combatStateOf } from '@plugins/combat/core/combat-state';
+import { standDown } from '@plugins/combat/core/turn-on';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { talkThrough } from './talk';
@@ -71,9 +72,18 @@ describe('Port Sarim, Barbarian Village and Rimmington townsfolk talk', () => {
         expect(said).toContain('Okay. Fare well on your travels.');
     });
 
-    it('has Gunthor the brave attack the player after his words', async () => {
-        await talkTo(npcs.gunthor, ['What are you offering?']);
-        await time.advance(2);
-        expect(combatStateOf(npcs.gunthor).target).toBe(self());
-    });
+    it('has Gunthor the brave attack the player after his words, whichever of his six sayings it is', async () => {
+        // Talked to until the saying with three boxes comes up: the player's "What are you offering?" in it is spoken,
+        // not a choice, so there is nothing to click but "Click here to continue"
+        let longSaying = '';
+        for (let talks = 0; talks < 60 && !longSaying; talks++) {
+            const { said } = await talkTo(npcs.gunthor, []);
+            expect(combatStateOf(npcs.gunthor).target).toBe(self());
+            longSaying = said.includes('What do you want?') ? said : '';
+            standDown(npcs.gunthor, self());
+            await time.advance(2);
+        }
+        expect(longSaying).toContain('What are you offering?');
+        expect(longSaying).toContain('A fight!');
+    }, 120_000);
 });
