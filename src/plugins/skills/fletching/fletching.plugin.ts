@@ -330,6 +330,9 @@ const ogreArrows = ({ player }: ItemOnItemAction): void => {
  * A stock on its limbs, a hammer held: the unstrung crossbow, with the pair's own animation and fletch_crossbow, a tick
  * after the use (recorded, r227/cap89). Without a hammer nothing is made.
  * UNVERIFIED (MF-13): nothing is said then either; no source has the line. A 2006-07 video would settle it.
+ *
+ * UNVERIFIED (N7): one pair a use. OSRS of 2024 attaches one every two ticks in runs (recorded, other players); how a run
+ * starts isn't seen, and nothing says 2006 had them. A video of 2006-07 of limbs attached would settle it.
  */
 const attachLimbs =
     (limbs: (typeof data.limbs)[number]) =>
