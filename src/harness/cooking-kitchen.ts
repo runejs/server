@@ -122,7 +122,18 @@ export class Kitchen {
         for (let tick = 0; tick < ticks; tick++) {
             seen.push(...(await this.time.advance(1)).observations);
         }
+        // What changed on the last tick is drawn on the next
+        if (ticks > 1) {
+            await this.checkShown();
+        }
         return seen.filter(each => each.type === 'message.ReceiveChatboxMessage').map(each => String(each.message));
+    }
+
+    /** The client shows what the server says is held, slot by slot. */
+    private async checkShown(): Promise<void> {
+        const shown = (await this.player.look(0)).inventory.map(({ slot, id, amount }) => `${slot}: ${amount} x ${id}`);
+        const held = this.cook.inventory.items.flatMap((item, slot) => (item ? [`${slot}: ${item.amount} x ${item.itemId}`] : []));
+        expect(shown).toEqual(held);
     }
 
     /** The lines and choices of the box open in the chatbox. */

@@ -32,7 +32,17 @@ export const take = (player: Player, keys: string[]): boolean => {
     if (!keys.every(key => player.inventory.has(key))) {
         return false;
     }
-    keys.forEach(key => player.removeFirstItem(key));
+    keys.forEach(key => {
+        const { inventory } = player;
+        const slot = inventory.findIndex(key);
+        const left = inventory.amountInStack(slot) - 1;
+        if (left > 0) {
+            // One of a stack, as an arrow shaft is
+            inventory.set(slot, { ...inventory.items[slot]!, amount: left });
+        } else {
+            inventory.remove(slot);
+        }
+    });
     return true;
 };
 

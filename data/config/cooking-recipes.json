@@ -418,6 +418,135 @@
             "tool": "rs:knife",
             "withoutTool": "I need some water before I can start making stew.",
             "says": "You cut the meat into the bowl."
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-68): in each of the six pies' three steps nothing is said, as the wiki has no line, and the refusal is worded as the older pies'. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:compost", "rs:pie_shell"],
+            "makes": "rs:part_mud_pie",
+            "alsoGives": ["rs:bucket"],
+            "level": 29,
+            "a": "a Mud Pie"
+        },
+        {
+            "use": ["rs:bucket_of_water", "rs:part_mud_pie"],
+            "makes": "rs:part_mud_pie:7166",
+            "alsoGives": ["rs:bucket"],
+            "level": 29,
+            "a": "a Mud Pie"
+        },
+        {
+            "use": ["rs:clay", "rs:part_mud_pie:7166"],
+            "makes": "rs:raw_mud_pie",
+            "level": 29,
+            "a": "a Mud Pie"
+        },
+        {
+            "use": ["rs:tomato", "rs:pie_shell"],
+            "makes": "rs:part_garden_pie",
+            "level": 34,
+            "a": "a Garden Pie"
+        },
+        {
+            "use": ["rs:onion", "rs:part_garden_pie"],
+            "makes": "rs:part_garden_pie:7174",
+            "level": 34,
+            "a": "a Garden Pie"
+        },
+        {
+            "use": ["rs:cabbage", "rs:part_garden_pie:7174"],
+            "makes": "rs:raw_garden_pie",
+            "level": 34,
+            "a": "a Garden Pie"
+        },
+        {
+            "use": ["rs:trout", "rs:pie_shell"],
+            "makes": "rs:part_fish_pie",
+            "level": 47,
+            "a": "a Fish Pie"
+        },
+        {
+            "use": ["rs:cod", "rs:part_fish_pie"],
+            "makes": "rs:part_fish_pie:7184",
+            "level": 47,
+            "a": "a Fish Pie"
+        },
+        {
+            "use": ["rs:potato", "rs:part_fish_pie:7184"],
+            "makes": "rs:raw_fish_pie",
+            "level": 47,
+            "a": "a Fish Pie"
+        },
+        {
+            "use": ["rs:salmon", "rs:pie_shell"],
+            "makes": "rs:part_admiral_pie",
+            "level": 70,
+            "a": "an Admiral Pie"
+        },
+        {
+            "use": ["rs:tuna", "rs:part_admiral_pie"],
+            "makes": "rs:part_admiral_pie:7194",
+            "level": 70,
+            "a": "an Admiral Pie"
+        },
+        {
+            "use": ["rs:potato", "rs:part_admiral_pie:7194"],
+            "makes": "rs:raw_admiral_pie",
+            "level": 70,
+            "a": "an Admiral Pie"
+        },
+        {
+            "use": ["rs:raw_bear_meat", "rs:pie_shell"],
+            "makes": "rs:part_wild_pie",
+            "level": 85,
+            "a": "a Wild Pie"
+        },
+        {
+            "use": ["rs:raw_chompy", "rs:part_wild_pie"],
+            "makes": "rs:part_wild_pie:7204",
+            "level": 85,
+            "a": "a Wild Pie"
+        },
+        {
+            "use": ["rs:raw_rabbit", "rs:part_wild_pie:7204"],
+            "makes": "rs:raw_wild_pie",
+            "level": 85,
+            "a": "a Wild Pie"
+        },
+        {
+            "use": ["rs:strawberry", "rs:pie_shell"],
+            "makes": "rs:part_summer_pie",
+            "level": 95,
+            "a": "a Summer Pie"
+        },
+        {
+            "use": ["rs:watermelon", "rs:part_summer_pie"],
+            "makes": "rs:part_summer_pie:7214",
+            "level": 95,
+            "a": "a Summer Pie"
+        },
+        {
+            "use": ["rs:cooking_apple", "rs:part_summer_pie:7214"],
+            "makes": "rs:raw_summer_pie",
+            "level": 95,
+            "a": "a Summer Pie"
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-51): the wiki has the two items and no line, so nothing is said. A recording would settle it.",
+            "use": ["rs:skewer_stick", "rs:spider_carcass"],
+            "makes": "rs:spider_on_stick"
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-51): the wiki has the two items and no line, so nothing is said. A recording would settle it.",
+            "use": ["rs:arrow_shaft", "rs:spider_carcass"],
+            "makes": "rs:spider_on_shaft"
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-62): the line is recorded (OSRS cap3299), with no experience. The wiki says it once gave 1, not when; and the refusal is worded as cooking's others. A 2005-07 guide would settle the first, a video the second.",
+            "use": ["rs:nettles", "rs:bowl_of_water"],
+            "makes": "rs:nettle_water",
+            "level": 20,
+            "a": "nettle-water",
+            "says": "You place the nettles into the bowl of water."
         }
     ],
     "notYet": {

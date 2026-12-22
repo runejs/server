@@ -282,6 +282,232 @@
                 "burnt": "You accidentally burn the pie."
             }
         },
+        "rs:raw_rabbit": {
+            "___source": "OSRS recording cap1098 (both lines) and the wiki: level, experience, rolls, and that it burns to burnt meat (the burnt rabbit is a roast one's).",
+            "cooked": "rs:cooked_rabbit",
+            "burnt": "rs:burnt_meat",
+            "level": 1,
+            "experience": 30,
+            "fire": [128, 512],
+            "messages": {
+                "cooked": "You cook the rabbit.",
+                "burnt": "You accidentally burn the rabbit."
+            }
+        },
+        "rs:thin_snail": {
+            "___source": "OSRS recording cap1846 (the line) and the wiki.",
+            "___unverified": "UNVERIFIED (CK-50): the line for a burnt one is worded as other food's. A recording would settle it.",
+            "cooked": "rs:thin_snail_meat",
+            "burnt": "rs:burnt_snail",
+            "level": 12,
+            "experience": 70,
+            "fire": [93, 444],
+            "lumbridge": [103, 464],
+            "messages": {
+                "cooked": "You cook the thin snail.",
+                "burnt": "You accidentally burn the snail."
+            }
+        },
+        "rs:lean_snail": {
+            "___source": "The OSRS wiki: level, experience and rolls.",
+            "___unverified": "UNVERIFIED (CK-50): both lines follow the thin snail's, whose own is recorded. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:lean_snail_meat",
+            "burnt": "rs:burnt_snail",
+            "level": 17,
+            "experience": 80,
+            "fire": [93, 444],
+            "range": [85, 428],
+            "lumbridge": [95, 448],
+            "messages": {
+                "cooked": "You cook the lean snail.",
+                "burnt": "You accidentally burn the snail."
+            }
+        },
+        "rs:fat_snail": {
+            "___source": "The OSRS wiki: level, experience and rolls.",
+            "___unverified": "UNVERIFIED (CK-50): both lines follow the thin snail's, whose own is recorded. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:fat_snail_meat",
+            "burnt": "rs:burnt_snail",
+            "level": 22,
+            "experience": 95,
+            "fire": [73, 402],
+            "lumbridge": [83, 422],
+            "messages": {
+                "cooked": "You cook the fat snail.",
+                "burnt": "You accidentally burn the snail."
+            }
+        },
+        "rs:raw_slimy_eel": {
+            "___source": "The OSRS wiki: level, experience and rolls.",
+            "___unverified": "UNVERIFIED (CK-36): both lines are the recorded ones for other food. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:cooked_slimy_eel",
+            "burnt": "rs:burnt_eel",
+            "level": 28,
+            "experience": 95,
+            "fire": [63, 382],
+            "messages": {
+                "cooked": "You successfully cook a slimy eel.",
+                "burnt": "You accidentally burn the slimy eel."
+            }
+        },
+        "rs:raw_cave_eel": {
+            "___source": "The OSRS wiki: level, experience and rolls.",
+            "___unverified": "UNVERIFIED (CK-39): both lines are the recorded ones for other food. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:cave_eel",
+            "burnt": "rs:burnt_cave_eel",
+            "level": 38,
+            "experience": 115,
+            "fire": [38, 332]
+        },
+        "rs:spider_on_stick": {
+            "___source": "OSRS recording cap1858 (the line) and the wiki.",
+            "___unverified": "UNVERIFIED (CK-51): the line for a burnt one is worded as other food's. A recording would settle it.",
+            "cooked": "rs:spider_on_stick:6297",
+            "burnt": "rs:burnt_spider",
+            "level": 16,
+            "experience": 80,
+            "fire": [91, 438],
+            "messages": {
+                "cooked": "You cook a spider.",
+                "burnt": "You accidentally burn the spider."
+            }
+        },
+        "rs:spider_on_shaft": {
+            "___source": "The OSRS wiki: level, experience and rolls.",
+            "___unverified": "UNVERIFIED (CK-51): both lines are the spider on a stick's, whose own is recorded. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:spider_on_shaft:6299",
+            "burnt": "rs:spider_on_shaft:6303",
+            "level": 16,
+            "experience": 80,
+            "fire": [91, 438],
+            "messages": {
+                "cooked": "You cook a spider.",
+                "burnt": "You accidentally burn the spider."
+            }
+        },
+        "rs:raw_fishcake": {
+            "___source": "The OSRS wiki: level, experience and rolls.",
+            "___unverified": "UNVERIFIED (CK-52): both lines are the recorded ones for other food. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:fish_cake",
+            "burnt": "rs:burnt_fishcake",
+            "level": 31,
+            "experience": 100,
+            "fire": [57, 377],
+            "messages": {
+                "cooked": "You successfully cook a fishcake.",
+                "burnt": "You accidentally burn the fishcake."
+            }
+        },
+        "rs:crab_meat": {
+            "___source": "The OSRS wiki: level, experience and rolls.",
+            "___unverified": "UNVERIFIED (CK-53): both lines are the recorded ones for other food. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:cooked_crab_meat",
+            "burnt": "rs:burnt_crab_meat",
+            "level": 21,
+            "experience": 100,
+            "fire": [57, 377],
+            "messages": {
+                "cooked": "You successfully cook some crab meat.",
+                "burnt": "You accidentally burn the crab meat."
+            }
+        },
+        "rs:nettle_water": {
+            "___source": "OSRS recording cap3299 (the line, 896 and fry) and the wiki: it can boil over, and leaves the bowl.",
+            "___unverified": "UNVERIFIED (CK-62): what is said as it boils over; nothing has the words, so nothing is. A recording would settle it.",
+            "cooked": "rs:nettle_tea",
+            "burnt": "rs:bowl",
+            "level": 20,
+            "experience": 52,
+            "fire": [78, 412],
+            "messages": {
+                "cooked": "You boil the water and make nettle tea.",
+                "burnt": null
+            }
+        },
+        "rs:raw_mud_pie": {
+            "___source": "The OSRS wiki: level, experience and rolls.",
+            "___unverified": "UNVERIFIED (CK-68): both lines are worded as the older pies'. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:mud_pie",
+            "burnt": "rs:burnt_pie",
+            "level": 29,
+            "experience": 128,
+            "fire": [58, 372],
+            "messages": {
+                "cooked": "You successfully bake a mud pie.",
+                "burnt": "You accidentally burn the pie.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:raw_garden_pie": {
+            "___source": "The OSRS wiki: level, experience and rolls.",
+            "___unverified": "UNVERIFIED (CK-68): both lines are worded as the older pies'. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:garden_pie:0",
+            "burnt": "rs:burnt_pie",
+            "level": 34,
+            "experience": 138,
+            "fire": [48, 352],
+            "messages": {
+                "cooked": "You successfully bake a garden pie.",
+                "burnt": "You accidentally burn the pie.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:raw_fish_pie": {
+            "___source": "The OSRS wiki: level, experience and rolls.",
+            "___unverified": "UNVERIFIED (CK-68): both lines are worded as the older pies'. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:fish_pie:0",
+            "burnt": "rs:burnt_pie",
+            "level": 47,
+            "experience": 164,
+            "fire": [38, 332],
+            "messages": {
+                "cooked": "You successfully bake a fish pie.",
+                "burnt": "You accidentally burn the pie.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:raw_admiral_pie": {
+            "___source": "The OSRS wiki: level, experience and rolls.",
+            "___unverified": "UNVERIFIED (CK-68): both lines are worded as the older pies'. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:admiral_pie:0",
+            "burnt": "rs:burnt_pie",
+            "level": 70,
+            "experience": 210,
+            "fire": [15, 270],
+            "messages": {
+                "cooked": "You successfully bake an admiral pie.",
+                "burnt": "You accidentally burn the pie.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:raw_wild_pie": {
+            "___source": "The OSRS wiki: level, experience and rolls.",
+            "___unverified": "UNVERIFIED (CK-68): both lines are worded as the older pies'. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:wild_pie:0",
+            "burnt": "rs:burnt_pie",
+            "level": 85,
+            "experience": 240,
+            "fire": [1, 222],
+            "messages": {
+                "cooked": "You successfully bake a wild pie.",
+                "burnt": "You accidentally burn the pie.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:raw_summer_pie": {
+            "___source": "The OSRS wiki: level, experience and rolls.",
+            "___unverified": "UNVERIFIED (CK-68): both lines are worded as the older pies'. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:summer_pie:0",
+            "burnt": "rs:burnt_pie",
+            "level": 95,
+            "experience": 260,
+            "fire": [1, 212],
+            "messages": {
+                "cooked": "You successfully bake a summer pie.",
+                "burnt": "You accidentally burn the pie.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
         "rs:raw_shrimp": {
             "cooked": "rs:shrimps",
             "burnt": "rs:burnt_shrimp",
