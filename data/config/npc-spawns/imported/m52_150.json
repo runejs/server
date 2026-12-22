@@ -1,0 +1,93 @@
+[
+    {
+        "npc": "rs:charmed_warrior:3107",
+        "spawn_x": 3347,
+        "spawn_y": 9623,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:charmed_warrior:3106",
+        "spawn_x": 3350,
+        "spawn_y": 9652,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:enchantment_guardian",
+        "spawn_x": 3364,
+        "spawn_y": 9647,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:charmed_warrior",
+        "spawn_x": 3382,
+        "spawn_y": 9631,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:charmed_warrior:3105",
+        "spawn_x": 3382,
+        "spawn_y": 9655,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:graveyard_guardian",
+        "spawn_x": 3362,
+        "spawn_y": 9644,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:flying_book:3095",
+        "spawn_x": 3354,
+        "spawn_y": 9636,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:charmed_warrior",
+        "spawn_x": 3362,
+        "spawn_y": 9650,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:alchemy_guardian",
+        "spawn_x": 3364,
+        "spawn_y": 9626,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sweeper",
+        "spawn_x": 3364,
+        "spawn_y": 9638,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:charmed_warrior:3106",
+        "spawn_x": 3367,
+        "spawn_y": 9650,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:flying_book",
+        "spawn_x": 3375,
+        "spawn_y": 9640,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

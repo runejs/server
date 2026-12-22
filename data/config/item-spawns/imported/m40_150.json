@@ -1,0 +1,38 @@
+[
+    {
+        "item": "rs:rat_poison",
+        "spawn_x": 2564,
+        "spawn_y": 9662,
+        "respawn": 100
+    },
+    {
+        "item": "rs:child_s_blanket",
+        "spawn_x": 2570,
+        "spawn_y": 9604,
+        "respawn": 50
+    },
+    {
+        "item": "rs:blue_cog",
+        "spawn_x": 2574,
+        "spawn_y": 9633,
+        "respawn": 100
+    },
+    {
+        "item": "rs:white_cog",
+        "spawn_x": 2577,
+        "spawn_y": 9655,
+        "respawn": 100
+    },
+    {
+        "item": "rs:red_cog",
+        "spawn_x": 2583,
+        "spawn_y": 9613,
+        "respawn": 100
+    },
+    {
+        "item": "rs:black_cog",
+        "spawn_x": 2613,
+        "spawn_y": 9639,
+        "respawn": 100
+    }
+]

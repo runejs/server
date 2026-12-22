@@ -1,5 +1,5 @@
 {
-    "___source": "Lost City 377's skill_fishing (2004 behaviour carried over, ranked with 2004scape; OSRS recordings of the time are Leagues runs whose rates and speeds are boosted): levels, XP (whole XP), stat_random rates, messages, the cast and roll ticks, the big net's haul, and where each spot moves among (fishing_movement.enum). Animations by Jagex's names in its seq.pack (human_smallnet 621, human_largenet 620, human_fishing_casting 622, human_fish_onspot 623, human_lobster 619, human_harpoon 618). Spot ids by its npc categories, which are our 435 ids. Monkfish (2 May 2006, Swan Song), karambwanji and karambwan (Tai Bwo Wannai Trio, 2004) are not in Lost City: levels, XP and rates are the OSRS wiki's, the gates and their refusals ours, and their spots wait on the world's spawns (feat/world-spawns-377). Caskets and oysters open as Lost City's (rates from the OSRS wiki). Review fixes (fishing review F1-F5, F7): karambwan is fished at its own spots 1176-1178 ('Fish'), for 105 XP (2006; 50 from 10 Aug 2017), with the loaded vessel spent on every attempt (a failure: 'A Karambwan deftly snatches the Karambwanji from your vessel!'), reloaded by using raw karambwanji on the empty vessel (the automatic refill is 27 Oct 2016); the Mort Myre spots 1236-1238 are slimy eels (rod and bait, 28, 65 XP, the OSRS wiki's 10/80 chart, its pre-2024 'You catch a slimy swamp eel.'); the Lava Maze's lava locs 2630 and 14428 'Bait' as the lava eel spot (Lost City lavafish_loc.rs2); the Master Fisher's two lines (Lost City fishing_guild.rs2). Open with research: the vessel's load/missing lines and the Swamp Caves (review N6, N9, N11).",
+    "___source": "Lost City 377's skill_fishing (2004 behaviour carried over, ranked with 2004scape; OSRS recordings of the time are Leagues runs whose rates and speeds are boosted): levels, XP (whole XP), stat_random rates, messages, the cast and roll ticks, the big net's haul, and where each spot moves among (fishing_movement.enum). Animations by Jagex's names in its seq.pack (human_smallnet 621, human_largenet 620, human_fishing_casting 622, human_fish_onspot 623, human_lobster 619, human_harpoon 618). Spot ids by its npc categories, which are our 435 ids. Monkfish (2 May 2006, Swan Song), karambwanji and karambwan (Tai Bwo Wannai Trio, 2004) are not in Lost City: levels, XP, rates and quests are the OSRS wiki's, the karambwan's lines recorded (OSRS cap75, cap788), and their spots wait on the world's spawns (feat/world-spawns-377). Caskets and oysters open as Lost City's (rates from the OSRS wiki). Review fixes (fishing review F1-F5, F7): karambwan is fished at its own spots 1176-1178 ('Fish'), for 105 XP (2006; 50 from 10 Aug 2017), with the loaded vessel spent on every attempt (a failure: 'A Karambwan deftly snatches the Karambwanji from your vessel!'), reloaded by using raw karambwanji on the empty vessel (the automatic refill is 27 Oct 2016); the Mort Myre spots 1236-1238 are slimy eels (rod and bait, 28, 65 XP, the OSRS wiki's 10/80 chart, its pre-2024 'You catch a slimy swamp eel.'); the Lava Maze's lava locs 2630 and 14428 'Bait' as the lava eel spot (Lost City lavafish_loc.rs2); the Master Fisher's two lines (Lost City fishing_guild.rs2). Open with research: the vessel's load line and the Swamp Caves (review N6, N9).",
     "nothingInteresting": "Nothing interesting happens.",
     "full": "You can't carry any more fish.",
     "move": {
@@ -111,7 +111,7 @@
             "xp": 105,
             "low": 5,
             "high": 160,
-            "message": "You catch a karambwan."
+            "message": "You catch a Karambwan!"
         },
         "rs:raw_slimy_eel": {
             "level": 28,
@@ -156,7 +156,7 @@
             "noBait": "You don't have any fishing bait left."
         },
         "rs:karambwan_vessel:3159": {
-            "missing": "You need a karambwan vessel to catch karambwan."
+            "missing": "You need a Karambwan vessel to fish here."
         }
     },
     "methods": {
@@ -221,7 +221,7 @@
         "river_bait": {
             "tool": "rs:fishing_rod",
             "level": 25,
-            "tooLow": "You need at least 25 Fishing to bait these fish.",
+            "tooLow": "You need at least level 25 Fishing to bait these fish.",
             "fish": ["rs:raw_pike"],
             "start": [
                 {
@@ -404,6 +404,7 @@
             "animation": 623
         },
         "monkfish": {
+            "___unverified": "UNVERIFIED (MF-19, MF-20): the level's refusal is Lost City 377's sentence for the other nets, and 'You catch a monkfish.' its pattern. What a player without Swan Song is told is not known, so nothing is said.",
             "tool": "rs:small_fishing_net",
             "level": 62,
             "fish": ["rs:raw_monkfish"],
@@ -421,11 +422,11 @@
             "tooLow": "You need at least 62 Fishing to catch these fish.",
             "quest": {
                 "id": "rs:swan_song",
-                "stage": "started",
-                "refusal": "You can't fish here until you've helped the Piscatoris fishing colony."
+                "stage": "complete"
             }
         },
         "karambwanji": {
+            "___unverified": "UNVERIFIED (MF-20, MF-21): 'You catch some karambwanji.' is Lost City 377's pattern; OSRS says 'You catch 14 Karambwanji.', from when the catch grew in 2018. What a player without the quest is told is not known, so nothing is said.",
             "tool": "rs:small_fishing_net",
             "level": 1,
             "fish": ["rs:raw_shrimp", "rs:raw_karambwanji"],
@@ -442,19 +443,19 @@
             "animation": 621,
             "quest": {
                 "id": "rs:tai_bwo_wannai_trio",
-                "stage": "started",
-                "refusal": "You can't catch karambwanji yet."
+                "stage": "started"
             }
         },
         "karambwan": {
+            "___unverified": "UNVERIFIED (MF-19, MF-20, MF-22): the level's refusal is Lost City 377's sentence for the nets; a try every 5 ticks is its pace for a rod (the recordings are of Leagues, at a boosted 2). What a player without the quest is told is not known, so nothing is said.",
             "tool": "rs:karambwan_vessel:3159",
             "level": 65,
-            "tooLow": "You need at least 65 Fishing to catch karambwan.",
+            "tooLow": "You need at least 65 Fishing to catch these fish.",
             "fish": ["rs:raw_karambwan"],
             "start": [
                 {
                     "at": 1,
-                    "message": "You cast out your vessel...",
+                    "message": "You lower the Karambwan vessel.",
                     "animation": 1193
                 }
             ],
@@ -463,8 +464,7 @@
             "animation": 1193,
             "quest": {
                 "id": "rs:tai_bwo_wannai_trio",
-                "stage": "complete",
-                "refusal": "You need to finish Tai Bwo Wannai Trio before you can catch karambwan."
+                "stage": "complete"
             },
             "vessel": {
                 "loaded": "rs:karambwan_vessel:3159",

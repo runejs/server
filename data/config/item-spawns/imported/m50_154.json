@@ -1,0 +1,20 @@
+[
+    {
+        "item": "rs:knife",
+        "spawn_x": 3218,
+        "spawn_y": 9887,
+        "respawn": 100
+    },
+    {
+        "item": "rs:mind_rune",
+        "spawn_x": 3224,
+        "spawn_y": 9910,
+        "respawn": 100
+    },
+    {
+        "item": "rs:body_rune",
+        "spawn_x": 3226,
+        "spawn_y": 9910,
+        "respawn": 100
+    }
+]

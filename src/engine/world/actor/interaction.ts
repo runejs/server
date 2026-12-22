@@ -4,6 +4,7 @@ import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import type { WorldItem } from '@engine/world/items/world-item';
+import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import { objectFootprint } from '@engine/world/map/object-footprint';
 import { reachesEntity, reachesObject } from '@engine/world/map/reach';
 import { Position } from '@engine/world/position';
@@ -45,6 +46,8 @@ export interface InteractionRequest {
     /**
      * For an object: reached anywhere within this many tiles of its footprint, a wall or the object's own sides
      * notwithstanding, and walked towards until then (2004Scape's ap-ops with p_aprange: lava fished from beside it).
+     * For an actor: reached within this many tiles of theirs with a line of sight, so over a counter but not through a
+     * wall (a banker, spoken to across the booth).
      */
     approachRange?: number;
     /**
@@ -365,6 +368,9 @@ export class Interaction {
             return this.actor.position.withinInteractionDistance(target.object, distance);
         }
 
+        if (target.kind === 'actor' && current.approachRange !== undefined) {
+            return this.approaches(target.actor, this.actor.position, current.approachRange);
+        }
         if (target.kind === 'actor' && distance === 1) {
             return this.reachesActor(target.actor);
         }
@@ -381,6 +387,16 @@ export class Interaction {
             return false;
         }
         return reachesEntity((x, y) => pathfinding.tileFlags(x, y, position.level), position, this.actor.size, other.position, other.size);
+    }
+
+    /** Whether another can be used from a tile across what does not block sight, or from right beside them. */
+    private approaches(other: Actor, from: Position, range: number): boolean {
+        if (from.level !== other.position.level) {
+            return false;
+        }
+        const gap = (at: number, start: number): number => Math.max(start - at, at - (start + other.size - 1), 0);
+        const distance = Math.max(gap(from.x, other.position.x), gap(from.y, other.position.y));
+        return distance <= range && hasLineOfSight(from, other.position, this.actor.size, other.size, this.actor.instance);
     }
 
     /**
@@ -475,7 +491,14 @@ export class Interaction {
                 return;
             }
             this.actor.walkingQueue.clear();
-            if (current.distance === 1 && !current.reach) {
+            if (current.approachRange !== undefined) {
+                const { level } = this.actor.position;
+                const range = current.approachRange;
+                const near = (x: number, y: number): boolean => this.approaches(target.actor, new Position(x, y, level), range);
+                if (this.actor.pathfinding.walkToReach(near, searchRadius)) {
+                    return;
+                }
+            } else if (current.distance === 1 && !current.reach) {
                 // To the nearest tile it is used from, beside it and square on, as the game routes to an entity
                 const other = target.actor;
                 const level = this.actor.position.level;

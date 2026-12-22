@@ -1,0 +1,401 @@
+[
+    {
+        "npc": "rs:butterfly:154",
+        "spawn_x": 2180,
+        "spawn_y": 3173,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tyras_guard:1205",
+        "spawn_x": 2181,
+        "spawn_y": 3184,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tyras_guard:1204",
+        "spawn_x": 2182,
+        "spawn_y": 3147,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 2184,
+        "spawn_y": 3152,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tyras_guard:1206",
+        "spawn_x": 2185,
+        "spawn_y": 3144,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken:1017",
+        "spawn_x": 2185,
+        "spawn_y": 3152,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 2186,
+        "spawn_y": 3153,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:general_hining",
+        "spawn_x": 2187,
+        "spawn_y": 3149,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tyras_guard:1204",
+        "spawn_x": 2187,
+        "spawn_y": 3155,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tyras_guard:1203",
+        "spawn_x": 2188,
+        "spawn_y": 3171,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tyras_guard:1204",
+        "spawn_x": 2189,
+        "spawn_y": 3152,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:155",
+        "spawn_x": 2190,
+        "spawn_y": 3180,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tyras_guard:1204",
+        "spawn_x": 2192,
+        "spawn_y": 3150,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp:1212",
+        "spawn_x": 2192,
+        "spawn_y": 3188,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp:1212",
+        "spawn_x": 2192,
+        "spawn_y": 3191,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:154",
+        "spawn_x": 2193,
+        "spawn_y": 3187,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:quartermaster",
+        "spawn_x": 2194,
+        "spawn_y": 3140,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:157",
+        "spawn_x": 2194,
+        "spawn_y": 3158,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp:1211",
+        "spawn_x": 2194,
+        "spawn_y": 3189,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp:1212",
+        "spawn_x": 2194,
+        "spawn_y": 3190,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:154",
+        "spawn_x": 2196,
+        "spawn_y": 3184,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp:1211",
+        "spawn_x": 2196,
+        "spawn_y": 3187,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp:1211",
+        "spawn_x": 2196,
+        "spawn_y": 3189,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2196,
+        "spawn_y": 3191,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2197,
+        "spawn_y": 3189,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2198,
+        "spawn_y": 3181,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2198,
+        "spawn_y": 3187,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2199,
+        "spawn_y": 3183,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2199,
+        "spawn_y": 3187,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:154",
+        "spawn_x": 2200,
+        "spawn_y": 3181,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2200,
+        "spawn_y": 3185,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:154",
+        "spawn_x": 2200,
+        "spawn_y": 3188,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2201,
+        "spawn_y": 3185,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:154",
+        "spawn_x": 2203,
+        "spawn_y": 3189,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2204,
+        "spawn_y": 3180,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp:1211",
+        "spawn_x": 2206,
+        "spawn_y": 3164,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rabbit:1194",
+        "spawn_x": 2206,
+        "spawn_y": 3196,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rabbit",
+        "spawn_x": 2206,
+        "spawn_y": 3198,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp:1212",
+        "spawn_x": 2208,
+        "spawn_y": 3163,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rabbit",
+        "spawn_x": 2208,
+        "spawn_y": 3195,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp:1212",
+        "spawn_x": 2209,
+        "spawn_y": 3163,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp:1211",
+        "spawn_x": 2209,
+        "spawn_y": 3164,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grizzly_bear:1195",
+        "spawn_x": 2215,
+        "spawn_y": 3171,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp:1212",
+        "spawn_x": 2216,
+        "spawn_y": 3136,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp:1212",
+        "spawn_x": 2216,
+        "spawn_y": 3140,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp:1211",
+        "spawn_x": 2216,
+        "spawn_y": 3142,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:157",
+        "spawn_x": 2216,
+        "spawn_y": 3188,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grizzly_bear_cub",
+        "spawn_x": 2217,
+        "spawn_y": 3171,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:157",
+        "spawn_x": 2217,
+        "spawn_y": 3190,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:will_o_the_wisp:1211",
+        "spawn_x": 2218,
+        "spawn_y": 3139,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:157",
+        "spawn_x": 2220,
+        "spawn_y": 3157,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:157",
+        "spawn_x": 2222,
+        "spawn_y": 3141,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:157",
+        "spawn_x": 2229,
+        "spawn_y": 3138,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:157",
+        "spawn_x": 2231,
+        "spawn_y": 3181,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rabbit",
+        "spawn_x": 2234,
+        "spawn_y": 3169,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly:157",
+        "spawn_x": 2236,
+        "spawn_y": 3155,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rabbit",
+        "spawn_x": 2236,
+        "spawn_y": 3165,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

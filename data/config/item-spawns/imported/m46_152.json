@@ -1,0 +1,14 @@
+[
+    {
+        "item": "rs:bones",
+        "spawn_x": 2966,
+        "spawn_y": 9772,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2968,
+        "spawn_y": 9771,
+        "respawn": 100
+    }
+]

@@ -1,0 +1,131 @@
+[
+    {
+        "item": "rs:tile",
+        "spawn_x": 2955,
+        "spawn_y": 3700,
+        "respawn": 100
+    },
+    {
+        "item": "rs:tile",
+        "spawn_x": 2956,
+        "spawn_y": 3702,
+        "respawn": 100
+    },
+    {
+        "item": "rs:tile",
+        "spawn_x": 2957,
+        "spawn_y": 3697,
+        "respawn": 100
+    },
+    {
+        "item": "rs:tile",
+        "spawn_x": 2959,
+        "spawn_y": 3697,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2962,
+        "spawn_y": 3697,
+        "respawn": 100
+    },
+    {
+        "item": "rs:tile",
+        "spawn_x": 2963,
+        "spawn_y": 3706,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2969,
+        "spawn_y": 3689,
+        "respawn": 100
+    },
+    {
+        "item": "rs:tile",
+        "spawn_x": 2976,
+        "spawn_y": 3682,
+        "respawn": 100
+    },
+    {
+        "item": "rs:tile",
+        "spawn_x": 2978,
+        "spawn_y": 3704,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 5,
+        "spawn_x": 2979,
+        "spawn_y": 3675,
+        "respawn": 100
+    },
+    {
+        "item": "rs:tile",
+        "spawn_x": 2983,
+        "spawn_y": 3697,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 5,
+        "spawn_x": 2985,
+        "spawn_y": 3675,
+        "respawn": 100
+    },
+    {
+        "item": "rs:tile",
+        "spawn_x": 2987,
+        "spawn_y": 3684,
+        "respawn": 100
+    },
+    {
+        "item": "rs:cake_tin",
+        "spawn_x": 2987,
+        "spawn_y": 3686,
+        "respawn": 100
+    },
+    {
+        "item": "rs:fishing_bait",
+        "spawn_x": 2988,
+        "spawn_y": 3683,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 4,
+        "spawn_x": 2990,
+        "spawn_y": 3675,
+        "respawn": 100
+    },
+    {
+        "item": "rs:tile",
+        "spawn_x": 2993,
+        "spawn_y": 3691,
+        "respawn": 100
+    },
+    {
+        "item": "rs:fishing_bait",
+        "spawn_x": 2998,
+        "spawn_y": 3705,
+        "respawn": 100
+    },
+    {
+        "item": "rs:small_fishing_net",
+        "spawn_x": 2999,
+        "spawn_y": 3701,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2999,
+        "spawn_y": 3702,
+        "respawn": 100
+    },
+    {
+        "item": "rs:tile",
+        "spawn_x": 3002,
+        "spawn_y": 3698,
+        "respawn": 100
+    }
+]

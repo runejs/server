@@ -1,0 +1,282 @@
+[
+    {
+        "npc": "rs:rat:3018",
+        "spawn_x": 2904,
+        "spawn_y": 5082,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3017",
+        "spawn_x": 2905,
+        "spawn_y": 5084,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3016",
+        "spawn_x": 2905,
+        "spawn_y": 5087,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gambler:3004",
+        "spawn_x": 2905,
+        "spawn_y": 5094,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gambler:3006",
+        "spawn_x": 2906,
+        "spawn_y": 5077,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3017",
+        "spawn_x": 2906,
+        "spawn_y": 5083,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3016",
+        "spawn_x": 2906,
+        "spawn_y": 5086,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3016",
+        "spawn_x": 2906,
+        "spawn_y": 5089,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3018",
+        "spawn_x": 2907,
+        "spawn_y": 5081,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3018",
+        "spawn_x": 2907,
+        "spawn_y": 5084,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3018",
+        "spawn_x": 2907,
+        "spawn_y": 5090,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gambler:3005",
+        "spawn_x": 2908,
+        "spawn_y": 5078,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3017",
+        "spawn_x": 2908,
+        "spawn_y": 5085,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3016",
+        "spawn_x": 2908,
+        "spawn_y": 5087,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:barman:3000",
+        "spawn_x": 2909,
+        "spawn_y": 5076,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3016",
+        "spawn_x": 2909,
+        "spawn_y": 5083,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3016",
+        "spawn_x": 2909,
+        "spawn_y": 5089,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gambler",
+        "spawn_x": 2909,
+        "spawn_y": 5098,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3018",
+        "spawn_x": 2910,
+        "spawn_y": 5081,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3017",
+        "spawn_x": 2910,
+        "spawn_y": 5085,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3017",
+        "spawn_x": 2910,
+        "spawn_y": 5090,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gertrude_s_cat:2997",
+        "spawn_x": 2910,
+        "spawn_y": 5100,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3016",
+        "spawn_x": 2911,
+        "spawn_y": 5082,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3017",
+        "spawn_x": 2911,
+        "spawn_y": 5083,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3017",
+        "spawn_x": 2911,
+        "spawn_y": 5086,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3018",
+        "spawn_x": 2911,
+        "spawn_y": 5088,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3017",
+        "spawn_x": 2911,
+        "spawn_y": 5103,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3018",
+        "spawn_x": 2912,
+        "spawn_y": 5085,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3018",
+        "spawn_x": 2912,
+        "spawn_y": 5102,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3018",
+        "spawn_x": 2912,
+        "spawn_y": 5105,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3016",
+        "spawn_x": 2913,
+        "spawn_y": 5103,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gambler:3003",
+        "spawn_x": 2914,
+        "spawn_y": 5099,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3016",
+        "spawn_x": 2914,
+        "spawn_y": 5102,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:treacle",
+        "spawn_x": 2914,
+        "spawn_y": 5104,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3016",
+        "spawn_x": 2914,
+        "spawn_y": 5105,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gambler:3001",
+        "spawn_x": 2915,
+        "spawn_y": 5088,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3018",
+        "spawn_x": 2915,
+        "spawn_y": 5103,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mittens",
+        "spawn_x": 2916,
+        "spawn_y": 5104,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3017",
+        "spawn_x": 2917,
+        "spawn_y": 5102,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3017",
+        "spawn_x": 2917,
+        "spawn_y": 5105,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

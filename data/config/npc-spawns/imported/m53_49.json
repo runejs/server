@@ -1,0 +1,9 @@
+[
+    {
+        "npc": "rs:desert_phoenix",
+        "spawn_x": 3414,
+        "spawn_y": 3156,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

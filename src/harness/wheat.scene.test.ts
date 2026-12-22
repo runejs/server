@@ -51,7 +51,7 @@ describe('picking wheat', () => {
     });
 
     it('is told what it picked', () => {
-        expect(chat).toContain('You pick the wheat and receive some grain.');
+        expect(chat).toContain('You pick some grain.');
     });
 
     it('holds the grain server-side too', () => {

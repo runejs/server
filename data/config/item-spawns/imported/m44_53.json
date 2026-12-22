@@ -1,0 +1,38 @@
+[
+    {
+        "item": "rs:jug",
+        "spawn_x": 2820,
+        "spawn_y": 3449,
+        "respawn": 100
+    },
+    {
+        "item": "rs:knife",
+        "spawn_x": 2820,
+        "spawn_y": 3450,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bucket_of_water",
+        "spawn_x": 2820,
+        "spawn_y": 3452,
+        "respawn": 100
+    },
+    {
+        "item": "rs:burnt_fish:357",
+        "spawn_x": 2820,
+        "spawn_y": 3453,
+        "respawn": 100
+    },
+    {
+        "item": "rs:pie_dish",
+        "spawn_x": 2820,
+        "spawn_y": 3455,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bucket_of_water",
+        "spawn_x": 2823,
+        "spawn_y": 3449,
+        "respawn": 100
+    }
+]

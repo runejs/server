@@ -1,0 +1,170 @@
+[
+    {
+        "npc": "rs:dark_beast",
+        "spawn_x": 1988,
+        "spawn_y": 4659,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dark_beast",
+        "spawn_x": 1988,
+        "spawn_y": 4664,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dark_beast",
+        "spawn_x": 1990,
+        "spawn_y": 4651,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dark_beast",
+        "spawn_x": 1992,
+        "spawn_y": 4656,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dark_beast",
+        "spawn_x": 1993,
+        "spawn_y": 4632,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dark_beast",
+        "spawn_x": 1994,
+        "spawn_y": 4647,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dark_beast",
+        "spawn_x": 1994,
+        "spawn_y": 4650,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dark_beast",
+        "spawn_x": 1994,
+        "spawn_y": 4660,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dark_beast",
+        "spawn_x": 1996,
+        "spawn_y": 4664,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dark_beast",
+        "spawn_x": 1999,
+        "spawn_y": 4638,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:slave:2785",
+        "spawn_x": 2000,
+        "spawn_y": 4611,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dark_beast",
+        "spawn_x": 2000,
+        "spawn_y": 4645,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:slave:2786",
+        "spawn_x": 2008,
+        "spawn_y": 4613,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mourner:2784",
+        "spawn_x": 2022,
+        "spawn_y": 4616,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:slave:2787",
+        "spawn_x": 2023,
+        "spawn_y": 4612,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mourner:2784",
+        "spawn_x": 2024,
+        "spawn_y": 4620,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:slave:2785",
+        "spawn_x": 2026,
+        "spawn_y": 4613,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2370",
+        "spawn_x": 2036,
+        "spawn_y": 4630,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mourner:2374",
+        "spawn_x": 2036,
+        "spawn_y": 4633,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mourner:2373",
+        "spawn_x": 2037,
+        "spawn_y": 4636,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mourner:2373",
+        "spawn_x": 2038,
+        "spawn_y": 4644,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mourner:2373",
+        "spawn_x": 2041,
+        "spawn_y": 4638,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:head_mourner:2372",
+        "spawn_x": 2044,
+        "spawn_y": 4628,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mourner:2373",
+        "spawn_x": 2044,
+        "spawn_y": 4642,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

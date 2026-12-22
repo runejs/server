@@ -1,0 +1,100 @@
+[
+    {
+        "item": "rs:coins",
+        "amount": 4,
+        "spawn_x": 3088,
+        "spawn_y": 9898,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "spawn_x": 3088,
+        "spawn_y": 9899,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "spawn_x": 3091,
+        "spawn_y": 9899,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3093,
+        "spawn_y": 9879,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3093,
+        "spawn_y": 9884,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3094,
+        "spawn_y": 9906,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3097,
+        "spawn_y": 9901,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3098,
+        "spawn_y": 9886,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3116,
+        "spawn_y": 9891,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3119,
+        "spawn_y": 9894,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3120,
+        "spawn_y": 9894,
+        "respawn": 100
+    },
+    {
+        "item": "rs:brass_necklace",
+        "spawn_x": 3122,
+        "spawn_y": 9881,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3122,
+        "spawn_y": 9891,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_arrow",
+        "amount": 3,
+        "spawn_x": 3130,
+        "spawn_y": 9903,
+        "respawn": 100
+    },
+    {
+        "item": "rs:brass_key",
+        "spawn_x": 3131,
+        "spawn_y": 9862,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_arrow",
+        "spawn_x": 3135,
+        "spawn_y": 9916,
+        "respawn": 100
+    }
+]

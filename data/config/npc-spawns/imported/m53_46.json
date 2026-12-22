@@ -1,0 +1,65 @@
+[
+    {
+        "npc": "rs:jackal",
+        "spawn_x": 3400,
+        "spawn_y": 2997,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jackal",
+        "spawn_x": 3402,
+        "spawn_y": 2999,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_snake",
+        "spawn_x": 3403,
+        "spawn_y": 2963,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jackal",
+        "spawn_x": 3403,
+        "spawn_y": 2997,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_snake",
+        "spawn_x": 3429,
+        "spawn_y": 2976,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jackal",
+        "spawn_x": 3445,
+        "spawn_y": 2993,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jackal",
+        "spawn_x": 3446,
+        "spawn_y": 2992,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jackal",
+        "spawn_x": 3448,
+        "spawn_y": 2991,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jackal",
+        "spawn_x": 3448,
+        "spawn_y": 2994,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

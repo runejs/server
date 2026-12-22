@@ -1,0 +1,164 @@
+[
+    {
+        "npc": "rs:monkey:2301",
+        "spawn_x": 3400,
+        "spawn_y": 2918,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rug_merchant:3020",
+        "spawn_x": 3401,
+        "spawn_y": 2918,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:seddu",
+        "spawn_x": 3407,
+        "spawn_y": 2925,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:kazemde",
+        "spawn_x": 3414,
+        "spawn_y": 2906,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:nkuku",
+        "spawn_x": 3415,
+        "spawn_y": 2938,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ali_the_carter",
+        "spawn_x": 3421,
+        "spawn_y": 2914,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zahur",
+        "spawn_x": 3424,
+        "spawn_y": 2906,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shiratti_the_custodian",
+        "spawn_x": 3424,
+        "spawn_y": 2929,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:nardah_banker",
+        "spawn_x": 3425,
+        "spawn_y": 2889,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:nardah_banker",
+        "spawn_x": 3425,
+        "spawn_y": 2891,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:nardah_banker",
+        "spawn_x": 3425,
+        "spawn_y": 2893,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:nardah_banker",
+        "spawn_x": 3425,
+        "spawn_y": 2894,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:meskhenet",
+        "spawn_x": 3427,
+        "spawn_y": 2900,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rokuh",
+        "spawn_x": 3430,
+        "spawn_y": 2914,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:garai",
+        "spawn_x": 3436,
+        "spawn_y": 2901,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poltenip",
+        "spawn_x": 3438,
+        "spawn_y": 2914,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tarik",
+        "spawn_x": 3438,
+        "spawn_y": 2917,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:usi",
+        "spawn_x": 3439,
+        "spawn_y": 2891,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghaslor_the_elder",
+        "spawn_x": 3441,
+        "spawn_y": 2933,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:awusah_the_mayor",
+        "spawn_x": 3442,
+        "spawn_y": 2912,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:radat",
+        "spawn_x": 3442,
+        "spawn_y": 2920,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zahra",
+        "spawn_x": 3448,
+        "spawn_y": 2898,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:habibah",
+        "spawn_x": 3410,
+        "spawn_y": 2929,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]
