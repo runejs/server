@@ -14,7 +14,7 @@ const WAITING = [
     'rs:kelda_stout',
     'rs:rum',
     'rs:rum:8941',
-    // Answered elsewhere: the refusal in this plugin, Romeo and Juliet's
+    // Answered elsewhere: the oil, which nobody will drink, and Romeo and Juliet's
     'rs:blamish_oil',
     'rs:cadava_potion',
     // The cache's second set of cocktails, and its bottle of wine

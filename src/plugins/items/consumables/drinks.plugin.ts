@@ -1,13 +1,11 @@
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import { findItem, widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
-import { dialogue } from '@engine/world/actor/dialogue';
 import { FULL_RUN_ENERGY, type Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { animationIds } from '@engine/world/config/animation-ids';
 import { combatStateOf } from '@plugins/combat/core/combat-state';
 import { boostStat, drainCurrentStat, healStat } from '@plugins/combat/core/effects';
-import { Mood } from '@plugins/quests/mesanim';
 import * as data from '../../../../data/config/drinks.json';
 import { EAT_ATTACK_DELAY_TICKS, EAT_CLOCK_TICKS, type Eating, tell } from './eating.plugin';
 import type { StatChange } from './potions';
@@ -98,10 +96,6 @@ const drink: itemInteractionActionHandler = ({ player, itemId, itemSlot }) => {
     }
 };
 
-/** Heroes' Quest's oil for a fishing rod, which nobody drinks (Lost City 377, its mood; the OSRS wiki has the same words). */
-const refuse: itemInteractionActionHandler = ({ player }) =>
-    void dialogue([player], [player => [Mood.confused, "You know... I'd really rather not."]]);
-
 export default {
     pluginId: 'rs:drinks',
     hooks: [
@@ -111,14 +105,6 @@ export default {
             itemIds: Object.keys(drinks),
             options: 'drink',
             handler: drink,
-            cancelOtherActions: true,
-        },
-        {
-            type: 'item_interaction',
-            widgets: widgets.inventory,
-            itemIds: 'rs:blamish_oil',
-            options: 'drink',
-            handler: refuse,
             cancelOtherActions: true,
         },
     ],
