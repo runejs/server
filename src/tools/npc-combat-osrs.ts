@@ -245,7 +245,8 @@ const BLAMISH_SNAIL: CapturedNpc = {
 /**
  * A slayer monster's gaze or screech at a player without the item that protects them (LC 377 skill_slayer, #148): from
  * up to 5 tiles, flying as LC's player_projectile call has it, 32 high at the player.
- * UNVERIFIED (CB-4): the flight; LC marks every one TODO. A recording would settle it.
+ * UNVERIFIED (CB-4): the flight, which LC marks TODO each time, and the 5 tiles, which only LC has. A recording would
+ * settle both.
  */
 const gaze = (animation: number, travel: number, startHeight: number) =>
     ({
@@ -1319,7 +1320,8 @@ const BLOCK_WALK_NONE: Record<number, string> = {
     // chaoselemental (OSRS 2054)
     3200: 'Chaos Elemental',
     // An inference: the list names only the clan cup's copies of the Kings (clancup_dagcave_*_boss, OSRS 6496-6498),
-    // taken to fight as the Kings themselves do
+    // taken to do as the Kings themselves do. UNVERIFIED (MR-6): that other NPCs walk through the Kings, and through the
+    // Kalphite Queen below. A recording of an NPC on such a tile, or kept off it, would settle it
     2881: 'Dagannoth Supreme',
     2882: 'Dagannoth Prime',
     2883: 'Dagannoth Rex',

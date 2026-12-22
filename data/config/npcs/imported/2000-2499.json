@@ -8392,6 +8392,7 @@
         "drop_source": "OSRS wiki \"Khazard trooper\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 19; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:gnome_troop:2247": {
+        "___unverified": "UNVERIFIED (MR-17): the respawn, 30 ticks, is the OSRS wiki's of today. A video of 2005-07 of two kills would settle it.",
         "cache": {
             "name": "Gnome troop",
             "models": [2914, 2903, 2919],
@@ -8475,6 +8476,7 @@
         "drop_source": "OSRS wiki \"Gnome troop\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 3; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:gnome_troop:2248": {
+        "___unverified": "UNVERIFIED (MR-17): the respawn, 30 ticks, is the OSRS wiki's of today. A video of 2005-07 of two kills would settle it.",
         "cache": {
             "name": "Gnome troop",
             "models": [2914, 2903, 2919],
@@ -9161,6 +9163,7 @@
         }
     },
     "rs:abyssal_leech": {
+        "___unverified": "UNVERIFIED (MR-17): the respawn, 5 ticks, is the OSRS wiki's of today. A video of 2005-07 of two kills would settle it.",
         "cache": {
             "name": "Abyssal leech",
             "models": [7461],
@@ -9326,6 +9329,7 @@
         "drop_source": "OSRS wiki \"Abyssal leech\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 41; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its pouches left out: they drop by a rule and a rate of their own (abyss-pouch-drops.plugin.ts)"
     },
     "rs:abyssal_guardian": {
+        "___unverified": "UNVERIFIED (MR-17): the respawn, 5 ticks, is the OSRS wiki's of today. A video of 2005-07 of two kills would settle it.",
         "cache": {
             "name": "Abyssal guardian",
             "models": [7462],
@@ -9503,6 +9507,7 @@
         "drop_source": "OSRS wiki \"Abyssal guardian\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 59; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its pouches left out: they drop by a rule and a rate of their own (abyss-pouch-drops.plugin.ts)"
     },
     "rs:abyssal_walker": {
+        "___unverified": "UNVERIFIED (MR-17): the respawn, 5 ticks, is the OSRS wiki's of today. A video of 2005-07 of two kills would settle it.",
         "cache": {
             "name": "Abyssal walker",
             "models": [7464],

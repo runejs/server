@@ -500,6 +500,7 @@ const abyssalTeleport: combatHitActionHandler = ({ source, target }) => {
  * than striking ("18 times in 300 testing on OSRS", LC's note). It raises its arms (1529) with its attack sound, and the
  * spawn rises through its portal (333, at 92) on a free tile one or two from it that isn't the player's, sets upon the
  * player, and is gone after 100 ticks. Its next turn comes four ticks on.
+ * UNVERIFIED (MR-7): the odds, which rest on that note alone. A long recording of nechryaels would settle them.
  */
 const NECHRYAELS = keysOf('rs:nechryael');
 const SUMMON_CHANCE = 3 / 50;
