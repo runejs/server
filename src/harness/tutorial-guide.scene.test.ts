@@ -1,4 +1,5 @@
 import { newPlayerKit } from '@engine/config/config-handler';
+import { tutorialStep } from '@plugins/tutorial-island/progress';
 import { serverConfig } from '@server/game/game-server';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -19,7 +20,7 @@ const PROGRESS_BAR = 371;
 const boot = async (seed: number, tutorialOn: boolean, newPlayer: boolean) => {
     const scene = await Scene.create({ seed });
     serverConfig.newPlayerStart = tutorialOn ? 'tutorial' : 'demo';
-    // Where Lost City has him; the world's own spawns still have him in Lumbridge (cache-data's to move)
+    // Where the world has him: a scene leaves its spawns out
     await scene.spawnNpc('rs:runescape_guide', { x: 3094, y: 3107 }, 'SOUTH');
     scene.placePlayer(newPlayer ? { newPlayer: true } : { at: { x: 3222, y: 3218 } });
     const { player, time } = await scene.begin();
@@ -124,6 +125,43 @@ describe("Tutorial Island: the RuneScape Guide's house", () => {
 });
 
 describe('who Tutorial Island is for', () => {
+    it('leaves a character made at the demo start where they were, as they were, once new ones start on the island', async () => {
+        const { scene, player, time } = await boot(89, false, true);
+        const self = () => scene.world.findPlayer(scene.username)!;
+        const character = () => ({
+            at: [self().position.x, self().position.y],
+            held: self().inventory.items,
+            worn: self().equipment.items,
+            bank: self().bank.items.filter(Boolean),
+            exp: self().skills.values.map(({ exp }) => exp),
+        });
+        try {
+            self().interfaceState.closeAllSlots();
+            const { x, y } = newPlayerKit.position!;
+            await player.walkTo(x + 2, y);
+            await time.advance(6);
+            const before = structuredClone(character());
+            expect(before.at).not.toEqual([x, y]);
+            expect(before.bank.length).toBeGreaterThan(0);
+
+            serverConfig.newPlayerStart = 'tutorial';
+            await scene.relog(time);
+
+            expect(character()).toEqual(before);
+            expect(tutorialStep(self())).toBeUndefined();
+            const { interfaces } = await player.interfaces();
+            expect([interfaces.screen, interfaces.dialogue]).toEqual([null, null]);
+            expect(self().interfaceState.screenOverlayWidget).toBeNull();
+            expect(interfaces.tabs.filter(widget => widget !== -1).length).toBeGreaterThan(10);
+            // Nor does the island's limit on what is learnt hold for them
+            self().skills.addExp('fishing', 5000);
+            expect(self().skills.getLevelForExp(self().skills.fishing.exp)).toBeGreaterThan(3);
+        } finally {
+            await scene.destroy();
+            serverConfig.newPlayerStart = 'demo';
+        }
+    }, 240_000);
+
     it.each([
         ['leaves an older character alone when it is on', true, false],
         ['sends a new character where new-player.json says when it is off', false, true],

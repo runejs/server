@@ -71,8 +71,6 @@ describe('Tutorial Island, from start to end', () => {
     beforeAll(async () => {
         scene = await Scene.create({ seed: 110, leaveOutNpcSpawns: [] });
         serverConfig.newPlayerStart = 'tutorial';
-        // The world's own spawns still have him in Lumbridge
-        await scene.spawnNpc('rs:runescape_guide', { x: 3094, y: 3107 }, 'SOUTH');
         scene.placePlayer({ newPlayer: true });
         ({ player: client, time } = await scene.begin());
         island = new IslandPlayer(scene, client, time);
