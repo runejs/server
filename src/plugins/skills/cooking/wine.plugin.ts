@@ -49,7 +49,8 @@ const fermentBanked = (player: Player): number => {
         { key: wine.good, amount: good },
         { key: wine.bad, amount: jugs - good },
     ].filter(({ amount }) => amount > 0);
-    // A bank with no room for what the wine becomes keeps it fermenting, rather than lose it
+    // UNVERIFIED (CK-83b): a bank with no room for what the wine becomes keeps it fermenting, rather than lose it. Our own
+    // choice; no source says what the game did. A player's account or a video would settle it
     const newSlots = outcome.filter(({ key }) => !bank.has(key)).length;
     if (newSlots > bank.getOpenSlotCount() + 1) {
         return 0;
