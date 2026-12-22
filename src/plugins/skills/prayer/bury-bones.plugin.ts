@@ -12,6 +12,9 @@ import { schedule } from '@engine/world/task';
  * bone gone and the Prayer XP given; the next tick "You bury the bones.", the same words for every bone. One bury every
  * two ticks at most. Which tick the bone leaves the inventory (OSRS the click's, LC 377 the next) is a needs-source row.
  * Every item with a `prayerBuryXp` buries; its XP is the checklist's (PR-6).
+ *
+ * UNVERIFIED (CB-13): that tick is OSRS's, the click's own; Lost City 377 has the next. A 2005-07 video would settle
+ * it.
  */
 const BURY_TICKS = 2;
 const lastBury = new WeakMap<Player, number>();

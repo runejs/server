@@ -1,5 +1,6 @@
 {
-    "___animations": "Animations for magical_staff, spear, hammer are starting points from data/EQUIPMENT.md, not watched on a player.",
+    "___animations": "Animations for magical_staff, hammer are starting points from data/EQUIPMENT.md, not watched on a player. The leaf-bladed spear is recorded (OSRS 90): stab 428, its other style 429, block 430; the slash is every other spear's, 440.",
+    "___tradable": "The leaf-bladed spear could be traded until 22 January 2007 (OSRS wiki, its changes).",
     "rs:black_mask": {
         "examine": "An inert-seeming cave horror mask.",
         "tradable": true,
@@ -1119,7 +1120,12 @@
             }
         },
         "metadata": {
-            "wikiId": "Broad_arrows"
+            "wikiId": "Broad_arrows",
+            "projectile": {
+                "launch": 325,
+                "travel": 326
+            },
+            "___projectile": "Recorded, OSRS 1768 (r227): launch 325 at height 96 with the bow's 426. The travel graphic is the cache's own beside it"
         },
         "cache": {
             "name": "Broad arrows",
@@ -1169,7 +1175,7 @@
     },
     "rs:leaf_bladed_spear": {
         "examine": "A spear with a leaf-shaped point.",
-        "tradable": false,
+        "tradable": true,
         "weight": 2.267,
         "equippable": true,
         "groups": [
@@ -1212,11 +1218,11 @@
                 "style": "spear",
                 "animations": {
                     "attack": {
-                        "stab": 2080,
-                        "slash": 2081,
-                        "crush": 2082
+                        "stab": 428,
+                        "slash": 440,
+                        "crush": 429
                     },
-                    "block": 2079,
+                    "block": 430,
                     "stand": 813
                 }
             }

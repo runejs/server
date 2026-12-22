@@ -1,0 +1,114 @@
+[
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2561,
+        "spawn_y": 3020,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2567,
+        "spawn_y": 3047,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre:115",
+        "spawn_x": 2571,
+        "spawn_y": 3027,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unicorn",
+        "spawn_x": 2571,
+        "spawn_y": 3058,
+        "movement_radius": 17,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre:115",
+        "spawn_x": 2572,
+        "spawn_y": 3031,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre:115",
+        "spawn_x": 2575,
+        "spawn_y": 3024,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:toban",
+        "spawn_x": 2576,
+        "spawn_y": 3027,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gorad",
+        "spawn_x": 2577,
+        "spawn_y": 3022,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre:115",
+        "spawn_x": 2578,
+        "spawn_y": 3031,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unicorn",
+        "spawn_x": 2579,
+        "spawn_y": 3066,
+        "movement_radius": 17,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf",
+        "spawn_x": 2596,
+        "spawn_y": 3056,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf",
+        "spawn_x": 2600,
+        "spawn_y": 3062,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shipyard_worker:39",
+        "spawn_x": 2604,
+        "spawn_y": 3058,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf",
+        "spawn_x": 2605,
+        "spawn_y": 3057,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_bear",
+        "spawn_x": 2606,
+        "spawn_y": 3008,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dwarf",
+        "spawn_x": 2608,
+        "spawn_y": 3061,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    }
+]

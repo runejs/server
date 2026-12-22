@@ -1,7 +1,11 @@
 import { type NpcPresetConfiguration, type NpcServerConfig } from '@engine/config/npc-config';
 import _ from 'lodash';
 
-type Raw = NpcServerConfig & { variations?: ({ suffix: string | number } & NpcServerConfig)[] };
+type Raw = NpcServerConfig & {
+    variations?: ({ suffix: string | number } & NpcServerConfig)[];
+    /** What the NPC rightly has none of, by the check's name for it, and why (no drops, no block on its skeleton). */
+    ___nothing?: Record<string, string>;
+};
 
 /**
  * Whose word a value in an NPC's config is, read from the files as they are written: the NPC's own, the NPC's it is a
@@ -42,6 +46,14 @@ export class Origins {
             }
         }
         return undefined;
+    }
+
+    /** Why the NPC rightly has no such value, where its config says so. */
+    public nothing(key: string, field: string): string | undefined {
+        return this.layers
+            .get(key)
+            ?.map(({ raw }) => raw.___nothing?.[field])
+            .find(reason => reason);
     }
 
     private add(key: string, ...layers: { whose: string; raw: Raw }[]): void {

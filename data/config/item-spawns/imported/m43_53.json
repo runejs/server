@@ -1,0 +1,28 @@
+[
+    {
+        "item": "rs:bucket",
+        "spawn_x": 2766,
+        "spawn_y": 3441,
+        "respawn": 100
+    },
+    {
+        "item": "rs:insect_repellent",
+        "spawn_x": 2807,
+        "spawn_y": 3450,
+        "respawn": 100
+    },
+    {
+        "item": "rs:wine",
+        "spawn_x": 2806,
+        "spawn_y": 3449,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:pie_dish",
+        "spawn_x": 2813,
+        "spawn_y": 3449,
+        "spawn_level": 1,
+        "respawn": 100
+    }
+]

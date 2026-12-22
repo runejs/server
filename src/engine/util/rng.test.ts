@@ -1,8 +1,15 @@
-import { SeededRandomSource, random, randomBetween, rollBetween, seedRandom, streamOf, unseedRandom } from './rng';
+import { SeededRandomSource, random, randomBetween, rollAlways, rollBetween, seedRandom, streamOf, unseedRandom } from './rng';
 
 describe('rng', () => {
     afterEach(() => {
         unseedRandom();
+    });
+
+    it('rolls the same every time once told to, until seeded again', () => {
+        rollAlways(0.5);
+        expect([random(), random(), randomBetween(0, 4)]).toEqual([0.5, 0.5, 2]);
+        seedRandom(1);
+        expect(random()).not.toBe(0.5);
     });
 
     describe('SeededRandomSource', () => {

@@ -10,7 +10,7 @@ import { giveOrDrop } from '@plugins/items/give-or-drop';
 const SPADE = gameId('rs:spade');
 const RAKE = gameId('rs:rake');
 
-/** The crates of rotten tomatoes: the Duel Arena's is Fadli's shop, those by the pillories one of their own (377's misc_locs.rs2). */
+/** The Duel Arena's crate of rotten tomatoes is Fadli's shop (377's misc_locs.rs2); those by the pillories are pelters-crate.plugin.ts's. */
 const buyTomatoes =
     (shop: string): objectInteractionActionHandler =>
     ({ player }) =>
@@ -93,14 +93,6 @@ const plugin: ContentPlugin = {
             walkTo: true,
             scriptArriveDelay: true,
             handler: buyTomatoes('rs:duel_rotten_fruit'),
-        },
-        {
-            type: 'object_interaction',
-            objectIds: 'rs:object/6839',
-            options: 'buy',
-            walkTo: true,
-            scriptArriveDelay: true,
-            handler: buyTomatoes('rs:pelters_veg_stall'),
         },
         { type: 'object_interaction', objectIds: 'rs:object/10375', options: 'take', walkTo: true, handler: takeTools },
         { type: 'object_interaction', objectIds: 'rs:object/9662', options: 'take', walkTo: true, handler: takeSpade },

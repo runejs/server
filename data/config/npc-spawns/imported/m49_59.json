@@ -1,0 +1,51 @@
+[
+    {
+        "npc": "rs:moss_giant",
+        "spawn_x": 3139,
+        "spawn_y": 3818,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:moss_giant",
+        "spawn_x": 3140,
+        "spawn_y": 3805,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:moss_giant",
+        "spawn_x": 3141,
+        "spawn_y": 3826,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 3143,
+        "spawn_y": 3802,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 3145,
+        "spawn_y": 3779,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 3179,
+        "spawn_y": 3786,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:red_dragon",
+        "spawn_x": 3190,
+        "spawn_y": 3834,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    }
+]

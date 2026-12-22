@@ -1,0 +1,289 @@
+[
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2694,
+        "spawn_y": 9104,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey_zombie",
+        "spawn_x": 2694,
+        "spawn_y": 9115,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2694,
+        "spawn_y": 9138,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey_zombie",
+        "spawn_x": 2697,
+        "spawn_y": 9130,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2698,
+        "spawn_y": 9127,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey_zombie",
+        "spawn_x": 2698,
+        "spawn_y": 9145,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey_zombie",
+        "spawn_x": 2702,
+        "spawn_y": 9093,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2704,
+        "spawn_y": 9104,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:1471",
+        "spawn_x": 2704,
+        "spawn_y": 9109,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:1471",
+        "spawn_x": 2707,
+        "spawn_y": 9112,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:1471",
+        "spawn_x": 2708,
+        "spawn_y": 9103,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:1471",
+        "spawn_x": 2710,
+        "spawn_y": 9135,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:1471",
+        "spawn_x": 2711,
+        "spawn_y": 9109,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:1471",
+        "spawn_x": 2711,
+        "spawn_y": 9130,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2711,
+        "spawn_y": 9137,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2712,
+        "spawn_y": 9108,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey_zombie",
+        "spawn_x": 2714,
+        "spawn_y": 9095,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:1471",
+        "spawn_x": 2714,
+        "spawn_y": 9135,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:1471",
+        "spawn_x": 2715,
+        "spawn_y": 9132,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2716,
+        "spawn_y": 9096,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2716,
+        "spawn_y": 9146,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey_zombie",
+        "spawn_x": 2719,
+        "spawn_y": 9147,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey_zombie",
+        "spawn_x": 2726,
+        "spawn_y": 9107,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey_zombie",
+        "spawn_x": 2728,
+        "spawn_y": 9097,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2729,
+        "spawn_y": 9118,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2732,
+        "spawn_y": 9130,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:1471",
+        "spawn_x": 2735,
+        "spawn_y": 9119,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:1471",
+        "spawn_x": 2736,
+        "spawn_y": 9121,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:1471",
+        "spawn_x": 2738,
+        "spawn_y": 9124,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:1471",
+        "spawn_x": 2740,
+        "spawn_y": 9120,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey_zombie",
+        "spawn_x": 2740,
+        "spawn_y": 9138,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:1471",
+        "spawn_x": 2741,
+        "spawn_y": 9103,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2741,
+        "spawn_y": 9122,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:1471",
+        "spawn_x": 2741,
+        "spawn_y": 9124,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey_zombie",
+        "spawn_x": 2742,
+        "spawn_y": 9146,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:1471",
+        "spawn_x": 2743,
+        "spawn_y": 9105,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2743,
+        "spawn_y": 9107,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:1471",
+        "spawn_x": 2744,
+        "spawn_y": 9100,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:1471",
+        "spawn_x": 2745,
+        "spawn_y": 9102,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2748,
+        "spawn_y": 9100,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider:1473",
+        "spawn_x": 2748,
+        "spawn_y": 9143,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

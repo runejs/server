@@ -1,0 +1,16 @@
+[
+    {
+        "npc": "rs:temple_guardian",
+        "spawn_x": 3405,
+        "spawn_y": 9902,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:drezel:1049",
+        "spawn_x": 3440,
+        "spawn_y": 9895,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

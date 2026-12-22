@@ -1,0 +1,103 @@
+[
+    {
+        "item": "rs:coins",
+        "amount": 2,
+        "spawn_x": 2765,
+        "spawn_y": 3198,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 5,
+        "spawn_x": 2767,
+        "spawn_y": 3197,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 2,
+        "spawn_x": 2767,
+        "spawn_y": 3199,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 4,
+        "spawn_x": 2768,
+        "spawn_y": 3198,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 5,
+        "spawn_x": 2772,
+        "spawn_y": 3197,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bucket_of_water",
+        "spawn_x": 2790,
+        "spawn_y": 3199,
+        "respawn": 100
+    },
+    {
+        "item": "rs:beer_glass",
+        "spawn_x": 2794,
+        "spawn_y": 3165,
+        "respawn": 100
+    },
+    {
+        "item": "rs:beer_glass",
+        "spawn_x": 2795,
+        "spawn_y": 3160,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_axe",
+        "spawn_x": 2795,
+        "spawn_y": 3161,
+        "respawn": 100
+    },
+    {
+        "item": "rs:beer_glass",
+        "spawn_x": 2795,
+        "spawn_y": 3165,
+        "respawn": 100
+    },
+    {
+        "item": "rs:beer",
+        "spawn_x": 2796,
+        "spawn_y": 3165,
+        "respawn": 100
+    },
+    {
+        "item": "rs:beer_glass",
+        "spawn_x": 2798,
+        "spawn_y": 3156,
+        "respawn": 100
+    },
+    {
+        "item": "rs:beer_glass",
+        "spawn_x": 2798,
+        "spawn_y": 3160,
+        "respawn": 100
+    },
+    {
+        "item": "rs:beer_glass",
+        "spawn_x": 2798,
+        "spawn_y": 3161,
+        "respawn": 100
+    },
+    {
+        "item": "rs:beer_glass",
+        "spawn_x": 2799,
+        "spawn_y": 3155,
+        "respawn": 100
+    },
+    {
+        "item": "rs:beer",
+        "spawn_x": 2799,
+        "spawn_y": 3156,
+        "respawn": 100
+    }
+]

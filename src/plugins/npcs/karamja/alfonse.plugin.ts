@@ -22,6 +22,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
                 [player => [Mood.neutral, `Yes please.`], execute(() => (shop = true))],
                 `No thank you.`,
                 [player => [Mood.neutral, `No thank you.`]],
+                // UNVERIFIED (MT-1): no source has a face for the karambwan talk; it is neutral. A recording would settle it.
                 `Where do you get your Karambwan from?`,
                 [
                     player => [Mood.neutral, `Where do you get your Karambwan from?`],
@@ -54,5 +55,15 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
 
 export default {
     pluginId: 'rs:alfonse_the_waiter',
-    hooks: [{ type: 'npc_interaction', npcs: 'rs:alfonse_the_waiter', options: 'talk-to', walkTo: true, handler: talk }],
+    hooks: [
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:alfonse_the_waiter',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talk,
+        },
+    ],
 };

@@ -1,0 +1,163 @@
+[
+    {
+        "npc": "rs:jackal",
+        "spawn_x": 3212,
+        "spawn_y": 2863,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jackal",
+        "spawn_x": 3213,
+        "spawn_y": 2866,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vulture:3675",
+        "spawn_x": 3215,
+        "spawn_y": 2841,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jackal",
+        "spawn_x": 3215,
+        "spawn_y": 2863,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jackal",
+        "spawn_x": 3216,
+        "spawn_y": 2865,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jackal",
+        "spawn_x": 3216,
+        "spawn_y": 2868,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vulture:3675",
+        "spawn_x": 3217,
+        "spawn_y": 2845,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jackal",
+        "spawn_x": 3218,
+        "spawn_y": 2831,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jackal",
+        "spawn_x": 3220,
+        "spawn_y": 2830,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jackal",
+        "spawn_x": 3220,
+        "spawn_y": 2833,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vulture:3675",
+        "spawn_x": 3220,
+        "spawn_y": 2841,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jackal",
+        "spawn_x": 3221,
+        "spawn_y": 2831,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jackal",
+        "spawn_x": 3238,
+        "spawn_y": 2845,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jackal",
+        "spawn_x": 3240,
+        "spawn_y": 2845,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jackal",
+        "spawn_x": 3241,
+        "spawn_y": 2843,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jackal",
+        "spawn_x": 3241,
+        "spawn_y": 2847,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crocodile",
+        "spawn_x": 3258,
+        "spawn_y": 2868,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crocodile",
+        "spawn_x": 3259,
+        "spawn_y": 2823,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crocodile",
+        "spawn_x": 3259,
+        "spawn_y": 2845,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crocodile",
+        "spawn_x": 3260,
+        "spawn_y": 2830,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crocodile",
+        "spawn_x": 3260,
+        "spawn_y": 2859,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crocodile",
+        "spawn_x": 3261,
+        "spawn_y": 2819,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crocodile",
+        "spawn_x": 3261,
+        "spawn_y": 2851,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

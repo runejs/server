@@ -1,0 +1,16 @@
+[
+    {
+        "npc": "rs:goblin_cook:3414",
+        "spawn_x": 2980,
+        "spawn_y": 9871,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_cook",
+        "spawn_x": 2982,
+        "spawn_y": 9909,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

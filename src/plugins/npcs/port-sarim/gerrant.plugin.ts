@@ -29,5 +29,5 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
 
 export default {
     pluginId: 'rs:gerrant',
-    hooks: [{ type: 'npc_interaction', npcs: 'rs:gerrant', options: 'talk-to', walkTo: true, handler: talk }],
+    hooks: [{ type: 'npc_interaction', npcs: 'rs:gerrant', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talk }],
 };

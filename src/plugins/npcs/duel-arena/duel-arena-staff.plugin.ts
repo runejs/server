@@ -15,12 +15,11 @@ import { Mood } from '@plugins/quests/mesanim';
  * - The nurses and Jaraah (Transcript:A'abla 11236716, Jaraah 11236701 = heal.rs2, jaraah.rs2): a heal of a fifth of
  *   the player's hitpoints plus two (OSRS's rule; Lost City's fixed 12 is the same rule at 50), with the pickpocket
  *   animation (881), the heal sound and "You feel a little better.", by talk or by the Heal option; a player at full
- *   hitpoints "looks healthy". The nurses' "Hi. How can I help?" is the transcript's (Lost City: "...help you?";
- *   unsourced, marked).
+ *   hitpoints "looks healthy". The nurses' "Hi. How can I help?" is the transcript's (Lost City: "...help you?").
  * - Mubariz (Transcript:Mubariz 11236735): his stake answer is 2009scape's older text, "offer items as a stake" with no
  *   platinum or tax (platinum is not in the 435 cache), and his duels still go by a "Duel-with option" (NS-47).
  * - Fadli (Transcript:Fadli 11310143): 2009scape's four choices (the collection box is 2015's), "I should be winning
- *   duels in an arena! I'm the best warrior in Al Kharid!" (unsourced, marked), and his rotten fruit with no members'
+ *   duels in an arena! I'm the best warrior in Al Kharid!", and his rotten fruit with no members'
  *   gate (NS-48). His Bank and Buy options are the bank's and fadli.plugin's.
  */
 const PICKPOCKET = 881;
@@ -49,6 +48,7 @@ const nurse: npcInteractionActionHandler = async ({ player, npc }) => {
         [player, { npc, key: 'healer' }],
         [
             player => [Mood.neutral, `Hi!`],
+            // UNVERIFIED (NS-46): OSRS's words; Lost City has "...help you?". A 2006 screenshot of the nurse would settle it.
             healer => [Mood.neutral, `Hi. How can I help?`],
             options => [
                 `Can you heal me?`,
@@ -193,6 +193,8 @@ const fadli: npcInteractionActionHandler = async ({ player, npc }) => {
                         `You can store your stuff here if you want. You can dump anything you don't want to carry whilst you're fighting duels and then pick it up again on the way out.`,
                     ],
                     fadli => [Mood.neutral, `To be honest I'm wasted here.`],
+                    // UNVERIFIED (NS-48): in OSRS's later transcript, Lost City and 2009scape, not in OSRS's of 2020. A 2006-07
+                    // screenshot would settle it.
                     fadli => [Mood.neutral, `I should be winning duels in an arena! I'm the best warrior in Al Kharid!`],
                     player => [Mood.neutral, `Easy, tiger!`],
                 ],
@@ -234,10 +236,18 @@ const healOption: npcInteractionActionHandler = async ({ player, npc }) => {
 export default {
     pluginId: 'rs:duel_arena_staff',
     hooks: [
-        { type: 'npc_interaction', npcs: ['rs:a_abla', 'rs:sabreen'], options: 'talk-to', walkTo: true, handler: nurse },
-        { type: 'npc_interaction', npcs: 'rs:jaraah', options: 'talk-to', walkTo: true, handler: jaraah },
+        {
+            type: 'npc_interaction',
+            npcs: ['rs:a_abla', 'rs:sabreen'],
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: nurse,
+        },
+        { type: 'npc_interaction', npcs: 'rs:jaraah', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: jaraah },
         { type: 'npc_interaction', npcs: ['rs:a_abla', 'rs:sabreen', 'rs:jaraah'], options: 'heal', walkTo: true, handler: healOption },
-        { type: 'npc_interaction', npcs: 'rs:mubariz', options: 'talk-to', walkTo: true, handler: mubariz },
-        { type: 'npc_interaction', npcs: 'rs:fadli', options: 'talk-to', walkTo: true, handler: fadli },
+        { type: 'npc_interaction', npcs: 'rs:mubariz', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: mubariz },
+        { type: 'npc_interaction', npcs: 'rs:fadli', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: fadli },
     ],
 };

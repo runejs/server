@@ -1,0 +1,124 @@
+{
+    "___source": "What a level opens, told in a box after the level-up's own. Slayer: \"You can now kill ...!\" with the monster's picture. The OSRS wiki's Transcript:Slayer still has the line for 15 to 37, 42 to 52 and 57 (Jagex reworded the others); Lost City 377 has it for all but 22, 33, 42, 57, 58 and 90. UNVERIFIED (SL-9): 58 and 90, whose pictures the 435 cache has beside the others, and the capitals of 7, 10 and 60, which Lost City writes small. UNVERIFIED (SL-10): the words at 99 are OSRS's. A 2006 video of a level would settle one.",
+    "slayer": {
+        "5": {
+            "item": "rs:crawling_hand",
+            "text": "You can now kill <col=000080>Crawling Hands</col>!"
+        },
+        "7": {
+            "item": "rs:swamp_cave_bug",
+            "text": "You can now kill <col=000080>Cave Bugs</col>!"
+        },
+        "10": {
+            "item": "rs:cave_crawler",
+            "text": "You can now kill <col=000080>Cave Crawlers</col>!"
+        },
+        "15": {
+            "item": "rs:banshee",
+            "text": "You can now kill <col=000080>Banshees</col>!"
+        },
+        "17": {
+            "item": "rs:swamp_cave_slime",
+            "text": "You can now kill <col=000080>Cave Slimes</col>!"
+        },
+        "20": {
+            "item": "rs:rockslug",
+            "text": "You can now kill <col=000080>Rockslugs</col>!"
+        },
+        "22": {
+            "item": "rs:desert_lizard",
+            "text": "You can now kill <col=000080>Desert Lizards</col>!"
+        },
+        "25": {
+            "item": "rs:cockatrice",
+            "text": "You can now kill <col=000080>Cockatrice</col>!"
+        },
+        "30": {
+            "item": "rs:pyrefiend",
+            "text": "You can now kill <col=000080>Pyrefiends</col>!"
+        },
+        "32": {
+            "item": "rs:mogre",
+            "text": "You can now kill <col=000080>Mogres</col>!"
+        },
+        "33": {
+            "item": "rs:swarm",
+            "text": "You can now kill <col=000080>Harpie Bug Swarms</col>!"
+        },
+        "35": {
+            "item": "rs:swamp_wallbeast",
+            "text": "You can now kill <col=000080>Wall Beasts</col>!"
+        },
+        "37": {
+            "item": "rs:killerwatt",
+            "text": "You can now kill <col=000080>Killerwatts</col>!"
+        },
+        "40": {
+            "item": "rs:basilisk",
+            "text": "You can now kill <col=000080>Basilisks</col>!"
+        },
+        "42": {
+            "item": "rs:fever_spider",
+            "text": "You can now kill <col=000080>Fever Spiders</col>!"
+        },
+        "45": {
+            "item": "rs:infernal_mage",
+            "text": "You can now kill <col=000080>Infernal Mages</col>!"
+        },
+        "50": {
+            "item": "rs:bloodveld",
+            "text": "You can now kill <col=000080>Bloodvelds</col>!"
+        },
+        "52": {
+            "item": "rs:jelly",
+            "text": "You can now kill <col=000080>Jellies</col>!"
+        },
+        "55": {
+            "item": "rs:turoth",
+            "text": "You can now kill <col=000080>Turoths</col>!"
+        },
+        "57": {
+            "item": "rs:mutated_zygomite",
+            "text": "You can now kill <col=000080>Mutated Zygomites</col>!"
+        },
+        "58": {
+            "item": "rs:cave_horror",
+            "text": "You can now kill <col=000080>Cave Horrors</col>!"
+        },
+        "60": {
+            "item": "rs:aberrant_specter",
+            "text": "You can now kill <col=000080>Aberrant Specters</col>!"
+        },
+        "65": {
+            "item": "rs:dust_devil",
+            "text": "You can now kill <col=000080>Dust Devils</col>!"
+        },
+        "70": {
+            "item": "rs:kurask",
+            "text": "You can now kill <col=000080>Kurasks</col>!"
+        },
+        "72": {
+            "item": "rs:skeletal_wyvern",
+            "text": "You can now kill <col=000080>Skeletal Wyverns</col>!"
+        },
+        "75": {
+            "item": "rs:gargoyle",
+            "text": "You can now kill <col=000080>Gargoyles</col>!"
+        },
+        "80": {
+            "item": "rs:nechryael",
+            "text": "You can now kill <col=000080>Nechryael</col>!"
+        },
+        "85": {
+            "item": "rs:abyssal_demon",
+            "text": "You can now kill <col=000080>Abyssal Demons</col>!"
+        },
+        "90": {
+            "item": "rs:dark_beast",
+            "text": "You can now kill <col=000080>Dark Beasts</col>!"
+        },
+        "99": {
+            "text": "Congratulations! You are now a master of Slayer! Why not visit the Slayer Master in Shilo Village to get something special that is only available to true masters of the Slayer skill!"
+        }
+    }
+}

@@ -9,6 +9,15 @@ import type { Subscription } from 'rxjs';
 
 export type ShopStock = { itemKey: string; amount: number; restock?: number }[];
 
+/** What a shop deals in, if not coins: the item, and what its messages call one of them and more. */
+export interface ShopCurrency {
+    item: string;
+    one: string;
+    many: string;
+}
+
+const COINS: ShopCurrency = { item: 'rs:coins', one: 'coin', many: 'coins' };
+
 export class Shop {
     public readonly key: string;
     public readonly originalStock: ShopStock;
@@ -31,6 +40,7 @@ export class Shop {
         sellRate: number,
         buyRate: number,
         modifier: number,
+        public readonly currency: ShopCurrency = COINS,
     ) {
         this.key = key;
         this.name = name;
@@ -72,6 +82,11 @@ export class Shop {
     /** How far each unit off the base stock moves the price, in thousandths of the value. */
     public get delta(): number {
         return Math.round(this.rateModifier * 1000);
+    }
+
+    /** A sum in the shop's currency, in words: '1 coin', '30 coins'. */
+    public inWords(sum: number): string {
+        return `${sum} ${sum === 1 ? this.currency.one : this.currency.many}`;
     }
 
     /** The shop's base count of an item, or -1 when it is not on its base list. */
@@ -152,7 +167,8 @@ export class Shop {
         return this.originalStock.some(stockedItem => stockedItem.itemKey === itemKey);
     }
 
-    public open(player: Player): void {
+    /** Opens the shop on the player's screen, under its own name or the one it goes by at the counter it is opened from. */
+    public open(player: Player, title: string = this.name): void {
         player.metadata.lastOpenedShopKey = this.key;
         player.metadata.shopCloseListener = player.interfaceState.closed.subscribe((whatClosed: WidgetClosedEvent) => {
             if (whatClosed && whatClosed.widget && whatClosed.widget.widgetId === widgets.shop.widgetId) {
@@ -160,7 +176,7 @@ export class Shop {
             }
         });
 
-        player.outgoingPackets.updateWidgetString(widgets.shop.widgetId, widgets.shop.title, this.name);
+        player.outgoingPackets.updateWidgetString(widgets.shop.widgetId, widgets.shop.title, title);
         player.outgoingPackets.sendUpdateAllWidgetItems(widgets.shop, this.container);
         player.outgoingPackets.sendUpdateAllWidgetItems(widgets.shopPlayerInventory, player.inventory);
 
@@ -200,6 +216,8 @@ export interface ShopConfiguration {
     shop_sell_rate?: number;
     shop_buy_rate?: number;
     rate_modifier?: number;
+    /** Coins unless given. */
+    currency?: ShopCurrency;
     stock: ShopStock;
 }
 
@@ -220,6 +238,7 @@ export function shopFactory(key: string, config: ShopConfiguration): Shop {
         config.shop_sell_rate ?? 1.0,
         config.shop_buy_rate ?? 0.65,
         shopDelta(key, config),
+        config.currency,
     );
 }
 

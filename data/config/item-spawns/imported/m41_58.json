@@ -1,0 +1,52 @@
+[
+    {
+        "item": "rs:scorpion_cage:461",
+        "amount": 2,
+        "spawn_x": 2671,
+        "spawn_y": 3737,
+        "respawn": 100
+    },
+    {
+        "item": "rs:iron_pickaxe",
+        "spawn_x": 2672,
+        "spawn_y": 3728,
+        "respawn": 100
+    },
+    {
+        "item": "rs:scorpion_cage:461",
+        "amount": 2,
+        "spawn_x": 2672,
+        "spawn_y": 3738,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2675,
+        "spawn_y": 3719,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_axe",
+        "spawn_x": 2678,
+        "spawn_y": 3731,
+        "respawn": 100
+    },
+    {
+        "item": "rs:sapphire",
+        "spawn_x": 2679,
+        "spawn_y": 3740,
+        "respawn": 1000
+    },
+    {
+        "item": "rs:knife",
+        "spawn_x": 2681,
+        "spawn_y": 3717,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2682,
+        "spawn_y": 3729,
+        "respawn": 100
+    }
+]

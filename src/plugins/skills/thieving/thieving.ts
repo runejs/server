@@ -8,8 +8,8 @@ import { inCombat } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { npcAttacksOf } from '@plugins/combat/core/npc-attacks';
 import { npcSoundsOf } from '@plugins/combat/core/sounds';
-import * as data from '../../../../data/config/thieving.json';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import * as data from '../../../../data/config/thieving.json';
 
 /**
  * Thieving's shared parts (data/config/thieving.json, from Lost City 377's 2004 scripts): whose pockets there are,
@@ -17,7 +17,10 @@ import { giveOrDrop } from '@plugins/items/give-or-drop';
  * reward and keeps its own way of being caught.
  */
 
-export type Pocket = (typeof data.pickpocket)[number];
+export type Pocket = (typeof data.pickpocket)[number] & {
+    /** What its loot is rolled out of when it holds one thing of many (seeds), rather than each row by itself. */
+    oneOf?: number;
+};
 export type Loot = { item: string; min: number; max: number; weight: number; message?: string };
 
 export const Seq = { PICKPOCKET: 881, STEAL: 832, SEARCH_CHEST: 537, OPEN_CHEST: 536 };
@@ -71,7 +74,14 @@ export const rollOne = (loot: Loot[], total: number): Loot | null => {
 
 /** A picked pocket: its loot, the animation, the XP and the message. */
 export const robPocket = (player: Player, pocket: Pocket): void => {
-    rollEach(player, pocket.loot);
+    if (pocket.oneOf) {
+        const found = rollOne(pocket.loot, pocket.oneOf);
+        if (found) {
+            giveOrDrop(player, { itemId: gameId(found.item), amount: randomBetween(found.min, found.max) });
+        }
+    } else {
+        rollEach(player, pocket.loot);
+    }
     player.playAnimation(Seq.PICKPOCKET);
     player.skills.addExp('thieving', pocket.xp);
     player.playSound(ThievingSound.PICK);
@@ -85,6 +95,12 @@ const stunnedUntil = new WeakMap<Player, number>();
 
 /** Whether the player is still seeing birds. */
 export const isStunned = (player: Player): boolean => (stunnedUntil.get(player) ?? Number.NEGATIVE_INFINITY) > player.tickQueue.currentTick;
+
+/** Holds the player where they are, seeing birds, for a stun's ticks. */
+export const holdStunned = (player: Player, ticks: number): void => {
+    stunnedUntil.set(player, player.tickQueue.currentTick + ticks);
+    void player.delayManager.applyDelay(ticks);
+};
 
 /**
  * Caught: the NPC rounds on the thief, the birds go round, the hit lands and the player can do nothing for the
@@ -119,8 +135,7 @@ export const stun = async (
     await wait(1);
     dealDamage(player, { damage: pocket.stunDamage });
     player.sendMessage("You've been stunned!");
-    stunnedUntil.set(player, player.tickQueue.currentTick + pocket.stunTicks);
-    player.delayManager.applyDelay(pocket.stunTicks);
+    holdStunned(player, pocket.stunTicks);
 };
 
 /** A message box, as 2004Scape's ~mesbox. */

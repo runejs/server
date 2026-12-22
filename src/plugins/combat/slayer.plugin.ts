@@ -1,17 +1,21 @@
 import type { combatHitActionHandler } from '@engine/action/pipe/combat-hit.action';
 import type { combatModifierActionHandler } from '@engine/action/pipe/combat-modifier.action';
+import type { itemOnItemActionHandler } from '@engine/action/pipe/item-on-item.action';
 import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.action';
 import type { npcAttackActionHandler } from '@engine/action/pipe/npc-attack.action';
 import type { npcDefeatActionHandler } from '@engine/action/pipe/npc-defeat.action';
 import { findItem } from '@engine/config/config-handler';
 import type { ContentPlugin, PluginHook } from '@engine/plugins/plugin.types';
-import { random } from '@engine/util/rng';
+import { random, randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { QueueType } from '@engine/world/actor/tick-queue';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
+import type { Item } from '@engine/world/items/item';
 import type { Position } from '@engine/world/position';
+import { takeOne } from '@plugins/items/take-one';
 import table from '../../../data/config/slayer.json';
 import { setAttackRule } from './core/attack-rules';
 import { combatStateOf, hitpointsOf, isDying, setHitpoints } from './core/combat-state';
@@ -22,6 +26,7 @@ import { npcAttacksOf, setNpcAttackRule } from './core/npc-attacks';
 import { npcDetailsOf } from './core/npc-details';
 import { poison } from './core/poison';
 import { fireProjectile, flightDistance } from './core/projectiles';
+import { distanceToFootprint } from './core/reach';
 import { npcSoundsOf, playFightSound } from './core/sounds';
 import { freeTileAround } from './core/squares';
 import { turnOn } from './core/turn-on';
@@ -136,6 +141,9 @@ export const leafBladed: combatModifierActionHandler = ({ attacker, defender, co
  * A harpie bug swarm is harmed only by a player wearing a lit bug lantern, whatever they strike with (the OSRS wiki;
  * plans/server/review/combat-slayer-monsters.md SM-HARP-2): without it every blow does nothing. No message for such a
  * blow is recorded (a needs-source row), so none is sent; lighting the lantern is NS-19.
+ *
+ * UNVERIFIED (NS-18): that such a blow is silent is 2009scape's. A 2006 video of one struck without the lantern lit
+ * would settle it.
  */
 const HARPIE_SWARMS = keysOf('rs:harpie_bug_swarm');
 export const lanternLit: combatModifierActionHandler = ({ attacker, defender, multipliers }) => {
@@ -172,11 +180,17 @@ const slimePoisons: combatHitActionHandler = ({ source, target }) => {
  *   config's death_ticks.
  * - Rockslug, a bag of salt at 4 or fewer: the player sprinkles (1574) with the salt over them (327, at 92) and
  *   sprinkle_salt (2719).
- * - Lizards, the ice cooler (LC's slayer_icy_water) at 4 or fewer: the player throws (2779) and the water splashes on
- *   the lizard (456), with slayer_throwbucket (2716).
+ * - Zygomites, fungicide: the line and zygo_spray (1967), and the death a tick after (recorded three times on OSRS's
+ *   ancient ones, 86, which spray themselves); by hand the player pumps (3331, by its name). A charge goes either way.
+ * - Lizards, the ice cooler at 4 or fewer: recorded whole (OSRS 1788): the player throws (2779) with slayer_throwbucket
+ *   (2716), the water splashes on the lizard (456), and it dies three ticks on.
+ *
+ * UNVERIFIED (CB-5): the line for an item used too early is Lost City's and 2009scape's, with no source named. A
+ * 2005-07 video would settle it.
  */
 interface Finisher {
-    item: string;
+    // What it is finished with: one of these, a spray going down one charge a use to the last, which is empty
+    item: string | string[];
     at: number;
     usedUp: boolean;
     tooEarly: string;
@@ -189,7 +203,12 @@ interface Finisher {
     broken?: string;
     // Spared, it stops fighting
     standsDown?: boolean;
+    // Ticks from the line to its death
+    dies?: number;
 }
+/** Fungicide spray by what is left in it, full to empty. */
+const SPRAYS = Array.from({ length: 11 }, (_, used) => `rs:fungicide_spray_${10 - used}`);
+const CHARGED_SPRAYS = SPRAYS.filter(spray => spray !== 'rs:fungicide_spray_0');
 const FINISHERS: [string[], Finisher][] = [
     [
         keysOf('rs:gargoyle'),
@@ -229,6 +248,22 @@ const FINISHERS: [string[], Finisher][] = [
             playerAnimation: 2779,
             sound: 2716,
             npcGraphic: { id: 456, height: 0, delay: 1 },
+            dies: 3,
+        },
+    ],
+    [
+        keysOf('rs:zygomite'),
+        {
+            item: CHARGED_SPRAYS,
+            // UNVERIFIED (ZY-1): 8, the OSRS wiki's fungicide page; its zygomite page says under 8
+            at: 8,
+            usedUp: false,
+            // UNVERIFIED (ZY-2): ours, no source: the salt's and the icy water's sentence, for a spray too early
+            tooEarly: "The zygomite isn't weak enough to be affected by the fungicide.",
+            finished: 'The Zygomite is covered in fungicide. It bubbles away to nothing!',
+            playerAnimation: 3331,
+            sound: 1967,
+            dies: 1,
         },
     ],
 ];
@@ -245,12 +280,23 @@ export const standsAtAHitpoint: npcDefeatActionHandler = ({ npc, spare }) => {
         combatStateOf(npc).target = null;
     }
 };
-export const finishWithItem: itemOnNpcActionHandler = ({ player, npc }) => {
-    const finisher = finisherOf(npc);
-    if (!finisher) {
-        return;
+/** Takes what the use costs: the item, or a charge of the spray. False when it is no longer there. */
+const spend = (player: Player, finisher: Finisher, used: Item): boolean => {
+    if (Array.isArray(finisher.item)) {
+        const charge = SPRAYS.findIndex(key => findItem(key)?.gameId === used.itemId);
+        const slot = player.inventory.findIndex(used.itemId);
+        if (charge === -1 || slot === -1) {
+            return false;
+        }
+        player.inventory.set(slot, { itemId: findItem(SPRAYS[charge + 1])!.gameId, amount: 1 });
+        return true;
     }
-    if (finisher.usedUp && player.removeFirstItem(finisher.item) === -1) {
+    return !finisher.usedUp || takeOne(player, finisher.item);
+};
+
+export const finishWithItem: itemOnNpcActionHandler = ({ player, npc, item }) => {
+    const finisher = finisherOf(npc);
+    if (!finisher || finished.has(npc) || !spend(player, finisher, item)) {
         return;
     }
     player.playAnimation(finisher.playerAnimation);
@@ -267,7 +313,72 @@ export const finishWithItem: itemOnNpcActionHandler = ({ player, npc }) => {
     if (finisher.broken) {
         npc.changeType(finisher.broken);
     }
-    void die(npc, player);
+    if (!finisher.dies) {
+        void die(npc, player);
+        return;
+    }
+    npc.tickQueue.requestTicks({ ticks: finisher.dies, type: QueueType.SOFT }).then(
+        () => die(npc, player),
+        () => undefined,
+    );
+};
+
+/** A refill used on the spray fills it to ten, with zygo_reload (1964, by its name). */
+const FUNGICIDE = 'rs:fungicide';
+const RELOAD_SOUND = 1964;
+const refillSpray: itemOnItemActionHandler = ({ player, usedItem, usedWithItem }) => {
+    const spray = [usedItem, usedWithItem].find(item => item.itemId !== findItem(FUNGICIDE)?.gameId);
+    const slot = spray ? player.inventory.findIndex(spray.itemId) : -1;
+    if (slot === -1 || player.removeFirstItem(FUNGICIDE) === -1) {
+        return;
+    }
+    player.inventory.set(slot, { itemId: findItem(SPRAYS[0])!.gameId, amount: 1 });
+    player.playSound(RELOAD_SOUND);
+};
+
+/**
+ * A fever spider at a player without Slayer gloves: every bite takes an eighth of their Hitpoints level, rounded down,
+ * whatever it rolled (recorded, OSRS 3034: 12 of 99; the RuneScape wiki of September 2007: 9, "regardless of what you
+ * wear"). The disease it gives with it is not built: the game has no disease yet.
+ */
+const FEVER_SPIDERS = keysOf('rs:fever_spider');
+const feverTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
+    if (!isPlayer(target) || wears(target, 'rs:slayer_gloves:6720')) {
+        return;
+    }
+    replace(() => {
+        const animation = npcAttacksOf(npc)[0]?.animation;
+        if (animation !== undefined) npc.playAnimation(animation);
+        playFightSound([target], npcSoundsOf(npc).attack);
+        dealDamage(target, { damage: Math.floor(baseLevelOf(target, 'hitpoints') / 8), source: npc });
+    });
+};
+
+/**
+ * A cave horror's howl (4237, sound 497) at a player without a witchwood icon: a tenth of their Hitpoints level, always,
+ * and nothing under Protect from Melee; it reaches every other player beside the horror as well (the OSRS wiki). How
+ * often is recorded: without the icon 188 attacks of 190 were howls (OSRS 4053, 3279); with it 211 of 457 (75, 76), so
+ * that then the howl is one of its attacks, half of them, and has to hit as a kick does: its config's. The next attack
+ * comes four ticks on either way, and the harm in the tick of the howl.
+ */
+const CAVE_HORRORS = keysOf('rs:cave_horror');
+const HOWL = 4237;
+const HOWL_SOUND = 497;
+const howlTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
+    if (!isPlayer(target) || wears(target, 'rs:witchwood_icon')) {
+        return;
+    }
+    replace(() => {
+        npc.playAnimation(HOWL);
+        const near = activeWorld
+            .findNearbyPlayers(npc.position, 3, npc.instance.instanceId)
+            .filter(player => player === target || (distanceToFootprint(player, npc) <= 1 && !wears(player, 'rs:witchwood_icon')));
+        playFightSound(near, HOWL_SOUND);
+        for (const player of near) {
+            const damage = protectsFrom(player, 'melee') ? 0 : Math.floor(baseLevelOf(player, 'hitpoints') / 10);
+            dealDamage(player, { damage, source: npc });
+        }
+    });
 };
 
 /**
@@ -279,7 +390,10 @@ export const finishWithItem: itemOnNpcActionHandler = ({ player, npc }) => {
  * levels, rounded down,
  * whether or not the prayer is up; the hit lands at once, not with the projectile. With the item it closes in and
  * strikes as any other (its melee, the wiki's). Its gaze is the magic attack in its config, the only one it uses at an
- * unprotected player and never at a protected one (an attack rule); the flight is LC's, which LC marks TODO (GUESS).
+ * unprotected player and never at a protected one (an attack rule); the flight is LC's.
+ *
+ * UNVERIFIED (CB-4): the basilisk's 13%, every drain and the gaze's flight are Lost City 377's; it marks the flight
+ * TODO. A recording, or a 2005-07 page with the numbers, would settle them.
  */
 interface Gaze {
     protection: string;
@@ -386,6 +500,7 @@ const abyssalTeleport: combatHitActionHandler = ({ source, target }) => {
  * than striking ("18 times in 300 testing on OSRS", LC's note). It raises its arms (1529) with its attack sound, and the
  * spawn rises through its portal (333, at 92) on a free tile one or two from it that isn't the player's, sets upon the
  * player, and is gone after 100 ticks. Its next turn comes four ticks on.
+ * UNVERIFIED (MR-7): the odds, which rest on that note alone. A long recording of nechryaels would settle them.
  */
 const NECHRYAELS = keysOf('rs:nechryael');
 const SUMMON_CHANCE = 3 / 50;
@@ -421,6 +536,89 @@ const nechryaelTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
     );
 };
 
+/**
+ * A skeletal wyvern's icy breath, recorded 17 times on OSRS (465) at a player beside it and never farther: 2988 with
+ * 501 on the wyvern and 502 on the player that same tick, the damage a tick later, about as often as its bite, its tail
+ * or its iceball. It takes up to 10 behind an elemental or a mind shield (recorded, evenly 0 to 10), 20 under Protect
+ * from Magic; an anti-dragon shield or a potion does nothing (the OSRS wiki). Protect from Melee stops the damage, as it
+ * did, wrongly, until 3 July 2007. Four of the 17 left the player unable to swing, shield and all; nobody in that
+ * recording tried to walk. OSRS's later wyverns, with the same graphics, show the whole hold (91): from the tick after
+ * the breath, eleven ticks without a step or a swing, the first of each twelve ticks after it.
+ *
+ * UNVERIFIED (WY-1): one breath in four holds, from those four, and that this wyvern's hold is on walking too, seen only
+ * on the later ones, whose lines ("You've been frozen!") are left out as OSRS's. UNVERIFIED (WY-2): 54 at most without protection,
+ * 2009scape's; the wiki says "50+". UNVERIFIED (WY-3): its sound, the iceball's, which is recorded. A recording of a
+ * wyvern breathing on the player who records would settle the first and the last.
+ */
+const WYVERNS = keysOf('rs:skeletal_wyvern');
+const ICY_BREATH = 2988;
+const BREATH_GRAPHIC = { id: 501, delay: 1, height: 45 };
+const BREATH_IMPACT = { id: 502, delay: 1, height: 0 };
+const BREATH_SOUND = 586;
+const BREATH_CHANCE = 1 / 4;
+const HOLD_CHANCE = 1 / 4;
+/** To the first step and swing after: the tick of the breath and eleven more. */
+const HOLD_TICKS = 12;
+const ICE_SHIELDS = ['rs:elemental_shield', 'rs:mind_shield'];
+export const icyBreathMaxHit = (player: Player): number => {
+    if (protectsFrom(player, 'melee')) {
+        return 0;
+    }
+    if (ICE_SHIELDS.some(shield => wears(player, shield))) {
+        return 10;
+    }
+    return protectsFrom(player, 'magic') ? 20 : 54;
+};
+const wyvernTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
+    if (!isPlayer(target) || distanceToFootprint(target, npc) > 1 || random() >= BREATH_CHANCE) {
+        return;
+    }
+    replace(() => {
+        npc.playAnimation(ICY_BREATH);
+        npc.playGraphics(BREATH_GRAPHIC);
+        target.playGraphics(BREATH_IMPACT);
+        playFightSound([target], BREATH_SOUND);
+        const damage = randomBetween(0, icyBreathMaxHit(target));
+        queueHit(target, { source: npc, damage, kind: damage > 0 ? 'hit' : 'miss', delay: 1 });
+        if (random() < HOLD_CHANCE) {
+            // Held, a player neither walks nor strikes, but may eat
+            target.freeze(HOLD_TICKS);
+            const state = combatStateOf(target);
+            state.nextAttackTick = Math.max(state.nextAttackTick, target.tickQueue.currentTick + HOLD_TICKS);
+        }
+    });
+};
+
+/**
+ * A killerwatt at a player without insulated boots (needed "to fight them", the RS wiki of 2007): either of its attacks
+ * may hit 15 (the OSRS wiki; 8 its bolt and 6 its blow otherwise), and one that harms them shocks them.
+ *
+ * UNVERIFIED (KW-2): the shock's look and sound go by Jagex's names (human_killerwatt_electricshock 3170,
+ * skeleton_killerwatt_electricshock 560, killerwatt_electrocutes 577), and that both attacks give it; 2009scape has the
+ * bolt alone. UNVERIFIED (KW-3): its bolt flies as Wind Strike (91, 92), 2009scape's word alone: no graphic in the 435 cache
+ * is named for a killerwatt's bolt. No recording has one fighting; a recording or a video of one would settle both.
+ */
+const KILLERWATTS = keysOf('rs:killerwatt');
+const SHOCKED_MAX_HIT = 15;
+const SHOCK = 560;
+const SHOCKED = 3170;
+const SHOCK_SOUND = 577;
+const bootless = (npc: Actor, player: Actor): player is Player =>
+    isNpc(npc) && KILLERWATTS.includes(npc.key) && isPlayer(player) && !wears(player, 'rs:insulated_boots');
+const killerwattUnbooted: combatModifierActionHandler = ({ attacker, defender, combatType, multipliers }) => {
+    if (bootless(attacker, defender)) {
+        const attack = npcAttacksOf(attacker as Npc).find(each => (combatType === 'melee') === (each.type === 'melee'));
+        if (attack?.maxHit) multipliers.push(SHOCKED_MAX_HIT / attack.maxHit);
+    }
+};
+const killerwattShock: combatHitActionHandler = ({ hit, source, target }) => {
+    if (hit.damage > 0 && source && bootless(source, target)) {
+        target.playAnimation(SHOCKED);
+        target.playGraphics({ id: SHOCK, delay: 0, height: 0 });
+        target.playSound(SHOCK_SOUND);
+    }
+};
+
 const plugin: ContentPlugin = {
     pluginId: 'rs:slayer',
     hooks: [
@@ -428,10 +626,20 @@ const plugin: ContentPlugin = {
         { type: 'npc_attack', npcs: NECHRYAELS, handler: nechryaelTurn },
         { type: 'combat_hit', targets: 'npc', npcs: ABYSSAL_DEMONS, handler: abyssalTeleport },
         { type: 'npc_attack', npcs: DUST_DEVILS, handler: dustDevilTurn },
+        { type: 'npc_attack', npcs: FEVER_SPIDERS, handler: feverTurn },
+        { type: 'npc_attack', npcs: CAVE_HORRORS, handler: howlTurn },
+        { type: 'npc_attack', npcs: WYVERNS, handler: wyvernTurn },
+        {
+            type: 'item_on_item',
+            items: SPRAYS.slice(1).map(spray => ({ item1: FUNGICIDE, item2: spray })),
+            handler: refillSpray,
+        },
         { type: 'npc_attack', npcs: SPECTERS, handler: specterTurn },
         { type: 'combat_modifier', stages: ['accuracy', 'maxHit'], combatTypes: 'magic', handler: specterThroughPrayer },
         { type: 'combat_modifier', stages: 'damage', handler: leafBladed },
         { type: 'combat_modifier', stages: 'damage', handler: lanternLit },
+        { type: 'combat_modifier', stages: 'maxHit', handler: killerwattUnbooted },
+        { type: 'combat_hit', sources: 'npc', targets: 'player', npcs: KILLERWATTS, handler: killerwattShock },
         { type: 'combat_hit', sources: 'npc', targets: 'player', npcs: CAVE_SLIMES, handler: slimePoisons },
         ...FINISHERS.flatMap(([keys, finisher]): PluginHook[] => [
             { type: 'npc_defeat', npcs: keys, handler: standsAtAHitpoint },

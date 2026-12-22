@@ -1,3 +1,4 @@
+import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -31,20 +32,10 @@ describe('two players outside the Wilderness', () => {
         await scene.destroy();
     });
 
-    it('offers Attack on the other player, as the game does everywhere', async () => {
+    it('has Follow and Trade with on the other player, and no Attack', async () => {
         const other = (await player.look(3)).entities.find(named(scene.secondUsername));
         const menu = await player.menuFor(other!.ref);
-        expect(menu.options).toContain('Attack');
-    });
-
-    it('refuses the attack with the Wilderness message', async () => {
-        const other = (await player.look(3)).entities.find(named(scene.secondUsername));
-        await player.click(other!.ref, 'Attack');
-        await time.advance(3);
-        const { chat } = await player.look(1);
-        expect(chat.some(line => line.text === "You can't attack players who aren't in the Wilderness.")).toBe(true);
-        expect(scene.truth().player.combat.target).toBeNull();
-        expect(scene.truth().player.combat.wildernessLevel).toBe(0);
+        expect(menu.options.filter(option => ['Attack', 'Follow', 'Trade with'].includes(option))).toEqual(['Follow', 'Trade with']);
     });
 });
 
@@ -112,11 +103,25 @@ describe('a fight in the Wilderness', () => {
 
         expect(scene.truthOf(scene.secondUsername).player.position).toEqual(RESPAWN);
         const loser = (await second.look(1)).chat;
-        expect(loser.some(line => line.text === 'Oh dear, you are dead!')).toBe(true);
+        expect(loser.some(line => line.text === 'Oh dear you are dead!')).toBe(true);
         const winner = (await player.look(3)).chat;
         expect(winner.some(line => /harness2/i.test(line.text))).toBe(true);
         const ground = (await player.look(3)).groundItems;
         expect(ground.length).toBeGreaterThan(0);
         expect(scene.truth().player.combat.target).toBeNull();
+    });
+
+    it('leaves neither with Attack on the other once they meet in Lumbridge', async () => {
+        scene.world.findPlayer(scene.username)!.teleport(new Position(RESPAWN.x + 1, RESPAWN.y, RESPAWN.level));
+        await time.advance(3);
+        for (const [channel, otherName] of [
+            [player, scene.secondUsername],
+            [second, scene.username],
+        ] as const) {
+            const other = (await channel.look(5)).entities.find(named(otherName));
+            const { options } = await channel.menuFor(other!.ref);
+            expect(options).toContain('Follow');
+            expect(options).not.toContain('Attack');
+        }
     });
 });

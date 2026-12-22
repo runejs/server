@@ -478,6 +478,21 @@ export class PlayerChannel {
     }
 
     /**
+     * One event of a key on the keyboard: "space", a digit, or "numpad" and a digit (clients with `dialogueKeys`). Down
+     * again without up is a held key's repeat. The client reads it in its next loop. Answers with what stood in the
+     * chat line, and in an open prompt, when the event came.
+     */
+    public keyEvent(key: string, down: boolean): Promise<{ chatInput: string; prompt: string | null }> {
+        return this.client.call('key_event', { key, down: down ? 1 : 0 });
+    }
+
+    /** Presses a key and lets it go. */
+    public async pressKey(key: string): Promise<void> {
+        await this.keyEvent(key, true);
+        await this.keyEvent(key, false);
+    }
+
+    /**
      * Holds a key down, or lets it go, by the client's key code (81 is shift). The client reads it when it handles
      * the next click: an admin's shift-click on the minimap sends a move command instead of a walk.
      */

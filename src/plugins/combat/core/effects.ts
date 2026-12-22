@@ -26,6 +26,11 @@ export const baseLevelOf = (actor: Actor, skill: SkillName): number => {
     return actor.skills.get(skill).level;
 };
 
+/**
+ * Whether a curse has already taken hold: it is not cast again on a stat below its level.
+ * UNVERIFIED (MR-1): that this holds for an NPC's curses too (Ahrim's), and that his take 1 and 5% as a player's do. A
+ * recording of Ahrim against a player who drinks nothing would settle both.
+ */
 export const isDrained = (actor: Actor, skill: SkillName): boolean => actor.skills.get(skill).level < baseLevelOf(actor, skill);
 
 /**
@@ -129,7 +134,6 @@ export const applySpellEffects = (target: Actor, spell: CombatSpell): void => {
         drainStat(target, spell.drainOnHit.skill, spell.drainOnHit.constant, spell.drainOnHit.percent);
     }
     if (spell.freeze) {
-        target.walkingQueue.clear();
         if (isNpc(target)) {
             target.freeze(spell.freeze + 1);
         } else {

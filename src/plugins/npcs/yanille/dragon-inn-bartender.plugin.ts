@@ -47,6 +47,8 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
                 bartender => [Mood.happy, `Ok, that'll be ten coins.`],
                 execute(() => (drink = GREENMANS_ALE)),
             ],
+            // UNVERIFIED (NS-40): the cheap beer is OSRS's and 2009scape's; a guide of Dec 2005 has two drinks, and the quest that
+            // needs it is from Jan 2006. A screenshot from after that would settle it, and its lines' faces, neutral here.
             `One cheap beer please!`,
             [
                 player => [Mood.neutral, `One cheap beer please!`],
@@ -79,5 +81,15 @@ const serve = async (player: Player, participants: Parameters<typeof dialogue>[0
 
 export default {
     pluginId: 'rs:dragon_inn_bartender',
-    hooks: [{ type: 'npc_interaction', npcs: 'rs:bartender:739', options: 'talk-to', walkTo: true, handler: talk }],
+    hooks: [
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:bartender:739',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talk,
+        },
+    ],
 };

@@ -92,7 +92,7 @@ describe("The Knight's Sword", () => {
         // The White Knights wandering the castle's top floor (level 3) once crashed pathfinding, which looked for a
         // bridge on a level 4 the map does not have; they stay, so the scene shows that is fixed
         ({ player, time } = await scene.begin());
-        expect(scene.world.npcList.some(npc => npc?.position.level === 3 && npc.key === 'rs:white_knight')).toBe(true);
+        expect(scene.world.npcList.some(npc => npc?.position.level === 3 && npc.name === 'White Knight')).toBe(true);
     }, 240_000);
 
     afterAll(async () => {

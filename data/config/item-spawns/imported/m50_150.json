@@ -1,0 +1,44 @@
+[
+    {
+        "item": "rs:leather_boots",
+        "spawn_x": 3208,
+        "spawn_y": 9620,
+        "respawn": 100
+    },
+    {
+        "item": "rs:leather_boots",
+        "spawn_x": 3210,
+        "spawn_y": 9615,
+        "respawn": 100
+    },
+    {
+        "item": "rs:jug",
+        "spawn_x": 3211,
+        "spawn_y": 9625,
+        "respawn": 100
+    },
+    {
+        "item": "rs:knife",
+        "spawn_x": 3215,
+        "spawn_y": 9625,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bucket",
+        "spawn_x": 3216,
+        "spawn_y": 9625,
+        "respawn": 100
+    },
+    {
+        "item": "rs:cabbage",
+        "spawn_x": 3217,
+        "spawn_y": 9622,
+        "respawn": 100
+    },
+    {
+        "item": "rs:brooch",
+        "spawn_x": 3230,
+        "spawn_y": 9610,
+        "respawn": 100
+    }
+]

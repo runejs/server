@@ -73,6 +73,13 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
+    /** Puts the crossed swords of a multi-way area in the corner of the game view, or takes them away. */
+    public showMultiCombatSign(shown: boolean): void {
+        const packet = new Packet(48);
+        packet.put(shown ? 1 : 0);
+        this.queue(packet);
+    }
+
     public setMinimapState(state: MinimapState): void {
         const packet = new Packet(235);
         packet.put(state);
@@ -580,10 +587,7 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
-    /**
-     * Moves a widget's child from where its interface lays it (RuneScript's if_setposition). The client reads x, then
-     * y; they were written the other way round, so every move went sideways by what was meant to be its height.
-     */
+    /** Moves a widget's child this far right and down of where the cache has it, whatever it was moved by before. */
     public moveWidgetChild(widgetId: number, childId: number, offsetX: number, offsetY: number): void {
         const packet = new Packet(3);
         packet.put((widgetId << 16) | childId, 'INT');
@@ -625,6 +629,13 @@ export class OutboundPacketHandler {
         packet.put(secondaryWidgetId, 'SHORT');
         packet.put(widgetId, 'SHORT');
 
+        this.queue(packet);
+    }
+
+    /** The form the client opens, by itself, on its Report Abuse button and on a chat line's "Report abuse". */
+    public setReportAbuseWidget(widgetId: number): void {
+        const packet = new Packet(130);
+        packet.put(widgetId, 'SHORT', 'LITTLE_ENDIAN');
         this.queue(packet);
     }
 
@@ -750,6 +761,7 @@ export class OutboundPacketHandler {
     }
 
     public constructMapRegion(mapData: ConstructedRegion): void {
+        this.player.lastMapRegionUpdatePosition = this.player.position;
         const packet = new Packet(23, PacketType.DYNAMIC_LARGE);
 
         packet.put(this.player.position.chunkLocalY, 'short');
@@ -822,7 +834,14 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
+    /**
+     * Sends the map around where the player stands now. From here on, and not from when it was asked for, the client counts
+     * every tile from this map: it moves the objects and ground items it holds over to it, and drops its graphics,
+     * projectiles and sounds. So only sending a map moves {@link Actor.lastMapRegionUpdatePosition}, here and in
+     * {@link constructMapRegion}; what is sent between a teleport and its map is counted from the map before.
+     */
     public updateCurrentMapChunk(): void {
+        this.player.lastMapRegionUpdatePosition = this.player.position;
         const packet = new Packet(166, PacketType.DYNAMIC_LARGE);
         packet.put(this.player.position.chunkLocalY, 'short');
         packet.put(this.player.position.chunkX + 6, 'short', 'le');
@@ -858,9 +877,11 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
-    public updatePlayerOption(option: string, index: number = 0, placement: 'TOP' | 'BOTTOM' = 'BOTTOM'): void {
+    /** Sets the option in one of the five places of other players' menu, or with `null` empties the place. */
+    public updatePlayerOption(option: string | null, index: number = 0, placement: 'TOP' | 'BOTTOM' = 'BOTTOM'): void {
         const packet = new Packet(223, PacketType.DYNAMIC_SMALL);
-        packet.putString(!option ? 'hidden' : option);
+        // The client empties a place on the word "null"
+        packet.putString(option ?? 'null');
         packet.put(placement === 'TOP' ? 1 : 0);
         packet.put(index + 1);
 

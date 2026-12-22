@@ -1,6 +1,6 @@
 import type { ActionPipe, RunnableHooks } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
-import { getActionHooks } from '@engine/action/hook/action-hook';
+import { getActionHooks, runHooks } from '@engine/action/hook/action-hook';
 import { advancedNumberHookFilter, questHookFilter } from '@engine/action/hook/hook-filters';
 import { type ItemRef, type ObjectRef, itemNumbers, objectNumbers } from '@engine/action/hook/hook-refs';
 import { objectSize } from '@engine/action/pipe/object-interaction.action';
@@ -21,6 +21,9 @@ export interface ItemOnObjectActionHook extends ActionHook<ItemOnObjectAction, i
     itemIds?: ItemRef | ItemRef[];
     // Whether or not the player needs to walk to this object before performing the action.
     walkTo: boolean;
+    // How many tiles away the item is used from, as an object_interaction hook's: a thing thrown at the object, say.
+    // Right beside the object when omitted.
+    approachRange?: number;
     // Whether the object's own script waits the arrive delay on top of the tick after arrival that scenery is used
     // on (2004Scape's p_arrivedelay): a player who walked up is held a second tick. Smelting ore at a furnace does.
     scriptArriveDelay?: boolean;
@@ -107,20 +110,19 @@ const itemOnObjectActionPipe = (
         player.interact({
             target: { kind: 'object', object: landscapeObject, position, size: objectSize(objectConfig) },
             arriveDelayTicks: walkToPlugins.some(plugin => plugin.scriptArriveDelay) ? 2 : 1,
+            approachRange: walkToPlugins.find(plugin => plugin.approachRange !== undefined)?.approachRange,
             run: () =>
                 settled(
-                    walkToPlugins.map(plugin =>
-                        plugin.handler?.({
-                            player,
-                            object: landscapeObject,
-                            objectConfig,
-                            position,
-                            item,
-                            itemWidgetId,
-                            itemContainerId,
-                            cacheOriginal,
-                        }),
-                    ),
+                    runHooks(walkToPlugins, {
+                        player,
+                        object: landscapeObject,
+                        objectConfig,
+                        position,
+                        item,
+                        itemWidgetId,
+                        itemContainerId,
+                        cacheOriginal,
+                    }),
                 ),
         });
 

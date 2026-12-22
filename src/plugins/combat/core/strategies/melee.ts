@@ -12,11 +12,6 @@ import type { AttackStrategy } from '../strategy';
 import { DEFAULT_ATTACK_RANGE, DEFAULT_WEAPON_SPEED, attackRangeOf, weaponSpeedOf, wieldedWeapon } from '../weapons';
 
 /**
- * Client cycles between a player's swing and the NPC's block, as the game sets it.
- */
-const NPC_BLOCK_DELAY = 20;
-
-/**
  * A player's melee: the wielded weapon's style, speed, range, bonuses and animations, or fists. A halberd's
  * range of two reaches over a fence, as the game's does.
  */
@@ -44,9 +39,9 @@ export const melee: AttackStrategy = {
         const hit = await resolveMelee(attacker, target, playerMeleeRoll(attacker));
         hit.poison = venomOf(wieldedWeapon(attacker), MELEE_POISON_CHANCE);
         queueHit(target, hit);
-        showBlock(target, NPC_BLOCK_DELAY);
+        showBlock(target);
         if (isNpc(target)) {
-            playFightSound([attacker], npcSoundsOf(target).defend, NPC_BLOCK_DELAY);
+            playFightSound([attacker], npcSoundsOf(target).defend);
         }
     },
 };

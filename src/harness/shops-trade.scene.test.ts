@@ -80,7 +80,7 @@ describe('trading with a shop', () => {
         ({ time } = await scene.begin());
         await time.advance(2);
         bob = findShop('rs:lumbridge_bobs_axes')!;
-        general = findShop('rs:lumbridge_general_store')!;
+        general = findShop('rs:shop/generalshop1')!;
         messages = jest.spyOn(self().outgoingPackets, 'chatboxMessage');
     }, 180_000);
 

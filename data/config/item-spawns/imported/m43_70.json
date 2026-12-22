@@ -1,0 +1,60 @@
+[
+    {
+        "item": "rs:iron_pickaxe",
+        "spawn_x": 2770,
+        "spawn_y": 4515,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 3,
+        "spawn_x": 2770,
+        "spawn_y": 4516,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 10,
+        "spawn_x": 2771,
+        "spawn_y": 4516,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 4,
+        "spawn_x": 2772,
+        "spawn_y": 4515,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 2,
+        "spawn_x": 2772,
+        "spawn_y": 4517,
+        "respawn": 100
+    },
+    {
+        "item": "rs:chisel",
+        "spawn_x": 2800,
+        "spawn_y": 4500,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_pickaxe",
+        "spawn_x": 2801,
+        "spawn_y": 4493,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_pickaxe",
+        "spawn_x": 2801,
+        "spawn_y": 4513,
+        "respawn": 100
+    },
+    {
+        "item": "rs:chisel",
+        "spawn_x": 2803,
+        "spawn_y": 4491,
+        "respawn": 100
+    }
+]

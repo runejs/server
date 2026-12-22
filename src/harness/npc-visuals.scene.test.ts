@@ -110,6 +110,8 @@ describe('a gnome troop (479)', () => {
         scene.placePlayer({ at: AT, skills: { defence: 1, hitpoints: 99 }, settings: { autoRetaliateEnabled: false } });
         await scene.spawnNpc('rs:gnome_troop', { x: AT.x + 4, y: AT.y }, 'WEST', { respawn: false });
         const { player, time } = await scene.begin();
+        // Let the camera come to rest behind the player: on a busy machine the first tick may draw before it has
+        await time.advance(2);
         const troop = (await player.look(6)).entities.find(entity => entity.type === 'npc' && entity.name === 'Gnome troop')!;
         await player.click(troop.ref, 'Attack');
         seen = (await time.until({ observation: 'message.CreateProjectile', where: {}, maxTicks: 30 })).observations;

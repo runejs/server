@@ -28,6 +28,8 @@ const ADVICE: { upTo: number; text: string }[] = [
     },
 ];
 
+// UNVERIFIED (NS-36): the advisors' happy face is Lost City 377's, which asks for it to be confirmed. A recording of one
+// would settle it.
 const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     const ranged = player.skills.ranged.levelForExp;
     const advice = ADVICE.find(({ upTo }) => ranged <= upTo) ?? ADVICE[ADVICE.length - 1];
@@ -53,6 +55,8 @@ export default {
             type: 'npc_interaction',
             npcs: ['rs:tower_advisor', 'rs:tower_advisor:685', 'rs:tower_advisor:686', 'rs:tower_advisor:687'],
             options: 'talk-to',
+            priority: -20,
+            mayPass: true,
             walkTo: true,
             handler: talk,
         },

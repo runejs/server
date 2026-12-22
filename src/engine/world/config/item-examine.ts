@@ -1,11 +1,18 @@
 import { findItem } from '@engine/config/config-handler';
 import { activeWorld } from '@engine/world';
+import { NOTE_TEXT } from './examine-data';
 
 /**
- * What examining an item says: its config's `examine` (quest items, and every static item that has one, checked
- * against 2004scape and the wiki), and the examine yaml only for an item whose config has none.
+ * What examining an item says: a bank note's own words; its config's `examine` (quest items, and every static item that has
+ * one); and the examine yaml only for an item whose config has none. The texts of both are `npm run examine:build`'s.
  */
-export const examineItem = (id: number): string | null => findItem(id)?.examine || activeWorld.examine.getItem(id);
+export const examineItem = (id: number): string | null => {
+    const item = findItem(id);
+    if (item?.bankNoteTemplate) {
+        return NOTE_TEXT;
+    }
+    return item?.examine || activeWorld.examine.getItem(id);
+};
 
 /**
  * What examining an item tells a player: its examine text, and for an admin the item's key (`rs:hennings_whip`, a

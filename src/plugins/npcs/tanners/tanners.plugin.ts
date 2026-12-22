@@ -233,7 +233,7 @@ const talkToLeatherworker: npcInteractionActionHandler = async ({ player, npc })
 const plugin: ContentPlugin = {
     pluginId: 'rs:tanners',
     hooks: [
-        { type: 'npc_interaction', npcs: TANNERS, options: 'talk-to', walkTo: true, handler: talkToTanner },
+        { type: 'npc_interaction', npcs: TANNERS, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talkToTanner },
         {
             type: 'npc_interaction',
             npcs: TANNERS,
@@ -241,7 +241,7 @@ const plugin: ContentPlugin = {
             walkTo: true,
             handler: ({ player }) => openTanning(player, USUAL_PRICES),
         },
-        { type: 'npc_interaction', npcs: SBOTT, options: 'talk-to', walkTo: true, handler: talkToSbott },
+        { type: 'npc_interaction', npcs: SBOTT, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talkToSbott },
         {
             type: 'npc_interaction',
             npcs: SBOTT,
@@ -249,7 +249,15 @@ const plugin: ContentPlugin = {
             walkTo: true,
             handler: ({ player }) => openTanning(player, SBOTT_PRICES),
         },
-        { type: 'npc_interaction', npcs: LEATHERWORKER, options: 'talk-to', walkTo: true, handler: talkToLeatherworker },
+        {
+            type: 'npc_interaction',
+            npcs: LEATHERWORKER,
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talkToLeatherworker,
+        },
         { type: 'item_on_npc', npcs: TANNERS, walkTo: true, handler: useOnTanner },
         { type: 'button', widgetId: TANNING_SCREEN, buttonIds: TAN_BUTTONS, handler: ({ player, buttonId }) => tan(player, buttonId) },
     ],

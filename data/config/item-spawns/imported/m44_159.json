@@ -1,0 +1,20 @@
+[
+    {
+        "item": "rs:right_boot",
+        "spawn_x": 2836,
+        "spawn_y": 10226,
+        "respawn": 100
+    },
+    {
+        "item": "rs:left_boot",
+        "spawn_x": 2838,
+        "spawn_y": 10220,
+        "respawn": 100
+    },
+    {
+        "item": "rs:rake",
+        "spawn_x": 2852,
+        "spawn_y": 10191,
+        "respawn": 100
+    }
+]

@@ -1,0 +1,27 @@
+[
+    {
+        "item": "rs:magic_whistle",
+        "spawn_x": 2755,
+        "spawn_y": 4728,
+        "respawn": 100
+    },
+    {
+        "item": "rs:magic_whistle",
+        "spawn_x": 2761,
+        "spawn_y": 4689,
+        "respawn": 100
+    },
+    {
+        "item": "rs:magic_whistle",
+        "spawn_x": 2806,
+        "spawn_y": 4710,
+        "respawn": 100
+    },
+    {
+        "item": "rs:magic_whistle",
+        "spawn_x": 2762,
+        "spawn_y": 4677,
+        "spawn_level": 1,
+        "respawn": 100
+    }
+]

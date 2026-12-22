@@ -87,6 +87,10 @@ export function wrapText(text: string, maxWidth: number, font?: number | string)
                 currentTagIndex = currentLine.length + 1;
                 break;
             case '>':
+                if (currentTagIndex === -1) {
+                    // No tag is open: a sign like any other, which the client draws as one
+                    break;
+                }
                 hidden = true;
                 const currentTag = currentLine.substring(currentTagIndex, currentLine.length);
                 currentTagIndex = -1;

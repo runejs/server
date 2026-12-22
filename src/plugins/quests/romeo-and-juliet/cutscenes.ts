@@ -20,6 +20,8 @@ const BALCONY_DOOR = { id: 1533, at: { x: 3164, y: 3433 } };
  * 2009scape removes an object at (3165,3433,1), where 435 has none: the door that keeps Draul from the balcony is
  * 1533 beside it. 2009scape looks the camera at its own position; it looks at Juliet here. Juliet stands up again
  * after her death animation, as in 2009scape.
+ * UNVERIFIED (MR-11): the fall (836) and the standing up. The cache has 3280 beside this scene's drink, which may be her
+ * collapse. A film of the scene would settle it.
  */
 export const JULIET_CUTSCENE: Cutscene = Cutscene.parse({
     id: 'romeo_and_juliet_balcony',

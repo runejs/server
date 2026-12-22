@@ -1,0 +1,53 @@
+[
+    {
+        "item": "rs:potato_cactus",
+        "spawn_x": 3467,
+        "spawn_y": 9493,
+        "respawn": 100
+    },
+    {
+        "item": "rs:potato_cactus",
+        "spawn_x": 3470,
+        "spawn_y": 9502,
+        "respawn": 100
+    },
+    {
+        "item": "rs:potato_cactus",
+        "spawn_x": 3474,
+        "spawn_y": 9509,
+        "respawn": 100
+    },
+    {
+        "item": "rs:potato_cactus",
+        "spawn_x": 3479,
+        "spawn_y": 9483,
+        "respawn": 100
+    },
+    {
+        "item": "rs:potato_cactus",
+        "spawn_x": 3486,
+        "spawn_y": 9517,
+        "respawn": 100
+    },
+    {
+        "item": "rs:potato_cactus",
+        "spawn_x": 3460,
+        "spawn_y": 9484,
+        "spawn_level": 2,
+        "respawn": 100
+    },
+    {
+        "item": "rs:potato_cactus",
+        "spawn_x": 3461,
+        "spawn_y": 9480,
+        "spawn_level": 2,
+        "respawn": 100
+    },
+    {
+        "item": "rs:potato_cactus",
+        "spawn_x": 3465,
+        "spawn_y": 9477,
+        "spawn_level": 2,
+        "respawn": 100
+    }
+]

@@ -97,7 +97,7 @@ describe('Tele Block on another player in the Wilderness', () => {
         await second.click(`widget:${(SPELLBOOK << 16) | VARROCK_TELEPORT}`);
         await time.advanceAll(5);
         expect(scene.truthOf(scene.secondUsername).player.position).toEqual({ ...SECOND, level: 0 });
-        expect(await secondChat()).toContain('A magical force stops you from teleporting.');
+        expect(await secondChat()).toContain('A teleport block has been cast on you.');
         const law = scene.world.findPlayer(scene.secondUsername)!.inventory.items.find(item => item?.itemId === LAW_RUNE);
         expect(law?.amount).toBe(RUNES);
     });
