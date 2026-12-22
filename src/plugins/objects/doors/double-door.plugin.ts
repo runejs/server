@@ -26,6 +26,8 @@ const doubleDoors = [
     },
     {
         // The White Knights' Castle's, below and on its second floor
+        // UNVERIFIED (CW-24): their sound, the ordinary door's, as no recording or script of theirs is known. A recording of
+        // one opening would settle it
         closed: [11716, 11721],
         open: [11722, 11723],
     },

@@ -219,6 +219,8 @@ export const STAIRCASES: Staircase[] = [
     { id: 11735, at: [3019, 3343, 1], by: { dx: -4, dy: 0, dlevel: -1 }, where: 'Falador' },
     { id: 11734, at: [3021, 3332, 0], by: { dx: 4, dy: 0, dlevel: 1 }, where: 'Falador' },
     { id: 11735, at: [3022, 3332, 1], by: { dx: -4, dy: 0, dlevel: -1 }, where: 'Falador' },
+    // UNVERIFIED (CW-25): the next two's landings, four tiles on as the others of their kind; OSRS's routes leave these out.
+    // A recording of one climb would settle it
     { id: 11734, at: [3044, 3381, 0], by: { dx: 0, dy: 4, dlevel: 1 }, where: 'Falador' },
     { id: 11735, at: [3044, 3382, 1], by: { dx: 0, dy: -4, dlevel: -1 }, where: 'Falador' },
     { id: 11736, at: [2959, 3369, 0], by: { dx: 0, dy: 4, dlevel: 1 }, where: 'Falador house' },
