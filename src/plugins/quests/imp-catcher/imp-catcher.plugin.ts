@@ -1,14 +1,16 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { soundId } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { QuestJournalHandler } from '@engine/config/quest-config';
 import { activeWorld } from '@engine/world';
 import type { DialogueTree } from '@engine/world/actor/dialogue';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
+import { playCutscene } from '@engine/world/actor/player/cutscene/runner';
+import { Cutscene } from '@engine/world/actor/player/cutscene/schema';
 import type { Player } from '@engine/world/actor/player/player';
 import { Quest } from '@engine/world/actor/player/quest';
 import { Position } from '@engine/world/position';
-import { schedule } from '@engine/world/task';
 import { QUEST_COMPLETE, done, journal, red } from '@plugins/quests/journal-text';
 import { Mood } from '@plugins/quests/mesanim';
 import { logger } from '@runejs/common';
@@ -85,56 +87,81 @@ const giveMeAQuest = (player: Player): DialogueTree => [
 const TABLE_BEFORE = 16169;
 const TABLE_AFTER = 16170;
 const TABLE_POSITION = new Position(3102, 3163, 2);
-/** qip_imp_catcher_wizard: Mizgog over his table (2009scape plays it here). */
+/** Where Mizgog stands to his table: his own spawn tile, beside it. */
+const BESIDE_TABLE = new Position(3103, 3163, 2);
+/** qip_imp_catcher_wizard: Mizgog leaning over his table. */
 const WORKING_OVER_THE_TABLE = 4285;
 /** "Mizgog's Beads", the ending's jingle (Jagex's mizgog_cutscene; the OSRS quest page). */
 const BEADS_JINGLE = 'rs:jingle_133';
 const PLACE_BEADS = 'rs:sound/mizgog_placebeads';
 const BEADS_SPELL = 'rs:sound/mizgog_beads';
-/** 2009scape: the player held 7 ticks; the quest done 3 ticks after the beads are taken. */
-// UNVERIFIED (NS-79): 2009scape's ticks, unsourced. A video or a recording of the hand-in would settle it.
-const HELD_TICKS = 7;
-const UNTIL_DONE_TICKS = 3;
+
+/** The film's ticks, counted from the click on "You give four coloured beads to Wizard Mizgog.". */
+const LEANS_OVER = 3;
+const BEADS_APPEAR = 8;
+const LENGTH = 18;
 
 /**
- * The ending added on 4 July 2006 ("Wizard Mizgog places the four beads on the table and casts a spell on them", the
- * OSRS transcript; "Mizgog's Beads" plays through it, the OSRS quest page), as 2009scape plays it with the real Mizgog:
- * the beads taken, the player held 7 ticks, Mizgog turned to his table working over it (4285), and 3 ticks later the
- * quest complete with the beads on his table for 80 ticks. The cache's own sounds and jingle go where 2009scape's beats
- * put the placing and the casting. The cache's spot anim for it (714, qip_imp_catcher_spotanim) is not shown: a video
- * of the scene, uploaded 23 October 2007, has nothing over the beads at any point.
+ * The ending added on 4 July 2006, as a video uploaded 23 October 2007 shows it (its ticks read from stills, good to
+ * about one either way): a fixed, steep view of the table from the south; Mizgog leaning over it, all four beads on it
+ * at once, and the player's own view back together with the scroll. The cache's spot anim for it (714,
+ * qip_imp_catcher_spotanim) is not shown: nothing is over the beads at any point.
+ */
+const beadsScene = (): Cutscene =>
+    Cutscene.parse({
+        id: 'imp_catcher_beads',
+        stage: 'shared',
+        fade: false,
+        steps: [
+            // UNVERIFIED (CQ-17): where the camera stands is fitted to the stills; a video has no coordinates
+            {
+                at: 0,
+                camera: { moveTo: { x: 3103, y: 3162, height: 700 }, lookAt: { x: 3103, y: 3164, height: 0 } },
+            },
+            // UNVERIFIED (CQ-5): the cache has this jingle and these sounds by Jagex's names, but the video was read without
+            // its sound: the jingle through the scene, each sound with what it is named for
+            { at: 0, jingle: BEADS_JINGLE },
+            { at: LEANS_OVER, sound: { id: soundId(PLACE_BEADS) } },
+            { at: BEADS_APPEAR, sound: { id: soundId(BEADS_SPELL) } },
+        ],
+        length: LENGTH,
+        end: 'stay',
+    });
+
+/**
+ * Plays the ending with the real Mizgog, who is alone in the video, held at his table for it. The beads are taken and
+ * the quest is done once it is over, so a player who logs out during it still has them.
  */
 const castOverTheBeads = async (player: Player, mizgog: Npc): Promise<void> => {
     const table = activeWorld.findObjectAtLocation(player, TABLE_BEFORE, TABLE_POSITION).object;
     if (!table || beadsCarried(player) !== BEADS.length) {
         return;
     }
-    BEADS.forEach(bead => player.removeFirstItem(gameId(bead)));
-    const held = player.lock.hold('cutscene');
-    let gone = false;
-    held.onBroken(() => {
-        gone = true;
-    });
+    mizgog.haltRandomMovement();
+    if (!mizgog.position.equals(BESIDE_TABLE)) {
+        mizgog.teleport(BESIDE_TABLE);
+    }
     try {
-        // UNVERIFIED (CQ-5): the cache has this jingle and these sounds by Jagex's names, but nothing says when they play:
-        // here on 2009scape's two moments. A video with its sound would settle it.
-        mizgog.face(TABLE_POSITION);
-        mizgog.playAnimation(WORKING_OVER_THE_TABLE);
-        player.music.jingle(BEADS_JINGLE);
-        player.playSound(PLACE_BEADS);
-        await schedule(UNTIL_DONE_TICKS);
-        if (gone) {
+        const outcome = await playCutscene(player, beadsScene(), {
+            onTick: tick => {
+                if (tick === LEANS_OVER) {
+                    mizgog.face(TABLE_POSITION);
+                    mizgog.playAnimation(WORKING_OVER_THE_TABLE);
+                } else if (tick === BEADS_APPEAR) {
+                    void player.personalInstance.replaceGameObject(TABLE_AFTER, table, BEADS_ON_TABLE_TICKS);
+                }
+            },
+        });
+        if (outcome !== 'finished' || beadsCarried(player) !== BEADS.length) {
             return;
         }
-        void player.personalInstance.replaceGameObject(TABLE_AFTER, table, BEADS_ON_TABLE_TICKS);
-        player.playSound(BEADS_SPELL);
-        player.sendMessage('The wizard hands you an amulet.');
-        player.giveItem(AMULET);
-        player.setQuestProgress(QUEST_ID, 'complete');
-        await schedule(HELD_TICKS - UNTIL_DONE_TICKS);
     } finally {
-        held.release();
+        mizgog.resumeWandering();
     }
+    BEADS.forEach(bead => player.removeFirstItem(gameId(bead)));
+    player.sendMessage('The wizard hands you an amulet.');
+    player.giveItem(AMULET);
+    player.setQuestProgress(QUEST_ID, 'complete');
 };
 
 const findingBeads = (player: Player): { tree: DialogueTree; handsOver: () => boolean } => {
