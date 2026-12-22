@@ -56,6 +56,11 @@ const doubleDoors = [
         open: [2547, 2549],
     },
     {
+        // Yanille's (door.plugin.ts)
+        closed: [17091, 17093],
+        open: [17092, 17094],
+    },
+    {
         // Lumbridge Castle's dining room (door.plugin.ts)
         closed: [12349, 12350],
         open: [1517, 1520],
@@ -216,6 +221,10 @@ export default {
                 'rs:object/2547',
                 'rs:object/2548',
                 'rs:object/2549',
+                'rs:object/17091',
+                'rs:object/17092',
+                'rs:object/17093',
+                'rs:object/17094',
                 'rs:object/12349',
                 'rs:object/12350',
                 'rs:object/11620',
