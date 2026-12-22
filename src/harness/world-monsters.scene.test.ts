@@ -59,6 +59,16 @@ const FAMILIES: [name: string, key: string, hitpoints: number, attack: number, d
     ['Hopeless creature 71', 'rs:hopeless_creature:3667', 71, 3823, 3827, []],
     ['Vulture 31', 'rs:vulture:3675', 10, 2019, 2021, ['rs:bones']],
     ['Tortoise 79', 'rs:tortoise:3819', 100, 3960, 3962, ['rs:bones']],
+    ['Temple guardian 30', 'rs:temple_guardian', 45, 18, 20, ['rs:bones']],
+    ['Vampire 61', 'rs:vampire:1223', 40, 1264, 836, ['rs:vampire_dust']],
+    ['Blood Blamish Snail 20', 'rs:blood_blamish_snail', 13, 1277, 1279, ['rs:blamish_red_shell', 'rs:fat_snail']],
+    ['Scorpion 38', 'rs:scorpion:1477', 15, 246, 248, []],
+    ['Jungle spider 37', 'rs:jungle_spider:1478', 35, 143, 146, []],
+    ['Snake 24', 'rs:snake:1479', 36, 275, 278, ['rs:bones']],
+    ['Crypt spider 56', 'rs:crypt_spider', 60, 280, 282, ['rs:bones']],
+    ['Wallasalki 98', 'rs:wallasalki', 120, 2365, 2367, ['rs:bones']],
+    ['TzHaar-Mej 103', 'rs:tzhaar_mej', 100, 2613, 2608, []],
+    ['TzHaar-Xil 133', 'rs:tzhaar_xil:2606', 120, 2611, 2607, []],
 ];
 
 describe("the members' monsters", () => {

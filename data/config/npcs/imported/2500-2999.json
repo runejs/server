@@ -1628,7 +1628,162 @@
             "scale_y": 128,
             "ambient": 10,
             "contrast": 0
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 100,
+            "attack": 80,
+            "strength": 80,
+            "defence": 80,
+            "ranged": 1,
+            "magic": 120
+        },
+        "offensive_stats": {
+            "speed": 5,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 2606,
+            "death": 2608
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 2613,
+                    "attack_range": 8,
+                    "projectile": {
+                        "travel": 440,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10
+                        }
+                    },
+                    "miss_sound": 227,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2612,
+                    "attack_range": 1,
+                    "sound": 262,
+                    "weight": 1,
+                    "max_hit": 13
+                }
+            ],
+            "sounds": {
+                "attack": 260,
+                "defend": 264,
+                "death": 263
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:obsidian_cape",
+                "frequency": "1/4096",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toktz_mej_tal",
+                "frequency": "1/4096",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "4/128",
+                "amount": 25,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "4/128",
+                "amount": 25,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:air_rune",
+                "frequency": "4/128",
+                "amount": 25,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "2/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "16/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "8/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "4/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tokkul",
+                "frequency": "62/128",
+                "amount": 1,
+                "amountMax": 21,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tokkul",
+                "frequency": "2/128",
+                "amount": 22,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"TzHaar-Mej\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 103; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:tzhaar_mej:2592": {
         "cache": {
@@ -1646,7 +1801,162 @@
             "scale_y": 128,
             "ambient": 10,
             "contrast": 0
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 100,
+            "attack": 80,
+            "strength": 80,
+            "defence": 80,
+            "ranged": 1,
+            "magic": 120
+        },
+        "offensive_stats": {
+            "speed": 5,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 2606,
+            "death": 2608
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 2613,
+                    "attack_range": 8,
+                    "projectile": {
+                        "travel": 440,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10
+                        }
+                    },
+                    "miss_sound": 227,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2612,
+                    "attack_range": 1,
+                    "sound": 262,
+                    "weight": 1,
+                    "max_hit": 13
+                }
+            ],
+            "sounds": {
+                "attack": 260,
+                "defend": 264,
+                "death": 263
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:obsidian_cape",
+                "frequency": "1/4096",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toktz_mej_tal",
+                "frequency": "1/4096",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "4/128",
+                "amount": 25,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "4/128",
+                "amount": 25,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:air_rune",
+                "frequency": "4/128",
+                "amount": 25,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "2/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "16/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "8/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "4/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tokkul",
+                "frequency": "62/128",
+                "amount": 1,
+                "amountMax": 21,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tokkul",
+                "frequency": "2/128",
+                "amount": 22,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"TzHaar-Mej\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 103; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:tzhaar_mej:2593": {
         "cache": {
@@ -1664,6 +1974,73 @@
             "scale_y": 128,
             "ambient": 10,
             "contrast": 0
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 100,
+            "attack": 80,
+            "strength": 80,
+            "defence": 80,
+            "ranged": 1,
+            "magic": 120
+        },
+        "offensive_stats": {
+            "speed": 5,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 2606,
+            "death": 2608
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 2613,
+                    "attack_range": 8,
+                    "projectile": {
+                        "travel": 440,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10
+                        }
+                    },
+                    "miss_sound": 227,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2612,
+                    "attack_range": 1,
+                    "sound": 262,
+                    "weight": 1,
+                    "max_hit": 13
+                }
+            ],
+            "sounds": {
+                "attack": 260,
+                "defend": 264,
+                "death": 263
+            }
         }
     },
     "rs:tzhaar_mej:2594": {
@@ -1682,6 +2059,73 @@
             "scale_y": 115,
             "ambient": 10,
             "contrast": 0
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 100,
+            "attack": 80,
+            "strength": 80,
+            "defence": 80,
+            "ranged": 1,
+            "magic": 120
+        },
+        "offensive_stats": {
+            "speed": 5,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 2606,
+            "death": 2608
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 2613,
+                    "attack_range": 8,
+                    "projectile": {
+                        "travel": 440,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10
+                        }
+                    },
+                    "miss_sound": 227,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2612,
+                    "attack_range": 1,
+                    "sound": 262,
+                    "weight": 1,
+                    "max_hit": 13
+                }
+            ],
+            "sounds": {
+                "attack": 260,
+                "defend": 264,
+                "death": 263
+            }
         }
     },
     "rs:tzhaar_mej:2595": {
@@ -1700,7 +2144,162 @@
             "scale_y": 132,
             "ambient": 10,
             "contrast": 0
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 100,
+            "attack": 80,
+            "strength": 80,
+            "defence": 80,
+            "ranged": 1,
+            "magic": 120
+        },
+        "offensive_stats": {
+            "speed": 5,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 2606,
+            "death": 2608
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 2613,
+                    "attack_range": 8,
+                    "projectile": {
+                        "travel": 440,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10
+                        }
+                    },
+                    "miss_sound": 227,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2612,
+                    "attack_range": 1,
+                    "sound": 262,
+                    "weight": 1,
+                    "max_hit": 13
+                }
+            ],
+            "sounds": {
+                "attack": 260,
+                "defend": 264,
+                "death": 263
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:obsidian_cape",
+                "frequency": "1/4096",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toktz_mej_tal",
+                "frequency": "1/4096",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "4/128",
+                "amount": 25,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "4/128",
+                "amount": 25,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:air_rune",
+                "frequency": "4/128",
+                "amount": 25,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "2/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "16/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "8/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "4/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tokkul",
+                "frequency": "62/128",
+                "amount": 1,
+                "amountMax": 21,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tokkul",
+                "frequency": "2/128",
+                "amount": 22,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"TzHaar-Mej\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 103; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:tzhaar_mej:2596": {
         "cache": {
@@ -1718,6 +2317,73 @@
             "scale_y": 115,
             "ambient": 10,
             "contrast": 0
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 100,
+            "attack": 80,
+            "strength": 80,
+            "defence": 80,
+            "ranged": 1,
+            "magic": 120
+        },
+        "offensive_stats": {
+            "speed": 5,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 2606,
+            "death": 2608
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 2613,
+                    "attack_range": 8,
+                    "projectile": {
+                        "travel": 440,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10
+                        }
+                    },
+                    "miss_sound": 227,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2612,
+                    "attack_range": 1,
+                    "sound": 262,
+                    "weight": 1,
+                    "max_hit": 13
+                }
+            ],
+            "sounds": {
+                "attack": 260,
+                "defend": 264,
+                "death": 263
+            }
         }
     },
     "rs:tzhaar_mej:2597": {
@@ -1736,7 +2402,162 @@
             "scale_y": 128,
             "ambient": 10,
             "contrast": 0
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 100,
+            "attack": 80,
+            "strength": 80,
+            "defence": 80,
+            "ranged": 1,
+            "magic": 120
+        },
+        "offensive_stats": {
+            "speed": 5,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 2606,
+            "death": 2608
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 2613,
+                    "attack_range": 8,
+                    "projectile": {
+                        "travel": 440,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10
+                        }
+                    },
+                    "miss_sound": 227,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2612,
+                    "attack_range": 1,
+                    "sound": 262,
+                    "weight": 1,
+                    "max_hit": 13
+                }
+            ],
+            "sounds": {
+                "attack": 260,
+                "defend": 264,
+                "death": 263
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:obsidian_cape",
+                "frequency": "1/4096",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toktz_mej_tal",
+                "frequency": "1/4096",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "4/128",
+                "amount": 25,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "4/128",
+                "amount": 25,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:air_rune",
+                "frequency": "4/128",
+                "amount": 25,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "2/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "16/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "8/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "4/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tokkul",
+                "frequency": "62/128",
+                "amount": 1,
+                "amountMax": 21,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tokkul",
+                "frequency": "2/128",
+                "amount": 22,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"TzHaar-Mej\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 103; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:tzhaar_hur": {
         "cache": {
@@ -2492,7 +3313,123 @@
             "scale_y": 135,
             "ambient": 10,
             "contrast": 0
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 120,
+            "attack": 140,
+            "strength": 100,
+            "defence": 100,
+            "ranged": 120,
+            "magic": 40
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 2605,
+            "death": 2607
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 2611,
+                    "attack_range": 8,
+                    "projectile": {
+                        "travel": 442,
+                        "profile": {
+                            "start_height": 40,
+                            "end_height": 36,
+                            "delay": 41,
+                            "slope": 15,
+                            "length": 5,
+                            "offset": 11,
+                            "step": 5
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 16
+                }
+            ],
+            "sounds": {
+                "attack": 269,
+                "defend": 271,
+                "death": 270
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:toktz_xil_ul",
+                "frequency": "4/2048",
+                "amount": 10,
+                "amountMax": 29,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toktz_xil_ak",
+                "frequency": "3/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toktz_xil_ek",
+                "frequency": "3/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:obsidian_cape",
+                "frequency": "6/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "16/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "8/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "4/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tokkul",
+                "frequency": "72/128",
+                "amount": 1,
+                "amountMax": 32,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"TzHaar-Xil\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 133; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:tzhaar_xil:2607": {
         "cache": {
@@ -2734,7 +3671,123 @@
             "scale_y": 110,
             "ambient": 10,
             "contrast": 0
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 120,
+            "attack": 140,
+            "strength": 100,
+            "defence": 100,
+            "ranged": 120,
+            "magic": 40
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "defend": 2605,
+            "death": 2607
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 2611,
+                    "attack_range": 8,
+                    "projectile": {
+                        "travel": 442,
+                        "profile": {
+                            "start_height": 40,
+                            "end_height": 36,
+                            "delay": 41,
+                            "slope": 15,
+                            "length": 5,
+                            "offset": 11,
+                            "step": 5
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 16
+                }
+            ],
+            "sounds": {
+                "attack": 269,
+                "defend": 271,
+                "death": 270
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:toktz_xil_ul",
+                "frequency": "4/2048",
+                "amount": 10,
+                "amountMax": 29,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toktz_xil_ak",
+                "frequency": "3/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toktz_xil_ek",
+                "frequency": "3/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:obsidian_cape",
+                "frequency": "6/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "16/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "8/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "4/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tokkul",
+                "frequency": "72/128",
+                "amount": 1,
+                "amountMax": 32,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"TzHaar-Xil\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 133; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:tzhaar_ket": {
         "cache": {
@@ -16142,7 +17195,448 @@
             "options": [null, "Attack", null, null, null],
             "scale_x": 110,
             "scale_y": 110
-        }
+        },
+        "killable": true,
+        "respawn_time": 25,
+        "skills": {
+            "hitpoints": 120,
+            "attack": 10,
+            "strength": 10,
+            "defence": 80,
+            "ranged": 1,
+            "magic": 100
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 100,
+            "slash": 150,
+            "crush": 175,
+            "magic": 250
+        },
+        "animations": {
+            "defend": 2366,
+            "death": 2367
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 2365,
+                    "attack_range": 8,
+                    "projectile": {
+                        "travel": 162,
+                        "profile": {
+                            "start_height": 25,
+                            "end_height": 25,
+                            "delay": 10,
+                            "slope": 40,
+                            "length": 36,
+                            "offset": 50,
+                            "step": 5
+                        }
+                    },
+                    "impact": 163,
+                    "sound": 213,
+                    "impact_sound": 214,
+                    "miss_sound": 227,
+                    "weight": 1,
+                    "max_hit": 30
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "defend": 1079,
+                "death": 1078
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:skeletal_gloves",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:skeletal_boots",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:air_rune",
+                "frequency": "10/128",
+                "amount": 1,
+                "amountMax": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mind_rune",
+                "frequency": "10/128",
+                "amount": 1,
+                "amountMax": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:water_rune",
+                "frequency": "10/128",
+                "amount": 1,
+                "amountMax": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "10/128",
+                "amount": 1,
+                "amountMax": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "10/128",
+                "amount": 1,
+                "amountMax": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "10/128",
+                "amount": 1,
+                "amountMax": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "10/128",
+                "amount": 1,
+                "amountMax": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_arrow",
+                "frequency": "10/128",
+                "amount": 1,
+                "amountMax": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_guam",
+                "frequency": "1/51.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_marrentill",
+                "frequency": "1/68.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_tarromin",
+                "frequency": "1/91",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_harralander",
+                "frequency": "1/117",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_ranarr",
+                "frequency": "1/148.9",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_irit",
+                "frequency": "1/204.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_avantoe",
+                "frequency": "1/273.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_kwuarm",
+                "frequency": "1/327.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_cadantine",
+                "frequency": "1/409.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_lantadyme",
+                "frequency": "1/546.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_dwarf_weed",
+                "frequency": "1/546.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toadflax_seed",
+                "frequency": "1/645.9",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:irit_seed",
+                "frequency": "1/942.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:belladonna_seed",
+                "frequency": "1/975.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:poison_ivy_seed",
+                "frequency": "1/1354.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:avantoe_seed",
+                "frequency": "1/1381.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cactus_seed",
+                "frequency": "1/1453.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:kwuarm_seed",
+                "frequency": "1/2022",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:snapdragon_seed",
+                "frequency": "1/3033",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cadantine_seed",
+                "frequency": "1/4360",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lantadyme_seed",
+                "frequency": "1/6066.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarf_weed_seed",
+                "frequency": "1/9965.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:torstol_seed",
+                "frequency": "1/15502.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:air_talisman",
+                "frequency": "1/112",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:body_talisman",
+                "frequency": "1/112",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_talisman",
+                "frequency": "1/112",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_talisman",
+                "frequency": "1/112",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mind_talisman",
+                "frequency": "1/112",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:water_talisman",
+                "frequency": "1/112",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_talisman",
+                "frequency": "1/280",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_talisman",
+                "frequency": "1/373.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/373.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:pure_essence:noted",
+                "frequency": "10/128",
+                "amount": 9,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fibula_piece",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:ribcage_piece",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:skull_piece",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_herring",
+                "frequency": "2/128",
+                "amount": 1,
+                "amountMax": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_mackerel",
+                "frequency": "3/128",
+                "amount": 1,
+                "amountMax": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_tuna",
+                "frequency": "2/128",
+                "amount": 1,
+                "amountMax": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/1024",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/5461.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/8192",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/16384",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/16384",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/16384",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/262144",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/524288",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/699050.67",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Wallasalki\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 98; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Wallasalki bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed"
     },
     "rs:giant_rock_crab:2885": {
         "cache": {

@@ -166,6 +166,9 @@ interface CapturedAttack {
     impact_height?: number;
     // The sound the target hears as this attack is made, over the NPC's own attack sound (the abyssal guardian's ranged)
     sound?: number;
+    // What the target hears as it lands, on a hit and on a miss
+    impact_sound?: number;
+    miss_sound?: number;
 }
 
 interface CapturedNpc {
@@ -467,6 +470,58 @@ const CAPTURED: Record<string, CapturedNpc> = {
         ],
     },
     // r227: spikes 475, 51+5 per tile
+    // r226-r238 (264 casts): Water Wave's graphics thrown from the ground, 46+5 per tile, with its sounds
+    wallasalki: {
+        attacks: [
+            {
+                style: 'magic',
+                attack_type: 'magic',
+                animation: 2365,
+                attack_range: 8,
+                projectile: {
+                    travel: 162,
+                    profile: { start_height: 25, end_height: 25, delay: 10, slope: 40, length: 36, offset: 50, step: 5 },
+                },
+                impact: 163,
+                sound: 213,
+                impact_sound: 214,
+                miss_sound: 227,
+            },
+        ],
+    },
+    // The ring throwers among them (tzhaar_xil3, 73 throws): 46+5 per tile. The rest only strike, as the wiki has them
+    'tzhaar-xil': {
+        attacks: [
+            {
+                style: 'ranged',
+                attack_type: 'ranged',
+                animation: 2611,
+                attack_range: 8,
+                projectile: {
+                    travel: 442,
+                    profile: { start_height: 40, end_height: 36, delay: 41, slope: 15, length: 5, offset: 11, step: 5 },
+                },
+            },
+        ],
+    },
+    // tzhaar_mej5 and mej7 (8 casts): 46+10 per tile. How often the staff strikes instead is not recorded
+    // UNVERIFIED (CB-17): as often as the spell. Recordings of a city Mej fought hand to hand would settle it
+    'tzhaar-mej': {
+        attacks: [
+            {
+                style: 'magic',
+                attack_type: 'magic',
+                animation: 2613,
+                attack_range: 8,
+                projectile: {
+                    travel: 440,
+                    profile: { start_height: 43, end_height: 31, delay: 51, slope: 16, length: -5, offset: 64, step: 10 },
+                },
+                miss_sound: 227,
+            },
+            { ...melee('crush', 2612), sound: 262 },
+        ],
+    },
     'dagannoth supreme': {
         attacks: [
             {
@@ -561,6 +616,8 @@ const CAPTURED: Record<string, CapturedNpc> = {
     // Section 3f's second table (all ids ours). Blamish snails (r231, 366 spits): 1277 every 6 ticks, spitting the
     // curse graphic (109; 32 -> 124, so 8 -> 31 here; start 20, angle 10, progress 56, 46 + 10 a tile), sound 790
     'myre blamish snail': BLAMISH_SNAIL,
+    'blood blamish snail': BLAMISH_SNAIL,
+    'bruise blamish snail': BLAMISH_SNAIL,
     'ochre blamish snail': BLAMISH_SNAIL,
     'bark blamish snail': BLAMISH_SNAIL,
     // Broodoo victims (35 casts): Entangle's cast (710) with its glow (177 at 92), the bind's flight (178; 180 -> 0, so
@@ -1281,7 +1338,10 @@ export const importOsrsCombat = (
     const names377 = new Map(paths.identity ? [...readPack(paths.identity.npcs377)].map(([name, id]) => [id, name]) : []);
     const osrsIds = paths.identity ? readNames(paths.identity.npcsOsrs) : new Map<string, number>();
     const sequences = paths.identity ? readNames(paths.identity.sequences) : new Map<string, number>();
-    const idOf = (names: Map<string, number>, name: string | undefined): number | undefined => {
+    const idOf = (names: Map<string, number>, name: string | number | undefined): number | undefined => {
+        if (typeof name === 'number') {
+            return name;
+        }
         if (name !== undefined && !names.has(name)) {
             throw new Error(`npc-looks.ts names ${name}, which Jagex's list does not have`);
         }
@@ -1350,7 +1410,10 @@ export const importOsrsCombat = (
         const ourName = (cache.name ?? '').toLowerCase();
         const sameName = (byName.get(OSRS_NAMES[ourName] ?? ourName) ?? []).filter(row => row.combat_level === cache.combat_level);
         const exact = identity ? sameName.filter(row => row.id?.includes(identity.osrsId)) : [];
-        const rows = exact.length > 0 ? exact : sameName;
+        // The same creature under another name there (our Desert snake is a Snake)
+        const renamed = () =>
+            identity ? monsters.filter(row => row.id?.includes(identity.osrsId) && row.combat_level === cache.combat_level) : [];
+        const rows = exact.length > 0 ? exact : sameName.length > 0 ? sameName : renamed();
         if (rows.length === 0) {
             report.unmatched.push(`${key} (${cache.name} ${cache.combat_level})`);
             return null;

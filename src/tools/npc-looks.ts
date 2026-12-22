@@ -4,14 +4,14 @@
  * The key is Jagex's own name for the NPC (Lost City 377's npc.pack: the 377's ids are the 435's), so a name shared by two
  * creatures cannot mix them up. The sequence names are OSRS's (cache 2327), which kept the 2006 ids; those a recording
  * shows on the same creature are marked so. A sequence plays only on the skeleton it was made for:
- * npc-sequence-skeletons checks each against the NPC's stand.
+ * npc-sequence-skeletons checks each against the NPC's stand. By number where OSRS gave the name to something later.
  */
 export interface Looks {
     of: RegExp;
-    attack: string;
+    attack: string | number;
     // None where the skeleton has no block of its own
-    defend?: string;
-    death: string;
+    defend?: string | number;
+    death: string | number;
     sounds?: { attack?: string; defend?: string; death?: string };
 }
 
@@ -133,5 +133,30 @@ export const LOOKS: readonly Looks[] = [
     { of: /^rag_vulture$/, ...named('vulture_ground'), defend: 'vulture_ground_block', sounds: heard('vulture') },
     { of: /^battle_tortoise$/, ...named('battle_tortoise'), sounds: heard('gnome_tortoise') },
     { of: /^tbwt_beast$/, ...named('lion'), defend: 'lion_block' },
+    // The models our other scorpions, spiders and snakes fight with
+    { of: /^mm_jungle_scorpion$/, attack: 246, defend: 247, death: 248, sounds: heard('insect') },
+    { of: /^mm_jungle_spider$/, attack: 143, defend: 144, death: 146, sounds: heard('insect') },
+    { of: /^barrows_spider$/, ...named('spider'), defend: 'spider_block', sounds: heard('insect') },
+    { of: /^(mm_jungle|feud_desert)_snake$/, ...named('snake'), defend: 'snake_block', sounds: heard('snake') },
+    { of: /^priestperilguarddog$/, ...named('dm'), defend: 'dm_block' },
+    // Recorded, its claw and the sound of it; its block and death are recorded on the ancient vampires of its model
+    { of: /^vampire_juve$/, attack: 'vamp_claw', defend: 'human_unarmedblock', death: 'human_death', sounds: heard('vampire') },
+    // Their shots and spells are npc-combat-osrs.ts's
+    { of: /^mmsnail(round|point)_(red\+black|blue)$/, ...named('snail'), sounds: { defend: 'snail_hit', death: 'snail_death' } },
+    { of: /^dungeon_dagganoth_magic_monster/, ...named('wallasalki'), sounds: { defend: 'wallasalki_hit', death: 'wallasalki_death' } },
+    {
+        of: /^tzhaar_xil[36]$/,
+        attack: 'thzaar_ring_attack',
+        defend: 'thzaar_parry',
+        death: 'thzaar_death',
+        sounds: { ...heard('tzhaar_xil'), attack: 'tzhaar_xil_attack_ring' },
+    },
+    {
+        of: /^tzhaar_mej\d$/,
+        attack: 'thzaar_magic_attack',
+        defend: 'thzaar_staff_parry',
+        death: 'thzaar_staff_death',
+        sounds: heard('tzhaar_mej'),
+    },
     { of: /^(ahoy_undead|fairy)_cow$/, ...named('cow'), defend: 'cow_block', sounds: heard('cow') },
 ];

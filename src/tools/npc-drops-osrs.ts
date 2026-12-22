@@ -65,6 +65,29 @@ const PLACED_PAGES: Record<string, string> = {
     'dagannoth|90': 'Dagannoth (Waterbirth Island)',
     'cave goblin|3': 'Cave goblin (monster)',
     'rock|111': 'Rock (Troll)',
+    'vampire|61': 'Feral Vampyre',
+    'snake|24': 'Snake (Ape Atoll)',
+    'desert snake|5': 'Snake (desert)',
+};
+
+/** The page's section an NPC is, by Jagex's name for it (mmsnailround, mmsnailpoint), where its level alone fits several. */
+const SECTIONS: Record<string, string> = {
+    'rs:blood_blamish_snail': 'Blood Blamish Snail#Round',
+    'rs:blood_blamish_snail:1233': 'Blood Blamish Snail#Pointed',
+    'rs:bruise_blamish_snail': 'Bruise Blamish Snail#Round',
+    'rs:bruise_blamish_snail:1235': 'Bruise Blamish Snail#Pointed',
+};
+
+/** Items the wiki's drops name with a shape its infoboxes leave out, by Jagex's names (shellround_red+black, shellpoint_blue). */
+const SHAPED_ITEMS: Record<string, string> = {
+    'blamish myre shell (round)': 'rs:blamish_myre_shell',
+    'blamish red shell (round)': 'rs:blamish_red_shell',
+    'blamish ochre shell (round)': 'rs:blamish_ochre_shell',
+    'blamish blue shell (round)': 'rs:blamish_blue_shell',
+    'blamish myre shell (pointed)': 'rs:blamish_myre_shell:3355',
+    'blamish red shell (pointed)': 'rs:blamish_red_shell:3357',
+    'blamish ochre shell (pointed)': 'rs:blamish_ochre_shell:3359',
+    'blamish blue shell (pointed)': 'rs:blamish_blue_shell:3361',
 };
 
 // How this import's drop_source begins, so a rerun knows its own tables
@@ -263,6 +286,10 @@ export const importOsrsDrops = (
         idsByName.set(name, [...(idsByName.get(name) ?? []), ...(row.item_id ?? []).map(Number).filter(Number.isFinite)]);
     }
     const itemKey = (name: string, noted: boolean): string | undefined => {
+        const shaped = SHAPED_ITEMS[name.toLowerCase()];
+        if (shaped) {
+            return shaped;
+        }
         for (const id of idsByName.get(name.toLowerCase()) ?? []) {
             const key = keyById.get(id);
             if (key && !/:noted$/.test(key)) {
@@ -296,9 +323,11 @@ export const importOsrsDrops = (
         const chosen =
             variants.length === 1
                 ? variants[0]
-                : (variants.find(variant => /#(standard|regular)$/i.test(variant) || !variant.includes('#')) ??
-                  variants.find(variant => /#members-only$/i.test(variant)) ??
-                  null);
+                : variants.includes(SECTIONS[key])
+                  ? SECTIONS[key]
+                  : (variants.find(variant => /#(standard|regular)$/i.test(variant) || !variant.includes('#')) ??
+                    variants.find(variant => /#members-only$/i.test(variant)) ??
+                    null);
         if (!chosen) {
             report.ambiguous.push(`${key} (${name} ${level}: ${variants.join(' / ')})`);
             return null;

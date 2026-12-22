@@ -139,11 +139,30 @@ const MONSTERS: [key: string, level: number, hitpoints: number][] = [
     ['rs:hopeless_creature:3667', 71, 71],
     ['rs:vulture:3675', 31, 10],
     ['rs:tortoise:3819', 79, 100],
+    ['rs:temple_guardian', 30, 45],
+    ['rs:vampire:1223', 61, 40],
+    ['rs:blood_blamish_snail', 20, 13],
+    ['rs:bruise_blamish_snail', 20, 12],
+    ['rs:blood_blamish_snail:1233', 20, 10],
+    ['rs:bruise_blamish_snail:1235', 20, 15],
+    ['rs:scorpion:1477', 38, 15],
+    ['rs:jungle_spider:1478', 37, 35],
+    ['rs:snake:1479', 24, 36],
+    ['rs:desert_snake', 5, 6],
+    ['rs:crypt_spider', 56, 60],
+    ['rs:wallasalki', 98, 120],
+    ['rs:tzhaar_mej', 103, 100],
+    ['rs:tzhaar_mej:2592', 103, 100],
+    ['rs:tzhaar_mej:2595', 103, 100],
+    ['rs:tzhaar_mej:2597', 103, 100],
+    ['rs:tzhaar_xil:2606', 133, 120],
+    ['rs:tzhaar_xil:2609', 133, 120],
+    ['rs:wallasalki:2884', 98, 120],
 ];
 /** No block on their skeleton. */
 const NO_BLOCK = /^rs:monkey_zombie/;
 /** No sound of theirs has a name. */
-const SILENT = /^rs:(experiment:\d+|the_shaikahan|fear_reaper:\d+|confusion_beast:\d+)$/;
+const SILENT = /^rs:(experiment:\d+|the_shaikahan|temple_guardian|fear_reaper:\d+|confusion_beast:\d+)$/;
 
 describe("the members' monsters", () => {
     it.each(MONSTERS)('%s, level %i, has a whole fight', (key, level, hitpoints) => {
@@ -168,8 +187,8 @@ describe("the members' monsters", () => {
             } = configOf(key).skills as Record<string, number>;
             return combatLevelOf({ hitpoints, attack, strength, defence, ranged, magic, prayer: 1 }) !== level;
         });
-        // The wiki's own: 100 hitpoints and defence 30 at level 25
-        expect(others.map(([key]) => key)).toEqual(['rs:experiment:1677', 'rs:experiment:1678']);
+        // The wiki's own: 100 hitpoints and defence 30 at level 25; 45 and 20s, Lost City 377's too, at level 30
+        expect(others.map(([key]) => key)).toEqual(['rs:experiment:1677', 'rs:experiment:1678', 'rs:temple_guardian']);
     });
 });
 
@@ -186,6 +205,16 @@ describe('the witches and the jail', () => {
         for (const key of ['rs:mugger:2697', 'rs:black_knight:2698']) {
             expect(configOf(key).drop_table?.map(({ itemKey }) => itemKey)).toEqual(['rs:bones']);
         }
+    });
+});
+
+describe('the blamish snails', () => {
+    it.each(['myre', 'blood', 'ochre', 'bruise'])('leave their shells, round or pointed: %s', colour => {
+        const shells = Object.keys(all)
+            .filter(key => key.startsWith(`rs:${colour}_blamish_snail`))
+            .map(key => all[key].drop_table?.find(({ itemKey }) => itemKey?.includes('_shell'))?.itemKey);
+        expect(new Set(shells).size).toBe(2);
+        expect(shells).not.toContain(undefined);
     });
 });
 
