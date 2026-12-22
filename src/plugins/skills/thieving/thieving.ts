@@ -60,7 +60,7 @@ export const rollEach = (player: Player, loot: Loot[], total = 128): void => {
 };
 
 /** The same, stopping at the first row paid, as a stall pays one thing: that row. */
-export const rollOne = (loot: Loot[], total: number): Loot | null => {
+export const rollOne = <L extends Loot>(loot: L[], total: number): L | null => {
     let left = total;
     for (let row = loot.length - 1; row >= 0; row--) {
         const roll = randomBetween(0, left - 1);
@@ -76,7 +76,7 @@ export const rollOne = (loot: Loot[], total: number): Loot | null => {
 export const robPocket = (player: Player, pocket: Pocket): void => {
     let stolen: string | undefined;
     if (pocket.oneOf) {
-        const found = rollOne(pocket.loot, pocket.oneOf);
+        const found = rollOne(pocket.loot as Loot[], pocket.oneOf);
         if (found) {
             const amount = randomBetween(found.min, found.max);
             giveOrDrop(player, { itemId: gameId(found.item), amount });

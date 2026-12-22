@@ -95,9 +95,10 @@ const refusalOf = (refusals: { items: string[]; line: string }[], itemId: number
 
 /** The runes a spell needs, counted with the one being spent on it (alchemy on the very runes it takes). */
 const enoughLeftWith = (player: Player, spell: UtilitySpell, itemId: number): boolean => {
+    const rune = findItem(itemId);
     const spent = runesSpent(player, asCast(spell)).get(itemId) ?? 0;
-    if (spent > 0 && player.inventory.amount(itemId) - spent < 1) {
-        player.sendMessage(`You do not have enough ${findItem(itemId)?.name.replace(/ rune$/, '')} Runes to cast this spell.`);
+    if (rune && spent > 0 && player.inventory.amount(itemId) - spent < 1) {
+        player.sendMessage(`You do not have enough ${rune.name.replace(/ rune$/, '')} Runes to cast this spell.`);
         return false;
     }
     return true;

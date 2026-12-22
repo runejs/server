@@ -1479,10 +1479,10 @@ export class Player extends Actor {
             { id: 117, text: 'Range', value: this.bonuses.defensive.ranged },
             { id: 119, text: 'Strength', value: this.bonuses.skill.strength },
             { id: 120, text: 'Prayer', value: this.bonuses.skill.prayer },
-        ].forEach(bonus =>
+        ].forEach(({ id, text, value = 0 }) =>
             this.modifyWidget(widgets.equipmentStats.widgetId, {
-                childId: bonus.id,
-                text: `${bonus.text}: ${(bonus.value || 0) > 0 ? `+${bonus.value}` : bonus.value}`,
+                childId: id,
+                text: `${text}: ${value > 0 ? `+${value}` : value}`,
             }),
         );
     }
