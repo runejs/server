@@ -8,12 +8,14 @@ import { talkToDuke } from './duke-horacio';
 import { ESSENCE_MINE_EXITS, teleportToEssenceMine } from '@plugins/skills/runecrafting/essence-mine.plugin';
 import { RUNE_MYSTERIES_JOURNAL } from './journal';
 import { notesOnSedridor, talkToSedridor } from './sedridor';
+import { talkToCromperty, talkToDistentor } from './wizards';
 import { QUEST_ID } from './stages';
 
 /**
- * The wizards' own Teleport option (the 435 cache gives Sedridor and Aubury one; 2004scape's NPCs have none). Once
- * the quest is done it sends the player straight to the mine, as the dialogue's question does.
- * The refusal before then is not recorded anywhere we have; it is worded as the game's other quest gates are.
+ * The wizards' own Teleport option: the 435 cache gives one to Sedridor, Aubury, Wizard Distentor, Wizard Cromperty
+ * and Brimstail. Once the quest is done it sends the player straight to the mine, as the dialogue's question does.
+ * The refusal before then is the one a video shows (youtube E6fjnTE5vl8 at 3:09, cited by Lost City 377's
+ * essence_mine.rs2).
  */
 const teleportOption =
     (exit: keyof typeof ESSENCE_MINE_EXITS): npcInteractionActionHandler =>
@@ -50,6 +52,11 @@ export default {
         { type: 'npc_interaction', npcs: 'rs:aubury', options: 'talk-to', walkTo: true, handler: talkToAubury },
         { type: 'npc_interaction', npcs: 'rs:aubury', options: 'trade', walkTo: true, handler: tradeWithAubury },
         { type: 'npc_interaction', npcs: 'rs:aubury', options: 'teleport', walkTo: true, handler: teleportOption('aubury') },
+        { type: 'npc_interaction', npcs: 'rs:wizard_distentor', options: 'talk-to', walkTo: true, handler: talkToDistentor },
+        { type: 'npc_interaction', npcs: 'rs:wizard_cromperty', options: 'talk-to', walkTo: true, handler: talkToCromperty },
+        { type: 'npc_interaction', npcs: 'rs:wizard_distentor', options: 'teleport', walkTo: true, handler: teleportOption('distentor') },
+        { type: 'npc_interaction', npcs: 'rs:wizard_cromperty', options: 'teleport', walkTo: true, handler: teleportOption('cromperty') },
+        { type: 'npc_interaction', npcs: 'rs:brimstail', options: 'teleport', walkTo: true, handler: teleportOption('brimstail') },
         {
             type: 'item_on_npc',
             npcs: 'rs:sedridor',

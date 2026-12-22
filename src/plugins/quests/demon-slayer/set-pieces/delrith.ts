@@ -5,112 +5,180 @@ import type { Player } from '@engine/world/actor/player/player';
 import { playCutscene } from '@engine/world/actor/player/cutscene/runner';
 import { Cutscene } from '@engine/world/actor/player/cutscene/schema';
 import type { Arena } from '@engine/world/arena';
+import type { WorldInstance } from '@engine/world/instances';
 import { Position } from '@engine/world/position';
+import type { LandscapeObject } from '@runejs/filestore';
 import { type BossOutcome, startBossFight } from '../../../bosses/boss-fight';
 import type { WeakenedStep } from '../../../bosses/weakened';
 import { turnOn } from '../../../combat/core/turn-on';
 import { INCANTATION_WORDS, ensureIncantation, incantationOf } from './incantation';
 
 /**
- * Delrith at the stone circle south of Varrock: the dark wizards summon him, Denath flees from Silverlight, and the
+ * Delrith at the stone circle south of Varrock: the dark wizards summon him, Denath turns from Silverlight, and the
  * player fights him and the wizards in a private copy of the circle. Brought to nothing he becomes Weakened Delrith,
  * and the incantation finishes him: wrong, he rises at full hitpoints; right, he is banished and the fight is won.
  *
- * From 2009scape's DemonSlayerCutscene, DenathDialogue and DelrithDialoguePlugin on the circle's region (12852, base
- * 3200,3328): the wizards 4658, 4659, 4660 and Denath 4662 chant (4617, qip_ds_dark_wizard_chanting) around the middle
- * (base+27,42); the stone table appears (17437, qip_ds_stone_table_summoning) and breaks (17438) as Delrith rises
- * (4623, qip_ds_delrith_summoned); Denath runs west; three 4658s stay and fight. A wrong incantation: 4620
- * (qip_ds_delrith_portal_failed); the right one: 4624 (qip_ds_delrith_banished), ten ticks. The lines are the OSRS
- * wiki transcript's. Song 195, Delrith Summoning (`rs:song_195`, named in the server's song list), plays through the summoning.
+ * Rebuilt from an OSRS recording of the quest (cap1843, ticks 10110-10227; its NPC ids are ours by Jagex name: 5086-5088
+ * the dark wizards 4658-4660, 5091 Denath "sneaky" 4663, 5079 Delrith 879): who stands where, the camera, the stone
+ * table's explosion and its sounds, the chat heads, the fight's wizards, the banishing and the player's pose after it.
+ * The lines are the OSRS wiki transcript's, as the recording shows them. Song 195, Delrith Summoning (`rs:song_195`),
+ * plays through the summoning. The summoning's clock: tick 1 is the recording's 10111, and each dialogue holds it
+ * while the player reads (the recording's next line comes on the click's tick, as here).
  *
  * The fight is a boss fight (`boss:delrith`) whose arena is not sealed: walking out of it leaves it, as 2009scape
- * gives up the fight when the player is more than eight tiles from the middle.
+ * gives up the fight when the player is more than eight tiles from the middle. The recording enters it and leaves it
+ * without a fade (t10110, t10227).
  */
 export const CIRCLE = { x: 3227, y: 3369 };
-const STONE_TABLE = 17437;
+// The stone table: whole (17454 qip_ds_stone_table), exploding (17436), Delrith rising from it (17437), broken (17438)
+const STONE_TABLE = 17454;
+const EXPLODING_STONE_TABLE = 17436;
+const SUMMONING_STONE_TABLE = 17437;
 const BROKEN_STONE_TABLE = 17438;
-const WIZARD_TILES = [
-    { x: 3229, y: 3368 },
-    { x: 3226, y: 3368 },
-    { x: 3226, y: 3371 },
+const TABLE = { x: CIRCLE.x, y: CIRCLE.y };
+// Where the player watches from, and stays for the fight: the recording never moves them (SELF_EXT t10110-10135)
+const WATCHING = { x: 3225, y: 3375, level: 0 };
+// The wizards and Denath, by the recording's NPC_ADD at t10110
+const WIZARD_1 = { x: 3226, y: 3371 };
+const WIZARD_2 = { x: 3229, y: 3371 };
+const WIZARD_3 = { x: 3226, y: 3368 };
+const DENATH = { x: 3229, y: 3368 };
+// The explosion's four rocks fly from the table's corners three tiles out, and burst where they land (t10117, t10118)
+const ROCKS = [
+    { from: { x: 3227, y: 3369 }, to: { x: 3224, y: 3366 } },
+    { from: { x: 3227, y: 3370 }, to: { x: 3224, y: 3373 } },
+    { from: { x: 3228, y: 3369 }, to: { x: 3231, y: 3366 } },
+    { from: { x: 3228, y: 3370 }, to: { x: 3231, y: 3373 } },
 ];
+const ROCK_FLYING = 782;
+const ROCK_BLAST = 783;
+// Sounds, by Jagex name (gamevals)
+const SUMMON_NPC = 188;
+const DS_TABLE_EXPLOSION = 2988;
+const DS_BREAK_TABLE = 2974;
+const DS_DELRITH_APPEAR = 2980;
+const DS_PORTAL_OPEN = 'rs:sound/ds_portal_open';
+const DS_DELRITH_BANISHED = 'rs:sound/ds_delrith_banished';
+const DS_REPLACE_TABLE = 'rs:sound/ds_replace_table';
+const EQUIP_SILVERLIGHT = 'rs:sound/equip_silverlight';
+// Sequences and the spot animation, by Jagex name
+const CHANTING = 4617; // qip_ds_dark_wizard_chanting
+const TABLE_EXPLOSION = 4622; // qip_ds_table_explosion
+const DELRITH_SUMMONED = 4623; // qip_ds_delrith_summoned
+const DELRITH_PORTAL_FAILED = 4620; // qip_ds_delrith_portal_failed
+const DELRITH_BANISHED = 4624; // qip_ds_delrith_banished
+const RECEIVING_SILVERLIGHT = 4604; // qip_ds_recieving_silverlight
+const SWORD_GLINT = 778; // qip_ds_sword_glint
+// Where the player stands for the quest's end, back in the world (t10227)
+const COMPLETED_AT = new Position(3226, 3368, 0);
+/**
+ * How long Delrith stays weakened before he is himself again: Lost City's note on its `npc_changetype(delrith_weakened,
+ * 100)`, "lasts 100 ticks in osrs" (quest_demon/delrith.rs2:10), a community source; the OSRS wiki only says he
+ * disappears if the player takes too long. Back as Delrith, he is at full hitpoints, as a wrong incantation leaves him.
+ */
+const WEAKENED_TICKS = 100;
+
+const wizards = ['first', 'second', 'third', 'denath'];
 
 export const delrithSummoned: Cutscene = Cutscene.parse({
     id: 'demon_slayer_delrith_summoned',
     stage: 'shared',
-    player: { at: { x: 3229, y: 3375, level: 0 }, face: 'SOUTH' },
+    player: { at: WATCHING },
     actors: {
-        first: { npc: 'rs:dark_wizard:4658', at: { x: 3229, y: 3371 }, face: 'WEST' },
-        second: { npc: 'rs:dark_wizard:4659', at: { x: 3229, y: 3368 }, face: 'WEST' },
-        third: { npc: 'rs:dark_wizard:4660', at: { x: 3226, y: 3371 }, face: 'EAST' },
-        denath: { npc: 'rs:denath:4662', at: { x: 3226, y: 3368 }, face: 'EAST' },
-        delrith: { npc: 'rs:delrith', at: { x: 3227, y: 3368 }, face: 'NORTH', enters: 7 },
+        first: { npc: 'rs:dark_wizard:4658', at: WIZARD_1 },
+        second: { npc: 'rs:dark_wizard:4659', at: WIZARD_2 },
+        third: { npc: 'rs:dark_wizard:4660', at: WIZARD_3 },
+        denath: { npc: 'rs:denath:4663', at: DENATH },
+        // Size 2, rising from the table's tiles (t10121)
+        delrith: { npc: 'rs:delrith', at: TABLE, face: 'NORTH', enters: 7 },
     },
     steps: [
+        // The minimap and the side tabs are gone for the summoning (MINIMAP_TOGGLE 2 and the tabs closed at t10110)
         { at: 0, song: 'rs:song_195' },
-        { at: 0, camera: { moveTo: { x: 3231, y: 3379, height: 460 }, lookAt: { x: 3227, y: 3369, height: 100 } } },
-        ...['first', 'second', 'third', 'denath'].flatMap(actor => [
-            { at: 0, actor, face: { x: 3227, y: 3370 } },
-            { at: 0, actor, anim: 4617 },
+        { at: 0, minimap: 'black' },
+        { at: 0, tabs: 'hidden' },
+        // Stand-in: the recording's NPC_ADD does not show which way they face; turned to the table, chanting
+        ...wizards.flatMap(actor => [
+            { at: 0, actor, face: { x: CIRCLE.x, y: CIRCLE.y + 1 } },
+            { at: 0, actor, anim: CHANTING },
         ]),
+        // t10111: over the player's shoulder, at once, then a slow pan east
+        { at: 1, camera: { moveTo: { x: 3224, y: 3376, height: 475 }, lookAt: { x: 3227, y: 3369, height: 300 } } },
+        { at: 1, camera: { moveTo: { x: 3231, y: 3376, height: 475 }, speed: { base: 1, scale: 1 } } },
         {
-            at: 4,
+            at: 1,
             dialogue: [
                 {
                     who: 'npc',
                     actor: 'denath',
-                    emote: 'ANGRY',
+                    emote: 'HAPPY',
                     text: 'Arise, O mighty Delrith! Bring destruction to this soft, weak city!',
                 },
             ],
         },
-        ...['first', 'second', 'third', 'denath'].map(actor => ({ at: 5, actor, say: 'Arise, Delrith!' })),
-        { at: 5, dialogue: [{ who: 'npc', actor: 'first', emote: 'ANGRY', text: 'Arise, Delrith!' }] },
-        { at: 6, actor: 'player', teleport: { x: 3228, y: 3363 } },
-        { at: 6, object: { add: { id: STONE_TABLE, at: { x: 3227, y: 3369 } } } },
-        { at: 6, camera: { moveTo: { x: 3227, y: 3360, height: 380 }, lookAt: { x: 3227, y: 3369, height: 120 } } },
-        { at: 6, dialogue: [{ who: 'text', text: 'The wizards cast an evil spell...' }] },
-        { at: 7, actor: 'delrith', anim: 4623 },
-        { at: 7, object: { remove: { id: STONE_TABLE, at: { x: 3227, y: 3369 } } } },
-        { at: 7, object: { add: { id: BROKEN_STONE_TABLE, at: { x: 3227, y: 3369 } } } },
-        { at: 8, actor: 'player', teleport: { x: 3226, y: 3376 } },
-        { at: 8, camera: { moveTo: { x: 3226, y: 3380, height: 400 }, lookAt: { x: 3227, y: 3368, height: 150 } } },
+        // t10114: the four chant over their heads; the chorus speaks with wizard 2's head
+        ...wizards.map(actor => ({ at: 1, actor, say: 'Arise, Delrith!' })),
+        { at: 1, dialogue: [{ who: 'npc', actor: 'second', name: 'Dark wizards', emote: 'HAPPY', text: 'Arise, Delrith!' }] },
+        // t10115: the spell, a box the game times itself; the table set to explode, the camera down on it
+        { at: 1, object: { add: { id: EXPLODING_STONE_TABLE, at: TABLE } } },
+        { at: 1, sound: { id: SUMMON_NPC } },
+        { at: 1, dialogue: [{ who: 'text', text: 'The wizards cast an evil spell...', continue: false }] },
+        { at: 1, camera: { lookAt: { x: 3227, y: 3369, height: 100 }, moveTo: { x: 3227, y: 3365, height: 500 } } },
+        { at: 1, sound: { id: DS_TABLE_EXPLOSION } },
+        // t10116-10118: the table explodes, rocks fly from its corners, the camera shakes for a tick, the rocks burst
+        { at: 2, object: { animate: { id: EXPLODING_STONE_TABLE, at: TABLE, anim: TABLE_EXPLOSION } } },
+        ...ROCKS.map(({ from, to }) => ({
+            at: 3,
+            projectile: { from, to, gfx: ROCK_FLYING, ticks: 1, startHeight: 0, endHeight: 0, slope: 0, offset: 0 },
+        })),
+        { at: 3, shake: { axis: 'x', jitter: 15, amplitude: 0, frequency: 0 } },
+        ...ROCKS.map(({ to }) => ({ at: 4, spotAnim: { id: ROCK_BLAST, at: to } })),
+        { at: 4, shake: { axis: 'x', jitter: 0, amplitude: 0, frequency: 0 } },
+        // t10121: Delrith rises through the table, the camera lifting slowly to him
+        { at: 7, actor: 'delrith', anim: DELRITH_SUMMONED },
+        { at: 7, object: { remove: { id: EXPLODING_STONE_TABLE, at: TABLE } } },
+        { at: 7, object: { add: { id: SUMMONING_STONE_TABLE, at: TABLE } } },
+        { at: 7, sound: { id: DS_BREAK_TABLE, delay: 10 } },
+        { at: 7, sound: { id: DS_DELRITH_APPEAR } },
+        { at: 7, camera: { lookAt: { x: 3227, y: 3369, height: 400 }, speed: { base: 1, scale: 1 } } },
+        // t10126: the table broken
+        { at: 12, object: { remove: { id: SUMMONING_STONE_TABLE, at: TABLE } } },
+        { at: 12, object: { add: { id: BROKEN_STONE_TABLE, at: TABLE } } },
+        // t10128: behind the player
+        { at: 14, camera: { moveTo: { x: 3226, y: 3375, height: 500 }, lookAt: { x: 3227, y: 3367, height: 300 } } },
+        // t10129: the chanting stops as Denath laughs
+        ...wizards.map(actor => ({ at: 15, actor, anim: null })),
         {
-            at: 9,
+            at: 15,
             dialogue: [
                 {
                     who: 'npc',
                     actor: 'denath',
-                    emote: 'LAUGH_EVIL',
+                    emote: 'LAUGH',
                     text: 'Ha ha ha! At last you are free, my demonic brother! Rest now, and then have your revenge on this pitiful city!',
                 },
             ],
         },
-        ...['first', 'second', 'third', 'denath'].flatMap(actor => [
-            { at: 10, actor, anim: null },
-            { at: 10, actor, face: 'player' },
-        ]),
-        { at: 10, dialogue: [{ who: 'npc', actor: 'first', emote: 'SHOCKED', text: "Who's that?" }] },
-        {
-            at: 11,
-            dialogue: [
-                { who: 'npc', actor: 'denath', emote: 'SHOCKED', text: 'Noo! Not Silverlight! Delrith is not ready yet!' },
-                { who: 'npc', actor: 'denath', emote: 'WORRIED', text: "I've got to get out of here..." },
-            ],
-        },
-        { at: 12, actor: 'denath', run: [{ x: 3218, y: 3368 }], ticks: 5 },
-        { at: 17, actor: 'denath', despawn: true },
-        { at: 17, actor: 'player', teleport: { x: 3224, y: 3370 } },
-        { at: 17, camera: 'reset' },
+        // t10132: Delrith turns to the player
+        { at: 15, actor: 'delrith', face: 'player' },
+        { at: 15, dialogue: [{ who: 'npc', actor: 'first', emote: 'SHOCKED', text: "Who's that?" }] },
+        { at: 15, dialogue: [{ who: 'npc', actor: 'denath', emote: 'WORRIED', text: 'Noo! Not Silverlight! Delrith is not ready yet!' }] },
+        // t10134: Denath does not run; the camera pulls slowly back and up
+        { at: 15, camera: { moveTo: { x: 3226, y: 3383, height: 1000 }, speed: { base: 1, scale: 1 } } },
+        { at: 15, dialogue: [{ who: 'npc', actor: 'denath', emote: 'SKEPTICAL', text: "I've got to get out of here..." }] },
     ],
-    length: 18,
+    length: 16,
     end: 'stay',
     fade: false,
 });
 
-/** "Now what was that incantation again?", then a word at a time, as the player chooses them. */
+/**
+ * "Now what was that incantation again?" (angry, as the recording's chat head and Lost City 377's `<p,angry>` have it),
+ * then a word at a time, as the player chooses them. The words are said in the chatbox only, never overhead (cap1843
+ * t10168-10206).
+ */
 const sayIncantation = async (player: Player): Promise<boolean | null> => {
-    const said = await dialogue([player], [(player: unknown) => [Emote.GENERIC, 'Now what was that incantation again?']]);
+    const said = await dialogue([player], [(player: unknown) => [Emote.ANGRY, 'Now what was that incantation again?']]);
     if (!said) {
         return null;
     }
@@ -118,61 +186,90 @@ const sayIncantation = async (player: Player): Promise<boolean | null> => {
     for (let place = 0; place < INCANTATION_WORDS.length; place++) {
         let word: string | null = null;
         const choices = INCANTATION_WORDS.flatMap(candidate => [candidate, [execute(() => (word = candidate))]]);
+        // The menu is titled "Select a word" in the recording (t10176); it keeps the default title until the
+        // dialogue's titled() menu is on main
         const answered = await dialogue([player], [(options: unknown) => choices]);
         if (!answered || word === null) {
             return null;
         }
         const line = `${word}${place === INCANTATION_WORDS.length - 1 ? '!' : '...'}`;
-        player.overhead(line);
         await dialogue([player], [(player: unknown) => [Emote.GENERIC, line]]);
         chosen.push(word);
     }
     return chosen.every((word, place) => word === incantationOf(player)[place]);
 };
 
-/** Delrith weakened: the incantation, and what each answer does. */
+/** The table's state in each fight's copy of the circle, to be made whole again when Delrith is banished. */
+const tables = new WeakMap<WorldInstance, LandscapeObject>();
+
+const placeTable = (instance: WorldInstance, id: number): void => {
+    const previous = tables.get(instance);
+    if (previous) {
+        instance.despawnGameObject(previous);
+    }
+    const table: LandscapeObject = { objectId: id, x: TABLE.x, y: TABLE.y, level: 0, type: 10, orientation: 0 };
+    instance.spawnGameObject(table);
+    tables.set(instance, table);
+};
+
+/**
+ * Delrith weakened: the portal opens (t10168), the incantation is asked, and each answer does its part. The right one:
+ * a box the game times, without continue, as he is sucked into the vortex with his banishing sound; 16 ticks later
+ * he is gone, the table is whole again with its sound, and the last box (t10209-10225).
+ */
 export const delrithWeakened: WeakenedStep = {
     into: 'rs:weakened_delrith',
+    sound: DS_PORTAL_OPEN,
+    lasts: WEAKENED_TICKS,
     ask: sayIncantation,
-    wrong: { animation: 4620, message: 'The vortex collapses. That was the wrong incantation.' },
+    wrong: { animation: DELRITH_PORTAL_FAILED, message: 'The vortex collapses. That was the wrong incantation.' },
     right: {
-        animation: 4624,
+        animation: DELRITH_BANISHED,
+        sound: { id: DS_DELRITH_BANISHED, delay: 10 },
         messages: ['Delrith is sucked into the vortex...', '...back into the dark dimension from which he came.'],
-        ticks: 10,
+        held: true,
+        ticks: 16,
+        gone: (npc, player) => {
+            placeTable(npc.instance, STONE_TABLE);
+            player.playSound(DS_REPLACE_TABLE);
+        },
     },
 };
 
-/** The fight after the summoning: the broken stone table stays, and three of the wizards stand their ground. */
+/**
+ * The fight after the summoning: the broken table stays, and so do the summoning's wizards and Denath, where they
+ * stood (the recording's NPCs go on into the fight, t10135-10227). Only the first wizard turns on the player at once,
+ * casting; the other two are left to their own aggression, and Denath stands until the fight is over.
+ */
 const afterSummoning = async (arena: Arena, player: Player): Promise<void> => {
-    arena.instance.spawnGameObject({
-        objectId: BROKEN_STONE_TABLE,
-        x: CIRCLE.x,
-        y: CIRCLE.y,
-        level: 0,
-        type: 10,
-        orientation: 0,
-    });
-    const wizards: Npc[] = [];
-    for (const tile of WIZARD_TILES) {
-        wizards.push(
-            await activeWorld.spawnNpc('rs:dark_wizard:4658', new Position(tile.x, tile.y, 0), 'SOUTH', 2, arena.instance, {
-                respawn: false,
-            }),
-        );
-    }
-    for (const wizard of wizards) {
-        turnOn(wizard, player);
-    }
+    placeTable(arena.instance, BROKEN_STONE_TABLE);
+    const stand = (npc: string, at: { x: number; y: number }): Promise<Npc> =>
+        activeWorld.spawnNpc(npc, new Position(at.x, at.y, 0), 'SOUTH', 0, arena.instance, { respawn: false });
+    const first = await stand('rs:dark_wizard:4658', WIZARD_1);
+    await stand('rs:dark_wizard:4659', WIZARD_2);
+    await stand('rs:dark_wizard:4660', WIZARD_3);
+    await stand('rs:denath:4663', DENATH);
+    turnOn(first, player);
+};
+
+/** The quest's end, back in the world: the player on the circle, raising Silverlight with its glint and sound (t10227). */
+const raiseSilverlight = (player: Player): void => {
+    player.teleport(COMPLETED_AT);
+    player.playAnimation(RECEIVING_SILVERLIGHT);
+    player.playGraphics({ id: SWORD_GLINT, height: 0, delay: 0 });
+    player.playSound(EQUIP_SILVERLIGHT);
 };
 
 /**
  * The summoning, then the fight with Delrith and the wizards, in a private copy of the circle. Settles when the fight
- * is over: won (banished), died, or left (walked out of the circle or logged out).
+ * is over: won (banished, the player raising Silverlight on the circle), died, or left (walked out of the circle or
+ * logged out).
  */
 export const startDelrithEncounter = async (player: Player): Promise<BossOutcome> => {
     ensureIncantation(player);
     const fight = await startBossFight(player, 'boss:delrith', {
         around: new Position(CIRCLE.x, CIRCLE.y, 0),
+        fade: false,
         before: async arena => {
             const outcome = await playCutscene(player, delrithSummoned);
             if (outcome === 'finished' && arena.open) {
@@ -182,6 +279,7 @@ export const startDelrithEncounter = async (player: Player): Promise<BossOutcome
     });
     const outcome = await fight.outcome;
     if (outcome === 'won') {
+        raiseSilverlight(player);
         player.sendMessage('You scurry away from the enraged dark wizards having defeated the demon.');
     }
     return outcome;

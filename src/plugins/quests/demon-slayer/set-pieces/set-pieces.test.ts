@@ -37,4 +37,20 @@ describe("Demon Slayer's cutscenes", () => {
     it('play as written: Delrith summoned', () => {
         expect(cutsceneProblems(delrithSummoned)).toEqual([]);
     });
+
+    it('stop the chanting as Denath laughs, not before (cap1843 t10129)', () => {
+        const steps = delrithSummoned.steps;
+        const laugh = steps.findIndex(step => 'dialogue' in step && step.dialogue[0].text.startsWith('Ha ha ha!'));
+        const stops = steps.flatMap((step, index) => ('actor' in step && step.anim === null ? [index] : []));
+        expect(stops).toHaveLength(4);
+        expect(stops.every(index => index < laugh && steps[index].at === steps[laugh].at)).toBe(true);
+        expect(stops.every(index => steps.slice(index + 1, laugh).every(step => !('dialogue' in step)))).toBe(true);
+    });
+
+    it('leave the player where they watch from: no step moves them', () => {
+        expect(delrithSummoned.player?.at).toEqual({ x: 3225, y: 3375, level: 0 });
+        expect(
+            delrithSummoned.steps.some(step => 'actor' in step && step.actor === 'player' && (step.teleport || step.walk || step.run)),
+        ).toBe(false);
+    });
 });
