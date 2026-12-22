@@ -113,6 +113,13 @@ export const MOVED_BY_2006: readonly {
     unverified?: string;
 }[] = [
     {
+        id: 2564,
+        from: { x: 1936, y: 4966, level: 0 },
+        to: { x: 1936, y: 4966, level: 0 },
+        wander: 0,
+        source: 'Ordan at the Blast Furnace stands still, taking the ores the miners bring him (OSRS recordings 1757 and 3278)',
+    },
+    {
         id: 3290,
         from: { x: 3110, y: 3366, level: 2 },
         to: { x: 3110, y: 3366, level: 2 },
