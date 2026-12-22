@@ -585,7 +585,8 @@ const wyvernTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
  *
  * UNVERIFIED (KW-2): the shock's look and sound go by Jagex's names (human_killerwatt_electricshock 3170,
  * skeleton_killerwatt_electricshock 560, killerwatt_electrocutes 577), and that both attacks give it; 2009scape has the
- * bolt alone. UNVERIFIED (KW-3): its bolt flies as Wind Strike, 2009scape's. No recording has a killerwatt fighting.
+ * bolt alone. UNVERIFIED (KW-3): its bolt flies as Wind Strike (91, 92), 2009scape's word alone: no graphic in the 435 cache
+ * is named for a killerwatt's bolt. No recording has one fighting; a recording or a video of one would settle both.
  */
 const KILLERWATTS = keysOf('rs:killerwatt');
 const SHOCKED_MAX_HIT = 15;
