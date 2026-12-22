@@ -1,0 +1,23 @@
+[
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3156,
+        "spawn_y": 3634,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3159,
+        "spawn_y": 3635,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 3160,
+        "spawn_y": 3639,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    }
+]

@@ -1,0 +1,10 @@
+[
+    {
+        "item": "rs:fire_rune",
+        "amount": 2,
+        "spawn_x": 2768,
+        "spawn_y": 3500,
+        "spawn_level": 1,
+        "respawn": 100
+    }
+]

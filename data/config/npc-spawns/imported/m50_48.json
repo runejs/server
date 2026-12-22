@@ -1,0 +1,121 @@
+[
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3215,
+        "spawn_y": 3092,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3217,
+        "spawn_y": 3092,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ugthanki",
+        "spawn_x": 3217,
+        "spawn_y": 3111,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3217,
+        "spawn_y": 3124,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3219,
+        "spawn_y": 3125,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ugthanki",
+        "spawn_x": 3222,
+        "spawn_y": 3086,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:weird_old_man",
+        "spawn_x": 3227,
+        "spawn_y": 3106,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3233,
+        "spawn_y": 3075,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3235,
+        "spawn_y": 3074,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ugthanki",
+        "spawn_x": 3238,
+        "spawn_y": 3101,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ugthanki",
+        "spawn_x": 3244,
+        "spawn_y": 3080,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3250,
+        "spawn_y": 3126,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3252,
+        "spawn_y": 3125,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ugthanki",
+        "spawn_x": 3253,
+        "spawn_y": 3116,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ugthanki",
+        "spawn_x": 3255,
+        "spawn_y": 3095,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3258,
+        "spawn_y": 3078,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_wolf",
+        "spawn_x": 3260,
+        "spawn_y": 3077,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

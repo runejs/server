@@ -1,0 +1,163 @@
+[
+    {
+        "npc": "rs:rocks:1268",
+        "spawn_x": 2501,
+        "spawn_y": 3755,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rocks",
+        "spawn_x": 2502,
+        "spawn_y": 3754,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 2503,
+        "spawn_y": 3730,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rocks:1268",
+        "spawn_x": 2512,
+        "spawn_y": 3765,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rocks:1268",
+        "spawn_x": 2512,
+        "spawn_y": 3766,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rocks",
+        "spawn_x": 2514,
+        "spawn_y": 3766,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rocks:1268",
+        "spawn_x": 2521,
+        "spawn_y": 3756,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rocks",
+        "spawn_x": 2522,
+        "spawn_y": 3716,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rocks",
+        "spawn_x": 2523,
+        "spawn_y": 3723,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rocks:1268",
+        "spawn_x": 2524,
+        "spawn_y": 3724,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 2526,
+        "spawn_y": 3739,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rocks:1268",
+        "spawn_x": 2529,
+        "spawn_y": 3740,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rocks:1268",
+        "spawn_x": 2530,
+        "spawn_y": 3762,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rocks:1268",
+        "spawn_x": 2531,
+        "spawn_y": 3721,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rocks:1268",
+        "spawn_x": 2532,
+        "spawn_y": 3760,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rocks",
+        "spawn_x": 2534,
+        "spawn_y": 3719,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rocks",
+        "spawn_x": 2537,
+        "spawn_y": 3765,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:askeladden:2439",
+        "spawn_x": 2539,
+        "spawn_y": 3739,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rocks:1268",
+        "spawn_x": 2541,
+        "spawn_y": 3757,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rocks:1268",
+        "spawn_x": 2543,
+        "spawn_y": 3754,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jarvald:2438",
+        "spawn_x": 2544,
+        "spawn_y": 3761,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rocks:1268",
+        "spawn_x": 2548,
+        "spawn_y": 3734,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rocks",
+        "spawn_x": 2553,
+        "spawn_y": 3746,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

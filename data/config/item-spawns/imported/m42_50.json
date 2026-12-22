@@ -1,0 +1,20 @@
+[
+    {
+        "item": "rs:cake:2",
+        "spawn_x": 2691,
+        "spawn_y": 3203,
+        "respawn": 100
+    },
+    {
+        "item": "rs:cake:2",
+        "spawn_x": 2691,
+        "spawn_y": 3218,
+        "respawn": 100
+    },
+    {
+        "item": "rs:gold_ore",
+        "spawn_x": 2732,
+        "spawn_y": 3224,
+        "respawn": 500
+    }
+]

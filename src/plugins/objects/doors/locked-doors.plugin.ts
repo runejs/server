@@ -12,6 +12,8 @@ import { isAcrossEdge, passThroughDoor } from './pass-through';
 // Merlin's workshop in Camelot, which opens in the Holy Grail
 const MERLINS_WORKSHOP_DOOR = 'rs:object/24';
 const LOCKED_DOORS = ['rs:object/1591'];
+// The cells of Port Sarim's jail, and the one in Falador's
+const LOCKED_CELLS = ['rs:object/9563'];
 const LOCKED_GATES = ['rs:object/1589', 'rs:object/1590'];
 // Keep Le Faye's front door, both leaves
 const KEEP_LE_FAYE_DOOR = ['rs:object/71', 'rs:object/72'];
@@ -30,6 +32,9 @@ const lockedDoor: objectInteractionActionHandler = async ({ player }) => {
     await player.delayManager.applyDelay(LOCKED_DOOR_PAUSE_TICKS);
     player.sendMessage("The door is locked tight, I can't open it.");
 };
+
+// UNVERIFIED (CW-32): the line is 2009scape's (PortSarimPlugin), no 2006 source being known. A video of one tried would settle it
+const lockedCell: objectInteractionActionHandler = ({ player }) => player.sendMessage('The door is securely locked.');
 
 const lockedGate: objectInteractionActionHandler = async ({ player }) => {
     player.sendMessage('You try to open the gate...');
@@ -65,6 +70,7 @@ const hook = (objectIds: ObjectRef[], handler: objectInteractionActionHandler, s
 export default {
     pluginId: 'rs:locked_doors',
     hooks: [
+        { type: 'object_interaction', objectIds: LOCKED_CELLS, options: 'open', walkTo: true, handler: lockedCell },
         hook([MERLINS_WORKSHOP_DOOR], merlinsWorkshop),
         hook(LOCKED_DOORS, lockedDoor, true),
         hook(LOCKED_GATES, lockedGate, true),

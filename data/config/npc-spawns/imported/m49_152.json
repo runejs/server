@@ -1,0 +1,51 @@
+[
+    {
+        "npc": "rs:mystery_figure:3055",
+        "spawn_x": 3160,
+        "spawn_y": 9752,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mystery_figure:3054",
+        "spawn_x": 3160,
+        "spawn_y": 9763,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mystery_figure:3056",
+        "spawn_x": 3168,
+        "spawn_y": 9750,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mystery_figure",
+        "spawn_x": 3168,
+        "spawn_y": 9765,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mystery_figure:3052",
+        "spawn_x": 3175,
+        "spawn_y": 9752,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mystery_figure:3053",
+        "spawn_x": 3175,
+        "spawn_y": 9763,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:larxus",
+        "spawn_x": 3187,
+        "spawn_y": 9758,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

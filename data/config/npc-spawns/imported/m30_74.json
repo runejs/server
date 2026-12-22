@@ -1,0 +1,9 @@
+[
+    {
+        "npc": "rs:quiz_master",
+        "spawn_x": 1952,
+        "spawn_y": 4768,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

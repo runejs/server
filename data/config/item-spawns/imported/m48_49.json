@@ -1,0 +1,33 @@
+[
+    {
+        "item": "rs:logs",
+        "spawn_x": 3105,
+        "spawn_y": 3159,
+        "respawn": 100
+    },
+    {
+        "item": "rs:logs",
+        "spawn_x": 3106,
+        "spawn_y": 3159,
+        "respawn": 100
+    },
+    {
+        "item": "rs:logs",
+        "spawn_x": 3106,
+        "spawn_y": 3160,
+        "respawn": 100
+    },
+    {
+        "item": "rs:leather_boots",
+        "spawn_x": 3111,
+        "spawn_y": 3159,
+        "respawn": 100
+    },
+    {
+        "item": "rs:leather_boots",
+        "spawn_x": 3112,
+        "spawn_y": 3155,
+        "spawn_level": 1,
+        "respawn": 100
+    }
+]

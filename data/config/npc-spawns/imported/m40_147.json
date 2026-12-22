@@ -1,0 +1,282 @@
+[
+    {
+        "npc": "rs:spider",
+        "spawn_x": 2565,
+        "spawn_y": 9443,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre_chieftain",
+        "spawn_x": 2568,
+        "spawn_y": 9432,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blue_dragon",
+        "spawn_x": 2568,
+        "spawn_y": 9437,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre_chieftain",
+        "spawn_x": 2573,
+        "spawn_y": 9447,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton",
+        "spawn_x": 2576,
+        "spawn_y": 9436,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 2576,
+        "spawn_y": 9454,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre_shaman",
+        "spawn_x": 2577,
+        "spawn_y": 9451,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre_chieftain",
+        "spawn_x": 2579,
+        "spawn_y": 9441,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blue_dragon",
+        "spawn_x": 2579,
+        "spawn_y": 9445,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton",
+        "spawn_x": 2579,
+        "spawn_y": 9461,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre_chieftain",
+        "spawn_x": 2580,
+        "spawn_y": 9431,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre_shaman",
+        "spawn_x": 2582,
+        "spawn_y": 9437,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:greater_demon",
+        "spawn_x": 2585,
+        "spawn_y": 9459,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 2586,
+        "spawn_y": 9423,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 2588,
+        "spawn_y": 9431,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton",
+        "spawn_x": 2590,
+        "spawn_y": 9437,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blue_dragon",
+        "spawn_x": 2590,
+        "spawn_y": 9461,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blue_dragon",
+        "spawn_x": 2592,
+        "spawn_y": 9431,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre_shaman",
+        "spawn_x": 2592,
+        "spawn_y": 9436,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre_shaman",
+        "spawn_x": 2599,
+        "spawn_y": 9461,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 2600,
+        "spawn_y": 9432,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 2604,
+        "spawn_y": 9441,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blue_dragon",
+        "spawn_x": 2604,
+        "spawn_y": 9443,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre_shaman",
+        "spawn_x": 2606,
+        "spawn_y": 9438,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre_shaman",
+        "spawn_x": 2607,
+        "spawn_y": 9451,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 2607,
+        "spawn_y": 9460,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2608,
+        "spawn_y": 9421,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 2608,
+        "spawn_y": 9436,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blue_dragon",
+        "spawn_x": 2609,
+        "spawn_y": 9459,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 2610,
+        "spawn_y": 9446,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre_chieftain",
+        "spawn_x": 2611,
+        "spawn_y": 9454,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2612,
+        "spawn_y": 9416,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:greater_demon",
+        "spawn_x": 2612,
+        "spawn_y": 9423,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:greater_demon",
+        "spawn_x": 2615,
+        "spawn_y": 9423,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:greater_demon",
+        "spawn_x": 2615,
+        "spawn_y": 9426,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre_chieftain",
+        "spawn_x": 2616,
+        "spawn_y": 9447,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 2617,
+        "spawn_y": 9451,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:greater_demon",
+        "spawn_x": 2618,
+        "spawn_y": 9424,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2619,
+        "spawn_y": 9427,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2620,
+        "spawn_y": 9419,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    }
+]

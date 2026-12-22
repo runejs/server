@@ -1,0 +1,51 @@
+[
+    {
+        "npc": "rs:billy",
+        "spawn_x": 2816,
+        "spawn_y": 3559,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rooster",
+        "spawn_x": 2816,
+        "spawn_y": 3560,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 2816,
+        "spawn_y": 3561,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken:1017",
+        "spawn_x": 2818,
+        "spawn_y": 3559,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 2819,
+        "spawn_y": 3561,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken:1017",
+        "spawn_x": 2819,
+        "spawn_y": 3562,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tenzing",
+        "spawn_x": 2820,
+        "spawn_y": 3556,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

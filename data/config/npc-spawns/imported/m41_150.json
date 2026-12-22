@@ -1,0 +1,163 @@
+[
+    {
+        "npc": "rs:gambler:3001",
+        "spawn_x": 2647,
+        "spawn_y": 9635,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3007",
+        "spawn_x": 2649,
+        "spawn_y": 9638,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3008",
+        "spawn_x": 2649,
+        "spawn_y": 9641,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3009",
+        "spawn_x": 2650,
+        "spawn_y": 9635,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3009",
+        "spawn_x": 2650,
+        "spawn_y": 9642,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3007",
+        "spawn_x": 2651,
+        "spawn_y": 9641,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3009",
+        "spawn_x": 2652,
+        "spawn_y": 9637,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gambler:3003",
+        "spawn_x": 2653,
+        "spawn_y": 9632,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3007",
+        "spawn_x": 2653,
+        "spawn_y": 9636,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3008",
+        "spawn_x": 2653,
+        "spawn_y": 9638,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3008",
+        "spawn_x": 2654,
+        "spawn_y": 9636,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3007",
+        "spawn_x": 2654,
+        "spawn_y": 9642,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3007",
+        "spawn_x": 2655,
+        "spawn_y": 9637,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3009",
+        "spawn_x": 2655,
+        "spawn_y": 9639,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gambler:3006",
+        "spawn_x": 2656,
+        "spawn_y": 9643,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gambler",
+        "spawn_x": 2660,
+        "spawn_y": 9622,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3008",
+        "spawn_x": 2661,
+        "spawn_y": 9625,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3009",
+        "spawn_x": 2662,
+        "spawn_y": 9623,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:topsy",
+        "spawn_x": 2663,
+        "spawn_y": 9623,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3009",
+        "spawn_x": 2663,
+        "spawn_y": 9625,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:claude",
+        "spawn_x": 2664,
+        "spawn_y": 9626,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gambler:3002",
+        "spawn_x": 2664,
+        "spawn_y": 9628,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3007",
+        "spawn_x": 2665,
+        "spawn_y": 9625,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

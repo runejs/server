@@ -1,0 +1,44 @@
+[
+    {
+        "item": "rs:stone_ball:3111",
+        "spawn_x": 2893,
+        "spawn_y": 3561,
+        "respawn": 10
+    },
+    {
+        "item": "rs:stone_ball:3113",
+        "spawn_x": 2893,
+        "spawn_y": 3562,
+        "respawn": 10
+    },
+    {
+        "item": "rs:stone_ball:3112",
+        "spawn_x": 2893,
+        "spawn_y": 3563,
+        "respawn": 10
+    },
+    {
+        "item": "rs:stone_ball:3110",
+        "spawn_x": 2893,
+        "spawn_y": 3564,
+        "respawn": 10
+    },
+    {
+        "item": "rs:stone_ball",
+        "spawn_x": 2893,
+        "spawn_y": 3565,
+        "respawn": 10
+    },
+    {
+        "item": "rs:asgarnian_ale",
+        "spawn_x": 2906,
+        "spawn_y": 3538,
+        "respawn": 100
+    },
+    {
+        "item": "rs:beer_glass",
+        "spawn_x": 2906,
+        "spawn_y": 3538,
+        "respawn": 100
+    }
+]

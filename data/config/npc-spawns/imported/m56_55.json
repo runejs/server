@@ -1,0 +1,108 @@
+[
+    {
+        "npc": "rs:lyra",
+        "spawn_x": 3601,
+        "spawn_y": 3527,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tool_leprechaun",
+        "spawn_x": 3604,
+        "spawn_y": 3528,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:undead_cow",
+        "spawn_x": 3611,
+        "spawn_y": 3527,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:undead_cow",
+        "spawn_x": 3616,
+        "spawn_y": 3525,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_farmer",
+        "spawn_x": 3617,
+        "spawn_y": 3528,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:undead_cow",
+        "spawn_x": 3620,
+        "spawn_y": 3524,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:undead_cow",
+        "spawn_x": 3622,
+        "spawn_y": 3527,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:alice",
+        "spawn_x": 3627,
+        "spawn_y": 3526,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:undead_chicken",
+        "spawn_x": 3627,
+        "spawn_y": 3531,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:undead_chicken",
+        "spawn_x": 3629,
+        "spawn_y": 3530,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:undead_chicken",
+        "spawn_x": 3631,
+        "spawn_y": 3529,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:undead_chicken",
+        "spawn_x": 3631,
+        "spawn_y": 3531,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:undead_chicken",
+        "spawn_x": 3632,
+        "spawn_y": 3526,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:undead_chicken",
+        "spawn_x": 3633,
+        "spawn_y": 3525,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:old_man",
+        "spawn_x": 3617,
+        "spawn_y": 3544,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

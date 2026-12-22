@@ -1,0 +1,17 @@
+[
+    {
+        "npc": "rs:larrissa",
+        "spawn_x": 2508,
+        "spawn_y": 3635,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jossik",
+        "spawn_x": 2509,
+        "spawn_y": 3639,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

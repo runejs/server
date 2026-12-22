@@ -1,0 +1,73 @@
+[
+    {
+        "npc": "rs:unnamed_3144",
+        "spawn_x": 3127,
+        "spawn_y": 9325,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_3132",
+        "spawn_x": 3091,
+        "spawn_y": 9307,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pentyn",
+        "spawn_x": 3091,
+        "spawn_y": 9324,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_3145",
+        "spawn_x": 3102,
+        "spawn_y": 9311,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_3136",
+        "spawn_x": 3104,
+        "spawn_y": 9286,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_3139",
+        "spawn_x": 3105,
+        "spawn_y": 9297,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_3134",
+        "spawn_x": 3115,
+        "spawn_y": 9323,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_3128",
+        "spawn_x": 3104,
+        "spawn_y": 9307,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_3146",
+        "spawn_x": 3108,
+        "spawn_y": 9320,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

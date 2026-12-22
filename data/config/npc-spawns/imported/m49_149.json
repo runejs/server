@@ -1,0 +1,408 @@
+[
+    {
+        "npc": "rs:cave_bug_larva",
+        "spawn_x": 3148,
+        "spawn_y": 9576,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug",
+        "spawn_x": 3148,
+        "spawn_y": 9578,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_slime",
+        "spawn_x": 3150,
+        "spawn_y": 9555,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug",
+        "spawn_x": 3150,
+        "spawn_y": 9571,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:big_frog",
+        "spawn_x": 3151,
+        "spawn_y": 9550,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:big_frog",
+        "spawn_x": 3151,
+        "spawn_y": 9562,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug_larva",
+        "spawn_x": 3152,
+        "spawn_y": 9551,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug",
+        "spawn_x": 3152,
+        "spawn_y": 9576,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_slime",
+        "spawn_x": 3153,
+        "spawn_y": 9546,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug_larva",
+        "spawn_x": 3153,
+        "spawn_y": 9559,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug_larva",
+        "spawn_x": 3153,
+        "spawn_y": 9574,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:2067",
+        "spawn_x": 3154,
+        "spawn_y": 9544,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:big_frog",
+        "spawn_x": 3154,
+        "spawn_y": 9556,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug",
+        "spawn_x": 3156,
+        "spawn_y": 9558,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_slime",
+        "spawn_x": 3157,
+        "spawn_y": 9544,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug_larva",
+        "spawn_x": 3157,
+        "spawn_y": 9547,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_slime",
+        "spawn_x": 3157,
+        "spawn_y": 9561,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:big_frog",
+        "spawn_x": 3159,
+        "spawn_y": 9554,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug_larva",
+        "spawn_x": 3159,
+        "spawn_y": 9572,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_slime",
+        "spawn_x": 3159,
+        "spawn_y": 9591,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug_larva",
+        "spawn_x": 3160,
+        "spawn_y": 9589,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_slime",
+        "spawn_x": 3162,
+        "spawn_y": 9557,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug_larva",
+        "spawn_x": 3163,
+        "spawn_y": 9547,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug",
+        "spawn_x": 3164,
+        "spawn_y": 9542,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_slime",
+        "spawn_x": 3164,
+        "spawn_y": 9591,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug_larva",
+        "spawn_x": 3166,
+        "spawn_y": 9587,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug_larva",
+        "spawn_x": 3167,
+        "spawn_y": 9545,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug_larva",
+        "spawn_x": 3167,
+        "spawn_y": 9573,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug_larva",
+        "spawn_x": 3168,
+        "spawn_y": 9556,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_slime",
+        "spawn_x": 3168,
+        "spawn_y": 9592,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug",
+        "spawn_x": 3169,
+        "spawn_y": 9546,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug_larva",
+        "spawn_x": 3170,
+        "spawn_y": 9571,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug",
+        "spawn_x": 3172,
+        "spawn_y": 9558,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug_larva",
+        "spawn_x": 3175,
+        "spawn_y": 9585,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_slime",
+        "spawn_x": 3178,
+        "spawn_y": 9548,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug",
+        "spawn_x": 3178,
+        "spawn_y": 9558,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_slime",
+        "spawn_x": 3180,
+        "spawn_y": 9543,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_slime",
+        "spawn_x": 3181,
+        "spawn_y": 9546,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug_larva",
+        "spawn_x": 3181,
+        "spawn_y": 9549,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug",
+        "spawn_x": 3181,
+        "spawn_y": 9585,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug",
+        "spawn_x": 3182,
+        "spawn_y": 9556,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:big_frog",
+        "spawn_x": 3183,
+        "spawn_y": 9543,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug",
+        "spawn_x": 3184,
+        "spawn_y": 9550,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug_larva",
+        "spawn_x": 3184,
+        "spawn_y": 9555,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug_larva",
+        "spawn_x": 3184,
+        "spawn_y": 9581,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug_larva",
+        "spawn_x": 3185,
+        "spawn_y": 9571,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_crawler",
+        "spawn_x": 3186,
+        "spawn_y": 9582,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug_larva",
+        "spawn_x": 3187,
+        "spawn_y": 9550,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug",
+        "spawn_x": 3187,
+        "spawn_y": 9561,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug",
+        "spawn_x": 3187,
+        "spawn_y": 9577,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug",
+        "spawn_x": 3189,
+        "spawn_y": 9550,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_crawler:1603",
+        "spawn_x": 3189,
+        "spawn_y": 9566,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_crawler:1602",
+        "spawn_x": 3189,
+        "spawn_y": 9574,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug",
+        "spawn_x": 3191,
+        "spawn_y": 9571,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug",
+        "spawn_x": 3191,
+        "spawn_y": 9582,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug_larva",
+        "spawn_x": 3193,
+        "spawn_y": 9577,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug_larva",
+        "spawn_x": 3194,
+        "spawn_y": 9553,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cave_bug_larva",
+        "spawn_x": 3194,
+        "spawn_y": 9570,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

@@ -151,7 +151,8 @@ describe.each([
     const self = () => scene.world.findPlayer(scene.username)!;
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: 33 });
+        // The cook who refuses it is one of the world's own NPCs
+        scene = await Scene.create({ seed: 33, leaveOutNpcSpawns: [] });
         scene.placePlayer({
             at: AT,
             skills: { cooking: 99 },

@@ -1,0 +1,9 @@
+[
+    {
+        "npc": "rs:larrissa:1337",
+        "spawn_x": 2445,
+        "spawn_y": 4599,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

@@ -1,0 +1,29 @@
+[
+    {
+        "item": "rs:bowl_of_water",
+        "spawn_x": 3291,
+        "spawn_y": 3034,
+        "respawn": 100
+    },
+    {
+        "item": "rs:beer",
+        "spawn_x": 3286,
+        "spawn_y": 3033,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:papyrus",
+        "spawn_x": 3290,
+        "spawn_y": 3033,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:wine",
+        "spawn_x": 3291,
+        "spawn_y": 3033,
+        "spawn_level": 1,
+        "respawn": 100
+    }
+]
