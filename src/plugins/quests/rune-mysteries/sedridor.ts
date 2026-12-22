@@ -1,8 +1,10 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import type { DialogueTree } from '@engine/world/actor/dialogue';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { ESSENCE_MINE_EXITS, teleportToEssenceMine } from '@plugins/skills/runecrafting/essence-mine.plugin';
 import { QUEST_ID, Stage, ownsAnywhere, stageOf } from './stages';
@@ -129,7 +131,7 @@ const incredible = (player: Player): DialogueTree => [
             ],
             text => `The head wizard gives you a package.`,
             execute(() => {
-                player.giveItem(PACKAGE);
+                giveOrDrop(player, { itemId: gameId(PACKAGE), amount: 1 });
                 player.setQuestProgress(QUEST_ID, Stage.receivedPackage);
             }),
             wizard => [Mood.neutral, `Best of luck with your quest, ${player.username}.`],
@@ -227,7 +229,7 @@ const packageOut = (player: Player): DialogueTree =>
                   Mood.neutral,
                   `Ok, I have retrieved it. Luckily it doesn't appear to have been damaged. Now please take it to Aubury, and try not to lose it again.`,
               ],
-              execute(() => player.giveItem(PACKAGE)),
+              execute(() => giveOrDrop(player, { itemId: gameId(PACKAGE), amount: 1 })),
           ];
 
 const packageDelivered = (player: Player): DialogueTree => [
