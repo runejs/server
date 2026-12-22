@@ -94,7 +94,11 @@ describe('jingles', () => {
             // Lost City 377's list, and cave horrors (58), which came after it; Lost City leaves dark beasts (90) out
             expect(idOf(game.levelUp('slayer', 85))).toBe(62);
             expect(idOf(game.levelUp('slayer', 58))).toBe(62);
-            expect(idOf(game.levelUp('slayer', 90))).toBe(61);
+            expect(idOf(game.levelUp('slayer', 90))).toBe(62);
+            expect(idOf(game.levelUp('slayer', 86))).toBe(61);
+            // Every level with an unlock box has the second jingle (99 is the skill's own farewell, not an unlock)
+            const boxes = Object.keys(JSON.parse(readFileSync('data/config/level-unlocks.json', 'utf8')).slayer).map(Number);
+            expect(file.levelUp.slayer.unlockLevels).toEqual(boxes.filter(level => level < 99));
             // Lost City's barley (3); OSRS's scarecrow (23) over Lost City; nothing at 37, where OSRS plays the first too
             expect(idOf(game.levelUp('farming', 3))).toBe(11);
             expect(idOf(game.levelUp('farming', 23))).toBe(11);

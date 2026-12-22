@@ -176,8 +176,8 @@
         "slayer": {
             "jingle": "rs:advance_slayer",
             "unlockJingle": "rs:advance_slayer2",
-            "unlockLevels": [5, 7, 10, 15, 17, 20, 25, 30, 32, 35, 37, 40, 45, 50, 52, 55, 58, 60, 65, 70, 72, 75, 80, 85],
-            "note": "Lost City 377's levelup_unlocks (May 2006), and 58 for cave horrors, which the 435 cache has and Lost City's May 2006 cache does not. Lost City leaves out 22, 33, 42, 57 and 90 though its cache has those creatures."
+            "unlockLevels": [5, 7, 10, 15, 17, 20, 22, 25, 30, 32, 33, 35, 37, 40, 42, 45, 50, 52, 55, 57, 58, 60, 65, 70, 72, 75, 80, 85, 90],
+            "note": "The levels a Slayer monster needs (data/config/level-unlocks.json). Lost City 377's levelup_unlocks leaves out 22, 33, 42, 57 and 90, but the OSRS wiki's transcript has an unlock line for the first four, and the 435 cache a picture of each monster. 58, the cave horrors, came after Lost City's May 2006 cache."
         },
         "farming": {
             "jingle": "rs:farming_levelup",

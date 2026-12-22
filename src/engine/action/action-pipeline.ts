@@ -39,6 +39,7 @@ export type ActionType =
     | 'player_defeat'
     | 'player_death_rules'
     | 'npc_death'
+    | 'npc_dying'
     | 'player_death';
 
 /**
