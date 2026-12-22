@@ -1,8 +1,46 @@
+import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
+import { widgets } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
-import { BOOK_INTERFACE, NEXT_PAGE, PREVIOUS_PAGE, turnPage } from './book';
+import { dialogue } from '@engine/world/actor/dialogue';
+import * as abyssalBook from '../../../../data/config/abyssal-book.json';
+import { BOOK_INTERFACE, NEXT_PAGE, PREVIOUS_PAGE, openBook, turnPage } from './book-reader';
 
-/** Turning the pages of whatever book is open (book.ts opens it). */
-export default {
+/** Books and papers to read that belong to no quest here, and the arrows of every book the reader shows. */
+const ABYSSAL_BOOK = 'rs:abyssal_book';
+const SCRUMPLED_PAPER = 'rs:scrumpled_paper';
+
+const readAbyssalBook: itemInteractionActionHandler = ({ player }) => openBook(player, abyssalBook.title, abyssalBook.pages);
+
+/** The recipe Shantay drops: the OSRS wiki's Transcript:Scrumpled paper, the missing space its own. */
+const readRecipe: itemInteractionActionHandler = async ({ player }) => {
+    const paper = gameId(SCRUMPLED_PAPER);
+    await dialogue(
+        [player],
+        [
+            item => [
+                paper,
+                `*** Delicious Ugthanki Kebab *** Ingredients: Cooked Ugthanki meat, Flour, Water, Onion, Tomato. The Ugthanki meat should be nicely grilled.`,
+            ],
+            item => [
+                paper,
+                `Next take the flour and water and make some Pitta Bread. You'll need a range to do this.Take an onion and chop it into a bowl. Take a tomato and chop it into the onion mixture.`,
+            ],
+            item => [
+                paper,
+                `Chop the meat into the Onion and Tomato mixture. Finally fill the pitta bread with the Ugthanki, Onion and Tomato mixture to make your delicious Ugthanki Kebab.`,
+            ],
+        ],
+    );
+};
+
+const plugin: ContentPlugin = {
     pluginId: 'rs:books',
-    hooks: [{ type: 'widget_interaction', widgetIds: BOOK_INTERFACE, childIds: [PREVIOUS_PAGE, NEXT_PAGE], handler: turnPage }],
-} satisfies ContentPlugin;
+    hooks: [
+        { type: 'item_interaction', widgets: widgets.inventory, itemIds: ABYSSAL_BOOK, options: 'read', handler: readAbyssalBook },
+        { type: 'item_interaction', widgets: widgets.inventory, itemIds: SCRUMPLED_PAPER, options: 'read', handler: readRecipe },
+        { type: 'widget_interaction', widgetIds: BOOK_INTERFACE, childIds: [PREVIOUS_PAGE, NEXT_PAGE], handler: turnPage },
+    ],
+};
+
+export default plugin;

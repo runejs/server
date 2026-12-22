@@ -1,14 +1,15 @@
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { dialogue } from '@engine/world/actor/dialogue';
-import { openBook } from '@plugins/items/books/book';
+import { openBook } from '@plugins/items/books/book-reader';
 import { Mood } from '@plugins/quests/mesanim';
 import { BOOK, Phoenix, gangsOf, giveOrDrop, setPhoenix } from './stages';
 
 /**
  * The book "The Shield of Arrav" (377's arrav_book.rs2, from a video of the 2006 game) and the palace bookcase it is
- * kept in (quest_blackarmgang.rs2's questbookcase, 2402, whose one option is Check). Its three pages are 377's, each
- * with its own line breaks.
+ * kept in (quest_blackarmgang.rs2's questbookcase, 2402, whose one option is Check).
+ *
+ * The book's three pages are 377's, each with its own line breaks; they are laid out over the reader's pages as they fit.
  */
 const BOOK_TITLE = 'The Shield of Arrav';
 /** 377's three pages: `|` breaks a line. */

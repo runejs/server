@@ -6,7 +6,7 @@ import { gameId } from '@engine/config/item-keys';
 import { random } from '@engine/util/rng';
 import { type DialogueTree, dialogue, execute, titled } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
-import { openBook } from '@plugins/items/books/book';
+import { openBook } from '@plugins/items/books/book-reader';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { BOOK_OF_FOLKLORE, BOOK_ON_CHICKENS, STRANGE_BOOK_SECTIONS } from './wise-old-mans-books';

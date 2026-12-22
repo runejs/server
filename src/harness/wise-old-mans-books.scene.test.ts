@@ -13,6 +13,7 @@ import type { Lockstep } from './time';
  */
 describe("the Wise Old Man's bookshelves", () => {
     const BOOK_INTERFACE = 26;
+    const PREVIOUS_PAGE = `widget:${(BOOK_INTERFACE << 16) | 64}`;
     const NEXT_PAGE = `widget:${(BOOK_INTERFACE << 16) | 66}`;
     const BOOKS = ['rs:strange_book', 'rs:book_of_folklore', 'rs:book_on_chickens'];
     const REMARKS = [
@@ -116,6 +117,26 @@ describe("the Wise Old Man's bookshelves", () => {
         expect((await read('rs:book_of_folklore'))[0]).toContain('The Myth of the Elder-dragons');
         expect((await read('rs:book_on_chickens'))[0]).toContain('The Origins of the Bird of Evil');
     }, 240_000);
+
+    it('turn forward, back and forward again', async () => {
+        await player.openTab(INVENTORY_TAB);
+        await time.advance(1);
+        await player.click(`item:${self().inventory.findIndex(id('rs:book_on_chickens'))}`, 'Read');
+        await time.advance(2);
+        const shown = async () =>
+            ((await player.interfaces()).widgets.screen ?? []).some(
+                widget => widget.visible && widget.text?.includes('Many are the rumours'),
+            );
+        const atFirstPage = [await shown()];
+        for (const arrow of [NEXT_PAGE, PREVIOUS_PAGE, NEXT_PAGE]) {
+            await player.click(arrow);
+            await time.advance(2);
+            atFirstPage.push(await shown());
+        }
+        expect(atFirstPage).toEqual([true, false, true, false]);
+        self().interfaceState.closeAllSlots();
+        await time.advance(1);
+    }, 120_000);
 
     it('are given back to him, all of them for the one shown', async () => {
         self().teleport(new Position(3089, 3252, 0));

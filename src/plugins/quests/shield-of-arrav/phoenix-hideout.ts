@@ -10,6 +10,7 @@ import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through
 import { Mood } from '@plugins/quests/mesanim';
 import { showLocAs } from '@plugins/quests/personal-locs';
 import type { LandscapeObject } from '@runejs/filestore';
+import { blackArmDog, cantEnter, mission, talkWithStraven } from './straven';
 import {
     PHOENIX_CROSSBOW,
     PHOENIX_HALF,
@@ -23,7 +24,6 @@ import {
     npcNear,
     owns,
 } from './stages';
-import { blackArmDog, cantEnter, mission, talkWithStraven } from './straven';
 
 /**
  * The Phoenix Gang's places: the hideout under Varrock behind Straven's door (2397), its chest (2403, open 2404) with

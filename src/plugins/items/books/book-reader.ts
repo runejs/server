@@ -3,8 +3,8 @@ import { wrapText } from '@engine/util/strings';
 import type { Player } from '@engine/world/actor/player/player';
 
 /**
- * Reading a book: the 435 cache's book interface (26) shows two pages at a time: its title, fifteen lines a page, and a
- * back and a forward arrow at the foot that it hides where there is no page to turn to.
+ * Reading a book in the 435 cache's own (interface 26). It shows two pages at a time: a title, fifteen lines a page, and a back
+ * and a forward arrow at the foot that it hides where there is no page to turn to.
  */
 export const BOOK_INTERFACE = 26;
 const TITLE = 3;
@@ -23,7 +23,7 @@ const BOOK_FONT = 497;
 const LINES_PER_PAGE = LEFT_LINES.length;
 
 /**
- * The interface's pages for the book's text: each of its pages begins a page of the interface, and one longer than a
+ * The interface's pages for a book's text, in which `|` breaks a line: each of its pages begins a page of the interface, and one longer than a
  * page runs on to the next.
  */
 export const layOut = (pages: string[], wrap: (line: string) => string[]): string[][] =>
@@ -36,20 +36,23 @@ export const layOut = (pages: string[], wrap: (line: string) => string[]): strin
         return laidOut;
     });
 
-/** What each reader has open: the book's laid-out pages, and the index of the left one. */
-const open = new WeakMap<Player, { pages: string[][]; left: number }>();
+/** The book each reader has open, and the left one of the two pages it is open at. */
+const openBooks = new WeakMap<Player, { pages: string[][]; left: number }>();
 
 const showSpread = (player: Player, pages: string[][], left: number): void => {
-    open.set(player, { pages, left });
+    openBooks.set(player, { pages, left });
     [LEFT_LINES, RIGHT_LINES].forEach((children, side) => {
         const lines = pages[left + side] ?? [];
         children.forEach((childId, line) => player.modifyWidget(BOOK_INTERFACE, { childId, text: lines[line] ?? '' }));
     });
     player.modifyWidget(BOOK_INTERFACE, { childId: PREVIOUS_LAYER, hidden: left === 0 });
     player.modifyWidget(BOOK_INTERFACE, { childId: NEXT_LAYER, hidden: left + 2 >= pages.length });
+    // Opened anew for every spread: the arrows are "Continue" buttons, which the client locks once one is clicked until an
+    // interface opens
+    player.interfaceState.openWidget(BOOK_INTERFACE, { slot: 'screen', multi: false });
 };
 
-/** Opens a book at its first pages: `|` breaks a line, and `||` leaves one empty. */
+/** Opens a book at its first page. */
 export const openBook = (player: Player, title: string, text: string[]): void => {
     player.modifyWidget(BOOK_INTERFACE, { childId: TITLE, text: title });
     PAGE_NUMBERS.forEach(childId => player.modifyWidget(BOOK_INTERFACE, { childId, text: '' }));
@@ -58,17 +61,16 @@ export const openBook = (player: Player, title: string, text: string[]): void =>
         layOut(text, line => wrapText(line, LINE_WIDTH, BOOK_FONT)),
         0,
     );
-    player.interfaceState.openWidget(BOOK_INTERFACE, { slot: 'screen', multi: false });
 };
 
 /** The arrows at the foot of the pages. */
 export const turnPage: widgetInteractionActionHandler = ({ player, childId }) => {
-    const book = open.get(player);
-    if (!book) {
+    const open = openBooks.get(player);
+    if (!open) {
         return;
     }
-    const turnedTo = childId === NEXT_PAGE ? book.left + 2 : book.left - 2;
-    if (turnedTo >= 0 && turnedTo < book.pages.length) {
-        showSpread(player, book.pages, turnedTo);
+    const turnedTo = childId === NEXT_PAGE ? open.left + 2 : open.left - 2;
+    if (turnedTo >= 0 && turnedTo < open.pages.length) {
+        showSpread(player, open.pages, turnedTo);
     }
 };

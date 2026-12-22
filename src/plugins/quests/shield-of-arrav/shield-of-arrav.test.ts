@@ -1,7 +1,7 @@
 import type { QuestKey } from '@engine/config/quest-config';
 import type { Player } from '@engine/world/actor/player/player';
 import { journalEntryFor } from '@engine/world/actor/player/quest';
-import { layOut } from '@plugins/items/books/book';
+import { layOut } from '@plugins/items/books/book-reader';
 import { type Carried, SHIELD_OF_ARRAV_JOURNAL, arravJournal } from './journal';
 import { claimFor } from './king-roald';
 import { BlackArm, type Gang, Phoenix, gangsFor, gangsOf, isBlackArm, isPhoenix, progressFor } from './stages';
