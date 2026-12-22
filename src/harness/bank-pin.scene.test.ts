@@ -4,7 +4,11 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 
-/** The bank PIN as a player goes through it, every step clicked in the client (Jagex's Bank PIN FAQ, February 2006). */
+/**
+ * The bank PIN as a player goes through it (Jagex's Bank PIN FAQ, February 2006): its screens and the bank booth are
+ * clicked in the client. The settings are opened by a call, not by talking to a banker, and the days pass by moving the
+ * PIN's own dates.
+ */
 describe('a bank PIN', () => {
     const BANK = widgets.bank.screenWidget.widgetId;
     const KEYPAD = widgets.bank.pinKeypadWidget.widgetId;
