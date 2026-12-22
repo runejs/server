@@ -10,6 +10,7 @@ import { type Player, SidebarTab } from '@engine/world/actor/player/player';
 import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import { type CombatSpell, canCast, consumeRunes } from '@plugins/combat/core/spells';
 import * as data from '../../../../data/config/utility-spells.json';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 
 /**
  * The standard spellbook's spells that are not for fighting: alchemy, enchanting jewellery, Superheat Item,
@@ -119,7 +120,7 @@ const alchemy =
         } else {
             player.removeItem(itemSlot);
         }
-        player.giveItem({ itemId: gameId('rs:coins'), amount: coins });
+        giveOrDrop(player, { itemId: gameId('rs:coins'), amount: coins });
         pause(player, pDelay);
     };
 
@@ -374,7 +375,9 @@ const enchantBolts =
                 break;
             }
         }
-        player.giveItem({ itemId: gameId(bolt.to), amount: count });
+        // UNVERIFIED (FP-1): with no room they fall at the feet, Lost City's engine rule; it has no script for this spell. A
+        // recording of a cast with a full pack would settle it.
+        giveOrDrop(player, { itemId: gameId(bolt.to), amount: count });
         player.skills.addExp('magic', bolt.experience);
         player.playAnimation(bolts.animation);
         player.playGraphics({ id: bolts.graphic, delay: 0, height: bolts.graphicHeight });
