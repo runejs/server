@@ -36,7 +36,6 @@ const ANVIL = 2783;
 const CHEER = 8;
 const RUN = 0;
 const SHOW_STATS = 24;
-const WIND_STRIKE = 0;
 const HOME_TELEPORT = 591;
 const UNDERGROUND = 6400;
 
@@ -61,10 +60,7 @@ describe('Tutorial Island, from start to end', () => {
         await time.advance(4);
     };
     const cast = async (at: number): Promise<void> => {
-        await island.openTab(TAB.magic);
-        await client.click(button(widgets.standardSpellbookTab, WIND_STRIKE));
-        await clickInView(client, time, (await island.find('Chicken')).ref, 'Cast');
-        await island.until(() => island.step === at, 40, 'the spell');
+        await island.castAtChicken(at);
         await time.advance(6);
     };
 

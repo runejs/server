@@ -6,13 +6,13 @@ import { Scene } from './scene';
 import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { IslandPlayer } from './util/island-player';
 
 /**
  * Tutorial Island's Magic Instructor and the way off it, played through (plans: review/tutorial-island.md C16, C17): the
  * first spell at a chicken splashes and the second does not, and the player goes to Lumbridge with the kit everyone has.
  */
 const MAGIC = 6;
-const WIND_STRIKE = 0;
 const HOME_TELEPORT = 591;
 const PROGRESS_VARP = 406;
 
@@ -46,19 +46,6 @@ describe('Tutorial Island: the Magic Instructor', () => {
         await time.advance(4);
     };
     const held = (key: string) => self().inventory.amount(key);
-    const cast = async (): Promise<void> => {
-        await player.openTab(MAGIC);
-        await time.advance(1);
-        await player.click(`widget:${(widgets.standardSpellbookTab << 16) | WIND_STRIKE}`);
-        await clickInView(player, time, (await find('Chicken')).ref, 'Cast');
-    };
-    const until = async (done: () => boolean, ticks = 40): Promise<void> => {
-        for (let tick = 0; tick < ticks && !done(); tick++) {
-            await time.advance(1);
-        }
-        expect(done()).toBe(true);
-    };
-
     beforeAll(async () => {
         scene = await Scene.create({ seed: 103, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at: { x: 3140, y: 3088 }, inventory: [gameId('rs:rune_platebody')] });
@@ -98,14 +85,12 @@ describe('Tutorial Island: the Magic Instructor', () => {
     });
 
     it('has the first spell splash and the second land', async () => {
-        await cast();
-        await until(() => step() === Step.spellSplashed);
+        await new IslandPlayer(scene, player, time).castAtChicken(Step.spellSplashed);
         await time.advance(2);
         expect(await instructions()).toContain("Sadly it didn't have any effect this");
         await time.advance(6);
         expect(await click('Magic Instructor', 'Talk-to')).toContain('Terrova gives you some');
-        await cast();
-        await until(() => step() === Step.spellLanded);
+        await new IslandPlayer(scene, player, time).castAtChicken(Step.spellLanded);
         await time.advance(2);
         expect(await instructions()).toContain('You have almost completed the tutorial!');
     });

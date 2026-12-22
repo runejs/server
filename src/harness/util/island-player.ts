@@ -1,3 +1,4 @@
+import { widgets } from '@engine/config/config-handler';
 import { tutorialStep } from '@plugins/tutorial-island/progress';
 import type { EntityView, PlayerChannel } from '../player';
 import type { Scene } from '../scene';
@@ -6,6 +7,12 @@ import type { Lockstep } from '../time';
 import { clickInView } from './click-in-view';
 
 const INVENTORY = 3;
+const MAGIC = 6;
+const WIND_STRIKE = 0;
+/** Terrova's floor, and the middle of the railing the chickens are cast at over: brick walls shut in the rest of the cage. */
+const BY_THE_CAGE = [3140, 3088] as const;
+const OVER_THE_RAILING = { x: 3139, y: 3092 };
+const TRIES = 6;
 const PROGRESS_VARP = 406;
 /** Under the message, in the chatbox. */
 const CONTINUE = { x: 256, y: 417 };
@@ -90,6 +97,23 @@ export class IslandPlayer {
         await this.readMessage();
         await this.client.openTab(tab);
         await this.time.advance(4);
+    }
+
+    /**
+     * Casts Wind Strike at a caged chicken until the lesson goes on to `step`. One behind a wall is out of reach, as the player is
+     * told: they come back and try the one nearest the railing again.
+     */
+    public async castAtChicken(step: number): Promise<void> {
+        for (let tries = 0; tries < TRIES && this.step !== step; tries++) {
+            await this.walk([...BY_THE_CAGE]);
+            await this.openTab(MAGIC);
+            await this.client.click(`widget:${(widgets.standardSpellbookTab << 16) | WIND_STRIKE}`);
+            await clickInView(this.client, this.time, (await this.find('Chicken', OVER_THE_RAILING)).ref, 'Cast');
+            for (let tick = 0; tick < 8 && this.step !== step; tick++) {
+                await this.time.advance(1);
+            }
+        }
+        await this.until(() => this.step === step, 1, 'the spell');
     }
 
     /** Walks to each tile in turn. */
