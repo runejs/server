@@ -48,6 +48,7 @@ describe('falling off agility shortcuts', () => {
             messages: all('message.ReceiveChatboxMessage', o => String(o.message)),
             sounds: all('message.PlaySound', o => o.soundId),
             animations: all('self.animation', o => o.id),
+            moves: all('self.moved', o => [(o.to as { x: number }).x, (o.to as { y: number }).y]),
             at: [self().position.x, self().position.y],
             lost: hitpoints - lowest,
             xp: self().skills.agility.exp - xp,
@@ -140,4 +141,28 @@ describe('falling off agility shortcuts', () => {
         expect(fell.messages.map(([, text]) => text)).toContain('You miss the hand hold and fall to the level below.');
         expect(fell.xp).toBe(0);
     });
+
+    it.each([
+        [5948, [3208, 9572], [3206, 9572], [3206, 9571], [3204, 9572]],
+        [5949, [3221, 9556], [3221, 9554], [3222, 9554], [3221, 9552]],
+    ] as [number, Tile, Tile, Tile, Tile][])(
+        'slips off the slimy stone %i into the water with a splash, and out beyond, as recorded',
+        async (id, from, stone, water, out) => {
+            const sent = jest.spyOn(self().outgoingPackets, 'sendStationaryGraphic');
+            const slipped = await unlucky(from, id, stone, 'Jump-across');
+            const splashes = sent.mock.calls.map(([position, graphic, , delay]) => [position.x, position.y, graphic, delay]);
+            sent.mockRestore();
+            expect(splashes).toEqual([[...water, 68, 1]]);
+            const line = slipped.messages.find(([, text]) => text === 'You slip over on the slimy stone.')![0];
+            // cap1441 t38 to t43: in a tick after the line, out two ticks on, and the last line two after that
+            const moved = slipped.moves.filter(([tick]) => tick >= line).map(([tick, to]) => [tick - line, to]);
+            expect(moved).toEqual([
+                [1, water],
+                [3, out],
+            ]);
+            expect(slipped.messages).toContainEqual([line + 5, 'You scramble out of the muddy water.']);
+            expect(slipped).toMatchObject({ at: out, lost: 0 });
+            expect(slipped.xp).toBeCloseTo(1);
+        },
+    );
 });

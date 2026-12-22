@@ -21,6 +21,7 @@ import {
     Seq,
     ShortcutSound,
     type Slip,
+    WATERSPLASH,
     crossLog,
     directionOf,
     hasAgility,
@@ -166,6 +167,9 @@ const trollheimRocks = ({ player, position }: ObjectInteractionAction) => {
  * refusal, and the recorded rock fall (739 and two tiles back, stumble_loop; two ticks later the line and the hurt,
  * 5% of hitpoints and one; research NS-49).
  */
+// UNVERIFIED (CW-38): the pair at 2887,3661 lies side by side and is climbed north and south (OSRS's routes, the Shortest Path
+// data); how that climb looks is taken from the recorded pair. A recording of it would settle it.
+const NORTH_AND_SOUTH_Y = 3661;
 const TROLLHEIM_VERY_EASY = 15;
 const veryEasyRocks = ({ player, position }: ObjectInteractionAction) => {
     if (player.skills.getLevel('agility') < TROLLHEIM_VERY_EASY) {
@@ -173,22 +177,23 @@ const veryEasyRocks = ({ player, position }: ObjectInteractionAction) => {
         return;
     }
     return onObstacle(player, async () => {
-        const way = player.position.x > position.x ? -1 : 1;
+        const [dx, dy] =
+            position.y === NORTH_AND_SOUTH_Y ? [0, player.position.y > position.y ? -1 : 1] : [player.position.x > position.x ? -1 : 1, 0];
         // Climbing down backwards: facing east going west, as recorded
-        const facing = way < 0 ? Glide.EAST : Glide.WEST;
+        const facing = directionOf(-dx, -dy);
         await pDelay(1);
         const { x, y, level } = player.position;
         if (!keepsFooting(player, 125, 250)) {
             player.playSound(Sound.STUMBLE_LOOP, 10);
             player.playAnimation(Seq.CLIMB_FALL);
-            player.exactMove(new Position(x - 2 * way, y, level), 50, facing);
+            player.exactMove(new Position(x - 2 * dx, y - 2 * dy, level), 50, facing);
             await pDelay(1);
             player.sendMessage('You fall and hurt yourself.');
             hurtBy(player, Math.floor(player.skills.getLevel('hitpoints') * 0.05) + 1);
             return;
         }
         player.playAnimation({ id: Seq.CLIMB_DOWN_ROCKS, delay: 15 });
-        player.exactMove(new Position(x + 2 * way, y, level), 50, facing);
+        player.exactMove(new Position(x + 2 * dx, y + 2 * dy, level), 50, facing);
         player.skills.addExp('agility', 1);
         await pDelay(1);
         player.playAnimation(-1);
@@ -199,12 +204,15 @@ const veryEasyRocks = ({ player, position }: ObjectInteractionAction) => {
  * The Lumbridge Swamp Caves' stepping stones (1), as recorded (cap3308 t147-153): a mighty leap onto the stone, and
  * four ticks later another off it, two tiles each, 3 XP with the second. Or the slip, at Mod Ash's rate (research
  * NS-53) and as recorded (cap1441 t34-43): four ticks after the first leap "You slip over on the slimy stone.", the
- * fall (764) and stumble_loop; into the water the next tick (the swimming gait, pool_plop); out on the far side two
+ * fall (764) and stumble_loop; off the stone sideways into the water the next tick (a tile, the splash, the swimming gait,
+ * pool_plop); out on the far side two
  * ticks later; "You scramble out of the muddy water." and 1 XP two ticks after that. A slip also puts out the
  * player's light (Mod Ash): we have no lit lights to put out.
  */
 const SWAMP_SWIM = scriptedStance(765, 765, 765);
-const swampStone = async ({ player, position }: ObjectInteractionAction) => {
+/** The open water beside each stone: south of the recorded one, east of the other, whose west is rock. */
+const SWAMP_WATER: Record<number, [dx: number, dy: number]> = { 5948: [0, -1], 5949: [1, 0] };
+const swampStone = async ({ player, object, position }: ObjectInteractionAction) => {
     // From the tile two before the stone on the player's side of it, along the line they come from
     const alongX = Math.abs(player.position.x - position.x) > Math.abs(player.position.y - position.y);
     const [dx, dy] = alongX ? [Math.sign(position.x - player.position.x), 0] : [0, Math.sign(position.y - player.position.y)];
@@ -228,10 +236,14 @@ const swampStone = async ({ player, position }: ObjectInteractionAction) => {
             player.playAnimation(Seq.STUMBLE);
             player.playSound(Sound.STUMBLE_LOOP, 7);
             await tick();
+            const [sideX, sideY] = SWAMP_WATER[object.objectId];
+            const water = new Position(position.x + sideX, position.y + sideY, position.level);
+            player.exactMove(water, 5, directionOf(dx, dy), false, 0);
+            player.instance.playGraphic(water, WATERSPLASH, 0, 1);
             player.overrideStance(SWAMP_SWIM);
             player.playSound(Sound.POOL_PLOP);
             await pDelay(1);
-            await walkOver(player, 2 * dx, 2 * dy, 'run');
+            await walkOver(player, 2 * dx - sideX, 2 * dy - sideY, 'run');
             player.overrideStance(null);
             await tick();
             player.sendMessage('You scramble out of the muddy water.');
