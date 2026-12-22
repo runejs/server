@@ -87,12 +87,43 @@ describe('fletching', () => {
         expect(count('rs:logs')).toBe(0);
     });
 
+    it('says the level a bow needs beside the logs and the bow, and leaves the logs whole', async () => {
+        give([
+            ['rs:knife', 1],
+            ['rs:oak_logs', 2],
+        ]);
+        const { skills } = self();
+        const { level, exp } = skills.fletching;
+        Object.assign(skills.fletching, { level: 24, exp: skills.getExpForLevel(24) });
+        try {
+            await useOn('rs:knife', 'rs:oak_logs');
+            // Shortbow, longbow and stock (304): the longbow's Make 1
+            await player.click(`widget:${(304 << 16) | 12}`);
+            // The box with two items, for two lines
+            for (let tick = 0; tick < 5 && (await player.look(0)).interfaces.chatbox !== 102; tick++) {
+                await time.advance(1);
+            }
+            const lines = ((await player.interfaces()).widgets.chatbox ?? []).map(({ text }) => text ?? '').filter(Boolean);
+            // Listed by the interface's children, not from the top
+            expect(lines).toEqual(expect.arrayContaining(['You need a Fletching level of at least 25 to make', 'an oak longbow.']));
+            expect(count('rs:oak_logs')).toBe(2);
+        } finally {
+            Object.assign(skills.fletching, { level, exp });
+            await player.walkTo(3222, 3219);
+            await time.advance(3);
+        }
+    });
+
     it('strings a shortbow', async () => {
         give([
             ['rs:shortbow_u', 1],
             ['rs:bow_string', 1],
         ]);
+        const sounds = jest.spyOn(self().outgoingPackets, 'playSound');
         await useOn('rs:bow_string', 'rs:shortbow_u');
+        // Neither the recordings nor Lost City have a sound for it
+        expect(sounds).not.toHaveBeenCalled();
+        sounds.mockRestore();
         expect(count('rs:shortbow')).toBe(1);
         expect(count('rs:bow_string')).toBe(0);
     });

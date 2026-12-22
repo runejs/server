@@ -9,6 +9,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import * as data from '../../../../data/config/fletching.json';
+import { twoItemBox } from './two-item-box';
 
 /**
  * Fletching (data/config/fletching.json, from Lost City 377): a knife on logs cuts arrow shafts or an unstrung bow,
@@ -28,6 +29,11 @@ const BOW_STRING = 'rs:bow_string';
 
 const level = (player: Player): number => player.skills.getLevel('fletching');
 const nameOf = (key: string): string => findItem(gameId(key))?.name ?? key;
+/** An unstrung bow as the lines call it: "an oak longbow", without the (u) (recorded, OSRS cap1723 t443). */
+const bowName = (key: string): string =>
+    nameOf(key)
+        .toLowerCase()
+        .replace(/ \(u\)$/, '');
 const article = (word: string): string => (/^[aeiou]/i.test(word) ? `an ${word}` : `a ${word}`);
 
 /** The products a log offers, in the chatbox's order: shafts (normal logs only), the shortbow, the longbow. */
@@ -54,7 +60,12 @@ const cutOnce = (player: Player, log: Log, product: string): boolean => {
         const { shortbow, longbow, stock } = cutsOf(log);
         const cut = [shortbow, longbow, stock].find(each => each?.item === product)!;
         if (level(player) < cut.level) {
-            player.sendMessage(`You need a Fletching level of at least ${cut.level} to make ${article(nameOf(product).toLowerCase())}.`);
+            // Recorded, in the box with two items (OSRS cap1723 t443, cap1140 t17250); Lost City's are the log and the bow
+            twoItemBox(
+                player,
+                [logId, gameId(product)],
+                `You need a Fletching level of at least ${cut.level} to make ${article(bowName(product))}.`,
+            );
             return false;
         }
         xp = cut.xp;
@@ -105,7 +116,7 @@ const knifeOnLog = async ({ player, usedItem, usedWithItem }: ItemOnItemAction):
     }
 };
 
-/** A bow string on an unstrung bow. */
+/** A bow string on an unstrung bow, in silence (OSRS's recordings, Lost City's bows.rs2). */
 const stringBow = ({ player, usedItem, usedWithItem }: ItemOnItemAction): void => {
     const bowId = usedItem.itemId === gameId(BOW_STRING) ? usedWithItem.itemId : usedItem.itemId;
     const bow = data.stringing.find(each => gameId(each.item) === bowId);
@@ -120,7 +131,6 @@ const stringBow = ({ player, usedItem, usedWithItem }: ItemOnItemAction): void =
     player.removeFirstItem(gameId(BOW_STRING));
     player.giveItem(bow.product);
     player.skills.addExp('fletching', bow.xp);
-    player.playSound(data.sounds.string);
     player.sendMessage('You add a string to the bow.');
 };
 
@@ -179,43 +189,58 @@ const headlessArrows = ({ player }: ItemOnItemAction): void => {
     player.sendMessage(count > 1 ? `You attach feathers to ${count} arrow shafts.` : 'You attach a feather to an arrow shaft.');
 };
 
-/**
- * A set made from two stacks, up to the set's size: arrowheads on headless arrows, feathers on dart tips. `noRoom` is
- * what is said, and nothing made, with no room for it; a set without one falls to the ground, as Lost City's arrows do.
- */
+interface SetWords {
+    /** What is said of the pieces made. */
+    made: (count: number) => string;
+    /** What a player below the level is told, in a box. */
+    tooLow: (player: Player) => void;
+    /** What is said, and nothing made, with no room; a set without this falls to the ground, as Lost City's arrows do. */
+    noRoom?: string[];
+    sound?: string;
+}
+
+/** A set made from two stacks, up to the set's size: arrowheads on headless arrows, feathers on dart tips. */
 const makeSet =
-    (made: Made, other: string, message: (count: number) => string, noRoom?: string[]) =>
+    (set: Made, other: string, { made, tooLow, noRoom, sound }: SetWords) =>
     ({ player }: ItemOnItemAction): void => {
-        const product = nameOf(made.product).toLowerCase();
-        if (level(player) < made.level) {
-            void player.sendMessage(`You need a Fletching level of ${made.level} to make ${product}s.`, true);
+        if (level(player) < set.level) {
+            tooLow(player);
             return;
         }
-        const count = Math.min(held(player, made.item), held(player, other), made.count);
+        const count = Math.min(held(player, set.item), held(player, other), set.count);
         if (count < 1) {
             return;
         }
         const stacks: [string, number][] = [
-            [made.item, made.count],
-            [other, made.count],
+            [set.item, set.count],
+            [other, set.count],
         ];
-        if (noRoom && !roomFor(player, made.product, count, stacks, noRoom)) {
+        if (noRoom && !roomFor(player, set.product, count, stacks, noRoom)) {
             return;
         }
-        takeFrom(player, made.item, count);
+        takeFrom(player, set.item, count);
         takeFrom(player, other, count);
-        giveOrDrop(player, { itemId: gameId(made.product), amount: count });
-        player.skills.addExp('fletching', count * made.xp);
-        player.playSound(data.sounds.fletch);
-        player.sendMessage(message(count));
+        giveOrDrop(player, { itemId: gameId(set.product), amount: count });
+        player.skills.addExp('fletching', count * set.xp);
+        if (sound) {
+            player.playSound(sound);
+        }
+        player.sendMessage(made(count));
     };
+
+/** "You need a Fletching level of 11 to do that.", in a box. */
+const refuseLevel = (player: Player, needed: number, toDo: string): void => {
+    void player.sendMessage(`You need a Fletching level of ${needed} to ${toDo}.`, true);
+};
+
+const boltsMade = (count: number): string => (count > 1 ? `You fletch ${count} bolts.` : 'You fletch a bolt.');
 
 /** A chisel on a gem: its bolt tips (Crossbows, July 2006). */
 const boltTips =
     (tip: (typeof data.boltTips)[number]) =>
     ({ player }: ItemOnItemAction): void => {
         if (level(player) < tip.level) {
-            void player.sendMessage(`You need a Fletching level of ${tip.level} to make ${nameOf(tip.tips).toLowerCase()}.`, true);
+            refuseLevel(player, tip.level, 'do that');
             return;
         }
         player.removeFirstItem(gameId(tip.gem));
@@ -233,25 +258,25 @@ const boltTips =
     };
 
 /** Whether the player has begun Big Chompy Bird Hunting, which ogre arrows need; says so when not. */
-const huntingChompies = (player: Player): boolean => {
+const huntingChompies = (player: Player, unsureOf = 'these'): boolean => {
     if (questStageReached(questProgressOf(player, data.ogre.quest), 1)) {
         return true;
     }
-    player.sendMessage("You're not sure what you would make with these.");
+    player.sendMessage(`You're not sure what you would make with ${unsureOf}.`);
     return false;
 };
 
-const ogreLevel = (player: Player): boolean => {
+const ogreLevel = (player: Player, toDo = 'do that'): boolean => {
     if (level(player) >= data.ogre.level) {
         return true;
     }
-    void player.sendMessage(`You need a Fletching level of ${data.ogre.level} to do that.`, true);
+    refuseLevel(player, data.ogre.level, toDo);
     return false;
 };
 
 /** A knife on achey logs: two to six ogre arrow shafts. */
 const ogreShafts = ({ player }: ItemOnItemAction): void => {
-    if (!huntingChompies(player) || !ogreLevel(player)) {
+    if (!huntingChompies(player, 'these logs') || !ogreLevel(player, 'make those arrow shafts')) {
         return;
     }
     const { log, min, max, xpEach } = data.ogre.shafts;
@@ -330,6 +355,7 @@ const ogreArrows = ({ player }: ItemOnItemAction): void => {
  * A stock on its limbs, a hammer held: the unstrung crossbow, with the pair's own animation and fletch_crossbow, a tick
  * after the use (recorded, r227/cap89). Without a hammer nothing is made.
  * UNVERIFIED (MF-13): nothing is said then either; no source has the line. A 2006-07 video would settle it.
+ * UNVERIFIED (MF-69): the words of too low a level, here and for the string, are the bows'; no source has the crossbows'.
  *
  * UNVERIFIED (N7): one pair a use. OSRS of 2024 attaches one every two ticks in runs (recorded, other players); how a run
  * starts isn't seen, and nothing says 2006 had them. A video of 2006-07 of limbs attached would settle it.
@@ -440,7 +466,15 @@ export default {
                 ({
                     type: 'item_on_item',
                     items: [pair(HEADLESS_ARROW, arrow.item)],
-                    handler: makeSet(arrow, HEADLESS_ARROW, count => `You attach ${arrow.metal} arrowtips to ${count} headless arrows.`),
+                    handler: makeSet(arrow, HEADLESS_ARROW, {
+                        // Both recorded: fifteen at a time, and one (OSRS cap572 t8357)
+                        made: count =>
+                            count > 1
+                                ? `You attach ${arrow.metal} arrowtips to ${count} headless arrows.`
+                                : `You attach ${article(arrow.metal)} arrowtip to a headless arrow.`,
+                        tooLow: player => refuseLevel(player, arrow.level, `make ${nameOf(arrow.product).toLowerCase()}s`),
+                        sound: data.sounds.fletch,
+                    }),
                 }) as ItemOnItemActionHook,
         ),
         ...data.limbs.map(
@@ -460,7 +494,12 @@ export default {
                 ({
                     type: 'item_on_item',
                     items: [pair(FEATHER, bolt.item)],
-                    handler: makeSet(bolt, FEATHER, count => `You fletch ${count} bolts.`),
+                    // UNVERIFIED (MF-69): the words of too low a level follow the arrows'; no source has the bolts'
+                    handler: makeSet(bolt, FEATHER, {
+                        made: boltsMade,
+                        tooLow: player => refuseLevel(player, bolt.level, `make ${nameOf(bolt.product).toLowerCase()}`),
+                        sound: data.sounds.fletch,
+                    }),
                 }) as ItemOnItemActionHook,
         ),
         ...data.boltTips.map(
@@ -481,9 +520,17 @@ export default {
                 ({
                     type: 'item_on_item',
                     items: [pair(tipped.tips, tipped.bolts)],
-                    handler: makeSet({ ...tipped, item: tipped.tips }, tipped.bolts, count => `You fletch ${count} bolts.`, [
-                        'You do not have enough inventory space for the tipped bolts.',
-                    ]),
+                    handler: makeSet({ ...tipped, item: tipped.tips }, tipped.bolts, {
+                        made: boltsMade,
+                        tooLow: player =>
+                            twoItemBox(
+                                player,
+                                [gameId(tipped.bolts), gameId(tipped.tips)],
+                                `You need a Fletching level of ${tipped.level} to make that kind of bolt.`,
+                            ),
+                        noRoom: ['You do not have enough inventory space for the tipped bolts.'],
+                        sound: data.sounds.fletch,
+                    }),
                 }) as ItemOnItemActionHook,
         ),
         { type: 'item_on_item', items: [pair(KNIFE, data.ogre.shafts.log)], handler: ogreShafts } as ItemOnItemActionHook,
@@ -499,12 +546,12 @@ export default {
                 ({
                     type: 'item_on_item',
                     items: [pair(FEATHER, dart.item)],
-                    handler: makeSet(
-                        dart,
-                        FEATHER,
-                        count => (count > 1 ? `You finish making ${count} darts.` : 'You finish making one dart.'),
-                        ["You'll need to clear some space in your inventory for the darts before you start", 'fletching.'],
-                    ),
+                    // In silence, and with the dart's capital (OSRS's recordings; Lost City's darts.rs2)
+                    handler: makeSet(dart, FEATHER, {
+                        made: count => (count > 1 ? `You finish making ${count} darts.` : 'You finish making one dart.'),
+                        tooLow: player => refuseLevel(player, dart.level, `make ${nameOf(dart.product)}s`),
+                        noRoom: ["You'll need to clear some space in your inventory for the darts before you start", 'fletching.'],
+                    }),
                 }) as ItemOnItemActionHook,
         ),
     ],
