@@ -24,6 +24,7 @@
     "rs:premade_p_punch": {"leaves": "rs:cocktail_glass", "heal": [["hitpoints", 9, 0]], "first": "You drink the cocktail. It tastes great.", "healed": "You feel slightly reinvigorated."},
     "rs:premade_sgg": {"leaves": "rs:cocktail_glass", "loose": true, "drain": [["attack", 3, 2]], "boost": [["strength", 1, 6]], "heal": [["hitpoints", 5, 0]], "first": "You drink the cocktail. It tastes great,", "second": "although you feel slightly dizzy.", "healed": null},
     "rs:premade_wiz_blz_d": {"leaves": "rs:cocktail_glass", "loose": true, "drain": [["attack", 3, 2]], "boost": [["strength", 1, 6]], "heal": [["hitpoints", 5, 0]], "first": "You drink the cocktail. It tastes great,", "second": "although you feel slightly dizzy.", "healed": null},
+    "rs:poison_chalice": {"leaves": "rs:cocktail_glass", "effect": "poison chalice"},
     "rs:unfinished_cocktail": {"leaves": "rs:cocktail_glass", "first": "You drink the cocktail. It doesn't taste right...", "healed": null},
     "rs:unfinished_cocktail:2044": {"leaves": "rs:cocktail_glass", "first": "You drink the cocktail. It doesn't taste right...", "healed": null},
     "rs:unfinished_cocktail:2046": {"leaves": "rs:cocktail_glass", "first": "You drink the cocktail. It doesn't taste right...", "healed": null},
