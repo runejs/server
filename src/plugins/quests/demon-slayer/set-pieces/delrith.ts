@@ -5,6 +5,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { playCutscene } from '@engine/world/actor/player/cutscene/runner';
 import { Cutscene } from '@engine/world/actor/player/cutscene/schema';
 import type { Arena } from '@engine/world/arena';
+import type { Direction } from '@engine/world/direction';
 import type { WorldInstance } from '@engine/world/instances';
 import { Position } from '@engine/world/position';
 import type { LandscapeObject } from '@runejs/filestore';
@@ -43,6 +44,8 @@ const WIZARD_1 = { x: 3226, y: 3371 };
 const WIZARD_2 = { x: 3229, y: 3371 };
 const WIZARD_3 = { x: 3226, y: 3368 };
 const DENATH = { x: 3229, y: 3368 };
+// Each faces the middle from their corner (the spawn facing in the same NPC_ADD)
+const FACING = { first: 'SOUTHEAST', second: 'SOUTHWEST', third: 'NORTHEAST', denath: 'NORTHWEST' } as const;
 // The explosion's four rocks fly from the table's corners three tiles out, and burst where they land (t10117, t10118)
 const ROCKS = [
     { from: { x: 3227, y: 3369 }, to: { x: 3224, y: 3366 } },
@@ -71,11 +74,9 @@ const RECEIVING_SILVERLIGHT = 4604; // qip_ds_recieving_silverlight
 const SWORD_GLINT = 778; // qip_ds_sword_glint
 // Where the player stands for the quest's end, back in the world (t10227)
 const COMPLETED_AT = new Position(3226, 3368, 0);
-/**
- * How long Delrith stays weakened before he is himself again: Lost City's note on its `npc_changetype(delrith_weakened,
- * 100)`, "lasts 100 ticks in osrs" (quest_demon/delrith.rs2:10), a community source; the OSRS wiki only says he
- * disappears if the player takes too long. Back as Delrith, he is at full hitpoints, as a wrong incantation leaves him.
- */
+// UNVERIFIED (NS-71): Delrith left weakened is himself again after 100 ticks, at full hitpoints as a wrong incantation
+// leaves him. Lost City's note, "lasts 100 ticks in osrs" (quest_demon/delrith.rs2:10); the OSRS wiki says he "will
+// disappear", with no time. A recording or 2006 video of a player leaving him weakened would settle it.
 const WEAKENED_TICKS = 100;
 
 const wizards = ['first', 'second', 'third', 'denath'];
@@ -85,23 +86,19 @@ export const delrithSummoned: Cutscene = Cutscene.parse({
     stage: 'shared',
     player: { at: WATCHING },
     actors: {
-        first: { npc: 'rs:dark_wizard:4658', at: WIZARD_1 },
-        second: { npc: 'rs:dark_wizard:4659', at: WIZARD_2 },
-        third: { npc: 'rs:dark_wizard:4660', at: WIZARD_3 },
-        denath: { npc: 'rs:denath:4663', at: DENATH },
-        // Size 2, rising from the table's tiles (t10121)
-        delrith: { npc: 'rs:delrith', at: TABLE, face: 'NORTH', enters: 7 },
+        first: { npc: 'rs:dark_wizard:4658', at: WIZARD_1, face: FACING.first },
+        second: { npc: 'rs:dark_wizard:4659', at: WIZARD_2, face: FACING.second },
+        third: { npc: 'rs:dark_wizard:4660', at: WIZARD_3, face: FACING.third },
+        denath: { npc: 'rs:denath:4663', at: DENATH, face: FACING.denath },
+        // Size 2, rising from the table's tiles, facing south (t10121)
+        delrith: { npc: 'rs:delrith', at: TABLE, face: 'SOUTH', enters: 7 },
     },
     steps: [
         // The minimap and the side tabs are gone for the summoning (MINIMAP_TOGGLE 2 and the tabs closed at t10110)
         { at: 0, song: 'rs:song_195' },
         { at: 0, minimap: 'black' },
         { at: 0, tabs: 'hidden' },
-        // Stand-in: the recording's NPC_ADD does not show which way they face; turned to the table, chanting
-        ...wizards.flatMap(actor => [
-            { at: 0, actor, face: { x: CIRCLE.x, y: CIRCLE.y + 1 } },
-            { at: 0, actor, anim: CHANTING },
-        ]),
+        ...wizards.map(actor => ({ at: 0, actor, anim: CHANTING })),
         // t10111: over the player's shoulder, at once, then a slow pan east
         { at: 1, camera: { moveTo: { x: 3224, y: 3376, height: 475 }, lookAt: { x: 3227, y: 3369, height: 300 } } },
         { at: 1, camera: { moveTo: { x: 3231, y: 3376, height: 475 }, speed: { base: 1, scale: 1 } } },
@@ -243,12 +240,12 @@ export const delrithWeakened: WeakenedStep = {
  */
 const afterSummoning = async (arena: Arena, player: Player): Promise<void> => {
     placeTable(arena.instance, BROKEN_STONE_TABLE);
-    const stand = (npc: string, at: { x: number; y: number }): Promise<Npc> =>
-        activeWorld.spawnNpc(npc, new Position(at.x, at.y, 0), 'SOUTH', 0, arena.instance, { respawn: false });
-    const first = await stand('rs:dark_wizard:4658', WIZARD_1);
-    await stand('rs:dark_wizard:4659', WIZARD_2);
-    await stand('rs:dark_wizard:4660', WIZARD_3);
-    await stand('rs:denath:4663', DENATH);
+    const stand = (npc: string, at: { x: number; y: number }, face: Direction): Promise<Npc> =>
+        activeWorld.spawnNpc(npc, new Position(at.x, at.y, 0), face, 0, arena.instance, { respawn: false });
+    const first = await stand('rs:dark_wizard:4658', WIZARD_1, FACING.first);
+    await stand('rs:dark_wizard:4659', WIZARD_2, FACING.second);
+    await stand('rs:dark_wizard:4660', WIZARD_3, FACING.third);
+    await stand('rs:denath:4663', DENATH, FACING.denath);
     turnOn(first, player);
 };
 

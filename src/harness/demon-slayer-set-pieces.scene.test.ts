@@ -5,6 +5,7 @@ import { hitpointsOf, maxHitpointsOf } from '@plugins/combat/core/combat-state';
 import { PLAYER_RESPAWN } from '@plugins/combat/core/death';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { incantationOf, playArisVision, startDelrithEncounter } from '@plugins/quests/demon-slayer/set-pieces/api';
+import { directionData } from '@engine/world/direction';
 import { Position } from '@engine/world/position';
 import { combatStateOf } from '@plugins/combat/core/combat-state';
 import type { PlayerChannel } from './player';
@@ -414,7 +415,9 @@ describe('Delrith at the stone circle', () => {
         // The fight: the summoning's wizards and Denath where they stood; only the first wizard is set on the player
         const standing = (key: string) => {
             const npc = inFight(key);
-            return npc ? { x: npc.position.x, y: npc.position.y, onPlayer: combatStateOf(npc).target === owner() } : null;
+            return npc
+                ? { x: npc.position.x, y: npc.position.y, onPlayer: combatStateOf(npc).target === owner(), spawnFacing: npc.faceDirection }
+                : null;
         };
         seen.fight = {
             first: standing('rs:dark_wizard:4658'),
@@ -560,10 +563,10 @@ describe('Delrith at the stone circle', () => {
 
     it("keeps the summoning's wizards and Denath where they stood, only the first wizard set on the player", () => {
         expect(seen.fight).toEqual({
-            first: { x: 3226, y: 3371, onPlayer: true },
-            second: { x: 3229, y: 3371, onPlayer: false },
-            third: { x: 3226, y: 3368, onPlayer: false },
-            denath: { x: 3229, y: 3368, onPlayer: false },
+            first: { x: 3226, y: 3371, onPlayer: true, spawnFacing: directionData.SOUTHEAST.index },
+            second: { x: 3229, y: 3371, onPlayer: false, spawnFacing: directionData.SOUTHWEST.index },
+            third: { x: 3226, y: 3368, onPlayer: false, spawnFacing: directionData.NORTHEAST.index },
+            denath: { x: 3229, y: 3368, onPlayer: false, spawnFacing: directionData.NORTHWEST.index },
         });
     });
 
