@@ -194,6 +194,23 @@ export const killsVarp = (data: BarrowsData, run: BarrowsRun): number => {
 export const prayerDrain = (data: BarrowsData, run: BarrowsRun): number =>
     data.prayerDrain.base + data.prayerDrain.perBrother * run.killed.length;
 
+/** What a tunnel door lets out as it opens: a brother, a monster, or (most often) nothing. */
+export const rollDoorSpawn = (data: BarrowsData, random: Random): 'brother' | { npc: string } | null => {
+    const { outOf, brother, npcs } = data.doorSpawns;
+    let roll = Math.floor(random() * outOf);
+    if (roll < brother) {
+        return 'brother';
+    }
+    roll -= brother;
+    for (const { npc, weight } of npcs) {
+        if (roll < weight) {
+            return { npc };
+        }
+        roll -= weight;
+    }
+    return null;
+};
+
 export interface Reward {
     item: string;
     amount: number;

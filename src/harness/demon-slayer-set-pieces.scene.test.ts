@@ -5,6 +5,7 @@ import { hitpointsOf, maxHitpointsOf } from '@plugins/combat/core/combat-state';
 import { PLAYER_RESPAWN } from '@plugins/combat/core/death';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { incantationOf, playArisVision, startDelrithEncounter } from '@plugins/quests/demon-slayer/set-pieces/api';
+import { directionData } from '@engine/world/direction';
 import { Position } from '@engine/world/position';
 import { combatStateOf } from '@plugins/combat/core/combat-state';
 import type { PlayerChannel } from './player';
@@ -135,7 +136,7 @@ const sayWords = async (chat: Conversation, time: Lockstep, words: string[], rea
             const current = JSON.stringify(shown);
             const settled = current === previous;
             previous = current;
-            if (settled && shown.includes('Select an Option') && shown.includes(word)) {
+            if (settled && shown.includes('Select a word') && shown.includes(word)) {
                 await chat.click(word);
                 said = true;
             } else if (settled && shown.includes('Click here to continue')) {
@@ -235,11 +236,11 @@ describe("Gypsy Aris's vision", () => {
             ],
             sameCamera,
         );
-        // The sway's height (axis 1), faster with the question, stopped on the boast; the recording's yaw sway (axis 3)
-        // is left out until the client takes a yaw shake (aris-vision.ts), and nothing sends one
+        // The sway's height (axis 1), faster with the question, stopped on the boast; its yaw (axis 3) stilled with the
+        // cry, quick and small with the question, stopped on the boast (cap1723 t10414, 10417, 10425, 10436)
         seen.shakes = {
             height: inOrder(sent.shakes, [shake(1, 0, 10, 10), shake(1, 0, 10, 5), shake(1, 0, 0, 0)], sameShake),
-            yaw: sent.shakes.some(sent => sent.axis === 3),
+            yaw: inOrder(sent.shakes, [shake(3, 0, 90, 1), shake(3, 0, 0, 0), shake(3, 0, 2, 50), shake(3, 0, 0, 0)], sameShake),
         };
         seen.sounds = {
             rumbling: sent.sounds.filter(sound => sound.id === 1678).length,
@@ -293,7 +294,7 @@ describe("Gypsy Aris's vision", () => {
 
     it('moves the camera as recorded, swaying it, and plays the rumbling, the sword, Silverlight and the jingle', () => {
         expect(seen.camera).toBe(true);
-        expect(seen.shakes).toEqual({ height: true, yaw: false });
+        expect(seen.shakes).toEqual({ height: true, yaw: true });
         expect(seen.sounds).toEqual({ rumbling: 4, sword: true, silverlight: true, jingle: true });
     });
 
@@ -414,7 +415,9 @@ describe('Delrith at the stone circle', () => {
         // The fight: the summoning's wizards and Denath where they stood; only the first wizard is set on the player
         const standing = (key: string) => {
             const npc = inFight(key);
-            return npc ? { x: npc.position.x, y: npc.position.y, onPlayer: combatStateOf(npc).target === owner() } : null;
+            return npc
+                ? { x: npc.position.x, y: npc.position.y, onPlayer: combatStateOf(npc).target === owner(), spawnFacing: npc.faceDirection }
+                : null;
         };
         seen.fight = {
             first: standing('rs:dark_wizard:4658'),
@@ -560,10 +563,10 @@ describe('Delrith at the stone circle', () => {
 
     it("keeps the summoning's wizards and Denath where they stood, only the first wizard set on the player", () => {
         expect(seen.fight).toEqual({
-            first: { x: 3226, y: 3371, onPlayer: true },
-            second: { x: 3229, y: 3371, onPlayer: false },
-            third: { x: 3226, y: 3368, onPlayer: false },
-            denath: { x: 3229, y: 3368, onPlayer: false },
+            first: { x: 3226, y: 3371, onPlayer: true, spawnFacing: directionData.SOUTHEAST.index },
+            second: { x: 3229, y: 3371, onPlayer: false, spawnFacing: directionData.SOUTHWEST.index },
+            third: { x: 3226, y: 3368, onPlayer: false, spawnFacing: directionData.NORTHEAST.index },
+            denath: { x: 3229, y: 3368, onPlayer: false, spawnFacing: directionData.NORTHWEST.index },
         });
     });
 

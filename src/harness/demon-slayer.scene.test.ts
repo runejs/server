@@ -140,7 +140,7 @@ describe('Demon Slayer', () => {
                 const current = JSON.stringify(shown);
                 const settled = current === previous;
                 previous = current;
-                if (settled && shown.includes('Select an Option') && shown.includes(word)) {
+                if (settled && shown.includes('Select a word') && shown.includes(word)) {
                     await chat.click(word);
                     said = true;
                 } else if (settled && shown.includes('Click here to continue')) {

@@ -172,7 +172,7 @@ const openCellDoor: objectInteractionActionHandler = async ({ player, object }) 
         return;
     }
     if (shantay) {
-        // UNVERIFIED (MF-3): both messages are OSRS's, from the wiki's transcript; Lost City 377 has neither
+        // Both messages as filmed on 22 December 2007 (video musebDgKTpU); Lost City 377 has neither
         player.sendMessage('This door is locked.');
         player.sendMessage('Shantay saunters over to talk with you.');
         await askForFine(player, shantay, 'If you want to be let out, you have to pay a fine of five gold. Do you want to pay now?');
