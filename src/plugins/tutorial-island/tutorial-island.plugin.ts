@@ -3,6 +3,7 @@ import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-intera
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import type { playerInitActionHandler } from '@engine/action/pipe/player-init.action';
 import { widgets } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { defaultPlayerTabWidgets } from '@engine/world/actor/player/player';
@@ -12,6 +13,22 @@ import { startsOnTutorialIsland } from '@server/game/game-server-config';
 import { goToTutorialStep, showTutorialStep, showTutorialTabs } from './instructions';
 import { Step, inTutorial, saveTutorialStep, tutorialStep } from './progress';
 import { talkToRunescapeGuide } from './runescape-guide';
+import { AXE, NET, TINDERBOX, talkToSurvivalExpert } from './survival-expert';
+import {
+    FIRE,
+    GATE_LEFT,
+    GATE_RIGHT,
+    LOGS,
+    OAK,
+    RAW_SHRIMPS,
+    TREES,
+    catchShrimp,
+    chopOak,
+    chopTree,
+    cookShrimp,
+    lightLogs,
+    survivalGate,
+} from './survival-tasks';
 
 /**
  * Tutorial Island, from Lost City 377's scripts/tutorial, RuneVillage's and RuneHQ's guides of 2005 and the RuneScape
@@ -65,19 +82,60 @@ const guideDoor: objectInteractionActionHandler = async ({ player, object }) => 
     }
 };
 
-/** The Guide has nothing to say to a player who is not in the tutorial: he is on the island for those who are. */
-const guideTalk: npcInteractionActionHandler = async details => {
-    if (inTutorial(details.player)) {
-        await talkToRunescapeGuide(details);
-    }
-};
+/** The instructors speak to those who are in the tutorial, and have nothing to say to anyone else. */
+const instructor =
+    (talk: npcInteractionActionHandler): npcInteractionActionHandler =>
+    async details => {
+        if (inTutorial(details.player)) {
+            await talk(details);
+        }
+    };
+
+/** Above the same object's or item's hook for everyone: the island's own comes first, and passes on who is not in it. */
+const FIRST = { priority: 10, mayPass: true };
+const objects = (ids: (string | number)[]) => ids.map(id => `rs:object/${id}`);
 
 export default {
     pluginId: 'rs:tutorial_island',
     hooks: [
         { type: 'player_init', handler: onLogin },
         { type: 'button', widgetId: widgets.characterDesign, handler: acceptDesign },
-        { type: 'npc_interaction', npcs: 'rs:runescape_guide', options: 'talk-to', walkTo: true, handler: guideTalk },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:runescape_guide',
+            options: 'talk-to',
+            walkTo: true,
+            handler: instructor(talkToRunescapeGuide),
+        },
         { type: 'object_interaction', objectIds: GUIDE_DOOR, options: 'open', walkTo: true, priority: 10, handler: guideDoor },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:survival_expert',
+            options: 'talk-to',
+            walkTo: true,
+            handler: instructor(talkToSurvivalExpert),
+        },
+        {
+            type: 'object_interaction',
+            objectIds: objects(Object.keys(TREES)),
+            options: 'chop down',
+            walkTo: true,
+            ...FIRST,
+            handler: chopTree,
+        },
+        { type: 'item_on_object', objectIds: objects(Object.keys(TREES)), itemIds: AXE, walkTo: true, ...FIRST, handler: chopTree },
+        { type: 'object_interaction', objectIds: objects([OAK]), options: 'chop down', walkTo: true, ...FIRST, handler: chopOak },
+        { type: 'item_on_item', items: [{ item1: gameId(TINDERBOX), item2: gameId(LOGS) }], handler: lightLogs },
+        { type: 'npc_interaction', npcs: 'rs:fishing_spot:952', walkTo: true, ...FIRST, handler: catchShrimp },
+        { type: 'item_on_npc', npcs: 'rs:fishing_spot:952', itemIds: NET, walkTo: true, ...FIRST, handler: catchShrimp },
+        { type: 'item_on_object', objectIds: objects([FIRE]), itemIds: RAW_SHRIMPS, walkTo: true, ...FIRST, handler: cookShrimp },
+        {
+            type: 'object_interaction',
+            objectIds: objects([GATE_LEFT, GATE_RIGHT]),
+            options: 'open',
+            walkTo: true,
+            priority: 10,
+            handler: survivalGate,
+        },
     ],
 };

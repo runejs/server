@@ -1,0 +1,255 @@
+import { PASS } from '@engine/action/hook/action-hook';
+import type { itemOnItemActionHandler } from '@engine/action/pipe/item-on-item.action';
+import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { gameId } from '@engine/config/item-keys';
+import { randomBetween } from '@engine/util/rng';
+import { dialogue } from '@engine/world/actor/dialogue';
+import type { Player } from '@engine/world/actor/player/player';
+import { soundIds } from '@engine/world/config/sound-ids';
+import { Position } from '@engine/world/position';
+import { INVISIBLE_WALL } from '@plugins/objects/doors/walk-through-door';
+import { canLightFireAt, stepOffTheLogs } from '@plugins/skills/firemaking/light-fire';
+import type { LandscapeObject } from '@runejs/filestore';
+import { tutorialExp } from './experience';
+import { goToTutorialStep, showInstruction, showTutorialStep } from './instructions';
+import { Step, inTutorial, tutorialStep } from './progress';
+import { AXE, NET, TINDERBOX } from './survival-expert';
+
+/**
+ * The Survival Expert's tasks, as Lost City 377 scripts them for the island alone (tut_woodcut.rs2, tut_firemaking.rs2,
+ * tut_fishing.rs2, tut_cooking.rs2): fixed times, no failing but for the first shrimp, which always burns (RuneHQ's guide
+ * of 2005, and OSRS's own notes of 25 Oct 2018). To a player who is not in the tutorial the island's trees, fires and
+ * fish are like any other, and these pass them on.
+ */
+export const TREES: Record<number, number> = { 3033: 1345, 3034: 1345, 3036: 1348 };
+export const OAK = 3037;
+export const FIRE = 3038;
+export const LOGS = 'rs:logs:2511';
+export const RAW_SHRIMPS = 'rs:raw_shrimps';
+
+const CHOP_WITH_BRONZE = 879;
+const CREATE_FIRE = 733;
+const SMALL_NET = 621;
+const COOK_ON_FIRE = 897;
+const CHOP = 'rs:sound/woodchop_4';
+const STRIKE = 'rs:sound/tinderbox_strike';
+const CAST = 'rs:sound/fishing_cast';
+
+const CHOP_TICKS = 10;
+const TREE_REGROWS_TICKS = 16;
+const ENOUGH_LOGS = 3;
+const FIRE_TICKS = 150;
+const ASHES_TICKS = 100;
+const LOGS_LIE_TICKS = 200;
+
+/** A message box. */
+const say = (player: Player, message: string) => dialogue([player], [text => message]);
+
+const him = (player: Player): string => (player.appearance.gender === 0 ? 'he' : 'she');
+
+/** Lost City's p_delay(n): the player can do nothing else until the tick after n more. */
+const wait = (player: Player, n: number): Promise<void> => player.delayManager.scriptDelay(n);
+
+export const chopTree: objectInteractionActionHandler = async ({ player, object }) => {
+    const step = tutorialStep(player);
+    if (step === undefined) {
+        return PASS;
+    }
+    if (step < Step.cutTree) {
+        await say(player, `You cannot cut down this tree yet.\nYou must progress further in the tutorial.`);
+    } else if (!player.inventory.hasSpace()) {
+        await say(player, `Your inventory is too full to hold any more logs.\nTo drop an item right-click on it and select drop.`);
+    } else if (step > Step.survivalDone) {
+        await say(player, `Perhaps you've done enough woodcutting now.`);
+    } else if (player.inventory.amount(LOGS) >= ENOUGH_LOGS) {
+        await say(player, `Perhaps you've got enough logs for now.`);
+    } else if (!player.inventory.has(AXE)) {
+        await say(player, `You need an axe to chop this tree.\nTalk to the survival expert to get one.`);
+    } else {
+        await chop(player, object);
+    }
+};
+
+const chop = async (player: Player, tree: LandscapeObject): Promise<void> => {
+    showInstruction(
+        player,
+        'Please wait...',
+        `\nYour character is now attempting to cut down the tree. Sit back\nfor a moment whilst ${him(player)} does all the hard work.`,
+    );
+    player.playAnimation(CHOP_WITH_BRONZE);
+    player.playSound(CHOP, 1, 18);
+    for (let tick = 0; tick < CHOP_TICKS; tick++) {
+        if (tick === 2) {
+            player.playSound(CHOP);
+        }
+        if (tick === 3 || tick === 6) {
+            player.playSound(CHOP, 1, 8);
+        }
+        if (tick === 7) {
+            player.playSound(CHOP, 1, 18);
+        }
+        if (tick === 4 || tick === 8) {
+            player.playAnimation(CHOP_WITH_BRONZE);
+            player.playSound(CHOP, 1, 18);
+        }
+        await wait(player, 0);
+    }
+    player.stopAnimation();
+    void player.instance.replaceGameObject(TREES[tree.objectId], tree, TREE_REGROWS_TICKS);
+    tutorialExp(player, 'woodcutting', 25);
+    player.giveItem(LOGS);
+    if (tutorialStep(player) === Step.cutTree) {
+        goToTutorialStep(player, Step.buildFire);
+    } else {
+        showTutorialStep(player);
+    }
+    await dialogue([player], [item => [LOGS, `You get some logs.`]]);
+};
+
+export const chopOak: objectInteractionActionHandler = async ({ player }) => {
+    const step = tutorialStep(player);
+    if (step === undefined) {
+        return PASS;
+    }
+    await say(
+        player,
+        step < Step.cutTree
+            ? `You cannot cut down this tree yet.\nYou must progress further in the tutorial.`
+            : `You won't be able to chop oak trees until you have a Woodcutting level of 15. You'll advance to higher Woodcutting levels by chopping down normal trees. At higher Woodcutting levels you will find even more trees you can cut.`,
+    );
+};
+
+export const lightLogs: itemOnItemActionHandler = async ({ player, usedItem, usedSlot, usedWithSlot }) => {
+    if (!inTutorial(player)) {
+        return;
+    }
+    const tile = player.position.copy();
+    if (!canLightFireAt(player, tile)) {
+        player.sendMessage(`You can't light a fire here.`);
+        return;
+    }
+    player.removeItem(usedItem.itemId === gameId(LOGS) ? usedSlot : usedWithSlot);
+    await wait(player, 0);
+    player.playAnimation(CREATE_FIRE);
+    player.playSound(STRIKE);
+    const logs = player.instance.spawnWorldItem(gameId(LOGS), tile, { owner: player, expires: LOGS_LIE_TICKS });
+    showInstruction(
+        player,
+        'Please wait...',
+        `\nYour character is now attempting to light the fire.\nThis should only take a few seconds.`,
+    );
+    await wait(player, 3);
+    player.playSound(STRIKE);
+    await wait(player, 2);
+    player.instance.despawnWorldItem(logs);
+    stepOffTheLogs(player);
+    tutorialExp(player, 'firemaking', 40);
+    player.playSound('rs:sound/fire_lit');
+    player.face(tile, false);
+    if (tutorialStep(player) === Step.buildFire) {
+        goToTutorialStep(player, Step.openSkills);
+    } else {
+        showTutorialStep(player);
+    }
+    const fire: LandscapeObject = { objectId: FIRE, x: tile.x, y: tile.y, level: tile.level, type: 10, orientation: 1 };
+    void player.instance.spawnTemporaryGameObject(fire, tile, FIRE_TICKS).then(() => {
+        player.instance.spawnWorldItem(gameId('rs:ashes'), tile, { expires: ASHES_TICKS });
+    });
+};
+
+export const catchShrimp: npcInteractionActionHandler = async ({ player }) => {
+    if (!inTutorial(player)) {
+        return PASS;
+    }
+    if (!player.inventory.has(NET)) {
+        await say(player, `You need to use a net to catch these fish.\nTalk to the survival expert to get one.`);
+        return;
+    }
+    if (!player.inventory.hasSpace()) {
+        await say(player, `Your inventory is too full to hold any more shrimp.\nTo drop an item right-click on it and select drop.`);
+        return;
+    }
+    player.playAnimation(SMALL_NET);
+    player.playSound(CAST, 1, 15);
+    showInstruction(
+        player,
+        'Please wait...',
+        `This should only take a few seconds.\nAs you gain fishing experience you'll find that there are many\ntypes of fish and many ways to catch them.`,
+    );
+    await wait(player, 2);
+    player.playSound(CAST, 1, 15);
+    await wait(player, 2);
+    player.playSound(CAST, 1, 15);
+    await wait(player, 1);
+    player.stopAnimation();
+    player.giveItem(RAW_SHRIMPS);
+    tutorialExp(player, 'fishing', 10);
+    if (tutorialStep(player) === Step.catchShrimp) {
+        goToTutorialStep(player, Step.cookShrimp);
+    } else {
+        showTutorialStep(player);
+    }
+};
+
+/** A shrimp on one of the island's fires: the first burns, the second does not, and then it is as it falls. */
+export const cookShrimp = async ({ player }: { player: Player }): Promise<typeof PASS | undefined> => {
+    if (!inTutorial(player)) {
+        return PASS;
+    }
+    player.playAnimation(COOK_ON_FIRE);
+    player.playSound('rs:sound/fry');
+    await wait(player, 2);
+    if (player.inventory.removeFirst(RAW_SHRIMPS) === -1) {
+        return;
+    }
+    const step = tutorialStep(player);
+    const cooks = step === Step.burntShrimp || (step !== Step.cookShrimp && randomBetween(0, 9) < 3 + player.skills.cooking.levelForExp);
+    player.giveItem(cooks ? 'rs:shrimps' : 'rs:burnt_fish');
+    if (cooks) {
+        tutorialExp(player, 'cooking', 30);
+    }
+    if (step === Step.cookShrimp) {
+        goToTutorialStep(player, Step.burntShrimp);
+    } else if (step === Step.burntShrimp) {
+        goToTutorialStep(player, Step.survivalDone);
+    } else {
+        player.sendMessage(cooks ? `The shrimps are now nicely cooked.` : `You accidentally burn the shrimps.`);
+    }
+};
+
+/** The gate on the way to the chef: both leaves swing out for three ticks and the player goes through. */
+export const GATE_LEFT = 3015;
+export const GATE_RIGHT = 3016;
+const OPEN_LEFT = 49;
+const OPEN_RIGHT = 50;
+const GATE_AT = { x: 3089, left: 3092, right: 3091 };
+const GATE_TICKS = 3;
+
+export const survivalGate: objectInteractionActionHandler = async ({ player, object }) => {
+    const step = tutorialStep(player);
+    if (step !== undefined && step < Step.survivalDone) {
+        await say(
+            player,
+            `You need to talk to the Survival Guide and complete her tasks before you are allowed to proceed through this gate.`,
+        );
+        return;
+    }
+    if (step === Step.survivalDone) {
+        goToTutorialStep(player, Step.findChef);
+    }
+    player.teleport(new Position(player.position.x <= object.x ? object.x + 1 : object.x, object.y, object.level));
+    const { x, left, right } = GATE_AT;
+    const leaf = { level: object.level, type: object.type, orientation: object.orientation };
+    void player.instance.replaceGameObject(INVISIBLE_WALL, { ...leaf, objectId: GATE_LEFT, x, y: left }, GATE_TICKS);
+    void player.instance.replaceGameObject(INVISIBLE_WALL, { ...leaf, objectId: GATE_RIGHT, x, y: right }, GATE_TICKS);
+    for (const [objectId, out] of [
+        [OPEN_LEFT, 1],
+        [OPEN_RIGHT, 2],
+    ]) {
+        const open = { ...leaf, objectId, orientation: 1, x: x + out, y: left };
+        void player.instance.spawnTemporaryGameObject(open, new Position(open.x, open.y, open.level), GATE_TICKS);
+    }
+    player.playSound(soundIds.openDoor);
+    await wait(player, 0);
+};

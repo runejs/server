@@ -9,6 +9,16 @@ export const Step = {
     designedCharacter: 1,
     interactWithScenery: 4,
     movingAround: 10,
+    viewInventory: 20,
+    cutTree: 30,
+    buildFire: 40,
+    openSkills: 50,
+    viewSkills: 60,
+    catchShrimp: 70,
+    cookShrimp: 80,
+    burntShrimp: 90,
+    survivalDone: 120,
+    findChef: 130,
 } as const;
 
 /**
