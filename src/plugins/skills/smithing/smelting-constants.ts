@@ -2,12 +2,6 @@ import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { Bar, Smeltable } from '@plugins/skills/smithing/smelting-types';
 
-/**
- * Every loc the 435 cache gives a "Smelt" option: Furnace 2781, 4304, 4305, 6189, 11010, 11666, 12100, 12809, 18497,
- * the Lava forge 9390 and the Small furnace 14921.
- */
-export const furnaceIds: number[] = [2781, 4304, 4305, 6189, 9390, 11010, 11666, 12100, 12809, 14921, 18497];
-
 /*
  * Levels, ores and experience from the OSRS wiki's Smithing table (rev. 14 Mar 2023) and Lost City 377's
  * smelting.struct, which agree; the messages are Lost City's, and the OSRS captures (cap75, cap572, cap1104) say the
@@ -60,7 +54,7 @@ const SILVER: Bar = {
     productMessage: 'You retrieve a bar of silver from the furnace.',
 };
 
-const STEEL: Bar = {
+export const STEEL: Bar = {
     barId: gameId('rs:steel_bar'),
     requiredLevel: 30,
     experience: 17.5,
@@ -82,6 +76,13 @@ export const GOLD: Bar = {
     levelFailure: 'You need a Smithing level of 40 to smelt a gold bar.',
     processMessage: 'You place a lump of gold in the furnace.',
     productMessage: 'You retrieve a bar of gold from the furnace.',
+};
+
+/** The Family Crest's gold. No link on screen 311: only its ore used on a furnace smelts it (Lost City 377). */
+const PERFECT_GOLD: Bar = {
+    ...GOLD,
+    barId: gameId('rs:perfect_gold_bar'),
+    ingredients: [{ itemId: gameId('rs:perfect_gold_ore'), amount: 1 }],
 };
 
 const MITHRIL: Bar = {
@@ -125,6 +126,14 @@ const RUNITE: Bar = {
     processMessage: 'You place the runite and eight heaps of coal into the furnace.',
     productMessage: 'You retrieve a bar of runite.',
 };
+
+/** The bar an ore used on a furnace makes, but for iron that has coal to go with it (Lost City 377's `smeltsto`). */
+export const oreBars: Map<number, Bar> = new Map(
+    [BRONZE, IRON, SILVER, GOLD, PERFECT_GOLD, MITHRIL, ADAMANTITE, RUNITE]
+        .flatMap((bar): [number, Bar][] => bar.ingredients.map(({ itemId }) => [itemId, bar]))
+        .filter(([itemId]) => itemId !== gameId('rs:coal'))
+        .concat([[gameId('rs:coal'), STEEL]]),
+);
 
 /**
  * Screen 311's nine bars in its own order, each with its model child and its title, the last of its four links.

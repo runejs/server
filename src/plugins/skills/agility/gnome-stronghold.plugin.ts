@@ -77,7 +77,7 @@ const netUp = ({ player, position }: ObjectInteractionAction) => {
 
 const branchUp = ({ player, position }: ObjectInteractionAction) =>
     onObstacle(player, async () => {
-        player.sendMessage('You climb the tree..');
+        player.sendMessage('You climb the tree...');
         trainerSays(player, "That's it - straight up");
         await climb(player, obstacle(2).xp, new Position(position.x, position.y - 2, position.level + 1));
         player.sendMessage('...To the platform above.');
@@ -117,10 +117,14 @@ const netOver = ({ player, position }: ObjectInteractionAction) => {
 
 /**
  * The obstacle pipes: the 2006 map's two straight pipes, each a pair (154 at x 2484, 4058 at x 2487) with their mouths
- * at y 3431 and 3435, entered from the south. No Gnome lap is recorded (rune-js-research); the squeeze is OSRS's
+ * at y 3431 and 3435, entered from the south. No Gnome lap is in OSRS's recordings; the squeeze is OSRS's
  * recorded one at the Barbarian pipe (human_doublepipesqueeze over client cycles 30 to 126, the XP four ticks on),
  * and a pair is passed as 2004Scape's Wilderness pipes are: through the near pipe, out at the far one's mouth, through.
+ * A video of 11 May 2007 (youtube 0jAnTkXcv9k, 1:06) shows it: straight through the same pipe, about nine ticks from mouth
+ * to mouth, no line in the chat, and a second player waiting at the mouth all the while.
  */
+/** Ticks from one mouth to the other, in which the pipe is taken. */
+const PIPE_TICKS = 9;
 const pipe = ({ player, position }: ObjectInteractionAction) => {
     if (player.position.y > position.y) {
         player.sendMessage("You can't enter the pipe from this side.");
@@ -130,7 +134,10 @@ const pipe = ({ player, position }: ObjectInteractionAction) => {
         const mouth = new Position(position.x, NEAR_PIPE_Y - 1, position.level);
         await pDelay(0);
         await walkOverTo(player, mouth);
-        if (inUse(player, `pipe ${position.x}`, 5)) {
+        // Free again on the tick the player before is out
+        if (inUse(player, `pipe ${position.x}`, PIPE_TICKS - 1)) {
+            // UNVERIFIED (NS-5): the line is Lost City 289's for its other pipes. A 2005-07 video of a second player clicking a taken
+            // pipe would settle it.
             player.sendMessage('The pipe is being used');
             return;
         }

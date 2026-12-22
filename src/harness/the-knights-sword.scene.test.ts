@@ -237,15 +237,20 @@ describe("The Knight's Sword", () => {
         expect(held('rs:blurite_sword')).toBe(0);
         expect(server().skills.get(Skill.SMITHING).exp - before).toBe(12725);
         expect(server().getQuestPoints()).toBe(1);
-        // As 2004scape's queued squire_complete: once the conversation has closed, the scroll comes up and stays,
-        // its level-up box beside it, with the congratulations in the chat
+        // As 2004scape's queued squire_complete: once the conversation has closed, the scroll comes up and stays, with the
+        // congratulations in the chat, and nothing in the chatbox until it is closed
         await time.advance(2);
         const open = server().interfaceState;
-        expect([open.getWidget('screen')?.widgetId, open.getWidget('chatbox')?.widgetId]).toEqual([QUEST_SCROLL, SMITHING_LEVEL_UP]);
+        expect([open.getWidget('screen')?.widgetId, open.getWidget('chatbox')?.widgetId]).toEqual([QUEST_SCROLL, undefined]);
         const scroll = ((await player.interfaces()).widgets.screen ?? []).map(widget => widget.text ?? '');
         expect(scroll).toContain("You have completed the Knight's Sword Quest!");
         expect(chat).toContain('Congratulations! Quest complete!');
         time.advance = advance;
+        // The level the reward brings comes once the scroll is closed: so in all twelve quest ends OSRS was recorded at
+        // with one, a tick after the close in eleven (3275, 1788, 1768, 91, 3467, 3448, 381, 3651, 101), on its tick in 1718
+        open.closeAllSlots();
+        await time.advance(2);
+        expect(open.getWidget('chatbox')?.widgetId).toBe(SMITHING_LEVEL_UP);
         open.closeAllSlots();
         await time.advance(1);
         const read = await journal();

@@ -80,6 +80,17 @@
         }
     },
     "rs:strawberry": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": {
+                        "base": 1,
+                        "percent": 6
+                    }
+                }
+            }
+        },
         "cache": {
             "name": "Strawberry",
             "value": 17,
@@ -10390,6 +10401,15 @@
         }
     },
     "rs:papaya_fruit": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 8
+                },
+                "energy": 5
+            }
+        },
         "cache": {
             "name": "Papaya fruit",
             "value": 64,
@@ -10533,6 +10553,17 @@
         }
     },
     "rs:watermelon_slice": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": {
+                        "base": 1,
+                        "percent": 5
+                    }
+                }
+            }
+        },
         "cache": {
             "name": "Watermelon slice",
             "value": 16,
@@ -10578,6 +10609,17 @@
         }
     },
     "rs:cooked_sweetcorn": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": {
+                        "base": 1,
+                        "percent": 10
+                    }
+                }
+            }
+        },
         "cache": {
             "name": "Cooked sweetcorn",
             "value": 9,

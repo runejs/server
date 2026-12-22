@@ -3,7 +3,10 @@ import type { Rock } from './rocks';
 export const MINING_SOUNDS = {
     /** Every tick of `mining_continue` (Lost City, after youtu.be/ix4_VVi9Xm4). Cadence NEEDS-SOURCE: NS-MN-2. */
     SWING: 'rs:sound/mine_quick',
-    /** The ore, as the rock empties. */
+    /**
+     * The ore, as the rock empties: Lost City's `mine`, at the quarry's rocks too. OSRS plays another there (its
+     * recordings 3162 and 3165: 3600, `mine_ore`), as it does at every rock today.
+     */
     ORE: 'rs:sound/mine',
     /** A gem from the gem rock. A gem found while mining an ordinary rock is silent in Lost City. */
     GEM: 'rs:sound/found_gem',
@@ -23,7 +26,7 @@ export const MINING_MESSAGES = {
     inventoryFull: (rock: Rock): string => `Your inventory is too full to hold any more ${rock.oreName}.`,
     /** A mesbox. NEEDS-SOURCE (NS-MN-5): OSRS's capital "Mining" over Lost City's "mining". */
     level: (rock: Rock): string => `You need a Mining level of ${rock.level} to mine this rock.`,
-    ore: (rock: Rock): string => `You manage to mine some ${rock.oreName}.`,
+    ore: (rock: Rock): string => `You manage to ${rock.quarried ? 'quarry' : 'mine'} some ${rock.oreName}.`,
 } as const;
 
 /** Prospecting's lines (Lost City's `prospect.rs2`). */
