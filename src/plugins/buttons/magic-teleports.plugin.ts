@@ -120,6 +120,14 @@ const TeleportLevel: Record<number, number> = {
 const TeleportQuest: Record<number, { quest: string; refusal: string }> = {
     [Teleports.Ardougne]: { quest: 'rs:plague_city', refusal: 'You must have completed Plague City to use this spell.' },
     [Teleports.Watchtower]: { quest: 'rs:watchtower', refusal: 'You must have completed Watch Tower to use this spell.' },
+    // UNVERIFIED (MF-30): these two refusals are Lost City's sentence for the two above; their quests are sourced (the
+    // RuneScape wiki), their words are not. A 2006 video would settle them. Neither quest is built, and Ape Atoll has no
+    // way off it yet
+    [Teleports.Trollheim]: { quest: 'rs:eadgars_ruse', refusal: "You must have completed Eadgar's Ruse to use this spell." },
+    [Teleports.Ape_atoll]: {
+        quest: 'rs:recipe_for_disaster_awowogei',
+        refusal: 'You must have completed Recipe for Disaster to use this spell.',
+    },
 };
 
 const TeleportXP: Record<number, number> = {

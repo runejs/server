@@ -84,6 +84,18 @@ describe('teleport spells', () => {
         expect(held('rs:law_rune')).toBe(2);
     });
 
+    it.each([
+        ['Watchtower', 389, 'You must have completed Watch Tower to use this spell.'],
+        ['Trollheim', 492, "You must have completed Eadgar's Ruse to use this spell."],
+        ['Ape Atoll', 569, 'You must have completed Recipe for Disaster to use this spell.'],
+    ])('keeps %s locked until its quest is done, there being no way back from it on foot', async (_, button, refusal) => {
+        give({ 'rs:law_rune': 2, 'rs:water_rune': 2, 'rs:fire_rune': 2, 'rs:earth_rune': 2, 'rs:banana': 1 });
+        await cast(button);
+        expect(await chat()).toContain(refusal);
+        expect(stillHere()).toBe(true);
+        expect(held('rs:law_rune')).toBe(2);
+    });
+
     it('recharges the home teleport for half an hour', async () => {
         await cast(HOME, 30);
         expect(self().position.x).toBeLessThan(START.x);
