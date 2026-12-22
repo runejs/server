@@ -7405,6 +7405,15 @@
         }
     },
     "rs:spider_on_stick:6297": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "replaced_by": "rs:skewer_stick",
+                "skills": {
+                    "hitpoints": [7, 10]
+                }
+            }
+        },
         "cache": {
             "name": "Spider on stick",
             "value": 50,
@@ -7434,6 +7443,14 @@
         }
     },
     "rs:spider_on_shaft:6299": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": [7, 10]
+                }
+            }
+        },
         "cache": {
             "name": "Spider on shaft",
             "value": 40,
@@ -7612,6 +7629,15 @@
         }
     },
     "rs:gout_tuber": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 12
+                },
+                "energy": 50
+            }
+        },
         "cache": {
             "name": "Gout tuber",
             "value": 200,
@@ -12131,6 +12157,15 @@
         }
     },
     "rs:white_tree_fruit": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 3
+                },
+                "energy": [5, 10]
+            }
+        },
         "cache": {
             "name": "White tree fruit",
             "members": true,

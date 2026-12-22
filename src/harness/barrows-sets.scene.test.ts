@@ -105,7 +105,8 @@ describe.each([
     let fought: Awaited<ReturnType<typeof fightGoblin>>;
 
     beforeAll(async () => {
-        fought = await fightGoblin(pieces, { hitpoints: 99, goblinDefence: 5000 });
+        // At 5,000 a blow in thirty still landed, and a fight without the helm had one or more half the time
+        fought = await fightGoblin(pieces, { hitpoints: 99, goblinDefence: 50_000_000 });
     }, 300_000);
 
     afterAll(async () => {

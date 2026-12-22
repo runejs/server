@@ -5281,10 +5281,10 @@
         "killable": true,
         "respawn_time": 70,
         "skills": {
-            "hitpoints": 17,
-            "attack": 24,
-            "strength": 24,
-            "defence": 24
+            "hitpoints": 29,
+            "attack": 15,
+            "strength": 18,
+            "defence": 17
         },
         "offensive_stats": {
             "speed": 4,
@@ -7680,14 +7680,9 @@
                 "itemKey": "rs:bones_wolf",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:wolf_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Desert Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 27; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Desert Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 27; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Wolf bone left out: it drops only for Rag and Bone Man"
     },
     "rs:ugthanki": {
         "cache": {
@@ -8171,14 +8166,9 @@
                 "frequency": "1/7060.2",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:ogre_ribs",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Ogre chieftain\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 81; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Ensouled ogre head, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Ogre chieftain\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 81; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Ogre ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Ensouled ogre head, Long bone, Curved bone"
     },
     "rs:og": {
         "cache": {
@@ -8416,14 +8406,9 @@
                 "itemKey": "rs:ogre_tooth",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:ogre_ribs",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Gorad\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 68; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Ensouled ogre head, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Gorad\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 68; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Ogre ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Ensouled ogre head, Long bone, Curved bone"
     },
     "rs:ogre_guard": {
         "cache": {
@@ -8976,14 +8961,9 @@
                 "frequency": "1/7060.2",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:ogre_ribs",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Enclave guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 83; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Ensouled ogre head, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Enclave guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 83; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Ogre ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Ensouled ogre head, Long bone, Curved bone"
     },
     "rs:ogre_shaman": {
         "cache": {
@@ -12210,14 +12190,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:giant_rat_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Blessed giant rat\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 9; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Blessed giant rat\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 9; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Giant rat bone left out: it drops only for Rag and Bone Man"
     },
     "rs:slave": {
         "cache": {

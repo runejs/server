@@ -47,6 +47,9 @@ const objectAt = (player: Player, objectId: number, at: Position): LandscapeObje
     activeWorld.findObjectAtLocation(player, objectId, at).object;
 const directionOf = (dx: number, dy: number): number => (dy > 0 ? Glide.NORTH : dy < 0 ? Glide.SOUTH : dx > 0 ? Glide.EAST : Glide.WEST);
 
+// UNVERIFIED (CW-9): how likely each trap is to fail (every dodges below) is Lost City 377's, unsourced;
+// Lost City 289's chances differ (the rope swing 100/310 there, 225/285 here). OSRS has changed its own since, so only a
+// source of 2005-07 would settle it.
 /** Whether the player's Agility gets them past a trap: a level below which it always springs, then a roll. */
 const dodges = (player: Player, minimum: number, low: number, high: number): boolean => {
     if (player.skills.getLevel('agility') < minimum) {

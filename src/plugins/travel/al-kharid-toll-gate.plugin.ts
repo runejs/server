@@ -170,6 +170,8 @@ const payToll: objectInteractionActionHandler = async ({ player, position }) => 
             await dialogue([player], [player => [QUIZ, "Oh dear, I don't actually seem to have enough money."]]);
             return;
         }
+        // UNVERIFIED (NS-1): the line is the guard's talk's, borrowed; what this option said is not known. A 2005-07 video
+        // of Pay-toll would settle it.
         player.sendMessage('You pay the guard.');
         payCoins(player, TOLL);
     }

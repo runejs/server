@@ -1093,10 +1093,17 @@ export class Player extends Actor {
      * Moves the player along a straight line to a tile, facing one way, as a jump or a knockback does: the client
      * glides them, and the server has them on the end tile at once. The glide ends `cycles` client cycles (30 to a
      * tick) from now and starts `startCycle` cycles from now (2004Scape's exactmove start and end cycles), so an
-     * animation can play before the body moves.
+     * animation can play before the body moves. The glide starts where the player stands unless `from` says
+     * otherwise: OSRS's exact move may start a tile or two off it, the client putting them there first.
      */
-    public exactMove(to: Position, cycles: number, direction: 0 | 1 | 2 | 3, withinArena: boolean = false, startCycle: number = 0): void {
-        const from = this.position;
+    public exactMove(
+        to: Position,
+        cycles: number,
+        direction: 0 | 1 | 2 | 3,
+        withinArena: boolean = false,
+        startCycle: number = 0,
+        from: Position = this.position,
+    ): void {
         this.updateFlags.exactMove = {
             startX: from.x,
             startY: from.y,
