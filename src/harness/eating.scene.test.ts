@@ -170,6 +170,19 @@ describe('foods once uneatable', () => {
         (['attack', 'strength', 'defence'] as const).forEach(skill => set(skill, OWN));
     }, 240_000);
 
+    it('is seldom healed by a smelling ugthanki kebab, and then by 9', async () => {
+        let healing = 0;
+        const KEBABS = 120;
+        for (let kebab = 0; kebab < KEBABS; kebab++) {
+            const { said, healed } = await eat('rs:ugthanki_kebab:1883', 10);
+            expect(said).toEqual(healed > 0 ? ['You eat the ugthanki kebab.', HEALS] : ['You eat the ugthanki kebab.']);
+            expect([0, 9]).toContain(healed);
+            healing += healed > 0 ? 1 : 0;
+        }
+        expect(healing).toBeGreaterThan(0);
+        expect(healing).toBeLessThan(KEBABS / 4);
+    }, 240_000);
+
     it('answers every Eat in the game with something of its own', async () => {
         const edible = Object.values(itemMap)
             .filter(item => item.gameId !== undefined && item.gameId < 10_000 && item.inventoryOptions?.some(option => option === 'Eat'))

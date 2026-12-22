@@ -102,11 +102,12 @@ export const foodEffects: Record<string, (player: Player) => void> = {
             dodgy(player);
         }
     },
-    // UNVERIFIED (FO-1): how often it heals. Lost City 377 has 30 in 32; the OSRS wiki says it "will usually heal nothing",
-    // but sometimes 9. A count of them would settle it
+    // UNVERIFIED (FO-1): 2 in 32 heal. The OSRS wiki says it "will usually heal nothing when eaten, but sometimes heals for
+    // 9", with no number. Lost City 377 heals 30 in 32, but contradicts itself: its comment says "1/32 chance to do nothing"
+    // and its code does nothing 2 in 32. So its odds are turned round. A count of them would settle it
     'bad ugthanki kebab': player => {
         player.sendMessage('You eat the ugthanki kebab.');
-        if (randomBetween(0, 31) > 1 && changeSkill(player, 'hitpoints', 9)) {
+        if (randomBetween(1, 32) <= 2 && changeSkill(player, 'hitpoints', 9)) {
             player.sendMessage('It heals some health.');
         }
     },
