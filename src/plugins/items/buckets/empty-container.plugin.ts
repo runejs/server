@@ -4,6 +4,15 @@ import { gameId } from '@engine/config/item-keys';
 import { soundIds } from '@engine/world/config/sound-ids';
 import { getItemFromContainer } from '@engine/world/items/item-container';
 
+/** What each is called as it is emptied. */
+const CONTAINERS: Record<number, string> = {
+    [gameId('rs:bucket_of_milk')]: 'bucket',
+    [gameId('rs:bucket_of_water')]: 'bucket',
+    [gameId('rs:jug_of_water')]: 'jug',
+    [gameId('rs:bowl_of_water')]: 'bowl',
+    [gameId('rs:vial:water')]: 'vial',
+};
+
 export const handler: itemInteractionActionHandler = details => {
     const { player, itemId, itemSlot } = details;
 
@@ -17,6 +26,10 @@ export const handler: itemInteractionActionHandler = details => {
 
     inventory.remove(itemSlot);
     player.playSound(soundIds.emptyBucket);
+    // Recorded for a bucket in OSRS. UNVERIFIED (WA-4): the same words for a jug, a bowl and a vial of water; a recording or
+    // 2005-07 video of one emptied would settle it
+    const kind = CONTAINERS[item.itemId];
+    player.sendMessage(`You empty the contents of the ${kind} on the floor.`);
     switch (itemId) {
         case gameId('rs:jug_of_water'):
             player.giveItem(gameId('rs:jug'));

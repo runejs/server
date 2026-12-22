@@ -9,7 +9,8 @@ import * as data from '../../../../data/config/water-sources.json';
 
 /**
  * Filling containers with water, as Lost City 377's water_sources.rs2 has it: one a use, at any sink, fountain, pump,
- * tap or barrel, or a bucket at a well (data/config/water-sources.json); or from another container's water.
+ * tap or barrel, or a bucket at a well (data/config/water-sources.json); or from another container's water. Anything but a
+ * bucket at a well has no hook: "Nothing interesting happens.", as Lost City has it (WA-2).
  */
 const FULL: Record<string, string> = {
     'rs:bucket': 'rs:bucket_of_water',
@@ -45,12 +46,6 @@ const fillWith =
         await player.delayManager.scriptDelay(0);
     };
 
-// UNVERIFIED (WA-2): the words for a jug, bowl or vial at a well are this server's from before the review. Lost City says
-// "Nothing interesting happens."; a recording or 2005-07 video of one used there would settle it.
-const tooDeep = ({ player, item }: ItemOnObjectAction): void => {
-    player.sendMessage(`If I drop my ${nameOf(item.itemId)} down there, I don't think I'm likely to get it back.`);
-};
-
 /** One container's water into another kind's, without a word (`water_fill`). */
 const pour =
     (from: string, into: string) =>
@@ -68,13 +63,6 @@ export default {
     hooks: [
         { type: 'item_on_object', objectIds: sources, itemIds: Object.keys(FULL), walkTo: true, handler: fillWith(TAP_FILL) },
         { type: 'item_on_object', objectIds: wells, itemIds: 'rs:bucket', walkTo: true, handler: fillWith(WELL_FILL) },
-        {
-            type: 'item_on_object',
-            objectIds: wells,
-            itemIds: Object.keys(FULL).filter(key => key !== 'rs:bucket'),
-            walkTo: true,
-            handler: tooDeep,
-        },
         ...POURS.flatMap(from =>
             POURS.filter(into => into !== from).map(
                 into =>

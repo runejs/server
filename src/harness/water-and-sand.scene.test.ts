@@ -166,6 +166,7 @@ describe('water and sand', () => {
         await useOn('rs:jug', id, x, y);
         await time.advance(4);
         expect([count('rs:jug'), count('rs:jug_of_water')]).toEqual([1, 0]);
+        expect(await chat()).toContain('Nothing interesting happens.');
     });
 
     it('fills a bowl and a jug at a sink, pours from one to another, and empties a bowl and a vial', async () => {
@@ -200,6 +201,7 @@ describe('water and sand', () => {
             await player.click(`item:${self().inventory.findIndex(gameId(full))}`, 'Empty');
             await time.advance(2);
             expect([count(full), count(empty)]).toEqual([0, 1]);
+            expect(await chat()).toContain(`You empty the contents of the ${empty.slice(3)} on the floor.`);
         }
     });
 });
