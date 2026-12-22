@@ -1,5 +1,5 @@
 {
-    "___source": "2004scape's skill_cooking: cooking_generic.dbrow (rows by raw item; ids checked against the 435 items of those ids), cooking.rs2 and quest_cook.rs2. experience is per item cooked; fire, range, lumbridge and gauntlets are stat_random's [low, high] out of 256 for a fire, a range where it differs from a fire, the Lumbridge range once Cook's Assistant is done, and cooking gauntlets worn. A food without cooked cannot be cooked (its messages say why). messages: cooked and burnt after (nothing is said as it goes on: the OSRS recordings show only the result), notOnFire and notOnRange for a food that needs the other; null for none, absent for the defaults ('You successfully cook a <cooked>.' and 'You accidentally burn the <cooked>.', recorded). The lines and the stew, curry, pie, pizza and cake XP are the fidelity review's (review cooking C1-C5: recordings and the OSRS wiki); rat and bear meat's lines are Lost City's own guess, open with research. also is an item given back with the result (a cake's tin). Gnome cooking and cocktails are left out: a system of their own.",
+    "___source": "2004scape's skill_cooking: cooking_generic.dbrow (rows by raw item; ids checked against the 435 items of those ids), cooking.rs2 and quest_cook.rs2. experience is per item cooked; fire, range, lumbridge and gauntlets are stat_random's [low, high] out of 256 for a fire, a range where it differs from a fire, the Lumbridge range once Cook's Assistant is done, and cooking gauntlets worn. A food without cooked cannot be cooked (its messages say why). messages: cooked and burnt after (nothing is said as it goes on: the OSRS recordings show only the result), notOnFire and notOnRange for a food that needs the other; null for none, absent for the defaults ('You successfully cook a <cooked>.' and 'You accidentally burn the <cooked>.', recorded). The lines and the stew, curry, pie, pizza and cake XP are the fidelity review's (review cooking C1-C5: recordings and the OSRS wiki); rat and bear meat's lines are marked on them (MF-18). also is an item given back with the result (a cake's tin). Gnome cooking and cocktails are left out: a system of their own.",
     "___sources": "Objects cooked on: those 2004scape marks cooking_fire or cooking_oven (fire 2732, fireplaces 2724-2726, cooking pot 2727, ranges 2728-2731) and the Lumbridge range 114, and every 435 object named exactly Fire, Range or Cooking range with no option but Use. The OSRS cache's loc ids no longer match fires, so its categories are not used.",
     "sources": {
         "fire": [
@@ -65,6 +65,7 @@
             }
         },
         "rs:raw_rat_meat": {
+            "___unverified": "UNVERIFIED (MF-18): both lines are Lost City 377's own guess for rat meat. A recording or a 2005-07 video would settle them.",
             "cooked": "rs:cooked_meat",
             "burnt": "rs:burnt_meat",
             "level": 1,
@@ -77,6 +78,7 @@
             }
         },
         "rs:raw_bear_meat": {
+            "___unverified": "UNVERIFIED (MF-18): both lines are Lost City 377's own guess for bear meat. A recording or a 2005-07 video would settle them.",
             "cooked": "rs:cooked_meat",
             "burnt": "rs:burnt_meat",
             "level": 1,
