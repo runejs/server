@@ -5,13 +5,17 @@ import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { dialogue } from '@engine/world/actor/dialogue';
 import * as abyssalBook from '../../../../data/config/abyssal-book.json';
 import * as recipeBooks from '../../../../data/config/gnome-recipe-books.json';
+import * as securityBook from '../../../../data/config/security-book.json';
 import { BOOK_INTERFACE, NEXT_PAGE, PREVIOUS_PAGE, openBook, turnPage } from './book-reader';
 
 /** Books and papers to read that belong to no quest here, and the arrows of every book the reader shows. */
 const ABYSSAL_BOOK = 'rs:abyssal_book';
 const SCRUMPLED_PAPER = 'rs:scrumpled_paper';
+const SECURITY_BOOK = 'rs:security_book';
 
 const readAbyssalBook: itemInteractionActionHandler = ({ player }) => openBook(player, abyssalBook.title, abyssalBook.pages);
+
+const readSecurityBook: itemInteractionActionHandler = ({ player }) => openBook(player, securityBook.title, securityBook.pages);
 
 /** Blurberry's cocktails and Gianne's dishes. */
 const RECIPE_BOOKS: Record<string, { title: string; pages: string[] }> = {
@@ -50,6 +54,7 @@ const plugin: ContentPlugin = {
     pluginId: 'rs:books',
     hooks: [
         { type: 'item_interaction', widgets: widgets.inventory, itemIds: ABYSSAL_BOOK, options: 'read', handler: readAbyssalBook },
+        { type: 'item_interaction', widgets: widgets.inventory, itemIds: SECURITY_BOOK, options: 'read', handler: readSecurityBook },
         {
             type: 'item_interaction',
             widgets: widgets.inventory,
