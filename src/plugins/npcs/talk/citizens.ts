@@ -65,6 +65,8 @@ export const citizenTalk = (player: Player, npc: Npc): DialogueTree[] => {
 /** The men and women of the towns: every Man and Woman the cache gives Talk-to, by id. */
 export const CITIZENS = [
     'rs:man',
+    'rs:man:0',
+    'rs:man:1',
     'rs:man:24',
     'rs:man:351',
     'rs:man:663',
