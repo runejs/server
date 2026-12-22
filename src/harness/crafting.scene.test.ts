@@ -363,4 +363,54 @@ describe('crafting', () => {
             messages.mockRestore();
         }
     });
+
+    describe('a chisel on shells and limestone', () => {
+        const level = (value: number) => self().skills.setLevel('crafting', value);
+        afterAll(() => level(60));
+
+        it('makes a snelm of a round shell and a pointed one', async () => {
+            give('rs:chisel', 'rs:blamish_myre_shell', 'rs:blamish_blue_shell:3361');
+            level(15);
+            const before = xp();
+            const seen = await timeline(async () => {
+                await useOn('rs:chisel', 'rs:blamish_myre_shell');
+                await time.advance(2);
+                await useOn('rs:chisel', 'rs:blamish_blue_shell:3361');
+                await time.advance(2);
+            });
+            expect([count('rs:myre_snelm'), count('rs:bruise_blue_snelm:3343')]).toEqual([1, 1]);
+            expect(xp() - before).toBeCloseTo(65);
+            expect(seen.filter(event => event.what === 'anim').map(event => event.detail)).toEqual([1280, 1280]);
+            expect(seen.filter(event => event.what === 'message').map(event => event.detail)).toEqual([
+                'You chisel the shell into a helmet.',
+                'You chisel the shell into a helmet.',
+            ]);
+        });
+
+        it('carves limestone, always at level 40 and never below 12', async () => {
+            give('rs:chisel', 'rs:limestone');
+            level(11);
+            await useOn('rs:chisel', 'rs:limestone');
+            await time.advance(2);
+            expect(count('rs:limestone')).toBe(1);
+
+            give('rs:chisel', 'rs:limestone');
+            level(40);
+            const before = xp();
+            await useOn('rs:chisel', 'rs:limestone');
+            await time.advance(2);
+            expect([count('rs:limestone_brick'), count('rs:limestone')]).toEqual([1, 0]);
+            expect(xp() - before).toBeCloseTo(6);
+        });
+    });
+
+    it("spins at Rellekka's wheel", async () => {
+        const wheel = { id: 4309, x: self().position.x + 1, y: self().position.y + 1 };
+        scene.spawnObject({ id: wheel.id, at: { x: wheel.x, y: wheel.y } });
+        await time.advance(1);
+        await player.click(`object:${wheel.id}@${wheel.x},${wheel.y}`, 'Spin');
+        await time.advance(4);
+        expect((await player.look(0)).interfaces.screen).toBe(459);
+        self().interfaceState.closeAllSlots();
+    });
 });
