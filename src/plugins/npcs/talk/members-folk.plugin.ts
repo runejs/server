@@ -1,14 +1,13 @@
 import type { NpcInteractionAction, NpcInteractionActionHook } from '@engine/action/pipe/npc-interaction.action';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import { Mood } from '@plugins/quests/mesanim';
-import { shopkeeperTalk } from '../shops/shopkeeper-talk-to';
 import { plainTalk } from './plain-talk';
 
 /**
  * People about the members' lands with everyday talk, those of a quest as before it. The words are the OSRS wiki's (Transcript:
- * Roachey rev 14305705, Chadwell 15079912, Holgart 15329044, Digsite workman 15094713, Gunnjorn 15095249, Gerald 14349178,
- * Achietties 15006182, Caleb 15255715, Lord Daquarius 15023653, Anita 15079032, Femi 15096145); the moods are Lost City 377's for the
- * same lines. Hadley's words are Lost City's too: OSRS's name Gielinor, which nobody did in 2006.
+ * Holgart rev 15329044, Digsite workman 15094713, Gunnjorn 15095249, Gerald 14349178, Achietties 15006182, Caleb 15255715, Lord
+ * Daquarius 15023653, Anita 15079032, Femi 15096145); the moods are Lost City 377's for the same lines. Hadley's words are Lost
+ * City's too: OSRS's name Gielinor, which nobody did in 2006.
  */
 
 /** human_fishsize: how big the fish was. */
@@ -106,24 +105,6 @@ const talkTo = (npcs: string, handler: NpcInteractionActionHook['handler']): Npc
 export default {
     pluginId: 'rs:members_folk',
     hooks: [
-        shopkeeperTalk('rs:roachey', shop => [
-            keeper => [Mood.neutral, `Would you like to buy some fishing equipment, or sell some fish?`],
-            options => [
-                `Yes please.`,
-                [player => [Mood.neutral, `Yes please.`], ...shop],
-                `No thank you.`,
-                [player => [Mood.neutral, `No thank you.`]],
-            ],
-        ]),
-        shopkeeperTalk('rs:chadwell', shop => [
-            keeper => [Mood.neutral, `Good day. What can I get you?`],
-            options => [
-                `Let's see what you've got.`,
-                [player => [Mood.happy, `Let's see what you've got.`], ...shop],
-                `Nothing thanks.`,
-                [player => [Mood.neutral, `Nothing thanks.`], keeper => [Mood.happy, `Okay then.`]],
-            ],
-        ]),
         plainTalk('rs:holgart:700', [
             player => [Mood.happy, `Hello there.`],
             npc => [Mood.happy, `Well hello. Beautiful day isn't it.`],

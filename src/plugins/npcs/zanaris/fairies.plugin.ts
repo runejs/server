@@ -1,12 +1,11 @@
 import { randomBetween } from '@engine/util/rng';
 import type { DialogueTree } from '@engine/world/actor/dialogue';
 import { Mood } from '@plugins/quests/mesanim';
-import { shopkeeperTalk } from '../shops/shopkeeper-talk-to';
 import { plainTalk } from '../talk/plain-talk';
 
 /**
- * The fairies of Zanaris, who have talked since 27 February 2006, one of seven things at random, and Jukat with his dragon swords.
- * The words are the OSRS wiki's Transcript:Fairy (rev 14986158) and Jukat (14295516); Jukat's moods are Lost City 377's.
+ * The fairies of Zanaris, who have talked since 27 February 2006, one of seven things at random: the
+ * OSRS wiki's Transcript:Fairy (rev 14986158).
  *
  * UNVERIFIED (MT-20): no source gives the fairies' faces, so they are neutral. A recording would settle them.
  */
@@ -40,16 +39,5 @@ const FAIRY: DialogueTree[] = [
 
 export default {
     pluginId: 'rs:zanaris_fairies',
-    hooks: [
-        plainTalk('rs:fairy', () => FAIRY[randomBetween(0, FAIRY.length - 1)]),
-        shopkeeperTalk('rs:jukat', shop => [
-            keeper => [Mood.neutral, `Dragon swords! Here, Dragon swords! Straight from Frenaskrae!`],
-            options => [
-                `Yes please.`,
-                [player => [Mood.happy, `Yes please!`], ...shop],
-                `No thanks, I'm just browsing.`,
-                [player => [Mood.neutral, `No thanks, I'm just browsing.`]],
-            ],
-        ]),
-    ],
+    hooks: [plainTalk('rs:fairy', () => FAIRY[randomBetween(0, FAIRY.length - 1)])],
 };

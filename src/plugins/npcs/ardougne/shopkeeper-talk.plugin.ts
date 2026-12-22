@@ -1,5 +1,5 @@
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
-import { type DialogueTree } from '@engine/world/actor/dialogue';
+import { type DialogueTree, goto } from '@engine/world/actor/dialogue';
 import { Mood } from '@plugins/quests/mesanim';
 import { shopkeeperTalk } from '../shops/shopkeeper-talk-to';
 
@@ -31,16 +31,26 @@ const fionella = (shop: DialogueTree): DialogueTree => [
 ];
 
 /**
- * Siegfried Erkle, a floor above her, in Lost City 377's words. OSRS's menu also asks for Silverlight, which he was told to
- * stop selling; his shop of 2006 still has it.
+ * Siegfried Erkle, a floor above her: the OSRS wiki's Transcript:Siegfried Erkle (rev 14306122), with Lost City 377's moods, whose
+ * words are of May 2006. Silverlight left his shop on 29 August 2006, and he says why.
  */
 const siegfriedErkle = (shop: DialogueTree): DialogueTree => [
     keeper => [Mood.sad, `Hello there and welcome to the shop of useful items. Can I help you at all?`],
-    options => [
-        `Yes please. What are you selling?`,
-        [player => [Mood.neutral, `Yes please. What are you selling?`], keeper => [Mood.sad, `Take a look.`], ...shop],
+    (options, tag_menu) => [
+        `What are you selling?`,
+        [player => [Mood.neutral, `What are you selling?`], keeper => [Mood.sad, `Take a look.`], ...shop],
+        `Do you sell Silverlight?`,
+        [
+            player => [Mood.neutral, `Do you sell Silverlight?`],
+            keeper => [
+                Mood.sad,
+                `Silverlight? No, Sir Prysin of Varrock explained that that was a unique sword and told us to stop selling it. If you want Silverlight, but don't have it, you should speak to him.`,
+            ],
+            keeper => [Mood.sad, `So would you like to see what else I have?`],
+            goto('tag_menu'),
+        ],
         `No thanks.`,
-        [player => [Mood.neutral, `No thanks.`], keeper => [Mood.sad, `Ok, well, if you change your mind, do pop back.`]],
+        [player => [Mood.neutral, `No thanks.`], keeper => [Mood.sad, `Okay. Well, if you change your mind, do pop back.`]],
     ],
 ];
 
