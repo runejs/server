@@ -174,6 +174,106 @@
             "use": ["rs:spice", "rs:uncooked_stew"],
             "makes": "rs:uncooked_curry",
             "says": "You add the spice to the stew and make a curry."
+        },
+        {
+            "use": ["rs:tomato", "rs:bowl"],
+            "makes": "rs:chopped_tomato",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the tomato.",
+            "says": "You cut the tomato into the bowl."
+        },
+        {
+            "use": ["rs:onion", "rs:bowl"],
+            "makes": "rs:chopped_onion",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the onion.",
+            "says": "You cut the onion into the bowl."
+        },
+        {
+            "use": ["rs:ugthanki_meat", "rs:bowl"],
+            "makes": "rs:chopped_ugthanki",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the ugthanki meat.",
+            "says": "You cut the ugthanki meat into the bowl."
+        },
+        {
+            "use": ["rs:onion", "rs:chopped_tomato"],
+            "makes": "rs:onion_tomato",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the onion.",
+            "says": "You add the onion into the tomato mixture."
+        },
+        {
+            "use": ["rs:ugthanki_meat", "rs:chopped_tomato"],
+            "makes": "rs:ugthanki_tomato",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the ugthanki meat.",
+            "says": "You add the ugthanki meat into the tomato mixture."
+        },
+        {
+            "use": ["rs:tomato", "rs:chopped_onion"],
+            "makes": "rs:onion_tomato",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the tomato.",
+            "says": "You add the tomato into the onion mixture."
+        },
+        {
+            "use": ["rs:ugthanki_meat", "rs:chopped_onion"],
+            "makes": "rs:ugthanki_onion",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the ugthanki meat.",
+            "says": "You add the ugthanki meat into the onion mixture."
+        },
+        {
+            "use": ["rs:tomato", "rs:chopped_ugthanki"],
+            "makes": "rs:ugthanki_tomato",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the tomato.",
+            "says": "You add the tomato into the meat mixture."
+        },
+        {
+            "use": ["rs:onion", "rs:chopped_ugthanki"],
+            "makes": "rs:ugthanki_onion",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the onion.",
+            "says": "You add the onion into the meat mixture."
+        },
+        {
+            "use": ["rs:ugthanki_meat", "rs:onion_tomato"],
+            "makes": "rs:kebab_mix",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the ugthanki meat.",
+            "says": "You add the ugthanki meat into the tomato and onion mixture."
+        },
+        {
+            "use": ["rs:tomato", "rs:ugthanki_onion"],
+            "makes": "rs:kebab_mix",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the tomato.",
+            "says": "You add the tomato into the meat and onion mixture."
+        },
+        {
+            "use": ["rs:onion", "rs:ugthanki_tomato"],
+            "makes": "rs:kebab_mix",
+            "tool": "rs:knife",
+            "withoutTool": "You need a knife to cut up the onion.",
+            "says": "You add the onion into the meat and tomato mixture."
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): that nothing is said is Lost City's; its refusal is worded after its other recipes, as its own line for this one has a slip in it. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:butter", "rs:baked_potato"],
+            "makes": "rs:baked_potato_with_butter",
+            "level": 39,
+            "a": "a Potato with butter",
+            "experience": 40
+        },
+        {
+            "___unverified": "UNVERIFIED (CK-82): that nothing is said is Lost City's; its refusal is worded after its other recipes, as its own line for this one has a slip in it. A recording or a 2005-07 video would settle both.",
+            "use": ["rs:cheese", "rs:baked_potato_with_butter"],
+            "makes": "rs:baked_potato_with_butter_and_cheese",
+            "level": 47,
+            "a": "a Potato with cheese",
+            "experience": 40
         }
     ],
     "notYet": {
@@ -199,7 +299,23 @@
             ["rs:potato", "rs:bowl"],
             ["rs:cooked_meat", "rs:bowl"],
             ["rs:chicken", "rs:bowl"]
-        ]
+        ],
+        "This mixture already contains enough tomato.": [["rs:tomato", "rs:chopped_tomato"], ["rs:tomato", "rs:onion_tomato"], ["rs:tomato", "rs:ugthanki_tomato"]],
+        "This mixture already contains enough onion.": [["rs:onion", "rs:chopped_onion"], ["rs:onion", "rs:onion_tomato"], ["rs:onion", "rs:ugthanki_onion"]],
+        "This mixture already contains enough ugthanki meat.": [["rs:ugthanki_meat", "rs:chopped_ugthanki"], ["rs:ugthanki_meat", "rs:ugthanki_onion"], ["rs:ugthanki_meat", "rs:ugthanki_tomato"]]
+    },
+    "kebab": {
+        "___source": "2004scape's ugthanki_kebab.rs2; the roll is Mod Ash's too (46% at level 1, 193% at 99: the OSRS wiki).",
+        "___unverified": "UNVERIFIED (CK-86): the experience is the OSRS wiki's 40. Lost City gives 120, citing a RuneHQ guide of September 2004 and RuneScape Classic. A guide or a video from 2005-07 would settle it.",
+        "use": ["rs:kebab_mix", "rs:pitta_bread"],
+        "emptied": "rs:bowl",
+        "odds": [118, 492],
+        "good": "rs:ugthanki_kebab",
+        "bad": "rs:ugthanki_kebab:1883",
+        "experience": 40,
+        "says": "You put the mixture into the pitta bread.",
+        "saysGood": "You make a delicious ugthanki kebab.",
+        "saysBad": "You make an ugthanki kebab."
     },
     "cake": {
         "___source": "2004scape's cakes.rs2: any of the three used on the tin, with the other two carried.",

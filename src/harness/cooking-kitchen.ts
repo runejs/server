@@ -29,11 +29,15 @@ export class Kitchen {
         public readonly time: Lockstep,
     ) {}
 
-    public static async open(seed: number, level = 99): Promise<Kitchen> {
+    /** `beside`: another object to use, on the tile west of the player's. */
+    public static async open(seed: number, level = 99, beside?: number): Promise<Kitchen> {
         const scene = await Scene.create({ seed });
         scene.placePlayer({ at: KITCHEN, skills: { cooking: level } });
         scene.spawnObject({ id: RANGE, at: { x: KITCHEN.x, y: KITCHEN.y + 1 }, type: 10 });
         scene.spawnObject({ id: FIRE, at: { x: KITCHEN.x + 1, y: KITCHEN.y } });
+        if (beside !== undefined) {
+            scene.spawnObject({ id: beside, at: { x: KITCHEN.x - 1, y: KITCHEN.y }, type: 10 });
+        }
         const { player, time } = await scene.begin();
         await time.advance(2);
         await player.openTab(3);
@@ -82,7 +86,7 @@ export class Kitchen {
     /** Uses one carried item on another, or on the range or the fire, and gives what is said over the ticks after. */
     public async use(item: string, on: string, ticks = 2): Promise<string[]> {
         await this.player.click(`item:${this.slot(item)}`, 'Use');
-        const target = SOURCES[on] ?? `item:${this.slot(on)}`;
+        const target = SOURCES[on] ?? (on.startsWith('object:') ? on : undefined) ?? `item:${this.slot(on)}`;
         const row = (await this.player.menuFor(target)).menu.find(each => each.option.startsWith('Use'))!;
         await this.player.click(target, row.option);
         return this.wait(ticks);

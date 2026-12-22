@@ -3,6 +3,8 @@ import type { itemOnItemActionHandler } from '@engine/action/pipe/item-on-item.a
 import { findItem } from '@engine/config/config-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { type DialogueTree, dialogue, execute, titled } from '@engine/world/actor/dialogue';
+import { Skill } from '@engine/world/actor/skills';
+import { statRandom } from '@engine/world/skill-util/stat-random';
 import * as data from '../../../../data/config/cooking-recipes.json';
 import { box, makeByHand, type Recipe, take } from './by-hand';
 
@@ -11,7 +13,7 @@ import { box, makeByHand, type Recipe, take } from './by-hand';
  * after 2004scape's cooking_inv scripts and OSRS recordings), and a burnt dish is emptied. Baking is cooking.plugin's, and
  * wine, which ferments, wine.plugin's.
  */
-const { dough, emptied, cake } = data;
+const { dough, emptied, cake, kebab } = data;
 const recipes: Recipe[] = data.recipes;
 const water = dough.water as Record<string, string>;
 const emptiedInto = emptied as Record<string, { gives: string; says: string }>;
@@ -66,6 +68,21 @@ const mixCake: itemOnItemActionHandler = async ({ player, usedItem, usedWithItem
     player.sendMessage(cake.says);
 };
 
+/** A kebab's mix put into pitta bread: a poor cook's comes out smelling, for no experience. */
+const fillPitta: itemOnItemActionHandler = ({ player }) => {
+    if (!take(player, kebab.use)) {
+        return;
+    }
+    const [low, high] = kebab.odds;
+    const good = statRandom(player.skills.getLevel(Skill.COOKING), low, high);
+    [kebab.emptied, good ? kebab.good : kebab.bad].forEach(key => player.giveItem(key));
+    player.sendMessage(kebab.says);
+    player.sendMessage(good ? kebab.saysGood : kebab.saysBad);
+    if (good) {
+        player.skills.addExp(Skill.COOKING, kebab.experience);
+    }
+};
+
 const empty: itemInteractionActionHandler = ({ player, itemId, itemSlot }) => {
     const { gives, says } = emptiedInto[keyOf(itemId)];
     player.inventory.remove(itemSlot);
@@ -95,6 +112,7 @@ const plugin: ContentPlugin = {
             handler: (({ player }) => void player.sendMessage(line)) as itemOnItemActionHandler,
         })),
         { type: 'item_on_item', items: pairs(mix.map(({ item }) => [item, cake.tin])), handler: mixCake },
+        { type: 'item_on_item', items: pairs([kebab.use]), handler: fillPitta },
         { type: 'item_interaction', itemIds: Object.keys(emptiedInto), options: ['empty-dish', 'empty-bowl'], handler: empty },
     ],
 };

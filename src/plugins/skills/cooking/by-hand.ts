@@ -12,7 +12,10 @@ export interface Recipe {
     /** What a cook below the level is told they cannot make: 'a Redberry Pie'. */
     a?: string;
     experience?: number;
-    says: string;
+    /** What has to be carried for it, and stays: a knife. */
+    tool?: string;
+    withoutTool?: string;
+    says?: string;
 }
 
 /** A line in a box to be read before going on. */
@@ -39,6 +42,10 @@ export const makeByHand = async (player: Player, recipe: Recipe): Promise<boolea
         await box(player, `You need a Cooking level of ${recipe.level} to make ${recipe.a}.`);
         return false;
     }
+    if (recipe.tool && !player.inventory.has(recipe.tool)) {
+        player.sendMessage(recipe.withoutTool!);
+        return false;
+    }
     if (!take(player, recipe.use)) {
         return false;
     }
@@ -46,6 +53,8 @@ export const makeByHand = async (player: Player, recipe: Recipe): Promise<boolea
     if (recipe.experience) {
         player.skills.addExp(Skill.COOKING, recipe.experience);
     }
-    player.sendMessage(recipe.says);
+    if (recipe.says) {
+        player.sendMessage(recipe.says);
+    }
     return true;
 };

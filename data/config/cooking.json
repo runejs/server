@@ -164,6 +164,17 @@
                 "notOnFire": "You need a proper oven to cook that."
             }
         },
+        "rs:potato": {
+            "___unverified": "UNVERIFIED (CK-71): both lines are the recorded ones for other food; Lost City has none of its own. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:baked_potato",
+            "burnt": "rs:burnt_potato",
+            "level": 7,
+            "experience": 15,
+            "fire": [108, 472],
+            "messages": {
+                "notOnFire": "This has to be cooked on a range."
+            }
+        },
         "rs:uncooked_cake": {
             "cooked": "rs:cake:0",
             "burnt": "rs:burnt_cake",
