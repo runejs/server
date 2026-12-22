@@ -6113,7 +6113,12 @@
             }
         },
         "metadata": {
-            "wikiId": "Bolt_rack"
+            "wikiId": "Bolt_rack",
+            "projectile": {
+                "launch": 28,
+                "travel": 27
+            },
+            "___projectile": "travel: OSRS recordings, with Karil's firing animation. UNVERIFIED (FD-12): launch, as the other bolts of the 377 cache"
         }
     },
     "rs:bolt_rack:stack_2": {

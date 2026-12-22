@@ -8944,7 +8944,11 @@
             }
         },
         "metadata": {
-            "wikiId": "Bone_bolts"
+            "wikiId": "Bone_bolts",
+            "projectile": {
+                "launch": 28,
+                "travel": 27
+            }
         }
     },
     "rs:bone_bolts:stack_2": {

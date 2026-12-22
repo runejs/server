@@ -6546,7 +6546,11 @@
         "tradable": true,
         "weight": 0,
         "metadata": {
-            "wikiId": "Pearl_bolts"
+            "wikiId": "Pearl_bolts",
+            "projectile": {
+                "launch": 28,
+                "travel": 27
+            }
         }
     },
     "rs:barbed_bolts": {
@@ -6633,7 +6637,11 @@
             }
         },
         "metadata": {
-            "wikiId": "Barbed_bolts"
+            "wikiId": "Barbed_bolts",
+            "projectile": {
+                "launch": 28,
+                "travel": 27
+            }
         }
     },
     "rs:bronze_arrow:stack_4": {
