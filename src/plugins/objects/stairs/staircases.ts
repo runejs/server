@@ -24,9 +24,9 @@ export interface Staircase {
 }
 
 export const STAIRCASE_IDS = [
-    1722, 1723, 1725, 1726, 1736, 1737, 1742, 2522, 2523, 2539, 2540, 1743, 1744, 1738, 1739, 1733, 1734, 1740, 2316, 2616, 2617, 7056,
-    7057, 9470, 9471, 9582, 9584, 11498, 11499, 11511, 12536, 12537, 12538, 11724, 11725, 11729, 11731, 11732, 11733, 11734, 11735, 11736,
-    11737, 16173, 17143, 17155,
+    1722, 1723, 1725, 1726, 1736, 1737, 1742, 2522, 2523, 2539, 2540, 4568, 4569, 4570, 1743, 1744, 1738, 1739, 1733, 1734, 1740, 2316,
+    2616, 2617, 7056, 7057, 9470, 9471, 9582, 9584, 11498, 11499, 11511, 12536, 12537, 12538, 11724, 11725, 11729, 11731, 11732, 11733,
+    11734, 11735, 11736, 11737, 16173, 17143, 17155,
 ];
 
 /**
@@ -268,6 +268,11 @@ export const STAIRCASES: Staircase[] = [
     { id: 17155, at: [3010, 3516, 3], to: [3010, 3515, 2], where: "Black Knights' Fortress - level 3, west" },
     { id: 17143, at: [3029, 3506, 2], to: [3028, 3507, 3], where: "Black Knights' Fortress - level 2, east" },
     { id: 17155, at: [3029, 3507, 3], to: [3028, 3507, 2], where: "Black Knights' Fortress - level 3, east" },
+    // The lighthouse's north of the Barbarian Outpost, a tick after the player gets there, as recorded (cap90 t4603); OSRS's
+    // landings (the Shortest Path data)
+    { id: 4568, at: [2506, 3640, 0], to: [2505, 3641, 1], where: 'the lighthouse - level 0' },
+    { id: 4569, at: [2506, 3640, 1], to: [2505, 3641, 2], down: [2506, 3642, 0], where: 'the lighthouse - level 1' },
+    { id: 4570, at: [2506, 3641, 2], to: [2506, 3642, 1], where: 'the lighthouse - level 2' },
     // West Ardougne's plague house and the Rehnisons' (Lost City 377, plaguehouse.rs2 and rehnisons.rs2; OSRS lands there too)
     { id: 2522, at: [2536, 3268, 0], to: [2537, 9670, 0], where: 'West Ardougne plague house', line: 'You walk down the stairs...' },
     { id: 2523, at: [2536, 9671, 0], to: [2536, 3271, 0], where: 'West Ardougne plague house', line: 'You walk up the stairs...' },
