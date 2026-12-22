@@ -286,4 +286,27 @@ describe('DelayManager', () => {
             expect(await countdownsUntilResumed(resumed)).toBe(1);
         });
     });
+
+    describe('when stunned', () => {
+        afterEach(() => {
+            turnClock.inProgress = false;
+        });
+
+        it('should hold through the turns before its last tick, and let a click of that tick through', () => {
+            void delayManager.applyDelay(2, DelayType.STUN);
+            expect(delayManager.isDelayed()).toBe(true);
+            delayManager.tick();
+            // The click is played in the coming tick, where the stun ends; a turn still to come in this one is held
+            expect(delayManager.isDelayed()).toBe(false);
+            turnClock.inProgress = true;
+            expect(delayManager.isDelayed()).toBe(true);
+        });
+
+        it("should not shorten a script's delay already running", () => {
+            void delayManager.applyDelay(5);
+            void delayManager.applyDelay(2, DelayType.STUN);
+            expect(delayManager.getDelayType()).toBe(DelayType.NORMAL);
+            expect(delayManager.getRemainingTicks()).toBe(5);
+        });
+    });
 });

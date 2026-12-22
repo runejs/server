@@ -1,23 +1,85 @@
+// First, for the engine's modules to load in their own order
+import '@engine/world';
 import type { PacketData } from '@engine/net/inbound-packet-handler';
-import type { Player } from '@engine/world/actor/player/player';
+import { DelayManager, DelayType } from '@engine/world/actor/delay-manager';
+import { Player } from '@engine/world/actor/player/player';
+import { TickQueue, turnClock } from '@engine/world/actor/tick-queue';
+import { createMockActor, playTick } from '@engine/world/actor/utils/_testing';
 import walkPackets from './walk.packet';
 
 const LINE = "You're frozen and can't move!";
 const [GROUND, MINIMAP, WITH_A_CLICK_ON_A_THING] = [73, 236, 89];
 
-describe('a walk asked for while held', () => {
-    const askedFor = (opcode: number): jest.Mock => {
-        const sendMessage = jest.fn();
-        const player = { isFrozen: () => true, frozenLine: LINE, sendMessage } as unknown as Player;
-        walkPackets.find(packet => packet.opcode === opcode)!.handler(player, { packetId: opcode, packetSize: 5 } as PacketData);
-        return sendMessage;
+/** A player with the engine's own clock, delays and freeze. */
+const createWalker = () => {
+    const sendMessage = jest.fn();
+    const add = jest.fn();
+    const { interrupted$ } = createMockActor('player').actor;
+    const player = Object.assign(Object.create(Player.prototype), {
+        interrupted$,
+        active: true,
+        interaction: { hold: jest.fn() },
+        walkingQueue: { clear: jest.fn(), add, valid: false },
+        interrupt: jest.fn(),
+        sendMessage,
+    }) as Player;
+    Object.assign(player, { tickQueue: new TickQueue(player), delayManager: new DelayManager(player) });
+    /** A world tick, with something done in the player's turn. */
+    const tick = (inTurn: () => void = () => undefined): Promise<void> =>
+        playTick(() => {
+            player.delayManager.tick();
+            player.tickQueue.tick();
+            inTurn();
+        });
+    /** Clicks between ticks, and says whether the walk was taken. */
+    const click = (opcode = GROUND): boolean => {
+        add.mockClear();
+        const buffer = { get: () => 0 };
+        const packet = { packetId: opcode, packetSize: opcode === MINIMAP ? 19 : 5, buffer } as unknown as PacketData;
+        walkPackets.find(each => each.opcode === opcode)!.handler(player, packet);
+        return add.mock.calls.length > 0;
     };
+    return { player, sendMessage, tick, click };
+};
 
-    it.each([GROUND, MINIMAP])('says why it is refused, once (%i)', opcode => {
-        expect(askedFor(opcode).mock.calls).toEqual([[LINE]]);
+describe('a walk asked for while held', () => {
+    let walker: ReturnType<typeof createWalker>;
+
+    beforeEach(() => {
+        turnClock.inProgress = false;
+        walker = createWalker();
     });
 
-    it('leaves the word to the interaction when it comes with a click on a thing', () => {
-        expect(askedFor(WITH_A_CLICK_ON_A_THING)).not.toHaveBeenCalled();
+    const held = async (hold: () => void, ticks: number): Promise<boolean[]> => {
+        await walker.tick(hold);
+        const taken: boolean[] = [];
+        for (let after = 1; after <= ticks; after++) {
+            // Played in the tick this many after the hold
+            taken.push(walker.click());
+            await walker.tick();
+        }
+        return taken;
+    };
+
+    it('is refused by a freeze until the tick it ends in, and taken in that one', async () => {
+        expect(await held(() => walker.player.freeze(3, LINE), 4)).toEqual([false, false, true, true]);
+        expect(walker.sendMessage.mock.calls).toEqual([[LINE], [LINE]]);
+    });
+
+    it('is refused by a stun until the tick it ends in, and taken in that one', async () => {
+        expect(await held(() => void walker.player.delayManager.applyDelay(3, DelayType.STUN), 4)).toEqual([false, false, true, true]);
+        expect(walker.sendMessage).not.toHaveBeenCalled();
+    });
+
+    it("is refused by a script's delay in the tick it ends in too: the game takes input before it lifts one", async () => {
+        expect(await held(() => void walker.player.delayManager.applyDelay(3), 4)).toEqual([false, false, false, true]);
+    });
+
+    it('says why once on the minimap too, and leaves the word to the interaction with a click on a thing', async () => {
+        await walker.tick(() => walker.player.freeze(3, LINE));
+        expect(walker.click(MINIMAP)).toBe(false);
+        expect(walker.sendMessage.mock.calls).toEqual([[LINE]]);
+        expect(walker.click(WITH_A_CLICK_ON_A_THING)).toBe(false);
+        expect(walker.sendMessage).toHaveBeenCalledTimes(1);
     });
 });

@@ -16,6 +16,12 @@ export enum DelayType {
      * Normal delay that prevents actions for a specified duration
      */
     NORMAL = 'normal',
+
+    /**
+     * A stun: no script's wait but a hold with an end, as Lost City 377's `%stunned`. What is clicked in the tick it ends is
+     * taken, where a script's delay refuses it (the game takes input before it lifts a delay).
+     */
+    STUN = 'stun',
 }
 
 /**
@@ -78,12 +84,16 @@ export class DelayManager {
      *          `await` its own delay and carry on the moment the actor is free. Resolves at once for a
      *          non-positive duration and rejects if the actor is destroyed first.
      */
-    public applyDelay(ticks: number): Promise<void> {
+    public applyDelay(ticks: number, type: DelayType.NORMAL | DelayType.STUN = DelayType.NORMAL): Promise<void> {
         // A longer delay already running keeps its length; a shorter one never cuts it. A non-positive duration
         // clears the delay outright rather than leaving a type behind with no ticks, which would block every
         // later arrive delay.
         this.actor.wake();
-        this.currentDelay = ticks > 0 ? DelayType.NORMAL : null;
+        if (ticks <= 0) {
+            this.currentDelay = null;
+        } else if (ticks >= this.delayTicks || type === DelayType.NORMAL) {
+            this.currentDelay = type;
+        }
         this.delayTicks = ticks > 0 ? Math.max(this.delayTicks, ticks) : 0;
         this.delayStartTick = this.actor.tickQueue.currentTick;
 
@@ -143,6 +153,11 @@ export class DelayManager {
      * Check if actor is currently delayed
      */
     public isDelayed(): boolean {
+        if (this.currentDelay === DelayType.STUN && !turnClock.inProgress) {
+            // Asked by a click, between ticks: it is played in the coming tick, which the stun may end in. OSRS has the first
+            // step on the eighth tick of a pickpocket's stun, by a click of that tick (70 of 78)
+            return this.delayTicks > 1;
+        }
         return this.delayTicks > 0;
     }
 

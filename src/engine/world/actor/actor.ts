@@ -5,7 +5,7 @@ import { activeWorld } from '@engine/world';
 import { DelayManager } from '@engine/world/actor/delay-manager';
 import { Interaction, type InteractionRequest } from '@engine/world/actor/interaction';
 import type { Interruption } from '@engine/world/actor/interruption';
-import { RequestTickOptions, TickQueue } from '@engine/world/actor/tick-queue';
+import { RequestTickOptions, TickQueue, turnClock } from '@engine/world/actor/tick-queue';
 import { directionFromIndex } from '@engine/world/direction';
 import type { WorldInstance } from '@engine/world/instances';
 import type { Item } from '@engine/world/items/item';
@@ -325,8 +325,13 @@ export abstract class Actor {
     /** What a player held by the last freeze is told when they try to walk. */
     public frozenLine: string = '';
 
+    /**
+     * Whether a freeze holds the actor in this tick; asked between ticks, by a click, in the coming one, which the click is
+     * played in and the queue has not counted yet.
+     */
     public isFrozen(): boolean {
-        return this.tickQueue.currentTick < this.frozenUntil;
+        const tick = this.tickQueue.currentTick + (turnClock.inProgress ? 0 : 1);
+        return tick < this.frozenUntil;
     }
 
     /**

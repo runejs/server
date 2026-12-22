@@ -1,5 +1,6 @@
 import { gameId } from '@engine/config/config-handler';
 import { randomBetween } from '@engine/util/rng';
+import { DelayType } from '@engine/world/actor/delay-manager';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { statRandom } from '@engine/world/skill-util/stat-random';
@@ -99,7 +100,7 @@ export const isStunned = (player: Player): boolean => (stunnedUntil.get(player) 
 /** Holds the player where they are, seeing birds, for a stun's ticks. */
 export const holdStunned = (player: Player, ticks: number): void => {
     stunnedUntil.set(player, player.tickQueue.currentTick + ticks);
-    void player.delayManager.applyDelay(ticks);
+    void player.delayManager.applyDelay(ticks, DelayType.STUN);
 };
 
 /**

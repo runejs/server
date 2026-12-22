@@ -21,7 +21,7 @@ const walkPacket = (player: Player, packet: PacketData) => {
         return;
     }
     // Check if player can move and isn't delayed
-    if (!player.canMove() || player.delayManager.isDelayed()) {
+    if (player.delayManager.isDelayed()) {
         return;
     }
 
