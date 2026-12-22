@@ -1,6 +1,7 @@
 {
     "rs:shop/shop_pies": {
         "name": "Pie Shop",
+        "___source": "Stock: Lost City 377. What it pays and how prices move: OSRS (1000/550/10). Review shops.",
         "general_store": false,
         "shop_sell_rate": 1.0,
         "shop_buy_rate": 0.55,

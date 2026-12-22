@@ -8234,12 +8234,22 @@
   examine: "An ugly, smelly creature, with a spear."
 - id: 4899 # Cooking tutor, wiki, by name
   examine: "Cordero looks ready to teach you how to cook."
+- id: 4900 # Crafting tutor (Cadmus), wiki, released 27 September 2006
+  examine: "Looks a bit crafty."
+- id: 4901 # Fishing tutor (Finlay), wiki, released 27 September 2006
+  examine: "Mending some nets."
+- id: 4902 # Mining tutor (Monlum), wiki, released 27 September 2006
+  examine: "Surveying the rocks."
 - id: 4903 # Prayer tutor, wiki, by name
   examine: "Yauchomi prays to Saradomin."
 - id: 4904 # Smithing apprentice, wiki, by name
   examine: "Feoras looks a bit fiery."
+- id: 4906 # Woodsman tutor (Wilfred), wiki, released 27 September 2006
+  examine: "A chip off the old block."
 - id: 4907 # Banker tutor, wiki, by name
   examine: "Ready to teach you about banking."
+- id: 4908 # Fishing spot, as 377's others
+  examine: "I can see fish swimming in the water."
 - id: 4909 # Fritz the Glassblower, wiki, by name
   examine: "His motives are see-through."
 - id: 4910 # Earth elemental, wiki 2006
