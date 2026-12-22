@@ -119,8 +119,10 @@ const levels = (bronze: number, iron: number, steel: number, mithril: number, ad
  * tip), as the review's checklist (SM-20) has them. The messages are Lost City's `end_message` and
  * `levelfailmessage`; where the OSRS captures of 2024 word a message otherwise (medium helm, kite shield) theirs is used,
  * being the higher source. OSRS reworded these lines by April 2026 ("fifteen arrowtips", "ten crossbow bolts"): where the
- * 2024 captures have Lost City's words, those later ones are not used. Limbs and the lantern frame, which neither source
- * words, send no message until one is found, and bolts and the grapple tip refuse a level too low without one.
+ * 2024 captures have Lost City's words, those later ones are not used.
+ *
+ * UNVERIFIED (SM-3): what limbs and the lantern frame are called when made, and the level refusals of those, bolts and
+ * the grapple tip, are Lost City's pattern with the item's own name; a recording of one made or refused would settle it.
  */
 export const products: Record<string, Product> = {
     dagger: {
@@ -354,6 +356,7 @@ export const products: Record<string, Product> = {
             adamant: 'adamant crossbow bolts',
             rune: 'rune crossbow bolts',
         },
+        levelFailure: title => `${title} Bolts`,
     },
     limbs: {
         keys: {
@@ -367,12 +370,23 @@ export const products: Record<string, Product> = {
         levels: levels(6, 23, 36, 56, 76, 91),
         bars: 1,
         amount: 1,
+        made: {
+            bronze: 'bronze limbs',
+            iron: 'iron limbs',
+            steel: 'steel limbs',
+            mithril: 'mithril limbs',
+            adamant: 'adamantite limbs',
+            rune: 'runite limbs',
+        },
+        levelFailure: title => `${title} Limbs`,
     },
     oilLanternFrame: {
         keys: { iron: 'rs:oil_lantern_frame' },
         levels: { iron: 26 },
         bars: 1,
         amount: 1,
+        made: 'an oil lantern frame',
+        levelFailure: () => 'an Oil Lantern Frame',
     },
     grappleTip: {
         keys: { mithril: 'rs:mith_grapple_tip' },
@@ -380,6 +394,7 @@ export const products: Record<string, Product> = {
         bars: 1,
         amount: 1,
         made: 'a mithril grapple tip',
+        levelFailure: title => `a ${title} Grapple Tip`,
     },
 };
 

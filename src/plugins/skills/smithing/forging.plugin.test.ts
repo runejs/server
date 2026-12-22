@@ -102,6 +102,10 @@ describe('the products', () => {
         expect(smithable('studs', 'bronze')).toBeNull();
     });
 
+    it('all have a name when made and when refused, so no screen closes in silence', () => {
+        expect([...smithables.values()].filter(each => !each.made || !each.levelFailure)).toEqual([]);
+    });
+
     it('gives the bars times the bar experience', () => {
         expect(product('platebody', 'bronze').experience).toBe(62.5);
         expect(product('twoHandedSword', 'rune').experience).toBe(225);
