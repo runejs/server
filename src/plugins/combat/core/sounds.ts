@@ -9,8 +9,8 @@ import { wieldedWeapon } from './weapons';
 /**
  * The sounds of a fight, as the 2004scape scripts play them: a swing's sound goes to the swinger and, when the
  * target is a player, to them as well; an NPC's attack sound goes to the player it strikes; an NPC's block
- * sound goes to whoever struck it; an NPC's death is heard by everyone near it. Players make no sound when
- * struck; the scripts never had one.
+ * sound goes to whoever struck it; an NPC's death is heard by everyone near it. A player struck for damage cries out
+ * (hit-sounds.plugin.ts, after LC 377's damage.rs2).
  */
 export const DEATH_SOUND_DISTANCE = 12;
 

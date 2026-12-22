@@ -2408,6 +2408,9 @@
         }
     },
     "rs:shaikahan_bones": {
+        "metadata": {
+            "prayerBuryXp": 25
+        },
         "cache": {
             "name": "Shaikahan bones",
             "members": true,
@@ -2453,6 +2456,9 @@
         }
     },
     "rs:pasty_jogre_bones": {
+        "metadata": {
+            "prayerBuryXp": 17
+        },
         "cache": {
             "name": "Pasty jogre bones",
             "members": true,
@@ -2484,6 +2490,9 @@
         }
     },
     "rs:pasty_jogre_bones:3129": {
+        "metadata": {
+            "prayerBuryXp": 17
+        },
         "cache": {
             "name": "Pasty jogre bones",
             "members": true,
@@ -2515,6 +2524,9 @@
         }
     },
     "rs:marinated_j_bones": {
+        "metadata": {
+            "prayerBuryXp": 17
+        },
         "cache": {
             "name": "Marinated j' bones",
             "members": true,
@@ -2542,6 +2554,9 @@
         }
     },
     "rs:pasty_jogre_bones:3131": {
+        "metadata": {
+            "prayerBuryXp": 17
+        },
         "cache": {
             "name": "Pasty jogre bones",
             "members": true,
@@ -2569,6 +2584,9 @@
         }
     },
     "rs:pasty_jogre_bones:3132": {
+        "metadata": {
+            "prayerBuryXp": 17
+        },
         "cache": {
             "name": "Pasty jogre bones",
             "members": true,
@@ -2596,6 +2614,9 @@
         }
     },
     "rs:marinated_j_bones:3133": {
+        "metadata": {
+            "prayerBuryXp": 17
+        },
         "cache": {
             "name": "Marinated j' bones",
             "members": true,
