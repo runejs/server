@@ -21,7 +21,10 @@ export interface Staircase {
     line?: string;
 }
 
-export const STAIRCASE_IDS = [1722, 1723, 1725, 1726, 1738, 1739, 1734, 1740, 2316, 2616, 2617, 9584, 11498, 11499, 11511];
+export const STAIRCASE_IDS = [
+    1722, 1723, 1725, 1726, 1738, 1739, 1734, 1740, 2316, 2616, 2617, 9470, 9471, 9582, 9584, 11498, 11499, 11511, 11724, 11725, 11729,
+    11731, 11732, 11733, 11734, 11735, 11736, 11737,
+];
 
 /**
  * Staircases this cache has that 2004scape gives no landing for (the Fremennik Province, the Warriors' Guild,
@@ -192,4 +195,47 @@ export const STAIRCASES: Staircase[] = [
     { id: 1734, at: [3044, 10324, 0], to: [3045, 3927, 0], where: 'Wilderness dungeon' },
     // Out of the pit under Yanille's dungeon, where a slip on the ledge or the monkey bars lands
     { id: 2316, at: [2578, 9584, 0], to: [2567, 9524, 0], where: 'Yanille dungeon pit', line: 'You go up the stairs...' },
+    // Falador's, from the 2006 rework, which no recording climbs: OSRS's landings (the Shortest Path data, by Jagex's names;
+    // the recorded climbs of Falador's ladders are where it has them). A broad staircase keeps the player on their side.
+    { id: 11724, at: [2968, 3347, 0], to: [2968, 3348, 1], where: 'Falador, the wall by the castle' },
+    { id: 11725, at: [2968, 3347, 1], to: [2971, 3347, 0], where: 'Falador, the wall by the castle' },
+    { id: 11729, at: [2954, 3338, 0], to: [2956, 3338, 1], where: "White Knights' Castle, spiral" },
+    { id: 11731, at: [2955, 3338, 1], to: [2955, 3337, 0], where: "White Knights' Castle, spiral" },
+    { id: 11729, at: [2960, 3338, 1], to: [2959, 3339, 2], where: "White Knights' Castle, spiral" },
+    { id: 11731, at: [2960, 3339, 2], to: [2960, 3340, 1], where: "White Knights' Castle, spiral" },
+    { id: 11729, at: [2957, 3338, 2], to: [2959, 3338, 3], where: "White Knights' Castle, spiral" },
+    { id: 11731, at: [2958, 3338, 3], to: [2958, 3337, 2], where: "White Knights' Castle, spiral" },
+    { id: 11729, at: [3011, 3338, 0], to: [3011, 3337, 1], where: 'Falador, spiral' },
+    { id: 11731, at: [3011, 3338, 1], to: [3010, 3338, 0], where: 'Falador, spiral' },
+    { id: 11732, at: [2973, 3384, 0], to: [2972, 3385, 1], where: 'Falador house, spiral' },
+    { id: 11733, at: [2973, 3385, 1], to: [2973, 3386, 0], where: 'Falador house, spiral' },
+    { id: 11732, at: [3034, 3363, 0], to: [3035, 3364, 1], where: 'Falador house, spiral' },
+    { id: 11733, at: [3035, 3363, 1], to: [3036, 3363, 0], where: 'Falador house, spiral' },
+    { id: 11732, at: [3048, 3352, 0], to: [3049, 3354, 1], where: 'Falador house, spiral' },
+    { id: 11733, at: [3049, 3353, 1], to: [3050, 3353, 0], where: 'Falador house, spiral' },
+    { id: 11734, at: [2984, 3337, 1], by: { dx: 0, dy: 4, dlevel: 1 }, where: 'Falador' },
+    { id: 11735, at: [2984, 3338, 2], by: { dx: 0, dy: -4, dlevel: -1 }, where: 'Falador' },
+    { id: 11734, at: [3018, 3343, 0], by: { dx: 4, dy: 0, dlevel: 1 }, where: 'Falador' },
+    { id: 11735, at: [3019, 3343, 1], by: { dx: -4, dy: 0, dlevel: -1 }, where: 'Falador' },
+    { id: 11734, at: [3021, 3332, 0], by: { dx: 4, dy: 0, dlevel: 1 }, where: 'Falador' },
+    { id: 11735, at: [3022, 3332, 1], by: { dx: -4, dy: 0, dlevel: -1 }, where: 'Falador' },
+    // UNVERIFIED (CW-25): the next two's landings, four tiles on as the others of their kind; OSRS's routes leave these out.
+    // A recording of one climb would settle it
+    { id: 11734, at: [3044, 3381, 0], by: { dx: 0, dy: 4, dlevel: 1 }, where: 'Falador' },
+    { id: 11735, at: [3044, 3382, 1], by: { dx: 0, dy: -4, dlevel: -1 }, where: 'Falador' },
+    { id: 11736, at: [2959, 3369, 0], by: { dx: 0, dy: 4, dlevel: 1 }, where: 'Falador house' },
+    { id: 11737, at: [2959, 3370, 1], by: { dx: 0, dy: -4, dlevel: -1 }, where: 'Falador house' },
+    { id: 11736, at: [2971, 3370, 0], by: { dx: 0, dy: 4, dlevel: 1 }, where: 'Falador house' },
+    { id: 11737, at: [2971, 3371, 1], by: { dx: 0, dy: -4, dlevel: -1 }, where: 'Falador house' },
+    { id: 11736, at: [3045, 3363, 0], by: { dx: 0, dy: 4, dlevel: 1 }, where: 'Falador house' },
+    { id: 11737, at: [3045, 3364, 1], by: { dx: 0, dy: -4, dlevel: -1 }, where: 'Falador house' },
+    // Port Sarim's and the Crafting Guild's spirals up, whose ways down (9584) are above, and Rimmington's: OSRS's landings
+    // (the Shortest Path data)
+    { id: 9582, at: [3023, 3261, 0], to: [3025, 3261, 1], where: 'Port Sarim' },
+    { id: 9582, at: [3026, 3248, 0], to: [3026, 3247, 1], where: 'Port Sarim' },
+    // UNVERIFIED (CW-26): beside the top, as Port Sarim's of the same turn; OSRS's routes leave the guild's out. A recording
+    // of one climb would settle it
+    { id: 9582, at: [2931, 3282, 0], to: [2933, 3282, 1], where: 'Crafting Guild' },
+    { id: 9470, at: [2965, 3215, 0], to: [2968, 3215, 1], where: 'Rimmington' },
+    { id: 9471, at: [2966, 3215, 1], to: [2964, 3215, 0], where: 'Rimmington' },
 ];
