@@ -1,6 +1,80 @@
 {
     "___source": "Lost City 377's magic_spells.dbrow (levels, runes, whole XP, what each spell turns into what with its animation, graphic and sound, the obelisks, the messages), its alchemy/superheat/telegrab/convert_bones/charge_orb scripts for the rest; the buttons are widget 192's children as the 435 cache names them (spellName). Enchant level 6 is not in Lost City: its level, runes and XP are the OSRS wiki's and its look OSRS's (below). Superheat's ores and bars are Lost City 377's smeltsto and smelting structs (superheat.rs2): copper or tin to bronze, iron to iron (steel with more than one coal and Smithing 30), perfect gold to its bar, gauntlets of goldsmithing 2.5x on gold. Every cast holds the caster p_delay(n): alchemy low 1, high 3, superheat and enchant 1, orbs and bones 2 (Lost City; recorded 3 and 5 ticks between alchemy casts). Lvl-6 (button 549 in the 435's spellbook, named Enchant Lvl-6 Jewelry there): the onyx ring 931 and 238 with enchant_onyx_ring (144), the onyx amulet 721 human_enchantamuletlvl3 and 452 enchant_amulet2_lvl6 with enchant_onyx_amulet (143), the OSRS look by Jagex's names, all in the 435 cache. Bones to Peaches (button 559, 60, 4 earth 4 water 2 nature, 35.5 XP; Bones to Bananas' look as OSRS) is bought at the Mage Training Arena, which is not built: until a player has it (savedMetadata mta_bones_to_peaches) the spell does nothing, the 2006 refusal line being unsourced (review N8). Enchant Crossbow Bolt (button 595, 31 Jul 2006) opens the 435's screen 432, which lists all ten bolts with their levels; each casts on up to ten bolts with the OSRS wiki's runes and XP, 4462, 759 at height 0, enchanted_tipping and the recorded line, 3 ticks between casts (recorded).",
     "widget": 192,
+    "refusals": {
+        "___source": "Lost City 377's alchemy.rs2 (is_alchable, no_alchemy) and telegrab.rs2, item by item; the Telekinetic Grab line is also OSRS's (r233 #465). Left out with what they belong to, none of it built: a second clue scroll, puzzle box or challenge scroll, the gems of the Legends' Quest, the strange box, Castle Wars.",
+        "alchemy": [
+            {
+                "line": "You cannot use alchemy on that item.",
+                "items": [
+                    "rs:khazard_cell_keys",
+                    "rs:research_package",
+                    "rs:notes",
+                    "rs:ghosts_skull",
+                    "rs:broken_shield",
+                    "rs:broken_shield:765",
+                    "rs:hazeel_scroll",
+                    "rs:chest_key:2404"
+                ]
+            },
+            {
+                "line": "You can't do that to the poor girl!",
+                "items": ["rs:ana_in_a_barrel"]
+            },
+            {
+                "line": "You can't do that to a defenceless kitten!",
+                "items": [
+                    "rs:pet_kitten",
+                    "rs:pet_kitten:1556",
+                    "rs:pet_kitten:1557",
+                    "rs:pet_kitten:1558",
+                    "rs:pet_kitten:1559",
+                    "rs:pet_kitten:1560"
+                ]
+            },
+            {
+                "line": "You can't do that to a defenceless cat!",
+                "items": [
+                    "rs:pet_cat",
+                    "rs:pet_cat:1562",
+                    "rs:pet_cat:1563",
+                    "rs:pet_cat:1564",
+                    "rs:pet_cat:1565",
+                    "rs:pet_cat:1566",
+                    "rs:pet_cat:1567",
+                    "rs:pet_cat:1568",
+                    "rs:pet_cat:1569",
+                    "rs:pet_cat:1570",
+                    "rs:pet_cat:1571",
+                    "rs:pet_cat:1572"
+                ]
+            }
+        ],
+        "telegrab": [
+            {
+                "line": "I can't use Telekinetic Grab on this object.",
+                "items": [
+                    "rs:holy_grail",
+                    "rs:ghosts_skull",
+                    "rs:ice_arrows",
+                    "rs:ball",
+                    "rs:black_cog",
+                    "rs:blue_cog",
+                    "rs:red_cog",
+                    "rs:white_cog",
+                    "rs:orb_of_light",
+                    "rs:orb_of_light:1482",
+                    "rs:orb_of_light:1483",
+                    "rs:orb_of_light:1484",
+                    "rs:fire_feather",
+                    "rs:grips_keyring",
+                    "rs:bunny_ears",
+                    "rs:scythe",
+                    "rs:blue_hat"
+                ]
+            }
+        ]
+    },
     "presentation": {
         "lowAlchemy": {
             "animation": 712,
