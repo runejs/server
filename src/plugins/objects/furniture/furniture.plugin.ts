@@ -60,12 +60,13 @@ const searchBooks: objectInteractionActionHandler = async ({ player }) => {
     player.sendMessage(BOOKCASE_LINES[Math.floor(random() * BOOKCASE_LINES.length)]);
 };
 
-// UNVERIFIED (SO-3): the odds, and the sharp thing and its hit, are Lost City 377's. One needle was found in nine recorded
-// tries (OSRS cap1718), which fits; the other line is not recorded. More recordings would settle it.
+/** Mod Ash's odds, 25 October 2018 (the OSRS wiki's Haystack); 71 recorded searches gave 9 needles and 1 prick. */
 const SHARP_PERCENT = 2;
 const NEEDLE_PERCENT = 10;
+/** The sound of the one prick recorded (OSRS cap3179), and its delay in client cycles. */
+const PRICK_SOUND = { sound: 'rs:sound/human_hit_3', delay: 20 };
 
-/** Hay: a bend into it, and three ticks later a needle, something sharp, or nothing (Lost City 377's haybales.rs2). */
+/** Hay: a bend into it, and three ticks later a needle, something sharp, or nothing (OSRS caps 1718 and 3179). */
 const searchHay =
     (what: string): objectInteractionActionHandler =>
     async ({ player }) => {
@@ -75,7 +76,8 @@ const searchHay =
         const roll = Math.floor(random() * 100);
         if (roll < SHARP_PERCENT) {
             dealDamage(player, { damage: 1 });
-            await dialogue([player], [player => [Mood.angry, `Ow! There's something sharp in there!`]]);
+            player.playSound(PRICK_SOUND.sound, 1, PRICK_SOUND.delay);
+            await dialogue([player], [player => [Mood.sad, `Ow! There's something sharp in there!`]]);
         } else if (roll < SHARP_PERCENT + NEEDLE_PERCENT) {
             giveOrDrop(player, { itemId: gameId('rs:needle'), amount: 1 });
             await dialogue([player], [player => [Mood.happy, `Wow! A needle!\nNow what are the chances of finding that?`]]);
