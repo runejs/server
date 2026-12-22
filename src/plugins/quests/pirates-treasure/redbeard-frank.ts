@@ -1,11 +1,13 @@
 import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.action';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { type GoTo, type Parts, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
-import { CHEST_KEY, KARAMJAN_RUM, Stage, carries, giveOrDrop, setStage, stageOf } from './stages';
+import { CHEST_KEY, KARAMJAN_RUM, Stage, carries, setStage, stageOf } from './stages';
 
 /**
  * Redbeard Frank on Port Sarim's quay: 2004scape's redbeard_frank.rs2. He starts the quest, takes the rum for
@@ -30,7 +32,7 @@ const handRum = (player: Player): DialogueTree => [
     execute(() => {
         if (player.removeFirstItem(KARAMJAN_RUM) !== -1) {
             setStage(player, Stage.receivedKey);
-            giveOrDrop(player, CHEST_KEY);
+            giveOrDrop(player, { itemId: gameId(CHEST_KEY), amount: 1 });
         }
     }),
     item => [CHEST_KEY, `Frank happily takes the rum... ... and hands you a key.`],
@@ -89,7 +91,7 @@ export const talkToFrank: npcInteractionActionHandler = async ({ player, npc }) 
         const done = await dialogue(participants(player, npc), [
             player => [Mood.sad, `I seem to have lost my chest key...`],
             frank => [Mood.neutral, `Arr, silly you. Fortunately I took the precaution to have another one made.`],
-            execute(() => giveOrDrop(player, CHEST_KEY)),
+            execute(() => giveOrDrop(player, { itemId: gameId(CHEST_KEY), amount: 1 })),
             item => [CHEST_KEY, `Frank hands you a chest key`],
         ]);
         if (!done) {

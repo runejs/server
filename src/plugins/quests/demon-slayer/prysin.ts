@@ -1,24 +1,25 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
-import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
+import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
+import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
-import type { LandscapeObject } from '@runejs/filestore';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { type GoTo, type Parts, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
 import { showLocAs } from '@plugins/quests/personal-locs';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
+import type { LandscapeObject } from '@runejs/filestore';
 import {
+    PRYSIN,
     PRYSIN_KEY,
     PRYSIN_PRESENTING,
-    PRYSIN,
     ROVIN_KEY,
     SILVERLIGHT,
     Stage,
     TRAIBORN_KEY,
     carries,
-    giveOrDrop,
     ownsSilverlight,
     setStage,
     stageOf,
@@ -315,7 +316,7 @@ const sortedDemon = (player: Player): DialogueTree => {
     return [
         prysin => [Mood.neutral, `Have you sorted that demon out yet?`],
         player => [Mood.sad, `Not yet. And I, um, lost Silverlight.`],
-        execute(() => giveOrDrop(player, SILVERLIGHT)),
+        execute(() => giveOrDrop(player, { itemId: gameId(SILVERLIGHT), amount: 1 })),
         prysin => [Mood.neutral, `Yes, I know, someone returned it to me. Take better care of it this time.`],
     ];
 };
@@ -367,7 +368,7 @@ const wellDone = (player: Player): DialogueTree => {
                                           execute(() => {
                                               if (coinsHeld(player) >= SILVERLIGHT_PRICE && !ownsSilverlight(player)) {
                                                   payCoins(player, SILVERLIGHT_PRICE);
-                                                  giveOrDrop(player, SILVERLIGHT);
+                                                  giveOrDrop(player, { itemId: gameId(SILVERLIGHT), amount: 1 });
                                               }
                                           }),
                                           prysin => [Mood.neutral, `May you make good use of it.`],

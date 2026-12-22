@@ -1,21 +1,11 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { type GoTo, type Parts, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
-import {
-    COINS,
-    CRATE_PAY,
-    CRATE_SIZE,
-    CrateRum,
-    Employer,
-    type HuntState,
-    employ,
-    giveOrDrop,
-    stateOf,
-    updateState,
-    worksFor,
-} from './stages';
+import { COINS, CRATE_PAY, CRATE_SIZE, CrateRum, Employer, type HuntState, employ, stateOf, updateState, worksFor } from './stages';
 
 /**
  * Luthas, who runs the banana plantation on Karamja: 2004scape's luthas.rs2 (its members' clue scroll left out). He
@@ -109,7 +99,7 @@ export const talkToLuthas: npcInteractionActionHandler = async ({ player, npc })
         }
         player.interfaceState.closeAllSlots();
         player.sendMessage('Luthas hands you 30 coins.');
-        giveOrDrop(player, COINS, CRATE_PAY);
+        giveOrDrop(player, { itemId: gameId(COINS), amount: CRATE_PAY });
         updateState(player, paidFor(stateOf(player)));
         try {
             await player.delayManager.scriptDelay(AFTER_PAYMENT);

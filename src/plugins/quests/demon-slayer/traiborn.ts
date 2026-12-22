@@ -5,11 +5,12 @@ import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialog
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
-import type { LandscapeObject } from '@runejs/filestore';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { type GoTo, type Parts, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
 import { takeItems } from '@plugins/travel/fare';
-import { BONES, BONES_NEEDED, Stage, TRAIBORN_KEY, bonesStillNeeded, giveOrDrop, handOverBones, owns, setStage, stageOf } from './stages';
+import type { LandscapeObject } from '@runejs/filestore';
+import { BONES, BONES_NEEDED, Stage, TRAIBORN_KEY, bonesStillNeeded, handOverBones, owns, setStage, stageOf } from './stages';
 
 /**
  * Wizard Traiborn on the first floor of the Wizards' Tower: his key, sealed away by a ritual that wants 25 bones.
@@ -140,7 +141,7 @@ const parts = (player: Player): Parts<Label> => {
         ],
         spinach: goTo => [
             player => [Mood.happy, `Yes please.`],
-            execute(() => giveOrDrop(player, SPINACH_ROLL)),
+            execute(() => giveOrDrop(player, { itemId: gameId(SPINACH_ROLL), amount: 1 })),
             item => [
                 SPINACH_ROLL,
                 `Traiborn digs around in the pockets of his robes. After a few moments he triumphantly presents you with a spinach roll.`,
@@ -286,7 +287,7 @@ const findingBones = async (player: Player, npc: Npc): Promise<void> => {
     const handOverKey = (): void => {
         if (!keyGiven) {
             keyGiven = true;
-            giveOrDrop(player, TRAIBORN_KEY);
+            giveOrDrop(player, { itemId: gameId(TRAIBORN_KEY), amount: 1 });
         }
     };
     await dialogue(participants, [

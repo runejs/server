@@ -107,18 +107,6 @@ export const carries = (player: Player, itemKey: string): boolean => player.inve
 /** How many of an item the player carries. */
 export const carried = (player: Player, itemKey: string): number => player.inventory.amount(gameId(itemKey));
 
-/** How long an item that did not fit the inventory lies on the ground for its owner. */
-const DROPPED_TICKS = 300;
-
-/** Gives an item, or puts it on the ground under the player for them when the inventory is full (inv_add's overflow). */
-export const giveOrDrop = (player: Player, itemKey: string, amount = 1): void => {
-    const itemId = gameId(itemKey);
-    if (player.giveItem({ itemId, amount })) {
-        return;
-    }
-    player.instance.spawnWorldItem({ itemId, amount }, player.position.copy(), { owner: player, expires: DROPPED_TICKS });
-};
-
 /** RuneScript's distance: the most tiles apart on either axis. */
 export const tilesApart = (a: { x: number; y: number }, b: { x: number; y: number }): number =>
     Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));

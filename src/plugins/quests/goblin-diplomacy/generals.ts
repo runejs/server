@@ -1,14 +1,15 @@
 import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.action';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { gameId } from '@engine/config/item-keys';
+import { randomBetween } from '@engine/util/rng';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import { playCutscene } from '@engine/world/actor/player/cutscene/runner';
 import type { Player } from '@engine/world/actor/player/player';
-import { randomBetween } from '@engine/util/rng';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { TRY_ONS } from './cutscenes';
-import { GENERALS, GOLD_BAR, QUEST_ID, Stage, type Wanted, giveOrDrop, stageOf, wantedAt } from './stages';
+import { GENERALS, GOLD_BAR, QUEST_ID, Stage, type Wanted, stageOf, wantedAt } from './stages';
 
 /**
  * Generals Bentnoze and Wartface: 2009scape's GoblinGeneralDialogue. It speaks of the general clicked ("base") and
@@ -181,7 +182,7 @@ const tryItOn = async (player: Player, wanted: Wanted): Promise<void> => {
 /** 2004scape's quest_gobdip_complete, 2009scape's GoblinDiplomacy.finish: 200 Crafting XP and a gold bar. */
 export const goblinDiplomacyRewards = (player: Player): void => {
     player.skills.crafting.addExp(200);
-    giveOrDrop(player, GOLD_BAR, player.position);
+    giveOrDrop(player, { itemId: gameId(GOLD_BAR), amount: 1 });
 };
 
 export const talkToGenerals: npcInteractionActionHandler = async ({ player, npc }) => {
