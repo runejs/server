@@ -690,6 +690,7 @@
         }
     },
     "rs:hay_sack": {
+        "tradable": false,
         "cache": {
             "name": "Hay sack",
             "members": true,
@@ -706,6 +707,7 @@
         }
     },
     "rs:hay_sack:6058": {
+        "tradable": false,
         "cache": {
             "name": "Hay sack",
             "members": true,
@@ -724,6 +726,7 @@
         }
     },
     "rs:scarecrow": {
+        "tradable": false,
         "cache": {
             "name": "Scarecrow",
             "members": true,
@@ -886,6 +889,7 @@
         }
     },
     "rs:spirit_tree": {
+        "tradable": false,
         "cache": {
             "name": "Spirit tree",
             "model": {
@@ -898,6 +902,7 @@
         }
     },
     "rs:bloody_mourner_top": {
+        "tradable": false,
         "cache": {
             "name": "Bloody mourner top",
             "value": 20,
@@ -983,6 +988,7 @@
         }
     },
     "rs:mourner_trousers": {
+        "tradable": false,
         "cache": {
             "name": "Mourner trousers",
             "value": 20,
@@ -1301,6 +1307,7 @@
         }
     },
     "rs:mourner_letter": {
+        "tradable": false,
         "cache": {
             "name": "Mourner letter",
             "value": 1,
@@ -1323,6 +1330,7 @@
         }
     },
     "rs:tegid_s_soap": {
+        "tradable": false,
         "cache": {
             "name": "Tegid's soap",
             "value": 10,
@@ -1446,6 +1454,7 @@
         }
     },
     "rs:broken_device": {
+        "tradable": false,
         "cache": {
             "name": "Broken device",
             "value": 10,
@@ -1534,6 +1543,7 @@
         }
     },
     "rs:tarnished_key": {
+        "tradable": false,
         "cache": {
             "name": "Tarnished key",
             "value": 1,
@@ -1549,6 +1559,7 @@
         }
     },
     "rs:worn_key": {
+        "tradable": false,
         "cache": {
             "name": "Worn key",
             "value": 1,
@@ -1564,6 +1575,7 @@
         }
     },
     "rs:red_dye_bellows": {
+        "tradable": false,
         "cache": {
             "name": "Red dye bellows",
             "value": 20,
@@ -1578,6 +1590,7 @@
         }
     },
     "rs:blue_dye_bellows": {
+        "tradable": false,
         "cache": {
             "name": "Blue dye bellows",
             "value": 20,
@@ -1592,6 +1605,7 @@
         }
     },
     "rs:yellow_dye_bellows": {
+        "tradable": false,
         "cache": {
             "name": "Yellow dye bellows",
             "value": 20,
@@ -1606,6 +1620,7 @@
         }
     },
     "rs:green_dye_bellows": {
+        "tradable": false,
         "cache": {
             "name": "Green dye bellows",
             "value": 20,
@@ -1620,6 +1635,7 @@
         }
     },
     "rs:blue_toad": {
+        "tradable": false,
         "cache": {
             "name": "Blue toad",
             "value": 1,
@@ -1641,6 +1657,7 @@
         }
     },
     "rs:red_toad": {
+        "tradable": false,
         "cache": {
             "name": "Red toad",
             "value": 1,
@@ -1662,6 +1679,7 @@
         }
     },
     "rs:yellow_toad": {
+        "tradable": false,
         "cache": {
             "name": "Yellow toad",
             "value": 1,
@@ -1683,6 +1701,7 @@
         }
     },
     "rs:green_toad": {
+        "tradable": false,
         "cache": {
             "name": "Green toad",
             "value": 1,
@@ -1708,6 +1727,7 @@
         }
     },
     "rs:rotten_apples": {
+        "tradable": false,
         "cache": {
             "name": "Rotten apples",
             "value": 1,
@@ -1745,6 +1765,7 @@
         }
     },
     "rs:apple_barrel": {
+        "tradable": false,
         "cache": {
             "name": "Apple barrel",
             "value": 1,
@@ -1776,6 +1797,7 @@
         }
     },
     "rs:naphtha_apple_mix": {
+        "tradable": false,
         "cache": {
             "name": "Naphtha apple mix",
             "value": 1,
@@ -1791,6 +1813,7 @@
         }
     },
     "rs:toxic_naphtha": {
+        "tradable": false,
         "cache": {
             "name": "Toxic naphtha",
             "value": 1,
@@ -1812,6 +1835,7 @@
         }
     },
     "rs:sieve": {
+        "tradable": false,
         "cache": {
             "name": "Sieve",
             "value": 10,
@@ -1826,6 +1850,7 @@
         }
     },
     "rs:toxic_powder": {
+        "tradable": false,
         "cache": {
             "name": "Toxic powder",
             "value": 50,
@@ -1846,6 +1871,7 @@
         }
     },
     "rs:teleport_crystal_4": {
+        "tradable": false,
         "cache": {
             "name": "Teleport crystal (4)",
             "value": 50,
@@ -1864,6 +1890,7 @@
         }
     },
     "rs:teleport_crystal_3": {
+        "tradable": false,
         "cache": {
             "name": "Teleport crystal (3)",
             "value": 45,
@@ -1882,6 +1909,7 @@
         }
     },
     "rs:teleport_crystal_2": {
+        "tradable": false,
         "cache": {
             "name": "Teleport crystal (2)",
             "value": 35,
@@ -1900,6 +1928,7 @@
         }
     },
     "rs:teleport_crystal_1": {
+        "tradable": false,
         "cache": {
             "name": "Teleport crystal (1)",
             "value": 15,
@@ -1918,6 +1947,7 @@
         }
     },
     "rs:tiny_elf_crystal": {
+        "tradable": false,
         "cache": {
             "name": "Tiny elf crystal",
             "value": 1,
@@ -1929,6 +1959,7 @@
         }
     },
     "rs:new_key": {
+        "tradable": false,
         "cache": {
             "name": "New key",
             "value": 1,
@@ -1951,6 +1982,7 @@
         }
     },
     "rs:elf": {
+        "tradable": false,
         "cache": {
             "name": "Elf",
             "model": {
@@ -2390,6 +2422,7 @@
         }
     },
     "rs:kelda_seed": {
+        "tradable": false,
         "cache": {
             "name": "Kelda seed",
             "value": 2,
@@ -2437,6 +2470,7 @@
         }
     },
     "rs:kelda_hops": {
+        "tradable": false,
         "cache": {
             "name": "Kelda hops",
             "value": 4,
@@ -2560,6 +2594,7 @@
         }
     },
     "rs:kelda_stout": {
+        "tradable": false,
         "cache": {
             "name": "Kelda stout",
             "value": 2,
@@ -2592,6 +2627,7 @@
         }
     },
     "rs:square_stone": {
+        "tradable": false,
         "cache": {
             "name": "Square stone",
             "stackable": true,
@@ -2606,6 +2642,7 @@
         }
     },
     "rs:square_stone:6120": {
+        "tradable": false,
         "cache": {
             "name": "Square stone",
             "stackable": true,
@@ -2620,6 +2657,7 @@
         }
     },
     "rs:letter:6121": {
+        "tradable": false,
         "cache": {
             "name": "Letter",
             "members": true,
@@ -2641,6 +2679,7 @@
         }
     },
     "rs:a_chair": {
+        "tradable": false,
         "cache": {
             "name": "A chair",
             "members": true,
@@ -2664,6 +2703,7 @@
         }
     },
     "rs:beer_glass:6123": {
+        "tradable": false,
         "cache": {
             "name": "Beer glass",
             "members": true,
@@ -2687,6 +2727,7 @@
         }
     },
     "rs:enchanted_lyre_2": {
+        "tradable": false,
         "cache": {
             "name": "Enchanted lyre(2)",
             "value": 1000,
@@ -2716,6 +2757,7 @@
         }
     },
     "rs:enchanted_lyre_3": {
+        "tradable": false,
         "cache": {
             "name": "Enchanted lyre(3)",
             "value": 1000,
@@ -2745,6 +2787,7 @@
         }
     },
     "rs:enchanted_lyre_4": {
+        "tradable": false,
         "cache": {
             "name": "Enchanted lyre(4)",
             "value": 1000,
@@ -4133,6 +4176,7 @@
         }
     },
     "rs:raw_pheasant": {
+        "tradable": false,
         "cache": {
             "name": "Raw pheasant",
             "value": 5,
@@ -4146,6 +4190,7 @@
         }
     },
     "rs:raw_pheasant:6179": {
+        "tradable": false,
         "cache": {
             "name": "Raw pheasant",
             "value": 5,
@@ -4382,6 +4427,7 @@
         }
     },
     "rs:frog_token": {
+        "tradable": false,
         "cache": {
             "name": "Frog token",
             "value": 0,
@@ -4956,6 +5002,7 @@
         }
     },
     "rs:mystery_box": {
+        "tradable": false,
         "cache": {
             "name": "Mystery box",
             "value": 1,
@@ -4982,6 +5029,7 @@
         }
     },
     "rs:raw_fishlike_thing": {
+        "tradable": false,
         "cache": {
             "name": "Raw fishlike thing",
             "value": 0,
@@ -4996,6 +5044,7 @@
         }
     },
     "rs:fishmonger": {
+        "tradable": false,
         "cache": {
             "name": "Fishmonger",
             "value": 1,
@@ -5021,6 +5070,7 @@
         }
     },
     "rs:fishlike_thing": {
+        "tradable": false,
         "cache": {
             "name": "Fishlike thing",
             "value": 0,
@@ -5060,6 +5110,7 @@
         }
     },
     "rs:sine_wave": {
+        "tradable": false,
         "cache": {
             "name": "Sine wave",
             "value": 1,
@@ -5085,6 +5136,7 @@
         }
     },
     "rs:raw_fishlike_thing:6204": {
+        "tradable": false,
         "cache": {
             "name": "Raw fishlike thing",
             "value": 0,
@@ -5099,6 +5151,7 @@
         }
     },
     "rs:9mm_revolver": {
+        "tradable": false,
         "cache": {
             "name": "9mm revolver",
             "value": 1,
@@ -5124,6 +5177,7 @@
         }
     },
     "rs:fishlike_thing:6206": {
+        "tradable": false,
         "cache": {
             "name": "Fishlike thing",
             "value": 0,
@@ -5163,6 +5217,7 @@
         }
     },
     "rs:mobile_phone": {
+        "tradable": false,
         "cache": {
             "name": "Mobile phone",
             "value": 1,
@@ -5188,6 +5243,7 @@
         }
     },
     "rs:man_speak_amulet": {
+        "tradable": false,
         "cache": {
             "name": "Man speak amulet",
             "inventory_options": [
@@ -5222,6 +5278,7 @@
         }
     },
     "rs:small_fishing_net:6209": {
+        "tradable": false,
         "cache": {
             "name": "Small fishing net",
             "value": 5,
@@ -5250,6 +5307,7 @@
         }
     },
     "rs:sphinx_baby": {
+        "tradable": false,
         "cache": {
             "name": "Sphinx baby",
             "value": 1,
@@ -7507,6 +7565,7 @@
         }
     },
     "rs:skewer_stick": {
+        "tradable": true,
         "cache": {
             "name": "Skewer stick",
             "value": 10,
@@ -7523,6 +7582,7 @@
         }
     },
     "rs:trading_sticks": {
+        "tradable": true,
         "cache": {
             "name": "Trading sticks",
             "value": 1,
@@ -7923,6 +7983,7 @@
         "___animations": "not yet watched"
     },
     "rs:proboscis": {
+        "tradable": true,
         "cache": {
             "name": "Proboscis",
             "value": 5,
@@ -9657,6 +9718,7 @@
         }
     },
     "rs:tax_relief": {
+        "tradable": false,
         "cache": {
             "name": "Tax relief",
             "value": 1,
@@ -11310,6 +11372,7 @@
         }
     },
     "rs:spadeful_of_coke": {
+        "tradable": false,
         "cache": {
             "name": "Spadeful of coke",
             "value": 3,
@@ -11382,6 +11445,7 @@
         }
     },
     "rs:whoopsie:6450": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -11429,6 +11493,7 @@
         }
     },
     "rs:whoopsie:6452": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -11454,6 +11519,7 @@
         }
     },
     "rs:white_rose_seed": {
+        "tradable": false,
         "cache": {
             "name": "White rose seed",
             "stackable": true,
@@ -11504,6 +11570,7 @@
         }
     },
     "rs:red_rose_seed": {
+        "tradable": false,
         "cache": {
             "name": "Red rose seed",
             "stackable": true,
@@ -11554,6 +11621,7 @@
         }
     },
     "rs:pink_rose_seed": {
+        "tradable": false,
         "cache": {
             "name": "Pink rose seed",
             "stackable": true,
@@ -11594,6 +11662,7 @@
         }
     },
     "rs:vine_seed": {
+        "tradable": false,
         "cache": {
             "name": "Vine seed",
             "stackable": true,
@@ -11643,6 +11712,7 @@
         }
     },
     "rs:delphinium_seed": {
+        "tradable": false,
         "cache": {
             "name": "Delphinium seed",
             "stackable": true,
@@ -11693,6 +11763,7 @@
         }
     },
     "rs:orchid_seed": {
+        "tradable": false,
         "cache": {
             "name": "Orchid seed",
             "stackable": true,
@@ -11747,6 +11818,7 @@
         }
     },
     "rs:orchid_seed:6459": {
+        "tradable": false,
         "cache": {
             "name": "Orchid seed",
             "stackable": true,
@@ -11801,6 +11873,7 @@
         }
     },
     "rs:snowdrop_seed": {
+        "tradable": false,
         "cache": {
             "name": "Snowdrop seed",
             "stackable": true,
@@ -11841,6 +11914,7 @@
         }
     },
     "rs:white_tree_shoot": {
+        "tradable": false,
         "cache": {
             "name": "White tree shoot",
             "members": true,
@@ -11880,6 +11954,7 @@
         }
     },
     "rs:white_tree_shoot:6462": {
+        "tradable": false,
         "cache": {
             "name": "White tree shoot",
             "members": true,
@@ -11921,6 +11996,7 @@
         }
     },
     "rs:white_tree_shoot:6463": {
+        "tradable": false,
         "cache": {
             "name": "White tree shoot",
             "members": true,
@@ -11962,6 +12038,7 @@
         }
     },
     "rs:white_tree_sapling": {
+        "tradable": false,
         "cache": {
             "name": "White tree sapling",
             "members": true,
@@ -12066,6 +12143,7 @@
         }
     },
     "rs:rune_shards": {
+        "tradable": false,
         "cache": {
             "name": "Rune shards",
             "members": true,
@@ -12079,6 +12157,7 @@
         }
     },
     "rs:rune_dust": {
+        "tradable": false,
         "cache": {
             "name": "Rune dust",
             "members": true,
@@ -12098,6 +12177,7 @@
         }
     },
     "rs:plant_cure:6468": {
+        "tradable": false,
         "cache": {
             "name": "Plant cure",
             "members": true,
@@ -12131,6 +12211,7 @@
         }
     },
     "rs:white_tree_fruit": {
+        "tradable": false,
         "cache": {
             "name": "White tree fruit",
             "members": true,
@@ -12332,6 +12413,7 @@
         }
     },
     "rs:trolley": {
+        "tradable": false,
         "cache": {
             "name": "Trolley",
             "members": true,
@@ -12370,6 +12452,7 @@
         }
     },
     "rs:list": {
+        "tradable": false,
         "cache": {
             "name": "List",
             "members": true,

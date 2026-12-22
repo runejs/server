@@ -193,6 +193,7 @@
         }
     },
     "rs:right_skull_half": {
+        "tradable": false,
         "cache": {
             "name": "Right skull half",
             "model": {
@@ -206,6 +207,7 @@
         }
     },
     "rs:left_skull_half": {
+        "tradable": false,
         "cache": {
             "name": "Left skull half",
             "model": {
@@ -218,6 +220,7 @@
         }
     },
     "rs:strange_skull": {
+        "tradable": false,
         "cache": {
             "name": "Strange skull",
             "model": {
@@ -231,6 +234,7 @@
         }
     },
     "rs:top_of_sceptre": {
+        "tradable": false,
         "cache": {
             "name": "Top of sceptre",
             "model": {
@@ -242,6 +246,7 @@
         }
     },
     "rs:bottom_of_sceptre": {
+        "tradable": false,
         "cache": {
             "name": "Bottom of sceptre",
             "model": {
@@ -255,6 +260,7 @@
         }
     },
     "rs:runed_sceptre": {
+        "tradable": false,
         "cache": {
             "name": "Runed sceptre",
             "model": {
@@ -350,6 +356,7 @@
         "___animations": "not yet watched"
     },
     "rs:star_flower": {
+        "tradable": false,
         "cache": {
             "name": "Star flower",
             "value": 75,
@@ -365,6 +372,7 @@
         }
     },
     "rs:gorak_claw_powder": {
+        "tradable": false,
         "cache": {
             "name": "Gorak claw powder",
             "value": 150,
@@ -380,6 +388,7 @@
         }
     },
     "rs:unfinished_potion:9019": {
+        "tradable": false,
         "cache": {
             "name": "Unfinished potion",
             "value": 75,
@@ -411,6 +420,7 @@
         }
     },
     "rs:queen_s_secateurs:9020": {
+        "tradable": false,
         "cache": {
             "name": "Queen's secateurs",
             "members": true,
@@ -439,6 +449,7 @@
         }
     },
     "rs:magic_essence_4": {
+        "tradable": false,
         "cache": {
             "name": "Magic essence(4)",
             "value": 280,
@@ -470,6 +481,7 @@
         }
     },
     "rs:magic_essence_3": {
+        "tradable": false,
         "cache": {
             "name": "Magic essence(3)",
             "value": 230,
@@ -501,6 +513,7 @@
         }
     },
     "rs:magic_essence_2": {
+        "tradable": false,
         "cache": {
             "name": "Magic essence(2)",
             "value": 180,
@@ -532,6 +545,7 @@
         }
     },
     "rs:magic_essence_1": {
+        "tradable": false,
         "cache": {
             "name": "Magic essence(1)",
             "value": 130,
@@ -563,6 +577,7 @@
         }
     },
     "rs:nuff_s_certificate": {
+        "tradable": false,
         "cache": {
             "name": "Nuff's certificate",
             "members": true,
@@ -962,6 +977,7 @@
         }
     },
     "rs:red_goblin_mail": {
+        "tradable": false,
         "cache": {
             "name": "Red goblin mail",
             "value": 40,
@@ -987,6 +1003,7 @@
         }
     },
     "rs:black_goblin_mail": {
+        "tradable": false,
         "cache": {
             "name": "Black goblin mail",
             "value": 40,
@@ -1012,6 +1029,7 @@
         }
     },
     "rs:yellow_goblin_mail": {
+        "tradable": false,
         "cache": {
             "name": "Yellow goblin mail",
             "value": 40,
@@ -1037,6 +1055,7 @@
         }
     },
     "rs:green_goblin_mail": {
+        "tradable": false,
         "cache": {
             "name": "Green goblin mail",
             "value": 40,
@@ -1062,6 +1081,7 @@
         }
     },
     "rs:purple_goblin_mail": {
+        "tradable": false,
         "cache": {
             "name": "Purple goblin mail",
             "value": 40,
@@ -1087,6 +1107,7 @@
         }
     },
     "rs:pink_goblin_mail": {
+        "tradable": false,
         "cache": {
             "name": "Pink goblin mail",
             "value": 40,
@@ -1220,6 +1241,7 @@
         }
     },
     "rs:emerald_lantern": {
+        "tradable": false,
         "cache": {
             "name": "Emerald lantern",
             "value": 20,
@@ -1239,6 +1261,7 @@
         }
     },
     "rs:emerald_lantern:9065": {
+        "tradable": false,
         "cache": {
             "name": "Emerald lantern",
             "value": 20,
@@ -1279,6 +1302,7 @@
         }
     },
     "rs:emerald_lens": {
+        "tradable": false,
         "cache": {
             "name": "Emerald lens",
             "value": 10,
@@ -1300,6 +1324,7 @@
         }
     },
     "rs:dream_log": {
+        "tradable": false,
         "cache": {
             "name": "Dream log",
             "value": 4,
@@ -1836,6 +1861,7 @@
         }
     },
     "rs:lunar_ore": {
+        "tradable": false,
         "cache": {
             "name": "Lunar ore",
             "value": 3,
@@ -1868,6 +1894,7 @@
         }
     },
     "rs:lunar_bar": {
+        "tradable": false,
         "cache": {
             "name": "Lunar bar",
             "value": 8,
@@ -1896,6 +1923,7 @@
         }
     },
     "rs:moonclan_manual": {
+        "tradable": false,
         "cache": {
             "name": "Moonclan manual",
             "members": true,
@@ -1935,6 +1963,7 @@
         }
     },
     "rs:suqah_tooth": {
+        "tradable": false,
         "cache": {
             "name": "Suqah tooth",
             "value": 20,
@@ -1956,6 +1985,7 @@
         }
     },
     "rs:suqah_hide": {
+        "tradable": false,
         "cache": {
             "name": "Suqah hide",
             "value": 60,
@@ -1970,6 +2000,7 @@
         }
     },
     "rs:suqah_leather": {
+        "tradable": false,
         "cache": {
             "name": "Suqah leather",
             "value": 60,
@@ -2002,6 +2033,7 @@
         }
     },
     "rs:ground_tooth": {
+        "tradable": false,
         "cache": {
             "name": "Ground tooth",
             "value": 20,
@@ -2180,6 +2212,7 @@
         "___animations": "not yet watched"
     },
     "rs:empty_vial": {
+        "tradable": false,
         "cache": {
             "name": "Empty vial",
             "members": true,
@@ -2215,6 +2248,7 @@
         }
     },
     "rs:vial_of_water": {
+        "tradable": false,
         "cache": {
             "name": "Vial of water",
             "members": true,
@@ -2250,6 +2284,7 @@
         }
     },
     "rs:waking_sleep_vial": {
+        "tradable": false,
         "cache": {
             "name": "Waking sleep vial",
             "members": true,
@@ -2285,6 +2320,7 @@
         }
     },
     "rs:guam_vial": {
+        "tradable": false,
         "cache": {
             "name": "Guam vial",
             "members": true,
@@ -2320,6 +2356,7 @@
         }
     },
     "rs:marr_vial": {
+        "tradable": false,
         "cache": {
             "name": "Marr vial",
             "members": true,
@@ -2355,6 +2392,7 @@
         }
     },
     "rs:guam_marr_vial": {
+        "tradable": false,
         "cache": {
             "name": "Guam-marr vial",
             "members": true,
@@ -2642,6 +2680,7 @@
         "___animations": "not yet watched"
     },
     "rs:kindling": {
+        "tradable": false,
         "cache": {
             "name": "Kindling",
             "members": true,
@@ -2655,6 +2694,7 @@
         }
     },
     "rs:soaked_kindling": {
+        "tradable": false,
         "cache": {
             "name": "Soaked kindling",
             "members": true,
@@ -3331,6 +3371,7 @@
         }
     },
     "rs:a_special_tiara": {
+        "tradable": false,
         "cache": {
             "name": "A special tiara",
             "value": 30,
@@ -3434,6 +3475,7 @@
         }
     },
     "rs:suqah_monster": {
+        "tradable": false,
         "cache": {
             "name": "Suqah monster",
             "model": {
@@ -5000,6 +5042,7 @@
         "___animations": "not yet watched"
     },
     "rs:jade_bolt_tips": {
+        "tradable": true,
         "cache": {
             "name": "Jade bolt tips",
             "value": 45,
@@ -5039,6 +5082,7 @@
         }
     },
     "rs:topaz_bolt_tips": {
+        "tradable": true,
         "cache": {
             "name": "Topaz bolt tips",
             "value": 50,
@@ -5078,6 +5122,7 @@
         }
     },
     "rs:sapphire_bolt_tips": {
+        "tradable": true,
         "cache": {
             "name": "Sapphire bolt tips",
             "value": 52,
@@ -5117,6 +5162,7 @@
         }
     },
     "rs:emerald_bolt_tips": {
+        "tradable": true,
         "cache": {
             "name": "Emerald bolt tips",
             "value": 54,
@@ -5156,6 +5202,7 @@
         }
     },
     "rs:ruby_bolt_tips": {
+        "tradable": true,
         "cache": {
             "name": "Ruby bolt tips",
             "value": 56,
@@ -5195,6 +5242,7 @@
         }
     },
     "rs:diamond_bolt_tips": {
+        "tradable": true,
         "cache": {
             "name": "Diamond bolt tips",
             "value": 58,
@@ -5234,6 +5282,7 @@
         }
     },
     "rs:dragon_bolt_tips": {
+        "tradable": true,
         "cache": {
             "name": "Dragon bolt tips",
             "value": 60,
@@ -5273,6 +5322,7 @@
         }
     },
     "rs:onyx_bolt_tips": {
+        "tradable": true,
         "cache": {
             "name": "Onyx bolt tips",
             "value": 1000,
@@ -6605,6 +6655,7 @@
         }
     },
     "rs:dragon_bolts_e": {
+        "tradable": true,
         "cache": {
             "name": "Dragon bolts (e)",
             "stackable": true,
@@ -8686,6 +8737,7 @@
         }
     },
     "rs:addy_bolts_p": {
+        "tradable": true,
         "cache": {
             "name": "Addy bolts (p)",
             "stackable": true,
@@ -9152,6 +9204,7 @@
         }
     },
     "rs:addy_bolts_p_plus": {
+        "tradable": true,
         "cache": {
             "name": "Addy bolts(p+)",
             "stackable": true,
@@ -9618,6 +9671,7 @@
         }
     },
     "rs:addy_bolts_p_plus_plus": {
+        "tradable": true,
         "cache": {
             "name": "Addy bolts(p++)",
             "stackable": true,
@@ -10972,6 +11026,7 @@
         }
     },
     "rs:dragon_bolts": {
+        "tradable": true,
         "cache": {
             "name": "Dragon bolts",
             "stackable": true,
@@ -12286,6 +12341,7 @@
         }
     },
     "rs:bronze_bolts_unf": {
+        "tradable": true,
         "cache": {
             "name": "Bronze bolts (unf)",
             "stackable": true,
@@ -12341,6 +12397,7 @@
         }
     },
     "rs:blurite_bolts_unf": {
+        "tradable": false,
         "cache": {
             "name": "Blurite bolts (unf)",
             "stackable": true,
@@ -12396,6 +12453,7 @@
         }
     },
     "rs:iron_bolts_unf": {
+        "tradable": true,
         "cache": {
             "name": "Iron bolts (unf)",
             "stackable": true,
@@ -12451,6 +12509,7 @@
         }
     },
     "rs:steel_bolts_unf": {
+        "tradable": true,
         "cache": {
             "name": "Steel bolts (unf)",
             "stackable": true,
@@ -12506,6 +12565,7 @@
         }
     },
     "rs:mithril_bolts_unf": {
+        "tradable": true,
         "cache": {
             "name": "Mithril bolts (unf)",
             "stackable": true,
@@ -12561,6 +12621,7 @@
         }
     },
     "rs:adamant_bolts_unf": {
+        "tradable": true,
         "cache": {
             "name": "Adamant bolts(unf)",
             "stackable": true,
@@ -12616,6 +12677,7 @@
         }
     },
     "rs:runite_bolts_unf": {
+        "tradable": true,
         "cache": {
             "name": "Runite bolts (unf)",
             "stackable": true,
@@ -12671,6 +12733,7 @@
         }
     },
     "rs:silver_bolts_unf": {
+        "tradable": true,
         "cache": {
             "name": "Silver bolts (unf)",
             "stackable": true,
@@ -13846,6 +13909,7 @@
         }
     },
     "rs:grapple": {
+        "tradable": false,
         "cache": {
             "name": "Grapple",
             "members": true,
@@ -13885,6 +13949,7 @@
         }
     },
     "rs:mith_grapple": {
+        "tradable": true,
         "cache": {
             "name": "Mith grapple",
             "value": 48,
@@ -14016,6 +14081,7 @@
         }
     },
     "rs:blurite_limbs": {
+        "tradable": false,
         "cache": {
             "name": "Blurite limbs",
             "value": 33,
@@ -14273,6 +14339,7 @@
         }
     },
     "rs:bolt_pouch": {
+        "tradable": false,
         "cache": {
             "name": "Bolt pouch",
             "value": 5000,
@@ -14653,6 +14720,7 @@
         }
     },
     "rs:blurite_c_bow_u": {
+        "tradable": false,
         "cache": {
             "name": "Blurite c'bow (u)",
             "value": 60,
@@ -14904,6 +14972,7 @@
         }
     },
     "rs:blurite_bar": {
+        "tradable": false,
         "cache": {
             "name": "Blurite bar",
             "value": 18,
@@ -14925,6 +14994,7 @@
         }
     },
     "rs:sawdust": {
+        "tradable": false,
         "cache": {
             "name": "Sawdust",
             "model": {
@@ -14941,6 +15011,7 @@
         }
     },
     "rs:grand_seed_pod": {
+        "tradable": true,
         "cache": {
             "name": "Grand seed pod",
             "value": 250,
@@ -15114,6 +15185,7 @@
         }
     },
     "rs:reward_token:9474": {
+        "tradable": false,
         "cache": {
             "name": "Reward token",
             "value": 250,
@@ -15162,6 +15234,7 @@
         }
     },
     "rs:aluft_aloft_box": {
+        "tradable": false,
         "cache": {
             "name": "Aluft aloft box",
             "members": true,
@@ -15182,6 +15255,7 @@
         }
     },
     "rs:half_made_batta": {
+        "tradable": false,
         "cache": {
             "name": "Half made batta",
             "value": 2,
@@ -15203,6 +15277,7 @@
         }
     },
     "rs:unfinished_batta:9479": {
+        "tradable": false,
         "cache": {
             "name": "Unfinished batta",
             "value": 2,
@@ -15224,6 +15299,7 @@
         }
     },
     "rs:half_made_batta:9480": {
+        "tradable": false,
         "cache": {
             "name": "Half made batta",
             "value": 2,
@@ -15245,6 +15321,7 @@
         }
     },
     "rs:unfinished_batta:9481": {
+        "tradable": false,
         "cache": {
             "name": "Unfinished batta",
             "value": 2,
@@ -15266,6 +15343,7 @@
         }
     },
     "rs:half_made_batta:9482": {
+        "tradable": false,
         "cache": {
             "name": "Half made batta",
             "value": 2,
@@ -15287,6 +15365,7 @@
         }
     },
     "rs:half_made_batta:9483": {
+        "tradable": false,
         "cache": {
             "name": "Half made batta",
             "value": 2,
@@ -15308,6 +15387,7 @@
         }
     },
     "rs:unfinished_batta:9484": {
+        "tradable": false,
         "cache": {
             "name": "Unfinished batta",
             "value": 2,
@@ -15329,6 +15409,7 @@
         }
     },
     "rs:half_made_batta:9485": {
+        "tradable": false,
         "cache": {
             "name": "Half made batta",
             "value": 2,
@@ -15350,6 +15431,7 @@
         }
     },
     "rs:unfinished_batta:9486": {
+        "tradable": false,
         "cache": {
             "name": "Unfinished batta",
             "value": 2,

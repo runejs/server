@@ -41,6 +41,7 @@
         }
     },
     "rs:frog_spawn": {
+        "tradable": false,
         "cache": {
             "name": "Frog spawn",
             "value": 5,
@@ -61,6 +62,7 @@
         }
     },
     "rs:brooch": {
+        "tradable": false,
         "cache": {
             "name": "Brooch",
             "value": 1,
@@ -81,6 +83,7 @@
         }
     },
     "rs:goblin_symbol_book": {
+        "tradable": false,
         "cache": {
             "name": "Goblin symbol book",
             "value": 1,
@@ -102,6 +105,7 @@
         }
     },
     "rs:key:5010": {
+        "tradable": false,
         "cache": {
             "name": "Key",
             "members": true,
@@ -116,6 +120,7 @@
         }
     },
     "rs:silverware": {
+        "tradable": false,
         "cache": {
             "name": "Silverware",
             "value": 1,
@@ -131,6 +136,7 @@
         }
     },
     "rs:peace_treaty": {
+        "tradable": false,
         "cache": {
             "name": "Peace treaty",
             "value": 1,
@@ -426,6 +432,7 @@
         "___animations": "not yet watched"
     },
     "rs:minecart_ticket": {
+        "tradable": false,
         "cache": {
             "name": "Minecart ticket",
             "members": true,
@@ -438,6 +445,7 @@
         }
     },
     "rs:minecart_ticket:5021": {
+        "tradable": false,
         "cache": {
             "name": "Minecart ticket",
             "members": true,
@@ -456,6 +464,7 @@
         }
     },
     "rs:minecart_ticket:5022": {
+        "tradable": false,
         "cache": {
             "name": "Minecart ticket",
             "members": true,
@@ -474,6 +483,7 @@
         }
     },
     "rs:minecart_ticket:5023": {
+        "tradable": false,
         "cache": {
             "name": "Minecart ticket",
             "members": true,
@@ -1235,6 +1245,7 @@
         }
     },
     "rs:dwarven_battleaxe": {
+        "tradable": false,
         "cache": {
             "name": "Dwarven battleaxe",
             "members": true,
@@ -1256,6 +1267,7 @@
         }
     },
     "rs:dwarven_battleaxe:5057": {
+        "tradable": false,
         "cache": {
             "name": "Dwarven battleaxe",
             "members": true,
@@ -1277,6 +1289,7 @@
         }
     },
     "rs:dwarven_battleaxe:5058": {
+        "tradable": false,
         "cache": {
             "name": "Dwarven battleaxe",
             "members": true,
@@ -1298,6 +1311,7 @@
         }
     },
     "rs:dwarven_battleaxe:5059": {
+        "tradable": false,
         "cache": {
             "name": "Dwarven battleaxe",
             "members": true,
@@ -1319,6 +1333,7 @@
         }
     },
     "rs:dwarven_battleaxe:5060": {
+        "tradable": false,
         "cache": {
             "name": "Dwarven battleaxe",
             "members": true,
@@ -1347,6 +1362,7 @@
         }
     },
     "rs:dwarven_battleaxe:5061": {
+        "tradable": false,
         "cache": {
             "name": "Dwarven battleaxe",
             "members": true,
@@ -1375,6 +1391,7 @@
         }
     },
     "rs:left_boot": {
+        "tradable": false,
         "cache": {
             "name": "Left boot",
             "members": true,
@@ -1396,6 +1413,7 @@
         }
     },
     "rs:right_boot": {
+        "tradable": false,
         "cache": {
             "name": "Right boot",
             "members": true,
@@ -1417,6 +1435,7 @@
         }
     },
     "rs:exquisite_boots": {
+        "tradable": false,
         "cache": {
             "name": "Exquisite boots",
             "members": true,
@@ -1438,6 +1457,7 @@
         }
     },
     "rs:book_on_costumes": {
+        "tradable": false,
         "cache": {
             "name": "Book on costumes",
             "members": true,
@@ -1470,6 +1490,7 @@
         }
     },
     "rs:meeting_notes": {
+        "tradable": false,
         "cache": {
             "name": "Meeting notes",
             "members": true,
@@ -1492,6 +1513,7 @@
         }
     },
     "rs:exquisite_clothes": {
+        "tradable": false,
         "cache": {
             "name": "Exquisite clothes",
             "members": true,
@@ -1517,6 +1539,7 @@
         }
     },
     "rs:master_farmer": {
+        "tradable": false,
         "cache": {
             "name": "Master farmer",
             "model": {
@@ -1552,6 +1575,7 @@
         }
     },
     "rs:whoopsie:5069": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -1599,6 +1623,7 @@
         }
     },
     "rs:whoopsie:5081": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -1635,6 +1660,7 @@
         }
     },
     "rs:whoopsie:5083": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -1671,6 +1697,7 @@
         }
     },
     "rs:whoopsie:5085": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -1707,6 +1734,7 @@
         }
     },
     "rs:whoopsie:5087": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -1743,6 +1771,7 @@
         }
     },
     "rs:whoopsie:5089": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -1779,6 +1808,7 @@
         }
     },
     "rs:whoopsie:5091": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -1815,6 +1845,7 @@
         }
     },
     "rs:whoopsie:5093": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -1851,6 +1882,7 @@
         }
     },
     "rs:whoopsie:5095": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -1876,6 +1908,7 @@
         }
     },
     "rs:marigold_seed": {
+        "tradable": true,
         "cache": {
             "name": "Marigold seed",
             "value": 2,
@@ -1909,6 +1942,7 @@
         }
     },
     "rs:rosemary_seed": {
+        "tradable": true,
         "cache": {
             "name": "Rosemary seed",
             "value": 4,
@@ -1943,6 +1977,7 @@
         }
     },
     "rs:nasturtium_seed": {
+        "tradable": true,
         "cache": {
             "name": "Nasturtium seed",
             "value": 11,
@@ -1977,6 +2012,7 @@
         }
     },
     "rs:woad_seed": {
+        "tradable": true,
         "cache": {
             "name": "Woad seed",
             "value": 11,
@@ -2011,6 +2047,7 @@
         }
     },
     "rs:limpwurt_seed": {
+        "tradable": true,
         "cache": {
             "name": "Limpwurt seed",
             "value": 12,
@@ -2044,6 +2081,7 @@
         }
     },
     "rs:redberry_seed": {
+        "tradable": true,
         "cache": {
             "name": "Redberry seed",
             "value": 4,
@@ -2078,6 +2116,7 @@
         }
     },
     "rs:cadavaberry_seed": {
+        "tradable": true,
         "cache": {
             "name": "Cadavaberry seed",
             "value": 9,
@@ -2118,6 +2157,7 @@
         }
     },
     "rs:dwellberry_seed": {
+        "tradable": true,
         "cache": {
             "name": "Dwellberry seed",
             "value": 25,
@@ -2158,6 +2198,7 @@
         }
     },
     "rs:jangerberry_seed": {
+        "tradable": true,
         "cache": {
             "name": "Jangerberry seed",
             "value": 60,
@@ -2198,6 +2239,7 @@
         }
     },
     "rs:whiteberry_seed": {
+        "tradable": true,
         "cache": {
             "name": "Whiteberry seed",
             "value": 133,
@@ -2238,6 +2280,7 @@
         }
     },
     "rs:poison_ivy_seed": {
+        "tradable": true,
         "cache": {
             "name": "Poison ivy seed",
             "value": 166,
@@ -3230,6 +3273,7 @@
         }
     },
     "rs:seeds": {
+        "tradable": false,
         "cache": {
             "name": "Seeds",
             "model": {
@@ -4938,6 +4982,7 @@
         }
     },
     "rs:cactus_seed": {
+        "tradable": true,
         "cache": {
             "name": "Cactus seed",
             "value": 99,
@@ -4972,6 +5017,7 @@
         }
     },
     "rs:belladonna_seed": {
+        "tradable": true,
         "cache": {
             "name": "Belladonna seed",
             "value": 177,
@@ -5012,6 +5058,7 @@
         }
     },
     "rs:mushroom_spore": {
+        "tradable": true,
         "cache": {
             "name": "Mushroom spore",
             "value": 86,
@@ -5046,6 +5093,7 @@
         }
     },
     "rs:guam_seed": {
+        "tradable": true,
         "cache": {
             "name": "Guam seed",
             "value": 4,
@@ -5080,6 +5128,7 @@
         }
     },
     "rs:marrentill_seed": {
+        "tradable": true,
         "cache": {
             "name": "Marrentill seed",
             "value": 5,
@@ -5114,6 +5163,7 @@
         }
     },
     "rs:tarromin_seed": {
+        "tradable": true,
         "cache": {
             "name": "Tarromin seed",
             "value": 7,
@@ -5148,6 +5198,7 @@
         }
     },
     "rs:harralander_seed": {
+        "tradable": true,
         "cache": {
             "name": "Harralander seed",
             "value": 12,
@@ -5182,6 +5233,7 @@
         }
     },
     "rs:ranarr_seed": {
+        "tradable": true,
         "cache": {
             "name": "Ranarr seed",
             "value": 19,
@@ -5216,6 +5268,7 @@
         }
     },
     "rs:toadflax_seed": {
+        "tradable": true,
         "cache": {
             "name": "Toadflax seed",
             "value": 34,
@@ -5250,6 +5303,7 @@
         }
     },
     "rs:irit_seed": {
+        "tradable": true,
         "cache": {
             "name": "Irit seed",
             "value": 64,
@@ -5284,6 +5338,7 @@
         }
     },
     "rs:avantoe_seed": {
+        "tradable": true,
         "cache": {
             "name": "Avantoe seed",
             "value": 64,
@@ -5318,6 +5373,7 @@
         }
     },
     "rs:kwuarm_seed": {
+        "tradable": true,
         "cache": {
             "name": "Kwuarm seed",
             "value": 64,
@@ -5352,6 +5408,7 @@
         }
     },
     "rs:snapdragon_seed": {
+        "tradable": true,
         "cache": {
             "name": "Snapdragon seed",
             "value": 64,
@@ -5386,6 +5443,7 @@
         }
     },
     "rs:cadantine_seed": {
+        "tradable": true,
         "cache": {
             "name": "Cadantine seed",
             "value": 64,
@@ -5420,6 +5478,7 @@
         }
     },
     "rs:lantadyme_seed": {
+        "tradable": true,
         "cache": {
             "name": "Lantadyme seed",
             "value": 64,
@@ -5454,6 +5513,7 @@
         }
     },
     "rs:dwarf_weed_seed": {
+        "tradable": true,
         "cache": {
             "name": "Dwarf weed seed",
             "value": 64,
@@ -5488,6 +5548,7 @@
         }
     },
     "rs:torstol_seed": {
+        "tradable": true,
         "cache": {
             "name": "Torstol seed",
             "value": 64,
@@ -5522,6 +5583,7 @@
         }
     },
     "rs:barley_seed": {
+        "tradable": true,
         "cache": {
             "name": "Barley seed",
             "value": 2,
@@ -5555,6 +5617,7 @@
         }
     },
     "rs:jute_seed": {
+        "tradable": true,
         "cache": {
             "name": "Jute seed",
             "value": 5,
@@ -5588,6 +5651,7 @@
         }
     },
     "rs:hammerstone_seed": {
+        "tradable": true,
         "cache": {
             "name": "Hammerstone seed",
             "value": 2,
@@ -5628,6 +5692,7 @@
         }
     },
     "rs:asgarnian_seed": {
+        "tradable": true,
         "cache": {
             "name": "Asgarnian seed",
             "value": 3,
@@ -5668,6 +5733,7 @@
         }
     },
     "rs:yanillian_seed": {
+        "tradable": true,
         "cache": {
             "name": "Yanillian seed",
             "value": 6,
@@ -5708,6 +5774,7 @@
         }
     },
     "rs:krandorian_seed": {
+        "tradable": true,
         "cache": {
             "name": "Krandorian seed",
             "value": 8,
@@ -5748,6 +5815,7 @@
         }
     },
     "rs:wildblood_seed": {
+        "tradable": true,
         "cache": {
             "name": "Wildblood seed",
             "value": 14,
@@ -5788,6 +5856,7 @@
         }
     },
     "rs:spirit_seed": {
+        "tradable": false,
         "cache": {
             "name": "Spirit seed",
             "stackable": true,
@@ -5835,6 +5904,7 @@
         }
     },
     "rs:potato_seed": {
+        "tradable": true,
         "cache": {
             "name": "Potato seed",
             "value": 2,
@@ -5869,6 +5939,7 @@
         }
     },
     "rs:onion_seed": {
+        "tradable": true,
         "cache": {
             "name": "Onion seed",
             "value": 3,
@@ -5903,6 +5974,7 @@
         }
     },
     "rs:sweetcorn_seed": {
+        "tradable": true,
         "cache": {
             "name": "Sweetcorn seed",
             "value": 8,
@@ -5936,6 +6008,7 @@
         }
     },
     "rs:watermelon_seed": {
+        "tradable": true,
         "cache": {
             "name": "Watermelon seed",
             "value": 56,
@@ -5970,6 +6043,7 @@
         }
     },
     "rs:tomato_seed": {
+        "tradable": true,
         "cache": {
             "name": "Tomato seed",
             "value": 4,
@@ -6004,6 +6078,7 @@
         }
     },
     "rs:strawberry_seed": {
+        "tradable": true,
         "cache": {
             "name": "Strawberry seed",
             "value": 18,
@@ -6044,6 +6119,7 @@
         }
     },
     "rs:cabbage_seed": {
+        "tradable": true,
         "cache": {
             "name": "Cabbage seed",
             "value": 3,
@@ -6107,6 +6183,7 @@
         }
     },
     "rs:spade_handle": {
+        "tradable": false,
         "cache": {
             "name": "Spade handle",
             "members": true,
@@ -6134,6 +6211,7 @@
         }
     },
     "rs:spade_head": {
+        "tradable": false,
         "cache": {
             "name": "Spade head",
             "members": true,
@@ -6222,6 +6300,7 @@
         }
     },
     "rs:watering_can_1": {
+        "tradable": false,
         "cache": {
             "name": "Watering can(1)",
             "members": true,
@@ -6250,6 +6329,7 @@
         }
     },
     "rs:watering_can_2": {
+        "tradable": false,
         "cache": {
             "name": "Watering can(2)",
             "members": true,
@@ -6278,6 +6358,7 @@
         }
     },
     "rs:watering_can_3": {
+        "tradable": false,
         "cache": {
             "name": "Watering can(3)",
             "members": true,
@@ -6306,6 +6387,7 @@
         }
     },
     "rs:watering_can_4": {
+        "tradable": false,
         "cache": {
             "name": "Watering can(4)",
             "members": true,
@@ -6334,6 +6416,7 @@
         }
     },
     "rs:watering_can_5": {
+        "tradable": false,
         "cache": {
             "name": "Watering can(5)",
             "members": true,
@@ -6362,6 +6445,7 @@
         }
     },
     "rs:watering_can_6": {
+        "tradable": false,
         "cache": {
             "name": "Watering can(6)",
             "members": true,
@@ -6390,6 +6474,7 @@
         }
     },
     "rs:watering_can_7": {
+        "tradable": false,
         "cache": {
             "name": "Watering can(7)",
             "members": true,
@@ -6418,6 +6503,7 @@
         }
     },
     "rs:watering_can_8": {
+        "tradable": false,
         "cache": {
             "name": "Watering can(8)",
             "members": true,
@@ -6578,6 +6664,7 @@
         }
     },
     "rs:rake_handle": {
+        "tradable": false,
         "cache": {
             "name": "Rake handle",
             "members": true,
@@ -6591,6 +6678,7 @@
         }
     },
     "rs:rake_head": {
+        "tradable": false,
         "cache": {
             "name": "Rake head",
             "members": true,
@@ -6605,6 +6693,7 @@
         }
     },
     "rs:whoopsie:5349": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -6724,6 +6813,7 @@
         }
     },
     "rs:oak_seedling": {
+        "tradable": false,
         "cache": {
             "name": "Oak seedling",
             "members": true,
@@ -6742,6 +6832,7 @@
         }
     },
     "rs:willow_seedling": {
+        "tradable": false,
         "cache": {
             "name": "Willow seedling",
             "members": true,
@@ -6760,6 +6851,7 @@
         }
     },
     "rs:maple_seedling": {
+        "tradable": false,
         "cache": {
             "name": "Maple seedling",
             "members": true,
@@ -6778,6 +6870,7 @@
         }
     },
     "rs:yew_seedling": {
+        "tradable": false,
         "cache": {
             "name": "Yew seedling",
             "members": true,
@@ -6796,6 +6889,7 @@
         }
     },
     "rs:magic_seedling": {
+        "tradable": false,
         "cache": {
             "name": "Magic seedling",
             "members": true,
@@ -6814,6 +6908,7 @@
         }
     },
     "rs:spirit_seedling": {
+        "tradable": false,
         "cache": {
             "name": "Spirit seedling",
             "members": true,
@@ -6832,6 +6927,7 @@
         }
     },
     "rs:oak_seedling:5364": {
+        "tradable": false,
         "cache": {
             "name": "Oak seedling",
             "members": true,
@@ -6850,6 +6946,7 @@
         }
     },
     "rs:willow_seedling:5365": {
+        "tradable": false,
         "cache": {
             "name": "Willow seedling",
             "members": true,
@@ -6868,6 +6965,7 @@
         }
     },
     "rs:maple_seedling:5366": {
+        "tradable": false,
         "cache": {
             "name": "Maple seedling",
             "members": true,
@@ -6886,6 +6984,7 @@
         }
     },
     "rs:yew_seedling:5367": {
+        "tradable": false,
         "cache": {
             "name": "Yew seedling",
             "members": true,
@@ -6904,6 +7003,7 @@
         }
     },
     "rs:magic_seedling:5368": {
+        "tradable": false,
         "cache": {
             "name": "Magic seedling",
             "members": true,
@@ -6922,6 +7022,7 @@
         }
     },
     "rs:spirit_seedling:5369": {
+        "tradable": false,
         "cache": {
             "name": "Spirit seedling",
             "members": true,
@@ -6940,6 +7041,7 @@
         }
     },
     "rs:oak_sapling": {
+        "tradable": true,
         "cache": {
             "name": "Oak sapling",
             "members": true,
@@ -6959,6 +7061,7 @@
         }
     },
     "rs:willow_sapling": {
+        "tradable": true,
         "cache": {
             "name": "Willow sapling",
             "members": true,
@@ -6978,6 +7081,7 @@
         }
     },
     "rs:maple_sapling": {
+        "tradable": true,
         "cache": {
             "name": "Maple sapling",
             "members": true,
@@ -6997,6 +7101,7 @@
         }
     },
     "rs:yew_sapling": {
+        "tradable": true,
         "cache": {
             "name": "Yew sapling",
             "members": true,
@@ -7016,6 +7121,7 @@
         }
     },
     "rs:magic_sapling": {
+        "tradable": true,
         "cache": {
             "name": "Magic sapling",
             "members": true,
@@ -7035,6 +7141,7 @@
         }
     },
     "rs:spirit_sapling": {
+        "tradable": false,
         "cache": {
             "name": "Spirit sapling",
             "members": true,
@@ -8299,6 +8406,7 @@
         }
     },
     "rs:apple_seedling": {
+        "tradable": false,
         "cache": {
             "name": "Apple seedling",
             "members": true,
@@ -8317,6 +8425,7 @@
         }
     },
     "rs:banana_seedling": {
+        "tradable": false,
         "cache": {
             "name": "Banana seedling",
             "members": true,
@@ -8335,6 +8444,7 @@
         }
     },
     "rs:orange_seedling": {
+        "tradable": false,
         "cache": {
             "name": "Orange seedling",
             "members": true,
@@ -8353,6 +8463,7 @@
         }
     },
     "rs:curry_seedling": {
+        "tradable": false,
         "cache": {
             "name": "Curry seedling",
             "members": true,
@@ -8371,6 +8482,7 @@
         }
     },
     "rs:pineapple_seedling": {
+        "tradable": false,
         "cache": {
             "name": "Pineapple seedling",
             "members": true,
@@ -8389,6 +8501,7 @@
         }
     },
     "rs:papaya_seedling": {
+        "tradable": false,
         "cache": {
             "name": "Papaya seedling",
             "members": true,
@@ -8407,6 +8520,7 @@
         }
     },
     "rs:palm_seedling": {
+        "tradable": false,
         "cache": {
             "name": "Palm seedling",
             "members": true,
@@ -8425,6 +8539,7 @@
         }
     },
     "rs:calquat_seedling": {
+        "tradable": false,
         "cache": {
             "name": "Calquat seedling",
             "members": true,
@@ -8443,6 +8558,7 @@
         }
     },
     "rs:apple_seedling:5488": {
+        "tradable": false,
         "cache": {
             "name": "Apple seedling",
             "members": true,
@@ -8461,6 +8577,7 @@
         }
     },
     "rs:banana_seedling:5489": {
+        "tradable": false,
         "cache": {
             "name": "Banana seedling",
             "members": true,
@@ -8479,6 +8596,7 @@
         }
     },
     "rs:orange_seedling:5490": {
+        "tradable": false,
         "cache": {
             "name": "Orange seedling",
             "members": true,
@@ -8497,6 +8615,7 @@
         }
     },
     "rs:curry_seedling:5491": {
+        "tradable": false,
         "cache": {
             "name": "Curry seedling",
             "members": true,
@@ -8515,6 +8634,7 @@
         }
     },
     "rs:pineapple_seedling:5492": {
+        "tradable": false,
         "cache": {
             "name": "Pineapple seedling",
             "members": true,
@@ -8533,6 +8653,7 @@
         }
     },
     "rs:papaya_seedling:5493": {
+        "tradable": false,
         "cache": {
             "name": "Papaya seedling",
             "members": true,
@@ -8551,6 +8672,7 @@
         }
     },
     "rs:palm_seedling:5494": {
+        "tradable": false,
         "cache": {
             "name": "Palm seedling",
             "members": true,
@@ -8569,6 +8691,7 @@
         }
     },
     "rs:calquat_seedling:5495": {
+        "tradable": false,
         "cache": {
             "name": "Calquat seedling",
             "members": true,
@@ -8587,6 +8710,7 @@
         }
     },
     "rs:apple_sapling": {
+        "tradable": true,
         "cache": {
             "name": "Apple sapling",
             "members": true,
@@ -8607,6 +8731,7 @@
         }
     },
     "rs:banana_sapling": {
+        "tradable": true,
         "cache": {
             "name": "Banana sapling",
             "members": true,
@@ -8627,6 +8752,7 @@
         }
     },
     "rs:orange_sapling": {
+        "tradable": true,
         "cache": {
             "name": "Orange sapling",
             "members": true,
@@ -8647,6 +8773,7 @@
         }
     },
     "rs:curry_sapling": {
+        "tradable": true,
         "cache": {
             "name": "Curry sapling",
             "members": true,
