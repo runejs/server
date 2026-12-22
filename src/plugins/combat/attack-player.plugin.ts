@@ -9,6 +9,7 @@ import { startCombat } from './core/combat-loop';
 import { combatStateOf, isDying } from './core/combat-state';
 import { canAttackPlayer, pvpStrategy } from './core/pvp';
 import { restoreSkull } from './core/skull';
+import { isWalkingOn } from './core/walking-on';
 
 /**
  * The Attack option on another player, which the client offers everywhere: a fight under the Wilderness rules.
@@ -27,6 +28,9 @@ const retaliate: combatHitActionHandler = ({ source, target }) => {
     const player = target as Player;
     const attacker = source as Player | null;
     if (!attacker || !player.settings.autoRetaliateEnabled || player.interaction.active || isDying(player) || isDying(attacker)) {
+        return;
+    }
+    if (isWalkingOn(player)) {
         return;
     }
     if (attackRefused(player, attacker, isAutocasting(player) ? 'magic' : 'other', true) || !canAttackPlayer(player, attacker)) {
