@@ -37,6 +37,8 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
         return;
     }
 
+    // UNVERIFIED (MT-2): the sale's faces are 2009scape's, or neutral where it has none, and the asking line is its own. A
+    // 2006-07 screenshot or a recording would settle them.
     let buying = false;
     let hood = false;
     const buy: DialogueTree = [

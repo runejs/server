@@ -1,71 +1,48 @@
-import type { NpcInteractionActionHook } from '@engine/action/pipe/npc-interaction.action';
-import { Emote, dialogue, execute, goto } from '@engine/world/actor/dialogue';
-import { Achievements, giveAchievement } from '@engine/world/actor/player/achievements';
-import { animationIds } from '@engine/world/config/animation-ids';
+import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { dialogue, execute } from '@engine/world/actor/dialogue';
+import { retreat } from '@plugins/combat/core/retreat';
+import { Mood } from '@plugins/quests/mesanim';
 
-const handler = async ({ player, npc }) => {
-    let sadEnding = false;
+/**
+ * Hans, the Duke's servant in the courtyard of Lumbridge Castle. The RuneScape Wiki of 13 Nov 2006 (revision 36976) has
+ * his greeting and his three choices word for word, and that he "backs away" with "Help! Help!" over his head; the
+ * answers and moods are Lost City 377's hans.rs2 (289's), which the OSRS wiki's Transcript:Hans (first revision,
+ * 3758274) shares. Not here: how long the player has been here (OSRS, 13 Nov 2014), OSRS's undated "Nothing." and its
+ * longer directions, and his treasure trail lines.
+ */
 
-    const dialogueParticipants = [player, { npc, key: 'hans' }];
+/** How far from his spawn he runs (hans in Lost City's NPC config: maxrange=50). */
+const MAX_RANGE = 50;
 
-    const dialogueTree = [
-        hans => [Emote.GENERIC, `Welcome to RuneJS!`],
-        (hans, tag_Hans_Question) => [
-            Emote.HAPPY,
-            `How do you feel about RuneJS so far?\n` + `Please take a moment to let us know what you think!`,
+const talk: npcInteractionActionHandler = async ({ player, npc }) => {
+    let threatened = false;
+    await dialogue(
+        [player, { npc, key: 'hans' }],
+        [
+            hans => [Mood.neutral, `Hello. What are you doing here?`],
+            options => [
+                `I'm looking for whoever is in charge of this place.`,
+                [
+                    player => [Mood.neutral, `I'm looking for whoever is in charge of this place.`],
+                    hans => [Mood.neutral, `Who, the Duke? He's in his study, on the first floor.`],
+                ],
+                `I have come to kill everyone in this castle!`,
+                [player => [Mood.angry, `I have come to kill everyone in this castle!`], execute(() => (threatened = true))],
+                `I don't know. I'm lost. Where am I?`,
+                [player => [Mood.confused, `I don't know. I'm lost. Where am I?`], hans => [Mood.neutral, `You are in Lumbridge Castle.`]],
+            ],
         ],
-        options => [
-            `Love it!`,
-            [
-                player => [Emote.HAPPY, `Loving it so far, thanks for asking!`],
-                hans => [Emote.HAPPY, `You're very welcome! Glad to hear it.`],
-            ],
-            `Kind of cool.`,
-            [
-                player => [Emote.GENERIC, `It's kind of cool, I guess. Bit of a weird gimmick.`],
-                hans => [Emote.HAPPY, `Please let us know if you have any suggestions.`],
-            ],
-            `Not my cup of tea, honestly.`,
-            [player => [Emote.SKEPTICAL, `Not really my cup of tea, but keep at it.`], hans => [Emote.GENERIC, `Thanks for the support!`]],
-            `It's literally the worst.`,
-            [
-                player => [Emote.ANGRY, `Literally the worst thing I've ever seen. You disgust me on a personal level.`],
-                hans => [Emote.SAD, `I-is that so?... Well I'm... I'm sorry to hear that.`],
-                execute(() => (sadEnding = true)),
-            ],
-            `What?`,
-            [player => [Emote.DROWZY, `What?...`], goto('tag_Hans_Question')],
-        ],
-    ];
-
-    const dialogueSuccessful = await dialogue(dialogueParticipants, dialogueTree);
-
-    npc.clearFaceActor();
-    player.clearFaceActor();
-
-    if (dialogueSuccessful) {
-        if (sadEnding) {
-            // @todo These appear to be broken, debug
-            // npc.playAnimation(animationIds.cry);
-            // npc.say(`Jerk!`);
-            player.sendMessage(`Hans wanders off rather dejectedly.`);
-        } else {
-            player.sendMessage(`Hans wanders off aimlessly through the courtyard.`);
-        }
-
-        giveAchievement(Achievements.WELCOME, player);
+    );
+    if (threatened) {
+        // He backs away: his face stays on the player until he has got away
+        npc.face(player, false, false, false);
+        void retreat(npc, player, MAX_RANGE).then(() => npc.clearFaceActor());
+        await player.delayManager.scriptDelay(0);
+        npc.say('Help! Help!');
     }
 };
 
 export default {
     pluginId: 'rs:hans',
-    hooks: [
-        {
-            type: 'npc_interaction',
-            npcs: 'rs:hans',
-            options: 'talk-to',
-            walkTo: true,
-            handler,
-        } as NpcInteractionActionHook,
-    ],
+    hooks: [{ type: 'npc_interaction', npcs: 'rs:hans', options: 'talk-to', walkTo: true, handler: talk }],
 };
