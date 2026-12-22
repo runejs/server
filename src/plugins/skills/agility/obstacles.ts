@@ -1,5 +1,6 @@
 import { randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
+import type { HoldOptions } from '@engine/world/actor/player/lock';
 import type { Player } from '@engine/world/actor/player/player';
 import { scriptedStance } from '@engine/world/actor/player/sync/stance';
 import { Position } from '@engine/world/position';
@@ -72,8 +73,8 @@ export const fallDamage = (player: Player, share: number): number => Math.floor(
  * Runs an obstacle with the player held: they cannot walk off, click or log out until it is over, though the
  * obstacle moves them. Gives up quietly when the player leaves the world mid-obstacle.
  */
-export const onObstacle = async (player: Player, obstacle: () => Promise<void>): Promise<void> => {
-    const hold = player.lock.hold('cutscene');
+export const onObstacle = async (player: Player, obstacle: () => Promise<void>, options: HoldOptions = {}): Promise<void> => {
+    const hold = player.lock.hold('cutscene', options);
     try {
         await obstacle();
     } finally {
