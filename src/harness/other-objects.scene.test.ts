@@ -148,7 +148,7 @@ describe('objects one of a kind', () => {
 
     it("sells rotten tomatoes from the crates: the Veg Stall's by Varrock's pillory, Fadli's at the Duel Arena", async () => {
         await clickObject(player, time, 6839, 'Buy', 4);
-        expect(await shopTitle()).toContain("Pelters' Veg Stall");
+        expect(await shopTitle()).toContain("Pelter's Veg Stall");
         self().interfaceState.closeAllSlots();
         await standAt(3382, 3267);
         await clickObject(player, time, 3195, 'Buy', 4);
