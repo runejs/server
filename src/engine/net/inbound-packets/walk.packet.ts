@@ -1,5 +1,4 @@
 import type { PacketData } from '@engine/net/inbound-packet-handler';
-import { HELD_MESSAGE } from '@engine/world/actor/interaction';
 import type { Player } from '@engine/world/actor/player/player';
 
 const walkPacket = (player: Player, packet: PacketData) => {
@@ -10,9 +9,9 @@ const walkPacket = (player: Player, packet: PacketData) => {
         size -= 14;
     }
 
-    // Held by a binding spell: the game says so on every attempt
+    // Held by a binding spell or the like: the game says so on every attempt
     if (player.isFrozen()) {
-        player.sendMessage(HELD_MESSAGE);
+        player.sendMessage(player.frozenLine);
         return;
     }
     // Check if player can move and isn't delayed

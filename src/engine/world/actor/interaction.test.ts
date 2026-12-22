@@ -375,10 +375,11 @@ describe('an interaction', () => {
     });
 
     describe('of a player held where they stand', () => {
-        const HELD = 'A magical force stops you from moving.';
+        const HELD = "You're frozen and can't move!";
 
         beforeEach(() => {
             harness.isFrozen.mockReturnValue(true);
+            Object.assign(harness.actor, { frozenLine: HELD });
         });
 
         it.each(['route', 'direct'] as const)('should end on the spot, saying why, with someone out of reach (%s)', async pursuit => {

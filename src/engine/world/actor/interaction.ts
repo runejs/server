@@ -110,9 +110,6 @@ type ActiveInteraction = InteractionRequest & {
     pursuit: 'route' | 'direct' | 'follow';
 };
 
-/** What a player held by a binding spell is told on every attempt to move. */
-export const HELD_MESSAGE = 'A magical force stops you from moving.';
-
 /**
  * How far a route to an object may stray from the player, each way: rsmod's pathfinder, which 2004Scape's engine
  * routes with, searches a 128-tile square around the player, and the client a 104-tile scene. The Magic Guild's door
@@ -450,7 +447,7 @@ export class Interaction {
         if (!isPlayer(this.actor) || !this.actor.isFrozen() || !this.actor.walkingQueue.moving()) {
             return;
         }
-        this.actor.sendMessage(HELD_MESSAGE);
+        this.actor.sendMessage(this.actor.frozenLine);
         this.actor.walkingQueue.clear();
         if (current.pursuit === 'follow') {
             this.cancel();
