@@ -3,6 +3,7 @@ import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Item } from '@engine/world/items/item';
 import { ItemContainer } from '@engine/world/items/item-container';
+import { inWilderness } from '@plugins/combat/core/areas';
 import type { Subscription } from 'rxjs';
 import { type Offer, inventoryLessOffer, offerItems, offerLess, offerMore, offerStillHeld, settle } from './trade-offer';
 
@@ -184,10 +185,15 @@ const open = (first: Player, second: Player): void => {
 /** "Trade with" another player, or accepting their request from the chatbox: the same packet. */
 export const requestTrade = (player: Player, other: Player): void => {
     if (busy(other)) {
-        player.sendMessage(`${other.displayName} is busy at the moment.`);
+        // On film: video 6ot_WXoGYl8, 5 November 2006, at 2:43; Lost City and OSRS name the other player
+        player.sendMessage('Other player is busy at the moment.');
         return;
     }
     player.sendMessage('Sending trade offer...');
+    // On film: video vS_kBeGudFY, 9 May 2006, at 0:05. Either of the two being there is enough (Lost City's trade.rs2)
+    if (inWilderness(player.position) || inWilderness(other.position)) {
+        player.sendMessage('Trading in the Wilderness is dangerous - you might get killed!');
+    }
     if (requests.get(other) === player) {
         open(other, player);
         return;

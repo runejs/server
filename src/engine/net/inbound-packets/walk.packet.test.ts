@@ -13,6 +13,7 @@ const [GROUND, MINIMAP, WITH_A_CLICK_ON_A_THING] = [73, 236, 89];
 /** A player with the engine's own clock, delays and freeze. */
 const createWalker = () => {
     const sendMessage = jest.fn();
+    const walkTrigger = jest.fn();
     const add = jest.fn();
     const { interrupted$ } = createMockActor('player').actor;
     const player = Object.assign(Object.create(Player.prototype), {
@@ -22,6 +23,7 @@ const createWalker = () => {
         walkingQueue: { clear: jest.fn(), add, valid: false },
         interrupt: jest.fn(),
         sendMessage,
+        walkTrigger,
     }) as Player;
     Object.assign(player, { tickQueue: new TickQueue(player), delayManager: new DelayManager(player) });
     /** A world tick, with something done in the player's turn. */
@@ -39,7 +41,7 @@ const createWalker = () => {
         walkPackets.find(each => each.opcode === opcode)!.handler(player, packet);
         return add.mock.calls.length > 0;
     };
-    return { player, sendMessage, tick, click };
+    return { player, sendMessage, walkTrigger, tick, click };
 };
 
 describe('a walk asked for while held', () => {
@@ -68,7 +70,9 @@ describe('a walk asked for while held', () => {
 
     it('is refused by a stun until the tick it ends in, and taken in that one', async () => {
         expect(await held(() => void walker.player.delayManager.applyStun(3), 4)).toEqual([false, false, true, true]);
-        expect(walker.sendMessage.mock.calls).toEqual([["You're stunned!"], ["You're stunned!"]]);
+        // Content's to say, as often as it is asked to
+        expect(walker.walkTrigger).toHaveBeenCalledTimes(2);
+        expect(walker.sendMessage).not.toHaveBeenCalled();
     });
 
     it("is refused by a script's delay in the tick it ends in too: the game takes input before it lifts one", async () => {

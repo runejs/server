@@ -1,5 +1,5 @@
 {
-    "___source": "Lost City 377's shopkeepers (npc params owned_shop, shop_*_multiplier, shop_delta, shop_title) and its generalshop.rs2's general store keepers and assistants, by id; the shops are data/config/shops/lost-city-377.json. Shopkeepers with a trade hook of their own elsewhere are left out. rs:varrock_shop_keeper and rs:lumbridge_shop_keeper are our own keys for those towns' keepers (as rs:shop_keeper); each keeps their town's store.",
+    "___source": "Lost City 377's shopkeepers (npc params owned_shop, shop_*_multiplier, shop_delta, shop_title) and its generalshop.rs2's general store keepers and assistants, by id; the shops are data/config/shops/lost-city-377.json. Shopkeepers with a trade hook of their own elsewhere are left out.",
     "keepers": {
         "rs:nulodion": "rs:shop/mcannonshop",
         "rs:magic_store_owner": "rs:shop/magicguildshop",
@@ -7,7 +7,6 @@
         "rs:obli": "rs:shop/shilojunglestore",
         "rs:fernahei": "rs:shop/shilofishingshop",
         "rs:shop_keeper": "rs:shop/generalshop1",
-        "rs:lumbridge_shop_keeper": "rs:shop/generalshop1",
         "rs:varrock_shop_assistant": "rs:shop/generalshop1",
         "rs:shop_keeper:522": "rs:shop/generalshop2",
         "rs:shop_assistant": "rs:shop/generalshop2",
@@ -190,10 +189,7 @@
         "rs:richard:2306": "rs:shop/farming_shop_3",
         "rs:alice": "rs:shop/farming_shop_4",
         "rs:tzhaar_hur_tel": "rs:shop/tzhaar_shop_equipment",
-        "rs:tzhaar_hur_lek": "rs:shop/tzhaar_shop_oreandgem",
-        "rs:varrock_shop_keeper": "rs:shop/generalshop2",
-        "rs:ardougne_baker:0": "rs:shop/bakery",
-        "rs:ardougne_baker:1": "rs:shop/bakery"
+        "rs:tzhaar_hur_lek": "rs:shop/tzhaar_shop_oreandgem"
     },
     "byTalk": {
         "rs:ali_morrisane": "rs:shop/feud_morrisanes",
@@ -203,10 +199,8 @@
         "___source": "Shops opened by talk alone: their keepers have no Trade option in the cache."
     },
     "stallOwners": {
-        "___source": "Lost City 377's opnpc3 on the Ardougne market's owners (baker.rs2, silver_merchant.rs2, gem_merchant.rs2, fur_trader.rs2, spice_seller.rs2): a player the owner remembers robbing their stall gets stall_owner_alert_guards instead of the shop. Each Trade NPC by its key, to its owner's key in thieving.json (the bakers spawn as rs:ardougne_baker:0/1, rs:baker there). Olivia of Draynor likewise (the OSRS wiki's Olivia).",
+        "___source": "Lost City 377's opnpc3 on the Ardougne market's owners (baker.rs2, silver_merchant.rs2, gem_merchant.rs2, fur_trader.rs2, spice_seller.rs2): a player the owner remembers robbing their stall gets stall_owner_alert_guards instead of the shop. Each Trade NPC by its key, to its owner's key in thieving.json. Olivia of Draynor likewise (the OSRS wiki's Olivia).",
         "rs:baker": "rs:baker",
-        "rs:ardougne_baker:0": "rs:baker",
-        "rs:ardougne_baker:1": "rs:baker",
         "rs:fortunato": "rs:fortunato",
         "rs:fish_monger": "rs:fish_monger",
         "rs:fur_trader:1316": "rs:fur_trader:1316",
@@ -279,7 +273,6 @@
     "generalStoreTalk": {
         "happy": [
             "rs:shop_keeper",
-            "rs:lumbridge_shop_keeper",
             "rs:varrock_shop_assistant",
             "rs:shop_keeper:522",
             "rs:shop_assistant",
@@ -294,8 +287,7 @@
             "rs:shop_keeper:532",
             "rs:shop_assistant:533",
             "rs:fairy_shop_keeper",
-            "rs:fairy_shop_assistant",
-            "rs:varrock_shop_keeper"
+            "rs:fairy_shop_assistant"
         ]
     }
 }

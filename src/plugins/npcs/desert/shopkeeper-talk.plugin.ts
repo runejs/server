@@ -9,7 +9,7 @@ import { shopkeeperTalk } from '../shops/shopkeeper-talk-to';
  * January 2007) open their shops by talk alone. What belongs to The Feud and Spirits of the Elid is left out: neither is
  * built.
  *
- * UNVERIFIED (MF-61): the moods are ours; the transcripts give none. Recordings of them would settle them.
+ * UNVERIFIED (MF-61): the moods are ours, but for the Bedabin Nomad's; the transcripts give none. Recordings of them would settle them.
  */
 
 // Transcript:Kazemde (rev 14295745)
@@ -113,9 +113,40 @@ const aliTheBarman = (shop: DialogueTree): DialogueTree => [
     ],
 ];
 
+// Lost City 377's bedabin_nomad.rs2, its moods too, and Transcript:Bedabin Nomad. Its question about a tenti pineapple comes
+// with The Tourist Trap, which is not built
+const bedabinNomad = (shop: DialogueTree): DialogueTree => [
+    keeper => [Mood.neutral, `Hello Effendi! How can I help you?`],
+    (options, tag_menu) => [
+        `What is this place?`,
+        [
+            player => [Mood.neutral, `What is this place?`],
+            keeper => [
+                Mood.neutral,
+                `This is the camp of the Bedabin. Talk to our leader, Al Shabim, he'll be happy to chat. We can sell you very reasonably priced water...`,
+            ],
+            goto('tag_menu'),
+        ],
+        `Where is the Shantay Pass?`,
+        [
+            player => [Mood.neutral, `Where is the Shantay Pass?`],
+            keeper => [
+                Mood.neutral,
+                `It is North East of here effendi, across the trackless desert. It will be a thirsty trip, can I interest you in a drink?`,
+            ],
+            goto('tag_menu'),
+        ],
+        `What do you have to sell?`,
+        [...shop],
+        `Okay, thanks`,
+        [player => [Mood.neutral, `Okay, thanks`]],
+    ],
+];
+
 export default {
     pluginId: 'rs:desert_shopkeeper_talk',
     hooks: [
+        shopkeeperTalk('rs:bedabin_nomad', bedabinNomad),
         shopkeeperTalk('rs:kazemde', kazemde),
         shopkeeperTalk('rs:rokuh', rokuh),
         shopkeeperTalk('rs:seddu', seddu),

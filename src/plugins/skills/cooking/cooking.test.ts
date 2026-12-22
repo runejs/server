@@ -64,6 +64,12 @@ describe('cooking', () => {
             burnt: 'You accidentally burn the trout.',
         });
         expect(cookingLines(food('rs:raw_tuna'), 'fire', 'Tuna').cooked).toBe('You manage to cook a tuna.');
+        // On film, 18 July 2006; a burnt one has the common line
+        expect(cookingLines(food('rs:raw_lobster'), 'fire', 'Lobster')).toEqual({
+            cooking: null,
+            cooked: 'You roast a lobster.',
+            burnt: 'You accidentally burn the lobster.',
+        });
         expect(cookingLines(food('rs:raw_beef'), 'range', 'Cooked meat').cooked).toBe('You cook a piece of beef.');
         expect(cookingLines(food('rs:cooked_meat'), 'fire', 'Burnt meat').cooked).toBe('You deliberately burn the nicely cooked meat.');
         expect(cookingLines(food('rs:uncooked_berry_pie'), 'range', 'Redberry pie').cooked).toBe(

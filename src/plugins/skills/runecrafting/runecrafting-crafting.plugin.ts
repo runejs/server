@@ -24,8 +24,11 @@ import { logger } from '@runejs/common';
 const CRAFT_ANIMATION = 791; // human_runecraft
 const CRAFT_GRAPHIC = { id: 186, height: 92, delay: 0 }; // runecrafting
 const CRAFT_SOUND = 2710; // bind_runes
-// The recorded wording ("into runes.", not the rune's name), sent with every craft
-const CRAFT_MESSAGE = "You bind the temple's power into runes.";
+/**
+ * On film for nature and law runes: "You bind the temple's power into Nature Runes." (videos Zv7Wh3TIDOc, 22 October 2006, at
+ * 1:25, and iGeSi69jCvI, 9 June 2006, at 2:53). Lost City 377 names every rune the same way; OSRS's plain "into runes." is later.
+ */
+const craftMessage = (runeName: string): string => `You bind the temple's power into ${runeName.replace(/ rune$/i, ' Runes')}.`;
 
 /**
  * The essence a craft uses: an altar that takes rune essence uses it when the player has any, else pure essence;
@@ -85,12 +88,13 @@ const craftRune = (player: Player, objectId: number): void => {
     player.playSound(CRAFT_SOUND);
     player.inventory.findAll(essence.id).forEach(index => player.inventory.remove(index));
     player.skills.addExp(Skill.RUNECRAFTING, rune.xp * essence.count);
-    player.sendMessage(CRAFT_MESSAGE);
+    player.sendMessage(craftMessage(runeDetails.name));
     player.inventory.add({ itemId: rune.id, amount: runeMultiplier(rune.id, level) * essence.count });
     player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
 };
 
-const craftRuneAtAltar: objectInteractionActionHandler = ({ player, object }: ObjectInteractionAction) => craftRune(player, object.objectId);
+const craftRuneAtAltar: objectInteractionActionHandler = ({ player, object }: ObjectInteractionAction) =>
+    craftRune(player, object.objectId);
 
 /**
  * The combination rune an altar binds from what is used on it: the other element's rune or talisman (OSRS wiki:

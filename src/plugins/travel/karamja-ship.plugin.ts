@@ -7,7 +7,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { isBoundForCrandor, paysFareToKaramja, worksAtThePlantation } from '@plugins/quests/f2p-quest-states';
 import { coinsHeld, payCoins, takeItems } from './fare';
-import { type Gangplank, TO_ARDOUGNE, TO_KARAMJA, TO_PORT_SARIM, type Voyage, gangplankHooks, setSail } from './ship';
+import { type Gangplank, TO_ARDOUGNE, TO_BRIMHAVEN, TO_KARAMJA, TO_PORT_SARIM, type Voyage, gangplankHooks, setSail } from './ship';
 
 /**
  * The ship between Port Sarim and Musa Point on Karamja, as 2004Scape has it: Port Sarim's sailors take 30 coins for
@@ -31,7 +31,10 @@ const SHOCK = Emote.SHOCKED;
 const SHIFTY = Emote.SKEPTICAL;
 const BORED = Emote.VERY_SAD;
 
-const SAILORS = ['rs:captain_tobias', 'rs:seaman_lorris', 'rs:seaman_thresnor'];
+const PORT_SARIMS = ['rs:captain_tobias', 'rs:seaman_lorris', 'rs:seaman_thresnor'];
+/** At Ardougne, who says what the sailors say, of Brimhaven (Lost City 377's captain_barnaby.rs2). */
+const CAPTAIN_BARNABY = ['rs:captain_barnaby', 'rs:captain_barnaby:4974'];
+const SAILORS = [...PORT_SARIMS, ...CAPTAIN_BARNABY];
 const CUSTOMS_OFFICER = 'rs:customs_officer';
 
 /** Short of the fare, in the OSRS wiki's words (Lost City's add "actually"; the wiki ranks first). */
@@ -56,6 +59,9 @@ const payFare = async (player: Player, paid?: string): Promise<boolean> => {
  */
 const officersVoyage = (officer: Npc): Voyage => (officer.position.x < 2815 ? TO_ARDOUGNE : TO_PORT_SARIM);
 
+/** Where a sailor's ship sails: Captain Barnaby's from Ardougne (west of x 2815) to Brimhaven. */
+const sailorsVoyage = (sailor: Npc): Voyage => (sailor.position.x < 2815 ? TO_BRIMHAVEN : TO_KARAMJA);
+
 /** The officer's boarding: one line, "You pay 30 coins and board the ship." (Lost City 377's $sail_msg, and the wiki). */
 const OFFICER_PAID = 'You pay 30 coins and board the ship.';
 
@@ -68,7 +74,8 @@ const sail = (player: Player, voyage: Voyage): Promise<void> => setSail(player, 
  */
 // UNVERIFIED (CW-10): three things here have no source: that before the quest the option is the talk (2009scape refuses
 // instead), that a sailor's Pay-fare short of the fare is answered as his talk is, and that the officer does not search for
-// rum (the recorded player carried none). A 2006-07 video of each would settle it.
+// rum (the recorded player carried none). Nor has Captain Barnaby's Pay-fare, taken to be as the sailors'. A 2006-07 video of
+// each would settle it.
 const payFareTo =
     (voyage: (npc: Npc) => Voyage, talk: npcInteractionActionHandler, officer: boolean): npcInteractionActionHandler =>
     async details => {
@@ -104,7 +111,7 @@ const talkToSailor: npcInteractionActionHandler = async ({ player, npc }) => {
     const finished = await dialogue(
         [player, { npc, key: 'sailor' }],
         [
-            sailor => [QUIZ, 'Do you want to go on a trip to Karamja?'],
+            sailor => [QUIZ, `Do you want to go on a trip to ${sailorsVoyage(npc).place}?`],
             sailor => [NEUTRAL, 'The trip will cost you 30 coins.'],
             options => [
                 ...toCrandor,
@@ -118,7 +125,7 @@ const talkToSailor: npcInteractionActionHandler = async ({ player, npc }) => {
     // UNVERIFIED (SA-3): two lines, as Lost City 377 has them; the recorded Pay-fare says it in one. A video of 2005-07 of
     // the talk's end would settle it
     if (finished && going && (await payFare(player, 'You pay the 30 coins...'))) {
-        await sail(player, TO_KARAMJA);
+        await sail(player, sailorsVoyage(npc));
     }
 };
 
@@ -274,7 +281,7 @@ export default {
             npcs: SAILORS,
             options: 'pay-fare',
             walkTo: true,
-            handler: payFareTo(() => TO_KARAMJA, talkToSailor, false),
+            handler: payFareTo(sailorsVoyage, talkToSailor, false),
         },
         {
             type: 'npc_interaction',

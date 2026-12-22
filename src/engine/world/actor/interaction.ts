@@ -451,12 +451,17 @@ export class Interaction {
     // UNVERIFIED (CW-53): once free, a player whose fight is still out of reach walks to it by themselves, as Lost City 377 has
     // it (p_aprange keeps the target). No recording shows one: a player free with their target still away, and no other click.
     private stopIfHeld(current: ActiveInteraction): void {
-        const line = isPlayer(this.actor) ? this.actor.heldLine : null;
-        if (!isPlayer(this.actor) || line === null || !this.actor.walkingQueue.moving()) {
+        const frozen = this.actor.isFrozen();
+        if (!isPlayer(this.actor) || !this.actor.walkingQueue.moving() || (!frozen && !this.actor.delayManager.holdsFeet())) {
             return;
         }
         this.actor.walkingQueue.clear();
-        this.actor.sendMessage(line);
+        if (frozen) {
+            this.actor.sendMessage(this.actor.frozenLine);
+        } else {
+            // A stun's last tick, in which the hands are free and the feet are not
+            this.actor.walkTrigger?.();
+        }
         if (current.pursuit === 'follow') {
             this.cancel();
         } else if (!current.repeat) {

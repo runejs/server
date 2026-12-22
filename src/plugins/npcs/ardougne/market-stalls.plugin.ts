@@ -113,7 +113,7 @@ const hook = (npcs: string | string[], stall: Stall) => ({
 export default {
     pluginId: 'rs:ardougne_market_stalls',
     hooks: [
-        hook(['rs:ardougne_baker:0', 'rs:ardougne_baker:1', 'rs:baker'], STALLS.baker),
+        hook('rs:baker', STALLS.baker),
         hook('rs:fur_trader', STALLS.fur),
         hook('rs:gem_merchant', STALLS.gem),
         hook('rs:silver_merchant', STALLS.silver),

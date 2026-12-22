@@ -11,7 +11,18 @@ import { Position } from '@engine/world/position';
 import { statRandom } from '@engine/world/skill-util/stat-random';
 import { hitpointsOf } from '@plugins/combat/core/combat-state';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
-import { type Pocket, Seq, ThievingSound, fightingTooLately, isStunned, mesbox, pickpocketSucceeds, stun, thievingLevel } from './thieving';
+import {
+    type Pocket,
+    Seq,
+    ThievingSound,
+    fightingTooLately,
+    hold,
+    isStunned,
+    mesbox,
+    pickpocketSucceeds,
+    stun,
+    thievingLevel,
+} from './thieving';
 
 /**
  * The H.A.M. members' pockets, and what becomes of a thief who is caught too often: beaten unconscious and thrown out of the
@@ -116,10 +127,6 @@ const UNCONSCIOUS = 837;
 /** The blows a thief has had since they came into the camp, those Agility took the edge off left out. */
 const blows = new WeakMap<Player, number>();
 
-const wait = async (player: Player, ticks: number): Promise<void> => {
-    await player.tickQueue.requestTicks({ ticks });
-};
-
 const find = (): Find => {
     let roll = (randomBetween(0, 99_999) / 100_000) * OUT_OF;
     return FINDS.find(({ weight }) => (roll -= weight) < 0) ?? FINDS[0];
@@ -138,7 +145,7 @@ const rob = (player: Player, { pocket, xp }: Pocket): void => {
 
 /** From being beaten unconscious to waking up somewhere else, on the world's clock: the thief can do nothing about it. */
 const throwOut = async (player: Player): Promise<void> => {
-    const hold = player.lock.hold('cutscene');
+    const lock = player.lock.hold('cutscene');
     blows.delete(player);
     player.sendMessage("You're beaten unconscious and bundled out of the HAM Camp.");
     try {
@@ -154,7 +161,7 @@ const throwOut = async (player: Player): Promise<void> => {
         mesbox(player, 'You slowly wake up in an unknown place.');
     } finally {
         setDarkness(player, 0);
-        hold.release();
+        lock.release();
     }
 };
 
@@ -162,22 +169,10 @@ const caught = async ({ player, npc }: NpcInteractionAction, pocket: Pocket): Pr
     const avoided = statRandom(player.skills.getLevel('agility'), ...AVOIDS);
     npc.say(CAUGHT[randomBetween(0, CAUGHT.length - 1)]);
     npc.face(player, false);
-    let landed = false;
-    await stun(
-        player,
-        npc,
-        pocket,
-        async ticks => {
-            await wait(player, ticks);
-            if (!landed) {
-                landed = true;
-                player.sendMessage(
-                    avoided ? 'Your agility helps you partially avoid the blow.' : 'You feel slightly concussed from the blow.',
-                );
-            }
-        },
-        { quiet: true },
-    );
+    await stun(player, npc, pocket, {
+        quiet: true,
+        blow: avoided ? 'Your agility helps you partially avoid the blow.' : 'You feel slightly concussed from the blow.',
+    });
     if (avoided || hitpointsOf(player) <= 0) {
         return;
     }
@@ -205,7 +200,7 @@ const pickpocket = async (action: NpcInteractionAction): Promise<void> => {
     }
     player.sendMessage(`You attempt to pick the ${pocket.pocket}.`);
     try {
-        await wait(player, 1);
+        await hold(player, 1);
         if (pickpocketSucceeds(player, pocket)) {
             rob(player, pocket);
         } else {
