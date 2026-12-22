@@ -410,6 +410,17 @@ describe('Demon Slayer', () => {
         expect(summoning.join(' ')).toContain('Arise, O mighty Delrith!');
         expect(summoning.join(' ')).toContain('Not Silverlight! Delrith is not ready yet!');
 
+        // Out of the circle and in again: the fight as it was left, and no second summoning
+        expect(await player.look(0)).toMatchObject({ interfaces: { chatbox: null } });
+        await goTo(NORTH_OF_THE_CIRCLE);
+        expect(server().instance.instanceId).toBe(scene.world.globalInstance.instanceId);
+        await player.walkTo(3229, 3372);
+        for (let tick = 0; tick < 12 && !inFight('rs:delrith'); tick++) {
+            await time.advance(1);
+        }
+        expect(inFight('rs:delrith')).toBeDefined();
+        expect((await player.look(0)).interfaces.chatbox).toBeNull();
+
         for (const npc of scene.world.npcList) {
             if (npc && npc.key === 'rs:dark_wizard:4658' && npc.instanceId === server().instance.instanceId) {
                 npc.despawn();
@@ -423,9 +434,12 @@ describe('Demon Slayer', () => {
         await readThrough(() => quest().complete, said, 60);
         await time.advance(2);
         expect(said.join(' ')).toContain('Delrith is sucked into the vortex...');
-        expect((await player.look(1)).chat.map(line => line.text)).toContain(
-            'You scurry away from the enraged dark wizards having defeated the demon.',
-        );
+        // The words in the player's own chat, and the quest's end straight after the last (film of 25 December 2006)
+        const lines = (await player.look(1)).chat.map(line => line.text);
+        const last = lines.indexOf(`${incantationOf(server())[4]}!`);
+        expect(last).toBeGreaterThan(-1);
+        expect(lines).toContain('Congratulations! Quest complete!');
+        expect(lines.some(line => line.startsWith('You scurry away'))).toBe(false);
         expect(quest()).toMatchObject({ progress: 'complete', complete: true });
         expect(server().getQuestPoints()).toBe(3);
         expect(server().instance.instanceId).toBe(scene.world.globalInstance.instanceId);

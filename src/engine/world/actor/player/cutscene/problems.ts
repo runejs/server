@@ -215,7 +215,7 @@ export const cutsceneProblems = (cutscene: Cutscene): string[] => {
                 if (step.ticks !== undefined && step.ticks < needs) {
                     problem(`${where}.ticks`, `${tiles} tiles take ${needs} ticks ${step.run ? 'running' : 'walking'}, not ${step.ticks}`);
                 }
-                if (step.at + (step.ticks ?? needs) > length) {
+                if (!step.cutShort && step.at + (step.ticks ?? needs) > length) {
                     problem(where, `the ${step.run ? 'run' : 'walk'} is still going when the cutscene ends on tick ${length}`);
                 }
             }
