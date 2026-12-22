@@ -91,6 +91,15 @@ export const flightCycles = (profile: ProjectileProfile, distance: number): numb
 export const flightTicks = (cycles: number): number => Math.floor(cycles / CYCLES_PER_TICK);
 
 /**
+ * The tick a player's arrow, bolt or thrown weapon lands: a tick after its flight's whole ticks, OSRS's processing tick,
+ * as a player's spell does. Recorded (plans/server/review/combat-hits.md HQ-5/HQ-6, 226 + 240 shots): arrows and bolts
+ * at +(2 + ⌊(3 + d) / 6⌋), thrown weapons at +(2 + ⌊d / 6⌋), which the flights here give with the extra tick.
+ */
+export const PLAYER_RANGED_EXTRA_TICKS = 1;
+export const playerShotTicks = (profile: ProjectileProfile, distance: number): number =>
+    flightTicks(flightCycles(profile, distance)) + PLAYER_RANGED_EXTRA_TICKS;
+
+/**
  * Shows every player in view a projectile flying from the attacker's origin to the target as the profile says,
  * locked on to the target so the client follows it if it moves. Returns the cycles until it lands, which the impact
  * graphic waits for and the hit's delay is counted from.

@@ -1,13 +1,19 @@
-import { ARROW, SPELL, THROWN, flightCycles, flightTicks, spellProfile } from './projectiles';
+import { ARROW, SPELL, THROWN, flightCycles, flightTicks, playerShotTicks, spellProfile } from './projectiles';
 
 /**
  * Projectile flights, as 2004scape's procs time them: delay, length and a step a tile, in 20 ms cycles; a hit lands in
  * the flight's whole ticks.
  */
 describe('a projectile flight', () => {
-    it("times an arrow's hit as the old ranged formula did, at every distance in range", () => {
+    it("flies an arrow its flight's whole ticks, as the old ranged formula timed it, at every distance in range", () => {
         const ticks = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(distance => flightTicks(flightCycles(ARROW, distance)));
         expect(ticks).toEqual([1, 1, 2, 2, 2, 2, 2, 2, 3, 3]);
+    });
+
+    it("lands a player's arrow at +(2 + ⌊(3 + d) / 6⌋) and a thrown weapon at +(2 + ⌊d / 6⌋), as recorded", () => {
+        const distances = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+        expect(distances.map(d => playerShotTicks(ARROW, d))).toEqual(distances.map(d => 2 + Math.floor((3 + d) / 6)));
+        expect([1, 2, 3, 4, 5].map(d => playerShotTicks(THROWN, d))).toEqual([1, 2, 3, 4, 5].map(d => 2 + Math.floor(d / 6)));
     });
 
     it('lands a thrown weapon sooner than an arrow at three to five tiles', () => {

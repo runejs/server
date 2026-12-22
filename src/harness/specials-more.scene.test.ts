@@ -161,7 +161,9 @@ describe('the magic bows', () => {
         expect(swing.observations.some(observation => observation.type === 'self.animation' && observation.id === SNAPSHOT_ANIMATION)).toBe(
             true,
         );
-        const after = (await time.advance(3)).observations;
+        // Both arrows land three tiles off at +3 (a shot's processing tick); the goblin shows the second a tick later, one
+        // hit a tick on an NPC as ours draws them (plans/server/review/combat-hits.md row 5)
+        const after = (await time.advance(4)).observations;
         const hits = [...swing.observations, ...after].filter(observation => observation.type === 'npc.hit');
         expect(hits.length).toBeGreaterThanOrEqual(2);
         expect((await player.varp(300)).value).toBe(450);

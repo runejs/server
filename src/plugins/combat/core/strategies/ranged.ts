@@ -6,7 +6,7 @@ import { ammunitionFor, dropSpentAmmunition, projectileOf, spendAmmunition } fro
 import { attackAnimationFor, selectedStyle } from '../attack-styles';
 import { queueHit, showBlock } from '../hits';
 import { RANGED_POISON_CHANCE, RANGED_POISON_PENALTY, venomOf } from '../poison';
-import { ARROW, THROWN, fireProjectile, flightCycles, flightTicks } from '../projectiles';
+import { ARROW, THROWN, fireProjectile, playerShotTicks } from '../projectiles';
 import { distanceToFootprint, withinReach } from '../reach';
 import { type MeleeRoll, playerRangedRoll, resolveSwing } from '../rolls';
 import { npcSoundsOf, playFightSound, swingSoundOf } from '../sounds';
@@ -53,7 +53,7 @@ export const shoot = async (attacker: Player, target: Actor, options: ShotOption
     const projectile = projectileOf(ammunition);
     const distance = distanceToFootprint(attacker, target);
     const profile = isThrownWeapon(weapon) ? THROWN : ARROW;
-    const delay = flightTicks(flightCycles(profile, distance));
+    const delay = playerShotTicks(profile, distance);
 
     attacker.playAnimation(options.animation ?? attackAnimationFor(attacker, style));
     playFightSound([attacker, target], swingSoundOf(attacker, style));
