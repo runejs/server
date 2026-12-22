@@ -181,6 +181,34 @@ const check = ({ player, itemId }: ItemInteractionAction): void => {
     player.sendMessage(`There ${one ? 'is' : 'are'} ${NUMBERS[held.count] ?? 'many'} ${held.essence} ${one ? 'essence' : 'essences'} in this pouch.`);
 };
 
+/**
+ * Whether any pouch the player has is worn far enough to hold less (Lost City 377's rcu_has_degraded_pouches: the wear
+ * kept with the player is what counts, wherever the pouch is).
+ */
+export const hasDegradedPouches = (player: Player): boolean =>
+    POUCHES.some(pouch => pouch.degraded !== undefined && capacityAt(pouch, heldIn(player, pouch).wear) < pouch.capacity[pouch.capacity.length - 1][1]);
+
+/**
+ * The Dark mage's repair: every pouch's wear is undone, and a degraded pouch becomes whole again, in the inventory or
+ * the bank (OSRS wiki: Dark Mage (Abyss), "he can repair them even while they are in the player's bank").
+ */
+export const repairPouches = (player: Player): void => {
+    for (const pouch of POUCHES) {
+        if (pouch.degraded === undefined) {
+            continue;
+        }
+        heldIn(player, pouch).wear = 0;
+        for (const container of [player.inventory, player.bank]) {
+            container.items.forEach((item, slot) => {
+                if (item?.itemId === gameId(pouch.degraded!)) {
+                    container.set(slot, { itemId: gameId(pouch.whole), amount: 1 });
+                }
+            });
+        }
+    }
+    refresh(player);
+};
+
 const ALL_POUCHES = POUCHES.flatMap(pouch => [pouch.whole, ...(pouch.degraded ? [pouch.degraded] : [])]);
 
 export default {

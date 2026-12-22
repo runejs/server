@@ -10,6 +10,7 @@ import { animationIds } from '@engine/world/config/animation-ids';
 import { objectIds } from '@engine/world/config/object-ids';
 import { soundIds } from '@engine/world/config/sound-ids';
 import { logger } from '@runejs/common';
+import type { LandscapeObject } from '@runejs/filestore';
 import { take } from 'rxjs/operators';
 
 interface Spinnable {
@@ -78,7 +79,13 @@ const widgetButtonIds: Map<number, SpinnableButton> = new Map<number, SpinnableB
     [111, { shouldTakeInput: true, count: 0, spinnable: sinewCbowString }],
 ]);
 
+/** The wheel each player last sat at: it turns with every item spun (review crafting F1). */
+const wheelOf = new WeakMap<Player, LandscapeObject>();
+/** The spinning wheel turning: loc animation 466 `spinningwheel` (Lost City's loc_anim; recorded, r227/cap1718). */
+const WHEEL_TURNS = 466;
+
 export const openSpinningInterface: objectInteractionActionHandler = details => {
+    wheelOf.set(details.player, details.object);
     details.player.interfaceState.openWidget(widgets.whatWouldYouLikeToSpin, {
         slot: 'screen',
     });
@@ -120,8 +127,12 @@ async function spinProduct(player: Player, spinnable: Spinnable, count: number):
                 type: QueueType.WEAK,
             });
 
-            // Play animation and sound each time
+            // The player's animation, the wheel's own turning and the sound, each time
             player.playAnimation(animationIds.spinSpinningWheel);
+            const wheel = wheelOf.get(player);
+            if (wheel) {
+                player.instance.animateGameObject(wheel, WHEEL_TURNS);
+            }
             player.playSound(soundIds.spinWool);
 
             // Process the spin
@@ -129,9 +140,8 @@ async function spinProduct(player: Player, spinnable: Spinnable, count: number):
                 break;
             }
         }
-    } catch (error) {
-        // Queue was interrupted (movement/combat/etc)
-        player.sendMessage(`Spinning interrupted: ${error}`);
+    } catch {
+        // Walking off or anything else just stops it, with nothing said (Lost City, OSRS)
     }
 }
 
@@ -181,9 +191,8 @@ export const buttonClicked: buttonActionHandler = async details => {
             });
 
             await spinProduct(details.player, product.spinnable, amount);
-        } catch (error) {
-            // Handle cancellation
-            details.player.sendMessage(error);
+        } catch {
+            // The amount not given: nothing is spun and nothing said
         }
     }
 };

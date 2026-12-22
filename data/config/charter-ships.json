@@ -1,16 +1,12 @@
 {
-    "___source": "Fares and requirements: Jagex's Knowledge Base, 'Transportation - By Water' (article 2318, Wayback 20 May 2007, seven months after our cache; rune-js-research, research/MOVEMENT.md), rows the port sailed from. Its fares to and from Mos le'Harmless are printed halved for Cabin Fever, which that port needs, and are stored here doubled so the discount halves them back. No charter between Port Phasmatys and Mos le'Harmless (Bill Teach sails it free), nor from Port Phasmatys to Port Khazard. Ports, buttons and labels: the 435 cache's charter map, widget 95. Docks: OpenRune's charter destinations (OSRS map), checked walkable on the 435 map.",
+    "___source": "Fares and requirements: Jagex's Knowledge Base, 'Transportation - By Water' (article 2318, Wayback 20 May 2007, seven months after our cache; rune-js-research, research/MOVEMENT.md), rows the port sailed from. Its fares to and from Mos le'Harmless are printed halved for Cabin Fever, which that port needs, and are stored here doubled so the discount halves them back. No charter between Port Phasmatys and Mos le'Harmless (Bill Teach sails it free), nor from Port Phasmatys to Port Khazard. Ports, buttons and labels: the 435 cache's charter map, widget 95. Docks: where a charter lands the player, on the ship's deck (level 1) a tile past its disembarking gangplank (the _off one), on the line from the boarding one, as OSRS lands them at Port Tyras (recorded, 2142,3125,1) and as 2009scape's six level-1 tiles agree; the gangplanks are the 435 map's (17392-17409).",
     "ports": {
         "port_tyras": {
             "name": "Port Tyras",
             "button": 19,
             "label": 10,
             "marker": 29,
-            "dock": {
-                "x": 2142,
-                "y": 3122,
-                "level": 0
-            },
+            "dock": { "x": 2142, "y": 3125, "level": 1 },
             "quest": "rs:regicide",
             "fares": {
                 "brimhaven": 8000,
@@ -28,11 +24,7 @@
             "button": 20,
             "label": 11,
             "marker": 31,
-            "dock": {
-                "x": 3702,
-                "y": 3503,
-                "level": 0
-            },
+            "dock": { "x": 3705, "y": 3503, "level": 1 },
             "quest": "rs:ghosts_ahoy",
             "fares": {
                 "brimhaven": 3650,
@@ -48,11 +40,7 @@
             "button": 21,
             "label": 12,
             "marker": 33,
-            "dock": {
-                "x": 2792,
-                "y": 3414,
-                "level": 0
-            },
+            "dock": { "x": 2792, "y": 3417, "level": 1 },
             "fares": {
                 "brimhaven": 480,
                 "karamja": 480,
@@ -69,11 +57,7 @@
             "button": 22,
             "label": 13,
             "marker": 35,
-            "dock": {
-                "x": 3001,
-                "y": 3032,
-                "level": 0
-            },
+            "dock": { "x": 2998, "y": 3032, "level": 1 },
             "fares": {
                 "brimhaven": 400,
                 "catherby": 1600,
@@ -90,11 +74,7 @@
             "button": 23,
             "label": 14,
             "marker": 37,
-            "dock": {
-                "x": 2954,
-                "y": 3158,
-                "level": 0
-            },
+            "dock": { "x": 2957, "y": 3158, "level": 1 },
             "fares": {
                 "brimhaven": 200,
                 "catherby": 480,
@@ -110,11 +90,7 @@
             "button": 24,
             "label": 15,
             "marker": 39,
-            "dock": {
-                "x": 2760,
-                "y": 3238,
-                "level": 0
-            },
+            "dock": { "x": 2763, "y": 3238, "level": 1 },
             "fares": {
                 "catherby": 480,
                 "karamja": 480,
@@ -131,11 +107,7 @@
             "button": 25,
             "label": 16,
             "marker": 41,
-            "dock": {
-                "x": 2674,
-                "y": 3144,
-                "level": 0
-            },
+            "dock": { "x": 2674, "y": 3141, "level": 1 },
             "fares": {
                 "brimhaven": 1600,
                 "catherby": 1600,
@@ -152,11 +124,7 @@
             "button": 26,
             "label": 17,
             "marker": 43,
-            "dock": {
-                "x": 3038,
-                "y": 3192,
-                "level": 0
-            },
+            "dock": { "x": 3038, "y": 3189, "level": 1 },
             "fares": {
                 "brimhaven": 1600,
                 "catherby": 1000,
@@ -172,11 +140,7 @@
             "button": 27,
             "label": 18,
             "marker": 45,
-            "dock": {
-                "x": 3671,
-                "y": 2931,
-                "level": 0
-            },
+            "dock": { "x": 3668, "y": 2931, "level": 1 },
             "quest": "rs:cabin_fever",
             "fares": {
                 "brimhaven": 1450,

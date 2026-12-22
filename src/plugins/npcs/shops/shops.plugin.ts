@@ -5,6 +5,7 @@ import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
+import { stallOwnerCatchesThief } from '@plugins/skills/thieving/stall-memory';
 import * as data from '../../../../data/config/shopkeepers.json';
 
 /**
@@ -19,7 +20,19 @@ const openShopOf = (player: Player, npc: Npc): void => {
     findShop(keepers[npc.key])?.open(player);
 };
 
-const trade = ({ player, npc }: NpcInteractionAction): void => openShopOf(player, npc);
+const stallOwners = data.stallOwners as Record<string, string>;
+
+/**
+ * Trade opens the keeper's shop, except that a market stall's owner who remembers the player robbing the stall calls
+ * the guards instead (Lost City's opnpc3 on each: the silver merchant too, though his Talk-to only scolds).
+ */
+const trade = async ({ player, npc }: NpcInteractionAction): Promise<void> => {
+    const owner = stallOwners[npc.key];
+    if (owner && (await stallOwnerCatchesThief(player, npc, owner))) {
+        return;
+    }
+    openShopOf(player, npc);
+};
 
 /** 2004Scape's generalshop_help: "Can I help you at all?", the shop on a yes. */
 const canIHelp =
