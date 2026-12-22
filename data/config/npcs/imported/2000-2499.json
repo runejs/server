@@ -295,7 +295,52 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[10304, 6439], [7269, 6466], [10353, 4416], [0, 7054]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 10,
+        "skills": {
+            "hitpoints": 90,
+            "attack": 90,
+            "strength": 30,
+            "defence": 90,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 30
+        },
+        "defensive_stats": {
+            "stab": 90,
+            "slash": 90,
+            "crush": 30,
+            "magic": 90
+        },
+        "animations": {
+            "attack": 1926,
+            "defend": 1927,
+            "death": 1929
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 641,
+                "defend": 643,
+                "death": 642
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Mummy (Klenter's Pyramid)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 84; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:mummy:2016": {
         "cache": {
@@ -308,7 +353,52 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[10304, 6439], [7269, 6466], [10353, 4416], [0, 7054], [7273, 4416]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 10,
+        "skills": {
+            "hitpoints": 90,
+            "attack": 90,
+            "strength": 30,
+            "defence": 90,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 30
+        },
+        "defensive_stats": {
+            "stab": 90,
+            "slash": 90,
+            "crush": 30,
+            "magic": 90
+        },
+        "animations": {
+            "attack": 1926,
+            "defend": 1927,
+            "death": 1929
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 641,
+                "defend": 643,
+                "death": 642
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Mummy (Klenter's Pyramid)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 84; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:mummy:2017": {
         "cache": {
@@ -321,7 +411,52 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[10304, 6439], [7269, 6466], [10353, 4416], [0, 7054], [7273, 4416]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 10,
+        "skills": {
+            "hitpoints": 90,
+            "attack": 90,
+            "strength": 30,
+            "defence": 90,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 30
+        },
+        "defensive_stats": {
+            "stab": 90,
+            "slash": 90,
+            "crush": 30,
+            "magic": 90
+        },
+        "animations": {
+            "attack": 1926,
+            "defend": 1927,
+            "death": 1929
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 641,
+                "defend": 643,
+                "death": 642
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Mummy (Klenter's Pyramid)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 84; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:mummy:2018": {
         "cache": {
@@ -334,7 +469,52 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[10304, 6439], [7269, 6466], [10353, 4416], [0, 7054], [7273, 4416]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 10,
+        "skills": {
+            "hitpoints": 90,
+            "attack": 90,
+            "strength": 30,
+            "defence": 90,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 30
+        },
+        "defensive_stats": {
+            "stab": 90,
+            "slash": 90,
+            "crush": 30,
+            "magic": 90
+        },
+        "animations": {
+            "attack": 1926,
+            "defend": 1927,
+            "death": 1929
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 641,
+                "defend": 643,
+                "death": 642
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Mummy (Klenter's Pyramid)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 84; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:mummy:2019": {
         "cache": {
@@ -348,7 +528,52 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[10304, 6439], [7269, 6466], [10353, 4416], [0, 7054], [5231, 5598]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 10,
+        "skills": {
+            "hitpoints": 90,
+            "attack": 90,
+            "strength": 30,
+            "defence": 90,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 30
+        },
+        "defensive_stats": {
+            "stab": 90,
+            "slash": 90,
+            "crush": 30,
+            "magic": 90
+        },
+        "animations": {
+            "attack": 1926,
+            "defend": 1927,
+            "death": 1929
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 641,
+                "defend": 643,
+                "death": 642
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Mummy (Klenter's Pyramid)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 84; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:unnamed_2020": {
         "cache": {
@@ -698,7 +923,11 @@
             ],
             "aggressive": true,
             "aggression_radius": 1,
-            "sounds": { "attack": 2695, "defend": 516, "death": 512 }
+            "sounds": {
+                "attack": 2695,
+                "defend": 516,
+                "death": 512
+            }
         },
         "block_walk": "none",
         "drop_table": [],
@@ -873,7 +1102,11 @@
             "death": 2073
         },
         "combat": {
-            "sounds": { "attack": 604, "defend": 603, "death": 602 },
+            "sounds": {
+                "attack": 604,
+                "defend": 603,
+                "death": 602
+            },
             "type": "melee",
             "attack_type": "stab",
             "attack_range": 1,
@@ -946,14 +1179,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:rat_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Crypt rat\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 43; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Crypt rat\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 43; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Rat bone left out: it drops only for Rag and Bone Man"
     },
     "rs:giant_crypt_rat": {
         "cache": {
@@ -967,7 +1195,52 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[10295, 32809], [10291, 21553], [10287, 21545], [10283, 21549], [10279, 21541], [10275, 21541]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 70,
+            "attack": 80,
+            "strength": 50,
+            "defence": 65,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 4933,
+            "defend": 4934,
+            "death": 4935
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 710,
+                "defend": 713,
+                "death": 711
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Giant crypt rat\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 76; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Giant rat bone left out: it drops only for Rag and Bone Man"
     },
     "rs:crypt_spider": {
         "cache": {
@@ -1159,7 +1432,64 @@
             "colours": [[6482, 10444], [8722, 12820], [99, 64448], [6478, 10436]],
             "scale_x": 135,
             "scale_y": 135
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 71,
+            "attack": 20,
+            "strength": 36,
+            "defence": 35,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 359,
+            "defend": 360,
+            "death": 361
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "undead": true,
+            "sounds": {
+                "attack": 914,
+                "defend": 917,
+                "death": 916
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:ogre_coffin_key",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bones_zogre",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:champion_scroll:6807",
+                "frequency": "1/5000",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Zogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 44; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Zogre bone left out: it drops only for Rag and Bone Man"
     },
     "rs:zogre:2045": {
         "cache": {
@@ -1175,7 +1505,64 @@
             "colours": [[6482, 10444], [8722, 12820], [99, 64448], [6478, 10436]],
             "scale_x": 120,
             "scale_y": 120
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 71,
+            "attack": 20,
+            "strength": 36,
+            "defence": 35,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 359,
+            "defend": 360,
+            "death": 361
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "undead": true,
+            "sounds": {
+                "attack": 914,
+                "defend": 917,
+                "death": 916
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:ogre_coffin_key",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bones_zogre",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:champion_scroll:6807",
+                "frequency": "1/5000",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Zogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 44; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Zogre bone left out: it drops only for Rag and Bone Man"
     },
     "rs:zogre:2046": {
         "cache": {
@@ -1191,7 +1578,64 @@
             "colours": [[6482, 10444], [8722, 12820], [99, 64448], [6478, 10436]],
             "scale_x": 130,
             "scale_y": 130
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 71,
+            "attack": 20,
+            "strength": 36,
+            "defence": 35,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 359,
+            "defend": 360,
+            "death": 361
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "undead": true,
+            "sounds": {
+                "attack": 914,
+                "defend": 917,
+                "death": 916
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:ogre_coffin_key",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bones_zogre",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:champion_scroll:6807",
+                "frequency": "1/5000",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Zogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 44; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Zogre bone left out: it drops only for Rag and Bone Man"
     },
     "rs:zogre:2047": {
         "cache": {
@@ -1207,7 +1651,64 @@
             "colours": [[6482, 10444], [8722, 12820], [99, 64448], [6478, 10436]],
             "scale_x": 120,
             "scale_y": 120
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 71,
+            "attack": 20,
+            "strength": 36,
+            "defence": 35,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 359,
+            "defend": 360,
+            "death": 361
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "undead": true,
+            "sounds": {
+                "attack": 914,
+                "defend": 917,
+                "death": 916
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:ogre_coffin_key",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bones_zogre",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:champion_scroll:6807",
+                "frequency": "1/5000",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Zogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 44; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Zogre bone left out: it drops only for Rag and Bone Man"
     },
     "rs:zogre:2048": {
         "cache": {
@@ -1223,7 +1724,64 @@
             "colours": [[6482, 10444], [8722, 12820], [99, 64448], [6478, 10436]],
             "scale_x": 125,
             "scale_y": 125
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 71,
+            "attack": 20,
+            "strength": 36,
+            "defence": 35,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 359,
+            "defend": 360,
+            "death": 361
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "undead": true,
+            "sounds": {
+                "attack": 914,
+                "defend": 917,
+                "death": 916
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:ogre_coffin_key",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bones_zogre",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:champion_scroll:6807",
+                "frequency": "1/5000",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Zogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 44; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Zogre bone left out: it drops only for Rag and Bone Man"
     },
     "rs:zogre:2049": {
         "cache": {
@@ -1239,7 +1797,64 @@
             "colours": [[6482, 10444], [8722, 12820], [99, 64448], [6478, 10436]],
             "scale_x": 120,
             "scale_y": 120
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 71,
+            "attack": 20,
+            "strength": 36,
+            "defence": 35,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 359,
+            "defend": 360,
+            "death": 361
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "undead": true,
+            "sounds": {
+                "attack": 914,
+                "defend": 917,
+                "death": 916
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:ogre_coffin_key",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bones_zogre",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:champion_scroll:6807",
+                "frequency": "1/5000",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Zogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 44; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Zogre bone left out: it drops only for Rag and Bone Man"
     },
     "rs:skogre": {
         "cache": {
@@ -1254,7 +1869,70 @@
             "options": [null, "Attack", null, null, null],
             "scale_x": 120,
             "scale_y": 120
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 71,
+            "attack": 20,
+            "strength": 36,
+            "defence": 35,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 359,
+            "defend": 360,
+            "death": 361
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "undead": true,
+            "sounds": {
+                "attack": 914,
+                "defend": 917,
+                "death": 916
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_zogre",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:ogre_coffin_key",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:champion_scroll:6806",
+                "frequency": "1/5000",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:champion_scroll:6807",
+                "frequency": "1/5000",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Skogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 44; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Zogre bone left out: it drops only for Rag and Bone Man"
     },
     "rs:zogre:2051": {
         "cache": {
@@ -1270,7 +1948,64 @@
             "colours": [[6482, 10444], [8722, 12820], [99, 64448], [6478, 10436]],
             "scale_x": 130,
             "scale_y": 130
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 71,
+            "attack": 20,
+            "strength": 36,
+            "defence": 35,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 359,
+            "defend": 360,
+            "death": 361
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "undead": true,
+            "sounds": {
+                "attack": 914,
+                "defend": 917,
+                "death": 916
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:ogre_coffin_key",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bones_zogre",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:champion_scroll:6807",
+                "frequency": "1/5000",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Zogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 44; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Zogre bone left out: it drops only for Rag and Bone Man"
     },
     "rs:zogre:2052": {
         "cache": {
@@ -1286,7 +2021,64 @@
             "colours": [[6482, 10444], [8722, 12820], [99, 64448], [6478, 10436]],
             "scale_x": 120,
             "scale_y": 120
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 71,
+            "attack": 20,
+            "strength": 36,
+            "defence": 35,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 359,
+            "defend": 360,
+            "death": 361
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "undead": true,
+            "sounds": {
+                "attack": 914,
+                "defend": 917,
+                "death": 916
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:ogre_coffin_key",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bones_zogre",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:champion_scroll:6807",
+                "frequency": "1/5000",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Zogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 44; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Zogre bone left out: it drops only for Rag and Bone Man"
     },
     "rs:zogre:2053": {
         "cache": {
@@ -1302,7 +2094,64 @@
             "colours": [[6482, 10444], [8722, 12820], [99, 64448], [6478, 10436]],
             "scale_x": 120,
             "scale_y": 120
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 71,
+            "attack": 20,
+            "strength": 36,
+            "defence": 35,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 359,
+            "defend": 360,
+            "death": 361
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "undead": true,
+            "sounds": {
+                "attack": 914,
+                "defend": 917,
+                "death": 916
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:ogre_coffin_key",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bones_zogre",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:champion_scroll:6807",
+                "frequency": "1/5000",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Zogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 44; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Zogre bone left out: it drops only for Rag and Bone Man"
     },
     "rs:zogre:2054": {
         "cache": {
@@ -1318,7 +2167,64 @@
             "colours": [[6482, 10444], [8722, 12820], [99, 64448], [6478, 10436]],
             "scale_x": 125,
             "scale_y": 125
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 71,
+            "attack": 20,
+            "strength": 36,
+            "defence": 35,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 359,
+            "defend": 360,
+            "death": 361
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "undead": true,
+            "sounds": {
+                "attack": 914,
+                "defend": 917,
+                "death": 916
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:ogre_coffin_key",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bones_zogre",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:champion_scroll:6807",
+                "frequency": "1/5000",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Zogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 44; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Zogre bone left out: it drops only for Rag and Bone Man"
     },
     "rs:zogre:2055": {
         "cache": {
@@ -1333,7 +2239,64 @@
             "options": [null, "Attack", null, null, null],
             "colours": [[6482, 10444], [8722, 12820], [99, 64448], [6478, 10436]],
             "scale_x": 120
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 71,
+            "attack": 20,
+            "strength": 36,
+            "defence": 35,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 359,
+            "defend": 360,
+            "death": 361
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "undead": true,
+            "sounds": {
+                "attack": 914,
+                "defend": 917,
+                "death": 916
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:ogre_coffin_key",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bones_zogre",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:champion_scroll:6807",
+                "frequency": "1/5000",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Zogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 44; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Zogre bone left out: it drops only for Rag and Bone Man"
     },
     "rs:skogre:2056": {
         "cache": {
@@ -1348,7 +2311,70 @@
             "options": [null, "Attack", null, null, null],
             "colours": [[6482, 10444], [8722, 12820], [99, 64448], [6478, 10436]],
             "scale_x": 120
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 71,
+            "attack": 20,
+            "strength": 36,
+            "defence": 35,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 359,
+            "defend": 360,
+            "death": 361
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "undead": true,
+            "sounds": {
+                "attack": 914,
+                "defend": 917,
+                "death": 916
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_zogre",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:ogre_coffin_key",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:champion_scroll:6806",
+                "frequency": "1/5000",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:champion_scroll:6807",
+                "frequency": "1/5000",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Skogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 44; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Zogre bone left out: it drops only for Rag and Bone Man"
     },
     "rs:skogre:2057": {
         "cache": {
@@ -1424,14 +2450,9 @@
                 "frequency": "1/5000",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:zogre_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Skogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 44; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Skogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 44; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Zogre bone left out: it drops only for Rag and Bone Man"
     },
     "rs:zombie:2058": {
         "cache": {
@@ -1642,7 +2663,86 @@
             },
             "options": ["Talk-to", "Attack", null, null, null],
             "colours": [[10894, 8976], [14990, 12942]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 10,
+            "attack": 10,
+            "strength": 12,
+            "defence": 7,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 1785,
+            "defend": 1786,
+            "death": 1787
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 465,
+                "defend": 467,
+                "death": 466
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:mining_helmet:5014",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "20/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "20/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "15/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:silver_ore",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Cave goblin miner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Cave goblin skull left out: it drops only for Rag and Bone Man"
     },
     "rs:cave_goblin_miner:2070": {
         "cache": {
@@ -1656,7 +2756,86 @@
             },
             "options": ["Talk-to", "Attack", null, null, null],
             "colours": [[10894, 8976], [14990, 12467], [12942, 12463]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 10,
+            "attack": 10,
+            "strength": 12,
+            "defence": 7,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 1785,
+            "defend": 1786,
+            "death": 1787
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 465,
+                "defend": 467,
+                "death": 466
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:mining_helmet:5014",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "20/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "20/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "15/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:silver_ore",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Cave goblin miner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Cave goblin skull left out: it drops only for Rag and Bone Man"
     },
     "rs:cave_goblin_miner:2071": {
         "cache": {
@@ -1670,7 +2849,86 @@
             },
             "options": ["Talk-to", "Attack", null, null, null],
             "colours": [[10894, 12480], [14990, 12467], [12942, 12463], [8976, 12484]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 10,
+            "attack": 10,
+            "strength": 12,
+            "defence": 7,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 1785,
+            "defend": 1786,
+            "death": 1787
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 465,
+                "defend": 467,
+                "death": 466
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:mining_helmet:5014",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "20/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "20/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "15/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:silver_ore",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Cave goblin miner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Cave goblin skull left out: it drops only for Rag and Bone Man"
     },
     "rs:cave_goblin_miner:2072": {
         "cache": {
@@ -1684,7 +2942,86 @@
             },
             "options": ["Talk-to", "Attack", null, null, null],
             "colours": [[10894, 12480], [14990, 12467], [12942, 12463], [8976, 12484], [8609, 12488]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 10,
+            "attack": 10,
+            "strength": 12,
+            "defence": 7,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 1785,
+            "defend": 1786,
+            "death": 1787
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 465,
+                "defend": 467,
+                "death": 466
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:mining_helmet:5014",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "20/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "20/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "15/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:silver_ore",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Cave goblin miner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Cave goblin skull left out: it drops only for Rag and Bone Man"
     },
     "rs:cave_goblin_guard": {
         "cache": {
@@ -1698,7 +3035,92 @@
             },
             "options": ["Talk-to", "Attack", null, null, null],
             "colours": [[10894, 8976], [14990, 12942]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 26,
+            "attack": 25,
+            "strength": 18,
+            "defence": 25,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 1,
+            "slash": 16,
+            "crush": 19,
+            "magic": -3
+        },
+        "animations": {
+            "attack": 2120,
+            "defend": 2121,
+            "death": 1787
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 465,
+                "defend": 467,
+                "death": 466
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bone_club",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bone_spear",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_chainbody",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "20/128",
+                "amount": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:oil_lantern",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:champion_scroll:6801",
+                "frequency": "1/5000",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Cave goblin guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 26; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Cave goblin skull left out: it drops only for Rag and Bone Man"
     },
     "rs:cave_goblin_guard:2074": {
         "cache": {
@@ -1712,7 +3134,92 @@
             },
             "options": ["Talk-to", "Attack", null, null, null],
             "colours": [[10894, 8976], [14990, 12942]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 26,
+            "attack": 22,
+            "strength": 16,
+            "defence": 22,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 15,
+            "crush": 19,
+            "magic": -3
+        },
+        "animations": {
+            "attack": 2120,
+            "defend": 2121,
+            "death": 1787
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 465,
+                "defend": 467,
+                "death": 466
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bone_club",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bone_spear",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_chainbody",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "20/128",
+                "amount": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:oil_lantern",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:champion_scroll:6801",
+                "frequency": "1/5000",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Cave goblin guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 24; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Cave goblin skull left out: it drops only for Rag and Bone Man"
     },
     "rs:cave_goblin_miner:2075": {
         "cache": {
@@ -1726,7 +3233,85 @@
             },
             "options": ["Talk-to", "Attack", null, null, null],
             "colours": [[10894, 8976], [14990, 12942]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 10,
+            "attack": 10,
+            "strength": 12,
+            "defence": 7,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 1785,
+            "defend": 1786,
+            "death": 1787
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 465,
+                "defend": 467,
+                "death": 466
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:mining_helmet:5014",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "20/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "20/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "15/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:silver_ore",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Cave goblin miner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Cave goblin skull left out: it drops only for Rag and Bone Man"
     },
     "rs:cave_goblin_miner:2076": {
         "cache": {
@@ -1740,7 +3325,85 @@
             },
             "options": ["Talk-to", "Attack", null, null, null],
             "colours": [[10894, 8976], [14990, 12467], [12942, 12463]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 10,
+            "attack": 10,
+            "strength": 12,
+            "defence": 7,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 1785,
+            "defend": 1786,
+            "death": 1787
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 465,
+                "defend": 467,
+                "death": 466
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:mining_helmet:5014",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "20/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "20/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "15/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:silver_ore",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Cave goblin miner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Cave goblin skull left out: it drops only for Rag and Bone Man"
     },
     "rs:cave_goblin_miner:2077": {
         "cache": {
@@ -1754,7 +3417,85 @@
             },
             "options": ["Talk-to", "Attack", null, null, null],
             "colours": [[10894, 12480], [14990, 12467], [12942, 12463], [8976, 12484]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 10,
+            "attack": 10,
+            "strength": 12,
+            "defence": 7,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 1785,
+            "defend": 1786,
+            "death": 1787
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 465,
+                "defend": 467,
+                "death": 466
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:mining_helmet:5014",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "20/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "20/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "15/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:silver_ore",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Cave goblin miner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Cave goblin skull left out: it drops only for Rag and Bone Man"
     },
     "rs:cave_goblin_miner:2078": {
         "cache": {
@@ -1768,7 +3509,85 @@
             },
             "options": ["Talk-to", "Attack", null, null, null],
             "colours": [[10894, 12480], [14990, 12467], [12942, 12463], [8976, 12484], [8609, 12488]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 10,
+            "attack": 10,
+            "strength": 12,
+            "defence": 7,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 1785,
+            "defend": 1786,
+            "death": 1787
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 465,
+                "defend": 467,
+                "death": 466
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:mining_helmet:5014",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "20/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "20/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "frequency": "20/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "15/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:silver_ore",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Cave goblin miner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Cave goblin skull left out: it drops only for Rag and Bone Man"
     },
     "rs:unnamed_2079": {
         "cache": {
@@ -12780,7 +14599,475 @@
             "colours": [[10291, 5165], [10287, 5161], [10283, 5157], [10279, 5281]],
             "scale_x": 69,
             "scale_y": 69
-        }
+        },
+        "killable": true,
+        "respawn_time": 30,
+        "skills": {
+            "hitpoints": 95,
+            "attack": 76,
+            "strength": 78,
+            "defence": 65,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 50,
+            "strength": 50
+        },
+        "defensive_stats": {
+            "stab": 50,
+            "slash": 50,
+            "crush": 50,
+            "magic": 50
+        },
+        "animations": {
+            "attack": 1341,
+            "defend": 1340,
+            "death": 1342
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 1615,
+                "defend": 1622,
+                "death": 1621
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/1024",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/5461.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/8192",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/16384",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/16384",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/16384",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/262144",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/524288",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/699050.67",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:gloves:3799",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fremennik_shirt",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fremennik_cloak:3761",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_axe",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_javelin",
+                "frequency": "10/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_arrow",
+                "frequency": "5/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fremennik_shield",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fremennik_helm",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fremennik_blade",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:berserker_helm",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:archer_helm",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:farseer_helm",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:warrior_helm",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:water_rune",
+                "frequency": "10/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "10/128",
+                "amount": 1,
+                "amountMax": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "2/128",
+                "amount": 1,
+                "amountMax": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "10/128",
+                "amount": 1,
+                "amountMax": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_guam",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_marrentill",
+                "frequency": "1/170.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_tarromin",
+                "frequency": "1/227.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_harralander",
+                "frequency": "1/292.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_ranarr",
+                "frequency": "1/372.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_irit",
+                "frequency": "1/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_avantoe",
+                "frequency": "1/682.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_kwuarm",
+                "frequency": "1/819.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_cadantine",
+                "frequency": "1/1024",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_lantadyme",
+                "frequency": "1/1365.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_dwarf_weed",
+                "frequency": "1/1365.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toadflax_seed",
+                "frequency": "1/645.9",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:irit_seed",
+                "frequency": "1/942.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:belladonna_seed",
+                "frequency": "1/975.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:poison_ivy_seed",
+                "frequency": "1/1354.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:avantoe_seed",
+                "frequency": "1/1381.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cactus_seed",
+                "frequency": "1/1453.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:kwuarm_seed",
+                "frequency": "1/2022",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:snapdragon_seed",
+                "frequency": "1/3033",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cadantine_seed",
+                "frequency": "1/4360",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lantadyme_seed",
+                "frequency": "1/6066.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarf_weed_seed",
+                "frequency": "1/9965.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:torstol_seed",
+                "frequency": "1/15502.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:air_talisman",
+                "frequency": "1/224",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:body_talisman",
+                "frequency": "1/224",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_talisman",
+                "frequency": "1/224",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_talisman",
+                "frequency": "1/224",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mind_talisman",
+                "frequency": "1/224",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:water_talisman",
+                "frequency": "1/224",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_talisman",
+                "frequency": "1/560",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_talisman",
+                "frequency": "1/746.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/746.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dagannoth_hide",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_lobster",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:oyster_pearl",
+                "frequency": "7/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 26,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 38,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 47,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 81,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:keg_of_beer:3801",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Dagannoth (Waterbirth Island)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key"
     },
     "rs:dagannoth:2456": {
         "cache": {
@@ -12898,7 +15185,50 @@
             "options": [null, "Attack", null, null, null],
             "scale_x": 30,
             "scale_y": 30
-        }
+        },
+        "killable": true,
+        "respawn_time": 5,
+        "skills": {
+            "hitpoints": 5,
+            "attack": 3,
+            "strength": 3,
+            "defence": 3,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 2371,
+            "defend": 2372,
+            "death": 2373
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 690,
+                "defend": 692,
+                "death": 691
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:raw_pheasant",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Pheasant\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 3; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:pheasant:2460": {
         "cache": {
@@ -12914,7 +15244,50 @@
             "scale_x": 30,
             "scale_y": 30,
             "render_priority": true
-        }
+        },
+        "killable": true,
+        "respawn_time": 5,
+        "skills": {
+            "hitpoints": 5,
+            "attack": 3,
+            "strength": 3,
+            "defence": 3,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 2371,
+            "defend": 2372,
+            "death": 2373
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 690,
+                "defend": 692,
+                "death": 691
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:raw_pheasant",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Pheasant\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 3; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:pheasant:2461": {
         "cache": {
@@ -12930,7 +15303,50 @@
             "scale_x": 30,
             "scale_y": 30,
             "render_priority": true
-        }
+        },
+        "killable": true,
+        "respawn_time": 5,
+        "skills": {
+            "hitpoints": 5,
+            "attack": 3,
+            "strength": 3,
+            "defence": 3,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 2371,
+            "defend": 2372,
+            "death": 2373
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 690,
+                "defend": 692,
+                "death": 691
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:raw_pheasant",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Pheasant\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 3; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:pheasant:2462": {
         "cache": {
@@ -12946,7 +15362,50 @@
             "scale_x": 30,
             "scale_y": 30,
             "render_priority": true
-        }
+        },
+        "killable": true,
+        "respawn_time": 5,
+        "skills": {
+            "hitpoints": 5,
+            "attack": 3,
+            "strength": 3,
+            "defence": 3,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0
+        },
+        "animations": {
+            "attack": 2371,
+            "defend": 2372,
+            "death": 2373
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 690,
+                "defend": 692,
+                "death": 691
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:raw_pheasant",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Pheasant\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 3; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:evil_chicken": {
         "cache": {

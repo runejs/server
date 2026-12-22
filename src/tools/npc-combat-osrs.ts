@@ -2,11 +2,12 @@ import { existsSync, readFileSync, writeFileSync } from 'fs';
 import { join, relative } from 'path';
 import combatSpells from '../../data/config/combat-spells.json';
 import { type Definition, read2004scapeNpcs, readPack, walk } from './npc-combat-import';
+import { LOOKS } from './npc-looks';
 import { OSRS_NAMES } from './slayer-levels';
 
 /**
  * `npm run npcs:combat-osrs -- --wiki <snapshot.json> [--fetch] --2004scape <Server/data/src> --sounds <2327-sound.txt>
- * [--write] [--hand]`: gives the NPCs that offer Attack but have no combat, and that 2004scape does not have (they
+ * [--npcs377 <npc.pack> --npcs-osrs <2327-npc.txt> --sequences <2327-seq.txt>] [--write] [--hand]`: gives the NPCs that offer Attack but have no combat, and that 2004scape does not have (they
  * came after it), their combat from the OSRS wiki's monster infoboxes (the `infobox_monster` bucket).
  *
  * - OSRS renumbered the NPCs, so its ids are not ours: a config is matched by name and combat level together, and
@@ -19,6 +20,8 @@ import { OSRS_NAMES } from './slayer-levels';
  *   block and death animations and sounds, those are taken; a human (808 stance) with no such kin takes 2004scape's
  *   defaults for a human (the unarmed punch, its block, the human death). Any other NPC without them is reported and
  *   not written: one that fights without moving would be worse than one that cannot be fought yet.
+ * - With the three name lists, an NPC that npc-looks.ts has is matched by identity instead: Jagex's name for our id (Lost
+ *   City 377's npc.pack) is its name in OSRS too, whose id picks the wiki's row, and it fights with the looks named there.
  * - Aggressive NPCs hunt within one tile, 2004scape's most common hunt range: the wiki does not give one.
  *   UNVERIFIED (CB-2): that range is ours for every NPC imported here. Recordings of each would settle it.
  * - No drops: the infobox has none; drop tables are their own follow-up.
@@ -1193,7 +1196,24 @@ export interface OsrsImportPaths {
     soundNames: string;
     npcsDir: string;
     npcRegistry: string;
+    // Jagex's names, all three or none: Lost City 377's npc.pack, and OSRS's NPCs and sequences
+    identity?: { npcs377: string; npcsOsrs: string; sequences: string };
 }
+
+/** A Jagex name list's `id<TAB>name` lines, by name. */
+const readNames = (path: string): Map<string, number> =>
+    new Map(
+        readFileSync(path, 'utf8')
+            .split('\n')
+            .filter(line => line.includes('\t'))
+            .map(line => {
+                const [id, name] = line.split('\t');
+                return [name.trim(), Number(id)];
+            }),
+    );
+
+const pruned = (object: Record<string, number | undefined>) =>
+    Object.fromEntries(Object.entries(object).filter(([, value]) => value !== undefined)) as Record<string, number>;
 
 /**
  * The fighting animations and sounds of the 2004scape NPCs that stand and walk as this one does, when they all agree.
@@ -1235,15 +1255,13 @@ const borrowedLooks = (
         return null;
     }
     const { params } = most[0];
-    const prune = (object: Record<string, number | undefined>) =>
-        Object.fromEntries(Object.entries(object).filter(([, value]) => value !== undefined)) as Record<string, number>;
     return {
-        animations: prune({
+        animations: pruned({
             attack: seqs.get(params.attack_anim ?? ''),
             defend: seqs.get(params.defend_anim ?? ''),
             death: seqs.get(params.death_anim ?? ''),
         }),
-        sounds: prune({
+        sounds: pruned({
             attack: sounds.get(params.attack_sound ?? ''),
             defend: sounds.get(params.defend_sound ?? ''),
             death: sounds.get(params.death_sound ?? ''),
@@ -1259,15 +1277,39 @@ export const importOsrsCombat = (
     const definitions = read2004scapeNpcs(paths.source);
     const all2004 = [...definitions.values()];
     const seqs = readPack(join(paths.source, 'pack', 'seq.pack'));
-    const sounds = new Map(
-        readFileSync(paths.soundNames, 'utf8')
-            .split('\n')
-            .filter(line => line.includes('\t'))
-            .map(line => {
-                const [id, name] = line.split('\t');
-                return [name.trim(), Number(id)];
-            }),
-    );
+    const sounds = readNames(paths.soundNames);
+    const names377 = new Map(paths.identity ? [...readPack(paths.identity.npcs377)].map(([name, id]) => [id, name]) : []);
+    const osrsIds = paths.identity ? readNames(paths.identity.npcsOsrs) : new Map<string, number>();
+    const sequences = paths.identity ? readNames(paths.identity.sequences) : new Map<string, number>();
+    const idOf = (names: Map<string, number>, name: string | undefined): number | undefined => {
+        if (name !== undefined && !names.has(name)) {
+            throw new Error(`npc-looks.ts names ${name}, which Jagex's list does not have`);
+        }
+        return name === undefined ? undefined : names.get(name);
+    };
+    /** The looks npc-looks.ts gives this NPC, by Jagex's name for it, and its id in OSRS. */
+    const identityOf = (id: number) => {
+        const name = names377.get(id);
+        const looks = LOOKS.find(({ of }) => name !== undefined && of.test(name));
+        if (!looks) {
+            return undefined;
+        }
+        return {
+            osrsId: String(osrsIds.get(name!)),
+            looks: {
+                animations: pruned({
+                    attack: idOf(sequences, looks.attack),
+                    defend: idOf(sequences, looks.defend),
+                    death: idOf(sequences, looks.death),
+                }),
+                sounds: pruned({
+                    attack: idOf(sounds, looks.sounds?.attack),
+                    defend: idOf(sounds, looks.sounds?.defend),
+                    death: idOf(sounds, looks.sounds?.death),
+                }),
+            },
+        };
+    };
     const npcIds: Record<string, number> = JSON.parse(readFileSync(paths.npcRegistry, 'utf8')).ids;
     const byName = new Map<string, MonsterRow[]>();
     for (const row of monsters) {
@@ -1300,12 +1342,15 @@ export const importOsrsCombat = (
         }
         const id = npcIds[key];
         // 2004scape's own NPCs are the 2004scape import's
-        if (id === undefined || definitions.has(id)) {
+        const identity = id === undefined ? undefined : identityOf(id);
+        if (id === undefined || (definitions.has(id) && !identity)) {
             return null;
         }
         // By OSRS's spelling where our 2006 cache spells the name otherwise
         const ourName = (cache.name ?? '').toLowerCase();
-        const rows = (byName.get(OSRS_NAMES[ourName] ?? ourName) ?? []).filter(row => row.combat_level === cache.combat_level);
+        const sameName = (byName.get(OSRS_NAMES[ourName] ?? ourName) ?? []).filter(row => row.combat_level === cache.combat_level);
+        const exact = identity ? sameName.filter(row => row.id?.includes(identity.osrsId)) : [];
+        const rows = exact.length > 0 ? exact : sameName;
         if (rows.length === 0) {
             report.unmatched.push(`${key} (${cache.name} ${cache.combat_level})`);
             return null;
@@ -1334,6 +1379,7 @@ export const importOsrsCombat = (
 
         // A human with no clear kin fights as 2004scape fights a human that names nothing: its defaults
         const looks =
+            identity?.looks ??
             borrowedLooks(all2004, seqs, sounds, cache.animations?.stand, cache.animations?.walk) ??
             (cache.animations?.stand === HUMAN_STAND ? humanDefaults(seqs, sounds) : null) ??
             (captured ? { animations: {}, sounds: {} } : null);
@@ -1462,9 +1508,10 @@ if (require.main === module) {
     const wiki = arg('wiki');
     const source = arg('2004scape');
     const soundNames = arg('sounds');
+    const [npcs377, npcsOsrs, sequences] = [arg('npcs377'), arg('npcs-osrs'), arg('sequences')];
     if (!wiki || !source || !soundNames) {
         process.stderr.write(
-            'Usage: npcs:combat-osrs -- --wiki <snapshot.json> [--fetch] --2004scape <Server/data/src> --sounds <2327-sound.txt> [--write] [--hand]\n',
+            'Usage: npcs:combat-osrs -- --wiki <snapshot.json> [--fetch] --2004scape <Server/data/src> --sounds <2327-sound.txt> [--npcs377 <npc.pack> --npcs-osrs <2327-npc.txt> --sequences <2327-seq.txt>] [--write] [--hand]\n',
         );
         process.exit(1);
     }
@@ -1474,7 +1521,13 @@ if (require.main === module) {
         }
         const monsters = JSON.parse(readFileSync(wiki, 'utf8')) as MonsterRow[];
         const report = importOsrsCombat(
-            { source, soundNames, npcsDir: 'data/config/npcs', npcRegistry: 'data/config/npc-registry.json' },
+            {
+                source,
+                soundNames,
+                npcsDir: 'data/config/npcs',
+                npcRegistry: 'data/config/npc-registry.json',
+                identity: npcs377 && npcsOsrs && sequences ? { npcs377, npcsOsrs, sequences } : undefined,
+            },
             monsters,
             { write: process.argv.includes('--write'), hand: process.argv.includes('--hand') },
         );

@@ -3113,8 +3113,22 @@
             "attack_type": "stab",
             "attack_range": 15,
             "attacks": [
-                { "type": "melee", "attack_type": "stab", "animation": 80, "attack_range": 1, "weight": 1, "max_hit": 25 },
-                { "type": "magic", "attack_type": "magic", "animation": 81, "attack_range": 15, "weight": 1, "max_hit": 65 }
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 80,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 25
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 81,
+                    "attack_range": 15,
+                    "weight": 1,
+                    "max_hit": 65
+                }
             ],
             "max_range": 20,
             "aggressive": true,
@@ -5292,14 +5306,9 @@
                 "itemKey": "rs:bones_bat",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:giant_bat_wing",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Giant bat\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 27; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Giant bat\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 27; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Giant bat wing left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag"
     },
     "rs:death_wing": {
         "cache": {
@@ -6898,6 +6907,17 @@
         },
         "drop_table": [
             {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:champion_scroll:6806",
+                "frequency": "1/5000",
+                "amount": 1,
+                "group": "main"
+            },
+            {
                 "itemKey": "rs:uncut_sapphire",
                 "frequency": "1/102.4",
                 "amount": 1,
@@ -7012,14 +7032,9 @@
                 "itemKey": "rs:bones_wolf",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:wolf_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 64; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 64; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Wolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag"
     },
     "rs:white_wolf": {
         "cache": {
@@ -7068,14 +7083,9 @@
                 "itemKey": "rs:bones_wolf",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:wolf_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"White wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"White wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Wolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag"
     },
     "rs:white_wolf:97": {
         "cache": {
@@ -7124,14 +7134,9 @@
                 "itemKey": "rs:bones_wolf",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:wolf_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"White wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 38; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"White wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 38; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Wolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag"
     },
     "rs:dog": {
         "cache": {
@@ -7244,7 +7249,7 @@
             }
         },
         "drop_table": [],
-        "drop_source": "OSRS wiki \"Ghost\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 19; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Ghost\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 19; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag"
     },
     "rs:ghost:104": {
         "cache": {
@@ -7293,7 +7298,7 @@
             }
         },
         "drop_table": [],
-        "drop_source": "OSRS wiki \"Ghost\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 19; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Ghost\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 19; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag"
     },
     "rs:grizzly_bear": {
         "cache": {
@@ -8379,14 +8384,9 @@
                 "frequency": "1/7060.2",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:ogre_ribs",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Ogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 53; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Looting bag, Ensouled ogre head, Ecumenical key, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Ogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 53; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Ogre ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Looting bag, Ensouled ogre head, Ecumenical key, Long bone, Curved bone"
     },
     "rs:ogre:115": {
         "cache": {
@@ -8574,14 +8574,9 @@
                 "frequency": "1/7060.2",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:ogre_ribs",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Ogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 53; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Looting bag, Ensouled ogre head, Ecumenical key, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Ogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 53; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Ogre ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Looting bag, Ensouled ogre head, Ecumenical key, Long bone, Curved bone"
     },
     "rs:cyclops": {
         "cache": {
@@ -10741,14 +10736,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:terrorbird_wing",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Terrorbird\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 28; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Terrorbird\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 28; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Terrorbird wing left out: it drops only for Rag and Bone Man"
     },
     "rs:mounted_terrorbird_gnome": {
         "cache": {
@@ -11011,14 +11001,9 @@
                 "itemKey": "rs:bones_wolf",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:wolf_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Big Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 73; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Big Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 73; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Wolf bone left out: it drops only for Rag and Bone Man"
     },
     "rs:wolf:142": {
         "cache": {
@@ -11067,14 +11052,9 @@
                 "itemKey": "rs:bones_wolf",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:wolf_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Wolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag"
     },
     "rs:jungle_wolf": {
         "cache": {
@@ -11123,14 +11103,9 @@
                 "itemKey": "rs:bones_wolf",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:wolf_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Jungle Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 64; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Jungle Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 64; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Wolf bone left out: it drops only for Rag and Bone Man"
     },
     "rs:king_scorpion": {
         "cache": {
@@ -19774,14 +19749,9 @@
                 "frequency": "1/7060.2",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:ogre_ribs",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Ogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 63; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Looting bag, Ensouled ogre head, Ecumenical key, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Ogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 63; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Ogre ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Looting bag, Ensouled ogre head, Ecumenical key, Long bone, Curved bone"
     },
     "rs:redbeard_frank": {
         "cache": {
@@ -20181,14 +20151,9 @@
                 "frequency": "5/128",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:troll_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"River troll\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 14; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"River troll\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 14; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Troll bone left out: it drops only for Rag and Bone Man"
     },
     "rs:river_troll:392": {
         "cache": {
@@ -20325,14 +20290,9 @@
                 "frequency": "5/128",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:troll_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"River troll\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 29; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"River troll\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 29; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Troll bone left out: it drops only for Rag and Bone Man"
     },
     "rs:river_troll:393": {
         "cache": {
@@ -20469,14 +20429,9 @@
                 "frequency": "5/128",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:troll_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"River troll\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 49; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"River troll\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 49; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Troll bone left out: it drops only for Rag and Bone Man"
     },
     "rs:river_troll:394": {
         "cache": {
@@ -20613,14 +20568,9 @@
                 "frequency": "5/128",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:troll_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"River troll\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 79; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"River troll\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 79; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Troll bone left out: it drops only for Rag and Bone Man"
     },
     "rs:river_troll:395": {
         "cache": {
@@ -20757,14 +20707,9 @@
                 "frequency": "5/128",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:troll_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"River troll\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 120; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"River troll\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 120; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Troll bone left out: it drops only for Rag and Bone Man"
     },
     "rs:river_troll:396": {
         "cache": {
@@ -20901,14 +20846,9 @@
                 "frequency": "5/128",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:troll_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"River troll\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 159; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"River troll\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 159; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Troll bone left out: it drops only for Rag and Bone Man"
     },
     "rs:cow:397": {
         "cache": {
@@ -21242,7 +21182,50 @@
             "options": [null, "Attack", null, null, null],
             "scale_x": 64,
             "scale_y": 64
-        }
+        },
+        "killable": true,
+        "respawn_time": 35,
+        "skills": {
+            "hitpoints": 8,
+            "attack": 5,
+            "strength": 5,
+            "defence": 5,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 2,
+            "slash": 2,
+            "crush": 5,
+            "magic": 2
+        },
+        "animations": {
+            "attack": 4915,
+            "defend": 4916,
+            "death": 4918
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 292,
+                "defend": 294,
+                "death": 293
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_bat",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Bat\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 6; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Bat wing left out: it drops only for Rag and Bone Man"
     },
     "rs:rock_golem": {
         "cache": {

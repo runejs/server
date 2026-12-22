@@ -55,12 +55,16 @@ interface ItemRow {
 
 /**
  * The wiki's page of an NPC that shares its name with others, by our name and level: the wiki tells them apart by a place in
- * brackets, which our cache does not have. The Rellekka warrior (1318), and Draynor's market guards (2236, and 2571 of the
- * bank robbery).
+ * brackets, which our cache does not have.
  */
 const PLACED_PAGES: Record<string, string> = {
     'warrior|48': 'Warrior (Rellekka)',
     'market guard|20': 'Market Guard (Draynor)',
+    'mummy|103': 'Mummy (Ancient Pyramid)',
+    'mummy|84': "Mummy (Klenter's Pyramid)",
+    'dagannoth|90': 'Dagannoth (Waterbirth Island)',
+    'cave goblin|3': 'Cave goblin (monster)',
+    'rock|111': 'Rock (Troll)',
 };
 
 // How this import's drop_source begins, so a rerun knows its own tables
@@ -97,6 +101,92 @@ const TERTIARY = /^(champion scroll|long bone|curved bone)/i;
 const QUEST_DROPS: Record<string, string> = {
     // An always-drop from every scorpion: almost certainly a quest stage's that the wiki does not annotate
     'scorpion|book page 1': 'its "Book page 1" left out: a quest page',
+};
+// The bones the Odd Old Man of Rag and Bone Man wishes for (the wiki's category Unpolished bones): they drop only while
+// that quest asks for them, though the wiki lists them as always
+const WISH_LIST = new Set([
+    'angry giant rat bone',
+    'ankou bone',
+    'armoured zombie bone',
+    'aviansie wing',
+    'baby dragon bone',
+    'basilisk bone',
+    'bat wing',
+    'bear ribs',
+    'big frog leg',
+    'blue dragon bone',
+    'boar bone',
+    'catablepon ribs',
+    'cave goblin skull',
+    'cave horror bone',
+    'chicken wing',
+    "colonel radick's bone",
+    'cow bone',
+    'crawling hand bone',
+    'crocodile bone',
+    'cyclops bone',
+    'dagannoth ribs',
+    'desert lizard bone',
+    'druid ribs',
+    'experiment bone',
+    'fire giant bone',
+    'fox bone',
+    'frogeel spine',
+    'ghoul bone',
+    'giant bat wing',
+    'giant rat bone',
+    'gnome child bone',
+    'goat ribs',
+    'goblin skull',
+    'hill giant bone',
+    'ice giant ribs',
+    'infernal mage bone',
+    'jackal bone',
+    'jogre bone',
+    'lizardman bone',
+    'lynx bone',
+    'minotaur bone',
+    'mogre bone',
+    'monkey paw',
+    'moss giant bone',
+    'ogre ribs',
+    'ork skull',
+    'rabbit bone',
+    'ram skull',
+    'rat bone',
+    'seagull wing',
+    'snake spine',
+    'sorebones bone',
+    'terrorbird wing',
+    'tortoise bone',
+    'troll bone',
+    'turoth leg',
+    'ugthanki ribs',
+    'undead cow ribs',
+    'unicorn bone',
+    'vulture wing',
+    'wallasalki bone',
+    'werewolf bone',
+    'wolf bone',
+    'zogre bone',
+    'zombie bone',
+]);
+// What else drops only at a quest's stage, by its item's own page on the wiki
+const QUEST_ITEMS: Record<string, string> = {
+    'cavern key': "Creature of Fenkenstrain's",
+    'snake corpse': "Recipe for Disaster's",
+    'shaikahan bones': "after Tai Bwo Wannai Trio's start",
+};
+/**
+ * The one kind of bones each monkey leaves, where the wiki's page lists both of its kind's: the small zombie of level 82,
+ * the larger two (Jagex's mm_zombie_monkey_large), and the guard with the Elder Guards' bearded head (model 4813).
+ */
+const OTHERS_BONES: Record<string, string> = {
+    'rs:monkey_zombie': 'small zombie monkey bones',
+    'rs:monkey_zombie:1466': 'small zombie monkey bones',
+    'rs:monkey_zombie:1467': 'large zombie monkey bones',
+    'rs:monkey_guard:1459': 'bearded gorilla bones',
+    'rs:monkey_guard:1460': 'gorilla bones',
 };
 // Left out: there are no treasure trails
 const CLUE = /^clue scroll/i;
@@ -211,6 +301,19 @@ export const importOsrsDrops = (
             report.ambiguous.push(`${key} (${name} ${level}: ${variants.join(' / ')})`);
             return null;
         }
+        // A page with a section for the level ("#Level 90") and rows its levels share: both, the shared ones once, though the
+        // page lists them again for each level
+        const ofLevel = chosen.includes('#') ? undefined : variants.find(variant => variant === `${chosen}#Level ${level}`);
+        const shared = new Set<string>();
+        const chosenRows = rows.filter(row => {
+            if (row['Dropped from'] !== chosen) return row['Dropped from'] === ofLevel;
+            const same = JSON.stringify(row);
+            if (!ofLevel || !shared.has(same)) {
+                shared.add(same);
+                return true;
+            }
+            return false;
+        });
         const drops: DropTable[] = [];
         const notInCache = new Set<string>();
         const unnamed = new Set<string>();
@@ -219,7 +322,7 @@ export const importOsrsDrops = (
         const questDrops = new Set<string>();
         let approximate = false;
         let rolls = 1;
-        for (const drop of rows.filter(row => row['Dropped from'] === chosen)) {
+        for (const drop of chosenRows) {
             const item = drop['Dropped item'];
             if (/^nothing$/i.test(item)) continue;
             // Ours is a members world: a drop the wiki marks free-to-play only does not come
@@ -234,6 +337,15 @@ export const importOsrsDrops = (
             const quest = QUEST_DROPS[`${chosen.toLowerCase()}|${item.toLowerCase()}`];
             if (quest) {
                 questDrops.add(quest);
+                continue;
+            }
+            if (OTHERS_BONES[key] === item.toLowerCase()) continue;
+            if (WISH_LIST.has(item.toLowerCase())) {
+                questDrops.add(`its ${item} left out: it drops only for Rag and Bone Man`);
+                continue;
+            }
+            if (QUEST_ITEMS[item.toLowerCase()]) {
+                questDrops.add(`its ${item} left out: ${QUEST_ITEMS[item.toLowerCase()]}`);
                 continue;
             }
             const frequency = frequencyOf(drop.Rarity);

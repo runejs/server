@@ -1,0 +1,137 @@
+/**
+ * How a monster fights, by the names Jagex gave its sequences and sounds, for the NPCs 2004scape has no kin of.
+ *
+ * The key is Jagex's own name for the NPC (Lost City 377's npc.pack: the 377's ids are the 435's), so a name shared by two
+ * creatures cannot mix them up. The sequence names are OSRS's (cache 2327), which kept the 2006 ids; those a recording
+ * shows on the same creature are marked so. A sequence plays only on the skeleton it was made for:
+ * npc-sequence-skeletons checks each against the NPC's stand.
+ */
+export interface Looks {
+    of: RegExp;
+    attack: string;
+    // None where the skeleton has no block of its own
+    defend?: string;
+    death: string;
+    sounds?: { attack?: string; defend?: string; death?: string };
+}
+
+const named = (stem: string) => ({ attack: `${stem}_attack`, defend: `${stem}_defend`, death: `${stem}_death` });
+const heard = (stem: string) => ({ attack: `${stem}_attack`, defend: `${stem}_hit`, death: `${stem}_death` });
+
+export const LOOKS: readonly Looks[] = [
+    { of: /^(horror_dag|dungeon_dagganoth_mainroom)/, ...named('horror_dagannoth'), sounds: heard('dagganoth') },
+    { of: /^jb_baby_dagganoth$/, ...named('slayer_lizard'), sounds: heard('dagganoth_critter') },
+    { of: /^mourning_shadow_beast$/, ...named('shadow'), sounds: heard('shadow_beast') },
+    // The sounds recorded on OSRS's newer mummies
+    {
+        of: /^(deserttreasure|ics_little)_mummy_/,
+        ...named('deserttreasure_mummy'),
+        defend: 'deserttreasure_mummy_block',
+        sounds: heard('mummy'),
+    },
+    { of: /^mm_zombie_monkey_/, attack: 'm_zombie_attack', death: 'm_monkey_death', sounds: heard('zombie_monkey') },
+    { of: /^mm_religious_(trapdoor_)?guard$/, ...named('m_gorilla'), defend: 'm_gorilla_block', sounds: heard('gorilla') },
+    {
+        of: /^(regicide_rabbit|regicide_bunny|viking_bunny|misc_rabbit)/,
+        ...named('rabbit'),
+        defend: 'rabbit_block',
+        sounds: heard('rabbit'),
+    },
+    { of: /^small_bat$/, ...named('bat_rework'), death: 'bat_rework_death_small', sounds: heard('bat') },
+    { of: /^elemental_fire$/, ...named('elemental_fire'), sounds: heard('fire_elemental') },
+    { of: /^elemental_air$/, ...named('elemental_air'), sounds: heard('air_elemental') },
+    { of: /^elemental_water$/, ...named('elemental_water'), sounds: heard('water_elemental') },
+    { of: /^elemental_earth$/, ...named('earth_elemental_rework'), sounds: heard('earth_elemental') },
+    { of: /^zogre_/, ...named('ogre'), defend: 'ogre_block', sounds: heard('zogre') },
+    { of: /^mm_jungle_bird_/, ...named('bird'), defend: 'bird_block', sounds: heard('bird') },
+    { of: /^ics_little_croc$/, ...named('croc'), defend: 'croc_parry', sounds: heard('crocodile') },
+    { of: /^ics_little_locust$/, ...named('locust'), defend: 'locust_parry', sounds: heard('locust') },
+    {
+        of: /^vampire_leech$/,
+        attack: 'leechattack',
+        defend: 'leechblock',
+        death: 'leechdeath',
+        sounds: { attack: 'leech_suck', defend: 'leech_hit', death: 'leech_death' },
+    },
+    // Recorded: a human's blows with its own sounds
+    { of: /^ghoul$/, attack: 'human_unarmedpunch', defend: 'human_unarmed_def', death: 'human_death', sounds: heard('ghoul') },
+    { of: /^macro_pheasant_/, ...named('pheasent'), sounds: heard('pheasant') },
+    { of: /^(giant|medium)_frog$/, ...named('giant_frog'), defend: 'giant_frog_block', sounds: heard('giant_toad') },
+    // Recorded, by the weapon each carries: tzhaar_xil4 the fork, xil5 the many blades, ket5 and ket7 the many clubs
+    {
+        of: /^tzhaar_xil4$/,
+        attack: 'thzaar_armed_attack',
+        defend: 'thzaar_parry',
+        death: 'thzaar_death',
+        sounds: { ...heard('tzhaar_xil'), attack: 'tzhaar_xil_attack_fork' },
+    },
+    {
+        of: /^tzhaar_xil5$/,
+        attack: 'thzaar_armed_attack',
+        defend: 'thzaar_parry',
+        death: 'thzaar_death',
+        sounds: { ...heard('tzhaar_xil'), attack: 'tzhaar_xil_attack_multiblade' },
+    },
+    {
+        of: /^tzhaar_ket[57]$/,
+        attack: 'thzaar_armed_attack',
+        defend: 'thzaar_parry',
+        death: 'thzaar_death',
+        sounds: { ...heard('tzhaar_ket'), attack: 'tzhaar_ket_attack_multiclub' },
+    },
+    // Lost City 377's sound for it; the recordings have its blow but not the sound
+    {
+        of: /^tzhaar_ket6$/,
+        attack: 'thzaar_armed_attack',
+        defend: 'thzaar_parry',
+        death: 'thzaar_death',
+        sounds: { ...heard('tzhaar_ket'), attack: 'tzhaar_ket_attack_club' },
+    },
+    { of: /^tzhaar_hur\d$/, attack: 'thzaar_unarmed_attack', defend: 'thzaar_parry', death: 'thzaar_death', sounds: heard('tzhaar_hur') },
+    // Lost City 377 gives the generals and the camp's guards the champion's sounds, the others a troll's
+    {
+        of: /^(troll_general|death_troll_commander|death_troll_guard)/,
+        ...named('troll'),
+        defend: 'troll_block',
+        sounds: heard('troll_champion'),
+    },
+    {
+        of: /^(death_troll_melee|troll_spectator|troll_champion$|troll_prison_guard|troll(romance|rescue)_icetroll)/,
+        ...named('troll'),
+        defend: 'troll_block',
+        sounds: heard('troll'),
+    },
+    { of: /^regicide_darkbear$|^soulbane_bear$/, ...named('bear_rework'), sounds: heard('bear') },
+    { of: /^(regicide_darkbear_cub|brownbear_cub)/, ...named('bear_rework_cub'), sounds: heard('bear') },
+    { of: /^(barrows_giantrat|soulbane_rat)$/, ...named('giant_rat_update'), sounds: heard('rat') },
+    { of: /^fenk_experiment_1$/, ...named('homolupus'), sounds: heard('half_werewolf') },
+    { of: /^fenk_experiment_2$/, ...named('waa_homo_arachnus') },
+    { of: /^fenk_experiment_3$/, ...named('waa_ovinocanus') },
+    { of: /^cave_goblin(\d|_miner.*)?$/, ...named('cave_goblin'), sounds: heard('cave_goblin') },
+    {
+        of: /^cave_goblin_guard\d$/,
+        attack: 'cave_goblin_bone_spear_attack',
+        defend: 'cave_goblin_bone_spear_block',
+        death: 'cave_goblin_death',
+        sounds: heard('cave_goblin'),
+    },
+    // Recorded: it strikes with a pincer and dies by hiding in its shell
+    {
+        of: /^giant_rockcrab_deeper$/,
+        attack: 'horror_crab_pincer_attack',
+        defend: 'horror_crab_defend',
+        death: 'horror_crab_hide',
+        sounds: heard('rock_crab'),
+    },
+    { of: /^fairy_tanglefoot_sml/, ...named('tanglefoot'), defend: 'tanglefoot_block', sounds: heard('tanglewood_small') },
+    { of: /^hundred_pirate_giant_crab/, ...named('crab'), defend: 'crab_block', sounds: heard('small_crab') },
+    { of: /^hundred_pirate_giant_mudskipper/, ...named('mudskipper'), defend: 'mudskipper_block', sounds: heard('mudskipper') },
+    { of: /^hundred_ilm_snake$/, ...named('royal_sea_snake'), sounds: heard('snake') },
+    { of: /^soulbane_fear_beast$/, attack: 'fear_attack', defend: 'fear_parry', death: 'fear_death' },
+    { of: /^soulbane_conf_beast$/, attack: 'confattack', defend: 'confparry', death: 'confdeath' },
+    { of: /^soulbane_less_beast3$/, attack: 'lessattack', defend: 'lessparry', death: 'lessdeath', sounds: heard('hopeless') },
+    { of: /^rag_vulture$/, ...named('vulture_ground'), defend: 'vulture_ground_block', sounds: heard('vulture') },
+    { of: /^battle_tortoise$/, ...named('battle_tortoise'), sounds: heard('gnome_tortoise') },
+    { of: /^tbwt_beast$/, ...named('lion'), defend: 'lion_block' },
+    { of: /^(ahoy_undead|fairy)_cow$/, ...named('cow'), defend: 'cow_block', sounds: heard('cow') },
+];
