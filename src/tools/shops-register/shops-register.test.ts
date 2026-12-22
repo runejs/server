@@ -9,6 +9,12 @@ import { openedInTalk } from './shops';
 import { Stocks377, differences } from './stocks-377';
 import { isTrade, shopsOpenedBy } from './trade';
 
+// The pipe asks the configs whether the NPC is a variation of another; the keeper here is in none
+jest.mock('@engine/config/config-handler', () => ({
+    ...jest.requireActual<object>('@engine/config/config-handler'),
+    findNpc: () => null,
+}));
+
 const shop = (stock: ShopFile['stock'], given: Partial<ShopFile> = {}): ShopFile => ({
     ___source: 'the wiki',
     name: 'Shop.',
