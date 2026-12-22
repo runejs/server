@@ -334,4 +334,33 @@ describe('crafting', () => {
         expect(cuts.length).toBe(3);
         expect([cuts[1] - cuts[0], cuts[2] - cuts[1]]).toEqual([2, 2]);
     });
+
+    it('turns the wheel with every ball spun, and says nothing when the player walks off', async () => {
+        give('rs:wool', 'rs:wool', 'rs:wool');
+        self().teleport(new Position(3209, 3213, 1));
+        await time.advance(6);
+        const wheelAnimations = jest.spyOn(self().outgoingPackets, 'animateLocationObject');
+        const messages = jest.spyOn(self(), 'sendMessage');
+        try {
+            await player.click('object:2644@3209,3212', 'Spin');
+            for (let tick = 0; tick < 10 && (await player.look(0)).interfaces.screen !== 459; tick++) {
+                await time.advance(1);
+            }
+            // Spin five: three wool, walked off after the first
+            await player.click(`widget:${(459 << 16) | 99}`);
+            for (let tick = 0; tick < 6 && count('rs:ball_of_wool') < 1; tick++) {
+                await time.advance(1);
+            }
+            expect(count('rs:ball_of_wool')).toBe(1);
+            // The wheel's own turning, loc animation 466
+            expect(wheelAnimations.mock.calls.some(([object, , animation]) => object.objectId === 2644 && animation === 466)).toBe(true);
+            await player.walkTo(3210, 3215);
+            await time.advance(6);
+            expect(count('rs:ball_of_wool')).toBeLessThan(3);
+            expect(messages.mock.calls.map(([text]) => String(text)).filter(text => /interrupted|cancelled/i.test(text))).toEqual([]);
+        } finally {
+            wheelAnimations.mockRestore();
+            messages.mockRestore();
+        }
+    });
 });
