@@ -53,7 +53,9 @@ export const combatStateOf = (actor: Actor): CombatState => {
 
 export const isDying = (actor: Actor): boolean => actor.metadata.combat?.dying === true;
 
-export const inCombat = (actor: Actor): boolean => actor.tickQueue.currentTick - combatStateOf(actor).lastCombatTick < IN_COMBAT_TICKS;
+/** Whether the actor swung or was hit within the last ticks: eight, but for content with a count of its own. */
+export const inCombat = (actor: Actor, within = IN_COMBAT_TICKS): boolean =>
+    actor.tickQueue.currentTick - combatStateOf(actor).lastCombatTick < within;
 
 const combatListeners: ((actor: Actor, entering: boolean) => void)[] = [];
 

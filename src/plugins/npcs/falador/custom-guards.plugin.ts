@@ -10,6 +10,7 @@ import { isPlayer } from '@engine/world/actor/util';
 import { IN_COMBAT_TICKS } from '@plugins/combat/core/combat-state';
 import {
     fightingTooLately,
+    hold,
     isStunned,
     mesbox,
     pickpocketSucceeds,
@@ -107,7 +108,7 @@ const pickpocket: npcInteractionActionHandler = async ({ player, npc }) => {
     }
     player.sendMessage(`You attempt to pick the ${pocket.pocket}.`);
     try {
-        await player.tickQueue.requestTicks({ ticks: 1 });
+        await hold(player, 1);
     } catch {
         return;
     }
@@ -126,9 +127,7 @@ const pickpocket: npcInteractionActionHandler = async ({ player, npc }) => {
     runner?.pause();
     remember(npc, 'caught', 'sawThief');
     try {
-        await stun(player, npc, pocket, async ticks => {
-            await player.tickQueue.requestTicks({ ticks });
-        });
+        await stun(player, npc, pocket);
     } catch {
         // The player left mid-stun
     } finally {

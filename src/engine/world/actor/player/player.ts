@@ -161,6 +161,8 @@ export class Player extends Actor {
     public readonly interfaceState = new InterfaceState(this);
     /** What holds the player in place: a cutscene playing for them, or an encounter they may not leave. */
     public readonly lock = new PlayerLock();
+    /** RuneScript's `walktrigger`: what a player who is held in place sets off by trying to walk, by content. */
+    public walkTrigger: (() => void) | null = null;
     /** What the player hears: the area's song, unless a fight or cutscene holds the music. */
     public readonly music = new PlayerMusic(this);
     public isLowDetail: boolean;
