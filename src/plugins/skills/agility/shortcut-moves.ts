@@ -132,21 +132,40 @@ export const hopStones = async (player: Player, path: readonly Position[]): Prom
 };
 
 /**
- * A log: walked at a run's pace in the log-balance gait, as East Ardougne's, log_balance ×2 with each tick's two tiles
- * (recorded twice, cap1444 t845, cap787 t697).
+ * A slippery log, as East Ardougne's and the one north of the Sinclair Mansion are recorded, both ways (OSRS cap1444
+ * t861, cap787 t711; r230 #359 t6802, t7014, t7046): two ticks after arriving the line, the log-balance gait and two tiles
+ * of it with log_balance ×2; the next tick the other two, and the line that it is done; the gait off and the XP three
+ * ticks later.
  */
-export const balanceLog = async (player: Player, dx: number, dy: number): Promise<void> => {
+export const crossLog = async (player: Player, dx: number, dy: number, xp: number): Promise<void> => {
+    await pDelay(1);
     player.sendMessage('You attempt to walk across the slippery log.');
     player.overrideStance(LOG_BALANCE);
-    const [firstX, firstY] = [Math.sign(dx) * Math.min(2, Math.abs(dx)), Math.sign(dy) * Math.min(2, Math.abs(dy))];
     player.playSound(Sound.LOG_BALANCE, 2);
-    await walkOver(player, firstX, firstY, 'run');
-    if (dx !== firstX || dy !== firstY) {
-        player.playSound(Sound.LOG_BALANCE, 2);
-        await walkOver(player, dx - firstX, dy - firstY, 'run');
-    }
+    await walkOver(player, dx / 2, dy / 2, 'run');
     player.sendMessage('You make it across the log without any problems.');
+    player.playSound(Sound.LOG_BALANCE, 2);
+    await walkOver(player, dx / 2, dy / 2, 'run');
+    await pDelay(1);
     player.overrideStance(null);
+    player.skills.addExp('agility', xp);
+};
+
+/**
+ * A leap onto a stepping stone a tile away, as OSRS records it (r230 #355: the stones by the Champions' Guild and those by
+ * Shilo Village, whose cycles differ a little). Resolves two ticks later, when it tells whether the player kept their feet.
+ */
+export const leapToStone = async (
+    player: Player,
+    stone: Position,
+    cycles: { animation: number; sound: number; start: number; end: number },
+): Promise<void> => {
+    const [dx, dy] = towards(player.position, stone);
+    player.sendMessage('You attempt to balance on the stepping stone.');
+    player.playAnimation({ id: Seq.STONE_LEAP, delay: cycles.animation });
+    player.playSound(ShortcutSound.JUMP, 1, cycles.sound);
+    player.exactMove(stone, cycles.end, directionOf(dx, dy), false, cycles.start);
+    await pDelay(1);
 };
 
 /** A crevice: in a tile (2594), through all but the last (2590), out the last (2595), as the Fremennik one. */

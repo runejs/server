@@ -10,9 +10,9 @@ import { Emote, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import * as data from '../../../../data/config/agility/brimhaven-arena.json';
 import { changePlanks, clockBetween, raiseTimedBlades } from './brimhaven-arena-traps.plugin';
-import { giveOrDrop } from '@plugins/items/give-or-drop';
 
 /**
  * Brimhaven's Agility Arena, as Lost City's 377 scripts (May 2006) run it: Cap'n Izzy No-Beard takes the 200 coin

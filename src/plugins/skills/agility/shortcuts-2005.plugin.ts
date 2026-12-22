@@ -6,12 +6,13 @@ import { CLIMBING, Glide, Sound, hurt as hurtBy, keepsFooting, onObstacle, pDela
 import {
     Seq,
     ShortcutSound,
-    balanceLog,
+    crossLog,
     directionOf,
     hasAgility,
     hopStones,
     hurt,
     jumpOver,
+    leapToStone,
     squeezeCrevice,
     squeezePipe,
     squeezeRailing,
@@ -279,51 +280,39 @@ const brimhavenStones = ({ player }: ObjectInteractionAction) => {
 };
 
 /**
- * The stepping stones between Draynor Manor and the Champions' Guild (31, 3 XP), as recorded westbound (r237 #4001
- * t3807-3813): two leaps (769), three tiles and then two, three ticks apart, and the second line and the XP three
- * ticks after the second.
+ * The stepping stones between Draynor Manor and the Champions' Guild (31): a click and a leap for each of the four, 3 XP a
+ * stone, as recorded both ways (r230 #355 t7320-7334, t7354-7369, May 2025). OSRS cut them to one stone in April 2026, and
+ * since August 2017 walks the player off the last; in 2006 they walked off themselves.
  */
-// UNVERIFIED (CW-1): eastbound is not recorded and mirrors westbound, and the fall the OSRS wiki has (1 XP) is left out,
-// its rate and look unknown. A recording of either would settle it.
-const CHAMPIONS_STONES = { west: 3149, east: 3154, y: 3363 };
-const championsStones = async ({ player, position }: ObjectInteractionAction) => {
+// UNVERIFIED (CW-16): these stones never fail. The OSRS wiki has a fall (1 XP, out on the far side, some damage); its odds,
+// its look and the damage are not known. A recording of one would settle it.
+const championsStone = async ({ player, position }: ObjectInteractionAction) => {
+    if (player.position.equals(position)) {
+        player.sendMessage("You're already standing there.");
+        return;
+    }
     if (!hasAgility(player, 31)) {
         return;
     }
-    const { west, east, y } = CHAMPIONS_STONES;
-    const way = player.position.x > position.x ? -1 : 1;
-    if (!(await walkUpTo(player, new Position(way < 0 ? east : west, y, 0)))) {
-        return;
-    }
     return onObstacle(player, async () => {
-        const leap = (tiles: number) => {
-            player.playAnimation({ id: Seq.STONE_LEAP, delay: 19 });
-            player.playSound(ShortcutSound.JUMP, 1, 59);
-            player.exactMove(new Position(player.position.x + tiles * way, y, 0), 59, directionOf(way, 0), false, 47);
-        };
-        player.sendMessage('You attempt to balance on the stepping stone.');
-        leap(3);
-        await pDelay(2);
-        leap(2);
-        await pDelay(2);
-        player.sendMessage('You manage to make it to the other side of the river.');
+        await leapToStone(player, position, { animation: 19, sound: 59, start: 47, end: 59 });
+        player.sendMessage('You manage to make the jump.');
         player.skills.addExp('agility', 3);
     });
 };
 
-/** East Ardougne's log (33): two tiles a tick in the log-balance gait, four XP three ticks after. */
-const ardougneLog = ({ player, position }: ObjectInteractionAction) => {
-    if (!hasAgility(player, 33)) {
-        return;
-    }
-    return onObstacle(player, async () => {
-        const way = player.position.x < position.x ? 1 : -1;
-        await pDelay(1);
-        await balanceLog(player, 4 * way, 0);
-        await pDelay(2);
-        player.skills.addExp('agility', 4);
-    });
-};
+/** East Ardougne's log (33) and the one north of the Sinclair Mansion into the Fremennik Province (48): 4 XP. */
+// UNVERIFIED (CW-17): these logs never fail. Both can on the OSRS wiki, at Jagex's odds (90/250 and 140/255) and for 2 XP;
+// what the fall looks like is not recorded. A recording of one would settle it.
+const log =
+    (needed: number, along: 'x' | 'y') =>
+    ({ player, position }: ObjectInteractionAction) => {
+        if (!hasAgility(player, needed)) {
+            return;
+        }
+        const way = player.position[along] < position[along] ? 4 : -4;
+        return onObstacle(player, () => crossLog(player, along === 'x' ? way : 0, along === 'y' ? way : 0, 4));
+    };
 
 /**
  * The Slayer Tower's spiked chains, the medium one (61) by the entrance and the advanced (71) above: up or down a
@@ -473,8 +462,9 @@ export default {
         hook(['rs:object/5099'], 'squeeze-through', brimhavenPipe),
         hook(['rs:object/3803', 'rs:object/3804'], 'climb', veryEasyRocks),
         hook(['rs:object/5110'], 'jump-from', brimhavenStones),
-        hook(['rs:object/9315'], 'jump-onto', championsStones, false),
-        hook(['rs:object/9328', 'rs:object/9329', 'rs:object/9330'], 'walk-across', ardougneLog),
+        { ...hook(['rs:object/9315'], 'jump-onto', championsStone), arriveDelay: true },
+        hook(['rs:object/9328', 'rs:object/9329', 'rs:object/9330'], 'walk-across', log(33, 'x')),
+        hook(['rs:object/9322', 'rs:object/9324'], 'walk-across', log(48, 'y')),
         hook(['rs:object/9319'], 'climb-up', chain(true)),
         hook(['rs:object/9320'], 'climb-down', chain(false)),
         hook(['rs:object/9321'], 'squeeze-through', crevice),

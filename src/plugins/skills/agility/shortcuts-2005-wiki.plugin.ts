@@ -1,23 +1,22 @@
-import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
-import { findQuest } from '@engine/config/config-handler';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { keepsFooting, onObstacle, pDelay, walkOverTo } from './obstacles';
-import { Seq, balanceLog, directionOf, hasAgility, hurt, jumpOver, scramble, squeezeCrevice, squeezePipe, towards } from './shortcut-moves';
+import { Seq, directionOf, hasAgility, hurt, jumpOver, scramble, squeezeCrevice, squeezePipe, towards } from './shortcut-moves';
 
 /**
  * UNRECORDED: the agility shortcuts of 2005 and 2006 nobody was recorded using. Where the 2006 map has them, on the 435
  * cache's ids, they run from end to end as OSRS's transports have them (the Shortest Path data, by Jagex's names), at
  * the OSRS wiki's levels, XP and slip rates (Mod Ash's, research NS-49..58), each with the move of the recorded
  * shortcut most like it. A slip is shown by its hurt alone: no source gives its message or animation. Where no source
- * gives the hurt either (Taverley's floor), it is this file's stand-in.
+ * gives the hurt either (Taverley's floor), it is this file's stand-in. None asks for a quest: Jagex's Knowledge Base of
+ * 22 Oct 2006 (article 1919), which names Fishing Contest for the Catherby cliffs, says None for the way down from Trollheim
+ * and for the Arandar pass, though OSRS has a lock on both today.
  */
 
 type Move =
     | { kind: 'scramble'; ticks: number }
     | { kind: 'crevice' }
-    | { kind: 'log' }
     | { kind: 'jump' }
     | { kind: 'pipe'; squeezes: number[] }
     | { kind: 'jutting-wall' };
@@ -37,8 +36,6 @@ interface Crossing {
     /** The slip's rate (stat_random's low and high), its hurt (none: the slip still gets past), and its XP. */
     slip?: { low: number; high: number; hurt: [number, number] | null; xp: number };
     oneWay?: boolean;
-    /** A quest the shortcut wants: done, or begun. */
-    quest?: { id: string; stage: 'complete' | 'started' };
 }
 
 // UNVERIFIED (CW-2): the slip and its rate are sourced, the hurt is not: it is the Trollheim scrambles' 1 to 4. A recording
@@ -117,7 +114,6 @@ const SHORTCUTS: Record<string, Crossing[]> = {
             level: 64,
             xp: 0,
             move: { kind: 'scramble', ticks: 4 },
-            quest: { id: 'rs:troll_stronghold', stage: 'started' },
         },
         {
             name: 'Trollheim wilderness, second',
@@ -132,7 +128,6 @@ const SHORTCUTS: Record<string, Crossing[]> = {
             level: 64,
             xp: 0,
             move: { kind: 'scramble', ticks: 4 },
-            quest: { id: 'rs:troll_stronghold', stage: 'started' },
         },
         {
             name: 'Trollheim wilderness, last',
@@ -149,7 +144,6 @@ const SHORTCUTS: Record<string, Crossing[]> = {
             xp: 0,
             move: { kind: 'scramble', ticks: 5 },
             oneWay: true,
-            quest: { id: 'rs:troll_stronghold', stage: 'started' },
         },
     ],
     // Al Kharid's mining pit (alkharid_mine_sc_top/bottom)
@@ -194,33 +188,6 @@ const SHORTCUTS: Record<string, Crossing[]> = {
             level: 42,
             xp: 0,
             move: { kind: 'crevice' },
-        },
-    ],
-    // The log over the river north of the Sinclair Mansion (slayer_river_sc_logbalance_1/3)
-    'rs:object/9322': [
-        {
-            name: 'Fremennik log',
-            at: [[2722, 3595]],
-            ends: [
-                [2722, 3596],
-                [2722, 3592],
-            ],
-            level: 48,
-            xp: 4,
-            move: { kind: 'log' },
-        },
-    ],
-    'rs:object/9324': [
-        {
-            name: 'Fremennik log',
-            at: [[2722, 3593]],
-            ends: [
-                [2722, 3592],
-                [2722, 3596],
-            ],
-            level: 48,
-            xp: 4,
-            move: { kind: 'log' },
         },
     ],
     // Taverley Dungeon's strange floor (taverly_dungeon_floor_spikes_sc)
@@ -345,17 +312,11 @@ const ARANDAR: Crossing[] = [
         xp: 0,
         move: { kind: 'scramble', ticks: 6 },
     },
-].map(crossing => ({ ...crossing, quest: { id: 'rs:regicide', stage: 'complete' } }) as Crossing);
+];
 SHORTCUTS['rs:object/9296'] = ARANDAR;
 SHORTCUTS['rs:object/9297'] = ARANDAR;
 
 const tile = ([x, y]: [number, number]): Position => new Position(x, y, 0);
-
-// UNVERIFIED (CW-11): that the way down from Trollheim wants Troll Stronghold begun, and the Arandar pass Regicide done, has
-// no source, nor has what the game says without them. OSRS's or a 2006 text on either would settle it.
-/** A quest's lock applies once the quest is registered on the server; before that nobody could ever do it. */
-const questAllows = (player: Player, quest: Crossing['quest']): boolean =>
-    !quest || !findQuest(quest.id) || questStageReached(questProgressOf(player, quest.id), quest.stage === 'complete' ? 'complete' : 1);
 
 /** How the player gets from end to end. */
 const travel = async (player: Player, crossing: Crossing, from: Position, to: Position): Promise<void> => {
@@ -367,8 +328,6 @@ const travel = async (player: Player, crossing: Crossing, from: Position, to: Po
             return scramble(player, to, move.ticks);
         case 'crevice':
             return squeezeCrevice(player, dx, dy, tiles);
-        case 'log':
-            return balanceLog(player, to.x - from.x, to.y - from.y);
         case 'jump':
             return jumpOver(player, to);
         case 'pipe':
@@ -391,9 +350,6 @@ const cross = ({ player, position }: ObjectInteractionAction, crossings: Crossin
     const [from, to] = fromFirst ? [first, second] : [second, first];
     // Nothing is said on either refusal: no source has the game's words
     if (crossing.oneWay && !fromFirst) {
-        return;
-    }
-    if (!questAllows(player, crossing.quest)) {
         return;
     }
     if (!hasAgility(player, !fromFirst && crossing.levelBack !== undefined ? crossing.levelBack : crossing.level)) {

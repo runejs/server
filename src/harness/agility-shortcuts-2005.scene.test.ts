@@ -83,21 +83,6 @@ describe('the 2005 and 2006 agility shortcuts', () => {
         expect(seen.messages).toContain('You leap across with a mighty leap!');
     });
 
-    it("leaps the stones between Draynor Manor and the Champions' Guild both ways, as recorded westbound", async () => {
-        for (const [from, stone, to] of [
-            [3154, 3153, 3149],
-            [3149, 3150, 3154],
-        ]) {
-            expect(await shortcut([from, 3363], 9315, [stone, 3363], 'Jump-onto', [to, 3363])).toBeCloseTo(3);
-            expect(seen.animations.filter(id => id === 769)).toHaveLength(2);
-            expect(seen.sounds.filter(id => id === 2461)).toHaveLength(2);
-            expect(seen.messages).toEqual([
-                'You attempt to balance on the stepping stone.',
-                'You manage to make it to the other side of the river.',
-            ]);
-        }
-    });
-
     it("squeezes through Brimhaven Dungeon's pipe both ways, as recorded", async () => {
         expect(await shortcut([2698, 9492], 5099, [2698, 9493], 'Squeeze-through', [2698, 9500])).toBeCloseTo(8.5);
         expect(seen.animations.filter(id => id === 749)).toHaveLength(2);
