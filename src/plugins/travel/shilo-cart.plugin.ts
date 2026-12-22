@@ -133,7 +133,15 @@ const board =
 export default {
     pluginId: 'rs:shilo_cart',
     hooks: CARTS.flatMap(cart => [
-        { type: 'npc_interaction', npcs: cart.driver, options: 'talk-to', walkTo: true, handler: talkTo(cart) },
+        {
+            type: 'npc_interaction',
+            npcs: cart.driver,
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talkTo(cart),
+        },
         { type: 'object_interaction', objectIds: cart.object, options: 'look-at', walkTo: true, handler: lookAt },
         { type: 'object_interaction', objectIds: cart.object, options: 'board', walkTo: true, handler: board(cart) },
     ]),

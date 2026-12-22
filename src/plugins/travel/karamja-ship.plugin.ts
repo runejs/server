@@ -255,8 +255,16 @@ const GANGPLANKS: Gangplank[] = [
 export default {
     pluginId: 'rs:karamja_ship',
     hooks: [
-        { type: 'npc_interaction', npcs: SAILORS, options: 'talk-to', walkTo: true, handler: talkToSailor },
-        { type: 'npc_interaction', npcs: CUSTOMS_OFFICER, options: 'talk-to', walkTo: true, handler: talkToCustomsOfficer },
+        { type: 'npc_interaction', npcs: SAILORS, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talkToSailor },
+        {
+            type: 'npc_interaction',
+            npcs: CUSTOMS_OFFICER,
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talkToCustomsOfficer,
+        },
         {
             type: 'npc_interaction',
             npcs: SAILORS,

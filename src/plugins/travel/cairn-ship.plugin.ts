@@ -124,5 +124,5 @@ const LOST_RUM = [`During the trip you lose your rum to a sailor in a game of di
 
 export default {
     pluginId: 'rs:cairn_ship',
-    hooks: [{ type: 'npc_interaction', npcs: SHANKS, options: 'talk-to', walkTo: true, handler: talk }],
+    hooks: [{ type: 'npc_interaction', npcs: SHANKS, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talk }],
 };

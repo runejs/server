@@ -262,6 +262,8 @@ const answers = (npcs: string | string[], handler: npcInteractionActionHandler) 
     type: 'npc_interaction',
     npcs,
     options: 'talk-to',
+    priority: -20,
+    mayPass: true,
     walkTo: true,
     handler,
 });

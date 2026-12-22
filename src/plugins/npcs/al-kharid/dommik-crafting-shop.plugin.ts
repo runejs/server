@@ -37,6 +37,14 @@ export default {
     pluginId: 'rs:dommik_crafting_shop',
     hooks: [
         { type: 'npc_interaction', npcs: 'rs:alkharid_dommik', options: 'trade', walkTo: true, handler: tradeAction },
-        { type: 'npc_interaction', npcs: 'rs:alkharid_dommik', options: 'talk-to', walkTo: true, handler: talkToAction },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:alkharid_dommik',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talkToAction,
+        },
     ],
 };

@@ -440,7 +440,15 @@ export default {
             handler: stoneBlock,
         },
         { type: 'npc_init', npcs: ['rs:pyramid_block', 'rs:pyramid_block:3125'], handler: ({ npc }: { npc: Npc }) => void slide(npc) },
-        { type: 'npc_interaction', npcs: 'rs:simon_templeton', options: 'talk-to', walkTo: true, handler: talkToSimon },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:simon_templeton',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talkToSimon,
+        },
         { type: 'item_on_npc', npcs: 'rs:simon_templeton', itemIds: PYRAMID_TOP, walkTo: true, handler: topOnSimon },
     ],
 };

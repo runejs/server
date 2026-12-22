@@ -43,6 +43,8 @@ export default {
             type: 'npc_interaction',
             npcs: ['rs:jail_guard', 'rs:jail_guard:448', 'rs:jail_guard:449'],
             options: 'talk-to',
+            priority: -20,
+            mayPass: true,
             walkTo: true,
             handler: talk,
         },

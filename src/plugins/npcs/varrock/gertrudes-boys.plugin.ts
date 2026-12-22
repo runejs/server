@@ -14,5 +14,15 @@ const talk: npcInteractionActionHandler = async ({ player }) => {
 
 export default {
     pluginId: 'rs:gertrudes_boys',
-    hooks: [{ type: 'npc_interaction', npcs: ['rs:philop', 'rs:kanel'], options: 'talk-to', walkTo: true, handler: talk }],
+    hooks: [
+        {
+            type: 'npc_interaction',
+            npcs: ['rs:philop', 'rs:kanel'],
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talk,
+        },
+    ],
 };

@@ -52,6 +52,8 @@ export default {
             type: 'npc_interaction',
             npcs: 'rs:varrock_zaff',
             options: 'talk-to',
+            priority: -20,
+            mayPass: true,
             walkTo: true,
             handler: talkToAction,
         },

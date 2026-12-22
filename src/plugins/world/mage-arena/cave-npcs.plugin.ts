@@ -67,8 +67,24 @@ const talkToLundail: npcInteractionActionHandler = ({ player, npc }) => {
 export default {
     pluginId: 'rs:mage_arena_cave_npcs',
     hooks: [
-        { type: 'npc_interaction', npcs: 'rs:gundai', options: 'talk-to', walkTo: true, handler: talkToGundai },
-        { type: 'npc_interaction', npcs: 'rs:lundail', options: 'talk-to', walkTo: true, handler: talkToLundail },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:gundai',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talkToGundai,
+        },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:lundail',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talkToLundail,
+        },
         { type: 'npc_interaction', npcs: 'rs:lundail', options: 'trade', walkTo: true, handler: ({ player }) => openShop(player) },
     ],
 };
