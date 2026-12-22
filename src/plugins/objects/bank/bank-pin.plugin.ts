@@ -1,6 +1,6 @@
 import { widgets } from '@engine/config/config-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
-import { keypadButton, remindOfPin, settingsButton } from './bank-pin-screens';
+import { keypadButton, settingsButton, tellOfPinAtLogin } from './bank-pin-screens';
 
 /** The bank PIN: its keypad and its settings (bank-pin-screens.ts), by its rules (bank-pin.ts). */
 export default {
@@ -16,6 +16,6 @@ export default {
             widgetId: widgets.bank.pinSettingsWidget.widgetId,
             handler: ({ player, buttonId }) => settingsButton(player, buttonId),
         },
-        { type: 'player_init', handler: ({ player }) => remindOfPin(player) },
+        { type: 'player_init', handler: ({ player }) => tellOfPinAtLogin(player) },
     ],
 } satisfies ContentPlugin;
