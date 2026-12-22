@@ -303,7 +303,8 @@ const ladderDown = async ({ player }: ObjectInteractionAction): Promise<void> =>
         if (clerk) {
             // As OSRS records it: Izzy's parrot first, then Izzy (Lost City 377 has only Izzy's line). The parrot's
             // head is the 435 cache's Parrot (4535, the OSRS head's own); its head animation is OSRS's 9, which in 2006
-            // was another animation (duck_death), and no source gives the one it had, so the head is shown still
+            // was another animation (duck_death), so the head is shown still.
+            // UNVERIFIED (CW-3): still for want of its animation. A 2005-07 video of the unpaid ladder would settle it.
             await dialogue(
                 [player, { npc: PARROT, key: 'parrot' }, { npc: clerk, key: 'izzy' }],
                 [parrot => [Emote.NONE, "Clap 'em in irons!"], izzy => [Emote.ANGRY, 'Ahoy there! Pay up first!']],
