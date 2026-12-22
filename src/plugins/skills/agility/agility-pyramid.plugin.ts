@@ -1,16 +1,18 @@
 import type { AreaEnterAction } from '@engine/action/pipe/area-enter.action';
+import type { ItemOnNpcAction } from '@engine/action/pipe/item-on-npc.action';
 import type { NpcInteractionAction } from '@engine/action/pipe/npc-interaction.action';
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
 import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
-import { Emote, dialogue } from '@engine/world/actor/dialogue';
+import { type DialogueTree, Emote, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { scriptedStance } from '@engine/world/actor/player/sync/stance';
 import { Position } from '@engine/world/position';
 import * as data from '../../../../data/config/agility/agility-pyramid.json';
-import { Glide, LOG_BALANCE, onObstacle, pDelay, tick, walkOverTo } from './obstacles';
+import { Glide, LOG_BALANCE, Sound, onObstacle, pDelay, tick, walkOverTo } from './obstacles';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 
 /**
  * The Agility Pyramid (30, released 16 January 2006), as OSRS was recorded running a lap (rune-js-research,
@@ -44,6 +46,17 @@ const GAP_JUMP = 3067;
 const STONE_BLOCK = 1115;
 const TOP_CLIMB = 3063;
 
+/** The sounds of a recorded lap (OSRS, rune-js-research's cap1757), by the 435 cache's numbers. */
+const PyramidSound = {
+    BLOCK: 1395,
+    SCRAPE: 1396,
+    HANDHOLDS: 2450,
+    FALL_LAND: 2455,
+    JUMP_FURTHER: 2465,
+} as const;
+/** The jingle at the top (pyramid_top). */
+const TOP_JINGLE = 'rs:jingle_151';
+
 const key = (x: number, y: number, level: number) => `${x},${y},${level}`;
 const tile = (at: number[], level: number) => new Position(at[0], at[1], at[2] ?? level);
 
@@ -65,6 +78,7 @@ const lowWall = async (player: Player, to: Position): Promise<void> => {
     await pDelay(1);
     player.sendMessage('You climb the low wall...');
     player.playAnimation({ id: LOW_WALL, delay: 30 });
+    player.playSound(Sound.CLIMB_WALL, 1, 30);
     player.exactMove(to, 100, towards(player.position, to) as 0 | 1 | 2 | 3, false, 30);
     await pDelay(2);
     player.sendMessage('... and make it over.');
@@ -76,6 +90,7 @@ const ledge = async (player: Player, to: Position): Promise<void> => {
     await pDelay(0);
     player.sendMessage('You put your foot on the ledge and try to edge across...');
     player.playAnimation(LEDGE_ON);
+    player.playSound(Sound.BALANCING_LEDGE, 5);
     player.overrideStance(SIDESTEP);
     await walkOverTo(player, to);
     await pDelay(1);
@@ -89,6 +104,7 @@ const ledge = async (player: Player, to: Position): Promise<void> => {
 const plank = async (player: Player, to: Position): Promise<void> => {
     await pDelay(1);
     player.sendMessage('You walk carefully across the slippery plank...');
+    player.playSound(Sound.LOG_BALANCE, 3);
     player.overrideStance(LOG_BALANCE);
     await walkOverTo(player, to);
     await tick();
@@ -100,9 +116,11 @@ const plank = async (player: Player, to: Position): Promise<void> => {
 const gapCross = async (player: Player, to: Position): Promise<void> => {
     await pDelay(0);
     player.playAnimation(GAP_ON);
+    player.playSound(PyramidSound.HANDHOLDS);
     player.overrideStance(GAP_HANG);
     await walkOverTo(player, to);
     player.playAnimation(GAP_OFF);
+    player.playSound(PyramidSound.FALL_LAND);
     player.overrideStance(null);
     pay(player, 'gapCross');
 };
@@ -111,6 +129,7 @@ const gapCross = async (player: Player, to: Position): Promise<void> => {
 const gapJump = async (player: Player, to: Position): Promise<void> => {
     player.sendMessage('You jump the gap...');
     player.playAnimation({ id: GAP_JUMP, delay: 20 });
+    player.playSound(PyramidSound.JUMP_FURTHER, 1, 20);
     player.exactMove(to, 85, towards(player.position, to) as 0 | 1 | 2 | 3, false, 53);
     await pDelay(2);
     pay(player, 'gapJump');
@@ -163,9 +182,13 @@ const topRocks = ({ player }: ObjectInteractionAction) => {
     }
     return onObstacle(player, async () => {
         player.playAnimation(TOP_CLIMB);
+        player.playSound(Sound.CLIMBING_LOOP, 4);
         await tick();
+        player.music.jingle(TOP_JINGLE);
         player.savedMetadata[TOP_TAKEN] = true;
-        player.giveItem(gameId(PYRAMID_TOP));
+        // UNVERIFIED (FP-2): with no room it falls at the feet, Lost City's engine rule; it has no script for the pyramid. A
+        // recording of the climb with a full pack would settle it.
+        giveOrDrop(player, { itemId: gameId(PYRAMID_TOP), amount: 1 });
         await dialogue([player], [item => [gameId(PYRAMID_TOP), 'You find a golden pyramid!']]);
     });
 };
@@ -173,13 +196,14 @@ const topRocks = ({ player }: ObjectInteractionAction) => {
 /** The passage down to the base: the lap's bonus when the top was taken on it. */
 const doorway = ({ player }: ObjectInteractionAction) =>
     onObstacle(player, async () => {
-        player.sendMessage('You climb down the steep passage. It leads to the base of the pyramid.');
-        await pDelay(2);
+        // As recorded: the tick after arriving, the player at the base, the bonus, and the passage told in a message box
+        await pDelay(0);
         player.teleport(tile(data.base, 0));
         if (player.savedMetadata[TOP_TAKEN]) {
             player.skills.addExp('agility', data.topXp);
             delete player.savedMetadata[TOP_TAKEN];
         }
+        await dialogue([player], [text => 'You climb down the steep passage. It leads to the base of the pyramid.']);
     });
 
 /** A stone block: stepped on going the lap's way, it slides the player two tiles on. */
@@ -195,6 +219,8 @@ const stoneBlock = ({ player, to, teleporting }: AreaEnterAction) => {
     }
     return onObstacle(player, async () => {
         player.playAnimation(STONE_BLOCK);
+        player.playSound(PyramidSound.SCRAPE);
+        player.playSound(PyramidSound.FALL_LAND, 1, 25);
         player.exactMove(block.landing, 30, towards(block.trigger, block.landing) as 0 | 1 | 2 | 3, false, 10);
         await tick();
         pay(player, 'stoneBlock');
@@ -216,6 +242,8 @@ const slide = async (npc: Npc): Promise<void> => {
         npc.walkingQueue.add(x, y);
     };
     while (npc.exists) {
+        // The block grinds out (pyramid_block, heard within five tiles of its home, as recorded)
+        activeWorld.playLocationSound(home, npc.instance.instanceId, PyramidSound.BLOCK, 1, 5);
         stepTo(home.x + Math.sign(dx), home.y + Math.sign(dy));
         await tick();
         stepTo(home.x + dx, home.y + dy);
@@ -227,23 +255,162 @@ const slide = async (npc: Npc): Promise<void> => {
     }
 };
 
-/** Simon Templeton buys the pyramid tops: 1,000 coins each in 2006. */
-const simon = async ({ player, npc }: NpcInteractionAction): Promise<void> => {
-    const tops = player.inventory.items.filter(item => item?.itemId === gameId(PYRAMID_TOP)).length;
-    const simonSays = { npc, key: 'simon' };
-    if (tops === 0) {
-        await dialogue(
-            [player, simonSays],
-            [simon => [Emote.GENERIC, `I'll give you ${data.coinsPerTop} coins for every artefact you get for me.`]],
-        );
-        return;
-    }
+/** Set once Simon has told the player who he is and what he wants (the 435 varp's `simon_named` bit). */
+const SIMON_NAMED = 'agility:simon_named';
+/** Set once the player has sold Simon a pyramid top (OSRS's third stage of his talk). */
+const SIMON_SOLD = 'agility:simon_sold';
+
+const topsHeld = (player: Player): number => player.inventory.items.filter(item => item?.itemId === gameId(PYRAMID_TOP)).length;
+
+/**
+ * Simon takes every top the player holds, 1,000 coins each in 2006, told in an item box, and is pleased (OSRS
+ * Transcript:Simon Templeton, "Using items on him"; research/wiki-transcripts/Simon_Templeton.md).
+ */
+const sellTops = async (player: Player, npc: Npc): Promise<void> => {
+    const tops = topsHeld(player);
     for (let taken = 0; taken < tops; taken++) {
         player.inventory.removeFirst(gameId(PYRAMID_TOP), false);
     }
     player.giveItem({ itemId: gameId(COINS), amount: tops * data.coinsPerTop });
     player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
-    await dialogue([player], [text => `You hand over the artefact(s) and Simon hands you ${tops * data.coinsPerTop} coins.`]);
+    player.savedMetadata[SIMON_SOLD] = true;
+    await dialogue(
+        [player, { npc, key: 'simon' }],
+        [
+            item => [gameId(PYRAMID_TOP), `You hand over the artefact(s) and Simon hands you ${tops * data.coinsPerTop} coins.`],
+            simon => [
+                Emote.HAPPY,
+                "Ripper! Thanks a bundle, mate! Thanks to you I can fulfill me contract. You're a true blue! The boss will be pleased.",
+            ],
+            player => [Emote.WONDERING, 'Glad I was able to help... but who is your boss? I thought you worked for the museum?'],
+            simon => [Emote.GENERIC, 'Mind your own bizzo, mate. But if you get any more, you know where I am!'],
+        ],
+    );
+};
+
+/**
+ * Simon's talk, by stage, as the OSRS transcript has it (research/wiki-transcripts/Simon_Templeton.md), with 2006's
+ * 1,000 coins for 10,000 and without Pyramid Plunder (after our cache): the first meeting, as OSRS recorded it with its
+ * heads (cap1757 t22296-22308); then, until a top is sold, "Hello, Simon."; after one is, his own greeting. With tops
+ * held the player sells them or keeps them. The later stages' heads are not recorded: the recorded ones' moods are
+ * used for them.
+ */
+const talkToSimon = async ({ player, npc }: NpcInteractionAction): Promise<void> => {
+    const simon = { npc, key: 'simon' };
+    if (!player.savedMetadata[SIMON_NAMED]) {
+        await dialogue(
+            [player, simon],
+            [
+                player => [Emote.HAPPY, 'Hello.'],
+                simon => [Emote.HAPPY, "G'day, mate. I'm Simon - Simon Templeton. Who are you?"],
+                player => [Emote.HAPPY, `I'm ${player.username}. What are you doing all the way out here?`],
+                simon => [Emote.GENERIC, "I've been contracted to retrieve artefacts from the top of this magnificent pyramid."],
+                player => [Emote.POMPOUS, 'So, why are you down here and not up there then?'],
+                simon => [
+                    Emote.SAD,
+                    "Well, it's me back - an old injury I picked up in Sophanem has come back to haunt me. I was working for the " +
+                        "Museum of Varrock, and the gold I had been given wasn't enough to pay for the carpet rides, let alone any " +
+                        "decent equipment. But that was a long time ago... I can't even lift a chisel right now. There's no way I " +
+                        'can climb all the way up there.',
+                ],
+                player => [Emote.POMPOUS, 'How on earth did you get down the cliff face, then?'],
+                simon => [
+                    Emote.SAD,
+                    "That's what set off the injury. I was fine before I scrabbled down that pesky slope. I think it will be a " +
+                        'while before I can climb back up again; I must be getting old.',
+                ],
+                simon => [
+                    Emote.GENERIC,
+                    "Hang on a second... You look like you're pretty agile and up for a challenge. How about you retrieve it for me?",
+                ],
+                simon => [Emote.HAPPY, `I'll tell you what, I'll give you ${data.coinsPerTop} coins for every artefact you get for me.`],
+                player => [Emote.HAPPY, "I'll see what I can do."],
+                simon => [Emote.HAPPY, 'Good on ya, mate!'],
+            ],
+        );
+        player.savedMetadata[SIMON_NAMED] = true;
+        return;
+    }
+    const sold = !!player.savedMetadata[SIMON_SOLD];
+    const greeting: DialogueTree = sold
+        ? [simon => [Emote.HAPPY, "G'day, mate. Got any new pyramid artefacts for me?"]]
+        : [
+              player => [Emote.HAPPY, 'Hello, Simon.'],
+              simon => [Emote.HAPPY, `G'day, ${player.username}.`],
+              player => [Emote.HAPPY, "How's it going?"],
+              simon => [Emote.HAPPY, 'Not bad, mate, not bad at all. Got any artefacts for me?'],
+          ];
+    const tops = topsHeld(player);
+    if (tops === 0) {
+        await dialogue(
+            [player, simon],
+            [
+                ...greeting,
+                ...(sold
+                    ? [
+                          player => [Emote.GENERIC, "No, I haven't."],
+                          simon => [Emote.GENERIC, 'Well, keep my offer in mind if you do find one.'],
+                          player => [Emote.GENERIC, 'I will. Goodbye, Simon.'],
+                          simon => [Emote.HAPPY, 'Bye, mate.'],
+                      ]
+                    : [
+                          player => [Emote.SAD, "No, I haven't."],
+                          simon => [
+                              Emote.GENERIC,
+                              "Try harder, mate! It won't be long till some other critter turns up and snatches them out from under your eyes.",
+                          ],
+                          player => [Emote.GENERIC, 'I will, goodbye.'],
+                          simon => [Emote.HAPPY, 'Bye, cobber.'],
+                      ]),
+            ],
+        );
+        return;
+    }
+    let sell = false;
+    const one = tops === 1;
+    await dialogue(
+        [player, simon],
+        [
+            ...greeting,
+            options => [
+                one ? 'Sell it.' : 'Sell them.',
+                [execute(() => (sell = true))],
+                one ? 'Keep it.' : 'Keep them.',
+                [
+                    player => [
+                        Emote.GENERIC,
+                        one ? 'I have one, but I want to keep it for now.' : 'I have some, but I want to keep them for now.',
+                    ],
+                    simon => [Emote.WORRIED, 'Careful, mate, people might come looking for a thing like that!'],
+                    player => [Emote.GENERIC, "Thanks for the advice, but I'll hang onto it for now."],
+                    simon => [Emote.HAPPY, 'Bye, cobber.'],
+                ],
+            ],
+        ],
+    );
+    if (sell) {
+        await sellTops(player, npc as Npc);
+    }
+};
+
+/**
+ * A pyramid top used on Simon: before he has explained himself, his line about talking first (recorded); after, he
+ * buys every top held.
+ */
+const topOnSimon = async ({ player, npc }: ItemOnNpcAction): Promise<void> => {
+    if (!player.savedMetadata[SIMON_NAMED]) {
+        await dialogue(
+            [player, { npc, key: 'simon' }],
+            [
+                simon => [
+                    Emote.HAPPY,
+                    "That's a nice looking artefact you got there mate. Gimme a chat and lemme explain what these are all about first!",
+                ],
+            ],
+        );
+        return;
+    }
+    await sellTops(player, npc as Npc);
 };
 
 const hook = (objectIds: string | string[], options: string, handler: (action: ObjectInteractionAction) => unknown) => ({
@@ -273,6 +440,7 @@ export default {
             handler: stoneBlock,
         },
         { type: 'npc_init', npcs: ['rs:pyramid_block', 'rs:pyramid_block:3125'], handler: ({ npc }: { npc: Npc }) => void slide(npc) },
-        { type: 'npc_interaction', npcs: 'rs:simon_templeton', options: 'talk-to', walkTo: true, handler: simon },
+        { type: 'npc_interaction', npcs: 'rs:simon_templeton', options: 'talk-to', walkTo: true, handler: talkToSimon },
+        { type: 'item_on_npc', npcs: 'rs:simon_templeton', itemIds: PYRAMID_TOP, walkTo: true, handler: topOnSimon },
     ],
 };

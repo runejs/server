@@ -6,10 +6,11 @@ import type { DialogueTree } from '@engine/world/actor/dialogue';
 import { Emote, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
-import { retreat } from '@plugins/combat/core/retreat';
 import { Quest } from '@engine/world/actor/player/quest';
 import { animationIds } from '@engine/world/config/animation-ids';
 import { soundIds } from '@engine/world/config/sound-ids';
+import { retreat } from '@plugins/combat/core/retreat';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { SHEEP_SHEARER_JOURNAL } from './journal';
 
 /**
@@ -358,7 +359,7 @@ export default {
                 },
                 // 2004scape's sheep_complete: 60 coins and 150 Crafting experience
                 giveRewards: (player: Player): void => {
-                    player.giveItem({ itemId: gameId('rs:coins'), amount: 60 });
+                    giveOrDrop(player, { itemId: gameId('rs:coins'), amount: 60 });
                     player.skills.crafting.addExp(150);
                 },
             },

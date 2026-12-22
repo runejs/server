@@ -1,14 +1,14 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
-import type { QuestJournalHandler } from '@engine/config/quest-config';
 import { gameId } from '@engine/config/item-keys';
+import type { QuestJournalHandler } from '@engine/config/quest-config';
 import { activeWorld } from '@engine/world';
-import { schedule } from '@engine/world/task';
 import type { DialogueTree } from '@engine/world/actor/dialogue';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Quest } from '@engine/world/actor/player/quest';
 import { Position } from '@engine/world/position';
+import { schedule } from '@engine/world/task';
 import { QUEST_COMPLETE, done, journal, red } from '@plugins/quests/journal-text';
 import { Mood } from '@plugins/quests/mesanim';
 import { logger } from '@runejs/common';
@@ -87,8 +87,6 @@ const TABLE_AFTER = 16170;
 const TABLE_POSITION = new Position(3102, 3163, 2);
 /** qip_imp_catcher_wizard: Mizgog over his table (2009scape plays it here). */
 const WORKING_OVER_THE_TABLE = 4285;
-/** qip_imp_catcher_spotanim, over the beads; it carries its own seq, 4286. */
-const SPELL_OVER_THE_BEADS = 714;
 /** "Mizgog's Beads", the ending's jingle (Jagex's mizgog_cutscene; the OSRS quest page). */
 const BEADS_JINGLE = 'rs:jingle_133';
 const PLACE_BEADS = 'rs:sound/mizgog_placebeads';
@@ -102,9 +100,9 @@ const UNTIL_DONE_TICKS = 3;
  * The ending added on 4 July 2006 ("Wizard Mizgog places the four beads on the table and casts a spell on them", the
  * OSRS transcript; "Mizgog's Beads" plays through it, the OSRS quest page), as 2009scape plays it with the real Mizgog:
  * the beads taken, the player held 7 ticks, Mizgog turned to his table working over it (4285), and 3 ticks later the
- * quest complete with the beads on his table for 80 ticks. The cache's own sounds, jingle and spell over the beads go
- * where 2009scape's beats put the placing and the casting. No source gives a camera, a fade, the spell's height or
- * any other tick, so there are none.
+ * quest complete with the beads on his table for 80 ticks. The cache's own sounds and jingle go where 2009scape's beats
+ * put the placing and the casting. The cache's spot anim for it (714, qip_imp_catcher_spotanim) is not shown: a video
+ * of the scene, uploaded 23 October 2007, has nothing over the beads at any point.
  */
 const castOverTheBeads = async (player: Player, mizgog: Npc): Promise<void> => {
     const table = activeWorld.findObjectAtLocation(player, TABLE_BEFORE, TABLE_POSITION).object;
@@ -118,8 +116,8 @@ const castOverTheBeads = async (player: Player, mizgog: Npc): Promise<void> => {
         gone = true;
     });
     try {
-        // UNVERIFIED (CQ-5): the cache has this jingle, these sounds and the spell by Jagex's names, but nothing says when they
-        // play: here on 2009scape's two moments. A video would settle it.
+        // UNVERIFIED (CQ-5): the cache has this jingle and these sounds by Jagex's names, but nothing says when they play:
+        // here on 2009scape's two moments. A video with its sound would settle it.
         mizgog.face(TABLE_POSITION);
         mizgog.playAnimation(WORKING_OVER_THE_TABLE);
         player.music.jingle(BEADS_JINGLE);
@@ -129,7 +127,6 @@ const castOverTheBeads = async (player: Player, mizgog: Npc): Promise<void> => {
             return;
         }
         void player.personalInstance.replaceGameObject(TABLE_AFTER, table, BEADS_ON_TABLE_TICKS);
-        player.outgoingPackets.sendStationaryGraphic(TABLE_POSITION, SPELL_OVER_THE_BEADS);
         player.playSound(BEADS_SPELL);
         player.sendMessage('The wizard hands you an amulet.');
         player.giveItem(AMULET);

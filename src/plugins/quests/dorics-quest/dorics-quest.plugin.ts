@@ -8,6 +8,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Quest } from '@engine/world/actor/player/quest';
 import { Position } from '@engine/world/position';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { bars } from '@plugins/skills/smithing/forging-constants';
 import { DORICS_QUEST_JOURNAL } from './journal';
@@ -266,7 +267,7 @@ export default {
                 },
                 // 2004scape: 180 coins from Doric, stat_advance(mining, 13000)
                 giveRewards: (player: Player): void => {
-                    player.giveItem({ itemId: gameId('rs:coins'), amount: 180 });
+                    giveOrDrop(player, { itemId: gameId('rs:coins'), amount: 180 });
                     player.skills.mining.addExp(1300);
                 },
             },

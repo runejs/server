@@ -32,6 +32,8 @@ export enum Emote {
     SINGLE_WORD = 'SINGLE_WORD',
     EVIL_STARE = 'EVIL_STARE',
     LAUGH_EVIL = 'LAUGH_EVIL',
+    /** A head shown still: for a speaker whose head animation in 2006 no source gives. */
+    NONE = 'NONE',
 }
 
 // A big thanks to Dust R I P for all these emotes!
@@ -92,6 +94,7 @@ enum EmoteAnimation {
     LAUGH_3LINE = 607,
     LAUGH_4LINE = 608,
     LAUGH_EVIL = 609,
+    NONE = -1,
     SAD_1LINE = 610,
     SAD_2LINE = 611,
     SAD_3LINE = 612,
@@ -106,9 +109,9 @@ enum EmoteAnimation {
     EASTER_BUNNY_4LINE = 1827,
 }
 
-const nonLineEmotes = [Emote.BLANK_STARE, Emote.SINGLE_WORD, Emote.EVIL_STARE, Emote.LAUGH_EVIL];
+const nonLineEmotes = [Emote.BLANK_STARE, Emote.SINGLE_WORD, Emote.EVIL_STARE, Emote.LAUGH_EVIL, Emote.NONE];
 
-/** The chathead animation for a mood said over a page of so many lines (1-4); every mood has one. */
+/** The chathead animation for a mood said over a page of so many lines (1-4); every mood has one, NONE's being none (-1). */
 export const emoteAnimation = (emote: Emote, lines: number): number => {
     const key = nonLineEmotes.indexOf(emote) !== -1 ? emote : `${emote}_${lines}LINE`;
     const animation = EmoteAnimation[key as keyof typeof EmoteAnimation];
@@ -117,6 +120,7 @@ export const emoteAnimation = (emote: Emote, lines: number): number => {
     }
     return animation;
 };
+
 const playerWidgetIds = [64, 65, 66, 67];
 const npcWidgetIds = [241, 242, 243, 244];
 const optionWidgetIds = [228, 230, 232, 234, 235];

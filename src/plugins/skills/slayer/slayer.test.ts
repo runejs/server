@@ -44,6 +44,11 @@ describe('slayer', () => {
         expect(slayerTaskOf('rs:goblin')).toBe('goblins');
         expect(slayerTaskOf('rs:cave_crawler')).toBe('cave_crawlers');
         expect(slayerTaskOf('rs:lumbridge_castle_cook')).toBeUndefined();
+        // The werewolves are Canifis's citizens and their wolf forms (LC 377's slayer_werewolf), not the trapdoor's guard
+        expect(slayerTaskOf('rs:wolfman')).toBe('werewolves');
+        expect(slayerTaskOf('rs:wolfwoman:1035')).toBe('werewolves');
+        expect(slayerTaskOf('rs:man:1024')).toBe('werewolves');
+        expect(slayerTaskOf('rs:werewolf')).toBeUndefined();
         // A task's Slayer level is the highest its monsters ask, in rune-js-combat's levels
         expect(taskSlayerLevel(slayerTask('cave_crawlers')!)).toBe(10);
         expect(taskSlayerLevel(slayerTask('goblins')!)).toBe(1);

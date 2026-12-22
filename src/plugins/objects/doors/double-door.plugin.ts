@@ -2,7 +2,7 @@ import type { objectInteractionActionHandler } from '@engine/action/pipe/object-
 import { activeWorld } from '@engine/world';
 import { WNES } from '@engine/world/direction';
 import { Position } from '@engine/world/position';
-import { action as doorAction } from '@plugins/objects/doors/door.plugin';
+import { swingDoor } from '@plugins/objects/doors/door.plugin';
 import { logger } from '@runejs/common';
 
 /**
@@ -18,6 +18,25 @@ const doubleDoors = [
         // The wrought-iron double gates, Camelot's main gate among them
         closed: [1557, 1558],
         open: [1560, 1561],
+    },
+    {
+        // The members' gates, open to the same leaves (Lost City 377's membergatel and membergater)
+        closed: [1596, 1597],
+        open: [1560, 1561],
+    },
+    {
+        // The White Knights' Castle's, below and on its second floor
+        closed: [11716, 11721],
+        open: [11722, 11723],
+    },
+    {
+        closed: [11717, 11719],
+        open: [11718, 11720],
+    },
+    {
+        // The Slayer Tower's (slayer-tower-doors.plugin.ts)
+        closed: [4487, 4490],
+        open: [4491, 4492],
     },
 ];
 
@@ -43,7 +62,8 @@ const openingDelta = {
     },
 };
 
-const action: objectInteractionActionHandler = details => {
+/** Swings both leaves of a double door, with one sound. */
+export const swingDoubleDoor: objectInteractionActionHandler = details => {
     const { player, object: door, position, cacheOriginal } = details;
     let doorConfig = doubleDoors.find(d => d.closed.indexOf(door.objectId) !== -1);
     let doorIds: number[];
@@ -90,7 +110,7 @@ const action: objectInteractionActionHandler = details => {
     );
 
     // TODO (Jameskmonger) fix the 'as any' here, I used it to satisfy TypeScript strict checks
-    doorAction({
+    const sound = swingDoor({
         player,
         object: door,
         objectConfig: null as any,
@@ -100,7 +120,7 @@ const action: objectInteractionActionHandler = details => {
     });
     // The game swings the partner leaf only when it is where it should be: the clicked one swings regardless
     if (otherDoor) {
-        doorAction({
+        swingDoor({
             player,
             object: otherDoor,
             objectConfig: null as any,
@@ -108,6 +128,10 @@ const action: objectInteractionActionHandler = details => {
             cacheOriginal: otherCacheOriginal,
             option: opening ? 'open' : 'close',
         });
+    }
+    // One sound for the pair, as Lost City 377's open_double_doors plays it
+    if (sound !== null) {
+        player.playSound(sound);
     }
 };
 
@@ -125,10 +149,24 @@ export default {
                 'rs:object/1558',
                 'rs:object/1560',
                 'rs:object/1561',
+                'rs:object/1596',
+                'rs:object/1597',
+                'rs:object/11716',
+                'rs:object/11717',
+                'rs:object/11718',
+                'rs:object/11719',
+                'rs:object/11720',
+                'rs:object/11721',
+                'rs:object/11722',
+                'rs:object/11723',
+                'rs:object/4487',
+                'rs:object/4490',
+                'rs:object/4491',
+                'rs:object/4492',
             ],
             options: ['open', 'close'],
             walkTo: true,
-            handler: action,
+            handler: swingDoubleDoor,
         },
     ],
 };

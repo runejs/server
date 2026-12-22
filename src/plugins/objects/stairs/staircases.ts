@@ -17,11 +17,14 @@ export interface Staircase {
     down?: [x: number, y: number, level: number];
     by?: { dx: number; dy: number; dlevel: number };
     where?: string;
-    /** Climbed without the "You climb up the stairs." line, as the game climbs it. */
-    silent?: boolean;
+    /** What it says, for the few that say something. */
+    line?: string;
 }
 
-export const STAIRCASE_IDS = [1722, 1723, 1725, 1726, 1738, 1739, 1740, 2616, 2617, 9584, 11498, 11499, 11511];
+export const STAIRCASE_IDS = [
+    1722, 1723, 1725, 1726, 1738, 1739, 1734, 1740, 2316, 2616, 2617, 9584, 11498, 11499, 11511, 11724, 11725, 11729, 11731, 11732, 11733,
+    11734, 11735, 11736, 11737,
+];
 
 /**
  * Staircases this cache has that 2004scape gives no landing for (the Fremennik Province, the Warriors' Guild,
@@ -168,14 +171,60 @@ export const STAIRCASES: Staircase[] = [
     { id: 1740, at: [3083, 3124, 1], to: [3084, 3124, 0], where: 'Tutorial island Quest Guide house - 1st floor' },
     { id: 1740, at: [3116, 3107, 1], to: [3117, 3107, 0], where: 'Tutorial Church - upper floor' },
     { id: 1740, at: [3222, 3472, 3], to: [3222, 3471, 2], where: 'Varrock castle east tower - level 3' },
-    // Draynor Manor's, from the 2006 rework (2004Scape's manor has others): the landings, and no message, as an OSRS
-    // recording climbs all four (rune-js-research, MOVEMENT.md "Draynor Manor stairs and doors")
-    { id: 11498, at: [3108, 3362, 0], to: [3109, 3366, 1], where: 'Draynor Manor - hall', silent: true },
-    { id: 11499, at: [3108, 3364, 1], to: [3108, 3361, 0], where: 'Draynor Manor - level 1', silent: true },
-    { id: 11511, at: [3104, 3362, 1], to: [3105, 3364, 2], where: 'Draynor Manor - level 1, spiral', silent: true },
-    { id: 9584, at: [3105, 3363, 2], to: [3106, 3363, 1], where: 'Draynor Manor - level 2, spiral', silent: true },
+    // Draynor Manor's, from the 2006 rework (2004Scape's manor has others): the landings, as an OSRS recording climbs
+    // all four (rune-js-research, MOVEMENT.md "Draynor Manor stairs and doors")
+    { id: 11498, at: [3108, 3362, 0], to: [3109, 3366, 1], where: 'Draynor Manor - hall' },
+    { id: 11499, at: [3108, 3364, 1], to: [3108, 3361, 0], where: 'Draynor Manor - level 1' },
+    { id: 11511, at: [3104, 3362, 1], to: [3105, 3364, 2], where: 'Draynor Manor - level 1, spiral' },
+    { id: 9584, at: [3105, 3363, 2], to: [3106, 3363, 1], where: 'Draynor Manor - level 2, spiral' },
+    // Five more the 435 map has, landed where Lost City 377's stairs.rs2 lands them (2004scape's has none of them)
+    { id: 1722, at: [2914, 3539, 0], to: [2914, 3542, 1], where: 'Burthorpe pub - level 0' },
+    { id: 1723, at: [2914, 3540, 1], to: [2914, 3538, 0], where: 'Burthorpe pub - level 1' },
+    { id: 9584, at: [2932, 3282, 1], to: [2932, 3281, 0], where: 'Crafting Guild - level 1' },
+    { id: 9584, at: [3024, 3261, 1], to: [3025, 3261, 0], where: 'Port Sarim - level 1' },
+    { id: 9584, at: [3026, 3248, 1], to: [3025, 3248, 0], where: 'Port Sarim - level 1' },
     // The manor's stairs to the vampire's crypt and back (2004Scape's cryptstairsdown and cryptstairsup), walked rather
     // than climbed, and without a word
-    { id: 2616, at: [3115, 3357, 0], to: [3077, 9771, 0], where: 'Draynor Manor - to the basement', silent: true },
-    { id: 2617, at: [3077, 9768, 0], to: [3115, 3356, 0], where: 'Draynor Manor - basement, up', silent: true },
+    { id: 2616, at: [3115, 3357, 0], to: [3077, 9771, 0], where: 'Draynor Manor - to the basement' },
+    { id: 2617, at: [3077, 9768, 0], to: [3115, 3356, 0], where: 'Draynor Manor - basement, up' },
+    // Up out of the dungeons (Lost City 377's stairs.rs2)
+    { id: 1734, at: [2569, 9522, 0], to: [2569, 3121, 0], where: 'Yanille dungeon, outside of town' },
+    { id: 1734, at: [2603, 9478, 0], to: [2606, 3078, 0], where: 'Yanille town dungeon' },
+    { id: 1734, at: [2724, 9774, 0], to: [2723, 3374, 0], where: "Legends' Guild dungeon" },
+    { id: 1734, at: [3187, 9833, 0], to: [3186, 3433, 0], where: 'Varrock West Bank basement' },
+    { id: 1734, at: [3044, 10324, 0], to: [3045, 3927, 0], where: 'Wilderness dungeon' },
+    // Out of the pit under Yanille's dungeon, where a slip on the ledge or the monkey bars lands
+    { id: 2316, at: [2578, 9584, 0], to: [2567, 9524, 0], where: 'Yanille dungeon pit', line: 'You go up the stairs...' },
+    // Falador's, from the 2006 rework, which no recording climbs: OSRS's landings (the Shortest Path data, by Jagex's names;
+    // the recorded climbs of Falador's ladders are where it has them). A broad staircase keeps the player on their side.
+    { id: 11724, at: [2968, 3347, 0], to: [2968, 3348, 1], where: 'Falador, the wall by the castle' },
+    { id: 11725, at: [2968, 3347, 1], to: [2971, 3347, 0], where: 'Falador, the wall by the castle' },
+    { id: 11729, at: [2954, 3338, 0], to: [2956, 3338, 1], where: "White Knights' Castle, spiral" },
+    { id: 11731, at: [2955, 3338, 1], to: [2955, 3337, 0], where: "White Knights' Castle, spiral" },
+    { id: 11729, at: [2960, 3338, 1], to: [2959, 3339, 2], where: "White Knights' Castle, spiral" },
+    { id: 11731, at: [2960, 3339, 2], to: [2960, 3340, 1], where: "White Knights' Castle, spiral" },
+    { id: 11729, at: [2957, 3338, 2], to: [2959, 3338, 3], where: "White Knights' Castle, spiral" },
+    { id: 11731, at: [2958, 3338, 3], to: [2958, 3337, 2], where: "White Knights' Castle, spiral" },
+    { id: 11729, at: [3011, 3338, 0], to: [3011, 3337, 1], where: 'Falador, spiral' },
+    { id: 11731, at: [3011, 3338, 1], to: [3010, 3338, 0], where: 'Falador, spiral' },
+    { id: 11732, at: [2973, 3384, 0], to: [2972, 3385, 1], where: 'Falador house, spiral' },
+    { id: 11733, at: [2973, 3385, 1], to: [2973, 3386, 0], where: 'Falador house, spiral' },
+    { id: 11732, at: [3034, 3363, 0], to: [3035, 3364, 1], where: 'Falador house, spiral' },
+    { id: 11733, at: [3035, 3363, 1], to: [3036, 3363, 0], where: 'Falador house, spiral' },
+    { id: 11732, at: [3048, 3352, 0], to: [3049, 3354, 1], where: 'Falador house, spiral' },
+    { id: 11733, at: [3049, 3353, 1], to: [3050, 3353, 0], where: 'Falador house, spiral' },
+    { id: 11734, at: [2984, 3337, 1], by: { dx: 0, dy: 4, dlevel: 1 }, where: 'Falador' },
+    { id: 11735, at: [2984, 3338, 2], by: { dx: 0, dy: -4, dlevel: -1 }, where: 'Falador' },
+    { id: 11734, at: [3018, 3343, 0], by: { dx: 4, dy: 0, dlevel: 1 }, where: 'Falador' },
+    { id: 11735, at: [3019, 3343, 1], by: { dx: -4, dy: 0, dlevel: -1 }, where: 'Falador' },
+    { id: 11734, at: [3021, 3332, 0], by: { dx: 4, dy: 0, dlevel: 1 }, where: 'Falador' },
+    { id: 11735, at: [3022, 3332, 1], by: { dx: -4, dy: 0, dlevel: -1 }, where: 'Falador' },
+    { id: 11734, at: [3044, 3381, 0], by: { dx: 0, dy: 4, dlevel: 1 }, where: 'Falador' },
+    { id: 11735, at: [3044, 3382, 1], by: { dx: 0, dy: -4, dlevel: -1 }, where: 'Falador' },
+    { id: 11736, at: [2959, 3369, 0], by: { dx: 0, dy: 4, dlevel: 1 }, where: 'Falador house' },
+    { id: 11737, at: [2959, 3370, 1], by: { dx: 0, dy: -4, dlevel: -1 }, where: 'Falador house' },
+    { id: 11736, at: [2971, 3370, 0], by: { dx: 0, dy: 4, dlevel: 1 }, where: 'Falador house' },
+    { id: 11737, at: [2971, 3371, 1], by: { dx: 0, dy: -4, dlevel: -1 }, where: 'Falador house' },
+    { id: 11736, at: [3045, 3363, 0], by: { dx: 0, dy: 4, dlevel: 1 }, where: 'Falador house' },
+    { id: 11737, at: [3045, 3364, 1], by: { dx: 0, dy: -4, dlevel: -1 }, where: 'Falador house' },
 ];

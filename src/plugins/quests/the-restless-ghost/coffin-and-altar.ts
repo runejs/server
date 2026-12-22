@@ -12,6 +12,7 @@ import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { isDying } from '@plugins/combat/core/combat-state';
 import { turnOn } from '@plugins/combat/core/turn-on';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { SKELETON_GET_UP, SKELETON_GET_UP_CYCLES, ticksOf } from './animations';
 import { raiseGhost } from './ghost';
 import { ghostReleased } from './release';
@@ -144,7 +145,7 @@ export const searchAltar: objectInteractionActionHandler = async ({ player }) =>
         box(player, "That skull looks scary. I've got no reason to take it, I think I'll leave it alone.");
         return;
     }
-    player.giveItem(SKULL);
+    giveOrDrop(player, { itemId: gameId(SKULL), amount: 1 });
     player.setQuestProgress(QUEST_ID, Stage.obtainedSkull);
     player.sendMessage('The skeleton in the corner suddenly comes to life!');
     const skeleton = await activeWorld.spawnNpc(SKELETON, SKELETON_AT, 'SOUTH', 0, null, { respawn: false });

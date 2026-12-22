@@ -2,10 +2,14 @@ import type { objectInteractionActionHandler } from '@engine/action/pipe/object-
 import { activeWorld } from '@engine/world';
 import { soundIds } from '@engine/world/config/sound-ids';
 import { WNES, directionData } from '@engine/world/direction';
+import type { WorldInstance } from '@engine/world/instances';
 import type { Chunk } from '@engine/world/map/chunk';
 import type { ModifiedLandscapeObject } from '@engine/world/map/landscape-object';
 import { Position } from '@engine/world/position';
+import { schedule } from '@engine/world/task';
 import { logger } from '@runejs/common';
+import type { LandscapeObject } from '@runejs/filestore';
+import { DOOR_RESET_TICKS } from './door.plugin';
 
 const gates = [
     {
@@ -22,7 +26,61 @@ const gates = [
         secondary: 12987,
         secondaryOpen: 12989,
     },
+    {
+        // The members' gate east of Varrock (Lost City 377's memberfencegate_l and _r): a fence gate like the first
+        main: 1598,
+        mainOpen: 1552,
+        hinge: 'LEFT',
+        secondary: 1599,
+        secondaryOpen: 1556,
+    },
+    {
+        // The farms' gates (Lost City 377, categories gate_main_closed and gate_outer_closed)
+        main: 7049,
+        mainOpen: 7051,
+        hinge: 'LEFT',
+        secondary: 7050,
+        secondaryOpen: 7052,
+    },
+    {
+        // The Duel Arena's gate (Lost City 377's loc_3197 and loc_3198, misc_locs.rs2): open to all on a members' world
+        main: 3197,
+        mainOpen: 4139,
+        hinge: 'LEFT',
+        secondary: 3198,
+        secondaryOpen: 4140,
+    },
 ];
+
+/** Each gate's latest opening, by its main leaf's tile, so that only the latest opening's timer shuts it. */
+const openings = new Map<string, number>();
+let lastOpening = 0;
+
+const gateKey = (instance: WorldInstance, main: LandscapeObject): string => `${instance.instanceId}:${main.x},${main.y},${main.level}`;
+
+/**
+ * Shuts an opened gate, both leaves, once it has stood open for {@link DOOR_RESET_TICKS}, unless it was shut (or opened
+ * again) meanwhile: Lost City 377's open_gate adds the open leaves, and deletes the shut ones, for 500 ticks.
+ */
+const shutLater = async (instance: WorldInstance, metadata: GateMetadata): Promise<void> => {
+    const key = gateKey(instance, metadata.originalMain);
+    const opening = ++lastOpening;
+    openings.set(key, opening);
+    await schedule(DOOR_RESET_TICKS);
+    if (openings.get(key) !== opening) {
+        return;
+    }
+    openings.delete(key);
+    instance.toggleGameObjects(metadata.originalMain, metadata.main, true);
+    instance.toggleGameObjects(metadata.originalSecond, metadata.second, true);
+};
+
+interface GateMetadata {
+    main: LandscapeObject;
+    second: LandscapeObject;
+    originalMain: LandscapeObject;
+    originalSecond: LandscapeObject;
+}
 
 // @TODO clean up this disgusting code
 const action: objectInteractionActionHandler = details => {
@@ -38,6 +96,7 @@ const action: objectInteractionActionHandler = details => {
             return;
         }
 
+        openings.delete(gateKey(player.instance, metadata.originalMain));
         player.instance.toggleGameObjects(metadata.originalMain, metadata.main, true);
         player.instance.toggleGameObjects(metadata.originalSecond, metadata.second, true);
         player.playSound(soundIds.closeGate);
@@ -230,6 +289,7 @@ const action: objectInteractionActionHandler = details => {
         player.instance.toggleGameObjects(newHinge, gate, !cacheOriginal);
         player.instance.toggleGameObjects(newSecond, secondGate, !cacheOriginal);
         player.playSound(soundIds.openGate);
+        void shutLater(player.instance, metadata as GateMetadata);
     }
 };
 
@@ -247,6 +307,16 @@ export default {
                 'rs:object/12987',
                 'rs:object/12988',
                 'rs:object/12989',
+                'rs:object/1598',
+                'rs:object/1599',
+                'rs:object/7049',
+                'rs:object/7050',
+                'rs:object/7051',
+                'rs:object/7052',
+                'rs:object/3197',
+                'rs:object/3198',
+                'rs:object/4139',
+                'rs:object/4140',
             ],
             options: ['open', 'close'],
             walkTo: true,
