@@ -11426,6 +11426,9 @@
                 "defend": 751,
                 "death": 750
             }
+        },
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) lists nothing"
         }
     },
     "rs:dark_beast": {
@@ -18525,6 +18528,7 @@
         "drop_source": "OSRS wiki \"Dagannoth fledgeling\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 70; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Brimstone key"
     },
     "rs:dagannoth_supreme": {
+        "___unverified": "UNVERIFIED (MR-17): the respawn, 150 ticks, is the OSRS wiki's of today. A video of 2005-07 of two kills would settle it.",
         "cache": {
             "name": "Dagannoth Supreme",
             "models": [9941, 9943],
@@ -19073,6 +19077,7 @@
         "drop_source": "OSRS wiki \"Dagannoth Supreme\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 303; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key, Pet Dagannoth Supreme"
     },
     "rs:dagannoth_prime": {
+        "___unverified": "UNVERIFIED (MR-17): the respawn, 150 ticks, is the OSRS wiki's of today. A video of 2005-07 of two kills would settle it.",
         "cache": {
             "name": "Dagannoth Prime",
             "models": [9940, 9943, 9942],
@@ -19628,6 +19633,7 @@
         "drop_source": "OSRS wiki \"Dagannoth Prime\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 303; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key, Pet Dagannoth Prime"
     },
     "rs:dagannoth_rex": {
+        "___unverified": "UNVERIFIED (MR-17): the respawn, 150 ticks, is the OSRS wiki's of today. A video of 2005-07 of two kills would settle it.",
         "cache": {
             "name": "Dagannoth Rex",
             "models": [9941],

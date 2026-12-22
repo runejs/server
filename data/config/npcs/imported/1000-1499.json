@@ -6241,7 +6241,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006); the OSRS wiki lists none"
+        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006); the OSRS wiki lists none",
+        "respawn_time": 100
     },
     "rs:drezel": {
         "cache": {
@@ -20011,7 +20012,9 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Dad\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 101; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Dad\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 101; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Long bone, Curved bone",
+        "respawn_time": 25,
+        "___unverified": "UNVERIFIED (CB-28): no source has its respawn time; 25 ticks, the server's own default. A recording of one killed would settle it"
     },
     "rs:twig:1126": {
         "cache": {
@@ -25328,8 +25331,14 @@
             "aggressive": true,
             "aggression_radius": 1
         },
-        "drop_table": [],
-        "drop_source": "OSRS wiki \"The Shaikahan\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 83; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Shaikahan bones left out: after Tai Bwo Wannai Trio's start"
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): bones. The OSRS wiki has Shaikahan bones instead, once Tai Bwo Wannai Trio is begun"
     },
     "rs:the_shaikahan:1173": {
         "cache": {
@@ -27955,6 +27964,9 @@
                 "defend": 603,
                 "death": 602
             }
+        },
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) lists nothing, and the OSRS wiki says so"
         }
     },
     "rs:vampire:1220": {
@@ -29351,6 +29363,12 @@
                 "defend": 747,
                 "death": 746
             }
+        },
+        "___nothing": {
+            "attackAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
+            "blockAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
+            "deathAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
+            "drops": "it rises as its shade to fight, and dies as it (shades.plugin.ts)"
         }
     },
     "rs:loar_shade": {
@@ -29474,6 +29492,12 @@
                 "defend": 747,
                 "death": 746
             }
+        },
+        "___nothing": {
+            "attackAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
+            "blockAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
+            "deathAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
+            "drops": "it rises as its shade to fight, and dies as it (shades.plugin.ts)"
         }
     },
     "rs:phrin_shade": {
@@ -29584,6 +29608,12 @@
                 "defend": 747,
                 "death": 746
             }
+        },
+        "___nothing": {
+            "attackAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
+            "blockAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
+            "deathAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
+            "drops": "it rises as its shade to fight, and dies as it (shades.plugin.ts)"
         }
     },
     "rs:riyl_shade": {
@@ -29694,6 +29724,12 @@
                 "defend": 747,
                 "death": 746
             }
+        },
+        "___nothing": {
+            "attackAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
+            "blockAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
+            "deathAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
+            "drops": "it rises as its shade to fight, and dies as it (shades.plugin.ts)"
         }
     },
     "rs:asyn_shade": {
@@ -29803,6 +29839,12 @@
                 "defend": 747,
                 "death": 746
             }
+        },
+        "___nothing": {
+            "attackAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
+            "blockAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
+            "deathAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
+            "drops": "it rises as its shade to fight, and dies as it (shades.plugin.ts)"
         }
     },
     "rs:fiyr_shade": {
@@ -40560,7 +40602,10 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Monkey Zombie\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 98; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Monkey paw left out: it drops only for Rag and Bone Man"
+        "drop_source": "OSRS wiki \"Monkey Zombie\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 98; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Monkey paw left out: it drops only for Rag and Bone Man",
+        "___nothing": {
+            "blockAnimation": "Jagex's names have a walk and an attack for these zombies, and no block"
+        }
     },
     "rs:monkey_zombie:1466": {
         "cache": {
@@ -40628,7 +40673,10 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Monkey Zombie\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 129; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Monkey paw left out: it drops only for Rag and Bone Man"
+        "drop_source": "OSRS wiki \"Monkey Zombie\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 129; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Monkey paw left out: it drops only for Rag and Bone Man",
+        "___nothing": {
+            "blockAnimation": "Jagex's names have a walk and an attack for these zombies, and no block"
+        }
     },
     "rs:monkey_zombie:1467": {
         "cache": {
@@ -40694,7 +40742,10 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Monkey Zombie\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 82; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Monkey paw left out: it drops only for Rag and Bone Man"
+        "drop_source": "OSRS wiki \"Monkey Zombie\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 82; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Monkey paw left out: it drops only for Rag and Bone Man",
+        "___nothing": {
+            "blockAnimation": "Jagex's names have a walk and an attack for these zombies, and no block"
+        }
     },
     "rs:bonzara": {
         "cache": {
@@ -41046,10 +41097,14 @@
                 "attack": 537,
                 "defend": 539,
                 "death": 538
-            }
+            },
+            "poison_severity": 5
         },
         "drop_table": [],
-        "drop_source": "OSRS wiki \"Scorpion\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 38; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its \"Book page 1\" left out: a quest page; left out, not in the 435 cache: Looting bag, Ensouled scorpion head, Larran's key, Slayer's enchantment"
+        "drop_source": "OSRS wiki \"Scorpion\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 38; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its \"Book page 1\" left out: a quest page; left out, not in the 435 cache: Looting bag, Ensouled scorpion head, Larran's key, Slayer's enchantment",
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) lists nothing"
+        }
     },
     "rs:jungle_spider:1478": {
         "cache": {
@@ -41101,7 +41156,11 @@
                 "attack": 537,
                 "defend": 539,
                 "death": 538
-            }
+            },
+            "poison_severity": 5
+        },
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) lists nothing"
         }
     },
     "rs:snake:1479": {

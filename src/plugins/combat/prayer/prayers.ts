@@ -203,10 +203,13 @@ const drain = async (player: Player, run: number): Promise<void> => {
 };
 
 /**
- * Takes prayer points, from the drain or from an effect such as Smite; at none left every prayer ends with the
- * game's message.
+ * Takes prayer points, from the drain or from an effect such as Smite. As the last one goes every prayer ends with the
+ * game's message; taking from none says nothing, unless a prayer is still on that something else drained the points of.
  */
 export const takePrayerPoints = (player: Player, points: number): void => {
+    if (player.skills.prayer.level < 1 && activePrayers(player).length === 0) {
+        return;
+    }
     const left = Math.max(0, player.skills.prayer.level - points);
     player.skills.setLevel(Skill.PRAYER, left);
     player.outgoingPackets.updateSkill(Skill.PRAYER, left, player.skills.prayer.exp);
@@ -225,6 +228,7 @@ export const takePrayerPoints = (player: Player, points: number): void => {
 export const activatePrayer = (player: Player, prayer: Prayer): boolean => {
     if (player.skills.prayer.level < 1) {
         if (player.skills.prayer.levelForExp >= prayer.level) {
+            // UNVERIFIED (MR-9): Lost City 377's line, in no recording or film we have read
             player.sendMessage('You need to recharge your prayer at an altar.');
         }
         showPrayer(player, prayer, false);

@@ -182,7 +182,7 @@
             "items": ["rs:veracs_helm", "rs:veracs_brassard", "rs:veracs_plateskirt", "rs:veracs_flail"]
         }
     },
-    "brothersNotes": "Mounds, sarcophagi, stairs and their tiles [435]; crypt landings, surface tiles and spawn tiles from the OSRS run, except Karil's and Dharok's spawns (assumed: beside the sarcophagus; Dharok's run spawn was the landing tile itself). Mound dig boxes assumed, around RuneLite's mound points.",
+    "brothersNotes": "Mounds, sarcophagi, stairs and their tiles [435]; crypt landings, surface tiles and spawn tiles from the OSRS run, except Karil's and Dharok's spawns (assumed: beside the sarcophagus; Dharok's run spawn was the landing tile itself). Mound dig boxes assumed, around RuneLite's mound points. UNVERIFIED (MR-5): those two spawns and the boxes.",
     "tunnel": {
         "rooms": [
             {
@@ -388,7 +388,7 @@
         "puzzleLocked": "The door is locked with a strange puzzle.",
         "puzzleSolved": "You hear the doors' locking mechanism grind open.",
         "puzzleWrong": "You got the puzzle wrong! You can hear the catacombs moving around you.",
-        "notes": "All [OSRS] (the run and the wiki) but puzzleWrong, which no source records (assumed)."
+        "notes": "All [OSRS] (the run and the wiki) but puzzleWrong, which no source records. UNVERIFIED (MR-5): a film or recording of a wrong answer would settle it."
     },
     "puzzle": {
         "widget": 25,

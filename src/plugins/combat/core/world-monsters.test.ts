@@ -216,7 +216,7 @@ const MONSTERS: [key: string, level: number, hitpoints: number][] = [
 /** No block on their skeleton. */
 const NO_BLOCK = /^rs:(monkey_zombie|plague_frog)/;
 /** No sound of theirs has a name. */
-const SILENT = /^rs:(experiment:\d+|the_shaikahan|temple_guardian|fear_reaper:\d+|confusion_beast:\d+)$/;
+const SILENT = /^rs:(experiment:\d+|the_shaikahan|temple_guardian|confusion_beast:\d+)$/;
 
 describe("the members' monsters", () => {
     it.each(MONSTERS)('%s, level %i, has a whole fight', (key, level, hitpoints) => {
@@ -274,6 +274,11 @@ it('has the dark beast never get used to a player, and cast only where it cannot
         ['melee', 1, 17],
         ['magic', 0, 8],
     ]);
+});
+
+/** tip.it, October 2006: "Can poison you"; the OSRS wiki: a poison that starts at 1. */
+it.each(['rs:scorpion:1477', 'rs:jungle_spider:1478'])('has the %s of Ape Atoll poison', key => {
+    expect(configOf(key).combat?.poison_severity).toBe(5);
 });
 
 /** Shadows turn into their shades to fight (shades.plugin.ts). */

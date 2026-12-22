@@ -25485,6 +25485,7 @@
         "drop_source": "OSRS wiki \"Khazard commander\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:gnome_troop": {
+        "___unverified": "UNVERIFIED (MR-17): the respawn, 60 ticks, is 2004scape's; the OSRS wiki of today has 30 for the higher gnome troops. A video of 2005-07 of two kills would settle it.",
         "cache": {
             "name": "Gnome troop",
             "models": [2914, 2903, 2919],
@@ -25565,6 +25566,7 @@
         "drop_source": "OSRS wiki \"Gnome troop\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:gnome_troop:480": {
+        "___unverified": "UNVERIFIED (MR-17): the respawn, 60 ticks, is 2004scape's; the OSRS wiki of today has 30 for the higher gnome troops. A video of 2005-07 of two kills would settle it.",
         "cache": {
             "name": "Gnome troop",
             "models": [2914, 2903, 2919],

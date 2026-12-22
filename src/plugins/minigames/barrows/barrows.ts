@@ -262,6 +262,8 @@ export const npcDied = (npc: Npc, killer: Player): void => {
         showRun(killer);
         return;
     }
+    // UNVERIFIED (MR-3): that the tunnels' monsters better the chest, as OSRS has it; our cache keeps the sum of their
+    // levels (varbit 463), but the wiki of February 2007 says that only killing the brothers does
     if (!brother && inTunnels(npc.position)) {
         run.killCount++;
         run.levelSum += npc.combatLevel ?? 0;
