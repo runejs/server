@@ -1,6 +1,7 @@
 import type { ItemInteractionAction } from '@engine/action/pipe/item-interaction.action';
 import { findShop } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
+import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { handler as buyFromShop } from '@plugins/items/shopping/buy-from-shop.plugin';
 import type { PlayerChannel } from '../player';
@@ -21,12 +22,19 @@ export interface ShopVisit {
     talk?: { choices: string[]; hears: string; opens: boolean };
 }
 
+/** What a region's own tests, after the visits, can do in the same world. */
+export interface ShopScene {
+    self: () => Player;
+    /** Trades with a keeper put beside the player: the texts of the screen that opens, if one does, and what is said. */
+    trade: (keeper: string) => Promise<{ screen: string[]; messages: string[] }>;
+}
+
 /**
  * Visits shopkeepers one after another: each is clicked on the client, the shop's title is read off its screen, and
  * one item is bought at the price it has at its base stock. The harness client cannot click a shop's stock, so the
  * purchase is made as its Buy 1 button makes it.
  */
-export const visitShops = (region: string, seed: number, visits: ShopVisit[]): void =>
+export const visitShops = (region: string, seed: number, visits: ShopVisit[], ownTests?: (scene: ShopScene) => void): void =>
     describe(`the shops of ${region}`, () => {
         const COINS = 1_000_000;
         let scene: Scene;
@@ -34,7 +42,24 @@ export const visitShops = (region: string, seed: number, visits: ShopVisit[]): v
         let time: Lockstep;
         const self = () => scene.world.findPlayer(scene.username)!;
 
-        const screen = async () => ((await player.interfaces()).widgets.screen ?? []).map(({ text }) => text);
+        const screen = async (): Promise<string[]> => ((await player.interfaces()).widgets.screen ?? []).map(({ text }) => text ?? '');
+
+        const place = (keeper: string) => scene.world.spawnNpc(keeper, new Position(3223, 3218, 0), 'WEST', 0, null, { respawn: false });
+
+        const trade: ShopScene['trade'] = async keeper => {
+            self().interfaceState.closeAllSlots();
+            const npc = await place(keeper);
+            await time.advance(2);
+            const said = jest.spyOn(self().outgoingPackets, 'chatboxMessage');
+            await clickInView(player, time, `npc:${npc.worldIndex}`, 'Trade');
+            await time.advance(3);
+            const messages = said.mock.calls.map(([text]) => String(text));
+            said.mockRestore();
+            const texts = await screen();
+            npc.kill(false);
+            await time.advance(1);
+            return { screen: texts, messages };
+        };
 
         beforeAll(async () => {
             scene = await Scene.create({ seed });
@@ -53,7 +78,7 @@ export const visitShops = (region: string, seed: number, visits: ShopVisit[]): v
                 self().interfaceState.closeAllSlots();
                 self().inventory.clear();
                 self().giveItem({ itemId: gameId('rs:coins'), amount: COINS });
-                const npc = await scene.world.spawnNpc(keeper, new Position(3223, 3218, 0), 'WEST', 0, null, { respawn: false });
+                const npc = await place(keeper);
                 await time.advance(2);
                 await clickInView(player, time, `npc:${npc.worldIndex}`, option);
                 await time.advance(3);
@@ -89,4 +114,6 @@ export const visitShops = (region: string, seed: number, visits: ShopVisit[]): v
             },
             60_000,
         );
+
+        ownTests?.({ self, trade });
     });

@@ -1,5 +1,6 @@
+import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
 import type { NpcInteractionAction, NpcInteractionActionHook } from '@engine/action/pipe/npc-interaction.action';
-import { findShop } from '@engine/config/config-handler';
+import { findQuest, findShop } from '@engine/config/config-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
@@ -20,13 +21,33 @@ const openShopOf = (player: Player, npc: Npc): void => {
     findShop(keepers[npc.key])?.open(player);
 };
 
+/** Keepers who sell to nobody before a quest is done, and what a player who tries is shown or told. */
+const questFirst = data.questFirst as unknown as Record<string, { quest: string; message?: string; says?: string } | undefined>;
+
+/** The keeper's refusal, if the player has yet to do their quest. One that is not on the server yet keeps nobody out (MF-37). */
+const refusal = (player: Player, npc: Npc) => {
+    const wants = questFirst[npc.key];
+    const waits = wants && findQuest(wants.quest) !== null && !questStageReached(questProgressOf(player, wants.quest), 'complete');
+    return waits ? wants : undefined;
+};
+
 const stallOwners = data.stallOwners as Record<string, string>;
 
 /**
  * Trade opens the keeper's shop, except that a market stall's owner who remembers the player robbing the stall calls
- * the guards instead (Lost City's opnpc3 on each: the silver merchant too, though his Talk-to only scolds).
+ * the guards instead (Lost City's opnpc3 on each: the silver merchant too, though his Talk-to only scolds), and
+ * some sell to nobody before a quest is done.
  */
 const trade = async ({ player, npc }: NpcInteractionAction): Promise<void> => {
+    const refused = refusal(player, npc);
+    if (refused?.message) {
+        player.sendMessage(refused.message);
+    } else if (refused?.says) {
+        await dialogue([player, { npc, key: 'keeper' }], [keeper => [Mood.neutral, refused.says!]]);
+    }
+    if (refused) {
+        return;
+    }
     const owner = stallOwners[npc.key];
     if (owner && (await stallOwnerCatchesThief(player, npc, owner))) {
         return;
