@@ -1,7 +1,9 @@
+import type { Npc } from '@engine/world/actor/npc';
 import { SPECIAL_REGENERATION_TICKS } from '@plugins/combat/core/specials';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
+import { type Splat, recordSplats } from './splats';
 import type { Lockstep } from './time';
 
 /**
@@ -28,6 +30,7 @@ describe('a dragon dagger special', () => {
     let barShown: boolean;
     let armed: number;
     let fight: Observation[] = [];
+    let splats: Splat[];
     let energyAfter: number;
     let armedAfter: number;
     let energyLater: number;
@@ -35,7 +38,7 @@ describe('a dragon dagger special', () => {
     beforeAll(async () => {
         scene = await Scene.create({ seed: SEED });
         scene.placePlayer({ at: PLAYER, skills: { attack: 60, strength: 60, hitpoints: 40 }, equipment: { main_hand: DRAGON_DAGGER } });
-        await scene.spawnNpc('rs:goblin', GOBLIN_TILE);
+        splats = recordSplats((await scene.spawnNpc('rs:goblin', GOBLIN_TILE)) as Npc);
         const begun = await scene.begin();
         player = begun.player;
         time = begun.time;
@@ -70,10 +73,9 @@ describe('a dragon dagger special', () => {
     it('punctures: the special animation and graphic, and two stabs landing together', () => {
         expect(fight.some(o => o.type === 'self.animation' && o.id === PUNCTURE)).toBe(true);
         expect(fight.some(o => o.type === 'self.graphic' && o.id === PUNCTURE_GRAPHIC)).toBe(true);
-        // Both stabs land on one tick; an NPC shows one splat a tick, so the second's is drawn the tick after
-        const hits = fight.filter(o => o.type === 'npc.hit');
-        expect(hits.length).toBeGreaterThanOrEqual(2);
-        expect(Number(hits[1].tick) - Number(hits[0].tick)).toBeLessThanOrEqual(1);
+        // Both stabs land, and show, on one tick
+        expect(splats.length).toBeGreaterThanOrEqual(2);
+        expect(splats[1].tick).toBe(splats[0].tick);
     });
 
     it('spends a quarter of the bar and disarms, then earns a tenth back', () => {

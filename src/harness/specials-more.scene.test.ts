@@ -1,6 +1,8 @@
+import type { Npc } from '@engine/world/actor/npc';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
+import { type Splat, recordSplats } from './splats';
 import type { Lockstep } from './time';
 
 /**
@@ -101,11 +103,12 @@ describe('Sweep, the dragon halberd special, on a scorpion', () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    let splats: Splat[];
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 57 });
         scene.placePlayer({ at: PLAYER, skills: { attack: 60, strength: 60, hitpoints: 50 }, equipment: { main_hand: DRAGON_HALBERD } });
-        await scene.spawnNpc('rs:scorpion', { x: PLAYER.x + 2, y: PLAYER.y });
+        splats = recordSplats((await scene.spawnNpc('rs:scorpion', { x: PLAYER.x + 2, y: PLAYER.y })) as Npc);
         const begun = await scene.begin();
         player = begun.player;
         time = begun.time;
@@ -118,10 +121,10 @@ describe('Sweep, the dragon halberd special, on a scorpion', () => {
     it('strikes a two-tile creature twice in one swing', async () => {
         await arm(player, time, TAB, SPECIAL_BUTTON);
         await attack(player, 'Scorpion');
-        const swing = await time.until({ observation: 'self.animation', where: { id: ANIMATION }, maxTicks: 10 });
-        const after = (await time.advance(3)).observations;
-        const hits = [...swing.observations, ...after].filter(observation => observation.type === 'npc.hit');
-        expect(hits.length).toBeGreaterThanOrEqual(2);
+        await time.until({ observation: 'self.animation', where: { id: ANIMATION }, maxTicks: 10 });
+        await time.advance(3);
+        expect(splats.length).toBeGreaterThanOrEqual(2);
+        expect(splats[1].tick).toBe(splats[0].tick);
         expect((await player.varp(300)).value).toBe(700);
     });
 });
@@ -136,6 +139,7 @@ describe('the magic bows', () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    let splats: Splat[];
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 58 });
@@ -144,7 +148,7 @@ describe('the magic bows', () => {
             skills: { ranged: 60, hitpoints: 50 },
             equipment: { main_hand: MAGIC_SHORTBOW, quiver: { itemId: BRONZE_ARROW, amount: ARROWS } },
         });
-        await scene.spawnNpc('rs:goblin', { x: PLAYER.x, y: PLAYER.y + 3 });
+        splats = recordSplats((await scene.spawnNpc('rs:goblin', { x: PLAYER.x, y: PLAYER.y + 3 })) as Npc);
         const begun = await scene.begin();
         player = begun.player;
         time = begun.time;
@@ -161,11 +165,10 @@ describe('the magic bows', () => {
         expect(swing.observations.some(observation => observation.type === 'self.animation' && observation.id === SNAPSHOT_ANIMATION)).toBe(
             true,
         );
-        // Both arrows land three tiles off at +3 (a shot's processing tick); the goblin shows the second a tick later, one
-        // hit a tick on an NPC as ours draws them (plans/server/review/combat-hits.md row 5)
-        const after = (await time.advance(4)).observations;
-        const hits = [...swing.observations, ...after].filter(observation => observation.type === 'npc.hit');
-        expect(hits.length).toBeGreaterThanOrEqual(2);
+        // Both arrows land three tiles off at +3 (a shot's processing tick), and show together
+        await time.advance(4);
+        expect(splats.length).toBeGreaterThanOrEqual(2);
+        expect(splats[1].tick).toBe(splats[0].tick);
         expect((await player.varp(300)).value).toBe(450);
     });
 });

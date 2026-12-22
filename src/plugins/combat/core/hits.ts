@@ -118,14 +118,13 @@ export const showBlock = (target: Actor, clientDelay = 0): void => {
 };
 
 /**
- * Shows the splat and the health bar. The client draws two a tick on a player and one on an NPC; a hit that
- * finds no free slot keeps its damage and shows its splat on the next tick.
+ * Shows the splat and the health bar. The client draws two a tick on an actor; a hit that finds no free slot keeps its
+ * damage and shows its splat on the next tick.
  */
 const showSplat = (target: Actor, hit: PendingHit, remaining: number): void => {
     const type = splatType(hit.kind);
     const max = maxHitpointsOf(target);
-    const slot = target.updateFlags.addDamage(hit.damage, type, remaining, max);
-    if (slot === 'first' || (slot === 'second' && !isNpc(target))) {
+    if (target.updateFlags.addDamage(hit.damage, type, remaining, max) !== null) {
         return;
     }
     target.tickQueue.requestTicks({ ticks: 1, type: QueueType.SOFT }).then(
