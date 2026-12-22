@@ -100,6 +100,80 @@ export const doors: DoorConfig[] = [
         hinge: 'RIGHT',
     },
     {
+        // West Ardougne's houses and the Underground Pass (Lost City 377's loc_2997)
+        closed: 2997,
+        open: 2998,
+        hinge: 'RIGHT',
+    },
+    {
+        // The Fremennik houses' (viking_abode_door)
+        // UNVERIFIED (CW-35): their swing and sound, the ordinary door's, as no recording or script of theirs is known. A
+        // recording of one opening would settle it
+        closed: 4247,
+        open: 4248,
+        hinge: 'RIGHT',
+    },
+    {
+        // The barred double doors by the Barbarian Outpost and under the Heroes' Guild, and West Ardougne's double doors
+        closed: 1544,
+        open: 1545,
+        hinge: 'LEFT',
+        sounds: GRATE,
+    },
+    {
+        closed: 1542,
+        open: 1543,
+        hinge: 'RIGHT',
+        sounds: GRATE,
+    },
+    {
+        closed: 2546,
+        open: 2547,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 2548,
+        open: 2549,
+        hinge: 'RIGHT',
+    },
+    {
+        // Yanille's western houses', single and double
+        // UNVERIFIED (CW-39): their swing and sound, the ordinary door's, as no recording or script of theirs is known. A
+        // recording of one opening would settle it
+        closed: 17089,
+        open: 17090,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 17091,
+        open: 17092,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 17093,
+        open: 17094,
+        hinge: 'RIGHT',
+    },
+    {
+        // The doors of Lumbridge Castle's dining room, from the kitchen and from the hall: Recipe for Disaster's look-alikes of
+        // the ordinary doors that stood there before it (Lost City 289's map; hundred_lumbridge_door and its doubledoorl and r)
+        // UNVERIFIED (CW-34): that they opened as those did for a player who had not begun that quest. What a click did then is
+        // not known: a video of 2006 would settle it. Once the quest is built, they are its own
+        closed: 12348,
+        open: 1537,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 12349,
+        open: 1517,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 12350,
+        open: 1520,
+        hinge: 'RIGHT',
+    },
+    {
         // The Barbarian Village's huts, and its longhall by Jagex's names (fai_barbarian_large_doubledoor_l and r)
         closed: 11616,
         open: 11617,
@@ -379,6 +453,13 @@ export default {
                 'rs:object/1514',
                 'rs:object/12444',
                 'rs:object/12445',
+                'rs:object/2997',
+                'rs:object/2998',
+                'rs:object/4247',
+                'rs:object/4248',
+                'rs:object/17089',
+                'rs:object/17090',
+                'rs:object/12348',
                 'rs:object/11616',
                 'rs:object/11617',
                 'rs:object/14749',

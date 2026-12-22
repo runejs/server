@@ -4,7 +4,7 @@ import { dialogueAction } from '@engine/world/actor/player/dialogue-action';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { logger } from '@runejs/common';
-import { STAIRCASES, STAIRCASE_IDS, STRAIGHT_UP_OR_DOWN_IDS, type Staircase } from './staircases';
+import { STAIRCASES, STAIRCASE_IDS, STRAIGHT_UP_OR_DOWN_IDS, type Staircase, spiralLanding } from './staircases';
 
 /**
  * Staircases whose script waits the arrive delay itself, as 2004Scape's do for 1722 and 1723 (p_arrivedelay): a
@@ -16,6 +16,8 @@ const SCRIPT_ARRIVE_DELAYED_IDS = [
     'rs:object/1722',
     'rs:object/1723',
     'rs:object/1733',
+    'rs:object/1736',
+    'rs:object/1737',
     'rs:object/1734',
     'rs:object/16173',
     'rs:object/2616',
@@ -59,12 +61,13 @@ export const action: objectInteractionActionHandler = async ({ player, object, o
     const stairs = findStaircase(object.objectId, position);
     const name = (objectConfig.name || 'staircase').toLowerCase();
 
-    if (!stairs && !STRAIGHT_UP_OR_DOWN_IDS.includes(object.objectId)) {
+    const spiral = spiralLanding(object, 'up') ?? spiralLanding(object, 'down');
+    if (!stairs && !spiral && !STRAIGHT_UP_OR_DOWN_IDS.includes(object.objectId)) {
         logger.warn(`Staircase ${object.objectId} at ${position.x},${position.y},${position.level} has no landing.`);
         player.sendMessage('These stairs do not lead anywhere yet.');
         return;
     }
-    if (!stairs) {
+    if (!stairs && !spiral) {
         logger.warn(
             `Staircase ${object.objectId} at ${position.x},${position.y},${position.level} has no landing; going straight up or down.`,
         );
@@ -73,6 +76,10 @@ export const action: objectInteractionActionHandler = async ({ player, object, o
     const landing = (way: Way): Position => {
         if (stairs) {
             return landingFor(stairs, player.position, way);
+        }
+        const landed = spiralLanding(object, way);
+        if (landed) {
+            return new Position(...landed);
         }
         const { x, y, level } = player.position;
         return new Position(x, y, level + (way === 'up' ? 1 : -1));
