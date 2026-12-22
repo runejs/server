@@ -513,6 +513,14 @@
         }
     },
     "rs:fruit_batta:9527": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 11
+                }
+            }
+        },
         "cache": {
             "name": "Fruit batta",
             "members": true,
@@ -541,6 +549,14 @@
         }
     },
     "rs:toad_batta:9529": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 11
+                }
+            }
+        },
         "cache": {
             "name": "Toad batta",
             "members": true,
@@ -563,6 +579,14 @@
         }
     },
     "rs:worm_batta:9531": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 11
+                }
+            }
+        },
         "cache": {
             "name": "Worm batta",
             "members": true,
@@ -585,6 +609,14 @@
         }
     },
     "rs:vegetable_batta:9533": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 10
+                }
+            }
+        },
         "cache": {
             "name": "Vegetable batta",
             "members": true,
@@ -617,6 +649,14 @@
         }
     },
     "rs:cheese_plus_tom_batta:9535": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 11
+                }
+            }
+        },
         "cache": {
             "name": "Cheese+tom batta",
             "members": true,
@@ -655,6 +695,14 @@
         }
     },
     "rs:toad_crunchies:9538": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 8
+                }
+            }
+        },
         "cache": {
             "name": "Toad crunchies",
             "members": true,
@@ -675,6 +723,14 @@
         }
     },
     "rs:spicy_crunchies:9540": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 7
+                }
+            }
+        },
         "cache": {
             "name": "Spicy crunchies",
             "inventory_options": [
@@ -694,6 +750,14 @@
         }
     },
     "rs:worm_crunchies:9542": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 8
+                }
+            }
+        },
         "cache": {
             "name": "Worm crunchies",
             "members": true,
@@ -714,6 +778,14 @@
         }
     },
     "rs:chocchip_crunchies:9544": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 7
+                }
+            }
+        },
         "cache": {
             "name": "Chocchip crunchies",
             "members": true,
@@ -765,6 +837,14 @@
         }
     },
     "rs:worm_hole:9547": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 12
+                }
+            }
+        },
         "cache": {
             "name": "Worm hole",
             "members": true,
@@ -786,6 +866,14 @@
         }
     },
     "rs:veg_ball:9549": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 12
+                }
+            }
+        },
         "cache": {
             "name": "Veg ball",
             "members": true,
@@ -817,6 +905,14 @@
         }
     },
     "rs:tangled_toad_s_legs:9551": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 15
+                }
+            }
+        },
         "cache": {
             "name": "Tangled toad's legs",
             "members": true,
@@ -838,6 +934,14 @@
         }
     },
     "rs:chocolate_bomb:9553": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 15
+                }
+            }
+        },
         "cache": {
             "name": "Chocolate bomb",
             "members": true,
