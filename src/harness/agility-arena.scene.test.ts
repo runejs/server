@@ -60,6 +60,11 @@ describe("Brimhaven's Agility Arena", () => {
 
     it('keeps the ladder shut until the fee is paid, and takes 200 coins on Pay', async () => {
         await clickInView(player, time, await object(3617, 2809, 3194), 'Climb-Down');
+        // Izzy's parrot first, by name, then Izzy (OSRS records both)
+        const parrot = await chat.until("Clap 'em in irons!");
+        expect(parrot).toContain('Parrot');
+        await time.advance(1);
+        await chat.click('Click here to continue');
         await chat.until('Ahoy there! Pay up first!');
         await time.advance(1);
         await chat.click('Click here to continue');
@@ -79,6 +84,20 @@ describe("Brimhaven's Agility Arena", () => {
         expect(where()).toBe('2805,9590,3');
         await time.advance(1);
         expect((await player.look(0)).interfaces.walkable).toBe(5);
+    });
+
+    it('keeps a player who falls to the floor below in the arena: the overlay up and the fee still paid', async () => {
+        // A fall drops the player three levels, onto the arena's lower floor (the obstacles' dropBelow)
+        const PAID = 1 << 1;
+        const paidBefore = ((self().savedMetadata.agilityArena as number) & PAID) !== 0;
+        const { x, y } = self().position;
+        self().teleport(new Position(x, y, 0));
+        await time.advance(2);
+        expect(paidBefore).toBe(true);
+        expect(((self().savedMetadata.agilityArena as number) & PAID) !== 0).toBe(true);
+        expect((await player.look(0)).interfaces.walkable).toBe(5);
+        self().teleport(new Position(x, y, 3));
+        await time.advance(2);
     });
 
     it("gives no ticket for the first pillar of a run, and one for the next, the arrow's", async () => {
@@ -176,7 +195,8 @@ describe("Brimhaven's Agility Arena", () => {
         });
 
         it('jumps from pillar top to pillar top', async () => {
-            expect(await cross([2761, 9548, 3], 3578, [2761, 9549], 'Jump-on', [2761, 9554, 3])).toBeCloseTo(18);
+            // Seven jumps: onto the first pillar, and on to the platform beyond the last
+            expect(await cross([2761, 9548, 3], 3578, [2761, 9549], 'Jump-on', [2761, 9555, 3])).toBeCloseTo(18);
         });
 
         it('swings on a rope', async () => {
@@ -248,16 +268,30 @@ describe("Brimhaven's Agility Arena", () => {
         it('is thrown aside by a timed blade rising under them', async () => {
             // Read before going there: the blade may rise while the client is still drawing the player on it
             const hitpoints = self().skills.getLevel('hitpoints');
-            await put(2783, 9551, 3);
+            const sounds: number[] = [];
+            const heard = (observations: Array<{ type: string }>) => {
+                for (const o of observations) {
+                    if (o.type === 'message.PlaySound') {
+                        sounds.push((o as { soundId?: number }).soundId ?? -1);
+                    }
+                }
+            };
+            // Onto the blade's tile and listening from then on: the blade may rise before the client shows the player there
+            self().teleport(new Position(2783, 9551, 3));
+            heard((await time.advance(1)).observations);
             for (let tick = 0; tick < 14 && where() === '2783,9551,3'; tick++) {
-                await time.advance(1);
+                heard((await time.advance(1)).observations);
             }
             expect(where()).toBe('2783,9550,3');
             // The blade's hit is queued, and lands a few ticks on
             for (let tick = 0; tick < 6 && self().skills.getLevel('hitpoints') === hitpoints; tick++) {
-                await time.advance(1);
+                heard((await time.advance(1)).observations);
             }
+            heard((await time.advance(1)).observations);
             expect(self().skills.getLevel('hitpoints')).toBeLessThan(hitpoints);
+            // The blade's rise and sliced (OSRS), and a cry of pain for the hit (Lost City's ~damage_self)
+            expect(sounds).toEqual(expect.arrayContaining([1386, 1393]));
+            expect(sounds.some(id => [514, 515, 516, 506, 508].includes(id))).toBe(true);
             self().skills.setLevel('hitpoints', 99);
         });
 
