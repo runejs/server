@@ -20,6 +20,10 @@ describe('cooking', () => {
         expect(food('rs:cooked_meat')).toMatchObject({ cooked: 'rs:burnt_meat', experience: 0, fire: [1, 1] });
     });
 
+    it('gives 30 experience for a lava eel, as in October 2006 (tip.it, 1 November 2006)', () => {
+        expect(food('rs:raw_lava_eel')).toMatchObject({ level: 53, experience: 30 });
+    });
+
     it('cooks with the odds of the source: a range where it differs, the Lumbridge range, cooking gauntlets', () => {
         expect(cookingOdds(food('rs:raw_shrimp'), 'fire')).toEqual([128, 512]);
         expect(cookingOdds(food('rs:raw_shrimp'), 'range')).toEqual([128, 512]);
