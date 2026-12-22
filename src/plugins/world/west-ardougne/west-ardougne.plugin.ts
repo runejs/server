@@ -33,10 +33,11 @@ const says =
     (npc: string, text: string): Refusal =>
     player =>
         dialogue([player, { npc, key: 'keeper' }], [keeper => [Mood.angry, text]]);
+// The dialogue goes by the parameter's name: `text` is a plain box
 const tells =
-    (text: string): Refusal =>
+    (message: string): Refusal =>
     player =>
-        dialogue([player], [line => text]);
+        dialogue([player], [text => message]);
 
 /** Doors walked through rather than opened for good: the leaf each swings to, and what keeps a player out. */
 const DOORS: Record<number, { leaf: number; quest: string; refuse: Refusal }> = {

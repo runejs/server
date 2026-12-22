@@ -1,6 +1,7 @@
 import * as config from '@engine/config/config-handler';
 import { Position } from '@engine/world/position';
 import type { LandscapeObject } from '@runejs/filestore';
+import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { type Area, placedIn, thereAndBack } from './util/there-and-back';
@@ -11,18 +12,19 @@ import { type Area, placedIn, thereAndBack } from './util/there-and-back';
  */
 const TOWN: Area = { west: 2500, east: 2565, south: 3264, north: 3360 };
 type Tile = [x: number, y: number, level?: number];
-/** Each way with a tile on either side: outside, and in. */
-const WAYS: [string, number, string, Tile, Tile, string][] = [
-    ["the wall's doors", 8739, 'open', [2559, 3300], [2556, 3300], 'rs:biohazard'],
-    ['the plague house', 2535, 'open', [2533, 3272], [2533, 3271], 'rs:plague_city'],
-    ["the Rehnisons' door", 2537, 'open', [2531, 3328], [2531, 3329], 'rs:plague_city'],
-    ["Bravek's office", 2528, 'open', [2530, 3314], [2529, 3314], 'rs:plague_city'],
-    ["the headquarters' front door", 2036, 'open', [2551, 3320], [2551, 3321], 'rs:biohazard'],
-    ["the training camp's gate", 2039, 'open', [2517, 3356], [2517, 3357], 'rs:biohazard'],
+/** Each way with a tile on either side, outside and in, the quest that keeps it, and what a player it keeps out is told. */
+const WAYS: [string, number, string, Tile, Tile, string, string][] = [
+    ["the wall's doors", 8739, 'open', [2559, 3300], [2556, 3300], 'rs:biohazard', '...But they will not open.'],
+    ['the plague house', 2535, 'open', [2533, 3272], [2533, 3271], 'rs:plague_city', 'You notice a black cross on the door.'],
+    ["the Rehnisons' door", 2537, 'open', [2531, 3328], [2531, 3329], 'rs:plague_city', "Go away. We don't want any."],
+    ["Bravek's office", 2528, 'open', [2530, 3314], [2529, 3314], 'rs:plague_city', "Go away, I'm busy!"],
+    ["the headquarters' front door", 2036, 'open', [2551, 3320], [2551, 3321], 'rs:biohazard', 'Who are you? Go away!'],
+    ["the training camp's gate", 2039, 'open', [2517, 3356], [2517, 3357], 'rs:biohazard', 'This is a restricted area.'],
 ];
 
 describe("West Ardougne's ways", () => {
     let scene: Scene;
+    let player: PlayerChannel;
     let time: Lockstep;
     const self = () => scene.world.findPlayer(scene.username)!;
     const tile = ([x, y, level = 0]: Tile) => new Position(x, y, level);
@@ -51,7 +53,7 @@ describe("West Ardougne's ways", () => {
     beforeAll(async () => {
         scene = await Scene.create({ seed: 80 });
         scene.placePlayer({ at: { x: 2561, y: 3300 } });
-        ({ time } = await scene.begin());
+        ({ player, time } = await scene.begin());
         await time.advance(2);
     }, 180_000);
 
@@ -66,10 +68,13 @@ describe("West Ardougne's ways", () => {
 
     it.each(WAYS)(
         'with its quest on the server, keeps out by %s who has not done it, but not in',
-        async (_, id, option, outside, inside, quest) => {
+        async (_, id, option, outside, inside, quest, refusal) => {
             const find = jest.spyOn(config, 'findQuest').mockImplementation(key => (key === quest ? ({ id: quest } as never) : null));
             try {
                 expect(await from(outside, id, option)).toEqual(outside);
+                const told = JSON.stringify([await player.interfaces(), (await player.look(0)).chat]);
+                expect(told).toContain(refusal);
+                self().interfaceState.closeAllSlots();
                 // The wall is shut both ways until Biohazard is done
                 expect(await from(inside, wayFrom(id, inside), option)).toEqual(id === 8739 ? inside : outside);
             } finally {
