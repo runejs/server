@@ -4,6 +4,7 @@ import { questProgressOf, questStageReached } from '@engine/action/hook/hook-fil
 import type { EquipmentChangeType } from '@engine/action/pipe/equipment-change.action';
 import type { PlayerCommandActionHook } from '@engine/action/pipe/player-command.action';
 import { regionChangeActionFactory } from '@engine/action/pipe/region-change.action';
+import type { CacheRef } from '@engine/config/cache-refs';
 import {
     findItem,
     findMusicTrack,
@@ -15,9 +16,9 @@ import {
     itemIdentity,
     itemMap,
     jingleEvents,
-    soundId,
     musicRegions,
     newPlayerKit,
+    soundId,
     widgets,
 } from '@engine/config/config-handler';
 import type { EquipmentSlot, ItemDetails } from '@engine/config/item-config';
@@ -32,14 +33,15 @@ import { OutboundPacketHandler } from '@engine/net/outbound-packet-handler';
 import { actionHookMap, questMap } from '@engine/plugins/loader';
 import { colors, hexToRgb, rgbTo16Bit } from '@engine/util/colors';
 import { chatHuffman } from '@engine/util/huffman';
-import type { CacheRef } from '@engine/config/cache-refs';
 import { random } from '@engine/util/rng';
 import { daysSinceLastLogin } from '@engine/util/time';
 import { getVarbitMorphIndex, setVarbit } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
+import { isConversationBox } from '@engine/world/actor/dialogue';
 import type { Appearance, PlayerSettings } from '@engine/world/actor/player/player-data';
 import { defaultAppearance, defaultSettings, loadPlayerSave, playerExists, savePlayerData } from '@engine/world/actor/player/player-data';
-import { type Quest, meetsQuestRequirement, questPointsFor } from '@engine/world/actor/player/quest';
+import { PrivateMessaging } from '@engine/world/actor/player/private-messaging';
+import { type Quest, meetsQuestRequirement, questPointsFor, questScrollPoints, questScrollTitle } from '@engine/world/actor/player/quest';
 import { UNMAPPED, readSaveItems } from '@engine/world/actor/player/saved-items';
 import type { Arena, PrivateArena } from '@engine/world/arena';
 import type { PlayerWidget } from '@engine/world/config/widget';
@@ -444,6 +446,15 @@ export class Player extends Actor {
         this.updateFlags.overheadText = text;
     }
 
+    /** The name as the client shows it, and so every message that names the player: "Harness 1" for "harness_1". */
+    public get displayName(): string {
+        return this.username
+            .split(/[_ ]+/)
+            .filter(Boolean)
+            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+            .join(' ');
+    }
+
     public logout(): void {
         if (!this.active) {
             return;
@@ -492,6 +503,7 @@ export class Player extends Actor {
         this.instance = null;
         activeWorld.chunkManager.getChunkForWorldPosition(this.position).removePlayer(this);
         activeWorld.deregisterPlayer(this);
+        PrivateMessaging.playerLoggedOut(this);
 
         logger.info(`${this.username} has logged out.`);
     }
@@ -510,6 +522,9 @@ export class Player extends Actor {
         }
 
         friendName = friendName.toLowerCase();
+        if (this.friendsList.includes(friendName)) {
+            return false;
+        }
         this.friendsList.push(friendName);
         return true;
     }
@@ -789,51 +804,14 @@ export class Player extends Actor {
             // The quest is complete already, so the total includes its points; adding them again showed 2 for a
             // first one-point quest.
             this.outgoingPackets.updateClientConfig(widgetScripts.questPoints, this.getQuestPoints());
-            this.modifyWidget(widgets.questReward, { childId: 2, text: `You have completed ${questData.name}!` });
-            this.modifyWidget(widgets.questReward, {
-                childId: 8,
-                text: `${questData.points} Quest Point${questData.points > 1 ? 's' : ''}`,
-            });
-
-            for (let i = 0; i < 5; i++) {
-                if (i >= questData.onComplete.questCompleteWidget.rewardText.length) {
-                    this.modifyWidget(widgets.questReward, { childId: 9 + i, text: '' });
-                } else {
-                    this.modifyWidget(widgets.questReward, {
-                        childId: 9 + i,
-                        text: questData.onComplete.questCompleteWidget.rewardText[i],
-                    });
-                }
+            if (questData.questTabId !== undefined) {
+                this.modifyWidget(widgets.questTab, { childId: questData.questTabId, textColor: colors.green });
             }
-
-            if (questData.onComplete.questCompleteWidget.itemId) {
-                const rewardItem = findItem(questData.onComplete.questCompleteWidget.itemId);
-
-                if (rewardItem?.definition.model2d.widgetModel) {
-                    this.outgoingPackets.updateWidgetModel1(widgets.questReward, 3, rewardItem.definition.model2d.widgetModel);
-                }
-            } else if (questData.onComplete.questCompleteWidget.modelId) {
-                this.outgoingPackets.updateWidgetModel1(widgets.questReward, 3, questData.onComplete.questCompleteWidget.modelId);
+            // Queued before the rewards, so the scroll comes before a level-up they bring (Lost City's
+            // send_quest_complete, then stat_advance)
+            if (questData.onComplete.questCompleteWidget) {
+                void this.showWhenFree(() => this.showQuestComplete(questData));
             }
-
-            this.outgoingPackets.setWidgetModelRotationAndZoom(
-                widgets.questReward,
-                3,
-                questData.onComplete.questCompleteWidget.modelRotationX || 0,
-                questData.onComplete.questCompleteWidget.modelRotationY || 0,
-                questData.onComplete.questCompleteWidget.modelZoom || 0,
-            );
-
-            this.interfaceState.openWidget(widgets.questReward, {
-                slot: 'screen',
-                multi: false,
-            });
-            const jingle = jingleEvents.questComplete(random());
-            if (jingle) {
-                this.music.jingle(jingle);
-            }
-
-            this.modifyWidget(widgets.questTab, { childId: questData.questTabId, textColor: colors.green });
 
             this.sendQuestVarps(questData);
 
@@ -841,6 +819,68 @@ export class Player extends Actor {
                 questData.onComplete.giveRewards(this);
             }
         }
+    }
+
+    /** Whether one of a conversation's boxes is open in the chatbox (not a level-up's). */
+    private conversationOpen(): boolean {
+        const chat = this.interfaceState.getWidget('chatbox');
+        return chat !== null && isConversationBox(chat.widgetId);
+    }
+
+    /**
+     * Shows something on the player's next turn with no conversation or screen open: a quest's scroll, a level-up. In
+     * the order asked, each waiting for a screen the one before it opened, as the game's queued scripts do. It is shown
+     * in the same step as the check: the tick queue lets everything due on a tick go at once, so what came second would
+     * otherwise find no screen open yet, and be hidden under the first. Not shown at all to a player who has left.
+     */
+    public async showWhenFree(show: () => void): Promise<void> {
+        try {
+            do {
+                await this.tickQueue.requestTicks({ ticks: 1 });
+            } while (this.conversationOpen() || this.interfaceState.hasModalOpen());
+        } catch {
+            return;
+        }
+        show();
+    }
+
+    /**
+     * The quest's completion as the player sees it, as 2004scape's and Lost City's send_quest_complete play it from a
+     * queued script: once no conversation or screen is open (a quest completed in a conversation's last step shows it
+     * after the conversation closes, not to be closed with it), the quest scroll with its item drawn as the item, a
+     * quest-complete jingle and "Congratulations! Quest complete!".
+     */
+    private showQuestComplete(questData: Quest): void {
+        const scroll = questData.onComplete.questCompleteWidget;
+        if (!scroll) {
+            return;
+        }
+
+        this.modifyWidget(widgets.questReward, { childId: 2, text: questScrollTitle(questData) });
+        this.modifyWidget(widgets.questReward, { childId: 8, text: questScrollPoints(questData) });
+        const rewardText = scroll.rewardText ?? [];
+        for (let i = 0; i < 5; i++) {
+            this.modifyWidget(widgets.questReward, { childId: 9 + i, text: rewardText[i] ?? '' });
+        }
+        if (scroll.itemId) {
+            // The item as the item (if_setobject): its own recolours and retextures, which its bare model lacks
+            this.outgoingPackets.setItemOnWidget(widgets.questReward, 3, scroll.itemId, scroll.modelZoom ?? 0);
+        } else if (scroll.modelId) {
+            this.outgoingPackets.updateWidgetModel1(widgets.questReward, 3, scroll.modelId);
+            this.outgoingPackets.setWidgetModelRotationAndZoom(
+                widgets.questReward,
+                3,
+                scroll.modelRotationX || 0,
+                scroll.modelRotationY || 0,
+                scroll.modelZoom || 0,
+            );
+        }
+        this.interfaceState.openWidget(widgets.questReward, { slot: 'screen', multi: false });
+        const jingle = jingleEvents.questComplete(random());
+        if (jingle) {
+            this.music.jingle(jingle);
+        }
+        this.sendMessage('Congratulations! Quest complete!');
     }
 
     /**
@@ -1067,10 +1107,17 @@ export class Player extends Actor {
      * Moves the player along a straight line to a tile, facing one way, as a jump or a knockback does: the client
      * glides them, and the server has them on the end tile at once. The glide ends `cycles` client cycles (30 to a
      * tick) from now and starts `startCycle` cycles from now (2004Scape's exactmove start and end cycles), so an
-     * animation can play before the body moves.
+     * animation can play before the body moves. The glide starts where the player stands unless `from` says
+     * otherwise: OSRS's exact move may start a tile or two off it, the client putting them there first.
      */
-    public exactMove(to: Position, cycles: number, direction: 0 | 1 | 2 | 3, withinArena: boolean = false, startCycle: number = 0): void {
-        const from = this.position;
+    public exactMove(
+        to: Position,
+        cycles: number,
+        direction: 0 | 1 | 2 | 3,
+        withinArena: boolean = false,
+        startCycle: number = 0,
+        from: Position = this.position,
+    ): void {
         this.updateFlags.exactMove = {
             startX: from.x,
             startY: from.y,

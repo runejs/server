@@ -364,6 +364,15 @@ export class Scene {
         return this.harness.world.findPlayer(username);
     }
 
+    /** The second player's client is lost, `killed` or `frozen` (ClientProcess.lose), and the scene goes on without it. */
+    public loseSecondClient(time: Lockstep, how: 'killed' | 'frozen'): void {
+        if (!this.secondClient) {
+            throw new Error('This scene has no second client.');
+        }
+        this.secondClient.lose(how);
+        time.forget(this.secondClient);
+    }
+
     private clientAt(index: number): ClientProcess {
         const client = index === 0 ? this.client : this.secondClient;
         if (!client) {

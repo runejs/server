@@ -13323,14 +13323,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:giant_rat_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Blessed giant rat\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 9; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Blessed giant rat\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 9; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Giant rat bone left out: it drops only for Rag and Bone Man"
     },
     "rs:giant_rat:4942": {
         "cache": {

@@ -12683,21 +12683,9 @@
                 "frequency": "2/128",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:energy_potion_3",
-                "frequency": "16/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:energy_potion_4",
-                "frequency": "3/128",
-                "amount": 1,
-                "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Dark wizard#High level\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Dark wizard#High level\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its energy potions left out: in October 2006 none did (tip.it); left out, not in the 435 cache: Looting bag"
     },
     "rs:dark_wizard:3243": {
         "cache": {
@@ -12933,21 +12921,9 @@
                 "frequency": "2/128",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:energy_potion_3",
-                "frequency": "16/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:energy_potion_4",
-                "frequency": "3/128",
-                "amount": 1,
-                "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Dark wizard#High level\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 22; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Dark wizard#High level\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 22; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its energy potions left out: in October 2006 none did (tip.it); left out, not in the 435 cache: Looting bag"
     },
     "rs:dark_wizard:3244": {
         "cache": {
@@ -13183,21 +13159,9 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:energy_potion_2",
-                "frequency": "16/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:energy_potion_4",
-                "frequency": "3/128",
-                "amount": 1,
-                "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Dark wizard#Low level\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Dark wizard#Low level\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its energy potions left out: in October 2006 none did (tip.it); left out, not in the 435 cache: Looting bag"
     },
     "rs:dark_wizard:3245": {
         "cache": {
@@ -13433,21 +13397,9 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:energy_potion_2",
-                "frequency": "16/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:energy_potion_4",
-                "frequency": "3/128",
-                "amount": 1,
-                "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Dark wizard#Low level\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Dark wizard#Low level\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its energy potions left out: in October 2006 none did (tip.it); left out, not in the 435 cache: Looting bag"
     },
     "rs:barbarian:3246": {
         "cache": {
@@ -16267,10 +16219,10 @@
         "killable": true,
         "respawn_time": 70,
         "skills": {
-            "hitpoints": 17,
-            "attack": 24,
-            "strength": 24,
-            "defence": 24
+            "hitpoints": 29,
+            "attack": 15,
+            "strength": 18,
+            "defence": 17
         },
         "offensive_stats": {
             "speed": 4,
@@ -16457,7 +16409,6 @@
             "options": [null, "Attack", null, null, null],
             "colours": [[27548, 7490], [4550, 7490], [25238, 152], [8741, 3350], [40241, 3350], [40233, 3346]]
         },
-        "___unverified": "UNVERIFIED (MF-59): no source has her stats: she fights as the other level 25 Witch (rs:witch), whose place in Draynor Manor she takes. Her Magic level is 2004scape's for the second of those. A page of 2006 would settle it.",
         "killable": true,
         "respawn_time": 100,
         "skills": {
@@ -16489,7 +16440,7 @@
                 },
                 {
                     "type": "magic",
-                    "spell": "rs:earth_strike",
+                    "spell": "rs:fire_strike",
                     "weight": 1,
                     "animation": 711
                 }
@@ -16508,7 +16459,8 @@
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "___unverified": "UNVERIFIED (MF-59): her stats and spells are the OSRS wiki's for the Witch of Draynor Manor of 20 February to 12 December 2006, which names no source for them; tip.it (12 October 2006) has her hitpoints, and that she does not attack first. A video of 2006 would settle the rest."
     },
     "rs:unnamed_3293": {
         "cache": {

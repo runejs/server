@@ -703,7 +703,11 @@
             ],
             "aggressive": true,
             "aggression_radius": 1,
-            "sounds": { "attack": 2695, "defend": 516, "death": 512 }
+            "sounds": {
+                "attack": 2695,
+                "defend": 516,
+                "death": 512
+            }
         },
         "block_walk": "none",
         "drop_table": [],
@@ -881,7 +885,11 @@
             "death": 2073
         },
         "combat": {
-            "sounds": { "attack": 604, "defend": 603, "death": 602 },
+            "sounds": {
+                "attack": 604,
+                "defend": 603,
+                "death": 602
+            },
             "type": "melee",
             "attack_type": "stab",
             "attack_range": 1,
@@ -955,14 +963,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:rat_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Crypt rat\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 43; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Crypt rat\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 43; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Rat bone left out: it drops only for Rag and Bone Man"
     },
     "rs:giant_crypt_rat": {
         "cache": {
@@ -1435,14 +1438,9 @@
                 "frequency": "1/5000",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:zogre_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Skogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 44; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Skogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 44; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Zogre bone left out: it drops only for Rag and Bone Man"
     },
     "rs:zombie:2058": {
         "cache": {

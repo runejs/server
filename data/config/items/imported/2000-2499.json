@@ -1900,6 +1900,7 @@
         }
     },
     "rs:half_baked_bowl": {
+        "tradable": false,
         "cache": {
             "name": "Half baked bowl",
             "value": 2,
@@ -1921,6 +1922,7 @@
         }
     },
     "rs:raw_gnomebowl": {
+        "tradable": false,
         "cache": {
             "name": "Raw gnomebowl",
             "value": 2,
@@ -2333,6 +2335,7 @@
         }
     },
     "rs:half_baked_crunchy": {
+        "tradable": false,
         "cache": {
             "name": "Half baked crunchy",
             "value": 2,
@@ -3169,6 +3172,7 @@
         }
     },
     "rs:half_baked_batta": {
+        "tradable": false,
         "cache": {
             "name": "Half baked batta",
             "value": 2,
@@ -3197,6 +3201,7 @@
         }
     },
     "rs:raw_batta": {
+        "tradable": false,
         "cache": {
             "name": "Raw batta",
             "value": 2,
@@ -4335,6 +4340,7 @@
         }
     },
     "rs:perfect_gold_bar": {
+        "tradable": false,
         "cache": {
             "name": "'perfect' gold bar",
             "value": 300,
@@ -4402,6 +4408,7 @@
         }
     },
     "rs:ogre_relic": {
+        "tradable": false,
         "cache": {
             "name": "Ogre relic",
             "members": true,
@@ -4414,6 +4421,7 @@
         }
     },
     "rs:relic_part_1": {
+        "tradable": false,
         "cache": {
             "name": "Relic part 1",
             "members": true,
@@ -4427,6 +4435,7 @@
         }
     },
     "rs:relic_part_2": {
+        "tradable": false,
         "cache": {
             "name": "Relic part 2",
             "members": true,
@@ -4438,6 +4447,7 @@
         }
     },
     "rs:relic_part_3": {
+        "tradable": false,
         "cache": {
             "name": "Relic part 3",
             "members": true,
@@ -4449,6 +4459,7 @@
         }
     },
     "rs:skavid_map": {
+        "tradable": false,
         "cache": {
             "name": "Skavid map",
             "members": true,
@@ -4463,6 +4474,7 @@
         }
     },
     "rs:ogre_tooth": {
+        "tradable": false,
         "cache": {
             "name": "Ogre tooth",
             "members": true,
@@ -4477,6 +4489,7 @@
         }
     },
     "rs:toban_s_key": {
+        "tradable": false,
         "cache": {
             "name": "Toban's key",
             "members": true,
@@ -4491,6 +4504,7 @@
         }
     },
     "rs:rock_cake": {
+        "tradable": false,
         "cache": {
             "name": "Rock cake",
             "members": true,
@@ -4511,6 +4525,7 @@
         }
     },
     "rs:crystal": {
+        "tradable": false,
         "cache": {
             "name": "Crystal",
             "members": true,
@@ -4531,6 +4546,7 @@
         }
     },
     "rs:crystal:2381": {
+        "tradable": false,
         "cache": {
             "name": "Crystal",
             "members": true,
@@ -4551,6 +4567,7 @@
         }
     },
     "rs:crystal:2382": {
+        "tradable": false,
         "cache": {
             "name": "Crystal",
             "members": true,
@@ -4571,6 +4588,7 @@
         }
     },
     "rs:crystal:2383": {
+        "tradable": false,
         "cache": {
             "name": "Crystal",
             "members": true,
@@ -4591,6 +4609,7 @@
         }
     },
     "rs:finger_nails": {
+        "tradable": false,
         "cache": {
             "name": "Finger nails",
             "members": true,
@@ -4604,6 +4623,7 @@
         }
     },
     "rs:old_robe": {
+        "tradable": false,
         "cache": {
             "name": "Old robe",
             "members": true,
@@ -4616,6 +4636,7 @@
         }
     },
     "rs:unusual_armour": {
+        "tradable": false,
         "cache": {
             "name": "Unusual armour",
             "members": true,
@@ -4628,6 +4649,7 @@
         }
     },
     "rs:damaged_dagger": {
+        "tradable": false,
         "cache": {
             "name": "Damaged dagger",
             "members": true,
@@ -4641,6 +4663,7 @@
         }
     },
     "rs:tattered_eye_patch": {
+        "tradable": false,
         "cache": {
             "name": "Tattered eye patch",
             "members": true,
@@ -4653,6 +4676,7 @@
         }
     },
     "rs:vial:2389": {
+        "tradable": false,
         "cache": {
             "name": "Vial",
             "members": true,
@@ -4672,6 +4696,7 @@
         }
     },
     "rs:vial:2390": {
+        "tradable": false,
         "cache": {
             "name": "Vial",
             "members": true,
@@ -4706,6 +4731,7 @@
         }
     },
     "rs:gold": {
+        "tradable": false,
         "cache": {
             "name": "Gold",
             "value": 300,
@@ -4727,6 +4753,7 @@
         }
     },
     "rs:potion:2394": {
+        "tradable": false,
         "cache": {
             "name": "Potion",
             "value": 120,
@@ -4747,6 +4774,7 @@
         }
     },
     "rs:magic_ogre_potion": {
+        "tradable": false,
         "cache": {
             "name": "Magic ogre potion",
             "value": 120,
@@ -4767,6 +4795,7 @@
         }
     },
     "rs:spell_scroll": {
+        "tradable": false,
         "cache": {
             "name": "Spell scroll",
             "value": 5,
@@ -4789,6 +4818,7 @@
         }
     },
     "rs:shaman_robe": {
+        "tradable": false,
         "cache": {
             "name": "Shaman robe",
             "value": 40,
@@ -4812,6 +4842,7 @@
         }
     },
     "rs:nightshade": {
+        "tradable": false,
         "cache": {
             "name": "Nightshade",
             "value": 30,
@@ -4835,6 +4866,7 @@
         }
     },
     "rs:silverlight_key": {
+        "tradable": false,
         "cache": {
             "name": "Silverlight key",
             "value": 100,
@@ -4861,6 +4893,7 @@
         }
     },
     "rs:silverlight_key:2400": {
+        "tradable": false,
         "cache": {
             "name": "Silverlight key",
             "value": 100,
@@ -4887,6 +4920,7 @@
         }
     },
     "rs:silverlight_key:2401": {
+        "tradable": false,
         "cache": {
             "name": "Silverlight key",
             "value": 100,
@@ -4913,6 +4947,7 @@
         }
     },
     "rs:hazeel_scroll": {
+        "tradable": false,
         "cache": {
             "name": "Hazeel scroll",
             "members": true,
@@ -4927,6 +4962,7 @@
         }
     },
     "rs:chest_key:2404": {
+        "tradable": false,
         "cache": {
             "name": "Chest key",
             "members": true,
@@ -5096,6 +5132,7 @@
         }
     },
     "rs:ball": {
+        "tradable": false,
         "cache": {
             "name": "Ball",
             "value": 1,
@@ -5109,6 +5146,7 @@
         }
     },
     "rs:diary": {
+        "tradable": false,
         "cache": {
             "name": "Diary",
             "members": true,
@@ -5134,6 +5172,7 @@
         }
     },
     "rs:door_key": {
+        "tradable": false,
         "cache": {
             "name": "Door key",
             "members": true,
@@ -5154,6 +5193,7 @@
         }
     },
     "rs:magnet": {
+        "tradable": false,
         "cache": {
             "name": "Magnet",
             "value": 3,
@@ -5169,6 +5209,7 @@
         }
     },
     "rs:key:2411": {
+        "tradable": false,
         "cache": {
             "name": "Key",
             "members": true,
@@ -5471,6 +5512,7 @@
         }
     },
     "rs:bronze_key": {
+        "tradable": false,
         "cache": {
             "name": "Bronze key",
             "model": {
@@ -5490,6 +5532,7 @@
         }
     },
     "rs:wig": {
+        "tradable": false,
         "cache": {
             "name": "Wig",
             "model": {
@@ -5503,6 +5546,7 @@
         }
     },
     "rs:brass_monkey": {
+        "tradable": false,
         "cache": {
             "name": "Brass monkey",
             "value": 1,
@@ -5528,6 +5572,7 @@
         }
     },
     "rs:wig:2421": {
+        "tradable": false,
         "cache": {
             "name": "Wig",
             "model": {
@@ -5547,6 +5592,7 @@
         }
     },
     "rs:blue_partyhat:2422": {
+        "tradable": false,
         "cache": {
             "name": "Blue partyhat",
             "inventory_options": [
@@ -5595,6 +5641,7 @@
         }
     },
     "rs:key_print": {
+        "tradable": false,
         "cache": {
             "name": "Key print",
             "model": {
@@ -5607,6 +5654,7 @@
         }
     },
     "rs:paste": {
+        "tradable": false,
         "cache": {
             "name": "Paste",
             "value": 5,
@@ -5626,6 +5674,7 @@
         }
     },
     "rs:orbital_knife": {
+        "tradable": false,
         "cache": {
             "name": "Orbital knife",
             "value": 1,
@@ -6628,6 +6677,7 @@
         "___animations": "not yet watched"
     },
     "rs:firestarter": {
+        "tradable": false,
         "cache": {
             "name": "Firestarter",
             "value": 1,

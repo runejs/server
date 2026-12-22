@@ -1909,9 +1909,9 @@
         "killable": true,
         "respawn_time": 140,
         "skills": {
-            "hitpoints": 24,
-            "attack": 17,
-            "strength": 17,
+            "hitpoints": 29,
+            "attack": 15,
+            "strength": 18,
             "defence": 17
         },
         "offensive_stats": {
@@ -2488,14 +2488,9 @@
                 "frequency": "1/7060.2",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:ogre_ribs",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Ogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 53; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Looting bag, Ensouled ogre head, Ecumenical key, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Ogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 53; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Ogre ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Looting bag, Ensouled ogre head, Ecumenical key, Long bone, Curved bone"
     },
     "rs:baby_red_dragon": {
         "cache": {
@@ -4922,14 +4917,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:ram_skull",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Ram\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Ram\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Ram skull left out: it drops only for Rag and Bone Man"
     },
     "rs:ram:3673": {
         "cache": {
@@ -4979,14 +4969,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:ram_skull",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Ram\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Ram\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Ram skull left out: it drops only for Rag and Bone Man"
     },
     "rs:bones:3674": {
         "cache": {

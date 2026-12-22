@@ -129,8 +129,8 @@ interface QuestLock {
  * spell away for good, so the spell is open to any who have the level and the runes. A quest built under another id than the
  * one here must change it here too.
  *
- * UNVERIFIED (MF-31): Ardougne and Trollheim are open only because Plague City and Eadgar's Ruse are not built; in 2006 both
- * were locked. Registering the quest settles it.
+ * UNVERIFIED (MF-31): Ardougne, the Watchtower and Trollheim are open only because Plague City, Watchtower and Eadgar's Ruse
+ * are not built; in 2006 all three were locked. Registering the quest settles it.
  * UNVERIFIED (MF-30): Trollheim's and Ape Atoll's refusals are Lost City's sentence for the other two; their quests are
  * sourced, their words are not. A 2006 video would settle them.
  */
@@ -139,7 +139,6 @@ const TeleportQuest: Record<number, QuestLock> = {
     [Teleports.Watchtower]: {
         quest: 'rs:watchtower',
         refusal: 'You must have completed Watch Tower to use this spell.',
-        strands: true,
     },
     [Teleports.Trollheim]: { quest: 'rs:eadgars_ruse', refusal: "You must have completed Eadgar's Ruse to use this spell." },
     [Teleports.Ape_atoll]: {
@@ -218,6 +217,9 @@ const BANANA_TELEPORTS: number[] = [Teleports.Ape_atoll];
  */
 const ARRIVE_AT = 3;
 const ARRIVE_HOUSE_AT = 4;
+
+/** Karamjan rum, broken by a teleport's landing. */
+const KARAMJAN_RUM = 'rs:karamjan_rum';
 
 /**
  * The home teleport's stages, by the tick each begins on, and the tick the player leaves. Until then a player
@@ -422,6 +424,21 @@ const castTeleport = async (player: Player, spell: Teleports): Promise<void> => 
     }
 
     player.teleport(TeleportLocations[spell]);
+    landedSafely(player);
+};
+
+/**
+ * What a teleport spell's landing does to what the player carries, as 2004scape's and Lost City's p_telejump_safe:
+ * Karamjan rum does not survive the crossing, which is why Pirate's Treasure has it smuggled off Karamja in a crate.
+ */
+const landedSafely = (player: Player): void => {
+    const rum = player.inventory.findAll(gameId(KARAMJAN_RUM)).length;
+    if (rum > 0) {
+        for (let i = 0; i < rum; i++) {
+            player.inventory.removeFirst(KARAMJAN_RUM);
+        }
+        player.sendMessage('Your Karamjan rum gets broken and spilled.');
+    }
 };
 
 export default {

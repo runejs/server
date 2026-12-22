@@ -109,14 +109,3 @@ export const ernestVarps: QuestVarps = quest => {
     values.push({ varbit: RIFT_VARBIT, value: quest.complete ? 1 : 0 });
     return values;
 };
-
-/** How long an item that did not fit the inventory lies on the ground for its owner. */
-const DROPPED_TICKS = 300;
-
-/** Gives an item, or puts it on the ground at `where` for the player when the inventory is full (2009scape's). */
-export const giveOrDrop = (player: Player, itemKey: string, where: Position, amount = 1): void => {
-    const given = amount === 1 ? player.giveItem(itemKey) : player.giveItem({ itemId: gameId(itemKey), amount });
-    if (!given) {
-        player.instance.spawnWorldItem({ itemId: gameId(itemKey), amount }, where.copy(), { owner: player, expires: DROPPED_TICKS });
-    }
-};

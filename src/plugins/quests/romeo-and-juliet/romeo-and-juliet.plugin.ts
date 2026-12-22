@@ -13,13 +13,33 @@ import { talkToDraul, talkToPhillipa } from './juliets-house';
 import { talkToRomeo } from './romeo';
 import { CADAVA_POTION, JULIETS, QUEST_ID, Stage } from './stages';
 
-/** 2009scape's CadavaPotionListener: the potion is for Juliet, not for drinking. */
+/**
+ * The potion is for Juliet, not for drinking: the OSRS transcript's boxes, shown as 2009scape's CadavaPotionListener
+ * shows them, beside the potion. Drinking it inside the Apothecary's (the transcript's own branch) is not built: there
+ * too this box answers.
+ */
 const drinkCadavaPotion: itemInteractionActionHandler = ({ player }) => {
-    dialogue([player], [item => [CADAVA_POTION, `You dare not drink.`]]);
+    dialogue(
+        [player],
+        [
+            item => [
+                CADAVA_POTION,
+                `You dare not drink this outside of the apothecary's establishment. At least there the apothecary may be able to help you if you need assistance.`,
+            ],
+        ],
+    );
 };
 
 const lookAtCadavaPotion: itemInteractionActionHandler = ({ player }) => {
-    dialogue([player], [item => [CADAVA_POTION, `This looks very colourful.`]]);
+    dialogue(
+        [player],
+        [
+            item => [
+                CADAVA_POTION,
+                `This looks very colourful, but you remember what Father Lawrence told you about it, probably best not to drink it.`,
+            ],
+        ],
+    );
 };
 
 /**

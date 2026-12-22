@@ -1,6 +1,6 @@
 import { type ChildProcess, spawn } from 'child_process';
 import { readdirSync } from 'fs';
-import { createConnection, type Socket } from 'net';
+import { type Socket, createConnection } from 'net';
 import { join, resolve } from 'path';
 import { createInterface } from 'readline';
 import { dieWithParent } from '../server/harness-world';
@@ -59,6 +59,7 @@ export class ClientProtocolError extends Error {}
 export class ClientProcess {
     private readonly pending: Array<{ resolve: (value: any) => void; reject: (error: Error) => void }> = [];
     private closed = false;
+    private lost = false;
 
     private constructor(
         private readonly child: ChildProcess,
@@ -124,7 +125,7 @@ export class ClientProcess {
      * Sends one operation and resolves with its answer. Rejects if the client answered with an error.
      */
     public call<T = any>(op: string, params: Record<string, unknown> = {}): Promise<T> {
-        if (this.closed) {
+        if (this.closed || this.lost) {
             return Promise.reject(new Error('The client process has exited.'));
         }
 
@@ -134,7 +135,24 @@ export class ClientProcess {
         });
     }
 
+    /**
+     * Ends the client's part in the game as real ones end: `killed`, its process gone and its socket cut by the
+     * system; or `frozen`, the process stopped with its connection open and nothing more said, as when a network cable
+     * is pulled. It answers no call after either.
+     */
+    public lose(how: 'killed' | 'frozen'): void {
+        this.child.kill(how === 'killed' ? 'SIGKILL' : 'SIGSTOP');
+        this.lost = true;
+        this.failPending(new Error(`The client was ${how}.`));
+    }
+
     public async close(): Promise<void> {
+        if (this.lost) {
+            // It cannot quit: a frozen process takes no signal but this one
+            this.child.kill('SIGKILL');
+            this.closed = true;
+            return;
+        }
         if (this.closed) {
             return;
         }

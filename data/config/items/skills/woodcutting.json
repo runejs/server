@@ -8,6 +8,7 @@
     "rs:birds_nest_red_egg": {
         "extends": "rs:birds_nest",
         "examine": "It's a bird's nest with an egg in it.",
+        "tradable": false,
         "cache": {
             "name": "Bird nest",
             "members": true,
@@ -36,6 +37,7 @@
     "rs:birds_nest_green_egg": {
         "extends": "rs:birds_nest",
         "examine": "It's a bird's nest with an egg in it.",
+        "tradable": false,
         "cache": {
             "name": "Bird nest",
             "members": true,
@@ -64,6 +66,7 @@
     "rs:birds_nest_blue_egg": {
         "extends": "rs:birds_nest",
         "examine": "It's a bird's nest with an egg in it.",
+        "tradable": false,
         "cache": {
             "name": "Bird nest",
             "members": true,
@@ -86,6 +89,7 @@
     "rs:birds_nest_seeds": {
         "extends": "rs:birds_nest",
         "examine": "It's a bird's nest with some seeds in it.",
+        "tradable": false,
         "cache": {
             "name": "Bird nest",
             "members": true,
@@ -108,6 +112,7 @@
     "rs:birds_nest_ring": {
         "extends": "rs:birds_nest",
         "examine": "It's a bird's nest with a ring in it.",
+        "tradable": false,
         "cache": {
             "name": "Bird nest",
             "members": true,
@@ -144,7 +149,7 @@
     },
     "rs:birds_egg_red": {
         "examine": "A red bird's egg.",
-        "tradable": true,
+        "tradable": false,
         "weight": 0.05,
         "cache": {
             "name": "Bird's egg",
@@ -256,7 +261,7 @@
     },
     "rs:birds_egg_green": {
         "examine": "A green bird's egg.",
-        "tradable": true,
+        "tradable": false,
         "weight": 0.05,
         "cache": {
             "name": "Bird's egg",
@@ -277,7 +282,7 @@
     },
     "rs:birds_egg_blue": {
         "examine": "A blue bird's egg.",
-        "tradable": true,
+        "tradable": false,
         "weight": 0.05,
         "cache": {
             "name": "Bird's egg",

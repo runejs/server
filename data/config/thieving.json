@@ -452,11 +452,12 @@
             "rememberedTicks": 1000
         },
         {
+            "___source": "XP: tip.it's calculator and Salmoneus, late 2006 (research/TIPIT-2006.md); tip.it's guide rounds it to 81.",
             "object": "rs:object/2564",
             "owner": "rs:spice_seller",
             "guards": ["rs:guard:2", "rs:knight:0", "rs:knight:1", "rs:paladin", "rs:paladin:365"],
             "level": 65,
-            "xp": 81.0,
+            "xp": 81.3,
             "respawnTicks": 166,
             "loot": [
                 {
@@ -473,11 +474,12 @@
             "rememberedTicks": 600
         },
         {
+            "___source": "XP: tip.it's guide and calculator and Salmoneus, late 2006 (research/TIPIT-2006.md). OSRS raised it from 16 to 160 on 29 May 2014.",
             "object": "rs:object/2562",
             "owner": "rs:gem_merchant",
             "guards": ["rs:guard:2", "rs:knight:0", "rs:knight:1", "rs:paladin", "rs:paladin:365"],
             "level": 75,
-            "xp": 160.0,
+            "xp": 16.0,
             "respawnTicks": 600,
             "loot": [
                 {

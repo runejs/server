@@ -6660,10 +6660,10 @@
         "killable": true,
         "respawn_time": 60,
         "skills": {
-            "hitpoints": 55,
+            "hitpoints": 75,
             "attack": 47,
             "strength": 50,
-            "defence": 46
+            "defence": 26
         },
         "offensive_stats": {
             "speed": 4
@@ -14064,14 +14064,9 @@
                 "itemKey": "rs:bones_wolf",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:wolf_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 14; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 14; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Wolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag"
     },
     "rs:wolf:4414": {
         "cache": {
@@ -14126,14 +14121,9 @@
                 "itemKey": "rs:bones_wolf",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:wolf_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Wolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag"
     },
     "rs:rat:4415": {
         "cache": {

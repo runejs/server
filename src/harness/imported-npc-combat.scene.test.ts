@@ -275,7 +275,7 @@ describe.each([
         const wizard = (await player.look(3)).entities.find(entity => entity.type === 'npc' && entity.name === 'Fire Wizard')!;
         await player.click(wizard.ref, 'Attack');
         const cast = await time.until({ observation: 'npc.animation', where: { animation: CAST }, maxTicks: 20 });
-        castAt = cast.matched ? cast.tick : -1;
+        castAt = Number(cast.observations.find(({ type, animation }) => type === 'npc.animation' && animation === CAST)?.tick ?? -1);
         // One cast's flight, and not yet the next cast's
         seen = [...cast.observations, ...(await time.advance(3)).observations];
     }, 240_000);

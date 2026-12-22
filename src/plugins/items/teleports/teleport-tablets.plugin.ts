@@ -15,8 +15,8 @@ import { openHouse } from '@plugins/skills/construction/house';
  * delay 15), two ticks on draws the magic in (4071, with 678 at their feet), and two more on arrives, the animation
  * cleared: a tick slower than the spell. No Magic level, no XP; the tablet goes only if the teleport does; the
  * Wilderness and Tele Block stop it as they stop the spell, with the spell's words. Each goes where its spell does.
- * A quest that keeps the spell keeps its tablet too: the Watchtower's always, as its landing has no way out yet, and
- * Ardougne's once Plague City is on the server.
+ * A quest that keeps the spell keeps its tablet too: Ardougne's once Plague City is on the server, and the Watchtower's once
+ * Watchtower is.
  *
  * UNVERIFIED (TT-6): that the house tablet arrives when the others do. All seven recorded go to a place, and the house's
  * spell takes a tick more than the other spells. A recording of one broken would settle it.

@@ -15,7 +15,7 @@ export const potatoOnPlayer: itemOnPlayerActionHandler = details => {
 
     details.player.modifyWidget(widgets.bank.depositBoxWidget.widgetId, {
         childId: widgets.bank.depositBoxWidget.titleText,
-        text: `${details.otherPlayer.username}'s Inventory`,
+        text: `${details.otherPlayer.displayName}'s Inventory`,
     });
 };
 export const potatoManipulatePlayerInventory: itemInteractionActionHandler = details => {

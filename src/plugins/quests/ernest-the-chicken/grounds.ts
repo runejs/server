@@ -1,22 +1,13 @@
 import type { itemOnItemActionHandler } from '@engine/action/pipe/item-on-item.action';
 import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import { type Emote, dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { dealDamage } from '@plugins/combat/core/hits';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
-import {
-    CLOSET_KEY,
-    FISH_FOOD,
-    POISON,
-    POISONED_FISH_FOOD,
-    PRESSURE_GAUGE,
-    QUEST_ID,
-    SPADE,
-    fountainPoisoned,
-    giveOrDrop,
-    stageOf,
-} from './stages';
+import { CLOSET_KEY, FISH_FOOD, POISON, POISONED_FISH_FOOD, PRESSURE_GAUGE, QUEST_ID, SPADE, fountainPoisoned, stageOf } from './stages';
 
 /**
  * The manor's grounds: the compost heap that hides the closet key, and the fountain whose piranhas guard the pressure
@@ -48,7 +39,7 @@ const dig = async (player: Player): Promise<void> => {
         return;
     }
     player.sendMessage('... and find a small key.');
-    giveOrDrop(player, CLOSET_KEY, player.position);
+    giveOrDrop(player, { itemId: gameId(CLOSET_KEY), amount: 1 });
 };
 
 export const searchCompost: objectInteractionActionHandler = async ({ player }) => {
@@ -87,7 +78,7 @@ export const searchFountain: objectInteractionActionHandler = async ({ player })
     if (fountainPoisoned(player)) {
         await say(player, Mood.neutral, `... and a lot of dead fish.`);
         player.sendMessage('You get the pressure gauge from the fountain.');
-        giveOrDrop(player, PRESSURE_GAUGE, player.position);
+        giveOrDrop(player, { itemId: gameId(PRESSURE_GAUGE), amount: 1 });
         return;
     }
     player.sendMessage('Something in the water bites you.');
@@ -124,6 +115,7 @@ export const fishFoodOnFountain: itemOnObjectActionHandler = async ({ player }) 
         player.sendMessage('The piranhas are dead already.');
         return;
     }
+    // UNVERIFIED (CQ-9): that the food is used up; the OSRS transcript has only the lines.
     if (player.removeFirstItem(FISH_FOOD) === -1) {
         return;
     }

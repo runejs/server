@@ -4395,12 +4395,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_3",
-                "frequency": "9/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:fishing_bait",
                 "frequency": "5/128",
                 "amount": 1,
@@ -4425,7 +4419,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Hengel\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world"
+        "drop_source": "OSRS wiki \"Hengel\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; its energy potions left out: in October 2006 none did (tip.it)"
     },
     "rs:anja": {
         "cache": {
@@ -4619,12 +4613,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_3",
-                "frequency": "9/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:fishing_bait",
                 "frequency": "5/128",
                 "amount": 1,
@@ -4649,7 +4637,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Anja\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world"
+        "drop_source": "OSRS wiki \"Anja\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; its energy potions left out: in October 2006 none did (tip.it)"
     },
     "rs:hobgoblin:2685": {
         "cache": {
@@ -5532,14 +5520,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:seagull_wing",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Seagull\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Seagull\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Seagull wing left out: it drops only for Rag and Bone Man"
     },
     "rs:seagull:2694": {
         "cache": {
@@ -5596,14 +5579,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:seagull_wing",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Seagull\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 3; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Seagull\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 3; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Seagull wing left out: it drops only for Rag and Bone Man"
     },
     "rs:pirate:2695": {
         "cache": {
@@ -5958,7 +5936,7 @@
             "options": [null, "Attack", null, null, null],
             "colours": [[25238, 6674], [8741, 1569], [6798, 5921], [43072, 4550]]
         },
-        "___unverified": "UNVERIFIED (MF-59): no source has what the prisoners do: they hold no weapon in the 435, so they punch, and they pick no fights. A video of the jail would settle it.",
+        "___unverified": "UNVERIFIED (MF-59): that they punch: they hold no weapon in the 435. A video of the jail would settle it.",
         "killable": true,
         "respawn_time": 100,
         "skills": {
@@ -5985,93 +5963,18 @@
                 "attack": 2566,
                 "defend": 516,
                 "death": 512
-            }
+            },
+            "aggressive": true,
+            "aggression_radius": 5
         },
         "drop_table": [
             {
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:mind_rune",
-                "frequency": "3/128",
-                "amount": 9,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:water_rune",
-                "frequency": "2/128",
-                "amount": 6,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:earth_rune",
-                "frequency": "2/128",
-                "amount": 5,
-                "group": "main"
-            },
-            {
-                "table": "rs:herb_drop_table",
-                "frequency": "13/128",
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "12/128",
-                "amount": 5,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "3/128",
-                "amount": 15,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "1/128",
-                "amount": 25,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rope",
-                "frequency": "40/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:fishing_bait",
-                "frequency": "6/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:copper_ore",
-                "frequency": "2/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:bronze_med_helm",
-                "frequency": "2/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:knife",
-                "frequency": "1/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:cabbage",
-                "frequency": "1/128",
-                "amount": 1,
-                "group": "main"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/mugger.rs2\" [ai_queue3,mugger]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Mugger\": the one in Port Sarim's jail only drops bones"
     },
     "rs:black_knight:2698": {
         "cache": {
@@ -6088,7 +5991,7 @@
             "options": [null, "Attack", null, null, null],
             "colours": [[70, 24], [5532, 10508], [41, 10508], [61, 24], [57, 24]]
         },
-        "___unverified": "UNVERIFIED (MF-59): no source has what the prisoners do: they hold no weapon in the 435, so they punch, and they pick no fights. A video of the jail would settle it.",
+        "___unverified": "UNVERIFIED (MF-59): that they punch: they hold no weapon in the 435. A video of the jail would settle it. Whether he attacks first \"varies\" on the OSRS wiki: here he does not.",
         "extends": "rs:black_knight_base",
         "animations": {
             "attack": 422,
@@ -6107,145 +6010,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:iron_sword",
-                "frequency": "4/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:iron_full_helm",
-                "frequency": "2/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:steel_mace",
-                "frequency": "1/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:mithril_arrow",
-                "frequency": "4/128",
-                "amount": 3,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:body_rune",
-                "frequency": "3/128",
-                "amount": 9,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:chaos_rune",
-                "frequency": "3/128",
-                "amount": 6,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:earth_rune",
-                "frequency": "3/128",
-                "amount": 10,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:death_rune",
-                "frequency": "2/128",
-                "amount": 2,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:law_rune",
-                "frequency": "2/128",
-                "amount": 3,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:cosmic_rune",
-                "frequency": "1/128",
-                "amount": 7,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:mind_rune",
-                "frequency": "1/128",
-                "amount": 2,
-                "group": "main"
-            },
-            {
-                "table": "rs:herb_drop_table",
-                "frequency": "3/128",
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:steel_bar",
-                "frequency": "6/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:tin_ore",
-                "frequency": "1/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:pot_of_flour",
-                "frequency": "1/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "21/128",
-                "amount": 35,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "14/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "11/128",
-                "amount": 6,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "10/128",
-                "amount": 58,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "9/128",
-                "amount": 12,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "2/128",
-                "amount": 80,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:bread",
-                "frequency": "1/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "table": "rs:gem_drop_table",
-                "frequency": "3/128",
-                "group": "main"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/black_knight.rs2\" [ai_queue3,black_knight] → [label,black_knight_drops]; members"
+        "drop_source": "OSRS wiki \"Black Knight\": the one in Port Sarim's jail only drops bones"
     },
     "rs:guard:2699": {
         "cache": {
@@ -7786,10 +7553,10 @@
         "killable": true,
         "respawn_time": 70,
         "skills": {
-            "hitpoints": 17,
-            "attack": 24,
-            "strength": 24,
-            "defence": 24
+            "hitpoints": 29,
+            "attack": 15,
+            "strength": 18,
+            "defence": 17
         },
         "offensive_stats": {
             "speed": 4,
@@ -7981,10 +7748,10 @@
         "killable": true,
         "respawn_time": 70,
         "skills": {
-            "hitpoints": 17,
-            "attack": 24,
-            "strength": 24,
-            "defence": 24
+            "hitpoints": 29,
+            "attack": 15,
+            "strength": 18,
+            "defence": 17
         },
         "offensive_stats": {
             "speed": 4,
@@ -10073,14 +9840,9 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:mogre_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Mogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 60; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Mogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 60; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Mogre bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Long bone, Curved bone"
     },
     "rs:coach": {
         "cache": {
@@ -14232,14 +13994,9 @@
                 "frequency": "1/5326.1",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:dagannoth_ribs",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Dagannoth Supreme\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 303; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key, Pet Dagannoth Supreme"
+        "drop_source": "OSRS wiki \"Dagannoth Supreme\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 303; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key, Pet Dagannoth Supreme"
     },
     "rs:dagannoth_prime": {
         "cache": {
@@ -14792,14 +14549,9 @@
                 "frequency": "1/5326.1",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:dagannoth_ribs",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Dagannoth Prime\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 303; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key, Pet Dagannoth Prime"
+        "drop_source": "OSRS wiki \"Dagannoth Prime\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 303; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key, Pet Dagannoth Prime"
     },
     "rs:dagannoth_rex": {
         "cache": {

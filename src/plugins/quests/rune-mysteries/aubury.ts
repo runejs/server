@@ -1,9 +1,11 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { findShop } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import type { DialogueTree } from '@engine/world/actor/dialogue';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { ESSENCE_MINE_EXITS, teleportToEssenceMine } from '@plugins/skills/runecrafting/essence-mine.plugin';
 import { QUEST_ID, Stage, ownsAnywhere, stageOf } from './stages';
@@ -78,7 +80,7 @@ export const talkToAubury: npcInteractionActionHandler = async ({ player, npc })
                 `...no. I am getting ahead of myself. Please take this summary of my research back to the head wizard at the Wizards' Tower. I trust his judgement on whether to let you in on our little secret or not.`,
             ],
             execute(() => {
-                player.giveItem(NOTES);
+                giveOrDrop(player, { itemId: gameId(NOTES), amount: 1 });
                 player.setQuestProgress(QUEST_ID, Stage.receivedNotes);
             }),
             text => `Aubury gives you his research notes.`,
@@ -101,7 +103,7 @@ export const talkToAubury: npcInteractionActionHandler = async ({ player, npc })
                       Mood.neutral,
                       `Well, luckily I have duplicates. It's a good thing they are written in code, I would not want the wrong kind of person to get access to the information contained within.`,
                   ],
-                  execute(() => player.giveItem(NOTES)),
+                  execute(() => giveOrDrop(player, { itemId: gameId(NOTES), amount: 1 })),
               ];
     } else {
         const choices: (string | DialogueTree)[] = [`Yes please!`, [wantsShop], `Oh, it's a rune shop. No thank you, then.`, noThanks];
