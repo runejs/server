@@ -75,7 +75,9 @@ export const openColouredDoor: objectInteractionActionHandler = ({ player }) => 
 
 /** Its own key opens a coloured door from either side, and is used up. */
 export const keyOnColouredDoor: itemOnObjectActionHandler = async ({ player, object, item }) => {
-    player.sendMessage('The key disintegrates as it unlocks the door...');
+    // UNVERIFIED (CQ-33): the dots as read off a video of 28 February 2007 (tmPf68hogzw, 7:59, by rune-js-research); Lost
+    // City 377 has "door...", from a screenshot. A clearer picture would settle it.
+    player.sendMessage('The key disintegrates as it unlocks the door ..');
     player.removeFirstItem(item.itemId);
     await walkThroughDoor(player, object, DOOR_LEAF, onDoorAxis(player, object));
 };
