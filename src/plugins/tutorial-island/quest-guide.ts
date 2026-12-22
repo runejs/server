@@ -1,13 +1,11 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { type DialogueTree, dialogue } from '@engine/world/actor/dialogue';
-import type { Player } from '@engine/world/actor/player/player';
-import { Position } from '@engine/world/position';
 import { Mood } from '@plugins/quests/mesanim';
 import { goToTutorialStep, nearestNpc, whenTabOpened } from './instructions';
+import { climbDown } from './ladders';
 import { Step, tutorialStep } from './progress';
 import type { Participants } from './recap';
-import { wait } from './survival-tasks';
 
 /**
  * The Quest Guide, who teaches the quest journal, and the ladder by his house down to the caves. His lines are word for
@@ -18,11 +16,6 @@ import { wait } from './survival-tasks';
 // October 2006. A video of it would settle it.
 export const LADDER_DOWN = 3029;
 export const LADDER_UP = 3028;
-
-const CLIMB_UP = 828;
-const CLIMB_DOWN = 827;
-/** The caves lie this far north of the island on the map. */
-const UNDERGROUND = 6400;
 
 const JOURNAL: DialogueTree = [
     guide => [
@@ -87,13 +80,7 @@ export const talkToQuestGuide: npcInteractionActionHandler = async ({ player, np
     }
 };
 
-const climb = async (player: Player, animation: number, north: number): Promise<void> => {
-    player.playAnimation(animation);
-    await wait(player, 0);
-    player.teleport(new Position(player.position.x, player.position.y + north, player.position.level));
-};
-
-export const climbDown: objectInteractionActionHandler = async ({ player }) => {
+export const ladderToCaves: objectInteractionActionHandler = async ({ player }) => {
     const step = tutorialStep(player);
     if (step !== undefined && step < Step.enterCaves) {
         const npc = nearestNpc(player, 'rs:quest_guide');
@@ -102,10 +89,8 @@ export const climbDown: objectInteractionActionHandler = async ({ player }) => {
         }
         return;
     }
-    await climb(player, CLIMB_DOWN, UNDERGROUND);
+    await climbDown(player);
     if (step === Step.enterCaves) {
         goToTutorialStep(player, Step.findMiningInstructor);
     }
 };
-
-export const climbUp: objectInteractionActionHandler = ({ player }) => climb(player, CLIMB_UP, -UNDERGROUND);

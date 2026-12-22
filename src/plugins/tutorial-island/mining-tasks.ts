@@ -8,7 +8,6 @@ import { bestPickaxe } from '@plugins/skills/mining/pickaxes';
 import { ROCKS1 } from '@plugins/skills/mining/rocks';
 import { ANVIL_WIDGET, smithables } from '@plugins/skills/smithing/forging-constants';
 import { amounts, canForge, forge, openForgingInterface } from '@plugins/skills/smithing/forging.plugin';
-import { tutorialExp } from './experience';
 import { type Gate, passThroughGate } from './gates';
 import { goToTutorialStep, showInstruction, showTutorialStep } from './instructions';
 import { Step, tutorialStep } from './progress';
@@ -117,7 +116,7 @@ export const mineRock: objectInteractionActionHandler = async ({ player, object,
     player.stopAnimation();
     void player.instance.replaceGameObject(ROCKS1, object, ROCK_REFILLS_TICKS);
     player.giveItem(ore.item);
-    tutorialExp(player, 'mining', 17.5);
+    player.skills.addExp('mining', 17.5);
     goOn(player, ore.mined);
     await say(player, `You manage to mine some ${ore.name}.`);
 };
@@ -157,7 +156,7 @@ export const smeltOre: itemOnObjectActionHandler = async ({ player }) => {
     player.sendMessage(`You smelt the copper and tin together in the furnace.`);
     await wait(player, 3);
     ORES.forEach(ore => player.removeFirstItem(ore));
-    tutorialExp(player, 'smithing', 6.2);
+    player.skills.addExp('smithing', 6.2);
     player.giveItem(BAR);
     goOn(player, { [Step.smelt]: Step.barMade });
     player.sendMessage(`You retrieve a bar of bronze.`);
@@ -187,7 +186,7 @@ export const useAnvil: itemOnObjectActionHandler = async details => {
     }
 };
 
-/** The smithing screen makes daggers here and nothing else, for no more experience than the island teaches. */
+/** The smithing screen makes daggers here and nothing else. */
 export const smithOnIsland: itemInteractionActionHandler = async ({ player, itemId, option }) => {
     if (tutorialStep(player) === undefined) {
         return PASS;
@@ -206,7 +205,7 @@ export const smithOnIsland: itemInteractionActionHandler = async ({ player, item
         return;
     }
     const held = player.inventory.amount(DAGGER);
-    await forge(player, chosen, amount, experience => tutorialExp(player, 'smithing', experience));
+    await forge(player, chosen, amount);
     if (tutorialStep(player) === Step.smithDagger && player.inventory.amount(DAGGER) > held) {
         goToTutorialStep(player, Step.miningDone);
     }
@@ -217,6 +216,7 @@ export const MINE_GATE_LEFT = 3020;
 export const MINE_GATE_RIGHT = 3021;
 const GATE_X = 3094;
 const GATE: Gate = {
+    edge: 'east',
     shut: [
         { objectId: MINE_GATE_LEFT, x: GATE_X, y: 9503 },
         { objectId: MINE_GATE_RIGHT, x: GATE_X, y: 9502 },

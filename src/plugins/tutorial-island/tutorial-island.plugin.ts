@@ -12,7 +12,25 @@ import { ANVIL_WIDGET, anvilIds, screenContainers, smithables } from '@plugins/s
 import { serverConfig } from '@server/game/game-server';
 import { startsOnTutorialIsland } from '@server/game/game-server-config';
 import { DOUGH, EMOTE_BUTTONS, RUN_BUTTON, bakeBread, makeDough, pressRun, tryEmote, useRange } from './chef-tasks';
-import { goToTutorialStep, openProgressBar, showTutorialStep, showTutorialTabs } from './instructions';
+import { talkToCombatInstructor } from './combat-instructor';
+import {
+    LADDER_FROM_BANK,
+    LADDER_TO_BANK,
+    PIT_GATE_LEFT,
+    PIT_GATE_RIGHT,
+    STATS_BUTTON,
+    attackRat,
+    leaveCaves,
+    onWield,
+    openStats,
+    pitGate,
+    ratKilled,
+    returnToCaves,
+    spareTheLast,
+    wieldOnIsland,
+} from './combat-tasks';
+import { RAT, goToTutorialStep, openProgressBar, showTutorialStep, showTutorialTabs } from './instructions';
+import { climbUp } from './ladders';
 import { FLOUR, WATER, talkToMasterChef } from './master-chef';
 import { talkToMiningInstructor } from './mining-instructor';
 import {
@@ -30,8 +48,8 @@ import {
     useAnvil,
     useFurnace,
 } from './mining-tasks';
-import { Step, inTutorial, saveTutorialStep, tutorialStep } from './progress';
-import { LADDER_DOWN, LADDER_UP, climbDown, climbUp, talkToQuestGuide } from './quest-guide';
+import { Step, inTutorial, limitExperience, saveTutorialStep, tutorialStep } from './progress';
+import { LADDER_DOWN, LADDER_UP, ladderToCaves, talkToQuestGuide } from './quest-guide';
 import { talkToRunescapeGuide } from './runescape-guide';
 import { AXE, NET, TINDERBOX, talkToSurvivalExpert } from './survival-expert';
 import {
@@ -78,6 +96,7 @@ const onLogin: playerInitActionHandler = ({ player }) => {
         });
         return;
     }
+    limitExperience(player);
     showTutorialTabs(player);
     openProgressBar(player);
     showTutorialStep(player);
@@ -193,8 +212,31 @@ export default {
         { type: 'item_on_object', objectIds: objects([RANGE]), itemIds: RAW_SHRIMPS, walkTo: true, ...FIRST, handler: cookShrimp },
         { type: 'object_interaction', objectIds: objects([RANGE]), options: 'use', walkTo: true, ...FIRST, handler: useRange },
         { type: 'npc_interaction', npcs: 'rs:quest_guide', options: 'talk-to', walkTo: true, handler: instructor(talkToQuestGuide) },
-        ladder(LADDER_DOWN, 'climb-down', climbDown),
-        ladder(LADDER_UP, 'climb-up', climbUp),
+        ladder(LADDER_DOWN, 'climb-down', ladderToCaves),
+        ladder(LADDER_UP, 'climb-up', ({ player }) => climbUp(player)),
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:combat_instructor',
+            options: 'talk-to',
+            walkTo: true,
+            handler: instructor(talkToCombatInstructor),
+        },
+        { type: 'item_interaction', widgets: widgets.inventory, options: 'equip', ...FIRST, handler: wieldOnIsland },
+        { type: 'equipment_change', eventType: 'equip', multi: true, handler: onWield },
+        { type: 'button', widgetId: widgets.equipment.widgetId, buttonIds: STATS_BUTTON, priority: 10, handler: openStats },
+        { type: 'npc_interaction', npcs: RAT, options: 'attack', ...FIRST, handler: attackRat },
+        { type: 'npc_death', npcs: RAT, handler: ratKilled },
+        { type: 'combat_modifier', stages: 'damage', handler: spareTheLast },
+        {
+            type: 'object_interaction',
+            objectIds: objects([PIT_GATE_LEFT, PIT_GATE_RIGHT]),
+            options: 'open',
+            walkTo: true,
+            priority: 10,
+            handler: pitGate,
+        },
+        ladder(LADDER_TO_BANK, 'climb-up', leaveCaves),
+        ladder(LADDER_FROM_BANK, 'climb-down', returnToCaves),
         {
             type: 'npc_interaction',
             npcs: 'rs:mining_instructor',

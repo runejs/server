@@ -11533,6 +11533,12 @@
                 "itemKey": "rs:bones:2530",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "___unverified": "UNVERIFIED (MT-6): Lost City 377's raw rat meat; a guide of December 2005 says these rats drop runes. A video of a rat's drop on Tutorial Island would settle it.",
+                "itemKey": "rs:raw_rat_meat",
+                "frequency": "always",
+                "amount": 1
             }
         ]
     },

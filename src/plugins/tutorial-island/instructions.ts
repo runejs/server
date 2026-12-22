@@ -4,9 +4,10 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { defaultPlayerTabWidgets } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { showAttackStyleTab } from '@plugins/combat/attack-styles.plugin';
 import { Subject } from 'rxjs';
 import { take } from 'rxjs/operators';
-import { Step, saveTutorialStep, tutorialStep } from './progress';
+import { Step, hasCombatTab, saveTutorialStep, tutorialStep } from './progress';
 
 /**
  * The tutorial's box in the chat area: a blue title over up to four lines (372), or up to eleven that scroll (421).
@@ -36,7 +37,13 @@ const TAUGHT_TABS = {
     quests: { tab: 2, widget: widgets.questTab, from: Step.openJournal },
     music: { tab: 13, widget: widgets.musicPlayerTab, from: Step.openMusic },
     emotes: { tab: 12, widget: widgets.emotesTab, from: Step.openEmotes },
+    worn: { tab: 4, widget: widgets.equipment.widgetId, from: Step.openWorn },
+    // Shown for the weapon in hand, by the combat's own plugin (attack-styles.plugin.ts)
+    combat: { tab: 0, widget: null, from: Step.openCombat },
 };
+
+/** The rats of the Combat Instructor's pit. */
+export const RAT = 'rs:giant_rat:950';
 
 /** The rocks of the mine under the Quest Guide's house: the grey and the brown. */
 const TIN_ROCKS: Hint = { at: [3076, 9504], side: 'centre', height: 100 };
@@ -453,6 +460,129 @@ const INSTRUCTIONS_BY_STEP: Record<number, Instruction> = {
         ],
         hint: { npc: 'rs:combat_instructor' },
     },
+    [Step.openWorn]: {
+        title: 'Wielding weapons.',
+        lines: [
+            '',
+            `You now have access to a new interface. Click on the flashing`,
+            `icon of a man, the one to the right of your backpack icon.`,
+        ],
+        flashes: 'worn',
+    },
+    [Step.wornOpened]: {
+        title: 'This is your worn inventory.',
+        lines: [
+            `From here you can see what items you have equipped. You will`,
+            `notice the button 'Show Equipment Stats'. Click on this now to`,
+            `display the details of what you have equipped.`,
+        ],
+    },
+    [Step.statsOpened]: {
+        title: 'Worn interface',
+        lines: [
+            `You can see what items you are wearing in the worn inventory`,
+            `to the left of the screen, with their combined statistics on the`,
+            `right. Let's add something. Left click your dagger to 'wield' it.`,
+        ],
+    },
+    [Step.daggerHeld]: {
+        title: `You're now holding your dagger.`,
+        lines: [
+            `Clothes, armour, weapons and many other items are equipped`,
+            `like this. You can unequip items by clicking on the item in the`,
+            `worn inventory. You can close this window by clicking on the`,
+            `small 'x' in the top right hand corner. Speak to the Combat`,
+            // UNVERIFIED (NS-68): below the fold on film; 2009scape's end of the same box, of the 2009 game. A video where it
+            // is scrolled would settle it.
+            `Instructor.`,
+        ],
+        hint: { npc: 'rs:combat_instructor' },
+    },
+    [Step.changeWeapons]: {
+        title: 'Unequipping items.',
+        lines: [
+            `In your worn inventory panel, right click on the dagger and`,
+            `select the remove option from the drop down list. After you've`,
+            `unequipped the dagger, wield the sword and shield. As you`,
+            `pass the mouse over an item you will see its name appear at`,
+            // UNVERIFIED (NS-68): below the fold on film; 2009scape's end of the same box. Lost City's, from before the rewrite,
+            // is "the top left.". A video where it is scrolled would settle it.
+            `the top left of the screen.`,
+        ],
+    },
+    [Step.openCombat]: {
+        title: 'Combat interface.',
+        lines: ['', `Click on the flashing crossed swords icon to see the combat`, `interface.`],
+        flashes: 'combat',
+    },
+    [Step.combatOpened]: {
+        title: 'This is your combat interface.',
+        lines: [
+            `From this interface you can select the type of attack your`,
+            `character will use. Different monsters have different`,
+            `weaknesses. If you hover your mouse over the buttons, you`,
+            `will see the type of XP you will receive when using each type of`,
+            // UNVERIFIED (NS-68): below the fold on film; 2009scape's end of the same box, and Lost City's from before the
+            // rewrite but for a word or two. A video where it is scrolled would settle it.
+            `attack. Now you have the tools needed for battle why not slay`,
+            `some rats. Click on the gates indicated to continue.`,
+        ],
+        hint: { at: [3111, 9518], side: 'west', height: 125 },
+    },
+    [Step.inRatPit]: {
+        title: 'Attacking.',
+        lines: [
+            '',
+            `To attack the rat, right click it and select the attack option. You`,
+            `will then walk over to it and start hitting it.`,
+        ],
+        hint: { npc: RAT, nearest: [3109, 9519] },
+    },
+    [Step.fightRat]: {
+        title: 'Sit back and watch.',
+        lines: [
+            `While you are fighting you will see a bar over your head. The`,
+            `bar shows how much health you have left. Your opponent will`,
+            `have one too. You will continue to attack the rat until it's dead`,
+            `or you do something else.`,
+        ],
+        hint: { npc: RAT, nearest: [3109, 9519] },
+    },
+    [Step.firstKill]: {
+        title: `Well done, you've made your first kill!`,
+        lines: ['', `Pass through the gate and talk to the Combat Instructor; he`, `will give you your next task.`],
+        hint: { npc: 'rs:combat_instructor' },
+    },
+    [Step.rangeRats]: {
+        title: 'Rat ranging.',
+        lines: [
+            `Now you have a bow and some arrows. Before you can use`,
+            `them you'll need to equip them. Once equipped with the`,
+            `ranging gear, try killing another rat. Remember: to attack, right`,
+            `click on the monster and select attack.`,
+        ],
+        hint: { npc: RAT, nearest: [3109, 9519] },
+    },
+    [Step.combatDone]: {
+        title: 'Moving on.',
+        lines: [
+            `You have completed the tasks here. To move on, click on the`,
+            `ladder shown. If you need to go over any of what you learnt`,
+            `here, just talk to the Combat Instructor and he'll tell you what`,
+            `he can.`,
+        ],
+        hint: { at: [3111, 9526], side: 'centre', height: 125 },
+    },
+    [Step.findBank]: {
+        title: 'Banking.',
+        lines: [
+            `Follow the path and you will come to the front of the building.`,
+            `This is the 'Bank of RuneScape', where you can store all your`,
+            `most valued items. To open your bank box just right click on an`,
+            `open booth indicated and select 'use'.`,
+        ],
+        hint: { at: [3122, 3124], side: 'centre', height: 125 },
+    },
 };
 INSTRUCTIONS_BY_STEP[Step.designedCharacter] = INSTRUCTIONS_BY_STEP[Step.start];
 
@@ -512,6 +642,9 @@ const SEGMENTS_FROM: [step: number, lit: number][] = [
     [Step.findMiningInstructor, 7],
     [Step.smelt, 8],
     [Step.findCombatInstructor, 9],
+    [Step.combatOpened, 10],
+    [Step.rangeRats, 11],
+    [Step.findBank, 13],
 ];
 
 export const lightSegments = (player: Player, lit: number): void => player.outgoingPackets.updateClientConfig(PROGRESS_VARP, lit + 1);
@@ -556,7 +689,11 @@ export const showTutorialStep = (player: Player): void => {
     showHint(player, instruction.hint);
     if (instruction.flashes) {
         const { tab, widget } = TAUGHT_TABS[instruction.flashes];
-        player.setSidebarWidget(tab, widget);
+        if (widget === null) {
+            showAttackStyleTab(player);
+        } else {
+            player.setSidebarWidget(tab, widget);
+        }
         flashTab(player, step, tab);
     }
 };
@@ -566,6 +703,10 @@ export const showTutorialTabs = (player: Player): void => {
     const step = tutorialStep(player) ?? 0;
     const taught = Object.values(TAUGHT_TABS).filter(({ from }) => step >= from);
     defaultPlayerTabWidgets().forEach((widget, tab) => {
+        if (tab === TAUGHT_TABS.combat.tab && hasCombatTab(player)) {
+            showAttackStyleTab(player);
+            return;
+        }
         const has = widget !== null && (FIRST_TABS.includes(widget) || taught.some(each => each.tab === tab));
         player.setSidebarWidget(tab, has ? widget : null);
     });

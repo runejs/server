@@ -7,7 +7,6 @@ import type { Player } from '@engine/world/actor/player/player';
 import { widgetScripts } from '@engine/world/config/widget';
 import { emotes, handler as playEmote } from '@plugins/buttons/player-emotes.plugin';
 import { mixDough } from '@plugins/skills/cooking/dough';
-import { tutorialExp } from './experience';
 import { goToTutorialStep, lightSegments, whenTabOpened } from './instructions';
 import { FLOUR, WATER } from './master-chef';
 import { Step, inTutorial, tutorialStep } from './progress';
@@ -47,7 +46,7 @@ const bake = async (player: Player): Promise<typeof PASS | undefined> => {
     const cooks = lesson || cooksByChance(player);
     player.giveItem(cooks ? 'rs:bread' : 'rs:burnt_bread');
     if (cooks) {
-        tutorialExp(player, 'cooking', 40);
+        player.skills.addExp('cooking', 40);
     }
     if (lesson) {
         goToTutorialStep(player, Step.openMusic);

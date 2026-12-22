@@ -8,7 +8,7 @@ import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { SidebarTab } from '@engine/world/actor/player/player';
 import { widgetScripts } from '@engine/world/config/widget';
-import { inTutorial } from '@plugins/tutorial-island/progress';
+import { hasCombatTab } from '@plugins/tutorial-island/progress';
 import { attackStyleTables, selectStyle, selectedStyle } from './core/attack-styles';
 import { AUTOCAST_VARBIT, STAFF_SPELL_TEXT, autocastListFor, autocastSpellOf, clearAutocast } from './core/autocast';
 import { showSpecialBar, toggleSpecial } from './core/specials';
@@ -46,7 +46,7 @@ onItemChanged(item => {
         if (player?.getEquippedItem('main_hand')?.itemId !== item.gameId) {
             continue;
         }
-        if (!inTutorial(player)) {
+        if (hasCombatTab(player)) {
             showAttackStyleTab(player);
         }
     }
@@ -57,13 +57,13 @@ const sendAutoRetaliate = (player: Player): void => {
 };
 
 const onLogin: playerInitActionHandler = ({ player }) => {
-    if (!inTutorial(player)) {
+    if (hasCombatTab(player)) {
         showAttackStyleTab(player);
     }
 };
 
 const onWeaponChange: equipmentChangeActionHandler = ({ player, equipmentSlot }) => {
-    if (equipmentSlot === 'main_hand') {
+    if (equipmentSlot === 'main_hand' && hasCombatTab(player)) {
         showAttackStyleTab(player);
     }
 };

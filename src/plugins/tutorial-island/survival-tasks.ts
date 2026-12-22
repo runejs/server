@@ -9,7 +9,6 @@ import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { canLightFireAt, stepOffTheLogs } from '@plugins/skills/firemaking/light-fire';
 import type { LandscapeObject } from '@runejs/filestore';
-import { tutorialExp } from './experience';
 import { type Gate, passThroughGate } from './gates';
 import { goToTutorialStep, showInstruction, showTutorialStep } from './instructions';
 import { Step, inTutorial, tutorialStep } from './progress';
@@ -100,7 +99,7 @@ const chop = async (player: Player, tree: LandscapeObject): Promise<void> => {
     }
     player.stopAnimation();
     void player.instance.replaceGameObject(TREES[tree.objectId], tree, TREE_REGROWS_TICKS);
-    tutorialExp(player, 'woodcutting', 25);
+    player.skills.addExp('woodcutting', 25);
     player.giveItem(LOGS);
     if (tutorialStep(player) === Step.cutTree) {
         goToTutorialStep(player, Step.buildFire);
@@ -147,7 +146,7 @@ export const lightLogs: itemOnItemActionHandler = async ({ player, usedItem, use
     await wait(player, 2);
     player.instance.despawnWorldItem(logs);
     stepOffTheLogs(player);
-    tutorialExp(player, 'firemaking', 40);
+    player.skills.addExp('firemaking', 40);
     player.playSound('rs:sound/fire_lit');
     player.face(tile, false);
     if (tutorialStep(player) === Step.buildFire) {
@@ -189,7 +188,7 @@ export const catchShrimp: npcInteractionActionHandler = async ({ player }) => {
     await wait(player, 1);
     player.stopAnimation();
     player.giveItem(RAW_SHRIMPS);
-    tutorialExp(player, 'fishing', 10);
+    player.skills.addExp('fishing', 10);
     if (tutorialStep(player) === Step.catchShrimp) {
         goToTutorialStep(player, Step.cookShrimp);
     } else {
@@ -216,7 +215,7 @@ export const cookShrimp = async ({ player, object }: ItemOnObjectAction): Promis
     const cooks = step === Step.burntShrimp || (!first && cooksByChance(player));
     player.giveItem(cooks ? 'rs:shrimps' : 'rs:burnt_shrimp');
     if (cooks) {
-        tutorialExp(player, 'cooking', 30);
+        player.skills.addExp('cooking', 30);
     }
     if (first) {
         goToTutorialStep(player, Step.burntShrimp);
@@ -231,6 +230,7 @@ export const cookShrimp = async ({ player, object }: ItemOnObjectAction): Promis
 export const GATE_LEFT = 3015;
 export const GATE_RIGHT = 3016;
 const GATE: Gate = {
+    edge: 'east',
     shut: [
         { objectId: GATE_LEFT, x: 3089, y: 3092 },
         { objectId: GATE_RIGHT, x: 3089, y: 3091 },

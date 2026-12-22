@@ -51,6 +51,19 @@ export const Step = {
     smithDagger: 340,
     miningDone: 350,
     findCombatInstructor: 360,
+    openWorn: 370,
+    wornOpened: 380,
+    statsOpened: 385,
+    daggerHeld: 390,
+    changeWeapons: 400,
+    openCombat: 410,
+    combatOpened: 420,
+    inRatPit: 430,
+    fightRat: 440,
+    firstKill: 450,
+    rangeRats: 460,
+    combatDone: 470,
+    findBank: 500,
 } as const;
 
 /**
@@ -64,6 +77,17 @@ export const tutorialStep = (player: Player): number | undefined => player.saved
 
 export const inTutorial = (player: Player): boolean => tutorialStep(player) !== undefined;
 
+/** The island teaches a skill to level 3 and no further (RuneHQ's guide of 2005; Lost City 377's tutorial_give_xp). */
+const TAUGHT_LEVEL = 3;
+
+export const limitExperience = (player: Player): void => {
+    player.skills.experienceLimit = inTutorial(player) ? TAUGHT_LEVEL : undefined;
+};
+
 export const saveTutorialStep = (player: Player, step: number): void => {
     player.savedMetadata[SAVED] = step;
+    limitExperience(player);
 };
+
+/** Whether the player has a combat tab: everyone but those the Combat Instructor has yet to show it to. */
+export const hasCombatTab = (player: Player): boolean => (tutorialStep(player) ?? Step.openCombat) >= Step.openCombat;
