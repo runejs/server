@@ -10,6 +10,9 @@ import { BlackArm, COINS, gangsOf, isBlackArm, isPhoenix, setBlackArm } from './
  * Charlie, the tramp by the Black Arm Gang's alley: 377's tramp.rs2 (tramppg). He begs, and points a player who asks
  * to Katrine, which starts the Black Arm route; a Phoenix he sends looking for someone who is not one.
  */
+// UNVERIFIED (CQ-34): Lost City 377's shorter lines. A video of 19 November 2007 (iWb7Oj_H8bs, 3:38) has longer ones, but
+// with it the curator hands out half certificates, which the 435 cache does not have: the quest was changed after it. A
+// video of 2006 would settle it.
 
 const phoenixMember: DialogueTree = [
     tramp => [Mood.neutral, `No. You're a collaborator with the Phoenix Gang. There's no way they'll let you join now.`],

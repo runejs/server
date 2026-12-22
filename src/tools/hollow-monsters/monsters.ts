@@ -79,7 +79,7 @@ export interface Monster {
     name: string;
     level: number;
     stand?: number;
-    /** False for one that offers Attack with no combat config: "You can't attack that." */
+    /** False for one that offers Attack with no combat config: "You can't attack this npc." */
     fights: boolean;
     values: Partial<Record<Field, Value>>;
     /** The combat level its stats make, by the players' formula. */

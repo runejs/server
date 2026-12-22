@@ -1,3 +1,4 @@
+import { WIDEST_JOURNAL_LINE } from '@plugins/quests/quest-journal.plugin';
 import type { Interfaces, PlayerChannel, WidgetView } from './player';
 import type { Lockstep } from './time';
 
@@ -18,9 +19,10 @@ export const talkThrough = async (player: PlayerChannel, time: Lockstep, choices
     for (let tick = 0; tick < maxTicks; tick++) {
         await time.advance(1);
         const interfaces = await player.interfaces();
-        const lines = [...(interfaces.widgets.dialogue ?? []), ...(interfaces.widgets.chatbox ?? [])].filter(
-            widget => widget.visible && widget.text,
-        );
+        // Top to bottom as they read: the cache numbers an item box's second line before its first
+        const lines = [...(interfaces.widgets.dialogue ?? []), ...(interfaces.widgets.chatbox ?? [])]
+            .filter(widget => widget.visible && widget.text)
+            .sort((one, other) => one.y - other.y || one.x - other.x);
         const current = JSON.stringify(lines.map(line => line.text));
         seen.push(...lines.map(line => line.text!).filter(text => !seen.includes(text)));
         if (current !== previous) {
@@ -45,7 +47,8 @@ export const talkThrough = async (player: PlayerChannel, time: Lockstep, choices
 
 /**
  * Opens a quest's journal as a player does, from its line in the quest tab, and returns its lines as the client holds
- * them, scrolled-off ones too, with those that do not fit their widget (the client clips a centred line at both ends).
+ * them, scrolled-off ones too, with those the client clips at both ends (a little wider than
+ * their widget still fits the scrolling layer).
  */
 export const readJournal = async (
     player: PlayerChannel,
@@ -71,6 +74,6 @@ export const readJournal = async (
     );
     return {
         text: lines.map(line => line.text).join(' '),
-        clipped: lines.filter(line => line.textWidth! > line.width).map(line => line.text!),
+        clipped: lines.filter(line => line.textWidth! > WIDEST_JOURNAL_LINE).map(line => line.text!),
     };
 };

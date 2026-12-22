@@ -204,7 +204,7 @@ const headlessArrows = ({ player }: ItemOnItemAction): void => {
 
 interface SetWords {
     /** What is said of the pieces made. */
-    made: (count: number) => string;
+    made: (count: number) => string | string[];
     /** What a player below the level is told, in a box. */
     tooLow: (player: Player) => void;
     /** What is said, and nothing made, with no room; a set without this falls to the ground, as Lost City's arrows do. */
@@ -238,7 +238,9 @@ const makeSet =
         if (sound) {
             player.playSound(sound);
         }
-        player.sendMessage(made(count));
+        for (const line of [made(count)].flat()) {
+            player.sendMessage(line);
+        }
     };
 
 /** "You need a Fletching level of 11 to do that.", in a box. */
@@ -480,10 +482,15 @@ export default {
                     type: 'item_on_item',
                     items: [pair(HEADLESS_ARROW, arrow.item)],
                     handler: makeSet(arrow, HEADLESS_ARROW, {
-                        // Both recorded: fifteen at a time, and one (OSRS cap572 t8357)
+                        // Several are on film: video iWPhF6tUUSs, 15 August 2006, at 4:47 and 5:22.
+                        // UNVERIFIED (MF-70): one is OSRS's (cap572 t8357), which has other words for several than the film. A
+                        // 2006 video of a single arrow would settle it.
                         made: count =>
                             count > 1
-                                ? `You attach ${arrow.metal} arrowtips to ${count} headless arrows.`
+                                ? [
+                                      `You attach ${arrow.metal} heads to some of your arrows.`,
+                                      `You attach arrow heads to ${count} arrow shafts.`,
+                                  ]
                                 : `You attach ${article(arrow.metal)} arrowtip to a headless arrow.`,
                         tooLow: player => refuseLevel(player, arrow.level, `make ${nameOf(arrow.product).toLowerCase()}s`),
                         sound: data.sounds.fletch,

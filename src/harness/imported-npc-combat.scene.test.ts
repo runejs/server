@@ -8,7 +8,7 @@ import type { Lockstep } from './time';
 
 /**
  * NPCs given their combat from 2004scape by `npm run npcs:combat-2004scape`: a hill giant, which had none and was
- * "You can't attack that.", now fights with its own swing, block and death, and leaves big bones; a lesser demon,
+ * "You can't attack this npc.", now fights with its own swing, block and death, and leaves big bones; a lesser demon,
  * aggressive within two tiles, comes for a player who stands near it.
  */
 const id = (key: string): number => findItem(key)!.gameId;
@@ -50,7 +50,7 @@ describe('a hill giant', () => {
     });
 
     it("is fought, swinging and blocking with the giant's own animations", () => {
-        expect(messages(fight)).not.toContain("You can't attack that.");
+        expect(messages(fight)).not.toContain("You can't attack this npc.");
         expect(fight.some(observation => observation.type === 'npc.hit' && Number(observation.damage) > 0)).toBe(true);
         expect(npcAnimations(fight)).toEqual(expect.arrayContaining([GIANT_BLOCK]));
     });
@@ -189,7 +189,7 @@ describe("a goblin's later copy", () => {
     });
 
     it('is fought as the goblin it copies', () => {
-        expect(messages(fight)).not.toContain("You can't attack that.");
+        expect(messages(fight)).not.toContain("You can't attack this npc.");
         expect(fight.some(observation => observation.type === 'npc.hit' && Number(observation.damage) > 0)).toBe(true);
     });
 });

@@ -85,7 +85,11 @@ describe('turning a prayer on', () => {
         const novice = priest(10);
 
         expect(activatePrayer(novice.player, prayer('protect_from_melee'))).toBe(false);
-        expect(novice.actor.sendMessage).toHaveBeenCalledWith('You need a Prayer level of 43 to use Protect from Melee.', true);
+        expect(novice.actor.sendMessage).toHaveBeenCalledWith(
+            'You need a <col=000080>Prayer level of 43 to use Protect from Melee.</col>',
+            true,
+        );
+        expect(novice.player.playSound).toHaveBeenCalledWith(2673);
         expect(novice.player.outgoingPackets.updateClientConfig).toHaveBeenCalledWith(97, 0);
     });
 
@@ -245,7 +249,7 @@ describe('praying at an altar', () => {
 
         prayAtAltar(who.player, 645);
 
-        expect(who.actor.sendMessage).toHaveBeenCalledWith('You already have full prayer points.');
+        expect(who.actor.sendMessage).toHaveBeenCalledWith('You already have full Prayer points.');
         expect(who.actor.playAnimation).not.toHaveBeenCalled();
     });
 });

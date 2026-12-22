@@ -21,7 +21,12 @@ describe('the Master Smithing Tutor', () => {
         await time.advance(3);
         const seen = (await player.look(10)).entities.find(entity => entity.type === 'npc' && entity.id === smith.id)!;
         await clickInView(player, time, seen.ref, 'Talk-to');
-        await time.advance(3);
+        await time.advance(1);
+        // He wanders: as long as the walk to him takes, and the tick he answers in
+        for (let tick = 0; tick < 10 && self().interaction.active; tick++) {
+            await time.advance(1);
+        }
+        await time.advance(1);
     };
 
     beforeAll(async () => {

@@ -3,7 +3,6 @@ import type { Npc } from '@engine/world/actor/npc';
 import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import { Position } from '@engine/world/position';
 import { inCombat } from '@plugins/combat/core/combat-state';
-import { npcAttacksOf } from '@plugins/combat/core/npc-attacks';
 import { npcSoundsOf } from '@plugins/combat/core/sounds';
 import { standDown } from '@plugins/combat/core/turn-on';
 import { stallOwnerCatchesThief, stoleFromStallLately } from '@plugins/skills/thieving/stall-memory';
@@ -108,25 +107,31 @@ describe('thieving', () => {
         }
     });
 
-    it("plays the woman's own attack sound with the stun, as her hand comes down", async () => {
-        const manAttack = npcSoundsOf(woman).attack ?? npcAttacksOf(woman)[0]?.sound;
-        expect(manAttack).toBeDefined();
+    it.each([
+        ['man', () => man],
+        ['woman', () => woman],
+    ] as const)('is caught by a %s to the sound of the stun alone, though they strike', async (_, victim) => {
         const statRoll = jest.spyOn(thieving, 'pickpocketSucceeds').mockReturnValue(false);
         const sounds = jest.spyOn(self().outgoingPackets, 'playSound');
+        const swing = jest.spyOn(victim(), 'playAnimation');
         try {
-            await clickNpc(woman, 'Pickpocket');
-            for (let tick = 0; tick < 6 && !(await chat()).slice(-2).includes("You've been stunned!"); tick++) {
+            await clickNpc(victim(), 'Pickpocket');
+            for (let tick = 0; tick < 8 && !sounds.mock.calls.some(([id]) => id === soundId('rs:sound/stunned')); tick++) {
                 await time.advance(1);
             }
+            await time.advance(2);
             const heard = sounds.mock.calls.map(([id]) => id);
-            // The woman's attack sound (2566), then the stun (Lost City's thieving.rs2)
-            expect(heard).toContain(manAttack);
-            expect(heard.indexOf(manAttack!)).toBeLessThan(heard.lastIndexOf(soundId('rs:sound/stunned')));
+            expect(heard.filter(id => id === soundId('rs:sound/stunned'))).toHaveLength(1);
+            // human_unarmedpunch
+            expect(swing).toHaveBeenCalledWith(422);
+            // They have one, for a fight
+            expect(npcSoundsOf(victim()).attack).toBe(soundId('rs:sound/unarmed_punch'));
+            expect(heard).not.toContain(npcSoundsOf(victim()).attack);
         } finally {
-            statRoll.mockRestore();
-            sounds.mockRestore();
+            [statRoll, sounds, swing].forEach(spy => spy.mockRestore());
+            // Out of the stun again, for the next
+            await time.advance(9);
         }
-        await time.advance(8);
     });
 
     it('holds a caught thief from the attempt to the end of the stun, and says so when they try to walk', async () => {
@@ -258,7 +263,7 @@ describe('thieving', () => {
         expect(await chat()).toContain('You go through the door.');
     });
 
-    it("lets a player of any level pick their way out of Port Sarim's jail, for 4 XP, the door open two ticks", async () => {
+    it("lets a player of level 1 out of Port Sarim's jail with one click on its lock, for 4 XP, the door open two ticks", async () => {
         self().skills.setLevel('thieving', 1);
         await put(3017, 3182);
         await clickObject(9565, 3018, 3182, 'Open');
@@ -277,14 +282,16 @@ describe('thieving', () => {
             leaf.open ??= ofLeaf(set) ? scene.world.currentTick : undefined;
             leaf.shut ??= ofLeaf(taken) ? scene.world.currentTick : undefined;
         });
-        for (let tick = 0; tick < 600 && self().position.y === 3182; tick++) {
-            if (tick % 3 === 0) {
-                await clickObject(9565, 3018, 3182, 'Pick-lock');
-            }
+        await clickObject(9565, 3018, 3182, 'Pick-lock');
+        for (let tick = 0; tick < 200 && self().position.y === 3182; tick++) {
             await time.advance(1);
         }
         expect([self().position.x, self().position.y]).toEqual([3018, 3181]);
-        expect(xp() - before).toBe(4);
+        expect(await chat()).toContain('You pick the lock on the prison door.');
+        // Half a point for each try that failed before it, of which there is at most a handful
+        const failures = (xp() - before - 4) * 2;
+        expect(failures).toBeGreaterThanOrEqual(0);
+        expect(failures % 1).toBe(0);
         await time.advance(4);
         watch.unsubscribe();
         set.mockRestore();

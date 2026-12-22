@@ -318,6 +318,10 @@ config names that is not fetched, or a checkout at another commit, stops the ser
 the image with `mods.lock.json`, so the host runs no git and needs no network for a mod (leave `modsCacheDir` unset on
 the host).
 
+**The engine moves on, and a remote mod does not see it.** Its hooks are compiled without a look at their types, so `npm run mods:typecheck`,
+after a build, checks every mod of `mods.lock.json` against the engine as it is now. Run it after a change to anything a mod may call;
+the merge gate does.
+
 **Updating is a decision, never automatic.** `npm run mods:update -- <namespace>` resolves the entry's `ref` to the
 commit it names now and rewrites its `commit`: in the server config when its map names the mod
 (`--config <file>` for another config), otherwise in `mods.lock.json`. Then `npm run mods:fetch` fetches it, and the

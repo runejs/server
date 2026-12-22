@@ -1370,12 +1370,16 @@
                 "place": "Yanille agility dungeon"
             },
             {
-                "___unverified": "UNVERIFIED (MF-29): the success chart is the H.A.M. trapdoor's, the OSRS wiki having none for this lock, and the sound the bar gates'. A Jagex chart or a recording would settle them.",
+                "___source": "The odds by try are Jagex's (Mod Ash, 8 and 11 November 2025, quoted on the OSRS wiki's Door (H.A.M. Hideout Jail)): by hand 0% at level 1 and 39% at 99, rising in four equal steps to 82% and 127%; with a lockpick 23% and 117%, to 106% and 206%. The pairs are what gives those percentages. The two lines are on film, 22 December 2007.",
+                "___unverified": "UNVERIFIED (MF-29): the ticks, the hand and what a failed try gives and costs are the H.A.M. jail door's, whose code Jagex calls a copy with other numbers, and the sound is the bar gates'. A recording of the lock being picked would settle them.",
                 "object": 9565,
                 "at": [[3014, 3182, 0], [3018, 3182, 0], [3018, 3187, 0]],
                 "level": 1,
                 "xp": 4,
-                "chance": [10, 250],
+                "tries": {
+                    "byHand": [[0, 100], [70, 175], [140, 250], [210, 325]],
+                    "withLockpick": [[58, 299], [129, 375], [200, 451], [271, 527]]
+                },
                 "leaf": 9566,
                 "gate": true,
                 "swingTicks": 2,

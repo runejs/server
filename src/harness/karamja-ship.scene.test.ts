@@ -291,6 +291,8 @@ describe("Brimhaven's customs officers", () => {
     it('search the player and sail them to Ardougne, where they walk ashore', async () => {
         scene = await Scene.create({ seed: 34 });
         await scene.spawnNpc('rs:customs_officer', { x: 2772, y: 3227 });
+        // Captain Barnaby as he stands on the map: an NPC without a name that takes his form
+        await scene.spawnNpc('rs:unnamed_381', { x: 2679, y: 3275 });
         // On the pier, beside the officer (the pier is one tile wide, fenced either side)
         scene.placePlayer({ at: { x: 2772, y: 3229 }, inventory: [{ itemId: COINS, amount: 30 }] });
         const { player, time } = await scene.begin();
@@ -307,6 +309,25 @@ describe("Brimhaven's customs officers", () => {
         await chat.click('Click here to continue');
         // Ashore by the Ardougne ship's plank (brimhavenshipplank_off, at 2683,3269)
         await crossPlank(player, time, 2086);
+        expect(me.position.level).toBe(0);
+
+        // And back again, with Captain Barnaby
+        me.giveItem({ itemId: COINS, amount: 30 });
+        const barnaby = (await player.look(12)).entities.find(entity => entity.name === 'Captain Barnaby')!;
+        const said = await talkTo(player, chat, barnaby.id!, ['Yes please.']);
+        expectSaid(said, ['Do you want to go on a trip to Brimhaven?', 'The trip will cost you 30 coins.']);
+        for (let tick = 0; tick < 14 && me.position.x === 2683; tick++) {
+            await time.advance(1);
+        }
+        for (let tick = 0; tick < 14 && me.position.level !== 1; tick++) {
+            await time.advance(1);
+        }
+        expect([me.position.x, me.position.y, me.position.level]).toEqual([2775, 3234, 1]);
+        expect(me.inventory.amount(COINS)).toBe(0);
+        await chat.until('The ship arrives at Brimhaven.');
+        await time.advance(1);
+        await chat.click('Click here to continue');
+        await crossPlank(player, time, 2088);
         expect(me.position.level).toBe(0);
     }, 240_000);
 });

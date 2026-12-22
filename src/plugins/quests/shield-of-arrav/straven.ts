@@ -14,6 +14,9 @@ import { Phoenix, REPORT, WEAPON_STORE_KEY, carried, gangsOf, isBlackArm, isPhoe
  * 377's straven.rs2. He sets the player on Jonny the Beard, takes the report and lets them in, and keeps Black Arms
  * out. His lines for Heroes' Quest, which is not built, are left out.
  */
+// UNVERIFIED (CQ-34): Lost City 377's shorter lines. A video of 19 November 2007 (iWb7Oj_H8bs, 0:53 to 1:06) has longer ones, but
+// with it the curator hands out half certificates, which the 435 cache does not have: the quest was changed after it. A
+// video of 2006 would settle it.
 
 /** "Hey! You can't go in there.": the way in, offered to a player Baraek sent. */
 export const cantEnter = (player: Player): DialogueTree => {

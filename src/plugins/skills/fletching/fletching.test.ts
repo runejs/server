@@ -174,6 +174,21 @@ describe('one of a thing (18, 22)', () => {
     });
 });
 
+it('puts heads on several arrows in the two lines of the film of 15 August 2006 (iWPhF6tUUSs)', () => {
+    const fletcher = createFletcher(99, [
+        ['rs:iron_arrowtips', 20],
+        ['rs:headless_arrow', 20],
+    ]);
+    fletcher.use('rs:iron_arrowtips', 'rs:headless_arrow');
+    fletcher.use('rs:iron_arrowtips', 'rs:headless_arrow');
+    expect(fletcher.chat).toEqual([
+        'You attach iron heads to some of your arrows.',
+        'You attach arrow heads to 15 arrow shafts.',
+        'You attach iron heads to some of your arrows.',
+        'You attach arrow heads to 5 arrow shafts.',
+    ]);
+});
+
 describe('the sounds (14, 15)', () => {
     it.each([
         ['stringing a bow', 'rs:bow_string', 'rs:shortbow_u', []],

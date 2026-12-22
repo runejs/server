@@ -1,9 +1,9 @@
 import { activeWorld } from '@engine/world';
 import { Emote, dialogue, execute, titled } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
-import type { Player } from '@engine/world/actor/player/player';
 import { playCutscene } from '@engine/world/actor/player/cutscene/runner';
 import { Cutscene } from '@engine/world/actor/player/cutscene/schema';
+import type { Player } from '@engine/world/actor/player/player';
 import type { Arena } from '@engine/world/arena';
 import type { Direction } from '@engine/world/direction';
 import type { WorldInstance } from '@engine/world/instances';
@@ -78,6 +78,8 @@ const COMPLETED_AT = new Position(3226, 3368, 0);
 // leaves him. Lost City's note, "lasts 100 ticks in osrs" (quest_demon/delrith.rs2:10); the OSRS wiki says he "will
 // disappear", with no time. A recording or 2006 video of a player leaving him weakened would settle it.
 const WEAKENED_TICKS = 100;
+/** How long each word of the incantation stands in the chatbox (t10179, 10186, 10195, 10201, 10206). */
+const WORD_TICKS = 3;
 
 const wizards = ['first', 'second', 'third', 'denath'];
 
@@ -189,8 +191,10 @@ const sayIncantation = async (player: Player): Promise<boolean | null> => {
             return null;
         }
         const line = `${word}${place === INCANTATION_WORDS.length - 1 ? '!' : '...'}`;
-        await dialogue([player], [(player: unknown) => [Emote.GENERIC, line]]);
+        // A box the game times: the next menu, or the vortex, comes three ticks on without a click
+        await dialogue([player], [(player: unknown) => [Emote.GENERIC, line]], { held: true });
         chosen.push(word);
+        await activeWorld.ticks(WORD_TICKS);
     }
     return chosen.every((word, place) => word === incantationOf(player)[place]);
 };
@@ -276,6 +280,8 @@ export const startDelrithEncounter = async (player: Player): Promise<BossOutcome
     const outcome = await fight.outcome;
     if (outcome === 'won') {
         raiseSilverlight(player);
+        // UNVERIFIED (DS-2): the OSRS wiki's transcript has this line, the recording of the quest's end does not. A video of
+        // 2006-07 would settle it
         player.sendMessage('You scurry away from the enraged dark wizards having defeated the demon.');
     }
     return outcome;
