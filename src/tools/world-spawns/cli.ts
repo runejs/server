@@ -29,14 +29,18 @@ import { type Provenance, placementKey, provenances } from './provenance';
 
 /**
  * `npm run npcs:spawns -- --source <maps, pack and scripts> [--compare <2004scape's data/src>] [--write]
- * [--report <file.md>] [--config <dir>]`: the world's NPC spawns from a source's maps (Lost City's content-377, the
- * game of May 2006; or 2004scape's data/src), checked against the 435 cache.
+ * [--report <file.md>] [--config <dir>]`: the world's NPC spawns from a source's maps (Lost City's content-377, for
+ * the game of May 2006; or 2004scape's data/src), checked against the 435 cache.
+ *
+ * UNVERIFIED (WS-32): where the NPCs stand is Lost City's community list, not Jagex data: only a map's terrain and
+ * scenery are Jagex's. The --report gives every map square's provenance. A recording or a dated source that places an
+ * NPC settles that one: it goes into classify.ts's sourced lists, with its source.
  *
  * - An id is imported only where it is the same NPC in the 435 cache (classify.ts): the same name, with its models
  *   or remade ones, renamed with the same models or on the reviewed list, or a nameless one that turns into an NPC of
  *   the name. Others are reported for review, never imported.
- * - A placement is left out on a tile the 435 map does not let anyone stand on (fishing spots and swimming birds
- *   excepted), within DUPLICATE_DISTANCE of a hand-placed spawn of the same NPC, or when it is one NPC (a person
+ * - A placement is left out on a tile whose floor the 435 map blocks and the source's own map does not, as the area
+ *   changed since (fishing spots and swimming birds excepted), within DUPLICATE_DISTANCE of a hand-placed spawn of the same NPC, or when it is one NPC (a person
  *   the source places at most twice) that we already place somewhere: hand-placed spawns always win.
  * - The sourced lists (MOVED, ADDED and GONE_BY_2006, HELD, LEFT_TO_CONTENT) correct the source towards late 2006;
  *   each entry that matches nothing in the source is reported, and an added NPC the source already has is skipped.

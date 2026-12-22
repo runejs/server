@@ -21,7 +21,8 @@ import { type Provenance, placementKey, provenances } from './provenance';
  * `npm run items:spawns -- --source <maps, pack and scripts> [--compare <2004scape's data/src>] [--write]
  * [--report <file.md>] [--config <dir>]`
  *
- * Like the NPC import (cli.ts), the OBJ sections are the source project's own list, not Jagex data; the report gives
+ * UNVERIFIED (WS-32): like the NPCs' (cli.ts), the OBJ sections are the source project's own list, not Jagex data; a
+ * recording or a dated source that places an item settles that one. The report gives
  * every placement's provenance by `git blame` of the source's maps. An object is taken by its id, which Lost City
  * 377 shares with the 435 cache, and only when the 435 item of that id has the same name. A hand-placed spawn of the
  * same item within a tile wins; a pile on a tile whose floor the 435 map blocks and the source's map does not is left
