@@ -128,6 +128,7 @@
         "containerId": 0
     },
     "questJournal": 275,
+    "reportAbuse": 314,
     "questReward": 277,
     "welcomeScreen": 378,
     "welcomeScreenChildren": {
@@ -149,37 +150,22 @@
                 "log": {
                     "litLayer": 8,
                     "dimLayer": null,
-                    "buttons": [
-                        8,
-                        24
-                    ]
+                    "buttons": [8, 24]
                 },
                 "dugout": {
                     "litLayer": 6,
                     "dimLayer": 32,
-                    "buttons": [
-                        6,
-                        37,
-                        32
-                    ]
+                    "buttons": [6, 37, 32]
                 },
                 "stableDugout": {
                     "litLayer": 3,
                     "dimLayer": 35,
-                    "buttons": [
-                        3,
-                        38,
-                        35
-                    ]
+                    "buttons": [3, 38, 35]
                 },
                 "waka": {
                     "litLayer": 13,
                     "dimLayer": 29,
-                    "buttons": [
-                        13,
-                        39,
-                        29
-                    ]
+                    "buttons": [13, 39, 29]
                 }
             }
         },
@@ -193,25 +179,11 @@
             },
             "wildernessLayer": 31,
             "travel": {
-                "lumbridge": [
-                    32,
-                    11
-                ],
-                "championsGuild": [
-                    33,
-                    13
-                ],
-                "barbarianVillage": [
-                    34,
-                    15
-                ],
-                "edgeville": [
-                    39,
-                    38
-                ],
-                "wilderness": [
-                    35
-                ]
+                "lumbridge": [32, 11],
+                "championsGuild": [33, 13],
+                "barbarianVillage": [34, 15],
+                "edgeville": [39, 38],
+                "wilderness": [35]
             }
         }
     },

@@ -617,6 +617,13 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
+    /** The form the client opens, by itself, on its Report Abuse button and on a chat line's "Report abuse". */
+    public setReportAbuseWidget(widgetId: number): void {
+        const packet = new Packet(130);
+        packet.put(widgetId, 'SHORT', 'LITTLE_ENDIAN');
+        this.queue(packet);
+    }
+
     public showNumberInputDialogue(): void {
         const packet = new Packet(132);
         this.queue(packet);
