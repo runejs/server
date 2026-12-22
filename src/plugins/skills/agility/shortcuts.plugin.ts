@@ -23,6 +23,7 @@ import {
     walkOver,
     walkOverTo,
 } from './obstacles';
+import { leapToStone, washAshore } from './shortcut-moves';
 
 /**
  * The agility shortcuts 2004Scape has, each as its script plays it (skill_agility/scripts/shortcuts.rs2 and the
@@ -40,14 +41,12 @@ const STILE = 839;
 const TUNNEL_ENTER = 2589;
 const TUNNEL_WALK = 2590;
 const TUNNEL_EXIT = 2591;
-const STEPPING_STONE_JUMP = 769;
 const WOBBLE_AND_FALL_LEFT = 770;
 const WOBBLE_AND_FALL_RIGHT = 771;
 const STUMBLE = 764;
 const MONKEYBARS = scriptedStance(745, 744, 745);
 const MONKEYBARS_ON = 742;
 const MONKEYBARS_OFF = 743;
-const FALLING = scriptedStance(766, 766);
 const SWIMMING = scriptedStance(773, 772, 773);
 const DROWNING = scriptedStance(765, 765);
 const SIDESTEP_LEFT = { into: 753, stance: scriptedStance(757, 756, 757), out: 759 };
@@ -160,28 +159,7 @@ const shiloLog = ({ player }: ObjectInteractionAction) =>
         player.teleport(new Position(x + across, y, level));
         await pDelay(0);
         if (!keepsFooting(player, 90, 250)) {
-            player.sendMessage('You lose your footing and fall into the water.');
-            player.overrideStance(FALLING);
-            player.playAnimation({ id: STUMBLE, delay: 5 });
-            player.face(new Position(player.position.x, player.position.y + 2, level), false, false, false);
-            await pDelay(0);
-            player.playSound(Sound.POOL_PLOP);
-            player.exactMove(new Position(2908, 3050, 0), 9, Glide.NORTH, false, 6);
-            player.overrideStance(SWIMMING);
-            await pDelay(0);
-            player.sendMessage("You're being washed down the river.");
-            for (let stretch = 0; stretch < 2; stretch++) {
-                player.teleport(new Position(player.position.x, player.position.y + 2, level));
-                await pDelay(1);
-            }
-            player.sendMessage("You feel like you're drowning...");
-            player.teleport(turn);
-            await pDelay(1);
-            player.sendMessage('You finally come to shore.');
-            player.teleport(shore);
-            await pDelay(1);
-            player.overrideStance(null);
-            await walkOverTo(player, ashore);
+            await washAshore(player, { into: new Position(2908, 3050, 0), flow: [0, 2], turn, edge: shore, bank: ashore });
             player.skills.addExp('agility', data.shiloLog.failXp);
             dealDamage(player, { damage: fallDamage(player, 0.06) });
             return;
@@ -273,7 +251,7 @@ const monkeybars =
 /** The splash of a fall into water (spot anim watersplash). */
 const WATERSPLASH = 68;
 
-/** The stepping stones over the river east of Shilo Village, a stone at a time. */
+/** The stepping stones over the river east of Shilo Village, a stone at a time, as recorded (r230 #355 t6328-6340). */
 const karamjaStone = ({ player, position }: ObjectInteractionAction) => {
     if (player.position.equals(position)) {
         player.sendMessage("You can't do that from here.");
@@ -288,11 +266,12 @@ const karamjaStone = ({ player, position }: ObjectInteractionAction) => {
         const south = player.position.y > position.y;
         const way = south ? -1 : 1;
         const direction = south ? Glide.SOUTH : Glide.NORTH;
-        player.sendMessage('You attempt to balance on the stepping stone.');
-        player.playSound(Sound.JUMP_NO_LAND, 1, 20);
-        const { x, y, level } = player.position;
-        await glide(player, STEPPING_STONE_JUMP, 20, new Position(x, y + way, level), 48, 60, direction, 2);
-        if (!keepsFooting(player, 140, 250)) {
+        await leapToStone(player, position, { animation: 20, sound: 30, start: 48, end: 60 });
+        // Jagex's odds, as the OSRS wiki charts them
+        if (!keepsFooting(player, 50, 253)) {
+            // UNVERIFIED (CW-16): the fall from here on is Lost City 377's, which dates only its last two lines (a picture of
+            // late 2005). A recording of a fall off these stones would settle it.
+            const { level } = player.position;
             const bound = Math.floor(player.skills.getLevel('hitpoints') / 10);
             player.sendMessage('You slip and fall...');
             player.overrideStance(DROWNING);
@@ -458,7 +437,7 @@ export default {
         hook('rs:object/2298', 'climb-up', yanilleRocks),
         hook('rs:object/2296', 'walk-across', coalTrucksLog),
         hook('rs:object/2332', 'cross', shiloLog),
-        hook(['rs:object/2333', 'rs:object/2334', 'rs:object/2335'], 'cross', karamjaStone),
+        { ...hook(['rs:object/2333', 'rs:object/2334', 'rs:object/2335'], 'cross', karamjaStone), arriveDelay: true },
         hook('rs:object/2290', 'squeeze-through', yanillePipe),
         hook('rs:object/2303', 'walk-across', yanilleLedge),
         hook('rs:object/2317', 'climb-up', rubbleUp),

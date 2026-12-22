@@ -44,6 +44,8 @@ const SAILING_JINGLE = 'rs:sailing_journey_short';
  * The voyage tick by tick, as OSRS has it: the darkness each tick shows (fade.ts's levels, 4 black), and the tick the
  * player lands on, in the dark.
  */
+// UNVERIFIED (NS-3): that a fade stands for the voyage is OSRS's. The 2007 wiki has a map with a moving ship for "all
+// nautical travel", but the 435 cache's ship map has no charter ports. A 2006-07 video of a charter would settle it.
 const VOYAGE_DARKNESS = [1, 3, 4, 3, 1, 0] as const;
 const LANDING_TICK = 2;
 const COINS = 'rs:coins';
