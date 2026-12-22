@@ -139,6 +139,7 @@ const IMPACT_HEIGHT = 124;
  * An NPC's spell, the one its config names: the cast graphic over it, the projectile, and the hit queued
  * for the flight with the impact on the target, or the splash and no splat when the roll fails. A curse or a
  * binding takes at once on a successful roll, and is not cast at all while the target is still under one.
+ * Whether it lands or not, the target blocks as it comes in (recorded of Ahrim, his curses too).
  */
 const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Promise<void> => {
     const spell = attack.spell ? spellByKey(attack.spell) : undefined;
@@ -172,6 +173,7 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
                 hit.splat = false;
             }
             queueHit(target, hit);
+            showBlock(target, landing);
         }
         return;
     }
@@ -208,6 +210,7 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
         }
     }
     queueHit(target, hit);
+    showBlock(target, landingCycles);
 };
 
 /**

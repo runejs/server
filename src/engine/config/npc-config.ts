@@ -278,6 +278,8 @@ export interface NpcCombatServerConfig {
     loses_interest_beyond?: number;
     // Ticks to each hitpoint it heals; every NPC's 100 when unset
     regeneration_ticks?: number;
+    // The share of the usual combat experience it gives, 0 to 1: a quarter for the Abyss's creatures
+    experience_share?: number;
 }
 
 export interface NpcCombatConfig {
@@ -317,6 +319,7 @@ export interface NpcCombatConfig {
     ignoresProtectionPrayers: boolean;
     losesInterestBeyond?: number;
     regenerationTicks?: number;
+    experienceShare: number;
 }
 
 /**
@@ -585,6 +588,7 @@ export function translateNpcServerConfig(
                   ignoresProtectionPrayers: config.combat.ignores_protection_prayers ?? false,
                   losesInterestBeyond: config.combat.loses_interest_beyond,
                   regenerationTicks: config.combat.regeneration_ticks,
+                  experienceShare: config.combat.experience_share ?? 1,
               }
             : undefined,
         offensiveStats: config.offensive_stats

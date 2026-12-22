@@ -6817,6 +6817,7 @@
                     "type": "magic",
                     "attack_type": "magic",
                     "animation": 1507,
+                    "sound": 272,
                     "attack_range": 8,
                     "projectile": {
                         "launch": 334,
@@ -7164,6 +7165,7 @@
                     "type": "magic",
                     "attack_type": "magic",
                     "animation": 1507,
+                    "sound": 272,
                     "attack_range": 8,
                     "projectile": {
                         "launch": 334,
@@ -7511,6 +7513,7 @@
                     "type": "magic",
                     "attack_type": "magic",
                     "animation": 1507,
+                    "sound": 272,
                     "attack_range": 8,
                     "projectile": {
                         "launch": 334,
@@ -7858,6 +7861,7 @@
                     "type": "magic",
                     "attack_type": "magic",
                     "animation": 1507,
+                    "sound": 272,
                     "attack_range": 8,
                     "projectile": {
                         "launch": 334,
