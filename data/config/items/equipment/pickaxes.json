@@ -35,7 +35,6 @@
         "equipment_data": {
             "requirements": {
                 "skills": {
-                    "mining": 1,
                     "attack": 1
                 }
             },
@@ -128,7 +127,6 @@
         "equipment_data": {
             "requirements": {
                 "skills": {
-                    "mining": 1,
                     "attack": 1
                 }
             },
@@ -221,7 +219,6 @@
         "equipment_data": {
             "requirements": {
                 "skills": {
-                    "mining": 6,
                     "attack": 5
                 }
             },
@@ -308,7 +305,6 @@
         "equipment_data": {
             "requirements": {
                 "skills": {
-                    "mining": 21,
                     "attack": 20
                 }
             },
@@ -401,7 +397,6 @@
         "equipment_data": {
             "requirements": {
                 "skills": {
-                    "mining": 31,
                     "attack": 30
                 }
             },
@@ -494,7 +489,6 @@
         "equipment_data": {
             "requirements": {
                 "skills": {
-                    "mining": 41,
                     "attack": 40
                 }
             },
