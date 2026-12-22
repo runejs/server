@@ -128,8 +128,10 @@ describe('thieving', () => {
         try {
             const stunnedAt = await caught();
             said.length = 0;
+            const { ref } = (await player.look(3)).entities.find(({ type, index }) => type === 'npc' && index === man.worldIndex)!;
             for (let tick = 0; tick < 12 && said.every(({ line }) => !line.startsWith('You attempt')); tick++) {
-                await clickNpc(man, 'Pickpocket');
+                // Every tick, so that none it could go on is missed
+                await player.click(ref, 'Pickpocket');
                 await time.advance(1);
             }
             expect(said.find(({ line }) => line.startsWith('You attempt'))!.tick - stunnedAt).toBe(7);
