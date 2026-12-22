@@ -1,5 +1,8 @@
 import { gameId } from '@engine/config/item-keys';
 import { createPlayerHarness } from '@engine/world/actor/player/utils/_testing';
+import { furnaceIds } from './furnaces';
+import { smeltingBars, widgetButtonIds, widgetItems } from './smelting-constants';
+import type { Bar, Smeltable } from './smelting-types';
 import {
     CANNONBALL_P_DELAYS,
     CANNONBALL_XP,
@@ -12,9 +15,6 @@ import {
     smeltCannonballs,
     smeltOre,
 } from './smelting.plugin';
-import { furnaceIds } from './furnaces';
-import { smeltingBars, widgetButtonIds, widgetItems } from './smelting-constants';
-import type { Bar, Smeltable } from './smelting-types';
 
 jest.mock('@engine/config/config-handler', () => ({
     ...jest.requireActual('@engine/config/config-handler'),
@@ -130,7 +130,23 @@ describe('refusals', () => {
         expect(steel.player.sendMessage).toHaveBeenCalledWith('You need at least 1 Iron ore and 2 Coal to smelt a steel bar.', true);
     });
 
-    it('ends a batch that runs out of ore without a word', async () => {
+    it('says when a batch has run out of silver, a tick after the last bar, and not when it made all it was asked for', async () => {
+        const smelter = createSmelter(['rs:silver_ore'], 20);
+        void smelt(smelter.player, smeltable('rs:silver_bar'), 5);
+        await smelter.advance(20);
+        expect(smelter.messages()).toEqual([
+            'You place a lump of silver in the furnace.',
+            'You retrieve a bar of silver from the furnace.',
+            'You have run out of silver ore to smelt.',
+        ]);
+
+        const one = createSmelter(['rs:silver_ore'], 20);
+        void smelt(one.player, smeltable('rs:silver_bar'), 1);
+        await one.advance(20);
+        expect(one.messages().at(-1)).toBe('You retrieve a bar of silver from the furnace.');
+    });
+
+    it('ends a batch of a bar of two ores without a word', async () => {
         const smelter = createSmelter(ores(1, 'rs:copper_ore', 'rs:tin_ore'));
         void smelt(smelter.player, smeltable('rs:bronze_bar'), 5);
         await smelter.advance(20);

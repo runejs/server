@@ -39,12 +39,12 @@ import { daysSinceLastLogin } from '@engine/util/time';
 import { getVarbitMorphIndex, setVarbit } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
 import { isConversationBox } from '@engine/world/actor/dialogue';
-import { turnClock } from '@engine/world/actor/tick-queue';
 import type { Appearance, PlayerSettings } from '@engine/world/actor/player/player-data';
 import { defaultAppearance, defaultSettings, loadPlayerSave, playerExists, savePlayerData } from '@engine/world/actor/player/player-data';
 import { PrivateMessaging } from '@engine/world/actor/player/private-messaging';
 import { type Quest, meetsQuestRequirement, questPointsFor, questScrollPoints, questScrollTitle } from '@engine/world/actor/player/quest';
 import { UNMAPPED, readSaveItems } from '@engine/world/actor/player/saved-items';
+import { turnClock } from '@engine/world/actor/tick-queue';
 import type { Arena, PrivateArena } from '@engine/world/arena';
 import type { PlayerWidget } from '@engine/world/config/widget';
 import { widgetScripts } from '@engine/world/config/widget';
@@ -1539,7 +1539,8 @@ export class Player extends Actor {
     public unequipItem(slot: EquipmentSlot | number, updateRequired: boolean = true): boolean {
         const inventorySlot = this.inventory.getFirstOpenSlot();
         if (inventorySlot === -1) {
-            this.sendMessage(`You don't have enough free space to do that.`);
+            // On film: videos DwzDt3yw6k4, 28 November 2006, at 0:41, and 78BFTtWOKqU, 24 June 2006, at 6:03
+            this.sendMessage(`You don't have enough free inventory space to do that.`);
             return false;
         }
 

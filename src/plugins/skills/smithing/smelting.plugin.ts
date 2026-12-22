@@ -4,8 +4,8 @@ import type { ObjectInteractionActionHook, objectInteractionActionHandler } from
 import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { questMap } from '@engine/plugins/loader';
-import { random } from '@engine/util/rng';
 import { colors } from '@engine/util/colors';
+import { random } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
 import { QueueType } from '@engine/world/actor/tick-queue';
@@ -115,10 +115,11 @@ export const smelt = async (player: Player, smeltable: Smeltable, amount: number
         }
 
         if (!hasMaterials(player, bar)) {
-            // A batch that runs out of ore stops without a word, and a one-ore bar's refusal awaits a source
-            // (Lost City has none; review SM-8)
+            // A one-ore bar's refusal awaits a source (Lost City has none; review SM-8)
             if (smelted === 0 && bar.processFailure) {
                 void player.sendMessage(bar.processFailure, true);
+            } else if (smelted > 0 && bar.outOfOre) {
+                player.sendMessage(bar.outOfOre);
             }
             return;
         }
