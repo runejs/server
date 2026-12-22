@@ -15,6 +15,7 @@ import { STAIRCASES, STAIRCASE_IDS, STRAIGHT_UP_OR_DOWN_IDS, type Staircase } fr
 const SCRIPT_ARRIVE_DELAYED_IDS = [
     'rs:object/1722',
     'rs:object/1723',
+    'rs:object/1734',
     'rs:object/2616',
     'rs:object/2617',
     'rs:object/9584',
@@ -41,9 +42,13 @@ export const landingFor = (stairs: Staircase, from: Position, way: Way = 'up'): 
 
 /**
  * The jump to the far end, at once, as 2004scape's p_telejump, without a word: 2004scape's stairs send no message, nor
- * do OSRS's ordinary ones (only Trouble Brewing's 10136 and 10137 talk, and they are not in this table).
+ * do OSRS's ordinary ones (only Trouble Brewing's 10136 and 10137 talk, and they are not in this table). The way out of the
+ * pit under Yanille's dungeon does, in Lost City 377.
  */
-const climb = (player: Player, landing: Position): void => {
+const climb = (player: Player, landing: Position, line?: string): void => {
+    if (line !== undefined) {
+        player.sendMessage(line);
+    }
     player.teleport(landing);
 };
 
@@ -78,14 +83,14 @@ export const action: objectInteractionActionHandler = ({ player, object, objectC
                 d.close();
                 if (d.action === 1 || d.action === 2) {
                     const chosen: Way = d.action === 1 ? 'up' : 'down';
-                    climb(player, landing(chosen));
+                    climb(player, landing(chosen), stairs?.line);
                 }
             });
         return;
     }
 
     const way: Way = option === 'climb-down' || option === 'walk-down' ? 'down' : 'up';
-    climb(player, landing(way));
+    climb(player, landing(way), stairs?.line);
 };
 
 export default {

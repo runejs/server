@@ -17,9 +17,11 @@ export interface Staircase {
     down?: [x: number, y: number, level: number];
     by?: { dx: number; dy: number; dlevel: number };
     where?: string;
+    /** What it says, for the few that say something. */
+    line?: string;
 }
 
-export const STAIRCASE_IDS = [1722, 1723, 1725, 1726, 1738, 1739, 1740, 2616, 2617, 9584, 11498, 11499, 11511];
+export const STAIRCASE_IDS = [1722, 1723, 1725, 1726, 1738, 1739, 1734, 1740, 2316, 2616, 2617, 9584, 11498, 11499, 11511];
 
 /**
  * Staircases this cache has that 2004scape gives no landing for (the Fremennik Province, the Warriors' Guild,
@@ -182,4 +184,12 @@ export const STAIRCASES: Staircase[] = [
     // than climbed, and without a word
     { id: 2616, at: [3115, 3357, 0], to: [3077, 9771, 0], where: 'Draynor Manor - to the basement' },
     { id: 2617, at: [3077, 9768, 0], to: [3115, 3356, 0], where: 'Draynor Manor - basement, up' },
+    // Up out of the dungeons (Lost City 377's stairs.rs2)
+    { id: 1734, at: [2569, 9522, 0], to: [2569, 3121, 0], where: 'Yanille dungeon, outside of town' },
+    { id: 1734, at: [2603, 9478, 0], to: [2606, 3078, 0], where: 'Yanille town dungeon' },
+    { id: 1734, at: [2724, 9774, 0], to: [2723, 3374, 0], where: "Legends' Guild dungeon" },
+    { id: 1734, at: [3187, 9833, 0], to: [3186, 3433, 0], where: 'Varrock West Bank basement' },
+    { id: 1734, at: [3044, 10324, 0], to: [3045, 3927, 0], where: 'Wilderness dungeon' },
+    // Out of the pit under Yanille's dungeon, where a slip on the ledge or the monkey bars lands
+    { id: 2316, at: [2578, 9584, 0], to: [2567, 9524, 0], where: 'Yanille dungeon pit', line: 'You go up the stairs...' },
 ];
