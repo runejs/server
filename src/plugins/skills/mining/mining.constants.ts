@@ -3,7 +3,10 @@ import type { Rock } from './rocks';
 export const MINING_SOUNDS = {
     /** Every tick of `mining_continue` (Lost City, after youtu.be/ix4_VVi9Xm4). Cadence NEEDS-SOURCE: NS-MN-2. */
     SWING: 'rs:sound/mine_quick',
-    /** The ore, as the rock empties. */
+    /**
+     * The ore, as the rock empties: Lost City's `mine`, at the quarry's rocks too. OSRS plays another there (its
+     * recordings 3162 and 3165: 3600, `mine_ore`), as it does at every rock today.
+     */
     ORE: 'rs:sound/mine',
     /** A gem from the gem rock. A gem found while mining an ordinary rock is silent in Lost City. */
     GEM: 'rs:sound/found_gem',
