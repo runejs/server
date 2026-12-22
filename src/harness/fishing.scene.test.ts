@@ -292,8 +292,8 @@ describe('fishing', () => {
         expect(count(FROG_SPAWN)).toBe(1);
         expect(fishing.exp - before).toBeCloseTo(75);
 
-        // Under 36 only the slimy eel bites
-        self().skills.setLevel('fishing', 35);
+        // Under 38 only the slimy eel bites
+        self().skills.setLevel('fishing', 37);
         give(FISHING_ROD, BAIT);
         self().inventory.set(self().inventory.findIndex(BAIT), { itemId: BAIT, amount: 50 });
         await fishAt(2067, 'Bait');
@@ -301,8 +301,8 @@ describe('fishing', () => {
         expect(count(SLIMY_EEL)).toBeGreaterThanOrEqual(2);
         expect(count(CAVE_EEL)).toBe(0);
 
-        // At 36 both do
-        self().skills.setLevel('fishing', 36);
+        // At 38 both do
+        self().skills.setLevel('fishing', 38);
         await until(() => count(CAVE_EEL) >= 1, 200);
         expect(count(CAVE_EEL)).toBe(1);
         expect(await chat()).toContain('You catch a cave eel.');

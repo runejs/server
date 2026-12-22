@@ -121,8 +121,9 @@
             "message": "You catch a slimy swamp eel."
         },
         "rs:raw_cave_eel": {
-            "___source": "Tip.It's fishing guide, archived 12 October 2006: level 36 and 80 XP (the RS wiki of 2006 has 36 too; the OSRS wiki 38, with no change logged). The rates are the OSRS wiki's curve.",
-            "level": 36,
+            "___source": "The 80 XP: Tip.It's fishing guide (archived 12 October 2006) and the OSRS wiki. The rates are the OSRS wiki's curve.",
+            "___unverified": "UNVERIFIED (FI-1): the level. Tip.It's fishing calculator (archived the same day as its guide, 12 October 2006) and the OSRS wiki have 38; that guide and the RS wiki of 2006 have 36. Another dated source of 2006 would settle it.",
+            "level": 38,
             "xp": 80,
             "low": 10,
             "high": 80,
