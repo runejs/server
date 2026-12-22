@@ -1,6 +1,7 @@
 {
     "rs:trader_stans_trading_post": {
         "___source": "Trader Stan's Trading Post, the Trade option on Trader Stan and his crew: OSRS stock and rates (OpenRune's trader_stan_shop: sells at 250%, buys at 15%), marked OSRS; its packs, newcomer map, security book and bronze cannonballs are later than 2006 and left out. Items matched by id.",
+        "___unverified": "UNVERIFIED (SA-2): what it sold in 2006, how much of each and at what rates. A guide or a wiki page of 2006-07 with the stock would settle it.",
         "name": "Trader Stan's Trading Post",
         "shop_sell_rate": 2.5,
         "shop_buy_rate": 0.15,

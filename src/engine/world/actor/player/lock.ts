@@ -168,8 +168,9 @@ export class PlayerLock {
     public logoutRefusal(): string | null {
         const cutscene = this.first('cutscene');
         if (cutscene) {
-            // Unsourced: no such line in Lost City, where only a script's own p_preventlogout refuses a logout, with
-            // its own words (content-377 engine.rs2:252, login_logout/scripts/logout.rs2:14). What 2006 said is open.
+            // UNVERIFIED (CU-1): the words are ours. In Lost City only a script's own p_preventlogout refuses a logout, with
+            // its own words (content-377 engine.rs2:252, login_logout/scripts/logout.rs2:14). A video of 2005-07 with a
+            // logout tried in a cutscene would settle it
             return "You can't log out during a cutscene.";
         }
         const encounter = this.first('encounter');

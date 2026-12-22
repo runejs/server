@@ -115,6 +115,8 @@ const talkToSailor: npcInteractionActionHandler = async ({ player, npc }) => {
             ],
         ],
     );
+    // UNVERIFIED (SA-3): two lines, as Lost City 377 has them; the recorded Pay-fare says it in one. A video of 2005-07 of
+    // the talk's end would settle it
     if (finished && going && (await payFare(player, 'You pay the 30 coins...'))) {
         await sail(player, TO_KARAMJA);
     }
@@ -205,6 +207,8 @@ const talkToCustomsOfficer: npcInteractionActionHandler = async ({ player, npc: 
                     [
                         player => [QUIZ, 'Why?'],
                         officer => [NEUTRAL, 'Because Asgarnia has banned the import of intoxicating\nspirits.'],
+                        // UNVERIFIED (SA-4): these two, Lost City 377's; OSRS's transcript comes back to all three. A video of
+                        // 2005-07 would settle it
                         options => [
                             'Search away, I have nothing to hide.',
                             searchAway,
