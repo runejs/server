@@ -100,6 +100,25 @@ export const doors: DoorConfig[] = [
         hinge: 'RIGHT',
     },
     {
+        // The doors of Lumbridge Castle's dining room, from the kitchen and from the hall: Recipe for Disaster's look-alikes of
+        // the ordinary doors that stood there before it (Lost City 289's map; hundred_lumbridge_door and its doubledoorl and r)
+        // UNVERIFIED (CW-34): that they opened as those did for a player who had not begun that quest. What a click did then is
+        // not known: a video of 2006 would settle it. Once the quest is built, they are its own
+        closed: 12348,
+        open: 1537,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 12349,
+        open: 1517,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 12350,
+        open: 1520,
+        hinge: 'RIGHT',
+    },
+    {
         // The Barbarian Village's huts, and its longhall by Jagex's names (fai_barbarian_large_doubledoor_l and r)
         closed: 11616,
         open: 11617,
@@ -379,6 +398,7 @@ export default {
                 'rs:object/1514',
                 'rs:object/12444',
                 'rs:object/12445',
+                'rs:object/12348',
                 'rs:object/11616',
                 'rs:object/11617',
                 'rs:object/14749',
