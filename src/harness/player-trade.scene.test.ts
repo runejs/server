@@ -357,3 +357,38 @@ describe('a trade the receiving inventory has no room for', () => {
         expect(seen.result).toEqual({ screens: [null, null], ...(seen.before as object) });
     });
 });
+
+describe('a trade asked for at the edge of the Wilderness', () => {
+    const WARNING = 'Trading in the Wilderness is dangerous - you might get killed!';
+    let scene: Scene;
+    const chat: Record<string, string[]> = {};
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 93 });
+        // One in level 1 Wilderness, the other a step south of it
+        scene.placePlayer({ at: { x: 3090, y: 3519 }, inventory: [BRONZE_SWORD] });
+        scene.placeSecondPlayer({ at: { x: 3090, y: 3520 }, inventory: [LOBSTER] });
+        const { player, second, time } = await scene.begin();
+        await time.advance(2);
+        const asks = async (channel: PlayerChannel, other: string) => {
+            const target = (await channel.look(3)).entities.find(named(other))!;
+            await channel.click(target.ref, 'Trade with');
+            await time.advance(CLICK_TICKS);
+        };
+        await asks(player, scene.secondUsername);
+        chat.outside = await chatOf(player);
+        await asks(second!, scene.username);
+        chat.inside = await chatOf(second!);
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('warns whichever of the two asks, after the offer is sent (on film, 9 May 2006)', () => {
+        for (const said of [chat.outside, chat.inside]) {
+            expect(said).toContain(WARNING);
+            expect(said.indexOf(WARNING)).toBe(said.lastIndexOf('Sending trade offer...') + 1);
+        }
+    });
+});

@@ -35,7 +35,8 @@ export const action: objectInteractionActionHandler = async details => {
     if (grain < 1) {
         return;
     }
-    player.sendMessage(`You operate the hopper. The grain slide down the chute.`);
+    // On film: video doMzNSoNalU, 29 January 2007, at 2:49; Lost City the same
+    player.sendMessage(`You operate the hopper. The grain slides down the chute.`);
     player.savedMetadata[MILL_FLOUR] = (player.savedMetadata[MILL_FLOUR] || 0) + grain;
     player.savedMetadata[MILL_GRAIN] = 0;
     player.outgoingPackets.updateClientConfig(FLOUR_BIN_CONFIG, 1);

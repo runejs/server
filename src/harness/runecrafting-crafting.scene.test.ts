@@ -7,7 +7,7 @@ import type { Lockstep } from './time';
 
 /**
  * Binding runes at an altar, as the client shows it: OSRS recording 822 (r224, ticks 202-208) plays the player's
- * animation 791, graphic 186 at height 92 and sound 2710 once, with "You bind the temple's power into runes." on
+ * animation 791, graphic 186 at height 92 and sound 2710 once, with "You bind the temple's power into Air Runes." on
  * every craft. Rune essence is used before pure, never both at once (Lost City 377's `runecraft_count_essence`);
  * with neither, a message box names what the altar takes. The Mind altar needs level 2 (OSRS wiki: Runecraft).
  */
@@ -22,17 +22,17 @@ describe('binding runes at an altar', () => {
     let player: PlayerChannel;
     let time: Lockstep;
     const self = () => scene.world.findPlayer(scene.username)!;
-    const count = (key: string) => self().inventory.items.filter(item => item?.itemId === id(key)).reduce((sum, item) => sum + item!.amount, 0);
+    const count = (key: string) =>
+        self()
+            .inventory.items.filter(item => item?.itemId === id(key))
+            .reduce((sum, item) => sum + item!.amount, 0);
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 31 });
         scene.placePlayer({
             at: AIR_TEMPLE,
             skills: { runecrafting: 1 },
-            inventory: [
-                ...Array(5).fill(id('rs:rune_essence')),
-                ...Array(3).fill(id('rs:pure_essence')),
-            ],
+            inventory: [...Array(5).fill(id('rs:rune_essence')), ...Array(3).fill(id('rs:pure_essence'))],
         });
         ({ player, time } = await scene.begin());
         await time.advance(2);
@@ -58,7 +58,7 @@ describe('binding runes at an altar', () => {
         expect(ofType(seen, 'self.graphic')).toContainEqual(expect.objectContaining({ id: 186, height: 92, delay: 0 }));
         // The sound packet's second byte is how many times it plays: once
         expect(ofType(seen, 'message.PlaySound')).toContainEqual(expect.objectContaining({ soundId: 2710, volume: 1 }));
-        expect(ofType(seen, 'message.ReceiveChatboxMessage').map(o => o.message)).toContain("You bind the temple's power into runes.");
+        expect(ofType(seen, 'message.ReceiveChatboxMessage').map(o => o.message)).toContain("You bind the temple's power into Air Runes.");
     });
 
     it('binds the pure essence next, used on the altar', async () => {
@@ -80,7 +80,10 @@ describe('binding runes at an altar', () => {
         await player.click(target.ref, 'Craft-rune');
         await time.advance(4);
         const views = await player.interfaces();
-        const lines = Object.values(views.widgets).flat().filter(w => w?.visible && w.text).map(w => w!.text);
+        const lines = Object.values(views.widgets)
+            .flat()
+            .filter(w => w?.visible && w.text)
+            .map(w => w!.text);
         expect(lines).toContain('You do not have any rune essences to bind.');
     });
 

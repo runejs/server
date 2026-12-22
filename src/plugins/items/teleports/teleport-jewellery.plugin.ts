@@ -21,7 +21,8 @@ import { teleportBlocked } from '@plugins/combat/core/teleblock';
  * (30 for the glory, with its own words; 20 for the ring and the necklace, with the spell's); then the standard
  * teleport (sound 200, 714, 111 at height 92) lands three ticks on (recorded for the ring and the necklace). The glory
  * says its charges before it goes and loses one as the player lands; the ring and the necklace lose theirs and say so
- * as the player lands, in 377's capitalised words (their 2006 case and colour are a needs-source row, TJ-4).
+ * as the player lands. The ring's words are on film (TJ-4): "Your ring of dueling has 6 uses left." (video YkJQDvB14-U, 12
+ * December 2006, at 0:07) and "Your Ring of Dueling crumbles to dust." (video dTLr_7HhgXw, 4 July 2006, at 0:28).
  */
 const MENU_TITLE = 'Where would you like to teleport to ?';
 const NOWHERE = 'Nowhere.';
@@ -102,8 +103,12 @@ const ring: Jewel = {
     tooDeep: tooDeepInTheWilderness,
     charges: byCharges(RINGS),
     lessOne: charges => (charges > 1 ? findItem(RINGS[RINGS.length - charges + 1])!.gameId : undefined),
-    after: charges => (charges > 1 ? `Your Ring of Dueling has ${uses(charges - 1)} left.` : 'Your Ring of Dueling crumbles to dust.'),
+    after: charges => (charges > 1 ? `Your ring of dueling has ${uses(charges - 1)} left.` : 'Your Ring of Dueling crumbles to dust.'),
 };
+
+// UNVERIFIED (TJ-4): the number as a word, from a video of 29 November 2007 (S1VYbmOb_2w, at 0:05), a year after our time. A
+// video of 2006 would settle it.
+const USES_IN_WORDS = ['', 'one use', 'two uses', 'three uses', 'four uses', 'five uses', 'six uses', 'seven uses'];
 
 const necklace: Jewel = {
     rub: 'You rub the necklace...',
@@ -112,7 +117,8 @@ const necklace: Jewel = {
     tooDeep: tooDeepInTheWilderness,
     charges: byCharges(NECKLACES),
     lessOne: charges => (charges > 1 ? findItem(NECKLACES[NECKLACES.length - charges + 1])!.gameId : undefined),
-    after: charges => (charges > 1 ? `Your Games Necklace has ${uses(charges - 1)} left.` : 'Your Games Necklace crumbles to dust.'),
+    after: charges =>
+        charges > 1 ? `Your games necklace has ${USES_IN_WORDS[charges - 1]} left.` : 'Your Games Necklace crumbles to dust.',
 };
 
 const JEWELS = [glory, ring, necklace];
