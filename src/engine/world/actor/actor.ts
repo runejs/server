@@ -605,6 +605,7 @@ export abstract class Actor {
         this.occupy();
     }
 
+    /** Where the player stood when their client was last sent a map: what it counts tiles from, whatever has been asked for since. */
     public get lastMapRegionUpdatePosition(): Position {
         return this._lastMapRegionUpdatePosition;
     }
