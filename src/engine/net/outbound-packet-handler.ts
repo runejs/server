@@ -1,6 +1,7 @@
 import type { Socket } from 'net';
 import { xteaRegions } from '@engine/config/config-handler';
 import { Packet, PacketType } from '@engine/net/packet';
+import type { SocialPlayer } from '@engine/social/social';
 import { stringToLong } from '@engine/util/strings';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
@@ -100,12 +101,12 @@ export class OutboundPacketHandler {
     public updateSocialSettings(): void {
         const packet = new Packet(196);
         packet.put(this.player.settings.publicChatMode || 0);
-        packet.put(this.player.settings.privateChatMode || 0);
+        packet.put(this.player.social.chatMode);
         packet.put(this.player.settings.tradeMode || 0);
         this.queue(packet);
     }
 
-    public sendPrivateMessage(chatId: number, sender: Player, message: number[]): void {
+    public sendPrivateMessage(sender: Pick<SocialPlayer, 'username' | 'rights'>, message: number[]): void {
         const packet = new Packet(51, PacketType.DYNAMIC_SMALL);
         packet.put(stringToLong(sender.username.toLowerCase()), 'LONG');
         packet.put(32767, 'SHORT');
