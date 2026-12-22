@@ -1,4 +1,8 @@
+import { findQuest } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
+import type { PlayerQuest } from '@engine/config/quest-config';
+import { questMap } from '@engine/plugins/loader';
+import type { Quest } from '@engine/world/actor/player/quest';
 import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -76,20 +80,55 @@ describe('teleport spells', () => {
         expect(held('rs:law_rune')).toBe(0);
     });
 
-    it('keeps Ardougne locked until Plague City is done', async () => {
-        give({ 'rs:law_rune': 2, 'rs:water_rune': 2 });
-        await cast(ARDOUGNE);
-        expect(await chat()).toContain('You must have completed Plague City to use this spell.');
-        expect(stillHere()).toBe(true);
-        expect(held('rs:law_rune')).toBe(2);
+    const RUNES = { 'rs:law_rune': 2, 'rs:water_rune': 2, 'rs:fire_rune': 2, 'rs:earth_rune': 2, 'rs:banana': 1 };
+
+    describe.each([
+        ['Ardougne', ARDOUGNE, 'rs:plague_city', 'You must have completed Plague City to use this spell.', [2662, 3307]],
+        ['Trollheim', 492, 'rs:eadgars_ruse', "You must have completed Eadgar's Ruse to use this spell.", [2891, 3676]],
+    ] as const)('%s Teleport, whose quest is not built', (_, button, quest, refusal, [x, y]) => {
+        it('is open to the level and the runes while the server has no such quest', async () => {
+            expect(findQuest(quest)).toBeNull();
+            give(RUNES);
+            await cast(button);
+            expect([self().position.x, self().position.y]).toEqual([x, y]);
+            expect(held('rs:law_rune')).toBe(0);
+        });
+
+        it('still wants the level', async () => {
+            self().skills.setLevel('magic', 50);
+            give(RUNES);
+            await cast(button);
+            self().skills.setLevel('magic', 99);
+            expect(stillHere()).toBe(true);
+            expect(held('rs:law_rune')).toBe(2);
+        });
+
+        it('locks by itself once the quest is registered, until the player has done it', async () => {
+            const said = jest.spyOn(self().outgoingPackets, 'chatboxMessage');
+            questMap[quest] = { id: quest } as Quest;
+            try {
+                give(RUNES);
+                await cast(button);
+                expect(said.mock.calls.map(([line]) => line)).toContain(refusal);
+                expect(stillHere()).toBe(true);
+                expect(held('rs:law_rune')).toBe(2);
+                self().quests.push({ questId: quest, progress: 'complete', complete: true } as unknown as PlayerQuest);
+                await cast(button);
+                expect([self().position.x, self().position.y]).toEqual([x, y]);
+            } finally {
+                said.mockRestore();
+                self().quests = self().quests.filter(({ questId }) => questId !== quest);
+                delete questMap[quest];
+            }
+        });
     });
 
     it.each([
-        ['Watchtower', 389, 'You must have completed Watch Tower to use this spell.'],
-        ['Trollheim', 492, "You must have completed Eadgar's Ruse to use this spell."],
-        ['Ape Atoll', 569, 'You must have completed Recipe for Disaster to use this spell.'],
-    ])('keeps %s locked until its quest is done, there being no way back from it on foot', async (_, button, refusal) => {
-        give({ 'rs:law_rune': 2, 'rs:water_rune': 2, 'rs:fire_rune': 2, 'rs:earth_rune': 2, 'rs:banana': 1 });
+        ['Watchtower', 389, 'rs:watchtower', 'You must have completed Watch Tower to use this spell.'],
+        ['Ape Atoll', 569, 'rs:recipe_for_disaster_awowogei', 'You must have completed Recipe for Disaster to use this spell.'],
+    ])('keeps %s locked though its quest is not built, there being no way back from it on foot', async (_, button, quest, refusal) => {
+        expect(findQuest(quest)).toBeNull();
+        give(RUNES);
         await cast(button);
         expect(await chat()).toContain(refusal);
         expect(stillHere()).toBe(true);

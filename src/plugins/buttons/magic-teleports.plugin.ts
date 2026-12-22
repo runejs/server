@@ -1,7 +1,7 @@
 import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
 import type { ButtonAction, ButtonActionHook } from '@engine/action/pipe/button.action';
 import type { combatHitActionHandler } from '@engine/action/pipe/combat-hit.action';
-import { findItem, widgets } from '@engine/config/config-handler';
+import { findItem, findQuest, widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
@@ -116,18 +116,46 @@ const TeleportLevel: Record<number, number> = {
     [Teleports.Ape_atoll]: 64,
 };
 
-/** The quests that teach a spell, and the refusal before then (Lost City 377's teleport.rs2). */
-const TeleportQuest: Record<number, { quest: string; refusal: string }> = {
+interface QuestLock {
+    quest: string;
+    refusal: string;
+    /** Its landing has no way out on foot yet, so it is locked even while its quest is not built. */
+    strands?: boolean;
+}
+
+/**
+ * The quests that teach a spell, and the refusal before then (Lost City 377's teleport.rs2, and the RuneScape wiki for
+ * Trollheim's and Ape Atoll's). A lock applies once its quest is registered on the server; before that it would take the
+ * spell away for good, so the spell is open to any who have the level and the runes. A quest built under another id than the
+ * one here must change it here too.
+ *
+ * UNVERIFIED (MF-31): Ardougne and Trollheim are open only because Plague City and Eadgar's Ruse are not built; in 2006 both
+ * were locked. Registering the quest settles it.
+ * UNVERIFIED (MF-30): Trollheim's and Ape Atoll's refusals are Lost City's sentence for the other two; their quests are
+ * sourced, their words are not. A 2006 video would settle them.
+ */
+const TeleportQuest: Record<number, QuestLock> = {
     [Teleports.Ardougne]: { quest: 'rs:plague_city', refusal: 'You must have completed Plague City to use this spell.' },
-    [Teleports.Watchtower]: { quest: 'rs:watchtower', refusal: 'You must have completed Watch Tower to use this spell.' },
-    // UNVERIFIED (MF-30): these two refusals are Lost City's sentence for the two above; their quests are sourced (the
-    // RuneScape wiki), their words are not. A 2006 video would settle them. Neither quest is built, and Ape Atoll has no
-    // way off it yet
+    [Teleports.Watchtower]: {
+        quest: 'rs:watchtower',
+        refusal: 'You must have completed Watch Tower to use this spell.',
+        strands: true,
+    },
     [Teleports.Trollheim]: { quest: 'rs:eadgars_ruse', refusal: "You must have completed Eadgar's Ruse to use this spell." },
     [Teleports.Ape_atoll]: {
         quest: 'rs:recipe_for_disaster_awowogei',
         refusal: 'You must have completed Recipe for Disaster to use this spell.',
+        strands: true,
     },
+};
+
+/** Why a quest keeps the spell from the player, or undefined when none does. */
+const questRefusal = (player: Player, spell: Teleports): string | undefined => {
+    const lock = TeleportQuest[spell];
+    if (!lock || (!lock.strands && !findQuest(lock.quest))) {
+        return undefined;
+    }
+    return questStageReached(questProgressOf(player, lock.quest), 'complete') ? undefined : lock.refusal;
 };
 
 const TeleportXP: Record<number, number> = {
@@ -355,9 +383,9 @@ const castTeleport = async (player: Player, spell: Teleports): Promise<void> => 
             player.sendMessage(insufficient);
             return;
         }
-        const lock = TeleportQuest[spell];
-        if (lock && !questStageReached(questProgressOf(player, lock.quest), 'complete')) {
-            player.sendMessage(lock.refusal);
+        const refusal = questRefusal(player, spell);
+        if (refusal) {
+            player.sendMessage(refusal);
             return;
         }
         consumeRunes(player, asCast);
