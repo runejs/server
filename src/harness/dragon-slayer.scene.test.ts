@@ -425,7 +425,7 @@ describe('Dragon Slayer', () => {
         expect(at()).toEqual([3047, 9640, 3]);
         const { npc } = await npcInReach('Ned', 'Talk-to');
         await player.click(npc.ref, 'Talk-to');
-        const ready = await talkThrough(player, time, ['Yep lets go!'], 40);
+        const ready = await talkThrough(player, time, ['Yep, lets go!'], 40);
         expect(ready).toContain('Ah! There you are! Ready to go?');
         expect(await screenText()).toContain('You sail to Crandor Isle.');
         expect(stage()).toBe(9);

@@ -108,7 +108,7 @@ const parts = (player: Player) => ({
     ],
     whenSeaworthy: (): DialogueTree => [
         player => [Mood.quiz, `Do you know when she will be seaworthy?`],
-        klarense => [Mood.neutral, `No, not really. Port Sarim's shipbuilders aren't very efficient. So it would be quite a while...`],
+        klarense => [Mood.neutral, `No, not really. Port Sarim's shipbuilders aren't very efficient. So it could be quite a while...`],
     ],
     crandorWhenReady: (): DialogueTree => [
         player => [Mood.quiz, `Would you take me to Crandor Isle when it's ready?`],

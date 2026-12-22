@@ -241,7 +241,7 @@ const sailToCrandor = async (player: Player, ned: Npc): Promise<void> => {
         [player, { npc: wreckNed, key: 'ned' }],
         [
             text => `You hear a loud crack as the ship comes to a juddering halt.`,
-            ned => [Mood.neutral, `Um... I think we're there. I probably should have paid closer attention.`],
+            ned => [Mood.neutral, `Um.... I think we're there. I probably should have paid closer attention.`],
             player => [Mood.angry, `Gee.. you think?`],
         ],
     );
@@ -258,11 +258,11 @@ export const talkToShipNed: npcInteractionActionHandler = async ({ player, npc }
             [
                 ned => [Mood.quiz, `Ah! There you are! Ready to go?`],
                 options => [
-                    `Yep lets go!`,
-                    [player => [Mood.quiz, `Yep lets go!`], execute(() => (sailing = true))],
-                    `No I'm not quite ready yet...`,
+                    `Yep, lets go!`,
+                    [player => [Mood.quiz, `Yep, lets go!`], execute(() => (sailing = true))],
+                    `No, I'm not quite ready yet...`,
                     [
-                        player => [Mood.neutral, `No I'm not quite ready yet...`],
+                        player => [Mood.neutral, `No, I'm not quite ready yet...`],
                         ned => [Mood.neutral, `Well, you go do whatever you need to do. I'll wait here for you until you're ready.`],
                     ],
                 ],
