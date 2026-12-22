@@ -116,7 +116,7 @@ describe('a Wilderness obelisk', () => {
 
     it('leaves behind whoever stands off the pad, and whoever is teleblocked', () => {
         expect(stayed).toEqual({ x: CENTRE.x + STONE_REACH + 3, y: CENTRE.y });
-        expect(refused).toContain('A magical force stops you from teleporting.');
+        expect(refused).toContain('A teleport block has been cast on you.');
         expect(self().position).toMatchObject(CENTRE);
     });
 });
