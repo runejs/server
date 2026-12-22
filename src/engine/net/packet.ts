@@ -1,5 +1,4 @@
 import { ByteBuffer } from '@runejs/common';
-import type { Isaac } from './isaac';
 
 /**
  * The type of packet; Fixed, Dynamic Small (sized byte), or Dynamic Large (sized short)
@@ -23,7 +22,8 @@ export class Packet extends ByteBuffer {
         this._type = type;
     }
 
-    public toBuffer(cipher: Isaac): Buffer {
+    /** The packet as the client reads it, but for its opcode, which is enciphered as it is sent (`OutboundPacketHandler`). */
+    public toBuffer(): Buffer {
         const packetSize = this.writerIndex;
         let bufferSize = packetSize + 1; // +1 for the packet id
 
@@ -32,7 +32,7 @@ export class Packet extends ByteBuffer {
         }
 
         const buffer = new ByteBuffer(bufferSize);
-        buffer.put((this.packetId + (cipher !== null ? cipher.rand() : 0)) & 0xff, 'BYTE');
+        buffer.put(this.packetId & 0xff, 'BYTE');
 
         let copyStart = 1;
 

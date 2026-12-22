@@ -618,6 +618,23 @@ export class World {
 
         const activePlayers: Player[] = this.playerList.filter(player => player !== null);
 
+        // What goes wrong for one player or NPC is theirs alone: the others still take their turns and get their
+        // updates. The first error is thrown once the tick is done, so a test that steps the world hears of it.
+        const errors: unknown[] = [];
+        const forEach = async <T extends Player | Npc>(actors: T[], work: (actor: T) => Promise<void>): Promise<void> => {
+            await Promise.all(
+                actors.map(async actor => {
+                    try {
+                        await work(actor);
+                    } catch (error) {
+                        const who = isPlayer(actor) ? actor.username : actor.key;
+                        logger.error(`${who} failed in the world's tick: ${error instanceof Error ? error.stack : error}`);
+                        errors.push(error);
+                    }
+                }),
+            );
+        };
+
         if (activePlayers.length !== 0) {
             // An NPC nobody is near, with nothing to do but wander, skips its turn: thousands of them across the map
             // would otherwise cost every tick. It takes its turns again once a player comes near.
@@ -647,16 +664,16 @@ export class World {
             turnClock.tick = this._currentTick;
             turnClock.inProgress = true;
             try {
-                await Promise.all(activeNpcs.map(async npc => npc.tick()));
+                await forEach(activeNpcs, npc => npc.tick());
                 await settled();
-                await Promise.all(activePlayers.map(async player => player.tick()));
+                await forEach(activePlayers, player => player.tick());
                 await settled();
             } finally {
                 turnClock.inProgress = false;
             }
 
-            await Promise.all(activePlayers.map(async player => player.update()));
-            await Promise.all([...activePlayers.map(async player => player.reset()), ...activeNpcs.map(async npc => npc.reset())]);
+            await forEach(activePlayers, player => player.update());
+            await forEach([...activePlayers, ...activeNpcs], actor => actor.reset());
             // A paused NPC something marked for an update anyway (a world event): cleared, so no one later sees it late
             for (const npc of pausedNpcs) {
                 if (npc.updateFlags.updateBlockRequired || npc.metadata.teleporting) {
@@ -667,6 +684,9 @@ export class World {
 
         this._currentTick++;
         this.tickComplete.next();
+        if (errors.length !== 0) {
+            throw errors[0];
+        }
     }
 
     public get currentTick(): number {

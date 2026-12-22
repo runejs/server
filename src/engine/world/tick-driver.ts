@@ -1,3 +1,5 @@
+import { logger } from '@runejs/common';
+
 export type TickFunction = () => Promise<void>;
 
 /**
@@ -49,7 +51,12 @@ export class IntervalTickDriver implements TickDriver {
         }
 
         const start = Date.now();
-        await tick();
+        try {
+            await tick();
+        } catch (error) {
+            // The next tick comes whatever went wrong in this one: without it the world would stand still for everyone
+            logger.error(`A world tick failed: ${error instanceof Error ? error.stack : error}`);
+        }
         const duration = Date.now() - start;
         const delay = Math.max(this.tickLengthMs - duration, 0);
 
