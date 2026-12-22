@@ -26,6 +26,14 @@ const gates = [
         secondary: 12987,
         secondaryOpen: 12989,
     },
+    {
+        // The members' gate east of Varrock (Lost City 377's memberfencegate_l and _r): a fence gate like the first
+        main: 1598,
+        mainOpen: 1552,
+        hinge: 'LEFT',
+        secondary: 1599,
+        secondaryOpen: 1556,
+    },
 ];
 
 /** Each gate's latest opening, by its main leaf's tile, so that only the latest opening's timer shuts it. */
@@ -283,6 +291,8 @@ export default {
                 'rs:object/12987',
                 'rs:object/12988',
                 'rs:object/12989',
+                'rs:object/1598',
+                'rs:object/1599',
             ],
             options: ['open', 'close'],
             walkTo: true,
