@@ -3,6 +3,7 @@ import { findShop } from '@engine/config/config-handler';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
+import { stallOwnerCatchesThief, stoleFromStallLately } from '@plugins/skills/thieving/stall-memory';
 
 /**
  * The stall owners of Ardougne's market: the bakers, the fur trader, the gem merchant, the silver merchant and the spice
@@ -17,12 +18,17 @@ import { Mood } from '@plugins/quests/mesanim';
  *   silver_merchant.rs2 does without (that line takes the neutral face: needs-source).
  * - The spice seller (rev 14785791 = spice_seller.rs2).
  *
- * The moods are the scripts'. Not here: each owner's "You're the one who stole something from me!" to a player who
- * robbed the stall lately, which needs thieving to remember the theft (Lost City's stolen_from_stall timers).
+ * The moods are the scripts'. A player the owner remembers robbing the stall (thieving's stall-memory, Lost City's
+ * stolen_from_stall timers) gets the owner's alarm instead, stall_owner_alert_guards; the silver merchant's Talk-to
+ * alone only says "You stole from me. Talk to me when you've considered your actions!" (silver_merchant.rs2).
  */
 type MoodId = (typeof Mood)[keyof typeof Mood];
 
 interface Stall {
+    /** The owner's key in thieving's stall data (the bakers are all rs:baker there). */
+    owner: string;
+    /** What the owner says instead of calling the guards, if anything (the silver merchant's Talk-to). */
+    scolds?: string;
     shop: string;
     greeting: (player: Player) => [MoodId, string];
     /** The choices, or none for an owner who opens the shop after the greeting. */
@@ -31,6 +37,7 @@ interface Stall {
 
 const STALLS: Record<string, Stall> = {
     baker: {
+        owner: 'rs:baker',
         shop: 'rs:shop/bakery',
         greeting: player => [
             Mood.happy,
@@ -39,20 +46,25 @@ const STALLS: Record<string, Stall> = {
         choices: { yes: `Let's see what you have.`, no: `No thank you.` },
     },
     fur: {
+        owner: 'rs:fur_trader',
         shop: 'rs:shop/furshop',
         greeting: () => [Mood.happy, `Would you like to trade in fur?`],
         choices: { yes: `Yes please.`, no: `No thanks.` },
     },
     gem: {
+        owner: 'rs:gem_merchant',
         shop: 'rs:shop/ardougnegemstall',
         greeting: () => [Mood.neutral, `Here, look at my lovely gems.`],
     },
     silver: {
+        owner: 'rs:silver_merchant',
+        scolds: `You stole from me. Talk to me when you've considered your actions!`,
         shop: 'rs:shop/silverstall',
         greeting: () => [Mood.happy, `Silver! Silver! Best prices for buying and selling in all Kandarin!`],
         choices: { yes: `Yes please.`, yesSaid: true, no: `No thank you.` },
     },
     spice: {
+        owner: 'rs:spice_seller',
         shop: 'rs:shop/spicestall',
         greeting: () => [Mood.neutral, `Are you interested in buying or selling spice?`],
         choices: { yes: `Yes please.`, no: `No thanks.` },
@@ -62,6 +74,14 @@ const STALLS: Record<string, Stall> = {
 const talkFor =
     (stall: Stall): npcInteractionActionHandler =>
     async ({ player, npc }) => {
+        if (stall.scolds) {
+            if (stoleFromStallLately(player, stall.owner)) {
+                npc.say(stall.scolds);
+                return;
+            }
+        } else if (await stallOwnerCatchesThief(player, npc, stall.owner)) {
+            return;
+        }
         let shop = !stall.choices;
         const tree: DialogueTree = [owner => stall.greeting(player)];
         if (stall.choices) {

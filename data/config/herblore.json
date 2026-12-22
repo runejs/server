@@ -1,5 +1,5 @@
 {
-    "___source": "Lost City 377's skill_herblore (2004 behaviour carried over, ranked with 2004scape): identifying (the 435 cache's herbs are 'Herb' with Identify), the brews (unfinished and finished potions: ingredient, solvent, product, level, whole XP, message), grinding with a pestle and mortar, emptying vials.",
+    "___source": "Lost City 377's skill_herblore (2004 behaviour carried over, ranked with 2004scape): identifying (the 435 cache's herbs are 'Herb' with Identify), the brews (unfinished and finished potions: ingredient, solvent, product, level, whole XP, message), grinding with a pestle and mortar, emptying vials. Review herblore F1, F2, F4: the chocolate bar and bat bones ground as Lost City has them (cakes.obj, bones.obj); a bird's nest ground to a crushed nest with OSRS's recorded line (24 Oct 2005, not in Lost City); the Saradomin brew (toadflax unfinished + crushed nest, 81, 180 XP, the OSRS wiki). Its mixing line follows the other secondaries' pattern: OSRS's own wording for it is not recorded (review herblore N4, with research).",
     "identify": [
         {
             "herb": "rs:grimy_guam",
@@ -468,6 +468,15 @@
             "level": 76,
             "xp": 172.5,
             "message": "You mix the potato cactus into your potion."
+        },
+        {
+            "name": "3dose1saradomin",
+            "ingredient": "rs:crushed_nest",
+            "solvent": "rs:unfinished_potion:3002",
+            "product": "rs:saradomin_brew_3",
+            "level": 81,
+            "xp": 180,
+            "message": "You mix the crushed nest into your potion."
         }
     ],
     "grind": [
@@ -480,6 +489,21 @@
             "item": "rs:blue_dragon_scale",
             "product": "rs:dragon_scale_dust",
             "message": "You grind down the blue dragon scale."
+        },
+        {
+            "item": "rs:chocolate_bar",
+            "product": "rs:chocolate_dust",
+            "message": "You grind the chocolate to dust."
+        },
+        {
+            "item": "rs:bones_bat",
+            "product": "rs:ground_bat_bones",
+            "message": "You grind the bones to a powder."
+        },
+        {
+            "item": "rs:birds_nest_empty",
+            "product": "rs:crushed_nest",
+            "message": "You grind the bird's nest down."
         }
     ],
     "animations": {

@@ -6,10 +6,12 @@ import { Mood } from '@plugins/quests/mesanim';
 /**
  * The Ranging Guild's armour salesman (682). His talk is the OSRS wiki's Transcript:Armour salesman (rev 14672736),
  * which Lost City 377's armour_salesman.rs2 (289's) matches line for line, menus that come round again and all; the
- * moods are the script's. Not here: the transcript's "Can you tell me about your cape?", whose answer is OSRS's (Ava's
- * accumulator); his 2006 skillcape talk is needs-source. Trade is the shops plugin's.
+ * moods are the script's. His "Can you tell me about your cape?" (skillcapes came on 18 Oct 2006) is the transcript's
+ * less its perk sentence ("The Cape of Ranging has been modified by Ava...", OSRS's, after 3 Dec 2015); no source of the
+ * time has it, so it is marked and takes the neutral face (research NS-32). No source has him selling the cape. Trade is
+ * the shops plugin's.
  */
-type Menu = 'topics' | 'armours' | 'accessories' | null;
+type Menu = 'main' | 'topics' | 'armours' | 'accessories' | null;
 
 const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     const participants = [player, { npc, key: 'salesman' }];
@@ -24,28 +26,45 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     await dialogue(participants, [
         player => [Mood.happy, `Good day to you.`],
         salesman => [Mood.happy, `And to you. Can I help you?`],
-        options => [
-            `What do you do here?`,
-            [
-                player => [Mood.happy, `What do you do here?`],
-                salesman => [Mood.neutral, `I am a supplier of leather armours and accessories. Ask and I will tell you what I know.`],
-                goTo('topics'),
-            ],
-            `I'd like to see what you sell.`,
-            [
-                player => [Mood.happy, `I'd like to see what you sell.`],
-                salesman => [Mood.happy, `Indeed, cast your eyes on my wares, adventurer.`],
-                execute(() => (shop = true)),
-            ],
-            `I've seen enough, thanks.`,
-            enough,
-        ],
+        goTo('main'),
     ]);
 
     while (menu) {
         const at: Menu = menu;
         menu = null;
-        if (at === 'topics') {
+        if (at === 'main') {
+            await dialogue(participants, [
+                options => [
+                    `What do you do here?`,
+                    [
+                        player => [Mood.happy, `What do you do here?`],
+                        salesman => [
+                            Mood.neutral,
+                            `I am a supplier of leather armours and accessories. Ask and I will tell you what I know.`,
+                        ],
+                        goTo('topics'),
+                    ],
+                    `I'd like to see what you sell.`,
+                    [
+                        player => [Mood.happy, `I'd like to see what you sell.`],
+                        salesman => [Mood.happy, `Indeed, cast your eyes on my wares, adventurer.`],
+                        execute(() => (shop = true)),
+                    ],
+                    `Can you tell me about your cape?`,
+                    [
+                        player => [Mood.neutral, `Can you tell me about your cape?`],
+                        salesman => [
+                            Mood.neutral,
+                            `Certainly! Skillcapes are a symbol of achievement. Only people who have mastered a skill and reached level 99 can get their hands on them and gain the benefits they carry.`,
+                        ],
+                        salesman => [Mood.neutral, `Is there anything else I can help you with?`],
+                        goTo('main'),
+                    ],
+                    `I've seen enough, thanks.`,
+                    enough,
+                ],
+            ]);
+        } else if (at === 'topics') {
             await dialogue(participants, [
                 options => [
                     `Tell me about your armours.`,
