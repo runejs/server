@@ -21,6 +21,7 @@ import {
     LEFT_TO_CONTENT,
     MISPLACED,
     MOVED_BY_2006,
+    STANDS_STILL,
     classifyId,
     exclusionOf,
     placedBy2006,
@@ -280,7 +281,9 @@ const main = async (): Promise<void> => {
             name435,
             // An added NPC wanders as its source says (none otherwise), a moved one as its entry says, any other as
             // the source's type
-            wander: placement.addedBy ? (placement.wander ?? 0) : (placement.wander ?? wanderOf(props)),
+            wander: placement.addedBy
+                ? (placement.wander ?? 0)
+                : (placement.wander ?? (STANDS_STILL.has(placement.id) ? 0 : wanderOf(props))),
             idClass,
             exclusion,
             provenance: original && provenance ? provenance.get(placementKey(original)) : undefined,

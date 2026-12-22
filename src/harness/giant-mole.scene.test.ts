@@ -20,7 +20,7 @@ describe('the Giant Mole', () => {
     let seen: Observation[];
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: 577 });
+        scene = await Scene.create({ seed: 577, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at: AT, skills: { defence: 1, hitpoints: 99 }, settings: { autoRetaliateEnabled: false } });
         const mole = await scene.spawnNpc('rs:giant_mole', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
         const { time } = await scene.begin();
@@ -40,7 +40,7 @@ describe('the Giant Mole', () => {
     it('is in the Mole Hole with her babies', () => {
         // Hers, and the one this scene adds
         expect(moles).toBe(2);
-        expect(babies).toBe(14);
+        expect(babies).toBe(30);
     });
 
     it('leaves a player be until she is set on them', () => {
