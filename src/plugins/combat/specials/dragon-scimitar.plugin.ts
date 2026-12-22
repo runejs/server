@@ -13,14 +13,13 @@ const ANIMATION = 1872;
 const GRAPHIC = 347;
 const GRAPHIC_HEIGHT = 100;
 const ACCURACY = 1.25;
-const NPC_BLOCK_DELAY = 20;
 
 const sever = async (attacker: Player, target: Actor): Promise<void> => {
     attacker.playAnimation(ANIMATION);
     attacker.playGraphics({ id: GRAPHIC, delay: 0, height: GRAPHIC_HEIGHT });
     const roll = playerMeleeRoll(attacker);
     queueHit(target, await resolveMelee(attacker, target, { ...roll, attackRoll: Math.floor(roll.attackRoll * ACCURACY) }));
-    showBlock(target, NPC_BLOCK_DELAY);
+    showBlock(target);
 };
 
 registerSpecialAttack('rs:dragon_scimitar', sever);

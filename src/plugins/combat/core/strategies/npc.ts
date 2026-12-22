@@ -35,11 +35,6 @@ const DEFAULT_NPC_SPEED = 4;
 const MAX_RANGE_BEYOND_WANDER = 2;
 
 /**
- * Client cycles between an NPC's arrow arriving and the player's block.
- */
-const BLOCK_DELAY = 20;
-
-/**
  * The height the launch graphic plays at over a shooting NPC.
  */
 const LAUNCH_HEIGHT = 96;
@@ -121,7 +116,7 @@ const shoot = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Promise<
     }
     playLanding(target, attack, hit.accurate === true, landing);
     queueHit(target, hit);
-    showBlock(target, delay * 30 + BLOCK_DELAY);
+    showBlock(target, landing);
 };
 
 /**

@@ -9,7 +9,7 @@ import { inMultiwayArea } from '../areas';
 import { clearAutocast } from '../autocast';
 import { hitpointsOf, isDying, maxHitpointsOf, setHitpoints } from '../combat-state';
 import { applySpellEffects, isImmuneToFreeze, spellEffectAllowed } from '../effects';
-import { queueHit } from '../hits';
+import { queueHit, showBlock } from '../hits';
 import { npcDetailsOf } from '../npc-details';
 import { fireProjectile, flightCycles, flightTicks, spellProfile } from '../projectiles';
 import { distanceToFootprint, withinReach } from '../reach';
@@ -92,6 +92,10 @@ const strike = async (caster: Player, target: Actor, spell: CombatSpell): Promis
     const hit = await resolveSwing(caster, target, playerMagicRoll(caster, spellMaxHit(caster, spell)), 'magic', delay, {
         spell: spell.key,
     });
+    // An NPC blocks as the spell comes in, whether it lands or splashes (recorded)
+    if (isNpc(target)) {
+        showBlock(target, landingCycles);
+    }
     if (!hit.accurate) {
         hit.splat = false;
         target.playGraphics({ id: SPLASH_GRAPHIC, delay: landingCycles, height: CAST_HEIGHT });
