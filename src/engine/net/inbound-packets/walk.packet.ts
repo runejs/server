@@ -14,15 +14,19 @@ const walkPacket = (player: Player, packet: PacketData) => {
 
     // Held by a binding spell or the like: the game says so on every click on the ground. The walk the client sends along with
     // a click on a thing is not one: what that is told is the interaction's to say
+    const withAThing = packetId === WALK_TO_INTERACT;
     if (player.isFrozen()) {
-        if (packetId !== WALK_TO_INTERACT) {
+        if (!withAThing) {
             player.sendMessage(player.frozenLine);
         }
         return;
     }
-    // Check if player can move and isn't delayed
-    if (player.delayManager.isDelayed()) {
-        player.walkTrigger?.();
+    // Delayed, or their feet held by a stun. While a delay holds them no interaction begins, so nothing else would say it
+    const delayed = player.delayManager.isDelayed();
+    if (delayed || player.delayManager.holdsFeet()) {
+        if (delayed || !withAThing) {
+            player.walkTrigger?.();
+        }
         return;
     }
 

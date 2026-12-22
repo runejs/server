@@ -303,7 +303,7 @@ export abstract class Actor {
     }
 
     public canMove(): boolean {
-        if (this.delayManager.isDelayed() || this.isFrozen()) {
+        if (this.delayManager.isDelayed() || this.delayManager.holdsFeet() || this.isFrozen()) {
             return false;
         }
         return true;

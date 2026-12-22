@@ -16,7 +16,7 @@ function createWalker() {
         type: 'npc',
         position: new Position(3200, 3200, 0),
         metadata: {},
-        delayManager: { isDelayed: () => false },
+        delayManager: { isDelayed: () => false, holdsFeet: () => false },
         isFrozen: () => false,
         pathfinding: {
             canMoveTo: (_from: Position, to: Position) => to.x !== WALL_X,

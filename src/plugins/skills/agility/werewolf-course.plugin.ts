@@ -1,8 +1,10 @@
 import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
+import type { npcInitActionHandler } from '@engine/action/pipe/npc-init.action';
 import type { NpcInteractionAction } from '@engine/action/pipe/npc-interaction.action';
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
 import { findQuest } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
+import { randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import { Emote, dialogue } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
@@ -21,7 +23,9 @@ import { CLIMBING, Glide, Sound, onObstacle, pDelay, tick, walkOver, walkOverTo 
 
 const WEREWOLF = 'rs:werewolf';
 const BOSS = 'rs:agility_boss';
-const TRAINERS = ['rs:agility_trainer', 'rs:agility_trainer:1664'];
+/** The one by the ladder, who takes the stick. */
+const STICK_TRAINER = 'rs:agility_trainer:1664';
+const TRAINERS = ['rs:agility_trainer', STICK_TRAINER];
 const STICK = 'rs:stick';
 /** Animations and sounds, as recorded (the 435 cache's numbers, OSRS's names). */
 const Seq = { JUMP_STONES: 1604, JUMP_HURDLE: 1603, PIPE: 749, THROW_STICK: 1619, ZIPLINE_BITE: 1601, ZIPLINE_SLIDE: 1602 };
@@ -85,7 +89,6 @@ const climbDown = async ({ player }: ObjectInteractionAction): Promise<void> => 
     }
     player.sendMessage('You climb down through the trapdoor...');
     player.teleport(at(course.down));
-    near(player, TRAINERS, 6)?.say("Don't forget to give me the stick when you're done!");
 };
 
 /**
@@ -307,6 +310,29 @@ const trainer = ({ player }: NpcInteractionAction): void => {
     }
 };
 
+/**
+ * What the trainer by the ladder says over his head, one line every twelve ticks whatever the player does (R1858: t15928, t15940,
+ * t16012, t16024 and t16036, all on one count). The lines are the OSRS wiki's transcript of him; two of them are in the recording.
+ */
+// UNVERIFIED (CW-55): that each line is as likely as the others. Of the five recorded, four are the last and one the first. A
+// recording of somebody standing by him for some minutes would settle it.
+const REMINDERS = [
+    'Remember - no stick, no agility bonus!',
+    "Bring me the stick when you've finished the course!",
+    "Don't forget to give me the stick when you're done!",
+];
+const REMINDER_EVERY = 12;
+const remind: npcInitActionHandler = async ({ npc }) => {
+    try {
+        while (npc.exists) {
+            await npc.tickQueue.requestTicks({ ticks: REMINDER_EVERY, pausable: true });
+            npc.say(REMINDERS[randomBetween(0, REMINDERS.length - 1)]);
+        }
+    } catch {
+        // He has left the world
+    }
+};
+
 const hook = (objectIds: string[], options: string, handler: (action: ObjectInteractionAction) => unknown, walkTo = true) => ({
     type: 'object_interaction',
     objectIds,
@@ -337,6 +363,7 @@ export default {
         hook(['rs:object/5136'], 'climb-up', skullSlope),
         hook(['rs:object/5139', 'rs:object/5140', 'rs:object/5141'], 'teeth-grip', deathslide),
         // The trainer by the ladder takes the stick (the others along the course have nothing to say but shouts)
-        { type: 'npc_interaction', npcs: 'rs:agility_trainer:1664', options: 'give-stick', walkTo: true, handler: trainer },
+        { type: 'npc_interaction', npcs: STICK_TRAINER, options: 'give-stick', walkTo: true, handler: trainer },
+        { type: 'npc_init', npcs: STICK_TRAINER, handler: remind },
     ],
 };

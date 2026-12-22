@@ -292,14 +292,23 @@ describe('DelayManager', () => {
             turnClock.inProgress = false;
         });
 
-        it('should hold through the turns before its last tick, and let a click of that tick through', () => {
-            void delayManager.applyStun(2);
-            expect(delayManager.isDelayed()).toBe(true);
-            delayManager.tick();
-            // The click is played in the coming tick, where the stun ends; a turn still to come in this one is held
-            expect(delayManager.isDelayed()).toBe(false);
-            turnClock.inProgress = true;
-            expect(delayManager.isDelayed()).toBe(true);
+        it('should hold the feet a tick longer than the hands, asked in a turn or by a click before it', () => {
+            void delayManager.applyStun(3);
+            const held: [boolean, boolean][] = [];
+            for (let tick = 1; tick <= 3; tick++) {
+                // A click, and the turn it is played in: the same answer
+                const clicked: [boolean, boolean] = [delayManager.isDelayed(), delayManager.holdsFeet()];
+                turnClock.inProgress = true;
+                delayManager.tick();
+                expect([delayManager.isDelayed(), delayManager.holdsFeet()]).toEqual(clicked);
+                turnClock.inProgress = false;
+                held.push(clicked);
+            }
+            expect(held).toEqual([
+                [true, true],
+                [false, true],
+                [false, false],
+            ]);
         });
 
         it("should not shorten a script's delay already running", () => {
@@ -319,7 +328,7 @@ describe('DelayManager', () => {
             expect(delayManager.getRemainingTicks()).toBe(2);
             delayManager.tick();
             // Only the stun is left, and it ends in the coming tick
-            expect(delayManager.isDelayed()).toBe(false);
+            expect(delayManager.holdsFeet()).toBe(false);
             await flushPromises();
             expect(free.resolved).toBe(false);
             delayManager.tick();
