@@ -3,6 +3,7 @@ import type { ActionHook } from '@engine/action/hook/action-hook';
 import { PASS, getActionHooks } from '@engine/action/hook/action-hook';
 import { questHookFilter, stringHookFilter } from '@engine/action/hook/hook-filters';
 import { reportUnhandled } from '@engine/action/unhandled';
+import { findNpc } from '@engine/config/config-handler';
 import { settled } from '@engine/world/actor/interaction';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
@@ -18,6 +19,11 @@ export interface NpcInteractionActionHook extends ActionHook<NpcInteractionActio
     options?: string | string[];
     // Whether or not the player needs to walk to this NPC before performing the action.
     walkTo: boolean;
+    /**
+     * How many tiles away the NPC can be used from, given a line of sight (2004Scape's ap-ops with p_aprange): 2 for a banker,
+     * across the booth. Beside it, square on, when unset.
+     */
+    approachRange?: number;
     /**
      * The hook answers the click in turn with the other hooks that declare this: they run one after another in their
      * order (quest-gated first, then by descending `priority`) until one does not return {@link PASS}. Hooks without
@@ -82,13 +88,15 @@ const npcInteractionActionPipe = (
 
     const morphedNpc = player.getMorphedNpcDetails(npc);
 
-    // Find all NPC action plugins that reference this NPC
-    let matchingHooks = getActionHooks<NpcInteractionActionHook>('npc_interaction').filter(
-        plugin =>
-            questHookFilter(player, plugin) &&
-            (!plugin.npcs || stringHookFilter(plugin.npcs, morphedNpc?.key || npc.key)) &&
-            (!plugin.options || stringHookFilter(plugin.options, option)),
+    // Find all NPC action plugins that reference this NPC. A variation of an NPC's config (rs:man:0 of rs:man) is
+    // that NPC: where no hook names the variation itself, the hooks naming the NPC it varies answer for it.
+    const key = morphedNpc?.key || npc.key;
+    const hooks = getActionHooks<NpcInteractionActionHook>('npc_interaction').filter(
+        plugin => questHookFilter(player, plugin) && (!plugin.options || stringHookFilter(plugin.options, option)),
     );
+    const variationOf = (morphedNpc ?? findNpc(npc.key))?.variationOf;
+    const answerAs = variationOf && !hooks.some(plugin => plugin.npcs && stringHookFilter(plugin.npcs, key)) ? variationOf : key;
+    let matchingHooks = hooks.filter(plugin => !plugin.npcs || stringHookFilter(plugin.npcs, answerAs));
     const questActions = matchingHooks.filter(plugin => plugin.questRequirement !== undefined);
 
     if (questActions.length !== 0) {
@@ -117,6 +125,7 @@ const npcInteractionActionPipe = (
             target: { kind: 'actor', actor: npc },
             // A moving entity is used the cycle the player reaches it, unlike scenery (2004scape's tryInteract)
             arriveDelay: false,
+            approachRange: walkToPlugins.find(plugin => plugin.approachRange !== undefined)?.approachRange,
             run: () => {
                 const action = { player, npc, position: npc.position, option };
                 const inTurn = walkToPlugins.filter(plugin => plugin.mayPass);

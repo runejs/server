@@ -1,0 +1,191 @@
+[
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2825,
+        "spawn_y": 3030,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2827,
+        "spawn_y": 3013,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2829,
+        "spawn_y": 3029,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2832,
+        "spawn_y": 3017,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2832,
+        "spawn_y": 3019,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2832,
+        "spawn_y": 3029,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2833,
+        "spawn_y": 3027,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2834,
+        "spawn_y": 3035,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2836,
+        "spawn_y": 3043,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2837,
+        "spawn_y": 3029,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2837,
+        "spawn_y": 3034,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2838,
+        "spawn_y": 3039,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2838,
+        "spawn_y": 3047,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tribesman",
+        "spawn_x": 2842,
+        "spawn_y": 3017,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2487",
+        "spawn_x": 2844,
+        "spawn_y": 3042,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2844,
+        "spawn_y": 3061,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2847,
+        "spawn_y": 3042,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2850,
+        "spawn_y": 3063,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2853,
+        "spawn_y": 3054,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tribesman",
+        "spawn_x": 2866,
+        "spawn_y": 3061,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2868,
+        "spawn_y": 3017,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2868,
+        "spawn_y": 3021,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tribesman",
+        "spawn_x": 2868,
+        "spawn_y": 3054,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2869,
+        "spawn_y": 3015,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2871,
+        "spawn_y": 3018,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2871,
+        "spawn_y": 3023,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2873,
+        "spawn_y": 3021,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    }
+]

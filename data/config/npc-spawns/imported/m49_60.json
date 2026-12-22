@@ -1,0 +1,212 @@
+[
+    {
+        "npc": "rs:giant_spider:60",
+        "spawn_x": 3162,
+        "spawn_y": 3882,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 3162,
+        "spawn_y": 3887,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 3163,
+        "spawn_y": 3879,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider:60",
+        "spawn_x": 3163,
+        "spawn_y": 3892,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 3164,
+        "spawn_y": 3881,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 3164,
+        "spawn_y": 3887,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider:60",
+        "spawn_x": 3165,
+        "spawn_y": 3889,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider:60",
+        "spawn_x": 3165,
+        "spawn_y": 3895,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider:60",
+        "spawn_x": 3166,
+        "spawn_y": 3883,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 3166,
+        "spawn_y": 3886,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 3167,
+        "spawn_y": 3889,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider:60",
+        "spawn_x": 3168,
+        "spawn_y": 3877,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 3168,
+        "spawn_y": 3886,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 3168,
+        "spawn_y": 3893,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 3169,
+        "spawn_y": 3883,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider:60",
+        "spawn_x": 3169,
+        "spawn_y": 3888,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 3171,
+        "spawn_y": 3881,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider:60",
+        "spawn_x": 3171,
+        "spawn_y": 3883,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 3171,
+        "spawn_y": 3889,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider:60",
+        "spawn_x": 3171,
+        "spawn_y": 3894,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 3173,
+        "spawn_y": 3882,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 3173,
+        "spawn_y": 3885,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider:60",
+        "spawn_x": 3173,
+        "spawn_y": 3888,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 3174,
+        "spawn_y": 3879,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 3176,
+        "spawn_y": 3887,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider:60",
+        "spawn_x": 3177,
+        "spawn_y": 3877,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 3177,
+        "spawn_y": 3883,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 3178,
+        "spawn_y": 3885,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:red_dragon",
+        "spawn_x": 3180,
+        "spawn_y": 3850,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_spider:60",
+        "spawn_x": 3181,
+        "spawn_y": 3887,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    }
+]

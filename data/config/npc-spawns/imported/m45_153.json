@@ -1,0 +1,387 @@
+[
+    {
+        "npc": "rs:skeleton",
+        "spawn_x": 2882,
+        "spawn_y": 9826,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 2884,
+        "spawn_y": 9836,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton",
+        "spawn_x": 2885,
+        "spawn_y": 9819,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton",
+        "spawn_x": 2885,
+        "spawn_y": 9823,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton",
+        "spawn_x": 2886,
+        "spawn_y": 9812,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton",
+        "spawn_x": 2886,
+        "spawn_y": 9816,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton",
+        "spawn_x": 2887,
+        "spawn_y": 9821,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost",
+        "spawn_x": 2888,
+        "spawn_y": 9849,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 2891,
+        "spawn_y": 9834,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_dragon:52",
+        "spawn_x": 2892,
+        "spawn_y": 9799,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 2893,
+        "spawn_y": 9828,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost",
+        "spawn_x": 2894,
+        "spawn_y": 9849,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 2896,
+        "spawn_y": 9833,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blue_dragon",
+        "spawn_x": 2897,
+        "spawn_y": 9797,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blue_dragon",
+        "spawn_x": 2899,
+        "spawn_y": 9802,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost",
+        "spawn_x": 2900,
+        "spawn_y": 9819,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost",
+        "spawn_x": 2901,
+        "spawn_y": 9848,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_dragon:52",
+        "spawn_x": 2904,
+        "spawn_y": 9796,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:blue_dragon",
+        "spawn_x": 2904,
+        "spawn_y": 9802,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2904,
+        "spawn_y": 9832,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost",
+        "spawn_x": 2905,
+        "spawn_y": 9851,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost",
+        "spawn_x": 2907,
+        "spawn_y": 9818,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2908,
+        "spawn_y": 9830,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_dragon:52",
+        "spawn_x": 2909,
+        "spawn_y": 9806,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2909,
+        "spawn_y": 9837,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost",
+        "spawn_x": 2909,
+        "spawn_y": 9848,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_dragon:52",
+        "spawn_x": 2911,
+        "spawn_y": 9797,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_dragon:52",
+        "spawn_x": 2911,
+        "spawn_y": 9808,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost",
+        "spawn_x": 2912,
+        "spawn_y": 9820,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2913,
+        "spawn_y": 9840,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2914,
+        "spawn_y": 9828,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost",
+        "spawn_x": 2915,
+        "spawn_y": 9851,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_dragon:52",
+        "spawn_x": 2917,
+        "spawn_y": 9801,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2918,
+        "spawn_y": 9831,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost",
+        "spawn_x": 2920,
+        "spawn_y": 9818,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost",
+        "spawn_x": 2920,
+        "spawn_y": 9848,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2921,
+        "spawn_y": 9826,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2922,
+        "spawn_y": 9834,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2925,
+        "spawn_y": 9830,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lesser_demon",
+        "spawn_x": 2926,
+        "spawn_y": 9802,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 2929,
+        "spawn_y": 9848,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lesser_demon",
+        "spawn_x": 2931,
+        "spawn_y": 9798,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lesser_demon",
+        "spawn_x": 2931,
+        "spawn_y": 9807,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 2931,
+        "spawn_y": 9846,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lesser_demon",
+        "spawn_x": 2932,
+        "spawn_y": 9810,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 2932,
+        "spawn_y": 9852,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost",
+        "spawn_x": 2933,
+        "spawn_y": 9838,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lesser_demon",
+        "spawn_x": 2936,
+        "spawn_y": 9793,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost",
+        "spawn_x": 2936,
+        "spawn_y": 9829,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 2936,
+        "spawn_y": 9846,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 2936,
+        "spawn_y": 9852,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chaos_druid",
+        "spawn_x": 2937,
+        "spawn_y": 9849,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost",
+        "spawn_x": 2938,
+        "spawn_y": 9836,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_knight_aggressive",
+        "spawn_x": 2939,
+        "spawn_y": 9812,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_knight_aggressive",
+        "spawn_x": 2943,
+        "spawn_y": 9801,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    }
+]

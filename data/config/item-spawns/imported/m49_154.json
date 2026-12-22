@@ -1,0 +1,78 @@
+[
+    {
+        "item": "rs:bones",
+        "spawn_x": 3138,
+        "spawn_y": 9880,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3141,
+        "spawn_y": 9879,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3142,
+        "spawn_y": 9880,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3143,
+        "spawn_y": 9878,
+        "respawn": 100
+    },
+    {
+        "item": "rs:iron_axe",
+        "spawn_x": 3162,
+        "spawn_y": 9888,
+        "respawn": 500
+    },
+    {
+        "item": "rs:coins",
+        "amount": 8,
+        "spawn_x": 3167,
+        "spawn_y": 9897,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 5,
+        "spawn_x": 3169,
+        "spawn_y": 9880,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 7,
+        "spawn_x": 3173,
+        "spawn_y": 9881,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "spawn_x": 3173,
+        "spawn_y": 9897,
+        "respawn": 100
+    },
+    {
+        "item": "rs:red_spiders_eggs",
+        "spawn_x": 3177,
+        "spawn_y": 9880,
+        "respawn": 100
+    },
+    {
+        "item": "rs:red_spiders_eggs",
+        "spawn_x": 3179,
+        "spawn_y": 9881,
+        "respawn": 100
+    },
+    {
+        "item": "rs:earth_rune",
+        "amount": 6,
+        "spawn_x": 3185,
+        "spawn_y": 9888,
+        "respawn": 100
+    }
+]

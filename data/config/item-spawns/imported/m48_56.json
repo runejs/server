@@ -1,0 +1,63 @@
+[
+    {
+        "item": "rs:bronze_arrow",
+        "spawn_x": 3098,
+        "spawn_y": 3596,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_arrow",
+        "amount": 2,
+        "spawn_x": 3098,
+        "spawn_y": 3600,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_arrow",
+        "amount": 2,
+        "spawn_x": 3101,
+        "spawn_y": 3592,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_arrow",
+        "amount": 2,
+        "spawn_x": 3101,
+        "spawn_y": 3606,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_arrow",
+        "amount": 2,
+        "spawn_x": 3103,
+        "spawn_y": 3596,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_arrow",
+        "amount": 2,
+        "spawn_x": 3103,
+        "spawn_y": 3600,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_arrow",
+        "amount": 2,
+        "spawn_x": 3105,
+        "spawn_y": 3607,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_arrow",
+        "amount": 2,
+        "spawn_x": 3109,
+        "spawn_y": 3604,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_arrow",
+        "spawn_x": 3110,
+        "spawn_y": 3611,
+        "respawn": 100
+    }
+]

@@ -1,0 +1,20 @@
+[
+    {
+        "item": "rs:dwarven_stout",
+        "spawn_x": 2861,
+        "spawn_y": 9878,
+        "respawn": 100
+    },
+    {
+        "item": "rs:dwarven_stout",
+        "spawn_x": 2863,
+        "spawn_y": 9875,
+        "respawn": 100
+    },
+    {
+        "item": "rs:dwarven_stout",
+        "spawn_x": 2870,
+        "spawn_y": 9878,
+        "respawn": 100
+    }
+]

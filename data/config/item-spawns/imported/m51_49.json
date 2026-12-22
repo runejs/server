@@ -1,0 +1,39 @@
+[
+    {
+        "item": "rs:cabbage",
+        "spawn_x": 3285,
+        "spawn_y": 3175,
+        "respawn": 100
+    },
+    {
+        "item": "rs:jug_of_water",
+        "spawn_x": 3302,
+        "spawn_y": 3170,
+        "respawn": 100
+    },
+    {
+        "item": "rs:leather_boots",
+        "spawn_x": 3302,
+        "spawn_y": 3190,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bucket",
+        "spawn_x": 3307,
+        "spawn_y": 3195,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_mace",
+        "spawn_x": 3320,
+        "spawn_y": 3137,
+        "respawn": 100
+    },
+    {
+        "item": "rs:body_rune",
+        "spawn_x": 3290,
+        "spawn_y": 3191,
+        "spawn_level": 1,
+        "respawn": 100
+    }
+]

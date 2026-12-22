@@ -17,7 +17,6 @@ describe('Vampire Slayer', () => {
     const SEED = 103;
     const QUEST = 'rs:vampire_slayer';
     const BY_MORGAN = { x: 3097, y: 3268, level: 0 };
-    const IN_THE_BLUE_MOON_INN = { x: 3221, y: 3396, level: 0 };
     const BY_THE_CUPBOARD = { x: 3097, y: 3270, level: 1 };
     const CUPBOARD_AT = { x: 3096, y: 3269 };
     const BY_THE_MANOR_STAIRS = { x: 3115, y: 3356, level: 0 };
@@ -51,6 +50,18 @@ describe('Vampire Slayer', () => {
     const goTo = async (to: { x: number; y: number; level: number }) => {
         server().teleport(new Position(to.x, to.y, to.level));
         await time.advance(3);
+    };
+    /**
+     * Next to where an NPC has wandered: Dr Harlow wanders the Blue Moon Inn, and from a fixed spot the camera may not
+     * have him in view.
+     */
+    const goToNpc = async (key: string) => {
+        const npc = scene.world.npcList.find(each => each?.key === key)!;
+        await goTo({ x: npc.position.x, y: npc.position.y, level: npc.position.level });
+    };
+    const talkToHarlow = async (choices: string[] = []): Promise<string> => {
+        await goToNpc('rs:dr_harlow');
+        return talkTo('Dr Harlow', choices);
     };
     const entity = async (type: 'npc' | 'object', name: string, option?: string) => {
         const found = (await player.look(8)).entities.find(
@@ -107,20 +118,19 @@ describe('Vampire Slayer', () => {
     }, 180_000);
 
     it('has Dr Harlow ask for a beer, and send the player to buy one', async () => {
-        await goTo(IN_THE_BLUE_MOON_INN);
-        const said = await talkTo('Dr Harlow', ['Morgan needs your help!']);
+        const said = await talkToHarlow(['Morgan needs your help!']);
         expect(said).toContain('Buy me a drrink pleassh...');
         expect(said).toContain('Morgan you shhay..?');
         expect(said).toContain('Buy ush a drink anyway...');
         expect(stage()).toBe(2);
-        expect(await talkTo('Dr Harlow')).toContain("I'll just go and buy one.");
+        expect(await talkToHarlow()).toContain("I'll just go and buy one.");
         expect(stage()).toBe(2);
     }, 180_000);
 
     it('trades the beer for a stake and the way to kill a vampire', async () => {
         server().giveItem('rs:beer');
         await time.advance(1);
-        const said = await talkTo('Dr Harlow');
+        const said = await talkToHarlow();
         expect(said).toContain('You give a beer to Dr Harlow.');
         expect(said).toContain('Dr Harlow appears to sober up slightly.');
         expect(said).toContain('Dr Harlow hands you a stake.');
@@ -251,7 +261,6 @@ describe('Vampire Slayer', () => {
         expect(await talkThrough(player, time, [], 20)).toContain("There's only a pillow in here...");
         await goTo(BY_MORGAN);
         expect(await talkTo('Morgan')).toContain('You will always be a hero in our village!');
-        await goTo(IN_THE_BLUE_MOON_INN);
-        expect(await talkTo('Dr Harlow')).toContain("I think you've had enough.");
+        expect(await talkToHarlow()).toContain("I think you've had enough.");
     }, 180_000);
 });

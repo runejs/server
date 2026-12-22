@@ -1,0 +1,58 @@
+[
+    {
+        "npc": "rs:frog:2471",
+        "spawn_x": 2455,
+        "spawn_y": 4784,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:frog:2471",
+        "spawn_x": 2458,
+        "spawn_y": 4773,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:frog:2471",
+        "spawn_x": 2463,
+        "spawn_y": 4778,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:frog:2470",
+        "spawn_x": 2463,
+        "spawn_y": 4782,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:frog:2471",
+        "spawn_x": 2464,
+        "spawn_y": 4770,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:frog:2471",
+        "spawn_x": 2467,
+        "spawn_y": 4774,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:frog:2471",
+        "spawn_x": 2468,
+        "spawn_y": 4789,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:frog:2471",
+        "spawn_x": 2474,
+        "spawn_y": 4781,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

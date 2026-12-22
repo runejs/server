@@ -1,0 +1,44 @@
+[
+    {
+        "item": "rs:small_fishing_net:6209",
+        "spawn_x": 2516,
+        "spawn_y": 4784,
+        "respawn": 100
+    },
+    {
+        "item": "rs:small_fishing_net:6209",
+        "spawn_x": 2518,
+        "spawn_y": 4768,
+        "respawn": 100
+    },
+    {
+        "item": "rs:small_fishing_net:6209",
+        "spawn_x": 2520,
+        "spawn_y": 4786,
+        "respawn": 100
+    },
+    {
+        "item": "rs:small_fishing_net:6209",
+        "spawn_x": 2533,
+        "spawn_y": 4769,
+        "respawn": 100
+    },
+    {
+        "item": "rs:small_fishing_net:6209",
+        "spawn_x": 2533,
+        "spawn_y": 4784,
+        "respawn": 100
+    },
+    {
+        "item": "rs:small_fishing_net:6209",
+        "spawn_x": 2535,
+        "spawn_y": 4772,
+        "respawn": 100
+    },
+    {
+        "item": "rs:small_fishing_net:6209",
+        "spawn_x": 2536,
+        "spawn_y": 4783,
+        "respawn": 100
+    }
+]

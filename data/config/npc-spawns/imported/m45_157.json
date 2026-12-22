@@ -1,0 +1,10 @@
+[
+    {
+        "npc": "rs:eadgar",
+        "spawn_x": 2890,
+        "spawn_y": 10086,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

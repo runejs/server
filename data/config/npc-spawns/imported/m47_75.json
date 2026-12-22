@@ -1,0 +1,583 @@
+[
+    {
+        "npc": "rs:abyssal_guardian",
+        "spawn_x": 3014,
+        "spawn_y": 4826,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_leech",
+        "spawn_x": 3014,
+        "spawn_y": 4838,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_leech",
+        "spawn_x": 3015,
+        "spawn_y": 4828,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_leech",
+        "spawn_x": 3015,
+        "spawn_y": 4837,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_leech",
+        "spawn_x": 3016,
+        "spawn_y": 4824,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_leech",
+        "spawn_x": 3016,
+        "spawn_y": 4830,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3016,
+        "spawn_y": 4832,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_leech",
+        "spawn_x": 3016,
+        "spawn_y": 4834,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_leech",
+        "spawn_x": 3016,
+        "spawn_y": 4838,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_leech",
+        "spawn_x": 3017,
+        "spawn_y": 4813,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_leech",
+        "spawn_x": 3017,
+        "spawn_y": 4816,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3017,
+        "spawn_y": 4823,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_leech",
+        "spawn_x": 3017,
+        "spawn_y": 4825,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_guardian",
+        "spawn_x": 3017,
+        "spawn_y": 4847,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_leech",
+        "spawn_x": 3018,
+        "spawn_y": 4841,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_leech",
+        "spawn_x": 3018,
+        "spawn_y": 4844,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_leech",
+        "spawn_x": 3019,
+        "spawn_y": 4816,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3020,
+        "spawn_y": 4817,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_leech",
+        "spawn_x": 3020,
+        "spawn_y": 4847,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_leech",
+        "spawn_x": 3021,
+        "spawn_y": 4813,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3022,
+        "spawn_y": 4849,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3023,
+        "spawn_y": 4813,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_leech",
+        "spawn_x": 3023,
+        "spawn_y": 4851,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3025,
+        "spawn_y": 4811,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_leech",
+        "spawn_x": 3025,
+        "spawn_y": 4851,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3026,
+        "spawn_y": 4809,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_guardian",
+        "spawn_x": 3027,
+        "spawn_y": 4808,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3028,
+        "spawn_y": 4807,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3028,
+        "spawn_y": 4811,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_leech",
+        "spawn_x": 3028,
+        "spawn_y": 4854,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_leech",
+        "spawn_x": 3029,
+        "spawn_y": 4810,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3030,
+        "spawn_y": 4808,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3030,
+        "spawn_y": 4856,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3031,
+        "spawn_y": 4811,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3032,
+        "spawn_y": 4808,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_leech",
+        "spawn_x": 3033,
+        "spawn_y": 4854,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3034,
+        "spawn_y": 4809,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3036,
+        "spawn_y": 4808,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3037,
+        "spawn_y": 4810,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3038,
+        "spawn_y": 4807,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_leech",
+        "spawn_x": 3038,
+        "spawn_y": 4855,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3040,
+        "spawn_y": 4810,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_guardian",
+        "spawn_x": 3040,
+        "spawn_y": 4857,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_leech",
+        "spawn_x": 3043,
+        "spawn_y": 4809,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_leech",
+        "spawn_x": 3044,
+        "spawn_y": 4854,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3045,
+        "spawn_y": 4811,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3047,
+        "spawn_y": 4808,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_leech",
+        "spawn_x": 3047,
+        "spawn_y": 4853,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3050,
+        "spawn_y": 4811,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_guardian",
+        "spawn_x": 3050,
+        "spawn_y": 4855,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_leech",
+        "spawn_x": 3051,
+        "spawn_y": 4852,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3052,
+        "spawn_y": 4811,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3052,
+        "spawn_y": 4855,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3053,
+        "spawn_y": 4809,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3054,
+        "spawn_y": 4813,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_leech",
+        "spawn_x": 3055,
+        "spawn_y": 4811,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_leech",
+        "spawn_x": 3055,
+        "spawn_y": 4849,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_guardian",
+        "spawn_x": 3056,
+        "spawn_y": 4851,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_guardian",
+        "spawn_x": 3057,
+        "spawn_y": 4817,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_guardian",
+        "spawn_x": 3057,
+        "spawn_y": 4846,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3058,
+        "spawn_y": 4810,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3058,
+        "spawn_y": 4813,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3058,
+        "spawn_y": 4816,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_guardian",
+        "spawn_x": 3058,
+        "spawn_y": 4848,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_guardian",
+        "spawn_x": 3059,
+        "spawn_y": 4812,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_leech",
+        "spawn_x": 3059,
+        "spawn_y": 4817,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3059,
+        "spawn_y": 4844,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_guardian",
+        "spawn_x": 3060,
+        "spawn_y": 4810,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_guardian",
+        "spawn_x": 3060,
+        "spawn_y": 4819,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3060,
+        "spawn_y": 4820,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_guardian",
+        "spawn_x": 3060,
+        "spawn_y": 4824,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_guardian",
+        "spawn_x": 3060,
+        "spawn_y": 4836,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_leech",
+        "spawn_x": 3060,
+        "spawn_y": 4838,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3061,
+        "spawn_y": 4811,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3061,
+        "spawn_y": 4819,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3061,
+        "spawn_y": 4828,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_guardian",
+        "spawn_x": 3061,
+        "spawn_y": 4841,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_walker",
+        "spawn_x": 3062,
+        "spawn_y": 4820,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_leech",
+        "spawn_x": 3062,
+        "spawn_y": 4837,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_guardian",
+        "spawn_x": 3063,
+        "spawn_y": 4823,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_guardian",
+        "spawn_x": 3064,
+        "spawn_y": 4830,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_guardian",
+        "spawn_x": 3064,
+        "spawn_y": 4840,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:abyssal_leech",
+        "spawn_x": 3066,
+        "spawn_y": 4822,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

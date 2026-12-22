@@ -1,5 +1,8 @@
-import { classifyId, exclusionOf, placedBy2006, wanderOf } from './classify';
-import { parseNpcSection } from './placements';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs';
+import { tmpdir } from 'os';
+import { join } from 'path';
+import { classifyId, exclusionOf, itemExclusionOf, itemRenamed, placedBy2006, wanderOf } from './classify';
+import { floorFlagsOf, parseNpcSection, parseSection } from './placements';
 
 describe("2004scape's NPC placements", () => {
     it("are read from a map square's NPC section, local z as y", () => {
@@ -12,13 +15,61 @@ describe("2004scape's NPC placements", () => {
     });
 });
 
+describe("a source's ground items", () => {
+    it("are read from a map square's OBJ section, with their counts", () => {
+        const text = ['==== NPC ====', '0 28 15: 149', '==== OBJ ====', '0 5 12: 946 1', '1 3 63: 995 25', '0 1 2: 1925'].join('\n');
+        expect(parseSection(text, 'OBJ', 50, 50)).toEqual([
+            { id: 946, x: 3205, y: 3212, level: 0, square: '50_50', count: 1 },
+            { id: 995, x: 3203, y: 3263, level: 1, square: '50_50', count: 25 },
+            { id: 1925, x: 3201, y: 3202, level: 0, square: '50_50', count: 1 },
+        ]);
+    });
+
+    it('are imported when the 435 item of the id has their name, and left out for a hand spawn beside them or a changed floor', () => {
+        const facts = {
+            nameSource: 'Bucket',
+            name435: 'Bucket',
+            sameModel: false,
+            hasKey: true,
+            handSpawnNear: false,
+            floorChanged: false,
+        };
+        expect(itemExclusionOf(facts)).toBeNull();
+        expect(itemExclusionOf({ ...facts, name435: 'bucket' })).toBeNull();
+        expect(itemExclusionOf({ ...facts, name435: 'Pot' })).toEqual({ reason: 'id' });
+        // Renamed by 2006, the same model: Lost City's Cog is the 435's White cog
+        expect(itemExclusionOf({ ...facts, nameSource: 'Cog', name435: 'White cog', sameModel: true })).toBeNull();
+        expect(itemRenamed({ ...facts, nameSource: 'Cog', name435: 'White cog', sameModel: true })).toBe(true);
+        expect(itemRenamed(facts)).toBe(false);
+        expect(itemExclusionOf({ ...facts, name435: null })).toEqual({ reason: 'id' });
+        expect(itemExclusionOf({ ...facts, hasKey: false })).toEqual({ reason: 'key' });
+        expect(itemExclusionOf({ ...facts, handSpawnNear: true })).toEqual({ reason: 'near-hand-spawn' });
+        expect(itemExclusionOf({ ...facts, floorChanged: true })).toEqual({ reason: 'floor' });
+    });
+});
+
+describe("the source's floor flags", () => {
+    it("are read from a square's MAP section, by world tile and level, 0 where a tile has none or there is no map", () => {
+        const source = mkdtempSync(join(tmpdir(), 'floor-flags-'));
+        try {
+            mkdirSync(join(source, 'maps'));
+            const map = ['==== MAP ====', '0 41 56: h35 o123 f1 u63', '1 41 56: h37 f2', '0 2 3: h4', '==== LOC ====', '0 2 3: 4736 22 3'];
+            writeFileSync(join(source, 'maps', 'm47_52.jm2'), map.join('\n'));
+            const flags = floorFlagsOf(source);
+            expect([flags(3049, 3384, 0), flags(3049, 3384, 1), flags(3010, 3331, 0), flags(3200, 3200, 0)]).toEqual([1, 2, 0, 0]);
+        } finally {
+            rmSync(source, { recursive: true, force: true });
+        }
+    });
+});
+
 describe('an id, 2004scape against 435', () => {
     it('is the same NPC by name, with its models or remade ones, or renamed with the same models', () => {
         expect(classifyId({ name: 'Man', models: [1, 2] }, { name: 'Man', models: [1, 2] })).toBe('same');
         expect(classifyId({ name: 'Man', models: [1, 2] }, { name: 'man', models: [3] })).toBe('remodelled');
         expect(classifyId({ name: 'Jakut', models: [5] }, { name: 'Jukat', models: [5] })).toBe('renamed');
         // Renamed and remade: only a reviewed rename says so
-        const renamed = { 'hill giant': 'giant' };
+        const renamed = { 'hill giant': ['giant'] };
         expect(classifyId({ name: 'Giant', models: [2870] }, { name: 'Hill Giant', models: [17463] }, renamed)).toBe('renamed');
         expect(classifyId({ name: 'Dwarf', models: [2970] }, { name: 'Guard', models: [2971] }, renamed)).toBe('other');
     });
@@ -28,6 +79,9 @@ describe('an id, 2004scape against 435', () => {
         expect(classifyId({ name: 'Reldo', models: [5] }, { name: null, models: [] })).toBe('unnamed');
         expect(classifyId({ name: 'Reldo', models: [5] }, { name: null, models: [], forms: ['Reldo', 'Reldo'] })).toBe('transforms');
         expect(classifyId({ name: 'Elena', models: [5] }, { name: null, models: [], forms: ['Someone else'] })).toBe('unnamed');
+        // Nameless and turning into others in both: the same NPC at the same id
+        expect(classifyId({ models: [], multi: true }, { name: null, models: [], forms: ['Reldo', 'Reldo'] })).toBe('transforms');
+        expect(classifyId({ models: [], multi: true }, { name: null, models: [] })).toBe('unnamed');
         // No models on either side say nothing about being the same NPC
         expect(classifyId({ name: 'Ghost', models: [] }, { name: 'Spirit', models: [] })).toBe('other');
     });
@@ -69,6 +123,7 @@ describe('a placement', () => {
 
     it('is left out where the game had dropped it by 2006, saying which source says so', () => {
         expect(exclusionOf({ ...facts, goneBy2006: 'the wiki' })).toEqual({ reason: 'era', source: 'the wiki' });
+        expect(exclusionOf({ ...facts, misplaced: 'tip.it' })).toEqual({ reason: 'misplaced', source: 'tip.it' });
     });
 
     it('is left out on a tile no one can stand on, but a fishing spot or a duck on water is not', () => {
@@ -95,7 +150,19 @@ describe('a placement the game moved by 2006', () => {
         expect(placedBy2006({ id: 458, x: 3000, y: 3000, level: 0 })).toEqual({ id: 458, x: 3000, y: 3000, level: 0 });
         // A rework's own NPC in place of 2004scape's, which it was
         expect(placedBy2006({ id: 296, x: 2958, y: 3511, level: 0 })).toMatchObject({ id: 4493, was: 296, x: 2957, y: 3513 });
-        // Stopped wandering: its own tile, and the source's wander
-        expect(placedBy2006({ id: 288, x: 3110, y: 3366, level: 2 })).toMatchObject({ id: 288, x: 3110, y: 3366, wander: 0 });
+        // Stopped wandering: a new tile, and the source's wander
+        expect(placedBy2006({ id: 286, x: 3110, y: 3367, level: 2 })).toMatchObject({ id: 286, x: 3111, y: 3367, wander: 0 });
+        // Where she was, turned to the lectern
+        expect(placedBy2006({ id: 3326, x: 3256, y: 3481, level: 0 })).toMatchObject({ id: 3326, x: 3256, y: 3481, face: 'NORTH' });
+        // Where he was, wandering over all the ground he was recorded on, with what is unproven about it said
+        const oldMan = placedBy2006({ id: 2024, x: 3565, y: 3288, level: 0 });
+        expect(oldMan).toMatchObject({ id: 2024, x: 3565, y: 3288, unverified: expect.stringMatching(/^UNVERIFIED \(NS-76\)/) });
+        const reach = {
+            west: oldMan.x - oldMan.wander!,
+            east: oldMan.x + oldMan.wander!,
+            south: oldMan.y - oldMan.wander!,
+            north: oldMan.y + oldMan.wander!,
+        };
+        expect(reach.west <= 3553 && reach.east >= 3577 && reach.south <= 3275 && reach.north >= 3298).toBe(true);
     });
 });

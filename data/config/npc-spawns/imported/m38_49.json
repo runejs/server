@@ -1,0 +1,191 @@
+[
+    {
+        "npc": "rs:observatory_professor",
+        "spawn_x": 2438,
+        "spawn_y": 3186,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:observatory_professor:490",
+        "spawn_x": 2439,
+        "spawn_y": 3160,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:observatory_assistant",
+        "spawn_x": 2442,
+        "spawn_y": 3189,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2454,
+        "spawn_y": 3170,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2458,
+        "spawn_y": 3176,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin",
+        "spawn_x": 2460,
+        "spawn_y": 3177,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin",
+        "spawn_x": 2460,
+        "spawn_y": 3185,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:927",
+        "spawn_x": 2461,
+        "spawn_y": 3150,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2461,
+        "spawn_y": 3166,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:927",
+        "spawn_x": 2462,
+        "spawn_y": 3145,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2463,
+        "spawn_y": 3184,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin",
+        "spawn_x": 2464,
+        "spawn_y": 3180,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_spear",
+        "spawn_x": 2464,
+        "spawn_y": 3185,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:927",
+        "spawn_x": 2465,
+        "spawn_y": 3156,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_spear",
+        "spawn_x": 2466,
+        "spawn_y": 3191,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2467,
+        "spawn_y": 3176,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin",
+        "spawn_x": 2467,
+        "spawn_y": 3182,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:927",
+        "spawn_x": 2468,
+        "spawn_y": 3157,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_spear",
+        "spawn_x": 2469,
+        "spawn_y": 3174,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin",
+        "spawn_x": 2470,
+        "spawn_y": 3189,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goblin_with_spear",
+        "spawn_x": 2471,
+        "spawn_y": 3182,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2471,
+        "spawn_y": 3184,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:927",
+        "spawn_x": 2474,
+        "spawn_y": 3153,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grizzly_bear",
+        "spawn_x": 2477,
+        "spawn_y": 3143,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grizzly_bear",
+        "spawn_x": 2484,
+        "spawn_y": 3155,
+        "movement_radius": 13,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tool_leprechaun",
+        "spawn_x": 2485,
+        "spawn_y": 3178,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gileth",
+        "spawn_x": 2488,
+        "spawn_y": 3179,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

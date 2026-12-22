@@ -1,0 +1,92 @@
+[
+    {
+        "item": "rs:bones",
+        "spawn_x": 2503,
+        "spawn_y": 3118,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2505,
+        "spawn_y": 3114,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2507,
+        "spawn_y": 3116,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2508,
+        "spawn_y": 3086,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2509,
+        "spawn_y": 3084,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2510,
+        "spawn_y": 3080,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2510,
+        "spawn_y": 3088,
+        "respawn": 100
+    },
+    {
+        "item": "rs:jangerberries",
+        "spawn_x": 2510,
+        "spawn_y": 3090,
+        "respawn": 30
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2511,
+        "spawn_y": 3114,
+        "respawn": 100
+    },
+    {
+        "item": "rs:jangerberries",
+        "spawn_x": 2512,
+        "spawn_y": 3080,
+        "respawn": 30
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2513,
+        "spawn_y": 3085,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2516,
+        "spawn_y": 3084,
+        "respawn": 100
+    },
+    {
+        "item": "rs:jangerberries",
+        "spawn_x": 2516,
+        "spawn_y": 3086,
+        "respawn": 30
+    },
+    {
+        "item": "rs:jangerberries",
+        "spawn_x": 2517,
+        "spawn_y": 3082,
+        "respawn": 30
+    },
+    {
+        "item": "rs:lit_candle",
+        "spawn_x": 2547,
+        "spawn_y": 3114,
+        "respawn": 100
+    }
+]

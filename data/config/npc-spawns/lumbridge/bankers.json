@@ -5,7 +5,8 @@
         "spawn_y": 3222,
         "spawn_level": 2,
         "movement_radius": 0,
-        "face": "SOUTH"
+        "face": "SOUTH",
+        "___unverified": "UNVERIFIED (WS-31): Lumbridge castle's top-floor bankers come from a 2021 hand-made list; Lost City 377 places none. A 2006 picture or video of the bank would settle it."
     },
     {
         "npc": "rs:banker",
@@ -13,6 +14,7 @@
         "spawn_y": 3222,
         "spawn_level": 2,
         "movement_radius": 0,
-        "face": "SOUTH"
+        "face": "SOUTH",
+        "___unverified": "UNVERIFIED (WS-31): Lumbridge castle's top-floor bankers come from a 2021 hand-made list; Lost City 377 places none. A 2006 picture or video of the bank would settle it."
     }
 ]

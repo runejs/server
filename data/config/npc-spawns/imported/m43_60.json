@@ -1,0 +1,79 @@
+[
+    {
+        "npc": "rs:ice_wolf",
+        "spawn_x": 2761,
+        "spawn_y": 3863,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_wolf:1559",
+        "spawn_x": 2764,
+        "spawn_y": 3858,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_wolf",
+        "spawn_x": 2769,
+        "spawn_y": 3854,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_wolf:1559",
+        "spawn_x": 2769,
+        "spawn_y": 3861,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_wolf:1559",
+        "spawn_x": 2790,
+        "spawn_y": 3852,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_wolf:1559",
+        "spawn_x": 2793,
+        "spawn_y": 3847,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mountain_goat:1140",
+        "spawn_x": 2798,
+        "spawn_y": 3842,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ice_wolf:1559",
+        "spawn_x": 2801,
+        "spawn_y": 3848,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mountain_goat:1140",
+        "spawn_x": 2802,
+        "spawn_y": 3841,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mountain_goat:1141",
+        "spawn_x": 2804,
+        "spawn_y": 3843,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mountain_goat:1140",
+        "spawn_x": 2807,
+        "spawn_y": 3843,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

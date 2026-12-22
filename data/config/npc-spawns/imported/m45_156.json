@@ -1,0 +1,30 @@
+[
+    {
+        "npc": "rs:mountain_troll:1138",
+        "spawn_x": 2921,
+        "spawn_y": 10027,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mountain_troll:1109",
+        "spawn_x": 2921,
+        "spawn_y": 10032,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mountain_troll:1112",
+        "spawn_x": 2924,
+        "spawn_y": 10031,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mountain_troll:1111",
+        "spawn_x": 2925,
+        "spawn_y": 10034,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

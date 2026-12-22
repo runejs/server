@@ -1,0 +1,26 @@
+[
+    {
+        "item": "rs:bronze_chainbody",
+        "spawn_x": 2985,
+        "spawn_y": 9817,
+        "respawn": 700
+    },
+    {
+        "item": "rs:pie_dish",
+        "spawn_x": 2993,
+        "spawn_y": 9847,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "spawn_x": 3001,
+        "spawn_y": 9798,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "spawn_x": 3003,
+        "spawn_y": 9801,
+        "respawn": 100
+    }
+]

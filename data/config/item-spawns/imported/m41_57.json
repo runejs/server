@@ -1,0 +1,26 @@
+[
+    {
+        "item": "rs:beer:3803",
+        "spawn_x": 2658,
+        "spawn_y": 3676,
+        "respawn": 100
+    },
+    {
+        "item": "rs:tankard",
+        "spawn_x": 2659,
+        "spawn_y": 3676,
+        "respawn": 100
+    },
+    {
+        "item": "rs:keg_of_beer",
+        "spawn_x": 2660,
+        "spawn_y": 3676,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bucket_of_milk",
+        "spawn_x": 2685,
+        "spawn_y": 3683,
+        "respawn": 100
+    }
+]

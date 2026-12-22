@@ -1,0 +1,128 @@
+[
+    {
+        "npc": "rs:poison_spider",
+        "spawn_x": 2570,
+        "spawn_y": 9567,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_spider",
+        "spawn_x": 2575,
+        "spawn_y": 9578,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_spider",
+        "spawn_x": 2577,
+        "spawn_y": 9580,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_spider",
+        "spawn_x": 2578,
+        "spawn_y": 9583,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_spider",
+        "spawn_x": 2579,
+        "spawn_y": 9577,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_spider",
+        "spawn_x": 2579,
+        "spawn_y": 9583,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_spider",
+        "spawn_x": 2581,
+        "spawn_y": 9583,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_spider",
+        "spawn_x": 2582,
+        "spawn_y": 9577,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_spider",
+        "spawn_x": 2584,
+        "spawn_y": 9575,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_spider",
+        "spawn_x": 2590,
+        "spawn_y": 9574,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_spider",
+        "spawn_x": 2594,
+        "spawn_y": 9569,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_spider",
+        "spawn_x": 2596,
+        "spawn_y": 9556,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_spider",
+        "spawn_x": 2598,
+        "spawn_y": 9570,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_spider",
+        "spawn_x": 2599,
+        "spawn_y": 9555,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_spider",
+        "spawn_x": 2599,
+        "spawn_y": 9565,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_spider",
+        "spawn_x": 2600,
+        "spawn_y": 9552,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_spider",
+        "spawn_x": 2601,
+        "spawn_y": 9559,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:poison_spider",
+        "spawn_x": 2603,
+        "spawn_y": 9558,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    }
+]

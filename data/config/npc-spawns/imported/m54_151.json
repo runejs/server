@@ -1,0 +1,457 @@
+[
+    {
+        "npc": "rs:fiyr_shadow",
+        "spawn_x": 3458,
+        "spawn_y": 9702,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fiyr_shadow",
+        "spawn_x": 3458,
+        "spawn_y": 9711,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fiyr_shadow",
+        "spawn_x": 3458,
+        "spawn_y": 9720,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:asyn_shadow",
+        "spawn_x": 3459,
+        "spawn_y": 9666,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fiyr_shadow",
+        "spawn_x": 3459,
+        "spawn_y": 9711,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:asyn_shadow",
+        "spawn_x": 3460,
+        "spawn_y": 9673,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:asyn_shadow",
+        "spawn_x": 3460,
+        "spawn_y": 9680,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:asyn_shadow",
+        "spawn_x": 3460,
+        "spawn_y": 9687,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fiyr_shadow",
+        "spawn_x": 3463,
+        "spawn_y": 9698,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fiyr_shadow",
+        "spawn_x": 3463,
+        "spawn_y": 9711,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fiyr_shadow",
+        "spawn_x": 3463,
+        "spawn_y": 9723,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fiyr_shadow",
+        "spawn_x": 3464,
+        "spawn_y": 9715,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:asyn_shadow",
+        "spawn_x": 3468,
+        "spawn_y": 9676,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:asyn_shadow",
+        "spawn_x": 3469,
+        "spawn_y": 9671,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:asyn_shadow",
+        "spawn_x": 3469,
+        "spawn_y": 9683,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:phrin_shadow",
+        "spawn_x": 3469,
+        "spawn_y": 9725,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:asyn_shadow",
+        "spawn_x": 3470,
+        "spawn_y": 9687,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:riyl_shadow",
+        "spawn_x": 3470,
+        "spawn_y": 9705,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:riyl_shadow",
+        "spawn_x": 3471,
+        "spawn_y": 9717,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:riyl_shadow",
+        "spawn_x": 3474,
+        "spawn_y": 9714,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:phrin_shadow",
+        "spawn_x": 3474,
+        "spawn_y": 9722,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:asyn_shadow",
+        "spawn_x": 3477,
+        "spawn_y": 9667,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:asyn_shadow",
+        "spawn_x": 3477,
+        "spawn_y": 9674,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:asyn_shadow",
+        "spawn_x": 3477,
+        "spawn_y": 9681,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:riyl_shadow",
+        "spawn_x": 3478,
+        "spawn_y": 9706,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:phrin_shadow",
+        "spawn_x": 3481,
+        "spawn_y": 9724,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:riyl_shadow",
+        "spawn_x": 3482,
+        "spawn_y": 9716,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:asyn_shadow",
+        "spawn_x": 3484,
+        "spawn_y": 9667,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:riyl_shadow",
+        "spawn_x": 3484,
+        "spawn_y": 9707,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:asyn_shadow",
+        "spawn_x": 3485,
+        "spawn_y": 9674,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:asyn_shadow",
+        "spawn_x": 3485,
+        "spawn_y": 9681,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:phrin_shadow",
+        "spawn_x": 3485,
+        "spawn_y": 9721,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:riyl_shadow",
+        "spawn_x": 3486,
+        "spawn_y": 9713,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:phrin_shadow",
+        "spawn_x": 3486,
+        "spawn_y": 9724,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:riyl_shadow",
+        "spawn_x": 3488,
+        "spawn_y": 9704,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:phrin_shadow",
+        "spawn_x": 3491,
+        "spawn_y": 9724,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:asyn_shadow",
+        "spawn_x": 3493,
+        "spawn_y": 9677,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:asyn_shadow",
+        "spawn_x": 3494,
+        "spawn_y": 9667,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:asyn_shadow",
+        "spawn_x": 3494,
+        "spawn_y": 9682,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:asyn_shadow",
+        "spawn_x": 3494,
+        "spawn_y": 9688,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:riyl_shadow",
+        "spawn_x": 3494,
+        "spawn_y": 9707,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:phrin_shadow",
+        "spawn_x": 3494,
+        "spawn_y": 9722,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:asyn_shadow",
+        "spawn_x": 3497,
+        "spawn_y": 9673,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:asyn_shadow",
+        "spawn_x": 3498,
+        "spawn_y": 9683,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:riyl_shadow",
+        "spawn_x": 3498,
+        "spawn_y": 9715,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:phrin_shadow",
+        "spawn_x": 3499,
+        "spawn_y": 9722,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:phrin_shadow",
+        "spawn_x": 3499,
+        "spawn_y": 9723,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:riyl_shadow",
+        "spawn_x": 3500,
+        "spawn_y": 9706,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:phrin_shadow",
+        "spawn_x": 3502,
+        "spawn_y": 9723,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:asyn_shadow",
+        "spawn_x": 3504,
+        "spawn_y": 9674,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:asyn_shadow",
+        "spawn_x": 3504,
+        "spawn_y": 9685,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:asyn_shadow",
+        "spawn_x": 3505,
+        "spawn_y": 9668,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:riyl_shadow",
+        "spawn_x": 3505,
+        "spawn_y": 9714,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:asyn_shadow",
+        "spawn_x": 3507,
+        "spawn_y": 9680,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:riyl_shadow",
+        "spawn_x": 3507,
+        "spawn_y": 9705,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:phrin_shadow",
+        "spawn_x": 3508,
+        "spawn_y": 9725,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:riyl_shadow",
+        "spawn_x": 3511,
+        "spawn_y": 9714,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:phrin_shadow",
+        "spawn_x": 3512,
+        "spawn_y": 9721,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:asyn_shadow",
+        "spawn_x": 3513,
+        "spawn_y": 9667,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:asyn_shadow",
+        "spawn_x": 3514,
+        "spawn_y": 9679,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:asyn_shadow",
+        "spawn_x": 3514,
+        "spawn_y": 9685,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:riyl_shadow",
+        "spawn_x": 3515,
+        "spawn_y": 9706,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:asyn_shadow",
+        "spawn_x": 3516,
+        "spawn_y": 9675,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:riyl_shadow",
+        "spawn_x": 3517,
+        "spawn_y": 9714,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:asyn_shadow",
+        "spawn_x": 3518,
+        "spawn_y": 9667,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

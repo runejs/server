@@ -1,0 +1,93 @@
+[
+    {
+        "item": "rs:rock:7533",
+        "spawn_x": 2948,
+        "spawn_y": 9508,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:rock:7533",
+        "spawn_x": 2948,
+        "spawn_y": 9510,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:rock:7533",
+        "spawn_x": 2949,
+        "spawn_y": 9513,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:rock:7533",
+        "spawn_x": 2950,
+        "spawn_y": 9508,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:rock:7533",
+        "spawn_x": 2952,
+        "spawn_y": 9508,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:rock:7533",
+        "spawn_x": 2952,
+        "spawn_y": 9514,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:rock:7533",
+        "spawn_x": 2953,
+        "spawn_y": 9510,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:rock:7533",
+        "spawn_x": 2953,
+        "spawn_y": 9512,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:rock:7533",
+        "spawn_x": 2974,
+        "spawn_y": 9522,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:rock:7533",
+        "spawn_x": 2980,
+        "spawn_y": 9507,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:rock:7533",
+        "spawn_x": 2983,
+        "spawn_y": 9513,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:rock:7533",
+        "spawn_x": 2985,
+        "spawn_y": 9519,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:rock:7533",
+        "spawn_x": 2986,
+        "spawn_y": 9520,
+        "spawn_level": 1,
+        "respawn": 100
+    }
+]
