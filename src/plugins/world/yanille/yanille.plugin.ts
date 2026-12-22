@@ -10,6 +10,10 @@ import { climb, onObstacle } from '@plugins/skills/agility/obstacles';
  * Yanille's own ways, as Lost City 377 has them (quest_itwatchtower.rs2 and magic_guild.rs2): the Watchtower's ladders, the
  * climb in by its window, and the portals at the top of the Wizards' Guild. The ladders land where OSRS's do (the Shortest Path
  * data).
+ *
+ * The Watchtower's top floor is on the map twice: over Yanille, and in the north as Watchtower's end leaves it, where the
+ * teleport lands. The ladder down is the same from either, so it is the way out for those who teleport there; only those who
+ * have done the quest climb up to the second.
  */
 
 /** human_reachforladder: the tower's ladders have it going down as well. */
@@ -20,6 +24,9 @@ const LADDERS: Record<number, { way: string; to?: [x: number, y: number, level: 
     2796: { way: 'climb-up', to: [2549, 3112, 2] },
     2797: { way: 'climb-down', to: [2549, 3112, 1] },
 };
+/** The top floor as the quest's end leaves it. */
+const TOP_LADDER = 2796;
+const TOP_AFTER_QUEST = new Position(2933, 4712, 2);
 /** The ladder up from the ground, which the tower's guard keeps, and the quest that has him let a player by. */
 const GUARDED = 2833;
 const WATCHTOWER = 'rs:watchtower';
@@ -35,9 +42,14 @@ const climbLadder: objectInteractionActionHandler = async ({ player, object }) =
         return;
     }
     const { to } = LADDERS[object.objectId];
+    const done = !!findQuest(WATCHTOWER) && questStageReached(questProgressOf(player, WATCHTOWER), 'complete');
     const { x, y, level } = player.position;
     player.playAnimation(REACH);
     await player.delayManager.applyDelay(1);
+    if (object.objectId === TOP_LADDER && done) {
+        player.teleport(TOP_AFTER_QUEST.copy());
+        return;
+    }
     player.teleport(to ? new Position(...to) : new Position(x, y, level + 1));
 };
 

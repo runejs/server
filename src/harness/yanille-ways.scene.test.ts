@@ -1,5 +1,5 @@
 import * as config from '@engine/config/config-handler';
-import { canStandAt } from '@engine/world/map/standing';
+import { canStandAt, tileFlagsIn } from '@engine/world/map/standing';
 import { Position } from '@engine/world/position';
 import type { LandscapeObject } from '@runejs/filestore';
 import type { PlayerChannel } from './player';
@@ -42,6 +42,39 @@ describe("Yanille's ways", () => {
         }
         return null;
     };
+    /** Whether the ground, by its walls, can be walked from one tile to the other. */
+    const leadsTo = (from: [number, number], to: [number, number]): boolean => {
+        const { instance } = self();
+        // The wall flags of leaving a tile west, east, north and south, and of entering the next from there
+        const steps = [
+            [-1, 0, 0x80, 0x8],
+            [1, 0, 0x8, 0x80],
+            [0, 1, 0x2, 0x20],
+            [0, -1, 0x20, 0x2],
+        ];
+        const been = new Set<number>([from[0] * 10_000 + from[1]]);
+        const queue = [from];
+        for (let i = 0; i < queue.length && queue.length < 400_000; i++) {
+            const [x, y] = queue[i];
+            if (x === to[0] && y === to[1]) {
+                return true;
+            }
+            const here = tileFlagsIn(instance, x, y, 0);
+            for (const [dx, dy, leaving, entering] of steps) {
+                const key = (x + dx) * 10_000 + y + dy;
+                if (
+                    !been.has(key) &&
+                    !(here & leaving) &&
+                    !(tileFlagsIn(instance, x + dx, y + dy, 0) & entering) &&
+                    canStandAt(instance, new Position(x + dx, y + dy, 0))
+                ) {
+                    been.add(key);
+                    queue.push([x + dx, y + dy]);
+                }
+            }
+        }
+        return false;
+    };
     const told = async () => JSON.stringify([await player.interfaces(), (await player.look(0)).chat]);
 
     beforeAll(async () => {
@@ -79,6 +112,45 @@ describe("Yanille's ways", () => {
         expect(ladders).toHaveLength(4);
         expect(await thereAndBack(scene, time, ladders)).toEqual([]);
     }, 200_000);
+
+    it('has a way out on foot for a player who teleports to the Watchtower: down its ladders, out of the tower and on to town', async () => {
+        self().skills.setLevel('magic', 58);
+        self().inventory.add({ itemId: config.findItem('rs:watchtower_t_port')!.gameId, amount: 1 });
+        await player.openTab(3);
+        await time.advance(1);
+        await player.click('item:0', 'Break');
+        await time.advance(8);
+        const landing = where();
+        expect(landing).toEqual([2934, 4714, 2]);
+        const around: Area = { west: landing[0] - 6, east: landing[0] + 6, south: landing[1] - 6, north: landing[1] + 6 };
+        const [top] = placedIn(around, [2797]);
+        await use(top, 'climb-down', undefined, 12);
+        expect(self().position.level).toBe(1);
+        await use(placedIn(TOWN, [17122])[0], 'climb-down', undefined, 12);
+        expect(self().position.level).toBe(0);
+        // Out of the tower, walked in the client: it opens to the north, outside the town's wall
+        await player.walkTo(2553, 3118);
+        await time.advance(20);
+        expect(where()).toEqual([2553, 3118, 0]);
+        // And on from there, with every door left shut, round to Yanille's street and to East Ardougne's market
+        expect(leadsTo([2553, 3118], [2560, 3098])).toBe(true);
+        expect(leadsTo([2553, 3118], [2662, 3307])).toBe(true);
+    }, 60_000);
+
+    it('climbs to the tower the quest leaves once it is done, and down from there to Yanille', async () => {
+        const find = jest.spyOn(config, 'findQuest').mockImplementation(key => (key === 'rs:watchtower' ? ({ id: key } as never) : null));
+        self().quests.push({ questId: 'rs:watchtower', progress: 'complete', complete: true } as never);
+        try {
+            await use(placedIn(TOWN, [2796])[0], 'climb-up', [2549, 3112, 1]);
+            expect(where()).toEqual([2933, 4712, 2]);
+        } finally {
+            find.mockRestore();
+            self().quests = self().quests.filter(({ questId }) => questId !== 'rs:watchtower');
+        }
+        const [top] = placedIn({ west: 2926, east: 2940, south: 4704, north: 4720 }, [2797]);
+        await use(top, 'climb-down');
+        expect(where()).toEqual([2549, 3112, 1]);
+    });
 
     it('is kept from the tower by its guard once Watchtower is on the server and not begun', async () => {
         const find = jest.spyOn(config, 'findQuest').mockImplementation(key => (key === 'rs:watchtower' ? ({ id: key } as never) : null));

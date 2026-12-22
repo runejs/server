@@ -114,6 +114,7 @@ describe('teleport spells', () => {
 
     describe.each([
         ['Ardougne', ARDOUGNE, 'rs:plague_city', 'You must have completed Plague City to use this spell.', [2662, 3307]],
+        ['Watchtower', 389, 'rs:watchtower', 'You must have completed Watch Tower to use this spell.', [2934, 4714]],
         ['Trollheim', 492, 'rs:eadgars_ruse', "You must have completed Eadgar's Ruse to use this spell.", [2891, 3676]],
     ] as const)('%s Teleport, whose quest is not built', (_, button, quest, refusal, [x, y]) => {
         it('is open to the level and the runes while the server has no such quest', async () => {
@@ -153,17 +154,17 @@ describe('teleport spells', () => {
         });
     });
 
-    it.each([
-        ['Watchtower', 389, 'rs:watchtower', 'You must have completed Watch Tower to use this spell.'],
-        ['Ape Atoll', 569, 'rs:recipe_for_disaster_awowogei', 'You must have completed Recipe for Disaster to use this spell.'],
-    ])('keeps %s locked though its quest is not built, there being no way back from it on foot', async (_, button, quest, refusal) => {
-        expect(findQuest(quest)).toBeNull();
-        give(RUNES);
-        await cast(button);
-        expect(await chat()).toContain(refusal);
-        expect(stillHere()).toBe(true);
-        expect(held('rs:law_rune')).toBe(2);
-    });
+    it.each([['Ape Atoll', 569, 'rs:recipe_for_disaster_awowogei', 'You must have completed Recipe for Disaster to use this spell.']])(
+        'keeps %s locked though its quest is not built, there being no way back from it on foot',
+        async (_, button, quest, refusal) => {
+            expect(findQuest(quest)).toBeNull();
+            give(RUNES);
+            await cast(button);
+            expect(await chat()).toContain(refusal);
+            expect(stillHere()).toBe(true);
+            expect(held('rs:law_rune')).toBe(2);
+        },
+    );
 
     it('recharges the home teleport for half an hour', async () => {
         await cast(HOME, 30);
