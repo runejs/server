@@ -38,6 +38,9 @@ const ROPESWING_REACH = 10;
 /** The hand holds' middle pieces, which say which way a run of them goes. */
 const HANDHOLDS_MIDDLE = 3584;
 const BROKEN_PLANK = 3576;
+// UNVERIFIED (CW-9): how likely each obstacle is to fail (every keepsFooting below) is Lost City 377's, unsourced;
+// Lost City 289's chances differ (the rope swing 100/310 there, 225/285 here). OSRS has changed its own since, so only a
+// source of 2005-07 would settle it.
 /** Every fall in the arena: 5% of hitpoints, and 2. */
 const arenaFall = (player: Player): number => Math.floor((player.skills.getLevel('hitpoints') * 5) / 100) + 2;
 /** The arena's XP (377's stat_advance, in tenths there). */
