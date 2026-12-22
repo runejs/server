@@ -145,7 +145,7 @@ const main = async (): Promise<void> => {
         }
     }
 
-    const reach = new Reach(world, placed, landings([join('src', 'plugins'), dataPath('config')]));
+    const reach = new Reach(world, placed, landings(join('src', 'plugins'), dataPath('config')));
     const clicks: DeadClick[] = dead.map(({ placed: each, name, option, index, answer, later }) => ({
         kind: 'object',
         id: each.object.objectId,

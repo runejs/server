@@ -11,7 +11,7 @@ import { keepOutOfTheCatalogue, npcAnswer, objectAnswer, pinnedObjectIds } from 
 import { Places } from './places';
 import { type DeadClick, groupClicks, groupLaterForms, workOf } from './register';
 import { Scripts377 } from './scripts-377';
-import { tilesNamedIn } from './walk';
+import { landings, tilesNamedIn } from './walk';
 
 const withFiles = (files: Record<string, string>, use: (dir: string) => void): void => {
     const dir = mkdtempSync(join(tmpdir(), 'dead-clicks-'));
@@ -120,6 +120,23 @@ describe('where a click is', () => {
             { x: 3109, y: 3366, level: 2 },
             { x: 2515, y: 3164, level: 0 },
         ]);
+    });
+});
+
+describe('the landings', () => {
+    it("are the plugins' and the data's, not number pairs in NPC and item files, nor a test's", () => {
+        const files = {
+            'plugins/ship.ts': 'new Position(2834, 3335)',
+            'plugins/ship.test.ts': 'new Position(2000, 3000)',
+            'config/barrows.json': '{ "x": 3565, "y": 3288 }',
+            'config/npcs/imported/0-499.json': '{ "colours": [[2578, 3010]] }',
+        };
+        withFiles(files, dir => {
+            expect(landings(join(dir, 'plugins'), join(dir, 'config'))).toEqual([
+                { x: 2834, y: 3335, level: 0 },
+                { x: 3565, y: 3288, level: 0 },
+            ]);
+        });
     });
 });
 

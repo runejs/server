@@ -1,4 +1,5 @@
 import { readFileSync } from 'fs';
+import { relative } from 'path';
 import { findObject } from '@engine/config/config-handler';
 import type { Actor } from '@engine/world/actor/actor';
 import { Pathfinding } from '@engine/world/actor/pathfinding';
@@ -15,6 +16,8 @@ export interface PlacedObject {
 }
 
 const UNDERGROUND = 6400;
+/** The eight ways to step, diagonals too: some places are joined by one alone. */
+const STEPS = [-1, 0, 1].flatMap(dx => [-1, 0, 1].map(dy => [dx, dy])).filter(([dx, dy]) => dx !== 0 || dy !== 0);
 const keyOf = (x: number, y: number, level: number): number => (level * 16384 + x) * 16384 + y;
 
 /** Options that let a player through something, once they answer. */
@@ -44,11 +47,14 @@ export const tilesNamedIn = (text: string): Tile[] => {
     return tiles;
 };
 
-export const landings = (dirs: string[]): Tile[] =>
-    dirs
-        .flatMap(dir => [...filesUnder(dir, '.ts'), ...filesUnder(dir, '.json')])
-        .filter(file => !/\.test\.ts$/.test(file))
-        .flatMap(file => tilesNamedIn(readFileSync(file, 'utf8')));
+/** Data whose number pairs are colours, models and prices, not tiles, and spawns, which are where an NPC or item is. */
+const NOT_LANDINGS = /npc|item|shop|music|registry|widget|sound|sequence/;
+
+export const landings = (plugins: string, config: string): Tile[] =>
+    [
+        ...filesUnder(plugins, '.ts').filter(file => !/\.test\.ts$/.test(file)),
+        ...filesUnder(config, '.json').filter(file => !NOT_LANDINGS.test(relative(config, file))),
+    ].flatMap(file => tilesNamedIn(readFileSync(file, 'utf8')));
 
 /**
  * The tiles players can get to, by the engine's own collision map: on foot from every landing, through whatever lets
@@ -161,14 +167,10 @@ export class Reach {
         while (queue.length) {
             const { x, y, level } = queue.pop()!;
             const here = new Position(x, y, level);
-            for (const [dx, dy] of [
-                [1, 0],
-                [-1, 0],
-                [0, 1],
-                [0, -1],
-            ]) {
-                if (!this.reached.has(keyOf(x + dx, y + dy, level)) && pathfinding.canMoveTo(here, new Position(x + dx, y + dy, level))) {
-                    visit({ x: x + dx, y: y + dy, level });
+            for (const [dx, dy] of STEPS) {
+                const next = { x: x + dx, y: y + dy, level };
+                if (!this.has(next) && pathfinding.canStep(here, new Position(next.x, next.y, level))) {
+                    visit(next);
                 }
             }
         }
