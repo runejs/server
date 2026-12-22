@@ -21,6 +21,8 @@ const NEAR_PIPE_Y = 3431;
 const FAR_PIPE_Y = 3435;
 const PIPE_SQUEEZE = 749;
 
+// UNVERIFIED (NS-5): straight through a pair and one player at a time is 2009scape's, moved as OSRS's recorded Barbarian
+// pipe; Lost City goes sideways into the other pipe. A 2005-07 video of a Gnome lap would settle it.
 /** A pipe one player at a time squeezes through: busy until the world's tick in the map, per instance. */
 const busyUntil = new Map<string, number>();
 const inUse = (player: Player, what: string, ticks: number): boolean => {

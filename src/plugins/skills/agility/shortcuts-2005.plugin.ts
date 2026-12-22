@@ -278,6 +278,39 @@ const brimhavenStones = ({ player }: ObjectInteractionAction) => {
     });
 };
 
+/**
+ * The stepping stones between Draynor Manor and the Champions' Guild (31, 3 XP), as recorded westbound (r237 #4001
+ * t3807-3813): two leaps (769), three tiles and then two, three ticks apart, and the second line and the XP three
+ * ticks after the second.
+ */
+// UNVERIFIED (CW-1): eastbound is not recorded and mirrors westbound, and the fall the OSRS wiki has (1 XP) is left out,
+// its rate and look unknown. A recording of either would settle it.
+const CHAMPIONS_STONES = { west: 3149, east: 3154, y: 3363 };
+const championsStones = async ({ player, position }: ObjectInteractionAction) => {
+    if (!hasAgility(player, 31)) {
+        return;
+    }
+    const { west, east, y } = CHAMPIONS_STONES;
+    const way = player.position.x > position.x ? -1 : 1;
+    if (!(await walkUpTo(player, new Position(way < 0 ? east : west, y, 0)))) {
+        return;
+    }
+    return onObstacle(player, async () => {
+        const leap = (tiles: number) => {
+            player.playAnimation({ id: Seq.STONE_LEAP, delay: 19 });
+            player.playSound(ShortcutSound.JUMP, 1, 59);
+            player.exactMove(new Position(player.position.x + tiles * way, y, 0), 59, directionOf(way, 0), false, 47);
+        };
+        player.sendMessage('You attempt to balance on the stepping stone.');
+        leap(3);
+        await pDelay(2);
+        leap(2);
+        await pDelay(2);
+        player.sendMessage('You manage to make it to the other side of the river.');
+        player.skills.addExp('agility', 3);
+    });
+};
+
 /** East Ardougne's log (33): two tiles a tick in the log-balance gait, four XP three ticks after. */
 const ardougneLog = ({ player, position }: ObjectInteractionAction) => {
     if (!hasAgility(player, 33)) {
@@ -440,6 +473,7 @@ export default {
         hook(['rs:object/5099'], 'squeeze-through', brimhavenPipe),
         hook(['rs:object/3803', 'rs:object/3804'], 'climb', veryEasyRocks),
         hook(['rs:object/5110'], 'jump-from', brimhavenStones),
+        hook(['rs:object/9315'], 'jump-onto', championsStones, false),
         hook(['rs:object/9328', 'rs:object/9329', 'rs:object/9330'], 'walk-across', ardougneLog),
         hook(['rs:object/9319'], 'climb-up', chain(true)),
         hook(['rs:object/9320'], 'climb-down', chain(false)),

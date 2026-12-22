@@ -31,6 +31,8 @@ import {
  * who finished Alfred Grimhand's Barcrawl through; to anyone else the guard speaks, if one stands near.
  */
 
+// UNVERIFIED (NS-6): how likely each obstacle is to fail (every keepsFooting below) is 2004scape's and Lost City's, which
+// Lost City marks "todo: actual rates". Which can fail is sourced. Jagex's rates, or enough recorded laps, would settle it.
 const COURSE = 'barbarian_outpost';
 const GUARD = 'rs:barbarian_guard:384';
 const GUARD_REACH = 5;

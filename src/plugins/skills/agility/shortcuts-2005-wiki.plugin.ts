@@ -3,19 +3,7 @@ import type { ObjectInteractionAction } from '@engine/action/pipe/object-interac
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { keepsFooting, onObstacle, pDelay, walkOverTo } from './obstacles';
-import {
-    Seq,
-    balanceLog,
-    directionOf,
-    hasAgility,
-    hopStones,
-    hurt,
-    jumpOver,
-    scramble,
-    squeezeCrevice,
-    squeezePipe,
-    towards,
-} from './shortcut-moves';
+import { Seq, balanceLog, directionOf, hasAgility, hurt, jumpOver, scramble, squeezeCrevice, squeezePipe, towards } from './shortcut-moves';
 
 /**
  * UNRECORDED: the agility shortcuts of 2005 and 2006 nobody was recorded using. Where the 2006 map has them, on the 435
@@ -28,7 +16,6 @@ import {
 type Move =
     | { kind: 'scramble'; ticks: number }
     | { kind: 'crevice' }
-    | { kind: 'stones' }
     | { kind: 'log' }
     | { kind: 'jump' }
     | { kind: 'pipe'; squeezes: number[] }
@@ -53,10 +40,14 @@ interface Crossing {
     quest?: { id: string; stage: 'complete' | 'started' };
 }
 
-/** Taverley's floor hurts on a slip, by how much no source says: the Trollheim scrambles' hurt stands in. */
+// UNVERIFIED (CW-2): the slip and its rate are sourced, the hurt is not: it is the Trollheim scrambles' 1 to 4. A recording
+// or video of a slip on Taverley's floor would settle it.
 const STAND_IN_HURT: [number, number] = [1, 4];
 const TROLLHEIM_SLIP = { low: 170, high: 253, xp: 0 };
 
+// UNVERIFIED (CW-1): how every shortcut below moves the player, with its sounds and timing, is a recorded shortcut's most
+// like it (Zanaris' walls: 2009scape's animation, our timing), and the quests asked for are unsourced. The levels are
+// Jagex's of October 2006. A recording of any of them in use would settle it.
 const SHORTCUTS: Record<string, Crossing[]> = {
     // Trollheim's cliffside scrambles (troll_mountain_climbrock_2/3/4, trollheim_wildy_climb_rocks)
     'rs:object/9304': [
@@ -202,25 +193,6 @@ const SHORTCUTS: Record<string, Crossing[]> = {
             level: 42,
             xp: 0,
             move: { kind: 'crevice' },
-        },
-    ],
-    // The stepping stones from Draynor Manor to the Champions' Guild (lumbridge_sc_stepstone): four stones then
-    'rs:object/9315': [
-        {
-            name: "Champions' Guild",
-            at: [
-                [3150, 3363],
-                [3151, 3363],
-                [3152, 3363],
-                [3153, 3363],
-            ],
-            ends: [
-                [3149, 3363],
-                [3154, 3363],
-            ],
-            level: 31,
-            xp: 3,
-            move: { kind: 'stones' },
         },
     ],
     // The log over the river north of the Sinclair Mansion (slayer_river_sc_logbalance_1/3)
@@ -391,10 +363,6 @@ const travel = async (player: Player, crossing: Crossing, from: Position, to: Po
             return scramble(player, to, move.ticks);
         case 'crevice':
             return squeezeCrevice(player, dx, dy, tiles);
-        case 'stones': {
-            const path = Array.from({ length: tiles }, (_, step) => new Position(from.x + (step + 1) * dx, from.y + (step + 1) * dy, 0));
-            return hopStones(player, path);
-        }
         case 'log':
             return balanceLog(player, to.x - from.x, to.y - from.y);
         case 'jump':
@@ -417,12 +385,11 @@ const cross = ({ player, position }: ObjectInteractionAction, crossings: Crossin
     // The end the player is nearer is where they set off from
     const fromFirst = player.position.distanceBetween(first) <= player.position.distanceBetween(second);
     const [from, to] = fromFirst ? [first, second] : [second, first];
+    // Nothing is said on either refusal: no source has the game's words
     if (crossing.oneWay && !fromFirst) {
-        player.sendMessage('The rocks are too steep to climb from here.');
         return;
     }
     if (!questAllows(player, crossing.quest)) {
-        player.sendMessage("You can't use this shortcut yet.");
         return;
     }
     if (!hasAgility(player, !fromFirst && crossing.levelBack !== undefined ? crossing.levelBack : crossing.level)) {

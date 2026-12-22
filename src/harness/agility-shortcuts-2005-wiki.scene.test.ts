@@ -46,11 +46,31 @@ describe('the unrecorded 2005 and 2006 agility shortcuts', () => {
         expect(await user.shortcut([2915, 3672], 9327, [2916, 3672], 'Climb', [2918, 3672])).toBe(0);
     });
 
-    it('will not climb the last of them back up out of the Wilderness', async () => {
+    it('will not climb the last of them back up out of the Wilderness, and says nothing', async () => {
         await user.put([2950, 3681]);
+        user.seen.messages.length = 0;
         await user.use(9327, [2949, 3680], 'Climb');
         await advance(8);
         expect(user.where()).toBe('2950,3681,0');
+        expect(user.seen.messages).toEqual([]);
+    });
+
+    it('says nothing where the quest is not done', async () => {
+        const quests = user.self().quests;
+        const regicide = quests.find(quest => quest.questId === 'rs:regicide');
+        const progress = regicide?.progress;
+        if (regicide) {
+            regicide.progress = 0;
+        }
+        await user.put([2346, 3300]);
+        user.seen.messages.length = 0;
+        await user.use(9296, [2346, 3299], 'Climb');
+        await advance(8);
+        expect(user.where()).toBe('2346,3300,0');
+        expect(user.seen.messages).toEqual([]);
+        if (regicide) {
+            regicide.progress = progress!;
+        }
     });
 
     it("climbs out of Al Kharid's mining pit", async () => {
@@ -59,10 +79,6 @@ describe('the unrecorded 2005 and 2006 agility shortcuts', () => {
 
     it("squeezes through the Dwarven Mine's narrow crevice", async () => {
         expect(await user.shortcut([3028, 9806], 9325, [3029, 9806], 'Squeeze-through', [3035, 9806])).toBe(0);
-    });
-
-    it("crosses the stepping stones to the Champions' Guild", async () => {
-        expect(await user.shortcut([3154, 3363], 9315, [3153, 3363], 'Jump-onto', [3149, 3363])).toBeCloseTo(3);
     });
 
     it('walks the log into the Fremennik Province', async () => {

@@ -28,6 +28,8 @@ import {
  * Each obstacle answers the tick the player arrives (ARRIVE-TIMING: +0).
  */
 
+// UNVERIFIED (NS-6): how likely each obstacle is to fail (every keepsFooting below) is 2004scape's and Lost City's, which
+// Lost City marks "todo: actual rates". Which can fail is sourced. Jagex's rates, or enough recorded laps, would settle it.
 const COURSE = 'wilderness';
 /** The ridge's south door and the course's double gates, and the leaves they swing to (2004Scape's next_loc_stage). */
 const SOUTH_DOOR_LEAF = 1541;
