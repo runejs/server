@@ -7,7 +7,13 @@
     },
     "files": {
         "ignoreUnknown": false,
-        "ignore": ["mods/*/imported.json", "mods/*/config/*/imported.json", "mods/*/cache/**", "src/tools/dead-clicks/known-dead.json"]
+        "ignore": [
+            "mods/*/imported.json",
+            "mods/*/config/*/imported.json",
+            "mods/*/cache/**",
+            "src/tools/dead-clicks/known-dead.json",
+            "src/tools/hollow-monsters/known-hollow.json"
+        ]
     },
     "formatter": {
         "enabled": true,
