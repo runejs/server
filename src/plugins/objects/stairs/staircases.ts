@@ -24,8 +24,8 @@ export interface Staircase {
 }
 
 export const STAIRCASE_IDS = [
-    1722, 1723, 1725, 1726, 1738, 1739, 1733, 1734, 1740, 2316, 2616, 2617, 9470, 9471, 9582, 9584, 11498, 11499, 11511, 11724, 11725,
-    11729, 11731, 11732, 11733, 11734, 11735, 11736, 11737, 16173,
+    1722, 1723, 1725, 1726, 1738, 1739, 1733, 1734, 1740, 2316, 2616, 2617, 7056, 7057, 9470, 9471, 9582, 9584, 11498, 11499, 11511, 12536,
+    12537, 12538, 11724, 11725, 11729, 11731, 11732, 11733, 11734, 11735, 11736, 11737, 16173,
 ];
 
 /**
@@ -242,7 +242,9 @@ export const STAIRCASES: Staircase[] = [
     { id: 9470, at: [2965, 3215, 0], to: [2968, 3215, 1], where: 'Rimmington' },
     { id: 9471, at: [2966, 3215, 1], to: [2964, 3215, 0], where: 'Rimmington' },
     // Down into the cellars and dungeons whose ways up (1734) are above: OSRS's landings (the Shortest Path data), and Lost City
-    // 377's for the town dungeon of Yanille (stairs.rs2). Varrock's holds the player a tick more than others (cap102)
+    // 377's for the town dungeon of Yanille (stairs.rs2). Varrock's is OSRS's as recorded (cap102)
+    // UNVERIFIED (CW-29): Varrock's holds the player a tick more than others do, as recorded, but only the once. A second
+    // recording of it would settle it
     { id: 1733, at: [3187, 3433, 0], by: { dx: 4, dy: 6400, dlevel: 0 }, pause: 1, where: 'Varrock West Bank' },
     { id: 1733, at: [2724, 3374, 0], to: [2727, 9774, 0], where: "Legends' Guild" },
     { id: 1733, at: [2603, 3078, 0], to: [2601, 9478, 0], where: 'Yanille, to the town dungeon' },
@@ -250,4 +252,11 @@ export const STAIRCASES: Staircase[] = [
     { id: 1733, at: [3044, 3924, 0], to: [3044, 10322, 0], where: 'Wilderness' },
     { id: 1733, at: [3058, 3376, 0], by: { dx: -3, dy: 6400, dlevel: 0 }, where: 'Falador, to the Dwarven Mine' },
     { id: 16173, at: [3059, 9776, 0], by: { dx: 3, dy: -6400, dlevel: 0 }, where: 'Dwarven Mine' },
+    // The Wizards' Tower's, a tick after the player gets there, as recorded (cap1693 t4270 and t4405)
+    { id: 12536, at: [3103, 3159, 0], to: [3104, 3161, 1], where: "Wizards' Tower - level 0" },
+    { id: 12537, at: [3103, 3159, 1], to: [3104, 3161, 2], down: [3104, 3161, 0], where: "Wizards' Tower - level 1" },
+    { id: 12538, at: [3104, 3160, 2], to: [3104, 3161, 1], where: "Wizards' Tower - level 2" },
+    // OSRS's landings (the Shortest Path data)
+    { id: 7057, at: [3090, 3251, 0], to: [3093, 3251, 1], where: 'Draynor Village' },
+    { id: 7056, at: [3091, 3251, 1], to: [3089, 3251, 0], where: 'Draynor Village' },
 ];
