@@ -668,8 +668,7 @@
                 "placeholder": "rs:unnamed_1685"
             }
         ],
-        "amounts": ["X", 10, 5, 1],
-        "ticks": 3
+        "amounts": ["X", 10, 5, 1]
     },
     "studded": [
         {
@@ -704,7 +703,6 @@
             "step": 11
         },
         "amounts": ["X", 10, 5, 1],
-        "ticks": 3,
         "items": [
             {
                 "mould": "rs:holy_mould",

@@ -1,4 +1,5 @@
 import type { Npc } from '@engine/world/actor/npc';
+import { Position } from '@engine/world/position';
 import type { Observation } from './clock';
 import type { EntityView, PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -311,10 +312,11 @@ describe('dying to a scorpion', () => {
     beforeAll(async () => {
         scene = await Scene.create({ seed: SEED });
         scene.placePlayer({ at: START, skills: { hitpoints: 1 } });
-        await scene.spawnNpc('rs:scorpion', SCORPION_TILE);
         const begun = await scene.begin();
         player = begun.player;
         time = begun.time;
+        // Only now: it strikes in the first tick it sees the player, and could have killed them before the login was over
+        await scene.world.spawnNpc('rs:scorpion', new Position(SCORPION_TILE.x, SCORPION_TILE.y, 0), 'SOUTH');
         died = (await time.until({ observation: 'self.animation', where: { id: DEATH }, maxTicks: 60 })).observations;
         await time.advance(8);
     }, 180_000);

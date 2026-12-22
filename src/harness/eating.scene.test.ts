@@ -28,12 +28,13 @@ describe('foods once uneatable', () => {
     /** Eats one from a full plate at this many hitpoints, and gives what was said and how many came back. */
     const eat = async (key: string, hitpoints = 20): Promise<{ said: string[]; healed: number }> => {
         await kitchen.carry(key);
+        // Not over the tick a point comes back by itself, once every hundred from the login
+        while ((kitchen.cook.tickQueue.currentTick + 4) % REGENERATES_EVERY < 8) {
+            await kitchen.wait(1);
+        }
         set('hitpoints', hitpoints);
-        const hundreds = () => Math.floor(kitchen.cook.tickQueue.currentTick / REGENERATES_EVERY);
-        const before = hundreds();
         const said = await kitchen.choose(key, 'Eat');
-        const regenerated = hitpoints < OWN ? hundreds() - before : 0;
-        return { said, healed: level('hitpoints') - hitpoints - regenerated };
+        return { said, healed: level('hitpoints') - hitpoints };
     };
 
     beforeAll(async () => {

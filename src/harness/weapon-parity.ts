@@ -49,7 +49,8 @@ export const weaponCases: Array<[string, WeaponCase]> = [
     ['dragon 2h sword', { weapon: 7158, tab: 82, animation: 407, speed: 7, sound: 2503 }],
     ['rune halberd', { weapon: 3202, tab: 84, animation: 428, speed: 7, sound: 2562 }],
     ['rune pickaxe', { weapon: 1275, tab: 83, animation: 401, speed: 5, sound: 2498 }],
-    ['leaf-bladed spear', { weapon: 4158, tab: 87, animation: 2080, speed: 5, sound: 2562 }],
+    // Recorded (OSRS 90, 26 stabs); 2080 is the Barrows spear's
+    ['leaf-bladed spear', { weapon: 4158, tab: 87, animation: 428, speed: 5, sound: 2562 }],
     ['rune spear', { weapon: 1247, tab: 87, animation: 428, speed: 6, sound: 2562 }],
     ['dragon spear', { weapon: 1249, tab: 87, animation: 381, speed: 6, sound: 2562 }],
     ['rune claws', { weapon: 3101, tab: 78, animation: 393, speed: 4, sound: 2548 }],

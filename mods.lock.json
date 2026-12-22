@@ -3,7 +3,7 @@
         "gwd": {
             "git": "https://github.com/Promises/runejs-godwars-dungeon-plugin.git",
             "ref": "main",
-            "commit": "142f4a620e2221854374469dd436571e5d189b9d"
+            "commit": "e16cbe96dafe435a976e3db1e3d1acd7fb63b8f7"
         }
     }
 }
