@@ -1,11 +1,14 @@
 import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
 import { createCombatActor } from './_testing';
-import { startCombat } from './combat-loop';
-import { combatStateOf } from './combat-state';
+import { onFightStart, startCombat } from './combat-loop';
+import { combatStateOf, underAttackBy } from './combat-state';
 import type { AttackStrategy } from './strategy';
 
-jest.mock('@engine/config/config-handler', () => ({ findItem: jest.fn(), findNpc: jest.fn() }));
+jest.mock('@engine/config/config-handler', () => ({
+    findItem: jest.fn(),
+    findNpc: (key: string) => (key === 'rs:death_spawn' ? { combat: { unnoticed: true } } : undefined),
+}));
 
 describe('the combat loop', () => {
     let attacker: ReturnType<typeof createCombatActor>;
@@ -21,6 +24,29 @@ describe('the combat loop', () => {
             perform: jest.fn(),
             ended: jest.fn(),
         };
+    });
+
+    it('should tell content as a fight is set out on, before a swing', () => {
+        const told = jest.fn();
+        onFightStart('test', told);
+
+        startCombat(attacker.actor, target.actor, strategy);
+        onFightStart('test', () => undefined);
+
+        expect(told).toHaveBeenCalledWith(attacker.actor, target.actor);
+        expect(strategy.perform).not.toHaveBeenCalled();
+    });
+
+    it.each([
+        ['rs:goblin', 1],
+        ['rs:death_spawn', 0],
+    ])('should count %s against its target as %i attackers', async (key, attackers) => {
+        const monster = createCombatActor('npc', key);
+        startCombat(monster.actor, attacker.actor, strategy);
+        await monster.advance(1);
+
+        expect(strategy.perform).toHaveBeenCalledTimes(1);
+        expect(underAttackBy(attacker.actor)).toHaveLength(attackers);
     });
 
     describe('against a player watching a cutscene', () => {

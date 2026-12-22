@@ -5502,7 +5502,8 @@
                 "attack": 341,
                 "defend": 343,
                 "death": 342
-            }
+            },
+            "regeneration_ticks": 5
         },
         "drop_table": [
             {
@@ -5833,7 +5834,8 @@
                 "attack": 341,
                 "defend": 343,
                 "death": 342
-            }
+            },
+            "regeneration_ticks": 5
         },
         "drop_table": [
             {
@@ -6164,7 +6166,8 @@
                 "attack": 341,
                 "defend": 343,
                 "death": 342
-            }
+            },
+            "regeneration_ticks": 5
         },
         "drop_table": [
             {
@@ -6495,7 +6498,8 @@
                 "attack": 341,
                 "defend": 343,
                 "death": 342
-            }
+            },
+            "regeneration_ticks": 5
         },
         "drop_table": [
             {
@@ -6813,6 +6817,7 @@
                     "type": "magic",
                     "attack_type": "magic",
                     "animation": 1507,
+                    "sound": 272,
                     "attack_range": 8,
                     "projectile": {
                         "launch": 334,
@@ -6830,6 +6835,7 @@
                     },
                     "impact": 336,
                     "impact_height": 320,
+                    "impact_sound": 273,
                     "weight": 1,
                     "max_hit": 8
                 }
@@ -7159,6 +7165,7 @@
                     "type": "magic",
                     "attack_type": "magic",
                     "animation": 1507,
+                    "sound": 272,
                     "attack_range": 8,
                     "projectile": {
                         "launch": 334,
@@ -7176,6 +7183,7 @@
                     },
                     "impact": 336,
                     "impact_height": 320,
+                    "impact_sound": 273,
                     "weight": 1,
                     "max_hit": 8
                 }
@@ -7505,6 +7513,7 @@
                     "type": "magic",
                     "attack_type": "magic",
                     "animation": 1507,
+                    "sound": 272,
                     "attack_range": 8,
                     "projectile": {
                         "launch": 334,
@@ -7522,6 +7531,7 @@
                     },
                     "impact": 336,
                     "impact_height": 320,
+                    "impact_sound": 273,
                     "weight": 1,
                     "max_hit": 8
                 }
@@ -7851,6 +7861,7 @@
                     "type": "magic",
                     "attack_type": "magic",
                     "animation": 1507,
+                    "sound": 272,
                     "attack_range": 8,
                     "projectile": {
                         "launch": 334,
@@ -7868,6 +7879,7 @@
                     },
                     "impact": 336,
                     "impact_height": 320,
+                    "impact_sound": 273,
                     "weight": 1,
                     "max_hit": 8
                 }
@@ -8203,12 +8215,13 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 588,
                 "defend": 590,
                 "death": 589
-            }
+            },
+            "regeneration_ticks": 5
         },
         "drop_table": [
             {
@@ -9213,12 +9226,13 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 588,
                 "defend": 590,
                 "death": 589
-            }
+            },
+            "regeneration_ticks": 5
         },
         "drop_table": [
             {
@@ -10776,7 +10790,8 @@
                 "attack": 283,
                 "defend": 286,
                 "death": 285
-            }
+            },
+            "regeneration_ticks": 5
         },
         "drop_table": [
             {
@@ -11823,7 +11838,11 @@
             ],
             "aggressive": true,
             "aggression_radius": 1,
-            "ignores_single_way": true
+            "demon": true,
+            "ignores_single_way": true,
+            "unnoticed": true,
+            "ignores_protection_prayers": true,
+            "loses_interest_beyond": 7
         },
         "drop_table": [],
         "drop_source": "OSRS wiki \"Death spawn\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 46; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Fiendish ashes"
@@ -28166,7 +28185,8 @@
                 "attack": 1577,
                 "defend": 1580,
                 "death": 1578
-            }
+            },
+            "regeneration_ticks": 5
         },
         "drop_table": [
             {

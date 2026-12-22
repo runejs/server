@@ -139,6 +139,7 @@ const IMPACT_HEIGHT = 124;
  * An NPC's spell, the one its config names: the cast graphic over it, the projectile, and the hit queued
  * for the flight with the impact on the target, or the splash and no splat when the roll fails. A curse or a
  * binding takes at once on a successful roll, and is not cast at all while the target is still under one.
+ * Whether it lands or not, the target blocks as it comes in (recorded of Ahrim, his curses too).
  */
 const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Promise<void> => {
     const spell = attack.spell ? spellByKey(attack.spell) : undefined;
@@ -172,6 +173,7 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
                 hit.splat = false;
             }
             queueHit(target, hit);
+            showBlock(target, landing);
         }
         return;
     }
@@ -208,6 +210,7 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
         }
     }
     queueHit(target, hit);
+    showBlock(target, landingCycles);
 };
 
 /**
@@ -277,7 +280,11 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
 
         pursuit: 'direct',
 
-        holds: (_attacker: Actor, target: Actor): boolean => {
+        holds: (attacker: Actor, target: Actor): boolean => {
+            const interest = details?.combat?.losesInterestBeyond;
+            if (interest !== undefined && distanceToFootprint(target, attacker) > interest) {
+                return false;
+            }
             // The target has led the NPC too far from home: it lets go and goes back to what it was doing, asked
             // every tick whether it can get at the target or not, so one held off behind a fence gives up too. One
             // that shoots keeps a target as far as its max range and its attack range together, as the game does.

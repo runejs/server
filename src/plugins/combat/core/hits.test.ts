@@ -1,15 +1,36 @@
 import { DamageType } from '@engine/world/actor/update-flags';
 import { flushPromises, playTick } from '@engine/world/actor/utils/_testing';
 import { createCombatActor } from './_testing';
-import { combatStateOf, hitpointsOf } from './combat-state';
+import { combatStateOf, hitpointsOf, inCombat } from './combat-state';
 import { type PendingHit, land, queueHit, showBlock } from './hits';
 
 jest.mock('@engine/config/config-handler', () => ({
     findItem: jest.fn(),
     findNpc: jest.fn((key: string) =>
-        key === 'rs:goblin' ? { combatAnimations: { defend: 312, death: 313 }, combat: { deathTicks: 3 } } : undefined,
+        key === 'rs:goblin'
+            ? { combatAnimations: { defend: 312, death: 313 }, combat: { deathTicks: 3 } }
+            : key === 'rs:death_spawn'
+              ? { combat: { unnoticed: true } }
+              : undefined,
     ),
 }));
+
+describe('a blow of an NPC whose blows put nobody in combat', () => {
+    it.each([
+        ['rs:goblin', true],
+        ['rs:death_spawn', false],
+    ])('%s: in combat %s, hurt and credited either way', async (key, fighting) => {
+        const player = createCombatActor('player');
+        const monster = createCombatActor('npc', key);
+        player.actor.skills.setLevel('hitpoints', 5);
+        await land(player.actor, { source: monster.actor, damage: 2, kind: 'hit', combatType: 'melee', attackType: 'slash', delay: 0 });
+
+        expect(hitpointsOf(player.actor)).toBe(3);
+        expect(combatStateOf(player.actor).damageLog.get(monster.actor)).toBe(2);
+        expect(inCombat(player.actor)).toBe(fighting);
+        expect(combatStateOf(player.actor).attackers.has(monster.actor)).toBe(fighting);
+    });
+});
 
 describe('a hit on a goblin', () => {
     let goblin: ReturnType<typeof createCombatActor>;

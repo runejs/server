@@ -1622,7 +1622,8 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "regeneration_ticks": 10
         },
         "drop_table": [
             {
@@ -2153,7 +2154,8 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "regeneration_ticks": 10
         },
         "drop_table": [
             {
@@ -2684,7 +2686,8 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "regeneration_ticks": 10
         },
         "drop_table": [
             {
@@ -3215,7 +3218,8 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "regeneration_ticks": 10
         },
         "drop_table": [
             {

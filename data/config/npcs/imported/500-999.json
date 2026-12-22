@@ -3101,7 +3101,8 @@
                 "attack": 397,
                 "defend": 399,
                 "death": 398
-            }
+            },
+            "experience_share": 0.25
         },
         "drop_table": [],
         "drop_source": "OSRS wiki \"Chronozon\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 170; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Vile ashes, Looting bag; left out, no item id on the wiki to match by: Crest part (Johnathon)"

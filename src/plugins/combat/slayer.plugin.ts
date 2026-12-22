@@ -18,6 +18,7 @@ import type { Position } from '@engine/world/position';
 import { takeOne } from '@plugins/items/take-one';
 import table from '../../../data/config/slayer.json';
 import { setAttackRule } from './core/attack-rules';
+import { onFightStart, startCombat } from './core/combat-loop';
 import { combatStateOf, hitpointsOf, isDying, setHitpoints } from './core/combat-state';
 import { die } from './core/death';
 import { baseLevelOf, drainCurrentStat, setStat } from './core/effects';
@@ -29,7 +30,9 @@ import { poison } from './core/poison';
 import { fireProjectile, flightDistance } from './core/projectiles';
 import { distanceToFootprint } from './core/reach';
 import { npcSoundsOf, playFightSound } from './core/sounds';
+import { setCastRule } from './core/spells';
 import { freeTileAround } from './core/squares';
+import { npcStrategy } from './core/strategies/npc';
 import { turnOn } from './core/turn-on';
 import { protectsFrom } from './prayer/prayers';
 
@@ -62,6 +65,18 @@ setAttackRule('slayer', (player, target) => {
 const keysOf = (family: string): string[] => Object.keys(levels).filter(key => key === family || key.startsWith(`${family}:`));
 
 const wears = (player: Player, item: string): boolean => player.equipment.items.some(worn => worn?.itemId === findItem(item)?.gameId);
+
+/**
+ * Magic Dart takes Slayer 55 as well as Magic 50 (the RuneScape wiki of November 2007; the client's own spell button
+ * asks for both), which wielding its staff asks for too: this is for a Slayer level that has fallen since.
+ * UNVERIFIED (SV-3): the line, worded as the one for Magic. A film or recording of the refusal would settle it.
+ */
+const DART_SLAYER_LEVEL = 55;
+setCastRule('magic-dart', (player, spell) =>
+    spell.key === 'rs:magic_dart' && player.skills.slayer.level < DART_SLAYER_LEVEL
+        ? ['Your Slayer level is not high enough for this spell.']
+        : undefined,
+);
 
 /**
  * A dust devil at a player without a face mask (the OSRS wiki's numbers; no 2006 source gives any): every blow hits 16,
@@ -174,11 +189,13 @@ const slimePoisons: combatHitActionHandler = ({ source, target }) => {
  * fighting, too); the item used on it at that many hitpoints or fewer finishes it, and used earlier the player is told
  * so. Using it shows the same either way, and salt and icy water are used up either way.
  * - Gargoyle, the rock hammer at 8 or fewer: recorded (research: 68 smashes at 1 to 8 hitpoints, none at 9 or 10; as
- *   OSRS's gargoyle page and LC's gargoyle.rs2:8, against the 2007 wiki's 10). "The gargoyle cracks apart." is
- *   recorded (OSRS, 499 times); the line too early is 2009scape's and LC's. The player pounds (401) with
- *   warhammer_crush (2567); the crack turns it into the broken gargoyle (1611), which dies with its own gargoyle_boom
- *   (1520, on the broken model's skeleton, not the whole gargoyle's) and is gone two ticks on (recorded; LC's 5): its
- *   config's death_ticks.
+ *   OSRS's gargoyle page and LC's gargoyle.rs2:8, against the 2007 wiki's 10). Recorded: the player pounds (401),
+ *   without a sound (none in 642 smashes; LC has warhammer_crush), a tick later "The gargoyle cracks apart.", and a tick
+ *   after that it turns into the broken gargoyle (1611), which dies with its own gargoyle_boom (1520, on the broken
+ *   model's skeleton, not the whole gargoyle's) and is gone two ticks on (LC's 5): its config's death_ticks. The line too
+ *   early was read in a film of 15 October 2006 (YouTube, 56Ruo2OXAy0).
+ *   UNVERIFIED (SV-1): the two ticks are of smashes OSRS made by itself. A recording of a hammer used by hand would
+ *   settle them.
  * - Rockslug, a bag of salt at 4 or fewer: the player sprinkles (1574) with the salt over them (327, at 92) and
  *   sprinkle_salt (2719).
  * - Zygomites, fungicide: the line and zygo_spray (1967), and the death a tick after (recorded three times on OSRS's
@@ -186,8 +203,8 @@ const slimePoisons: combatHitActionHandler = ({ source, target }) => {
  * - Lizards, the ice cooler at 4 or fewer: recorded whole (OSRS 1788): the player throws (2779) with slayer_throwbucket
  *   (2716), the water splashes on the lizard (456), and it dies three ticks on.
  *
- * UNVERIFIED (CB-5): the line for an item used too early is Lost City's and 2009scape's, with no source named. A
- * 2005-07 video would settle it.
+ * UNVERIFIED (CB-5): the salt's and the icy water's lines for a use too early are Lost City's and 2009scape's, with no
+ * source named. A 2005-07 video would settle them.
  */
 interface Finisher {
     // What it is finished with: one of these, a spray going down one charge a use to the last, which is empty
@@ -197,14 +214,15 @@ interface Finisher {
     tooEarly: string;
     finished: string;
     playerAnimation: number;
-    sound: number;
+    sound?: number;
     playerGraphic?: { id: number; height: number };
     npcGraphic?: { id: number; height: number; delay: number };
     // What it turns into as it dies
     broken?: string;
     // Spared, it stops fighting
     standsDown?: boolean;
-    // Ticks from the line to its death
+    // Ticks from the use to the line, and to its death
+    says?: number;
     dies?: number;
 }
 /** Fungicide spray by what is left in it, full to empty. */
@@ -220,8 +238,9 @@ const FINISHERS: [string[], Finisher][] = [
             tooEarly: "The gargoyle isn't weak enough to be harmed by the hammer.",
             finished: 'The gargoyle cracks apart.',
             playerAnimation: 401,
-            sound: 2567,
             broken: 'rs:gargoyle:1611',
+            says: 1,
+            dies: 2,
         },
     ],
     [
@@ -269,7 +288,8 @@ const FINISHERS: [string[], Finisher][] = [
     ],
 ];
 const finisherOf = (npc: Npc): Finisher | undefined => FINISHERS.find(([keys]) => keys.includes(npc.key))?.[1];
-// Those an item has finished, which then may die
+// Those an item has been used on to finish them, and of them those whose time has come, which then may die
+const finishing = new WeakSet<Npc>();
 const finished = new WeakSet<Npc>();
 export const standsAtAHitpoint: npcDefeatActionHandler = ({ npc, spare }) => {
     if (finished.has(npc)) {
@@ -281,6 +301,15 @@ export const standsAtAHitpoint: npcDefeatActionHandler = ({ npc, spare }) => {
         combatStateOf(npc).target = null;
     }
 };
+/** Does it these ticks from now, unless the NPC has left the world by then; at once without any. */
+const after = (npc: Npc, ticks: number | undefined, act: () => void): void => {
+    if (!ticks) {
+        act();
+        return;
+    }
+    npc.tickQueue.requestTicks({ ticks, type: QueueType.SOFT }).then(act, () => undefined);
+};
+
 /** Takes what the use costs: the item, or a charge of the spray. False when it is no longer there. */
 const spend = (player: Player, finisher: Finisher, used: Item): boolean => {
     if (Array.isArray(finisher.item)) {
@@ -297,11 +326,11 @@ const spend = (player: Player, finisher: Finisher, used: Item): boolean => {
 
 export const finishWithItem: itemOnNpcActionHandler = ({ player, npc, item }) => {
     const finisher = finisherOf(npc);
-    if (!finisher || finished.has(npc) || !spend(player, finisher, item)) {
+    if (!finisher || finishing.has(npc) || !spend(player, finisher, item)) {
         return;
     }
     player.playAnimation(finisher.playerAnimation);
-    player.playSound(finisher.sound);
+    if (finisher.sound !== undefined) player.playSound(finisher.sound);
     if (finisher.playerGraphic) player.playGraphics({ id: finisher.playerGraphic.id, delay: 0, height: finisher.playerGraphic.height });
     if (finisher.npcGraphic)
         npc.playGraphics({ id: finisher.npcGraphic.id, delay: finisher.npcGraphic.delay, height: finisher.npcGraphic.height });
@@ -309,19 +338,15 @@ export const finishWithItem: itemOnNpcActionHandler = ({ player, npc, item }) =>
         player.sendMessage(finisher.tooEarly);
         return;
     }
-    player.sendMessage(finisher.finished);
-    finished.add(npc);
-    if (finisher.broken) {
-        npc.changeType(finisher.broken);
-    }
-    if (!finisher.dies) {
+    finishing.add(npc);
+    after(npc, finisher.says, () => player.sendMessage(finisher.finished));
+    after(npc, finisher.dies, () => {
+        finished.add(npc);
+        if (finisher.broken) {
+            npc.changeType(finisher.broken);
+        }
         void die(npc, player);
-        return;
-    }
-    npc.tickQueue.requestTicks({ ticks: finisher.dies, type: QueueType.SOFT }).then(
-        () => die(npc, player),
-        () => undefined,
-    );
+    });
 };
 
 /** A refill used on the spray fills it to ten, with zygo_reload (1964, by its name). */
@@ -441,6 +466,24 @@ setNpcAttackRule('slayer_gaze', (npc, target, attack) => {
     return (attack.type === 'magic') === unprotected(target, gaze);
 });
 
+/**
+ * A cockatrice turns on a player without a mirror shield as soon as they set out to attack it from within 10 tiles,
+ * before any blow (the OSRS wiki, which calls it the cockatrice's alone).
+ * UNVERIFIED (SV-2): that it did so in 2006, of which no source speaks. A film of a player walking up to one without the
+ * shield would settle it.
+ */
+const COCKATRICES = keysOf('rs:cockatrice');
+const SEES_ATTACKER_WITHIN = 10;
+onFightStart('cockatrice', (attacker, target) => {
+    if (!isPlayer(attacker) || !isNpc(target) || !COCKATRICES.includes(target.key) || wears(attacker, 'rs:mirror_shield')) {
+        return;
+    }
+    if (!target.interaction.active && distanceToFootprint(attacker, target) <= SEES_ATTACKER_WITHIN) {
+        target.haltRandomMovement();
+        startCombat(target, attacker, npcStrategy(target));
+    }
+});
+
 const gazeTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
     const gaze = gazeOf(npc);
     if (!gaze || !unprotected(target, gaze)) {
@@ -470,8 +513,10 @@ const gazeTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
 /**
  * An abyssal demon struck (LC 377 skill_slayer (#148), abyssal_demon.rs2): each hit that lands and leaves it standing,
  * nothing included, may teleport it, one time in six, to a free tile beside the player; failing that, one time in
- * three, the player to a free tile beside it. Its teleport graphic (409) where it leaves and where it lands, or on the
- * player, with grim_reaper_appear (2398).
+ * three, the player to a free tile beside it. Recorded (OSRS 415): the tick after the hit its teleport graphic (409) comes
+ * up on the demon with grim_reaper_appear (2398), and a tick later it stands beside the player with the graphic again;
+ * a player is moved the tick after the hit, with the graphic and no sound (332 of 333). Its own sequence for it,
+ * abyssal_teleport (1535), is of another skeleton than our demon's.
  */
 const ABYSSAL_DEMONS = keysOf('rs:abyssal_demon');
 const DEMON_TELEPORT = 409;
@@ -481,26 +526,48 @@ const abyssalTeleport: combatHitActionHandler = ({ source, target }) => {
         return;
     }
     if (random() < 1 / 6) {
-        const to = freeTileAround(target, source.position, 1, 1);
-        if (!to) return;
-        target.instance.playGraphic(target.position.copy(), DEMON_TELEPORT);
-        source.playSound(DEMON_TELEPORT_SOUND);
-        target.teleport(to);
-        target.instance.playGraphic(to.copy(), DEMON_TELEPORT);
+        after(target, 1, () => void teleportDemon(target, source));
     } else if (random() < 1 / 3) {
-        const to = freeTileAround(source, target.position, 1, 1);
-        if (!to) return;
-        source.playGraphics({ id: DEMON_TELEPORT, delay: 0, height: 0 });
-        source.playSound(DEMON_TELEPORT_SOUND);
-        source.teleport(to);
+        after(target, 1, () => teleportStruck(source, target));
     }
+};
+
+/** Whether the two are still at it: neither dying nor gone, and in the same place. */
+const stillFacing = (demon: Npc, player: Player): boolean =>
+    demon.exists &&
+    !isDying(demon) &&
+    !isDying(player) &&
+    player.instance === demon.instance &&
+    player.position.level === demon.position.level;
+
+const teleportDemon = async (demon: Npc, player: Player): Promise<void> => {
+    if (!stillFacing(demon, player)) return;
+    demon.playGraphics({ id: DEMON_TELEPORT, delay: 0, height: 0 });
+    player.playSound(DEMON_TELEPORT_SOUND);
+    try {
+        await demon.delayManager.scriptDelay(1);
+    } catch {
+        return;
+    }
+    const to = stillFacing(demon, player) ? freeTileAround(demon, player.position, 1, 1) : null;
+    if (!to) return;
+    demon.teleport(to);
+    demon.playGraphics({ id: DEMON_TELEPORT, delay: 0, height: 0 });
+};
+
+const teleportStruck = (player: Player, demon: Npc): void => {
+    const to = stillFacing(demon, player) ? freeTileAround(player, demon.position, 1, 1) : null;
+    if (!to) return;
+    player.playGraphics({ id: DEMON_TELEPORT, delay: 0, height: 0 });
+    player.teleport(to);
 };
 
 /**
  * A nechryael's turn (LC 377 skill_slayer (#148), necharyael.rs2): three times in fifty it summons a death spawn rather
  * than striking ("18 times in 300 testing on OSRS", LC's note). It raises its arms (1529) with its attack sound, and the
  * spawn rises through its portal (333, at 92) on a free tile one or two from it that isn't the player's, sets upon the
- * player, and is gone after 100 ticks. Its next turn comes four ticks on.
+ * player, and is gone after 100 ticks. Its next turn comes four ticks on. It has two at most ("up to two", the RuneScape
+ * wiki of November 2007), and strikes instead while they last.
  * UNVERIFIED (MR-7): the odds, which rest on that note alone. A long recording of nechryaels would settle them.
  */
 const NECHRYAELS = keysOf('rs:nechryael');
@@ -510,8 +577,11 @@ const SPAWN = 'rs:death_spawn';
 const SPAWN_PORTAL = 333;
 const SPAWN_LIFE_TICKS = 100;
 const SUMMON_TICKS = 4;
+const SPAWNS_AT_MOST = 2;
+const spawnsOf = new WeakMap<Npc, Npc[]>();
+const spawnsOut = (nechryael: Npc): Npc[] => (spawnsOf.get(nechryael) ?? []).filter(spawn => spawn.exists && !isDying(spawn));
 const nechryaelTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
-    if (!isPlayer(target) || random() >= SUMMON_CHANCE) {
+    if (!isPlayer(target) || random() >= SUMMON_CHANCE || spawnsOut(npc).length >= SPAWNS_AT_MOST) {
         return;
     }
     replace(
@@ -526,6 +596,7 @@ const nechryaelTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
             if (!at || at.equals(target.position)) return;
             const spawn = await activeWorld.spawnNpc(SPAWN, at, 'SOUTH', 0, npc.instance, { respawn: false });
             if (!spawn) return;
+            spawnsOf.set(npc, [...spawnsOut(npc), spawn]);
             npc.instance.playGraphic(at.copy(), SPAWN_PORTAL, 92);
             turnOn(spawn, target);
             void spawn.tickQueue.requestTicks({ ticks: SPAWN_LIFE_TICKS }).then(

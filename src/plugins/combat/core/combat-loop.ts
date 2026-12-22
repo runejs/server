@@ -3,12 +3,23 @@ import { ambientOf } from '@engine/world/actor/ambient/runner';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { take } from 'rxjs/operators';
 import { combatStateOf, isDying, markInCombat } from './combat-state';
+import { goesUnnoticed } from './npc-details';
 import type { AttackStrategy } from './strategy';
 
 /**
  * Whether the target may not be fought: a player watching a cutscene.
  */
 const untouchable = (target: Actor): boolean => isPlayer(target) && target.lock.untouchable;
+
+/** What content does as an actor sets out to attack another, before the first swing and from however far off. */
+export type FightStartListener = (attacker: Actor, target: Actor) => void;
+
+const startListeners = new Map<string, FightStartListener>();
+
+/** Sets the listener kept under this name, replacing any earlier one of that name (a plugin loaded again). */
+export const onFightStart = (name: string, listener: FightStartListener): void => {
+    startListeners.set(name, listener);
+};
 
 /**
  * Makes the target the attacker's interaction and keeps swinging at it: every tick the attacker is within the
@@ -74,7 +85,9 @@ export const startCombat = (attacker: Actor, target: Actor, strategy: AttackStra
             state.nextAttackTick = now + strategy.speed(attacker);
             markInCombat(attacker);
             // The target counts as attacked from the swing, hit or miss, which is what the single-way rules read
-            combatStateOf(target).attackers.set(attacker, target.tickQueue.currentTick);
+            if (!goesUnnoticed(attacker)) {
+                combatStateOf(target).attackers.set(attacker, target.tickQueue.currentTick);
+            }
             const outcome = strategy.perform(attacker, target);
             if (outcome instanceof Promise) {
                 return outcome.then(result => {
@@ -97,6 +110,9 @@ export const startCombat = (attacker: Actor, target: Actor, strategy: AttackStra
     }
 
     state.target = target;
+    for (const listener of startListeners.values()) {
+        listener(attacker, target);
+    }
     // A background character drops what it was doing for the fight
     if (isNpc(attacker)) {
         ambientOf(attacker)?.pause();
