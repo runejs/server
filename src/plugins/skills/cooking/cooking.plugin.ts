@@ -51,6 +51,8 @@ const wait = async (player: Player, ticks: number): Promise<boolean> => {
 const refuseLumbridgeRange = async (player: Player): Promise<void> => {
     const cook = activeWorld.npcList.find(npc => npc?.key === LUMBRIDGE_COOK && npc.position.withinInteractionDistance(player.position, 5));
     if (cook) {
+        // UNVERIFIED (CK-20): Lost City's words; the OSRS transcript has 'Hey, who said you could use that?'. A 2005-07 video
+        // would settle it
         await dialogue([player, { npc: cook, key: 'cook' }], [cook => [Emote.ANGRY, 'Hey! Who said you could use that?']]);
     }
 };
