@@ -169,6 +169,13 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
+    /** The whole ignore list, which the client filters chat, messages and requests by. */
+    public updateIgnoreList(names: readonly string[]): void {
+        const packet = new Packet(211, PacketType.DYNAMIC_LARGE);
+        names.forEach(name => packet.put(stringToLong(name), 'LONG'));
+        this.queue(packet);
+    }
+
     public updateFriendStatus(friendName: string, worldId: number): void {
         const packet = new Packet(156);
         packet.put(stringToLong(friendName.toLowerCase()), 'LONG');
