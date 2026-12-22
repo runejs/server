@@ -153,6 +153,8 @@ const instructor =
         }
     };
 
+const nothingHere = ({ player }: { player: Player }): void => player.outgoingPackets.chatboxMessage('Nothing interesting happens.');
+
 /** Above the same object's or item's hook for everyone: the island's own comes first, and passes on who is not in it. */
 const FIRST = { priority: 10, mayPass: true };
 const objects = (ids: (string | number)[]) => ids.map(id => `rs:object/${id}`);
@@ -245,7 +247,7 @@ export default {
             priority: 10,
             handler: pitGate,
         },
-        { type: 'object_interaction', objectIds: objects([BOOTH]), options: 'use', walkTo: true, ...FIRST, handler: useIslandBooth },
+        { type: 'object_interaction', objectIds: objects([BOOTH]), options: 'use', walkTo: true, handler: useIslandBooth },
         {
             type: 'npc_interaction',
             npcs: BANKER,
@@ -285,6 +287,16 @@ export default {
             ...FIRST,
             handler: homeTeleport,
         },
+        // Scenery that only the tutorial has a use for, clicked by someone who is not in it
+        {
+            type: 'object_interaction',
+            objectIds: objects([3036, OAK, RANGE, FURNACE, ...Object.keys(ROCKS)]),
+            options: ['chop down', 'use', 'mine', 'prospect'],
+            walkTo: true,
+            priority: -10,
+            handler: nothingHere,
+        },
+        { type: 'item_on_object', objectIds: objects([FURNACE]), itemIds: ORES, walkTo: true, priority: -10, handler: nothingHere },
         ladder(LADDER_TO_BANK, 'climb-up', leaveCaves),
         ladder(LADDER_FROM_BANK, 'climb-down', returnToCaves),
         {

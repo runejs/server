@@ -54,10 +54,8 @@ export const talkToIslandBanker: npcInteractionActionHandler = async ({ player, 
     await askAtBank(player, npc);
 };
 
+/** The booth asks for its banker's sake, whoever uses it: no other hook knows it. */
 export const useIslandBooth: objectInteractionActionHandler = async ({ player }) => {
-    if (tutorialStep(player) === undefined) {
-        return PASS;
-    }
     const banker = nearestNpc(player, BANKER);
     if (banker) {
         await askAtBank(player, banker);
