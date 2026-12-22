@@ -51,7 +51,9 @@ const churn = async (player: Player, from: string): Promise<void> => {
     const { ticks, experience } = into[to];
     for (let made = 0; made < choice.amount && player.inventory.has(from); made++) {
         player.playAnimation(animation);
-        if (!(await wait(player, ticks)) || !take(player, [from])) {
+        // The first is done a tick sooner than those after it: 18 ticks from the choice's own tick, then 19 (OSRS recording
+        // cap90, 8648 to 8666 to 8685)
+        if (!(await wait(player, made === 0 ? ticks - 1 : ticks)) || !take(player, [from])) {
             return;
         }
         // With a full pack the bucket takes the milk's place and the product is dropped (the OSRS wiki)
