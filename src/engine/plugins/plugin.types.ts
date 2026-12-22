@@ -20,6 +20,7 @@ import type { MagicOnWorldItemActionHook } from '@engine/action/pipe/magic-on-wo
 import type { MoveItemActionHook } from '@engine/action/pipe/move-item.action';
 import type { NpcAttackActionHook } from '@engine/action/pipe/npc-attack.action';
 import type { NpcDeathActionHook } from '@engine/action/pipe/npc-death.action';
+import type { NpcDyingActionHook } from '@engine/action/pipe/npc-dying.action';
 import type { NpcDefeatActionHook } from '@engine/action/pipe/npc-defeat.action';
 import type { NpcInitActionHook } from '@engine/action/pipe/npc-init.action';
 import type { NpcInteractionActionHook } from '@engine/action/pipe/npc-interaction.action';
@@ -78,6 +79,7 @@ export type PluginHook =
     | HookOf<'player_defeat', PlayerDefeatActionHook>
     | HookOf<'player_death_rules', PlayerDeathRulesActionHook>
     | HookOf<'npc_death', NpcDeathActionHook>
+    | HookOf<'npc_dying', NpcDyingActionHook>
     | HookOf<'player_death', PlayerDeathActionHook>;
 
 /**
