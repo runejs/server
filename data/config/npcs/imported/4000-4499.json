@@ -2974,7 +2974,124 @@
             "sounds": {
                 "attack": 2497
             }
-        }
+        },
+        "___unverified": "UNVERIFIED (MF-59): the drops are tip.it's word alone, with the dwarves' odds; OSRS has bones and nothing else. A second page of 2006 would settle it.",
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bronze_pickaxe",
+                "frequency": "13/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_med_helm",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_battleaxe",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_battleaxe",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_bolt",
+                "frequency": "7/128",
+                "amount": 2,
+                "amountMax": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "4/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "4/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "20/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "15/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 30,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:hammer",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_bar",
+                "frequency": "7/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_bar",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coal",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "1/128",
+                "group": "main"
+            }
+        ],
+        "drop_source": "the dwarves' list, whose coins are 4, 10 and 30 (tip.it, 12 October 2006: \"Gold: 4-30\" and the same items): 2004scape \"drop tables/scripts/dwarf.rs2\" [ai_queue3,dwarf_normal] → [label,dwarf_drop_table]; members"
     },
     "rs:guard:4258": {
         "cache": {
@@ -3022,7 +3139,124 @@
             "sounds": {
                 "attack": 2497
             }
-        }
+        },
+        "___unverified": "UNVERIFIED (MF-59): the drops are tip.it's word alone, with the dwarves' odds; OSRS has bones and nothing else. A second page of 2006 would settle it.",
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bronze_pickaxe",
+                "frequency": "13/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_med_helm",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_battleaxe",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_battleaxe",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_bolt",
+                "frequency": "7/128",
+                "amount": 2,
+                "amountMax": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "4/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "4/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "20/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "15/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 30,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:hammer",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_bar",
+                "frequency": "7/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_bar",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coal",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "1/128",
+                "group": "main"
+            }
+        ],
+        "drop_source": "the dwarves' list, whose coins are 4, 10 and 30 (tip.it, 12 October 2006: \"Gold: 4-30\" and the same items): 2004scape \"drop tables/scripts/dwarf.rs2\" [ai_queue3,dwarf_normal] → [label,dwarf_drop_table]; members"
     },
     "rs:guard:4259": {
         "cache": {
@@ -3070,7 +3304,124 @@
             "sounds": {
                 "attack": 2497
             }
-        }
+        },
+        "___unverified": "UNVERIFIED (MF-59): the drops are tip.it's word alone, with the dwarves' odds; OSRS has bones and nothing else. A second page of 2006 would settle it.",
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bronze_pickaxe",
+                "frequency": "13/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_med_helm",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_battleaxe",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_battleaxe",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_bolt",
+                "frequency": "7/128",
+                "amount": 2,
+                "amountMax": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "4/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "4/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "20/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "15/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 30,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:hammer",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_bar",
+                "frequency": "7/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_bar",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coal",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "1/128",
+                "group": "main"
+            }
+        ],
+        "drop_source": "the dwarves' list, whose coins are 4, 10 and 30 (tip.it, 12 October 2006: \"Gold: 4-30\" and the same items): 2004scape \"drop tables/scripts/dwarf.rs2\" [ai_queue3,dwarf_normal] → [label,dwarf_drop_table]; members"
     },
     "rs:guard:4260": {
         "cache": {
@@ -3118,7 +3469,124 @@
             "sounds": {
                 "attack": 2497
             }
-        }
+        },
+        "___unverified": "UNVERIFIED (MF-59): the drops are tip.it's word alone, with the dwarves' odds; OSRS has bones and nothing else. A second page of 2006 would settle it.",
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bronze_pickaxe",
+                "frequency": "13/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_med_helm",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_battleaxe",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_battleaxe",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_bolt",
+                "frequency": "7/128",
+                "amount": 2,
+                "amountMax": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "4/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "4/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "20/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "15/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 30,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:hammer",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_bar",
+                "frequency": "7/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_bar",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coal",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "1/128",
+                "group": "main"
+            }
+        ],
+        "drop_source": "the dwarves' list, whose coins are 4, 10 and 30 (tip.it, 12 October 2006: \"Gold: 4-30\" and the same items): 2004scape \"drop tables/scripts/dwarf.rs2\" [ai_queue3,dwarf_normal] → [label,dwarf_drop_table]; members"
     },
     "rs:goblin:4261": {
         "cache": {
@@ -12987,32 +13455,31 @@
         "killable": true,
         "respawn_time": 25,
         "skills": {
-            "hitpoints": 5
+            "hitpoints": 12,
+            "attack": 3,
+            "strength": 1,
+            "defence": 4
         },
         "offensive_stats": {
-            "speed": 4,
-            "attack": -21,
-            "strength": -15,
-            "magic": 0,
-            "magic_strength": 0,
-            "ranged": 0,
-            "ranged_strength": 0
+            "speed": 6,
+            "attack": 12,
+            "strength": 12
         },
         "defensive_stats": {
-            "stab": -15,
-            "slash": -15,
-            "crush": -15,
-            "magic": -15,
-            "ranged": -15
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
-            "attack": [310, 309],
+            "attack": 310,
             "defend": 312,
             "death": 313
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush",
+            "attack_type": "stab",
             "sounds": {
                 "attack": 469,
                 "defend": 472,
@@ -13086,75 +13553,20 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:grimy_guam",
-                "frequency": "1/256",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_marrentill",
-                "frequency": "1/341.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_tarromin",
-                "frequency": "1/455.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_harralander",
-                "frequency": "1/585.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_ranarr",
-                "frequency": "1/744.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_irit",
-                "frequency": "1/1024",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_avantoe",
-                "frequency": "1/1365.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_kwuarm",
-                "frequency": "1/1638.4",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_cadantine",
-                "frequency": "1/2048",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_lantadyme",
-                "frequency": "1/2730.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_dwarf_weed",
-                "frequency": "1/2730.7",
-                "amount": 1,
+                "table": "rs:herb_drop_table",
+                "frequency": "2/128",
                 "group": "main"
             },
             {
                 "itemKey": "rs:coins",
                 "frequency": "34/128",
-                "amount": 8,
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "13/128",
+                "amount": 3,
                 "group": "main"
             },
             {
@@ -13176,20 +13588,8 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_2",
-                "frequency": "13/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:goblin_mail",
                 "frequency": "10/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:hammer",
-                "frequency": "9/128",
                 "amount": 1,
                 "group": "main"
             },
@@ -13210,20 +13610,10 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:goblin_skull",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
-                "itemKey": "rs:champion_scroll:6801",
-                "frequency": "1/5000",
-                "amount": 1,
-                "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     },
     "rs:goblin:4408": {
         "cache": {
@@ -13240,26 +13630,25 @@
         "killable": true,
         "respawn_time": 25,
         "skills": {
-            "hitpoints": 5
+            "hitpoints": 16,
+            "attack": 12,
+            "strength": 13,
+            "defence": 7
         },
         "offensive_stats": {
             "speed": 4,
-            "attack": -21,
-            "strength": -15,
-            "magic": 0,
-            "magic_strength": 0,
-            "ranged": 0,
-            "ranged_strength": 0
+            "attack": 0,
+            "strength": 0
         },
         "defensive_stats": {
-            "stab": -15,
-            "slash": -15,
-            "crush": -15,
-            "magic": -15,
-            "ranged": -15
+            "stab": 4,
+            "slash": 6,
+            "crush": 8,
+            "magic": 4,
+            "ranged": 4
         },
         "animations": {
-            "attack": [310, 309],
+            "attack": 309,
             "defend": 312,
             "death": 313
         },
@@ -17813,32 +18202,31 @@
         "killable": true,
         "respawn_time": 25,
         "skills": {
-            "hitpoints": 5
+            "hitpoints": 12,
+            "attack": 3,
+            "strength": 1,
+            "defence": 4
         },
         "offensive_stats": {
-            "speed": 4,
-            "attack": -21,
-            "strength": -15,
-            "magic": 0,
-            "magic_strength": 0,
-            "ranged": 0,
-            "ranged_strength": 0
+            "speed": 6,
+            "attack": 12,
+            "strength": 12
         },
         "defensive_stats": {
-            "stab": -15,
-            "slash": -15,
-            "crush": -15,
-            "magic": -15,
-            "ranged": -15
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
-            "attack": [310, 309],
+            "attack": 310,
             "defend": 312,
             "death": 313
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush",
+            "attack_type": "stab",
             "sounds": {
                 "attack": 469,
                 "defend": 472,
@@ -17912,75 +18300,20 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:grimy_guam",
-                "frequency": "1/256",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_marrentill",
-                "frequency": "1/341.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_tarromin",
-                "frequency": "1/455.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_harralander",
-                "frequency": "1/585.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_ranarr",
-                "frequency": "1/744.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_irit",
-                "frequency": "1/1024",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_avantoe",
-                "frequency": "1/1365.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_kwuarm",
-                "frequency": "1/1638.4",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_cadantine",
-                "frequency": "1/2048",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_lantadyme",
-                "frequency": "1/2730.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_dwarf_weed",
-                "frequency": "1/2730.7",
-                "amount": 1,
+                "table": "rs:herb_drop_table",
+                "frequency": "2/128",
                 "group": "main"
             },
             {
                 "itemKey": "rs:coins",
                 "frequency": "34/128",
-                "amount": 8,
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "13/128",
+                "amount": 3,
                 "group": "main"
             },
             {
@@ -18002,20 +18335,8 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_2",
-                "frequency": "13/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:goblin_mail",
                 "frequency": "10/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:hammer",
-                "frequency": "9/128",
                 "amount": 1,
                 "group": "main"
             },
@@ -18036,20 +18357,10 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:goblin_skull",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
-                "itemKey": "rs:champion_scroll:6801",
-                "frequency": "1/5000",
-                "amount": 1,
-                "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     },
     "rs:goblin:4480": {
         "cache": {
@@ -18070,32 +18381,31 @@
         "killable": true,
         "respawn_time": 25,
         "skills": {
-            "hitpoints": 5
+            "hitpoints": 12,
+            "attack": 3,
+            "strength": 1,
+            "defence": 4
         },
         "offensive_stats": {
-            "speed": 4,
-            "attack": -21,
-            "strength": -15,
-            "magic": 0,
-            "magic_strength": 0,
-            "ranged": 0,
-            "ranged_strength": 0
+            "speed": 6,
+            "attack": 12,
+            "strength": 12
         },
         "defensive_stats": {
-            "stab": -15,
-            "slash": -15,
-            "crush": -15,
-            "magic": -15,
-            "ranged": -15
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
-            "attack": [310, 309],
+            "attack": 310,
             "defend": 312,
             "death": 313
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush",
+            "attack_type": "stab",
             "sounds": {
                 "attack": 469,
                 "defend": 472,
@@ -18169,75 +18479,20 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:grimy_guam",
-                "frequency": "1/256",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_marrentill",
-                "frequency": "1/341.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_tarromin",
-                "frequency": "1/455.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_harralander",
-                "frequency": "1/585.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_ranarr",
-                "frequency": "1/744.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_irit",
-                "frequency": "1/1024",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_avantoe",
-                "frequency": "1/1365.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_kwuarm",
-                "frequency": "1/1638.4",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_cadantine",
-                "frequency": "1/2048",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_lantadyme",
-                "frequency": "1/2730.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_dwarf_weed",
-                "frequency": "1/2730.7",
-                "amount": 1,
+                "table": "rs:herb_drop_table",
+                "frequency": "2/128",
                 "group": "main"
             },
             {
                 "itemKey": "rs:coins",
                 "frequency": "34/128",
-                "amount": 8,
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "13/128",
+                "amount": 3,
                 "group": "main"
             },
             {
@@ -18259,20 +18514,8 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_2",
-                "frequency": "13/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:goblin_mail",
                 "frequency": "10/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:hammer",
-                "frequency": "9/128",
                 "amount": 1,
                 "group": "main"
             },
@@ -18293,20 +18536,10 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:goblin_skull",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
-                "itemKey": "rs:champion_scroll:6801",
-                "frequency": "1/5000",
-                "amount": 1,
-                "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     },
     "rs:goblin:4481": {
         "cache": {
@@ -18327,32 +18560,31 @@
         "killable": true,
         "respawn_time": 25,
         "skills": {
-            "hitpoints": 5
+            "hitpoints": 12,
+            "attack": 3,
+            "strength": 1,
+            "defence": 4
         },
         "offensive_stats": {
-            "speed": 4,
-            "attack": -21,
-            "strength": -15,
-            "magic": 0,
-            "magic_strength": 0,
-            "ranged": 0,
-            "ranged_strength": 0
+            "speed": 6,
+            "attack": 12,
+            "strength": 12
         },
         "defensive_stats": {
-            "stab": -15,
-            "slash": -15,
-            "crush": -15,
-            "magic": -15,
-            "ranged": -15
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
-            "attack": [310, 309],
+            "attack": 310,
             "defend": 312,
             "death": 313
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush",
+            "attack_type": "stab",
             "sounds": {
                 "attack": 469,
                 "defend": 472,
@@ -18426,75 +18658,20 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:grimy_guam",
-                "frequency": "1/256",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_marrentill",
-                "frequency": "1/341.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_tarromin",
-                "frequency": "1/455.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_harralander",
-                "frequency": "1/585.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_ranarr",
-                "frequency": "1/744.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_irit",
-                "frequency": "1/1024",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_avantoe",
-                "frequency": "1/1365.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_kwuarm",
-                "frequency": "1/1638.4",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_cadantine",
-                "frequency": "1/2048",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_lantadyme",
-                "frequency": "1/2730.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_dwarf_weed",
-                "frequency": "1/2730.7",
-                "amount": 1,
+                "table": "rs:herb_drop_table",
+                "frequency": "2/128",
                 "group": "main"
             },
             {
                 "itemKey": "rs:coins",
                 "frequency": "34/128",
-                "amount": 8,
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "13/128",
+                "amount": 3,
                 "group": "main"
             },
             {
@@ -18516,20 +18693,8 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_2",
-                "frequency": "13/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:goblin_mail",
                 "frequency": "10/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:hammer",
-                "frequency": "9/128",
                 "amount": 1,
                 "group": "main"
             },
@@ -18550,20 +18715,10 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:goblin_skull",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
-                "itemKey": "rs:champion_scroll:6801",
-                "frequency": "1/5000",
-                "amount": 1,
-                "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     },
     "rs:goblin:4482": {
         "cache": {
@@ -18584,32 +18739,31 @@
         "killable": true,
         "respawn_time": 25,
         "skills": {
-            "hitpoints": 5
+            "hitpoints": 12,
+            "attack": 3,
+            "strength": 1,
+            "defence": 4
         },
         "offensive_stats": {
-            "speed": 4,
-            "attack": -21,
-            "strength": -15,
-            "magic": 0,
-            "magic_strength": 0,
-            "ranged": 0,
-            "ranged_strength": 0
+            "speed": 6,
+            "attack": 12,
+            "strength": 12
         },
         "defensive_stats": {
-            "stab": -15,
-            "slash": -15,
-            "crush": -15,
-            "magic": -15,
-            "ranged": -15
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
-            "attack": [310, 309],
+            "attack": 310,
             "defend": 312,
             "death": 313
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush",
+            "attack_type": "stab",
             "sounds": {
                 "attack": 469,
                 "defend": 472,
@@ -18683,75 +18837,20 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:grimy_guam",
-                "frequency": "1/256",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_marrentill",
-                "frequency": "1/341.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_tarromin",
-                "frequency": "1/455.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_harralander",
-                "frequency": "1/585.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_ranarr",
-                "frequency": "1/744.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_irit",
-                "frequency": "1/1024",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_avantoe",
-                "frequency": "1/1365.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_kwuarm",
-                "frequency": "1/1638.4",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_cadantine",
-                "frequency": "1/2048",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_lantadyme",
-                "frequency": "1/2730.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_dwarf_weed",
-                "frequency": "1/2730.7",
-                "amount": 1,
+                "table": "rs:herb_drop_table",
+                "frequency": "2/128",
                 "group": "main"
             },
             {
                 "itemKey": "rs:coins",
                 "frequency": "34/128",
-                "amount": 8,
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "13/128",
+                "amount": 3,
                 "group": "main"
             },
             {
@@ -18773,20 +18872,8 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_2",
-                "frequency": "13/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:goblin_mail",
                 "frequency": "10/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:hammer",
-                "frequency": "9/128",
                 "amount": 1,
                 "group": "main"
             },
@@ -18807,20 +18894,10 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:goblin_skull",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
-                "itemKey": "rs:champion_scroll:6801",
-                "frequency": "1/5000",
-                "amount": 1,
-                "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     },
     "rs:goblin:4483": {
         "cache": {
@@ -18841,32 +18918,31 @@
         "killable": true,
         "respawn_time": 25,
         "skills": {
-            "hitpoints": 5
+            "hitpoints": 12,
+            "attack": 3,
+            "strength": 1,
+            "defence": 4
         },
         "offensive_stats": {
-            "speed": 4,
-            "attack": -21,
-            "strength": -15,
-            "magic": 0,
-            "magic_strength": 0,
-            "ranged": 0,
-            "ranged_strength": 0
+            "speed": 6,
+            "attack": 12,
+            "strength": 12
         },
         "defensive_stats": {
-            "stab": -15,
-            "slash": -15,
-            "crush": -15,
-            "magic": -15,
-            "ranged": -15
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
-            "attack": [310, 309],
+            "attack": 310,
             "defend": 312,
             "death": 313
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush",
+            "attack_type": "stab",
             "sounds": {
                 "attack": 469,
                 "defend": 472,
@@ -18940,75 +19016,20 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:grimy_guam",
-                "frequency": "1/256",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_marrentill",
-                "frequency": "1/341.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_tarromin",
-                "frequency": "1/455.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_harralander",
-                "frequency": "1/585.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_ranarr",
-                "frequency": "1/744.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_irit",
-                "frequency": "1/1024",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_avantoe",
-                "frequency": "1/1365.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_kwuarm",
-                "frequency": "1/1638.4",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_cadantine",
-                "frequency": "1/2048",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_lantadyme",
-                "frequency": "1/2730.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_dwarf_weed",
-                "frequency": "1/2730.7",
-                "amount": 1,
+                "table": "rs:herb_drop_table",
+                "frequency": "2/128",
                 "group": "main"
             },
             {
                 "itemKey": "rs:coins",
                 "frequency": "34/128",
-                "amount": 8,
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "13/128",
+                "amount": 3,
                 "group": "main"
             },
             {
@@ -19030,20 +19051,8 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_2",
-                "frequency": "13/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:goblin_mail",
                 "frequency": "10/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:hammer",
-                "frequency": "9/128",
                 "amount": 1,
                 "group": "main"
             },
@@ -19064,20 +19073,10 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:goblin_skull",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
-                "itemKey": "rs:champion_scroll:6801",
-                "frequency": "1/5000",
-                "amount": 1,
-                "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     },
     "rs:goblin:4484": {
         "cache": {
@@ -19098,32 +19097,31 @@
         "killable": true,
         "respawn_time": 25,
         "skills": {
-            "hitpoints": 5
+            "hitpoints": 12,
+            "attack": 3,
+            "strength": 1,
+            "defence": 4
         },
         "offensive_stats": {
-            "speed": 4,
-            "attack": -21,
-            "strength": -15,
-            "magic": 0,
-            "magic_strength": 0,
-            "ranged": 0,
-            "ranged_strength": 0
+            "speed": 6,
+            "attack": 12,
+            "strength": 12
         },
         "defensive_stats": {
-            "stab": -15,
-            "slash": -15,
-            "crush": -15,
-            "magic": -15,
-            "ranged": -15
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
-            "attack": [310, 309],
+            "attack": 310,
             "defend": 312,
             "death": 313
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush",
+            "attack_type": "stab",
             "sounds": {
                 "attack": 469,
                 "defend": 472,
@@ -19197,75 +19195,20 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:grimy_guam",
-                "frequency": "1/256",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_marrentill",
-                "frequency": "1/341.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_tarromin",
-                "frequency": "1/455.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_harralander",
-                "frequency": "1/585.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_ranarr",
-                "frequency": "1/744.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_irit",
-                "frequency": "1/1024",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_avantoe",
-                "frequency": "1/1365.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_kwuarm",
-                "frequency": "1/1638.4",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_cadantine",
-                "frequency": "1/2048",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_lantadyme",
-                "frequency": "1/2730.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_dwarf_weed",
-                "frequency": "1/2730.7",
-                "amount": 1,
+                "table": "rs:herb_drop_table",
+                "frequency": "2/128",
                 "group": "main"
             },
             {
                 "itemKey": "rs:coins",
                 "frequency": "34/128",
-                "amount": 8,
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "13/128",
+                "amount": 3,
                 "group": "main"
             },
             {
@@ -19287,20 +19230,8 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_2",
-                "frequency": "13/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:goblin_mail",
                 "frequency": "10/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:hammer",
-                "frequency": "9/128",
                 "amount": 1,
                 "group": "main"
             },
@@ -19321,20 +19252,10 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:goblin_skull",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
-                "itemKey": "rs:champion_scroll:6801",
-                "frequency": "1/5000",
-                "amount": 1,
-                "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     },
     "rs:goblin:4485": {
         "cache": {
@@ -19355,32 +19276,31 @@
         "killable": true,
         "respawn_time": 25,
         "skills": {
-            "hitpoints": 5
+            "hitpoints": 12,
+            "attack": 3,
+            "strength": 1,
+            "defence": 4
         },
         "offensive_stats": {
-            "speed": 4,
-            "attack": -21,
-            "strength": -15,
-            "magic": 0,
-            "magic_strength": 0,
-            "ranged": 0,
-            "ranged_strength": 0
+            "speed": 6,
+            "attack": 12,
+            "strength": 12
         },
         "defensive_stats": {
-            "stab": -15,
-            "slash": -15,
-            "crush": -15,
-            "magic": -15,
-            "ranged": -15
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
-            "attack": [310, 309],
+            "attack": 310,
             "defend": 312,
             "death": 313
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush",
+            "attack_type": "stab",
             "sounds": {
                 "attack": 469,
                 "defend": 472,
@@ -19454,75 +19374,20 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:grimy_guam",
-                "frequency": "1/256",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_marrentill",
-                "frequency": "1/341.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_tarromin",
-                "frequency": "1/455.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_harralander",
-                "frequency": "1/585.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_ranarr",
-                "frequency": "1/744.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_irit",
-                "frequency": "1/1024",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_avantoe",
-                "frequency": "1/1365.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_kwuarm",
-                "frequency": "1/1638.4",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_cadantine",
-                "frequency": "1/2048",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_lantadyme",
-                "frequency": "1/2730.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_dwarf_weed",
-                "frequency": "1/2730.7",
-                "amount": 1,
+                "table": "rs:herb_drop_table",
+                "frequency": "2/128",
                 "group": "main"
             },
             {
                 "itemKey": "rs:coins",
                 "frequency": "34/128",
-                "amount": 8,
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "13/128",
+                "amount": 3,
                 "group": "main"
             },
             {
@@ -19544,20 +19409,8 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_2",
-                "frequency": "13/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:goblin_mail",
                 "frequency": "10/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:hammer",
-                "frequency": "9/128",
                 "amount": 1,
                 "group": "main"
             },
@@ -19578,20 +19431,10 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:goblin_skull",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
-                "itemKey": "rs:champion_scroll:6801",
-                "frequency": "1/5000",
-                "amount": 1,
-                "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     },
     "rs:goblin:4486": {
         "cache": {
@@ -19612,32 +19455,31 @@
         "killable": true,
         "respawn_time": 25,
         "skills": {
-            "hitpoints": 5
+            "hitpoints": 12,
+            "attack": 3,
+            "strength": 1,
+            "defence": 4
         },
         "offensive_stats": {
-            "speed": 4,
-            "attack": -21,
-            "strength": -15,
-            "magic": 0,
-            "magic_strength": 0,
-            "ranged": 0,
-            "ranged_strength": 0
+            "speed": 6,
+            "attack": 12,
+            "strength": 12
         },
         "defensive_stats": {
-            "stab": -15,
-            "slash": -15,
-            "crush": -15,
-            "magic": -15,
-            "ranged": -15
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
-            "attack": [310, 309],
+            "attack": 310,
             "defend": 312,
             "death": 313
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush",
+            "attack_type": "stab",
             "sounds": {
                 "attack": 469,
                 "defend": 472,
@@ -19711,75 +19553,20 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:grimy_guam",
-                "frequency": "1/256",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_marrentill",
-                "frequency": "1/341.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_tarromin",
-                "frequency": "1/455.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_harralander",
-                "frequency": "1/585.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_ranarr",
-                "frequency": "1/744.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_irit",
-                "frequency": "1/1024",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_avantoe",
-                "frequency": "1/1365.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_kwuarm",
-                "frequency": "1/1638.4",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_cadantine",
-                "frequency": "1/2048",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_lantadyme",
-                "frequency": "1/2730.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_dwarf_weed",
-                "frequency": "1/2730.7",
-                "amount": 1,
+                "table": "rs:herb_drop_table",
+                "frequency": "2/128",
                 "group": "main"
             },
             {
                 "itemKey": "rs:coins",
                 "frequency": "34/128",
-                "amount": 8,
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "13/128",
+                "amount": 3,
                 "group": "main"
             },
             {
@@ -19801,20 +19588,8 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_2",
-                "frequency": "13/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:goblin_mail",
                 "frequency": "10/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:hammer",
-                "frequency": "9/128",
                 "amount": 1,
                 "group": "main"
             },
@@ -19835,20 +19610,10 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:goblin_skull",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
-                "itemKey": "rs:champion_scroll:6801",
-                "frequency": "1/5000",
-                "amount": 1,
-                "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     },
     "rs:goblin:4487": {
         "cache": {
@@ -19869,32 +19634,31 @@
         "killable": true,
         "respawn_time": 25,
         "skills": {
-            "hitpoints": 5
+            "hitpoints": 12,
+            "attack": 3,
+            "strength": 1,
+            "defence": 4
         },
         "offensive_stats": {
-            "speed": 4,
-            "attack": -21,
-            "strength": -15,
-            "magic": 0,
-            "magic_strength": 0,
-            "ranged": 0,
-            "ranged_strength": 0
+            "speed": 6,
+            "attack": 12,
+            "strength": 12
         },
         "defensive_stats": {
-            "stab": -15,
-            "slash": -15,
-            "crush": -15,
-            "magic": -15,
-            "ranged": -15
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
-            "attack": [310, 309],
+            "attack": 310,
             "defend": 312,
             "death": 313
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush",
+            "attack_type": "stab",
             "sounds": {
                 "attack": 469,
                 "defend": 472,
@@ -19968,75 +19732,20 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:grimy_guam",
-                "frequency": "1/256",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_marrentill",
-                "frequency": "1/341.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_tarromin",
-                "frequency": "1/455.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_harralander",
-                "frequency": "1/585.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_ranarr",
-                "frequency": "1/744.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_irit",
-                "frequency": "1/1024",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_avantoe",
-                "frequency": "1/1365.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_kwuarm",
-                "frequency": "1/1638.4",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_cadantine",
-                "frequency": "1/2048",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_lantadyme",
-                "frequency": "1/2730.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_dwarf_weed",
-                "frequency": "1/2730.7",
-                "amount": 1,
+                "table": "rs:herb_drop_table",
+                "frequency": "2/128",
                 "group": "main"
             },
             {
                 "itemKey": "rs:coins",
                 "frequency": "34/128",
-                "amount": 8,
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "13/128",
+                "amount": 3,
                 "group": "main"
             },
             {
@@ -20058,20 +19767,8 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_2",
-                "frequency": "13/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:goblin_mail",
                 "frequency": "10/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:hammer",
-                "frequency": "9/128",
                 "amount": 1,
                 "group": "main"
             },
@@ -20092,20 +19789,10 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:goblin_skull",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
-                "itemKey": "rs:champion_scroll:6801",
-                "frequency": "1/5000",
-                "amount": 1,
-                "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     },
     "rs:goblin:4488": {
         "cache": {
@@ -20126,32 +19813,31 @@
         "killable": true,
         "respawn_time": 25,
         "skills": {
-            "hitpoints": 5
+            "hitpoints": 12,
+            "attack": 3,
+            "strength": 1,
+            "defence": 4
         },
         "offensive_stats": {
-            "speed": 4,
-            "attack": -21,
-            "strength": -15,
-            "magic": 0,
-            "magic_strength": 0,
-            "ranged": 0,
-            "ranged_strength": 0
+            "speed": 6,
+            "attack": 12,
+            "strength": 12
         },
         "defensive_stats": {
-            "stab": -15,
-            "slash": -15,
-            "crush": -15,
-            "magic": -15,
-            "ranged": -15
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
-            "attack": [310, 309],
+            "attack": 310,
             "defend": 312,
             "death": 313
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush",
+            "attack_type": "stab",
             "sounds": {
                 "attack": 469,
                 "defend": 472,
@@ -20225,75 +19911,20 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:grimy_guam",
-                "frequency": "1/256",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_marrentill",
-                "frequency": "1/341.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_tarromin",
-                "frequency": "1/455.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_harralander",
-                "frequency": "1/585.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_ranarr",
-                "frequency": "1/744.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_irit",
-                "frequency": "1/1024",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_avantoe",
-                "frequency": "1/1365.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_kwuarm",
-                "frequency": "1/1638.4",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_cadantine",
-                "frequency": "1/2048",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_lantadyme",
-                "frequency": "1/2730.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_dwarf_weed",
-                "frequency": "1/2730.7",
-                "amount": 1,
+                "table": "rs:herb_drop_table",
+                "frequency": "2/128",
                 "group": "main"
             },
             {
                 "itemKey": "rs:coins",
                 "frequency": "34/128",
-                "amount": 8,
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "13/128",
+                "amount": 3,
                 "group": "main"
             },
             {
@@ -20315,20 +19946,8 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_2",
-                "frequency": "13/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:goblin_mail",
                 "frequency": "10/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:hammer",
-                "frequency": "9/128",
                 "amount": 1,
                 "group": "main"
             },
@@ -20349,20 +19968,10 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:goblin_skull",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
-                "itemKey": "rs:champion_scroll:6801",
-                "frequency": "1/5000",
-                "amount": 1,
-                "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     },
     "rs:goblin:4489": {
         "cache": {
@@ -20383,32 +19992,31 @@
         "killable": true,
         "respawn_time": 25,
         "skills": {
-            "hitpoints": 5
+            "hitpoints": 12,
+            "attack": 3,
+            "strength": 1,
+            "defence": 4
         },
         "offensive_stats": {
-            "speed": 4,
-            "attack": -21,
-            "strength": -15,
-            "magic": 0,
-            "magic_strength": 0,
-            "ranged": 0,
-            "ranged_strength": 0
+            "speed": 6,
+            "attack": 12,
+            "strength": 12
         },
         "defensive_stats": {
-            "stab": -15,
-            "slash": -15,
-            "crush": -15,
-            "magic": -15,
-            "ranged": -15
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
-            "attack": [310, 309],
+            "attack": 310,
             "defend": 312,
             "death": 313
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush",
+            "attack_type": "stab",
             "sounds": {
                 "attack": 469,
                 "defend": 472,
@@ -20482,75 +20090,20 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:grimy_guam",
-                "frequency": "1/256",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_marrentill",
-                "frequency": "1/341.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_tarromin",
-                "frequency": "1/455.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_harralander",
-                "frequency": "1/585.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_ranarr",
-                "frequency": "1/744.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_irit",
-                "frequency": "1/1024",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_avantoe",
-                "frequency": "1/1365.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_kwuarm",
-                "frequency": "1/1638.4",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_cadantine",
-                "frequency": "1/2048",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_lantadyme",
-                "frequency": "1/2730.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_dwarf_weed",
-                "frequency": "1/2730.7",
-                "amount": 1,
+                "table": "rs:herb_drop_table",
+                "frequency": "2/128",
                 "group": "main"
             },
             {
                 "itemKey": "rs:coins",
                 "frequency": "34/128",
-                "amount": 8,
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "13/128",
+                "amount": 3,
                 "group": "main"
             },
             {
@@ -20572,20 +20125,8 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_2",
-                "frequency": "13/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:goblin_mail",
                 "frequency": "10/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:hammer",
-                "frequency": "9/128",
                 "amount": 1,
                 "group": "main"
             },
@@ -20606,20 +20147,10 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:goblin_skull",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
-                "itemKey": "rs:champion_scroll:6801",
-                "frequency": "1/5000",
-                "amount": 1,
-                "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     },
     "rs:goblin:4490": {
         "cache": {
@@ -20640,32 +20171,31 @@
         "killable": true,
         "respawn_time": 25,
         "skills": {
-            "hitpoints": 5
+            "hitpoints": 12,
+            "attack": 3,
+            "strength": 1,
+            "defence": 4
         },
         "offensive_stats": {
-            "speed": 4,
-            "attack": -21,
-            "strength": -15,
-            "magic": 0,
-            "magic_strength": 0,
-            "ranged": 0,
-            "ranged_strength": 0
+            "speed": 6,
+            "attack": 12,
+            "strength": 12
         },
         "defensive_stats": {
-            "stab": -15,
-            "slash": -15,
-            "crush": -15,
-            "magic": -15,
-            "ranged": -15
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
-            "attack": [310, 309],
+            "attack": 310,
             "defend": 312,
             "death": 313
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush",
+            "attack_type": "stab",
             "sounds": {
                 "attack": 469,
                 "defend": 472,
@@ -20739,75 +20269,20 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:grimy_guam",
-                "frequency": "1/256",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_marrentill",
-                "frequency": "1/341.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_tarromin",
-                "frequency": "1/455.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_harralander",
-                "frequency": "1/585.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_ranarr",
-                "frequency": "1/744.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_irit",
-                "frequency": "1/1024",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_avantoe",
-                "frequency": "1/1365.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_kwuarm",
-                "frequency": "1/1638.4",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_cadantine",
-                "frequency": "1/2048",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_lantadyme",
-                "frequency": "1/2730.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_dwarf_weed",
-                "frequency": "1/2730.7",
-                "amount": 1,
+                "table": "rs:herb_drop_table",
+                "frequency": "2/128",
                 "group": "main"
             },
             {
                 "itemKey": "rs:coins",
                 "frequency": "34/128",
-                "amount": 8,
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "13/128",
+                "amount": 3,
                 "group": "main"
             },
             {
@@ -20829,20 +20304,8 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_2",
-                "frequency": "13/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:goblin_mail",
                 "frequency": "10/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:hammer",
-                "frequency": "9/128",
                 "amount": 1,
                 "group": "main"
             },
@@ -20863,20 +20326,10 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:goblin_skull",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
-                "itemKey": "rs:champion_scroll:6801",
-                "frequency": "1/5000",
-                "amount": 1,
-                "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     },
     "rs:goblin:4491": {
         "cache": {
@@ -20897,32 +20350,31 @@
         "killable": true,
         "respawn_time": 25,
         "skills": {
-            "hitpoints": 5
+            "hitpoints": 12,
+            "attack": 3,
+            "strength": 1,
+            "defence": 4
         },
         "offensive_stats": {
-            "speed": 4,
-            "attack": -21,
-            "strength": -15,
-            "magic": 0,
-            "magic_strength": 0,
-            "ranged": 0,
-            "ranged_strength": 0
+            "speed": 6,
+            "attack": 12,
+            "strength": 12
         },
         "defensive_stats": {
-            "stab": -15,
-            "slash": -15,
-            "crush": -15,
-            "magic": -15,
-            "ranged": -15
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
-            "attack": [310, 309],
+            "attack": 310,
             "defend": 312,
             "death": 313
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush",
+            "attack_type": "stab",
             "sounds": {
                 "attack": 469,
                 "defend": 472,
@@ -20996,75 +20448,20 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:grimy_guam",
-                "frequency": "1/256",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_marrentill",
-                "frequency": "1/341.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_tarromin",
-                "frequency": "1/455.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_harralander",
-                "frequency": "1/585.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_ranarr",
-                "frequency": "1/744.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_irit",
-                "frequency": "1/1024",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_avantoe",
-                "frequency": "1/1365.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_kwuarm",
-                "frequency": "1/1638.4",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_cadantine",
-                "frequency": "1/2048",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_lantadyme",
-                "frequency": "1/2730.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_dwarf_weed",
-                "frequency": "1/2730.7",
-                "amount": 1,
+                "table": "rs:herb_drop_table",
+                "frequency": "2/128",
                 "group": "main"
             },
             {
                 "itemKey": "rs:coins",
                 "frequency": "34/128",
-                "amount": 8,
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "13/128",
+                "amount": 3,
                 "group": "main"
             },
             {
@@ -21086,20 +20483,8 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_2",
-                "frequency": "13/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:goblin_mail",
                 "frequency": "10/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:hammer",
-                "frequency": "9/128",
                 "amount": 1,
                 "group": "main"
             },
@@ -21120,20 +20505,10 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:goblin_skull",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
-                "itemKey": "rs:champion_scroll:6801",
-                "frequency": "1/5000",
-                "amount": 1,
-                "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     },
     "rs:goblin:4492": {
         "cache": {
@@ -21154,32 +20529,31 @@
         "killable": true,
         "respawn_time": 25,
         "skills": {
-            "hitpoints": 5
+            "hitpoints": 12,
+            "attack": 3,
+            "strength": 1,
+            "defence": 4
         },
         "offensive_stats": {
-            "speed": 4,
-            "attack": -21,
-            "strength": -15,
-            "magic": 0,
-            "magic_strength": 0,
-            "ranged": 0,
-            "ranged_strength": 0
+            "speed": 6,
+            "attack": 12,
+            "strength": 12
         },
         "defensive_stats": {
-            "stab": -15,
-            "slash": -15,
-            "crush": -15,
-            "magic": -15,
-            "ranged": -15
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
-            "attack": [310, 309],
+            "attack": 310,
             "defend": 312,
             "death": 313
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush",
+            "attack_type": "stab",
             "sounds": {
                 "attack": 469,
                 "defend": 472,
@@ -21253,75 +20627,20 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:grimy_guam",
-                "frequency": "1/256",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_marrentill",
-                "frequency": "1/341.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_tarromin",
-                "frequency": "1/455.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_harralander",
-                "frequency": "1/585.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_ranarr",
-                "frequency": "1/744.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_irit",
-                "frequency": "1/1024",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_avantoe",
-                "frequency": "1/1365.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_kwuarm",
-                "frequency": "1/1638.4",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_cadantine",
-                "frequency": "1/2048",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_lantadyme",
-                "frequency": "1/2730.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_dwarf_weed",
-                "frequency": "1/2730.7",
-                "amount": 1,
+                "table": "rs:herb_drop_table",
+                "frequency": "2/128",
                 "group": "main"
             },
             {
                 "itemKey": "rs:coins",
                 "frequency": "34/128",
-                "amount": 8,
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "13/128",
+                "amount": 3,
                 "group": "main"
             },
             {
@@ -21343,20 +20662,8 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_2",
-                "frequency": "13/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:goblin_mail",
                 "frequency": "10/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:hammer",
-                "frequency": "9/128",
                 "amount": 1,
                 "group": "main"
             },
@@ -21377,20 +20684,10 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:goblin_skull",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
-                "itemKey": "rs:champion_scroll:6801",
-                "frequency": "1/5000",
-                "amount": 1,
-                "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     },
     "rs:general_bentnoze:4493": {
         "cache": {
@@ -21515,32 +20812,31 @@
         "killable": true,
         "respawn_time": 25,
         "skills": {
-            "hitpoints": 5
+            "hitpoints": 12,
+            "attack": 3,
+            "strength": 1,
+            "defence": 4
         },
         "offensive_stats": {
-            "speed": 4,
-            "attack": -21,
-            "strength": -15,
-            "magic": 0,
-            "magic_strength": 0,
-            "ranged": 0,
-            "ranged_strength": 0
+            "speed": 6,
+            "attack": 12,
+            "strength": 12
         },
         "defensive_stats": {
-            "stab": -15,
-            "slash": -15,
-            "crush": -15,
-            "magic": -15,
-            "ranged": -15
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
-            "attack": [310, 309],
+            "attack": 310,
             "defend": 312,
             "death": 313
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush",
+            "attack_type": "stab",
             "sounds": {
                 "attack": 469,
                 "defend": 472,
@@ -21614,75 +20910,20 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:grimy_guam",
-                "frequency": "1/256",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_marrentill",
-                "frequency": "1/341.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_tarromin",
-                "frequency": "1/455.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_harralander",
-                "frequency": "1/585.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_ranarr",
-                "frequency": "1/744.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_irit",
-                "frequency": "1/1024",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_avantoe",
-                "frequency": "1/1365.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_kwuarm",
-                "frequency": "1/1638.4",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_cadantine",
-                "frequency": "1/2048",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_lantadyme",
-                "frequency": "1/2730.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_dwarf_weed",
-                "frequency": "1/2730.7",
-                "amount": 1,
+                "table": "rs:herb_drop_table",
+                "frequency": "2/128",
                 "group": "main"
             },
             {
                 "itemKey": "rs:coins",
                 "frequency": "34/128",
-                "amount": 8,
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "13/128",
+                "amount": 3,
                 "group": "main"
             },
             {
@@ -21704,20 +20945,8 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:energy_potion_2",
-                "frequency": "13/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:goblin_mail",
                 "frequency": "10/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:hammer",
-                "frequency": "9/128",
                 "amount": 1,
                 "group": "main"
             },
@@ -21738,19 +20967,9 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:goblin_skull",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
-                "itemKey": "rs:champion_scroll:6801",
-                "frequency": "1/5000",
-                "amount": 1,
-                "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Goblin#Drop table 2\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; left out, not in the 435 cache: Goblin book, Ensouled goblin head"
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     }
 }

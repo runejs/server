@@ -2958,8 +2958,6 @@
             "type": "melee",
             "attack_type": "stab",
             "max_range": 40,
-            "aggressive": true,
-            "aggression_radius": 2,
             "sounds": {
                 "attack": 413,
                 "defend": 412,
@@ -10049,11 +10047,6 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:bones",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:iron_battleaxe",
                 "frequency": "3/128",
                 "amount": 1,
@@ -10130,7 +10123,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/ice_warrior.rs2\" [ai_queue3,_ice_warrior]; members; its medium clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/ice_warrior.rs2\" [ai_queue3,_ice_warrior]; members; its medium clue scroll (1/128) left out: there are no treasure trails; its bones left out: tip.it and the RuneScape wiki (October 2006) have no certain drop, nor has OSRS"
     },
     "rs:otherworldly_being": {
         "cache": {
@@ -11235,11 +11228,6 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:bones",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:iron_battleaxe",
                 "frequency": "3/128",
                 "amount": 1,
@@ -11316,7 +11304,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/ice_warrior.rs2\" [ai_queue3,_ice_warrior]; members; its medium clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/ice_warrior.rs2\" [ai_queue3,_ice_warrior]; members; its medium clue scroll (1/128) left out: there are no treasure trails; its bones left out: tip.it and the RuneScape wiki (October 2006) have no certain drop, nor has OSRS"
     },
     "rs:gull": {
         "cache": {
@@ -24313,7 +24301,8 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[10295, 32840], [10291, 32848], [10287, 32840], [10283, 32844], [10279, 32836], [10275, 32832]]
-        }
+        },
+        "extends": "rs:giant_rat_l3"
     },
     "rs:jail_guard": {
         "cache": {
