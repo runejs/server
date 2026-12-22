@@ -58,9 +58,6 @@
             "render_priority": true
         }
     },
-    "rs:lumbridge_shop_keeper": {
-        "as": "rs:shop_keeper"
-    },
     "rs:lumbridge_bob": {
         "cache": {
             "name": "Bob",

@@ -72,12 +72,15 @@ export const rollOne = (loot: Loot[], total: number): Loot | null => {
     return null;
 };
 
-/** A picked pocket: its loot, the animation, the XP and the message. */
+/** A picked pocket: its loot, the animation, the XP and the message, and what was stolen from one that holds one thing of many. */
 export const robPocket = (player: Player, pocket: Pocket): void => {
+    let stolen: string | undefined;
     if (pocket.oneOf) {
         const found = rollOne(pocket.loot, pocket.oneOf);
         if (found) {
-            giveOrDrop(player, { itemId: gameId(found.item), amount: randomBetween(found.min, found.max) });
+            const amount = randomBetween(found.min, found.max);
+            giveOrDrop(player, { itemId: gameId(found.item), amount });
+            stolen = `You steal ${amount} ${found.message}${amount === 1 ? '' : 's'}.`;
         }
     } else {
         rollEach(player, pocket.loot);
@@ -86,6 +89,9 @@ export const robPocket = (player: Player, pocket: Pocket): void => {
     player.skills.addExp('thieving', pocket.xp);
     player.playSound(ThievingSound.PICK);
     player.sendMessage(`You pick the ${pocket.pocket}.`);
+    if (stolen) {
+        player.sendMessage(stolen);
+    }
 };
 
 /** Whether the player has fought too lately to pickpocket (2004Scape: within eight ticks of combat). */
@@ -96,9 +102,20 @@ const stunnedUntil = new WeakMap<Player, number>();
 /** Whether the player is still seeing birds. */
 export const isStunned = (player: Player): boolean => (stunnedUntil.get(player) ?? Number.NEGATIVE_INFINITY) > player.tickQueue.currentTick;
 
-/** Holds the player where they are, seeing birds, for a stun's ticks. */
+/**
+ * Holds the player where they are, seeing birds, for a stun's ticks. Trying to walk says so, once a tick however often they
+ * click (Lost City's movecheck.rs2; recorded, OSRS cap3275 t10666).
+ */
 export const holdStunned = (player: Player, ticks: number): void => {
     stunnedUntil.set(player, player.tickQueue.currentTick + ticks);
+    let said = Number.NEGATIVE_INFINITY;
+    player.walkTrigger = () => {
+        const now = player.tickQueue.currentTick;
+        if (isStunned(player) && now > said) {
+            said = now;
+            player.sendMessage("You're stunned!");
+        }
+    };
     void player.delayManager.applyDelay(ticks);
 };
 
@@ -115,15 +132,20 @@ const swingOf = (npc: Npc): number => {
 };
 
 /**
+ * The script's `p_delay`: it goes on this many ticks later, and until then the thief can neither walk off nor start again.
+ */
+export const hold = (player: Player, ticks: number): Promise<void> => player.delayManager.scriptDelay(ticks - 1);
+
+/**
  * Caught: the NPC rounds on the thief, the birds go round, the hit lands and the player can do nothing for the
- * pocket's stun (2004Scape's fail_pick_pocket). Resolves when the hit has landed.
+ * pocket's stun (2004Scape's fail_pick_pocket). Resolves when the hit has landed. `quiet` leaves the NPC's own words to the
+ * content; `blow` is what the player is told as the birds appear.
  */
 export const stun = async (
     player: Player,
     npc: Npc,
     pocket: Pocket,
-    wait: (ticks: number) => Promise<void>,
-    { quiet = false }: { quiet?: boolean } = {},
+    { quiet = false, blow }: { quiet?: boolean; blow?: string } = {},
 ): Promise<void> => {
     // Content with its own lines for being caught has the NPC say those instead
     if (!quiet) {
@@ -131,14 +153,17 @@ export const stun = async (
         npc.face(player, false);
     }
     player.sendMessage(`You fail to pick the ${pocket.pocket}.`);
-    await wait(1);
+    await hold(player, 1);
+    if (blow) {
+        player.sendMessage(blow);
+    }
     player.playGraphics(STUNNED_GRAPHIC);
     player.playAnimation(blockAnimationFor(player));
     npc.playAnimation(swingOf(npc));
     // The stun alone: in 229 recorded catches, by men, women, a guard and others (OSRS #1098, #1102, #1718, #3275), the NPC
     // swings and is not heard. Lost City's thieving.rs2 plays its attack sound too
     player.playSound(ThievingSound.STUNNED);
-    await wait(1);
+    await hold(player, 1);
     dealDamage(player, { damage: pocket.stunDamage });
     player.sendMessage("You've been stunned!");
     holdStunned(player, pocket.stunTicks);

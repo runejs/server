@@ -1,8 +1,8 @@
 import type { buttonActionHandler } from '@engine/action/pipe/button.action';
 import { widgets } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/config-handler';
 import { reactNearby } from '@engine/world/actor/ambient/runner';
 import type { Player } from '@engine/world/actor/player/player';
-import { gameId } from '@engine/config/config-handler';
 import { SKILL_CAPES } from '@plugins/items/capes/skillcape-keys';
 
 interface Emote {
@@ -160,19 +160,18 @@ export const handler: buttonActionHandler = details => {
     const emote = emotes[buttonId];
 
     if (emote.name === 'SKILLCAPE') {
-        const equippedBackItem = player.getEquippedItem('back');
+        const worn = player.getEquippedItem('back')?.itemId;
+        const skillcapeEmote = skillCapeEmotes.find(({ itemIds }) => worn !== undefined && itemIds.includes(worn));
 
-        if (equippedBackItem) {
-            if (skillCapeEmotes.some(item => item.itemIds.includes(equippedBackItem.itemId))) {
-                const skillcapeEmote = skillCapeEmotes.filter(item => item.itemIds.includes(equippedBackItem.itemId));
-                player.playAnimation(skillcapeEmote[0].animationId);
+        if (skillcapeEmote) {
+            player.playAnimation(skillcapeEmote.animationId);
 
-                if (skillcapeEmote[0].graphicId) {
-                    player.playGraphics({ id: skillcapeEmote[0].graphicId, delay: 0, height: 0 });
-                }
+            if (skillcapeEmote.graphicId) {
+                player.playGraphics({ id: skillcapeEmote.graphicId, delay: 0, height: 0 });
             }
         } else {
-            player.sendMessage(`You need to be wearing a skillcape in order to perform that emote.`, true);
+            // On film: video rrYcZsMBOgM, 25 December 2006, at 7:06
+            player.sendMessage(`You need to be wearing a Skill Cape in order to perform that emote.`, true);
         }
     } else {
         if (emote.unlockable) {

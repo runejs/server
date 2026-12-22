@@ -31,7 +31,7 @@ describe('Ardougne townsfolk talk', () => {
     const SPAWNS: [string, string, number, number][] = [
         ['aemad', 'rs:aemad', 3219, 3220],
         ['kortan', 'rs:kortan', 3225, 3220],
-        ['baker', 'rs:ardougne_baker:0', 3219, 3216],
+        ['baker', 'rs:baker', 3219, 3216],
         ['gem', 'rs:gem_merchant', 3225, 3216],
         ['silver', 'rs:silver_merchant', 3220, 3222],
         ['spice', 'rs:spice_seller', 3224, 3222],

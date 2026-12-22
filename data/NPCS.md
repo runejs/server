@@ -64,7 +64,7 @@ guards in `guards.json` are the worked example: one melee base, a crossbowman as
 | `offensive_stats.magic`, `magic_strength` | number | magic NPCs | Magic attack bonus; the strength is unused until magic damage bonuses exist |
 | `offensive_stats.ranged`, `ranged_strength` | number | ranged NPCs | Ranged attack and ranged strength bonuses |
 | `defensive_stats` | object | the player's hit roll | `stab`, `slash`, `crush`, `magic`, `ranged` defence bonuses, zeros included; may be negative |
-| `combat` | object | everything below | Absent means the NPC cannot be attacked at all ("You can't attack that.") |
+| `combat` | object | everything below | Absent means the NPC cannot be attacked at all ("You can't attack this npc.") |
 | `combat.type` | enum | attack strategy | `melee` (default), `ranged` or `magic` |
 | `combat.attack_type` | enum | the NPC's hit roll | Which of the player's defence bonuses it rolls against: `stab`, `slash`, `crush` (default), `ranged`, `magic`. 2004scape's `damagetype` |
 | `combat.aggressive` | boolean | hunting | Attacks players in range on its own; only players of no more than twice its combat level. 2004scape has it when a `huntmode` line is present |
