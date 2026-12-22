@@ -16143,7 +16143,7 @@
         }
     },
     "rs:giant_mole": {
-        "___unverified": "UNVERIFIED (CB-8): the respawn, 56 ticks, is 2009scape's; OSRS's 16 dates from 2016. A 2006-07 video of two kills would settle it.",
+        "___unverified": "UNVERIFIED (CB-8): the respawn, 56 ticks, is 2009scape's; OSRS's 16 dates from 2016. A 2006-07 video of two kills would settle it. (NS-64): that she keeps after a player anywhere in the hole, 128 tiles, is 2009scape's too.",
         "cache": {
             "name": "Giant Mole",
             "models": [12076, 12075, 12074, 12077],
@@ -16188,6 +16188,7 @@
             "type": "melee",
             "attack_type": "crush",
             "attack_range": 1,
+            "max_range": 128,
             "attacks": [
                 {
                     "type": "melee",
