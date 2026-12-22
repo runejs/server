@@ -17,7 +17,7 @@ export interface GameServerConfig {
     /**
      * Where a brand-new character starts: on Tutorial Island, with nothing (`tutorial`), or as
      * `data/config/new-player.json` says (`demo`, the dynamic quests' demo at Seers' Village: a temporary override).
-     * Unset: `demo`, until the island is built from end to end. Characters that exist already are never moved by it.
+     * Unset: `tutorial`. Characters that exist already are never moved by it.
      */
     newPlayerStart?: 'tutorial' | 'demo';
     adminDropsEnabled: boolean;
@@ -95,5 +95,5 @@ export interface GameServerConfig {
 }
 
 /** Whether a character made now starts on Tutorial Island. */
-export const startsOnTutorialIsland = ({ newPlayerStart = 'demo' }: Pick<GameServerConfig, 'newPlayerStart'>): boolean =>
+export const startsOnTutorialIsland = ({ newPlayerStart = 'tutorial' }: Pick<GameServerConfig, 'newPlayerStart'>): boolean =>
     newPlayerStart === 'tutorial';

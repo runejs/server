@@ -66,7 +66,8 @@ describe('Tutorial Island, from start to end', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 110, leaveOutNpcSpawns: [] });
-        serverConfig.newPlayerStart = 'tutorial';
+        // As a server whose config says nothing of it: the island is where a new character starts
+        serverConfig.newPlayerStart = undefined;
         scene.placePlayer({ newPlayer: true });
         ({ player: client, time } = await scene.begin());
         island = new IslandPlayer(scene, client, time);
