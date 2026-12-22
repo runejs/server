@@ -10,6 +10,7 @@ import { boostStat, drainCurrentStat, healStat } from '@plugins/combat/core/effe
 import { Mood } from '@plugins/quests/mesanim';
 import * as data from '../../../../data/config/drinks.json';
 import { EAT_ATTACK_DELAY_TICKS, EAT_CLOCK_TICKS, type Eating, tell } from './eating.plugin';
+import { foodEffects } from './food-effects';
 import type { StatChange } from './potions';
 
 /**
@@ -84,6 +85,10 @@ const drink: itemInteractionActionHandler = ({ player, itemId, itemSlot }) => {
     player.playAnimation(it.animation ?? animationIds.eat);
     player.playSound(DRINK_SOUND);
 
+    if (it.effect) {
+        foodEffects[it.effect](player);
+        return;
+    }
     const before = player.skills.hitpoints.level;
     it.boost?.forEach(change => boostStat(player, ...change));
     it.drain?.forEach(change => drainCurrentStat(player, ...change));

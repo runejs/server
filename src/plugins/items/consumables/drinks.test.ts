@@ -26,9 +26,8 @@ const WAITING = [
     'rs:pineapple_punch:9512',
     'rs:short_green_guy:9510',
     'rs:wizard_blizzard:9508',
-    // Stankers gives the chalice, once he talks; the cup on display comes with the world's items on the ground
+    // The cup on display comes with the world's items on the ground
     'rs:cup_of_tea',
-    'rs:poison_chalice',
 ].sort();
 
 describe('the drinks', () => {
