@@ -36,7 +36,27 @@ const LANDINGS: { id: number; at: [x: number, y: number, level: number]; to: [x:
     // The Black Knights' Fortress: down from the top floor into the knights' hall, beside the ladder rather than in
     // the room below it (2004scape's loc_1746 at 2_47_54_17_57)
     { id: 17149, at: [3025, 3513, 2], to: [3025, 3514, 1] },
+    // Falador's houses and towers, from the 2006 rework: up on one side of the ladder and out on the other, as OSRS records
+    // the tower at 2954,3389 climbed both ways (cap4101 t8559 and t9067) and has the others (the Shortest Path data).
+    // The bank's, at 2946,3363, is not among them: a wall closes its far side above, so it goes straight up and down
+    { id: 11739, at: [2946, 3378, 0], to: [2946, 3377, 1] },
+    { id: 11741, at: [2946, 3378, 1], to: [2946, 3379, 0] },
+    { id: 11740, at: [2954, 3389, 0], to: [2954, 3388, 1] },
+    { id: 11741, at: [2954, 3389, 1], to: [2954, 3390, 0] },
+    { id: 11739, at: [2954, 3390, 1], to: [2953, 3390, 2] },
+    { id: 11741, at: [2954, 3390, 2], to: [2955, 3390, 1] },
+    { id: 11739, at: [2954, 3389, 2], to: [2954, 3390, 3] },
+    { id: 11741, at: [2954, 3389, 3], to: [2954, 3388, 2] },
+    { id: 11739, at: [3027, 3353, 0], to: [3027, 3352, 1] },
+    { id: 11741, at: [3027, 3353, 1], to: [3027, 3354, 0] },
+    { id: 11739, at: [3035, 3344, 0], to: [3035, 3345, 1] },
+    { id: 11742, at: [3035, 3344, 1], to: [3035, 3345, 0] },
+    { id: 11739, at: [3050, 3355, 1], to: [3050, 3354, 2] },
+    { id: 11741, at: [3050, 3355, 2], to: [3050, 3356, 1] },
 ];
+
+/** Ladders whose climb down is the reach too, as recorded (cap4101 t9067). */
+const REACH_DOWN_IDS = [11741, 11742];
 
 const landingAt = (id: number, at: Position): Position | null => {
     const landing = LANDINGS.find(
@@ -96,7 +116,7 @@ export const action: objectInteractionActionHandler = async details => {
     const newPosition = landingAt(details.object.objectId, details.position) ?? landingFrom(player.position, up);
     if (!validate(newPosition.level)) return;
     // No message: 2004scape's ~climb_ladder says nothing, nor do some 90 OSRS climbs of common ladders
-    player.playAnimation(up ? CLIMB_UP : CLIMB_DOWN);
+    player.playAnimation(up || REACH_DOWN_IDS.includes(details.object.objectId) ? CLIMB_UP : CLIMB_DOWN);
     await player.delayManager.applyDelay(CLIMB_TICKS);
     player.teleport(newPosition);
 };
@@ -122,6 +142,13 @@ const SCRIPT_ARRIVE_DELAYED_IDS = [
     'rs:object/17148',
     'rs:object/17149',
     'rs:object/17159',
+    // Falador's: the reach two ticks after the player gets there, as recorded (cap4101 t8567 to t8569)
+    'rs:object/11727',
+    'rs:object/11728',
+    'rs:object/11739',
+    'rs:object/11740',
+    'rs:object/11741',
+    'rs:object/11742',
 ];
 
 /**
@@ -141,5 +168,12 @@ const hook = (objectIds: ObjectRef[], scriptArriveDelay: boolean) => ({
 
 export default {
     pluginId: 'rs:ladders',
-    hooks: [hook(SCRIPT_ARRIVE_DELAYED_IDS, true), hook(OTHER_IDS, false)],
+    hooks: [
+        hook(SCRIPT_ARRIVE_DELAYED_IDS, true),
+        hook(OTHER_IDS, false),
+        // UNVERIFIED (CW-23): the way down over Falador's west bank can be used from its west side alone, by the cache's own
+        // rule, and a wall stands there: nobody up there could come down. Used from beside it instead. How a player of 2006 got
+        // down is not known; a video or recording of that ladder would settle it.
+        { ...hook(['rs:object/11741'], true), at: { x: 2946, y: 3363, level: 1 }, approachRange: 1 },
+    ],
 };
