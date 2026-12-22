@@ -4,8 +4,9 @@ import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { animationIds } from '@engine/world/config/animation-ids';
+import type { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
-import { TeleportLocations, Teleports, teleportQuestLocked, tooDeepInTheWilderness } from '@plugins/buttons/magic-teleports.plugin';
+import { Teleports, landingOf, teleportQuestLocked, tooDeepInTheWilderness } from '@plugins/buttons/magic-teleports.plugin';
 import { depart } from '@plugins/combat/core/departure';
 import { teleportBlocked } from '@plugins/combat/core/teleblock';
 import { openHouse } from '@plugins/skills/construction/house';
@@ -65,8 +66,8 @@ const breakTablet: itemInteractionActionHandler = async ({ player, itemId, itemS
         if (refusal) player.sendMessage(refusal);
         return;
     }
-    const destination = TeleportLocations[spell];
-    if (spell !== Teleports.House && !player.lock.mayStandOn(destination)) {
+    const landing = spell === Teleports.House ? null : landingOf(spell);
+    if (landing && !player.lock.mayStandOn(landing)) {
         player.sendMessage(player.lock.leaveRefusal);
         return;
     }
@@ -84,16 +85,16 @@ const breakTablet: itemInteractionActionHandler = async ({ player, itemId, itemS
     await schedule(ARRIVE_AT - ABSORB_AT);
     if (!isOnline(player)) return;
     player.playAnimation(animationIds.reset);
-    arrive(player, spell);
+    arrive(player, landing);
     arrived();
 };
 
-const arrive = (player: Player, spell: Teleports): void => {
-    if (spell === Teleports.House) {
+const arrive = (player: Player, landing: Position | null): void => {
+    if (!landing) {
         openHouse(player);
         return;
     }
-    player.teleport(TeleportLocations[spell]);
+    player.teleport(landing);
 };
 
 const plugin: ContentPlugin = {

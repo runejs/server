@@ -1,12 +1,7 @@
 import type { buttonActionHandler } from '@engine/action/pipe/button.action';
 import { widgets } from '@engine/config/config-handler';
 import { LOGOUT_BUTTON } from '@engine/world/actor/player/lock';
-import { lastHitTick } from '@plugins/combat/core/combat-state';
-
-/**
- * Ten seconds: how long after the last hit taken a player must wait before logging out.
- */
-const LOGOUT_AFTER_COMBAT_TICKS = 16;
+import { stillInTheFight } from '@plugins/combat/core/combat-state';
 
 export const handler: buttonActionHandler = details => {
     const { player } = details;
@@ -15,7 +10,7 @@ export const handler: buttonActionHandler = details => {
         player.sendMessage(held);
         return;
     }
-    if (player.tickQueue.currentTick - lastHitTick(player) < LOGOUT_AFTER_COMBAT_TICKS) {
+    if (stillInTheFight(player)) {
         player.sendMessage("You can't log out until 10 seconds after the end of combat.");
         return;
     }

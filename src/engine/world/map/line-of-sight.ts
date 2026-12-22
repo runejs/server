@@ -2,21 +2,23 @@ import { activeWorld } from '@engine/world';
 import type { WorldInstance } from '@engine/world/instances';
 import { Position } from '@engine/world/position';
 
-/**
- * The collision map's bits for what blocks sight and projectiles: the wall and occupant bits shifted up by
- * nine, which the map sets for walls and objects the cache marks impenetrable. A fence blocks walking but not
- * an arrow; a wall blocks both.
- */
-const SIGHT_WALL_NORTH = 0x400;
-const SIGHT_WALL_EAST = 0x1000;
-const SIGHT_WALL_SOUTH = 0x4000;
-const SIGHT_WALL_WEST = 0x10000;
-const SIGHT_OCCUPANT = 0x20000;
+/** The bits of the collision map that stop one kind of line: a tile's walls by side, and what fills it. */
+interface LineBits {
+    wallNorth: number;
+    wallEast: number;
+    wallSouth: number;
+    wallWest: number;
+    occupant: number;
+}
 
-const SIGHT_BLOCKED_WEST = SIGHT_WALL_WEST | SIGHT_OCCUPANT;
-const SIGHT_BLOCKED_EAST = SIGHT_WALL_EAST | SIGHT_OCCUPANT;
-const SIGHT_BLOCKED_SOUTH = SIGHT_WALL_SOUTH | SIGHT_OCCUPANT;
-const SIGHT_BLOCKED_NORTH = SIGHT_WALL_NORTH | SIGHT_OCCUPANT;
+/** What stops someone walking: a wall, a solid object, a floor that is not walked on. */
+const WALK: LineBits = { wallNorth: 0x2, wallEast: 0x8, wallSouth: 0x20, wallWest: 0x80, occupant: 0x100 | 0x200000 };
+
+/**
+ * What blocks sight and projectiles: the wall and occupant bits shifted up by nine, which the map sets for walls and
+ * objects the cache marks impenetrable. A fence blocks walking but not an arrow; a wall blocks both.
+ */
+const SIGHT: LineBits = { wallNorth: 0x400, wallEast: 0x1000, wallSouth: 0x4000, wallWest: 0x10000, occupant: 0x20000 };
 
 const TILE_SHIFT = 16;
 const HALF_TILE = 1 << (TILE_SHIFT - 1);
@@ -63,18 +65,36 @@ export const hasLineOfSight = (
     fromSize = 1,
     toSize = 1,
     instance: WorldInstance = activeWorld.globalInstance,
+): boolean =>
+    from.level === to.level &&
+    lineClear(
+        instance,
+        from.level,
+        [nearestEdge(from.x, to.x, fromSize), nearestEdge(from.y, to.y, fromSize)],
+        [nearestEdge(to.x, from.x, toSize), nearestEdge(to.y, from.y, toSize)],
+        SIGHT,
+        true,
+    );
+
+/**
+ * Whether one could walk in a straight line from one tile to another: the same ray, stopped by whatever stops a step.
+ */
+export const hasLineOfWalk = (from: Position, to: Position, instance: WorldInstance = activeWorld.globalInstance): boolean =>
+    from.level === to.level && lineClear(instance, from.level, [from.x, from.y], [to.x, to.y], WALK, false);
+
+/** The ray both lines follow; `lastTileOpen` lets it end on a tile that is filled. */
+const lineClear = (
+    instance: WorldInstance,
+    level: number,
+    [startX, startY]: [number, number],
+    [endX, endY]: [number, number],
+    bits: LineBits,
+    lastTileOpen: boolean,
 ): boolean => {
-    if (from.level !== to.level) {
-        return false;
-    }
-    const level = from.level;
-    const startX = nearestEdge(from.x, to.x, fromSize);
-    const startY = nearestEdge(from.y, to.y, fromSize);
-    const endX = nearestEdge(to.x, from.x, toSize);
-    const endY = nearestEdge(to.y, from.y, toSize);
     if (startX === endX && startY === endY) {
         return true;
     }
+    const lastOccupant = lastTileOpen ? bits.occupant : 0;
 
     const deltaX = endX - startX;
     const deltaY = endY - startY;
@@ -83,8 +103,8 @@ export const hasLineOfSight = (
     const east = deltaX >= 0;
     const north = deltaY >= 0;
     // Entering a tile from the west means its west edge must be clear, and so on
-    let xFlags = east ? SIGHT_BLOCKED_WEST : SIGHT_BLOCKED_EAST;
-    let yFlags = north ? SIGHT_BLOCKED_SOUTH : SIGHT_BLOCKED_NORTH;
+    let xFlags = (east ? bits.wallWest : bits.wallEast) | bits.occupant;
+    let yFlags = (north ? bits.wallSouth : bits.wallNorth) | bits.occupant;
 
     if (absX > absY) {
         const stepX = east ? 1 : -1;
@@ -96,7 +116,7 @@ export const hasLineOfSight = (
             x += stepX;
             const y = scaledY >> TILE_SHIFT;
             if (x === endX && y === endY) {
-                xFlags &= ~SIGHT_OCCUPANT;
+                xFlags &= ~lastOccupant;
             }
             if (flaggedAt(instance, x, y, level, xFlags)) {
                 return false;
@@ -105,7 +125,7 @@ export const hasLineOfSight = (
             const nextY = scaledY >> TILE_SHIFT;
             if (nextY !== y) {
                 if (x === endX && nextY === endY) {
-                    yFlags &= ~SIGHT_OCCUPANT;
+                    yFlags &= ~lastOccupant;
                 }
                 if (flaggedAt(instance, x, nextY, level, yFlags)) {
                     return false;
@@ -124,7 +144,7 @@ export const hasLineOfSight = (
         y += stepY;
         const x = scaledX >> TILE_SHIFT;
         if (x === endX && y === endY) {
-            yFlags &= ~SIGHT_OCCUPANT;
+            yFlags &= ~lastOccupant;
         }
         if (flaggedAt(instance, x, y, level, yFlags)) {
             return false;
@@ -133,7 +153,7 @@ export const hasLineOfSight = (
         const nextX = scaledX >> TILE_SHIFT;
         if (nextX !== x) {
             if (nextX === endX && y === endY) {
-                xFlags &= ~SIGHT_OCCUPANT;
+                xFlags &= ~lastOccupant;
             }
             if (flaggedAt(instance, nextX, y, level, xFlags)) {
                 return false;
