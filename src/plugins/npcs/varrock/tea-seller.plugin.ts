@@ -2,14 +2,19 @@ import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-intera
 import { findShop } from '@engine/config/config-handler';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import { Mood } from '@plugins/quests/mesanim';
+import { stallOwnerCatchesThief } from '@plugins/skills/thieving/stall-memory';
 
 /**
  * The Tea Seller of Ye olde Tea Shoppe, Varrock. His talk is the OSRS wiki's Transcript:Tea Seller (rev 14632119),
  * standard dialogue, which Lost City 377's tea_seller.rs2 (289's, written from OSRS) matches line for line; the moods
- * are tea_seller.rs2's. "Buy yourself a cup !" is Jagex's spacing (the transcript marks it sic). Not built: his anger at
- * a player who stole from his stall (thieving's). Trade is the shops plugin's.
+ * are tea_seller.rs2's. "Buy yourself a cup !" is Jagex's spacing (the transcript marks it sic). A player he remembers
+ * robbing his stall gets his alarm instead (tea_seller.rs2's stall_owner_alert_guards, thieving's stall-memory). Trade
+ * is the shops plugin's.
  */
 const talk: npcInteractionActionHandler = async ({ player, npc }) => {
+    if (await stallOwnerCatchesThief(player, npc)) {
+        return;
+    }
     let shop = false;
     await dialogue(
         [player, { npc, key: 'seller' }],

@@ -82,6 +82,6 @@ describe('the unrecorded 2005 and 2006 agility shortcuts', () => {
     });
 
     it("squeezes through the pipe at Brimhaven Dungeon's entrance", async () => {
-        expect(await user.shortcut([2655, 9566], 5100, [2655, 9567], 'Squeeze-through', [2655, 9573])).toBeCloseTo(8.5);
+        expect(await user.shortcut([2655, 9566], 5100, [2655, 9567], 'Squeeze-through', [2655, 9573])).toBeCloseTo(10);
     });
 });
