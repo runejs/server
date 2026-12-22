@@ -29,6 +29,10 @@ const GRATE = { open: 69, close: 68 };
 // of one shut would settle it.
 const IRON_DOOR = { open: 71, close: 70 };
 
+/** bigdoor_open, as OSRS records the Slayer Tower's doors (cap1044 t114), and its pair. */
+// UNVERIFIED (CW-19): shutting them is not recorded. A recording of it would settle the sound.
+const BIG_DOOR = { open: 46, close: 45 };
+
 /**
  * How long a door the player swung stays that way before it swings back by itself: the duration 2004Scape's door
  * scripts give `loc_del` and `loc_add`, five minutes.
@@ -90,6 +94,65 @@ export const doors: DoorConfig[] = [
         hinge: 'RIGHT',
     },
     {
+        // Its other colour, which Varrock's palace has standing open (Lost City 377's loc_1513 and loc_1514)
+        closed: 1513,
+        open: 1514,
+        hinge: 'RIGHT',
+    },
+    {
+        // The Barbarian Village's huts, and its longhall by Jagex's names (fai_barbarian_large_doubledoor_l and r)
+        closed: 11616,
+        open: 11617,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 11621,
+        open: 11625,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 11620,
+        open: 11624,
+        hinge: 'RIGHT',
+    },
+    {
+        // Al Kharid's palace, among others (Lost City 377's loc_1508 and loc_1506)
+        closed: 1508,
+        open: 1511,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 1506,
+        open: 1507,
+        hinge: 'RIGHT',
+    },
+    {
+        // The Dark Knights' Fortress's (wild_doubledoor_l and r), and the Goblin Village's (goblin_outpost_poordoor and its double)
+        closed: 14751,
+        open: 14753,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 14752,
+        open: 14754,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 12444,
+        open: 12445,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 12446,
+        open: 12447,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 12448,
+        open: 12449,
+        hinge: 'RIGHT',
+    },
+    {
         closed: 13001,
         open: 13002,
         hinge: 'RIGHT',
@@ -127,6 +190,58 @@ export const doors: DoorConfig[] = [
         open: 1561,
         hinge: 'RIGHT',
         sounds: IRON_DOOR,
+    },
+    {
+        // Falador's houses and the farms south of it, from the 2006 rework: Jagex's names pair them (24056 and 24055, 24057
+        // and 24058 in OSRS), and recordings show both swing (cap4101 t9078 and t9136, cap359 t72)
+        closed: 11713,
+        open: 11712,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 11714,
+        open: 11715,
+        hinge: 'RIGHT',
+    },
+    {
+        // farmdoor (Lost City 377, category door_closed)
+        closed: 8695,
+        open: 8696,
+        hinge: 'RIGHT',
+    },
+    {
+        // The White Knights' Castle's double doors, by Jagex's names (castledoubledoorl and r, double_door_l and r)
+        closed: 11716,
+        open: 11722,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 11721,
+        open: 11723,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 11717,
+        open: 11718,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 11719,
+        open: 11720,
+        hinge: 'RIGHT',
+    },
+    {
+        // The Slayer Tower's great doors (slayer-tower-doors.plugin.ts)
+        closed: 4487,
+        open: 4491,
+        hinge: 'LEFT',
+        sounds: BIG_DOOR,
+    },
+    {
+        closed: 4490,
+        open: 4492,
+        hinge: 'RIGHT',
+        sounds: BIG_DOOR,
     },
 ];
 
@@ -260,8 +375,20 @@ export default {
                 'rs:object/11471',
                 'rs:object/1512',
                 'rs:object/1515',
+                'rs:object/1513',
+                'rs:object/1514',
+                'rs:object/12444',
+                'rs:object/12445',
+                'rs:object/11616',
+                'rs:object/11617',
                 'rs:object/14749',
                 'rs:object/14750',
+                'rs:object/8695',
+                'rs:object/8696',
+                'rs:object/11712',
+                'rs:object/11713',
+                'rs:object/11714',
+                'rs:object/11715',
             ],
             options: ['open', 'close'],
             walkTo: true,

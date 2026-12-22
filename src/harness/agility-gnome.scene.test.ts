@@ -75,7 +75,11 @@ describe('the Gnome Stronghold agility course', () => {
     });
 
     it('climbs the tree branch to the top platform', async () => {
+        const said = jest.spyOn(self().outgoingPackets, 'chatboxMessage');
         expect(await obstacle(2313, { x: 2473, y: 3422 }, 'Climb', [2473, 3420, 2])).toBeCloseTo(5);
+        // Three dots, as two videos of 2007 show it
+        expect(said.mock.calls.map(([line]) => line)).toEqual(['You climb the tree...', '...To the platform above.']);
+        said.mockRestore();
     });
 
     it('walks the tightrope east', async () => {
@@ -99,5 +103,59 @@ describe('the Gnome Stronghold agility course', () => {
     it('squeezes through the pipe, for the lap bonus', async () => {
         expect(await obstacle(154, { x: 2484, y: 3431 }, 'Squeeze-through', [2484, 3437, 0], 30)).toBeCloseTo(7.5 + 39);
         expect(self().savedMetadata['agility:gnome_stronghold']).toBe(0);
+    });
+});
+
+describe('the Gnome course pipe with two players at it', () => {
+    let scene: Scene;
+    let player: PlayerChannel;
+    let second: PlayerChannel;
+    let time: Lockstep;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 82 });
+        scene.placePlayer({ at: { x: 2484, y: 3430 } });
+        scene.placeSecondPlayer({ at: { x: 2485, y: 3430 } });
+        const begun = await scene.begin();
+        ({ player, time } = begun);
+        second = begun.second!;
+        await time.advanceAll(2);
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('holds the second out until the first is through, as filmed in May 2007', async () => {
+        const first = scene.world.findPlayer(scene.username)!;
+        const other = scene.world.findPlayer(scene.secondUsername)!;
+        const said = jest.spyOn(other.outgoingPackets, 'chatboxMessage');
+        const enter = async (channel: PlayerChannel) => {
+            const mouth = (await channel.look(5)).entities.find(
+                e => e.type === 'object' && e.id === 154 && e.at.x === 2484 && e.at.y === 3431,
+            )!;
+            await channel.click(mouth.ref, 'Squeeze-through');
+        };
+        await enter(player);
+        for (let tick = 0; tick < 8 && first.position.y !== 3433; tick++) {
+            await time.advanceAll(1);
+        }
+        expect(first.position.y).toBe(3433);
+        const entered = scene.world.currentTick;
+        // Asks once the first is past the middle, still inside
+        await time.advanceAll(4);
+        await enter(second);
+        await time.advanceAll(3);
+        expect(scene.world.currentTick - entered).toBeLessThan(9);
+        expect(said.mock.calls.map(([line]) => line)).toEqual(['The pipe is being used']);
+        expect(other.position.y).toBe(3430);
+
+        await time.advanceAll(4);
+        await enter(second);
+        for (let tick = 0; tick < 16 && other.position.y !== 3437; tick++) {
+            await time.advanceAll(1);
+        }
+        expect(other.position.y).toBe(3437);
+        said.mockRestore();
     });
 });

@@ -64,9 +64,11 @@ const sail = (player: Player, voyage: Voyage): Promise<void> => setSail(player, 
 /**
  * Pay-fare, the 435's third option on the sailors and the customs officer (OSRS's, since May 2006): no dialogue and
  * no search, the fare paid and the ship boarded at once, as an OSRS recording shows it (rune-js-research, rsprox
- * 1434). Short of the fare, the player says so in 2004Scape's words; no recording has that case. It is a reward of
- * Pirate's Treasure: before the quest is done, the option is the talk, so the customs officer searches for rum.
+ * 1434). It is a reward of Pirate's Treasure (the RuneScape wiki, 13 Dec 2007; OSRS too).
  */
+// UNVERIFIED (CW-10): three things here have no source: that before the quest the option is the talk (2009scape refuses
+// instead), that a sailor's Pay-fare short of the fare is answered as his talk is, and that the officer does not search for
+// rum (the recorded player carried none). A 2006-07 video of each would settle it.
 const payFareTo =
     (voyage: (npc: Npc) => Voyage, talk: npcInteractionActionHandler, officer: boolean): npcInteractionActionHandler =>
     async details => {

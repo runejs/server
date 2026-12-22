@@ -804,7 +804,7 @@ export async function dialogue(
  * chatboxes differ (303-306 offer Make 1/5/10/X, 309 Make 1/5/X/All, 307 Cook 1/5/X/All), so no list is kept here.
  */
 /** "All": as many as the materials allow, each skill's loop stopping when they run out (Lost City's ^max_32bit_int). */
-const MAKE_ALL = 2 ** 31 - 1;
+export const MAKE_ALL = 2 ** 31 - 1;
 
 const linkAmount = (widgetId: number, childId: number): number | 'X' | 'All' => {
     const child = (filestore.widgetStore.decodeWidget(widgetId) as ParentWidget).children[childId] as { hintText?: string };

@@ -46,8 +46,8 @@ export class OutboundPacketHandler {
     }
 
     /**
-     * Writes to a new connection from now on, for a player who reconnected. Whatever was queued for the old one was
-     * enciphered for it and is dropped.
+     * Writes to a new connection from now on, for a player who reconnected. Whatever was queued for the old one is
+     * dropped.
      */
     public attach(socket: Socket): void {
         this.socket = socket;
@@ -691,14 +691,11 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
-    /**
-     * Sends the client to the login screen, after whatever is still queued: each packet was enciphered as it was queued,
-     * so one that is dropped leaves the client a step behind and it reads the logout as another packet.
-     */
+    /** Sends the client to the login screen, after whatever is still queued. */
     public logout(): void {
         this.flushQueue();
 
-        this.socket.write(new Packet(181).toBuffer(this.player.outCipher));
+        this.socket.write(this.encipher(new Packet(181).toBuffer()));
     }
 
     public chatboxMessage(message: string): void {
@@ -855,7 +852,7 @@ export class OutboundPacketHandler {
             return;
         }
 
-        const buffer = Buffer.concat([...this.packetQueue, ...this.updatingQueue]);
+        const buffer = Buffer.concat([...this.packetQueue, ...this.updatingQueue].map(packet => this.encipher(packet)));
         if (buffer.length !== 0) {
             this.socket.write(buffer);
         }
@@ -871,8 +868,17 @@ export class OutboundPacketHandler {
 
         const queue = updateTask ? this.updatingQueue : this.packetQueue;
 
-        const packetBuffer = packet.toBuffer(this.player.outCipher);
-        queue.push(packetBuffer);
+        queue.push(packet.toBuffer());
+    }
+
+    /**
+     * Enciphers a packet's opcode. The client deciphers them in the order they come, a step of its cipher each, so this
+     * is done as a packet is sent and never before: one enciphered and then dropped, or sent out of turn, would leave
+     * every packet after it unreadable.
+     */
+    private encipher(packet: Buffer): Buffer {
+        packet[0] = (packet[0] + (this.player.outCipher?.rand() ?? 0)) & 0xff;
+        return packet;
     }
 
     private putCameraPosition(packet: Packet, position: Position, height: number, speed: number, acceleration: number): void {
