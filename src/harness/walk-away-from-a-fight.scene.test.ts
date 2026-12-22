@@ -11,7 +11,8 @@ import type { Lockstep } from './time';
  * still ahead they walk on, and struck once standing they hit back. OSRS recording (cap3329, auto-retaliate on): hit on
  * the run at t6018 and t6022, they ran on; hit standing at t6028, they struck back at t6029. Hit on the very tick of
  * the last step, as six times in that recording, they did not answer that hit. Lost City 377's auto_retaliate.rs2
- * agrees (`busy2 = false`), for NPCs and players alike.
+ * agrees (`busy2 = false`), for NPCs and players alike. One held where they stand loses the walk, and whatever they were
+ * walking to, and hits back.
  */
 
 const HEALTHY = { attack: 60, strength: 60, defence: 60, hitpoints: 99 };
@@ -89,13 +90,37 @@ describe('a player struck by an NPC', () => {
         expect(fightsBack()).toBe(true);
     });
 
-    it('hits back when held where they stand, whatever walk they had begun', async () => {
+    it('hits back when held where they stand, whatever walk they had begun, at whoever is within reach', async () => {
+        const beside = await scene.world.spawnNpc('rs:goblin', new Position(TO.x - 5, TO.y + 1, 0), 'SOUTH', 0, null, { respawn: false });
         await walkUntil(me, player, time, TO, 5);
         me.freeze(5);
-        dealDamage(me, { damage: 1, source: goblin });
+        dealDamage(me, { damage: 1, source: beside });
         await time.advance(1);
         expect([me.position.x, me.position.y]).toEqual([TO.x - 5, TO.y]);
         expect(fightsBack()).toBe(true);
+        scene.world.deregisterNpc(beside);
+    });
+
+    it('does not take up a walk again once free of what held them', async () => {
+        await walkUntil(me, player, time, TO, 5);
+        me.freeze(3);
+        await time.advance(10);
+        expect(me.isFrozen()).toBe(false);
+        expect([me.position.x, me.position.y]).toEqual([TO.x - 5, TO.y]);
+    });
+
+    it('is told they cannot reach someone they attack while held, and does not set off once free', async () => {
+        await standAt(me, time, { x: 3248, y: 3286 });
+        const said = async () => (await player.look(1)).chat.map(line => line.text);
+        const ref = (await player.look(4)).entities.find(entity => entity.type === 'npc' && entity.index === goblin.worldIndex)!.ref;
+        me.freeze(6);
+        await player.click(ref, 'Attack');
+        await time.advance(3);
+        expect((await said()).slice(-2)).toEqual(['A magical force stops you from moving.', "I can't reach that!"]);
+        expect(fightsBack()).toBe(false);
+        await time.advance(8);
+        expect(me.isFrozen()).toBe(false);
+        expect([me.position.x, me.position.y]).toEqual([3248, 3286]);
     });
 
     it('gets away from an ogre that strikes them on the way, with one click', async () => {

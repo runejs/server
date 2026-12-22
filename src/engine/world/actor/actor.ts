@@ -311,9 +311,11 @@ export abstract class Actor {
 
     /**
      * Holds the actor where they stand for the given ticks, as a binding spell does. They may still act and
-     * fight; only their feet are held.
+     * fight; only their feet are held. The walk they were on is over: they do not take it up again once free
+     * (Lost City 377, `p_walk(coord)` of whoever is held).
      */
     public freeze(ticks: number): void {
+        this.walkingQueue.clear();
         this.frozenUntil = this.tickQueue.currentTick + ticks;
     }
 

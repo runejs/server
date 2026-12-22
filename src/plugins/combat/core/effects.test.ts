@@ -17,7 +17,6 @@ const freezable = (actor: Actor) => {
             state.until = actor.tickQueue.currentTick + ticks;
         }),
         isFrozen: () => actor.tickQueue.currentTick < state.until,
-        walkingQueue: { clear: jest.fn() },
     });
 };
 
@@ -74,7 +73,6 @@ describe('bindings', () => {
         expect(spellEffectAllowed(caster.actor as unknown as Player, npc, BIND)).toBe(true);
         applySpellEffects(npc, BIND);
         expect(npc.freeze).toHaveBeenCalledWith(9);
-        expect(npc.walkingQueue.clear).toHaveBeenCalled();
         expect(npc.isFrozen()).toBe(true);
         expect(spellEffectAllowed(caster.actor as unknown as Player, npc, BIND)).toBe(false);
         expect(caster.actor.sendMessage).toHaveBeenLastCalledWith('Your target is already held by a magical force.');

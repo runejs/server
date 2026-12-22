@@ -107,7 +107,6 @@ const strike = async (caster: Player, target: Actor, spell: CombatSpell): Promis
             teleblock(target, caster);
         }
         if (spell.freezeOnHit && !target.isFrozen() && !isImmuneToFreeze(target)) {
-            target.walkingQueue.clear();
             target.freeze(isNpc(target) ? spell.freezeOnHit + 1 : spell.freezeOnHit);
         }
         hit.poison = spell.poison;
