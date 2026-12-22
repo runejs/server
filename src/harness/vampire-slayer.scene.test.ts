@@ -274,6 +274,8 @@ describe('Vampire Slayer', () => {
     it('has Morgan’s and Harlow’s lines for after, and the coffin holds only a pillow', async () => {
         await player.click((await objectAt('Coffin', COFFIN_AT, 'Open')).ref, 'Open');
         await time.advance(4);
+        // Still open after longer than the film's fourteen seconds
+        await time.advance(25);
         await player.click((await objectAt('Coffin', COFFIN_AT, 'Search')).ref, 'Search');
         expect(await talkThrough(player, time, [], 20)).toContain("There's only a pillow in here...");
         await goTo(BY_MORGAN);

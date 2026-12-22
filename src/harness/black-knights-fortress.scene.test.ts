@@ -252,7 +252,8 @@ describe("Black Knights' Fortress", () => {
         expect(held('rs:dossier')).toBe(1);
         const started = await journal();
         expect(started.text).toContain('which is located on');
-        expect(started.text).toContain('I need to disguise myself to gain entry to the');
+        // Not before a guard has turned the player away
+        expect(started.text).not.toContain('disguise');
         const again = await talkTo('Sir Amik Varze');
         expect(again).toContain("I haven't managed to find what the secret weapon is yet...");
         expect(again).toContain("Well, keep at it! Falador's future is at stake!");
@@ -294,6 +295,7 @@ describe("Black Knights' Fortress", () => {
         expect(lines).toContain("It's an iron chainbody and a medium bronze helm.");
         expect(lines).toContain('What was that you muttered?');
         expect(server().position.y).toBeLessThan(3515);
+        expect((await journal()).text).toContain('I need to disguise myself to gain entry to the');
     }, 180_000);
 
     it('walks in dressed as a guard, and pushes the secret wall', async () => {

@@ -7,7 +7,7 @@ import { World } from './world';
 describe("the world's slots", () => {
     let world: World;
     const player = (username: string): Player => ({ username }) as Player;
-    const npc = (): Npc => ({ exists: true, init: async () => undefined }) as unknown as Npc;
+    const npc = (): Npc => ({ exists: true, init: async () => undefined, leaveMap: jest.fn() }) as unknown as Npc;
 
     beforeEach(() => {
         world = new World(new ManualTickDriver());
@@ -38,6 +38,13 @@ describe("the world's slots", () => {
         expect(registered).toBe(World.MAX_NPCS + 5);
         expect(world.npcList[stays.worldIndex]).toBe(stays);
         expect(world.npcList.filter(Boolean)).toEqual([stays]);
+    });
+
+    it('take an NPC that leaves off the map too', async () => {
+        const leaves = npc();
+        await world.registerNpc(leaves);
+        world.deregisterNpc(leaves);
+        expect(leaves.leaveMap).toHaveBeenCalledTimes(1);
     });
 
     it('turn away one more than they hold, and take them once someone leaves', () => {
