@@ -22,10 +22,7 @@ export const soundIds = {
     spinWool: 2590,
     inventoryFull: 2277,
     buryBones: 2738,
-    oreDepeleted: 3600,
-    pickaxeSwing: 3220,
     axeSwing: [88, 89, 90],
-    oreEmpty: 2661,
     smelting: 2725,
     eat: 2393,
     prayer: {
