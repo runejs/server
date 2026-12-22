@@ -61,6 +61,7 @@ const thePlan: DialogueTree = [
 
 /** After the cabbage: the transcript gives these no moods, so they are the words'. */
 const ruined: DialogueTree = [
+    // UNVERIFIED (CQ-7): the faces in this talk are read from the words; the OSRS transcript has none.
     witch => [Mood.angry, `It's RUINED! All that work, FIVE years down the drain, who was it! I'll find them and when I do....`],
     captain => [Mood.scared, `Erm.. maybe we can save some of it?`],
     witch => [

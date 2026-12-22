@@ -19,11 +19,13 @@ import { BLACK_KNIGHT, npcsNear } from './stages';
  * (2004scape's inacbkfortressdoor). 2004scape swings poordoor (1535) and desertdoor_inactive (1532), which the 435 cache
  * draws as other doors.
  */
+// UNVERIFIED (CQ-8): how the open door looks. 2004scape's two open doors are other doors in the 435.
 export const FORTRESS_DOOR_LEAF = 2340;
 /**
  * The pushed wall, swung aside: 14543, the 435 cache's fortress wall with no option. 2004scape's inactivesecretdoor2
  * (1588) is a mossy brick wall in the 435 cache, unlike the fortress's.
  */
+// UNVERIFIED (CQ-23): how the pushed wall looks: the fortress's own wall. 2004scape's 1588 is a mossy one in the 435.
 const SECRET_WALL_LEAF = 14543;
 /** The stone grinding aside: 2004scape's ~open_and_close_door2 plays coffin_open for this wall. */
 const WALL_PUSHED_SOUND = 'rs:sound/coffin_open';

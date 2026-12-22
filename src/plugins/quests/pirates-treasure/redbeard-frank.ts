@@ -120,6 +120,7 @@ export const casketOnFrank: itemOnNpcActionHandler = ({ player, npc }) => {
     dialogue(
         [player, { npc, key: 'frank' }],
         [
+            // UNVERIFIED (CQ-6): the faces; the OSRS transcript has only the words.
             player => [Mood.neutral, `I have the treasure, would you like a share?`],
             frank => [Mood.neutral, `No ${player.appearance.gender === 0 ? 'lad' : 'lass'}, you got it fair and square.`],
             frank => [Mood.neutral, `You enjoy it. It's what Hector would have wanted.`],

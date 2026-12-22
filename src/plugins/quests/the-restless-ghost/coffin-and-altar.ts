@@ -79,6 +79,7 @@ export const closeCoffin: objectInteractionActionHandler = async ({ player, obje
     void raiseGhost(player);
 };
 
+// UNVERIFIED (CQ-10): the line for the skull used on it, borrowed; Lost City does the same and calls it a guess.
 export const searchClosedCoffin: objectInteractionActionHandler = ({ player }) => box(player, 'Maybe I should open it first.');
 
 export const searchOpenCoffin: objectInteractionActionHandler = ({ player }) => {
@@ -144,6 +145,7 @@ export const searchAltar: objectInteractionActionHandler = async ({ player }) =>
     }
     if (stage !== Stage.spokenGhost && stage !== Stage.obtainedSkull) {
         // The rework's transcript has nothing for this; 2004scape's line for the skull lying there
+        // UNVERIFIED (CQ-11): 2004scape's, from before the 2006 rework. 2009scape: "You search the altar and find nothing."
         box(player, "That skull looks scary. I've got no reason to take it, I think I'll leave it alone.");
         return;
     }

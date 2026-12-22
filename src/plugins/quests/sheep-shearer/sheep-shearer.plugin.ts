@@ -323,6 +323,7 @@ const afterQuest: npcInteractionActionHandler = ({ player, npc }) => {
 const THE_THING_SHEAR = 3570;
 const shearTheThing = (player: Player, npc: Npc): void => {
     if (!SHEARS().some(shears => player.hasItemInInventory(shears))) {
+        // UNVERIFIED (CQ-16): the game's usual answer; Lost City's line for this is from 2025.
         player.sendMessage(`Nothing interesting happens.`);
         return;
     }

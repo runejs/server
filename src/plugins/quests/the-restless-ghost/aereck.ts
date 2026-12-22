@@ -123,6 +123,7 @@ const underWay = (player: Player, stage: number): DialogueTree => {
         // The transcript has no lost-skull case: 2004scape's
         return [
             ...asked,
+            // UNVERIFIED (CQ-12): 2004scape's branch, from before the 2006 rework; no later source has one.
             player => [Mood.sad, `Well, I found the ghost's skull but then lost it.`],
             aereck => [Mood.neutral, `Don't worry, I'm sure you'll find it again.`],
         ];

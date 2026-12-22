@@ -22,6 +22,7 @@ import { CADAVA_POTION, QUEST_ID, Stage, carries, stageOf } from './stages';
 /** The player's line over their head, in the transcript's three parts. */
 const CAPTIVE_AUDIENCE = [`Yes, well, it certainly seems`, `like you have a captive`, `audience!`];
 /** How long the 435 client keeps a line over a head: 150 cycles of 20 ms. */
+// UNVERIFIED (CQ-2): the spacing is ours, as long as the client keeps a line overhead. A 2006-07 video would settle it.
 const OVERHEAD_TICKS = 5;
 
 const sayOverhead = async (player: Player, parts: string[]): Promise<void> => {
@@ -42,6 +43,7 @@ const sermon = (player: Player): DialogueTree => [
     lawrence => [Mood.neutral, `Can't you see that I'm in the middle of a Sermon?!`],
     player => [Mood.neutral, `But Romeo sent me!`],
     lawrence => [Mood.neutral, `But I'm busy delivering a sermon to my congregation!`],
+    // UNVERIFIED (CQ-1): the OSRS transcript names no face for this line; Martina Scorsby's is ours. A video would settle it.
     congregation => [Mood.neutral, `Zzzzzzzzz`],
     player => [Mood.neutral, `Yes, well, it certainly seems like you have a captive audience!`],
     execute(() => void sayOverhead(player, CAPTIVE_AUDIENCE)),

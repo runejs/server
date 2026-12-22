@@ -35,6 +35,7 @@ const parts = (player: Player): Parts<Label> => ({
                     ? [
                           amik => [
                               Mood.neutral,
+                              // UNVERIFIED (CQ-13): 2004scape's refusal and message, from before the August 2006 rework; 2009scape has none.
                               `Well I do have a task, but it is very dangerous and it's critical to us that no mistakes are made. I couldn't possibly let an unexperienced quester like yourself go.`,
                           ],
                           execute(() => player.sendMessage(`You need at least 12 quest points before you may attempt this quest.`)),

@@ -94,6 +94,7 @@ const BEADS_JINGLE = 'rs:jingle_133';
 const PLACE_BEADS = 'rs:sound/mizgog_placebeads';
 const BEADS_SPELL = 'rs:sound/mizgog_beads';
 /** 2009scape: the player held 7 ticks; the quest done 3 ticks after the beads are taken. */
+// UNVERIFIED (NS-79): 2009scape's ticks, unsourced. A video or a recording of the hand-in would settle it.
 const HELD_TICKS = 7;
 const UNTIL_DONE_TICKS = 3;
 
@@ -117,6 +118,8 @@ const castOverTheBeads = async (player: Player, mizgog: Npc): Promise<void> => {
         gone = true;
     });
     try {
+        // UNVERIFIED (CQ-5): the cache has this jingle, these sounds and the spell by Jagex's names, but nothing says when they
+        // play: here on 2009scape's two moments. A video would settle it.
         mizgog.face(TABLE_POSITION);
         mizgog.playAnimation(WORKING_OVER_THE_TABLE);
         player.music.jingle(BEADS_JINGLE);

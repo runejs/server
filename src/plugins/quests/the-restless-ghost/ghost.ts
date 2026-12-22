@@ -98,6 +98,8 @@ export const raiseGhost = async (player: Player): Promise<Npc | undefined> => {
  */
 export const releaseGhost = async (ghost: Npc): Promise<void> => {
     released.add(ghost);
+    // UNVERIFIED (CQ-4): the ending is unrecorded. The height is ours, and each step lasts its own animation's length. A
+    // video or a recording of the ending would settle it.
     ghost.playGraphics({ id: WHIRLWIND, delay: 0, height: 0 });
     await schedule(ticksOf(WHIRLWIND_CYCLES));
     if (ghost.exists) {
