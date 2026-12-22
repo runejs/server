@@ -103,7 +103,7 @@ const strike = async (caster: Player, target: Actor, spell: CombatSpell): Promis
         target.playGraphics({ id: SPLASH_GRAPHIC, delay: landingCycles, height: CAST_HEIGHT });
         playFightSound([caster, target], spell.sounds?.fail, landingCycles);
     } else {
-        target.playGraphics({ id: spell.graphics.impact, delay: landingCycles, height: IMPACT_HEIGHT });
+        target.playGraphics({ id: spell.graphics.impact, delay: landingCycles, height: spell.graphics.impactHeight ?? IMPACT_HEIGHT });
         playFightSound([caster, target], spell.sounds?.hit, landingCycles);
         if (isNpc(target)) {
             playFightSound([caster], npcSoundsOf(target).defend, landingCycles);
@@ -160,7 +160,7 @@ export const magic = (spell: CombatSpell, options: MagicOptions = {}): AttackStr
 
         attacker.playAnimation(castAnimationFor(attacker, spell.animation ?? CAST_ANIMATION));
         if (spell.graphics.cast !== undefined) {
-            attacker.playGraphics({ id: spell.graphics.cast, delay: 0, height: CAST_HEIGHT });
+            attacker.playGraphics({ id: spell.graphics.cast, delay: 0, height: spell.graphics.castHeight ?? CAST_HEIGHT });
         }
         playFightSound([attacker, target], spell.sounds?.cast);
         spellCast(attacker, spell, target);

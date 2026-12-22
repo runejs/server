@@ -21,8 +21,9 @@ export const CYCLES_PER_TICK = 30;
 
 /**
  * Spells whose projectile flies otherwise, as their magic.dbtable rows have it: the other curses and Iban Blast leave
- * lower, the binding spells come down to the ground, Crumble Undead flies low and slow. Spells 2004scape does not
- * have (the Ancient Magicks, Magic Dart) fly as a strike does.
+ * lower, the binding spells come down to the ground, Crumble Undead flies low and slow. The Ancient Magicks (2005, not in
+ * 2004scape) fly in a strike's time and curve in the recordings, the ice, blood and shadow spells down to the ground.
+ * Blood Rush's own flight is not recorded, nor Magic Dart's, which flies as a strike does.
  */
 const SPELL_PROFILES: Record<string, ProjectileProfile> = {
     'rs:confuse': { ...SPELL, startHeight: 36 },
@@ -35,6 +36,12 @@ const SPELL_PROFILES: Record<string, ProjectileProfile> = {
     'rs:snare': { ...SPELL, startHeight: 45, endHeight: 0 },
     'rs:entangle': { ...SPELL, startHeight: 45, endHeight: 0 },
     'rs:crumble_undead': { startHeight: 31, endHeight: 31, delay: 46, slope: 16, length: 0, offset: 64, step: 5 },
+    ...Object.fromEntries(
+        ['ice_rush', 'ice_burst', 'ice_barrage', 'blood_rush', 'blood_blitz', 'shadow_rush', 'shadow_blitz'].map(spell => [
+            `rs:${spell}`,
+            { ...SPELL, endHeight: 0 },
+        ]),
+    ),
     // Tele Block (2005, not in 2004scape), from five live OSRS casts: the same 85 cycles at one, five and six tiles
     'rs:tele_block': { startHeight: 43, endHeight: 31, delay: 46, slope: 16, length: 39, offset: 64, step: 0 },
 };

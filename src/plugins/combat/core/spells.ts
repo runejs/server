@@ -28,7 +28,8 @@ export interface CombatSpell {
     animation?: number;
     // The graphic over the caster, the one that flies, and the one on the target; the god spells strike where
     // the target stands, with no cast graphic and nothing that flies
-    graphics: { cast?: number; projectile?: number; impact: number };
+    // Its graphics, over the caster at 92 and on the target at 124 unless it names another height
+    graphics: { cast?: number; castHeight?: number; projectile?: number; impact: number; impactHeight?: number };
     // A curse: the skill it lowers, by a constant plus a percentage of the target's base level
     drain?: { skill: SkillName; constant: number; percent: number };
     // A binding: how many ticks the target is held for

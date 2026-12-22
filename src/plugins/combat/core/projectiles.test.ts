@@ -31,7 +31,8 @@ describe('a projectile flight', () => {
         expect(spellProfile('rs:confuse').startHeight).toBe(36);
         expect(spellProfile('rs:bind').endHeight).toBe(0);
         expect(flightCycles(spellProfile('rs:crumble_undead'), 2)).toBe(56);
-        expect(spellProfile('rs:ice_barrage')).toBe(SPELL);
+        expect(spellProfile('rs:ice_barrage')).toEqual({ ...SPELL, endHeight: 0 });
+        expect(spellProfile('rs:smoke_barrage')).toBe(SPELL);
     });
 
     it('flies Tele Block the same 85 cycles at any distance, as five live casts at one, five and six tiles did', () => {
