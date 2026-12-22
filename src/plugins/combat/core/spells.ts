@@ -28,8 +28,9 @@ export interface CombatSpell {
     animation?: number;
     // The graphic over the caster, the one that flies, and the one on the target; the god spells strike where
     // the target stands, with no cast graphic and nothing that flies
-    // Its graphics, over the caster at 92 and on the target at 124 unless it names another height
-    graphics: { cast?: number; castHeight?: number; projectile?: number; impact: number; impactHeight?: number };
+    // Its graphics, over the caster at 92 and on the target at 124 unless it names another height. The impact, or the
+    // splash, shows as the flight ends, or this many client cycles after the cast (the god spells', which fly nothing)
+    graphics: { cast?: number; castHeight?: number; projectile?: number; impact: number; impactHeight?: number; impactDelay?: number };
     // A curse: the skill it lowers, by a constant plus a percentage of the target's base level
     drain?: { skill: SkillName; constant: number; percent: number };
     // A binding: how many ticks the target is held for
@@ -54,7 +55,7 @@ export interface CombatSpell {
     // How many ticks a hit holds the target (Ice spells); unlike a binding, a held target is struck all the same
     freezeOnHit?: number;
     // The sound of the cast, the one at the impact for spells that have one, and the splash
-    sounds?: { cast: number; hit?: number; fail: number };
+    sounds?: { cast?: number; hit?: number; hitDelay?: number; fail: number };
 }
 
 const config = table as unknown as { widget: number; ancientWidget: number; animation: number; splash: number; spells: CombatSpell[] };

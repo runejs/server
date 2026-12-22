@@ -98,13 +98,15 @@ const strike = async (caster: Player, target: Actor, spell: CombatSpell): Promis
     if (isNpc(target)) {
         showBlock(target, landingCycles);
     }
+    const impactDelay = spell.graphics.impactDelay ?? landingCycles;
     if (!hit.accurate) {
         hit.splat = false;
-        target.playGraphics({ id: SPLASH_GRAPHIC, delay: landingCycles, height: CAST_HEIGHT });
-        playFightSound([caster, target], spell.sounds?.fail, landingCycles);
+        // 3,464 of the 3,468 splashes recorded on NPCs
+        target.playGraphics({ id: SPLASH_GRAPHIC, delay: impactDelay, height: IMPACT_HEIGHT });
+        playFightSound([caster, target], spell.sounds?.fail, impactDelay);
     } else {
-        target.playGraphics({ id: spell.graphics.impact, delay: landingCycles, height: spell.graphics.impactHeight ?? IMPACT_HEIGHT });
-        playFightSound([caster, target], spell.sounds?.hit, landingCycles);
+        target.playGraphics({ id: spell.graphics.impact, delay: impactDelay, height: spell.graphics.impactHeight ?? IMPACT_HEIGHT });
+        playFightSound([caster, target], spell.sounds?.hit, spell.sounds?.hitDelay ?? landingCycles);
         if (isNpc(target)) {
             playFightSound([caster], npcSoundsOf(target).defend, landingCycles);
         }
