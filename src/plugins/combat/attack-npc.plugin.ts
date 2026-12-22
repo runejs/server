@@ -10,6 +10,7 @@ import { combatStateOf, flinchTicks, isDying } from './core/combat-state';
 import { npcDetailsOf } from './core/npc-details';
 import { mayAttackNpc, wieldsRequiredWeapon } from './core/npc-rules';
 import { playerStrategy } from './core/strategies/player';
+import { isWalkingOn } from './core/walking-on';
 
 /**
  * The Attack option on an NPC: the player fights it with whatever they wield.
@@ -21,11 +22,14 @@ const attack: npcInteractionActionHandler = ({ player, npc }) => {
 };
 
 /**
- * Auto-retaliate: a player hit by an NPC while doing nothing else fights back.
+ * Auto-retaliate: a player hit by an NPC while doing nothing else, and going nowhere, fights back.
  */
 const retaliate: combatHitActionHandler = ({ source, target }) => {
     const player = target as Player;
     if (!source || !player.settings.autoRetaliateEnabled || player.interaction.active || isDying(player) || isDying(source)) {
+        return;
+    }
+    if (isWalkingOn(player)) {
         return;
     }
     // A creature that only one weapon can touch is not fought back without it
