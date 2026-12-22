@@ -31,7 +31,7 @@ describe('Slayer masters and tasks', () => {
     /** Talks to a master through the choices given, and returns all that was said. */
     const talk = async (master: string, choices: string[]): Promise<string> => {
         await player.click(master, 'Talk-to');
-        return (await chat.through(choices)).join(' ');
+        return (await chat.through(choices, 120)).join(' ');
     };
 
     beforeAll(async () => {
@@ -115,9 +115,17 @@ describe('Slayer masters and tasks', () => {
     it("tells after a level what it opens, with the monster's picture", async () => {
         const slayer = self().skills;
         slayer.addExp(Skill.SLAYER, slayer.getExpForLevel(5) - slayer.get(Skill.SLAYER).exp);
-        await chat.until('Your slayer level is now 5.');
+        // The client keeps a level's box in a slot of its own, not the conversations'
+        const box = async () => ((await player.interfaces()).widgets.dialogue ?? []).filter(widget => widget.visible);
+        for (let tick = 0; tick < 6 && (await box()).length === 0; tick++) {
+            await time.advance(1);
+        }
+        const shown = await box();
+        expect(shown.map(widget => widget.text)).toContain('Your slayer level is now 5.');
         expect(jingles.at(-1)?.key).toBe('rs:advance_slayer2');
-        await chat.click('Click here to continue');
+        await player.click(shown.find(widget => widget.text === 'Click here to continue')!.ref);
+        await time.advance(1);
+        expect(await box()).toEqual([]);
         expect((await chat.until('You can now kill')).join(' ')).toContain('Crawling Hands');
         await chat.click('Click here to continue');
         expect(await chat.text()).toEqual([]);
