@@ -1,5 +1,6 @@
 import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
+import { MAX_STACK } from '@engine/world/actor/player/item-amount';
 import type { Item } from '@engine/world/items/item';
 import { openBankInterface } from '@plugins/objects/bank/bank.plugin';
 import { openDepositBoxInterface } from '@plugins/objects/bank/deposit-box.plugin';
@@ -90,6 +91,28 @@ describe('Deposit X and Withdraw X', () => {
         await choose(bank.tabWidget, 'Deposit X');
         await type(100);
         expect(held(COINS)).toEqual([400, 100]);
+    });
+
+    it('withdraw what fits, and say what 2006 said about the rest', async () => {
+        const heard = async (option: string): Promise<string[]> => {
+            const said = jest.spyOn(self(), 'sendMessage');
+            await choose(bank.screenWidget, option);
+            const lines = said.mock.calls.map(([line]) => String(line));
+            said.mockRestore();
+            return lines;
+        };
+        await start([{ itemId: COINS, amount: 1 }], [{ itemId: LOGS, amount: 40 }]);
+        await openBank();
+        expect(await heard('Withdraw 5')).toEqual([]);
+        expect(await heard('Withdraw All')).toEqual(["You don't have enough inventory space to withdraw that many."]);
+        expect(held(LOGS)).toEqual([27, 13]);
+        expect(await heard('Withdraw 1')).toEqual(["You don't have enough inventory space."]);
+        expect(held(LOGS)).toEqual([27, 13]);
+
+        await start([{ itemId: COINS, amount: MAX_STACK - 10 }], [{ itemId: COINS, amount: 500 }]);
+        await openBank();
+        expect(await heard('Withdraw All')).toEqual(["You're not going to be able to carry all that!"]);
+        expect(held(COINS)).toEqual([MAX_STACK, 490]);
     });
 
     it('work in the deposit box', async () => {
