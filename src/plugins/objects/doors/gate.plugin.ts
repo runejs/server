@@ -35,6 +35,14 @@ const gates = [
         secondaryOpen: 1556,
     },
     {
+        // The farms' gates (Lost City 377, categories gate_main_closed and gate_outer_closed)
+        main: 7049,
+        mainOpen: 7051,
+        hinge: 'LEFT',
+        secondary: 7050,
+        secondaryOpen: 7052,
+    },
+    {
         // The Duel Arena's gate (Lost City 377's loc_3197 and loc_3198, misc_locs.rs2): open to all on a members' world
         main: 3197,
         mainOpen: 4139,
@@ -301,6 +309,10 @@ export default {
                 'rs:object/12989',
                 'rs:object/1598',
                 'rs:object/1599',
+                'rs:object/7049',
+                'rs:object/7050',
+                'rs:object/7051',
+                'rs:object/7052',
                 'rs:object/3197',
                 'rs:object/3198',
                 'rs:object/4139',
