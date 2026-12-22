@@ -79,6 +79,11 @@ what the view shows. `player.camera('left'|'right'|'up'|'down', loops)` turns it
 person would, for tall or distant objects. `player.animation(id)` reports whether a sequence exists in the cache
 and its length in cycles and ticks.
 
+Some objects can be used from one side only: a spinning wheel from the south, a pottery oven from the east, before they
+are turned. A scene that puts one down itself should stand the player on that side. From another side the player walks
+round first, and never gets there when the way is blocked. The sides are the cache's (`rendering.face`, read by
+`src/engine/world/map/reach.ts`).
+
 ## Protocol
 
 One JSON object per line each way over a loopback socket, answered in order on the client's game thread:
