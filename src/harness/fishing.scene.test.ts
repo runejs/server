@@ -123,7 +123,7 @@ describe('fishing', () => {
         scene.placePlayer({
             at: { x: 2988, y: 3176 },
             skills: { fishing: 20 },
-            quests: { 'rs:swan_song': 1, 'rs:tai_bwo_wannai_trio': 'complete' },
+            quests: { 'rs:swan_song': 'complete', 'rs:tai_bwo_wannai_trio': 'complete' },
         });
         ({ player, time } = await scene.begin());
         await time.advance(2);
@@ -211,7 +211,7 @@ describe('fishing', () => {
         expect(await dialogueText()).toContain("There aren't any fish suitable for Harpooning here.");
     });
 
-    it('nets a monkfish at 62 once Swan Song is begun', async () => {
+    it('nets a monkfish at 62 once Swan Song is done', async () => {
         self().skills.setLevel('fishing', 99);
         give(NET);
         await put(2998, 3157);
@@ -254,9 +254,10 @@ describe('fishing', () => {
         expect(count(3159)).toBe(0);
         expect(count(3157)).toBe(1);
         const lines = await chat();
+        expect(lines).toContain('You lower the Karambwan vessel.');
         expect(
             count(3142) === 1
-                ? lines.includes('You catch a karambwan.')
+                ? lines.includes('You catch a Karambwan!')
                 : lines.includes('A Karambwan deftly snatches the Karambwanji from your vessel!'),
         ).toBe(true);
         // Karambwanji on the empty vessel loads it again
