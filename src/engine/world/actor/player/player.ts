@@ -120,6 +120,12 @@ export const defaultPlayerTabWidgets = () => [
     widgets.musicPlayerTab,
 ];
 
+/**
+ * The songs nobody has to unlock: the 435's music tab (239) has these seven always green, with no varp behind them. Scape
+ * Main, Scape Original, Scape Santa, Scape Scared, Newbie Melody, Ground Scape and HomeScape.
+ */
+const SONGS_FROM_THE_START: readonly number[] = [0, 400, 547, 321, 62, 466, 621];
+
 export enum SidebarTab {
     COMBAT,
     SKILL,
@@ -181,7 +187,7 @@ export class Player extends Actor {
     public quests: PlayerQuest[] = [];
     /** The stance a script has put on (a log balance's walk), sent over the weapon's; null when none. */
     public stanceOverride: number[] | null = null;
-    public musicTracks: Array<number> = [0, 400, 547, 321];
+    public musicTracks: Array<number> = [...SONGS_FROM_THE_START];
     public achievements: string[] = [];
     public friendsList: string[] = [];
     public ignoreList: string[] = [];
@@ -1744,7 +1750,7 @@ export class Player extends Actor {
                 this.quests = playerSave.questList;
             }
             if (playerSave.musicTracks) {
-                this.musicTracks = playerSave.musicTracks;
+                this.musicTracks = [...new Set([...SONGS_FROM_THE_START, ...playerSave.musicTracks])];
             }
             if (playerSave.achievements) {
                 this.achievements = playerSave.achievements;
