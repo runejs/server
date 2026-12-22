@@ -152,7 +152,8 @@ export class Shop {
         return this.originalStock.some(stockedItem => stockedItem.itemKey === itemKey);
     }
 
-    public open(player: Player): void {
+    /** Opens the shop on the player's screen, under its own name or the one it goes by at the counter it is opened from. */
+    public open(player: Player, title: string = this.name): void {
         player.metadata.lastOpenedShopKey = this.key;
         player.metadata.shopCloseListener = player.interfaceState.closed.subscribe((whatClosed: WidgetClosedEvent) => {
             if (whatClosed && whatClosed.widget && whatClosed.widget.widgetId === widgets.shop.widgetId) {
@@ -160,7 +161,7 @@ export class Shop {
             }
         });
 
-        player.outgoingPackets.updateWidgetString(widgets.shop.widgetId, widgets.shop.title, this.name);
+        player.outgoingPackets.updateWidgetString(widgets.shop.widgetId, widgets.shop.title, title);
         player.outgoingPackets.sendUpdateAllWidgetItems(widgets.shop, this.container);
         player.outgoingPackets.sendUpdateAllWidgetItems(widgets.shopPlayerInventory, player.inventory);
 

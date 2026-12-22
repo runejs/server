@@ -124,6 +124,13 @@
         "rs:rimae_sirsalis": "rs:shop/lunar_clothes_shop",
         "rs:rufus": "rs:shop/werewolfstore1",
         "rs:barker": "rs:shop/werewolfstore2",
+        "rs:ak_haranu": "rs:shop/ahoy_akharanu_shop",
+        "rs:aurel": "rs:shop/burgh_general_store",
+        "rs:mike": "rs:shop/mikeshop",
+        "rs:joe:3163": "rs:shop/joeshop",
+        "rs:smith": "rs:shop/smithsshop",
+        "rs:mama": "rs:shop/joeshop",
+        "rs:charley": "rs:shop/charleyshop",
         "rs:fidelio": "rs:shop/werewolfgeneralstore",
         "rs:sam": "rs:shop/death_pub",
         "rs:rachael": "rs:shop/death_pub",
@@ -164,15 +171,51 @@
         "rs:fur_trader": "rs:fur_trader",
         "rs:spice_seller": "rs:spice_seller"
     },
+    "shopsByOption": {
+        "___source": "Keepers of more than one shop, or whose option is not the plain Trade, by the 435 cache's options.",
+        "rs:razmire_keelgan": {
+            "trade-general-store": "rs:shop/razmiregeneralstore",
+            "trade-builders-store": "rs:shop/razmirebuildingstore"
+        }
+    },
+    "titles": {
+        "___source": "The OSRS wiki's The Other Inn.: it and Harpoon Joe's do not have separate stocks.",
+        "rs:mama": "The Other Inn."
+    },
     "questFirst": {
-        "___source": "Keepers who sell to nobody before a quest is done, and what they tell a player who tries: the OSRS wiki's transcripts, 'Attempting to trade before the trials' and the like. Sigmund's page has no line for it.",
-        "___unverified": "UNVERIFIED (MF-62): Sigmund the Merchant's refusal is the pattern of Rellekka's others. A recording from before the trials would settle it.",
+        "___source": "Keepers who sell to nobody before a quest is done, and what they tell a player who tries: the OSRS wiki's transcripts, 'Attempting to trade before the trials' and the like. Sigmund's page has no line for it. The traders of Mos Le'Harmless talk pirate to a player without a Book o' Piracy (their transcripts; The Other Inn.'s page has it for trading).",
+        "___unverified": "UNVERIFIED (MF-62): Sigmund the Merchant's refusal is the pattern of Rellekka's others. A recording from before the trials would settle it. UNVERIFIED (MF-63): that Mos Le'Harmless' traders use their slang for Trade too is on one page, for one of them. A recording would settle it.",
         "rs:fish_monger": { "quest": "rs:fremennik_trials", "message": "Only Fremenniks may purchase fish here." },
         "rs:fur_trader:1316": { "quest": "rs:fremennik_trials", "message": "Only Fremenniks may purchase furs here." },
         "rs:thora_the_barkeep": { "quest": "rs:fremennik_trials", "message": "Only Fremenniks may buy drinks here." },
         "rs:skulgrimen": { "quest": "rs:fremennik_trials", "message": "Only Fremenniks may purchase weapons and armour here." },
         "rs:yrsa": { "quest": "rs:fremennik_trials", "message": "Only Fremenniks may buy clothes here." },
-        "rs:sigmund_the_merchant": { "quest": "rs:fremennik_trials", "message": "Only Fremenniks may buy goods here." }
+        "rs:sigmund_the_merchant": { "quest": "rs:fremennik_trials", "message": "Only Fremenniks may buy goods here." },
+        "rs:mike": {
+            "quest": "rs:cabin_fever",
+            "item": "rs:book_o_piracy",
+            "says": "Arr? Be ye wantin' te go on account with our gang o' fillibusters? The powder monkey be takin' a caulk after gettin' rowdy on bumboo, so there be plenty of room for ye."
+        },
+        "rs:joe:3163": {
+            "quest": "rs:cabin_fever",
+            "item": "rs:book_o_piracy",
+            "says": "Arr? Be ye wantin' te go on account with our gang o' fillibusters? The powder monkey be takin' a caulk after gettin' rowdy on bumboo, so there be plenty of room for ye."
+        },
+        "rs:smith": {
+            "quest": "rs:cabin_fever",
+            "item": "rs:book_o_piracy",
+            "says": "Arr? Be ye wantin' te go on account with our gang o' fillibusters? The powder monkey be takin' a caulk after gettin' rowdy on bumboo, so there be plenty of room for ye."
+        },
+        "rs:mama": {
+            "quest": "rs:cabin_fever",
+            "item": "rs:book_o_piracy",
+            "says": "Arr? Be ye wantin' te go on account with our gang o' fillibusters? The powder monkey be takin' a caulk after gettin' rowdy on bumboo, so there be plenty of room for ye."
+        },
+        "rs:charley": {
+            "quest": "rs:cabin_fever",
+            "item": "rs:book_o_piracy",
+            "says": "Arr? Be ye wantin' te go on account with our gang o' fillibusters? The powder monkey be takin' a caulk after gettin' rowdy on bumboo, so there be plenty of room for ye."
+        }
     },
     "generalStoreTalk": {
         "happy": [

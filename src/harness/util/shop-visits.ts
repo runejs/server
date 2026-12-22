@@ -29,7 +29,7 @@ export interface ShopVisit {
 export interface ShopScene {
     self: () => Player;
     /** Trades with a keeper put beside the player: the texts of the screen that opens, if one does, and what is said. */
-    trade: (keeper: string) => Promise<{ screen: string[]; messages: string[] }>;
+    trade: (keeper: string, option?: string) => Promise<{ screen: string[]; messages: string[]; talk: string }>;
 }
 
 /**
@@ -49,19 +49,20 @@ export const visitShops = (region: string, seed: number, visits: ShopVisit[], ow
 
         const place = (keeper: string) => scene.world.spawnNpc(keeper, new Position(3223, 3218, 0), 'WEST', 0, null, { respawn: false });
 
-        const trade: ShopScene['trade'] = async keeper => {
+        const trade: ShopScene['trade'] = async (keeper, option = 'Trade') => {
             self().interfaceState.closeAllSlots();
             const npc = await place(keeper);
             await time.advance(2);
             const said = jest.spyOn(self().outgoingPackets, 'chatboxMessage');
-            await clickInView(player, time, `npc:${npc.worldIndex}`, 'Trade');
-            await time.advance(3);
+            await clickInView(player, time, `npc:${npc.worldIndex}`, option);
+            const talk = await talkThrough(player, time, [], 20);
+            await time.advance(1);
             const messages = said.mock.calls.map(([text]) => String(text));
             said.mockRestore();
             const texts = await screen();
             npc.kill(false);
             await time.advance(1);
-            return { screen: texts, messages };
+            return { screen: texts, messages, talk };
         };
 
         beforeAll(async () => {
