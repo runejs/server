@@ -16,6 +16,9 @@ const SPELLBOOK = 192;
 const VARROCK = 12;
 const ARDOUGNE = 388;
 const HOME = 591;
+const HOUSE = 581;
+/** human_castteleport. */
+const CAST_TELEPORT = 714;
 const START = { x: 3222, y: 3218 };
 
 describe('teleport spells', () => {
@@ -79,6 +82,33 @@ describe('teleport spells', () => {
         expect(self().position.y).toBeGreaterThan(3400);
         expect(held('rs:law_rune')).toBe(0);
     });
+
+    it.each([
+        ['a place', VARROCK, { 'rs:law_rune': 1, 'rs:air_rune': 3, 'rs:fire_rune': 1 }, 3],
+        ['the house', HOUSE, { 'rs:law_rune': 1, 'rs:air_rune': 1, 'rs:earth_rune': 1 }, 4],
+    ] as [string, number, Record<string, number>, number][])(
+        'arrives at %s as many ticks after the cast shows as OSRS records',
+        async (_, button, runes, ticks) => {
+            give(runes);
+            await cast(button, 0);
+            let shown = -1;
+            let arrived = -1;
+            for (let tick = 0; tick < 10 && arrived === -1; tick++) {
+                const { observations } = await time.advance(1);
+                if (observations.some(o => o.type === 'self.animation' && o.id === CAST_TELEPORT)) {
+                    shown = tick;
+                }
+                if (shown !== -1 && observations.some(o => o.type === 'self.moved')) {
+                    arrived = tick;
+                }
+            }
+            expect(shown).not.toBe(-1);
+            expect(arrived - shown).toBe(ticks);
+            // Out of the house again, for the rest
+            self().teleport(new Position(START.x, START.y, 0));
+            await time.advance(4);
+        },
+    );
 
     const RUNES = { 'rs:law_rune': 2, 'rs:water_rune': 2, 'rs:fire_rune': 2, 'rs:earth_rune': 2, 'rs:banana': 1 };
 
