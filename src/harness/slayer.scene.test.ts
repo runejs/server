@@ -124,9 +124,8 @@ describe('Slayer masters and tasks', () => {
         expect(shown.map(widget => widget.text)).toContain('Your slayer level is now 5.');
         expect(jingles.at(-1)?.key).toBe('rs:advance_slayer2');
         await player.click(shown.find(widget => widget.text === 'Click here to continue')!.ref);
-        await time.advance(1);
-        expect(await box()).toEqual([]);
         expect((await chat.until('You can now kill')).join(' ')).toContain('Crawling Hands');
+        expect(await box()).toEqual([]);
         await chat.click('Click here to continue');
         expect(await chat.text()).toEqual([]);
     });
