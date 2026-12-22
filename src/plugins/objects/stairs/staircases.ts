@@ -17,8 +17,6 @@ export interface Staircase {
     down?: [x: number, y: number, level: number];
     by?: { dx: number; dy: number; dlevel: number };
     where?: string;
-    /** Climbed without the "You climb up the stairs." line, as the game climbs it. */
-    silent?: boolean;
 }
 
 export const STAIRCASE_IDS = [1722, 1723, 1725, 1726, 1738, 1739, 1740, 2616, 2617, 9584, 11498, 11499, 11511];
@@ -168,14 +166,20 @@ export const STAIRCASES: Staircase[] = [
     { id: 1740, at: [3083, 3124, 1], to: [3084, 3124, 0], where: 'Tutorial island Quest Guide house - 1st floor' },
     { id: 1740, at: [3116, 3107, 1], to: [3117, 3107, 0], where: 'Tutorial Church - upper floor' },
     { id: 1740, at: [3222, 3472, 3], to: [3222, 3471, 2], where: 'Varrock castle east tower - level 3' },
-    // Draynor Manor's, from the 2006 rework (2004Scape's manor has others): the landings, and no message, as an OSRS
-    // recording climbs all four (rune-js-research, MOVEMENT.md "Draynor Manor stairs and doors")
-    { id: 11498, at: [3108, 3362, 0], to: [3109, 3366, 1], where: 'Draynor Manor - hall', silent: true },
-    { id: 11499, at: [3108, 3364, 1], to: [3108, 3361, 0], where: 'Draynor Manor - level 1', silent: true },
-    { id: 11511, at: [3104, 3362, 1], to: [3105, 3364, 2], where: 'Draynor Manor - level 1, spiral', silent: true },
-    { id: 9584, at: [3105, 3363, 2], to: [3106, 3363, 1], where: 'Draynor Manor - level 2, spiral', silent: true },
+    // Draynor Manor's, from the 2006 rework (2004Scape's manor has others): the landings, as an OSRS recording climbs
+    // all four (rune-js-research, MOVEMENT.md "Draynor Manor stairs and doors")
+    { id: 11498, at: [3108, 3362, 0], to: [3109, 3366, 1], where: 'Draynor Manor - hall' },
+    { id: 11499, at: [3108, 3364, 1], to: [3108, 3361, 0], where: 'Draynor Manor - level 1' },
+    { id: 11511, at: [3104, 3362, 1], to: [3105, 3364, 2], where: 'Draynor Manor - level 1, spiral' },
+    { id: 9584, at: [3105, 3363, 2], to: [3106, 3363, 1], where: 'Draynor Manor - level 2, spiral' },
+    // Five more the 435 map has, landed where Lost City 377's stairs.rs2 lands them (2004scape's has none of them)
+    { id: 1722, at: [2914, 3539, 0], to: [2914, 3542, 1], where: 'Burthorpe pub - level 0' },
+    { id: 1723, at: [2914, 3540, 1], to: [2914, 3538, 0], where: 'Burthorpe pub - level 1' },
+    { id: 9584, at: [2932, 3282, 1], to: [2932, 3281, 0], where: 'Crafting Guild - level 1' },
+    { id: 9584, at: [3024, 3261, 1], to: [3025, 3261, 0], where: 'Port Sarim - level 1' },
+    { id: 9584, at: [3026, 3248, 1], to: [3025, 3248, 0], where: 'Port Sarim - level 1' },
     // The manor's stairs to the vampire's crypt and back (2004Scape's cryptstairsdown and cryptstairsup), walked rather
     // than climbed, and without a word
-    { id: 2616, at: [3115, 3357, 0], to: [3077, 9771, 0], where: 'Draynor Manor - to the basement', silent: true },
-    { id: 2617, at: [3077, 9768, 0], to: [3115, 3356, 0], where: 'Draynor Manor - basement, up', silent: true },
+    { id: 2616, at: [3115, 3357, 0], to: [3077, 9771, 0], where: 'Draynor Manor - to the basement' },
+    { id: 2617, at: [3077, 9768, 0], to: [3115, 3356, 0], where: 'Draynor Manor - basement, up' },
 ];
