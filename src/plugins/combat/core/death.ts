@@ -79,6 +79,11 @@ export const die = async (actor: Actor, killer: Actor | null): Promise<void> => 
         return;
     }
 
+    if (killer?.hasLeft) {
+        // Gone while it was dying: theirs if they are back already, and otherwise no one's (topDamageDealer)
+        killer = isPlayer(killer) ? activeWorld.findPlayer(killer.username) : null;
+    }
+
     if (isNpc(actor)) {
         const action: NpcDeathAction = { npc: actor, killer, damageLog: state.damageLog };
         await actor.actionPipeline.call('npc_death', action);

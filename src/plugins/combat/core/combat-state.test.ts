@@ -1,6 +1,16 @@
 import { createCombatActor } from './_testing';
-import { IN_COMBAT_TICKS, combatStateOf, forgetAttackers, rememberAttack, topDamageDealer, underAttackBy } from './combat-state';
+import {
+    IN_COMBAT_TICKS,
+    combatStateOf,
+    forgetAttackers,
+    forgetDamage,
+    rememberAttack,
+    topDamageDealer,
+    underAttackBy,
+} from './combat-state';
 
+const mockOnline = new Map<string, unknown>();
+jest.mock('@engine/world', () => ({ activeWorld: { findPlayer: (name: string) => mockOnline.get(name) ?? null } }));
 jest.mock('@engine/config/config-handler', () => ({ findItem: jest.fn(), findNpc: jest.fn() }));
 
 describe('who an actor is under attack by', () => {
@@ -78,5 +88,78 @@ describe('who an actor remembers fighting', () => {
         forgetAttackers(player.actor);
         expect(combatStateOf(player.actor).attackers.size + combatStateOf(player.actor).damageLog.size).toBe(0);
         expect(combatStateOf(monster.actor).rememberedBy.size).toBe(0);
+    });
+});
+
+/** Lost City 377's hero points: NPC_FINDHERO, and the drop scripts that end when it finds nobody. */
+describe('whose kill it is', () => {
+    const player = (username: string) => {
+        const made = createCombatActor('player');
+        Object.assign(made.actor, { username });
+        mockOnline.set(username, made.actor);
+        return made;
+    };
+    const logOut = (who: ReturnType<typeof player>, username: string): void => {
+        who.leave();
+        mockOnline.delete(username);
+    };
+    let monster: ReturnType<typeof createCombatActor>;
+    const hero = () => topDamageDealer(combatStateOf(monster.actor));
+
+    beforeEach(() => {
+        mockOnline.clear();
+        monster = createCombatActor('npc');
+    });
+
+    it('is the one who did the most', () => {
+        const [ann, bob] = [player('ann'), player('bob')];
+        rememberAttack(monster.actor, ann.actor, 5);
+        rememberAttack(monster.actor, bob.actor, 4);
+        expect(hero()).toBe(ann.actor);
+        rememberAttack(monster.actor, bob.actor, 2);
+        expect(hero()).toBe(bob.actor);
+    });
+
+    it("is nobody's when that one has logged out, and not the next one's", () => {
+        const [ann, bob] = [player('ann'), player('bob')];
+        rememberAttack(monster.actor, ann.actor, 5);
+        rememberAttack(monster.actor, bob.actor, 4);
+        logOut(ann, 'ann');
+        expect(hero()).toBeNull();
+        // Until the next one has done more
+        rememberAttack(monster.actor, bob.actor, 2);
+        expect(hero()).toBe(bob.actor);
+    });
+
+    it('is theirs again when they are back, with or without another blow', () => {
+        const [ann, bob] = [player('ann'), player('bob')];
+        rememberAttack(monster.actor, ann.actor, 5);
+        rememberAttack(monster.actor, bob.actor, 6);
+        logOut(ann, 'ann');
+        const back = player('ann');
+        expect(hero()).toBe(bob.actor);
+        rememberAttack(monster.actor, back.actor, 2);
+        expect(hero()).toBe(back.actor);
+        logOut(back, 'ann');
+        const again = player('ann');
+        expect(hero()).toBe(again.actor);
+    });
+
+    it('is not taken by a monster that did more, but is named for it when no player did any', () => {
+        const wolf = createCombatActor('npc');
+        rememberAttack(monster.actor, wolf.actor, 50);
+        expect(hero()).toBe(wolf.actor);
+        const ann = player('ann');
+        rememberAttack(monster.actor, ann.actor, 1);
+        expect(hero()).toBe(ann.actor);
+    });
+
+    it('is counted anew once the monster has healed in full', () => {
+        const [ann, bob] = [player('ann'), player('bob')];
+        rememberAttack(monster.actor, ann.actor, 50);
+        logOut(ann, 'ann');
+        forgetDamage(monster.actor);
+        rememberAttack(monster.actor, bob.actor, 1);
+        expect(hero()).toBe(bob.actor);
     });
 });

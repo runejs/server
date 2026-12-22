@@ -8,7 +8,17 @@ import { DamageType } from '@engine/world/actor/update-flags';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { logger } from '@runejs/common';
 import { blockAnimationFor } from './attack-styles';
-import { combatStateOf, hitpointsOf, markInCombat, maxHitpointsOf, rememberAttack, setHitpoints, topDamageDealer } from './combat-state';
+import {
+    combatStateOf,
+    forgetDamage,
+    hitpointsOf,
+    isWhole,
+    markInCombat,
+    maxHitpointsOf,
+    rememberAttack,
+    setHitpoints,
+    topDamageDealer,
+} from './combat-state';
 import { die } from './death';
 import { npcDetailsOf } from './npc-details';
 import { wieldsRequiredWeapon } from './npc-rules';
@@ -145,6 +155,10 @@ export const land = async (target: Actor, hit: PendingHit): Promise<void> => {
     const damage = Math.min(hit.damage, before);
     const remaining = before - damage;
     hit = { ...hit, damage };
+    if (state.damageLog.size + state.damageByAbsent.size !== 0 && isWhole(target)) {
+        // It has healed in full since the last blow, by whatever means: Lost City 377 clears the hero points then
+        forgetDamage(target);
+    }
     setHitpoints(target, remaining);
     if (hit.splat !== false) {
         showSplat(target, hit, remaining);

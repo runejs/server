@@ -4,6 +4,7 @@ import { createCombatActor } from './_testing';
 import { combatStateOf, hitpointsOf } from './combat-state';
 import { type PendingHit, land, queueHit, showBlock } from './hits';
 
+jest.mock('@engine/world', () => ({ activeWorld: { findPlayer: () => null } }));
 jest.mock('@engine/config/config-handler', () => ({
     findItem: jest.fn(),
     findNpc: jest.fn((key: string) =>
@@ -174,6 +175,36 @@ describe('a hit on a goblin', () => {
                 expect.objectContaining({ npc: goblin.actor, killer: player.actor }),
             );
             expect(goblin.actor.kill).toHaveBeenCalledWith(true);
+        });
+    });
+
+    describe('whose kill it is', () => {
+        const killerTold = (): unknown =>
+            (goblin.actor.actionPipeline.call as jest.Mock).mock.calls.find(([pipe]) => pipe === 'npc_death')?.[1].killer;
+        let other: ReturnType<typeof createCombatActor>;
+
+        beforeEach(async () => {
+            other = createCombatActor('player');
+            await land(goblin.actor, hit({ damage: 4 }));
+        });
+
+        it('should be of who did the most', async () => {
+            await land(goblin.actor, hit({ source: other.actor, damage: 1 }));
+            await goblin.advance(4);
+            expect(killerTold()).toBe(player.actor);
+        });
+
+        it('should be counted anew once it has healed in full, however it did', async () => {
+            goblin.actor.skills.setLevel('hitpoints', 5);
+            await land(goblin.actor, hit({ source: other.actor, damage: 1 }));
+            expect([...combatStateOf(goblin.actor).damageLog]).toEqual([[other.actor, 1]]);
+        });
+
+        it("should be no one's when they log out while it falls", async () => {
+            await land(goblin.actor, hit({ damage: 1 }));
+            player.leave();
+            await goblin.advance(4);
+            expect(killerTold()).toBeNull();
         });
     });
 });

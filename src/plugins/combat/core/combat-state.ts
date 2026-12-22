@@ -1,3 +1,4 @@
+import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import { Skill } from '@engine/world/actor/skills';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
@@ -19,8 +20,10 @@ export interface CombatState {
     lastCombatTick: number;
     // The tick each attacker last hit the actor
     attackers: Map<Actor, number>;
-    // Damage each actor has dealt since the actor last revived
+    // Damage each actor in the world has dealt since the actor was last whole
     damageLog: Map<Actor, number>;
+    // The same of players who have logged out since, by username: it is the account's, and theirs again if they return
+    damageByAbsent: Map<string, number>;
     // Those whose attackers or damage log have this actor, to be told to forget it when it leaves the world
     rememberedBy: Set<Actor>;
     dying: boolean;
@@ -45,6 +48,7 @@ export const combatStateOf = (actor: Actor): CombatState => {
             lastCombatTick: Number.NEGATIVE_INFINITY,
             attackers: new Map(),
             damageLog: new Map(),
+            damageByAbsent: new Map(),
             rememberedBy: new Set(),
             dying: false,
             maxHitpoints: null,
@@ -63,9 +67,21 @@ export const rememberAttack = (target: Actor, attacker: Actor, damage?: number):
     const state = combatStateOf(target);
     state.attackers.set(attacker, target.tickQueue.currentTick);
     if (damage !== undefined) {
-        state.damageLog.set(attacker, (state.damageLog.get(attacker) ?? 0) + damage);
+        let dealt = state.damageLog.get(attacker) ?? 0;
+        if (isPlayer(attacker)) {
+            dealt += state.damageByAbsent.get(attacker.username) ?? 0;
+            state.damageByAbsent.delete(attacker.username);
+        }
+        state.damageLog.set(attacker, dealt + damage);
     }
     combatStateOf(attacker).rememberedBy.add(target);
+};
+
+/** Clears how hard the actor has been hit, and by whom: it was whole again, and the count starts anew. */
+export const forgetDamage = (actor: Actor): void => {
+    const { damageLog, damageByAbsent } = combatStateOf(actor);
+    damageLog.clear();
+    damageByAbsent.clear();
 };
 
 /** Clears who has attacked the actor and how hard. */
@@ -75,7 +91,7 @@ export const forgetAttackers = (actor: Actor): void => {
         attacker.metadata.combat?.rememberedBy.delete(actor);
     }
     attackers.clear();
-    damageLog.clear();
+    forgetDamage(actor);
 };
 
 /**
@@ -85,8 +101,13 @@ export const forgetAttackers = (actor: Actor): void => {
 const forgetLeaver = (actor: Actor): void => {
     const state = combatStateOf(actor);
     for (const other of state.rememberedBy) {
-        other.metadata.combat?.attackers.delete(actor);
-        other.metadata.combat?.damageLog.delete(actor);
+        const theirs = other.metadata.combat;
+        const dealt = theirs?.damageLog.get(actor);
+        if (dealt && isPlayer(actor)) {
+            theirs!.damageByAbsent.set(actor.username, dealt);
+        }
+        theirs?.attackers.delete(actor);
+        theirs?.damageLog.delete(actor);
     }
     state.rememberedBy.clear();
     for (const attacker of [...state.attackers.keys(), ...state.damageLog.keys()]) {
@@ -140,18 +161,36 @@ export const lastHitTick = (actor: Actor): number => {
 };
 
 /**
- * Whoever has dealt the actor the most damage, who gets the kill and the drops.
+ * Whoever gets the kill and the drops: the player who has dealt the actor the most damage since it was last whole.
+ *
+ * Lost City 377's hero points (HeroPoints.ts, and NPC_FINDHERO and FINDHERO in NpcOps.ts and PlayerOps.ts):
+ * - they are kept by account, so a player who logs out and is back when it dies still has theirs;
+ * - when the one with the most is not online there is no hero, and the drop scripts end there: nothing falls, and the
+ *   next one does not get it instead;
+ * - only players earn them. Where no player has dealt any, the monster who dealt the most is named, for those who ask
+ *   what killed the actor.
  */
 export const topDamageDealer = (state: CombatState): Actor | null => {
-    let top: Actor | null = null;
-    let most = 0;
+    let player: Actor | null = null;
+    let mostByPlayer = 0;
+    let monster: Actor | null = null;
+    let mostByMonster = 0;
     for (const [actor, damage] of state.damageLog) {
-        if (damage > most) {
-            top = actor;
-            most = damage;
+        if (isPlayer(actor) && damage > mostByPlayer) {
+            player = actor;
+            mostByPlayer = damage;
+        } else if (!isPlayer(actor) && damage > mostByMonster) {
+            monster = actor;
+            mostByMonster = damage;
         }
     }
-    return top;
+    for (const [username, damage] of state.damageByAbsent) {
+        if (damage > mostByPlayer) {
+            player = activeWorld.findPlayer(username);
+            mostByPlayer = damage;
+        }
+    }
+    return mostByPlayer > 0 ? player : monster;
 };
 
 export const hitpointsOf = (actor: Actor): number => actor.skills.hitpoints.level;
@@ -162,6 +201,10 @@ export const maxHitpointsOf = (actor: Actor): number => {
     }
     return combatStateOf(actor).maxHitpoints ?? actor.skills.hitpoints.level;
 };
+
+/** Whether the actor has all its hitpoints; no for an NPC whose full number was never recorded. */
+export const isWhole = (actor: Actor): boolean =>
+    (isPlayer(actor) || combatStateOf(actor).maxHitpoints !== null) && hitpointsOf(actor) >= maxHitpointsOf(actor);
 
 /**
  * Sets the actor's hitpoints and, for a player, tells their client.
