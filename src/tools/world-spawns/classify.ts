@@ -113,6 +113,13 @@ export const MOVED_BY_2006: readonly {
     unverified?: string;
 }[] = [
     {
+        id: 3290,
+        from: { x: 3110, y: 3366, level: 2 },
+        to: { x: 3110, y: 3366, level: 2 },
+        wander: 0,
+        source: "Ernest the Chicken, reworked 20 February 2006: Ernest, a chicken for as long as the player's quest says (varp 32), stands still by the machine (2009scape's npc_spawns.json, which has the plain chicken 288)",
+    },
+    {
         id: 458,
         from: { x: 3235, y: 3153, level: 0 },
         to: { x: 3147, y: 3175, level: 0 },
@@ -175,11 +182,6 @@ export const ADDED_BY_2006: readonly {
     wander?: number;
     source: string;
 }[] = [
-    {
-        id: 288,
-        at: { x: 3110, y: 3366, level: 2 },
-        source: "Ernest the Chicken, reworked 20 February 2006: Ernest, a chicken, stands still by the machine (2009scape's npc_spawns.json; not on Lost City 377's map)",
-    },
     {
         id: 3324,
         at: { x: 3159, y: 3433, level: 0 },
