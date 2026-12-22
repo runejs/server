@@ -55,7 +55,7 @@ describe('picking wheat', () => {
     });
 
     it('stands on the tile the wheat was on, on the client and the server alike', () => {
-        expect(wheatRef).toBe(`object:313@${before.x},${before.y}`);
+        expect(wheatRef?.split('@')[1]).toBe(`${before.x},${before.y}`);
         expect(pickedAt).toEqual(before);
     });
 

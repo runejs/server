@@ -70,16 +70,25 @@ export default {
         {
             // Wheat, cabbage, onion and potato wait the arrive delay themselves, as 2004Scape's scripts do
             type: 'object_interaction',
-            objectIds: ['rs:object/313', 'rs:object/1161', 'rs:object/11494', 'rs:object/3366', 'rs:object/312'],
+            objectIds: [
+                'rs:object/313',
+                'rs:object/5583',
+                'rs:object/5584',
+                'rs:object/5585',
+                'rs:object/1161',
+                'rs:object/11494',
+                'rs:object/3366',
+                'rs:object/312',
+            ],
             options: ['pick'],
             walkTo: true,
             scriptArriveDelay: true,
             handler: action,
         },
         {
-            // Flax does not (2004Scape's flax_ground); 5583 to 5585 came after 2004Scape's maps and are left so
+            // Flax does not (2004Scape's flax_ground)
             type: 'object_interaction',
-            objectIds: ['rs:object/5583', 'rs:object/5584', 'rs:object/5585', 'rs:object/2646'],
+            objectIds: ['rs:object/2646'],
             options: ['pick'],
             walkTo: true,
             handler: action,

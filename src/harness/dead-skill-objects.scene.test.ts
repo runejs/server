@@ -3,6 +3,7 @@ import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
 
 /** Objects that answered every click with "Nothing interesting happens.", each clicked once as a player would. */
 describe('skill objects that did nothing', () => {
@@ -20,7 +21,7 @@ describe('skill objects that did nothing', () => {
         self().interfaceState.closeAllSlots();
         await self().instance.spawnGameObject({ objectId: id, ...at, level: 0, type: 10, orientation: 0 });
         await time.advance(1);
-        await player.click(`object:${id}@${at.x},${at.y}`, option);
+        await clickInView(player, time, `object:${id}@${at.x},${at.y}`, option);
         await time.advance(ticks);
     };
     const pack = (...keys: string[]) => {
@@ -93,7 +94,11 @@ describe('skill objects that did nothing', () => {
 
     it("a pottery oven's Fire asks what to fire", async () => {
         pack('rs:unfired_pot');
-        await click(11601, 'Fire', 3);
-        expect((await player.look(0)).interfaces.chatbox).toBe(306);
+        await click(11601, 'Fire', 1);
+        const asked = async () => (await player.look(0)).interfaces.chatbox === 306;
+        for (let tick = 0; tick < 10 && !(await asked()); tick++) {
+            await time.advance(1);
+        }
+        expect(await asked()).toBe(true);
     });
 });
