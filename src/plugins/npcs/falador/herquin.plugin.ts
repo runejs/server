@@ -23,6 +23,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
                     execute(() => (shop = true)),
                 ],
                 `Sorry I don't want to talk to you actually.`,
+                // UNVERIFIED (MT-1): no source has a face for this line; it is neutral. A recording would settle it.
                 [player => [Mood.neutral, `Sorry I don't want to talk to you actually.`], herquin => [Mood.neutral, `Huh! Charming!`]],
             ],
         ],

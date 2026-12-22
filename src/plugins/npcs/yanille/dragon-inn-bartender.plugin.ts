@@ -47,6 +47,8 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
                 bartender => [Mood.happy, `Ok, that'll be ten coins.`],
                 execute(() => (drink = GREENMANS_ALE)),
             ],
+            // UNVERIFIED (NS-40): the cheap beer is OSRS's and 2009scape's; a guide of Dec 2005 has two drinks, and the quest that
+            // needs it is from Jan 2006. A screenshot from after that would settle it, and its lines' faces, neutral here.
             `One cheap beer please!`,
             [
                 player => [Mood.neutral, `One cheap beer please!`],

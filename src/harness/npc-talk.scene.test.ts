@@ -9,6 +9,8 @@ import { clickInView } from './util/click-in-view';
  * The common people answer when spoken to: a man, a monk who heals, a gnome woman and a banker, each with one of the
  * conversations of 2006 rather than "not interested in talking".
  */
+const BARBARIAN_LINES = ['Wanna fight?', 'Ah, you come for fight, ja?', 'You look funny.', 'Grrr!', 'What you want?', 'Go Away!'];
+
 describe('talking to the common people', () => {
     let scene: Scene;
     let player: PlayerChannel;
@@ -28,6 +30,10 @@ describe('talking to the common people', () => {
         npcs.monk = await scene.spawnNpc('rs:monk:281', { x: 3224, y: 3222 }, 'SOUTH');
         npcs.gnomeWoman = await scene.spawnNpc('rs:gnome_woman', { x: 3220, y: 3214 }, 'NORTH');
         npcs.banker = await scene.spawnNpc('rs:banker:495', { x: 3224, y: 3214 }, 'NORTH');
+        npcs['rs:man:0'] = await scene.spawnNpc('rs:man:0', { x: 3218, y: 3218 }, 'EAST');
+        npcs['rs:man:1'] = await scene.spawnNpc('rs:man:1', { x: 3226, y: 3218 }, 'WEST');
+        npcs['rs:barbarian:3247'] = await scene.spawnNpc('rs:barbarian:3247', { x: 3222, y: 3223 }, 'SOUTH');
+        npcs['rs:barbarian:3261'] = await scene.spawnNpc('rs:barbarian:3261', { x: 3222, y: 3213 }, 'NORTH');
         scene.placePlayer({ at: { x: 3222, y: 3218 }, skills: { hitpoints: 99 } });
         ({ player, time } = await scene.begin());
         await time.advance(2);
@@ -90,5 +96,15 @@ describe('talking to the common people', () => {
         expect(said).toContain('Good day, how may I help you?');
         expect(said).toContain('This is a branch of the Bank of RuneScape. We have branches in many towns.');
         expect(said).toContain("They acted as if we didn't know what town we were in or something.");
+    });
+
+    it.each([
+        ['rs:man:0', ["Hello, how's it going?"]],
+        ['rs:man:1', ["Hello, how's it going?"]],
+        ['rs:barbarian:3247', BARBARIAN_LINES],
+        ['rs:barbarian:3261', BARBARIAN_LINES],
+    ])('has %s answer like the others of their kind', async (key, lines) => {
+        const said = await talkTo(npcs[key]);
+        expect(lines.some(line => said.includes(line))).toBe(true);
     });
 });
