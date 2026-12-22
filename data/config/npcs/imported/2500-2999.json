@@ -9199,11 +9199,7 @@
             "attack_type": "crush",
             "aggressive": true,
             "aggression_radius": 1,
-            "sounds": {
-                "attack": 448,
-                "defend": 451,
-                "death": 450
-            }
+            "sounds": { "attack": 244, "defend": 246, "death": 245 }
         },
         "drop_table": [
             {

@@ -163,9 +163,13 @@ const PROTECT_FROM_MELEE = 14;
 const fightBrother = async (
     key: string,
     { praying, brotherHitpoints }: { praying: boolean; brotherHitpoints?: number },
-): Promise<{ scene: Scene; struck: number[]; runEnergy: number }> => {
+): Promise<{ scene: Scene; struck: number[]; runEnergy: number; agility: number; shotWith: number }> => {
     const scene = await Scene.create({ seed: 191 });
-    scene.placePlayer({ at: AT, skills: { defence: 1, prayer: 99, hitpoints: 99 }, settings: { autoRetaliateEnabled: false } });
+    scene.placePlayer({
+        at: AT,
+        skills: { defence: 1, prayer: 99, agility: 99, hitpoints: 99 },
+        settings: { autoRetaliateEnabled: false },
+    });
     const brother = await scene.spawnNpc(key, { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
     if (brotherHitpoints !== undefined) {
         brother.skills.setLevel('hitpoints', brotherHitpoints);
@@ -180,7 +184,14 @@ const fightBrother = async (
         await player.click(`widget:${(PRAYER_WIDGET << 16) | PROTECT_FROM_MELEE}`);
     }
     const seen = (await time.advance(60)).observations;
-    return { scene, struck: seen.filter(o => o.type === 'self.hit').map(o => Number(o.damage)), runEnergy: me.runEnergy };
+    return {
+        scene,
+        struck: seen.filter(o => o.type === 'self.hit').map(o => Number(o.damage)),
+        runEnergy: me.runEnergy,
+        agility: me.skills.agility.level,
+        // Karil's tainted shot on the player
+        shotWith: seen.filter(o => o.type === 'self.graphic' && o.id === 401).length,
+    };
 };
 
 /**
@@ -208,6 +219,23 @@ describe.each([
         } else {
             expect(landed).toBe(0);
         }
+    });
+});
+
+describe('Karil against a player', () => {
+    let fought: Awaited<ReturnType<typeof fightBrother>>;
+
+    beforeAll(async () => {
+        fought = await fightBrother('rs:karil_the_tainted', { praying: false });
+    }, 300_000);
+
+    afterAll(async () => {
+        await fought.scene.destroy();
+    });
+
+    it('drains their Agility, his tainted shot (401) on them', () => {
+        expect(fought.shotWith).toBeGreaterThan(0);
+        expect(fought.agility).toBeLessThan(99);
     });
 });
 
