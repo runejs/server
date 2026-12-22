@@ -12,6 +12,9 @@ npm run build                                   # the plugin loader lists dist/p
 npm run test:scene                              # *.scene.test.ts, one scene per test
 ```
 
+A scene may take four times the time limits written in it, since a busy machine is no fault of its own; RUNEJS_SCENE_PATIENCE sets
+another factor (`patient-environment.ts`).
+
 Set `RUNEJS_CLIENT_DIR` if the client checkout is not a sibling of this one. Every scene runs on one client: a build of
 client master 19cfb4d3 or later, which reads group 64 (feature bit 2) and has the harness op `release` that has it
 present a release id at login (docs/CLIENT-RELEASES.md). A few scenes take an older client besides, to prove it is
