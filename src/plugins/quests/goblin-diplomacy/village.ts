@@ -1,6 +1,8 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import { dialogue } from '@engine/world/actor/dialogue';
-import { GOBLIN_MAIL, QUEST_ID, giveOrDrop, searchedCrates } from './stages';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { GOBLIN_MAIL, QUEST_ID, searchedCrates } from './stages';
 
 /**
  * The goblin village's part in the rework: three crates with a goblin mail each (the third atop the watchtower, whose
@@ -19,6 +21,6 @@ export const searchCrate: objectInteractionActionHandler = async ({ player, obje
     const quest = player.getQuest(QUEST_ID);
     quest.metadata.searchedCrates = [...searched, object.objectId];
     player.sendQuestVarps(QUEST_ID);
-    giveOrDrop(player, GOBLIN_MAIL, player.position);
+    giveOrDrop(player, { itemId: gameId(GOBLIN_MAIL), amount: 1 });
     await dialogue([player], [item => [GOBLIN_MAIL, `You find some goblin armour.`]]);
 };

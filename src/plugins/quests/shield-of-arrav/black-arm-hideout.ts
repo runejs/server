@@ -1,9 +1,11 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import { dialogue } from '@engine/world/actor/dialogue';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import { showLocAs } from '@plugins/quests/personal-locs';
 import type { LandscapeObject } from '@runejs/filestore';
-import { BLACK_ARM_HALF, BlackArm, gangsOf, giveOrDrop, isBlackArm, owns } from './stages';
+import { BLACK_ARM_HALF, BlackArm, gangsOf, isBlackArm, owns } from './stages';
 
 /**
  * The Black Arm Gang's house off the alley: the door from Katrine's room to the gang's rooms (2399), bolted to all but
@@ -54,6 +56,6 @@ export const searchCupboard: objectInteractionActionHandler = async ({ player })
     }
     // 377 adds it once the box is read
     if (await dialogue([player], [item => [BLACK_ARM_HALF, `You find half a shield, which you take.`]])) {
-        giveOrDrop(player, BLACK_ARM_HALF);
+        giveOrDrop(player, { itemId: gameId(BLACK_ARM_HALF), amount: 1 });
     }
 };

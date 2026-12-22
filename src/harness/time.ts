@@ -77,6 +77,15 @@ export class Lockstep implements Clock {
         return this.live.links;
     }
 
+    /** Goes on without a client that is no longer there to be stepped. */
+    public forget(client: ClientProcess): void {
+        const { links } = this.live;
+        const index = links.findIndex(link => link.client === client);
+        if (index !== -1) {
+            links.splice(index, 1);
+        }
+    }
+
     public get tick(): number {
         return this.world.currentTick;
     }

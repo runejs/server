@@ -92,5 +92,5 @@ const DEFEAT_MESSAGES = [
 
 export const defeatMessage = (loser: Player): string => {
     const line = DEFEAT_MESSAGES[Math.floor(Math.random() * DEFEAT_MESSAGES.length)];
-    return line.replace('{name}', loser.username);
+    return line.replace('{name}', loser.displayName);
 };

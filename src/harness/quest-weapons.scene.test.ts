@@ -127,8 +127,9 @@ describe.each([
 });
 
 describe.each([
-    ['empty-handed', {}, "I'd rather not. He looks scary"],
-    ['with Silverlight in the pack', { inventory: [SILVERLIGHT] }, "Maybe I'd better wield silverlight first."],
+    // OSRS recording 1843, t10143-10164, with it in the pack; the transcript has the one line, whether it is carried or not
+    ['empty-handed', {}, "I'd better wield Silverlight first."],
+    ['with Silverlight in the pack', { inventory: [SILVERLIGHT] }, "I'd better wield Silverlight first."],
     ['wielding Silverlight', { equipment: { main_hand: SILVERLIGHT } }, null],
 ])('attacking Delrith %s', (_name, placement, refusal) => {
     let scene: Scene;

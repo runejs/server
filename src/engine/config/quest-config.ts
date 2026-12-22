@@ -25,6 +25,10 @@ export type QuestVarps = (quest: PlayerQuest, player: Player) => QuestVarpValue[
 
 export interface QuestCompletion {
     questCompleteWidget: {
+        /** The line under "Congratulations!", for a quest whose scroll does not say the usual one (questScrollTitle). */
+        title?: string;
+        /** The points' line, for a scroll that does not say the usual one (questScrollPoints). */
+        pointsText?: string;
         rewardText?: string[];
         modelId?: number;
         itemId?: number;
