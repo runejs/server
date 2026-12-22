@@ -5,7 +5,7 @@ import { setPickupRule } from '@plugins/items/item-rules';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
 import { talkToBaraek } from './baraek';
 import { openBlackArmDoor, openCupboard, searchCupboard, shutCupboard } from './black-arm-hideout';
-import { BOOK_INTERFACE, NEXT_PAGE, PREVIOUS_PAGE, checkBookcase, readBook, turnPage } from './book';
+import { checkBookcase, readBook } from './book';
 import { talkToCurator } from './curator';
 import { SHIELD_OF_ARRAV_JOURNAL } from './journal';
 import { talkToKatrine } from './katrine';
@@ -80,7 +80,6 @@ export default {
         { type: 'item_on_npc', npcs: STRAVEN, itemIds: REPORT, walkTo: true, handler: reportOnStraven },
         { type: 'item_on_npc', npcs: KING_ROALD, itemIds: CERTIFICATE, walkTo: true, handler: certificateOnKingRoald },
         { type: 'item_interaction', widgets: widgets.inventory, itemIds: BOOK, options: 'read', handler: readBook },
-        { type: 'widget_interaction', widgetIds: BOOK_INTERFACE, childIds: [PREVIOUS_PAGE, NEXT_PAGE], handler: turnPage },
         {
             type: 'object_interaction',
             objectIds: 'rs:object/2402',
