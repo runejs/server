@@ -374,6 +374,8 @@ const enchantBolts =
                 break;
             }
         }
+        // UNVERIFIED (FP-1): with no room they fall at the feet, Lost City's engine rule; it has no script for this spell. A
+        // recording of a cast with a full pack would settle it.
         giveOrDrop(player, { itemId: gameId(bolt.to), amount: count });
         player.skills.addExp('magic', bolt.experience);
         player.playAnimation(bolts.animation);

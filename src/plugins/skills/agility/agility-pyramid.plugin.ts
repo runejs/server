@@ -186,6 +186,8 @@ const topRocks = ({ player }: ObjectInteractionAction) => {
         await tick();
         player.music.jingle(TOP_JINGLE);
         player.savedMetadata[TOP_TAKEN] = true;
+        // UNVERIFIED (FP-2): with no room it falls at the feet, Lost City's engine rule; it has no script for the pyramid. A
+        // recording of the climb with a full pack would settle it.
         giveOrDrop(player, { itemId: gameId(PYRAMID_TOP), amount: 1 });
         await dialogue([player], [item => [gameId(PYRAMID_TOP), 'You find a golden pyramid!']]);
     });
