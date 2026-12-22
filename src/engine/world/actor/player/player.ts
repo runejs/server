@@ -39,6 +39,7 @@ import { daysSinceLastLogin } from '@engine/util/time';
 import { getVarbitMorphIndex, setVarbit } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
 import { isConversationBox } from '@engine/world/actor/dialogue';
+import { turnClock } from '@engine/world/actor/tick-queue';
 import type { Appearance, PlayerSettings } from '@engine/world/actor/player/player-data';
 import { defaultAppearance, defaultSettings, loadPlayerSave, playerExists, savePlayerData } from '@engine/world/actor/player/player-data';
 import { PrivateMessaging } from '@engine/world/actor/player/private-messaging';
@@ -842,11 +843,16 @@ export class Player extends Actor {
      * the order asked, each waiting for a screen the one before it opened, as the game's queued scripts do. It is shown
      * in the same step as the check: the tick queue lets everything due on a tick go at once, so what came second would
      * otherwise find no screen open yet, and be hidden under the first. Not shown at all to a player who has left.
+     *
+     * Asked by a click, between ticks, that turn is the click's own: a quest's scroll opens in the tick its conversation's last
+     * page is clicked away (OSRS: cap1695 t2411, cap3333 t1260, and all 31 recorded).
      */
     public async showWhenFree(show: () => void): Promise<void> {
+        let ticks = turnClock.inProgress ? 1 : 0;
         try {
             do {
-                await this.tickQueue.requestTicks({ ticks: 1 });
+                await this.tickQueue.requestTicks({ ticks });
+                ticks = 1;
             } while (this.conversationOpen() || this.interfaceState.hasModalOpen());
         } catch {
             return;
