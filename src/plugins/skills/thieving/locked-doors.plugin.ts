@@ -41,7 +41,7 @@ const goThrough = (player: Player, object: LandscapeObject, door: LockedDoor, en
         ticks: door.swingTicks,
     });
 
-/** A trap on the lock, sprung on a missed roll: a share of the player's current or full hitpoints. */
+/** A trap on the lock, sprung on a missed roll: a share of the player's current or full hitpoints. No line is known (MF-23). */
 const springTrap = (player: Player, trap: NonNullable<LockedDoor['trap']>): void => {
     if (statRandom(thievingLevel(player), trap.chance[0], trap.chance[1])) {
         return;
@@ -51,7 +51,6 @@ const springTrap = (player: Player, trap: NonNullable<LockedDoor['trap']>): void
         return;
     }
     const of = trap.of === 'max' ? maxHitpointsOf(player) : hitpoints;
-    player.sendMessage(messages.trap);
     dealDamage(player, { damage: Math.floor((of * trap.percent) / 100) });
 };
 

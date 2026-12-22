@@ -103,6 +103,7 @@ describe('herblore', () => {
         const before = self().skills.herblore.exp;
         await useOn(gameId('rs:crushed_nest'), gameId('rs:unfinished_potion:3002'));
         expect(count(gameId('rs:saradomin_brew_3'))).toBe(1);
+        expect((await player.look(1)).chat.map(line => line.text)).toContain('You mix the crushed bird nest into your potion.');
         expect(self().skills.herblore.exp - before).toBeCloseTo(180);
     });
 });
