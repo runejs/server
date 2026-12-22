@@ -37,6 +37,21 @@
         "rs:wydin": "rs:shop/wydinstore",
         "rs:gerrant": "rs:shop/fishingshop",
         "rs:brian": "rs:shop/battleaxeshop",
+        "rs:daga": "rs:shop/mm_scimitar_shop",
+        "rs:hamab": "rs:shop/mm_crafting_shop",
+        "rs:ifaba": "rs:shop/mm_general_shop",
+        "rs:solihib": "rs:shop/mm_food_shop",
+        "rs:tutab": "rs:shop/mm_magic_shop",
+        "rs:dalldav": "rs:shop/lletyaarcheryshop1",
+        "rs:gethin": "rs:shop/lletyafoodshop1",
+        "rs:eudav": "rs:shop/lletyageneralshop1",
+        "rs:oronwen": "rs:shop/lletyaseamstressshop1",
+        "rs:tamayu:1168": "rs:shop/tbwt_tamayu_final_inventory",
+        "rs:tiadeche:1164": "rs:shop/tbwt_tiadeche_final_inventory",
+        "rs:tzhaar_mej_roh": "rs:shop/tzhaar_shop_rune",
+        "rs:squire:3796": "rs:shop/pest_archery_store",
+        "rs:squire:3799": "rs:shop/pest_general_store",
+        "rs:squire:3798": "rs:shop/pest_rune_store",
         "rs:jiminua": "rs:shop/junglestore",
         "rs:shop_keeper:561": "rs:shop/lathastrainingstore",
         "rs:candle_maker": "rs:shop/candleshop",
@@ -155,6 +170,7 @@
         "rs:ardougne_baker:1": "rs:shop/bakery"
     },
     "byTalk": {
+        "rs:quartermaster": "rs:shop/regicide_general_shop",
         "rs:ali_the_barman": "rs:shop/feud_alispub",
         "rs:linen_worker": "rs:shop/sophanem_cloth_store",
         "___source": "Shops opened by talk alone: their keepers have no Trade option in the cache."
@@ -176,6 +192,14 @@
         "rs:razmire_keelgan": {
             "trade-general-store": "rs:shop/razmiregeneralstore",
             "trade-builders-store": "rs:shop/razmirebuildingstore"
+        },
+        "rs:gabooty": {
+            "trade-co-op": "rs:shop/tai_bwo_wannai_cooperative",
+            "trade-drinks": "rs:shop/tai_bwo_wannai_drinksies"
+        },
+        "rs:gabooty:2521": {
+            "trade-co-op": "rs:shop/tai_bwo_wannai_cooperative",
+            "trade-drinks": "rs:shop/tai_bwo_wannai_drinksies"
         }
     },
     "titles": {

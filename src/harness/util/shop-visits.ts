@@ -17,6 +17,8 @@ export interface ShopVisit {
     title: string;
     item: string;
     price: number;
+    /** What the shop deals in, coins unless given. */
+    currency?: string;
     /** Their option that opens it, Trade unless given. */
     option?: string;
     /** For a shop opened by talk alone: the options chosen. */
@@ -39,7 +41,7 @@ export interface ShopScene {
  */
 export const visitShops = (region: string, seed: number, visits: ShopVisit[], ownTests?: (scene: ShopScene) => void): void =>
     describe(`the shops of ${region}`, () => {
-        const COINS = 1_000_000;
+        const PURSE = 1_000_000;
         let scene: Scene;
         let player: PlayerChannel;
         let time: Lockstep;
@@ -78,10 +80,10 @@ export const visitShops = (region: string, seed: number, visits: ShopVisit[], ow
 
         it.each(visits.map(visit => [visit.title, visit] as const))(
             '%s opens, and sells at its price',
-            async (title, { keeper, shop: key, item, price, option = 'Trade', asked, talk }) => {
+            async (title, { keeper, shop: key, item, price, currency = 'rs:coins', option = 'Trade', asked, talk }) => {
                 self().interfaceState.closeAllSlots();
                 self().inventory.clear();
-                self().giveItem({ itemId: gameId('rs:coins'), amount: COINS });
+                self().giveItem({ itemId: gameId(currency), amount: PURSE });
                 const npc = await place(keeper);
                 await time.advance(2);
                 await clickInView(player, time, `npc:${npc.worldIndex}`, asked ? 'Talk-to' : option);
@@ -104,7 +106,7 @@ export const visitShops = (region: string, seed: number, visits: ShopVisit[], ow
                     option: 'buy-1',
                 } as unknown as ItemInteractionAction);
                 expect(self().inventory.amount(gameId(item))).toBe(1);
-                expect(self().inventory.amount(gameId('rs:coins'))).toBe(COINS - price);
+                expect(self().inventory.amount(gameId(currency))).toBe(PURSE - price);
                 expect(shop.container.amount(gameId(item))).toBe(stock - 1);
 
                 if (talk) {

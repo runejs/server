@@ -5619,6 +5619,7 @@
         "shop_sell_rate": 1.5,
         "shop_buy_rate": 0.15,
         "rate_modifier": 0.02,
+        "currency": { "item": "rs:tokkul", "one": "TokKul", "many": "TokKul" },
         "stock": [
             {
                 "itemKey": "rs:toktz_xil_ul",
@@ -5668,6 +5669,7 @@
         "shop_sell_rate": 1.5,
         "shop_buy_rate": 0.15,
         "rate_modifier": 0.02,
+        "currency": { "item": "rs:tokkul", "one": "TokKul", "many": "TokKul" },
         "stock": [
             {
                 "itemKey": "rs:tin_ore",

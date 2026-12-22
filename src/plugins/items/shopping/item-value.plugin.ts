@@ -5,7 +5,8 @@ import { openShop, shopTakes, unnoted } from './shop-trade';
 
 /**
  * Value on the shop's side: what one costs at the stock now. The unit's wording ('coins', Lost City 'gp') is not
- * settled for 2006 (review shops M6, needs source); OSRS's recorded 'coins' is kept.
+ * settled for 2006 (review shops M6, needs source); OSRS's recorded words are kept: 'coins', '1 coin',
+ * 'TokKul', 'trade sticks'.
  */
 export const shopSellValueHandler: itemInteractionActionHandler = ({ player, itemId, itemSlot }) => {
     const shop = openShop(player);
@@ -14,7 +15,7 @@ export const shopSellValueHandler: itemInteractionActionHandler = ({ player, ite
     if (!shop || !listed || listed.itemId !== itemId || !item) {
         return;
     }
-    player.sendMessage(`${item.name}: currently costs ${shop.getBuyFromShopPrice(item)} coins.`);
+    player.sendMessage(`${item.name}: currently costs ${shop.inWords(shop.getBuyFromShopPrice(item))}.`);
 };
 
 /** Value on the inventory side: what the shop would pay for one now, or why it will not take it (review shops M7). */
@@ -24,7 +25,7 @@ export const shopPurchaseValueHandler: itemInteractionActionHandler = ({ player,
         return;
     }
     const real = unnoted(itemDetails);
-    player.sendMessage(`${real.name}: shop will buy for ${shop.getSellToShopPrice(real)} coins.`);
+    player.sendMessage(`${real.name}: shop will buy for ${shop.inWords(shop.getSellToShopPrice(real))}.`);
 };
 
 const plugin: ContentPlugin = {
