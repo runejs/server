@@ -12,6 +12,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import * as data from '../../../../data/config/agility/brimhaven-arena.json';
 import { changePlanks, clockBetween, raiseTimedBlades } from './brimhaven-arena-traps.plugin';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 
 /**
  * Brimhaven's Agility Arena, as Lost City's 377 scripts (May 2006) run it: Cap'n Izzy No-Beard takes the 200 coin
@@ -22,6 +23,8 @@ import { changePlanks, clockBetween, raiseTimedBlades } from './brimhaven-arena-
 
 const CLERK = 'rs:cap_n_izzy_no_beard';
 const TRADER = 'rs:pirate_jackie_the_fruit';
+/** Izzy's parrot, who speaks first (the 435 cache's Parrot, the head OSRS shows for it). */
+const PARROT = 4535;
 const TICKET = 'rs:agility_arena_ticket';
 const COINS = 'rs:coins';
 const EXCHANGE = 6;
@@ -49,9 +52,13 @@ const set = (player: Player, bit: number, on: boolean): void => {
     player.outgoingPackets.updateClientConfig(ARENA_VARP, value);
 };
 
+/**
+ * In the arena's map square, whatever the level: the pit a fall drops a player into is part of it. Lost City 377 keys
+ * the arena's mapzone as 0_43_149 though the arena stands on level 3, so the zone is the square's, not a level's.
+ */
 const inArena = (player: Player): boolean => {
-    const { x, y, level } = player.position;
-    return level === ARENA.level && x >= ARENA.x && x < ARENA.x + ARENA.w && y >= ARENA.y && y < ARENA.y + ARENA.h;
+    const { x, y } = player.position;
+    return x >= ARENA.x && x < ARENA.x + ARENA.w && y >= ARENA.y && y < ARENA.y + ARENA.h;
 };
 
 const pointAtPillar = (player: Player): void => {
@@ -150,7 +157,7 @@ const tagPillar = async ({ player, position }: ObjectInteractionAction): Promise
     }
     set(player, Bit.FIRST_TAGGED, false);
     player.music.jingle(AGILITY_COMPLETE);
-    player.giveItem({ itemId: gameId(TICKET), amount: 1 });
+    giveOrDrop(player, { itemId: gameId(TICKET), amount: 1 });
     player.sendMessage('You have received an Agility Arena Ticket!');
     await dialogue([player], [item => [gameId(TICKET), 'You have received an Agility Arena Ticket!']]);
 };
@@ -295,7 +302,13 @@ const ladderDown = async ({ player }: ObjectInteractionAction): Promise<void> =>
             (npc): npc is Npc => !!npc && npc.key === CLERK && npc.instanceId === player.instance.instanceId,
         );
         if (clerk) {
-            await dialogue([player, { npc: clerk, key: 'izzy' }], [izzy => [Emote.ANGRY, 'Ahoy there! Pay up first!']]);
+            // As OSRS records it: Izzy's parrot first, then Izzy (Lost City 377 has only Izzy's line). The parrot's
+            // head is the 435 cache's Parrot (4535, the OSRS head's own); its head animation is OSRS's 9, which in 2006
+            // was another animation (duck_death), and no source gives the one it had, so the head is shown still
+            await dialogue(
+                [player, { npc: PARROT, key: 'parrot' }, { npc: clerk, key: 'izzy' }],
+                [parrot => [Emote.NONE, "Clap 'em in irons!"], izzy => [Emote.ANGRY, 'Ahoy there! Pay up first!']],
+            );
         }
         return;
     }
@@ -408,7 +421,7 @@ const exchange = ({ player, buttonId }: ButtonAction): void => {
         player.skills.addExp('agility', offer.xp);
         player.sendMessage('You have been granted some Agility experience!');
     } else if (offer.item) {
-        player.giveItem(gameId(offer.item));
+        giveOrDrop(player, { itemId: gameId(offer.item), amount: 1 });
     }
     player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
 };

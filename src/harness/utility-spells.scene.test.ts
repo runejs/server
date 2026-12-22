@@ -214,4 +214,65 @@ describe('the spells that are not for fighting', () => {
             sound.mockRestore();
         }
     });
+
+    it('turns bones into peaches only once the spell is bought', async () => {
+        give({ 'rs:earth_rune': 8, 'rs:water_rune': 8, 'rs:nature_rune': 4, 'rs:bones': 2 });
+        delete self().savedMetadata.mta_bones_to_peaches;
+        await castOn(559);
+        expect(count('rs:bones')).toBe(2);
+        expect(count('rs:nature_rune')).toBe(4);
+        self().savedMetadata.mta_bones_to_peaches = true;
+        await castOn(559);
+        expect(count('rs:peach')).toBe(2);
+        expect(count('rs:bones')).toBe(0);
+        expect(count('rs:nature_rune')).toBe(2);
+        delete self().savedMetadata.mta_bones_to_peaches;
+    });
+
+    it('enchants ten opal bolts a cast from the bolt screen, three ticks apart', async () => {
+        give({ 'rs:air_rune': 10, 'rs:cosmic_rune': 5, 'rs:opal_bolt': 15 });
+        await player.openTab(MAGIC_TAB);
+        await time.advance(1);
+        await player.click(`widget:${(SPELLBOOK << 16) | 595}`);
+        for (let tick = 0; tick < 6 && (await player.look(0)).interfaces.screen !== 432; tick++) {
+            await time.advance(1);
+        }
+        expect((await player.look(0)).interfaces.screen).toBe(432);
+        const animation = jest.spyOn(self(), 'playAnimation');
+        const sound = jest.spyOn(self().outgoingPackets, 'playSound');
+        const chat = jest.spyOn(self().outgoingPackets, 'chatboxMessage');
+        const before = self().skills.magic.exp;
+        try {
+            await player.click(`widget:${(432 << 16) | 93}`);
+            let firstAt = -1;
+            for (let tick = 0; tick < 4 && firstAt < 0; tick++) {
+                await time.advance(1);
+                if (count('rs:opal_bolts_e') > 0) {
+                    firstAt = scene.world.currentTick;
+                }
+            }
+            expect(count('rs:opal_bolts_e')).toBe(10);
+            expect(count('rs:opal_bolt')).toBe(5);
+            expect(count('rs:cosmic_rune')).toBe(4);
+            expect(self().skills.magic.exp - before).toBeCloseTo(9);
+            expect(animation).toHaveBeenCalledWith(4462);
+            expect(sound.mock.calls.map(([id]) => id)).toContain(2921);
+            expect(chat.mock.calls.map(([text]) => text)).toContain('The magic of the runes coaxes out the true nature of the gem tips.');
+            // Clicked every tick: the clicks in between are dropped and the next cast lands three ticks after the first
+            let secondAt = -1;
+            for (let tick = 0; tick < 6 && secondAt < 0; tick++) {
+                await player.click(`widget:${(432 << 16) | 93}`);
+                await time.advance(1);
+                if (count('rs:opal_bolts_e') > 10) {
+                    secondAt = scene.world.currentTick;
+                }
+            }
+            expect(count('rs:opal_bolts_e')).toBe(15);
+            expect(secondAt - firstAt).toBe(3);
+        } finally {
+            animation.mockRestore();
+            sound.mockRestore();
+            chat.mockRestore();
+        }
+    });
 });
