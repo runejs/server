@@ -152,6 +152,32 @@ describe('the Abyss, outer ring', () => {
         expect([ticks[14].exp, ticks[15].exp]).toEqual([0, 25]);
     });
 
+    it.each([
+        [2, 'Tendrils', 'Chop', 'rs:rune_axe', 15, null],
+        [3, 'Boil', 'Burn-down', 'rs:tinderbox', 17, '...and manage to burn it down and get past.'],
+        [4, 'Eyes', 'Distract', 'rs:tinderbox', 19, "...and sneak past while they're not looking."],
+    ] as const)('layout %i: the %s have the player step to the middle first', async (layout, name, option, carried, second, line) => {
+        const obstacle = await face(layout, name, [carried]);
+        self().teleport(new Position(BEFORE_THE_OBSTACLE.x - 1, BEFORE_THE_OBSTACLE.y, 0));
+        await time.advance(2);
+        await player.click(obstacle.ref, option);
+        const ticks: { said: string[]; layout: number; at: { x: number; y: number } }[] = [];
+        for (let tick = 0; tick < 14; tick++) {
+            const { observations } = await time.advance(1);
+            ticks.push({ said: said(observations), layout: layoutIn((await player.varp(491)).value), at: at() });
+        }
+        const givesWay = ticks.findIndex(tick => tick.layout === second);
+        const through = ticks.findIndex(tick => tick.at.y === INNER.y);
+        expect(ticks[givesWay - 1].at.x).toBe(BEFORE_THE_OBSTACLE.x - 1);
+        expect(ticks[through - 1].at).toEqual({ x: BEFORE_THE_OBSTACLE.x, y: BEFORE_THE_OBSTACLE.y });
+        // Two ticks after the step the eyes let the player in, and the other two a tick later
+        expect(through - givesWay).toBe(name === 'Eyes' ? 2 : 3);
+        if (line) {
+            // The boil's line is said beside it, the eyes' inside
+            expect(ticks.findIndex(tick => tick.said.includes(line))).toBe(name === 'Eyes' ? through : through - 1);
+        }
+    });
+
     it('tells a player who fails at the rock so 10 ticks on, and leaves it standing', async () => {
         for (let tries = 0; tries < 4; tries++) {
             const ticks = await mineRock(1);

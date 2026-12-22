@@ -47,8 +47,8 @@ const INNER_TILES: Record<string, Position> = {
 };
 
 /**
- * The tile outside each obstacle that a player steps to as the rock gives way. Both videos show the step, to the middle of
- * the rock's side.
+ * The tile outside each obstacle that a player steps to as it gives way: at the rock, both videos show the step, to the
+ * middle of its side.
  * UNVERIFIED (RC-22): the tiles themselves are Lost City 377's, which has the step too; a video of each would settle them.
  */
 const OUTER_TILES: Record<string, Position> = {
@@ -66,6 +66,9 @@ const OUTER_TILES: Record<string, Position> = {
     'rs:object/7153': new Position(3050, 4812, 0),
 };
 
+/** From an obstacle's second stage, when the player steps, to the line that they are past it. */
+const AFTER_STEP = 2;
+
 const PASS_EXPERIENCE = 25;
 /** The creatures do a player no damage while they are getting past (OSRS wiki: Abyss): none attacks, and no missile lands. */
 const UNHURT = { unhurt: true };
@@ -77,18 +80,20 @@ interface Obstacle {
     /** The attempt as it is seen and heard, or false when the player lacks the tool for it. */
     attempt?: (player: Player) => boolean;
     /** The layout values that show it giving way, in order. */
-    opening: number[];
+    opening: [number, number];
+    /** The ticks between the line beside the obstacle, or where it would be, and the move; none at the eyes. */
+    movesAfter?: number;
     opens?: string;
-    /** What the player is told as they try, as they get past, and as they fail. */
-    says: { tries?: string; past?: string; fails?: string };
+    /** What the player is told as they try, as they get past (beside it still, or once inside), and as they fail. */
+    says: { tries?: string; pastOutside?: string; pastInside?: string; fails?: string };
 }
 
 // UNVERIFIED (RC-19): these lines are the ones Lost City 377 and 2009scape both have, word for word, with no source given.
 // Where a recording or a video can check the two (the gap, the rock) they are right. A video of the Abyss from 2005-07 would settle them.
 const SAYS = {
     tendrils: { tries: 'You attempt to chop your way through...', fails: '...but fail to cut through the tendrils.' },
-    boil: { past: '...and manage to burn it down and get past.' },
-    eyes: { tries: 'You use your thieving skills to misdirect the eyes...', past: "...and sneak past while they're not looking." },
+    boil: { pastOutside: '...and manage to burn it down and get past.' },
+    eyes: { tries: 'You use your thieving skills to misdirect the eyes...', pastInside: "...and sneak past while they're not looking." },
 };
 
 const OBSTACLES: Record<string, Obstacle> = {
@@ -103,6 +108,7 @@ const OBSTACLES: Record<string, Obstacle> = {
             return axe !== null;
         },
         opening: [14, 15],
+        movesAfter: 1,
         says: SAYS.tendrils,
     },
     'burn-down': {
@@ -116,6 +122,7 @@ const OBSTACLES: Record<string, Obstacle> = {
             return tinderbox;
         },
         opening: [16, 17],
+        movesAfter: 1,
         opens: BOIL_BURSTS,
         says: SAYS.boil,
     },
@@ -131,9 +138,11 @@ const tell = (player: Player, line: string | undefined): void => {
     }
 };
 
-// UNVERIFIED (RC-22): an attempt here takes one tick, and each step of the obstacle giving way another. Only the gap's
-// timing is recorded, and the rock's filmed; a video of the others would settle them.
-const getPast = async (player: Player, obstacle: Obstacle, inner: Position): Promise<void> => {
+// UNVERIFIED (RC-22): an attempt here takes one tick, and the first stage of the obstacle giving way another. Only the
+// gap's timing is recorded, and the rock's filmed; a video of the others would settle them.
+// UNVERIFIED (RC-22b): the step to the middle of its side, the waits after it, and that the boil's line comes before the
+// move are Lost City 377's. For the rock its step and those waits are as filmed; its order of line and move there is not.
+const getPast = async (player: Player, obstacle: Obstacle, inner: Position, outer: Position): Promise<void> => {
     tell(player, obstacle.says.tries);
     await player.delayManager.applyDelay(1);
     if (!succeeds(player.skills.getLevel(obstacle.skill))) {
@@ -147,20 +156,25 @@ const getPast = async (player: Player, obstacle: Obstacle, inner: Position): Pro
     if (obstacle.opens) {
         player.playSound(obstacle.opens);
     }
-    for (const step of obstacle.opening) {
-        setVarbit(player, LAYOUT, step);
-        await player.delayManager.applyDelay(1);
-    }
+    const [first, second] = obstacle.opening;
+    setVarbit(player, LAYOUT, first);
+    await activeWorld.ticks(1);
+    setVarbit(player, LAYOUT, second);
     player.stopAnimation();
+    await Promise.all([walkOverTo(player, outer), activeWorld.ticks(AFTER_STEP)]);
+    tell(player, obstacle.says.pastOutside);
+    if (obstacle.movesAfter) {
+        await activeWorld.ticks(obstacle.movesAfter);
+    }
     setVarbit(player, LAYOUT, layout);
     player.teleport(inner);
-    tell(player, obstacle.says.past);
+    tell(player, obstacle.says.pastInside);
     player.skills.addExp(obstacle.skill, PASS_EXPERIENCE);
 };
 
 /** From the attempt to its failure: 6, 6, 6 and 7 seconds in the video of 2007. */
 const MINES_FOR = 10;
-/** Between the rock's two stages, and from the second to the line. */
+/** Between the rock's two stages. */
 const ROCK_STAGE = 2;
 const ROCK_STAGES = [12, 13];
 
@@ -200,7 +214,7 @@ const breakThrough = async (player: Player, inner: Position, outer: Position): P
     await activeWorld.ticks(ROCK_STAGE);
     setVarbit(player, LAYOUT, crumbles);
     player.stopAnimation();
-    await Promise.all([walkOverTo(player, outer), activeWorld.ticks(ROCK_STAGE)]);
+    await Promise.all([walkOverTo(player, outer), activeWorld.ticks(AFTER_STEP)]);
     player.sendMessage('...and manage to break through the rock.');
     await activeWorld.ticks(1);
     setVarbit(player, LAYOUT, layout);
@@ -238,12 +252,12 @@ const squeezeThrough = async (player: Player, inner: Position): Promise<void> =>
 };
 
 const tryObstacle: objectInteractionActionHandler = async ({ player, object, option }) => {
-    const inner = INNER_TILES[`rs:object/${object.objectId}`];
+    const place = `rs:object/${object.objectId}`;
     const obstacle = OBSTACLES[option];
     if (!obstacle || (obstacle.attempt && !obstacle.attempt(player))) {
         return;
     }
-    await onObstacle(player, () => getPast(player, obstacle, inner), UNHURT);
+    await onObstacle(player, () => getPast(player, obstacle, INNER_TILES[place], OUTER_TILES[place]), UNHURT);
 };
 
 const tryRock: objectInteractionActionHandler = ({ player, object }) => {
