@@ -57,6 +57,7 @@ import { PlayerMusic } from '@engine/world/sound/player-music';
 import type { QuadtreeKey } from '@engine/world/world';
 import { logger } from '@runejs/common';
 import { filestore, serverConfig } from '@server/game/game-server';
+import { startsOnTutorialIsland } from '@server/game/game-server-config';
 import { Subject } from 'rxjs';
 import { v4 } from 'uuid';
 import { Actor } from '../actor';
@@ -288,7 +289,7 @@ export class Player extends Actor {
         }
 
         if (this.firstTimePlayer) {
-            if (!serverConfig.tutorialEnabled) {
+            if (!startsOnTutorialIsland(serverConfig)) {
                 this.interfaceState.openWidget(widgets.characterDesign, {
                     slot: 'screen',
                     multi: false,
@@ -1766,7 +1767,7 @@ export class Player extends Actor {
         } else {
             // Brand new player logging in: to Tutorial Island with nothing when that is on, else where and with what the
             // new-player config says, else Lumbridge with nothing
-            const kit = serverConfig.tutorialEnabled ? TUTORIAL_ISLAND_KIT : newPlayerKit;
+            const kit = startsOnTutorialIsland(serverConfig) ? TUTORIAL_ISLAND_KIT : newPlayerKit;
             this.position = kit.position ? new Position(kit.position.x, kit.position.y, kit.position.level) : new Position(3231, 3239);
             this.inventory.setAll(kit.inventory.map(item => ({ ...item })));
             this.bank.setAll(kit.bank.map(item => ({ ...item })));

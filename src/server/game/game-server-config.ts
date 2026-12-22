@@ -14,7 +14,12 @@ export interface GameServerConfig {
     expRate: number;
     giveAchievements: boolean;
     checkCredentials: boolean;
-    tutorialEnabled: boolean;
+    /**
+     * Where a brand-new character starts: on Tutorial Island, with nothing (`tutorial`), or as
+     * `data/config/new-player.json` says (`demo`, the dynamic quests' demo at Seers' Village: a temporary override).
+     * Unset: `demo`, until the island is built from end to end. Characters that exist already are never moved by it.
+     */
+    newPlayerStart?: 'tutorial' | 'demo';
     adminDropsEnabled: boolean;
     bypassTeleportRequirements?: boolean;
     playerSavePath?: string;
@@ -88,3 +93,7 @@ export interface GameServerConfig {
     /** Where players get the current client, named in the update message. */
     clientDownload?: string;
 }
+
+/** Whether a character made now starts on Tutorial Island. */
+export const startsOnTutorialIsland = ({ newPlayerStart = 'demo' }: Pick<GameServerConfig, 'newPlayerStart'>): boolean =>
+    newPlayerStart === 'tutorial';

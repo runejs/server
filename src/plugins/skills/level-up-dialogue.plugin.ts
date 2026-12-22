@@ -5,7 +5,7 @@ const widgetIds = [158, 161, 175, 167, 171, 170, 168, 159, 177, 165, 164, 163, 1
 /**
  * Handles a level-up dialogue action.
  */
-export const handler: widgetInteractionActionHandler = ({ player }) => player.interfaceState.closeChatOverlayWidget();
+export const handler: widgetInteractionActionHandler = ({ player }) => player.interfaceState.dismissChatDialogue();
 
 export default {
     pluginId: 'rs:close_level_up_message',

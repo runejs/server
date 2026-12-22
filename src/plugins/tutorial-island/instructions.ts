@@ -73,11 +73,12 @@ export const showTutorialStep = (player: Player): void => {
     if (lines.length > LINES) {
         throw new Error(`The tutorial's "${instruction.title}" runs to ${lines.length} lines; the box holds ${LINES}.`);
     }
-    player.outgoingPackets.updateWidgetString(INSTRUCTIONS, 0, instruction.title);
-    for (let line = 0; line < LINES; line++) {
-        player.outgoingPackets.updateWidgetString(INSTRUCTIONS, line + 1, lines[line] ?? '');
-    }
-    player.interfaceState.openChatOverlayWidget(INSTRUCTIONS);
+    player.interfaceState.openChatOverlayWidget(INSTRUCTIONS, () => {
+        player.outgoingPackets.updateWidgetString(INSTRUCTIONS, 0, instruction.title);
+        for (let line = 0; line < LINES; line++) {
+            player.outgoingPackets.updateWidgetString(INSTRUCTIONS, line + 1, lines[line] ?? '');
+        }
+    });
     showHint(player, instruction.hint);
 };
 

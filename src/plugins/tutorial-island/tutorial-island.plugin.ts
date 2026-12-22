@@ -8,14 +8,15 @@ import type { Player } from '@engine/world/actor/player/player';
 import { defaultPlayerTabWidgets } from '@engine/world/actor/player/player';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import { serverConfig } from '@server/game/game-server';
+import { startsOnTutorialIsland } from '@server/game/game-server-config';
 import { goToTutorialStep, showTutorialStep, showTutorialTabs } from './instructions';
 import { Step, inTutorial, saveTutorialStep, tutorialStep } from './progress';
 import { talkToRunescapeGuide } from './runescape-guide';
 
 /**
  * Tutorial Island, from Lost City 377's scripts/tutorial, RuneVillage's and RuneHQ's guides of 2005 and the RuneScape
- * Wiki's page of 18 Nov 2006 (plans: server/review/tutorial-island.md). Off unless `tutorialEnabled` is set; a character
- * made while it is on starts here with nothing (player.ts) instead of where new-player.json says.
+ * Wiki's page of 18 Nov 2006 (plans: server/review/tutorial-island.md). A character made
+ * while `newPlayerStart` is `tutorial` starts here with nothing (player.ts), and is in the tutorial until they leave.
  */
 const GUIDE_DOOR = 'rs:object/3014';
 /** The leaf the door swings open to (newbie_door1's next_loc_stage). */
@@ -28,7 +29,7 @@ const designCharacter = async (player: Player): Promise<void> => {
 };
 
 const onLogin: playerInitActionHandler = ({ player }) => {
-    if (player.newAccount && serverConfig.tutorialEnabled) {
+    if (player.newAccount && startsOnTutorialIsland(serverConfig)) {
         saveTutorialStep(player, Step.start);
     }
     if (!inTutorial(player)) {

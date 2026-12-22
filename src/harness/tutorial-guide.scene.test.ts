@@ -14,9 +14,9 @@ const LOGOUT_TAB = 10;
 const SETTINGS_TAB = 11;
 const INSTRUCTIONS = 372;
 
-const boot = async (seed: number, tutorialEnabled: boolean, newPlayer: boolean) => {
+const boot = async (seed: number, tutorialOn: boolean, newPlayer: boolean) => {
     const scene = await Scene.create({ seed });
-    serverConfig.tutorialEnabled = tutorialEnabled;
+    serverConfig.newPlayerStart = tutorialOn ? 'tutorial' : 'demo';
     // Where Lost City has him; the world's own spawns still have him in Lumbridge (cache-data's to move)
     await scene.spawnNpc('rs:runescape_guide', { x: 3094, y: 3107 }, 'SOUTH');
     scene.placePlayer(newPlayer ? { newPlayer: true } : { at: { x: 3222, y: 3218 } });
@@ -87,6 +87,17 @@ describe("Tutorial Island: the RuneScape Guide's house", () => {
         expect(await instructions()).toContain('Talk to the survival expert by the pond');
     });
 
+    it('comes back from under a level-up message, which "Click here to continue" takes away', async () => {
+        self().skills.showLevelUpDialogue('fishing', 2);
+        await time.advance(2);
+        expect(await instructions()).toContain('Your fishing level is now 2.');
+        const next = ((await player.interfaces()).widgets.dialogue ?? []).find(widget => widget.text === 'Click here to continue')!;
+        await player.click(next.ref);
+        await time.advance(2);
+        expect(await instructions()).toContain('Moving around');
+        expect(await instructions()).not.toContain('fishing level');
+    });
+
     it('takes the player up where they left off when they log in again', async () => {
         await scene.relog(time);
         expect(await instructions()).toContain('Moving around');
@@ -100,8 +111,8 @@ describe('who Tutorial Island is for', () => {
         ['sends a new character where new-player.json says when it is off', false, true],
     ])(
         '%s',
-        async (_, tutorialEnabled, newPlayer) => {
-            const { scene, player, self } = await boot(88, tutorialEnabled, newPlayer);
+        async (_, tutorialOn, newPlayer) => {
+            const { scene, player, self } = await boot(88, tutorialOn, newPlayer);
             try {
                 const start = newPlayer ? newPlayerKit.position! : { x: 3222, y: 3218 };
                 expect([self.position.x, self.position.y]).toEqual([start.x, start.y]);
@@ -110,7 +121,7 @@ describe('who Tutorial Island is for', () => {
                 expect(interfaces.dialogue).not.toBe(INSTRUCTIONS);
             } finally {
                 await scene.destroy();
-                serverConfig.tutorialEnabled = false;
+                serverConfig.newPlayerStart = 'demo';
             }
         },
         240_000,

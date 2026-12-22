@@ -12,8 +12,8 @@ export const Step = {
 } as const;
 
 /**
- * Where the step is saved. Only a character made while the tutorial is on ever has one, so turning `tutorialEnabled` on
- * leaves every older character alone, and turning it off again leaves those on the island able to finish.
+ * Where the step is saved. Only a character made to start here ever has one, so turning the tutorial on leaves every
+ * older character alone, and turning it off again leaves those on the island able to finish.
  */
 const SAVED = 'tutorialIslandStep';
 
