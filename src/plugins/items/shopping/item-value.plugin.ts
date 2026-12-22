@@ -4,8 +4,8 @@ import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { openShop, shopTakes, unnoted } from './shop-trade';
 
 /**
- * Value on the shop's side: what one costs at the stock now. The unit's wording ('coins', Lost City 'gp') is not
- * settled for 2006 (review shops M6, needs source); OSRS's recorded 'coins' is kept.
+ * Value on the shop's side: what one costs at the stock now.
+ * UNVERIFIED (MF-11): 'coins' is OSRS's, recorded; Lost City 377 has 'gp'. A 2005-07 video of a shop would settle it.
  */
 export const shopSellValueHandler: itemInteractionActionHandler = ({ player, itemId, itemSlot }) => {
     const shop = openShop(player);

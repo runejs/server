@@ -1,0 +1,70 @@
+[
+    {
+        "item": "rs:bones_burnt",
+        "spawn_x": 3287,
+        "spawn_y": 3887,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones_burnt",
+        "spawn_x": 3288,
+        "spawn_y": 3891,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones_burnt",
+        "spawn_x": 3290,
+        "spawn_y": 3890,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones_burnt",
+        "spawn_x": 3291,
+        "spawn_y": 3888,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones_burnt",
+        "spawn_x": 3292,
+        "spawn_y": 3887,
+        "respawn": 100
+    },
+    {
+        "item": "rs:blood_rune",
+        "spawn_x": 3297,
+        "spawn_y": 3890,
+        "respawn": 200
+    },
+    {
+        "item": "rs:nature_rune",
+        "amount": 4,
+        "spawn_x": 3307,
+        "spawn_y": 3859,
+        "respawn": 200
+    },
+    {
+        "item": "rs:nature_rune",
+        "amount": 3,
+        "spawn_x": 3311,
+        "spawn_y": 3853,
+        "respawn": 200
+    },
+    {
+        "item": "rs:bones_burnt",
+        "spawn_x": 3313,
+        "spawn_y": 3890,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones_burnt",
+        "spawn_x": 3316,
+        "spawn_y": 3888,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones_burnt",
+        "spawn_x": 3321,
+        "spawn_y": 3892,
+        "respawn": 100
+    }
+]

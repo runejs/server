@@ -1,0 +1,32 @@
+[
+    {
+        "item": "rs:knife",
+        "spawn_x": 2903,
+        "spawn_y": 3148,
+        "respawn": 100
+    },
+    {
+        "item": "rs:rope",
+        "spawn_x": 2904,
+        "spawn_y": 3152,
+        "respawn": 100
+    },
+    {
+        "item": "rs:jug",
+        "spawn_x": 2905,
+        "spawn_y": 3146,
+        "respawn": 100
+    },
+    {
+        "item": "rs:banana",
+        "spawn_x": 2907,
+        "spawn_y": 3146,
+        "respawn": 100
+    },
+    {
+        "item": "rs:air_rune",
+        "spawn_x": 2938,
+        "spawn_y": 3158,
+        "respawn": 100
+    }
+]

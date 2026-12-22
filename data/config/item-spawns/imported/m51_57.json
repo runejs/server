@@ -1,0 +1,98 @@
+[
+    {
+        "item": "rs:bones",
+        "spawn_x": 3268,
+        "spawn_y": 3660,
+        "respawn": 100
+    },
+    {
+        "item": "rs:tile",
+        "spawn_x": 3271,
+        "spawn_y": 3656,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3271,
+        "spawn_y": 3658,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3273,
+        "spawn_y": 3660,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3273,
+        "spawn_y": 3664,
+        "respawn": 100
+    },
+    {
+        "item": "rs:plank",
+        "spawn_x": 3275,
+        "spawn_y": 3664,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3278,
+        "spawn_y": 3657,
+        "respawn": 100
+    },
+    {
+        "item": "rs:tile",
+        "spawn_x": 3278,
+        "spawn_y": 3664,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3279,
+        "spawn_y": 3659,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3280,
+        "spawn_y": 3657,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3280,
+        "spawn_y": 3658,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3281,
+        "spawn_y": 3658,
+        "respawn": 100
+    },
+    {
+        "item": "rs:tile",
+        "spawn_x": 3281,
+        "spawn_y": 3663,
+        "respawn": 100
+    },
+    {
+        "item": "rs:steel_sword",
+        "spawn_x": 3283,
+        "spawn_y": 3658,
+        "respawn": 1000
+    },
+    {
+        "item": "rs:tile",
+        "spawn_x": 3289,
+        "spawn_y": 3651,
+        "respawn": 100
+    },
+    {
+        "item": "rs:plank",
+        "spawn_x": 3291,
+        "spawn_y": 3652,
+        "respawn": 100
+    }
+]

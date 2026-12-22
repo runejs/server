@@ -1,4 +1,4 @@
-import { ManualTickDriver } from './tick-driver';
+import { IntervalTickDriver, ManualTickDriver } from './tick-driver';
 
 describe('ManualTickDriver', () => {
     describe('before start()', () => {
@@ -79,5 +79,21 @@ describe('ManualTickDriver', () => {
                 await expect(driver.advance()).rejects.toThrow('has not been started');
             });
         });
+    });
+});
+
+describe('IntervalTickDriver', () => {
+    it('goes on ticking after a tick that fails', async () => {
+        let ticks = 0;
+        const driver = new IntervalTickDriver(5);
+        driver.start(async () => {
+            ticks++;
+            if (ticks === 2) {
+                throw new Error('one bad tick');
+            }
+        });
+        await new Promise(resolve => setTimeout(resolve, 200));
+        driver.stop();
+        expect(ticks).toBeGreaterThan(3);
     });
 });

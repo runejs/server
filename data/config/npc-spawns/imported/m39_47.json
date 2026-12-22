@@ -1,0 +1,233 @@
+[
+    {
+        "npc": "rs:ogre_guard:860",
+        "spawn_x": 2501,
+        "spawn_y": 3012,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre_guard:860",
+        "spawn_x": 2503,
+        "spawn_y": 3011,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre_chieftain",
+        "spawn_x": 2505,
+        "spawn_y": 3032,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre_guard:859",
+        "spawn_x": 2505,
+        "spawn_y": 3062,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre_trader:875",
+        "spawn_x": 2506,
+        "spawn_y": 3021,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:enclave_guard",
+        "spawn_x": 2507,
+        "spawn_y": 3036,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:enclave_guard",
+        "spawn_x": 2507,
+        "spawn_y": 3040,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre_guard:859",
+        "spawn_x": 2507,
+        "spawn_y": 3062,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre:115",
+        "spawn_x": 2511,
+        "spawn_y": 3044,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre_chieftain",
+        "spawn_x": 2512,
+        "spawn_y": 3022,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2513,
+        "spawn_y": 3026,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre_chieftain",
+        "spawn_x": 2518,
+        "spawn_y": 3041,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre_trader",
+        "spawn_x": 2519,
+        "spawn_y": 3035,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre:115",
+        "spawn_x": 2520,
+        "spawn_y": 3046,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2522,
+        "spawn_y": 3055,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2523,
+        "spawn_y": 3057,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre_trader:876",
+        "spawn_x": 2525,
+        "spawn_y": 3043,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre_guard:861",
+        "spawn_x": 2526,
+        "spawn_y": 3018,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre:115",
+        "spawn_x": 2526,
+        "spawn_y": 3039,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre_chieftain",
+        "spawn_x": 2528,
+        "spawn_y": 3044,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre_guard:861",
+        "spawn_x": 2529,
+        "spawn_y": 3019,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2529,
+        "spawn_y": 3032,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre_merchant",
+        "spawn_x": 2529,
+        "spawn_y": 3047,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2539,
+        "spawn_y": 3018,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2541,
+        "spawn_y": 3016,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:city_guard",
+        "spawn_x": 2541,
+        "spawn_y": 3029,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:city_guard",
+        "spawn_x": 2541,
+        "spawn_y": 3034,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:city_guard",
+        "spawn_x": 2543,
+        "spawn_y": 3031,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre_guard:858",
+        "spawn_x": 2549,
+        "spawn_y": 3029,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre_guard:858",
+        "spawn_x": 2550,
+        "spawn_y": 3031,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2550,
+        "spawn_y": 3043,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2550,
+        "spawn_y": 3046,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ogre",
+        "spawn_x": 2553,
+        "spawn_y": 3047,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    }
+]

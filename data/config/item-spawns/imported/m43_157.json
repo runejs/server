@@ -1,0 +1,14 @@
+[
+    {
+        "item": "rs:steel_knife",
+        "spawn_x": 2771,
+        "spawn_y": 10081,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_axe",
+        "spawn_x": 2778,
+        "spawn_y": 10079,
+        "respawn": 100
+    }
+]

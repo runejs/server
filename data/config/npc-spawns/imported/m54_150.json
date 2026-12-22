@@ -1,0 +1,9 @@
+[
+    {
+        "npc": "rs:veliaf_hurtz:3539",
+        "spawn_x": 3494,
+        "spawn_y": 9628,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

@@ -1,0 +1,20 @@
+[
+    {
+        "item": "rs:shiny_key",
+        "spawn_x": 2628,
+        "spawn_y": 9859,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bucket",
+        "spawn_x": 2633,
+        "spawn_y": 9908,
+        "respawn": 100
+    },
+    {
+        "item": "rs:staff_of_armadyl",
+        "spawn_x": 2638,
+        "spawn_y": 9906,
+        "respawn": 100
+    }
+]

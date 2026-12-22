@@ -1,0 +1,14 @@
+[
+    {
+        "item": "rs:leather_gloves",
+        "spawn_x": 3097,
+        "spawn_y": 3486,
+        "respawn": 100
+    },
+    {
+        "item": "rs:iron_mace",
+        "spawn_x": 3111,
+        "spawn_y": 3517,
+        "respawn": 500
+    }
+]

@@ -1,0 +1,270 @@
+[
+    {
+        "npc": "rs:giant_rock_crab:2885",
+        "spawn_x": 1879,
+        "spawn_y": 4375,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wallasalki:2884",
+        "spawn_x": 1882,
+        "spawn_y": 4370,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rock:2890",
+        "spawn_x": 1882,
+        "spawn_y": 4382,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2888",
+        "spawn_x": 1884,
+        "spawn_y": 4364,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2888",
+        "spawn_x": 1884,
+        "spawn_y": 4377,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wallasalki:2884",
+        "spawn_x": 1884,
+        "spawn_y": 4386,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rock:2890",
+        "spawn_x": 1884,
+        "spawn_y": 4389,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2887",
+        "spawn_x": 1886,
+        "spawn_y": 4370,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2887",
+        "spawn_x": 1887,
+        "spawn_y": 4372,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rock:2890",
+        "spawn_x": 1887,
+        "spawn_y": 4386,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rock:2890",
+        "spawn_x": 1887,
+        "spawn_y": 4409,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rock_crab:2885",
+        "spawn_x": 1889,
+        "spawn_y": 4366,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rock:2890",
+        "spawn_x": 1889,
+        "spawn_y": 4394,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2888",
+        "spawn_x": 1891,
+        "spawn_y": 4360,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wallasalki:2884",
+        "spawn_x": 1891,
+        "spawn_y": 4369,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2887",
+        "spawn_x": 1895,
+        "spawn_y": 4362,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2888",
+        "spawn_x": 1895,
+        "spawn_y": 4368,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rock:2890",
+        "spawn_x": 1895,
+        "spawn_y": 4409,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rock:2890",
+        "spawn_x": 1898,
+        "spawn_y": 4400,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2887",
+        "spawn_x": 1899,
+        "spawn_y": 4364,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rock:2890",
+        "spawn_x": 1900,
+        "spawn_y": 4410,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2888",
+        "spawn_x": 1901,
+        "spawn_y": 4371,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wallasalki:2884",
+        "spawn_x": 1904,
+        "spawn_y": 4374,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rock:2890",
+        "spawn_x": 1904,
+        "spawn_y": 4401,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_rock_crab:2885",
+        "spawn_x": 1905,
+        "spawn_y": 4361,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rock:2890",
+        "spawn_x": 1907,
+        "spawn_y": 4407,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wallasalki:2884",
+        "spawn_x": 1908,
+        "spawn_y": 4365,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2888",
+        "spawn_x": 1913,
+        "spawn_y": 4367,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2887",
+        "spawn_x": 1859,
+        "spawn_y": 4360,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2887",
+        "spawn_x": 1864,
+        "spawn_y": 4365,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2888",
+        "spawn_x": 1864,
+        "spawn_y": 4395,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2888",
+        "spawn_x": 1864,
+        "spawn_y": 4408,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2888",
+        "spawn_x": 1866,
+        "spawn_y": 4401,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2888",
+        "spawn_x": 1877,
+        "spawn_y": 4410,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2888",
+        "spawn_x": 1888,
+        "spawn_y": 4409,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2887",
+        "spawn_x": 1863,
+        "spawn_y": 4380,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2887",
+        "spawn_x": 1864,
+        "spawn_y": 4383,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

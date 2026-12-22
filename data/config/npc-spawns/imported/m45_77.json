@@ -1,0 +1,18 @@
+[
+    {
+        "npc": "rs:mummy:1962",
+        "spawn_x": 2900,
+        "spawn_y": 4948,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mummy:1963",
+        "spawn_x": 2926,
+        "spawn_y": 4965,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

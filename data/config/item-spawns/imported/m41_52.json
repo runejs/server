@@ -1,0 +1,14 @@
+[
+    {
+        "item": "rs:cooking_apple",
+        "spawn_x": 2645,
+        "spawn_y": 3363,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bowl",
+        "spawn_x": 2667,
+        "spawn_y": 3387,
+        "respawn": 100
+    }
+]

@@ -19,6 +19,9 @@ jest.mock('@engine/config/config-handler', () => ({
     findObject: () => ({ rendering: { face: 0 } }),
 }));
 
+const mockSight = jest.fn(() => true);
+jest.mock('@engine/world/map/line-of-sight', () => ({ hasLineOfSight: () => mockSight() }));
+
 /**
  * An actor over a real tick queue and delay manager that can be walked by hand, with the interaction ticked
  * after movement, as `Actor.tick()` does.
@@ -124,6 +127,7 @@ describe('an interaction', () => {
 
     beforeEach(() => {
         harness = createInteractionHarness();
+        mockSight.mockReset().mockReturnValue(true);
     });
 
     afterEach(() => {
@@ -295,6 +299,35 @@ describe('an interaction', () => {
                 width: 1,
                 length: 1,
             });
+        });
+    });
+
+    describe('with someone who can be used across a counter', () => {
+        const across = (distance: number): Actor => ({ position: new Position(3200, 3200 + distance, 0), size: 1 }) as Actor;
+
+        it('should use them from two tiles off, given a line of sight', async () => {
+            const run = harness.start({ target: { kind: 'actor', actor: across(2) }, approachRange: 2 });
+
+            await harness.advance(1);
+
+            expect(run).toHaveBeenCalled();
+            expect(mockSight).toHaveBeenCalled();
+        });
+
+        it('should not from there with a wall between', async () => {
+            mockSight.mockReturnValue(false);
+            const run = harness.start({ target: { kind: 'actor', actor: across(2) }, approachRange: 2 });
+
+            await harness.advance(1);
+
+            expect(run).not.toHaveBeenCalled();
+        });
+
+        it('should not from further off, nor from two tiles off without saying so', async () => {
+            harness.start({ target: { kind: 'actor', actor: across(3) }, approachRange: 2 });
+            expect(harness.walkToReach).toHaveBeenCalledTimes(1);
+            harness.start({ target: { kind: 'actor', actor: across(2) } });
+            expect(harness.walkToReach).toHaveBeenCalledTimes(2);
         });
     });
 
