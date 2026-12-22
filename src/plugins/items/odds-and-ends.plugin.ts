@@ -40,6 +40,41 @@ const emptySlime: itemInteractionActionHandler = ({ player, itemId, itemSlot }) 
     }
 };
 
+const EMPTY_FISHBOWL = 'rs:fishbowl';
+const FILLED_FISHBOWLS = ['rs:fishbowl:6668', 'rs:fishbowl:6669'];
+
+// UNVERIFIED (MF-49): the words follow the bucket's; none is known for a fishbowl. A recording would settle them.
+const emptyFishbowl: itemInteractionActionHandler = ({ player, itemId, itemSlot }) => {
+    if (getItemFromContainer(itemId, itemSlot, player.inventory)) {
+        player.inventory.set(itemSlot, { itemId: gameId(EMPTY_FISHBOWL), amount: 1 });
+        player.playSound(soundIds.emptyBucket);
+        player.sendMessage('You empty the contents of the fishbowl on the floor.');
+    }
+};
+
+const TABLET = 'rs:bones_to_bananas';
+/** How every tablet breaks, as recorded for the teleports. */
+const TABLET_BREAK = { animation: 4069, sound: 965, soundDelay: 15 };
+
+// UNVERIFIED (MF-49): what the tablet does is our Bones to Bananas spell's, at once. A recording of one broken would settle it.
+const breakTablet: itemInteractionActionHandler = ({ player, itemId, itemSlot }) => {
+    const tablets = getItemFromContainer(itemId, itemSlot, player.inventory);
+    if (!tablets) {
+        return;
+    }
+    const bones = player.inventory.findAll(gameId('rs:bones'));
+    if (bones.length === 0) {
+        player.sendMessage("You aren't holding any bones!");
+        return;
+    }
+    player.inventory.set(itemSlot, tablets.amount > 1 ? { itemId, amount: tablets.amount - 1 } : null);
+    player.playAnimation(TABLET_BREAK.animation);
+    player.playSound(TABLET_BREAK.sound, 1, TABLET_BREAK.soundDelay);
+    for (const slot of bones) {
+        player.inventory.set(slot, { itemId: gameId('rs:banana'), amount: 1 });
+    }
+};
+
 /** Lost City 377's swamp_toad.rs2. */
 const pullLegsOff: itemInteractionActionHandler = ({ player, itemId, itemSlot }) => {
     if (getItemFromContainer(itemId, itemSlot, player.inventory)) {
@@ -66,6 +101,8 @@ const plugin: ContentPlugin = {
     hooks: [
         { ...inInventory, itemIds: OTHER_VIALS, options: 'empty', handler: emptyVial },
         { ...inInventory, itemIds: 'rs:bucket_of_slime', options: 'empty', handler: emptySlime },
+        { ...inInventory, itemIds: FILLED_FISHBOWLS, options: 'empty', handler: emptyFishbowl },
+        { ...inInventory, itemIds: TABLET, options: 'break', handler: breakTablet },
         { ...inInventory, itemIds: 'rs:swamp_toad', options: 'remove-legs', handler: pullLegsOff },
         { ...inInventory, itemIds: 'rs:blamish_oil', options: 'drink', handler: refuseOil },
         { ...inInventory, itemIds: 'rs:bailing_bucket', options: 'bail-with', handler: bail },

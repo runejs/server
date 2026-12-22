@@ -4,6 +4,7 @@ import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { dialogue } from '@engine/world/actor/dialogue';
 import * as abyssalBook from '../../../../data/config/abyssal-book.json';
+import * as recipeBooks from '../../../../data/config/gnome-recipe-books.json';
 import { BOOK_INTERFACE, NEXT_PAGE, PREVIOUS_PAGE, openBook, turnPage } from './book-reader';
 
 /** Books and papers to read that belong to no quest here, and the arrows of every book the reader shows. */
@@ -11,6 +12,17 @@ const ABYSSAL_BOOK = 'rs:abyssal_book';
 const SCRUMPLED_PAPER = 'rs:scrumpled_paper';
 
 const readAbyssalBook: itemInteractionActionHandler = ({ player }) => openBook(player, abyssalBook.title, abyssalBook.pages);
+
+/** Blurberry's cocktails and Gianne's dishes. */
+const RECIPE_BOOKS: Record<string, { title: string; pages: string[] }> = {
+    'rs:cocktail_guide': recipeBooks['rs:cocktail_guide'],
+    'rs:gianne_s_cook_book': recipeBooks['rs:gianne_s_cook_book'],
+};
+
+const readRecipeBook: itemInteractionActionHandler = ({ player, itemDetails }) => {
+    const { title, pages } = RECIPE_BOOKS[itemDetails.key];
+    openBook(player, title, pages);
+};
 
 /** The recipe Shantay drops: the OSRS wiki's Transcript:Scrumpled paper, the missing space its own. */
 const readRecipe: itemInteractionActionHandler = async ({ player }) => {
@@ -38,6 +50,13 @@ const plugin: ContentPlugin = {
     pluginId: 'rs:books',
     hooks: [
         { type: 'item_interaction', widgets: widgets.inventory, itemIds: ABYSSAL_BOOK, options: 'read', handler: readAbyssalBook },
+        {
+            type: 'item_interaction',
+            widgets: widgets.inventory,
+            itemIds: Object.keys(RECIPE_BOOKS),
+            options: 'read',
+            handler: readRecipeBook,
+        },
         { type: 'item_interaction', widgets: widgets.inventory, itemIds: SCRUMPLED_PAPER, options: 'read', handler: readRecipe },
         { type: 'widget_interaction', widgetIds: BOOK_INTERFACE, childIds: [PREVIOUS_PAGE, NEXT_PAGE], handler: turnPage },
     ],
