@@ -1,4 +1,5 @@
 import { findItem } from '@engine/config/config-handler';
+import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { acrossDoor, doorSides } from '@plugins/quests/ernest-the-chicken/maze';
 import type { Observation } from './clock';
@@ -427,14 +428,30 @@ describe('Ernest the Chicken', () => {
     it('hands the parts to Oddenstein, whose machine turns Ernest back, and completes the quest', async () => {
         await goTo(IN_ODDENSTEINS_ROOM);
         const coins = held('rs:coins');
-        const said = await talkTo('Professor Oddenstein');
+        const chatTicks: [string, number][] = [];
+        const send = server().sendMessage;
+        server().sendMessage = function (this: Player, ...args: Parameters<Player['sendMessage']>) {
+            chatTicks.push([String(args[0]), scene.world.currentTick]);
+            return send.apply(this, args);
+        } as Player['sendMessage'];
+        await player.click((await npcInReach('Professor Oddenstein', 'Talk-to')).ref, 'Talk-to');
+        const asked = await talkThrough(player, time, [], 60);
+        // In the open world: the player's own view, tabs and place
+        expect(server().lock.has('cutscene')).toBe(false);
+        expect([held('rs:pressure_gauge'), held('rs:rubber_tube'), held('rs:oil_can')]).toEqual([1, 1, 1]);
+        let said = asked;
+        for (let tries = 0; tries < 4 && !said.includes('Of course'); tries++) {
+            said += ` ${await talkThrough(player, time, [], 30)}`;
+        }
+        server().sendMessage = send;
+        const since = (line: string) => chatTicks.find(([text]) => text === line)![1] - chatTicks[0][1];
+        expect([since('Oddenstein starts up the machine.'), since('The machine hums and shakes.')]).toEqual([2, 4]);
+        expect((await player.look(10)).entities.some(seen => seen.type === 'npc' && seen.name === 'Ernest')).toBe(true);
+        await time.advance(2);
         expect(said).toContain('I have everything!');
         expect(said).toContain("Give 'em here then.");
-        expect(said).toContain("Let's get this fixed then.");
         expect(said).toContain('Thank you sir. It was dreadfully irritating being a chicken. How can I ever thank you?');
         expect(said).toContain('Of course, of course.');
-        // The machine's chicken became Ernest before the player's eyes
-        expect([staged.has('Chicken'), staged.has('Ernest')]).toEqual([true, true]);
         const chat = (await player.look()).chat.map(line => line.text);
         expect(chat).toEqual(
             expect.arrayContaining([

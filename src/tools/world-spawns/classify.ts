@@ -123,8 +123,7 @@ export const MOVED_BY_2006: readonly {
         id: 3290,
         from: { x: 3110, y: 3366, level: 2 },
         to: { x: 3110, y: 3366, level: 2 },
-        wander: 0,
-        source: "Ernest the Chicken, reworked 20 February 2006: Ernest, a chicken for as long as the player's quest says (varp 32), stands still by the machine (2009scape's npc_spawns.json, which has the plain chicken 288)",
+        source: "Ernest the Chicken, reworked 20 February 2006: Ernest, a chicken for as long as the player's quest says (varp 32), stands by the machine (2009scape's npc_spawns.json, which has the plain chicken 288, standing still) and wanders about the room: eKa4xwh0sr8 (24 November 2007) and U6aOBgsjDjY (13 August 2008) show it in different places",
     },
     {
         id: 458,
