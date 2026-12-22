@@ -31,7 +31,8 @@ describe('the Chaos Elemental', () => {
         found = { x: it.position.x, y: it.position.y };
         // It sets on the player, who strikes back
         turnOn(it, me);
-        struck = (await time.advance(16)).observations;
+        // Until the player gets a blow in: Confusion may throw them off before they do
+        struck = (await time.until({ observation: 'message.PlaySound', where: { soundId: 351 }, maxTicks: 80 })).observations;
         queueHit(it, { source: me, damage: hitpointsOf(it), kind: 'hit', delay: 0 });
         died = (await time.advance(12)).observations;
         await time.advance(30);
