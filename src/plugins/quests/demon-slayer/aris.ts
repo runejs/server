@@ -17,17 +17,25 @@ import { QUEST_ID, Stage, setStage, stageOf } from './stages';
  * back to Aris.
  */
 
-/** Her crystal ball by Jagex's names (gamevals): taken up, read, put back, each with its spot anim. */
+/**
+ * Her crystal ball, as OSRS recorded it (recordings 1723, t10369-10373, and 1843, t3219-3222): taken up, glowing with
+ * each line she reads in it, and put back, each with its spot anim and sound. Only the first and last have an animation
+ * of their own. 2971 is heard within five tiles there; here by the player.
+ */
 const CRYSTAL_BALL = {
-    attaining: { animation: 4614, graphics: 779 },
-    reading: { animation: 4616, graphics: 780 },
-    returning: { animation: 4615, graphics: 781 },
+    attaining: { animation: 4614, graphics: 779, sound: 'rs:sound/ds_crystal_ball_start' },
+    reading: { animation: null, graphics: 780, sound: 'rs:sound/ds_crystal_ball_anim' },
+    returning: { animation: 4615, graphics: 781, sound: 'rs:sound/ds_crystal_ball_end' },
 } as const;
 
-const useBall = (npc: Npc, step: keyof typeof CRYSTAL_BALL) =>
+const useBall = (player: Player, npc: Npc, step: keyof typeof CRYSTAL_BALL) =>
     execute(() => {
-        npc.playAnimation(CRYSTAL_BALL[step].animation);
-        npc.playGraphics({ id: CRYSTAL_BALL[step].graphics, height: 0, delay: 0 });
+        const { animation, graphics, sound } = CRYSTAL_BALL[step];
+        if (animation !== null) {
+            npc.playAnimation(animation);
+        }
+        npc.playGraphics({ id: graphics, height: 0, delay: 0 });
+        player.playSound(sound);
     });
 
 /** The incantation as Aris says it: the player's own five words, "Purchai... Aber... Gabindo... Carlem... Camerinthum". */
@@ -162,16 +170,18 @@ const startParts = (player: Player, npc: Npc, onVision: () => void): Parts<Start
                     payCoins(player, 1);
                     player.getQuest(QUEST_ID).metadata.fortunePaid = true;
                 }),
-                useBall(npc, 'attaining'),
+                useBall(player, npc, 'attaining'),
                 aris => [
                     Mood.happy,
                     `Come closer, and listen carefully to what the future holds for you, as I peer into the swirling mists of the crystal ball.`,
                 ],
-                useBall(npc, 'reading'),
+                useBall(player, npc, 'reading'),
                 aris => [Mood.neutral, `I can see images forming. I can see you.`],
+                useBall(player, npc, 'reading'),
                 aris => [Mood.confused, `You are holding a very impressive looking sword. I'm sure I recognise that sword...`],
+                useBall(player, npc, 'reading'),
                 aris => [Mood.confused, `There is a big dark shadow appearing now.`],
-                useBall(npc, 'returning'),
+                useBall(player, npc, 'returning'),
                 aris => [Mood.scared, `Aaargh!`],
                 player => [Mood.confused, `Are you all right?`],
                 aris => [Mood.scared, `It's Delrith! Delrith is coming!`],

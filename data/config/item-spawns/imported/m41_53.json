@@ -1,0 +1,125 @@
+[
+    {
+        "item": "rs:glassblowing_pipe",
+        "spawn_x": 2652,
+        "spawn_y": 3454,
+        "respawn": 100
+    },
+    {
+        "item": "rs:broken_arrow",
+        "spawn_x": 2657,
+        "spawn_y": 3424,
+        "respawn": 100
+    },
+    {
+        "item": "rs:broken_arrow",
+        "spawn_x": 2665,
+        "spawn_y": 3424,
+        "respawn": 100
+    },
+    {
+        "item": "rs:broken_arrow",
+        "spawn_x": 2668,
+        "spawn_y": 3419,
+        "respawn": 100
+    },
+    {
+        "item": "rs:broken_arrow",
+        "spawn_x": 2670,
+        "spawn_y": 3424,
+        "respawn": 100
+    },
+    {
+        "item": "rs:broken_arrow",
+        "spawn_x": 2670,
+        "spawn_y": 3437,
+        "respawn": 100
+    },
+    {
+        "item": "rs:broken_arrow",
+        "spawn_x": 2672,
+        "spawn_y": 3421,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_arrowtips",
+        "spawn_x": 2672,
+        "spawn_y": 3433,
+        "respawn": 100
+    },
+    {
+        "item": "rs:broken_arrow",
+        "spawn_x": 2673,
+        "spawn_y": 3428,
+        "respawn": 100
+    },
+    {
+        "item": "rs:broken_arrow",
+        "spawn_x": 2676,
+        "spawn_y": 3431,
+        "respawn": 100
+    },
+    {
+        "item": "rs:broken_arrow",
+        "spawn_x": 2677,
+        "spawn_y": 3422,
+        "respawn": 100
+    },
+    {
+        "item": "rs:broken_arrow",
+        "spawn_x": 2677,
+        "spawn_y": 3425,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_arrow",
+        "spawn_x": 2678,
+        "spawn_y": 3426,
+        "respawn": 100
+    },
+    {
+        "item": "rs:longbow",
+        "spawn_x": 2678,
+        "spawn_y": 3427,
+        "respawn": 200
+    },
+    {
+        "item": "rs:damaged_armour",
+        "spawn_x": 2679,
+        "spawn_y": 3425,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_arrow",
+        "spawn_x": 2680,
+        "spawn_y": 3424,
+        "respawn": 100
+    },
+    {
+        "item": "rs:mithril_arrow",
+        "spawn_x": 2681,
+        "spawn_y": 3426,
+        "respawn": 100
+    },
+    {
+        "item": "rs:broken_arrow",
+        "spawn_x": 2667,
+        "spawn_y": 3425,
+        "spawn_level": 2,
+        "respawn": 100
+    },
+    {
+        "item": "rs:broken_arrow",
+        "spawn_x": 2667,
+        "spawn_y": 3427,
+        "spawn_level": 2,
+        "respawn": 100
+    },
+    {
+        "item": "rs:broken_arrow",
+        "spawn_x": 2669,
+        "spawn_y": 3431,
+        "spawn_level": 2,
+        "respawn": 100
+    }
+]

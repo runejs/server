@@ -2285,7 +2285,7 @@
                 ]
             ]
         },
-        "examine": "Increases the wearer's strength and accuracy by 15%{{Sic|actually 1/6th}} when fighting the undead.",
+        "examine": "Increases the wearer's strength and accuracy by 15% when fighting the undead.",
         "tradable": false,
         "weight": 0.007,
         "equippable": true,
@@ -8286,7 +8286,7 @@
             ],
             "noted": true
         },
-        "examine": "The label says 'Vivid Crimson', but it looks pink to me!",
+        "examine": "A vivid crimson shirt.",
         "tradable": true,
         "weight": 0.907,
         "equippable": true,
@@ -8363,7 +8363,7 @@
             ],
             "noted": true
         },
-        "examine": "The label says 'Vivid Crimson', but it looks pink to me!",
+        "examine": "A vivid crimson robe.",
         "tradable": true,
         "weight": 0.907,
         "equippable": true,

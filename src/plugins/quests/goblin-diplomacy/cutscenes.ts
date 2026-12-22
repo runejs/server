@@ -52,6 +52,7 @@ const tryOn = (id: string, from: string, to: string, colour: Colour, reactions: 
             grubfoot: { npc: from, at: BY_THE_CURTAIN, face: 'WEST' },
         },
         steps: [
+            // UNVERIFIED (MR-16): the camera, ours, close to a still of OSRS's. A film of 2006 would settle it
             { at: 0, camera: { moveTo: { x: 2961, y: 3514, height: 450 }, lookAt: { x: 2955, y: 3511, height: 100 } } },
             { at: 0, actor: 'player', face: 'wartface' },
             { at: 4, dialogue: [{ who: 'npc', actor: 'wartface', emote: Mood.goblin, text: `Grubfoot!` }] },

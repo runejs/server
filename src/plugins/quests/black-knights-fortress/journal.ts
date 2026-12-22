@@ -4,9 +4,10 @@ import { QUEST_COMPLETE, done, journal, red } from '@plugins/quests/journal-text
 import { QUEST_POINTS_NEEDED, Stage } from './stages';
 
 /**
- * Lost City 377's blackknight_journal.rs2, line for line (its stages from 2007 recordings and OSRS): @dre@ is red here
- * and @str@ struck through, its hand-broken lines joined into paragraphs the journal wraps itself, its blank line an
- * empty paragraph.
+ * Lost City 377's blackknight_journal.rs2 (its stages from 2007 recordings and OSRS, so the rework's), with the two
+ * lines 2009scape's BlackKnightsFortress journal has that it lacks: the disguise the player needs once started, and
+ * Falador Castle as where the reward is claimed. @dre@ is red here and @str@ struck through, its hand-broken lines
+ * joined into paragraphs the journal wraps itself, its blank line an empty paragraph.
  */
 
 const investigated = done(`Sir Amik Varze asked me to investigate the Black Knights' Fortress. I sneaked inside disguised as a Guard.`);
@@ -26,12 +27,13 @@ export const BLACK_KNIGHTS_FORTRESS_JOURNAL: QuestJournalHandler = {
     [Stage.notStarted]: (player: Player) => notStartedJournal(player.getQuestPoints()),
     [Stage.started]: journal(
         `${red('Sir Amik Varze')} asked me to investigate the ${red("Black Knights' Fortress")} which is located on ${red('Ice Mountain.')}`,
+        `I need to disguise myself to gain entry to the ${red("Black Knights' Fortress.")}`,
     ),
     [Stage.heardPlan]: journal(investigated, `${eavesdropped} ${red('cabbage.')}`),
     [Stage.sabotaged]: journal(
         investigated,
         done(`${eavesdropped} cabbage.`),
-        `Now that I have sabotaged the witch's potion, I can claim my ${red('reward')} from ${red('Sir Amik Varze')} in the ${red("White Knights' Castle")}`,
+        `Now that I have sabotaged the witch's potion, I can claim my ${red('reward')} from ${red('Sir Amik Varze')} in ${red('Falador Castle.')}`,
     ),
     complete: journal(
         investigated,

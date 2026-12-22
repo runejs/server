@@ -59,8 +59,10 @@ describe('scenery that waits the arrive delay', () => {
             const { observations } = await time.advance(1);
             const look = await player.look(10);
             const here = `${look.self.position.x},${look.self.position.y}`;
+            // A crop is stepped onto as it is picked: it was used from the tile before
+            const usedFrom = here === `${at.x},${at.y}` ? positions[positions.length - 1] : here;
             while (next < effects.length && effects[next](observations, look)) {
-                counts.push(positions.filter(position => position === here).length);
+                counts.push(positions.filter(position => position === usedFrom).length);
                 next++;
             }
             positions.push(here);

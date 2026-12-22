@@ -1,0 +1,72 @@
+[
+    {
+        "npc": "rs:ghost",
+        "spawn_x": 2962,
+        "spawn_y": 3755,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:william",
+        "spawn_x": 2967,
+        "spawn_y": 3765,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost",
+        "spawn_x": 2968,
+        "spawn_y": 3749,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost",
+        "spawn_x": 2968,
+        "spawn_y": 3761,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man",
+        "spawn_x": 2974,
+        "spawn_y": 3742,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 2977,
+        "spawn_y": 3753,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton:92",
+        "spawn_x": 2980,
+        "spawn_y": 3763,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost",
+        "spawn_x": 2985,
+        "spawn_y": 3749,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost",
+        "spawn_x": 2985,
+        "spawn_y": 3761,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost",
+        "spawn_x": 2990,
+        "spawn_y": 3755,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    }
+]

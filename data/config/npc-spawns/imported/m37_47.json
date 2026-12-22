@@ -1,0 +1,100 @@
+[
+    {
+        "npc": "rs:scarg",
+        "spawn_x": 2380,
+        "spawn_y": 3043,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2391,
+        "spawn_y": 3053,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2392,
+        "spawn_y": 3051,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2394,
+        "spawn_y": 3043,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2394,
+        "spawn_y": 3045,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2394,
+        "spawn_y": 3052,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2394,
+        "spawn_y": 3056,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2397,
+        "spawn_y": 3040,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2397,
+        "spawn_y": 3053,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2398,
+        "spawn_y": 3047,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2399,
+        "spawn_y": 3046,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2400,
+        "spawn_y": 3040,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2402,
+        "spawn_y": 3042,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gargh",
+        "spawn_x": 2413,
+        "spawn_y": 3053,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

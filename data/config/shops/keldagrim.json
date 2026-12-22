@@ -1,0 +1,766 @@
+{
+    "rs:shop/keldagrim_warhammer_shop": {
+        "___source": "stock: Lost City 377's keldagrim_warhammer_shop (scripts/_unpack/727/all.inv:2911); selling prices: the RuneScape wiki's page of 14 October 2007",
+        "___unverified": "UNVERIFIED (MF-60): what it pays and its price step are the OSRS wiki's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Vigr's Warhammers",
+        "general_store": false,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.55,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:bronze_warhammer",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:iron_warhammer",
+                "amount": 4,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:steel_warhammer",
+                "amount": 3,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:black_warhammer",
+                "amount": 3,
+                "restock": 600
+            },
+            {
+                "itemKey": "rs:mithril_warhammer",
+                "amount": 2,
+                "restock": 800
+            },
+            {
+                "itemKey": "rs:adamant_warhammer",
+                "amount": 1,
+                "restock": 1000
+            }
+        ]
+    },
+    "rs:shop/keldagrim_quality_weapons_shop": {
+        "___source": "stock: Lost City 377's keldagrim_quality_weapons_shop (scripts/_unpack/727/all.inv:2924)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Quality Weapons Shop",
+        "general_store": false,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.55,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:steel_battleaxe",
+                "amount": 2,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:mithril_battleaxe",
+                "amount": 1,
+                "restock": 3000
+            },
+            {
+                "itemKey": "rs:mithril_sword",
+                "amount": 3,
+                "restock": 3000
+            },
+            {
+                "itemKey": "rs:adamant_sword",
+                "amount": 2,
+                "restock": 12000
+            },
+            {
+                "itemKey": "rs:steel_scimitar",
+                "amount": 2,
+                "restock": 600
+            },
+            {
+                "itemKey": "rs:black_longsword",
+                "amount": 2,
+                "restock": 1500
+            },
+            {
+                "itemKey": "rs:rune_longsword",
+                "amount": 1,
+                "restock": 4000
+            },
+            {
+                "itemKey": "rs:maple_shortbow",
+                "amount": 1,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:maple_longbow",
+                "amount": 1,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:mithril_arrow",
+                "amount": 800,
+                "restock": 15
+            },
+            {
+                "itemKey": "rs:adamant_arrow",
+                "amount": 600,
+                "restock": 20
+            }
+        ]
+    },
+    "rs:shop/keldagrim_quality_armour_shop": {
+        "___source": "stock: Lost City 377's keldagrim_quality_armour_shop (scripts/_unpack/727/all.inv:2942); selling prices: the RuneScape wiki's page of 14 October 2007",
+        "___unverified": "UNVERIFIED (MF-60): what it pays and its price step are the OSRS wiki's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Quality Armour Shop",
+        "general_store": false,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.55,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:steel_chainbody",
+                "amount": 3,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:mithril_chainbody",
+                "amount": 1,
+                "restock": 3000
+            },
+            {
+                "itemKey": "rs:black_chainbody",
+                "amount": 1,
+                "restock": 2500
+            },
+            {
+                "itemKey": "rs:adamant_chainbody",
+                "amount": 1,
+                "restock": 9000
+            },
+            {
+                "itemKey": "rs:steel_med_helm",
+                "amount": 3,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:mithril_med_helm",
+                "amount": 1,
+                "restock": 3000
+            },
+            {
+                "itemKey": "rs:adamant_med_helm",
+                "amount": 1,
+                "restock": 12000
+            },
+            {
+                "itemKey": "rs:steel_sq_shield",
+                "amount": 0,
+                "restock": 1500
+            },
+            {
+                "itemKey": "rs:black_kiteshield",
+                "amount": 0,
+                "restock": 1500
+            }
+        ]
+    },
+    "rs:shop/keldagrim_general_shop": {
+        "___source": "stock: Lost City 377's keldagrim_general_shop (scripts/_unpack/727/all.inv:2958); selling prices: the RuneScape wiki's page of 14 October 2007",
+        "___unverified": "UNVERIFIED (MF-60): what it pays and its price step are the OSRS wiki's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Gunslik's Assorted Items",
+        "general_store": true,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:jug",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bucket",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:chisel",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:hammer",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:candle",
+                "amount": 10,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:unlit_torch",
+                "amount": 10,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:charcoal",
+                "amount": 2,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:leather_gloves",
+                "amount": 10,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:vial",
+                "amount": 10,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:pestle_and_mortar",
+                "amount": 3,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:rope",
+                "amount": 10,
+                "restock": 200
+            }
+        ]
+    },
+    "rs:shop/keldagrim_pickaxe_shop": {
+        "___source": "stock: Lost City 377's keldagrim_pickaxe_shop (scripts/_unpack/727/all.inv:2977); selling prices: the RuneScape wiki's page of 14 October 2007",
+        "___unverified": "UNVERIFIED (MF-60): what it pays and its price step are the OSRS wiki's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Pickaxe-Is-Mine",
+        "general_store": false,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.55,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:bronze_pickaxe",
+                "amount": 6,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:steel_pickaxe",
+                "amount": 4,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:mithril_pickaxe",
+                "amount": 3,
+                "restock": 300
+            },
+            {
+                "itemKey": "rs:adamant_pickaxe",
+                "amount": 2,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:rune_pickaxe",
+                "amount": 1,
+                "restock": 600
+            }
+        ]
+    },
+    "rs:shop/keldagrim_clothes_shop": {
+        "___source": "stock: Lost City 377's keldagrim_clothes_shop (scripts/_unpack/727/all.inv:2989); selling prices: the RuneScape wiki's page of 15 October 2007",
+        "___unverified": "UNVERIFIED (MF-60): what it pays and its price step are the OSRS wiki's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Agmundi Quality Clothes",
+        "general_store": false,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.55,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:skirt:5050",
+                "amount": 3,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:skirt:5052",
+                "amount": 3,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:trousers:5038",
+                "amount": 3,
+                "restock": 40
+            },
+            {
+                "itemKey": "rs:trousers:5040",
+                "amount": 3,
+                "restock": 40
+            },
+            {
+                "itemKey": "rs:shorts:5044",
+                "amount": 3,
+                "restock": 35
+            },
+            {
+                "itemKey": "rs:shorts:5046",
+                "amount": 3,
+                "restock": 35
+            },
+            {
+                "itemKey": "rs:woven_top:5026",
+                "amount": 3,
+                "restock": 55
+            },
+            {
+                "itemKey": "rs:woven_top:5028",
+                "amount": 3,
+                "restock": 55
+            },
+            {
+                "itemKey": "rs:shirt:5032",
+                "amount": 3,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:shirt:5034",
+                "amount": 3,
+                "restock": 50
+            }
+        ]
+    },
+    "rs:shop/keldagrim_clothes_stall": {
+        "___source": "stock: Lost City 377's keldagrim_clothes_stall (scripts/_unpack/727/all.inv:3050)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Vermundi's Clothes Stall",
+        "general_store": false,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.55,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:skirt",
+                "amount": 3,
+                "restock": 40
+            },
+            {
+                "itemKey": "rs:trousers",
+                "amount": 3,
+                "restock": 30
+            },
+            {
+                "itemKey": "rs:shorts",
+                "amount": 3,
+                "restock": 25
+            },
+            {
+                "itemKey": "rs:woven_top",
+                "amount": 3,
+                "restock": 45
+            },
+            {
+                "itemKey": "rs:shirt",
+                "amount": 3,
+                "restock": 40
+            },
+            {
+                "itemKey": "rs:silk",
+                "amount": 5,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/keldagrim_bread_stall": {
+        "___source": "stock: Lost City 377's keldagrim_bread_stall (scripts/_unpack/727/all.inv:3006)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Keldagrim's Best Bread",
+        "general_store": false,
+        "shop_sell_rate": 1.5,
+        "shop_buy_rate": 0.8,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:bread",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:cake:0",
+                "amount": 3,
+                "restock": 800
+            },
+            {
+                "itemKey": "rs:chocolate_cake:2",
+                "amount": 8,
+                "restock": 200
+            }
+        ]
+    },
+    "rs:shop/keldagrim_crafting_stall": {
+        "___source": "stock: Lost City 377's keldagrim_crafting_stall (scripts/_unpack/727/all.inv:3016)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Carefree Crafting Stall",
+        "general_store": false,
+        "shop_sell_rate": 1.5,
+        "shop_buy_rate": 0.8,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:chisel",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:ring_mould",
+                "amount": 4,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:necklace_mould",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:needle",
+                "amount": 3,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:thread",
+                "amount": 100,
+                "restock": 5
+            },
+            {
+                "itemKey": "rs:ball_of_wool",
+                "amount": 100,
+                "restock": 5
+            }
+        ]
+    },
+    "rs:shop/keldagrim_gem_stall": {
+        "___source": "stock: Lost City 377's keldagrim_gem_stall (scripts/_unpack/727/all.inv:3029)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Green Gemstone Gems",
+        "general_store": false,
+        "shop_sell_rate": 1.5,
+        "shop_buy_rate": 0.8,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:sapphire",
+                "amount": 3,
+                "restock": 15000
+            },
+            {
+                "itemKey": "rs:emerald",
+                "amount": 1,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:ruby",
+                "amount": 1,
+                "restock": 2000
+            },
+            {
+                "itemKey": "rs:diamond",
+                "amount": 0,
+                "restock": 4000
+            }
+        ]
+    },
+    "rs:shop/keldagrim_silver_stall": {
+        "___source": "stock: Lost City 377's keldagrim_silver_stall (scripts/_unpack/727/all.inv:3040)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Silver Cog Silver Stall",
+        "general_store": false,
+        "shop_sell_rate": 1.5,
+        "shop_buy_rate": 0.8,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:unstrung_symbol",
+                "amount": 2,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:silver_ore",
+                "amount": 1,
+                "restock": 2000
+            },
+            {
+                "itemKey": "rs:silver_bar",
+                "amount": 1,
+                "restock": 1000
+            }
+        ]
+    },
+    "rs:shop/keldagrim_stonemason": {
+        "___source": "stock: the OSRS wiki's Keldagrim Stonemason; without the condensed gold of November 2021",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; so is its stock, for a shop opened after Lost City 377 (2 May 2006). A dated price list or screenshot of 2006 would settle them.",
+        "name": "Keldagrim Stonemason",
+        "general_store": false,
+        "shop_sell_rate": 1.3,
+        "shop_buy_rate": 0.5,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:limestone_brick",
+                "amount": 1000,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:marble_block",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:gold_leaf:8784",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:magic_stone:8788",
+                "amount": 10,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/keldagrim_crossbow_shop": {
+        "___source": "stock: the OSRS wiki's Crossbow Shop (Keldagrim)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; so is its stock, for a shop opened after Lost City 377 (2 May 2006). A dated price list or screenshot of 2006 would settle them.",
+        "name": "Crossbow Shop",
+        "general_store": false,
+        "shop_sell_rate": 3.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:wooden_stock",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:oak_stock",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:willow_stock",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:teak_stock",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:maple_stock",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:mahogany_stock",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:yew_stock",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bronze_limbs",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:iron_limbs",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:steel_limbs",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:mithril_limbs",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:adamantite_limbs",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:runite_limbs",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bronze_crossbow",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:iron_crossbow",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:steel_crossbow",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:mithril_crossbow",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:adamant_crossbow",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:rune_crossbow",
+                "amount": 0,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/smithing_guild_buyer": {
+        "___source": "stock: Lost City 377's smithing_guild_buyer (scripts/_unpack/727/all.inv:3572)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Armour store.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:rune_med_helm",
+                "amount": 0,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:rune_full_helm",
+                "amount": 0,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:rune_platebody",
+                "amount": 0,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:rune_platelegs",
+                "amount": 0,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:rune_plateskirt",
+                "amount": 0,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:rune_sq_shield",
+                "amount": 0,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:rune_kiteshield",
+                "amount": 0,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:rune_chainbody",
+                "amount": 0,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:adamant_med_helm",
+                "amount": 0,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:adamant_full_helm",
+                "amount": 0,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:adamant_platebody",
+                "amount": 0,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:adamant_platelegs",
+                "amount": 0,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:adamant_plateskirt",
+                "amount": 0,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:adamant_sq_shield",
+                "amount": 0,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:adamant_kiteshield",
+                "amount": 0,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:adamant_chainbody",
+                "amount": 0,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:mithril_med_helm",
+                "amount": 0,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:mithril_full_helm",
+                "amount": 0,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:mithril_platebody",
+                "amount": 0,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:mithril_platelegs",
+                "amount": 0,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:mithril_plateskirt",
+                "amount": 0,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:mithril_sq_shield",
+                "amount": 0,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:mithril_kiteshield",
+                "amount": 0,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:mithril_chainbody",
+                "amount": 0,
+                "restock": 500
+            }
+        ]
+    }
+}

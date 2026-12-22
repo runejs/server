@@ -4,6 +4,8 @@ import { questProgressOf, questStageReached } from '@engine/action/hook/hook-fil
 import type { EquipmentChangeType } from '@engine/action/pipe/equipment-change.action';
 import type { PlayerCommandActionHook } from '@engine/action/pipe/player-command.action';
 import { regionChangeActionFactory } from '@engine/action/pipe/region-change.action';
+import { itemKey, itemName, reportUnhandled } from '@engine/action/unhandled';
+import type { CacheRef } from '@engine/config/cache-refs';
 import {
     findItem,
     findMusicTrack,
@@ -15,9 +17,9 @@ import {
     itemIdentity,
     itemMap,
     jingleEvents,
-    soundId,
     musicRegions,
     newPlayerKit,
+    soundId,
     widgets,
 } from '@engine/config/config-handler';
 import type { EquipmentSlot, ItemDetails } from '@engine/config/item-config';
@@ -32,14 +34,16 @@ import { OutboundPacketHandler } from '@engine/net/outbound-packet-handler';
 import { actionHookMap, questMap } from '@engine/plugins/loader';
 import { colors, hexToRgb, rgbTo16Bit } from '@engine/util/colors';
 import { chatHuffman } from '@engine/util/huffman';
-import type { CacheRef } from '@engine/config/cache-refs';
 import { random } from '@engine/util/rng';
 import { daysSinceLastLogin } from '@engine/util/time';
 import { getVarbitMorphIndex, setVarbit } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
+import { isConversationBox } from '@engine/world/actor/dialogue';
+import { turnClock } from '@engine/world/actor/tick-queue';
 import type { Appearance, PlayerSettings } from '@engine/world/actor/player/player-data';
 import { defaultAppearance, defaultSettings, loadPlayerSave, playerExists, savePlayerData } from '@engine/world/actor/player/player-data';
-import { type Quest, meetsQuestRequirement, questPointsFor } from '@engine/world/actor/player/quest';
+import { PrivateMessaging } from '@engine/world/actor/player/private-messaging';
+import { type Quest, meetsQuestRequirement, questPointsFor, questScrollPoints, questScrollTitle } from '@engine/world/actor/player/quest';
 import { UNMAPPED, readSaveItems } from '@engine/world/actor/player/saved-items';
 import type { Arena, PrivateArena } from '@engine/world/arena';
 import type { PlayerWidget } from '@engine/world/config/widget';
@@ -65,6 +69,7 @@ import type { Npc } from '../npc';
 import type { SkillName } from '../skills';
 import { CameraDirector } from './camera';
 import { equipRefusals } from './equip-rules';
+import { levelRefusal } from './level-refusal';
 import { PlayerLock } from './lock';
 import type { PlayerMetadata } from './metadata';
 import type { SendMessageOptions } from './model';
@@ -79,13 +84,17 @@ const RUN_ENERGY_COST = 67;
 const RUN_ENERGY_RECOVERY = 8;
 const RUN_WEIGHT_CAP_KG = 64;
 
-export const playerOptions: { option: string; index: number; placement: 'TOP' | 'BOTTOM' }[] = [
-    {
-        // The client itself puts Attack on the left click for players of no higher combat level
-        option: 'Attack',
-        index: 1,
-        placement: 'TOP',
-    },
+/** A row in the menu of every other player. The client has five places for them. */
+export interface PlayerOption {
+    option: string;
+    /** Its place, from 0. */
+    index: number;
+    placement: 'TOP' | 'BOTTOM';
+    /** Not there from login: content gives and takes it by where the player is (`showPlayerOption`). */
+    onlyWhenShown?: boolean;
+}
+
+export const playerOptions: PlayerOption[] = [
     {
         option: 'Follow',
         index: 0,
@@ -97,7 +106,7 @@ export const playerOptions: { option: string; index: number; placement: 'TOP' | 
  * Offers another option on players, from content (a plugin's "Trade with"): players logging in from then on are shown
  * it in its place in the menu. A place already taken keeps what it has.
  */
-export const registerPlayerOption = (option: { option: string; index: number; placement: 'TOP' | 'BOTTOM' }): void => {
+export const registerPlayerOption = (option: PlayerOption): void => {
     if (!playerOptions.some(existing => existing.index === option.index)) {
         playerOptions.push(option);
     }
@@ -119,6 +128,12 @@ export const defaultPlayerTabWidgets = () => [
     widgets.emotesTab,
     widgets.musicPlayerTab,
 ];
+
+/**
+ * The songs nobody has to unlock: the 435's music tab (239) has these seven always green, with no varp behind them. Scape
+ * Main, Scape Original, Scape Santa, Scape Scared, Newbie Melody, Ground Scape and HomeScape.
+ */
+const SONGS_FROM_THE_START: readonly number[] = [0, 400, 547, 321, 62, 466, 621];
 
 export enum SidebarTab {
     COMBAT,
@@ -153,6 +168,7 @@ export const LINK_DEAD_TICKS = 100;
 export class Player extends Actor {
     public readonly clientUuid: number;
     public readonly username: string;
+    private readonly shownPlayerOptions = new Set<string>();
     public readonly passwordHash: string;
     public readonly playerUpdateTask: PlayerSyncTask;
     public readonly npcUpdateTask: NpcSyncTask;
@@ -181,7 +197,7 @@ export class Player extends Actor {
     public quests: PlayerQuest[] = [];
     /** The stance a script has put on (a log balance's walk), sent over the weapon's; null when none. */
     public stanceOverride: number[] | null = null;
-    public musicTracks: Array<number> = [0, 400, 547, 321];
+    public musicTracks: Array<number> = [...SONGS_FROM_THE_START];
     public achievements: string[] = [];
     public friendsList: string[] = [];
     public ignoreList: string[] = [];
@@ -342,7 +358,7 @@ export class Player extends Actor {
             });
         }
 
-        for (const playerOption of playerOptions) {
+        for (const playerOption of playerOptions.filter(({ onlyWhenShown }) => !onlyWhenShown)) {
             this.outgoingPackets.updatePlayerOption(playerOption.option, playerOption.index, playerOption.placement);
         }
 
@@ -444,6 +460,15 @@ export class Player extends Actor {
         this.updateFlags.overheadText = text;
     }
 
+    /** The name as the client shows it, and so every message that names the player: "Harness 1" for "harness_1". */
+    public get displayName(): string {
+        return this.username
+            .split(/[_ ]+/)
+            .filter(Boolean)
+            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+            .join(' ');
+    }
+
     public logout(): void {
         if (!this.active) {
             return;
@@ -460,38 +485,49 @@ export class Player extends Actor {
             logger.warn(`Player ${this.username} has no quadtree key on logout.`);
         }
 
+        // Each step is on its own: one that fails must not keep the player's save from being written, nor their slot
+        const attempt = (what: string, work: () => void): void => {
+            try {
+                work();
+            } catch (error) {
+                logger.error(`${this.username} logs out all the same, though this failed: ${what}.`);
+                logger.error(error);
+            }
+        };
+
         // Whatever held the player (a cutscene, an encounter) stops and cleans up while they are still in the world
-        this.lock.breakAll('logout');
+        attempt('letting go of what held them', () => this.lock.breakAll('logout'));
 
         // Whatever the player was part of with someone else (a trade) ends for both, before the save
         for (const listener of [...this.logoutListeners]) {
-            listener();
+            attempt('a listener', listener);
         }
         this.logoutListeners.clear();
 
         // A player who logs out in an arena is saved where they were before it opened
         const arena = this._arena;
         if (arena) {
-            arena.leave('logout');
+            attempt('leaving the arena', () => arena.leave('logout'));
             this.position = arena.returnPosition;
         }
 
-        this.save();
+        attempt('saving', () => this.save());
 
         // NPCs spawned for this player alone leave with them
         for (const npc of activeWorld.npcList) {
             if (npc && npc.instanceId === this.personalInstance.instanceId) {
-                npc.despawn();
+                attempt(`removing ${npc.key}`, () => npc.despawn());
             }
         }
 
-        this.destroy();
-
-        this.walkingQueue.movementEvent.complete();
-        this.outgoingPackets.logout();
-        this.instance = null;
-        activeWorld.chunkManager.getChunkForWorldPosition(this.position).removePlayer(this);
+        attempt('ending their tasks', () => this.destroy());
+        this.active = false;
+        attempt('ending their walk', () => this.walkingQueue.movementEvent.complete());
+        attempt('telling their client', () => this.outgoingPackets.logout());
+        attempt('leaving their instance', () => (this.instance = null));
+        attempt('leaving the map', () => activeWorld.chunkManager.getChunkForWorldPosition(this.position).removePlayer(this));
         activeWorld.deregisterPlayer(this);
+        PrivateMessaging.playerLoggedOut(this);
 
         logger.info(`${this.username} has logged out.`);
     }
@@ -510,6 +546,9 @@ export class Player extends Actor {
         }
 
         friendName = friendName.toLowerCase();
+        if (this.friendsList.includes(friendName)) {
+            return false;
+        }
         this.friendsList.push(friendName);
         return true;
     }
@@ -690,9 +729,6 @@ export class Player extends Actor {
                     logger.warn(`Player ${this.username} is in custom map area but has no custom map set.`);
                 }
             } else {
-                // The region is built around where the player stands now, which a move later in the tick than the
-                // one that asked for it may have changed: the client reads every tile against this one
-                this.lastMapRegionUpdatePosition = this.position;
                 this.outgoingPackets.updateCurrentMapChunk();
             }
         }
@@ -789,51 +825,14 @@ export class Player extends Actor {
             // The quest is complete already, so the total includes its points; adding them again showed 2 for a
             // first one-point quest.
             this.outgoingPackets.updateClientConfig(widgetScripts.questPoints, this.getQuestPoints());
-            this.modifyWidget(widgets.questReward, { childId: 2, text: `You have completed ${questData.name}!` });
-            this.modifyWidget(widgets.questReward, {
-                childId: 8,
-                text: `${questData.points} Quest Point${questData.points > 1 ? 's' : ''}`,
-            });
-
-            for (let i = 0; i < 5; i++) {
-                if (i >= questData.onComplete.questCompleteWidget.rewardText.length) {
-                    this.modifyWidget(widgets.questReward, { childId: 9 + i, text: '' });
-                } else {
-                    this.modifyWidget(widgets.questReward, {
-                        childId: 9 + i,
-                        text: questData.onComplete.questCompleteWidget.rewardText[i],
-                    });
-                }
+            if (questData.questTabId !== undefined) {
+                this.modifyWidget(widgets.questTab, { childId: questData.questTabId, textColor: colors.green });
             }
-
-            if (questData.onComplete.questCompleteWidget.itemId) {
-                const rewardItem = findItem(questData.onComplete.questCompleteWidget.itemId);
-
-                if (rewardItem?.definition.model2d.widgetModel) {
-                    this.outgoingPackets.updateWidgetModel1(widgets.questReward, 3, rewardItem.definition.model2d.widgetModel);
-                }
-            } else if (questData.onComplete.questCompleteWidget.modelId) {
-                this.outgoingPackets.updateWidgetModel1(widgets.questReward, 3, questData.onComplete.questCompleteWidget.modelId);
+            // Queued before the rewards, so the scroll comes before a level-up they bring (Lost City's
+            // send_quest_complete, then stat_advance)
+            if (questData.onComplete.questCompleteWidget) {
+                void this.showWhenFree(() => this.showQuestComplete(questData));
             }
-
-            this.outgoingPackets.setWidgetModelRotationAndZoom(
-                widgets.questReward,
-                3,
-                questData.onComplete.questCompleteWidget.modelRotationX || 0,
-                questData.onComplete.questCompleteWidget.modelRotationY || 0,
-                questData.onComplete.questCompleteWidget.modelZoom || 0,
-            );
-
-            this.interfaceState.openWidget(widgets.questReward, {
-                slot: 'screen',
-                multi: false,
-            });
-            const jingle = jingleEvents.questComplete(random());
-            if (jingle) {
-                this.music.jingle(jingle);
-            }
-
-            this.modifyWidget(widgets.questTab, { childId: questData.questTabId, textColor: colors.green });
 
             this.sendQuestVarps(questData);
 
@@ -841,6 +840,73 @@ export class Player extends Actor {
                 questData.onComplete.giveRewards(this);
             }
         }
+    }
+
+    /** Whether one of a conversation's boxes is open in the chatbox (not a level-up's). */
+    private conversationOpen(): boolean {
+        const chat = this.interfaceState.getWidget('chatbox');
+        return chat !== null && isConversationBox(chat.widgetId);
+    }
+
+    /**
+     * Shows something on the player's next turn with no conversation or screen open: a quest's scroll, a level-up. In
+     * the order asked, each waiting for a screen the one before it opened, as the game's queued scripts do. It is shown
+     * in the same step as the check: the tick queue lets everything due on a tick go at once, so what came second would
+     * otherwise find no screen open yet, and be hidden under the first. Not shown at all to a player who has left.
+     *
+     * Asked by a click, between ticks, that turn is the click's own: a quest's scroll opens in the tick its conversation's last
+     * page is clicked away (OSRS: cap1695 t2411, cap3333 t1260, and all 31 recorded).
+     */
+    public async showWhenFree(show: () => void): Promise<void> {
+        let ticks = turnClock.inProgress ? 1 : 0;
+        try {
+            do {
+                await this.tickQueue.requestTicks({ ticks });
+                ticks = 1;
+            } while (this.conversationOpen() || this.interfaceState.hasModalOpen());
+        } catch {
+            return;
+        }
+        show();
+    }
+
+    /**
+     * The quest's completion as the player sees it, as 2004scape's and Lost City's send_quest_complete play it from a
+     * queued script: once no conversation or screen is open (a quest completed in a conversation's last step shows it
+     * after the conversation closes, not to be closed with it), the quest scroll with its item drawn as the item, a
+     * quest-complete jingle and "Congratulations! Quest complete!".
+     */
+    private showQuestComplete(questData: Quest): void {
+        const scroll = questData.onComplete.questCompleteWidget;
+        if (!scroll) {
+            return;
+        }
+
+        this.modifyWidget(widgets.questReward, { childId: 2, text: questScrollTitle(questData) });
+        this.modifyWidget(widgets.questReward, { childId: 8, text: questScrollPoints(questData) });
+        const rewardText = scroll.rewardText ?? [];
+        for (let i = 0; i < 5; i++) {
+            this.modifyWidget(widgets.questReward, { childId: 9 + i, text: rewardText[i] ?? '' });
+        }
+        if (scroll.itemId) {
+            // The item as the item (if_setobject): its own recolours and retextures, which its bare model lacks
+            this.outgoingPackets.setItemOnWidget(widgets.questReward, 3, scroll.itemId, scroll.modelZoom ?? 0);
+        } else if (scroll.modelId) {
+            this.outgoingPackets.updateWidgetModel1(widgets.questReward, 3, scroll.modelId);
+            this.outgoingPackets.setWidgetModelRotationAndZoom(
+                widgets.questReward,
+                3,
+                scroll.modelRotationX || 0,
+                scroll.modelRotationY || 0,
+                scroll.modelZoom || 0,
+            );
+        }
+        this.interfaceState.openWidget(widgets.questReward, { slot: 'screen', multi: false });
+        const jingle = jingleEvents.questComplete(random());
+        if (jingle) {
+            this.music.jingle(jingle);
+        }
+        this.sendMessage('Congratulations! Quest complete!');
     }
 
     /**
@@ -1032,7 +1098,6 @@ export class Player extends Actor {
         // not cancel one an earlier move this tick asked for
         if (updateRegion) {
             this.updateFlags.mapRegionUpdateRequired = true;
-            this.lastMapRegionUpdatePosition = newPosition;
         }
 
         const oldChunk = activeWorld.chunkManager.getChunkForWorldPosition(originalPosition);
@@ -1097,6 +1162,23 @@ export class Player extends Actor {
     public overrideStance(stance: readonly number[] | null): void {
         this.stanceOverride = stance ? [...stance] : null;
         this.updateFlags.appearanceUpdateRequired = true;
+    }
+
+    /** Gives the player an option on other players that is not there from login, or takes it away. */
+    public showPlayerOption(option: string, shown: boolean): void {
+        const playerOption = playerOptions.find(({ option: name }) => name === option);
+        if (!playerOption) {
+            throw new Error(`There is no player option "${option}".`);
+        }
+        if (this.shownPlayerOptions.has(option) === shown) {
+            return;
+        }
+        if (shown) {
+            this.shownPlayerOptions.add(option);
+        } else {
+            this.shownPlayerOptions.delete(option);
+        }
+        this.outgoingPackets.updatePlayerOption(shown ? option : null, playerOption.index, playerOption.placement);
     }
 
     /**
@@ -1306,17 +1388,12 @@ export class Player extends Actor {
         const requirements = item.equipmentData?.requirements;
         if (!requirements) return { equipable: missingRequirements.length === 0, missingRequirements };
 
+        const levels = requirements.skills ?? {};
+        // By the real level, as Lost City 377's stat_base: a potion lends no gear, and a curse takes none away
+        if (Object.entries(levels).some(([skill, level]) => !this.skills.hasLevel(skill as SkillName, level, true))) {
+            missingRequirements.push(...levelRefusal(item.key, levels));
+        }
         missingRequirements.push(
-            ...Object.entries(requirements.skills || {})
-                .filter(([skill, level]) => !this.skills.hasLevel(skill as SkillName, level))
-                // OSRS's line, recorded for Slayer items ("You need a Slayer level of 60 to use that item.", r227 #75): a
-                // capture outranks LC 377's two lines ("You are not a high enough level to use this item." / "You need to
-                // have an attack level of 40."), which are 2004's. Whether 2006 already had the one-line form, and how it
-                // read with two requirements, are needs-source rows (plans/server/review/needs-source.md)
-                .map(([skill, level]) => {
-                    const name = skill.charAt(0).toUpperCase() + skill.slice(1);
-                    return `You need ${/^[AEIOU]/.test(name) ? 'an' : 'a'} ${name} level of ${level} to use that item.`;
-                }),
             ...Object.entries(requirements.quests || {})
                 .filter(([quest, stage]) => !this.hasQuestRequirement(quest, stage))
                 .map(
@@ -1350,7 +1427,8 @@ export class Player extends Actor {
         const itemDetails = findItem(itemId);
 
         if (!itemDetails || !itemDetails.equipmentData || !itemDetails.equipmentData.equipmentSlot) {
-            this.sendMessage(`Unable to equip item ${itemId}: Missing equipment data.`);
+            this.sendMessage('Nothing interesting happens.');
+            reportUnhandled(this, { kind: 'item', target: itemKey(itemId), name: itemName(itemId), option: 'equip' });
             return false;
         }
 
@@ -1758,7 +1836,7 @@ export class Player extends Actor {
                 this.quests = playerSave.questList;
             }
             if (playerSave.musicTracks) {
-                this.musicTracks = playerSave.musicTracks;
+                this.musicTracks = [...new Set([...SONGS_FROM_THE_START, ...playerSave.musicTracks])];
             }
             if (playerSave.achievements) {
                 this.achievements = playerSave.achievements;

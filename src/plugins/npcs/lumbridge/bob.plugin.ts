@@ -47,7 +47,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
 };
 
 const hooks: NpcInteractionActionHook[] = [
-    { type: 'npc_interaction', npcs: 'rs:lumbridge_bob', options: 'talk-to', walkTo: true, handler: talk },
+    { type: 'npc_interaction', npcs: 'rs:lumbridge_bob', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talk },
     { type: 'npc_interaction', npcs: 'rs:lumbridge_bob', options: 'trade', walkTo: true, handler: ({ player }) => openShop(player) },
 ];
 

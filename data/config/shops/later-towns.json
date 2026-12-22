@@ -1,0 +1,735 @@
+{
+    "rs:shop/warguild_armour_shop": {
+        "___source": "stock: the OSRS wiki's Warrior Guild Armoury",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; so is its stock, for a shop opened after Lost City 377 (2 May 2006). A dated price list or screenshot of 2006 would settle them.",
+        "name": "Warrior Guild Armoury",
+        "general_store": false,
+        "shop_sell_rate": 1.2,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:iron_battleaxe",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:steel_battleaxe",
+                "amount": 2,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:mithril_battleaxe",
+                "amount": 1,
+                "restock": 3000
+            },
+            {
+                "itemKey": "rs:bronze_sword",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:iron_sword",
+                "amount": 4,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:steel_sword",
+                "amount": 4,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:black_sword",
+                "amount": 3,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:mithril_sword",
+                "amount": 3,
+                "restock": 3000
+            },
+            {
+                "itemKey": "rs:adamant_sword",
+                "amount": 2,
+                "restock": 12000
+            },
+            {
+                "itemKey": "rs:bronze_longsword",
+                "amount": 4,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:iron_longsword",
+                "amount": 3,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:steel_longsword",
+                "amount": 3,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:black_longsword",
+                "amount": 2,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:mithril_longsword",
+                "amount": 2,
+                "restock": 3000
+            },
+            {
+                "itemKey": "rs:adamant_longsword",
+                "amount": 1,
+                "restock": 12000
+            },
+            {
+                "itemKey": "rs:bronze_dagger",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:iron_dagger",
+                "amount": 6,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:steel_dagger",
+                "amount": 5,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:black_dagger",
+                "amount": 4,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:mithril_dagger",
+                "amount": 3,
+                "restock": 3000
+            },
+            {
+                "itemKey": "rs:adamant_dagger",
+                "amount": 2,
+                "restock": 12000
+            },
+            {
+                "itemKey": "rs:bronze_mace",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:iron_mace",
+                "amount": 4,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:steel_mace",
+                "amount": 4,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:mithril_mace",
+                "amount": 3,
+                "restock": 3000
+            },
+            {
+                "itemKey": "rs:adamant_mace",
+                "amount": 2,
+                "restock": 12000
+            },
+            {
+                "itemKey": "rs:bronze_2h_sword",
+                "amount": 4,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:iron_2h_sword",
+                "amount": 3,
+                "restock": 300
+            },
+            {
+                "itemKey": "rs:steel_2h_sword",
+                "amount": 2,
+                "restock": 500
+            },
+            {
+                "itemKey": "rs:black_2h_sword",
+                "amount": 1,
+                "restock": 700
+            },
+            {
+                "itemKey": "rs:mithril_2h_sword",
+                "amount": 1,
+                "restock": 1000
+            },
+            {
+                "itemKey": "rs:adamant_2h_sword",
+                "amount": 1,
+                "restock": 15000
+            },
+            {
+                "itemKey": "rs:bronze_chainbody",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:iron_chainbody",
+                "amount": 3,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:steel_chainbody",
+                "amount": 3,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:bronze_med_helm",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:iron_med_helm",
+                "amount": 3,
+                "restock": 200
+            },
+            {
+                "itemKey": "rs:steel_med_helm",
+                "amount": 3,
+                "restock": 400
+            }
+        ]
+    },
+    "rs:shop/warguild_food_shop": {
+        "___source": "stock: the OSRS wiki's Warrior Guild Food Shop",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; so is its stock, for a shop opened after Lost City 377 (2 May 2006). A dated price list or screenshot of 2006 would settle them.",
+        "name": "Warrior Guild Food Shop",
+        "general_store": false,
+        "shop_sell_rate": 1.2,
+        "shop_buy_rate": 0.15,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:trout",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bass",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:plain_pizza:0",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:baked_potato_with_butter_and_cheese",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:stew",
+                "amount": 10,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/warguild_potion_shop": {
+        "___source": "stock: the OSRS wiki's Warrior Guild Potion Shop; selling prices: the RuneScape wiki's page of 3 May 2007",
+        "___unverified": "UNVERIFIED (MF-60): what it pays and its price step are the OSRS wiki's. A dated price list or screenshot of 2006 would settle them.",
+        "name": "Warrior Guild Potion Shop",
+        "general_store": false,
+        "shop_sell_rate": 1.2,
+        "shop_buy_rate": 0.15,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:strength_potion_3",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:attack_potion_3",
+                "amount": 10,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:defence_potion_3",
+                "amount": 10,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/poh_garden_centre": {
+        "___source": "stock: the OSRS wiki's Garden Centre",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; so is its stock, for a shop opened after Lost City 377 (2 May 2006). A dated price list or screenshot of 2006 would settle them.",
+        "name": "Garden Centre",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.4,
+        "rate_modifier": 0.03,
+        "stock": [
+            {
+                "itemKey": "rs:bagged_dead_tree",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bagged_nice_tree",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bagged_oak_tree",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bagged_willow_tree",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bagged_maple_tree",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bagged_yew_tree",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bagged_magic_tree",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bagged_plant_1",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bagged_plant_2",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bagged_plant_3",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:thorny_hedge:8437",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:nice_hedge:8439",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:small_box_hedge:8441",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:topiary_hedge:8443",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:fancy_hedge:8445",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:tall_fancy_hedge:8447",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:tall_box_hedge:8449",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bagged_flower",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bagged_daffodils",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bagged_bluebells",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bagged_sunflower",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bagged_marigolds",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bagged_roses",
+                "amount": 20,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/xbows_shop_mine": {
+        "___source": "stock: the OSRS wiki's Crossbow Shop (Dwarven Mine)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; so is its stock, for a shop opened after Lost City 377 (2 May 2006). A dated price list or screenshot of 2006 would settle them.",
+        "name": "Crossbow Shop",
+        "general_store": false,
+        "shop_sell_rate": 3.6,
+        "shop_buy_rate": 0.5,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:wooden_stock",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:oak_stock",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:willow_stock",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:teak_stock",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:maple_stock",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:mahogany_stock",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:yew_stock",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bronze_limbs",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:iron_limbs",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:steel_limbs",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:mithril_limbs",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:adamantite_limbs",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:runite_limbs",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bronze_crossbow",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:iron_crossbow",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:steel_crossbow",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:mithril_crossbow",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:adamant_crossbow",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:rune_crossbow",
+                "amount": 0,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/xbows_shop_white_wolf": {
+        "___source": "stock: the OSRS wiki's Crossbow Shop (White Wolf Mountain)",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; so is its stock, for a shop opened after Lost City 377 (2 May 2006). A dated price list or screenshot of 2006 would settle them.",
+        "name": "Crossbow Shop",
+        "general_store": false,
+        "shop_sell_rate": 3.6,
+        "shop_buy_rate": 0.5,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:wooden_stock",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:oak_stock",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:willow_stock",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:teak_stock",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:maple_stock",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:mahogany_stock",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:yew_stock",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bronze_limbs",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:iron_limbs",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:steel_limbs",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:mithril_limbs",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:adamantite_limbs",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:runite_limbs",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:bronze_crossbow",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:iron_crossbow",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:steel_crossbow",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:mithril_crossbow",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:adamant_crossbow",
+                "amount": 0,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:rune_crossbow",
+                "amount": 0,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/dorgesh_bone_weapons": {
+        "___source": "stock: the OSRS wiki's Nardok's Bone Weapons",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; so is its stock, for a shop opened after Lost City 377 (2 May 2006). A dated price list or screenshot of 2006 would settle them.",
+        "name": "Nardok's Bone Weapons",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:bone_club",
+                "amount": 10,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:bone_spear",
+                "amount": 10,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:bone_dagger",
+                "amount": 5,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:dorgeshuun_c_bow",
+                "amount": 5,
+                "restock": 20
+            },
+            {
+                "itemKey": "rs:bone_bolts",
+                "amount": 1000,
+                "restock": 20
+            }
+        ]
+    },
+    "rs:shop/witchaven_tackle": {
+        "___source": "stock: the OSRS wiki's Lovecraft's Tackle",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; so is its stock, for a shop opened after Lost City 377 (2 May 2006). A dated price list or screenshot of 2006 would settle them.",
+        "name": "Lovecraft's Tackle",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.5,
+        "rate_modifier": 0.02,
+        "stock": [
+            {
+                "itemKey": "rs:small_fishing_net",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:fishing_rod",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:fly_fishing_rod",
+                "amount": 5,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:harpoon",
+                "amount": 2,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:lobster_pot",
+                "amount": 2,
+                "restock": 400
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "amount": 1500,
+                "restock": 1
+            },
+            {
+                "itemKey": "rs:feather",
+                "amount": 1000,
+                "restock": 1
+            },
+            {
+                "itemKey": "rs:raw_shrimp",
+                "amount": 0,
+                "restock": 300
+            },
+            {
+                "itemKey": "rs:raw_sardine",
+                "amount": 200,
+                "restock": 1
+            },
+            {
+                "itemKey": "rs:raw_herring",
+                "amount": 0,
+                "restock": 900
+            },
+            {
+                "itemKey": "rs:raw_anchovies",
+                "amount": 0,
+                "restock": 1200
+            },
+            {
+                "itemKey": "rs:raw_trout",
+                "amount": 0,
+                "restock": 1500
+            },
+            {
+                "itemKey": "rs:raw_pike",
+                "amount": 0,
+                "restock": 1800
+            },
+            {
+                "itemKey": "rs:raw_salmon",
+                "amount": 0,
+                "restock": 2100
+            },
+            {
+                "itemKey": "rs:raw_tuna",
+                "amount": 0,
+                "restock": 2300
+            },
+            {
+                "itemKey": "rs:raw_lobster",
+                "amount": 0,
+                "restock": 2600
+            },
+            {
+                "itemKey": "rs:raw_swordfish",
+                "amount": 0,
+                "restock": 2900
+            }
+        ]
+    }
+}

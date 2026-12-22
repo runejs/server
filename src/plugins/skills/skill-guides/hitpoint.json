@@ -7,8 +7,28 @@
             "name": "Hitpoints",
             "lines": [
                 {
-                    "text": "Hitpoints are used to tell you how healthy\\n your character is. A character who reaches\\n0 Hitpoints has died, but will reappear in\\ntheir chosen respawn location(normally Lumbridge).\\n\\nIf you see any red 'hit splash' during combat\\n, the number shown corresponds to the number\\n of Hitpoints lost as a result of that strike.\\n\\nBlue hit splash means no damage has been dealt.\\n\\nGreen hit splash are poison damage.",
-                    "level": ""
+                    "level": "",
+                    "text": "Hitpoints are used to tell you how healthy\\nyour character is. A character who reaches"
+                },
+                {
+                    "level": "",
+                    "text": "0 Hitpoints has died, but will reappear in\\ntheir chosen respawn location"
+                },
+                {
+                    "level": "",
+                    "text": "(normally Lumbridge). If you see any red 'hit\\nsplash' during combat, the number shown"
+                },
+                {
+                    "level": "",
+                    "text": "corresponds to the number of Hitpoints lost\\nas a result of that strike."
+                },
+                {
+                    "level": "",
+                    "text": "Blue hit splash means no damage has been dealt."
+                },
+                {
+                    "level": "",
+                    "text": "Green hit splash are poison damage."
                 }
             ]
         },
@@ -26,7 +46,7 @@
                     "level": ""
                 },
                 {
-                    "item": "rs:shrimp",
+                    "item": "rs:shrimps",
                     "text": "Shrimp: Restores 3 Hitpoints",
                     "level": ""
                 },
@@ -71,12 +91,7 @@
                     "level": ""
                 },
                 {
-                    "item": "rs:botanical_pie",
-                    "text": "Botanical Pie: Restores 6 Hitpoints\\n(Members only)",
-                    "level": ""
-                },
-                {
-                    "item": "rs:slimy_eel",
+                    "item": "rs:cooked_slimy_eel",
                     "text": "Slimy Eel: Restores 6-10 Hitpoints\\n(Members only)",
                     "level": ""
                 },
@@ -126,12 +141,12 @@
                     "level": ""
                 },
                 {
-                    "item": "rs:fishcake",
+                    "item": "rs:fish_cake",
                     "text": "Cooked Fishcake: Restores 11 Hitpoints\\n(Members only)",
                     "level": ""
                 },
                 {
-                    "item": "rs:jug_of_wine",
+                    "item": "rs:wine",
                     "text": "Jug of wine: Restores 11 Hitpoints",
                     "level": ""
                 },
@@ -186,7 +201,7 @@
                     "level": ""
                 },
                 {
-                    "item": "rs:potato_with_butter",
+                    "item": "rs:baked_potato_with_butter",
                     "text": "Potato with butter: Restores 14 Hitpoints\\n(Members only)",
                     "level": ""
                 },
@@ -216,12 +231,12 @@
                     "level": ""
                 },
                 {
-                    "item": "rs:potato_with_cheese",
+                    "item": "rs:baked_potato_with_butter_and_cheese",
                     "text": "Potato with cheese: Restores 16 Hitpoints\\n(Members only)",
                     "level": ""
                 },
                 {
-                    "item": "rs:egg_potato",
+                    "item": "rs:baked_potato_with_egg_and_tomato",
                     "text": "Egg Potato: Restores 16 Hitpoints\\n(Members only)",
                     "level": ""
                 },
@@ -241,7 +256,7 @@
                     "level": ""
                 },
                 {
-                    "item": "rs:jug_of_wine",
+                    "item": "rs:wine",
                     "text": "Jug of wine: Restores 11 Hitpoints",
                     "level": ""
                 },
@@ -251,7 +266,7 @@
                     "level": ""
                 },
                 {
-                    "item": "rs:mushroom_potato",
+                    "item": "rs:baked_potato_with_mushroom_and_onion",
                     "text": "Mushroom Potato: Restores 20 Hitpoints\\n(Members only)",
                     "level": ""
                 },
@@ -266,7 +281,7 @@
                     "level": ""
                 },
                 {
-                    "item": "rs:tuna_potato",
+                    "item": "rs:baked_potato_with_tuna_and_sweetcorn",
                     "text": "Tuna Potato: Restores 22 Hitpoints\\n(Members only)",
                     "level": ""
                 },
@@ -286,8 +301,8 @@
                     "level": ""
                 },
                 {
-                    "item": "rs:saradomin_brew",
-                    "text": "Saradomin brew: Restores 15% of your\\nHitpoints level plus 2 - can boost beyond\\nyour level (members only)",
+                    "item": "rs:saradomin_brew_4",
+                    "text": "Saradomin brew: Restores 15% of your Hitpoints\\nlevel plus 2, beyond it too (Members only)",
                     "level": ""
                 }
             ]

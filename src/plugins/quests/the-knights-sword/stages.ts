@@ -46,9 +46,6 @@ export const IRON_BAR = 'rs:iron_bar';
 /** Thurgo's price for the sword. */
 export const IRON_BARS_NEEDED = 2;
 
-/** How long an item that did not fit the inventory lies on the ground for its owner. */
-const DROPPED_TICKS = 300;
-
 export const stageOf = (player: Player): number | 'complete' => {
     const quest = player.getQuest(QUEST_ID);
     return quest.complete ? 'complete' : quest.progress;
@@ -66,13 +63,3 @@ export const carries = (player: Player, itemKey: string): boolean => player.inve
 
 /** Carried or banked, as 2004scape's inv_total(inv) and inv_total(bank) together. */
 export const owns = (player: Player, itemKey: string): boolean => player.inventory.has(itemKey) || player.bank.has(itemKey);
-
-/** Gives an item, or puts it on the ground under the player for them when the inventory is full. */
-export const giveOrDrop = (player: Player, itemKey: string): void => {
-    if (!player.giveItem(itemKey)) {
-        player.instance.spawnWorldItem({ itemId: gameId(itemKey), amount: 1 }, player.position.copy(), {
-            owner: player,
-            expires: DROPPED_TICKS,
-        });
-    }
-};

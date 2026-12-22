@@ -9,6 +9,9 @@ import { isPlayer } from '@engine/world/actor/util';
  * nothing for a hit of nothing. The ids are ours by the sounds' bytes (data/config/registry/sound-names.json), not LC's
  * numbers. Whether a blocked hit played its own sound in 2006 is a needs-source row (plans/server/review/combat-hits.md
  * HQ-14).
+ *
+ * UNVERIFIED (CB-14): which cries, and that a blocked hit has none, are Lost City 377's. A 2005-07 video with sound
+ * would settle them.
  */
 const MALE = ['rs:sound/human_hit2', 'rs:sound/human_hit3', 'rs:sound/human_hit4'];
 const FEMALE = ['rs:sound/female_hit', 'rs:sound/female_hit2'];

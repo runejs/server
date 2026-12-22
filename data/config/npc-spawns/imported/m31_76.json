@@ -1,0 +1,37 @@
+[
+    {
+        "npc": "rs:gull:149",
+        "spawn_x": 2012,
+        "spawn_y": 4879,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull:150",
+        "spawn_x": 2016,
+        "spawn_y": 4895,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull:150",
+        "spawn_x": 2017,
+        "spawn_y": 4882,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull:149",
+        "spawn_x": 2021,
+        "spawn_y": 4896,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull:149",
+        "spawn_x": 2024,
+        "spawn_y": 4883,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

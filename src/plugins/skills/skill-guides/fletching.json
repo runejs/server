@@ -17,19 +17,9 @@
                     "level": 1
                 },
                 {
-                    "item": "rs:arrow_shaft",
-                    "text": "30 Arrow shafts (Oak logs)",
-                    "level": 15
-                },
-                {
                     "item": "rs:iron_arrow",
                     "text": "Iron arrows",
                     "level": 15
-                },
-                {
-                    "item": "rs:arrow_shaft",
-                    "text": "45 Arrow shafts (Willow logs)",
-                    "level": 30
                 },
                 {
                     "item": "rs:steel_arrow",
@@ -37,34 +27,14 @@
                     "level": 30
                 },
                 {
-                    "item": "rs:arrow_shaft",
-                    "text": "60 Arrow shafts (Maple logs)",
-                    "level": 45
-                },
-                {
                     "item": "rs:mithril_arrow",
                     "text": "Mithril Arrows",
                     "level": 45
                 },
                 {
-                    "item": "rs:broad_arrow",
-                    "text": "Broad arrows",
-                    "level": 52
-                },
-                {
-                    "item": "rs:arrow_shaft",
-                    "text": "75 Arrow shafts (Yew logs)",
-                    "level": 52
-                },
-                {
                     "item": "rs:adamant_arrow",
                     "text": "Adamant arrows",
                     "level": 60
-                },
-                {
-                    "item": "rs:arrow_shaft",
-                    "text": "90 Arrow shafts (Magic logs)",
-                    "level": 75
                 },
                 {
                     "item": "rs:rune_arrow",
@@ -245,38 +215,7 @@
         },
         {
             "name": "Javelins",
-            "lines": [
-                {
-                    "item": "rs:bronze_javelin",
-                    "text": "Bronze javelins",
-                    "level": 3
-                },
-                {
-                    "item": "rs:iron_javelin",
-                    "text": "Iron javelins",
-                    "level": 17
-                },
-                {
-                    "item": "rs:steel_javelin",
-                    "text": "Steel javelins",
-                    "level": 32
-                },
-                {
-                    "item": "rs:mithril_javelin",
-                    "text": "Mithril javelins",
-                    "level": 47
-                },
-                {
-                    "item": "rs:adamant_javelin",
-                    "text": "Adamant javelins",
-                    "level": 62
-                },
-                {
-                    "item": "rs:rune_javelin",
-                    "text": "Rune javelins",
-                    "level": 77
-                }
-            ]
+            "lines": []
         },
         {
             "name": "Other",

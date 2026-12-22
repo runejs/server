@@ -78,7 +78,7 @@ describe('Excalibur below its attack level', () => {
 
     it('is refused, with the level it needs', () => {
         expect(scene.truth().player.equipment.main_hand).toBeUndefined();
-        expect(refused).toContain('You need an Attack level of 20 to use that item.');
+        expect(refused).toContain('You need to have an attack level of 20.');
     });
 });
 
@@ -127,8 +127,9 @@ describe.each([
 });
 
 describe.each([
-    ['empty-handed', {}, "I'd rather not. He looks scary"],
-    ['with Silverlight in the pack', { inventory: [SILVERLIGHT] }, "Maybe I'd better wield silverlight first."],
+    // OSRS recording 1843, t10143-10164, with it in the pack; the transcript has the one line, whether it is carried or not
+    ['empty-handed', {}, "I'd better wield Silverlight first."],
+    ['with Silverlight in the pack', { inventory: [SILVERLIGHT] }, "I'd better wield Silverlight first."],
     ['wielding Silverlight', { equipment: { main_hand: SILVERLIGHT } }, null],
 ])('attacking Delrith %s', (_name, placement, refusal) => {
     let scene: Scene;

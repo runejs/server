@@ -58,8 +58,9 @@ describe('shearing a sheep', () => {
         });
 
         describe('and the wool grows back', () => {
+            // The sheep's harness had no turn in the shearing tick, so its wait counts from its next
             beforeEach(async () => {
-                await sheep.advance(10);
+                await sheep.advance(11);
             });
 
             it('as a sheep again', () => {
@@ -91,8 +92,9 @@ describe('a sheep bleating on its own', () => {
     beforeEach(async () => {
         mockRoll = 0.1;
         sheep = createSheep();
+        // Started at its spawn, between ticks: its first wait counts from the coming tick
         bleat(sheep.npc);
-        await sheep.advance(10);
+        await sheep.advance(11);
     });
 
     it('bleats when its rhythm and the roll say so', () => {

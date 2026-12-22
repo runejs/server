@@ -3,6 +3,7 @@ import { tmpdir } from 'os';
 import { join } from 'path';
 import type { ActionHook } from '@engine/action/hook/action-hook';
 import { unhandledActions } from '@engine/action/unhandled';
+import * as configHandler from '@engine/config/config-handler';
 import type { NpcDetails } from '@engine/config/npc-config';
 import { actionHookMap } from '@engine/plugins/loader';
 import { Position } from '@engine/world/position';
@@ -129,8 +130,11 @@ describe('whether a click is answered', () => {
         withHooks([{ type: 'npc_interaction', npcs: 'rs:reldo', options: 'talk-to', walkTo: true, handler } as ActionHook]);
         const multi = { key: 'rs:unnamed_647', name: null } as unknown as NpcDetails;
         const reldo = { key: 'rs:reldo', name: 'Reldo' } as unknown as NpcDetails;
+        // No config is loaded here: the pipe looks the NPC itself up, for the one it is a variation of
+        const lookup = jest.spyOn(configHandler, 'findNpc').mockReturnValue(multi);
         expect(npcAnswer(multi, reldo, HERE, 'talk-to')).toBe('always');
         expect(npcAnswer(multi, null, HERE, 'talk-to')).toBe('never');
+        lookup.mockRestore();
     });
 });
 

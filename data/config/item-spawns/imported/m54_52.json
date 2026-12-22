@@ -1,0 +1,50 @@
+[
+    {
+        "item": "rs:swamp_tar",
+        "spawn_x": 3458,
+        "spawn_y": 3367,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_tar",
+        "spawn_x": 3459,
+        "spawn_y": 3374,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_tar",
+        "spawn_x": 3460,
+        "spawn_y": 3354,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_tar",
+        "spawn_x": 3462,
+        "spawn_y": 3350,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_tar",
+        "spawn_x": 3467,
+        "spawn_y": 3376,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_tar",
+        "spawn_x": 3469,
+        "spawn_y": 3361,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_tar",
+        "spawn_x": 3471,
+        "spawn_y": 3343,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_tar",
+        "spawn_x": 3476,
+        "spawn_y": 3364,
+        "respawn": 100
+    }
+]

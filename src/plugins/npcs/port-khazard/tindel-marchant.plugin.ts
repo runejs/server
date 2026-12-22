@@ -206,7 +206,7 @@ const TINDEL = 'rs:tindel_marchant';
 const plugin: ContentPlugin = {
     pluginId: 'rs:tindel_marchant',
     hooks: [
-        { type: 'npc_interaction', npcs: TINDEL, options: 'talk-to', walkTo: true, handler: talk },
+        { type: 'npc_interaction', npcs: TINDEL, options: 'talk-to', walkTo: true, priority: -20, mayPass: true, handler: talk },
         {
             type: 'npc_interaction',
             npcs: TINDEL,

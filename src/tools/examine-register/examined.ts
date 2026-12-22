@@ -1,6 +1,6 @@
 import { findItem, findObject, itemMap, npcDefinition, npcSpawns } from '@engine/config/config-handler';
 import type { NpcSpawn } from '@engine/config/npc-spawn-config';
-import type { ExamineCache } from '@engine/world/config/examine-data';
+import { type ExamineCache, NOTE_TEXT } from '@engine/world/config/examine-data';
 import type { ObjectConfig } from '@runejs/filestore';
 import { definedNpc } from '../hollow-monsters/npcs';
 import type { Kind } from './texts-377';
@@ -59,16 +59,14 @@ export const examinedNpcs = (key: string, texts: ExamineCache): Examined[] => {
     );
 };
 
-/** An item, a bank note among them: its config's words, else the data file's (item-examine.ts). */
+/** An item as item-examine.ts answers for it: a bank note's own words, else its config's, else the data file's. */
 export const examinedItem = (key: string, texts: ExamineCache): Examined => {
-    const { gameId: id, name, examine } = itemMap[key];
-    return { kind: 'item', id, name: name ?? key, text: examine || texts.getItem(id), key };
+    const { gameId: id, name, examine, bankNoteTemplate } = itemMap[key];
+    const text = bankNoteTemplate ? NOTE_TEXT : examine || texts.getItem(id);
+    return { kind: 'item', id, name: name ?? key, text, key };
 };
 
 export const isNote = (key: string): boolean => findItem(key)?.bankNoteTemplate !== undefined && key.endsWith(':noted');
-
-/** What a note says in the client of revision 377, whose items made their own (ObjType.genCert in Lost City's engine). */
-export const noteText = (name: string): string => `Swap this note at any bank for ${/^[aeiou]/i.test(name) ? 'an' : 'a'} ${name}.`;
 
 /** Words that are nobody's: left where a text should be. "Examine what?" is not one: Jagex wrote it for camouflage. */
 export const isPlaceholder = (text: string): boolean =>

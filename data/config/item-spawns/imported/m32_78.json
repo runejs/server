@@ -1,0 +1,10 @@
+[
+    {
+        "item": "rs:flash_powder",
+        "amount": 5,
+        "spawn_x": 2069,
+        "spawn_y": 4999,
+        "spawn_level": 1,
+        "respawn": 100
+    }
+]

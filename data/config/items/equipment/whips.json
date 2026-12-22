@@ -1,7 +1,7 @@
 {
     "___animations": "Abyssal whip slash 1658 and block 1659 are starting points from data/EQUIPMENT.md, not watched on a player. Animations for mace are starting points from data/EQUIPMENT.md, not watched on a player.",
     "rs:abyssal_whip": {
-        "examine": "A weapon from the Abyss.",
+        "examine": "A weapon from the abyss.",
         "tradable": true,
         "weight": 0.453,
         "equippable": true,

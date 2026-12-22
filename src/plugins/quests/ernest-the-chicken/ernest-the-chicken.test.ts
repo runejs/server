@@ -3,7 +3,7 @@ import { cutsceneProblems, stageBounds } from '@engine/world/actor/player/cutsce
 import { Position } from '@engine/world/position';
 import { machineCutscene } from './cutscenes';
 import { acrossDoor } from './maze';
-import { DOORS, type Lever, doorOpens, ernestVarps, leversDown } from './stages';
+import { DOORS, type Lever, Stage, doorOpens, ernestVarps, leversDown } from './stages';
 
 /** The doors a set of levers opens, by 2004scape's names. */
 const openWith = (...down: Lever[]): string[] => DOORS.filter(door => doorOpens(door.id, leversDown(...down))).map(door => door.name);
@@ -78,6 +78,17 @@ describe('Ernest the Chicken', () => {
             room = room === a ? b : a;
         }
         expect(room).toBe('9');
+    });
+
+    it('sends its stage as varp 32, 3 once it is done, when the chicken of multi-NPC 3290 is gone', () => {
+        const quest = new PlayerQuest('rs:ernest_the_chicken');
+        const sent = () => ernestVarps(quest, null as never).find(value => 'varp' in value && value.varp === 32)?.value;
+        expect(sent()).toBe(0);
+        quest.progress = Stage.spokenToOddenstein;
+        expect(sent()).toBe(2);
+        quest.progress = 'complete';
+        quest.complete = true;
+        expect(sent()).toBe(3);
     });
 
     it('shows the levers in varp 33’s bits 1-6 and the doors they open in varp 668’s bits 0-8', () => {

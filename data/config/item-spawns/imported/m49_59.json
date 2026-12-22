@@ -1,0 +1,50 @@
+[
+    {
+        "item": "rs:chaos_rune",
+        "spawn_x": 3137,
+        "spawn_y": 3833,
+        "respawn": 200
+    },
+    {
+        "item": "rs:chaos_rune",
+        "spawn_x": 3139,
+        "spawn_y": 3814,
+        "respawn": 200
+    },
+    {
+        "item": "rs:chaos_rune",
+        "spawn_x": 3144,
+        "spawn_y": 3826,
+        "respawn": 200
+    },
+    {
+        "item": "rs:chaos_rune",
+        "spawn_x": 3145,
+        "spawn_y": 3814,
+        "respawn": 200
+    },
+    {
+        "item": "rs:chaos_rune",
+        "spawn_x": 3149,
+        "spawn_y": 3823,
+        "respawn": 200
+    },
+    {
+        "item": "rs:chaos_rune",
+        "spawn_x": 3151,
+        "spawn_y": 3831,
+        "respawn": 200
+    },
+    {
+        "item": "rs:black_dagger",
+        "spawn_x": 3180,
+        "spawn_y": 3824,
+        "respawn": 1200
+    },
+    {
+        "item": "rs:vial",
+        "spawn_x": 3188,
+        "spawn_y": 3839,
+        "respawn": 100
+    }
+]

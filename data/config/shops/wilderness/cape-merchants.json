@@ -1,0 +1,352 @@
+{
+    "rs:shop/wildernesscapeshop1": {
+        "name": "William's Wilderness Cape Shop.",
+        "___source": "Stock: Lost City 377. What it pays and how prices move: OSRS (1000/600/10). Review shops F14.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:team_1_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_11_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_21_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_31_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_41_cape",
+                "amount": 100,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/wildernesscapeshop2": {
+        "name": "Ian's Wilderness Cape Shop.",
+        "___source": "Stock: Lost City 377. What it pays and how prices move: OSRS (1000/600/10). Review shops F14.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:team_2_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_12_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_22_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_32_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_42_cape",
+                "amount": 100,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/wildernesscapeshop3": {
+        "name": "Larry's Wilderness Cape Shop.",
+        "___source": "Stock: Lost City 377. What it pays and how prices move: OSRS (1000/600/10). Review shops F14.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:team_3_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_13_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_23_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_33_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_43_cape",
+                "amount": 100,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/wildernesscapeshop4": {
+        "name": "Darren's Wilderness Cape Shop.",
+        "___source": "Stock: Lost City 377. What it pays and how prices move: OSRS (1000/600/10). Review shops F14.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:team_4_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_14_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_24_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_34_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_44_cape",
+                "amount": 100,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/wildernesscapeshop5": {
+        "name": "Edward's Wilderness Cape Shop.",
+        "___source": "Stock: Lost City 377. What it pays and how prices move: OSRS (1000/600/10). Review shops F14.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:team_5_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_15_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_25_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_35_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_45_cape",
+                "amount": 100,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/wildernesscapeshop6": {
+        "name": "Richard's Wilderness Cape Shop.",
+        "___source": "Stock: Lost City 377. What it pays and how prices move: OSRS (1000/600/10). Review shops F14.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:team_6_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_16_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_26_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_36_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_46_cape",
+                "amount": 100,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/wildernesscapeshop7": {
+        "name": "Neil's Wilderness Cape Shop.",
+        "___source": "Stock: Lost City 377. What it pays and how prices move: OSRS (1000/600/10). Review shops F14.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:team_7_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_17_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_27_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_37_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_47_cape",
+                "amount": 100,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/wildernesscapeshop8": {
+        "name": "Edmond's Wilderness Cape Shop.",
+        "___source": "Stock: Lost City 377. What it pays and how prices move: OSRS (1000/600/10). Review shops F14.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:team_8_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_18_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_28_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_38_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_48_cape",
+                "amount": 100,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/wildernesscapeshop9": {
+        "name": "Simon's Wilderness Cape Shop.",
+        "___source": "Stock: Lost City 377. What it pays and how prices move: OSRS (1000/600/10). Review shops F14.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:team_9_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_19_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_29_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_39_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_49_cape",
+                "amount": 100,
+                "restock": 100
+            }
+        ]
+    },
+    "rs:shop/wildernesscapeshop10": {
+        "name": "Sam's Wilderness Cape Shop.",
+        "___source": "Stock: Lost City 377. What it pays and how prices move: OSRS (1000/600/10). Review shops F14.",
+        "general_store": false,
+        "shop_sell_rate": 1.0,
+        "shop_buy_rate": 0.6,
+        "rate_modifier": 0.01,
+        "stock": [
+            {
+                "itemKey": "rs:team_10_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_20_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_30_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_40_cape",
+                "amount": 100,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:team_50_cape",
+                "amount": 100,
+                "restock": 100
+            }
+        ]
+    }
+}

@@ -26,6 +26,7 @@ import {
     newRun,
     prayerDrain,
     rollChest,
+    rollDoorSpawn,
     rollDoors,
     rollPuzzle,
     runVarp,
@@ -150,7 +151,6 @@ const drain = async (player: Player): Promise<void> => {
                 return;
             }
             takePrayerPoints(player, prayerDrain(data, runOf(player)));
-            player.sendMessage(data.messages.prayerDrained);
         }
     } finally {
         draining.delete(player);
@@ -165,10 +165,11 @@ export const wentUnderground = (player: Player): void => {
 };
 
 export const cameUp = (player: Player): void => {
-    player.interfaceState.closeScreenOverlayWidget();
+    player.interfaceState.closeScreenOverlayWidget(data.overlay);
     player.outgoingPackets.setMinimapState(MinimapState.NORMAL);
-    // Stand-in: the looting's shake stops when the player comes up. The run shows no camera reset (cap3275 has the
-    // shake at 31105 and the teleport out at 31134, and no reset decoded), but a shake left on would never end
+    // The looting's shake stops when the player comes up. OSRS sends no camera reset (none after 186 lootings in five
+    // recordings), but the 435 client ends a shake only on that packet (CutsceneExitMessageHandler): the map's rebuild
+    // clears just the cutscene camera (MovedStatics.java:3531), so without it the shake would follow them up
     if (shaken.delete(player)) {
         player.camera.reset();
     }
@@ -261,6 +262,8 @@ export const npcDied = (npc: Npc, killer: Player): void => {
         showRun(killer);
         return;
     }
+    // UNVERIFIED (MR-3): that the tunnels' monsters better the chest, as OSRS has it; our cache keeps the sum of their
+    // levels (varbit 463), but the wiki of February 2007 says that only killing the brothers does
     if (!brother && inTunnels(npc.position)) {
         run.killCount++;
         run.levelSum += npc.combatLevel ?? 0;
@@ -314,31 +317,21 @@ const monstersIn = (player: Player, room: number): number =>
 
 /** A door opened may bring out a tunnel monster or a brother not yet laid to rest. */
 const doorSpawn = async (player: Player, room: number): Promise<void> => {
-    const spawns = data.doorSpawns;
-    if (monstersIn(player, room) >= spawns.roomLimit) {
+    if (monstersIn(player, room) >= data.doorSpawns.roomLimit) {
         return;
     }
     const run = runOf(player);
-    let roll = Math.floor(random() * spawns.outOf);
-    if (roll < spawns.brother) {
+    const out = rollDoorSpawn(data, random);
+    if (out === 'brother') {
         const standing = BROTHERS.filter(brother => !run.killed.includes(brother) && !alive(risenOf(player).get(brother)));
         if (standing.length > 0) {
             const brother = standing[Math.floor(random() * standing.length)];
             const at = player.position;
             await raise(player, brother, { x: at.x, y: at.y, level: at.level }, data.messages.robbed);
         }
-        return;
-    }
-    roll -= spawns.brother;
-    for (const entry of spawns.npcs) {
-        if (roll < entry.weight) {
-            const npc = await activeWorld.spawnNpc(entry.npc, player.position.clone(), 'SOUTH', 2, player.personalInstance, {
-                respawn: false,
-            });
-            turnOn(npc, player);
-            return;
-        }
-        roll -= entry.weight;
+    } else if (out) {
+        const npc = await activeWorld.spawnNpc(out.npc, player.position.clone(), 'SOUTH', 2, player.personalInstance, { respawn: false });
+        turnOn(npc, player);
     }
 };
 
@@ -489,12 +482,12 @@ export const searchChest = (player: Player): void => {
     }
     showRun(player);
     // Looted (cap3275 31105): the jingle, the camera shaking at random by 5 east-west, and the kill-count overlay
-    // closed. The collapse the 2006 guides speak of awaits a source (needs-source NS4: its message, damage, interval
-    // and sounds are recorded nowhere), so none is played.
+    // closed. The collapse has no message or damage: the RS wiki of December 2006 names only it and the shake, and no
+    // recording has either (NS-77).
     player.music.jingle(data.chest.jingle);
     player.camera.shake('x', LOOT_SHAKE_JITTER, 0, 0);
     shaken.add(player);
-    player.interfaceState.closeScreenOverlayWidget();
+    player.interfaceState.closeScreenOverlayWidget(data.overlay);
 };
 
 /** A player who logs in down there is shown the run and drained as before. */

@@ -7,37 +7,37 @@
             "name": "Monsters",
             "lines": [
                 {
-                    "item": "rs:crawling_hands",
+                    "item": "rs:crawling_hand",
                     "text": "Crawling hands",
                     "level": 5
                 },
                 {
-                    "item": "rs:cave_bugs",
+                    "item": "rs:swamp_cave_bug",
                     "text": "Cave bugs",
                     "level": 7
                 },
                 {
-                    "item": "rs:cave_crawlers",
+                    "item": "rs:cave_crawler",
                     "text": "Cave crawlers",
                     "level": 10
                 },
                 {
-                    "item": "rs:Banshees",
-                    "text": "banshees",
+                    "item": "rs:banshee",
+                    "text": "Banshees",
                     "level": 15
                 },
                 {
-                    "item": "rs:cave_slime",
+                    "item": "rs:swamp_cave_slime",
                     "text": "Cave slime",
                     "level": 17
                 },
                 {
-                    "item": "rs:rockslugs",
+                    "item": "rs:rockslug",
                     "text": "Rockslugs",
                     "level": 20
                 },
                 {
-                    "item": "rs:desert_lizards",
+                    "item": "rs:desert_lizard",
                     "text": "Desert lizards",
                     "level": 22
                 },
@@ -47,57 +47,52 @@
                     "level": 25
                 },
                 {
-                    "item": "rs:pyrefiends",
+                    "item": "rs:pyrefiend",
                     "text": "Pyrefiends",
                     "level": 30
                 },
                 {
-                    "item": "rs:mogres",
+                    "item": "rs:mogre",
                     "text": "Mogres",
                     "level": 32
                 },
                 {
-                    "item": "rs:harpie_bug_swarms",
+                    "item": "rs:swarm",
                     "text": "Harpie bug swarms",
                     "level": 33
                 },
                 {
-                    "item": "rs:wall_beasts",
+                    "item": "rs:swamp_wallbeast",
                     "text": "Wall beasts",
                     "level": 35
                 },
                 {
-                    "item": "rs:killerwatts",
+                    "item": "rs:killerwatt",
                     "text": "Killerwatts",
                     "level": 37
                 },
                 {
-                    "item": "rs:basilisks",
+                    "item": "rs:basilisk",
                     "text": "Basilisks",
                     "level": 40
                 },
                 {
-                    "item": "rs:fever_spiders",
+                    "item": "rs:fever_spider",
                     "text": "Fever spiders",
                     "level": 42
                 },
                 {
-                    "item": "rs:infernal_mages",
+                    "item": "rs:infernal_mage",
                     "text": "Infernal mages",
                     "level": 45
                 },
                 {
-                    "item": "rs:brine_rats",
-                    "text": "Brine rats",
-                    "level": 47
-                },
-                {
-                    "item": "rs:bloodvelds",
+                    "item": "rs:bloodveld",
                     "text": "Bloodvelds",
                     "level": 50
                 },
                 {
-                    "item": "rs:jellies",
+                    "item": "rs:jelly",
                     "text": "Jellies",
                     "level": 52
                 },
@@ -107,17 +102,17 @@
                     "level": 55
                 },
                 {
-                    "item": "rs:cave_horrors",
+                    "item": "rs:cave_horror",
                     "text": "Cave horrors",
                     "level": 58
                 },
                 {
-                    "item": "rs:aberrant_spectres",
+                    "item": "rs:aberrant_specter",
                     "text": "Aberrant spectres",
                     "level": 60
                 },
                 {
-                    "item": "rs:dust_devils",
+                    "item": "rs:dust_devil",
                     "text": "Dust devils",
                     "level": 65
                 },
@@ -127,12 +122,12 @@
                     "level": 70
                 },
                 {
-                    "item": "rs:skeletal_wyverns",
+                    "item": "rs:skeletal_wyvern",
                     "text": "Skeletal wyverns",
                     "level": 72
                 },
                 {
-                    "item": "rs:gargoyles",
+                    "item": "rs:gargoyle",
                     "text": "Gargoyles",
                     "level": 75
                 },
@@ -142,12 +137,12 @@
                     "level": 80
                 },
                 {
-                    "item": "rs:abyssal demons",
+                    "item": "rs:abyssal_demon",
                     "text": "Abyssal demons",
                     "level": 85
                 },
                 {
-                    "item": "rs:dark_beasts",
+                    "item": "rs:dark_beast",
                     "text": "Dark beasts",
                     "level": 58
                 }
@@ -167,12 +162,12 @@
                     "level": 1
                 },
                 {
-                    "item": "rs:facemask",
+                    "item": "rs:face_mask",
                     "text": "Facemask",
                     "level": 10
                 },
                 {
-                    "item": "rs:earmuffs",
+                    "item": "rs:ear_muffs",
                     "text": "Earmuffs",
                     "level": 15
                 },
@@ -182,7 +177,7 @@
                     "level": 25
                 },
                 {
-                    "item": "rs:harpie_bug_lantern",
+                    "item": "rs:harpie_bug_lanterns",
                     "text": "Harpie bug lantern\\n(not a light source)",
                     "level": 33
                 },
@@ -193,23 +188,13 @@
                 },
                 {
                     "item": "rs:insulated_boots",
-                    "text": "Insultated boots",
+                    "text": "Insulated boots",
                     "level": 37
-                },
-                {
-                    "item": "rs:slayer_bell",
-                    "text": "Slayer bell",
-                    "level": 39
                 },
                 {
                     "item": "rs:slayer_gloves",
                     "text": "Slayer gloves",
                     "level": 42
-                },
-                {
-                    "item": "rs:boots_of_stone",
-                    "text": "Boots of Stone",
-                    "level": 44
                 },
                 {
                     "item": "rs:leaf_bladed_spear",
@@ -227,7 +212,7 @@
                     "level": 55
                 },
                 {
-                    "item": "rs:fungicide_spray",
+                    "item": "rs:fungicide_spray_10",
                     "text": "Fungicide spray",
                     "level": 57
                 },

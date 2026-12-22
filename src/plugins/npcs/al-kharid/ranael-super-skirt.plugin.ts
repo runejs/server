@@ -35,7 +35,15 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
 export default {
     pluginId: 'rs:ranael_super_skirt',
     hooks: [
-        { type: 'npc_interaction', npcs: 'rs:alkharid_ranael', options: 'talk-to', walkTo: true, handler: talk },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:alkharid_ranael',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talk,
+        },
         { type: 'npc_interaction', npcs: 'rs:alkharid_ranael', options: 'trade', walkTo: true, handler: ({ player }) => openShop(player) },
     ],
 };

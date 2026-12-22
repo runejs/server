@@ -31,6 +31,9 @@ import { Scene } from './scene';
  * Measured on 2026-12-19, seeds 550 to 599, the same kit: main as it stood won 48 in 50 (median 16 food eaten); with
  * an actor's queue landing before it acts and the flinch rule of npc_retal_ready (fix/movement-tricks) 45 in 50
  * (median 15). Fifty seeds cannot tell those apart either; the medians say the fight is as hard as it was.
+ *
+ * Measured on 2026-12-22, seeds 550 to 599, the same kit, after the old hand-placed NPCs left the world (their wander no
+ * longer draws on the rolls): 48 in 50, median 15. As hard as it was.
  * The tests hold the two lines the Grail is tuned for.
  */
 const START = { x: 2758, y: 3494 };
@@ -55,12 +58,12 @@ const POTIONS = [
     { doses: potions['rs:strength_potion'].doses, skill: 'strength' as const },
     { doses: potions['rs:defence_potion'].doses, skill: 'defence' as const },
 ];
-// Mordred is the harder fight. These four seeds each ate 14 to 16 of the 25 pieces of food on 2026-12-19, about the
+// Mordred is the harder fight. These four seeds each ate 14 to 16 of the 25 pieces of food on 2026-12-22, about the
 // median of the fifty measured above; the line is that all four win and that their median eats at least this much. Which seed lands
 // where moves whenever anything in the world draws a random number in a different order (an NPC walking from a
 // different tile, say), so a pinned seed that loses is a reason to measure the fifty-seed rate again against that
 // 98% baseline, not to retune the kit or Mordred on the strength of one fight.
-const MORDRED_SEEDS = [565, 574, 581, 597];
+const MORDRED_SEEDS = [568, 574, 583, 598];
 const MORDRED_MEDIAN_EATEN = 10;
 
 interface Loadout {

@@ -1,7 +1,9 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import type { DialogueTree } from '@engine/world/actor/dialogue';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { AMULET, QUEST_ID, Stage, ownsAnywhere, pastStage, stageOf } from './stages';
 
@@ -47,7 +49,7 @@ const theGhost = (player: Player): DialogueTree => [
     ],
     urhney => [Mood.neutral, `Tell you what I can do though; take this amulet.`],
     execute(() => {
-        player.giveItem(AMULET);
+        giveOrDrop(player, { itemId: gameId(AMULET), amount: 1 });
         player.setQuestProgress(QUEST_ID, Stage.spokenUrhney);
     }),
     text => `Father Urhney hands you an amulet.`,

@@ -6,7 +6,7 @@ import { inMultiwayArea } from '../core/areas';
 import { isDying } from '../core/combat-state';
 import { queueHit } from '../core/hits';
 import { npcDetailsOf } from '../core/npc-details';
-import { THROWN, fireProjectile, flightCycles, flightTicks } from '../core/projectiles';
+import { THROWN, fireProjectile, flightTicks, playerShotTicks } from '../core/projectiles';
 import { distanceToFootprint } from '../core/reach';
 import { playerRangedRoll, resolveSwing } from '../core/rolls';
 import { registerSpecialAttack, setSpecialEnergy, specialEnergyOf } from '../core/specials';
@@ -39,7 +39,8 @@ const chainHit = async (attacker: Player, target: Actor): Promise<void> => {
     }
     const struck = new Set<Actor>([target]);
     let from = target;
-    let delay = flightTicks(flightCycles(THROWN, distanceToFootprint(attacker, target)));
+    // Each bounce leaves as the throw before it lands: the first lands as any thrown weapon (playerShotTicks)
+    let delay = playerShotTicks(THROWN, distanceToFootprint(attacker, target));
     for (let bounce = 0; bounce < MAX_BOUNCES && specialEnergyOf(attacker) >= BOUNCE_COST; bounce++) {
         const next = nextInChain(attacker, from, struck);
         if (!next) {

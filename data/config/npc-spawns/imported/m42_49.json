@@ -1,0 +1,121 @@
+[
+    {
+        "npc": "rs:tribesman",
+        "spawn_x": 2723,
+        "spawn_y": 3159,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tribesman",
+        "spawn_x": 2724,
+        "spawn_y": 3158,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tribesman",
+        "spawn_x": 2724,
+        "spawn_y": 3161,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tribesman",
+        "spawn_x": 2725,
+        "spawn_y": 3163,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tribesman",
+        "spawn_x": 2728,
+        "spawn_y": 3158,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tribesman",
+        "spawn_x": 2729,
+        "spawn_y": 3158,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tribesman",
+        "spawn_x": 2729,
+        "spawn_y": 3164,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tribesman",
+        "spawn_x": 2730,
+        "spawn_y": 3162,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tribesman",
+        "spawn_x": 2731,
+        "spawn_y": 3161,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2732,
+        "spawn_y": 3176,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2733,
+        "spawn_y": 3165,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2734,
+        "spawn_y": 3147,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2739,
+        "spawn_y": 3169,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2742,
+        "spawn_y": 3159,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:saniboch",
+        "spawn_x": 2745,
+        "spawn_y": 3152,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2749,
+        "spawn_y": 3151,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2751,
+        "spawn_y": 3166,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

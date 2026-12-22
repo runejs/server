@@ -1,0 +1,57 @@
+[
+    {
+        "item": "rs:broken_glass:1469",
+        "spawn_x": 2911,
+        "spawn_y": 10223,
+        "respawn": 100
+    },
+    {
+        "item": "rs:broken_glass:1469",
+        "spawn_x": 2912,
+        "spawn_y": 10221,
+        "respawn": 100
+    },
+    {
+        "item": "rs:broken_glass:1469",
+        "spawn_x": 2913,
+        "spawn_y": 10222,
+        "respawn": 100
+    },
+    {
+        "item": "rs:broken_glass:1469",
+        "spawn_x": 2913,
+        "spawn_y": 10225,
+        "respawn": 100
+    },
+    {
+        "item": "rs:broken_glass:1469",
+        "spawn_x": 2914,
+        "spawn_y": 10225,
+        "respawn": 100
+    },
+    {
+        "item": "rs:broken_glass:1469",
+        "spawn_x": 2915,
+        "spawn_y": 10220,
+        "respawn": 100
+    },
+    {
+        "item": "rs:broken_glass:1469",
+        "spawn_x": 2915,
+        "spawn_y": 10224,
+        "respawn": 100
+    },
+    {
+        "item": "rs:broken_glass:1469",
+        "spawn_x": 2916,
+        "spawn_y": 10222,
+        "respawn": 100
+    },
+    {
+        "item": "rs:pot",
+        "spawn_x": 2918,
+        "spawn_y": 10190,
+        "spawn_level": 1,
+        "respawn": 100
+    }
+]

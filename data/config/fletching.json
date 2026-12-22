@@ -317,7 +317,6 @@
         "string": "rs:sound/string_bow",
         "fletchCrossbow": "rs:sound/fletch_crossbow"
     },
-    "cutTicks": 3,
     "bolts": [
         {
             "item": "rs:bronze_bolts_unf",

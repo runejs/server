@@ -46,7 +46,13 @@ export default {
             journalHandler: ERNEST_JOURNAL,
             varps: ernestVarps,
             onComplete: {
-                questCompleteWidget: { rewardText: ['300 coins'], itemId: gameId(FEATHER), modelZoom: 230 },
+                questCompleteWidget: {
+                    // The scroll writes the quest's name with a capital "The"
+                    title: `You have completed the Ernest The Chicken Quest!`,
+                    rewardText: ['300 coins'],
+                    itemId: gameId(FEATHER),
+                    modelZoom: 230,
+                },
                 giveRewards: ernestRewards,
             },
         }),

@@ -33,11 +33,12 @@ describe('TickQueue scenarios', () => {
                 }
             })();
 
+        // Each test starts the chop between ticks: its first swing comes three ticks after the coming tick
         it('should swing once every three ticks', async () => {
             const swings: number[] = [];
             chop(swings).catch(() => undefined);
 
-            await advance(9);
+            await advance(10);
 
             expect(swings).toEqual([0, 1, 2]);
         });
@@ -46,7 +47,7 @@ describe('TickQueue scenarios', () => {
             const swings: number[] = [];
             chop(swings).catch(() => undefined);
 
-            await advance(2);
+            await advance(3);
 
             expect(swings).toEqual([]);
         });
@@ -56,7 +57,7 @@ describe('TickQueue scenarios', () => {
                 const swings: number[] = [];
                 chop(swings).catch(() => undefined);
 
-                await advance(3);
+                await advance(4);
                 interrupted.next('movement');
                 await advance(6);
 

@@ -19,6 +19,8 @@ import { type PlayerTruth, playerTruth } from './truth';
 
 export interface SceneOptions {
     seed: number;
+    /** The clients' `dialogueKeys` setting; their default when left out. */
+    dialogueKeys?: boolean;
     /**
      * The hour of the game day the scene starts at, 0 to 24. Defaults to whatever the world's clock says.
      */
@@ -65,10 +67,15 @@ export interface SceneOptions {
      */
     clientRelease?: { id: number; downloadUrl?: string };
     /**
-     * Folders of data/config/npc-spawns the world leaves out: the 2004scape import's unless given (harness-world's
+     * Folders of data/config/npc-spawns the world leaves out: the world's spawn import's unless given (harness-world's
      * DEFAULT_LEFT_OUT_NPC_SPAWNS). [] spawns everything, as the server does.
      */
     leaveOutNpcSpawns?: string[];
+    /**
+     * Folders of data/config/item-spawns the world leaves out: the world's item import's unless given (harness-world's
+     * DEFAULT_LEFT_OUT_ITEM_SPAWNS). [] spawns everything, as the server does.
+     */
+    leaveOutItemSpawns?: string[];
     /**
      * A WAV file for the first player's client to play its music into: the client starts its real MIDI player on
      * Java's software synthesizer, headless, and records what it plays at the pace of the wall clock.
@@ -142,6 +149,7 @@ export class Scene {
         const harness = await bootHarnessWorld({
             seed: options.seed,
             leaveOutNpcSpawns: options.leaveOutNpcSpawns,
+            leaveOutItemSpawns: options.leaveOutItemSpawns,
             dataDir: options.dataDir,
             builtCacheDir: options.builtCacheDir,
             modsDir: options.modsDir,
@@ -293,6 +301,11 @@ export class Scene {
             throw new Error(`The harness player ${HARNESS_USERNAME} is not in the world.`);
         }
         player.logout();
+        await this.login(time);
+    }
+
+    /** Logs the first player in, once the server has them out: with the client that has been told so, or not yet. */
+    public async login(time: Lockstep): Promise<void> {
         await this.stepClientUntil(time, 0, status => status.gameStatus === LOGIN_SCREEN, 'returned to the login screen');
         await this.clientAt(0).call('login');
         await this.reachGame(time, 0);
@@ -311,6 +324,7 @@ export class Scene {
             music: musicRecording !== undefined,
             // RUNEJS_CLIENT_GPU=1 draws every scene's client with its GPU renderer, to compare it with the software one
             gpu: process.env.RUNEJS_CLIENT_GPU === '1',
+            dialogueKeys: this.options.dialogueKeys,
         });
         return ClientProcess.launch({
             configPath,
@@ -356,6 +370,15 @@ export class Scene {
 
     private serverPlayer(username: string = HARNESS_USERNAME): Player | null {
         return this.harness.world.findPlayer(username);
+    }
+
+    /** The second player's client is lost, `killed` or `frozen` (ClientProcess.lose), and the scene goes on without it. */
+    public loseSecondClient(time: Lockstep, how: 'killed' | 'frozen'): void {
+        if (!this.secondClient) {
+            throw new Error('This scene has no second client.');
+        }
+        this.secondClient.lose(how);
+        time.forget(this.secondClient);
     }
 
     private clientAt(index: number): ClientProcess {

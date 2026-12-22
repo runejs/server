@@ -11,6 +11,8 @@ export interface ClientConfig {
     music?: boolean;
     /** Whether the client draws its scene with its GPU renderer (macOS, a client that has one): software otherwise. */
     gpu?: boolean;
+    /** Whether space and digits answer dialogues (clients with `dialogueKeys`); the client's default when left out. */
+    dialogueKeys?: boolean;
 }
 
 /**
@@ -39,6 +41,7 @@ export const writeClientConfig = (dir: string, config: ClientConfig): string => 
         '  renderFlames: false',
         '  resizable: false',
         '  shiftClickModifier: true',
+        ...(config.dialogueKeys === undefined ? [] : [`  dialogueKeys: ${config.dialogueKeys}`]),
         `  soundMuted: ${config.music ? 'false' : 'true'}`,
         ...(config.gpu ? ['gpu:', '  enabled: true'] : []),
         'serverDisplayName: Harness',

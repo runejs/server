@@ -208,7 +208,7 @@
         }
     },
     "rs:gnomeball": {
-        "examine": "A ball from the game Gnomeball",
+        "examine": "A ball used in Gnomeball.",
         "tradable": true,
         "weight": 0.5,
         "metadata": {

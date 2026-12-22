@@ -623,7 +623,7 @@
         }
     },
     "rs:adamant_javelin": {
-        "examine": "An adamant tipped javelin.",
+        "examine": "An adamantite tipped javelin.",
         "tradable": true,
         "weight": 0,
         "equippable": true,
