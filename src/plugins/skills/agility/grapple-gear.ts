@@ -16,9 +16,11 @@ export interface GrappleLevels {
 }
 
 /**
- * Whether the player may grapple: a crossbow worn (OSRS takes any; 2009scape only some, and no 2006 text says), the
- * grapple in the ammo slot, and the shortcut's levels. Each refusal in OSRS's words, the levels in 2009scape's.
+ * Whether the player may grapple: a crossbow worn, the grapple in the ammo slot, and the shortcut's levels. Each refusal in
+ * OSRS's words, the levels in 2009scape's.
  */
+// UNVERIFIED (NS-54): that any crossbow will do is OSRS's; 2009scape takes only mithril, adamant, rune and Dorgeshuun. A
+// 2006 text or video would settle it.
 export const mayGrapple = async (player: Player, needs: GrappleLevels): Promise<boolean> => {
     const weapon = player.getEquippedItem('main_hand') ?? player.getEquippedItem('2h');
     const crossbow = !!weapon && (findItem(weapon.itemId)?.groups ?? []).includes('crossbow');
@@ -48,7 +50,9 @@ export const mayGrapple = async (player: Player, needs: GrappleLevels): Promise<
     return true;
 };
 
-/** One use in 25 breaks the grapple (Mod Ash, 15 Oct 2018); the RS Wiki of Nov 2006 says only "sometimes". */
+// UNVERIFIED (CW-5): one use in 25 is Mod Ash's, of 2018 ("I think" standard); the RS Wiki of Nov 2006 says only
+// "sometimes". That a shortcut of two shots rolls once, and that the walls roll at all, is our choice. A break recorded on
+// the raft, the volcano or a wall would settle those.
 const BREAKS_ONE_IN = 25;
 
 /** The grapple untied at the end of a shortcut: now and then it is broken. */
