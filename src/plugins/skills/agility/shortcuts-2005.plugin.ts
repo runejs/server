@@ -66,9 +66,9 @@ const jumpWay = (player: Player, object: { type: number; orientation: number }, 
     return player.position.equals(position) ? [ex, ey] : [-ex, -ey];
 };
 
-/**
- * The Fremennik strange floor's trap, 2009scape's: up to 6 hitpoints and its line (Mod Ash's rate, research NS-55).
- */
+/** The Fremennik strange floor's trap: how often it catches a jumper is the OSRS wiki's chart (research NS-52). */
+// UNVERIFIED (CW-56): its line and the 0 to 6 hitpoints are 2009scape's; the OSRS wiki says no more than "a few points of damage", and
+// none of the recorded jumps is caught. A recording or a video of one caught would settle both.
 const FLOOR_TRAP: [number, number] = [0, 6];
 
 /**

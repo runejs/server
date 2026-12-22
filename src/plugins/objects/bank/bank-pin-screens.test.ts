@@ -4,14 +4,17 @@ jest.mock('@engine/config/config-handler', () => ({
 
 import type { Player } from '@engine/world/actor/player/player';
 import { type BankPin, newBankPin, pinState, setPin } from './bank-pin';
-import { openPinSettings, settingsButton, tellOfPinAtLogin } from './bank-pin-screens';
+import { openBankPastPin, openPinSettings, settingsButton, tellOfPinAtLogin } from './bank-pin-screens';
 
 const DAY = 24 * 60 * 60 * 1000;
 const KEYPAD = 13;
 const SETTINGS = 14;
 const WELCOME = 378;
+const SET_PIN = 146;
 const DELETE_PIN = 149;
+const TITLE = 178;
 const YES = 241;
+const NO = 246;
 const CANCEL_PENDING = 151;
 
 /** A player who has just logged in, with what their screens are told. */
@@ -34,7 +37,8 @@ const loggedIn = (bankPin?: BankPin) => {
             moveWidgetChild: () => undefined,
         },
     } as unknown as Player;
-    return { player, said, screen: () => open, welcome: () => texts.get(`${WELCOME}:17`) };
+    const shows = (child: number) => texts.get(`${SETTINGS}:${child}`);
+    return { player, said, shows, screen: () => open, welcome: () => texts.get(`${WELCOME}:17`) };
 };
 const pinSetDaysAgo = (days: number): BankPin => {
     const pin = newBankPin();
@@ -65,6 +69,74 @@ describe("the bank PIN's settings", () => {
     });
 });
 
+describe('the bank, while a new PIN waits to start (on film, 9 August 2007)', () => {
+    const visit = (daysAgo: number | null) => {
+        const pin = daysAgo === null ? undefined : pinSetDaysAgo(daysAgo);
+        const visitor = loggedIn(pin);
+        const opened = jest.fn();
+        const openBank = () => openBankPastPin(visitor.player, opened);
+        openBank();
+        return { ...visitor, pin: pin!, opened, openBank };
+    };
+
+    it('asks first whether the player asked for it', () => {
+        const { shows, screen, opened, said } = visit(5);
+        expect(screen()).toBe(SETTINGS);
+        expect([TITLE, YES, NO].map(shows)).toEqual([
+            'A PIN will be set on your bank account in another 2 days.',
+            'Yes, I asked for this. I want this PIN.',
+            "No, I didn't ask for this. Cancel it.",
+        ]);
+        expect(opened).not.toHaveBeenCalled();
+        expect(said).toEqual([]);
+    });
+
+    it('opens on yes, with the line in the chat, and does not ask again before the next login', () => {
+        const { player, opened, openBank, said, pin } = visit(5);
+        settingsButton(player, YES);
+        expect(opened).toHaveBeenCalledTimes(1);
+        expect(said).toEqual(['Your PIN is still pending.']);
+        openBank();
+        expect(opened).toHaveBeenCalledTimes(2);
+        expect(said).toHaveLength(1);
+        expect(pinState(pin, Date.now())).toBe('pending');
+    });
+
+    it('cancels the PIN on no, and stays shut', () => {
+        const { player, opened, pin, screen } = visit(5);
+        settingsButton(player, NO);
+        expect(pinState(pin, Date.now())).toBe('none');
+        expect(opened).not.toHaveBeenCalled();
+        expect(screen()).toBe(SETTINGS);
+    });
+
+    it.each([
+        ['yes', YES],
+        ['no', NO],
+    ])('asks for the PIN itself when it starts before the answer, %s', (_, answer) => {
+        const { player, opened, pin, screen } = visit(5);
+        pin.startsAt = Date.now() - 1;
+        settingsButton(player, answer);
+        expect(screen()).toBe(KEYPAD);
+        expect(opened).not.toHaveBeenCalled();
+        expect(pinState(pin, Date.now())).toBe('set');
+    });
+
+    it('opens at once for a player with no PIN', () => {
+        expect(visit(null).opened).toHaveBeenCalledTimes(1);
+    });
+
+    it("gives the settings' own question its own words back", () => {
+        const { player, shows, pin } = visit(5);
+        settingsButton(player, NO);
+        expect(pin.hash).toBeUndefined();
+        settingsButton(player, SET_PIN);
+        expect(shows(TITLE)).toBe('Do you really wish to do that?');
+        expect(shows(YES)).toBe('Yes, I really want to do that.');
+        expect(shows(NO)).toBe('No, forget I asked.');
+    });
+});
+
 describe('the welcome screen', () => {
     it('is left as the login writes it for a player with no PIN', () => {
         const { player, said, welcome } = loggedIn();
@@ -77,12 +149,11 @@ describe('the welcome screen', () => {
     it('says that there is one, or when it starts', () => {
         const inUse = loggedIn(pinSetDaysAgo(8));
         tellOfPinAtLogin(inUse.player);
-        expect(inUse.welcome()).toContain('You have a Bank PIN.');
-        expect(inUse.said).toEqual([]);
+        expect(inUse.welcome()).toBe('\\nYou have a Bank PIN!');
 
         const waiting = loggedIn(pinSetDaysAgo(5));
         tellOfPinAtLogin(waiting.player);
         expect(waiting.welcome()).toContain('will start to work in 2 days.');
-        expect(waiting.said).toHaveLength(1);
+        expect([...inUse.said, ...waiting.said]).toEqual([]);
     });
 });

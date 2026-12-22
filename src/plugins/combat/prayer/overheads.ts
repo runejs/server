@@ -15,6 +15,9 @@ import { isPraying, takePrayerPoints } from './prayers';
  */
 export const REDEMPTION_GRAPHIC = 436;
 export const RETRIBUTION_GRAPHIC = 437;
+// UNVERIFIED (PY-2): the name is Jagex's; that it is heard as the graphic plays is read from the name. A recording of
+// Redemption healing would settle it
+export const REDEMPTION_SOUND = 'rs:sound/redemption_heal';
 const GRAPHIC_HEIGHT = 0;
 
 /**
@@ -50,6 +53,7 @@ export const redeem = (target: Actor): void => {
     }
     setHitpoints(target, Math.min(max, hitpoints + quarterOfPrayer(target)));
     target.playGraphics({ id: REDEMPTION_GRAPHIC, delay: 0, height: GRAPHIC_HEIGHT });
+    target.playSound(REDEMPTION_SOUND);
     takePrayerPoints(target, target.skills.prayer.level);
 };
 

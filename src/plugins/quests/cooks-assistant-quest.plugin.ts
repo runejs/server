@@ -1,10 +1,10 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import type { PlayerQuest, QuestJournalHandler } from '@engine/config/quest-config';
 import type { DialogueTree } from '@engine/world/actor/dialogue';
 import { Emote, dialogue, execute, goto } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Quest } from '@engine/world/actor/player/quest';
-import { gameId } from '@engine/config/item-keys';
 
 const journalHandler: QuestJournalHandler = {
     0: `I can start this quest by speaking to the <col=800000>Cook</col> in the
@@ -62,7 +62,12 @@ const journalHandler: QuestJournalHandler = {
         `<col=ff0000>QUEST COMPLETE!</col>`,
 };
 
-function dialogueIngredientQuestions(): Function {
+/** Where each ingredient is, as the OSRS wiki's transcript has it: he sees whether the player has a pot or a bucket. */
+function dialogueIngredientQuestions(player: Player): Function {
+    const pot = player.inventory.has(gameId('rs:pot')) ? `you've got one on you already.` : `there should be one on the table in here.`;
+    const bucket = player.inventory.has(gameId('rs:bucket'))
+        ? `I do see you've got a bucket with you already luckily!`
+        : `The general store just north of the castle will sell you one for a couple of coins.`;
     return (options, tag_INGREDIENT_QUESTIONS) => [
         `Where do I find some flour?`,
         [
@@ -72,18 +77,26 @@ function dialogueIngredientQuestions(): Function {
                 `There is a Mill fairly close, go North and then West. Mill Lane Mill ` +
                     `is just off the road to Draynor. I usually get my flour from there.`,
             ],
-            cook => [Emote.HAPPY, `Talk to Millie, she'll help, she's a lovely girl and a fine Miller.`],
+            cook => [
+                Emote.HAPPY,
+                `Talk to Millie, she'll help, she's a lovely girl and a fine Miller. ` +
+                    `Make sure you take a pot with you for the flour though, ${pot}`,
+            ],
             goto('tag_INGREDIENT_QUESTIONS'),
         ],
         `How about milk?`,
         [
             player => [Emote.GENERIC, `How about milk?`],
-            cook => [Emote.GENERIC, `There is a cattle field on the other side of the river, just across ` + `the road from Groats' Farm.`],
+            cook => [
+                Emote.GENERIC,
+                `There is a cattle field on the other side of the river, just across ` + `the road from the Groats' Farm.`,
+            ],
             cook => [
                 Emote.HAPPY,
-                `Talk to Gillie Groats, she look after the Dairy Cows - ` +
+                `Talk to Gillie Groats, she looks after the Dairy cows - ` +
                     `she'll tell you everything you need to know about milking cows!`,
             ],
+            cook => [Emote.GENERIC, `You'll need an empty bucket for the milk itself. ${bucket}`],
             goto('tag_INGREDIENT_QUESTIONS'),
         ],
         `And eggs? Where are they found?`,
@@ -179,7 +192,7 @@ const startQuestAction: npcInteractionActionHandler = details => {
                         `Oh thank you, thank you. I need milk, an egg and flour. I'd be very grateful ` + `if you can get them for me.`,
                     ],
                     player => [Emote.GENERIC, `So where do I find these ingredients then?`],
-                    dialogueIngredientQuestions(),
+                    dialogueIngredientQuestions(player),
                 ],
                 `I can't right now, maybe later.`,
                 [
@@ -191,7 +204,7 @@ const startQuestAction: npcInteractionActionHandler = details => {
     );
 };
 
-function youStillNeed(quest: PlayerQuest): DialogueTree {
+function youStillNeed(player: Player, quest: PlayerQuest): DialogueTree {
     return [
         text =>
             `You still need to get\n` +
@@ -200,7 +213,7 @@ function youStillNeed(quest: PlayerQuest): DialogueTree {
             `I'll get right on it.`,
             [player => [Emote.GENERIC, `I'll get right on it.`]],
             `Can you remind me how to find these things again?`,
-            [player => [Emote.GENERIC, `So where do I find these ingredients then?`], dialogueIngredientQuestions()],
+            [player => [Emote.GENERIC, `So where do I find these ingredients then?`], dialogueIngredientQuestions(player)],
         ],
     ];
 }
@@ -271,7 +284,7 @@ const handInIngredientsAction: npcInteractionActionHandler = async details => {
                 Emote.SAD,
                 `Please get the ingredients quickly. I'm running out of time! ` + `The Duke will throw me into the streets!`,
             ],
-            ...youStillNeed(quest),
+            ...youStillNeed(player, quest),
         ],
         (subtree, tag_SOME_INGREDIENTS) => [
             cook => [
@@ -279,7 +292,7 @@ const handInIngredientsAction: npcInteractionActionHandler = async details => {
                 `Thanks for the ingredients you have got so far, please get the rest quickly. ` +
                     `I'm running out of time! The Duke will throw me into the streets!`,
             ],
-            ...youStillNeed(quest),
+            ...youStillNeed(player, quest),
         ],
     );
 

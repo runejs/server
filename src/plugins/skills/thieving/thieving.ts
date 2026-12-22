@@ -7,7 +7,7 @@ import { blockAnimationFor } from '@plugins/combat/core/attack-styles';
 import { combatStateOf, inCombat } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { npcAttacksOf } from '@plugins/combat/core/npc-attacks';
-import { npcSoundsOf } from '@plugins/combat/core/sounds';
+import { npcDetailsOf } from '@plugins/combat/core/npc-details';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import * as data from '../../../../data/config/thieving.json';
 
@@ -109,6 +109,18 @@ export const holdStunned = (player: Player, ticks: number): void => {
 };
 
 /**
+ * human_unarmedpunch, which Lost City gives whoever has no attack animation of their own: the Master Farmers.
+ * UNVERIFIED (MR-23): the one recorded (OSRS #1098), in a land of later years, strikes with 428. A recording of Draynor's would settle it.
+ */
+const PUNCH = 422;
+
+/** The animation an NPC strikes with in a fight, as they strike a thief. */
+const swingOf = (npc: Npc): number => {
+    const inFight = npcDetailsOf(npc)?.combatAnimations?.attack;
+    return npcAttacksOf(npc)[0]?.animation ?? (Array.isArray(inFight) ? inFight[0] : inFight) ?? PUNCH;
+};
+
+/**
  * Caught: the NPC rounds on the thief, the birds go round, the hit lands and the player can do nothing for the
  * pocket's stun (2004Scape's fail_pick_pocket). Resolves when the hit has landed.
  */
@@ -128,15 +140,9 @@ export const stun = async (
     await wait(1);
     player.playGraphics(STUNNED_GRAPHIC);
     player.playAnimation(blockAnimationFor(player));
-    const attack = npcAttacksOf(npc)[0];
-    if (attack?.animation !== undefined) {
-        npc.playAnimation(attack.animation);
-    }
-    // The NPC's own attack sound with its swing, then the stun (Lost City's thieving.rs2)
-    const attackSound = npcSoundsOf(npc).attack ?? attack?.sound;
-    if (attackSound !== undefined) {
-        player.playSound(attackSound);
-    }
+    npc.playAnimation(swingOf(npc));
+    // The stun alone: in 229 recorded catches, by men, women, a guard and others (OSRS #1098, #1102, #1718, #3275), the NPC
+    // swings and is not heard. Lost City's thieving.rs2 plays its attack sound too
     player.playSound(ThievingSound.STUNNED);
     await wait(1);
     dealDamage(player, { damage: pocket.stunDamage });

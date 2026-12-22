@@ -260,6 +260,17 @@ export const STAIRCASES: Staircase[] = [
     // OSRS's landings (the Shortest Path data)
     { id: 7057, at: [3090, 3251, 0], to: [3093, 3251, 1], where: 'Draynor Village' },
     { id: 7056, at: [3091, 3251, 1], to: [3089, 3251, 0], where: 'Draynor Village' },
+    // Map squares 33_76 and 38_71 copy Draynor Village and the lighthouse: their landings are those, shifted across
+    { id: 7057, at: [2130, 4915, 0], to: [2133, 4915, 1], where: 'the copy of Draynor Village' },
+    { id: 7056, at: [2131, 4915, 1], to: [2129, 4915, 0], where: 'the copy of Draynor Village' },
+    { id: 4568, at: [2442, 4600, 0], to: [2441, 4601, 1], where: 'the copy of the lighthouse - level 0' },
+    { id: 4569, at: [2442, 4600, 1], to: [2441, 4601, 2], down: [2442, 4602, 0], where: 'the copy of the lighthouse - level 1' },
+    { id: 4570, at: [2442, 4601, 2], to: [2442, 4602, 1], where: 'the copy of the lighthouse - level 2' },
+    // Two houses in map square 44_79: no source names them; their stairs face as the Varrock Museum's and land as those do
+    { id: 1722, at: [2841, 5093, 0], to: [2841, 5096, 1], where: 'square 44_79, west - level 0' },
+    { id: 1723, at: [2841, 5094, 1], to: [2841, 5092, 0], where: 'square 44_79, west - level 1' },
+    { id: 1722, at: [2853, 5093, 0], to: [2853, 5096, 1], where: 'square 44_79, east - level 0' },
+    { id: 1723, at: [2853, 5094, 1], to: [2853, 5092, 0], where: 'square 44_79, east - level 1' },
     // UNVERIFIED (CW-31): the Black Knights' Fortress's spirals, beside the top as Port Sarim's of the same turn, and beside the
     // foot below it; neither OSRS's routes nor a recording has them. A recording of one climb would settle it
     { id: 17143, at: [3010, 3515, 0], to: [3012, 3515, 1], where: "Black Knights' Fortress - level 0" },

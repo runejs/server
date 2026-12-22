@@ -39,7 +39,7 @@ const settings = {
     messages: { first: 121, count: 12 },
     status: 174,
     delay: 176,
-    confirm: { layer: 236, yes: 241, no: 246 },
+    confirm: { layer: 236, title: 178, yes: 241, no: 246, close: 253 },
     setPin: 146,
     delayWithoutPin: 147,
     changePin: 148,
@@ -99,7 +99,22 @@ interface Entry {
 const entries = new WeakMap<Player, Entry>();
 /** The players who have entered their PIN: until they log out, as the player object lasts no longer. */
 const unlocked = new WeakSet<Player>();
-const confirming = new WeakMap<Player, () => void>();
+/** The question a player has before them, by what each answer does. */
+const confirming = new WeakMap<Player, { yes: () => void; no: () => void }>();
+/** The players who have said that the PIN on its way is theirs: until they log out. */
+const vouched = new WeakSet<Player>();
+
+interface Question {
+    title: string;
+    yes: string;
+    no: string;
+}
+/** The cache's own words. */
+const REALLY: Question = {
+    title: 'Do you really wish to do that?',
+    yes: 'Yes, I really want to do that.',
+    no: 'No, forget I asked.',
+};
 
 const pinOf = (player: Player): BankPin => (player.savedMetadata.bankPin ??= newBankPin());
 /** Without making a record for a player who has never looked at their PIN settings. */
@@ -182,7 +197,7 @@ export const withBankPin = (player: Player, then: () => void): void => {
             return;
         }
         unlocked.add(player);
-        // OSRS, recorded; the line of 2006 is not known
+        // On film: video Jfu4xYO4u9M, 10 January 2007, at 0:13, and nrwz7hOK8mI, 24 December 2006; OSRS the same, recorded
         player.sendMessage('You have correctly entered your PIN.');
         if (result === 'recovered') {
             drawSettings(player);
@@ -217,20 +232,78 @@ const drawSettings = (player: Player, message = REMINDER): void => {
     text(player, SETTINGS, settings.delay, `${pin.recoveryDays} days`);
     say(player, message);
     CHOICES.forEach(choice => show(player, SETTINGS, choice, CHOICES_IN[state].includes(choice)));
-    showConfirm(player, false);
+    showConfirm(player, null);
 };
 
-const showConfirm = (player: Player, shown: boolean): void => {
+const showConfirm = (player: Player, question: Question | null, cross = false): void => {
+    const shown = question !== null;
+    if (question) {
+        text(player, SETTINGS, settings.confirm.title, question.title);
+        text(player, SETTINGS, settings.confirm.yes, question.yes);
+        text(player, SETTINGS, settings.confirm.no, question.no);
+    }
     player.outgoingPackets.toggleWidgetVisibility(SETTINGS, settings.confirm.layer, !shown);
+    player.outgoingPackets.toggleWidgetVisibility(SETTINGS, settings.confirm.close, !cross);
     show(player, SETTINGS, settings.confirm.yes, shown);
     show(player, SETTINGS, settings.confirm.no, shown);
 };
 
 /** "Do you really wish to do that?", the screen's own question. UNVERIFIED (FD-5): which buttons ask it. */
 const confirm = (player: Player, then: () => void): void => {
-    confirming.set(player, then);
-    showConfirm(player, true);
+    confirming.set(player, { yes: then, no: () => drawSettings(player) });
+    showConfirm(player, REALLY);
 };
+
+const cancelPending = (player: Player): void => {
+    deletePin(pinOf(player));
+    // UNVERIFIED (FD-5)
+    drawSettings(player, ['Your new PIN has been', 'cancelled.']);
+};
+
+/**
+ * The bank, past its PIN. While a new one waits to start, the player is asked first whether they asked for it: the FAQ's
+ * "occasional reminder". The screen, its words, and that "Yes" opens the bank with the line in the chat are on film (video
+ * U_TRFGTfIY0, 9 August 2007, at 2:33); the line alone also on 29 May 2006 (QpWLeZnJpxE, at 2:50). By where things
+ * stand it is this interface's question with other words, which no interface has. Closing it opens nothing.
+ *
+ * UNVERIFIED (FD-5), as no film shows them: that it is asked once a login, and not of a player who set the PIN in this
+ * one; what "No" leads to, here the settings, the PIN cancelled; and how the title reads with one day left.
+ */
+export const openBankPastPin = (player: Player, open: () => void): void =>
+    withBankPin(player, () => {
+        if (stateOf(player) !== 'pending' || vouched.has(player)) {
+            open();
+            return;
+        }
+        // It may start to work while the question stands: then neither answer will do, and the PIN itself is asked for
+        const ifPending = (answer: () => void) => () => {
+            if (stateOf(player) === 'pending') {
+                answer();
+            } else {
+                openBankPastPin(player, open);
+            }
+        };
+        player.interfaceState.openWidget(SETTINGS, { slot: 'screen' });
+        // The settings lie under the question, where their buttons would still take a right click
+        CHOICES.forEach(choice => show(player, SETTINGS, choice, false));
+        confirming.set(player, {
+            yes: ifPending(() => {
+                vouched.add(player);
+                open();
+                player.sendMessage('Your PIN is still pending.');
+            }),
+            no: ifPending(() => cancelPending(player)),
+        });
+        showConfirm(
+            player,
+            {
+                title: `A PIN will be set on your bank account in another ${plural(daysUntil(pinOf(player).startsAt!, Date.now()), 'day')}.`,
+                yes: 'Yes, I asked for this. I want this PIN.',
+                no: "No, I didn't ask for this. Cancel it.",
+            },
+            true,
+        );
+    });
 
 export const openPinSettings = (player: Player): void => withBankPin(player, () => drawSettings(player));
 
@@ -244,6 +317,7 @@ const askForNewPin = (player: Player): void =>
             }
             setPin(pinOf(player), first, Date.now());
             unlocked.add(player);
+            vouched.add(player);
             drawSettings(
                 player,
                 stateOf(player) === 'pending'
@@ -262,9 +336,10 @@ export const settingsButton = (player: Player, button: number): void => {
     if (confirmed) {
         if (button === settings.confirm.yes) {
             confirming.delete(player);
-            confirmed();
+            confirmed.yes();
         } else if (button === settings.confirm.no) {
-            drawSettings(player);
+            confirming.delete(player);
+            confirmed.no();
         }
         return;
     }
@@ -291,9 +366,7 @@ export const settingsButton = (player: Player, button: number): void => {
             });
             break;
         case settings.cancelPending:
-            deletePin(pin);
-            // UNVERIFIED (FD-5)
-            drawSettings(player, ['Your new PIN has been', 'cancelled.']);
+            cancelPending(player);
             break;
         case settings.delayWithoutPin:
         case settings.delayWithPin:
@@ -343,9 +416,9 @@ export const keypadButton = (player: Player, button: number): void => {
 const WELCOME_PIN = 17;
 
 /**
- * At login: the welcome screen's words on the PIN, and the FAQ's "During the 7 days before the PIN becomes active,
- * you'll see the occasional reminder that it's coming". UNVERIFIED (FD-5): the words of both, and that login is where
- * the reminder is given; Lost City has only the welcome screen's line for no PIN.
+ * At login: the welcome screen's words on the PIN; Lost City has only the line for none. "You have a Bank PIN!", alone,
+ * is on film (video VGbhiC1P1ZI, 15 December 2007, at 0:14). UNVERIFIED (FD-5): that it read so in 2006, as that film has a
+ * chatbox later than our cache's; and the words while the PIN waits to start.
  */
 export const tellOfPinAtLogin = (player: Player): void => {
     const state = stateOf(player);
@@ -353,7 +426,7 @@ export const tellOfPinAtLogin = (player: Player): void => {
         return;
     }
     if (state !== 'pending') {
-        text(player, widgets.welcomeScreen, WELCOME_PIN, '\\nYou have a Bank PIN.\\nPlease visit a bank if you would like to change it.');
+        text(player, widgets.welcomeScreen, WELCOME_PIN, '\\nYou have a Bank PIN!');
         return;
     }
     const wait = plural(daysUntil(pinOf(player).startsAt!, Date.now()), 'day');
@@ -363,5 +436,4 @@ export const tellOfPinAtLogin = (player: Player): void => {
         WELCOME_PIN,
         `\\nYour new Bank PIN will start to work in ${wait}.\\nPlease visit a bank if you would like to cancel it.`,
     );
-    player.sendMessage(`Your new bank PIN will start to work in ${wait}. A banker can cancel it for you.`);
 };
