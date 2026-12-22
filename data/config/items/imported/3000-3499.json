@@ -2847,6 +2847,14 @@
         }
     },
     "rs:karambwanji": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 3
+                }
+            }
+        },
         "cache": {
             "name": "Karambwanji",
             "value": 10,
@@ -3029,6 +3037,14 @@
         }
     },
     "rs:sliced_banana": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 2
+                }
+            }
+        },
         "cache": {
             "name": "Sliced banana",
             "value": 2,
@@ -4009,6 +4025,14 @@
         }
     },
     "rs:cooked_rabbit": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 5
+                }
+            }
+        },
         "cache": {
             "name": "Cooked rabbit",
             "value": 4,
@@ -6355,6 +6379,14 @@
         }
     },
     "rs:fat_snail_meat": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": [7, 9]
+                }
+            }
+        },
         "cache": {
             "name": "Fat snail meat",
             "value": 30,
@@ -6451,6 +6483,14 @@
         }
     },
     "rs:cooked_slimy_eel": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": [6, 10]
+                }
+            }
+        },
         "cache": {
             "name": "Cooked slimy eel",
             "members": true,
