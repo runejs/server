@@ -53,6 +53,12 @@ export const combatStateOf = (actor: Actor): CombatState => {
 
 export const isDying = (actor: Actor): boolean => actor.metadata.combat?.dying === true;
 
+/**
+ * The flinch: how long after the hit that starts a fight whoever was struck swings back, half its attack rate rounded up
+ * (the OSRS wiki's Auto Retaliate and Attack speed; Lost City 377 rounds down).
+ */
+export const flinchTicks = (speed: number): number => Math.ceil(speed / 2);
+
 export const inCombat = (actor: Actor): boolean => actor.tickQueue.currentTick - combatStateOf(actor).lastCombatTick < IN_COMBAT_TICKS;
 
 const combatListeners: ((actor: Actor, entering: boolean) => void)[] = [];

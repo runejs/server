@@ -6,7 +6,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { attackRefused } from './core/attack-rules';
 import { isAutocasting } from './core/autocast';
 import { startCombat } from './core/combat-loop';
-import { combatStateOf, isDying } from './core/combat-state';
+import { combatStateOf, flinchTicks, isDying } from './core/combat-state';
 import { canAttackPlayer, pvpStrategy } from './core/pvp';
 import { restoreSkull } from './core/skull';
 
@@ -36,7 +36,7 @@ const retaliate: combatHitActionHandler = ({ source, target }) => {
     const now = player.tickQueue.currentTick;
     const strategy = pvpStrategy(player, attacker);
     if (now >= state.nextAttackTick) {
-        state.nextAttackTick = now + Math.floor(strategy.speed(player) / 2);
+        state.nextAttackTick = now + flinchTicks(strategy.speed(player));
     }
     startCombat(player, attacker, strategy);
 };

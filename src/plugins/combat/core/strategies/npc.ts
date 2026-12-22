@@ -8,7 +8,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import { isPlayer } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
 import { inMultiwayArea } from '../areas';
-import { IN_COMBAT_TICKS, combatStateOf, isDying, underAttackBy } from '../combat-state';
+import { IN_COMBAT_TICKS, combatStateOf, flinchTicks, isDying, underAttackBy } from '../combat-state';
 import { BREATH_BACKS_OFF, BREATH_CLOSES_IN, breathe, breatheFromAfar, breathesThisTurn } from '../dragonfire';
 import { applySpellEffects, drainStat, isDrained } from '../effects';
 import { queueHit, showBlock } from '../hits';
@@ -53,7 +53,7 @@ const SPENT_AMMUNITION_TICKS = 200;
 /**
  * The retaliation flinch: an NPC that is hit while idle swings back after half its attack rate.
  */
-export const retaliationDelay = (npc: Npc): number => Math.floor((npcDetailsOf(npc)?.offensiveStats?.speed || DEFAULT_NPC_SPEED) / 2);
+export const retaliationDelay = (npc: Npc): number => flinchTicks(npcDetailsOf(npc)?.offensiveStats?.speed || DEFAULT_NPC_SPEED);
 
 /**
  * The graphic over the NPC as it attacks, at its profile's height and delay: once a turn, however many its attack
