@@ -163,6 +163,8 @@ interface CapturedAttack {
     impact_height?: number;
     // The sound the target hears as this attack is made, over the NPC's own attack sound (the abyssal guardian's ranged)
     sound?: number;
+    // How far around the NPC everyone hears the attack, where that is recorded, in place of the target alone
+    sound_radius?: number;
 }
 
 interface CapturedNpc {
@@ -349,6 +351,8 @@ const CAPTURED: Record<string, CapturedNpc> = {
                 attack_type: 'ranged',
                 animation: 2075,
                 attack_range: 8,
+                // Recorded, 271 shots of 271: heard five tiles around him
+                sound_radius: 5,
                 projectile: {
                     travel: 27,
                     profile: { start_height: 39, end_height: 37, delay: 41, slope: 5, length: 5, offset: 11, step: 5 },
