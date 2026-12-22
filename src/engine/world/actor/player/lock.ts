@@ -17,7 +17,10 @@ export interface HoldOptions {
     bounds?: Area;
     /** What the player is told when they try to leave or log out. */
     message?: string;
-    /** Whether a blow already on its way to the player, a missile in the air, comes to nothing while the hold is up. */
+    /**
+     * Whether a blow already on its way to the player, a missile in the air, comes to nothing while the hold is up. A
+     * spell's drain or freeze is applied as it is cast, not as it lands, so this does not stop it.
+     */
     unhurt?: boolean;
 }
 
