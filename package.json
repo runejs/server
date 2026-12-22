@@ -39,6 +39,7 @@
         "npcs:drops-2004scape": "node dist/tools/npc-drops-2004scape.js",
         "npcs:drops-osrs": "node dist/tools/npc-drops-osrs.js",
         "npcs:slayer-levels": "node dist/tools/slayer-levels.js",
+        "clicks:dead": "node dist/tools/dead-clicks/cli.js",
         "npcs:spawns-2004scape": "node dist/tools/world-spawns/cli.js",
         "cam-bridge": "node dist/tools/cam-bridge/cli.js",
         "mods:import": "node dist/tools/mods-import/cli.js",
