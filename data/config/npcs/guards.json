@@ -578,7 +578,14 @@
                     "attack": 99,
                     "defend": 100,
                     "death": 102
-                }
+                },
+                "respawn_time": 100,
+                "skills": { "hitpoints": 16, "attack": 8, "strength": 6, "defence": 9 },
+                "offensive_stats": { "speed": 4, "attack": 5, "strength": 7 },
+                "defensive_stats": { "stab": 3, "slash": 4, "crush": 4, "magic": 2, "ranged": 3 },
+                "combat": { "sounds": { "attack": 2497, "defend": 516, "death": 512 } },
+                "drop_table": [{ "itemKey": "rs:bones", "frequency": "always", "amount": 1 }],
+                "drop_source": "OSRS wiki \"Guard (dwarf)\": bones and nothing else"
             },
             {
                 "suffix": 4,

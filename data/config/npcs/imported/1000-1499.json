@@ -2679,7 +2679,8 @@
             },
             "options": ["Talk-to", "Attack", "Pickpocket", null, null],
             "colours": [[8741, 59437], [25238, 7331]]
-        }
+        },
+        "extends": "rs:citizen"
     },
     "rs:penda": {
         "cache": {

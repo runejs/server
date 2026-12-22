@@ -24313,7 +24313,8 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[10295, 32840], [10291, 32848], [10287, 32840], [10283, 32844], [10279, 32836], [10275, 32832]]
-        }
+        },
+        "extends": "rs:giant_rat_l3"
     },
     "rs:jail_guard": {
         "cache": {

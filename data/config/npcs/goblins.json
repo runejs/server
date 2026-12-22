@@ -43,6 +43,85 @@
                     "amount": 1
                 }
             ]
+        },
+        "rs:goblin_base_l5": {
+            "extends": "rs:goblin_base_l2",
+            "skills": {
+                "hitpoints": 12,
+                "attack": 3,
+                "strength": 1,
+                "defence": 4
+            },
+            "offensive_stats": {
+                "speed": 6,
+                "attack": 12,
+                "strength": 12
+            },
+            "defensive_stats": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "combat": {
+                "attack_type": "stab"
+            },
+            "animations": {
+                "attack": 310
+            }
+        },
+        "rs:goblin_base_l13": {
+            "extends": "rs:goblin_base_l2",
+            "skills": {
+                "hitpoints": 16,
+                "attack": 12,
+                "strength": 13,
+                "defence": 7
+            },
+            "offensive_stats": {
+                "speed": 4,
+                "attack": 0,
+                "strength": 0
+            },
+            "defensive_stats": {
+                "stab": 4,
+                "slash": 6,
+                "crush": 8,
+                "magic": 4,
+                "ranged": 4
+            },
+            "animations": {
+                "attack": 309
+            }
+        },
+        "rs:goblin_base_guard": {
+            "extends": "rs:goblin_base_l2",
+            "respawn_time": 250,
+            "skills": {
+                "hitpoints": 43,
+                "attack": 32,
+                "strength": 37,
+                "defence": 37
+            },
+            "offensive_stats": {
+                "speed": 4,
+                "attack": 8,
+                "strength": 5
+            },
+            "defensive_stats": {
+                "stab": 4,
+                "slash": 6,
+                "crush": 6,
+                "magic": 0,
+                "ranged": 0
+            },
+            "combat": {
+                "attack_type": "stab"
+            },
+            "animations": {
+                "attack": 310
+            }
         }
     },
     "rs:goblin": {
@@ -167,7 +246,7 @@
         "drop_source": "2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
     },
     "rs:goblin_with_spear": {
-        "extends": "rs:goblin_base_l2",
+        "extends": "rs:goblin_base_l5",
         "metadata": {
             "level": 5
         },
@@ -289,7 +368,7 @@
         "drop_source": "2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_armed] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
     },
     "rs:goblin_with_helmet": {
-        "extends": "rs:goblin_base_l2",
+        "extends": "rs:goblin_base_l13",
         "metadata": {
             "level": 13
         },
@@ -411,7 +490,7 @@
         "drop_source": "2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_helmet] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
     },
     "rs:goblin_green_with_sprear": {
-        "extends": "rs:goblin_base_l2",
+        "extends": "rs:goblin_base_l5",
         "metadata": {
             "level": 5
         },
@@ -557,7 +636,7 @@
         "drop_source": "2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
     },
     "rs:goblin_red_with_sprear": {
-        "extends": "rs:goblin_base_l2",
+        "extends": "rs:goblin_base_l5",
         "metadata": {
             "level": 5
         },
@@ -703,7 +782,7 @@
         "drop_source": "2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_redarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
     },
     "rs:goblin_red_with_shield": {
-        "extends": "rs:goblin_base_l2",
+        "extends": "rs:goblin_base_l5",
         "metadata": {
             "level": 5
         },
@@ -723,7 +802,7 @@
         }
     },
     "rs:goblin_green_with_shield": {
-        "extends": "rs:goblin_base_l2",
+        "extends": "rs:goblin_base_l5",
         "metadata": {
             "level": 5
         },
@@ -743,7 +822,7 @@
         }
     },
     "rs:goblin_guard": {
-        "extends": "rs:goblin_base_l2",
+        "extends": "rs:goblin_base_guard",
         "metadata": {
             "level": 42
         },
