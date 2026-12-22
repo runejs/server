@@ -37,10 +37,12 @@ import { DEMON_SLAYER, INCANTATION_WORDS, ensureIncantation, incantationOf } fro
  *
  * The summoning plays once: a player who leaves, or dies, comes back to the broken table and the wizards still alive (stages.ts).
  *
- * UNVERIFIED (DS-3): how they come back. That it plays once and the dead stay dead are the game's own two varbits and the OSRS
- * wiki's; nobody has recorded a second walk in. Ours: Delrith whole again, each wizard left where he stood
- * and the first, if he lives, setting on the player; which wizards died is remembered, where the game has only their number. A
- * recording or a 2006-07 video of a player returning would settle it.
+ * They find Delrith whole again beside it, to be attacked at once (film dNKWBS7xVls of 12 April 2007, 1:14).
+ *
+ * UNVERIFIED (DS-3): that it plays once and the dead stay dead are the game's own two varbits and the OSRS wiki's; the film is
+ * cut before the player walks in. Ours: each wizard left where he stood and the first, if he lives, setting on the player at
+ * once; which wizards died is remembered, where the game has only their number. A recording or a 2006-07 video of the walk
+ * back in would settle it.
  */
 export const CIRCLE = { x: 3227, y: 3369 };
 // The stone table: whole (17454 qip_ds_stone_table), exploding (17436), Delrith rising from it (17437), broken (17438)
