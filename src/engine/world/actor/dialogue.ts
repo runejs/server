@@ -32,6 +32,8 @@ export enum Emote {
     SINGLE_WORD = 'SINGLE_WORD',
     EVIL_STARE = 'EVIL_STARE',
     LAUGH_EVIL = 'LAUGH_EVIL',
+    /** A head shown still: for a speaker whose head animation in 2006 no source gives. */
+    NONE = 'NONE',
 }
 
 // A big thanks to Dust R I P for all these emotes!
@@ -92,6 +94,7 @@ enum EmoteAnimation {
     LAUGH_3LINE = 607,
     LAUGH_4LINE = 608,
     LAUGH_EVIL = 609,
+    NONE = -1,
     SAD_1LINE = 610,
     SAD_2LINE = 611,
     SAD_3LINE = 612,
@@ -106,7 +109,7 @@ enum EmoteAnimation {
     EASTER_BUNNY_4LINE = 1827,
 }
 
-const nonLineEmotes = [Emote.BLANK_STARE, Emote.SINGLE_WORD, Emote.EVIL_STARE, Emote.LAUGH_EVIL];
+const nonLineEmotes = [Emote.BLANK_STARE, Emote.SINGLE_WORD, Emote.EVIL_STARE, Emote.LAUGH_EVIL, Emote.NONE];
 const playerWidgetIds = [64, 65, 66, 67];
 const npcWidgetIds = [241, 242, 243, 244];
 const optionWidgetIds = [228, 230, 232, 234, 235];
@@ -266,7 +269,22 @@ interface TitledTextDialogueAction extends DialogueAction {
 
 interface OptionsDialogueAction extends DialogueAction {
     options: { [key: string]: ParsedDialogueTree };
+    /** The menu's own title (RuneScript's p_choice…_header); the interface's "Select an Option" otherwise. */
+    title?: string;
 }
+
+/** The options interfaces' own title, which a titled menu replaces. */
+const UNTITLED_OPTIONS = 'Select an Option';
+
+/** An options menu with its own title: `options => titled('Do you want to take a banana?', ['Yes.', [...], 'No.', [...]])`. */
+export class TitledOptions {
+    constructor(
+        public readonly title: string,
+        public readonly choices: unknown[],
+    ) {}
+}
+
+export const titled = (title: string, choices: unknown[]): TitledOptions => new TitledOptions(title, choices);
 
 interface SubDialogueTreeAction extends DialogueAction {
     subTree: DialogueTree;
@@ -340,12 +358,18 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
             }
 
             if (isOptions) {
+                let title: string | undefined;
+                if (result instanceof TitledOptions) {
+                    title = result.title;
+                    result = result.choices;
+                }
                 const options = (result as any[]).filter((option, index) => index % 2 === 0);
                 const trees = (result as any[]).filter((option, index) => index % 2 !== 0);
                 const optionsDialogueAction: OptionsDialogueAction = {
                     options: {},
                     tag: tag || '',
                     type: 'OPTIONS',
+                    title,
                 };
 
                 if (!tag) {
@@ -515,6 +539,8 @@ async function runDialogueAction(
 
             widgetId = optionWidgetIds[options.length - 2];
 
+            // Sent every time: the client keeps a changed title for the next menu on the same interface
+            player.outgoingPackets.updateWidgetString(widgetId, 0, optionsAction.title ?? UNTITLED_OPTIONS);
             for (let i = 0; i < options.length; i++) {
                 player.outgoingPackets.updateWidgetString(widgetId, 1 + i, options[i]);
             }

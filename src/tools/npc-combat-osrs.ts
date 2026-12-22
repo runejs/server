@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from 'fs';
 import { join, relative } from 'path';
+import combatSpells from '../../data/config/combat-spells.json';
 import { type Definition, read2004scapeNpcs, readPack, walk } from './npc-combat-import';
 import { OSRS_NAMES } from './slayer-levels';
 
@@ -235,6 +236,12 @@ const GNOME_ARROW = {
 } as const;
 const GNOME_SOUNDS = { attack: 2693, defend: 455, death: 454 };
 
+/** Whether a spell lowers a stat and does no damage (a curse in combat-spells.json: a drain, no max hit). */
+const curseSpell = (key: string | undefined): boolean => {
+    const spell = key ? combatSpells.spells.find(each => each.key === key) : undefined;
+    return spell !== undefined && 'drain' in spell && !('maxHit' in spell) && !('maxHitFromLevel' in spell);
+};
+
 const CAPTURED: Record<string, CapturedNpc> = {
     // cap3276: fireballs 448 three ticks after 2656 (the 90 cycles of that wait are the delay), 2+8 per tile; launch
     // 447 on Jad; 157 on the player. The rock (2652): 451 on the player three ticks after, the hit five (34 of 34);
@@ -342,6 +349,8 @@ const CAPTURED: Record<string, CapturedNpc> = {
             },
         ],
         defend: 424,
+        // His shot's sound is the crossbow's, 2695 (recorded, plans/server/review/combat-npcs.md NF-BB-5)
+        sounds: { attack: 2695 },
     },
     // cap3279, 1461, 1463, 801: launch 275 at its feet, rock 276 flat (slope 8, offset 128), 46+1 per tile
     'thrower troll': {
@@ -615,11 +624,26 @@ const CAPTURED: Record<string, CapturedNpc> = {
     // Research's SLAYER-2006.md: the wall beast once out of its hole (1827), its claw 1802, defend 1803, death 1804, the
     // swipe 897; the hole and its grab (1806 start, 1805 foiled by the spiny helmet, 1800/1801 appear and go) are
     // wall-beast.plugin.ts's. The wiki gives it melee only, and no NPC has its look to borrow
-    'wall beast': { attacks: [melee('crush', 1802)], defend: 1803, death: 1804, sounds: { attack: 897 }, always: true },
+    // Its sounds: wall_beast_attack, _hit, _death (Jagex's names; plans/server/review/combat-npcs.md NF-WB-8); the swipe
+    // (897) is the grab's, wall-beast.plugin.ts's
+    'wall beast': {
+        attacks: [melee('crush', 1802)],
+        defend: 1803,
+        death: 1804,
+        sounds: { attack: 893, defend: 896, death: 894 },
+        always: true,
+    },
     // The Barrows tunnels' bloodworm (2031, OSRS 1678): its sequences by their Jagex names, the same ids as ours (stand
     // 2071 bloodworm_ready, walk 2069), attack 2070, block 2072, death 2073, all on its own skeleton. The wiki gives a
-    // stab only; no sound has its name, so it has none. 2004scape predates Barrows
-    bloodworm: { attacks: [melee('stab', 2070)], defend: 2072, death: 2073, always: true },
+    // stab only. Its sounds are named leech_* (recorded). 2004scape predates Barrows
+    bloodworm: {
+        attacks: [melee('stab', 2070)],
+        defend: 2072,
+        death: 2073,
+        // leech_suck in its attack tick (recorded, cap #3276), leech_hit, leech_death (plans/server/review/combat-npcs.md NF-BW-5)
+        sounds: { attack: 604, defend: 603, death: 602 },
+        always: true,
+    },
     // Section 5: drafts from Jagex data, no recording existing. Sequence and spot anim ids are Jagex's names'
     // (gamevals 2327) where our cache has the same id and the animation fits our model; styles, max hits and speeds are
     // the wiki's. GUESS marks what is borrowed. Thrown flights use the thrown-weapon profile (a guess: no projectile
@@ -651,11 +675,30 @@ const CAPTURED: Record<string, CapturedNpc> = {
         death: 313,
         sounds: { attack: 470 },
     },
+    // Two of the four slayer families LC 377 lacks (research's SLAYER-FAMILIES.md, Jagex's names; the wiki's stats). The
+    // cave slime's sounds are a needs-source row (none named), so it has none
+    'cave slime': { attacks: [melee('stab', 1789)], defend: 1791, death: 1792, always: true },
+    'harpie bug swarm': {
+        attacks: [melee('crush', 3110)],
+        defend: 3109,
+        death: 3111,
+        sounds: { attack: 2743, defend: 2745, death: 2744 },
+        always: true,
+    },
+    // The cave bug (the level-6 one; the others came in March 2007): its sequences and sounds by Jagex's names
+    // (plans/server/review/combat-slayer-monsters.md SM-BUG-2/3), the wiki's stats (HP 5; LC's 6 is wrong)
+    'cave bug': {
+        attacks: [melee('stab', 1777)],
+        defend: 1775,
+        death: 1778,
+        sounds: { attack: 1577, defend: 1580, death: 1578 },
+        always: true,
+    },
     // Slayer families LC 377 skill_slayer (#148) configures whole (slayer_monsters.npc; the abyssal ones
     // areas/area_abyss/configs/abyss.npc): their attack, defend and death sequences and sounds, each the same id in our
     // cache under the same Jagex name; the wiki's styles, max hits and stats. Their extras (the abyssal demon's
-    // teleports, the nechryael's death spawn, salt and icy water) are slayer.plugin.ts's. The cave crawler's poison is
-    // left out: LC's severity gives a first poison hit of 8 against OSRS's 3
+    // teleports, the nechryael's death spawn, salt and icy water) are slayer.plugin.ts's. The cave crawler poisons, its
+    // first poison hit 8 (the OSRS wiki's "Yes (8)", LC's severity 36), set in its config
     'abyssal demon': {
         attacks: [melee('stab', 1537)],
         defend: 2309,
@@ -811,13 +854,26 @@ const CAPTURED: Record<string, CapturedNpc> = {
         defend: 425,
         death: 836,
     },
-    // Mostly the headbutt, sometimes spores (GUESS: three to one, from the wiki's "occasionally"). GUESS: the spores
-    // (576) are a graphic on the target, as the player's fungicide spray's model is, not a projectile. Its emerging from
-    // the fungus (3330 with 577/578) is not written; both sizes take the adult's sounds
+    // Mostly the headbutt, sometimes spores (GUESS: three to one, from the wiki's "occasionally"; a needs-source row).
+    // The spores fly (576, recorded r227 #86: 92 -> 124 in OSRS units so 23 -> 31, start 14, end 24 next to the target,
+    // angle 0, progress 64) with zygo_spore_cast_and_fire (1965), set in the configs. Its emerging from
+    // the fungus (3330 with 577/578) is not written. The adolescent (3346) has sounds of its own, 1960/1962/1961, set in
+    // its config (this table is by name, and both sizes share it)
     zygomite: {
         attacks: [
             melee('magic', 3326, 3),
-            { style: 'magic', attack_type: 'magic', animation: 3326, attack_range: 1, weight: 1, impact: 576, max_from: 'ranged' },
+            {
+                style: 'magic',
+                attack_type: 'magic',
+                animation: 3326,
+                attack_range: 1,
+                weight: 1,
+                projectile: {
+                    travel: 576,
+                    profile: { start_height: 23, end_height: 31, delay: 14, slope: 0, length: 10, offset: 64, step: 0 },
+                },
+                max_from: 'ranged',
+            },
         ],
         defend: 3325,
         death: 3327,
@@ -950,6 +1006,7 @@ const CAPTURED: Record<string, CapturedNpc> = {
         ],
         defend: 1555,
         death: 1558,
+        sounds: { attack: 414, defend: 416, death: 415 },
     },
     'skeletal wyvern': {
         attacks: [
@@ -991,8 +1048,9 @@ const CAPTURED: Record<string, CapturedNpc> = {
     // r227, cap3275 and earlier: the slayer monsters' magical melee, their recorded blows, blocks and deaths
     'cave horror': { attacks: [melee('magic', 4234), melee('magic', 4235)], defend: 4232, death: 4233 },
     banshee: { attacks: [melee('magic', 1523)], defend: 1525, death: 1524 },
-    pyrefiend: { attacks: [melee('magic', 1582)], defend: 1581, death: 1580 },
-    bloodveld: { attacks: [melee('magic', 1552)], defend: 1550, death: 1553 },
+    // Sounds by Jagex's names, our ids by their bytes (sound-names.json); the review's SM-PYRE-2, SM-BLV-2
+    pyrefiend: { attacks: [melee('magic', 1582)], defend: 1581, death: 1580, sounds: { attack: 696, defend: 698, death: 697 } },
+    bloodveld: { attacks: [melee('magic', 1552)], defend: 1550, death: 1553, sounds: { attack: 312, defend: 314, death: 313 } },
     // cap3275: Water Strike and Confuse, the book's own spells. OSRS casts them with later "walkmerge" sequences that
     // are not in 435; ours are the strike and confuse casts (711, 716), an inference from Jagex's names
     'dark wizard': {
@@ -1278,7 +1336,8 @@ export const importOsrsCombat = (
                         ...attack,
                         max_from: undefined,
                         weight: weight ?? 1,
-                        max_hit: maxHitFor(row, attack.max_from ?? style),
+                        // A curse does no damage: its spell lowers a stat, and a max hit would roll hidden damage
+                        max_hit: curseSpell(attack.spell) ? undefined : maxHitFor(row, attack.max_from ?? style),
                     }),
                 ),
                 aggressive: aggressive ? true : undefined,

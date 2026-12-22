@@ -52,10 +52,12 @@ const splatType = (kind: CombatHit['kind']): DamageType => {
  * projectile lands (measured in the client). Strong here would also clear the player's weak tasks, which our skilling
  * loops are (woodcutting, mining, cooking and the rest), so every hit would stop them; and it would hold the damage
  * through a delay, which no recording shows. Content that a hit should break listens for `combat_hit` (the home
- * teleport). A ring of recoil's return blow is normal, as in OSRS: it waits for the modal rather than closing it.
+ * teleport). A ring of recoil's return blow is a hit like any other: the recordings show every hit that lands closing
+ * the player's open interface (85 of 85, plans/server/review/combat-hits.md UA-1). That ours closes it at the attack
+ * rather than the landing is that review's medium, still open.
  */
 export const queueHit = (target: Actor, hit: PendingHit): void => {
-    target.tickQueue.requestTicks({ ticks: Math.max(0, hit.delay), type: hit.recoil ? QueueType.NORMAL : QueueType.SOFT }).then(
+    target.tickQueue.requestTicks({ ticks: Math.max(0, hit.delay), type: QueueType.SOFT }).then(
         () => land(target, hit).catch(error => logger.error('Error landing a hit', error)),
         () => undefined,
     );
