@@ -193,7 +193,8 @@ const open = (first: Player, second: Player): void => {
 /** "Trade with" another player, or accepting their request from the chatbox: the same packet. */
 export const requestTrade = (player: Player, other: Player): void => {
     if (busy(other)) {
-        player.sendMessage(`${displayName(other)} is busy at the moment.`);
+        // On film: video 6ot_WXoGYl8, 5 November 2006, at 2:43; Lost City and OSRS name the other player
+        player.sendMessage('Other player is busy at the moment.');
         return;
     }
     player.sendMessage('Sending trade offer...');

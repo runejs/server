@@ -7,12 +7,12 @@ const WARNING = 'Trading in the Wilderness is dangerous - you might get killed!'
 const LUMBRIDGE = new Position(3222, 3218, 0);
 const WILDERNESS = new Position(3090, 3540, 0);
 
-const traderAt = (position: Position) => {
+const traderAt = (position: Position, { busy = false } = {}) => {
     const said: string[] = [];
     const player = {
         username: 'trader',
         position,
-        interfaceState: { hasModalOpen: () => false },
+        interfaceState: { hasModalOpen: () => busy },
         lock: { has: () => false },
         sendMessage: (text: string) => said.push(text),
     } as unknown as Player;
@@ -30,4 +30,10 @@ describe('asking for a trade warns of the Wilderness (video vS_kBeGudFY, 9 May 2
         requestTrade(asking.player, traderAt(otherAt).player);
         expect(asking.said).toEqual(lines);
     });
+});
+
+it('says the other player is busy, without a name (video 6ot_WXoGYl8, 5 November 2006)', () => {
+    const asking = traderAt(LUMBRIDGE);
+    requestTrade(asking.player, traderAt(LUMBRIDGE, { busy: true }).player);
+    expect(asking.said).toEqual(['Other player is busy at the moment.']);
 });
