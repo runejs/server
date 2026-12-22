@@ -69,7 +69,8 @@ Interfaces are read from the client's widget model laid out the way its own hit-
 dialogue, a quest journal or a side tab is read the way it is shown. A widget is clicked as `widget:<id>`, an
 inventory slot as `item:<slot>` while the inventory tab is open, and a side tab is opened by clicking its button
 with `openTab(tab)`. `click` without an option takes the entity's first, as a left click does, which is how a
-"Click here to continue" line and a dialogue option are chosen.
+"Click here to continue" line and a dialogue option are chosen. Two slots look alike on screen: a
+conversation is in `chatbox`, while a level's box and "What would you like to make?" are in `dialogue`.
 
 Observations are the client's decoded inbound messages, recorded by a listener on the message handler registry
 under their codec names (`message.ReceiveChatboxMessage`, `message.UpdateSkill`, ...), plus derived observations

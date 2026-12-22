@@ -425,7 +425,7 @@
         "extends": "rs:dragon_base",
         "respawn_time": 100,
         "skills": {
-            "hitpoints": 120,
+            "hitpoints": 80,
             "attack": 70,
             "strength": 70,
             "defence": 70,

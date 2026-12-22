@@ -121,4 +121,14 @@ describe('picking a crop', () => {
             });
         });
     });
+
+    it.each([
+        ['Wheat', true],
+        ['Flax', false],
+    ])('steps onto the %s: %s', (name, steps) => {
+        pick(name);
+        expect(jest.mocked(harness.player.walkingQueue.stepOnto).mock.calls.map(([to]) => [to.x, to.y])).toEqual(
+            steps ? [[wheat.x, wheat.y]] : [],
+        );
+    });
 });

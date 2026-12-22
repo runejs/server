@@ -1,10 +1,11 @@
 import * as config from '@engine/config/config-handler';
-import { canStandAt, tileFlagsIn } from '@engine/world/map/standing';
+import { canStandAt } from '@engine/world/map/standing';
 import { Position } from '@engine/world/position';
 import type { LandscapeObject } from '@runejs/filestore';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { leadsTo } from './util/leads-to';
 import { type Area, placedIn, thereAndBack } from './util/there-and-back';
 
 /**
@@ -41,39 +42,6 @@ describe("Yanille's ways", () => {
             }
         }
         return null;
-    };
-    /** Whether the ground, by its walls, can be walked from one tile to the other. */
-    const leadsTo = (from: [number, number], to: [number, number]): boolean => {
-        const { instance } = self();
-        // The wall flags of leaving a tile west, east, north and south, and of entering the next from there
-        const steps = [
-            [-1, 0, 0x80, 0x8],
-            [1, 0, 0x8, 0x80],
-            [0, 1, 0x2, 0x20],
-            [0, -1, 0x20, 0x2],
-        ];
-        const been = new Set<number>([from[0] * 10_000 + from[1]]);
-        const queue = [from];
-        for (let i = 0; i < queue.length && queue.length < 400_000; i++) {
-            const [x, y] = queue[i];
-            if (x === to[0] && y === to[1]) {
-                return true;
-            }
-            const here = tileFlagsIn(instance, x, y, 0);
-            for (const [dx, dy, leaving, entering] of steps) {
-                const key = (x + dx) * 10_000 + y + dy;
-                if (
-                    !been.has(key) &&
-                    !(here & leaving) &&
-                    !(tileFlagsIn(instance, x + dx, y + dy, 0) & entering) &&
-                    canStandAt(instance, new Position(x + dx, y + dy, 0))
-                ) {
-                    been.add(key);
-                    queue.push([x + dx, y + dy]);
-                }
-            }
-        }
-        return false;
     };
     const told = async () => JSON.stringify([await player.interfaces(), (await player.look(0)).chat]);
 
@@ -133,8 +101,8 @@ describe("Yanille's ways", () => {
         await time.advance(20);
         expect(where()).toEqual([2553, 3118, 0]);
         // And on from there, with every door left shut, round to Yanille's street and to East Ardougne's market
-        expect(leadsTo([2553, 3118], [2560, 3098])).toBe(true);
-        expect(leadsTo([2553, 3118], [2662, 3307])).toBe(true);
+        expect(leadsTo(self().instance, [2553, 3118], [2560, 3098])).toBe(true);
+        expect(leadsTo(self().instance, [2553, 3118], [2662, 3307])).toBe(true);
     }, 60_000);
 
     it('climbs to the tower the quest leaves once it is done, and down from there to Yanille', async () => {

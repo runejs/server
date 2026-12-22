@@ -2,7 +2,6 @@ export const objectIds = {
     furnace: 2781,
     milkableCow: 8689,
     fire: 2732,
-    spinningWheel: 2644,
     bankBooth: [2213, 5276, 6084, 10517, 11338, 11758, 14367, 16700, 18491],
     bankChest: 4483,
     depositBox: 9398,
