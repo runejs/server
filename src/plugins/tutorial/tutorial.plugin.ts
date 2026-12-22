@@ -223,7 +223,8 @@ export default {
             handler: tutorialDialogueAction(harlanDialogueHandler, tutorialHandler),
             npcs: 'rs:melee_combat_tutor',
             options: 'talk-to',
-            priority: -20,
+            // Behind his own talk, which passes while the tutorial is on (tutors.plugin.ts)
+            priority: -21,
             mayPass: true,
             walkTo: true,
         },

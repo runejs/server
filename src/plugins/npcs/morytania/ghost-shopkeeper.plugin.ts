@@ -58,6 +58,14 @@ export default {
             walkTo: true,
             handler: understood(({ player }) => openShop(player)),
         },
-        { type: 'npc_interaction', npcs: 'rs:ghost_shopkeeper', options: 'talk-to', walkTo: true, handler: understood(canIHelp) },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:ghost_shopkeeper',
+            options: 'talk-to',
+            walkTo: true,
+            priority: -20,
+            mayPass: true,
+            handler: understood(canIHelp),
+        },
     ],
 } as ContentPlugin;

@@ -20,15 +20,24 @@ describe('ordinary talk', () => {
     const files = readdirSync(PLUGINS, { recursive: true, encoding: 'utf-8' })
         .filter(file => file.endsWith('.plugin.ts'))
         .map(file => join(PLUGINS, file))
-        .filter(isOrdinary)
-        // Only these: some of the others read the running world as they are imported
-        .filter(file => readFileSync(file, 'utf-8').includes('npc_interaction'));
+        .filter(isOrdinary);
+    const unread: string[] = [];
 
     const hooks = files.flatMap(file => {
-        const { pluginId, hooks = [] } = require(file).default ?? {};
-        return (hooks as NpcInteractionActionHook[])
-            .filter(hook => hook.type === 'npc_interaction' && talks(hook) && !NEVER_TALKED_TO.includes(pluginId))
+        let plugin: { pluginId?: string; hooks?: NpcInteractionActionHook[] } = {};
+        try {
+            plugin = require(file).default ?? {};
+        } catch {
+            // It reads the running world as it is imported
+            unread.push(file);
+        }
+        return (plugin.hooks ?? [])
+            .filter(hook => hook.type === 'npc_interaction' && talks(hook) && !NEVER_TALKED_TO.includes(plugin.pluginId ?? ''))
             .map(hook => ({ who: `${relative(PLUGINS, file)}: ${[hook.npcs ?? 'everyone'].flat().join(', ')}`, hook }));
+    });
+
+    it('is in none of the plugins that cannot be read here', () => {
+        expect(unread.filter(file => readFileSync(file, 'utf-8').includes('npc_interaction'))).toEqual([]);
     });
 
     it('is found at all', () => {
