@@ -3074,6 +3074,7 @@
         "drop_source": "2004scape \"drop tables/scripts/hellhound.rs2\" [ai_queue3,hellhound]; members; its hard clue scroll (1/64) left out: there are no treasure trails"
     },
     "rs:king_black_dragon": {
+        "___unverified": "UNVERIFIED (NS-60): the respawn, 150 ticks, has no source; OSRS's 16 dates from 2017. A 2005-07 video of two kills would settle it.",
         "cache": {
             "name": "King Black Dragon",
             "models": [17414, 17415, 17429, 17422, 17423],
@@ -3106,13 +3107,17 @@
         },
         "animations": {
             "attack": 80,
-            "defend": 89,
+            "defend": 4638,
             "death": 92
         },
         "combat": {
             "type": "melee",
             "attack_type": "stab",
             "attack_range": 15,
+            "attacks": [
+                { "type": "melee", "attack_type": "stab", "animation": 80, "attack_range": 1, "weight": 1, "max_hit": 25 },
+                { "type": "magic", "attack_type": "magic", "animation": 81, "attack_range": 15, "weight": 1, "max_hit": 65 }
+            ],
             "max_range": 20,
             "aggressive": true,
             "aggression_radius": 20,
