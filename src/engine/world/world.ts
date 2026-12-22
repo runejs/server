@@ -356,7 +356,14 @@ export class World {
 
         logger.info(`Saving player data...`);
 
-        this.playerList.filter(player => player !== null).forEach(player => player.save());
+        for (const player of this.playerList.filter(each => each !== null)) {
+            try {
+                player.save();
+            } catch (error) {
+                // One save that fails must not cost the players after it theirs
+                logger.error(`${player.username} could not be saved: ${error instanceof Error ? error.stack : error}`);
+            }
+        }
 
         logger.info(`Player data saved.`);
     }
