@@ -76,17 +76,10 @@ describe("Burthorpe's ways", () => {
         expect([x >= 2205 && x <= 2207, y === 4933 || y === 4934, level]).toEqual([true, true, 1]);
     });
 
-    it("goes down to the Rogues' Den a tick after getting there, through its door, and out again", async () => {
+    it("goes down to the Rogues' Den a tick after getting there", async () => {
         await put([2909, 3538]);
         expect(await waitsAt(7257, 'Enter')).toBe(1);
         expect(where()).toEqual([3061, 4985, 1]);
-        await click(7259, 'Open');
-        await time.advance(3);
-        expect(scene.world.findObjectAtLocation(self(), 7260, new Position(3061, 4983, 1)).object).toBeTruthy();
-        await walk([3057, 4981]);
-        await walk([3061, 4984]);
-        await waitsAt(7258, 'Enter');
-        expect(where()).toEqual([2906, 3537, 0]);
     });
 
     it("goes into the hermit's cave two ticks after getting there, and out again", async () => {
@@ -104,7 +97,7 @@ describe("Burthorpe's ways", () => {
         await time.advance(6);
         const stands = (id: number, x: number) => scene.world.findObjectAtLocation(self(), id, new Position(x, 3555, 0)).object;
         expect([!!stands(3727, 2825), !!stands(3728, 2826)]).toEqual([true, true]);
-        await walk([2823, 3554]);
+        await walk([2823, 3553]);
         await walk([2828, 3556]);
     });
 

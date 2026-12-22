@@ -133,14 +133,18 @@ describe('the way over Trollheim', () => {
 
     it('drops those who lose their footing where they set off, hurt', async () => {
         dice.mockReturnValue(0.999);
-        const hitpoints = () => self().skills.getLevel('hitpoints');
+        // Read off the blow: a hitpoint may come back before the player is looked at
+        const hits = jest.spyOn(self().actionPipeline, 'call');
+        const hurtBy = () =>
+            hits.mock.calls.filter(([type]) => type === 'combat_hit').map(([, hit]) => (hit as { hit: { damage: number } }).hit.damage);
         await use(UP[1]);
-        expect([where(), hitpoints()]).toEqual([UP[1].from, 96]);
+        expect([where(), hurtBy()]).toEqual([UP[1].from, [3]]);
         expect(await told()).toContain('...but you slip back down.');
         self().skills.setLevel('hitpoints', 99);
         await use(UP[3]);
         // 5% of 99, and one
-        expect([where(), hitpoints()]).toEqual([UP[3].from, 94]);
+        expect([where(), hurtBy()]).toEqual([UP[3].from, [3, 5]]);
+        hits.mockRestore();
         expect(await told()).toContain('You fall and hurt yourself.');
     });
 

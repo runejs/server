@@ -43,12 +43,6 @@ export const DOOR_RESET_TICKS = 500;
 /** Every door that swings, each hooked below or as a leaf of a double door (doors.test.ts holds the two to each other). */
 export const doors: DoorConfig[] = [
     {
-        // The Rogues' Den's, inside its trapdoor, as OSRS records it (cap3131 t17382)
-        closed: 7259,
-        open: 7260,
-        hinge: 'RIGHT',
-    },
-    {
         closed: 1530,
         open: 1531,
         hinge: 'RIGHT',
@@ -446,8 +440,6 @@ export default {
             type: 'object_interaction',
             objectIds: [
                 'rs:object/1530',
-                'rs:object/7259',
-                'rs:object/7260',
                 'rs:object/11707',
                 'rs:object/11708',
                 'rs:object/1536',
