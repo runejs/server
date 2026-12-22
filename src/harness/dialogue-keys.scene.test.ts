@@ -228,7 +228,7 @@ describe('dialogues by the keyboard', () => {
             expect(count('rs:silverlight_key')).toBe(1);
         });
 
-        it('do nothing under a window on the screen, or in a cutscene', async () => {
+        it('turn a page wherever a click would, but leave a window on the screen its digits', async () => {
             // The bank PIN keypad's own window
             self().interfaceState.openWidget(13, { slot: 'screen' });
             await time.advance(2);
@@ -236,19 +236,30 @@ describe('dialogues by the keyboard', () => {
                 await press(key);
             }
             expect(self().interfaceState.widgetOpen('screen', 13)).toBe(true);
+            expect(pages).not.toHaveBeenCalled();
+            // The bars to smelt under it, then a new level
+            self().interfaceState.openWidget(311, { slot: 'chatbox', multi: true });
+            await time.advance(2);
+            await press('3');
+            expect(buttons).not.toHaveBeenCalled();
+            self().skills.showLevelUpDialogue('crafting', 21);
+            await time.advance(2);
+            await press('space');
+            expect(pages).toHaveBeenCalledTimes(1);
+            expect(buttons).not.toHaveBeenCalled();
             await clear();
 
-            talk('One.');
+            talk('One.', 'Two.');
             await time.advance(1);
             self().camera.moveTo({ x: BESIDE_HANS.x, y: BESIDE_HANS.y - 6, height: 600 });
             await time.advance(1);
+            expect((await player.cutsceneCamera())!.active).toBe(true);
             await press('space');
-            self().camera.reset();
-            await time.advance(1);
-            expect(pages).not.toHaveBeenCalled();
-            expect(buttons).not.toHaveBeenCalled();
-            await press('space');
+            expect(await box()).toContain('Two.');
             expect(pages).toHaveBeenCalledTimes(1);
+            self().camera.reset();
+            await press('space');
+            expect(pages).toHaveBeenCalledTimes(2);
         });
     });
 
