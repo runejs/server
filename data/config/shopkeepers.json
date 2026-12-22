@@ -110,14 +110,15 @@
         "rs:ardougne_baker:1": "rs:shop/bakery"
     },
     "stallOwners": {
-        "___source": "Lost City 377's opnpc3 on the Ardougne market's owners (baker.rs2, silver_merchant.rs2, gem_merchant.rs2, fur_trader.rs2, spice_seller.rs2): a player the owner remembers robbing their stall gets stall_owner_alert_guards instead of the shop. Each Trade NPC by its key, to its owner's key in thieving.json (the bakers spawn as rs:ardougne_baker:0/1, rs:baker there).",
+        "___source": "Lost City 377's opnpc3 on the Ardougne market's owners (baker.rs2, silver_merchant.rs2, gem_merchant.rs2, fur_trader.rs2, spice_seller.rs2): a player the owner remembers robbing their stall gets stall_owner_alert_guards instead of the shop. Each Trade NPC by its key, to its owner's key in thieving.json (the bakers spawn as rs:ardougne_baker:0/1, rs:baker there). Olivia of Draynor likewise (the OSRS wiki's Olivia).",
         "rs:baker": "rs:baker",
         "rs:ardougne_baker:0": "rs:baker",
         "rs:ardougne_baker:1": "rs:baker",
         "rs:silver_merchant": "rs:silver_merchant",
         "rs:gem_merchant": "rs:gem_merchant",
         "rs:fur_trader": "rs:fur_trader",
-        "rs:spice_seller": "rs:spice_seller"
+        "rs:spice_seller": "rs:spice_seller",
+        "rs:olivia": "rs:olivia"
     },
     "generalStoreTalk": {
         "happy": [
