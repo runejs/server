@@ -290,7 +290,7 @@ export default {
         // Scenery that only the tutorial has a use for, clicked by someone who is not in it
         {
             type: 'object_interaction',
-            objectIds: objects([3036, OAK, RANGE, FURNACE, ...Object.keys(ROCKS)]),
+            objectIds: ['rs:object/3036', ...objects([OAK, RANGE, FURNACE, ...Object.keys(ROCKS)])],
             options: ['chop down', 'use', 'mine', 'prospect'],
             walkTo: true,
             priority: -10,
