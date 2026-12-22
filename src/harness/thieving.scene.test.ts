@@ -122,14 +122,16 @@ describe('thieving', () => {
             await time.advance(2);
             const heard = sounds.mock.calls.map(([id]) => id);
             expect(heard.filter(id => id === soundId('rs:sound/stunned'))).toHaveLength(1);
-            expect(swing).toHaveBeenCalled();
+            // human_unarmedpunch
+            expect(swing).toHaveBeenCalledWith(422);
             // They have one, for a fight
             expect(npcSoundsOf(victim()).attack).toBe(soundId('rs:sound/unarmed_punch'));
             expect(heard).not.toContain(npcSoundsOf(victim()).attack);
         } finally {
             [statRoll, sounds, swing].forEach(spy => spy.mockRestore());
+            // Out of the stun again, for the next
+            await time.advance(9);
         }
-        await time.advance(8);
     });
 
     it("will not try a hero's pocket under level 80", async () => {
