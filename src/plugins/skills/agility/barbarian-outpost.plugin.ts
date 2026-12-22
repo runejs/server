@@ -1,5 +1,6 @@
 import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
+import { findQuest } from '@engine/config/config-handler';
 import { activeWorld } from '@engine/world';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
@@ -77,9 +78,13 @@ const inUse = (player: Player, what: string, ticks: number): boolean => {
     return false;
 };
 
-/** The outpost's gate: through for a barcrawler, the guard's word otherwise (the Barcrawl's own talk). */
+/**
+ * The outpost's gate: through for a barcrawler, the guard's word otherwise (the Barcrawl's own talk). The lock applies once
+ * the Barcrawl is on the server: before that nobody could ever pass.
+ */
+// UNVERIFIED (CW-21): open to all only because the Barcrawl is not built; in 2006 it was locked. Registering it settles it.
 const gate = async ({ player, object }: ObjectInteractionAction) => {
-    if (!questStageReached(questProgressOf(player, course.barcrawl), 'complete')) {
+    if (findQuest(course.barcrawl) && !questStageReached(questProgressOf(player, course.barcrawl), 'complete')) {
         const guard = activeWorld.npcList.find(
             (npc): npc is Npc =>
                 !!npc &&
