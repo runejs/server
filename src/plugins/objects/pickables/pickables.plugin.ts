@@ -3,6 +3,7 @@ import { gameId } from '@engine/config/item-keys';
 import { random } from '@engine/util/rng';
 import { Position } from '@engine/world/position';
 import { standsFor } from '@engine/world/script-length';
+import { playersOnline, respawnTicks } from '@engine/world/skill-util/respawn';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { logger } from '@runejs/common';
 
@@ -18,14 +19,34 @@ const FLAX_DEPLETION_CHANCE = 0.1;
 
 /**
  * What each crop gives, what is said, what is said with no room for it, and how long it stays gone (Lost City 377's
- * pickables.rs2; OSRS recordings have the potato's 49 ticks, the wheat's 19 and the flax's 9).
+ * pickables.rs2, which has all but the cabbage and the flax come back sooner on a full world; OSRS recordings have the potato's 49 ticks, the wheat's 19 and the flax's 9).
  */
-const CROPS: Record<string, { item: string; picked: string; noRoom: string; regrows: number }> = {
-    Wheat: { item: 'rs:grain', picked: 'You pick some grain.', noRoom: "You can't carry any more grain.", regrows: standsFor(20) },
-    Onion: { item: 'rs:onion', picked: 'You pick an onion.', noRoom: "You don't have room for this onion.", regrows: standsFor(50) },
-    Potato: { item: 'rs:potato', picked: 'You pick a potato.', noRoom: "You don't have room for this potato.", regrows: standsFor(50) },
-    Cabbage: { item: 'rs:cabbage', picked: 'You pick a cabbage.', noRoom: "You don't have room for this cabbage.", regrows: standsFor(70) },
-    Flax: { item: 'rs:flax', picked: 'You pick some flax.', noRoom: "You can't carry any more flax.", regrows: standsFor(10) },
+const CROPS: Record<string, { item: string; picked: string; noRoom: string; regrows: () => number }> = {
+    Wheat: {
+        item: 'rs:grain',
+        picked: 'You pick some grain.',
+        noRoom: "You can't carry any more grain.",
+        regrows: () => respawnTicks(20, playersOnline()),
+    },
+    Onion: {
+        item: 'rs:onion',
+        picked: 'You pick an onion.',
+        noRoom: "You don't have room for this onion.",
+        regrows: () => respawnTicks(50, playersOnline()),
+    },
+    Potato: {
+        item: 'rs:potato',
+        picked: 'You pick a potato.',
+        noRoom: "You don't have room for this potato.",
+        regrows: () => respawnTicks(50, playersOnline()),
+    },
+    Cabbage: {
+        item: 'rs:cabbage',
+        picked: 'You pick a cabbage.',
+        noRoom: "You don't have room for this cabbage.",
+        regrows: () => standsFor(70),
+    },
+    Flax: { item: 'rs:flax', picked: 'You pick some flax.', noRoom: "You can't carry any more flax.", regrows: () => standsFor(10) },
 };
 
 /**
@@ -34,7 +55,7 @@ const CROPS: Record<string, { item: string; picked: string; noRoom: string; regr
  */
 const MANOR_CABBAGE = 11494;
 const MANOR_CABBAGE_ITEM = 'rs:cabbage:1967';
-const MANOR_REGROW_TICKS = 100;
+const MANOR_REGROW_TICKS = standsFor(100);
 
 export const action: objectInteractionActionHandler = async ({ player, objectConfig, object }) => {
     const crop = CROPS[objectConfig.name ?? ''];
@@ -60,7 +81,7 @@ export const action: objectInteractionActionHandler = async ({ player, objectCon
     player.sendMessage(crop.picked);
     player.playSound(PICK_SOUND);
     if (objectConfig.name !== 'Flax' || random() < FLAX_DEPLETION_CHANCE) {
-        player.instance.hideGameObjectTemporarily(object, fromManor ? MANOR_REGROW_TICKS : crop.regrows);
+        player.instance.hideGameObjectTemporarily(object, fromManor ? MANOR_REGROW_TICKS : crop.regrows());
     }
     giveOrDrop(player, { itemId: gameId(fromManor ? MANOR_CABBAGE_ITEM : crop.item), amount: 1 });
 };
