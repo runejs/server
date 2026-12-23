@@ -6,12 +6,12 @@ import type { Lockstep } from './time';
 
 /**
  * Into the Abyss by the Mage of Zamorak in the Wilderness north of Edgeville (OSRS wiki: Mage of Zamorak, 3107 3555). He
- * offers Teleport only once varp 492, the miniquest's, is 4 (the 435's NPC 2257). OSRS recordings 1636 and 1693 have the
+ * offers Teleport only once Enter the Abyss is done, and gives it to a player he has warned. OSRS recordings 1636 and 1693 have the
  * teleport tick by tick: he casts, two ticks later it takes hold of the player, and three after that they are gone. The
  * player lands by the blockage of one of twelve layouts, with no prayer left, skulled for ten minutes (RuneScape wiki, August 2007), and
  * finds the same layout after logging out and in.
  */
-const MINIQUEST = 492;
+const MINIQUEST = 'rs:enter_the_abyss';
 const layoutIn = (varp: number): number => (varp >> 18) & 0xfff;
 
 describe('the Mage of Zamorak in the Wilderness', () => {
@@ -24,7 +24,7 @@ describe('the Mage of Zamorak in the Wilderness', () => {
         scene = await Scene.create({ seed: 67 });
         // The Abyss's creatures set on whoever arrives: the player has to live through the visits
         scene.placePlayer({ at: { x: 3107, y: 3553 }, skills: { prayer: 60, hitpoints: 99, defence: 99 } });
-        // Nothing spawns him until Enter the Abyss is built, as his talk and his shop are that miniquest's
+        // The scenes leave the world's imported spawns out, his among them
         await scene.spawnNpc('rs:unnamed_2257', { x: 3107, y: 3555 }, 'SOUTH', { respawn: false });
         ({ player, time } = await scene.begin());
         await time.advance(2);
@@ -41,7 +41,8 @@ describe('the Mage of Zamorak in the Wilderness', () => {
     });
 
     it('sends the player in: before the blockage, prayer gone, skulled for ten minutes', async () => {
-        self().outgoingPackets.updateClientConfig(MINIQUEST, 4);
+        self().setQuestProgress(MINIQUEST, 'complete');
+        self().getQuest(MINIQUEST).metadata.warned = true;
         await time.advance(1);
         const him = await mage();
         expect(him.options).toContain('Teleport');

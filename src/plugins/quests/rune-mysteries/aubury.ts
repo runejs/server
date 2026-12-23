@@ -7,7 +7,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
-import { ESSENCE_MINE_EXITS, teleportToEssenceMine } from '@plugins/skills/runecrafting/essence-mine.plugin';
+import { teleportToEssenceMine } from '@plugins/skills/runecrafting/essence-mine.plugin';
 import { QUEST_ID, Stage, ownsAnywhere, stageOf } from './stages';
 
 /**
@@ -124,7 +124,7 @@ export const talkToAubury: npcInteractionActionHandler = async ({ player, npc })
         openShop(player);
     }
     if (teleport) {
-        await teleportToEssenceMine(player, npc, ESSENCE_MINE_EXITS.aubury);
+        await teleportToEssenceMine(player, npc, 'aubury');
     }
 };
 

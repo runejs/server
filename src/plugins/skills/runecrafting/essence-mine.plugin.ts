@@ -22,6 +22,18 @@ export const ESSENCE_MINE_EXITS = {
     cromperty: new Position(2684, 3322, 0),
 };
 
+/** The wizards who send players into the mine, by whose teleport the entrance is known. */
+export type EssenceMineEntrance = keyof typeof ESSENCE_MINE_EXITS;
+
+type ArrivalListener = (player: Player, from: EssenceMineEntrance) => void;
+
+const arrivalListeners = new Map<string, ArrivalListener>();
+
+/** Tells other content of each player who lands in the mine, and by whose teleport. `id` names the listener: given again, it takes its own place. */
+export const onEssenceMineArrival = (id: string, listener: ArrivalListener): void => {
+    arrivalListeners.set(id, listener);
+};
+
 /** The mine's landing spots (2004scape's `essence_mine_teleports`, square 45_75). */
 const LANDINGS: [number, number][] = [
     [32, 33],
@@ -107,16 +119,19 @@ export const castCurseTeleport = async (player: Player, wizard: Npc, incantation
 };
 
 /**
- * A wizard teleports the player into the essence mine, to one of its landing spots. `exit` is where the mine's
- * portals send them back to.
+ * A wizard teleports the player into the essence mine, to one of its landing spots. `from` is whose teleport it is, and so where
+ * the mine's portals send them back to.
  */
-export const teleportToEssenceMine = async (player: Player, wizard: Npc, exit: Position): Promise<void> => {
+export const teleportToEssenceMine = async (player: Player, wizard: Npc, from: EssenceMineEntrance): Promise<void> => {
+    const exit = ESSENCE_MINE_EXITS[from];
     player.savedMetadata[EXIT_KEY] = { x: exit.x, y: exit.y, level: exit.level };
     if (!(await castCurseTeleport(player, wizard, INCANTATION))) {
         return;
     }
     const [x, y] = LANDINGS[randomBetween(0, LANDINGS.length - 1)];
-    landByTeleport(player, new Position(x, y, 0));
+    if (landByTeleport(player, new Position(x, y, 0))) {
+        arrivalListeners.forEach(listener => listener(player, from));
+    }
 };
 
 /** Where the mine's portals send a player: where they were sent in from, else the Wizards' Tower's basement. */

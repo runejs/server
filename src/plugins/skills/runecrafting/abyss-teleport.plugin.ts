@@ -1,7 +1,7 @@
-import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import type { playerInitActionHandler } from '@engine/action/pipe/player-init.action';
 import { randomBetween } from '@engine/util/rng';
 import { setVarbit } from '@engine/util/varbits';
+import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
 import { Position } from '@engine/world/position';
@@ -11,10 +11,8 @@ import { deactivateAllPrayers } from '@plugins/combat/prayer/prayers';
 import { landByTeleport } from '@plugins/items/teleports/crossing';
 
 /**
- * The Mage of Zamorak's Teleport into the Abyss, from the Wilderness north of Edgeville. The 435 cache gates it: the
- * mage there (2257) shows himself by varp 492, Jagex's `abyssal_miniquest`, and only at 4 as the one (2259) with a
- * Teleport option, so the Enter the Abyss miniquest opens it by setting that varp. Nothing spawns
- * him until that miniquest is built: he stands at 3107, 3555 (OSRS wiki), wandering 5 tiles.
+ * The Mage of Zamorak's teleport into the Abyss, from the Wilderness north of Edgeville. Who may have it, and his Teleport option,
+ * are the Enter the Abyss miniquest's (quests/enter-the-abyss).
  *
  * The teleport is as OSRS recordings 1636 (twice) and 1693 have it, and his words are in a video of 19 June 2006 too
  * (YouTube i6M9tXO5u9o): the mage casts Teleother with his incantation; two
@@ -90,7 +88,8 @@ const enterTheAbyss = (player: Player): void => {
     skull(player, Math.max(player.savedMetadata.skullTicks ?? 0, SKULL_TICKS));
 };
 
-const teleport: npcInteractionActionHandler = async ({ player, npc }) => {
+/** The mage teleports the player into the Abyss. */
+export const teleportIntoTheAbyss = async (player: Player, npc: Npc): Promise<void> => {
     npc.say(INCANTATION);
     npc.playAnimation(CAST.animation);
     npc.playGraphics(CAST.graphic);
@@ -115,8 +114,5 @@ const showLayout: playerInitActionHandler = ({ player }) => {
 
 export default {
     pluginId: 'rs:abyss_teleport',
-    hooks: [
-        { type: 'npc_interaction', npcs: 'rs:mage_of_zamorak:2259', options: 'teleport', walkTo: true, handler: teleport },
-        { type: 'player_init', handler: showLayout },
-    ],
+    hooks: [{ type: 'player_init', handler: showLayout }],
 };

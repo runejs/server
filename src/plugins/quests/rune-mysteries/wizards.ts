@@ -4,7 +4,7 @@ import { dialogue, execute } from '@engine/world/actor/dialogue';
 import { Position } from '@engine/world/position';
 import { landByTeleport } from '@plugins/items/teleports/crossing';
 import { Mood } from '@plugins/quests/mesanim';
-import { ESSENCE_MINE_EXITS, castCurseTeleport, teleportToEssenceMine } from '@plugins/skills/runecrafting/essence-mine.plugin';
+import { castCurseTeleport, teleportToEssenceMine } from '@plugins/skills/runecrafting/essence-mine.plugin';
 import { stageOf } from './stages';
 
 /**
@@ -40,7 +40,7 @@ export const talkToDistentor: npcInteractionActionHandler = async ({ player, npc
             : [...opening, ...lookingAround];
     await dialogue([player, { npc, key: 'distentor' }], tree);
     if (teleport) {
-        await teleportToEssenceMine(player, npc, ESSENCE_MINE_EXITS.distentor);
+        await teleportToEssenceMine(player, npc, 'distentor');
     }
 };
 
@@ -136,13 +136,13 @@ export const talkToCromperty: npcInteractionActionHandler = async ({ player, npc
     if (stageOf(player) === 'complete') {
         choices.push(ESSENCE_QUESTION, [player => [Mood.quiz, ESSENCE_QUESTION], execute(() => (destination = 'essence'))]);
     }
-    await dialogue([player, { npc, key: 'cromperty' }], [
-        cromperty => [Mood.neutral, `Hello there. My name is Cromperty. I am a Wizard, and an inventor.`],
-        options => choices,
-    ]);
+    await dialogue(
+        [player, { npc, key: 'cromperty' }],
+        [cromperty => [Mood.neutral, `Hello there. My name is Cromperty. I am a Wizard, and an inventor.`], options => choices],
+    );
 
     if (destination === 'essence') {
-        await teleportToEssenceMine(player, npc, ESSENCE_MINE_EXITS.cromperty);
+        await teleportToEssenceMine(player, npc, 'cromperty');
     } else if (destination === 'depot' && (await castCurseTeleport(player, npc, RPDT_INCANTATION))) {
         landByTeleport(player, RPDT_DEPOT);
     }

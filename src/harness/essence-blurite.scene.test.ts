@@ -1,7 +1,7 @@
 import { findItem } from '@engine/config/config-handler';
 import { Skill } from '@engine/world/actor/skills';
 import { Position } from '@engine/world/position';
-import { ESSENCE_MINE_EXITS, teleportToEssenceMine } from '@plugins/skills/runecrafting/essence-mine.plugin';
+import { teleportToEssenceMine } from '@plugins/skills/runecrafting/essence-mine.plugin';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -41,7 +41,7 @@ describe('the essence mine', () => {
         const aubury = await scene.spawnNpc('rs:aubury', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
         ({ player, time } = await scene.begin());
         await time.advance(2);
-        void teleportToEssenceMine(self(), aubury, ESSENCE_MINE_EXITS.aubury);
+        void teleportToEssenceMine(self(), aubury, 'aubury');
         for (let tick = 0; tick < 8 && !inMine(); tick++) {
             await time.advance(1);
         }
