@@ -1,3 +1,5 @@
+import { readFileSync, readdirSync } from 'fs';
+import { join } from 'path';
 import { gameId } from '@engine/config/item-keys';
 import { seedRandom, unseedRandom } from '@engine/util/rng';
 import * as fishing from '../../../../data/config/fishing.json';
@@ -49,8 +51,18 @@ describe('the fishing data', () => {
 
     it("has nothing for a fly rod at the salt water's net and bait (Lost City's saltfish.rs2)", () => {
         const salt = spots.filter(({ kind }) => kind === 'salt');
-        expect(salt).toHaveLength(9);
+        expect(salt).toHaveLength(10);
         expect(salt.every(({ items }) => (items as Record<string, unknown>)['rs:fly_fishing_rod'] === null)).toBe(true);
+    });
+
+    it('has no spot that walks: each stands still, and comes up elsewhere', () => {
+        const folder = join('data', 'config', 'npc-spawns');
+        const spawns = readdirSync(folder, { recursive: true, encoding: 'utf-8' })
+            .filter(file => file.endsWith('.json'))
+            .flatMap(file => JSON.parse(readFileSync(join(folder, file), 'utf8')) as { npc: string; movement_radius?: number }[]);
+        const water = spawns.filter(({ npc }) => /^rs:fishing_spot(:|$)/.test(npc));
+        expect(water.length).toBeGreaterThan(150);
+        expect(water.filter(({ movement_radius }) => movement_radius).map(({ npc }) => npc)).toEqual([]);
     });
 
     it('burns every tool over lava but the oily rod', () => {

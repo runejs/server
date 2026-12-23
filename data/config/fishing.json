@@ -571,6 +571,41 @@
         }
     },
     "moves": {
+        "rellekka_net": [
+            [2633, 3687, 0],
+            [2633, 3688, 0],
+            [2633, 3689, 0],
+            [2633, 3690, 0],
+            [2633, 3691, 0],
+            [2633, 3692, 0],
+            [2633, 3693, 0]
+        ],
+        "rellekka_cage": [
+            [2639, 3693, 0],
+            [2639, 3694, 0],
+            [2639, 3695, 0],
+            [2640, 3700, 0],
+            [2641, 3700, 0],
+            [2642, 3693, 0],
+            [2642, 3694, 0],
+            [2642, 3695, 0],
+            [2642, 3696, 0],
+            [2642, 3697, 0],
+            [2642, 3698, 0],
+            [2642, 3699, 0]
+        ],
+        "rellekka_harpoon": [
+            [2640, 3709, 0],
+            [2640, 3710, 0],
+            [2641, 3708, 0],
+            [2643, 3708, 0],
+            [2644, 3708, 0],
+            [2646, 3708, 0],
+            [2647, 3711, 0],
+            [2648, 3708, 0],
+            [2648, 3711, 0]
+        ],
+        "wilderness_east": [[3346, 3830, 0], [3349, 3793, 0], [3350, 3817, 0], [3351, 3827, 0], [3359, 3802, 0]],
         "catherby": [
             [2836, 3431, 0],
             [2837, 3431, 0],
@@ -757,6 +792,55 @@
         ]
     },
     "spots": [
+        {
+            "___source": "Rellekka's net and bait: the RuneScape wiki (Rellekka, 28 November 2006), and 'any sea' in Tip.it's fishing guide of October 2006.",
+            "___unverified": "UNVERIFIED (MF-84): the tiles it moves among, OSRS's recordings'. A film of 2005-07 of these waters would settle them.",
+            "kind": "salt",
+            "npc": "rs:fishing_spot:1331",
+            "options": { "net": "small_net", "bait": "sea_bait" },
+            "items": {
+                "rs:small_fishing_net": "small_net",
+                "rs:fishing_rod": "sea_bait",
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net.",
+                "rs:fly_fishing_rod": null
+            },
+            "moves": "rellekka_net"
+        },
+        {
+            "___source": "Rellekka's lobsters, tuna and swordfish: Tip.it's fishing guide of October 2006, and the RuneScape wiki from May 2006.",
+            "___unverified": "UNVERIFIED (MF-84): the tiles it moves among, OSRS's recordings'. A film of 2005-07 of these waters would settle them.",
+            "kind": "cage-harpoon",
+            "npc": "rs:fishing_spot:1332",
+            "options": { "cage": "cage", "harpoon": "harpoon" },
+            "items": {
+                "rs:harpoon": "harpoon",
+                "rs:lobster_pot": "cage",
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a big net."
+            },
+            "moves": "rellekka_cage"
+        },
+        {
+            "___source": "Rellekka's sharks and big net fish: Tip.it's fishing guide of October 2006, and the RuneScape wiki from May 2006.",
+            "___unverified": "UNVERIFIED (MF-84): the tiles it moves among, OSRS's recordings'. A film of 2005-07 of these waters would settle them.",
+            "kind": "net-harpoon",
+            "npc": "rs:fishing_spot:1333",
+            "options": { "net": "big_net", "harpoon": "shark" },
+            "items": { "rs:big_fishing_net": "big_net", "rs:harpoon": "shark" },
+            "moves": "rellekka_harpoon"
+        },
+        {
+            "___source": "'At level 35 to 38 in the Wilderness are some harpoon and cage fishing spots in the waters at the eastern edge' (the RuneScape wiki's Fishing, from 23 May 2006).",
+            "___unverified": "UNVERIFIED (MF-84): the tiles it moves among, OSRS's recordings'. A film of 2005-07 of these waters would settle them.",
+            "kind": "cage-harpoon",
+            "npc": "rs:fishing_spot:3804",
+            "options": { "cage": "cage", "harpoon": "harpoon" },
+            "items": {
+                "rs:harpoon": "harpoon",
+                "rs:lobster_pot": "cage",
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a big net."
+            },
+            "moves": "wilderness_east"
+        },
         {
             "kind": "salt",
             "npc": "rs:fishing_spot:316",

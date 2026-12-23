@@ -148,6 +148,7 @@ describe("an NPC's wander range", () => {
         expect(wanderOf({})).toBe(5);
         expect(wanderOf({ moverestrict: 'nomove' })).toBe(0);
         expect(wanderOf({ moverestrict: 'nomove', wanderrange: '3' })).toBe(0);
+        expect(wanderOf({ name: 'Fishing spot' })).toBe(0);
     });
 });
 

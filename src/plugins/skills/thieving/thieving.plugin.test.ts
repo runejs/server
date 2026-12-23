@@ -38,6 +38,7 @@ const createThief = (level: number, { full = false } = {}) => {
         sendMessage: (text: string, box?: boolean) => (box ? boxes : said).push(text),
         playSound: (sound: unknown) => heard.push(sound),
         playGraphics: jest.fn(),
+        getMorphedNpcDetails: () => null,
     });
     /** One of the world's ticks: the player's delays and queue, and what they do in it. */
     const tick = (action?: () => void): Promise<void> => harness.advance(1, action);

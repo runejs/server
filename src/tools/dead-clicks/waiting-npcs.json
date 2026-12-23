@@ -1,23 +1,4 @@
 {
-    "Fishing at Rellekka and in the north-east Wilderness, can be built today: open-mediums.md, NO-1": [
-        "rs:fishing_spot:1331 net",
-        "rs:fishing_spot:1331 bait",
-        "rs:fishing_spot:1332 cage",
-        "rs:fishing_spot:1332 harpoon",
-        "rs:fishing_spot:3804 cage",
-        "rs:fishing_spot:3804 harpoon",
-        "rs:fishing_spot:1333 net",
-        "rs:fishing_spot:1333 harpoon"
-    ],
-    "What is said to one who picks the zealot's pocket before Haunted Mine, can be built today: open-mediums.md, NO-2": [
-        "rs:zealot pickpocket"
-    ],
-    "Watching the Mercenary Captain, can be built today: open-mediums.md, NO-3": ["rs:mercenary_captain watch"],
-    "Gertrude's cat and the mewing crates before her quest, can be built today: open-mediums.md, NO-4": [
-        "rs:gertrude_s_cat pick-up",
-        "rs:gertrude_s_cat stroke",
-        "rs:crate search"
-    ],
     "Pollnivneach's bandits, whom one can rob before The Feud: open-highs.md, thieving 302": [
         "rs:unnamed_1879 pickpocket",
         "rs:unnamed_1882 pickpocket"

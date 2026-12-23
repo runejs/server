@@ -496,6 +496,32 @@
             "pocket": "bandit's pocket"
         },
         {
+            "___source": "Pollnivneach's bandits of combat level 41 (4 April 2005): Tip.it's thieving guide of October 2006.",
+            "___unverified": "UNVERIFIED (MF-86): how often it goes well and how long the stun lasts, as a knight's and the Bandit Camp's. A film or a chart of Jagex's would settle them.",
+            "npcs": ["rs:bandit:1883"],
+            "level": 45,
+            "xp": 65.0,
+            "stunTicks": 8,
+            "stunDamage": 5,
+            "low": 50,
+            "high": 240,
+            "loot": [{ "item": "rs:coins", "min": 40, "max": 40, "weight": 128 }],
+            "pocket": "bandit's pocket"
+        },
+        {
+            "___source": "Pollnivneach's bandits of combat level 56 (4 April 2005): Tip.it's thieving guide of October 2006.",
+            "___unverified": "UNVERIFIED (MF-86): how often it goes well and how long the stun lasts, as a knight's and the Bandit Camp's. A film or a chart of Jagex's would settle them.",
+            "npcs": ["rs:bandit:1880"],
+            "level": 55,
+            "xp": 84.3,
+            "stunTicks": 8,
+            "stunDamage": 5,
+            "low": 50,
+            "high": 240,
+            "loot": [{ "item": "rs:coins", "min": 50, "max": 50, "weight": 128 }],
+            "pocket": "bandit's pocket"
+        },
+        {
             "npcs": ["rs:knight:0", "rs:knight:1"],
             "level": 55,
             "xp": 84.3,

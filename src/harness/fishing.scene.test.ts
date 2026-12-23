@@ -15,6 +15,7 @@ const CAVE_EEL = 5001;
 const FROG_SPAWN = 5004;
 const LOBSTER_POT = 301;
 const HARPOON = 311;
+const BIG_NET = 305;
 const SHRIMPS = 317;
 const ANCHOVIES = 321;
 const SARDINE = 327;
@@ -184,6 +185,53 @@ describe('fishing', () => {
         await until(() => count(LOBSTER) >= 1, 150);
         expect(count(LOBSTER)).toBeGreaterThanOrEqual(1);
         expect(await chat()).toEqual(expect.arrayContaining(['You attempt to catch a Lobster.', 'You catch a lobster.']));
+    });
+
+    it.each([
+        ['Net', 1331, NET, [2631, 3690], 'You cast out your net...'],
+        ['Bait', 1331, FISHING_ROD, [2631, 3690], 'You cast out your line...'],
+        ['Cage', 1332, LOBSTER_POT, [2641, 3697], 'You attempt to catch a Lobster.'],
+        ['Harpoon', 1332, HARPOON, [2641, 3697], 'You start Harpooning fish.'],
+        ['Net', 1333, BIG_NET, [2644, 3709], 'You cast out your net...'],
+        ['Harpoon', 1333, HARPOON, [2644, 3709], 'You start Harpooning fish.'],
+    ] as [string, number, number, [number, number], string][])('fishes at Rellekka: %s at %d', async (option, npcId, tool, at, line) => {
+        self().skills.setLevel('fishing', 99);
+        give(tool, BAIT);
+        await put(...at);
+        const said = jest.spyOn(self().outgoingPackets, 'chatboxMessage');
+        const caught = self().skills.fishing.exp;
+        await fishAt(npcId, option);
+        await until(() => self().skills.fishing.exp > caught, 150);
+        expect(self().skills.fishing.exp).toBeGreaterThan(caught);
+        expect(said.mock.calls.map(([text]) => text)).toContain(line);
+        said.mockRestore();
+    });
+
+    it.each(['Cage', 'Harpoon'])('fishes in the north-east Wilderness: %s', async option => {
+        give(option === 'Cage' ? LOBSTER_POT : HARPOON);
+        const spot = activeWorld.npcList.find(npc => npc?.key === 'rs:fishing_spot:3804')!;
+        await put(spot.position.x - 1, spot.position.y);
+        const caught = self().skills.fishing.exp;
+        await fishAt(3804, option);
+        await until(() => self().skills.fishing.exp > caught, 150);
+        expect(self().skills.fishing.exp).toBeGreaterThan(caught);
+    });
+
+    it('has a shore by every tile the spots of Rellekka and the north-east Wilderness move to', async () => {
+        const { rellekka_net, rellekka_cage, rellekka_harpoon, wilderness_east } = fishing.moves;
+        const cutOff: string[] = [];
+        for (const [x, y] of [...rellekka_net, ...rellekka_cage, ...rellekka_harpoon, ...wilderness_east]) {
+            await put(x - 1, y);
+            const map = await player.map(3);
+            const open = (dx: number, dy: number) => {
+                const row = map.lines.find(line => line.trim().startsWith(`${y + dy} `));
+                return ['.', '@'].includes(row!.trimStart().slice(`${y + dy} `.length)[x + dx - (map.self.x - map.radius)]);
+            };
+            if (!open(1, 0) && !open(-1, 0) && !open(0, 1) && !open(0, -1)) {
+                cutOff.push(`${x},${y}`);
+            }
+        }
+        expect(cutOff).toEqual([]);
     });
 
     it("moves Rimmington's spots along their stretch of water while someone is by", async () => {
