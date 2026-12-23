@@ -497,7 +497,7 @@ describe("Black Knights' Fortress", () => {
         const scroll = ((await player.interfaces()).widgets.screen ?? []).map(widget => widget.text ?? '');
         expect(
             seen.filter(o => o.type === 'message.SetWidgetItemModel').map(o => ({ item: Number(o.itemId), zoom: Number(o.itemZoom) })),
-        ).toContainEqual({ item: 9591, zoom: 230 });
+        ).toContainEqual({ item: 9591, zoom: 260 });
         expect(scroll).toContain('2500 Coins');
         expect(lines).toContain("I have ruined the Black Knights' invincibility potion.");
         expect(lines).toContain('Now I believe there was some talk of a cash reward...');
