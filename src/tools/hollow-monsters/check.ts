@@ -5,7 +5,8 @@ import { loadNpcSpawnConfigurations } from '@engine/config/npc-spawn-config';
 import { logger } from '@runejs/common';
 import { loadServerConfiguration } from '@server/game/game-server';
 import { type Dead, type KnownDead, extended, notKnown, trimmed, written } from '../dead-clicks/known';
-import { missingOf } from './monsters';
+import { type KnownDropless, stillDropless, unexplained, writtenDropless } from './dropless';
+import { type Field, missingOf } from './monsters';
 import { attackable, monsterReader } from './spawned';
 
 /**
@@ -13,13 +14,19 @@ import { attackable, monsterReader } from './spawned';
  * fight, and every value of one that fights is somebody's word, or is among what known-hollow.json has. Prints the ones that
  * are new and exits 1.
  *
+ * One that drops nothing at all needs a reason, written by a person: in its own config if that is right (___nothing), or in
+ * known-dropless.json if its drops are still to come.
+ *
  * --trim takes out what is filled in by now. It can add nothing, keeps a monster this checkout does not spawn (a branch's,
  * before its merge) while it lacks it still, and writes the file only when something goes.
- * --add puts the new ones in, for a monster whose fight comes later: say so in the merge. Then it exits 0.
+ * --add puts the new ones in, for a monster whose fight comes later: say so in the merge. Then it exits 0. It gives no reason
+ * for one that drops nothing: that still exits 1.
  * --spawns looks at another checkout's spawns as well, so that the list can have a branch's before its merge.
  */
 const KNOWN_HOLLOW = join('src', 'tools', 'hollow-monsters', 'known-hollow.json');
+const KNOWN_DROPLESS = join('src', 'tools', 'hollow-monsters', 'known-dropless.json');
 const NO_FIGHT = 'fight';
+const NO_DROPS: Field = 'drops';
 
 const hollowIn = (keys: Iterable<string>): Dead[] => {
     const read = monsterReader();
@@ -32,6 +39,7 @@ const hollowIn = (keys: Iterable<string>): Dead[] => {
 
 const main = async (): Promise<number> => {
     const known: KnownDead = JSON.parse(readFileSync(KNOWN_HOLLOW, 'utf8'));
+    const reasons: KnownDropless = JSON.parse(readFileSync(KNOWN_DROPLESS, 'utf8'));
     logger.pinoLogger.level = 'silent';
     if ((await loadServerConfiguration()) === null) {
         throw new Error('No usable server config.');
@@ -39,7 +47,10 @@ const main = async (): Promise<number> => {
     const other = process.argv[process.argv.indexOf('--spawns') + 1];
     const others = process.argv.includes('--spawns') ? await loadNpcSpawnConfigurations(resolve(other)) : [];
     const spawned = attackable([...npcSpawns, ...others]).map(({ npcKey }) => npcKey);
-    const hollow = hollowIn(new Set([...spawned, ...Object.values(known.npcs).flat().map(String)]));
+    const listed = [...Object.values(known.npcs).flat().map(String), ...Object.values(reasons).flat()];
+    const all = hollowIn(new Set([...spawned, ...listed]));
+    const hollow = all.filter(({ option }) => option !== NO_DROPS);
+    const dropless = new Map(all.filter(({ option }) => option === NO_DROPS).map(({ id, name }) => [String(id), name]));
 
     let list = known;
     if (process.argv.includes('--trim')) {
@@ -47,6 +58,11 @@ const main = async (): Promise<number> => {
         list = trimmed(known, (_kind, id, option) => keys.has(`${id}|${option}`));
         const count = ({ npcs }: KnownDead): number => Object.values(npcs).flat().length;
         console.log(`Hollow monsters: ${count(known) - count(list)} filled in since the list was written, ${count(list)} left.`);
+        const left = stillDropless(reasons, key => dropless.has(key));
+        console.log(`Without drops yet: ${Object.values(left).flat().length} left.`);
+        if (writtenDropless(left) !== writtenDropless(reasons)) {
+            writeFileSync(KNOWN_DROPLESS, writtenDropless(left));
+        }
     }
     const added = notKnown(hollow, known);
     if (process.argv.includes('--add')) {
@@ -55,12 +71,17 @@ const main = async (): Promise<number> => {
     if (written(list) !== written(known)) {
         writeFileSync(KNOWN_HOLLOW, written(list));
     }
-    if (!added.length) {
+    if (added.length) {
+        console.log(`Hollow monsters: ${added.length} new:\n${added.map(line => `  ${line}`).join('\n')}`);
+    } else {
         console.log('Hollow monsters: no new ones.');
-        return 0;
     }
-    console.log(`Hollow monsters: ${added.length} new:\n${added.map(line => `  ${line}`).join('\n')}`);
-    return process.argv.includes('--add') ? 0 : 1;
+    const silent = unexplained(dropless.keys(), reasons);
+    if (silent.length) {
+        const lines = silent.map(key => `  ${key} (${dropless.get(key)})`).join('\n');
+        console.log(`Drop nothing, and nobody says why: ${silent.length}. Give each its drops, or a reason (dropless.ts):\n${lines}`);
+    }
+    return silent.length || (added.length && !process.argv.includes('--add')) ? 1 : 0;
 };
 
 main().then(

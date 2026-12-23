@@ -193,8 +193,9 @@
                 "death": 538
             }
         },
-        "drop_table": [],
-        "drop_source": "OSRS wiki \"Spider\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag, Larran's key, Slayer's enchantment"
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) and Lost City 377 have nothing, and the OSRS wiki only what came after 2006"
+        }
     },
     "rs:giant_bat:1005": {
         "cache": {
@@ -6584,7 +6585,104 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "17/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "10/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "20/128",
+                "amount": 18,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "40/128",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 115,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:black_dart",
+                "frequency": "9/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:black_knife",
+                "frequency": "13/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_claws",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:black_claws",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_full_helm",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_bar",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_bar",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "8/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "2/128",
+                "group": "main"
+            }
+        ],
+        "drop_source": "Items: tip.it's bestiary, 12 October 2006, every one of them; rates: OSRS wiki \"Soldier (Burthorpe)\", December 2026. Only inferred: that the rates of 2006 were OSRS's",
+        "___unverified": "UNVERIFIED (MR-29): the rates are OSRS's of today, the items October 2006's. A list of 2005 to 2007 with rates, or some hundred kills on film, would settle them"
     },
     "rs:soldier:1066": {
         "cache": {
@@ -7656,7 +7754,15 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): \"100%=Bones\", and nothing else"
     },
     "rs:dunstan": {
         "cache": {
@@ -21858,7 +21964,15 @@
             ],
             "aggressive": true,
             "aggression_radius": 1
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "RuneScape wiki \"Thrower Troll\", 12 June 2007 (level 68: always big bones, other drops none), and OSRS wiki \"Thrower troll (Trollheim)\", 28 April 2026. tip.it's list for level 68 (12 October 2006) is that of the level 67 ones at Death Plateau, whom it puts there and our server has with it. Left out: the long and curved bones (OSRS)"
     },
     "rs:thrower_troll:1131": {
         "cache": {
@@ -21931,7 +22045,15 @@
             ],
             "aggressive": true,
             "aggression_radius": 1
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "RuneScape wiki \"Thrower Troll\", 12 June 2007 (level 68: always big bones, other drops none), and OSRS wiki \"Thrower troll (Trollheim)\", 28 April 2026. tip.it's list for level 68 (12 October 2006) is that of the level 67 ones at Death Plateau, whom it puts there and our server has with it. Left out: the long and curved bones (OSRS)"
     },
     "rs:thrower_troll:1132": {
         "cache": {
@@ -22004,7 +22126,15 @@
             ],
             "aggressive": true,
             "aggression_radius": 1
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "RuneScape wiki \"Thrower Troll\", 12 June 2007 (level 68: always big bones, other drops none), and OSRS wiki \"Thrower troll (Trollheim)\", 28 April 2026. tip.it's list for level 68 (12 October 2006) is that of the level 67 ones at Death Plateau, whom it puts there and our server has with it. Left out: the long and curved bones (OSRS)"
     },
     "rs:thrower_troll:1133": {
         "cache": {
@@ -22077,7 +22207,15 @@
             ],
             "aggressive": true,
             "aggression_radius": 1
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "RuneScape wiki \"Thrower Troll\", 12 June 2007 (level 68: always big bones, other drops none), and OSRS wiki \"Thrower troll (Trollheim)\", 28 April 2026. tip.it's list for level 68 (12 October 2006) is that of the level 67 ones at Death Plateau, whom it puts there and our server has with it. Left out: the long and curved bones (OSRS)"
     },
     "rs:thrower_troll:1134": {
         "cache": {
@@ -22150,7 +22288,15 @@
             ],
             "aggressive": true,
             "aggression_radius": 1
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "RuneScape wiki \"Thrower Troll\", 12 June 2007 (level 68: always big bones, other drops none), and OSRS wiki \"Thrower troll (Trollheim)\", 28 April 2026. tip.it's list for level 68 (12 October 2006) is that of the level 67 ones at Death Plateau, whom it puts there and our server has with it. Left out: the long and curved bones (OSRS)"
     },
     "rs:cook": {
         "cache": {
@@ -37936,7 +38082,15 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): \"100%=Bones\", and nothing else"
     },
     "rs:skraeling:1368": {
         "cache": {
@@ -37990,7 +38144,15 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): \"100%=Bones\", and nothing else"
     },
     "rs:fishmonger": {
         "cache": {
@@ -38223,7 +38385,15 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): \"100%=Bones\", and nothing else"
     },
     "rs:einar": {
         "cache": {
@@ -38339,7 +38509,15 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): \"100%=Bones\", and nothing else"
     },
     "rs:thorhild": {
         "cache": {
@@ -38455,7 +38633,15 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): \"100%=Bones\", and nothing else"
     },
     "rs:yrsa:1384": {
         "cache": {
@@ -38607,7 +38793,15 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): \"100%=Bones\", and nothing else"
     },
     "rs:valgerd": {
         "cache": {
@@ -38723,7 +38917,15 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): \"100%=Bones\", and nothing else"
     },
     "rs:broddi": {
         "cache": {
@@ -38839,7 +39041,15 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): \"100%=Bones\", and nothing else"
     },
     "rs:ragnvald": {
         "cache": {
@@ -40852,7 +41062,15 @@
                 "defend": 779,
                 "death": 777
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_monkey_skeleton_gorilla",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Skeleton (Ape Atoll)\", level 142, 27 August 2026: its own bones (3187, \"Bones (Ape Atoll)\", from 6 December 2004) and nothing else. tip.it's bestiary (12 October 2006) has 5 to 45 coins besides, with no rate and in no other source: left out. Left out too: the champion scroll"
     },
     "rs:jungle_demon": {
         "cache": {
@@ -40915,8 +41133,9 @@
                 "death": 538
             }
         },
-        "drop_table": [],
-        "drop_source": "OSRS wiki \"Spider\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag, Larran's key, Slayer's enchantment"
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) lists nothing, and the OSRS wiki only what came after 2006"
+        }
     },
     "rs:spider:1474": {
         "cache": {
