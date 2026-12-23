@@ -6,6 +6,9 @@ import { ItemRegistry } from './item-registry';
  * Bonuses that OSRS changed between 2014 and 2024, held to what they were before: our equipment was read from the OSRS wiki of today, and
  * 475 values on 344 items were those of after the changes. The old values are the wiki's, in each item's dated changes; Lost City 377
  * has the same wherever it has the item.
+ *
+ * Jagex's own manual of 2 November 2006 prints the bonuses of 150 of the pieces (articles 1728, 1942, 1972, 1975, 2736), dragonhide, robes and
+ * staves among them. Ours are the same but for nine misprints there.
  */
 type Stat = 'attack.magic' | 'attack.ranged' | 'defence.magic' | 'strength' | 'ranged_strength' | 'magic_damage' | 'prayer';
 

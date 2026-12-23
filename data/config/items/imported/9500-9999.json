@@ -7860,7 +7860,7 @@
         },
         "examine": "Skeleton feet.",
         "tradable": false,
-        "weight": 1,
+        "weight": 2.267,
         "equippable": true,
         "groups": [
             "equipment",
@@ -7931,7 +7931,7 @@
         },
         "examine": "Some skeletal gloves.",
         "tradable": false,
-        "weight": 1,
+        "weight": 2.267,
         "equippable": true,
         "groups": [
             "equipment",
@@ -8001,7 +8001,7 @@
         },
         "examine": "Does my pelvis look big in this?",
         "tradable": false,
-        "weight": 1,
+        "weight": 2.267,
         "equippable": true,
         "groups": [
             "equipment",
@@ -8070,7 +8070,7 @@
         },
         "examine": "The shirt of a full body skeleton costume.",
         "tradable": false,
-        "weight": 1,
+        "weight": 2.267,
         "equippable": true,
         "groups": [
             "equipment",
@@ -8149,7 +8149,7 @@
         },
         "examine": "A scary skeleton mask.",
         "tradable": false,
-        "weight": 1,
+        "weight": 2.267,
         "equippable": true,
         "groups": [
             "equipment",
