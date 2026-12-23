@@ -213,5 +213,5 @@ export const resolveSwing = async (
     };
 };
 
-export const resolveMelee = (attacker: Actor, defender: Actor, swing: MeleeRoll): Promise<PendingHit> =>
-    resolveSwing(attacker, defender, swing, 'melee');
+export const resolveMelee = (attacker: Actor, defender: Actor, swing: MeleeRoll, options?: SwingOptions): Promise<PendingHit> =>
+    resolveSwing(attacker, defender, swing, 'melee', 0, options);

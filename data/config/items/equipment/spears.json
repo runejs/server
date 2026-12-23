@@ -135,7 +135,8 @@
                 }
             },
             "offensive_bonuses": {
-                "speed": 6,
+                "speed": 5,
+                "___speed": "From 9 May 2005 to 21 April 2021 (the OSRS wiki)",
                 "stab": 55,
                 "slash": 55,
                 "crush": 55,

@@ -57,6 +57,8 @@ export interface PrayerState {
     drainCounter: number;
     // Zero when no drain is running
     drainRun: number;
+    // The first tick the player may protect themselves again, after an injury that keeps them from it
+    injuredUntil?: number;
 }
 
 let drainRuns = 0;
@@ -223,6 +225,20 @@ export const takePrayerPoints = (player: Player, points: number): void => {
 };
 
 /**
+ * An injury that ends the player's protection prayers, and keeps them from any for some ticks. The words are recorded in OSRS: the
+ * first 152 times, each as a prayer was broken, the other, to one who tries, 32 times and without a sound. The first is on film too, on
+ * 17 June 2006 (YouTube, xxizkIGyjRY at 2:59).
+ */
+export const injure = (player: Player, ticks: number): void => {
+    prayerStateOf(player).injuredUntil = player.tickQueue.currentTick + ticks;
+    const broken = activePrayers(player).filter(({ protects }) => protects);
+    broken.forEach(prayer => deactivatePrayer(player, prayer));
+    if (broken.length > 0) {
+        player.sendMessage("You've been injured and can't use protection prayers!");
+    }
+};
+
+/**
  * Turns a prayer on, turning off whatever it excludes, and starts the drain if none is running.
  * Refuses without points, saying so only when the level would otherwise allow it, and refuses below the
  * level with a message box. The client lights the button on its own, so a refusal has to put it out again.
@@ -246,6 +262,12 @@ export const activatePrayer = (player: Player, prayer: Prayer): boolean => {
     }
 
     const state = prayerStateOf(player);
+    // A click is answered before the player's turn, in the tick about to be counted
+    if (prayer.protects && player.tickQueue.currentTick + 1 < (state.injuredUntil ?? 0)) {
+        player.sendMessage("You've been injured and can't use that prayer!");
+        showPrayer(player, prayer, false);
+        return false;
+    }
     for (const other of activePrayers(player)) {
         if (excludes(prayer, other)) {
             deactivatePrayer(player, other);

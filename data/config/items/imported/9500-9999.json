@@ -4879,7 +4879,9 @@
                         "shoot": 426
                     },
                     "block": 424
-                }
+                },
+                "ammunition": "training_arrows",
+                "attack_range": 7
             }
         },
         "metadata": {
@@ -4950,7 +4952,7 @@
         "groups": [
             "equipment",
             "quiver",
-            "arrows"
+            "training_arrows"
         ],
         "equipment_data": {
             "equipment_slot": "quiver",

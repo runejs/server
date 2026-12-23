@@ -638,7 +638,7 @@
                     }
                 },
                 "offensive_bonuses": {
-                    "speed": 4,
+                    "speed": 5,
                     "stab": 55,
                     "slash": 55,
                     "crush": 55,
@@ -662,12 +662,16 @@
                     "style": "spear",
                     "animations": {
                         "attack": {
-                            "stab": 428,
-                            "slash": 440,
-                            "crush": 429
+                            "stab": 381,
+                            "slash": 380,
+                            "crush": 382
                         },
-                        "block": 430,
+                        "block": 383,
                         "stand": 813
+                    },
+                    "special_attack": {
+                        "energy": 25,
+                        "key": "rs:dragon_spear"
                     }
                 }
             }
@@ -2499,6 +2503,10 @@
                             "slash": 451
                         },
                         "block": 388
+                    },
+                    "special_attack": {
+                        "energy": 75,
+                        "key": "rs:bone_dagger"
                     }
                 }
             }

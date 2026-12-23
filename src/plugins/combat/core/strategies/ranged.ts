@@ -6,7 +6,7 @@ import { ammunitionFor, dropSpentAmmunition, projectileOf, spendAmmunition } fro
 import { attackAnimationFor, selectedStyle } from '../attack-styles';
 import { queueHit, showBlock } from '../hits';
 import { RANGED_POISON_CHANCE, RANGED_POISON_PENALTY, venomOf } from '../poison';
-import { ARROW, THROWN, fireProjectile, flightCycles, playerShotTicks } from '../projectiles';
+import { ARROW, BOLT, type ProjectileProfile, THROWN, fireProjectile, flightCycles, playerShotTicks } from '../projectiles';
 import { distanceToFootprint, withinReach } from '../reach';
 import { type MeleeRoll, playerRangedRoll, resolveSwing } from '../rolls';
 import { npcSoundsOf, playFightSound, swingSoundOf } from '../sounds';
@@ -30,6 +30,8 @@ export interface ShotOptions {
     sound?: number | null;
     // The graphic that flies, in place of the ammunition's
     travelGraphic?: number;
+    // How it flies, when not as the weapon's shots do
+    profile?: ProjectileProfile;
     // The roll to shoot with, in place of the player's plain ranged roll
     roll?: (plain: MeleeRoll) => MeleeRoll;
     // The shot cannot miss
@@ -52,17 +54,19 @@ export const shoot = async (attacker: Player, target: Actor, options: ShotOption
     const { style } = selectedStyle(attacker);
     const projectile = projectileOf(ammunition);
     const distance = distanceToFootprint(attacker, target);
-    const profile = isThrownWeapon(weapon) ? THROWN : ARROW;
+    const crossbow = weapon?.equipmentData?.weaponInfo?.style === 'crossbow';
+    const profile = options.profile ?? (crossbow ? BOLT : isThrownWeapon(weapon) ? THROWN : ARROW);
     const landing = flightCycles(profile, distance);
     const delay = playerShotTicks(profile, distance);
 
     attacker.playAnimation(options.animation ?? attackAnimationFor(attacker, style));
     playFightSound([attacker, target], options.sound === undefined ? swingSoundOf(attacker, style) : (options.sound ?? undefined));
-    attacker.playGraphics({
-        id: options.launchGraphic ?? projectile.launch,
-        delay: options.launchDelay ?? 0,
-        height: options.launchHeight ?? LAUNCH_HEIGHT,
-    });
+    // A crossbow shows none: its animation has the bolt in it. Recorded so with every crossbow of 31 July 2006 on; graphic 28, the
+    // launch of the crossbows before them (Lost City 377, May 2006), is a dragon knife in OSRS
+    const launch = options.launchGraphic ?? (crossbow ? undefined : projectile.launch);
+    if (launch !== undefined) {
+        attacker.playGraphics({ id: launch, delay: options.launchDelay ?? 0, height: options.launchHeight ?? LAUNCH_HEIGHT });
+    }
     fireProjectile(attacker, target, options.travelGraphic ?? projectile.travel, distance, profile);
     // The roll reads the worn bonuses, so it comes before the last dart leaves the hand
     const struck = target.position.copy();

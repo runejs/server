@@ -1,4 +1,4 @@
-import { ARROW, DRAGONFIRE, type ProjectileProfile, SPELL, THROWN } from '@engine/config/projectile-profiles';
+import { ARROW, BOLT, DRAGONFIRE, type ProjectileProfile, SPELL, THROWN } from '@engine/config/projectile-profiles';
 import { randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
@@ -7,7 +7,7 @@ import { Position } from '@engine/world/position';
 import { npcDetailsOf } from './npc-details';
 import { footprintOf } from './reach';
 
-export { ARROW, DRAGONFIRE, SPELL, THROWN, type ProjectileProfile };
+export { ARROW, BOLT, DRAGONFIRE, SPELL, THROWN, type ProjectileProfile };
 
 /**
  * How far away a player still sees the projectile: the client's view of the map.
