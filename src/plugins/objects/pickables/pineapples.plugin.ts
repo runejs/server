@@ -1,5 +1,6 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
+import { standsFor } from '@engine/world/script-length';
 import { showStage } from '../staged-object';
 
 /**
@@ -9,7 +10,7 @@ import { showStage } from '../staged-object';
 /** Five pineapples on the plant down to one; the next object after each has one fewer. */
 const PLANTS = ['rs:object/1408', 'rs:object/1409', 'rs:object/1410', 'rs:object/1411', 'rs:object/1412'];
 const NONE_LEFT = 'rs:object/1413';
-const REGROW_TICKS = 500;
+const REGROW_TICKS = standsFor(500);
 
 const pick: objectInteractionActionHandler = ({ player, object }) => {
     if (player.inventory.isFull()) {
