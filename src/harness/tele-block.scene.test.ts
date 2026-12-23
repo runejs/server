@@ -117,3 +117,36 @@ describe('Tele Block on another player in the Wilderness', () => {
         expect(law?.amount).toBe(RUNES);
     });
 });
+
+/** The client offers the spell on a monster as well; the server refuses it with a line. */
+describe('Tele Block on a goblin', () => {
+    const AT = { x: 3222, y: 3218 };
+
+    it('is refused with a line, and casts nothing', async () => {
+        const scene = await Scene.create({ seed: 54 });
+        try {
+            scene.placePlayer({
+                at: AT,
+                skills: { magic: 85 },
+                inventory: [LAW_RUNE, CHAOS_RUNE, DEATH_RUNE].map(itemId => ({ itemId, amount: RUNES })),
+                settings: { autoRetaliateEnabled: false },
+            });
+            scene.removeNpcsInView(AT);
+            await scene.spawnNpc('rs:goblin', { x: AT.x, y: AT.y + 3 }, 'SOUTH', { respawn: false });
+            const { player, time } = await scene.begin();
+            const goblin = (await player.look(6)).entities.find(({ type, name }) => type === 'npc' && name === 'Goblin')!;
+            await player.openTab(6);
+            await time.advance(1);
+            await player.scroll(`widget:${(SPELLBOOK << 16) | TELE_BLOCK}`);
+            await player.click(`widget:${(SPELLBOOK << 16) | TELE_BLOCK}`);
+            await player.click(goblin.ref, 'Cast');
+            const { observations } = await time.advance(5);
+            const said = observations.filter(({ type }) => type === 'message.ReceiveChatboxMessage').map(({ message }) => message);
+            expect(said).toContain("You can't use that against an NPC.");
+            expect(observations.some(({ type, id }) => type === 'self.animation' && Number(id) === CAST_ANIMATION)).toBe(false);
+            expect(scene.world.findPlayer(scene.username)!.inventory.amount(LAW_RUNE)).toBe(RUNES);
+        } finally {
+            await scene.destroy();
+        }
+    }, 240_000);
+});
