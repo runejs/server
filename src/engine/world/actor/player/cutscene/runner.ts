@@ -56,12 +56,18 @@ export const playCutscene = (player: Player, cutscene: Cutscene, options: Cutsce
 
 /**
  * Plays cutscenes one straight after the other, as one to the player: a minimap or tabs that one of them hid stay hidden
- * into the next, and come back after the last. One cut short ends the row. All are checked before the first starts.
+ * into the next, and come back after the last. One cut short ends the row. All are checked before the first starts, and a
+ * player already watching one is refused.
  */
 export const playCutscenes = async (
     player: Player,
     row: ReadonlyArray<{ cutscene: Cutscene; options?: CutsceneOptions }>,
 ): Promise<CutsceneOutcome> => {
+    // The lock would let a second hold in, and two cutscenes would play over one another
+    if (player.lock.has('cutscene')) {
+        throw new Error(`${player.username} is already watching a cutscene.`);
+    }
+    // Content is checked when it loads; this catches a cutscene built in code, before it holds anyone
     for (const { cutscene } of row) {
         const problems = cutsceneProblems(cutscene);
         if (problems.length !== 0) {
