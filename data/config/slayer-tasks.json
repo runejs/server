@@ -1495,6 +1495,7 @@
         },
         "ankou": {
             "name": "ankou",
+            "nowhere": true,
             "npcs": [
                 "rs:ankou",
                 "rs:ankou:4382",
@@ -1640,6 +1641,7 @@
         },
         "catablepon": {
             "name": "catablepon",
+            "nowhere": true,
             "npcs": [
                 "rs:catablepon",
                 "rs:catablepon:4398",
@@ -1884,6 +1886,7 @@
         },
         "flesh_crawlers": {
             "name": "flesh crawlers",
+            "nowhere": true,
             "npcs": [
                 "rs:flesh_crawler",
                 "rs:flesh_crawler:4390",
@@ -2148,6 +2151,7 @@
         },
         "jungle_horrors": {
             "name": "jungle horrors",
+            "nowhere": true,
             "npcs": [
                 "rs:jungle_horror",
                 "rs:jungle_horror:4349",
@@ -2225,6 +2229,7 @@
         },
         "minotaurs": {
             "name": "minotaurs",
+            "nowhere": true,
             "npcs": [
                 "rs:minotaur",
                 "rs:minotaur:4405",
@@ -2235,7 +2240,6 @@
         },
         "mogres": {
             "name": "mogres",
-            "appears": true,
             "npcs": [
                 "rs:mogre"
             ],
@@ -2304,7 +2308,6 @@
         },
         "mutated_zygomites": {
             "name": "mutated zygomites",
-            "appears": true,
             "npcs": [
                 "rs:zygomite",
                 "rs:zygomite:3347"
@@ -2379,6 +2382,7 @@
         },
         "sea_snakes": {
             "name": "sea snakes",
+            "nowhere": true,
             "npcs": [
                 "rs:giant_sea_snake",
                 "rs:sea_snake_hatchling",
@@ -2390,7 +2394,6 @@
         },
         "shades": {
             "name": "shades",
-            "appears": true,
             "npcs": [
                 "rs:asyn_shade",
                 "rs:fiyr_shade",
@@ -2500,6 +2503,7 @@
         },
         "suqah": {
             "name": "suqah",
+            "nowhere": true,
             "npcs": [
                 "rs:suqah",
                 "rs:suqah:4528",
@@ -2583,7 +2587,6 @@
         },
         "wall_beasts": {
             "name": "wall beasts",
-            "appears": true,
             "npcs": [
                 "rs:wall_beast"
             ],
