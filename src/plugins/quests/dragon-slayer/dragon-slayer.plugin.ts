@@ -9,7 +9,7 @@ import { offerAtDuke } from '@plugins/quests/rune-mysteries/duke-horacio';
 import { heroesArmourRule } from './armour';
 import { talkToBentnozeForDragonSlayer } from './bentnoze';
 import { closeChest, openChest, searchChest } from './chests';
-import { climbDownRockOpening, climbRope, elvargDied, openLeftGate, openRightGate, openSecretWall } from './crandor';
+import { climbDownRockOpening, climbRope, elvargDied, elvargFalls, openLeftGate, openRightGate, openSecretWall } from './crandor';
 import { joinPieces, studyMap } from './crandor-map';
 import { offersShield, shieldBranch } from './duke-horacio';
 import { MINE_CHEST, openMagicDoor } from './dwarven-mine';
@@ -155,6 +155,7 @@ export default {
         },
         { type: 'npc_death', npcs: WORMBRAIN, handler: wormbrainDied },
         { type: 'npc_death', npcs: [MAZE_RAT, MAZE_GHOST, MAZE_SKELETON, MAZE_ZOMBIE, MELZAR, MAZE_DEMON], handler: mazeCreatureDied },
+        { type: 'npc_dying', npcs: ELVARG, handler: elvargFalls },
         { type: 'npc_death', npcs: ELVARG, handler: elvargDied },
         // The map
         {

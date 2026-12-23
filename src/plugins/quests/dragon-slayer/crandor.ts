@@ -1,9 +1,13 @@
 import type { npcDeathActionHandler } from '@engine/action/pipe/npc-death.action';
+import type { npcDyingActionHandler } from '@engine/action/pipe/npc-dying.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import type { Actor } from '@engine/world/actor/actor';
+import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { isPlayer } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
+import { combatStateOf } from '@plugins/combat/core/combat-state';
 import { DOOR_SWING_TICKS, INVISIBLE_WALL, doorOpenOffset, onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import type { LandscapeObject } from '@runejs/filestore';
 import { DRAGON_COMPLETE, QUEST_ID, Stage, dragonquest, stateOf, updateState } from './stages';
@@ -12,7 +16,7 @@ import { DRAGON_COMPLETE, QUEST_ID, Stage, dragonquest, stateOf, updateState } f
  * Crandor: Lost City 377's crandor.rs2 and elvarg.rs2. The rock opening and the climbing rope between the island and its
  * dungeon; Elvarg's gates, which open into her lair only for a player who came to kill her; the secret wall into
  * Karamja's dungeon, found from the Crandor side (or open to anyone who has slain her); and her death, which ends the
- * quest for whoever killed her. Her fire is the combat plugin's (combat/core/dragonfire.ts, her `elvarg` rules).
+ * quest for whoever hurt her most and struck last. Her fire is the combat plugin's (combat/core/dragonfire.ts, her `elvarg` rules).
  */
 
 /** Down the rock opening (0_44_150_17_58) and up the rope (0_44_50_17_57). */
@@ -124,9 +128,27 @@ export const slayElvarg = (player: Player): void => {
     player.setQuestProgress(QUEST_ID, 'complete');
 };
 
-/** Her death: the quest ends for her killer, if it was not done already. */
-export const elvargDied: npcDeathActionHandler = ({ killer }) => {
-    if (!killer || !isPlayer(killer) || dragonquest(killer) >= DRAGON_COMPLETE) {
+/** Who struck Elvarg last, noted as she starts to fall: whoever leaves while she does is forgotten by then. */
+const lastToStrike = new WeakMap<Npc, Actor>();
+
+export const elvargFalls: npcDyingActionHandler = ({ npc }) => {
+    const [last] = [...combatStateOf(npc).attackers].filter(([attacker]) => isPlayer(attacker)).sort(([, a], [, b]) => b - a);
+    if (last) {
+        lastToStrike.set(npc, last[0]);
+    } else {
+        lastToStrike.delete(npc);
+    }
+};
+
+/**
+ * Her death ends the quest, if it was not done already, for the player who hurt her most (`killer`) and struck last. The last
+ * blow alone is not enough: on a video of 9 April 2007 (6ZU7EIZcU4o, 2:22 to 2:41) a player finishes her for another she has
+ * killed, and there is no scroll; it comes when they kill her again by themselves (4:04).
+ */
+// UNVERIFIED (CQ-54): that the most damage is not enough either without the last blow, as Lost City 377 has it (elvarg.rs2). In the
+// video that player is dead. A film of two players at her, the one who hurt her most alive as the other finishes her, would settle it.
+export const elvargDied: npcDeathActionHandler = ({ npc, killer }) => {
+    if (!killer || !isPlayer(killer) || lastToStrike.get(npc) !== killer || dragonquest(killer) >= DRAGON_COMPLETE) {
         return;
     }
     slayElvarg(killer);

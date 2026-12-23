@@ -1,5 +1,7 @@
-import { findItem } from '@engine/config/config-handler';
+import type { ItemInteractionAction } from '@engine/action/pipe/item-interaction.action';
+import { findItem, findShop, widgets } from '@engine/config/config-handler';
 import { Position } from '@engine/world/position';
+import { handler as buyFromShop } from '@plugins/items/shopping/buy-from-shop.plugin';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -182,7 +184,7 @@ describe('Dragon Slayer', () => {
         scene = await Scene.create({ seed: SEED, leaveOutNpcSpawns: [] });
         scene.placePlayer({
             at: IN_THE_GUILD,
-            skills: { attack: 99, strength: 99, defence: 99, hitpoints: 99 },
+            skills: { attack: 99, strength: 99, defence: 99, hitpoints: 99, ranged: 40 },
             equipment: { main_hand: RUNE_SCIMITAR },
             inventory: [],
         });
@@ -494,6 +496,21 @@ describe('Dragon Slayer', () => {
             await time.advance(1);
         }
         expect((await player.look(0)).interfaces.screen).not.toBeNull();
+        // The green body: 7,800 coins' worth at 1.3. The harness client cannot click a shop's stock: bought as its button does
+        const shop = findShop('rs:shop/runeplateshop')!;
+        const slot = shop.container.findIndex(id('rs:green_d_hide_body'));
+        const coins = held('rs:coins');
+        give('rs:coins', 10_140);
+        await buyFromShop({
+            player: server(),
+            itemId: id('rs:green_d_hide_body'),
+            itemSlot: slot,
+            widgetId: widgets.shop.widgetId,
+            containerId: widgets.shop.containerId,
+            option: 'buy-1',
+        } as ItemInteractionAction);
+        await time.advance(1);
+        expect([held('rs:green_d_hide_body'), held('rs:coins')]).toEqual([1, coins]);
         server().interfaceState.closeAllSlots();
         await time.advance(1);
 
@@ -505,5 +522,8 @@ describe('Dragon Slayer', () => {
         await itemOption('rs:guthix_platebody', 'Wear');
         await time.advance(2);
         expect(server().isItemEquipped(id('rs:guthix_platebody'))).toBe(true);
+        await itemOption('rs:green_d_hide_body', 'Wear');
+        await time.advance(2);
+        expect(server().isItemEquipped(id('rs:green_d_hide_body'))).toBe(true);
     }, 180_000);
 });
