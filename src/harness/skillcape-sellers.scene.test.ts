@@ -3,6 +3,7 @@ import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
 import type { SkillName } from '@engine/world/actor/skills';
+import { objectIds } from '@engine/world/config/object-ids';
 import { Position } from '@engine/world/position';
 import { handler as buyHandler } from '@plugins/items/shopping/buy-from-shop.plugin';
 import { openShop } from '@plugins/items/shopping/shop-trade';
@@ -178,6 +179,21 @@ describe('the sellers of skillcapes', () => {
         await use(crowded, 'Talk-to');
         expect(await talkThrough(player, time, [...thurgo.buys], 200)).toContain('All Skillcapes come with a free hood.');
         expect(held('rs:coins')).toBe(200_000);
+    });
+
+    it('has Ignatius show his fire, which burns out without ashes', async () => {
+        const ignatius = await meet('rs:ignatius_vulcan', {}, 1);
+        const { x, y } = ignatius.position;
+        const fires = async () =>
+            (await player.look(10)).entities.filter(
+                ({ type, id, at }) => type === 'object' && id === objectIds.fire && at.x === x && at.y === y,
+            );
+        await use(ignatius, 'Talk-to');
+        expect(await talkThrough(player, time, ['Who are you?'], 200)).toContain('Everything must be purified by fire!');
+        expect(await fires()).toHaveLength(1);
+        await time.advance(100);
+        expect(await fires()).toEqual([]);
+        expect((await player.look(10)).groundItems).toEqual([]);
     });
 
     it.each(IN_SHOP)('$npc has the $cape cape last in the shop at 99, and gives its hood along', async ({ npc, skill, cape }) => {
