@@ -55,9 +55,9 @@ describe('a walk-through door reached from another chunk', () => {
         expect([position.x, position.y]).toEqual([DOOR.x, DOOR.y]);
     });
 
-    it('stands open for three ticks and shuts', () => {
-        expect(open).toHaveLength(3);
-        expect(open[2] - open[0]).toBe(2);
+    it('stands open for two ticks and shuts', () => {
+        expect(open).toHaveLength(2);
+        expect(open[1] - open[0]).toBe(1);
     });
 
     it('leaves everything around it as it was', () => {

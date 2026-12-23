@@ -3,7 +3,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { combatStateOf } from '@plugins/combat/core/combat-state';
 import { turnOn } from '@plugins/combat/core/turn-on';
-import { doorOpenOffset, onDoorAxis, swingDoor, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
+import { doorOpenOffset, onDoorAxis, stepThrough, swingDoor, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import { action as climbLadder } from '@plugins/objects/ladders/ladder.plugin';
 import { BLACK_KNIGHT, npcsNear } from './stages';
 
@@ -18,7 +18,6 @@ import { BLACK_KNIGHT, npcsNear } from './stages';
 export const FORTRESS_DOOR_LEAF = 2340;
 /** The pushed wall, swung aside for two ticks, and the stone scraping (recording 1698, t3959). */
 const SECRET_WALL_LEAF = 17142;
-const WALL_OPEN_TICKS = 2;
 const WALL_PUSHED_SOUND = 'rs:sound/scrape';
 /** A player not yet on the wall's tile is put on it and held there p_delay(1), two ticks, before going through. */
 const ONTO_WALL_TICKS = 2;
@@ -67,14 +66,14 @@ export const pushWall: objectInteractionActionHandler = async ({ player, object 
     let destination = wallTile;
     if (onDoorAxis(player, object)) {
         if (!player.position.equals(wallTile)) {
-            player.teleport(wallTile);
+            stepThrough(player, wallTile);
             await player.delayManager.applyDelay(ONTO_WALL_TICKS);
         }
         const [dx, dy] = doorOpenOffset(object);
         destination = new Position(object.x + dx, object.y + dy, object.level);
     }
-    player.teleport(destination);
-    void swingDoor(player.instance, object, SECRET_WALL_LEAF, undefined, WALL_OPEN_TICKS);
+    stepThrough(player, destination);
+    void swingDoor(player.instance, object, SECRET_WALL_LEAF);
 };
 
 /**

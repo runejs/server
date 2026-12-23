@@ -59,9 +59,6 @@ const CHEST_OPEN_SOUND = 'rs:sound/coffin_open';
 /** How far the camera shakes at random once the chest is looted (cap3275 31105: CAM_SHAKE type 0, random 5). */
 const LOOT_SHAKE_JITTER = 5;
 
-/** How long a tunnel door stands open after the player goes through (cap3275: opened 31027, shut again 31029). */
-const DOOR_OPEN_TICKS = 2;
-
 const tile = (at: Tile): Position => new Position(at.x, at.y, at.level);
 
 /** The player's run, begun if they have none. */
@@ -336,7 +333,7 @@ const doorSpawn = async (player: Player, room: number): Promise<void> => {
 };
 
 /**
- * A tunnel door's two leaves swing open for {@link DOOR_OPEN_TICKS}, an invisible wall standing in each doorway. The
+ * A tunnel door's two leaves swing open for two ticks, an invisible wall standing in each doorway. The
  * doors of the first set (6716-6731) are right leaves and swing to the cache's inactive door 6713, those of the second
  * (6735-6750) left leaves and swing to 6732: OSRS's barrows_door_*_r and _l, which open to barrows_door_inactive_r and
  * _l (cap3275 31027: barrows_door_l_l 20711 and its partner 20692 swung to 20697 and 20678). A left leaf's partner
@@ -356,9 +353,9 @@ const swingDoors = (player: Player, door: LandscapeObject): void => {
     const openLeaf = (leftLeaf: boolean) => (leftLeaf ? data.tunnel.openLeaves.left : data.tunnel.openLeaves.right);
     // The left leaf turns back a quarter and the right on a quarter
     const turn = (leftLeaf: boolean) => (door.orientation + (leftLeaf ? 3 : 1)) & 3;
-    void swingDoor(player.instance, door, openLeaf(left), turn(left), DOOR_OPEN_TICKS);
+    void swingDoor(player.instance, door, openLeaf(left), turn(left));
     if (partner) {
-        void swingDoor(player.instance, partner, openLeaf(!left), turn(!left), DOOR_OPEN_TICKS);
+        void swingDoor(player.instance, partner, openLeaf(!left), turn(!left));
     }
 };
 

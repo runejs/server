@@ -8,7 +8,7 @@ import { Conversation } from './util/conversation';
 
 /**
  * The guilds' doors, as 2004Scape's scripts have them: each keeper turns away a player short of the guild's
- * requirement, and a player who meets it walks through, the door swinging open for three ticks behind them. Each
+ * requirement, and a player who meets it walks through, the door swinging open for two ticks behind them. Each
  * answers the tick after the player's last step, as live OSRS's walk-through guild doors do (+1, rune-js-research's
  * ARRIVE-TIMING.md); the Mining Guild's ladder holds a player who may go down a second tick (p_arrivedelay).
  */
@@ -227,7 +227,7 @@ describe('the guild doors', () => {
             expect(craftingIn.text).toContain('Welcome to the Guild of Master Craftsmen.');
         });
 
-        it('swings the door open behind them for three ticks, an invisible wall in the doorway, and shuts it', () => {
+        it('swings the door open behind them for two ticks, an invisible wall in the doorway, and shuts it', () => {
             // The wall and the swung leaf have no name, so the client lists neither: the server's tiles say what stands
             expect(craftingSwungOnServer).toEqual({ door: [2647], wall: [INVISIBLE_WALL], leaf: [[1532, 0]] });
             expect(objectAt(craftingSwung, 2647, CRAFTING_DOOR)).toBe(false);

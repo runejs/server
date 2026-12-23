@@ -79,7 +79,7 @@ const turnedAway = (player: Player, guard: Npc): Promise<boolean> => {
 };
 
 /** How the guards' entrance opens. */
-const ENTRANCE = { sound: 'rs:sound/bigdoor_open', soundFirst: true, ticks: 2 };
+const ENTRANCE = { sound: 'rs:sound/bigdoor_open' };
 
 /**
  * The guards' entrance. It stands on the outer tile and closes its north edge: from outside, only a player in the
