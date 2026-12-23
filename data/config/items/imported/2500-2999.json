@@ -218,11 +218,11 @@
                 "ranged": 25
             },
             "defensive_bonuses": {
-                "stab": 26,
-                "slash": 34,
-                "crush": 36,
-                "magic": 36,
-                "ranged": 45
+                "stab": 50,
+                "slash": 42,
+                "crush": 55,
+                "magic": 40,
+                "ranged": 50
             },
             "skill_bonuses": {
                 "strength": 0,
@@ -305,11 +305,11 @@
                 "ranged": 30
             },
             "defensive_bonuses": {
-                "stab": 30,
-                "slash": 38,
-                "crush": 45,
-                "magic": 45,
-                "ranged": 50
+                "stab": 55,
+                "slash": 47,
+                "crush": 60,
+                "magic": 50,
+                "ranged": 55
             },
             "skill_bonuses": {
                 "strength": 0,
