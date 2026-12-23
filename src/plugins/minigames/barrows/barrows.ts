@@ -165,9 +165,9 @@ export const wentUnderground = (player: Player): void => {
 export const cameUp = (player: Player): void => {
     player.interfaceState.closeScreenOverlayWidget(data.overlay);
     player.outgoingPackets.setMinimapState(MinimapState.NORMAL);
-    // The looting's shake stops when the player comes up. OSRS sends no camera reset (none after 186 lootings in five
-    // recordings), but the 435 client ends a shake only on that packet (CutsceneExitMessageHandler): the map's rebuild
-    // clears just the cutscene camera (MovedStatics.java:3531), so without it the shake would follow them up
+    // The looting's shake stops when the player comes up, with a camera reset in the tick the minimap comes back: all 184
+    // shakes in five OSRS recordings end so. The 435 client needs that packet too (CutsceneExitMessageHandler): the map's
+    // rebuild clears just the cutscene camera (MovedStatics.java:3531), and the shake would follow them up
     if (shaken.delete(player)) {
         player.camera.reset();
     }
