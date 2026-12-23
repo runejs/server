@@ -72,6 +72,8 @@ describe('the magic carpets', () => {
     };
     const give = (amount: number) => {
         self().inventory.clear();
+        // Water for the desert: a blow of its thirst would close a merchant's chat
+        self().giveItem({ itemId: gameId('rs:waterskin_4'), amount: 1 });
         if (amount) {
             self().giveItem({ itemId: gameId('rs:coins'), amount });
         }
