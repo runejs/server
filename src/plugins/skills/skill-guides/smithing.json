@@ -317,11 +317,6 @@
                     "level": 20
                 },
                 {
-                    "item": "rs:iron_limbs",
-                    "text": "Iron crossbow limbs\\nrequires 1 bar",
-                    "level": 20
-                },
-                {
                     "item": "rs:iron_longsword",
                     "text": "Iron longswords\\nrequires 2 bars",
                     "level": 21
@@ -339,6 +334,11 @@
                 {
                     "item": "rs:iron_sq_shield",
                     "text": "Iron square shields\\nrequires 2 bars",
+                    "level": 23
+                },
+                {
+                    "item": "rs:iron_limbs",
+                    "text": "Iron crossbow limbs\\nrequires 1 bar",
                     "level": 23
                 },
                 {
@@ -819,7 +819,7 @@
                 {
                     "item": "rs:rune_nails",
                     "text": "Rune nails\\nrequires 1 bar to make 10",
-                    "level": 90
+                    "level": 89
                 },
                 {
                     "item": "rs:rune_scimitar",

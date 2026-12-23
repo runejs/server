@@ -3,7 +3,7 @@ import { gameId } from '@engine/config/item-keys';
 import * as cooking from '../../../data/config/cooking.json';
 import * as crafting from '../../../data/config/crafting.json';
 import * as fletching from '../../../data/config/fletching.json';
-import * as data from '../../../data/config/level-unlocks.json';
+import data from '../../../data/config/level-unlocks.json';
 import type { Unlock } from './level-up-dialogue.plugin';
 import { runeMultiplier } from './runecrafting/runecrafting-constants';
 import { metals, products } from './smithing/forging-constants';
