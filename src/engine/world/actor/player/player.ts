@@ -88,6 +88,8 @@ import { PlayerSyncTask } from './sync/player-sync-task';
  * Run energy is kept in hundredths of a percent, as the game keeps it.
  */
 export const FULL_RUN_ENERGY = 10000;
+/** One percent: with less, nobody starts to run. */
+export const LEAST_RUN_ENERGY = 100;
 const RUN_ENERGY_COST = 67;
 const RUN_ENERGY_RECOVERY = 8;
 const RUN_WEIGHT_CAP_KG = 64;
@@ -653,6 +655,9 @@ export class Player extends Actor {
         this._runEnergy = Math.max(0, Math.min(FULL_RUN_ENERGY, Math.floor(energy)));
         if (Math.floor(before / 100) !== Math.floor(this._runEnergy / 100)) {
             this.outgoingPackets.updateRunEnergy(Math.floor(this._runEnergy / 100));
+        }
+        if (this._runEnergy < LEAST_RUN_ENERGY) {
+            this.walkingQueue.runsThisWalk = false;
         }
         if (this._runEnergy === 0 && this.settings.runEnabled) {
             this.settings.runEnabled = false;
@@ -1252,7 +1257,7 @@ export class Player extends Actor {
         }
 
         const config = settingsMappings[buttonId];
-        if (config.setting === 'runEnabled' && config.value && this._runEnergy < 100) {
+        if (config.setting === 'runEnabled' && config.value && this._runEnergy < LEAST_RUN_ENERGY) {
             // Out of breath: the client lit the button, so it has to be put out again. On film: video kovUX7iTHIw, 30 August
             // 2007, at 2:34, and the line alone in 91eqk3Lu_Qw, 20 August 2006, at 0:00; OSRS has the same words
             this.outgoingPackets.updateClientConfig(widgetScripts.runMode, 0);

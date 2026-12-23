@@ -28,6 +28,13 @@ export class WalkingQueue {
      * switched on. Null leaves it to the actor (players run when their run setting is on, NPCs walk).
      */
     public speed: 'walk' | 'run' | null = null;
+    /**
+     * Whether a player runs this walk though they are set to walk: they held Ctrl as they clicked (Jagex's Knowledge Base,
+     * 2 November 2006). Every click says it anew. It outlives {@link clear}, since an interaction lays out its own way to what
+     * was clicked, and is over the first turn that takes no step, or with less than a hundredth of the run energy left (Lost
+     * City 377's tempRun). The run setting, and its button, stay as they are.
+     */
+    public runsThisWalk = false;
 
     public constructor(private readonly actor: Actor) {
         this.queue = [];
@@ -57,6 +64,14 @@ export class WalkingQueue {
      * the walk.
      */
     public forced = false;
+
+    /** Whether the actor takes two steps a turn: a script's say, or else a player's, by their run setting or for this walk. */
+    public runs(): boolean {
+        if (this.speed !== null) {
+            return this.speed === 'run';
+        }
+        return isPlayer(this.actor) && (this.actor.settings.runEnabled || this.runsThisWalk);
+    }
 
     /** Whether the step may be taken: any for a forced walk, the map's say for a scripted one, the game's otherwise. */
     private stepAllowed(from: Position, to: Position): boolean {
@@ -208,6 +223,9 @@ export class WalkingQueue {
             this.actor.isFrozen()
         ) {
             this.resetDirections();
+            if (this.queue.length === 0) {
+                this.runsThisWalk = false;
+            }
             return;
         }
         this.takeStep();
@@ -254,8 +272,7 @@ export class WalkingQueue {
             let runDir = -1;
 
             // Process running if enabled and more steps exist
-            const running = this.speed !== null ? this.speed === 'run' : isPlayer(this.actor) && this.actor.settings.runEnabled;
-            if (running && this.queue.length !== 0) {
+            if (this.runs() && this.queue.length !== 0) {
                 const runPosition = this.queue.shift();
                 if (runPosition && this.mayStepOnto(runPosition) && this.stepAllowed(walkPosition, runPosition)) {
                     const runDiffX = runPosition.x - walkPosition.x;

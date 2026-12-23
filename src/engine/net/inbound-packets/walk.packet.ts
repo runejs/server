@@ -1,5 +1,5 @@
 import type { PacketData } from '@engine/net/inbound-packet-handler';
-import type { Player } from '@engine/world/actor/player/player';
+import { LEAST_RUN_ENERGY, type Player } from '@engine/world/actor/player/player';
 
 /** The walk the client sends with a click on scenery, an item, an NPC or a player. */
 const WALK_TO_INTERACT = 89;
@@ -32,7 +32,7 @@ const walkPacket = (player: Player, packet: PacketData) => {
 
     const totalSteps = Math.floor((size - 5) / 2);
     const firstY = buffer.get('short', 'u', 'le');
-    const runSteps = buffer.get('byte') === 1;
+    const ctrlHeld = buffer.get('byte') === 1;
     const firstX = buffer.get('short', 'u', 'le');
 
     const walkingQueue = player.walkingQueue;
@@ -41,6 +41,7 @@ const walkPacket = (player: Player, packet: PacketData) => {
     player.interrupt('movement');
 
     walkingQueue.clear();
+    walkingQueue.runsThisWalk = ctrlHeld && player.runEnergy >= LEAST_RUN_ENERGY;
     walkingQueue.valid = true;
     walkingQueue.add(firstX, firstY);
 
