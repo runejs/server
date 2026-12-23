@@ -113,7 +113,7 @@ export const depositToBank = (details: ItemInteractionAction, amount: number): v
 const PACK_FULL = "You don't have enough inventory space.";
 const TOO_MANY = "You don't have enough inventory space to withdraw that many.";
 const STACK_TOO_BIG = "You're not going to be able to carry all that!";
-/** UNVERIFIED (FD-11): OSRS's, on videos of 2014 and 2016. A video or picture of 2006 with a full bank would settle it. */
+/** A member's full bank: video 2g24mbejmdA, 3 October 2006, at 1:56 (FD-11). */
 const BANK_FULL = "You don't have enough space in your bank account.";
 
 /** How many of an item an inventory still takes. */
