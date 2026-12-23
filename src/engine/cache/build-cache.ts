@@ -13,6 +13,19 @@ import { ObjectDefinition, encodeObjectFile } from './object-codec';
 import { SequenceDefinition, type SequenceFormat, decodeSequenceFile, encodeSequenceFile } from './sequence-codec';
 import type { KindRegistry } from '@engine/config/kind-registries';
 import type { ModCacheGroups } from '@engine/mods/cache-files';
+import {
+    BUILD_STAMP_FILE,
+    type BuildInputs,
+    type BuildStamp,
+    CACHE_FILE,
+    type VersionedGroup,
+    brokenFiles,
+    builderHash,
+    builtFiles,
+    hashFolder,
+    readBuildStamp,
+    staleInputs,
+} from './build-stamp';
 import { type GroupWrite, Js5Store, containerCrc, encodeGroupFiles } from './js5';
 
 /**
@@ -30,6 +43,8 @@ export interface BuildCacheOptions {
     registry: ItemRegistry;
     /** The server settings that shape the build (its mods, its sequence format): named when a read-only build refuses. */
     settings?: string;
+    /** The mods loaded, each with its version and a remote one's commit: a build made with others is not used again. */
+    mods?: string[];
     /**
      * The largest data file the clients this server admits take: MAX_DATA_FILE (the default, every 435 client's) or,
      * when the server admits only release 5 and later, MAX_DATA_FILE_V5 (dataFileLimit).
@@ -90,24 +105,6 @@ export interface BuildCacheResult {
     itemCount: number;
 }
 
-/** What the last build wrote, kept beside the cache so a rebuild can tell it is current. */
-export interface BuildStamp {
-    hash: string;
-    version: number;
-    crc: number;
-    itemCount: number;
-    /** What the added songs hash to; absent when the build added none. */
-    music?: string;
-    /** What the soundbank hashes to; absent when the build had none. */
-    soundbank?: string;
-    /** What the NPC group hashes to; absent when the build kept the source cache's. */
-    npcs?: string;
-    /** What the object group hashes to; absent when the build kept the source cache's. */
-    objects?: string;
-    /** What the mods' raw files and the sequence group hash to; absent when the build wrote none. */
-    modCache?: string;
-}
-
 const ITEM_INDEX = 2;
 const ITEM_GROUP = 10;
 const NPC_INDEX = 2;
@@ -157,9 +154,7 @@ export const LARGE_DATA_FILE_RELEASE = 5;
  */
 export const dataFileLimit = (minimumClientVersion: number | undefined, minimumClientRelease?: number): number =>
     (minimumClientVersion ?? 0) >= LARGE_DATA_FILE_RELEASE || (minimumClientRelease ?? 0) > 0 ? MAX_DATA_FILE_V5 : MAX_DATA_FILE;
-export const BUILD_STAMP_FILE = 'built.json';
 const MAX_GROUP_VERSION = 0xffff;
-const CACHE_FILE = /^main_file_cache\.(dat2|idx\d+)$/;
 
 /**
  * One file per id up to the highest the registry has handed out (an item added live and folded sits in the live range,
@@ -239,9 +234,11 @@ export const encodeObjectGroup = (
     return { files, hash: createHash('sha1').update(encodeGroupFiles(files)).digest('hex') };
 };
 
-/** Whether a group's bytes are a build its registry, or the registry's live layer, records. */
-const recordedBuild = <G extends string>(registry: KeyRegistry<G>, group: G, hash: string): boolean =>
-    registry.versionOf(group, hash) !== undefined || registry.liveLayer?.build(group)?.hash === hash;
+/** The version a group's bytes have in its registry, or in the registry's live layer; undefined when neither records them. */
+const recordedVersion = <G extends string>(registry: KeyRegistry<G>, group: G, hash: string): number | undefined => {
+    const live = registry.liveLayer?.build(group);
+    return registry.versionOf(group, hash) ?? (live?.hash === hash ? live.version : undefined);
+};
 
 /** Records a build in its registry when it is new there. */
 const recordBuild = <G extends string>(registry: KeyRegistry<G>, group: G, version: number, hash: string): void => {
@@ -265,14 +262,11 @@ const groupVersion = <G extends string>(
     registryFile: string,
     settings = 'these settings',
 ): number => {
-    const recorded = registry.versionOf(group, hash);
+    const recorded = recordedVersion(registry, group, hash);
     if (recorded !== undefined) {
         return recorded;
     }
     const live = registry.liveLayer?.build(group);
-    if (live?.hash === hash) {
-        return live.version;
-    }
     const version = Math.max(registry.latestVersion(group), live?.version ?? 0) + 1;
     const moved = Object.keys(registry.liveLayer?.moves ?? {}).length > 0;
     if (registry.readonly && !registry.shuffled) {
@@ -434,18 +428,6 @@ const refuseSongClashes = (store: Js5Store, songs: BuiltSong[]): void => {
     }
 };
 
-export const readBuildStamp = (builtCacheDir: string): BuildStamp | null => {
-    const path = join(builtCacheDir, BUILD_STAMP_FILE);
-    if (!existsSync(path) || !existsSync(join(builtCacheDir, 'main_file_cache.dat2'))) {
-        return null;
-    }
-    try {
-        return JSON.parse(readFileSync(path, 'utf8')) as BuildStamp;
-    } catch {
-        return null;
-    }
-};
-
 /**
  * Builds when the built directory is not this config's. With a read-only registry (the deployed server, CI) the
  * registry must already record this exact group: a changed group needs a new version, which only a writable
@@ -492,24 +474,38 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
         return [{ kind, group, registry, ...encodeAppendedGroup(Js5Store.open(options.sourceCacheDir).groupFiles(2, group), modFiles) }];
     });
     const maxDataFile = options.maxDataFile ?? MAX_DATA_FILE;
+    const inputs: BuildInputs = {
+        builder: builderHash(),
+        source: hashFolder(options.sourceCacheDir),
+        mods: options.mods ?? [],
+        hash,
+        music,
+        soundbank,
+        npcs: npcGroup?.hash,
+        objects: objectGroup?.hash,
+        modCache: modCacheHash,
+        versions: {
+            items: recordedVersion(registry, 'items', hash),
+            npcs: npcGroup && recordedVersion(options.npcs!.registry, 'npcs', npcGroup.hash),
+            objects: objectGroup && recordedVersion(options.objects!.registry, 'objects', objectGroup.hash),
+            sequences: sequenceGroup && recordedVersion(options.modCache!.sequences, 'sequences', sequenceGroup.hash),
+            ...Object.fromEntries(varGroups.map(({ kind, registry, hash }) => [kind, recordedVersion(registry, kind, hash)])),
+        },
+    };
     const stamp = readBuildStamp(builtCacheDir);
-    if (
-        stamp &&
-        stamp.hash === hash &&
-        recordedBuild(registry, 'items', hash) &&
-        stamp.music === music &&
-        stamp.soundbank === soundbank &&
-        stamp.npcs === npcGroup?.hash &&
-        (!npcGroup || recordedBuild(options.npcs!.registry, 'npcs', npcGroup.hash)) &&
-        stamp.objects === objectGroup?.hash &&
-        stamp.modCache === modCacheHash &&
-        (!sequenceGroup || recordedBuild(options.modCache!.sequences, 'sequences', sequenceGroup.hash)) &&
-        varGroups.every(({ kind, registry, hash: groupHash }) => recordedBuild(registry, kind, groupHash)) &&
-        (!objectGroup || recordedBuild(options.objects!.registry, 'objects', objectGroup.hash)) &&
+    if (stamp) {
         // A build made for clients that take more is not served to ones that do not
-        (statSync(join(builtCacheDir, 'main_file_cache.dat2'), { throwIfNoEntry: false })?.size ?? Number.POSITIVE_INFINITY) <= maxDataFile
-    ) {
-        return { changed: false, archives, version: stamp.version, hash, crc: stamp.crc, itemCount };
+        const tooLarge = (statSync(join(builtCacheDir, 'main_file_cache.dat2'), { throwIfNoEntry: false })?.size ?? 0) > maxDataFile;
+        const stale = [...staleInputs(stamp, inputs), ...(tooLarge ? ['the largest data file allowed'] : [])];
+        const broken = stale.length ? [] : brokenFiles(builtCacheDir, stamp);
+        if (!stale.length && !broken.length) {
+            return { changed: false, archives, version: stamp.version, hash, crc: stamp.crc, itemCount };
+        }
+        logger.info(
+            stale.length
+                ? `The cache in ${builtCacheDir} was built from something else (${stale.join(', ')}): building it again.`
+                : `The cache in ${builtCacheDir} is not as it was built (${broken.join(', ')}): building it again.`,
+        );
     }
 
     const settings = options.settings;
@@ -542,11 +538,18 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
     if (sequenceGroup) {
         store.replaceGroup(NPC_INDEX, NEWER_SEQUENCE_GROUP, sequenceGroup.files, sequenceVersion!, 1);
     }
+    const versions: Partial<Record<VersionedGroup, number>> = {
+        items: version,
+        npcs: npcVersion,
+        objects: objectVersion,
+        sequences: sequenceVersion,
+    };
     for (const varGroup of varGroups) {
         const { kind, group, registry: varRegistry, files: groupFiles, hash: groupHash } = varGroup;
         const varVersion = groupVersion(`${kind} group`, varRegistry, kind, groupHash, `data/config/registry/${kind}.json`, settings);
         store.replaceGroup(NPC_INDEX, group, groupFiles, varVersion, 1);
         recordBuild(varRegistry, kind, varVersion, groupHash);
+        versions[kind] = varVersion;
     }
     // A mod's models, framemaps, frame groups and sounds are groups of their own; the CRC tells a client one changed.
     const modGroups = options.modCache?.groups;
@@ -590,6 +593,8 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
 
     mkdirSync(builtCacheDir, { recursive: true });
     // A cache file an earlier build wrote and this one does not (archive 13, once its soundbank is gone) must go.
+    // The stamp goes first and comes back last, so a build that is cut short has none.
+    rmSync(join(builtCacheDir, BUILD_STAMP_FILE), { force: true });
     for (const name of readdirSync(builtCacheDir).filter(name => CACHE_FILE.test(name))) {
         rmSync(join(builtCacheDir, name));
     }
@@ -599,17 +604,7 @@ export const buildCache = (options: BuildCacheOptions): BuildCacheResult => {
         filter: source => !CACHE_FILE.test(source.split(/[\\/]/).pop() ?? ''),
     });
     store.write(builtCacheDir);
-    const written: BuildStamp = {
-        hash,
-        version,
-        crc,
-        itemCount,
-        ...(music ? { music } : {}),
-        ...(soundbank ? { soundbank } : {}),
-        ...(npcGroup ? { npcs: npcGroup.hash } : {}),
-        ...(objectGroup ? { objects: objectGroup.hash } : {}),
-        ...(modCacheHash ? { modCache: modCacheHash } : {}),
-    };
+    const written: BuildStamp = { ...inputs, versions, version, crc, itemCount, files: builtFiles(builtCacheDir) };
     writeFileSync(join(builtCacheDir, BUILD_STAMP_FILE), `${JSON.stringify(written, null, 4)}\n`);
 
     recordBuild(registry, 'items', version, hash);

@@ -93,6 +93,13 @@ describe('the JS5 store', () => {
         expect(decodeContainer(encodeContainer(small, 1))).toMatchObject({ compression: 1, data: small });
     });
 
+    it('writes the same gzip on a Mac as on Linux, whose header names the system, so a cache may be built on either', () => {
+        const container = encodeContainer(Buffer.from('a soundbank slice'), 2);
+        // Past the container's own nine bytes: gzip's magic, method, no flags, no time, and Linux
+        expect([...container.subarray(9, 19)]).toEqual([0x1f, 0x8b, 8, 0, 0, 0, 0, 0, 0, 3]);
+        expect(decodeContainer(container).data.toString()).toBe('a soundbank slice');
+    });
+
     it('compresses a container that decompresses to the same data', () => {
         const { data, version } = decodeContainer(store.read(ITEM_INDEX, ITEM_GROUP)!);
         const again = decodeContainer(encodeContainer(data, 1, version));
