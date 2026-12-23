@@ -72,6 +72,47 @@ describe('a walking queue', () => {
         expect(queue.moving()).toBe(false);
     });
 
+    describe('of a player who held Ctrl', () => {
+        const playerWalker = (runEnabled: boolean) => {
+            const walker = createWalker();
+            Object.assign(walker.actor, { type: 'player', settings: { runEnabled }, stepped: jest.fn(), lock: { mayStandOn: () => true } });
+            // Open ground west of the wall, all on one chunk
+            walker.actor.position = new Position(3190, 3200, 0);
+            return walker;
+        };
+
+        it('runs that walk to its end, and walks the next', () => {
+            const { walk, turns, queue } = playerWalker(false);
+            walk([3195, 3200]);
+            queue.runsThisWalk = true;
+            expect(turns(4)).toEqual([3192, 3194, 3195, 3195]);
+            expect(queue.runsThisWalk).toBe(false);
+            walk([3198, 3200]);
+            expect(turns(3)).toEqual([3196, 3197, 3198]);
+        });
+
+        it('keeps running where an interaction lays the walk out again', () => {
+            const { walk, turns, queue } = playerWalker(false);
+            walk([3199, 3200]);
+            queue.runsThisWalk = true;
+            expect(turns(1)).toEqual([3192]);
+            walk([3199, 3200]);
+            expect(turns(1)).toEqual([3194]);
+        });
+
+        it('changes nothing for one set to run, and gives way to the pace a script sets', () => {
+            const running = playerWalker(true);
+            running.walk([3195, 3200]);
+            running.queue.runsThisWalk = true;
+            expect(running.turns(2)).toEqual([3192, 3194]);
+            const led = playerWalker(false);
+            led.walk([3195, 3200]);
+            led.queue.runsThisWalk = true;
+            led.queue.speed = 'walk';
+            expect(led.turns(2)).toEqual([3191, 3192]);
+        });
+    });
+
     describe('over the edge of a chunk', () => {
         const stepOver = (onTheWay: (actor: Actor) => void): Actor => {
             const { actor, queue, walk, turns } = createWalker();
