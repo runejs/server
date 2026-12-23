@@ -10,6 +10,8 @@ const PLAYER_CAP = 2000;
  * ({@link standsFor}). To the nearest tick, where Lost City rounds down: with a player or two on, a rock given 10 is seen empty
  * for the 9 that OSRS records (1,248 of them), not for 8.
  */
+// UNVERIFIED (CW-60): that a full world hurries any of them is Lost City 377's alone; OSRS has dropped it, and its recordings show
+// none. A word from Jagex of 2006, or a film of a rock on a full world, would settle it.
 export const respawnTicks = (base: number, players: number): number =>
     standsFor(Math.round((base * (4000 - Math.min(players, PLAYER_CAP))) / 4000));
 
