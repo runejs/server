@@ -1208,7 +1208,7 @@ export class Player extends Actor {
      */
     public updateCarryWeight(force: boolean = false): void {
         const oldWeight = this._carryWeight;
-        this._carryWeight = Math.round(this.inventory.weight() + this.equipment.weight());
+        this._carryWeight = Math.round(this.inventory.weight() + this.equipment.weight(true));
 
         if (oldWeight !== this._carryWeight || force) {
             this.outgoingPackets.updateCarryWeight(this._carryWeight);

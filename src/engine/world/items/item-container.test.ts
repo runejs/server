@@ -1,5 +1,11 @@
 jest.mock('@engine/config/config-handler', () => ({
-    findItem: (id: number) => ({ gameId: id, stackable: id === 995, bankNoteId: undefined }),
+    findItem: (id: number) => ({
+        gameId: id,
+        stackable: id === 995,
+        bankNoteId: undefined,
+        weight: id === 995 ? undefined : 2,
+        equipmentData: id === 88 ? { wornWeight: -4.5 } : undefined,
+    }),
 }));
 
 import { ItemContainer } from './item-container';
@@ -34,5 +40,15 @@ describe('stacking in a container', () => {
             { itemId: 4716, amount: 2, data: { durability: 580 } },
             { itemId: 4716, amount: 1, data: { durability: 999 } },
         ]);
+    });
+});
+
+describe('what a container weighs', () => {
+    it('counts a thing worn by its worn weight, where it has one', () => {
+        const held = new ItemContainer(14);
+        for (const itemId of [88, 1127, 995]) {
+            held.add({ itemId, amount: 1 });
+        }
+        expect([held.weight(), held.weight(true)]).toEqual([4, -2.5]);
     });
 });

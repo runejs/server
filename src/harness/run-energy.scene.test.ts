@@ -1,4 +1,4 @@
-import { widgets } from '@engine/config/config-handler';
+import { findItem, widgets } from '@engine/config/config-handler';
 import { handleAdminRequest } from '@server/admin/admin-server';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -46,6 +46,44 @@ describe('running and resting', () => {
 
         await time.advance(25);
         expect(scene.truth().player.runEnergy).toBeGreaterThan(afterRun);
+    });
+});
+
+/** They take weight off whoever wears them, not whoever carries them (Jagex's Knowledge Base, article 1908, 2 November 2006). */
+describe('the boots of lightness', () => {
+    const START = { x: 3090, y: 3530 };
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 54 });
+        scene.placePlayer({
+            at: START,
+            inventory: ['rs:boots_of_lightness', 'rs:rune_platebody'].map(key => ({ itemId: findItem(key)!.gameId, amount: 1 })),
+        });
+        ({ player, time } = await scene.begin());
+        await time.advance(2);
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene?.destroy();
+    });
+
+    it('take four kilograms and a half off when put on, and give them back when taken off', async () => {
+        const self = scene.world.findPlayer(scene.username)!;
+        const body = findItem('rs:rune_platebody')!.weight;
+        const told = jest.spyOn(self.outgoingPackets, 'updateCarryWeight');
+        expect(self.carryWeight).toBe(Math.round(body + 0.34));
+        await player.click('item:0', 'Wear');
+        await time.advance(2);
+        expect(self.getEquippedItem('feet')).not.toBeNull();
+        expect(self.carryWeight).toBe(Math.round(body - 4.5));
+        expect(told).toHaveBeenLastCalledWith(Math.round(body - 4.5));
+        self.unequipItem('feet');
+        await time.advance(1);
+        expect(self.carryWeight).toBe(Math.round(body + 0.34));
+        told.mockRestore();
     });
 });
 
