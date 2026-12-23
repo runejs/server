@@ -73,6 +73,7 @@ const isShorn = (npc: Npc): boolean => !(npc.key in SHORN) || npc.id === findNpc
 
 export const shearAction: itemOnNpcActionHandler = async ({ player, npc }) => {
     if (isShorn(npc)) {
+        // On film: video eQEYx8hwA_I, 7 October 2005, at 2:41
         player.sendMessage('This sheep has already been shorn.');
         return;
     }

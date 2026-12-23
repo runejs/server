@@ -9,9 +9,10 @@ import { JULIET_CUTSCENE } from './cutscenes';
 import { CADAVA_POTION, MESSAGE, QUEST_ID, Stage, carries, carriesOrBanks, giveOrDrop, stageOf } from './stages';
 
 /**
- * Juliet on her father's upper floor: 2009scape's JulietDialogue, 2004scape's moods where it has the line. 2009scape
- * hides her while she lies in the crypt; this server cannot hide an NPC from one player, so she stays and says
- * 2009scape's otherwise unreachable stage-70 lines until the quest is done.
+ * Juliet on her father's upper floor: 2009scape's JulietDialogue, 2004scape's moods where it has the line. While she lies in
+ * the crypt the player does not see her there: the world's Juliet is 3323, whom varbit 1838 hides from that player alone
+ * (romeo-and-juliet.plugin.ts). Her lines for that stage are 2009scape's, which hides her too: nobody
+ * can click her to hear them.
  */
 
 const givesMessage = (player: Player, npc: Npc): DialogueTree => [
