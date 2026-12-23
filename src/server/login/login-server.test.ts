@@ -1,6 +1,6 @@
 import { connect } from 'net';
 import { ByteBuffer, logger } from '@runejs/common';
-import { freePort } from '../../harness/util/ports';
+import { portOf } from '../../harness/util/ports';
 import { LoginResponseCode, decodeLogin, launchLoginServer } from './login-server';
 import { RELEASE_MARKER, readReleaseId, releaseRefused } from './release-id';
 
@@ -101,15 +101,14 @@ describe('the login server', () => {
 
     /** One login over a real socket: the handshake, then the block; the first byte of the reply, and every line logged. */
     const login = async (minimumClientRelease: number | undefined, tail?: number[]) => {
-        const port = await freePort();
         const config = { rsaMod: RSA.modulus.toString(), rsaExp: '1', checkCredentials: false, playerSavePath: '', minimumClientRelease };
-        const server = launchLoginServer({ host: '127.0.0.1', port, config: () => config });
+        const server = launchLoginServer({ host: '127.0.0.1', port: 0, config: () => config });
         const logged: string[] = [];
         const spies = (['info', 'warn', 'error'] as const).map(level =>
             jest.spyOn(logger, level).mockImplementation((...args: unknown[]) => void logged.push(args.map(String).join(' '))),
         );
         try {
-            await new Promise<void>(done => (server.listening ? done() : server.once('listening', () => done())));
+            const port = await portOf(server);
             const code = await new Promise<number>((resolve, reject) => {
                 const socket = connect(port, '127.0.0.1');
                 let handshaken = false;
