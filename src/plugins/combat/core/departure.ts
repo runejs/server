@@ -29,12 +29,22 @@ export const onDeparture = (player: Player, run: () => void): (() => void) => {
     };
 };
 
+const departureOf = (actor: Actor): Departure =>
+    (combatStateOf(actor).departure ??= { away: false, made: 0, arrivedAt: Number.NEGATIVE_INFINITY });
+
+/**
+ * Loses every blow on its way to the actor: a monster made anew on the spot, as a rock crab that lies down again (Lost City 377
+ * clears its queue, Npc.resetEntity).
+ */
+export const loseBlowsOnTheWay = (actor: Actor): void => {
+    departureOf(actor).made++;
+};
+
 /**
  * Starts a teleport. What it returns is called as the player arrives, or if they never leave after all.
  */
 export const depart = (player: Player): (() => void) => {
-    const state = combatStateOf(player);
-    const departure = (state.departure ??= { away: false, made: 0, arrivedAt: Number.NEGATIVE_INFINITY });
+    const departure = departureOf(player);
     departure.away = true;
     watchers.get(player)?.();
     return () => {

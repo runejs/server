@@ -21700,6 +21700,46 @@
             "scale_x": 250,
             "scale_y": 250,
             "turn_speed": 0
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 180,
+            "attack": 50,
+            "strength": 80,
+            "defence": 200,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 225,
+            "slash": 200,
+            "crush": 175,
+            "magic": 10,
+            "ranged": 250
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 2,
+            "hunts_any_level": true,
+            "sounds": {
+                "attack": 718,
+                "defend": 720,
+                "death": 719
+            }
+        },
+        "___nothing": {
+            "attackAnimation": "it wakes as its crab to fight, and dies as it (world/fremennik/rock-crabs.plugin.ts)",
+            "blockAnimation": "it wakes as its crab to fight, and dies as it (world/fremennik/rock-crabs.plugin.ts)",
+            "deathAnimation": "it wakes as its crab to fight, and dies as it (world/fremennik/rock-crabs.plugin.ts)",
+            "drops": "it wakes as its crab to fight, and dies as it (world/fremennik/rock-crabs.plugin.ts)"
         }
     },
     "rs:dagannoth:2887": {
@@ -22573,7 +22613,371 @@
             "scale_y": 85,
             "ambient": 15,
             "contrast": 15
-        }
+        },
+        "killable": true,
+        "respawn_time": 25,
+        "skills": {
+            "hitpoints": 150,
+            "attack": 100,
+            "strength": 100,
+            "defence": 100,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 2,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 100,
+            "slash": 100,
+            "crush": 50,
+            "magic": 50,
+            "ranged": 150
+        },
+        "animations": {
+            "attack": 2859,
+            "defend": 2860,
+            "death": 2862
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 2,
+            "hunts_any_level": true,
+            "sounds": {
+                "attack": 726,
+                "defend": 728,
+                "death": 727
+            },
+            "___unverified": "(CB-45): a blow every two ticks is OSRS's, recorded; 435 had them for a year. A film of one fighting before 2007 would settle it",
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2859,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 15
+                }
+            ],
+            "___max_hit": "tip.it of 12 October 2006 and the RuneScape wiki of 5 November 2007; OSRS has 11"
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:raw_lobster",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "10/128",
+                "amount": 1,
+                "amountMax": 20,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:water_rune",
+                "frequency": "10/128",
+                "amount": 1,
+                "amountMax": 20,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_arrow",
+                "frequency": "10/128",
+                "amount": 1,
+                "amountMax": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_arrow",
+                "frequency": "10/128",
+                "amount": 1,
+                "amountMax": 20,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_guam",
+                "frequency": "1/170.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_marrentill",
+                "frequency": "1/227.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_tarromin",
+                "frequency": "1/303.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_harralander",
+                "frequency": "1/390.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_ranarr",
+                "frequency": "1/496.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_irit",
+                "frequency": "1/682.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_avantoe",
+                "frequency": "1/910.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_kwuarm",
+                "frequency": "1/1092.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_cadantine",
+                "frequency": "1/1365.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_lantadyme",
+                "frequency": "1/1820.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_dwarf_weed",
+                "frequency": "1/1820.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:potato_seed",
+                "frequency": "1/256",
+                "amount": 1,
+                "amountMax": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:onion_seed",
+                "frequency": "1/512",
+                "amount": 1,
+                "amountMax": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cabbage_seed",
+                "frequency": "1/1024",
+                "amount": 1,
+                "amountMax": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tomato_seed",
+                "frequency": "1/2048",
+                "amount": 1,
+                "amountMax": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:sweetcorn_seed",
+                "frequency": "1/4096",
+                "amount": 1,
+                "amountMax": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:strawberry_seed",
+                "frequency": "1/8192",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:watermelon_seed",
+                "frequency": "1/16384",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:air_talisman",
+                "frequency": "1/224",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:body_talisman",
+                "frequency": "1/224",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_talisman",
+                "frequency": "1/224",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_talisman",
+                "frequency": "1/224",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mind_talisman",
+                "frequency": "1/224",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:water_talisman",
+                "frequency": "1/224",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_talisman",
+                "frequency": "1/560",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_talisman",
+                "frequency": "1/746.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/746.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:pure_essence",
+                "frequency": "10/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:seaweed",
+                "frequency": "10/128",
+                "amount": 1,
+                "amountMax": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:soda_ash",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:snape_grass",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:edible_seaweed",
+                "frequency": "10/128",
+                "amount": 1,
+                "amountMax": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lobster_pot",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/1024",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/5461.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/8192",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/16384",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/16384",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/16384",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/262144",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/524288",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/699050.67",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Rock lobster\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 127; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Snape grass seed"
     },
     "rs:rock:2890": {
         "cache": {
@@ -22587,6 +22991,46 @@
             "contrast": 15,
             "turn_speed": 0,
             "minimap": false
+        },
+        "killable": true,
+        "respawn_time": 25,
+        "skills": {
+            "hitpoints": 150,
+            "attack": 100,
+            "strength": 100,
+            "defence": 100,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 2,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 100,
+            "slash": 100,
+            "crush": 50,
+            "magic": 50,
+            "ranged": 150
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 2,
+            "hunts_any_level": true,
+            "sounds": {
+                "attack": 726,
+                "defend": 728,
+                "death": 727
+            }
+        },
+        "___nothing": {
+            "attackAnimation": "it wakes as its crab to fight, and dies as it (world/fremennik/rock-crabs.plugin.ts)",
+            "blockAnimation": "it wakes as its crab to fight, and dies as it (world/fremennik/rock-crabs.plugin.ts)",
+            "deathAnimation": "it wakes as its crab to fight, and dies as it (world/fremennik/rock-crabs.plugin.ts)",
+            "drops": "it wakes as its crab to fight, and dies as it (world/fremennik/rock-crabs.plugin.ts)"
         }
     },
     "rs:suspicious_water": {

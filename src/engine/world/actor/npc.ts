@@ -428,6 +428,11 @@ export class Npc extends Actor {
         return this._movementRadius;
     }
 
+    /** Lets the NPC wander this far from its home from now on, until it dies: it comes back as it was spawned. */
+    public set movementRadius(radius: number) {
+        this._movementRadius = radius;
+    }
+
     /**
      * The NPC's size and blockwalk, read from its config once per id rather than on every step: what it is changes
      * them (a transform), so they are read again when its id does.
