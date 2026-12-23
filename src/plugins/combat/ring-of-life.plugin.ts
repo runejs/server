@@ -91,6 +91,11 @@ const save = async (wearer: Player): Promise<void> => {
     if (!isOnline(wearer)) {
         return;
     }
+    if (isDying(wearer)) {
+        // Killed on the way, by what asks nobody (poison waits until they have landed): the death takes them, ring and all
+        arrived();
+        return;
+    }
     const landed = landByTeleport(wearer, landing);
     arrived();
     wearer.playAnimation(animationIds.reset);
