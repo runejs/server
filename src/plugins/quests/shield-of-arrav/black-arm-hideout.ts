@@ -1,6 +1,7 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { gameId } from '@engine/config/item-keys';
 import { dialogue } from '@engine/world/actor/dialogue';
+import { standsFor } from '@engine/world/script-length';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import { showLocAs } from '@plugins/quests/personal-locs';
@@ -18,7 +19,7 @@ const OPEN_DOOR = 1535;
 
 const SHUT_CUPBOARD = 2400;
 const OPEN_CUPBOARD = 2401;
-const CUPBOARD_OPEN_TICKS = 300;
+const CUPBOARD_OPEN_TICKS = standsFor(300);
 /** human_openchest and human_closechest; cupboard_open and cupboard_close by their 435 ids. */
 const OPEN_ANIMATION = 536;
 const CLOSE_ANIMATION = 535;

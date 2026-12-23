@@ -2,6 +2,7 @@ import { objectNumber } from '@engine/action/hook/hook-refs';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import type { WorldInstance } from '@engine/world/instances';
 import { Position } from '@engine/world/position';
+import { standsFor } from '@engine/world/script-length';
 import { schedule } from '@engine/world/task';
 import type { LandscapeObject } from '@runejs/filestore';
 
@@ -19,7 +20,7 @@ const MANHOLE_OPEN = 'rs:object/882';
 const MANHOLE_COVER = 'rs:object/883';
 
 /** How long a manhole stays open, and its cover off, before the map has it closed again (2004Scape's 400). */
-export const MANHOLE_OPEN_TICKS = 400;
+export const MANHOLE_OPEN_TICKS = standsFor(400);
 
 /** coffin_open, the cover scraping off (2004Scape's sound; the id is the cache's, as OSRS numbers it). */
 const COVER_OFF_SOUND = 54;

@@ -4,6 +4,7 @@ import { activeWorld } from '@engine/world';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { standsFor } from '@engine/world/script-length';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { showLocAs } from '@plugins/quests/personal-locs';
@@ -19,7 +20,7 @@ export const SHUT_CUPBOARD = 2271;
 export const OPEN_CUPBOARD = 2272;
 export const CUPBOARD_AT = { x: 2984, y: 3336, level: 2 };
 const CUPBOARD = { objectId: SHUT_CUPBOARD, ...CUPBOARD_AT, type: 10, orientation: 1 } as LandscapeObject;
-const OPEN_TICKS = 300;
+const OPEN_TICKS = standsFor(300);
 const OPEN_ANIMATION = 536;
 const CLOSE_ANIMATION = 535;
 /** cupboard_open and cupboard_close by their 435 ids. */

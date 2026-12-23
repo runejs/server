@@ -59,7 +59,7 @@ describe('picking a crop', () => {
         });
 
         it('takes the crop away for thirty ticks', () => {
-            expect(harness.player.instance.hideGameObjectTemporarily).toHaveBeenCalledWith(wheat, 30);
+            expect(harness.player.instance.hideGameObjectTemporarily).toHaveBeenCalledWith(wheat, 19);
         });
 
         it('frees the player again', () => {

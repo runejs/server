@@ -9,6 +9,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import { Position } from '@engine/world/position';
+import { standsFor } from '@engine/world/script-length';
 import { inCombat } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { turnOn } from '@plugins/combat/core/turn-on';
@@ -160,7 +161,7 @@ const stealFromStall = async ({ player, object }: ObjectInteractionAction): Prom
         player.sendMessage(`You steal ${loot.message}.`);
     }
     player.skills.addExp('thieving', stall.xp);
-    void player.instance.replaceGameObject(stall.empty ? objectId(stall.empty) : MARKET_STALL, object, stall.respawnTicks);
+    void player.instance.replaceGameObject(stall.empty ? objectId(stall.empty) : MARKET_STALL, object, standsFor(stall.respawnTicks));
 };
 
 type Chest = (typeof data.chests)[number];
@@ -189,13 +190,16 @@ const openChest = async ({ player, object }: ObjectInteractionAction): Promise<v
     dealDamage(player, { damage: Math.floor((player.skills.hitpoints.level * 12) / 100) + 3 });
 };
 
+const CHEST_OPEN_TICKS = 3;
+
 /** The chest is opened, its treasure taken, and it stands looted for its respawn. */
 const lootChest = async (player: Player, object: ObjectInteractionAction['object'], chest: Chest): Promise<void> => {
     player.sendMessage('You find treasure inside!');
     player.playAnimation(Seq.OPEN_CHEST);
     rollEach(player, chest.loot as Loot[]);
     player.skills.addExp('thieving', chest.xp);
-    // Open for a moment, then looted until it is stocked again (2004Scape's two loc_changes), on the world's clock
+    // Open for a moment, then looted until it is stocked again (Lost City's two loc_changes; recorded, OSRS cap3273: open three
+    // ticks), on the world's clock
     // so the chest changes whether or not the player stays to see it
     const instance = player.instance;
     const open = { ...object, objectId: objectId(data.openChest) };
@@ -203,14 +207,14 @@ const lootChest = async (player: Player, object: ObjectInteractionAction['object
     instance.hideGameObject(object);
     instance.spawnGameObject(open);
     void (async () => {
-        await activeWorld.ticks(2);
+        await activeWorld.ticks(CHEST_OPEN_TICKS);
         instance.despawnGameObject(open);
         instance.spawnGameObject(emptied);
-        await activeWorld.ticks(chest.respawnTicks);
+        await activeWorld.ticks(standsFor(chest.respawnTicks));
         instance.despawnGameObject(emptied);
         instance.showGameObject(object);
     })();
-    await hold(player, 2);
+    await hold(player, CHEST_OPEN_TICKS);
     if (chest.teleport) {
         player.sendMessage('Suddenly a second magical trap triggers.');
         player.playSound(ThievingSound.LEVER);

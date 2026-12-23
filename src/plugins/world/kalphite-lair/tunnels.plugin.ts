@@ -3,6 +3,7 @@ import type { objectInteractionActionHandler } from '@engine/action/pipe/object-
 import { findItem } from '@engine/config/config-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { Position } from '@engine/world/position';
+import { standsFor } from '@engine/world/script-length';
 
 /**
  * The two tunnels down to the Kalphite Hive and on to the Queen's chamber, as LC 377's kalphite_locs has them: a rope
@@ -15,7 +16,7 @@ import { Position } from '@engine/world/position';
  * left would settle it.
  */
 const ROPE = findItem('rs:rope')!.gameId;
-const ROPE_STAYS_TICKS = 200;
+const ROPE_STAYS_TICKS = standsFor(200);
 
 interface Tunnel {
     bare: number;

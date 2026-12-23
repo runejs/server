@@ -6,6 +6,7 @@ import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import type { WorldInstance } from '@engine/world/instances';
 import { Position } from '@engine/world/position';
+import { standsFor } from '@engine/world/script-length';
 import { schedule } from '@engine/world/task';
 import { onDoorAxis, walkThroughDoor, walkThroughDoubleDoor } from '@plugins/objects/doors/walk-through-door';
 import { type ManholeKind, coverHooks, uncover } from '@plugins/objects/manholes/manhole.plugin';
@@ -64,7 +65,7 @@ const campGate = ({ player, object }: ObjectInteractionAction): unknown => {
 };
 
 /** The wall's two pairs of doors, a pair each side of it, and the tiles before and behind (OSRS's too). */
-const WALL = { left: 8738, right: 8739, inside: 2556, outside: 2559, ticks: 5 };
+const WALL = { left: 8738, right: 8739, inside: 2556, outside: 2559, ticks: standsFor(5) };
 const WALL_DOORS = [
     [2557, 3299],
     [2557, 3300],
@@ -127,7 +128,7 @@ const looseFence = ({ player, object }: ObjectInteractionAction): Promise<void> 
         await glide(player, STEP_THROUGH, 0, end, 0, 76, out ? Glide.WEST : Glide.EAST, 2);
     });
 
-const MANHOLE: ManholeKind = { closed: 'rs:object/2543', open: 'rs:object/2544', cover: 'rs:object/2545', ticks: 500 };
+const MANHOLE: ManholeKind = { closed: 'rs:object/2543', open: 'rs:object/2544', cover: 'rs:object/2545', ticks: standsFor(500) };
 const MANHOLE_AT = new Position(2529, 3303, 0);
 const BY_THE_MANHOLE = new Position(2529, 3304, 0);
 const BY_THE_PIPE = new Position(2514, 9739, 0);

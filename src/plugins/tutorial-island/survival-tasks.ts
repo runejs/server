@@ -7,6 +7,8 @@ import { gameId } from '@engine/config/item-keys';
 import { randomBetween } from '@engine/util/rng';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { standsFor } from '@engine/world/script-length';
+import { schedule } from '@engine/world/task';
 import { canLightFireAt, stepOffTheLogs } from '@plugins/skills/firemaking/light-fire';
 import type { LandscapeObject } from '@runejs/filestore';
 import { type Gate, passThroughGate } from './gates';
@@ -42,9 +44,9 @@ const CAST = 'rs:sound/fishing_cast';
 export const FRY = 'rs:sound/fry';
 
 const CHOP_TICKS = 10;
-const TREE_REGROWS_TICKS = 16;
+const TREE_REGROWS_TICKS = standsFor(16);
 const ENOUGH_LOGS = 3;
-const FIRE_TICKS = 150;
+const FIRE_TICKS = standsFor(150);
 const ASHES_TICKS = 100;
 const LOGS_LIE_TICKS = 200;
 
@@ -160,7 +162,9 @@ export const lightLogs: itemOnItemActionHandler = async ({ player, usedItem, use
         showTutorialStep(player);
     }
     const fire: LandscapeObject = { objectId: FIRE, x: tile.x, y: tile.y, level: tile.level, type: 10, orientation: 1 };
-    void player.instance.spawnTemporaryGameObject(fire, tile, FIRE_TICKS).then(() => {
+    void player.instance.spawnTemporaryGameObject(fire, tile, FIRE_TICKS).then(async () => {
+        // The tick after the fire is gone, as every fire's (OSRS)
+        await schedule(1);
         player.instance.spawnWorldItem(gameId('rs:ashes'), tile, { expires: ASHES_TICKS });
     });
 };

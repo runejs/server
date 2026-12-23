@@ -3,6 +3,7 @@ import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-obje
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
+import { standsFor } from '@engine/world/script-length';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { showLocAs } from '@plugins/quests/personal-locs';
 import { CHEST_KEY, PIRATE_MESSAGE, Stage, setStage, stageOf } from './stages';
@@ -14,7 +15,7 @@ import { CHEST_KEY, PIRATE_MESSAGE, Stage, setStage, stageOf } from './stages';
  */
 
 const OPEN_CHEST = 2080;
-const OPEN_TICKS = 10;
+const OPEN_TICKS = standsFor(10);
 const LOCKED = 'rs:sound/locked';
 const CHEST_OPEN = 'rs:sound/chest_open';
 /** p_delay(1) before the lid lifts, and p_delay(7) before the message is taken. */

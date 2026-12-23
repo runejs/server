@@ -4,6 +4,7 @@ import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-obje
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
+import { standsFor } from '@engine/world/script-length';
 import { bestPickaxe } from '@plugins/skills/mining/pickaxes';
 import { ROCKS1 } from '@plugins/skills/mining/rocks';
 import { ANVIL_WIDGET, smithables } from '@plugins/skills/smithing/forging-constants';
@@ -54,7 +55,7 @@ const SWING = 'rs:sound/mine_quick';
 const ORE_COMES = 'rs:sound/mine';
 const FURNACE_ROARS = 'rs:sound/furnace';
 
-const ROCK_REFILLS_TICKS = 10;
+const ROCK_REFILLS_TICKS = standsFor(10);
 
 /** Moves the player on if this is what their step asked for, and shows them where they are again if not. */
 const goOn = (player: Player, next: Record<number, number>): void => {

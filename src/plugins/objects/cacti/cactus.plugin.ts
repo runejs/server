@@ -4,6 +4,7 @@ import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import type { Player } from '@engine/world/actor/player/player';
+import { standsFor } from '@engine/world/script-length';
 import { statRandom } from '@engine/world/skill-util/stat-random';
 import type { LandscapeObject } from '@runejs/filestore';
 
@@ -15,7 +16,7 @@ import type { LandscapeObject } from '@runejs/filestore';
 const FULL = 'rs:object/2670';
 const DRY = 'rs:object/2671';
 const DRY_OBJECT = 2671;
-const DRY_TICKS = 100;
+const DRY_TICKS = standsFor(100);
 const KNIFE_ANIMATION = 3747;
 const SLASH_SOUND = 'rs:sound/hacksword_slash';
 const SLASH_SOUND_DELAY = 15;

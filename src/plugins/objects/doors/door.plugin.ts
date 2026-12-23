@@ -4,6 +4,7 @@ import { soundIds } from '@engine/world/config/sound-ids';
 import { WNES, directionData } from '@engine/world/direction';
 import type { WorldInstance } from '@engine/world/instances';
 import { Position } from '@engine/world/position';
+import { standsFor } from '@engine/world/script-length';
 import { schedule } from '@engine/world/task';
 import type { LandscapeObject } from '@runejs/filestore';
 
@@ -37,7 +38,7 @@ const BIG_DOOR = { open: 46, close: 45 };
  * How long a door the player swung stays that way before it swings back by itself: the duration 2004Scape's door
  * scripts give `loc_del` and `loc_add`, five minutes.
  */
-export const DOOR_RESET_TICKS = 500;
+export const DOOR_RESET_TICKS = standsFor(500);
 
 // @TODO move to yaml config
 /** Every door that swings, each hooked below or as a leaf of a double door (doors.test.ts holds the two to each other). */

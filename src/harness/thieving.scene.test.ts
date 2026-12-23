@@ -303,7 +303,7 @@ describe('thieving', () => {
         await put(2673, 3308);
         const coins = count('rs:coins');
         await clickObject(2566, 2673, 3307, 'Search for traps');
-        await time.advance(12);
+        await time.advance(13);
         expect(count('rs:coins') - coins).toBe(10);
         expect(await chat()).toEqual(expect.arrayContaining(['You disable the trap.', 'You find treasure inside!']));
         expect(await objectAt(2673, 3307)).toContain(2572);

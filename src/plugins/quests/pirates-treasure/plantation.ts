@@ -3,6 +3,7 @@ import type { objectInteractionActionHandler } from '@engine/action/pipe/object-
 import { gameId } from '@engine/config/item-keys';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { standsFor } from '@engine/world/script-length';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { showStage } from '@plugins/objects/staged-object';
 import {
@@ -125,7 +126,7 @@ export const fillCrate: objectInteractionActionHandler = ({ player }) => {
 };
 
 /** How long a picked tree takes to grow its bananas back (2004scape's loc_change, 500). */
-const REGROW_TICKS = 500;
+const REGROW_TICKS = standsFor(500);
 
 /** Each tree's next stage as a banana is picked: full, four, three, two, one, bare. */
 const NEXT_STAGE: Record<number, number> = { 2073: 2074, 2074: 2075, 2075: 2076, 2076: 2077, 2077: 2078 };

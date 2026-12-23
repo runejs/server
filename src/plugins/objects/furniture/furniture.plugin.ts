@@ -4,6 +4,7 @@ import { gameId } from '@engine/config/item-keys';
 import { random } from '@engine/util/rng';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { standsFor } from '@engine/world/script-length';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
@@ -39,8 +40,8 @@ const CUPBOARDS_SEARCHED = [
 ];
 const COFFIN_SOUNDS = { open: 'rs:sound/coffin_open', close: 'rs:sound/coffin_close' };
 // How long a chest or drawer stays open before it shuts itself, and a wardrobe or coffin
-const STAYS_OPEN_TICKS = 300;
-const WARDROBE_STAYS_OPEN_TICKS = 500;
+const STAYS_OPEN_TICKS = standsFor(300);
+const WARDROBE_STAYS_OPEN_TICKS = standsFor(500);
 // One wardrobe in 21 has a skeleton in it
 const SKELETON_CHANCE = 21;
 

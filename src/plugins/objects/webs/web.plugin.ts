@@ -4,6 +4,7 @@ import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { random } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
+import { standsFor } from '@engine/world/script-length';
 import { weaponAnimationsOf } from '@plugins/combat/core/attack-styles';
 import type { LandscapeObject } from '@runejs/filestore';
 
@@ -15,7 +16,7 @@ import type { LandscapeObject } from '@runejs/filestore';
  */
 const WEB = 'rs:object/733';
 const SLASHED_WEB = 734;
-const STAYS_CUT_TICKS = 100;
+const STAYS_CUT_TICKS = standsFor(100);
 // 911 human_knife_slash; 2500 hacksword_slash (2004scape's synth, under OSRS's id)
 const KNIFE_SLASH = 911;
 const SLASH_SOUND = 2500;
