@@ -13,6 +13,15 @@ describe("2004scape's NPC placements", () => {
         ]);
         expect(parseNpcSection('==== MAP ====', 50, 50)).toEqual([]);
     });
+
+    it('are one to a tile, where the source has an NPC there twice', () => {
+        const text = ['==== NPC ====', '0 38 52: 329', '0 38 52: 329', '0 38 52: 330', '1 38 52: 329'].join('\n');
+        expect(parseNpcSection(text, 50, 50).map(({ id, level }) => [id, level])).toEqual([
+            [329, 0],
+            [330, 0],
+            [329, 1],
+        ]);
+    });
 });
 
 describe("a source's ground items", () => {

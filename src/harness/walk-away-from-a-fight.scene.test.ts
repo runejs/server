@@ -1,6 +1,8 @@
+import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { setHitpoints } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -12,7 +14,7 @@ import type { Lockstep } from './time';
  * the run at t6018 and t6022, they ran on; hit standing at t6028, they struck back at t6029. Hit on the very tick of
  * the last step, as six times in that recording, they did not answer that hit. Lost City 377's auto_retaliate.rs2
  * agrees (`busy2 = false`), for NPCs and players alike. One held where they stand loses the walk, and whatever they were
- * walking to, and hits back.
+ * walking to but a fight, and hits back.
  */
 
 const HEALTHY = { attack: 60, strength: 60, defence: 60, hitpoints: 99 };
@@ -109,18 +111,85 @@ describe('a player struck by an NPC', () => {
         expect([me.position.x, me.position.y]).toEqual([TO.x - 5, TO.y]);
     });
 
-    it('is told they cannot reach someone they attack while held, and does not set off once free', async () => {
+    it('is told why, every tick, when they attack someone out of reach while held, and goes for them once free', async () => {
         await standAt(me, time, { x: 3248, y: 3286 });
         const said = async () => (await player.look(1)).chat.map(line => line.text);
         const ref = (await player.look(4)).entities.find(entity => entity.type === 'npc' && entity.index === goblin.worldIndex)!.ref;
         me.freeze(6);
         await player.click(ref, 'Attack');
         await time.advance(3);
-        expect((await said()).slice(-2)).toEqual(['A magical force stops you from moving.', "I can't reach that!"]);
-        expect(fightsBack()).toBe(false);
+        const lines = (await said()).slice(-2);
+        expect(lines).toEqual(['A magical force stops you from moving.', 'A magical force stops you from moving.']);
+        expect([me.position.x, me.position.y]).toEqual([3248, 3286]);
+        expect(fightsBack()).toBe(true);
         await time.advance(8);
         expect(me.isFrozen()).toBe(false);
-        expect([me.position.x, me.position.y]).toEqual([3248, 3286]);
+        expect(me.position.x).toBeGreaterThan(3248);
+    });
+
+    it('is told of an item out of reach as on film: as they are held on the way to it, and at a click while held', async () => {
+        const HELD = 'A magical force stops you from moving.';
+        const CANNOT = "I can't reach that!";
+        // Near enough for the client to point at
+        const BONES_AT = { x: FROM.x + 3, y: FROM.y };
+        const bones = me.instance.spawnWorldItem(gameId('rs:bones'), new Position(BONES_AT.x, BONES_AT.y, 0));
+        const lines = async () => (await player.look(1)).chat.map(line => line.text).filter(text => text === HELD || text === CANNOT);
+        const take = async () => {
+            const item = (await player.look(12)).groundItems.find(({ at }) => at.x === BONES_AT.x && at.y === BONES_AT.y)!;
+            await player.click(item.ref, 'Take');
+        };
+        await time.advance(2);
+        const before = (await lines()).length;
+
+        await take();
+        await time.advance(2);
+        me.freeze(6);
+        const heldAt = [me.position.x, me.position.y];
+        expect(heldAt).toEqual([FROM.x + 1, FROM.y]);
+        await time.advance(2);
+        expect((await lines()).slice(before)).toEqual([CANNOT]);
+
+        await take();
+        await time.advance(2);
+        expect((await lines()).slice(before)).toEqual([CANNOT, HELD, CANNOT]);
+        await time.advance(8);
+        expect(me.isFrozen()).toBe(false);
+        expect([me.position.x, me.position.y]).toEqual(heldAt);
+        me.instance.despawnWorldItem(bones);
+    });
+
+    it('goes on with a chase it cut short once free, but not with a walk away from one', async () => {
+        const goblinRef = async () =>
+            (await player.look(8)).entities.find(entity => entity.type === 'npc' && entity.index === goblin.worldIndex)!.ref;
+        // Kept where it is, for the chase to have a way to go
+        goblin.freeze(100);
+        setHitpoints(goblin, 1000);
+        const start = async () => {
+            await standAt(me, time, FROM);
+            await player.click(await goblinRef(), 'Attack');
+            await time.advance(2);
+            expect(fightsBack()).toBe(true);
+            expect(me.position.x).toBeGreaterThan(FROM.x);
+        };
+
+        await start();
+        me.freeze(4);
+        const heldAt = me.position.x;
+        await time.advance(3);
+        expect(me.position.x).toBe(heldAt);
+        await time.advance(6);
+        expect(me.position.x).toBeGreaterThan(heldAt);
+
+        await start();
+        await player.walkTo(FROM.x - 4, FROM.y);
+        await time.advance(2);
+        me.freeze(4);
+        const stoodAt = [me.position.x, me.position.y];
+        expect(stoodAt[0]).toBeGreaterThan(FROM.x - 4);
+        await time.advance(10);
+        expect(me.isFrozen()).toBe(false);
+        expect([me.position.x, me.position.y]).toEqual(stoodAt);
+        expect(fightsBack()).toBe(false);
     });
 
     it('gets away from an ogre that strikes them on the way, with one click', async () => {

@@ -20,7 +20,8 @@ const CAPITALS = /^rs:(abyssal_whip|dragon_(spear|med_helm|chainbody|platelegs|p
 
 const a = (word: string): string => `${/^[aeiou]/i.test(word) ? 'an' : 'a'} ${word}`;
 const capital = (skill: string): string => skill.charAt(0).toUpperCase() + skill.slice(1);
-const listed = (parts: string[]): string => (parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}` : parts[0]);
+const listed = (parts: string[]): string =>
+    parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}` : parts[0];
 const inOrder = (skills: string[], order: string[]): string[] => {
     const place = (skill: string) => (order.includes(skill) ? order.indexOf(skill) : order.length);
     return [...skills].sort((one, other) => place(one) - place(other));

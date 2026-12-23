@@ -11,12 +11,15 @@ import type { Lockstep } from './time';
  * (200, 714, 111) landing three ticks after the choice, the charges said and spent; "Nowhere." and the Wilderness past
  * 30 keep the jewel as it was.
  */
-const MENU_TITLE = 'Where would you like to teleport to ?';
+const MENU_TITLE = 'Where would you like to teleport to?';
+const GLORY_TITLE = 'Where would you like to teleport to ?';
 const LUMBRIDGE = { x: 3222, y: 3218 };
 
 interface Rubbed {
     seen: Observation[];
     menu: string[];
+    /** Ticks from the one the rub is played in to the menu. */
+    menuAt: number;
     said: string[];
     at: { x: number; y: number };
     holding: number | undefined;
@@ -29,11 +32,18 @@ const rubAndChoose = async (scene: Scene, player: PlayerChannel, time: Lockstep,
     await player.click('item:0', 'Rub');
     const seen: Observation[] = [];
     let menu: string[] = [];
+    let menuAt = -1;
+    let rubbedAt = -1;
     for (let tick = 0; tick < 8 && option !== null; tick++) {
-        seen.push(...(await time.advance(1)).observations);
+        const { observations } = await time.advance(1);
+        seen.push(...observations);
+        if (rubbedAt < 0 && observations.some(o => o.type === 'message.ReceiveChatboxMessage' && String(o.message).startsWith('You rub'))) {
+            rubbedAt = tick;
+        }
         const interfaces = await player.interfaces();
         const choice = dialogueLine(interfaces, option);
-        if (dialogueLine(interfaces, MENU_TITLE) && choice) {
+        if ([MENU_TITLE, GLORY_TITLE].some(title => dialogueLine(interfaces, title)) && choice) {
+            menuAt = tick - rubbedAt;
             menu = (interfaces.widgets.chatbox ?? []).filter(widget => widget.visible && widget.text).map(widget => widget.text!);
             await player.click(choice.ref);
             break;
@@ -44,6 +54,7 @@ const rubAndChoose = async (scene: Scene, player: PlayerChannel, time: Lockstep,
     return {
         seen,
         menu,
+        menuAt,
         said: seen.filter(o => o.type === 'message.ReceiveChatboxMessage').map(o => String(o.message)),
         at: scene.truth().player.position,
         holding: me.inventory.items[0]?.itemId,
@@ -72,7 +83,7 @@ describe('an amulet of glory with four charges, rubbed for Draynor Village', () 
     });
 
     it('offers the four places and Nowhere under its heading', () => {
-        expect(rubbed.menu).toEqual([MENU_TITLE, 'Edgeville.', 'Karamja.', 'Draynor Village.', 'Al Kharid.', 'Nowhere.']);
+        expect(rubbed.menu).toEqual([GLORY_TITLE, 'Edgeville.', 'Karamja.', 'Draynor Village.', 'Al Kharid.', 'Nowhere.']);
     });
 
     it('says the charges left before it goes, and lands three ticks on with one charge less', () => {
@@ -106,7 +117,8 @@ describe("a ring of dueling's last charge, rubbed for the Duel Arena", () => {
     });
 
     it('lands near the arena and crumbles as the player lands', () => {
-        expect(rubbed.menu).toEqual([MENU_TITLE, 'Al Kharid Duel Arena.', 'Castle Wars', 'Nowhere.']);
+        expect(rubbed.menu).toEqual([MENU_TITLE, 'Al Kharid Duel Arena.', 'Castle Wars Arena.', 'Nowhere.']);
+        expect(rubbed.menuAt).toBe(2);
         expect(Math.abs(rubbed.at.x - 3315)).toBeLessThanOrEqual(2);
         expect(Math.abs(rubbed.at.y - 3235)).toBeLessThanOrEqual(2);
         const moved = rubbed.seen.find(o => o.type === 'self.moved' && Math.abs((o.to as { y: number }).y - LUMBRIDGE.y) > 10)!;
@@ -120,7 +132,7 @@ describe("a ring of dueling's last charge, rubbed for the Duel Arena", () => {
 
 /** Each says what it has left as the player lands: both in capitals, as on film (TJ-4). */
 describe.each([
-    ['a ring of dueling', 'rs:ring_of_dueling_7', 'Castle Wars', 'rs:ring_of_dueling_6', 'Your Ring of Dueling has 6 uses left.'],
+    ['a ring of dueling', 'rs:ring_of_dueling_7', 'Castle Wars Arena.', 'rs:ring_of_dueling_6', 'Your Ring of Dueling has 6 uses left.'],
     ['a games necklace', 'rs:games_necklace_8', 'Burthorpe Games Rooms.', 'rs:games_necklace_7', 'Your Games Necklace has 7 uses left.'],
 ])('%s with charges to spare', (_, jewel, place, left, line) => {
     let scene: Scene;

@@ -52,7 +52,7 @@ function loadGuide(player: Player, guideId: number, subGuideId: number = 0, refr
     // UNVERIFIED (SG-1): three tabs of ours have more lines than there are rows, and show the first 40. A picture of 2006 of
     // Magic's, Hitpoints' or Construction's would show how Jagex fitted them.
     const lines = subGuide.lines.slice(0, GUIDE_ROWS);
-    const itemIds: number[] = Array.from({ length: GUIDE_ROWS }, (_, row) => lines[row]?.item?.gameId ?? 0);
+    const itemIds = Array.from({ length: GUIDE_ROWS }, (_, row) => lines[row]?.item?.gameId ?? null);
     player.outgoingPackets.sendUpdateAllWidgetItemsById({ widgetId: widgets.skillGuide, containerId: 132 }, itemIds);
 
     for (let i = 0; i < GUIDE_ROWS; i++) {

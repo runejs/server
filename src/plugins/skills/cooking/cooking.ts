@@ -94,9 +94,10 @@ export const cookingRefusal = (food: Food, source: CookingSource, level: number,
     if (!food.cooked) {
         return "You can't cook that.";
     }
-    if (level < (food.level ?? 1)) {
+    const needed = food.level ?? 1;
+    if (level < needed) {
         // Recorded: 'You need a Cooking level of 80 to cook a shark.' (r224_234/cap3270)
-        return `You need a Cooking level of ${food.level} to cook ${withArticle(cookedName.toLowerCase())}.`;
+        return `You need a Cooking level of ${needed} to cook ${withArticle(cookedName.toLowerCase())}.`;
     }
     return null;
 };

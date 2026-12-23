@@ -50,19 +50,46 @@ export const standable = (at: Position, instance: WorldInstance = activeWorld.gl
  */
 const nearestEdge = (from: number, towards: number, size: number): number => (from >= towards ? from : from + size - 1);
 
+/** The collision bits that stop a ray as it enters a tile from each side, and those of them the last tile is let off. */
+interface RayFlags {
+    west: number;
+    east: number;
+    south: number;
+    north: number;
+    exceptLast: number;
+}
+
+const SIGHT: RayFlags = {
+    west: SIGHT_BLOCKED_WEST,
+    east: SIGHT_BLOCKED_EAST,
+    south: SIGHT_BLOCKED_SOUTH,
+    north: SIGHT_BLOCKED_NORTH,
+    exceptLast: SIGHT_OCCUPANT,
+};
+
+/** A step's own: the wall on the side it comes from, and whatever keeps anyone from standing there. */
+const WALK_OCCUPANT = 0x1280100;
+const WALK: RayFlags = {
+    west: 0x80 | WALK_OCCUPANT,
+    east: 0x8 | WALK_OCCUPANT,
+    south: 0x20 | WALK_OCCUPANT,
+    north: 0x2 | WALK_OCCUPANT,
+    exceptLast: 0,
+};
+
 /**
- * Whether an arrow or a spell can travel from one actor's footprint to another's: the game's ray cast, a
- * step at a time along the longer axis, refusing at the first tile edge marked as blocking sight. The last
- * tile is the target's own, so an occupant there is not in the way.
+ * The game's ray cast: a step at a time along the longer axis from one footprint to another, refusing at the first tile
+ * edge that stops it.
  *
  * @see LinePathFinder in the 2004scape engine, which this follows.
  */
-export const hasLineOfSight = (
+const rayReaches = (
+    blocked: RayFlags,
     from: Position,
     to: Position,
-    fromSize = 1,
-    toSize = 1,
-    instance: WorldInstance = activeWorld.globalInstance,
+    fromSize: number,
+    toSize: number,
+    instance: WorldInstance,
 ): boolean => {
     if (from.level !== to.level) {
         return false;
@@ -83,8 +110,8 @@ export const hasLineOfSight = (
     const east = deltaX >= 0;
     const north = deltaY >= 0;
     // Entering a tile from the west means its west edge must be clear, and so on
-    let xFlags = east ? SIGHT_BLOCKED_WEST : SIGHT_BLOCKED_EAST;
-    let yFlags = north ? SIGHT_BLOCKED_SOUTH : SIGHT_BLOCKED_NORTH;
+    let xFlags = east ? blocked.west : blocked.east;
+    let yFlags = north ? blocked.south : blocked.north;
 
     if (absX > absY) {
         const stepX = east ? 1 : -1;
@@ -96,7 +123,7 @@ export const hasLineOfSight = (
             x += stepX;
             const y = scaledY >> TILE_SHIFT;
             if (x === endX && y === endY) {
-                xFlags &= ~SIGHT_OCCUPANT;
+                xFlags &= ~blocked.exceptLast;
             }
             if (flaggedAt(instance, x, y, level, xFlags)) {
                 return false;
@@ -105,7 +132,7 @@ export const hasLineOfSight = (
             const nextY = scaledY >> TILE_SHIFT;
             if (nextY !== y) {
                 if (x === endX && nextY === endY) {
-                    yFlags &= ~SIGHT_OCCUPANT;
+                    yFlags &= ~blocked.exceptLast;
                 }
                 if (flaggedAt(instance, x, nextY, level, yFlags)) {
                     return false;
@@ -124,7 +151,7 @@ export const hasLineOfSight = (
         y += stepY;
         const x = scaledX >> TILE_SHIFT;
         if (x === endX && y === endY) {
-            yFlags &= ~SIGHT_OCCUPANT;
+            yFlags &= ~blocked.exceptLast;
         }
         if (flaggedAt(instance, x, y, level, yFlags)) {
             return false;
@@ -133,7 +160,7 @@ export const hasLineOfSight = (
         const nextX = scaledX >> TILE_SHIFT;
         if (nextX !== x) {
             if (nextX === endX && y === endY) {
-                xFlags &= ~SIGHT_OCCUPANT;
+                xFlags &= ~blocked.exceptLast;
             }
             if (flaggedAt(instance, nextX, y, level, xFlags)) {
                 return false;
@@ -142,3 +169,19 @@ export const hasLineOfSight = (
     }
     return true;
 };
+
+/**
+ * Whether an arrow or a spell can travel from one actor's footprint to another's. The last tile is the target's own, so an
+ * occupant there is not in the way.
+ */
+export const hasLineOfSight = (
+    from: Position,
+    to: Position,
+    fromSize = 1,
+    toSize = 1,
+    instance: WorldInstance = activeWorld.globalInstance,
+): boolean => rayReaches(SIGHT, from, to, fromSize, toSize, instance);
+
+/** Whether one could walk straight from one tile to another, the last included (RuneScript's `lineofwalk`). */
+export const hasLineOfWalk = (from: Position, to: Position, instance: WorldInstance = activeWorld.globalInstance): boolean =>
+    rayReaches(WALK, from, to, 1, 1, instance);

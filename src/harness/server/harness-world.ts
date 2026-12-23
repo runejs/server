@@ -15,6 +15,7 @@ import { startAdminServer } from '@server/admin/admin-server';
 import { openGatewayServer, serverConfig, setupConfig } from '@server/game/game-server';
 import { type LoginServerConfig, launchLoginServer } from '@server/login/login-server';
 import { launchUpdateServer } from '@server/update/update-server';
+import { listenForBrokenText } from '../broken-text';
 import { serverCacheDir } from '../client/client-cache';
 import { freePort } from '../util/ports';
 
@@ -236,6 +237,7 @@ const bootIn = async (workDir: string, options: HarnessWorldOptions): Promise<Ha
 
         const adminPort = options.admin ? await freePort() : null;
         const admin = adminPort !== null ? await startAdminServer(adminPort) : null;
+        const stopListening = listenForBrokenText(() => world.currentTick);
 
         return {
             world,
@@ -246,6 +248,7 @@ const bootIn = async (workDir: string, options: HarnessWorldOptions): Promise<Ha
             saveDir,
             builtCacheDir,
             close: async () => {
+                stopListening();
                 world.shutdown();
                 unseedRandom();
                 await Promise.all([

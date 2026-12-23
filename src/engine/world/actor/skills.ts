@@ -334,15 +334,18 @@ export class Skills extends SkillShortcuts {
                 // Not on this tick, where it would interrupt what gave the experience (a teleport), nor while a quest's
                 // scroll or a conversation is open: opened under the scroll, it was closed with it, unseen
                 const player = this.actor;
-                void player.showWhenFree(() => {
-                    player.sendMessage(levelUpLines(this.getSkillId(skill), finalLevel).chat);
-                    // The skill's jingle, or its other one on a level that unlocks something
-                    const jingle = jingleEvents.levelUp(Skill[this.getSkillId(skill)]?.toLowerCase() ?? '', finalLevel);
-                    if (jingle) {
-                        player.music.jingle(jingle);
-                    }
-                    this.showLevelUpDialogue(skill, finalLevel);
-                });
+                void player.showWhenFree(
+                    () => {
+                        player.sendMessage(levelUpLines(this.getSkillId(skill), finalLevel).chat);
+                        // The skill's jingle, or its other one on a level that unlocks something
+                        const jingle = jingleEvents.levelUp(Skill[this.getSkillId(skill)]?.toLowerCase() ?? '', finalLevel);
+                        if (jingle) {
+                            player.music.jingle(jingle);
+                        }
+                        this.showLevelUpDialogue(skill, finalLevel);
+                    },
+                    { wait: 1 },
+                );
             }
         }
     }
