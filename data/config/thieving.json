@@ -498,7 +498,7 @@
         {
             "___source": "Pollnivneach's bandits of combat level 41 (4 April 2005): Tip.it's thieving guide of October 2006.",
             "___unverified": "UNVERIFIED (MF-86): how often it goes well and how long the stun lasts, as a knight's and the Bandit Camp's. A film or a chart of Jagex's would settle them.",
-            "npcs": ["rs:bandit:1883"],
+            "npcs": ["rs:bandit:1883", "rs:bandit:1884"],
             "level": 45,
             "xp": 65.0,
             "stunTicks": 8,
@@ -511,7 +511,7 @@
         {
             "___source": "Pollnivneach's bandits of combat level 56 (4 April 2005): Tip.it's thieving guide of October 2006.",
             "___unverified": "UNVERIFIED (MF-86): how often it goes well and how long the stun lasts, as a knight's and the Bandit Camp's. A film or a chart of Jagex's would settle them.",
-            "npcs": ["rs:bandit:1880"],
+            "npcs": ["rs:bandit:1880", "rs:bandit:1881"],
             "level": 55,
             "xp": 84.3,
             "stunTicks": 8,
