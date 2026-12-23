@@ -17,7 +17,7 @@
         "npc": "rs:rock:2890",
         "spawn_x": 1882,
         "spawn_y": 4382,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -45,7 +45,7 @@
         "npc": "rs:rock:2890",
         "spawn_x": 1884,
         "spawn_y": 4389,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -66,14 +66,14 @@
         "npc": "rs:rock:2890",
         "spawn_x": 1887,
         "spawn_y": 4386,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:rock:2890",
         "spawn_x": 1887,
         "spawn_y": 4409,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -87,7 +87,7 @@
         "npc": "rs:rock:2890",
         "spawn_x": 1889,
         "spawn_y": 4394,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -122,14 +122,14 @@
         "npc": "rs:rock:2890",
         "spawn_x": 1895,
         "spawn_y": 4409,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:rock:2890",
         "spawn_x": 1898,
         "spawn_y": 4400,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -143,7 +143,7 @@
         "npc": "rs:rock:2890",
         "spawn_x": 1900,
         "spawn_y": 4410,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -164,7 +164,7 @@
         "npc": "rs:rock:2890",
         "spawn_x": 1904,
         "spawn_y": 4401,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -178,7 +178,7 @@
         "npc": "rs:rock:2890",
         "spawn_x": 1907,
         "spawn_y": 4407,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

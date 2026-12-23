@@ -31328,7 +31328,247 @@
             },
             "options": [null, "Attack", null, null, null],
             "minimap": false
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 50,
+            "attack": 1,
+            "strength": 1,
+            "defence": 1,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 1312,
+            "defend": 1313,
+            "death": 1314
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "hunts_any_level": true,
+            "sounds": {
+                "attack": 717,
+                "defend": 723,
+                "death": 722
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bronze_pickaxe",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_pickaxe",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:seaweed",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:seaweed",
+                "frequency": "4/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:seaweed",
+                "frequency": "2/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:edible_seaweed",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "4/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coal",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "2/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:oyster",
+                "frequency": "12/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:oyster",
+                "frequency": "9/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:empty_oyster",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:empty_oyster",
+                "frequency": "1/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:oyster_pearl",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "29/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "6/128",
+                "amount": 8,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "8/128",
+                "amount": 36,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "2/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:opal_bolt_tips",
+                "frequency": "2/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:spinach_roll",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:casket",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/1024",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/5461.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/8192",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/16384",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/16384",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/16384",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/262144",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/524288",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/699050.67",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Rock Crab\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 13; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Reward casket (elite)"
     },
     "rs:rocks": {
         "cache": {
@@ -31341,6 +31581,46 @@
                 "walk": 1311
             },
             "minimap": false
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 50,
+            "attack": 1,
+            "strength": 1,
+            "defence": 1,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "hunts_any_level": true,
+            "sounds": {
+                "attack": 717,
+                "defend": 723,
+                "death": 722
+            }
+        },
+        "___nothing": {
+            "attackAnimation": "it wakes as its crab to fight, and dies as it (world/fremennik/rock-crabs.plugin.ts)",
+            "blockAnimation": "it wakes as its crab to fight, and dies as it (world/fremennik/rock-crabs.plugin.ts)",
+            "deathAnimation": "it wakes as its crab to fight, and dies as it (world/fremennik/rock-crabs.plugin.ts)",
+            "drops": "it wakes as its crab to fight, and dies as it (world/fremennik/rock-crabs.plugin.ts)"
         }
     },
     "rs:rock_crab:1267": {
@@ -31357,7 +31637,247 @@
             "scale_x": 84,
             "scale_y": 84,
             "minimap": false
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 50,
+            "attack": 1,
+            "strength": 1,
+            "defence": 1,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 1312,
+            "defend": 1313,
+            "death": 1314
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "hunts_any_level": true,
+            "sounds": {
+                "attack": 717,
+                "defend": 723,
+                "death": 722
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bronze_pickaxe",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_pickaxe",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:seaweed",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:seaweed",
+                "frequency": "4/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:seaweed",
+                "frequency": "2/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:edible_seaweed",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "4/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coal",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "2/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:oyster",
+                "frequency": "12/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:oyster",
+                "frequency": "9/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:empty_oyster",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:empty_oyster",
+                "frequency": "1/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:oyster_pearl",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "29/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "6/128",
+                "amount": 8,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "8/128",
+                "amount": 36,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "2/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:opal_bolt_tips",
+                "frequency": "2/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:spinach_roll",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:casket",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/1024",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/5461.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/8192",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/16384",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/16384",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/16384",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/262144",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/524288",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/699050.67",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Rock Crab\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 13; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Reward casket (elite)"
     },
     "rs:rocks:1268": {
         "cache": {
@@ -31372,6 +31892,46 @@
             "scale_x": 84,
             "scale_y": 84,
             "minimap": false
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 50,
+            "attack": 1,
+            "strength": 1,
+            "defence": 1,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "hunts_any_level": true,
+            "sounds": {
+                "attack": 717,
+                "defend": 723,
+                "death": 722
+            }
+        },
+        "___nothing": {
+            "attackAnimation": "it wakes as its crab to fight, and dies as it (world/fremennik/rock-crabs.plugin.ts)",
+            "blockAnimation": "it wakes as its crab to fight, and dies as it (world/fremennik/rock-crabs.plugin.ts)",
+            "deathAnimation": "it wakes as its crab to fight, and dies as it (world/fremennik/rock-crabs.plugin.ts)",
+            "drops": "it wakes as its crab to fight, and dies as it (world/fremennik/rock-crabs.plugin.ts)"
         }
     },
     "rs:olaf_the_bard": {

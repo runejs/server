@@ -188,7 +188,7 @@
         "spawn_x": 1803,
         "spawn_y": 4365,
         "spawn_level": 2,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -196,7 +196,7 @@
         "spawn_x": 1805,
         "spawn_y": 4370,
         "spawn_level": 2,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -204,7 +204,7 @@
         "spawn_x": 1810,
         "spawn_y": 4363,
         "spawn_level": 2,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -236,7 +236,7 @@
         "spawn_x": 1817,
         "spawn_y": 4362,
         "spawn_level": 2,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -244,7 +244,7 @@
         "spawn_x": 1817,
         "spawn_y": 4367,
         "spawn_level": 2,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -396,7 +396,7 @@
         "spawn_x": 1829,
         "spawn_y": 4407,
         "spawn_level": 3,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -412,7 +412,7 @@
         "spawn_x": 1835,
         "spawn_y": 4396,
         "spawn_level": 3,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -420,7 +420,7 @@
         "spawn_x": 1836,
         "spawn_y": 4403,
         "spawn_level": 3,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -436,7 +436,7 @@
         "spawn_x": 1841,
         "spawn_y": 4399,
         "spawn_level": 3,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -444,7 +444,7 @@
         "spawn_x": 1842,
         "spawn_y": 4405,
         "spawn_level": 3,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -452,7 +452,7 @@
         "spawn_x": 1849,
         "spawn_y": 4406,
         "spawn_level": 3,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     }
 ]

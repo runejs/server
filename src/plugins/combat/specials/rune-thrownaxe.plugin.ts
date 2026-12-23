@@ -3,9 +3,8 @@ import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
 import { inMultiwayArea } from '../core/areas';
-import { isDying } from '../core/combat-state';
 import { queueHit } from '../core/hits';
-import { npcDetailsOf } from '../core/npc-details';
+import { isStruckBeside } from '../core/npc-rules';
 import { THROWN, fireProjectile, flightTicks, playerShotTicks } from '../core/projectiles';
 import { distanceToFootprint } from '../core/reach';
 import { playerRangedRoll, resolveSwing } from '../core/rolls';
@@ -33,7 +32,7 @@ const MAX_BOUNCES = 5;
 const nextInChain = (attacker: Player, from: Actor, struck: Set<Actor>): Actor | undefined =>
     activeWorld
         .findNearbyNpcs(from.position, BOUNCE_REACH * 2 + 1, attacker.instance.instanceId)
-        .find(npc => !struck.has(npc) && !isDying(npc) && npcDetailsOf(npc)?.combat !== undefined);
+        .find(npc => !struck.has(npc) && isStruckBeside(attacker, npc, 'other'));
 
 const chainHit = async (attacker: Player, target: Actor): Promise<void> => {
     const show = { animation: ANIMATION, launchGraphic: LAUNCH_GRAPHIC, travelGraphic: TRAVEL_GRAPHIC, sound: SOUND };

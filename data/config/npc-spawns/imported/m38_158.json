@@ -3,7 +3,7 @@
         "npc": "rs:rocks",
         "spawn_x": 2442,
         "spawn_y": 10159,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -17,14 +17,14 @@
         "npc": "rs:rocks:1268",
         "spawn_x": 2443,
         "spawn_y": 10158,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:rocks:1268",
         "spawn_x": 2443,
         "spawn_y": 10159,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -73,14 +73,14 @@
         "npc": "rs:rocks",
         "spawn_x": 2449,
         "spawn_y": 10160,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:rocks:1268",
         "spawn_x": 2449,
         "spawn_y": 10164,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -115,7 +115,7 @@
         "npc": "rs:rocks",
         "spawn_x": 2451,
         "spawn_y": 10165,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -171,7 +171,7 @@
         "npc": "rs:rocks:1268",
         "spawn_x": 2454,
         "spawn_y": 10159,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -185,7 +185,7 @@
         "npc": "rs:rocks",
         "spawn_x": 2455,
         "spawn_y": 10164,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -199,7 +199,7 @@
         "npc": "rs:rocks",
         "spawn_x": 2456,
         "spawn_y": 10161,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -234,7 +234,7 @@
         "npc": "rs:rocks:1268",
         "spawn_x": 2458,
         "spawn_y": 10160,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -255,7 +255,7 @@
         "npc": "rs:rocks",
         "spawn_x": 2459,
         "spawn_y": 10166,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -276,14 +276,14 @@
         "npc": "rs:rocks",
         "spawn_x": 2460,
         "spawn_y": 10153,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:rocks:1268",
         "spawn_x": 2460,
         "spawn_y": 10155,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -304,7 +304,7 @@
         "npc": "rs:rocks:1268",
         "spawn_x": 2461,
         "spawn_y": 10154,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -353,14 +353,14 @@
         "npc": "rs:rocks:1268",
         "spawn_x": 2464,
         "spawn_y": 10165,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:rocks:1268",
         "spawn_x": 2464,
         "spawn_y": 10167,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -444,7 +444,7 @@
         "npc": "rs:rocks:1268",
         "spawn_x": 2470,
         "spawn_y": 10164,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -472,7 +472,7 @@
         "npc": "rs:rocks:1268",
         "spawn_x": 2472,
         "spawn_y": 10162,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

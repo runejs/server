@@ -3,6 +3,7 @@ import type { NpcWeaponRequirement } from '@engine/config/npc-config';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { inMultiwayArea } from './areas';
+import { type AttackMeans, attackRefused } from './attack-rules';
 import { isDying, underAttackBy } from './combat-state';
 import { npcDetailsOf } from './npc-details';
 
@@ -17,6 +18,13 @@ export const wieldsRequiredWeapon = (player: Player, requirement: NpcWeaponRequi
     const key = findItem(wielded.itemId)?.key;
     return key !== undefined && requirement.weapons.includes(key);
 };
+
+/**
+ * Whether an attack that spreads (a burst, a bouncing axe, a sweep) strikes this NPC too: one that can fight, is not dying, and that
+ * no rule keeps the player from attacking (a rock crab still a rock, the mole as it digs).
+ */
+export const isStruckBeside = (player: Player, npc: Npc, means: AttackMeans): boolean =>
+    !isDying(npc) && npcDetailsOf(npc)?.combat !== undefined && !attackRefused(player, npc, means, true);
 
 /**
  * Whether the player may start a fight with the NPC, by hand, bow or spell, telling them why not: it must be able

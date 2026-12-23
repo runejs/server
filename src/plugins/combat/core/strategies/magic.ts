@@ -9,11 +9,11 @@ import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { inMultiwayArea } from '../areas';
 import { castAnimationFor } from '../attack-styles';
 import { clearAutocast } from '../autocast';
-import { hitpointsOf, isDying, maxHitpointsOf, setHitpoints } from '../combat-state';
+import { hitpointsOf, maxHitpointsOf, setHitpoints } from '../combat-state';
 import { applySpellEffects, isImmuneToFreeze, spellEffectAllowed } from '../effects';
 import { FROZEN_BY_SPELL } from '../frozen';
 import { queueHit, showBlock } from '../hits';
-import { npcDetailsOf } from '../npc-details';
+import { isStruckBeside } from '../npc-rules';
 import { fireProjectile, flightCycles, flightTicks, spellProfile } from '../projectiles';
 import { distanceToFootprint, withinReach } from '../reach';
 import { playerMagicRoll, resolveSwing } from '../rolls';
@@ -71,8 +71,7 @@ const areaTargets = (caster: Player, target: Actor): Npc[] =>
         .filter(
             npc =>
                 npc !== target &&
-                !isDying(npc) &&
-                npcDetailsOf(npc)?.combat !== undefined &&
+                isStruckBeside(caster, npc, 'magic') &&
                 Math.max(Math.abs(npc.position.x - target.position.x), Math.abs(npc.position.y - target.position.y)) <= 1,
         )
         .slice(0, MAX_AREA_TARGETS - 1);
