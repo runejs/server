@@ -28,6 +28,10 @@ const otherOptions = Object.entries(data.shopsByOption).filter(([key]) => !key.s
 /** What a shop is called at a counter that shares another's stock, by keeper (Lost City's shop_title). */
 const titles = data.titles as Record<string, string | undefined>;
 
+/** Keepers who serve across a bar, and from how many tiles away. */
+export const reachOf = (keeper: string): number | undefined =>
+    (data.reach as Record<string, number | string>)[keeper] as number | undefined;
+
 /** The NPC as this player sees it: some take their form from how far a quest has come. */
 const keyShown = (player: Player, npc: Npc): string => player.getMorphedNpcDetails(npc)?.key ?? npc.key;
 
@@ -115,7 +119,25 @@ const talk = (npcs: string[], handler: (action: NpcInteractionAction) => Promise
 export default {
     pluginId: 'rs:shops',
     hooks: [
-        { type: 'npc_interaction', npcs: Object.keys(keepers), options: 'trade', walkTo: true, handler: trade },
+        {
+            type: 'npc_interaction',
+            npcs: Object.keys(keepers).filter(keeper => reachOf(keeper) === undefined),
+            options: 'trade',
+            walkTo: true,
+            handler: trade,
+        },
+        ...Object.keys(keepers)
+            .filter(keeper => reachOf(keeper) !== undefined)
+            .map(
+                (keeper): NpcInteractionActionHook => ({
+                    type: 'npc_interaction',
+                    npcs: keeper,
+                    options: 'trade',
+                    walkTo: true,
+                    approachRange: reachOf(keeper),
+                    handler: trade,
+                }),
+            ),
         ...otherOptions.map(
             ([npcs, options]): NpcInteractionActionHook => ({
                 type: 'npc_interaction',

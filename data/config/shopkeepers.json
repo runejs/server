@@ -167,6 +167,7 @@
         "rs:charley": "rs:shop/charleyshop",
         "rs:fidelio": "rs:shop/werewolfgeneralstore",
         "rs:wistan": "rs:shop/death_generalshop",
+        "rs:tostig": "rs:shop/death_pub",
         "rs:robe_store_owner": "rs:shop/magicguildshop2",
         "rs:mage_of_zamorak": "rs:shop/darkruneshop_crap",
         "rs:mage_of_zamorak:2259": "rs:shop/darkruneshop_uber",
@@ -225,6 +226,11 @@
             "trade-drinks": "rs:shop/tai_bwo_wannai_drinksies"
         },
         "rs:ezekial_lovecraft": { "shop": "rs:shop/witchaven_tackle" }
+    },
+    "reach": {
+        "___source": "Keepers who serve across a bar, and from how many tiles away: Lost City 377's p_aprange(3) in tostig.rs2 and boardgames_barmaid.rs2.",
+        "rs:tostig": 3,
+        "rs:sam": 3
     },
     "titles": {
         "___source": "The OSRS wiki's The Other Inn.: it and Harpoon Joe's do not have separate stocks.",

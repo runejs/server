@@ -29,6 +29,7 @@ export const shopkeeperTalk = (
     npcs,
     options: 'talk-to',
     walkTo: true,
+    approachRange: (data.reach as Record<string, unknown>)[npcs] as number | undefined,
     // A quest that speaks through the keeper answers alone
     priority: -20,
     mayPass: true,
