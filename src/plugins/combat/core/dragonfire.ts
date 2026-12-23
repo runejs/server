@@ -116,6 +116,13 @@ export const breathesThisTurn = (npc: Npc, target: Actor): boolean => {
 };
 
 /**
+ * How long after the breath beside a player its burn shows, where a bite's shows at once. Recorded in OSRS of green, mithril, red,
+ * black, blue and steel dragons (1149, 90, 552, 3023 and 91), against 210 of 223 bites at once; and Elvarg's on film: 3.0 seconds from
+ * a bite to a breath and 1.8 from a breath to a bite, 11 times (YouTube, zmYEl97Smxs, 21 July 2006).
+ */
+const BREATH_LANDS_AFTER = 1;
+
+/**
  * The breath: the animation, the fire graphic and the sound, then a hit of up to the protected maximum that no
  * protection prayer turns aside; Elvarg's also takes a tenth of the player's prayer.
  */
@@ -131,7 +138,7 @@ export const breathe = (npc: Npc, player: Player): void => {
         drainCurrentStat(player, 'prayer', 0, 10);
     }
     const damage = randomBetween(0, maxHit);
-    queueHit(player, { source: npc, damage, kind: damage > 0 ? 'hit' : 'miss', delay: 0 });
+    queueHit(player, { source: npc, damage, kind: damage > 0 ? 'hit' : 'miss', delay: BREATH_LANDS_AFTER });
 };
 
 /**

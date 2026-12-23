@@ -1,10 +1,14 @@
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
-import { ANTI_DRAGON_SHIELD, ANTIFIRE_TICKS, dragonfireMaxHit } from './dragonfire';
+import { createCombatActor } from './_testing';
+import { ANTIFIRE_TICKS, ANTI_DRAGON_SHIELD, breathe, dragonfireMaxHit } from './dragonfire';
+import { queueHit } from './hits';
 
 let praying = false;
 jest.mock('../prayer/prayers', () => ({ isPraying: () => praying }));
 jest.mock('./npc-details', () => ({ npcDetailsOf: () => ({ combat: { dragonfire: { chance: 0.25, rules: 'elvarg' } } }) }));
+
+jest.mock('./hits', () => ({ queueHit: jest.fn() }));
 
 const elvarg = {} as Npc;
 
@@ -34,5 +38,15 @@ describe("Elvarg's breath, as 2004scape weighs it", () => {
         expect(dragonfireMaxHit(elvarg, player(true, false))).toBe(10);
         praying = true;
         expect(dragonfireMaxHit(elvarg, player(true, true))).toBe(4);
+    });
+});
+
+describe('a breath beside the player', () => {
+    it('burns them the tick after, where a bite lands at once', () => {
+        const npc = Object.assign(createCombatActor('npc').actor, { playGraphics: jest.fn() });
+        const { actor } = createCombatActor('player');
+        const target = Object.assign(actor, { interfaceState: { closeAllSlots: jest.fn() }, getEquippedItem: () => null });
+        breathe(npc as unknown as Npc, target as unknown as Player);
+        expect(jest.mocked(queueHit).mock.lastCall![1]).toMatchObject({ source: npc, delay: 1 });
     });
 });

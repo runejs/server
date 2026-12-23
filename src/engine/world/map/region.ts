@@ -5,6 +5,12 @@
  */
 import type { Position } from '@engine/world/position';
 
+/** Custom maps, as a player's own house, are drawn from this x on; the game's own map ends well before it. */
+const CUSTOM_MAPS_FROM_X = 6400;
+
+/** Whether a tile is on a custom map. One who has been on one keeps it afterwards (`metadata.customMap`), wherever they go. */
+export const onCustomMap = ({ x }: { x: number }): boolean => x >= CUSTOM_MAPS_FROM_X;
+
 export type RegionType = 'mapfile' | 'region' | 'chunk';
 
 /**

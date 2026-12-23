@@ -21,13 +21,14 @@ const messages = (observations: Observation[]): string[] =>
         .map(observation => String(observation.message));
 
 /**
- * Waits for the dragon's first breath and returns what was seen up to and including the tick it landed.
+ * Waits for the dragon's first breath and returns what was seen in its tick, and the damage of its burn, which shows the tick after.
  */
 const firstBreath = async (time: Lockstep): Promise<{ seen: Observation[]; damage: number }> => {
     const until = await time.until({ observation: 'npc.animation', where: { animation: BREATH }, maxTicks: 120 });
     const breath = until.observations.find(observation => observation.type === 'npc.animation' && observation.animation === BREATH);
     expect(breath).toBeDefined();
-    const hit = until.observations.find(observation => observation.type === 'self.hit' && observation.tick === breath!.tick);
+    expect(until.observations.filter(observation => observation.type === 'self.hit' && observation.tick === breath!.tick)).toEqual([]);
+    const hit = (await time.advance(1)).observations.find(observation => observation.type === 'self.hit');
     expect(hit).toBeDefined();
     return { seen: until.observations.filter(observation => observation.tick === breath!.tick), damage: Number(hit!.damage) };
 };
