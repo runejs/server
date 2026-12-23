@@ -144,7 +144,12 @@ const sail = async (player: Player, to: Port, fare: number): Promise<void> => {
     }
 };
 
-/** A port picked on the map: refused, or offered at its fare. */
+/**
+ * A port picked on the map: refused, or offered at its fare.
+ *
+ * UNVERIFIED (SA-1): the four refusals are our own words (already there, no sailing between the two, the port's quest,
+ * and too few coins). No source has any. A video of 2005-07 with one of them would settle it.
+ */
 const pick = async (player: Player, to: Port): Promise<void> => {
     player.interfaceState.closeAllSlots();
     const from = portAt(player.position);

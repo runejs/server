@@ -54,9 +54,15 @@ describe('toys and the newcomer map', () => {
         }
     });
 
-    it('spins the plate and puts it down', async () => {
-        await use('rs:spinning_plate', 'Spin', 4);
-        expect(played()).toEqual([1902, 1904]);
+    it('spins the plate until it falls at the feet, to tears, or is put down, to a cheer', async () => {
+        const plate = gameId('rs:spinning_plate');
+        await use('rs:spinning_plate', 'Spin', 30);
+        const spins = played().filter(id => id === 1902).length;
+        const fell = !self().inventory.has(plate);
+        expect(played()).toEqual([...Array(spins).fill(1902), ...(fell ? [1906, 860] : [1904, 862])]);
+        expect(spins).toBeLessThanOrEqual(11);
+        const lying = (await player.look(1)).groundItems.some(({ id }) => id === plate);
+        expect(lying).toBe(fell);
     });
 
     it('shows off the zombie head, and has it answer', async () => {

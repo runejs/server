@@ -28,6 +28,7 @@ export const Route = {
     ENTRANA_TO_PORT_SARIM: 2,
     PORT_SARIM_TO_KARAMJA: 5,
     KARAMJA_TO_PORT_SARIM: 6,
+    ARDOUGNE_TO_BRIMHAVEN: 7,
     BRIMHAVEN_TO_ARDOUGNE: 8,
     CAIRN_ISLE_TO_PORT_KHAZARD: 10,
     CAIRN_ISLE_TO_PORT_SARIM: 13,
@@ -103,6 +104,12 @@ export const TO_PORT_SARIM: Voyage = {
     place: 'Port Sarim',
     route: Route.KARAMJA_TO_PORT_SARIM,
     destination: new Position(3032, 3217, 1),
+};
+/** Captain Barnaby's voyage from Ardougne (Lost City 377's captain_barnaby.rs2: 1_43_50_23_34). */
+export const TO_BRIMHAVEN: Voyage = {
+    place: 'Brimhaven',
+    route: Route.ARDOUGNE_TO_BRIMHAVEN,
+    destination: new Position(2775, 3234, 1),
 };
 /** The customs officers' voyage from Brimhaven, to Ardougne (Lost City 377's customs_officer.rs2: 1_41_51_59_4). */
 export const TO_ARDOUGNE: Voyage = {

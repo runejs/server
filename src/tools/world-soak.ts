@@ -17,7 +17,8 @@ import { writeHeapSnapshot } from 'v8';
  * `npm run world:soak -- [--ticks 100000] [--players 8] [--snapshot <file.heapsnapshot>]`: lets a world live, with
  * players logging in, fighting what is near, walking, dropping things, going into private arenas and logging out, and
  * monsters dying and coming back. Then it counts what only ever grows: the lists of the world, and every player and NPC
- * that has left it and is still held by something, which a server that runs for weeks would pay for.
+ * that has left it and is still held by something, which a server that runs for weeks would pay for. It also tells how
+ * long the slowest tick took, in which the world stood still for everyone.
  *
  * Players have no client, and their saves go to a folder of their own that is removed afterwards. A leaver held at the
  * end is a leak: --snapshot writes the heap, in which Chrome's developer tools show what holds it.
@@ -173,6 +174,8 @@ const main = async (): Promise<void> => {
         }
     };
 
+    // Since the last report, in milliseconds. A tick is 600: far more is the world standing still
+    let slowestTick = 0;
     const report = async (title: string): Promise<void> => {
         // Twice, with a turn of the event loop between: what a promise let go of goes the second time
         for (let i = 0; i < 2; i++) {
@@ -183,6 +186,8 @@ const main = async (): Promise<void> => {
         const heldSum = [...held.values()].reduce((sum, count) => sum + count, 0);
         say(`${title}: ${JSON.stringify(sizes(world))}`);
         say(`  left the world: ${leavers.left}, still held: ${heldSum} ${JSON.stringify([...held].slice(0, 8))}`);
+        say(`  slowest tick: ${slowestTick} ms`);
+        slowestTick = 0;
     };
 
     await report('at the start');
@@ -199,7 +204,9 @@ const main = async (): Promise<void> => {
                 await act(visitor.player).catch(failed);
             }
         }
+        const tickStarted = performance.now();
         await driver.advance(1).catch(failed);
+        slowestTick = Math.max(slowestTick, Math.round(performance.now() - tickStarted));
         if ((tick + 1) % Math.max(1, Math.floor(TICKS / 5)) === 0) {
             await report(`after ${tick + 1} ticks (${Math.round((Date.now() - startedAt) / 1000)} s, ${joined} logins)`);
         }

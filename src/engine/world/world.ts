@@ -876,9 +876,10 @@ export class World {
 
     public deregisterNpc(npc: Npc): void {
         npc.exists = false;
+        // Or nearby searches keep finding it: fifty such leftovers around a player hid every living NPC from them
+        npc.leaveMap();
         if (this.npcList[npc.worldIndex] === npc) {
             this.npcList[npc.worldIndex] = null!;
         }
-        npc.leaveMap();
     }
 }

@@ -65,7 +65,7 @@ describe("Draynor's market stalls", () => {
 
     it.each([
         ['wine stall', WINE, 'Steal-From', 22, 27, 16, 3082, 3249],
-        ['seed stall', SEEDS, 'Steal from', 27, 10, 15, 3077, 3248],
+        ["seed merchant's stall", SEEDS, 'Steal from', 27, 10, 15, 3077, 3248],
     ] as const)(
         'takes one thing from the %s at its level, and leaves it bare a while',
         async (name, stall, option, level, xp, bare, x, y) => {
@@ -84,7 +84,9 @@ describe("Draynor's market stalls", () => {
             }
             const taken = lootOf(name).find(({ item }) => self().inventory.has(gameId(item)))!;
             expect(total()).toBe(1);
-            expect(lines()).toEqual([`You steal ${taken.message}.`]);
+            // The seed stall's attempt is on film (12 November 2006); the wine stall's is not known
+            const attempt = stall === SEEDS ? ["You attempt to steal some seeds from the seed merchant's stall."] : [];
+            expect(lines()).toEqual([...attempt, `You steal ${taken.message}.`]);
             expect(self().skills.thieving.exp - before).toBeCloseTo(xp);
             await time.advance(1);
             expect(await standsAs(stall)).toContain(stall.bare);

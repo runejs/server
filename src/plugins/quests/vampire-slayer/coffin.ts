@@ -23,8 +23,13 @@ export const SHUT_COFFIN = 2614;
 export const OPEN_COFFIN = 2615;
 export const LIFTING_LID = 11208;
 const COFFIN = { objectId: SHUT_COFFIN, x: 3077, y: 9775, level: 0, type: 10, orientation: 3 } as LandscapeObject;
-/** 2004scape's loc_change for a coffin opened outside the quest. */
-const OPEN_TICKS = 10;
+/**
+ * A coffin opened outside the quest just stands open, without a word, on a video uploaded 21 October 2006 (LfUTWKG5Ey4,
+ * from 2:26): still so 14 seconds on, some 23 ticks, when the player leaves. Lost City's and 2004scape's 10 is too short.
+ */
+// UNVERIFIED (CQ-27): the video gives only a least time; this is The Restless Ghost's coffin's. One that shows it shut
+// would settle it.
+const OPEN_TICKS = 300;
 
 const ARISE_ANIMATION = 3114;
 const STEP_OUT_ANIMATION = 3115;

@@ -20,10 +20,24 @@ describe('pies', () => {
     });
 
     it.each([
-        ['rs:redberries', 'redberries', 'rs:uncooked_berry_pie', 'rs:redberry_pie:0', 78, 'You successfully bake a delicious redberry pie.'],
+        [
+            'rs:redberries',
+            'redberries',
+            'rs:uncooked_berry_pie',
+            'rs:redberry_pie:0',
+            78,
+            'You successfully bake a delicious redberry pie.',
+        ],
         ['rs:cooked_meat', 'meat', 'rs:uncooked_meat_pie', 'rs:meat_pie:0', 110, 'You successfully bake a tasty meat pie.'],
         ['rs:chicken', 'meat', 'rs:uncooked_meat_pie', 'rs:meat_pie:0', 110, 'You successfully bake a tasty meat pie.'],
-        ['rs:cooking_apple', 'apple', 'rs:uncooked_apple_pie', 'rs:apple_pie:0', 130, 'You successfully bake a traditional apple pie.'],
+        [
+            'rs:cooking_apple',
+            'cooking apple',
+            'rs:uncooked_apple_pie',
+            'rs:apple_pie:0',
+            130,
+            'You successfully bake a traditional apple pie.',
+        ],
     ])('fill a shell with %s and bake it', async (filling, called, raw, baked, experience, line) => {
         kitchen.setLevel(99);
         await kitchen.carry('rs:pie_shell', filling);

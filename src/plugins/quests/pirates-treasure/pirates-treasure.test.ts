@@ -6,8 +6,10 @@ import { paidFor } from './luthas';
 import { crateContents, rumIntoCrate } from './plantation';
 import { CrateRum, Employer, Stage } from './stages';
 
-/** The journal's text without its colours. */
-const plain = (text: string): string => text.replace(/<\/?(col|str)[^>]*>/g, '');
+/** The journal's text without its line breaks. */
+const unbroken = (text: string): string => text.replace(/\n/g, ' ');
+/** Nor its colours. */
+const plain = (text: string): string => unbroken(text).replace(/<\/?(col|str)[^>]*>/g, '');
 
 describe("Pirate's Treasure", () => {
     it("keeps 2004scape's hunt varp for its stages, its bits for the employers and its values for the rum", () => {
@@ -96,11 +98,11 @@ describe("Pirate's Treasure", () => {
         });
 
         it('strikes the plantation through once the crate is shipped, and then the shipping once Wydin hires the player', () => {
-            const shipped = fetchRumJournal({ employed: 0, crateBananas: 0, crateRum: CrateRum.shipped }, false);
+            const shipped = unbroken(fetchRumJournal({ employed: 0, crateBananas: 0, crateRum: CrateRum.shipped }, false));
             expect(shipped).toContain('<str>I have taken employment on the banana plantation');
             expect(plain(shipped)).toContain("the crate has been shipped to Wydin's store in Port Sarim.");
             expect(shipped).not.toContain("<str>I have spoken to Luthas, and the crate has been shipped to Wydin's store");
-            const hired = fetchRumJournal({ employed: Employer.foodStore, crateBananas: 0, crateRum: CrateRum.shipped }, false);
+            const hired = unbroken(fetchRumJournal({ employed: Employer.foodStore, crateBananas: 0, crateRum: CrateRum.shipped }, false));
             expect(hired).toContain("<str>I have spoken to Luthas, and the crate has been shipped to Wydin's store");
             expect(plain(hired)).toContain("I have taken a job at Wydin's store.");
         });
@@ -125,9 +127,9 @@ describe("Pirate's Treasure", () => {
             const complete = journalEntryFor(PIRATES_TREASURE_JOURNAL, 'complete') as string;
             expect(
                 complete
-                    .split('\n')
+                    .split('\n\n')
                     .slice(0, -1)
-                    .every(line => line.startsWith('<str>')),
+                    .every(paragraph => paragraph.startsWith('<str>')),
             ).toBe(true);
             expect(complete).toContain('QUEST COMPLETE!');
         });

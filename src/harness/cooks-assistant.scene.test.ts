@@ -45,6 +45,8 @@ describe("Cook's Assistant", () => {
             said = await talkToCook([
                 "What's wrong?",
                 "I'm always happy to help a cook in distress.",
+                'Where do I find some flour?',
+                'How about milk?',
                 'Actually, I know where to find this stuff.',
             ]);
         }, 120_000);
@@ -61,6 +63,11 @@ describe("Cook's Assistant", () => {
                 "Oh thank you, thank you. I need milk, an egg and flour. I'd be very grateful if you can get them for me.",
             );
             expect(server().getQuest(QUEST).progress).toBe(50);
+        });
+
+        it('hears of the pot and the bucket to bring for the flour and the milk', () => {
+            expect(said).toContain('Make sure you take a pot with you for the flour though,');
+            expect(said).toContain("You'll need an empty bucket for the milk itself.");
         });
 
         it('asks where the ingredients are, and can be told they are known', () => {

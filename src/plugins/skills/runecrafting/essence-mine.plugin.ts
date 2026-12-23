@@ -3,7 +3,6 @@ import { randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
-import { QueueType } from '@engine/world/actor/tick-queue';
 import { projectileLockOn } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
 import { fireProjectile, flightDistance } from '@plugins/combat/core/projectiles';
@@ -68,7 +67,9 @@ const CURSE_SOUND_RADIUS = 10;
 const TELEPORT_SOUND = 200;
 /** As 2004scape's `~player_projectile(npc_coord, coord, uid, curse_travel, 31, 31, 61, 16, 0, 128, 5)`. */
 const CURSE_TRAVEL = { startHeight: 31, endHeight: 31, delay: 61, slope: 16, length: 0, offset: 128, step: 5 };
-const TELEPORT_TICKS = 4;
+/** The script's own delays after the curse, in and out of the mine: Lost City 377's p_delay(4) and p_delay(1). */
+const TELEPORT_DELAY = 4;
+const PORTAL_DELAY = 1;
 /**
  * The portal's curse: 2004scape's `~player_projectile(loc_coord, coord, uid, curse_travel, 15, 31, 0, 16, 0, 128, 5)`,
  * flying the 30 cycles its OSRS capture notes.
@@ -77,9 +78,10 @@ const PORTAL_TRAVEL = { startHeight: 15, endHeight: 31, slope: 16, offset: 128, 
 /** The players who see the portal's curse: those within the client's view of it. */
 const VIEW_SIDE = 31;
 
-const wait = async (player: Player, ticks: number): Promise<boolean> => {
+/** Holds the player for a script's p_delay(n), n + 1 ticks. False if they left the world meanwhile. */
+const held = async (player: Player, n: number): Promise<boolean> => {
     try {
-        await player.tickQueue.requestTicks({ ticks, type: QueueType.WEAK });
+        await player.delayManager.scriptDelay(n);
         return true;
     } catch {
         return false;
@@ -88,8 +90,8 @@ const wait = async (player: Player, ticks: number): Promise<boolean> => {
 
 /**
  * A wizard's curse cast on the player, as the recordings show the essence mine's: the incantation, `curse_casting` on
- * the wizard, the curse flying to the player and landing, the two area sounds; then four ticks (Lost City 377's
- * p_delay(4); the recordings show other players cast on, not when they land). False if the wait was cut short.
+ * the wizard, the curse flying to the player and landing, the two area sounds; then five ticks (Lost City 377's
+ * p_delay(4); the recordings show other players cast on, not when they land). False if the player left the world.
  */
 export const castCurseTeleport = async (player: Player, wizard: Npc, incantation: string): Promise<boolean> => {
     player.interfaceState.closeAllSlots();
@@ -100,7 +102,7 @@ export const castCurseTeleport = async (player: Player, wizard: Npc, incantation
     activeWorld.playLocationSound(player.position, instance, HIT_SOUND, 1, CURSE_SOUND_RADIUS, CURSE_SOUND_RADIUS, IMPACT_DELAY);
     fireProjectile(wizard, player, TRAVEL, flightDistance(wizard, player), CURSE_TRAVEL);
     player.playGraphics({ id: IMPACT, height: 124, delay: IMPACT_DELAY });
-    return wait(player, TELEPORT_TICKS);
+    return held(player, TELEPORT_DELAY);
 };
 
 /**
@@ -123,7 +125,7 @@ export const essenceMineExit = (player: Player): Position => {
 };
 
 /**
- * A portal out: the curse flies from the portal to the player and lands on them, the teleport sound, a tick, then back
+ * A portal out: the curse flies from the portal to the player and lands on them, the teleport sound, two ticks, then back
  * where they came from.
  */
 const leave: objectInteractionActionHandler = async ({ player, position }) => {
@@ -145,7 +147,7 @@ const leave: objectInteractionActionHandler = async ({ player, position }) => {
     }
     player.playGraphics({ id: IMPACT, height: 124, delay: 30 });
     player.playSound(TELEPORT_SOUND);
-    if (!(await wait(player, 1))) {
+    if (!(await held(player, PORTAL_DELAY))) {
         return;
     }
     player.teleport(essenceMineExit(player));

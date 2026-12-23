@@ -85,9 +85,15 @@ describe('more pockets', () => {
         for (const key of FARMERS) {
             expect(await pick(key, 37)).toBe(0);
             expect(await pick(key, 38)).toBeCloseTo(43);
-            expect(lines()).toEqual(["You attempt to pick the Master Farmer's pocket.", "You pick the Master Farmer's pocket."]);
             expect(held()).toHaveLength(1);
-            const { min, max } = seeds.find(({ item }) => gameId(item) === held()[0].itemId)!;
+            const { min, max, ...seed } = seeds.find(({ item }) => gameId(item) === held()[0].itemId)!;
+            const { amount } = held()[0];
+            // On film, 15 November 2006: "You steal 3 potato seeds."
+            expect(lines()).toEqual([
+                "You attempt to pick the Master Farmer's pocket.",
+                "You pick the Master Farmer's pocket.",
+                `You steal ${amount} ${(seed as { message?: string }).message}${amount === 1 ? '' : 's'}.`,
+            ]);
             expect(held()[0].amount).toBeGreaterThanOrEqual(min);
             expect(held()[0].amount).toBeLessThanOrEqual(max);
         }

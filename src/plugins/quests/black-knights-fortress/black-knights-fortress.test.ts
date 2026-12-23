@@ -2,7 +2,7 @@ import { PlayerQuest } from '@engine/config/quest-config';
 import { gameId } from '@engine/config/item-keys';
 import { cutsceneProblems } from '@engine/world/actor/player/cutscene/problems';
 import { journalEntryFor } from '@engine/world/actor/player/quest';
-import { BLACK_KNIGHTS_FORTRESS_JOURNAL, notStartedJournal } from './journal';
+import { BLACK_KNIGHTS_FORTRESS_JOURNAL, notStartedJournal, startedJournal } from './journal';
 import { cabbageScene, cabbageThrow } from './potion';
 import {
     BRONZE_MED_HELM,
@@ -58,11 +58,13 @@ describe("Black Knights' Fortress", () => {
         expect(strip(notStartedJournal(12))).toContain('I can start this quest by speaking to Sir Amik Varze');
     });
 
-    it('writes each stage’s journal as Lost City 377 has it, with the lines 2009scape adds', () => {
-        const at = (stage: number | 'complete') => strip(String(journalEntryFor(BLACK_KNIGHTS_FORTRESS_JOURNAL, stage)));
-        expect(at(Stage.started)).toBe(
-            "Sir Amik Varze asked me to investigate the Black Knights' Fortress which is located on Ice Mountain.\nI need to disguise myself to gain entry to the Black Knights' Fortress.",
-        );
+    it('writes each stage’s journal, the disguise only after the guard', () => {
+        const at = (stage: number | 'complete') =>
+            strip(String(journalEntryFor(BLACK_KNIGHTS_FORTRESS_JOURNAL, stage))).replace(/\n/g, ' ');
+        const asked = "Sir Amik Varze has asked me to investigate the Black\nKnights' Fortress which is located on Ice Mountain.";
+        expect(strip(startedJournal(false))).toBe(asked);
+        // Once a guard has turned the player away
+        expect(strip(startedJournal(true))).toBe(`${asked}\nI need to disguise myself to gain entry to the Black\nKnights' Fortress.`);
         expect(at(Stage.heardPlan)).toContain('destroyed with a normal cabbage.');
         expect(String(journalEntryFor(BLACK_KNIGHTS_FORTRESS_JOURNAL, Stage.heardPlan))).toContain('<col=800000>cabbage.</col>');
         expect(at(Stage.sabotaged)).toContain(
@@ -71,7 +73,7 @@ describe("Black Knights' Fortress", () => {
         const complete = at('complete');
         expect(complete).toContain('then claimed my reward for a job well done.');
         expect(complete).toContain('QUEST COMPLETE!');
-        expect(complete.endsWith('Reward:\n3 Quest Points\n2500gp')).toBe(true);
+        expect(complete.endsWith('Reward: 3 Quest Points 2500gp')).toBe(true);
     });
 
     it('shows the sabotaged cauldron by varbit 2494 from the sabotage on', () => {

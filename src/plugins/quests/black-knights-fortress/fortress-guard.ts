@@ -7,7 +7,7 @@ import { Position } from '@engine/world/position';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import { Mood } from '@plugins/quests/mesanim';
 import { FORTRESS_DOOR_LEAF, THE_MEETING, knightsAttack } from './fortress';
-import { FORTRESS_GUARD, npcsNear, wearsDisguise } from './stages';
+import { FORTRESS_GUARD, QUEST_ID, Stage, npcsNear, wearsDisguise } from './stages';
 
 /**
  * The fortress guards as the 2006 rework has them: the OSRS wiki's transcript of the quest for the lines, with
@@ -50,9 +50,15 @@ export const talkToFortressGuard: npcInteractionActionHandler = async ({ player,
     await dialogue([player, { npc, key: 'guard' }], tree);
 };
 
-/** The guard at the entrance to a player out of uniform. */
-const turnedAway = (player: Player, guard: Npc): Promise<boolean> =>
-    dialogue(
+/** The guard at the entrance to a player out of uniform, whose journal then says they need a disguise. */
+const turnedAway = (player: Player, guard: Npc): Promise<boolean> => {
+    // UNVERIFIED (CQ-30): from which box on. A video of 1 August 2007 (1Z7QAs_ydIY, 4:21 to 4:27) has the line right
+    // after a talk with the guard here, its chatbox outside the picture. One that shows the chatbox would settle it.
+    const quest = player.getQuest(QUEST_ID);
+    if (quest.progress === Stage.started) {
+        quest.metadata.turnedAway = true;
+    }
+    return dialogue(
         [player, { npc: guard, key: 'guard' }],
         [
             guard => [Mood.angry, `Hey! You can't come in here! This is a high security military installation!`],
@@ -70,6 +76,7 @@ const turnedAway = (player: Player, guard: Npc): Promise<boolean> =>
             ],
         ],
     );
+};
 
 /**
  * The guards' entrance. It stands on the outer tile and closes its north edge: from outside, only a player in the

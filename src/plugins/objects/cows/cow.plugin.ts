@@ -1,22 +1,28 @@
 import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
-import { findItem, findNpc } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
-import { DialogueEmote, dialogueAction } from '@engine/world/actor/player/dialogue-action';
+import { type DialogueTree, Emote, dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { animationIds } from '@engine/world/config/animation-ids';
 import { objectIds } from '@engine/world/config/object-ids';
 import { soundIds } from '@engine/world/config/sound-ids';
-import type { ObjectConfig } from '@runejs/filestore';
+import { type Area, areaContains } from '@engine/world/map/area';
+import type { Position } from '@engine/world/position';
 
-function milkCow(details: { objectConfig: ObjectConfig; player: Player }): void {
-    const { player } = details;
-    const emptyBucketItem = findItem(gameId('rs:bucket'));
-    // TODO: `findItem` should probably throw this error internally.
-    if (emptyBucketItem === null) {
-        throw new Error('Failed to milk cow as no item matching bucket was found.');
-    }
+/** Gillie Groats' field by Lumbridge, where she speaks up (Lost City 377's cow_milking.rs2). */
+const GILLIES_FIELD: Area = { x: 3248, y: 3272, w: 8, h: 8, level: 0 };
 
+/** What she says to someone milking without a bucket: OSRS recording 3179, t11994-12001, with its faces. */
+const neverMilked: DialogueTree = [
+    gillie => [Emote.LAUGH, `Tee hee! You've never milked a cow before, have you?`],
+    player => [Emote.POMPOUS, `Erm... No. How could you tell?`],
+    gillie => [Emote.LAUGH, `Because you're spilling milk all over the floor. What a waste! You need something to hold the milk.`],
+    player => [Emote.GENERIC, `Ah yes, I really should have guessed that one, shouldn't I?`],
+    gillie => [Emote.LAUGH, `You're from the city, aren't you... Try it again with an empty bucket.`],
+    player => [Emote.GENERIC, `Right, I'll do that.`],
+];
+
+const milkCow = async ({ player, position }: { player: Player; position: Position }): Promise<void> => {
     if (player.hasItemInInventory(gameId('rs:bucket'))) {
         player.playAnimation(animationIds.milkCow);
         player.playSound(soundIds.milkCow);
@@ -24,32 +30,14 @@ function milkCow(details: { objectConfig: ObjectConfig; player: Player }): void 
         player.giveItem(gameId('rs:bucket_of_milk'));
         // Lost City 377's cow_milking.rs2: OSRS's and RuneScape Classic's
         player.sendMessage('You milk the cow.');
-    } else {
-        const gilleGroats = findNpc('rs:gillie_groats');
-        const gillieId = gilleGroats.gameId;
-
-        dialogueAction(player)
-            .then(async d => d.npc(gillieId, DialogueEmote.LAUGH_1, [`Tee hee! You've never milked a cow before, have you?`]))
-            .then(async d => d.player(DialogueEmote.CALM_TALK_1, ['Erm... No. How could you tell?']))
-            .then(async d =>
-                d.npc(gillieId, DialogueEmote.LAUGH_2, [
-                    `Because you're spilling milk all over the floor. What a`,
-                    'waste! You need something to hold the milk.',
-                ]),
-            )
-            .then(async d => d.player(DialogueEmote.CONSIDERING, [`Ah yes, I really should have guessed that one, shouldn't`, 'I?']))
-            .then(async d =>
-                d.npc(gillieId, DialogueEmote.LAUGH_2, [
-                    `You're from the city aren't you... Try it again with a`,
-                    `${emptyBucketItem.name.toLowerCase()}.`,
-                ]),
-            )
-            .then(async d => d.player(DialogueEmote.CALM_TALK_2, [`Right, I'll do that.`]))
-            .then(d => {
-                d.close();
-            });
+        return;
     }
-}
+    if (!areaContains(GILLIES_FIELD, position)) {
+        player.sendMessage(`You'll need an empty bucket to collect the milk.`);
+        return;
+    }
+    await dialogue([player, { npc: 'rs:gillie_groats', key: 'gillie' }], neverMilked);
+};
 
 export const actionItem: itemOnObjectActionHandler = details => milkCow(details);
 
