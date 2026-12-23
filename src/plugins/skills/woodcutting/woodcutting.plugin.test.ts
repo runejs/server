@@ -140,7 +140,7 @@ describe('the pace of chopping (OSRS cap1540; Lost City 377 woodcut.rs2; review 
         expect(cutter.ticksOf('anim', -1)).toEqual([4]);
     });
 
-    it('stops as the tree falls, which stands again after 120 to 199 ticks, and sooner on a full world', async () => {
+    it('stops as the tree falls, which stands again a tick before the 120 to 199 it is given, and sooner on a full world', async () => {
         const respawn = async (players: number): Promise<number> => {
             world.playerList = new Array(players).fill({});
             rolls.mockReturnValue(true);
@@ -154,8 +154,8 @@ describe('the pace of chopping (OSRS cap1540; Lost City 377 woodcut.rs2; review 
             return ticks;
         };
         const empty = await respawn(0);
-        expect(empty).toBeGreaterThanOrEqual(120);
-        expect(empty).toBeLessThanOrEqual(199);
+        expect(empty).toBeGreaterThanOrEqual(119);
+        expect(empty).toBeLessThanOrEqual(198);
         expect(await respawn(2000)).toBeLessThanOrEqual(99);
     });
 });

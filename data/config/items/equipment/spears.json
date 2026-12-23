@@ -292,7 +292,8 @@
                 }
             },
             "offensive_bonuses": {
-                "speed": 6,
+                "speed": 5,
+                "___speed": "From 9 May 2005 to 21 April 2021 (the OSRS wiki)",
                 "stab": 5,
                 "slash": 5,
                 "crush": 5,
@@ -453,7 +454,8 @@
                 }
             },
             "offensive_bonuses": {
-                "speed": 6,
+                "speed": 5,
+                "___speed": "From 9 May 2005 to 21 April 2021 (the OSRS wiki)",
                 "stab": 8,
                 "slash": 8,
                 "crush": 8,
@@ -610,7 +612,8 @@
                 }
             },
             "offensive_bonuses": {
-                "speed": 6,
+                "speed": 5,
+                "___speed": "From 9 May 2005 to 21 April 2021 (the OSRS wiki)",
                 "stab": 12,
                 "slash": 12,
                 "crush": 12,
@@ -771,7 +774,8 @@
                 }
             },
             "offensive_bonuses": {
-                "speed": 6,
+                "speed": 5,
+                "___speed": "From 9 May 2005 to 21 April 2021 (the OSRS wiki)",
                 "stab": 17,
                 "slash": 17,
                 "crush": 17,
@@ -932,7 +936,8 @@
                 }
             },
             "offensive_bonuses": {
-                "speed": 6,
+                "speed": 5,
+                "___speed": "From 9 May 2005 to 21 April 2021 (the OSRS wiki)",
                 "stab": 24,
                 "slash": 24,
                 "crush": 24,
@@ -1093,7 +1098,8 @@
                 }
             },
             "offensive_bonuses": {
-                "speed": 6,
+                "speed": 5,
+                "___speed": "From 9 May 2005 to 21 April 2021 (the OSRS wiki)",
                 "stab": 36,
                 "slash": 36,
                 "crush": 36,

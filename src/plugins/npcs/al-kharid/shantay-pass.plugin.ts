@@ -9,6 +9,7 @@ import { dialogue, execute, titled } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { openBankInterface } from '@plugins/objects/bank/bank.plugin';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import { Mood } from '@plugins/quests/mesanim';
@@ -108,9 +109,7 @@ const showPass = async (player: Player, guard: Npc): Promise<void> => {
         return;
     }
     if (!player.inventory.has(disclaimer)) {
-        if (!player.giveItem(disclaimer)) {
-            player.instance.spawnWorldItem({ itemId: disclaimer, amount: 1 }, player.position, { owner: player, expires: 300 });
-        }
+        giveOrDrop(player, { itemId: disclaimer, amount: 1 });
         await dialogue(participants, [
             guard => [Mood.neutral, "Here, have a disclaimer... It means that Shantay isn't responsible if you die in the desert."],
         ]);

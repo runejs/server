@@ -4,9 +4,9 @@ import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, type Emote, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { extraChoices } from '@plugins/npcs/extra-choices';
 import { Mood } from '@plugins/quests/mesanim';
-import { giveOrDrop } from '@plugins/quests/romeo-and-juliet/stages';
 import { coinsHeld, payCoins, takeItems } from '@plugins/travel/fare';
 
 /**
@@ -78,7 +78,7 @@ const settle = async (player: Player, npc: Npc, deal: Deal): Promise<void> => {
         return;
     }
     payCoins(player, ALE_PRICE);
-    giveOrDrop(player, deal.ale, player.position);
+    giveOrDrop(player, { itemId: gameId(deal.ale), amount: 1 });
     await dialogue(participants, [player => [Mood.happy, `Thanks, ${npc.name}.`]]);
 };
 

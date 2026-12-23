@@ -1,9 +1,10 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { extraChoices } from '@plugins/npcs/extra-choices';
 import { Mood } from '@plugins/quests/mesanim';
-import { giveOrDrop } from '@plugins/quests/romeo-and-juliet/stages';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
 
 /**
@@ -72,7 +73,7 @@ const serve = async (player: Player, participants: Parameters<typeof dialogue>[0
         return;
     }
     payCoins(player, drink.price);
-    giveOrDrop(player, drink.item, player.position);
+    giveOrDrop(player, { itemId: gameId(drink.item), amount: 1 });
     if (drink === CHEAP_BEER) {
         await dialogue(participants, [
             item => ['rs:beer', `You buy a pint of cheap beer.`],

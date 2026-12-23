@@ -198,6 +198,11 @@ cache group, the digest of each build to its version.
   builds here, read-only, with the host's mods, sequence format and client minimums (`dist/tools/host-build-check.js`),
   and refuses to deploy when a group's build is not recorded, printing the command that records it (the same check
   with `--write`).
+- That build is shipped in the image, as `.cache/build`. A server uses a cache it finds there only when everything it was
+  made from is the same (the builder's code, the source cache, the groups made from config and their versions, the mods
+  with their commits and files, the songs and the soundbank) and every file is as it was written; it says what differs and
+  builds its own otherwise (`src/engine/cache/build-stamp.ts`). The deploy checks this on the host, and builds there if
+  need be, before the running server stops (`deploy/host/swap.sh`).
 
 ## Sequences and the client
 

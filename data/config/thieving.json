@@ -2,6 +2,7 @@
     "___source": "Lost City 377's skill_thieving (2004 behaviour carried over, ranked with 2004scape): levels, whole XP, stat_random rates, stun ticks and damage, loot tables (weights out of 128 rolled from the last row up, as its *_check_for_reward), stall owners and guards, respawn ticks, chests' loot and teleports. Ids through its packs, which are our 435 ids. A theft from a stall is remembered by its owner for rememberedTicks (Lost City 377's stolen_from_stall_* longqueues: baker 1500, spice 600, the rest 1000), kept over logout and counted again in full at login, as Lost City does; talked to meanwhile, the owner says 'You're the one who stole something from me!', a tick on 'Guards guards!', and the Ardougne guards, knights, paladins and heroes within 5 tiles who see the thief and are not fighting them already attack (stall_owner_alert_guards).",
     "pickpocket": [
         {
+            "___unverified": "UNVERIFIED (MF-83): that Hengel, robbed as any man by the OSRS wiki (level 1, 8 XP, 3 coins), is called \"the man\" in the lines, with the same odds. A recording or a film would settle it.",
             "npcs": [
                 "rs:man",
                 "rs:man:0",
@@ -17,7 +18,8 @@
                 "rs:cuffs",
                 "rs:narf",
                 "rs:rusty",
-                "rs:jeff"
+                "rs:jeff",
+                "rs:hengel"
             ],
             "level": 1,
             "xp": 8.0,
@@ -36,7 +38,8 @@
             "pocket": "man's pocket"
         },
         {
-            "npcs": ["rs:woman", "rs:woman:5", "rs:woman:6", "rs:woman:25", "rs:woman:3226", "rs:woman:3227"],
+            "___unverified": "UNVERIFIED (MF-83): that Anja, robbed as any woman by the OSRS wiki (level 1, 8 XP, 3 coins), is called \"the woman\" in the lines, with the same odds. A recording or a film would settle it.",
+            "npcs": ["rs:woman", "rs:woman:5", "rs:woman:6", "rs:woman:25", "rs:woman:3226", "rs:woman:3227", "rs:anja"],
             "level": 1,
             "xp": 8.0,
             "stunTicks": 8,
@@ -451,7 +454,12 @@
                 "rs:guard:3231",
                 "rs:guard:3232",
                 "rs:guard:3233",
-                "rs:guard:3241"
+                "rs:guard:3241",
+                "rs:guard:2699",
+                "rs:guard:2700",
+                "rs:guard:2701",
+                "rs:guard:2702",
+                "rs:guard:2703"
             ],
             "level": 40,
             "xp": 46.8,

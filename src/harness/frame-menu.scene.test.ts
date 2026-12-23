@@ -1,6 +1,7 @@
 import { findItem } from '@engine/config/config-handler';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
+import { describeNeeding } from './scene-needs';
 import type { Lockstep } from './time';
 
 /**
@@ -11,7 +12,7 @@ import type { Lockstep } from './time';
  *
  * Needs a client with the trace (the harness command `blit_trace`): RUNEJS_BLIT_TRACE_CLIENT_DIR.
  */
-const describeWithTrace = process.env.RUNEJS_BLIT_TRACE_CLIENT_DIR ? describe : describe.skip;
+const describeWithTrace = describeNeeding('RUNEJS_BLIT_TRACE_CLIENT_DIR');
 
 describeWithTrace('a menu opened over the whole frame', () => {
     const SEED = 47;

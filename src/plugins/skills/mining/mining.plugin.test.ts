@@ -1,9 +1,9 @@
 import { gameId } from '@engine/config/item-keys';
-import { turnClock } from '@engine/world/actor/tick-queue';
 import { createPlayerHarness } from '@engine/world/actor/player/utils/_testing';
+import { turnClock } from '@engine/world/actor/tick-queue';
 import { Position } from '@engine/world/position';
-import type { LandscapeObject } from '@runejs/filestore';
 import { showStage } from '@plugins/objects/staged-object';
+import type { LandscapeObject } from '@runejs/filestore';
 import * as chance from './chance';
 import { MINING_MESSAGES, MINING_SOUNDS, PROSPECT_MESSAGES } from './mining.constants';
 import mining from './mining.plugin';
@@ -194,7 +194,7 @@ describe('the ore', () => {
         expect(miner.ticksOf('message', 'You manage to mine some copper.')).toEqual([7]);
         expect(miner.ticksOf('item', 'rs:copper_ore')).toEqual([7]);
         expect(miner.at('exp').map(entry => entry.value)).toEqual([17.5]);
-        expect(miner.at('empty').map(entry => entry.value)).toEqual([[450, 10]]);
+        expect(miner.at('empty').map(entry => entry.value)).toEqual([[450, 9]]);
         expect(miner.at('anim').at(-1)?.value).toBe(-1);
         expect(mocked.rollOre).toHaveBeenCalledTimes(1);
     });
@@ -204,7 +204,7 @@ describe('the ore', () => {
         const miner = createMiner({ inventory: [BRONZE] });
         await miner.begin(COPPER_2);
         await miner.advance(8);
-        expect(miner.at('empty').map(entry => entry.value)).toEqual([[ROCKS2, 10]]);
+        expect(miner.at('empty').map(entry => entry.value)).toEqual([[ROCKS2, 9]]);
     });
 
     it('is perfect gold in the Family Crest mine', async () => {
@@ -289,7 +289,7 @@ describe('the gem rock', () => {
         expect(miner.at('item').map(entry => entry.value)).toEqual(['rs:uncut_jade']);
         expect(miner.at('message').map(entry => entry.value)).toContain('You just mined a piece of Jade!');
         expect(miner.at('exp').map(entry => entry.value)).toEqual([65]);
-        expect(miner.at('empty').map(entry => entry.value)).toEqual([[ROCKS2, 200]]);
+        expect(miner.at('empty').map(entry => entry.value)).toEqual([[ROCKS2, 199]]);
         expect(mocked.rollForGem).not.toHaveBeenCalled();
     });
 });

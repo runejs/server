@@ -6,6 +6,7 @@ import { Emote, dialogue, execute } from '@engine/world/actor/dialogue';
 import { setEquipRule } from '@engine/world/actor/player/equip-rules';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { setDropRule, setPickupRule } from '@plugins/items/item-rules';
 import type { LandscapeObject } from '@runejs/filestore';
 import { ArenaStage, arenaStageOf, setArenaStage } from './state';
@@ -160,11 +161,7 @@ const talkToGuardian: npcInteractionActionHandler = async ({ player, npc }) => {
             ],
         ]);
         // Into the pack, or onto the floor when it is full
-        const staff = { itemId: gameId(chosen.staff), amount: 1 };
-        if (!player.inventory.add(staff)) {
-            player.instance.spawnWorldItem(staff, player.position, { owner: player, expires: 300 });
-        }
-        player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
+        giveOrDrop(player, { itemId: gameId(chosen.staff), amount: 1 });
         setArenaStage(player, ArenaStage.StaffGiven);
         await dialogue(participants, [item => [chosen.staff, 'The guardian hands you an ornate magic staff.']]);
         return;

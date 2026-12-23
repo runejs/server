@@ -16,7 +16,7 @@ const CREATURES = ['rs:abyssal_leech', 'rs:abyssal_guardian', 'rs:abyssal_walker
 const CHANCE = 1 / 42;
 
 /** As long as the creatures' other drops lie there. */
-const LIES_FOR_TICKS = 300;
+const LIES_FOR_TICKS = 200;
 
 const dropPouch: npcDeathActionHandler = ({ npc, killer }) => {
     if (!killer || !isPlayer(killer) || random() >= CHANCE) {

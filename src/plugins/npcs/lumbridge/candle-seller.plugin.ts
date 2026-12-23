@@ -1,7 +1,8 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
-import { giveOrDrop } from '@plugins/quests/romeo-and-juliet/stages';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
 
 /**
@@ -77,7 +78,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
         return;
     }
     payCoins(player, PRICE);
-    giveOrDrop(player, 'rs:lit_candle', player.position);
+    giveOrDrop(player, { itemId: gameId('rs:lit_candle'), amount: 1 });
     await dialogue(participants, [
         seller => [Mood.happy, `Here you go then.`],
         seller => [

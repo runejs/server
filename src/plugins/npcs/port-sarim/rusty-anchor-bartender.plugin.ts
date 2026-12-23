@@ -1,9 +1,10 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { extraChoices } from '@plugins/npcs/extra-choices';
 import { Mood } from '@plugins/quests/mesanim';
-import { giveOrDrop } from '@plugins/quests/romeo-and-juliet/stages';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
 
 /**
@@ -59,7 +60,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
         return;
     }
     payCoins(player, BEER_PRICE);
-    giveOrDrop(player, 'rs:beer', player.position);
+    giveOrDrop(player, { itemId: gameId('rs:beer'), amount: 1 });
     await dialogue(participants, [text => `You buy a pint of beer!`]);
 };
 
