@@ -46,12 +46,12 @@ describe('a walk clicked while held', () => {
     it.each([0, 1, 2])('is refused, and forgotten (hold %i)', async index => {
         await back();
         holds[index][1]();
-        await player.clickTile(FROM.x + 2, FROM.y);
+        await player.walkTo(FROM.x + 2, FROM.y);
         await time.advance(TICKS + 4);
         expect(me.delayManager.isDelayed() || me.isFrozen()).toBe(false);
         expect(there()).toEqual([FROM.x, FROM.y]);
 
-        await player.clickTile(FROM.x + 2, FROM.y);
+        await player.walkTo(FROM.x + 2, FROM.y);
         await time.advance(4);
         expect(there()).toEqual([FROM.x + 2, FROM.y]);
     });
@@ -63,7 +63,7 @@ describe('a walk clicked while held', () => {
             hold();
             let ticks = 0;
             while (there()[0] === FROM.x && ticks < TICKS * 3) {
-                await player.clickTile(FROM.x + 2, FROM.y);
+                await player.walkTo(FROM.x + 2, FROM.y);
                 await time.advance(1);
                 ticks++;
             }
