@@ -38,7 +38,7 @@ const hopOff = async (player: Player): Promise<void> => {
         toad.walkTo(away);
     }
     await schedule(HOPS_OFF_TICKS);
-    activeWorld.deregisterNpc(toad);
+    toad.despawn();
 };
 
 const release = (player: Player, slots: number[]): void => {

@@ -31,6 +31,8 @@ type Method = (typeof data.methods)[keyof typeof data.methods] & {
     tooLow?: string;
     full?: string;
     fish?: string[];
+    /** What a catch says here, where that is not what it says elsewhere. */
+    says?: Record<string, string | undefined>;
     haul?: { item: string; level: number; low: number; high: number; xp: number; message: string; big?: BigFish }[];
     /** One try in this many is followed by another cast, which puts the next try off by a tick. */
     recastOneIn?: number;
@@ -40,8 +42,8 @@ type Tool = { missing: string; wrongSpot?: string; bait?: string; noBait?: strin
 interface Water {
     /** Each option's way of fishing, by the option's name. */
     options: Record<string, string | undefined>;
-    /** Each tool used on the spot: the way it fishes, or what is said. */
-    items: Record<string, string | undefined>;
+    /** Each tool used on the spot: the way it fishes, or what is said; null for nothing interesting. */
+    items: Record<string, string | null | undefined>;
     /** Lava: any other tool held over it burns up (data.burnsInLava). */
     burns?: boolean;
     /** From how many tiles away it is fished, where that is not from beside it. */
@@ -122,8 +124,9 @@ const rollForFish = (player: Player, method: Method): void => {
         }
         player.giveItem(item);
         player.skills.addExp('fishing', xp);
-        if (message) {
-            player.sendMessage(message);
+        const said = (item === fish && method.says?.[fish]) || message;
+        if (said) {
+            player.sendMessage(said);
         }
         return;
     }
@@ -297,7 +300,8 @@ const useTool = (
     if (answer && methods[answer]) {
         return fishThis(methods[answer]);
     }
-    player.sendMessage(answer ?? tools[key]?.wrongSpot ?? data.nothingInteresting, Boolean(answer ?? tools[key]?.wrongSpot));
+    const wrong = answer === null ? undefined : (answer ?? tools[key]?.wrongSpot);
+    player.sendMessage(wrong ?? data.nothingInteresting, wrong !== undefined);
 };
 
 const onToolOnSpot = ({ player, npc, item }: ItemOnNpcAction) => {

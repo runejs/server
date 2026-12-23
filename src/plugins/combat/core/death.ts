@@ -6,7 +6,7 @@ import type { Actor } from '@engine/world/actor/actor';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
-import { combatStateOf, maxHitpointsOf, setHitpoints } from './combat-state';
+import { combatStateOf, forgetAttackers, maxHitpointsOf, setHitpoints } from './combat-state';
 import { npcDetailsOf } from './npc-details';
 import { DEATH_SOUND_DISTANCE } from './sounds';
 
@@ -79,6 +79,11 @@ export const die = async (actor: Actor, killer: Actor | null): Promise<void> => 
         return;
     }
 
+    if (killer?.hasLeft) {
+        // Gone while it was dying: theirs if they are back already, and otherwise no one's (topDamageDealer)
+        killer = isPlayer(killer) ? activeWorld.findPlayer(killer.username) : null;
+    }
+
     if (isNpc(actor)) {
         const action: NpcDeathAction = { npc: actor, killer, damageLog: state.damageLog };
         await actor.actionPipeline.call('npc_death', action);
@@ -106,8 +111,7 @@ export const revive = (actor: Actor): void => {
     const state = combatStateOf(actor);
     state.dying = false;
     state.target = null;
-    state.attackers.clear();
-    state.damageLog.clear();
+    forgetAttackers(actor);
     state.lastCombatTick = Number.NEGATIVE_INFINITY;
     setHitpoints(actor, maxHitpointsOf(actor));
 };

@@ -9,7 +9,7 @@ import { QUEST_ID, SILVERLIGHT, Stage, stageOf } from './stages';
  * The stone circle south of Varrock, where a player with Silverlight walks into Delrith's summoning: 2009scape's
  * DSCutsceneTrigger (its area 3222-3234 x 3364-3375, Silverlight carried or wielded, at the Silverlight stage). The
  * summoning, the fight and the incantation are the set piece's; banished, Delrith is beaten and the quest complete.
- * Dying or walking off ends the fight with nothing changed, and walking in again starts it over.
+ * Dying or walking off ends the fight; walking in again starts it anew, without the summoning once that has been seen.
  */
 export const STONE_CIRCLE: Area = { x: 3222, y: 3364, w: 13, h: 12, level: 0 };
 

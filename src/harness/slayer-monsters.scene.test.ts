@@ -1,6 +1,7 @@
 import { findItem } from '@engine/config/config-handler';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
+import { STILL_FROZEN } from '@plugins/combat/core/frozen';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -218,7 +219,7 @@ describe('Slayer monsters', () => {
         expect(Math.max(...shielded)).toBeLessThanOrEqual(10);
         // Its impact with every breath, and with no iceball
         expect(graphics.mock.calls.filter(([graphic]) => typeof graphic === 'object' && graphic.id === 502)).toHaveLength(32);
-        expect(freeze).toHaveBeenCalledWith(12);
+        expect(freeze).toHaveBeenCalledWith(12, STILL_FROZEN);
         expect(freeze.mock.calls.length).toBeLessThan(20);
     });
 

@@ -27,6 +27,14 @@ export interface TargetArea {
 /** How far from the target's area the nearest tile a walk can reach is looked for (rsmod's alternative range). */
 const NEAR_RANGE = 10;
 
+/**
+ * How far any search for a route goes, each way: the 128-tile square of rsmod's pathfinder, which Lost City's engine
+ * routes with (DEFAULT_SEARCH_MAP_SIZE), and more than the client's 104-tile scene. Callers ask for as far as their
+ * target is, which may be anywhere: a player who climbs out of a dungeon with a blow still in the air turns on the
+ * monster, 6,400 tiles away, when it lands. A search that far goes through 160 million tiles while the world stands still.
+ */
+const MOST_SEARCHED = 64;
+
 export class Pathfinding {
     public stopped = false;
 
@@ -97,6 +105,7 @@ export class Pathfinding {
         near?: TargetArea,
     ): { x: number; y: number }[] | null {
         const { x: originX, y: originY, level } = this.actor.position;
+        searchRadius = Math.min(searchRadius, MOST_SEARCHED);
         const size = searchRadius * 2 + 1;
         const lowestX = originX - searchRadius;
         const lowestY = originY - searchRadius;

@@ -74,6 +74,7 @@ describe('cutscene data', () => {
             { steps: [{ at: 0, camera: {} }] },
             { steps: [{ at: 0, camera: { moveTo: { x: 1, y: 1, height: 100 }, speed: { base: 2, scale: 256 } } }] },
             { steps: [{ at: 0, actor: 'knight', say: 'Hi', forced: true }] },
+            { steps: [{ at: 0, actor: 'knight', say: 'Hi', cutShort: true }] },
             { steps: [{ at: 0, projectile: { from: 'knight', to: 'player', gfx: 1, ticks: 2, duration: 60 } }] },
             { steps: [{ at: 0, projectile: { from: 'knight', to: 'player', gfx: 1, delay: 60, duration: 60 } }] },
             { steps: [{ at: 0, projectile: { from: 'knight', to: 'player', gfx: 1, slope: 256 } }] },
@@ -164,6 +165,13 @@ describe('cutscene data', () => {
             'steps.2.ticks: 10 tiles take 5 ticks running, not 4',
             'steps.2: the run is still going when the cutscene ends on tick 12',
         ]);
+    });
+
+    it('lets a run that may be cut short outlast the cutscene', () => {
+        const away = { at: 9, actor: 'knight', run: [{ x: 2758, y: 3495 }] };
+        const ending = (step: object) => cutsceneProblems(parse({ steps: [step], length: 10 }));
+        expect(ending(away)).toEqual(['steps.0: the run is still going when the cutscene ends on tick 10']);
+        expect(ending({ ...away, cutShort: true })).toEqual([]);
     });
 
     it('keeps steps in order and on the stage, and the camera within reach', () => {

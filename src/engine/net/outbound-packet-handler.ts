@@ -2,6 +2,7 @@ import type { Socket } from 'net';
 import { xteaRegions } from '@engine/config/config-handler';
 import { Packet, PacketType } from '@engine/net/packet';
 import { keyedMapSquares } from '@engine/net/region-keys';
+import type { SocialPlayer } from '@engine/social/social';
 import { stringToLong } from '@engine/util/strings';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
@@ -101,12 +102,12 @@ export class OutboundPacketHandler {
     public updateSocialSettings(): void {
         const packet = new Packet(196);
         packet.put(this.player.settings.publicChatMode || 0);
-        packet.put(this.player.settings.privateChatMode || 0);
+        packet.put(this.player.social.chatMode);
         packet.put(this.player.settings.tradeMode || 0);
         this.queue(packet);
     }
 
-    public sendPrivateMessage(chatId: number, sender: Player, message: number[]): void {
+    public sendPrivateMessage(sender: Pick<SocialPlayer, 'username' | 'rights'>, message: number[]): void {
         const packet = new Packet(51, PacketType.DYNAMIC_SMALL);
         packet.put(stringToLong(sender.username.toLowerCase()), 'LONG');
         packet.put(32767, 'SHORT');
@@ -173,6 +174,13 @@ export class OutboundPacketHandler {
         packet.put(id, 'SHORT', 'BIG_ENDIAN');
         packet.put(height);
         packet.put(delay, 'SHORT', 'BIG_ENDIAN');
+        this.queue(packet);
+    }
+
+    /** The whole ignore list, which the client filters chat, messages and requests by. */
+    public updateIgnoreList(names: readonly string[]): void {
+        const packet = new Packet(211, PacketType.DYNAMIC_LARGE);
+        names.forEach(name => packet.put(stringToLong(name), 'LONG'));
         this.queue(packet);
     }
 
@@ -555,9 +563,9 @@ export class OutboundPacketHandler {
         this.update(packet, widget, container);
     }
 
-    public sendUpdateAllWidgetItemsById(widget: { widgetId: number; containerId: number }, itemIds: number[]): void {
+    public sendUpdateAllWidgetItemsById(widget: { widgetId: number; containerId: number }, itemIds: (number | null)[]): void {
         const container = new ItemContainer(itemIds.length);
-        const items = itemIds.map(id => (!id ? null : { itemId: id, amount: 1 }));
+        const items = itemIds.map(id => (id === null ? null : { itemId: id, amount: 1 }));
         container.setAll(items, false);
 
         this.sendUpdateAllWidgetItems(widget, container);

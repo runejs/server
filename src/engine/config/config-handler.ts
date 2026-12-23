@@ -672,7 +672,8 @@ export const findItemTagsInGroupFilter = (groupKeys: string[]): string[] => {
 };
 
 export const findItem = (itemKey: number | string): ItemDetails | null => {
-    if (!itemKey) {
+    // Item 0 is an item, the dwarf remains; no key at all is none
+    if (itemKey === '' || itemKey === undefined || itemKey === null) {
         return null;
     }
     if (typeof itemKey === 'number' && !itemIdMap[itemKey]) {

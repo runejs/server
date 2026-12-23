@@ -34,7 +34,8 @@ describe('the attack style tables', () => {
 
     it.each(WEAPON_STYLES)("%s lists its styles in varp order, so a style's index is its varp value", weaponStyle => {
         attackStyleTables[weaponStyle].styles.forEach((style, index) => {
-            expect(style.varp).toBe(index);
+            // The staff's defensive casting shares its varp with the other, and a varbit tells them apart
+            expect(style.varp).toBe(style.defensive ? index - 1 : index);
         });
     });
 

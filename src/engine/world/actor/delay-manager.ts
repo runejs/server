@@ -16,6 +16,13 @@ export enum DelayType {
      * Normal delay that prevents actions for a specified duration
      */
     NORMAL = 'normal',
+
+    /**
+     * A stun: no script's wait but a hold with an end, as Lost City 377's `%stunned`. What is clicked in the tick it ends is
+     * taken, where a script's delay refuses it (the game takes input before it lifts a delay), and what is done without a step
+     * a tick sooner ({@link DelayManager.holdsFeet}).
+     */
+    STUN = 'stun',
 }
 
 /**
@@ -35,11 +42,14 @@ export enum DelayType {
  * @see {@link https://osrs-docs.com/docs/mechanics/delays/} - OSRS Delay System
  */
 export class DelayManager {
-    /** Current delay type if any */
-    private currentDelay: DelayType | null = null;
+    /** Current script's delay type if any */
+    private currentDelay: DelayType.ARRIVE | DelayType.NORMAL | null = null;
 
-    /** Ticks remaining in current delay */
+    /** Ticks remaining in current script's delay */
     private delayTicks: number = 0;
+
+    /** Ticks remaining in a stun, which runs beside a script's delay and ends by itself: neither lengthens the other */
+    private stunTicks: number = 0;
 
     /** Tick when current delay started */
     private delayStartTick: number = 0;
@@ -60,7 +70,7 @@ export class DelayManager {
      */
     public applyArriveDelay(ticks: number = 1): Promise<void> {
         // Only apply if no current delay
-        if (!this.currentDelay) {
+        if (!this.currentDelay && this.stunTicks === 0) {
             this.actor.wake();
             this.currentDelay = DelayType.ARRIVE;
             this.delayTicks = ticks;
@@ -87,10 +97,22 @@ export class DelayManager {
         this.delayTicks = ticks > 0 ? Math.max(this.delayTicks, ticks) : 0;
         this.delayStartTick = this.actor.tickQueue.currentTick;
 
-        if (this.delayTicks === 0) {
+        if (this.getRemainingTicks() === 0) {
             this.release();
         }
 
+        return this.whenFree();
+    }
+
+    /**
+     * Stuns the actor for the given ticks: held as by a delay, but for a click of the tick it ends in ({@link DelayType.STUN}).
+     * A longer stun already running keeps its length.
+     *
+     * @returns A promise that resolves once the actor is free again, as {@link applyDelay} does.
+     */
+    public applyStun(ticks: number): Promise<void> {
+        this.actor.wake();
+        this.stunTicks = Math.max(this.stunTicks, ticks);
         return this.whenFree();
     }
 
@@ -111,7 +133,7 @@ export class DelayManager {
      * the current delay ends.
      */
     public whenFree(): Promise<void> {
-        if (this.delayTicks === 0) {
+        if (this.getRemainingTicks() === 0) {
             return Promise.resolve();
         }
 
@@ -130,12 +152,16 @@ export class DelayManager {
      */
     public tick(): void {
         this.countedTick = turnClock.tick;
-        if (this.delayTicks > 0) {
-            this.delayTicks--;
-            if (this.delayTicks === 0) {
-                this.currentDelay = null;
-                this.release();
-            }
+        if (this.getRemainingTicks() === 0) {
+            return;
+        }
+        this.delayTicks = Math.max(0, this.delayTicks - 1);
+        this.stunTicks = Math.max(0, this.stunTicks - 1);
+        if (this.delayTicks === 0) {
+            this.currentDelay = null;
+        }
+        if (this.getRemainingTicks() === 0) {
+            this.release();
         }
     }
 
@@ -143,21 +169,35 @@ export class DelayManager {
      * Check if actor is currently delayed
      */
     public isDelayed(): boolean {
-        return this.delayTicks > 0;
+        return this.delayTicks > 0 || this.stunLeft() > 1;
     }
 
     /**
-     * Get the type of current delay if any
+     * Whether a stun holds the actor's feet. It does a tick longer than it holds their hands ({@link isDelayed}): OSRS has the
+     * first step on the eighth tick of a pickpocket's stun, by a click of that tick (70 of 78), and the next pocket, of someone
+     * right beside, begun on the seventh and never sooner (77 of 174; cap1102 t17740, cap1757 t21730).
+     */
+    public holdsFeet(): boolean {
+        return this.stunLeft() > 0;
+    }
+
+    /** What is left of a stun in this tick; asked between ticks, by a click, in the coming one, which the click is played in. */
+    private stunLeft(): number {
+        return Math.max(0, this.stunTicks - (turnClock.inProgress ? 0 : 1));
+    }
+
+    /**
+     * Get the type of current delay if any: a script's before a stun
      */
     public getDelayType(): DelayType | null {
-        return this.currentDelay;
+        return this.currentDelay ?? (this.stunTicks > 0 ? DelayType.STUN : null);
     }
 
     /**
-     * Get remaining ticks in current delay
+     * Get remaining ticks until the actor is free of the current delay and stun
      */
     public getRemainingTicks(): number {
-        return this.delayTicks;
+        return Math.max(this.delayTicks, this.stunTicks);
     }
 
     /**
@@ -166,6 +206,7 @@ export class DelayManager {
     public destroy(): void {
         this.currentDelay = null;
         this.delayTicks = 0;
+        this.stunTicks = 0;
         const waiters = this.waiters;
         this.waiters = [];
         for (const waiter of waiters) {

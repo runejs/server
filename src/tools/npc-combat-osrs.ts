@@ -44,6 +44,10 @@ export interface MonsterRow {
     magic_level?: number;
     attack_bonus?: number;
     strength_bonus?: number;
+    magic_attack_bonus?: number;
+    magic_damage_bonus?: number;
+    range_attack_bonus?: number;
+    range_strength_bonus?: number;
     stab_defence_bonus?: number;
     slash_defence_bonus?: number;
     crush_defence_bonus?: number;
@@ -71,6 +75,10 @@ const FIELDS = [
     'magic_level',
     'attack_bonus',
     'strength_bonus',
+    'magic_attack_bonus',
+    'magic_damage_bonus',
+    'range_attack_bonus',
+    'range_strength_bonus',
     'stab_defence_bonus',
     'slash_defence_bonus',
     'crush_defence_bonus',
@@ -137,6 +145,10 @@ const fightOf = (row: MonsterRow): string =>
         row.magic_level,
         row.attack_bonus,
         row.strength_bonus,
+        row.magic_attack_bonus,
+        row.magic_damage_bonus,
+        row.range_attack_bonus,
+        row.range_strength_bonus,
         row.stab_defence_bonus,
         row.slash_defence_bonus,
         row.crush_defence_bonus,
@@ -208,6 +220,19 @@ interface CapturedNpc {
     prefer_row?: string;
     /** Set upon a player however long they have been about. */
     ignores_tolerance?: boolean;
+    /** How far it looks for a player, where a source says so. */
+    aggression_radius?: number;
+    /** What else sets its fighting apart, written as it stands (see the combat config). */
+    traits?: {
+        demon?: boolean;
+        ignores_single_way?: boolean;
+        unnoticed?: boolean;
+        ignores_protection_prayers?: boolean;
+        loses_interest_beyond?: number;
+        regeneration_ticks?: number;
+        hunts_any_level?: boolean;
+        experience_share?: number;
+    };
 }
 
 // A melee attack; `magic` for the magical melee of the slayer monsters, a blow rolled against magic defence
@@ -294,6 +319,8 @@ const CAPTURED: Record<string, CapturedNpc> = {
                 style: 'magic',
                 attack_type: 'magic',
                 animation: 2656,
+                // firebreath (recorded, 36 of 36)
+                sound: 159,
                 attack_range: 10,
                 projectile: {
                     launch: 447,
@@ -333,6 +360,8 @@ const CAPTURED: Record<string, CapturedNpc> = {
                 style: 'magic',
                 attack_type: 'magic',
                 animation: 2647,
+                // magmaquiris_attack (recorded, 1,822 of 1,822)
+                sound: 598,
                 attack_range: 10,
                 projectile: {
                     travel: 445,
@@ -446,6 +475,9 @@ const CAPTURED: Record<string, CapturedNpc> = {
                 style: 'magic',
                 attack_type: 'magic',
                 animation: 2854,
+                // waterwave_cast_and_fire (recorded, 2,065 of 2,065), heard ten tiles off, as the Supreme's and the Spinolyps'
+                sound: 213,
+                sound_radius: 10,
                 attack_range: 10,
                 projectile: {
                     travel: 162,
@@ -480,6 +512,9 @@ const CAPTURED: Record<string, CapturedNpc> = {
                 style: 'ranged',
                 attack_type: 'ranged',
                 animation: 2868,
+                // Its spines alone sound (dagganoth_spines, recorded, 455 of 455); its magic is silent as it is cast
+                sound: 1623,
+                sound_radius: 10,
                 attack_range: 8,
                 projectile: {
                     travel: 294,
@@ -625,6 +660,8 @@ const CAPTURED: Record<string, CapturedNpc> = {
                 style: 'ranged',
                 attack_type: 'ranged',
                 animation: 2855,
+                sound: 1624,
+                sound_radius: 10,
                 attack_range: 10,
                 projectile: {
                     travel: 475,
@@ -642,6 +679,9 @@ const CAPTURED: Record<string, CapturedNpc> = {
                 style: 'magic',
                 attack_type: 'magic',
                 animation: 3882,
+                // torcher_fire
+                sound: 847,
+                sound_radius: 10,
                 attack_range: 8,
                 projectile: {
                     launch: 646,
@@ -779,6 +819,8 @@ const CAPTURED: Record<string, CapturedNpc> = {
                 },
                 impact: 336,
                 impact_height: 320,
+                sound: 272,
+                impact_sound: 273,
             },
         ],
         defend: 1509,
@@ -808,6 +850,8 @@ const CAPTURED: Record<string, CapturedNpc> = {
         // (plans/server/review/combat-npcs.md NF-BW-5)
         sounds: { attack: 604, defend: 603, death: 602 },
         always: true,
+        // "Aggressive to any player regardless of level" (the OSRS wiki)
+        traits: { hunts_any_level: true },
     },
     // Section 5: drafts from Jagex data, no recording existing. Sequence and spot anim ids are Jagex's names'
     // (gamevals 2327) where our cache has the same id and the animation fits our model; styles, max hits and speeds are
@@ -885,6 +929,7 @@ const CAPTURED: Record<string, CapturedNpc> = {
         death: 1778,
         sounds: { attack: 1577, defend: 1580, death: 1578 },
         always: true,
+        traits: { regeneration_ticks: 5 },
     },
     // Slayer families LC 377 skill_slayer (#148) configures whole (slayer_monsters.npc; the abyssal ones
     // areas/area_abyss/configs/abyss.npc): their attack, defend and death sequences and sounds, each the same id in our
@@ -914,7 +959,18 @@ const CAPTURED: Record<string, CapturedNpc> = {
         sounds: { attack: 428, defend: 430, death: 429 },
         always: true,
     },
-    kurask: { attacks: [melee('crush', 1512)], defend: 1514, death: 1513, sounds: { attack: 588, defend: 590, death: 589 }, always: true },
+    // It looks two tiles about it (the OSRS wiki and LC 377 alike), and heals a hitpoint every five ticks, as cave bugs,
+    // cave crawlers and banshees do; a skeletal wyvern every ten (Mod Ash, on the OSRS wiki)
+    // UNVERIFIED (SV-5): that they healed so in 2006. A film of one left alone at low hitpoints would settle it
+    kurask: {
+        attacks: [melee('crush', 1512)],
+        defend: 1514,
+        death: 1513,
+        sounds: { attack: 588, defend: 590, death: 589 },
+        always: true,
+        aggression_radius: 2,
+        traits: { regeneration_ticks: 5 },
+    },
     turoth: { attacks: [melee('stab', 1595)], defend: 1596, death: 1597, sounds: { attack: 873, defend: 875, death: 874 }, always: true },
     jelly: { attacks: [melee('magic', 1586)], defend: 1585, death: 1587, sounds: { attack: 547, defend: 550, death: 549 }, always: true },
     'cave crawler': {
@@ -923,6 +979,7 @@ const CAPTURED: Record<string, CapturedNpc> = {
         death: 228,
         sounds: { attack: 341, defend: 343, death: 342 },
         always: true,
+        traits: { regeneration_ticks: 5 },
     },
     // The big hands' four wiki rows differ only in Defence (10, 9, 7, 7); LC's are 7, as OSRS 453's
     'crawling hand': {
@@ -962,6 +1019,8 @@ const CAPTURED: Record<string, CapturedNpc> = {
         death: 2183,
         sounds: { attack: 232, defend: 231, death: 230 },
         always: true,
+        // A quarter (LC 377's combat_xp_multiplier, and the OSRS wiki)
+        traits: { experience_share: 0.25 },
     },
     'abyssal walker': {
         attacks: [melee('crush', 2192)],
@@ -969,6 +1028,8 @@ const CAPTURED: Record<string, CapturedNpc> = {
         death: 2194,
         sounds: { attack: 233, defend: 235, death: 234 },
         always: true,
+        // A quarter (LC 377's combat_xp_multiplier, and the OSRS wiki)
+        traits: { experience_share: 0.25 },
     },
     // The cockatrice and the basilisk, LC 377 skill_slayer (#148), slayer_monsters.npc: their melee at a player with a
     // mirror shield (the wiki's styles and max hits), and their gaze at one without, from up to 5 tiles (attackrange=5),
@@ -1016,6 +1077,8 @@ const CAPTURED: Record<string, CapturedNpc> = {
         death: 2189,
         sounds: { defend: 238, death: 237 },
         always: true,
+        // A quarter (LC 377's combat_xp_multiplier, and the OSRS wiki)
+        traits: { experience_share: 0.25 },
     },
     'hobgoblin champion': {
         attacks: [{ style: 'ranged', attack_type: 'ranged', animation: 2959, attack_range: 7, projectile: { launch: 490, travel: 491 } }],
@@ -1168,11 +1231,25 @@ const CAPTURED: Record<string, CapturedNpc> = {
         always: true,
     },
     // Section 3f, every transcript scanned (r224-r238): melee from beside the player, nothing flying, every 4 ticks.
-    // The death spawn's and the gorak's "100% prayer penetration" (protection prayers do not stop them) is not written
-    'death spawn': { attacks: [melee('slash', 1540)], defend: 1542, death: 1541 },
+    // Neither is stopped by a protection prayer: the gorak's kicks "ignore prayer" (the RuneScape wiki of December 2007),
+    // the death spawn's by the OSRS wiki and LC 377's script (UNVERIFIED, SV-4: no source of 2006-07; a film would settle
+    // it). A demon, whose blows auto-retaliate does not answer and which a player may log out from, losing interest in one
+    // who "moves several tiles away" (the wiki of November 2007; 7 tiles, the OSRS wiki)
+    'death spawn': {
+        attacks: [melee('slash', 1540)],
+        defend: 1542,
+        death: 1541,
+        traits: { demon: true, ignores_single_way: true, unnoticed: true, ignores_protection_prayers: true, loses_interest_beyond: 7 },
+    },
     // The icefiend fights with the pyrefiend's sequences, a magical melee; its own sound 531
     icefiend: { attacks: [melee('magic', 1582)], defend: 1581, death: 1580, sounds: { attack: 531 } },
-    gorak: { attacks: [melee('crush', 4300)], defend: 4301, death: 4302, sounds: { attack: 2867 } },
+    gorak: {
+        attacks: [melee('crush', 4300)],
+        defend: 4301,
+        death: 4302,
+        sounds: { attack: 2867 },
+        traits: { ignores_protection_prayers: true },
+    },
     // The battle tortoise's riders (r238, a few samples each, so one point each for the flight): the gnome archer's
     // bronze arrow (10; 180 -> 100, so 45 -> 25 here; start 2, angle 10, progress 3; 50 at seven tiles, fitted to 5 a
     // tile) and the mage's iceball (500; 190 -> 100; start 0, angle 10, progress 10; 75 at five tiles). Which of the
@@ -1235,6 +1312,7 @@ const CAPTURED: Record<string, CapturedNpc> = {
         ],
         defend: 2983,
         death: 2987,
+        traits: { regeneration_ticks: 10 },
     },
     // r233 (one to three casts each): each its element's Strike, cast with our staff strike 1162 (OSRS casts with a
     // later sequence; an inference from Jagex's names). Weaken was seen once each from Fire and Air, too thin to weigh,
@@ -1258,7 +1336,7 @@ const CAPTURED: Record<string, CapturedNpc> = {
     },
     // r227, cap3275 and earlier: the slayer monsters' magical melee, their recorded blows, blocks and deaths
     'cave horror': { attacks: [melee('magic', 4234), melee('magic', 4235)], defend: 4232, death: 4233 },
-    banshee: { attacks: [melee('magic', 1523)], defend: 1525, death: 1524 },
+    banshee: { attacks: [melee('magic', 1523)], defend: 1525, death: 1524, traits: { regeneration_ticks: 5 } },
     // Sounds by Jagex's names, our ids by their bytes (sound-names.json); the review's SM-PYRE-2, SM-BLV-2
     pyrefiend: { attacks: [melee('magic', 1582)], defend: 1581, death: 1580, sounds: { attack: 696, defend: 698, death: 697 } },
     bloodveld: { attacks: [melee('magic', 1552)], defend: 1550, death: 1553, sounds: { attack: 312, defend: 314, death: 313 } },
@@ -1279,6 +1357,8 @@ const CAPTURED: Record<string, CapturedNpc> = {
                 style: 'magic',
                 attack_type: 'magic',
                 animation: 3968,
+                // ice_cast
+                sound: 171,
                 attack_range: 8,
                 projectile: {
                     travel: 500,
@@ -1554,6 +1634,8 @@ export const importOsrsCombat = (
             Object.fromEntries(Object.entries(object).filter(([, value]) => value !== undefined)) as T;
         const attributes = (row.attribute ?? []).map(attribute => attribute.toLowerCase());
         const aggressive = (row.is_aggressive ?? '').toLowerCase().startsWith('yes');
+        const casts = captured?.attacks.some(attack => attack.style === 'magic') ?? false;
+        const shoots = captured?.attacks.some(attack => attack.style === 'ranged') ?? false;
         report.written.push(key);
         const match = `${cache.name} ${cache.combat_level}`;
         matched.set(match, [...(matched.get(match) ?? []), { key, models: JSON.stringify((cache as { models?: number[] }).models ?? []) }]);
@@ -1568,7 +1650,16 @@ export const importOsrsCombat = (
                 ranged: row.ranged_level,
                 magic: row.magic_level,
             }),
-            offensive_stats: prune({ speed: row.attack_speed, attack: row.attack_bonus, strength: row.strength_bonus }),
+            offensive_stats: prune({
+                speed: row.attack_speed,
+                attack: row.attack_bonus,
+                strength: row.strength_bonus,
+                // Those of the ways it attacks, and only where it has any
+                magic: casts ? row.magic_attack_bonus || undefined : undefined,
+                magic_strength: casts ? row.magic_damage_bonus || undefined : undefined,
+                ranged: shoots ? row.range_attack_bonus || undefined : undefined,
+                ranged_strength: shoots ? row.range_strength_bonus || undefined : undefined,
+            }),
             defensive_stats: prune({
                 stab: row.stab_defence_bonus,
                 slash: row.slash_defence_bonus,
@@ -1604,7 +1695,7 @@ export const importOsrsCombat = (
                     }),
                 ),
                 aggressive: aggressive ? true : undefined,
-                aggression_radius: aggressive ? 1 : undefined,
+                aggression_radius: aggressive ? (captured?.aggression_radius ?? 1) : undefined,
                 demon: attributes.includes('demon') ? true : undefined,
                 undead: attributes.includes('undead') ? true : undefined,
                 sounds: captured?.sounds
@@ -1612,6 +1703,7 @@ export const importOsrsCombat = (
                     : Object.keys(looks.sounds).length
                       ? looks.sounds
                       : undefined,
+                ...captured?.traits,
             }),
         });
     };

@@ -286,4 +286,55 @@ describe('DelayManager', () => {
             expect(await countdownsUntilResumed(resumed)).toBe(1);
         });
     });
+
+    describe('when stunned', () => {
+        afterEach(() => {
+            turnClock.inProgress = false;
+        });
+
+        it('should hold the feet a tick longer than the hands, asked in a turn or by a click before it', () => {
+            void delayManager.applyStun(3);
+            const held: [boolean, boolean][] = [];
+            for (let tick = 1; tick <= 3; tick++) {
+                // A click, and the turn it is played in: the same answer
+                const clicked: [boolean, boolean] = [delayManager.isDelayed(), delayManager.holdsFeet()];
+                turnClock.inProgress = true;
+                delayManager.tick();
+                expect([delayManager.isDelayed(), delayManager.holdsFeet()]).toEqual(clicked);
+                turnClock.inProgress = false;
+                held.push(clicked);
+            }
+            expect(held).toEqual([
+                [true, true],
+                [false, true],
+                [false, false],
+            ]);
+        });
+
+        it("should not shorten a script's delay already running", () => {
+            void delayManager.applyDelay(5);
+            void delayManager.applyStun(2);
+            expect(delayManager.getDelayType()).toBe(DelayType.NORMAL);
+            expect(delayManager.getRemainingTicks()).toBe(5);
+        });
+
+        it("should end by itself, and so should a script's delay begun during it", async () => {
+            const free = track(delayManager.applyStun(4));
+            void delayManager.applyDelay(2);
+            delayManager.tick();
+            expect(delayManager.getDelayType()).toBe(DelayType.NORMAL);
+            delayManager.tick();
+            expect(delayManager.getDelayType()).toBe(DelayType.STUN);
+            expect(delayManager.getRemainingTicks()).toBe(2);
+            delayManager.tick();
+            // Only the stun is left, and it ends in the coming tick
+            expect(delayManager.holdsFeet()).toBe(false);
+            await flushPromises();
+            expect(free.resolved).toBe(false);
+            delayManager.tick();
+            await flushPromises();
+            expect(free.resolved).toBe(true);
+            expect(delayManager.getDelayType()).toBeNull();
+        });
+    });
 });

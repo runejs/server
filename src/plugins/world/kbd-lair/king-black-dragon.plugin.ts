@@ -8,6 +8,7 @@ import type { SkillName } from '@engine/world/actor/skills';
 import { isPlayer } from '@engine/world/actor/util';
 import { ANTI_DRAGON_SHIELD, antifireActive } from '@plugins/combat/core/dragonfire';
 import { drainStat } from '@plugins/combat/core/effects';
+import { FROZEN, STILL_FROZEN } from '@plugins/combat/core/frozen';
 import { queueHit, showBlock } from '@plugins/combat/core/hits';
 import { poison } from '@plugins/combat/core/poison';
 import { fireProjectile, flightDistance, flightTicks } from '@plugins/combat/core/projectiles';
@@ -100,8 +101,8 @@ const SHOCKED: SkillName[] = [
 const EFFECTS: Record<Exclude<Kind, 'fiery'>, (player: Player) => void> = {
     toxic: player => poison(player, POISON),
     icy: player => {
-        player.freeze(FROZEN_TICKS, "You're frozen and can't move!");
-        player.sendMessage("You've been frozen!");
+        player.freeze(FROZEN_TICKS, STILL_FROZEN);
+        player.sendMessage(FROZEN);
     },
     shocking: player => {
         for (const skill of SHOCKED) drainStat(player, skill, SHOCK_DRAIN, 0);

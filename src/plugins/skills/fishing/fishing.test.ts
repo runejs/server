@@ -47,6 +47,12 @@ describe('the fishing data', () => {
         expect(ways.filter(way => !(way in methods))).toEqual([]);
     });
 
+    it("has nothing for a fly rod at the salt water's net and bait (Lost City's saltfish.rs2)", () => {
+        const salt = spots.filter(({ kind }) => kind === 'salt');
+        expect(salt).toHaveLength(9);
+        expect(salt.every(({ items }) => (items as Record<string, unknown>)['rs:fly_fishing_rod'] === null)).toBe(true);
+    });
+
     it('burns every tool over lava but the oily rod', () => {
         const lava = [...spots, ...fixedSpots].filter(water => 'burns' in water);
         expect(lava).toHaveLength(2);

@@ -50,6 +50,14 @@ const gates = [
         secondary: 3198,
         secondaryOpen: 4140,
     },
+    {
+        // Tenzing's, west of Burthorpe (Lost City 377's death_fencegate_l and _r), as OSRS records it (cap3252 t5732)
+        main: 3725,
+        mainOpen: 3727,
+        hinge: 'LEFT',
+        secondary: 3726,
+        secondaryOpen: 3728,
+    },
 ];
 
 /** Each gate's latest opening, by its main leaf's tile, so that only the latest opening's timer shuts it. */
@@ -317,6 +325,10 @@ export default {
                 'rs:object/3198',
                 'rs:object/4139',
                 'rs:object/4140',
+                'rs:object/3725',
+                'rs:object/3726',
+                'rs:object/3727',
+                'rs:object/3728',
             ],
             options: ['open', 'close'],
             walkTo: true,

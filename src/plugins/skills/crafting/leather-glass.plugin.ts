@@ -60,7 +60,7 @@ export const tooLittleLeather = ({ name }: LeatherRow): string[] => {
         return [`You don't have enough leather to make ${name}.`];
     }
     const start = name.slice(0, piece).trimEnd();
-    return [`You don't have enough ${start.split(' ').at(-1)} Dragon Leather to make ${start}`, `${name.slice(piece)}.`];
+    return [`You don't have enough ${start.slice(start.lastIndexOf(' ') + 1)} Dragon Leather to make ${start}`, `${name.slice(piece)}.`];
 };
 
 /** Whether a piece of leather work can be made, saying why not (the level, the leather, the thread). */

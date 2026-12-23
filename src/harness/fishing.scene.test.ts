@@ -217,6 +217,16 @@ describe('fishing', () => {
         expect(await dialogueText()).toContain("There aren't any fish suitable for Harpooning here.");
     });
 
+    it('has nothing for a fly rod at a net and bait spot, and no box about it', async () => {
+        const rod = gameId('rs:fly_fishing_rod');
+        give(rod);
+        await time.advance(1);
+        await fishAt(325, `use ${rod}`);
+        await time.advance(3);
+        expect(await chat()).toContain('Nothing interesting happens.');
+        expect(await dialogueText()).not.toContain('You should use this rod to catch freshwater fish.');
+    });
+
     it('nets a monkfish at 62 once Swan Song is done', async () => {
         self().skills.setLevel('fishing', 99);
         give(NET);

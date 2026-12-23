@@ -32,6 +32,7 @@ import { InterfaceState } from '@engine/interface/interface-state';
 import type { Isaac } from '@engine/net/isaac';
 import { OutboundPacketHandler } from '@engine/net/outbound-packet-handler';
 import { actionHookMap, questMap } from '@engine/plugins/loader';
+import { SocialAccount } from '@engine/social/social';
 import { colors, hexToRgb, rgbTo16Bit } from '@engine/util/colors';
 import { chatHuffman } from '@engine/util/huffman';
 import { random } from '@engine/util/rng';
@@ -39,9 +40,16 @@ import { daysSinceLastLogin } from '@engine/util/time';
 import { getVarbitMorphIndex, setVarbit } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
 import type { Appearance, PlayerSettings } from '@engine/world/actor/player/player-data';
-import { defaultAppearance, defaultSettings, loadPlayerSave, playerExists, savePlayerData } from '@engine/world/actor/player/player-data';
-import { PrivateMessaging } from '@engine/world/actor/player/private-messaging';
+import {
+    defaultAppearance,
+    defaultSettings,
+    loadPlayerSave,
+    loadSettings,
+    loadSocial,
+    savePlayerData,
+} from '@engine/world/actor/player/player-data';
 import { type Quest, meetsQuestRequirement, questPointsFor, questScrollPoints, questScrollTitle } from '@engine/world/actor/player/quest';
+import { Rights } from '@engine/world/actor/player/rights';
 import { UNMAPPED, readSaveItems } from '@engine/world/actor/player/saved-items';
 import { turnClock } from '@engine/world/actor/tick-queue';
 import type { Arena, PrivateArena } from '@engine/world/arena';
@@ -57,7 +65,6 @@ import { BLOCKS_PLAYERS, OCCUPIED_BY_ACTOR } from '@engine/world/map/occupancy';
 import { Position } from '@engine/world/position';
 import { MusicPlayerMode } from '@engine/world/sound/music';
 import { PlayerMusic } from '@engine/world/sound/player-music';
-import type { QuadtreeKey } from '@engine/world/world';
 import { logger } from '@runejs/common';
 import { filestore, serverConfig } from '@server/game/game-server';
 import { startsOnTutorialIsland } from '@server/game/game-server-config';
@@ -160,11 +167,7 @@ export enum SidebarTab {
     MUSIC,
 }
 
-export enum Rights {
-    ADMIN = 2,
-    MOD = 1,
-    USER = 0,
-}
+export { Rights };
 
 /**
  * How long a player whose connection dropped in an encounter stays in the world, in ticks: a minute.
@@ -210,8 +213,8 @@ export class Player extends Actor {
     public stanceOverride: number[] | null = null;
     public musicTracks: Array<number> = [...SONGS_FROM_THE_START];
     public achievements: string[] = [];
-    public friendsList: string[] = [];
-    public ignoreList: string[] = [];
+    /** Their friends, ignores and private chat, which the world's `social` looks after. */
+    public readonly social = new SocialAccount(this);
     /** The cutscene camera: where it stands and what it looks at while it is away from the player. */
     public readonly camera = new CameraDirector(this);
     public playerEvents: EventEmitter = new EventEmitter();
@@ -244,8 +247,6 @@ export class Player extends Actor {
     private _settings: PlayerSettings;
     private _nearbyChunks: Chunk[];
     private _arena: PrivateArena | null = null;
-    private quadtreeKey: QuadtreeKey | null = null;
-    private privateMessageIndex: number = 1;
 
     public constructor(
         socket: Socket,
@@ -277,8 +278,6 @@ export class Player extends Actor {
         this._equipment = new ItemContainer(14);
         this.numericInputEvent = new Subject<number>();
         this._nearbyChunks = [];
-        this.friendsList = [];
-        this.ignoreList = [];
 
         this.loadSaveData();
     }
@@ -485,17 +484,6 @@ export class Player extends Actor {
             return;
         }
 
-        if (this.position.level > 3) {
-            this.position.level = 0;
-        }
-
-        if (this.quadtreeKey) {
-            activeWorld.playerTree.remove(this.quadtreeKey);
-        } else {
-            // TODO (Jameskmonger) remove this log if it isn't a problem state
-            logger.warn(`Player ${this.username} has no quadtree key on logout.`);
-        }
-
         // Each step is on its own: one that fails must not keep the player's save from being written, nor their slot
         const attempt = (what: string, work: () => void): void => {
             try {
@@ -519,7 +507,14 @@ export class Player extends Actor {
         const arena = this._arena;
         if (arena) {
             attempt('leaving the arena', () => arena.leave('logout'));
+        }
+        // Where they stand to the world's lists, before they are said to be elsewhere for the save
+        const chunk = activeWorld.chunkManager.getChunkForWorldPosition(this.position);
+        if (arena) {
             this.position = arena.returnPosition;
+        }
+        if (this.position.level > 3) {
+            this.position.level = 0;
         }
 
         attempt('saving', () => this.save());
@@ -536,9 +531,9 @@ export class Player extends Actor {
         attempt('ending their walk', () => this.walkingQueue.movementEvent.complete());
         attempt('telling their client', () => this.outgoingPackets.logout());
         attempt('leaving their instance', () => (this.instance = null));
-        attempt('leaving the map', () => activeWorld.chunkManager.getChunkForWorldPosition(this.position).removePlayer(this));
+        attempt('leaving the map', () => chunk.removePlayer(this));
         activeWorld.deregisterPlayer(this);
-        PrivateMessaging.playerLoggedOut(this);
+        activeWorld.social.loggedOut(this.social);
 
         logger.info(`${this.username} has logged out.`);
     }
@@ -547,63 +542,6 @@ export class Player extends Actor {
         savePlayerData(this);
     }
 
-    public privateMessageReceived(fromPlayer: Player, messageBytes: number[]): void {
-        this.outgoingPackets.sendPrivateMessage(this.privateMessageIndex++, fromPlayer, messageBytes);
-    }
-
-    public addFriend(friendName: string): boolean {
-        if (!playerExists(friendName)) {
-            return false;
-        }
-
-        friendName = friendName.toLowerCase();
-        if (this.friendsList.includes(friendName)) {
-            return false;
-        }
-        this.friendsList.push(friendName);
-        return true;
-    }
-
-    public removeFriend(friendName: string): boolean {
-        friendName = friendName.toLowerCase();
-        const index = this.friendsList.findIndex(friend => friend === friendName);
-        if (index === -1) {
-            return false;
-        }
-
-        this.friendsList.splice(index, 1);
-        return true;
-    }
-
-    public addIgnoredPlayer(playerName: string): boolean {
-        if (!playerExists(playerName)) {
-            return false;
-        }
-
-        playerName = playerName.toLowerCase();
-
-        const index = this.ignoreList.findIndex(ignoredPlayer => ignoredPlayer === playerName);
-
-        if (index !== -1) {
-            return false;
-        }
-
-        // @TODO emit event to friend service watcher
-        this.ignoreList.push(playerName);
-        return true;
-    }
-
-    public removeIgnoredPlayer(playerName: string): boolean {
-        playerName = playerName.toLowerCase();
-        const index = this.ignoreList.findIndex(ignoredPlayer => ignoredPlayer === playerName);
-        if (index === -1) {
-            return false;
-        }
-
-        // @TODO emit event to friend service watcher
-        this.ignoreList.splice(index, 1);
-        return true;
-    }
     public onNpcKill(npc: Npc) {
         console.log('killed npc');
     }
@@ -1364,10 +1302,11 @@ export class Player extends Actor {
 
     public isItemEquipped(item: number | Item | string): boolean {
         if (typeof item === 'string') {
-            item = findItem(item)?.gameId || 0;
-            if (!item) {
+            const known = findItem(item);
+            if (!known) {
                 return false;
             }
+            item = known.gameId;
         }
         return this._equipment.has(item);
     }
@@ -1546,10 +1485,10 @@ export class Player extends Actor {
             { id: 117, text: 'Range', value: this.bonuses.defensive.ranged },
             { id: 119, text: 'Strength', value: this.bonuses.skill.strength },
             { id: 120, text: 'Prayer', value: this.bonuses.skill.prayer },
-        ].forEach(bonus =>
+        ].forEach(({ id, text, value = 0 }) =>
             this.modifyWidget(widgets.equipmentStats.widgetId, {
-                childId: bonus.id,
-                text: `${bonus.text}: ${(bonus.value || 0) > 0 ? `+${bonus.value}` : bonus.value}`,
+                childId: id,
+                text: `${text}: ${value > 0 ? `+${value}` : value}`,
             }),
         );
     }
@@ -1843,7 +1782,8 @@ export class Player extends Actor {
                 this.skills.values = playerSave.skills;
             }
             this._appearance = playerSave.appearance;
-            this._settings = playerSave.settings;
+            this._settings = loadSettings(playerSave);
+            this.social.restore(loadSocial(playerSave));
             this._rights = playerSave.rights || Rights.USER;
 
             const lastLogin = playerSave.lastLogin?.date;
@@ -1861,12 +1801,6 @@ export class Player extends Actor {
             }
             if (playerSave.achievements) {
                 this.achievements = playerSave.achievements;
-            }
-            if (playerSave.friendsList) {
-                this.friendsList = playerSave.friendsList;
-            }
-            if (playerSave.ignoreList) {
-                this.ignoreList = playerSave.ignoreList;
             }
 
             this._lastAddress = playerSave.lastLogin?.address || (this._socket?.address() as AddressInfo)?.address || '127.0.0.1';
@@ -1892,21 +1826,6 @@ export class Player extends Actor {
         if (!this._settings) {
             this._settings = defaultSettings();
         }
-    }
-
-    public set position(position: Position) {
-        super.position = position;
-
-        if (this.quadtreeKey !== null) {
-            activeWorld.playerTree.remove(this.quadtreeKey);
-        }
-
-        this.quadtreeKey = { x: position.x, y: position.y, actor: this };
-        activeWorld.playerTree.push(this.quadtreeKey);
-    }
-
-    public get position(): Position {
-        return super.position;
     }
 
     public get socket(): Socket {

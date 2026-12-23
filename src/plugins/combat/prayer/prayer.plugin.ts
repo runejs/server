@@ -6,6 +6,7 @@ import type { playerInitActionHandler } from '@engine/action/pipe/player-init.ac
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { hitpointsOf } from '../core/combat-state';
+import { npcDetailsOf } from '../core/npc-details';
 import { redeem, retribute, smite } from './overheads';
 import { PRAYER_WIDGET, deactivateAllPrayers, prayerByButton, prayerMultiplier, prayers, protectsFrom, togglePrayer } from './prayers';
 
@@ -48,13 +49,14 @@ const onHit: combatHitActionHandler = ({ hit, source, target }) => {
 
 /**
  * The attack prayers scale the attacker's accuracy, and a protection prayer against an NPC's attack takes the
- * accuracy to nothing, which is how the game makes every such swing a miss.
+ * accuracy to nothing, which is how the game makes every such swing a miss, but for the few NPCs that hit through it.
  */
 const accuracy: combatModifierActionHandler = ({ attacker, defender, combatType, multipliers }) => {
     if (isPlayer(attacker)) {
         multipliers.push(prayerMultiplier(attacker, combatType === 'melee' ? 'attack' : combatType));
     }
-    if (isNpc(attacker) && isPlayer(defender) && protectsFrom(defender, combatType)) {
+    const pierces = isNpc(attacker) && npcDetailsOf(attacker)?.combat?.ignoresProtectionPrayers;
+    if (isNpc(attacker) && !pierces && isPlayer(defender) && protectsFrom(defender, combatType)) {
         multipliers.push(0);
     }
 };
