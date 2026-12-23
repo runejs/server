@@ -809,6 +809,7 @@
         },
         {
             "___source": "XP: tip.it's guide and calculator and Salmoneus, late 2006 (research/TIPIT-2006.md). OSRS raised it from 16 to 160 on 29 May 2014. The capital of 'an Uncut sapphire' is on film: video JK0PIOx6RRY, 12 November 2006, at 1:37 (Lost City 377 and OSRS have a small u); the other three gems follow it.",
+            "___unverified": "UNVERIFIED (MF-75): the capital of 'an Uncut sapphire': its film is from after our cache, and Lost City 377 has a small u. A film from before November 2006 would settle it.",
             "object": "rs:object/2562",
             "owner": "rs:gem_merchant",
             "guards": ["rs:guard:2", "rs:knight:0", "rs:knight:1", "rs:paladin", "rs:paladin:365"],

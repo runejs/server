@@ -26,6 +26,9 @@ import { teleportBlocked } from '@plugins/combat/core/teleblock';
  * capitals: "Your ring of dueling has 6 uses left." (video YkJQDvB14-U, 12 December 2006, at 0:07), "Your Ring of Dueling
  * crumbles to dust." (dTLr_7HhgXw, 4 July 2006, at 0:28), and "Your Games Necklace has 3 uses left." (Um6gmCg91Do, 17 May
  * 2006, at 0:01) and "7 uses" (yH6YaavzuMc, 26 November 2006, at 0:39). The necklace's small letters came in late 2007.
+ *
+ * UNVERIFIED (MF-75): the ring's small letters. Their oldest film is from after our cache, and Lost City 377 has "Your Ring of
+ * Dueling has 6 uses left." A film from before November 2006 would settle it.
  */
 const MENU_TITLE = 'Where would you like to teleport to ?';
 const NOWHERE = 'Nowhere.';
