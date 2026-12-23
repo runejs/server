@@ -11,6 +11,8 @@ export interface SlayerTask {
     npcs: string[];
     combatLevel?: number;
     quest?: string;
+    /** None of its monsters is in the world yet, so no master gives it: slayer.test.ts holds this to the spawns. */
+    nowhere?: boolean;
 }
 
 export interface Assignment {
@@ -81,14 +83,16 @@ export const bestMaster = (combatLevel: number, slayerLevel: number): string =>
         .reverse()
         .find(id => masterTakes(masters[id], combatLevel, slayerLevel))!;
 
-/** The assignments a master may give this player: those whose Slayer, combat and quest needs they meet. */
+/** The assignments a master may give this player: those that can be done, and whose Slayer, combat and quest needs they meet. */
 export const eligibleAssignments = (
     master: SlayerMaster,
     { combatLevel, slayerLevel, questDone: done }: { combatLevel: number; slayerLevel: number; questDone: (quest?: string) => boolean },
 ): Assignment[] =>
     master.assigns.filter(assignment => {
         const task = tasks[assignment.task];
-        return !!task && slayerLevel >= taskSlayerLevel(task) && combatLevel >= (task.combatLevel ?? 1) && done(task.quest);
+        return (
+            !!task && !task.nowhere && slayerLevel >= taskSlayerLevel(task) && combatLevel >= (task.combatLevel ?? 1) && done(task.quest)
+        );
     });
 
 /** One assignment by weight, and an amount in its range; `roll(lo, hi)` gives a whole number between, inclusive. */
@@ -121,7 +125,8 @@ export const eligibleFor = (player: Player, master: SlayerMaster): Assignment[] 
 /** Whether Turael would replace this task: only one he never sets himself (Jagex's Slayer FAQ, 2007). */
 export const turaelReplaces = (taskId: string): boolean => !masters.turael.assigns.some(assignment => assignment.task === taskId);
 
+/** The task a player is on. One whose monsters are nowhere, given before masters stopped giving it, is none: they may have another. */
 export const currentTask = (player: Player): PlayerSlayerTask | null => {
     const task = player.savedMetadata[SLAYER_KEY] as PlayerSlayerTask | undefined;
-    return task && task.remaining > 0 ? task : null;
+    return task && task.remaining > 0 && !tasks[task.task]?.nowhere ? task : null;
 };

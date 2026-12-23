@@ -33,6 +33,23 @@ const npcKeys = (): Set<string> => {
     return keys;
 };
 
+/** The NPCs the world's spawns place, off the disk: the config's own list is empty in a unit test. */
+const placed = (): Set<string> => {
+    const keys = new Set<string>();
+    const walk = (dir: string) => {
+        for (const entry of readdirSync(dir, { withFileTypes: true })) {
+            const path = join(dir, entry.name);
+            if (entry.isDirectory()) {
+                walk(path);
+            } else if (entry.name.endsWith('.json')) {
+                JSON.parse(readFileSync(path, 'utf8')).forEach(({ npc }: { npc: string }) => keys.add(npc));
+            }
+        }
+    };
+    walk('data/config/npc-spawns');
+    return keys;
+};
+
 describe('slayer', () => {
     it('has the five masters of 2006, from Turael to Duradel, by their NPCs', () => {
         expect(slayerMasterIds()).toEqual(['turael', 'mazchna', 'vannaka', 'chaeldar', 'duradel']);
@@ -76,6 +93,32 @@ describe('slayer', () => {
         expect(bestMaster(100, 50)).toBe('duradel');
     });
 
+    it("gives no task whose monsters stand nowhere: the Stronghold of Security's, and those of quests the world lacks", () => {
+        // Brought out by a script: fished up, or out of a fungus, a shadow or a hole in the wall, which do stand somewhere
+        const broughtOut: Record<string, string[]> = {
+            mogres: [],
+            mutated_zygomites: ['rs:fungi'],
+            shades: ['rs:loar_shadow'],
+            wall_beasts: ['rs:hole_in_the_wall'],
+        };
+        const standing = placed();
+        const absent = Object.entries(data.tasks).filter(([id, { npcs }]) => !(id in broughtOut) && !npcs.some(npc => standing.has(npc)));
+        const marked = Object.entries(data.tasks).filter(([, task]) => 'nowhere' in task && task.nowhere);
+        // A monster put in the world takes the mark off its task
+        expect(marked.map(([id]) => id)).toEqual(absent.map(([id]) => id));
+        expect(marked).toHaveLength(7);
+        expect(
+            Object.values(broughtOut)
+                .flat()
+                .filter(npc => !standing.has(npc)),
+        ).toEqual([]);
+
+        const everything = { combatLevel: 126, slayerLevel: 99, questDone: () => true };
+        const given = slayerMasterIds().flatMap(id => eligibleAssignments(slayerMaster(id)!, everything).map(each => each.task));
+        expect(given.filter(task => marked.some(([id]) => id === task))).toEqual([]);
+        expect(given).toContain('mogres');
+    });
+
     it('always has a task for whoever a master takes on', () => {
         for (const id of slayerMasterIds()) {
             const master = slayerMaster(id)!;
@@ -113,9 +156,11 @@ describe('slayer', () => {
         expect(weakling).not.toContain('wolves');
         const strong = eligibleAssignments(turael, { combatLevel: 30, slayerLevel: 10, questDone: () => true }).map(each => each.task);
         expect(strong).toEqual(expect.arrayContaining(['cave_crawlers', 'wolves']));
-        const noQuest = eligibleAssignments(turael, { combatLevel: 30, slayerLevel: 30, questDone: quest => !quest }).map(
-            each => each.task,
-        );
+        const noQuest = eligibleAssignments(turael, {
+            combatLevel: 30,
+            slayerLevel: 30,
+            questDone: quest => !quest,
+        }).map(each => each.task);
         expect(noQuest).not.toContain('banshees');
     });
 
