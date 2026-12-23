@@ -1,10 +1,10 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import { MADE_BY, itemSources } from './report';
-import { WAITING_ITEMS, type WaitingItems, givenTwice, stillWaiting, withoutReason } from './waiting';
+import { WAITING_ITEMS, WAITING_NPCS, type Waiting, givenTwice, isTalk, stillWaiting, withoutReason } from './waiting';
 
 describe('the options that wait for something', () => {
-    const waiting: WaitingItems = { 'The dwarf cannon': ['rs:cannon_base set-up'], Farming: ['rs:basket fill', 'rs:compost empty'] };
+    const waiting: Waiting = { 'The dwarf cannon': ['rs:cannon_base set-up'], Farming: ['rs:basket fill', 'rs:compost empty'] };
 
     it('asks a reason for each that has none, once', () => {
         const held = [
@@ -26,8 +26,12 @@ describe('the options that wait for something', () => {
         expect(sourcesOf('rs:unfinished_potion')).toEqual(['made']);
     });
 
-    it('each have one reason, in words', () => {
-        const list: WaitingItems = JSON.parse(readFileSync(WAITING_ITEMS, 'utf8'));
+    it('leave out Talk-to, as the cache spells it', () => {
+        expect(['talk-to', 'talk to', 'talk', 'pickpocket', 'trade'].filter(isTalk)).toEqual(['talk-to', 'talk to', 'talk']);
+    });
+
+    it.each([WAITING_ITEMS, WAITING_NPCS])('each have one reason, in words: %s', file => {
+        const list: Waiting = JSON.parse(readFileSync(file, 'utf8'));
         expect(givenTwice(list)).toEqual([]);
         expect(Object.keys(list).filter(reason => reason.split(' ').length < 3)).toEqual([]);
     });

@@ -222,12 +222,13 @@
             "perItem": 3,
             "amounts": [10, 5, 1]
         },
+        "___names": "UNVERIFIED (MF-73): the capitals of the seven leather pieces are Lost City 377's, as those of the dragonhide pieces, which are on film (3 December 2006). Films from 30 December 2006 on have 'a Hard leather body' (ro9G33RHRPk, A0V4NJn11ow) and OSRS's recordings none; its 'a pair of' chaps are recorded, where Lost City has 'some'. A film from before November 2006 would settle them.",
         "rows": [
             {
                 "product": "rs:leather_gloves",
                 "level": 1,
                 "xp": 13.8,
-                "name": "a pair of leather gloves",
+                "name": "a pair of Leather Gloves",
                 "leather": "rs:leather",
                 "count": 1
             },
@@ -235,7 +236,7 @@
                 "product": "rs:leather_boots",
                 "level": 7,
                 "xp": 16.3,
-                "name": "a pair of leather boots",
+                "name": "a pair of Leather Boots",
                 "leather": "rs:leather",
                 "count": 1
             },
@@ -243,7 +244,7 @@
                 "product": "rs:leather_vambraces",
                 "level": 11,
                 "xp": 22.0,
-                "name": "a pair of leather vambraces",
+                "name": "a pair of Leather Vambraces",
                 "leather": "rs:leather",
                 "count": 1
             },
@@ -259,7 +260,7 @@
                 "product": "rs:leather_chaps",
                 "level": 18,
                 "xp": 27.0,
-                "name": "a pair of leather chaps",
+                "name": "a pair of Leather Chaps",
                 "leather": "rs:leather",
                 "count": 1
             },
@@ -275,7 +276,7 @@
                 "product": "rs:leather_body",
                 "level": 14,
                 "xp": 25.0,
-                "name": "a leather body",
+                "name": "a Leather Body",
                 "leather": "rs:leather",
                 "count": 1
             },
@@ -283,8 +284,7 @@
                 "product": "rs:hardleather_body",
                 "level": 28,
                 "xp": 35.0,
-                "___unverified": "UNVERIFIED (MF-73): the capital is on film on 30 June 2007 (video A0V4NJn11ow, at 0:16); Lost City 377 has 'a Hard Leather Body'. A film of 2006 would settle it.",
-                "name": "a Hard leather body",
+                "name": "a Hard Leather Body",
                 "leather": "rs:hard_leather",
                 "count": 1
             },
@@ -300,7 +300,7 @@
                 "product": "rs:leather_cowl",
                 "level": 9,
                 "xp": 18.5,
-                "name": "a leather cowl",
+                "name": "a Leather Cowl",
                 "leather": "rs:leather",
                 "count": 1
             },

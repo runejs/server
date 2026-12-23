@@ -1,0 +1,153 @@
+{
+    "Fishing at Rellekka and in the north-east Wilderness, can be built today: open-mediums.md, NO-1": [
+        "rs:fishing_spot:1331 net",
+        "rs:fishing_spot:1331 bait",
+        "rs:fishing_spot:1332 cage",
+        "rs:fishing_spot:1332 harpoon",
+        "rs:fishing_spot:3804 cage",
+        "rs:fishing_spot:3804 harpoon",
+        "rs:fishing_spot:1333 net",
+        "rs:fishing_spot:1333 harpoon"
+    ],
+    "What is said to one who picks the zealot's pocket before Haunted Mine, can be built today: open-mediums.md, NO-2": [
+        "rs:zealot pickpocket"
+    ],
+    "Watching the Mercenary Captain, can be built today: open-mediums.md, NO-3": ["rs:mercenary_captain watch"],
+    "Gertrude's cat and the mewing crates before her quest, can be built today: open-mediums.md, NO-4": [
+        "rs:gertrude_s_cat pick-up",
+        "rs:gertrude_s_cat stroke",
+        "rs:crate search"
+    ],
+    "Pollnivneach's bandits, whom one can rob before The Feud: open-highs.md, thieving 302": [
+        "rs:unnamed_1879 pickpocket",
+        "rs:unnamed_1882 pickpocket"
+    ],
+    "The Feud, which is not built: open-highs.md, thieving 303": [
+        "rs:unnamed_1879 lure",
+        "rs:unnamed_1879 knock-out",
+        "rs:unnamed_1882 lure",
+        "rs:unnamed_1882 knock-out",
+        "rs:unnamed_1887 pickpocket",
+        "rs:unnamed_1887 lure",
+        "rs:unnamed_1887 knock-out",
+        "rs:unnamed_1891 pickpocket",
+        "rs:unnamed_1891 lure",
+        "rs:unnamed_1891 knock-out",
+        "rs:unnamed_1895 pickpocket",
+        "rs:unnamed_1895 lure",
+        "rs:unnamed_1895 knock-out",
+        "rs:unnamed_1903 pickpocket",
+        "rs:unnamed_1903 lure",
+        "rs:unnamed_1903 knock-out",
+        "rs:unnamed_1876 trade"
+    ],
+    "OSRS has \"Nothing interesting happens.\" here too: he sells camels in The Feud only": ["rs:ali_the_camel_man trade"],
+    "The archery competition, built on feat/archery-competition, which waits for the end of the freeze": ["rs:ticket_merchant trade"],
+    "Skippy and the Mogres, which is not built (rune-js-quests)": ["rs:unnamed_2795 sober-up"],
+    "Sheep Herder, which is not built (rune-js-quests)": [
+        "rs:unnamed_292 prod",
+        "rs:unnamed_293 prod",
+        "rs:unnamed_294 prod",
+        "rs:unnamed_295 prod"
+    ],
+    "Farming, which is not built": ["rs:tool_leprechaun exchange"],
+    "Castle Wars, which is not built": ["rs:lanthus trade-with"],
+    "Pest Control, which is not built": [
+        "rs:void_knight:3786 exchange",
+        "rs:void_knight:3787 exchange",
+        "rs:void_knight:3788 exchange",
+        "rs:void_knight:3789 exchange"
+    ],
+    "The Mage Training Arena, which is not built": ["rs:rewards_guardian trade-with"],
+    "Gnome Ball, which is not built": [
+        "rs:gnome_baller:621 tackle",
+        "rs:gnome_baller:625 tackle",
+        "rs:gnome_baller:629 tackle",
+        "rs:gnome_winger pass-to"
+    ],
+    "The Wise Old Man's small tasks, which are not built: the thing under his bed": ["rs:bed kick"],
+    "Prison Pete's random event, which is not built": [
+        "rs:balloon_animal pop",
+        "rs:balloon_animal:3120 pop",
+        "rs:balloon_animal:3121 pop",
+        "rs:balloon_animal:3122 pop"
+    ],
+    "Fishing Contest, which is not built": [
+        "rs:bonzo pay",
+        "rs:fishing_spot bait",
+        "rs:fishing_spot:234 bait",
+        "rs:fishing_spot:235 bait",
+        "rs:fishing_spot:236 bait"
+    ],
+    "The Lost Tribe, which is not built: his key is stolen in it": ["rs:unnamed_2079 pickpocket"],
+    "The Dig Site, which is not built": ["rs:student:617 pickpocket"],
+    "Creature of Fenkenstrain, which is not built": ["rs:unnamed_1668 pickpocket", "rs:unnamed_1669 pickpocket"],
+    "The Hand in the Sand, which is not built": ["rs:unnamed_3110 pickpocket"],
+    "Scorpion Catcher, which is not built": [
+        "rs:kharid_scorpion pick-up",
+        "rs:kharid_scorpion:386 pick-up",
+        "rs:kharid_scorpion:387 pick-up"
+    ],
+    "Troll Stronghold, which is not built": ["rs:twig:1128 pickpocket", "rs:berry:1129 pickpocket"],
+    "Eadgar's Ruse, which is not built": ["rs:thistle pick"],
+    "Desert Treasure, which is not built": ["rs:unnamed_1943 smash-ice", "rs:unnamed_1945 smash-ice"],
+    "Haunted Mine, which is not built": ["rs:innocent_looking_key take", "rs:iron_pickaxe take"],
+    "Devious Minds, which is not built": ["rs:unnamed_3076 search"],
+    "Enakhra's Lament, which is not built": ["rs:unnamed_3132 melt", "rs:unnamed_3134 clear", "rs:unnamed_3128 climb-over"],
+    "Spirits of the Elid, which is not built: the river under the desert": [
+        "rs:unnamed_3049 shoot",
+        "rs:fishing_spot:3019 lure",
+        "rs:fishing_spot:3019 bait"
+    ],
+    "Icthlarin's Little Helper, which is not built": ["rs:plagued_cow pet", "rs:plagued_cow:1999 pet", "rs:plagued_cow:2000 pet"],
+    "Legends' Quest, which is not built": ["rs:boulder push"],
+    "The Underground Pass, which is not built": ["rs:boulder:986 push", "rs:witch_s_cat pick-up"],
+    "The Sea Slug, which is not built: the Fishing Platform": ["rs:sea_slug take"],
+    "Rum Deal, which is not built: Braindeath Island": [
+        "rs:zombie_swab intimidate",
+        "rs:zombie_swab:2844 intimidate",
+        "rs:zombie_swab:2845 intimidate",
+        "rs:zombie_swab:2846 intimidate",
+        "rs:zombie_swab:2847 intimidate",
+        "rs:zombie_swab:2848 intimidate",
+        "rs:fishing_spot:2859 fish"
+    ],
+    "Cabin Fever, which is not built": ["rs:bill_teach:3158 return-home"],
+    "Swan Song, which is not built: the way to Piscatoris": ["rs:unnamed_3829 travel", "rs:kathy_corkat:3831 travel"],
+    "Waterbirth Island and its dungeon, which are not built": [
+        "rs:unnamed_2435 travel",
+        "rs:jarvald:2438 travel",
+        "rs:door_support destroy",
+        "rs:door_support:2443 destroy",
+        "rs:door_support:2446 destroy"
+    ],
+    "Tai Bwo Wannai Cleanup, which is not built": ["rs:unnamed_2531 send-parcel"],
+    "Fairy Tale, which is not built": ["rs:unnamed_3315 pick-pocket"],
+    "Recipe for Disaster, which is not built: the boat that nobody sees before it": ["rs:unnamed_3469 board", "rs:unnamed_3470 board"],
+    "Tirannwn, where nobody gets before Regicide": [
+        "rs:arvel pickpocket",
+        "rs:goreu pickpocket",
+        "rs:kelyn pickpocket",
+        "rs:mawrth pickpocket",
+        "rs:ysgawyn pickpocket",
+        "rs:fishing_spot:1189 lure",
+        "rs:fishing_spot:1189 bait",
+        "rs:fishing_spot:1190 lure",
+        "rs:fishing_spot:1190 bait",
+        "rs:fishing_spot:1191 net",
+        "rs:fishing_spot:1191 harpoon"
+    ],
+    "Miscellania, where nobody gets before its quest": ["rs:fishing_spot:1399 cage", "rs:fishing_spot:1399 harpoon"],
+    "Ape Atoll and Crash Island, where nobody gets before Monkey Madness": [
+        "rs:fishing_spot:1405 net",
+        "rs:fishing_spot:1405 harpoon",
+        "rs:fishing_spot:1406 net",
+        "rs:fishing_spot:1406 harpoon"
+    ],
+    "Burgh de Rott, where nobody gets before In Aid of the Myreque": [
+        "rs:fishing_spot:3574 net",
+        "rs:fishing_spot:3574 harpoon",
+        "rs:fishing_spot:3575 net",
+        "rs:fishing_spot:3575 harpoon"
+    ]
+}
