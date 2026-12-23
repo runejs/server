@@ -19268,7 +19268,8 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "___aggression_radius": "Recorded in OSRS (captures 86, 89, 1863 and 3433), counted from the south-west tile: a player this near is always set upon, and one further off never",
+            "aggression_radius": 7,
             "sounds": {
                 "attack": 1624,
                 "defend": 1074,
@@ -19823,7 +19824,8 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "___aggression_radius": "Recorded in OSRS (captures 86, 89, 1863 and 3433), counted from the south-west tile: a player this near is always set upon, and one further off never",
+            "aggression_radius": 7,
             "sounds": {
                 "attack": 213,
                 "defend": 1074,
@@ -20367,7 +20369,8 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "___aggression_radius": "Recorded in OSRS (captures 86, 89, 1863 and 3433), counted from the south-west tile: a player this near is always set upon, and one further off never",
+            "aggression_radius": 4,
             "sounds": {
                 "attack": 1075,
                 "defend": 1074,
