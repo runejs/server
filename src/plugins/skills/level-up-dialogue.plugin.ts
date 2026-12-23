@@ -1,6 +1,7 @@
 import type { widgetInteractionActionHandler } from '@engine/action/pipe/widget-interaction.action';
 import { type DialogueTree, dialogue } from '@engine/world/actor/dialogue';
 import { type Skill, skillDetails } from '@engine/world/actor/skills';
+import { spellbookOf } from '@plugins/combat/core/spellbook';
 import * as data from '../../../data/config/level-unlocks.json';
 
 /** What a level opens: its words, with a picture or two. */
@@ -8,6 +9,8 @@ export interface Unlock {
     item?: string;
     second?: string;
     text: string;
+    /** Only for a player on this spellbook. */
+    book?: string;
     /** How large the (first) picture is drawn, and how far down it is moved. */
     scale?: number;
     y?: number;
@@ -40,7 +43,7 @@ export const handler: widgetInteractionActionHandler = async ({ player, widgetId
     player.interfaceState.dismissChatDialogue();
     const skill = skillByWidget.get(widgetId);
     const unlock = skill === undefined ? undefined : unlockAt(skill, player.skills.getLevel(skill, true));
-    if (unlock) {
+    if (unlock && (!unlock.book || unlock.book === spellbookOf(player))) {
         await dialogue([player], boxOf(unlock));
     }
 };

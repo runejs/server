@@ -50,11 +50,12 @@ describe('what a level opens', () => {
             levelUp: Record<string, { unlockJingle?: string; unlockLevels?: number[] }>;
         };
         for (const [skill, { unlockJingle, unlockLevels }] of Object.entries(levelUp)) {
+            // The Ancient Magicks' boxes come to some players only, and the recordings have the first jingle there.
             // Agility has one jingle for both. Farming's and Construction's lists have levels whose boxes no source gives
             if (!unlockJingle || skill === 'farming' || skill === 'construction') {
                 continue;
             }
-            const levels = boxes.filter(each => each.skill === skill && opens(each)).map(({ level }) => level);
+            const levels = boxes.filter(each => each.skill === skill && opens(each) && !each.box.book).map(({ level }) => level);
             expect([skill, levels]).toEqual([skill, unlockLevels]);
         }
     });

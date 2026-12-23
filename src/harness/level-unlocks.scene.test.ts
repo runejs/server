@@ -1,6 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { SkillName } from '@engine/world/actor/skills';
+import { setSpellbook } from '@plugins/combat/core/spellbook';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { talkThrough } from './talk';
@@ -97,6 +98,18 @@ describe('what a level opens', () => {
         const said = await talkThrough(player, time);
         expect(said).toContain('Your strength level is now 5.');
         expect(said).not.toContain('You can now');
+    });
+
+    it('has the Ancient Magicks for those on them, and nothing at that level for others', async () => {
+        raise('magic', 51);
+        await talkThrough(player, time);
+        raise('magic', 52);
+        const said = await talkThrough(player, time);
+        expect(said).toContain('Your magic level is now 52.');
+        expect(said).not.toContain('Shadow Rush');
+        setSpellbook(self(), 'ancient');
+        raise('magic', 94);
+        expect(await talkThrough(player, time)).toContain('Members can now cast Ice Barrage!');
     });
 
     it('does not come to a player who walks off from the level-up', async () => {
