@@ -170,7 +170,8 @@ describe('Slayer masters and tasks', () => {
 
     it('gives another to a player left with one whose monsters stand nowhere', async () => {
         setTask({ task: 'minotaurs', remaining: 12, master: 'turael' });
-        const said = await talk(turael, ['I need another assignment.', 'Okay, great!']);
+        // As if they had none, so he first names the master who suits them better
+        const said = await talk(turael, ['I need another assignment.', "No that's okay, I'll take a task from you.", 'Okay, great!']);
         expect(said).toMatch(/[Yy]our new task is to kill \d+ [A-Z]/);
         expect(said).not.toContain('still hunting');
         expect(task()).toMatchObject({ master: 'turael' });
