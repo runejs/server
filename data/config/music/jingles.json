@@ -176,7 +176,9 @@
         "slayer": {
             "jingle": "rs:advance_slayer",
             "unlockJingle": "rs:advance_slayer2",
-            "unlockLevels": [5, 7, 10, 15, 17, 20, 22, 25, 30, 32, 33, 35, 37, 40, 42, 45, 50, 52, 55, 57, 58, 60, 65, 70, 72, 75, 80, 85, 90],
+            "unlockLevels": [
+                5, 7, 10, 15, 17, 20, 22, 25, 30, 32, 33, 35, 37, 40, 42, 45, 50, 52, 55, 57, 58, 60, 65, 70, 72, 75, 80, 85, 90
+            ],
             "note": "The levels a Slayer monster needs (data/config/level-unlocks.json). Lost City 377's levelup_unlocks leaves out 22, 33, 42, 57 and 90, but the OSRS wiki's transcript has an unlock line for the first four, and the 435 cache a picture of each monster. 58, the cave horrors, came after Lost City's May 2006 cache."
         },
         "farming": {
@@ -188,8 +190,11 @@
         "runecrafting": {
             "jingle": "rs:advance_runecraft",
             "unlockJingle": "rs:advance_runecraft2",
-            "unlockLevels": [2, 5, 9, 14, 20, 27, 35, 44],
-            "note": "2004scape's levelup_unlocks (2004 content), the same as Lost City 377's (May 2006)."
+            "unlockLevels": [
+                2, 5, 9, 11, 14, 19, 20, 22, 26, 27, 28, 33, 35, 38, 42, 44, 46, 52, 54, 55, 56, 57, 59, 65, 66, 70, 74, 76, 77, 78, 84, 88,
+                91, 92, 95, 98, 99
+            ],
+            "note": "Every level Lost City 377 has words for (level-unlocks.json). Its own list has 2, 5, 9, 14, 20, 27, 35 and 44 only, the others written out of it; OSRS captures play the second jingle at each of the others recorded, 38 to 98 (20 levels, one to four times each), and the first at the levels between with nothing new. UNVERIFIED (MF-77): that it was so in 2006. A film of one from before November 2006 would settle it."
         },
         "construction": {
             "jingle": "rs:advance_carpentry",
