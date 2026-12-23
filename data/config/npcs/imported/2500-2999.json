@@ -4470,6 +4470,7 @@
             "death": 2630
         },
         "combat": {
+            "projectile_origin": "centre",
             "type": "ranged",
             "attack_type": "ranged",
             "attack_range": 10,
@@ -4486,7 +4487,7 @@
                             "end_height": 31,
                             "delay": 32,
                             "slope": 16,
-                            "length": 0,
+                            "length": 8,
                             "offset": 32,
                             "step": 8
                         }
@@ -4548,6 +4549,7 @@
             "death": 2630
         },
         "combat": {
+            "projectile_origin": "centre",
             "type": "ranged",
             "attack_type": "ranged",
             "attack_range": 10,
@@ -4564,7 +4566,7 @@
                             "end_height": 31,
                             "delay": 32,
                             "slope": 16,
-                            "length": 0,
+                            "length": 8,
                             "offset": 32,
                             "step": 8
                         }
@@ -10298,6 +10300,7 @@
             "death": 2630
         },
         "combat": {
+            "projectile_origin": "centre",
             "type": "ranged",
             "attack_type": "ranged",
             "attack_range": 10,
@@ -10314,7 +10317,7 @@
                             "end_height": 31,
                             "delay": 32,
                             "slope": 16,
-                            "length": 0,
+                            "length": 8,
                             "offset": 32,
                             "step": 8
                         }
@@ -10376,6 +10379,7 @@
             "death": 2630
         },
         "combat": {
+            "projectile_origin": "centre",
             "type": "ranged",
             "attack_type": "ranged",
             "attack_range": 10,
@@ -10392,7 +10396,7 @@
                             "end_height": 31,
                             "delay": 32,
                             "slope": 16,
-                            "length": 0,
+                            "length": 8,
                             "offset": 32,
                             "step": 8
                         }
@@ -10488,6 +10492,7 @@
             "death": 2646
         },
         "combat": {
+            "projectile_origin": "centre",
             "type": "magic",
             "attack_type": "magic",
             "attack_range": 10,
@@ -10505,7 +10510,7 @@
                             "end_height": 31,
                             "delay": 28,
                             "slope": 16,
-                            "length": 0,
+                            "length": 16,
                             "offset": 32,
                             "step": 8
                         }
@@ -10569,6 +10574,7 @@
             "death": 2646
         },
         "combat": {
+            "projectile_origin": "centre",
             "type": "magic",
             "attack_type": "magic",
             "attack_range": 10,
@@ -10586,7 +10592,7 @@
                             "end_height": 31,
                             "delay": 28,
                             "slope": 16,
-                            "length": 0,
+                            "length": 16,
                             "offset": 32,
                             "step": 8
                         }
@@ -10649,6 +10655,7 @@
             "death": 2654
         },
         "combat": {
+            "projectile_origin": "centre",
             "type": "magic",
             "attack_type": "magic",
             "attack_range": 10,
@@ -10667,7 +10674,7 @@
                             "end_height": 31,
                             "delay": 92,
                             "slope": 16,
-                            "length": 0,
+                            "length": 16,
                             "offset": 32,
                             "step": 8,
                             "launch_height": 512
@@ -18580,6 +18587,8 @@
             "death": 2856
         },
         "combat": {
+            "projectile_origin": "centre",
+            "projectile_distance": "south_west",
             "type": "ranged",
             "attack_type": "ranged",
             "attack_range": 10,
@@ -18598,7 +18607,7 @@
                             "end_height": 25,
                             "delay": 10,
                             "slope": 40,
-                            "length": 41,
+                            "length": 36,
                             "offset": 50,
                             "step": 5
                         }
@@ -19132,6 +19141,8 @@
             "death": 2856
         },
         "combat": {
+            "projectile_origin": "centre",
+            "projectile_distance": "south_west",
             "type": "magic",
             "attack_type": "magic",
             "attack_range": 10,
@@ -19150,7 +19161,7 @@
                             "end_height": 25,
                             "delay": 10,
                             "slope": 20,
-                            "length": 31,
+                            "length": 36,
                             "offset": 50,
                             "step": 5
                         }

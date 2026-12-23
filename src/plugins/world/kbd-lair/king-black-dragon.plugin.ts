@@ -40,7 +40,7 @@ const MELEE_MAX_HIT = 25;
 const EFFECT_CHANCE = 1 / 2;
 
 /** The metal dragons' breath from afar (rsprox 4092). */
-const FLIGHT: ProjectileProfile = { startHeight: 43, endHeight: 31, delay: 51, slope: 32, length: -15, offset: 127, step: 10 };
+const FLIGHT: ProjectileProfile = { startHeight: 43, endHeight: 31, delay: 51, slope: 32, length: -5, offset: 127, step: 10 };
 
 type Kind = 'fiery' | 'toxic' | 'icy' | 'shocking';
 interface Breath {

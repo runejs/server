@@ -5,7 +5,7 @@ import type { Actor } from '@engine/world/actor/actor';
 import { isNpc, projectileLockOn } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
 import { npcDetailsOf } from './npc-details';
-import { footprintOf } from './reach';
+import { footprintOf, gapsBetween } from './reach';
 
 export { ARROW, BOLT, DRAGONFIRE, SPELL, THROWN, type ProjectileProfile };
 
@@ -54,8 +54,9 @@ export const spellProfile = (spellKey: string | undefined): ProjectileProfile =>
  * The tile a projectile leaves from. A player's, and an NPC's by default, is its south-west tile (2004scape's
  * `npc_coord`). An NPC configured `centre` leaves from the tile `floor((size - 1) / 2)` in from it: the centre for odd
  * sizes, and for even ones the tile south-west of it, as live captures put Graardor's (size 4) at +(1, 1) in 58 smashes
- * of 62 (435's projectile starts on a tile); `centre_toward_target` from that tile and one more toward the target, as
- * the King Black Dragon's script places its fire.
+ * of 62 (435's projectile starts on a tile). `centre_toward_target` is `floor(size / 2)` in, and from there one tile
+ * toward the target on each axis it is off: the King Black Dragon's script (377 king_black_dragon.rs2:54-76), and every
+ * recorded breath of the steel and iron dragons (59) and skeletal wyverns (19).
  */
 export const projectileOrigin = (attacker: Actor, target: Actor): Position => {
     const from = attacker.position;
@@ -63,28 +64,25 @@ export const projectileOrigin = (attacker: Actor, target: Actor): Position => {
     if (!origin || origin === 'south_west') {
         return from;
     }
-    const half = Math.floor((footprintOf(attacker) - 1) / 2);
-    const centre = new Position(from.x + half, from.y + half, from.level);
+    const size = footprintOf(attacker);
     if (origin === 'centre') {
-        return centre;
+        const half = Math.floor((size - 1) / 2);
+        return new Position(from.x + half, from.y + half, from.level);
     }
-    // One tile toward the target, along whichever of the eight directions it lies nearest
-    const dx = target.position.x - centre.x;
-    const dy = target.position.y - centre.y;
-    const stepX = Math.abs(dx) * 2 >= Math.abs(dy) ? Math.sign(dx) : 0;
-    const stepY = Math.abs(dy) * 2 >= Math.abs(dx) ? Math.sign(dy) : 0;
-    return new Position(centre.x + stepX, centre.y + stepY, centre.level);
+    const x = from.x + Math.floor(size / 2);
+    const y = from.y + Math.floor(size / 2);
+    return new Position(x + Math.sign(target.position.x - x), y + Math.sign(target.position.y - y), from.level);
 };
 
 /**
- * How many tiles a projectile flies: from where it leaves to the nearest tile of the target, as 2004scape's
- * `npc_range($coord)` and `distance($coord, $coord2)` count it.
+ * How many tiles a projectile flies: between the nearest edges of attacker and target, wherever on the attacker it
+ * leaves from. So land all 4,231 recorded shots of Ket-Zek, Tok-Xil, Jad, the Kalphite Queen, the steel and iron dragons,
+ * aberrant spectres, giant snails and the Chaos Elemental (OSRS), and none fits their south-west tile; but for Dagannoth
+ * Supreme's and Prime's, which count from their south-west tile (359 of 359); an NPC's `projectile_distance` says so.
  */
 export const flightDistance = (attacker: Actor, target: Actor): number => {
-    const { x, y } = projectileOrigin(attacker, target);
-    const size = footprintOf(target);
-    const dx = Math.max(target.position.x - x, 0, x - (target.position.x + size - 1));
-    const dy = Math.max(target.position.y - y, 0, y - (target.position.y + size - 1));
+    const southWest = isNpc(attacker) && npcDetailsOf(attacker)?.combat?.projectileDistance === 'south_west';
+    const { dx, dy } = gapsBetween(attacker, target, southWest ? 1 : footprintOf(attacker));
     return Math.max(dx, dy);
 };
 

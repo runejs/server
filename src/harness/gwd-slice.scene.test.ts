@@ -364,14 +364,16 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
         expect(at('gwd:godwars_bandos_magic_impact').length).toBeGreaterThan(0);
         expect(at('gwd:godwars_bandos_magic_impact').every(sound => sound.radius === 10 && Number(sound.delay) >= 46)).toBe(true);
         // Graardor's rock flies as captured: from his south-west tile and one each way, from the ground to the ground,
-        // launched at cycle 31 and down at 60 and five a tile, at a slope from 8 to 23, 200 along its line
+        // launched at cycle 31 and down at 65 and five a tile from his nearest edge (70 beside him, 62 of 62), at a slope from
+        // 8 to 23, 200 along its line
         expect(rocks.length).toBeGreaterThan(0);
         for (const rock of rocks) {
             expect(rock.from).toEqual({ x: graardor.position.x + 1, y: graardor.position.y + 1 });
             expect(rock.heights).toEqual([0, 0]);
             expect(rock.delay).toBe(31);
-            const tiles = Math.max(Math.abs(rock.to.x - rock.from.x), Math.abs(rock.to.y - rock.from.y));
-            expect(rock.end).toBe(60 + 5 * tiles);
+            const { x, y } = graardor.position;
+            const beyond = (at: number, from: number) => Math.max(at - (from + graardor.size - 1), from - at, 0);
+            expect(rock.end).toBe(65 + 5 * Math.max(beyond(rock.to.x, x), beyond(rock.to.y, y)));
             expect(rock.slope).toBeGreaterThanOrEqual(8);
             expect(rock.slope).toBeLessThanOrEqual(23);
             expect(rock.offset).toBe(200);

@@ -13,7 +13,7 @@ import type { MusicHold } from '@engine/world/sound/player-music';
 import { setPhase } from '@plugins/combat/core/boss';
 import { hitpointsOf, maxHitpointsOf } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
-import { SPELL, fireProjectile, flightTicks } from '@plugins/combat/core/projectiles';
+import { SPELL, fireProjectile, flightDistance, flightTicks } from '@plugins/combat/core/projectiles';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { findBoss } from './boss-registry';
 import type { BossDefinition, Hazard, Phase, Special } from './boss-schema';
@@ -247,8 +247,7 @@ class Fight implements BossFight {
         // whole ticks, as an NPC's spell
         let landing = 0;
         if (special.projectile !== undefined) {
-            const distance = Math.max(Math.abs(target.position.x - boss.position.x), Math.abs(target.position.y - boss.position.y));
-            landing = fireProjectile(boss, target, special.projectile, distance, SPELL);
+            landing = fireProjectile(boss, target, special.projectile, flightDistance(boss, target), SPELL);
         }
         if (special.targetGraphic !== undefined) {
             target.playGraphics({ id: special.targetGraphic, delay: landing, height: 100 });
