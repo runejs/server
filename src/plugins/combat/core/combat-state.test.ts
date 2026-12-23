@@ -68,17 +68,19 @@ describe('who an actor remembers fighting', () => {
         expect(topDamageDealer(combatStateOf(monster.actor))).toBeNull();
     });
 
-    it('stays with a monster as it goes, for whoever settles its death, while the player forgets the monster', () => {
+    it('is kept by a leaver neither, but for whoever has the log of its death in hand', () => {
         const monster = createCombatActor('npc');
         const player = createCombatActor('player');
         rememberAttack(monster.actor, player.actor, 5);
         rememberAttack(monster.actor, player.actor, 2);
         rememberAttack(player.actor, monster.actor, 1);
+        const { damageLog } = combatStateOf(monster.actor);
         monster.leave();
-        expect(topDamageDealer(combatStateOf(monster.actor))).toBe(player.actor);
-        expect(combatStateOf(monster.actor).damageLog.get(player.actor)).toBe(7);
-        expect(combatStateOf(player.actor).attackers.size).toBe(0);
-        expect(combatStateOf(player.actor).rememberedBy.size).toBe(0);
+        expect(damageLog.get(player.actor)).toBe(7);
+        for (const { actor } of [monster, player]) {
+            const { attackers, damageLog: log, rememberedBy, target } = combatStateOf(actor);
+            expect([attackers.size, log.size, rememberedBy.size, target]).toEqual([0, 0, 0, null]);
+        }
     });
 
     it('is gone with a clean slate', () => {
