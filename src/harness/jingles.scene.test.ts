@@ -44,6 +44,9 @@ describe('jingles', () => {
             act();
             await time.advance(3);
             heard[name] = sent.splice(0);
+            // The next level-up waits for this one's box to be read
+            actor.interfaceState.closeAllSlots();
+            await time.advance(1);
         };
 
         await step('attack 2', () => raiseTo(actor, Skill.ATTACK, 2));
