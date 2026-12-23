@@ -3,7 +3,7 @@ import { join } from 'path';
 import { type Quest, questScrollPoints, questScrollTitle } from '@engine/world/actor/player/quest';
 
 /**
- * Every free-to-play quest's scroll as salmoneus.net's screenshots of 2006-07 show it (Wayback copies of December 2006
+ * Each quest's scroll as salmoneus.net's screenshots of 2006-07 show it (Wayback copies of December 2006
  * to March 2007; research/captures/galleries/salmoneus_quest_complete_scrolls_2006-07.tsv): the line under
  * "Congratulations!", then the lines under "You are awarded:"; and the size of the picture, at which the client's own
  * drawing of it covers the screenshot's to the pixel (measured 23 December 2026).
@@ -23,6 +23,13 @@ const SCROLLS: { [questId: string]: string[] } = {
     // Not among those screenshots: films of 22 July 2006 (n8RIbXtW5V4) and 26 January 2007 (9EeOugrcGhA)
     'rs:druidic_ritual': ['You have completed the Druidic Ritual Quest!', '4 Quest Points', '250 Herblore XP', 'Access to Herblore skill'],
     'rs:ernest_the_chicken': ['You have completed the Ernest The Chicken Quest!', '4 Quest Points', '300 coins'],
+    'rs:fight_arena': [
+        'You have completed the Fight Arena Quest!',
+        '2 Quest Points',
+        '1000 coins',
+        '12,175 Attack XP',
+        '2,175 Thieving XP',
+    ],
     'rs:goblin_diplomacy': ['You have completed the Goblin Diplomacy Quest!', '5 Quest Points', '200 Crafting XP', 'A gold bar'],
     'rs:imp_catcher': ['You have completed the Imp Catcher Quest!', '1 Quest Point', '875 Magic XP', 'Amulet of Accuracy'],
     'rs:black_knights_fortress': ["You have completed Black Knights' Fortress!", '3 Quest Points', '2500 Coins'],
@@ -45,6 +52,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:dragon_slayer': 220,
     'rs:druidic_ritual': 200,
     'rs:ernest_the_chicken': 260,
+    'rs:fight_arena': 260,
     'rs:goblin_diplomacy': 260,
     'rs:imp_catcher': 200,
     'rs:black_knights_fortress': 260,

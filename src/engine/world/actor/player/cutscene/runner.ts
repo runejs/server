@@ -30,7 +30,25 @@ export type CutsceneOutcome = 'finished' | 'aborted';
 export interface CutsceneOptions {
     /** Hears each tick of the cutscene's clock as it plays, with the steps that started on it. */
     onTick?: (tick: number, steps: Step[]) => void;
+    /**
+     * NPCs of the world that play a part themselves, by the actor's name, instead of a copy made for the cutscene. Such an
+     * NPC starts from where it stands (its walks count from there, not from the actor's `at`), does not wander meanwhile,
+     * and goes back to what it did when the cutscene is over. A `despawn` step takes it out of the world as a death does: it
+     * comes back after its respawn time, if its spawn has one.
+     */
+    cast?: Record<string, Npc>;
+    /**
+     * Plays a shared stage in the world everyone is in: other players see its actors, objects and spot animations. The camera,
+     * the sounds and the words are the watching player's alone all the same.
+     */
+    openly?: boolean;
 }
+
+/** The NPCs of the world that are playing a part right now. */
+const performing = new WeakSet<Npc>();
+
+/** Whether an NPC of the world is playing a part in somebody's cutscene, and not to be called into another. */
+export const isPerforming = (npc: Npc): boolean => performing.has(npc);
 
 // The fade's darkness levels, lightest to black, one a tick
 const DARKNESS_STEPS = 4;
@@ -97,6 +115,8 @@ class CutsceneRun {
     private readonly level: number;
     private readonly fades: boolean;
     private readonly actors = new Map<string, Npc>();
+    // Those of the actors who are the world's own, to be let go and not taken away
+    private readonly borrowed = new Set<Npc>();
     private readonly spawnedObjects: LandscapeObject[] = [];
     private readonly hiddenObjects: LandscapeObject[] = [];
     private readonly items: WorldItem[] = [];
@@ -159,7 +179,7 @@ class CutsceneRun {
     }
 
     private get stageInstance(): WorldInstance {
-        return this.arena?.instance ?? this.player.personalInstance;
+        return this.arena?.instance ?? (this.options.openly ? this.player.instance : this.player.personalInstance);
     }
 
     /** The player logged out or died: stop at the next chance, and on logout leave them saved where they started. */
@@ -246,6 +266,14 @@ class CutsceneRun {
         if (!declared || this.actors.has(name)) {
             return;
         }
+        const own = this.options.cast?.[name];
+        if (own) {
+            own.haltRandomMovement();
+            performing.add(own);
+            this.borrowed.add(own);
+            this.actors.set(name, own);
+            return;
+        }
         const npc = await activeWorld.spawnNpc(declared.npc, this.position(declared.at), declared.face ?? 'SOUTH', 0, this.stageInstance, {
             respawn: false,
         });
@@ -290,7 +318,12 @@ class CutsceneRun {
     }
 
     private actor(ref: string): Actor | null {
-        return ref === PLAYER ? this.player : (this.actors.get(ref) ?? null);
+        if (ref === PLAYER) {
+            return this.player;
+        }
+        const npc = this.actors.get(ref);
+        // One of the world's own may be killed by somebody else meanwhile
+        return npc?.exists ? npc : null;
     }
 
     private playActorStep(step: ActorStep): void {
@@ -337,7 +370,9 @@ class CutsceneRun {
             }
         }
         if (step.despawn) {
-            (actor as Npc).despawn();
+            const npc = actor as Npc;
+            npc.kill(this.borrowed.delete(npc));
+            performing.delete(npc);
             this.actors.delete(step.actor);
         }
     }
@@ -645,9 +680,15 @@ class CutsceneRun {
         }
 
         for (const npc of this.actors.values()) {
-            npc.despawn();
+            if (!this.borrowed.has(npc)) {
+                npc.despawn();
+            } else if (npc.exists) {
+                npc.resumeWandering();
+            }
+            performing.delete(npc);
         }
         this.actors.clear();
+        this.borrowed.clear();
         for (const object of this.spawnedObjects.splice(0)) {
             this.stageInstance.despawnGameObject(object);
         }
