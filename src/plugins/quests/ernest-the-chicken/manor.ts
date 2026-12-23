@@ -6,6 +6,7 @@ import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { INVISIBLE_WALL, onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import type { LandscapeObject } from '@runejs/filestore';
+import { playClunk } from './maze';
 import { CLOSET_KEY, setLevers } from './stages';
 
 /**
