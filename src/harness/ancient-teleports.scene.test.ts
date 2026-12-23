@@ -93,6 +93,18 @@ describe('the Ancient teleports', () => {
         },
     );
 
+    it('takes one who came to Canifis by it, and has not the Agility for the way out on foot, away again', async () => {
+        self().skills.setLevel('agility', 64);
+        give({ 'rs:law_rune': 4, 'rs:blood_rune': 1, 'rs:soul_rune': 1 });
+        await click(197);
+        await time.advance(8);
+        expect(from(3494, 3473)).toBeLessThanOrEqual(2);
+        await click(189);
+        await time.advance(8);
+        expect(from(3321, 3336)).toBeLessThanOrEqual(2);
+        expect(self().inventory.items.filter(Boolean)).toEqual([]);
+    });
+
     it('wants the level and the runes', async () => {
         give({ 'rs:law_rune': 2 });
         await click(189);

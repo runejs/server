@@ -32,8 +32,9 @@ const EXPERIENCE_OVER_LEVEL = 10;
  * UNVERIFIED (CW-67): the middles are the OSRS wiki's squares, moved the tile it takes for the 16 recorded landings to fit:
  * Paddewwa (two landings), Senntisten (three), Kharyrll (ten) and Lassar (one). The four in the Wilderness are not recorded.
  *
- * Kharyrll lands in Canifis, which has no way out on foot below 65 Agility until Priest in Peril is built. It is open all the
- * same (CW-69): there is a bank, so whoever is left there without a teleport can put their things away.
+ * UNVERIFIED (CW-69): that Kharyrll is open. It lands in Canifis, which has no way out on foot below 65 Agility until Priest in
+ * Peril is built; in 2006 whoever had the book had been through that quest. Who comes by magic goes by magic, there is a bank,
+ * and a death leads home.
  */
 const TELEPORTS: Record<string, AncientTeleport> = {
     paddewwa: {
