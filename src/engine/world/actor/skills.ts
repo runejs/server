@@ -302,9 +302,18 @@ export class Skills extends SkillShortcuts {
         return this.getExpForLevel(level + 1) - exp;
     }
 
+    /**
+     * The level at which a skill stops gaining experience, for content that teaches skills only so far; none, and they go
+     * on to the game's own limit.
+     */
+    public experienceLimit?: number;
+
     public addExp(skill: number | SkillName, exp: number): void {
         const currentExp = this.get(skill).exp;
         const currentLevel = this.getLevelForExp(currentExp);
+        if (this.experienceLimit !== undefined && currentLevel >= this.experienceLimit) {
+            return;
+        }
         let finalExp = currentExp + exp * serverConfig.expRate;
         if (finalExp > Skills.MAXIMUM_EXPERIENCE) {
             finalExp = Skills.MAXIMUM_EXPERIENCE;

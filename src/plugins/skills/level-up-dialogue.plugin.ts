@@ -21,7 +21,7 @@ export const unlockAt = (skill: keyof typeof unlocks, level: number): Unlock | u
  * the box, its continue line, then levelup_unlocks for the level the skill has by then).
  */
 export const handler: widgetInteractionActionHandler = async ({ player, widgetId }) => {
-    player.interfaceState.closeChatOverlayWidget();
+    player.interfaceState.dismissChatDialogue();
     const skill = skillByWidget[widgetId];
     const unlock = skill && unlockAt(skill, player.skills.getLevel(skill, true));
     if (unlock) {
