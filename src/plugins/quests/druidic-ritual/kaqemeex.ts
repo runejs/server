@@ -1,20 +1,22 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
-import { activeWorld } from '@engine/world';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { canAffordSkillcape, hasRoomForSkillcape, isMaster, sellSkillcape } from '@plugins/items/capes/skillcape-sale';
 import { type GoTo, type Parts, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
-import { QUEST_ID, Stage, stageOf } from './stages';
+import { KAQEMEEX, QUEST_ID, Stage, stageOf } from './stages';
 
 /**
- * Kaqemeex at the stone circle north of Taverley: 2004scape's kaqemeex.rs2 (Lost City 377's is the same). Where the
- * OSRS wiki's transcript words a line both have differently, its wording is taken; what OSRS changed after 2007 is
- * not (Guthix the god of "Gielinor", the start-quest prompt, herbs cleaned rather than identified).
+ * Kaqemeex at the stone circle north of Taverley: Lost City 377's kaqemeex.rs2, whose words are those of three films wherever they
+ * show him: n8RIbXtW5V4 (22 July 2006), uWhSsATZubQ (the game of August 2007) and 4o0_I0tTeRQ (15 October 2007). OSRS has since
+ * reworded some, and that last film the explanation ("clean each herb", which this cache still identifies).
  *
- * The reward comes as in OSRS's transcript: Kaqemeex explains the fundamentals of Herblore first and the quest is
- * complete as he finishes. 2004scape queues the scroll and the explanation together, the chatbox under the scroll;
- * here a chatbox closes the scroll, so it comes after.
+ * The end as on the three: his word from Sanfew, at once the quest's scroll, and once that is closed the fundamentals of Herblore,
+ * with the level gained shown last.
  */
+// UNVERIFIED (CQ-57): what he says to "Who are you?", "Did you build this?", "So... is there anything in this for me?" and "No, that
+// doesn't sound very interesting.", to a player back too soon and to one who has done the quest, and his faces: Lost City 377's and the
+// OSRS transcript's. The films have these choices but never pick them. A film that does would settle it.
 
 type Label =
     | 'start'
@@ -28,12 +30,14 @@ type Label =
     | 'agree'
     | 'notInterested';
 
+const HOOD = 'rs:herblore_hood';
+
 const DARK_WIZARDS = 'What about the stone circle full of dark wizards?';
 const LEAVING = "Well, I'll be on my way now.";
 const AGREE = 'Ok, I will try and help.';
 const NOT_INTERESTED = "No, that doesn't sound very interesting.";
 
-/** @kaqemeex_herblore_fundamentals: the reward's explanation, and again on asking (2004scape's, from a 2007 recording). */
+/** The explanation, and again on asking: box by box as in the game of August 2007 (uWhSsATZubQ, 11:57 to 12:31). */
 export const fundamentals: DialogueTree = [
     kaqemeex => [Mood.neutral, `Herblore is the skill of working with herbs and other ingredients, to make useful potions and poison.`],
     kaqemeex => [Mood.neutral, `First you will need a vial, which can be found or made with the crafting skill.`],
@@ -60,7 +64,7 @@ export const fundamentals: DialogueTree = [
         Mood.neutral,
         `Once again, check the instructions found on the Council's website for the levels needed to make a particular potion.`,
     ],
-    kaqemeex => [Mood.happy, `Good luck with your Herblore practices, Good day adventurer.`],
+    kaqemeex => [Mood.happy, `Good luck with your Herblore practices, Good day Adventurer.`],
     player => [Mood.happy, `Thanks for your help.`],
 ];
 
@@ -98,7 +102,7 @@ const startParts = (player: Player): Parts<Label> => ({
             `What, personally? No, of course I didn't. However, our forefathers did. The first Druids of Guthix built many stone circles across these lands over eight hundred years ago.`,
         ],
         kaqemeex => [Mood.sad, `Unfortunately we only know of two remaining, and of those only one is usable by us anymore.`],
-        // "I'm in search of a quest" without a full stop, as both 2004scape and OSRS have it
+        // "I'm in search of a quest" without a full stop, as both Lost City and OSRS have it
         options => [DARK_WIZARDS, [goTo('darkWizards')], `I'm in search of a quest`, [goTo('searchOfQuest')], LEAVING, [goTo('leaving')]],
     ],
     leaving: (): DialogueTree => [
@@ -143,7 +147,7 @@ const startParts = (player: Player): Parts<Label> => ({
             [goTo('notInterested')],
             `So... is there anything in this for me?`,
             [
-                // 2004scape's guessed moods; its lines from the RuneScape Classic chisel logs
+                // The faces are Lost City's guess; its lines come from RuneScape Classic
                 player => [Mood.quiz, `So... is there anything in this for me?`],
                 kaqemeex => [
                     Mood.neutral,
@@ -158,7 +162,7 @@ const startParts = (player: Player): Parts<Label> => ({
         ],
     ],
     agree: (): DialogueTree => [
-        player => [Mood.neutral, `Okay, I will try and help.`],
+        player => [Mood.neutral, AGREE],
         execute(() => {
             if (stageOf(player) === Stage.notStarted) {
                 player.setQuestProgress(QUEST_ID, Stage.started);
@@ -166,7 +170,7 @@ const startParts = (player: Player): Parts<Label> => ({
         }),
         kaqemeex => [
             Mood.neutral,
-            `Excellent. Go to the village south of this place and speak to my fellow druid, Sanfew, who is working on the purification ritual. He knows what is required to complete it.`,
+            `Excellent. Go to the village south of this place and speak to my fellow Sanfew who is working on the purification ritual. He knows better than I what is required to complete it.`,
         ],
         player => [Mood.neutral, `Will do.`],
     ],
@@ -184,44 +188,123 @@ const goSeeSanfew: DialogueTree = [
         Mood.neutral,
         `Hello again, adventurer. You will need to speak to my fellow druid Sanfew in the village south of here to continue in your quest.`,
     ],
-    player => [Mood.happy, `Okay, thanks.`],
+    player => [Mood.happy, `Ok, thanks.`],
 ];
 
-/** Lost City 377's after-quest lines (RuneScape Classic's: none of RS2's is known from before the skillcapes). */
-const howIsTheHerblore: DialogueTree = [
+/** What came of a talk about the cape, done once it is over. */
+type Bargain = 'cape' | null;
+
+/**
+ * The Skillcape of Herblore, which the skill masters sold from 18 October 2006.
+ */
+// UNVERIFIED (CQ-58): the words. The choices are OSRS's (one recorded, 3131), the answers the RS3 wiki's where OSRS's name the
+// cape's later perks; the faces are neutral. A film of a master selling this cape would settle it.
+const aboutCape = (player: Player, bargain: (what: Bargain) => void): [string, DialogueTree] => {
+    if (!isMaster(player, 'herblore')) {
+        return [
+            `What must I do to wear a Herblore skillcape?`,
+            [
+                player => [Mood.neutral, `What must I do to wear a Herblore skillcape?`],
+                kaqemeex => [
+                    Mood.neutral,
+                    `To earn the right to wear any skillcape you need to have mastered that skill to the highest level possible and it is no different for Herblore. When you have achieved a level of 99, come back and talk to me again.`,
+                ],
+            ],
+        ];
+    }
+    return [
+        `May I buy a Herblore skillcape, please?`,
+        [
+            player => [Mood.neutral, `May I buy a Herblore skillcape, please?`],
+            kaqemeex => [
+                Mood.neutral,
+                `Most certainly; it has been a pleasure to watch you grow as a herbalist. I am privileged to have been instrumental in your learning, but I must ask for a donation of 99,000 coins to cover the expense of the cape.`,
+            ],
+            options => [
+                `I'm afraid that's too much money for me.`,
+                [
+                    player => [Mood.neutral, `I'm afraid that's too much money for me.`],
+                    kaqemeex => [
+                        Mood.neutral,
+                        `Not at all; there are many other adventurers who would love the opportunity to purchase such a prestigious item. You can find me here if you change your mind.`,
+                    ],
+                ],
+                `Okay, here's 99,000 coins.`,
+                [player => [Mood.neutral, `Okay, here's 99,000 coins.`], execute(() => bargain('cape'))],
+            ],
+        ],
+    ];
+};
+
+const sellCape = async (player: Player, participants: Parameters<typeof dialogue>[0]): Promise<void> => {
+    if (!canAffordSkillcape(player)) {
+        await dialogue(participants, [
+            player => [Mood.neutral, `But, unfortunately, I don't have enough money with me.`],
+            kaqemeex => [Mood.neutral, `Well, come back and see me when you do.`],
+        ]);
+        return;
+    }
+    if (!hasRoomForSkillcape(player)) {
+        await dialogue(participants, [
+            kaqemeex => [
+                Mood.neutral,
+                `Unfortunately all Skillcapes are only available with a free hood, it's part of a skill promotion deal; buy one get one free, you know. So you'll need to free up some inventory space before I can sell you one.`,
+            ],
+        ]);
+        return;
+    }
+    sellSkillcape(player, 'herblore', HOOD);
+    await dialogue(participants, [kaqemeex => [Mood.neutral, `Good luck to you, ${player.displayName}.`]]);
+};
+
+/** After the quest: Lost City 377's lines (RuneScape Classic's), which OSRS still has (recording 3131), and the cape. */
+const howIsTheHerblore = (player: Player, bargain: (what: Bargain) => void): DialogueTree => [
     kaqemeex => [Mood.neutral, `Hello again. How is the Herblore going?`],
     options => [
         `Very well, thank you.`,
         [player => [Mood.neutral, `Very well, thank you.`], kaqemeex => [Mood.neutral, `That is good to hear.`]],
-        `I need more practice at it.`,
-        [player => [Mood.neutral, `I need more practice at it...`], kaqemeex => [Mood.neutral, `Persistence is key to success.`]],
+        ...(isMaster(player, 'herblore')
+            ? []
+            : [
+                  `I need more practice at it.`,
+                  [player => [Mood.neutral, `I need more practice at it...`], kaqemeex => [Mood.neutral, `Persistence is key to success.`]],
+              ]),
         `Can you explain the fundamentals again?`,
         [
             player => [Mood.confused, `Can you explain the fundamentals again?`],
             kaqemeex => [Mood.neutral, `Indeed I will...`],
             ...fundamentals,
         ],
+        ...aboutCape(player, bargain),
     ],
 ];
 
-const isOnline = (player: Player): boolean => activeWorld.findPlayer(player.username) === player;
-
 /**
- * @druid_completion: the word from Sanfew, the fundamentals, and the quest complete. 2004scape completes it in a strong
- * queue, whatever the player does next; here it is complete once the conversation ends, sat through or walked away
- * from, so long as the player is still in the world.
+ * The fundamentals, once the quest's scroll is closed. Asked for before the reward's experience and with a level-up's own wait, so
+ * that they keep their place before it and the level gained is shown last.
  */
+export const teachFundamentals = (player: Player): void =>
+    void player.showWhenFree(
+        () =>
+            void dialogue(
+                [player, { npc: KAQEMEEX, key: 'kaqemeex' }],
+                [kaqemeex => [Mood.happy, `I will now explain the fundamentals of Herblore:`], ...fundamentals],
+            ),
+        { wait: 1 },
+    );
+
+/** The quest complete as he says so; a player who walks off in the middle of it is told again. */
 const completion = async (player: Player, participants: Parameters<typeof dialogue>[0]): Promise<void> => {
-    await dialogue(participants, [
+    const told = await dialogue(participants, [
         kaqemeex => [
             Mood.neutral,
             `I have word from Sanfew that you have been very helpful in assisting him with his preparations for the purification ritual. As promised I will now teach you the ancient arts of Herblore.`,
         ],
-        ...fundamentals,
     ]);
-    if (isOnline(player) && stageOf(player) === Stage.givenIngredients) {
-        player.setQuestProgress(QUEST_ID, 'complete');
+    if (!told || stageOf(player) !== Stage.givenIngredients) {
+        return;
     }
+    player.setQuestProgress(QUEST_ID, 'complete');
 };
 
 export const talkToKaqemeex: npcInteractionActionHandler = async ({ player, npc }) => {
@@ -235,7 +318,14 @@ export const talkToKaqemeex: npcInteractionActionHandler = async ({ player, npc 
     } else if (stage === Stage.givenIngredients) {
         await completion(player, participants);
     } else if (stage === 'complete') {
-        await dialogue(participants, howIsTheHerblore);
+        let wants: Bargain = null;
+        const finished = await dialogue(
+            participants,
+            howIsTheHerblore(player, what => (wants = what)),
+        );
+        if (finished && wants) {
+            await sellCape(player, participants);
+        }
     } else {
         await dialogue(participants, goSeeSanfew);
     }

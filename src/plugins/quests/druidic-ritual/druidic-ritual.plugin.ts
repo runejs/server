@@ -4,12 +4,12 @@ import { Quest } from '@engine/world/actor/player/quest';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
 import { dipInCauldron } from './cauldron';
 import { DRUIDIC_RITUAL_JOURNAL } from './journal';
-import { talkToKaqemeex } from './kaqemeex';
+import { talkToKaqemeex, teachFundamentals } from './kaqemeex';
 import { openPrisonDoor } from './prison-doors';
 import { talkToSanfew } from './sanfew';
 import { KAQEMEEX, MARRENTILL, QUEST_ID, RAW_MEATS, SANFEW } from './stages';
 
-/** 2004scape's druid_quest_complete: stat_advance(herblore, 2500). */
+/** Lost City 377's druid_quest_complete, and on the scroll. */
 export const REWARD_HERBLORE_XP = 250;
 
 export default {
@@ -22,13 +22,17 @@ export default {
             points: 4,
             journalHandler: DRUIDIC_RITUAL_JOURNAL,
             onComplete: {
-                // The marrentill on the scroll at 2004scape's zoom; the reward lines are Lost City 377's
+                // The lines as on films of 22 July 2006 (n8RIbXtW5V4) to 15 October 2007, the marrentill's size measured on one of
+                // 26 January 2007 (9EeOugrcGhA); Lost City 377 has 220
                 questCompleteWidget: {
-                    rewardText: ['Access to the Herblore Skill', '250 Herblore XP'],
+                    rewardText: ['250 Herblore XP', 'Access to Herblore skill'],
                     itemId: gameId(MARRENTILL),
-                    modelZoom: 220,
+                    modelZoom: 200,
                 },
-                giveRewards: (player: Player): void => player.skills.herblore.addExp(REWARD_HERBLORE_XP),
+                giveRewards: (player: Player): void => {
+                    teachFundamentals(player);
+                    player.skills.herblore.addExp(REWARD_HERBLORE_XP);
+                },
             },
         }),
     ],

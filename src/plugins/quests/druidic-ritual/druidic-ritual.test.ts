@@ -3,7 +3,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { journalEntryFor } from '@engine/world/actor/player/quest';
 import { meatDipped } from './cauldron';
 import { DRUIDIC_RITUAL_JOURNAL } from './journal';
-import { PRISON_DOORS, SUITS_AT } from './prison-doors';
+import { PRISON_DOORS, SUIT_BESIDE } from './prison-doors';
 import { handOverMeats } from './sanfew';
 import { ENCHANTED_MEATS, MEATS, QUEST_ID, Stage, hasAllEnchantedMeats } from './stages';
 
@@ -30,7 +30,7 @@ const playerAt = (stage: number, carried: string[]) => {
 };
 
 describe('Druidic Ritual', () => {
-    it("keeps 2004scape's druidquest varp for its stages", () => {
+    it("keeps Lost City 377's druidquest varp for its stages", () => {
         expect(Stage).toEqual({ notStarted: 0, started: 1, spokenToSanfew: 2, givenIngredients: 3 });
     });
 
@@ -76,11 +76,11 @@ describe('Druidic Ritual', () => {
         expect(given.inventory).toHaveLength(4);
     });
 
-    it("pairs the prison doors' leaves as the 435 map has them, and wakes the north suit first", () => {
+    it("pairs the prison doors' leaves as the 435 map has them, each with the suit beside it", () => {
         expect(PRISON_DOORS).toEqual({ left: 2144, right: 2143, leftOpen: 1546, rightOpen: 1541 });
-        expect(SUITS_AT.map(at => [at.x, at.y, at.level])).toEqual([
-            [2887, 9832, 0],
-            [2887, 9829, 0],
+        expect([2143, 2144].map(leaf => [SUIT_BESIDE[leaf].x, SUIT_BESIDE[leaf].y])).toEqual([
+            [2887, 9832],
+            [2887, 9829],
         ]);
     });
 

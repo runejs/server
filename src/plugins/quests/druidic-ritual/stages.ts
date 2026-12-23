@@ -3,12 +3,10 @@ import type { Player } from '@engine/world/actor/player/player';
 /**
  * Druidic Ritual, which was not reworked before 2007: Kaqemeex at the stone circle north of Taverley sends the player
  * to Sanfew upstairs in the village, who wants four raw meats dipped in the Cauldron of Thunder in Taverley Dungeon;
- * the meats go to Sanfew and Kaqemeex teaches the player Herblore. The scripts are 2004scape's (kaqemeex.rs2,
- * sanfew.rs2, quest_druid.rs2, prison_doors.rs2; Lost City 377's copies are the same 2004 carry-overs, Sanfew's
- * greeting order aside), the journal Lost City 377's druid_journal.rs2 (from OSRS and a recording of October 2007),
- * and the OSRS wiki's transcript where it words a shared line differently.
+ * the meats go to Sanfew and Kaqemeex teaches the player Herblore. Three films show it from start to finish (kaqemeex.ts names
+ * them); the rest is Lost City 377's kaqemeex.rs2, sanfew.rs2, quest_druid.rs2, prison_doors.rs2 and druid_journal.rs2.
  *
- * Stages are 2004scape's `druidquest` varp (quest_druid.constant). Its ^druid_complete is the quest's `complete` here.
+ * Stages are its `druidquest` varp (quest_druid.constant). Its ^druid_complete is the quest's `complete` here.
  */
 export const QUEST_ID = 'rs:druidic_ritual';
 
@@ -38,7 +36,7 @@ export const MEATS = [
 export const RAW_MEATS = MEATS.map(meat => meat.raw);
 export const ENCHANTED_MEATS = MEATS.map(meat => meat.enchanted);
 
-/** The herb on the completion scroll (2004scape's marentill, at zoom 220). */
+/** The herb on the completion scroll (Lost City 377's marentill). */
 export const MARRENTILL = 'rs:marrentill';
 
 export const stageOf = (player: Player): number | 'complete' => {

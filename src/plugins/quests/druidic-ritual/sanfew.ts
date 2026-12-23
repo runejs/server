@@ -6,14 +6,15 @@ import { Mood } from '@plugins/quests/mesanim';
 import { ENCHANTED_MEATS, QUEST_ID, Stage, hasAllEnchantedMeats, stageOf } from './stages';
 
 /**
- * Sanfew, upstairs in his house in Taverley: Lost City 377's sanfew.rs2 (2004scape's, with the greeting left out when
- * the meats are asked after, as OSRS's transcript has it too). Where the OSRS transcript words a line both have
- * differently, its wording is taken.
+ * Sanfew, upstairs in his house in Taverley: Lost City 377's sanfew.rs2, whose words are those of the films wherever they show him
+ * (kaqemeex.ts names them): the meats asked for, not brought yet, and handed over.
  */
+// UNVERIFIED (CQ-57): what he says before the quest and after it, and to a player who does not need him, and his faces: Lost City 377's
+// and the OSRS transcript's. A film would settle it.
 
 type Label = 'greeting' | 'information' | 'questions' | 'ingredients' | 'teachHerblore' | 'dontNeed' | 'moreWork';
 
-const DONT_NEED = "Actually I don't need to speak to you.";
+const DONT_NEED = "Actually, I don't need to speak to you.";
 
 /**
  * Takes the four enchanted meats for the potion, one of each, and moves the quest on: only all four together, and
@@ -50,7 +51,7 @@ const greetingOptions = (stage: number | 'complete', goTo: GoTo<Label>): Dialogu
     return [options => [`Have you any more work for me, to help reclaim the circle?`, [goTo('moreWork')], DONT_NEED, [goTo('dontNeed')]]];
 };
 
-/** Past the meats: 2004scape's `%druidquest > ^druid_spoken_sanfew`, its completion counted. */
+/** Past the meats: Lost City 377's `%druidquest > ^druid_spoken_sanfew`, its completion counted. */
 const pastTheMeats = (stage: number | 'complete'): boolean => stage === 'complete' || stage > Stage.spokenToSanfew;
 
 const parts = (player: Player): Parts<Label> => ({
@@ -107,7 +108,7 @@ const parts = (player: Player): Parts<Label> => ({
         return [
             ...asked,
             player => [Mood.sad, `No, not yet...`],
-            sanfew => [Mood.neutral, `Well, let me know when you do young 'un.`],
+            sanfew => [Mood.neutral, `Well let me know when you do young 'un.`],
             options => [
                 `What was I meant to be doing again?`,
                 [
@@ -128,7 +129,7 @@ const parts = (player: Player): Parts<Label> => ({
         player => [Mood.quiz, `So... I've heard you druids might be able to teach me herblore...`],
         sanfew => [
             Mood.neutral,
-            // "at out stone circle" is 2004scape's
+            // "at out stone circle" is Lost City's
             `Herblore eh? You're probably best off talking to Kaqemeex about that; he's the best herblore teacher we currently have. I believe at the moment he's at out stone circle just North of here.`,
         ],
         player => [Mood.happy, `Thanks.`],
@@ -136,7 +137,7 @@ const parts = (player: Player): Parts<Label> => ({
     dontNeed: (): DialogueTree => [
         player => [Mood.confused, DONT_NEED],
         sanfew => [Mood.neutral, `Well, we all make mistakes sometimes.`],
-        // 2004scape's two labels: past the meats with a full stop, before them without
+        // Lost City 377's two labels: past the meats with a full stop, before them without
         execute(() => player.sendMessage(pastTheMeats(stageOf(player)) ? 'Sanfew grunts.' : 'Sanfew grunts')),
     ],
     moreWork: (): DialogueTree => [

@@ -9,9 +9,9 @@ import type { Lockstep } from './time';
 /**
  * Druidic Ritual played through the client: Kaqemeex at the stone circle north of Taverley, Sanfew upstairs in the
  * village, the ladder down into Taverley Dungeon, the prison doors before the Cauldron of Thunder waking the two suits
- * of armour one after the other (killed in ordinary fights), the doors opening once both are down, the four raw meats
- * dipped in the cauldron, a relog, the meats to Sanfew, and Kaqemeex's Herblore fundamentals, 250 Herblore XP and 4
- * quest points; the journal at each step.
+ * of armour, the one beside the clicked leaf first, the doors opening once neither stands though one is alive, the four raw
+ * meats dipped in the cauldron, a relog, the meats to Sanfew, and the end as films of 2006-07 have it: Kaqemeex's word, the
+ * scroll, and once it is closed the fundamentals of Herblore and the level gained; the journal at each step.
  */
 describe('Druidic Ritual', () => {
     const SEED = 123;
@@ -21,8 +21,11 @@ describe('Druidic Ritual', () => {
     const BY_SANFEW = { x: 2897, y: 3428, level: 1 };
     const BY_THE_LADDER = { x: 2884, y: 3396, level: 0 };
     const LADDER_AT = { x: 2884, y: 3397 };
+    /** Before the south leaf, 2144. */
     const OUTSIDE_THE_DOORS = { x: 2888, y: 9830, level: 0 };
     const DOOR_AT = { x: 2889, y: 9830 };
+    const COMES_TO_LIFE = 'Suddenly the suit of armour comes to life!';
+    const HERBLORE_LEVEL_UP = 'Your herblore level is now 3.';
     const CAULDRON_AT = { x: 2893, y: 9831 };
     const NORTH_SUIT_AT = { x: 2887, y: 9832 };
     const SOUTH_SUIT_AT = { x: 2887, y: 9829 };
@@ -30,6 +33,7 @@ describe('Druidic Ritual', () => {
     const RAW_MEATS = ['rs:raw_rat_meat', 'rs:raw_beef', 'rs:raw_bear_meat', 'rs:raw_chicken'];
     const ENCHANTED_MEATS = ['rs:enchanted_rat', 'rs:enchanted_beef', 'rs:enchanted_bear', 'rs:enchanted_chicken'];
     const HERBLORE_XP_REWARD = 250;
+    const MASTERY_XP = 13_034_431;
     const QUEST_REWARD_INTERFACE = 277;
 
     let scene: Scene;
@@ -117,35 +121,25 @@ describe('Druidic Ritual', () => {
         return read;
     };
     const suitsAwake = () => scene.world.npcList.filter(npc => npc?.key === 'rs:suit_of_armour' && npc.exists);
-    /** Opens the prison doors from the outside: a standing suit comes to life, and is fought down. */
     /** A suit of armour standing beside the doors, as the client sees it. */
     const suitStandsAt = async (at: { x: number; y: number }) =>
         (await player.look(8)).entities.some(
             seen => seen.type === 'object' && seen.name === 'Suit of armour' && seen.at.x === at.x && seen.at.y === at.y,
         );
-    /**
-     * Opens the prison doors from the outside: the suit standing at `at` comes to life there and the doors stay shut;
-     * it is fought down in an ordinary fight.
-     */
-    const wakeAndKillSuit = async (at: { x: number; y: number }): Promise<string[]> => {
+    /** Clicks the south leaf from the outside: the suit at `at` is awake on its own tile, and the doors stay shut. What was said. */
+    const wakeSuit = async (at: { x: number; y: number }): Promise<string[]> => {
         expect(await suitStandsAt(at)).toBe(true);
+        const before = suitsAwake();
         await player.click((await objectAt('Prison door', DOOR_AT)).ref, 'Open');
-        const said = await messagesUntil('Suddenly the suit of armour comes to life!', 10);
-        const awake = suitsAwake();
-        expect(awake).toHaveLength(1);
-        expect([awake[0].position.x, awake[0].position.y]).toEqual([at.x, at.y]);
+        const said: string[] = [];
+        for (let tick = 0; tick < 6 && suitsAwake().length === before.length; tick++) {
+            said.push(...messages((await time.advance(1)).observations));
+        }
+        const [awake] = suitsAwake().filter(npc => !before.includes(npc));
+        expect([awake!.position.x, awake!.position.y]).toEqual([at.x, at.y]);
+        said.push(...messages((await time.advance(1)).observations));
         expect(await suitStandsAt(at)).toBe(false);
         expect(server().position.x).toBe(OUTSIDE_THE_DOORS.x);
-        const strengthXp = server().skills.strength.exp + server().skills.attack.exp + server().skills.defence.exp;
-        const { npc } = await npcInReach('Suit of armour', 'Attack');
-        await player.click(npc.ref, 'Attack');
-        for (let tick = 0; tick < 100 && suitsAwake().length > 0; tick++) {
-            await time.advance(1);
-        }
-        expect(suitsAwake()).toHaveLength(0);
-        // Killed, not gone: the fight's experience is the player's
-        expect(server().skills.strength.exp + server().skills.attack.exp + server().skills.defence.exp).toBeGreaterThan(strengthXp);
-        await time.advance(2);
         return said;
     };
 
@@ -176,8 +170,8 @@ describe('Druidic Ritual', () => {
         const said = await talkTo('Kaqemeex', ["I'm in search of a quest.", 'Ok, I will try and help.']);
         expect(said).toContain('What brings you to our holy monument?');
         expect(said).toContain('That used to be OUR stone circle.');
-        expect(said).toContain('Okay, I will try and help.');
-        expect(said).toContain('speak to my fellow druid, Sanfew, who is working on the purification ritual.');
+        expect(said).toContain('Ok, I will try and help.');
+        expect(said).toContain('speak to my fellow Sanfew who is working on the purification ritual. He knows better than I');
         expect(stage()).toBe(1);
         expect(await talkTo('Kaqemeex')).toContain('You will need to speak to my fellow druid Sanfew');
         expect((await journal()).text).toContain('I should speak to');
@@ -210,18 +204,27 @@ describe('Druidic Ritual', () => {
         expect(server().position.y).toBeGreaterThan(9000);
     }, 120_000);
 
-    it('wakes the two suits of armour at the prison doors, one at a time, and goes through once both are down', async () => {
+    it('wakes the suit beside the leaf clicked, then the other without a word, and opens once neither stands', async () => {
         await goTo(OUTSIDE_THE_DOORS);
-        expect(await wakeAndKillSuit(NORTH_SUIT_AT)).toContain('Suddenly the suit of armour comes to life!');
+        expect(await wakeSuit(SOUTH_SUIT_AT)).toContain(COMES_TO_LIFE);
+        const strengthXp = server().skills.strength.exp + server().skills.attack.exp + server().skills.defence.exp;
+        const { npc } = await npcInReach('Suit of armour', 'Attack');
+        await player.click(npc.ref, 'Attack');
+        for (let tick = 0; tick < 100 && suitsAwake().length > 0; tick++) {
+            await time.advance(1);
+        }
+        // Killed, not gone: the fight's experience is the player's
+        expect(suitsAwake()).toHaveLength(0);
+        expect(server().skills.strength.exp + server().skills.attack.exp + server().skills.defence.exp).toBeGreaterThan(strengthXp);
+
         await goTo(OUTSIDE_THE_DOORS);
-        expect(await wakeAndKillSuit(SOUTH_SUIT_AT)).toContain('Suddenly the suit of armour comes to life!');
-        await goTo(OUTSIDE_THE_DOORS);
+        expect(await wakeSuit(NORTH_SUIT_AT)).not.toContain(COMES_TO_LIFE);
         await player.click((await objectAt('Prison door', DOOR_AT)).ref, 'Open');
         for (let tick = 0; tick < 6 && server().position.x !== DOOR_AT.x; tick++) {
             await time.advance(1);
         }
         expect([server().position.x, server().position.y]).toEqual([DOOR_AT.x, DOOR_AT.y]);
-        expect(suitsAwake()).toHaveLength(0);
+        expect(suitsAwake()).toHaveLength(1);
     }, 240_000);
 
     it('dips each raw meat in the Cauldron of Thunder', async () => {
@@ -269,24 +272,58 @@ describe('Druidic Ritual', () => {
         expect(read.text).toContain('claim my');
     }, 180_000);
 
-    it('has Kaqemeex teach the fundamentals of Herblore, and completes the quest', async () => {
+    it('completes the quest as Kaqemeex says so, and has him teach the fundamentals once the scroll is closed', async () => {
         await goTo(BY_KAQEMEEX);
         const herbloreXp = server().skills.herblore.exp;
-        const said = await talkTo('Kaqemeex');
-        expect(said).toContain('I have word from Sanfew');
-        expect(said).toContain("Let's try an example Attack potion:");
-        expect(said).toContain('Thanks for your help.');
-        // The scroll as the conversation ends: the client shows the quest reward interface
+        const word = await talkTo('Kaqemeex');
+        expect(word).toContain('I have word from Sanfew');
+        expect(word).not.toContain('Herblore is the skill of working with herbs');
         expect((await player.interfaces()).interfaces.screen).toBe(QUEST_REWARD_INTERFACE);
+        const scroll = ((await player.interfaces()).widgets.screen ?? [])
+            .filter(widget => widget.visible && widget.text)
+            .map(widget => widget.text);
+        expect(scroll).toEqual(
+            expect.arrayContaining([
+                'You have completed the Druidic Ritual Quest!',
+                '4 Quest Points',
+                '250 Herblore XP',
+                'Access to Herblore skill',
+            ]),
+        );
         expect(quest()).toMatchObject({ progress: 'complete', complete: true });
         expect(server().skills.herblore.exp - herbloreXp).toBe(HERBLORE_XP_REWARD);
         expect(server().skills.getLevel('herblore')).toBe(3);
         expect(server().getQuestPoints()).toBe(4);
+
+        // Nothing under the scroll; closed, the explanation from its first line to its last, and only then the level
+        server().interfaceState.closeWidget('screen');
+        const said = await talkThrough(player, time, [], 200);
+        expect(said).toContain('I will now explain the fundamentals of Herblore:');
+        expect(said).toContain("Let's try an example Attack potion:");
+        expect(said).toContain('Good luck with your Herblore practices, Good day Adventurer.');
+        expect(said).toContain('Thanks for your help.');
+        // The level's box after his last word, not lost under his first
+        expect(said.indexOf(HERBLORE_LEVEL_UP)).toBeGreaterThan(said.indexOf('Thanks for your help.'));
         const read = await journal();
         expect(read.text).toContain('Kaqemeex then taught me the basics of the skill Herblore.');
         expect(read.text).toContain('QUEST COMPLETE!');
         expect(read.clipped).toEqual([]);
     }, 240_000);
+
+    it('sells the Skillcape of Herblore to a master of it, and tells anybody else what it takes', async () => {
+        const asked = await talkTo('Kaqemeex', ['What must I do to wear a Herblore skillcape?']);
+        expect(asked).toContain('When you have achieved a level of 99, come back and talk to me again.');
+        const { exp, level } = server().skills.herblore;
+        server().skills.setExp('herblore', MASTERY_XP);
+        server().giveItem({ itemId: id('rs:coins'), amount: 99_000 });
+        const sold = await talkTo('Kaqemeex', ['May I buy a Herblore skillcape, please?', "Okay, here's 99,000 coins."]);
+        expect(sold).toContain('Most certainly; it has been a pleasure to watch you grow as a herbalist.');
+        expect(sold).not.toContain('Nardah');
+        // Trimmed: this player has other skills at 99
+        expect(['rs:herblore_cape_t', 'rs:herblore_hood', 'rs:coins'].map(held)).toEqual([1, 1, 0]);
+        server().skills.setExp('herblore', exp);
+        server().skills.setLevel('herblore', level);
+    }, 180_000);
 
     it('has Kaqemeex and Sanfew’s lines for after', async () => {
         expect(await talkTo('Kaqemeex', ['Very well, thank you.'])).toContain('How is the Herblore going?');
