@@ -487,8 +487,14 @@ describe('Delrith at the stone circle', () => {
             risen: Boolean(risen),
             full: risen ? hitpointsOf(risen) === maxHitpointsOf(risen) : false,
         };
-        // The box read away
+        // Left unread, and then read away, he leaves the player beside him alone
+        const again = jest.spyOn(risen!, 'playAnimation');
+        await time.advance(12);
+        seen.unread = { strikes: again.mock.calls.length, onPlayer: combatStateOf(risen!).target !== null };
         await readThrough(chat, time, () => false, asked, 3);
+        await time.advance(12);
+        seen.read = { strikes: again.mock.calls.length, onPlayer: combatStateOf(risen!).target !== null };
+        again.mockRestore();
 
         // The right one: banished, the fight won, the player back in the shared world
         dealDamage(inFight('rs:delrith')!, { damage: 50, source: owner() });
@@ -634,6 +640,13 @@ describe('Delrith at the stone circle', () => {
         expect(seen.wrong).toEqual({ said: true, collapsed: true, risen: true, full: true });
     });
 
+    it('has him leave the player alone after it, the box read or not, until he is struck (films of January and April 2007)', () => {
+        expect([seen.unread, seen.read]).toEqual([
+            { strikes: 0, onPlayer: false },
+            { strikes: 0, onPlayer: false },
+        ]);
+    });
+
     it('banishes him on the right one: the fight is won and the player is on the circle in the shared world', () => {
         expect(seen.right).toEqual({
             outcome: 'won',
@@ -704,8 +717,8 @@ describe('Weakened Delrith left too long', () => {
         await scene?.destroy();
     });
 
-    it("is himself again after a hundred ticks (Lost City's note on OSRS), at full hitpoints and fighting on", () => {
-        expect(seen).toEqual({ weakened: true, stillWeakened: true, risen: { risen: true, full: true, onPlayer: true } });
+    it("is himself again after a hundred ticks (Lost City's note on OSRS), at full hitpoints and waiting to be struck", () => {
+        expect(seen).toEqual({ weakened: true, stillWeakened: true, risen: { risen: true, full: true, onPlayer: false } });
     });
 });
 

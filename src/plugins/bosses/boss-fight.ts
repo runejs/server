@@ -105,6 +105,14 @@ class Fight implements BossFight {
         }
     }
 
+    /** From the first phase: the boss turns on the player, unless it is one that strolls and waits to be struck. */
+    public begin(): void {
+        this.enter(0);
+        if (this.definition.strolls === undefined) {
+            turnOn(this.boss, this.player);
+        }
+    }
+
     public enter(index: number): void {
         this.phase = index;
         this.attacksInPhase = 0;
@@ -431,9 +439,6 @@ export const startBossFight = async (player: Player, id: string, options: BossFi
     if (fade && !options.before) {
         await fadeIn(player);
     }
-    fight.enter(0);
-    if (definition.strolls === undefined) {
-        turnOn(boss, player);
-    }
+    fight.begin();
     return fight;
 };
