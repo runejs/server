@@ -1,10 +1,12 @@
 import { gameId } from '@engine/config/item-keys';
 import { Position } from '@engine/world/position';
+import { OBELISKS, STONE_REACH } from '@plugins/objects/obelisks/wilderness-obelisks';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { dialogueLine } from './talk';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
 
 /**
  * Karamjan rum carried out of Musa Point by each kind of teleport (plans/server/review/quests-f2p.md PT-6): "any spell or
@@ -67,6 +69,29 @@ describe('Karamjan rum and teleports', () => {
             left: seen.find(o => o.type === 'self.moved')?.tick,
         };
     };
+
+    it('breaks every bottle when a Wilderness obelisk takes them, as they land', async () => {
+        const STONE = 14829;
+        const { x, y } = OBELISKS[STONE];
+        await carrying({});
+        self().teleport(new Position(x + STONE_REACH + 1, y + STONE_REACH, 0));
+        await time.advance(3);
+        const away = ({ at }: { at: { x: number; y: number } }) => Math.abs(at.x - self().position.x) + Math.abs(at.y - self().position.y);
+        const stones = (await player.look(6)).entities.filter(({ type, id }) => type === 'object' && id === STONE);
+        await clickInView(player, time, stones.sort((a, b) => away(a) - away(b))[0].ref, 'Activate');
+        await time.advance(2);
+        self().teleport(new Position(x, y, 0));
+        await time.advance(1);
+        expect(self().inventory.amount(gameId(RUM))).toBe(2);
+        const { broke, lines, left } = await crossing(16);
+        expect(self().inventory.amount(gameId(RUM))).toBe(0);
+        expect(lines).toBe(1);
+        expect(left! - broke!).toBe(0);
+        const onAPad = Object.values(OBELISKS).some(
+            pad => Math.abs(pad.x - self().position.x) <= 1 && Math.abs(pad.y - self().position.y) <= 1,
+        );
+        expect(onAPad).toBe(true);
+    }, 120_000);
 
     it.each([
         ['a spell', { 'rs:law_rune': 1, 'rs:air_rune': 3, 'rs:fire_rune': 1 }, spell(VARROCK), 0],
