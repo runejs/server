@@ -1,5 +1,54 @@
 [
     {
+        "npc": "rs:goat",
+        "spawn_x": 3335,
+        "spawn_y": 3019,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goat:4933",
+        "spawn_x": 3337,
+        "spawn_y": 3020,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goat:4931",
+        "spawn_x": 3338,
+        "spawn_y": 3021,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goat:4931",
+        "spawn_x": 3364,
+        "spawn_y": 3033,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:billy_goat",
+        "spawn_x": 3364,
+        "spawn_y": 3034,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goat:4931",
+        "spawn_x": 3365,
+        "spawn_y": 3036,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goat:4931",
+        "spawn_x": 3366,
+        "spawn_y": 3034,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:small_lizard",
         "spawn_x": 3384,
         "spawn_y": 3013,

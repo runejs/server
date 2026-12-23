@@ -12798,13 +12798,18 @@
             "ranged": 10
         },
         "animations": {
-            "attack": 250,
-            "defend": 251,
+            "attack": 4936,
+            "defend": 3841,
             "death": 253
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 757,
+                "defend": 759,
+                "death": 758
+            }
         },
         "drop_table": [
             {
@@ -12855,13 +12860,18 @@
             "ranged": 10
         },
         "animations": {
-            "attack": 250,
-            "defend": 251,
+            "attack": 4936,
+            "defend": 3841,
             "death": 253
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 757,
+                "defend": 759,
+                "death": 758
+            }
         },
         "drop_table": [
             {
@@ -12912,13 +12922,18 @@
             "ranged": 10
         },
         "animations": {
-            "attack": 250,
-            "defend": 251,
+            "attack": 4936,
+            "defend": 3841,
             "death": 253
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 757,
+                "defend": 759,
+                "death": 758
+            }
         },
         "drop_table": [
             {
@@ -12972,13 +12987,18 @@
             "ranged": 10
         },
         "animations": {
-            "attack": 250,
-            "defend": 251,
+            "attack": 4936,
+            "defend": 3841,
             "death": 253
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 757,
+                "defend": 759,
+                "death": 758
+            }
         },
         "drop_table": [
             {
@@ -13032,13 +13052,18 @@
             "ranged": 10
         },
         "animations": {
-            "attack": 250,
-            "defend": 251,
+            "attack": 4936,
+            "defend": 3841,
             "death": 253
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 757,
+                "defend": 759,
+                "death": 758
+            }
         },
         "drop_table": [
             {
@@ -13092,13 +13117,18 @@
             "ranged": 10
         },
         "animations": {
-            "attack": 250,
-            "defend": 251,
+            "attack": 4936,
+            "defend": 3841,
             "death": 253
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 757,
+                "defend": 759,
+                "death": 758
+            }
         },
         "drop_table": [
             {

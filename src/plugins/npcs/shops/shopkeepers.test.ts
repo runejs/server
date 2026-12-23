@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import type { NpcServerConfig } from '@engine/config/npc-config';
-import type { ShopConfiguration } from '@engine/config/shop-config';
+import { type ShopConfiguration, completed } from '@engine/config/shop-config';
 import * as items from '../../../../data/config/item-registry.json';
 import * as data from '../../../../data/config/shopkeepers.json';
 
@@ -16,7 +16,8 @@ const spawned = readdirSync(join(CONFIG, 'npc-spawns'), { recursive: true, encod
     .filter(file => file.endsWith('.json'))
     .flatMap(file => (JSON.parse(readFileSync(join(CONFIG, 'npc-spawns', file), 'utf8')) as { npc: string }[]).map(({ npc }) => npc));
 
-const shops = new Map(entries<ShopConfiguration>('shops'));
+const written = Object.fromEntries(entries<ShopConfiguration>('shops'));
+const shops = new Map(Object.keys(written).map(key => [key, completed(key, written)]));
 /** What each NPC can be asked to do, by its key; a variation has its base's options unless it brings its own. */
 const options = new Map<string, unknown>();
 /** The NPC a key of our own stands for (`as`), whose options it has. */

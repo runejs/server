@@ -1,6 +1,6 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
-import { findShop } from '@engine/config/config-handler';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
+import { shopFor } from '@plugins/items/capes/skillcape-shops';
 import { Mood } from '@plugins/quests/mesanim';
 
 /**
@@ -8,8 +8,7 @@ import { Mood } from '@plugins/quests/mesanim';
  * which Lost City 377's armour_salesman.rs2 (289's) matches line for line, menus that come round again and all; the
  * moods are the script's. His "Can you tell me about your cape?" (skillcapes came on 18 Oct 2006) is the transcript's
  * less its perk sentence ("The Cape of Ranging has been modified by Ava...", OSRS's, after 3 Dec 2015); no source of the
- * time has it. No source has him selling the cape. Trade is
- * the shops plugin's.
+ * time has it. He sells the cape in his shop (skillcape-shops.ts). Trade is the shops plugin's.
  */
 type Menu = 'main' | 'topics' | 'armours' | 'accessories' | null;
 
@@ -165,7 +164,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
         }
     }
     if (shop) {
-        findShop('rs:shop/ranging_guild_armourshop')?.open(player);
+        shopFor(player, 'rs:shop/ranging_guild_armourshop')?.open(player);
     }
 };
 

@@ -113,6 +113,12 @@ export const MOVED_BY_2006: readonly {
     unverified?: string;
 }[] = [
     {
+        id: 171,
+        from: { x: 2390, y: 9810, level: 0 },
+        to: { x: 2409, y: 9817, level: 0 },
+        source: "The Eyes of Glouphrie, 15 August 2006, rebuilt his cave: Brimstail's old tile is part of the machine in the 435 map. The OSRS wiki and 2009scape's npc_spawns.json have him at the new one",
+    },
+    {
         id: 2564,
         from: { x: 1936, y: 4966, level: 0 },
         to: { x: 1936, y: 4966, level: 0 },
@@ -188,6 +194,19 @@ export const MOVED_BY_2006: readonly {
 ];
 
 /**
+ * A herd of the desert's goats: the area the RuneScape wiki had on 18 October 2006, and each goat by its id and home. The tiles are
+ * the OSRS wiki's pins, and the middles of what each goat walks in OSRS's recordings of 2024-25: a box of 11 by 11 tiles, so five from
+ * home. 4930, 4931 and the billy goat 4932 are dark; 4933, 4934 and the billy goat 4935 light.
+ */
+const herd = (area: string, goats: readonly (readonly [id: number, x: number, y: number])[]) =>
+    goats.map(([id, x, y]) => ({
+        id,
+        at: { x, y, level: 0 },
+        wander: 5,
+        source: `Desert goats, 18 October 2006: ${area} (the RuneScape wiki of that day, Goat, rev 30811, and Billy goat, rev 30356; each goat's kind and home by OSRS recordings and wiki pins)`,
+    }));
+
+/**
  * NPCs the game added by 2006-07 that the source's map does not have, each where it stood and with the source that
  * says so (skipped where the source does place it, in the same square): placed as if the source had them, checked like any placement (an NPC by its 435 id; no wander unless the
  * source gives one).
@@ -198,6 +217,54 @@ export const ADDED_BY_2006: readonly {
     wander?: number;
     source: string;
 }[] = [
+    {
+        id: 4946,
+        at: { x: 2720, y: 3430, level: 0 },
+        wander: 4,
+        source: "Capes of Achievement, 18 October 2006: Ignatius Vulcan, Master of Firemaking, in the woods south of Seers' Village (the RuneScape wiki, 10 November 2006, rev 36528). The tile and how far he wanders are the OSRS wiki's (UNVERIFIED, MR-36)",
+    },
+    // UNVERIFIED (MR-33): which kind stands on which tile is OSRS's of 2024-25, no source of 2006 has it. The goat at 3366,3034 was in no
+    // recording: its kind is a guess, that of the goat beside it. A film of the herds from 2006-07 would settle them
+    ...herd('north of Pollnivneach', [
+        [4930, 3335, 3019],
+        [4933, 3337, 3020],
+        [4931, 3338, 3021],
+        [4931, 3364, 3033],
+        [4932, 3364, 3034],
+        [4931, 3365, 3036],
+        [4931, 3366, 3034],
+    ]),
+    ...herd('north of Sophanem', [
+        [4935, 3324, 2841],
+        [4934, 3325, 2843],
+        [4934, 3325, 2845],
+        [4933, 3326, 2847],
+        [4933, 3327, 2844],
+    ]),
+    ...herd('north-west of Uzer, near the mine', [
+        [4935, 3437, 3154],
+        [4934, 3438, 3152],
+        [4933, 3438, 3153],
+        [4934, 3439, 3154],
+        [4933, 3440, 3152],
+    ]),
+    ...herd('west of the Kalphite Lair, by fairy ring BIQ', [
+        [4933, 3206, 3082],
+        [4933, 3207, 3081],
+        [4934, 3207, 3083],
+        [4935, 3208, 3080],
+        [4934, 3208, 3082],
+        [4934, 3209, 3081],
+    ]),
+    ...herd("north-west of Nardah (Jagex's manual too, 5 January 2007), and south-west of it, as the wiki had it by August 2007", [
+        [4933, 3395, 2932],
+        [4934, 3396, 2934],
+        [4935, 3397, 2932],
+        [4930, 3409, 2889],
+        [4931, 3411, 2885],
+        [4932, 3413, 2888],
+        [4931, 3415, 2885],
+    ]),
     {
         id: 3324,
         at: { x: 3159, y: 3433, level: 0 },
