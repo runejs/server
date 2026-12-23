@@ -79,14 +79,16 @@ export const AXE_ITEM = {
 };
 
 /**
- * Best first: the first one the player has and can use is the one they swing.
+ * Best first: the first one the player has and can use is the one they swing. The black axe takes level 6, as the steel one does:
+ * Jagex's manual (Woodcutting - The Basics, article 1717, 10 December 2006), Tip.it and the RuneScape wiki of 2006. OSRS made it
+ * 11 on 18 August 2016.
  */
 export const AXES: readonly Axe[] = [
     { itemId: gameId('rs:dragon_axe'), level: 61, animationId: 2846, metal: 'dragon' },
     { itemId: gameId('rs:rune_axe'), level: 41, animationId: 867, metal: 'rune' },
     { itemId: gameId('rs:adamant_axe'), level: 31, animationId: 869, metal: 'adamant' },
     { itemId: gameId('rs:mithril_axe'), level: 21, animationId: 871, metal: 'mithril' },
-    { itemId: gameId('rs:black_axe'), level: 11, animationId: 873, metal: 'black' },
+    { itemId: gameId('rs:black_axe'), level: 6, animationId: 873, metal: 'black' },
     { itemId: gameId('rs:steel_axe'), level: 6, animationId: 875, metal: 'steel' },
     { itemId: gameId('rs:iron_axe'), level: 1, animationId: 877, metal: 'iron' },
     { itemId: gameId('rs:bronze_axe'), level: 1, animationId: 879, metal: 'bronze' },
