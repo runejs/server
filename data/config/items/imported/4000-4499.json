@@ -1697,8 +1697,8 @@
             },
             "offensive_bonuses": {
                 "speed": 5,
-                "stab": 13,
-                "slash": 18,
+                "stab": 9,
+                "slash": 14,
                 "crush": -2,
                 "magic": 0,
                 "ranged": 0
