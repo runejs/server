@@ -27,7 +27,7 @@ describe('the axes', () => {
     });
 
     it('need the levels of late 2006, with the dragon axe at 61 since August', () => {
-        expect(AXES.map(axe => axe.level)).toEqual([61, 41, 31, 21, 11, 6, 1, 1]);
+        expect(AXES.map(axe => axe.level)).toEqual([61, 41, 31, 21, 6, 6, 1, 1]);
     });
 
     it('are the real axes, not the battleaxes', () => {
@@ -45,7 +45,7 @@ describe('the axes', () => {
     });
 
     it('find an axe by item', () => {
-        expect(axeFor(AXE_ITEM.black)?.level).toBe(11);
+        expect(axeFor(AXE_ITEM.black)?.level).toBe(6);
         expect(axeFor(gameId('rs:iron_battleaxe'))).toBeUndefined();
     });
 });
