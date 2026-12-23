@@ -17,9 +17,14 @@ import { wieldedWeapon } from '../core/weapons';
  */
 const SNAPSHOT_ANIMATION = 1074;
 const SNAPSHOT_GRAPHIC = 256;
+// As recorded in OSRS, 24 of 24
+const SNAPSHOT_GRAPHIC_HEIGHT = 92;
+const SNAPSHOT_GRAPHIC_DELAY = 30;
+const SNAPSHOT_SOUND = 2545;
 const SNAPSHOT_ACCURACY = 0.9;
 const POWERSHOT_ANIMATION = 426;
 const POWERSHOT_GRAPHIC = 250;
+const POWERSHOT_SOUND = 2536;
 const SPECIAL_LEVEL_BONUS = 10;
 
 const specialMaxHit = (attacker: Player): number => {
@@ -36,7 +41,15 @@ const snapshot = async (attacker: Player, target: Actor): Promise<void> => {
         maxHit: specialMaxHit(attacker),
     });
     for (let arrow = 0; arrow < 2; arrow++) {
-        const left = await shoot(attacker, target, { animation: SNAPSHOT_ANIMATION, launchGraphic: SNAPSHOT_GRAPHIC, roll });
+        const left = await shoot(attacker, target, {
+            animation: SNAPSHOT_ANIMATION,
+            launchGraphic: SNAPSHOT_GRAPHIC,
+            launchHeight: SNAPSHOT_GRAPHIC_HEIGHT,
+            launchDelay: SNAPSHOT_GRAPHIC_DELAY,
+            // Once for the two arrows
+            sound: arrow === 0 ? SNAPSHOT_SOUND : null,
+            roll,
+        });
         if (left === null || left === 0) {
             return;
         }
@@ -45,7 +58,13 @@ const snapshot = async (attacker: Player, target: Actor): Promise<void> => {
 
 const powershot = async (attacker: Player, target: Actor): Promise<void> => {
     const roll = (plain: MeleeRoll): MeleeRoll => ({ ...plain, maxHit: specialMaxHit(attacker) });
-    await shoot(attacker, target, { animation: POWERSHOT_ANIMATION, launchGraphic: POWERSHOT_GRAPHIC, roll, guaranteed: true });
+    await shoot(attacker, target, {
+        animation: POWERSHOT_ANIMATION,
+        launchGraphic: POWERSHOT_GRAPHIC,
+        sound: POWERSHOT_SOUND,
+        roll,
+        guaranteed: true,
+    });
 };
 
 registerSpecialAttack('rs:magic_shortbow', snapshot);
