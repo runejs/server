@@ -37,6 +37,9 @@ const ArenaSound = { PLANKWALK: 2480, PLANK_BREAK: 2479, FALL_LAND: 2455, HANDHO
 const ROPESWING_REACH = 10;
 /** The hand holds' middle pieces, which say which way a run of them goes. */
 const HANDHOLDS_MIDDLE = 3584;
+/** Jagex's Knowledge Base, article 1973, 2 November 2006: the only obstacle that asks for a level; the traps ask for theirs. */
+// UNVERIFIED (CW-66): the words, which are 2009scape's. A film or recording of someone below 20 at the hand holds would settle them
+const HANDHOLDS_LEVEL = 20;
 const BROKEN_PLANK = 3576;
 // UNVERIFIED (CW-9): how likely each obstacle is to fail (every keepsFooting below) is Lost City 377's, unsourced;
 // Lost City 289's chances differ (the rope swing 100/310 there, 225/285 here). OSRS has changed its own since, so only a
@@ -163,6 +166,10 @@ const pillarTops = ({ player, position }: ObjectInteractionAction) =>
 
 /** A wall's hand holds, seven across, the way the middle pieces run. */
 const handholds = ({ player, object, position }: ObjectInteractionAction) => {
+    if (player.skills.getLevel('agility') < HANDHOLDS_LEVEL) {
+        player.sendMessage(`You need an agility of at least ${HANDHOLDS_LEVEL} to get past this obstacle!`);
+        return;
+    }
     const middleAt = (dx: number, dy: number) =>
         activeWorld.findObjectAtLocation(player, HANDHOLDS_MIDDLE, step(player, dx, dy)).object !== null;
     let dx = 0;
