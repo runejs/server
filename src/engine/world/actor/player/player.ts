@@ -39,7 +39,6 @@ import { random } from '@engine/util/rng';
 import { daysSinceLastLogin } from '@engine/util/time';
 import { getVarbitMorphIndex, setVarbit } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
-import { isConversationBox } from '@engine/world/actor/dialogue';
 import type { Appearance, PlayerSettings } from '@engine/world/actor/player/player-data';
 import {
     defaultAppearance,
@@ -792,14 +791,8 @@ export class Player extends Actor {
         }
     }
 
-    /** Whether one of a conversation's boxes is open in the chatbox (not a level-up's). */
-    private conversationOpen(): boolean {
-        const chat = this.interfaceState.getWidget('chatbox');
-        return chat !== null && isConversationBox(chat.widgetId);
-    }
-
     /**
-     * Shows something once the player has no conversation or screen open: a quest's scroll, a level-up. In
+     * Shows something once the player has nothing open in the chat area and no screen: a quest's scroll, a level-up. In
      * the order asked, each waiting for a screen the one before it opened, as the game's queued scripts do. It is shown
      * in the same step as the check: the tick queue lets everything due on a tick go at once, so what came second would
      * otherwise find no screen open yet, and be hidden under the first. Not shown at all to a player who has left.
@@ -807,10 +800,11 @@ export class Player extends Actor {
      * `wait` is how many ticks it comes after it is asked for, and after the click that closes what was in its way (asked in
      * the player's own turn, a tick at least). None for a quest's scroll, which opens in the tick its conversation's last page
      * is clicked away (OSRS: cap1695 t2411, cap3333 t1260, and all 31 recorded). One for a level-up, which is never on the
-     * tick of its experience (34 at one tick, 93 at two), and comes a tick after a box is clicked away (cap1843 t7571).
+     * tick of its experience (34 at one tick, 93 at two), and comes a tick after a box is clicked away (cap1843 t7571): another
+     * level-up's too, which it never opens over (44 recorded, 36 of them one tick after; cap70 t3458, t3925).
      */
     public async showWhenFree(show: () => void, { wait }: { wait: 0 | 1 }): Promise<void> {
-        const busy = (): boolean => this.conversationOpen() || this.interfaceState.hasModalOpen();
+        const busy = (): boolean => this.interfaceState.widgetOpen('chatbox') || this.interfaceState.hasModalOpen();
         let ticks = turnClock.inProgress ? 1 : wait;
         try {
             for (;;) {

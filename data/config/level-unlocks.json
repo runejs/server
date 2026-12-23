@@ -1,124 +1,739 @@
 {
-    "___source": "What a level opens, told in a box after the level-up's own. Slayer: \"You can now kill ...!\" with the monster's picture. The OSRS wiki's Transcript:Slayer still has the line for 15 to 37, 42 to 52 and 57 (Jagex reworded the others); Lost City 377 has it for all but 22, 33, 42, 57, 58 and 90. UNVERIFIED (SL-9): 58 and 90, whose pictures the 435 cache has beside the others, and the capitals of 7, 10 and 60, which Lost City writes small. UNVERIFIED (SL-10): the words at 99 are OSRS's. A 2006 video of a level would settle one.",
-    "slayer": {
+    "___source": "What a level opens, told in a box after the level-up's own: Lost City 377's levelup_unlocks (May 2006), words, pictures and how each is drawn (`scale`, 250 for one picture and 200 for two unless given, and `y`, its place). Its line breaks were for 377's one box of four lines, and are left out. Each level is the one our own rules have. Its lists end in May 2006: what came later is in no entry.",
+    "___recorded": "OSRS's recordings have some 60 of these boxes (cap70, cap73, cap1704, cap1718). Their pictures are followed where they differ from Lost City's: the staff of the spells, where it has a battlestaff that looks the same, half an apple pie (Cooking 30) and the oily rod (Fishing 53). Their words are later: reworded in November 2006, and with what came after. UNVERIFIED (MF-82): Magic 61 and 74 and Mining 35 are only there. What they open was in the game by October 2006, but whether the boxes were is not known. A film from before November 2006 would settle them.",
+    "___film": "Word for word on film from before our cache: Attack 40 (I_h5Z42jCbU, 19 October 2006, at 3:14), Magic 80 (UFgMqvI4to8, 8 December 2005, at 1:29) and Cooking 80 (2FVPCE2GO40, 13 October 2006, at 1:25). Ranged 50 is the film's, which has no 'can' before 'wear' (OnW0ZwXLze4, 10 June 2006, at 7:02). Two that Lost City lacks are only on film: Magic 52 (8N-PCqbfNE8, 18 October 2006, at 8:31) and 94 (HfXOV7EqTRM, 8 December 2006, at 1:10). Films from late November 2006 on have other words for some ('green dragonhide chaps')",
+    "___runecrafting": "Two of Lost City's boxes are put right by the RuneScape wiki's page of 31 October 2006 (Runecrafting, rev 34710): 55 says 4 Air Runes there, where the game gave 6, and 95 adds 2 Law Runes, where law and death runes could not be made two at a time.",
+    "___ancient": "UNVERIFIED (MF-79): that Magic 52 and 94 come only to a player on the Ancient Magicks (`book`). In the film of 52 the player has that moment finished Desert Treasure, and in that of 94 they fight with an Ancient staff; OSRS's recordings have six other level-ups to 94, with the first jingle and no box. A film of either without the Ancient Magicks would settle it.",
+    "___unverified": "UNVERIFIED (MF-77): Magic 15, whose words Lost City calls a guess; and that Runecrafting's boxes for more runes, and for law and death runes, are shown: Lost City has their words but leaves them out of its list, and OSRS's recordings play the second jingle at them. A film from before November 2006 would settle them.",
+    "___slayer": "Slayer: \"You can now kill ...!\" with the monster's picture. The OSRS wiki's Transcript:Slayer still has the line for 15 to 37, 42 to 52 and 57 (Jagex reworded the others); Lost City 377 has it for all but 22, 33, 42, 57, 58 and 90. UNVERIFIED (SL-9): 58 and 90, whose pictures the 435 cache has beside the others, and the capitals of 7, 10 and 60, which Lost City writes small. UNVERIFIED (SL-10): the words at 99 are OSRS's. A 2006 video of a level would settle one.",
+    "attack": {
+        "5": { "item": "rs:steel_longsword", "text": "You can now wield <col=000080>Steel Weaponry!</col>" },
+        "10": { "item": "rs:black_longsword", "text": "You can now wield <col=000080>Black Weaponry!</col>" },
+        "20": { "item": "rs:mithril_longsword", "text": "You can now wield <col=000080>Mithril Weaponry!</col>" },
+        "30": { "item": "rs:adamant_longsword", "text": "You can now wield <col=000080>Adamant Weaponry!</col>" },
+        "40": { "item": "rs:rune_longsword", "text": "You can now wield <col=000080>Rune Weaponry!</col>" },
+        "60": { "item": "rs:dragon_longsword", "text": "Members can now wield <col=000080>Dragon Weaponry!</col>" }
+    },
+    "defence": {
+        "5": { "item": "rs:steel_platebody", "text": "You can now wear <col=000080>Steel Armour!</col>" },
+        "10": { "item": "rs:black_platebody", "text": "You can now wear <col=000080>Black Armour!</col>" },
+        "20": { "item": "rs:mithril_platebody", "text": "You can now wear <col=000080>Mithril Armour!</col>" },
+        "30": { "item": "rs:adamant_platebody", "text": "You can now wear <col=000080>Adamant Armour!</col>" },
+        "40": { "item": "rs:rune_platebody", "text": "You can now wear <col=000080>Rune Armour!</col>" },
+        "60": { "item": "rs:dragon_med_helm", "y": 32, "text": "Members can now wear <col=000080>Dragon Armour!</col>" }
+    },
+    "ranged": {
         "5": {
-            "item": "rs:crawling_hand",
-            "text": "You can now kill <col=000080>Crawling Hands</col>!"
+            "item": "rs:oak_shortbow",
+            "second": "rs:steel_knife",
+            "text": "You can now wield <col=000080>Oak Bows</col> and members can wield <col=000080>Steel Throwing Weapons</col>."
         },
-        "7": {
-            "item": "rs:swamp_cave_bug",
-            "text": "You can now kill <col=000080>Cave Bugs</col>!"
-        },
-        "10": {
-            "item": "rs:cave_crawler",
-            "text": "You can now kill <col=000080>Cave Crawlers</col>!"
-        },
-        "15": {
-            "item": "rs:banshee",
-            "text": "You can now kill <col=000080>Banshees</col>!"
-        },
-        "17": {
-            "item": "rs:swamp_cave_slime",
-            "text": "You can now kill <col=000080>Cave Slimes</col>!"
-        },
+        "10": { "item": "rs:black_knife", "text": "Members can now wield <col=000080>Black Throwing Weapons</col>." },
         "20": {
-            "item": "rs:rockslug",
-            "text": "You can now kill <col=000080>Rockslugs</col>!"
-        },
-        "22": {
-            "item": "rs:desert_lizard",
-            "text": "You can now kill <col=000080>Desert Lizards</col>!"
-        },
-        "25": {
-            "item": "rs:cockatrice",
-            "text": "You can now kill <col=000080>Cockatrice</col>!"
+            "item": "rs:willow_shortbow",
+            "second": "rs:mithril_knife",
+            "text": "You can now wield <col=000080>Willow Bows</col> and wear <col=000080>Studded Armour</col> and <col=000080>Coifs</col>, and members can now wield <col=000080>Mithril Throwing Weapons</col>."
         },
         "30": {
-            "item": "rs:pyrefiend",
-            "text": "You can now kill <col=000080>Pyrefiends</col>!"
-        },
-        "32": {
-            "item": "rs:mogre",
-            "text": "You can now kill <col=000080>Mogres</col>!"
-        },
-        "33": {
-            "item": "rs:swarm",
-            "text": "You can now kill <col=000080>Harpie Bug Swarms</col>!"
-        },
-        "35": {
-            "item": "rs:swamp_wallbeast",
-            "text": "You can now kill <col=000080>Wall Beasts</col>!"
-        },
-        "37": {
-            "item": "rs:killerwatt",
-            "text": "You can now kill <col=000080>Killerwatts</col>!"
+            "item": "rs:maple_shortbow",
+            "second": "rs:adamant_knife",
+            "text": "You can now wield <col=000080>Maple Bows</col> and members can wield <col=000080>Adamant Throwing Weapons</col>."
         },
         "40": {
-            "item": "rs:basilisk",
-            "text": "You can now kill <col=000080>Basilisks</col>!"
-        },
-        "42": {
-            "item": "rs:fever_spider",
-            "text": "You can now kill <col=000080>Fever Spiders</col>!"
-        },
-        "45": {
-            "item": "rs:infernal_mage",
-            "text": "You can now kill <col=000080>Infernal Mages</col>!"
+            "item": "rs:yew_shortbow",
+            "second": "rs:green_d_hide_body",
+            "text": "You can now wear <col=000080>Green Dragonhide armour</col>. Members can wield <col=000080>Yew Bows</col> & <col=000080>Rune Throwing Weapons</col> and wear <col=000080>ranger boots</col> and the <col=000080>Robin Hood hat</col>."
         },
         "50": {
-            "item": "rs:bloodveld",
-            "text": "You can now kill <col=000080>Bloodvelds</col>!"
+            "item": "rs:magic_shortbow",
+            "second": "rs:blue_d_hide_body",
+            "text": "Members can now wield <col=000080>Magic Bows</col> and wear <col=000080>Blue Dragonhide armour</col>."
         },
-        "52": {
-            "item": "rs:jelly",
-            "text": "You can now kill <col=000080>Jellies</col>!"
+        "60": { "item": "rs:red_d_hide_body", "y": 16, "text": "Members can now wear <col=000080>Red Dragonhide armour</col>." },
+        "70": { "item": "rs:black_d_hide_body", "text": "Members can now wear <col=000080>Black Dragonhide armour</col>." }
+    },
+    "prayer": {
+        "4": { "text": "You can now use the Prayer <col=000080>Burst of Strength!</col>" },
+        "7": { "text": "You can now use the Prayer <col=000080>Clarity of Thought!</col>" },
+        "10": { "text": "You can now use the Prayer <col=000080>Rock Skin!</col>" },
+        "13": { "text": "You can now use the Prayer <col=000080>Superhuman Strength!</col>" },
+        "16": { "text": "You can now use the Prayer <col=000080>Improved Reflexes!</col>" },
+        "19": { "text": "You can now use the Prayer <col=000080>Rapid Restore!</col>" },
+        "22": { "text": "You can now use the Prayer <col=000080>Rapid Heal!</col>" },
+        "25": { "text": "You can now use the Prayer <col=000080>Protect Items!</col>" },
+        "28": { "text": "You can now use the Prayer <col=000080>Steel Skin!</col>" },
+        "31": {
+            "text": "You can now use the Prayer <col=000080>Ultimate Strength</col> and you can enter the <col=000080>Monastery</col>"
+        },
+        "34": { "text": "You can now use the Prayer <col=000080>Incredible Reflexes!</col>" },
+        "37": { "text": "You can now use the Prayer <col=000080>Protect From Magic!</col>" },
+        "40": { "text": "You can now use the Prayer <col=000080>Protect From Missiles!</col>" },
+        "43": { "text": "You can now use the Prayer <col=000080>Protect From Melee!</col>" },
+        "46": { "text": "You can now use the Prayer <col=000080>Retribution!</col>" },
+        "49": { "text": "You can now use the Prayer <col=000080>Redemption!</col>" },
+        "52": { "text": "You can now use the Prayer <col=000080>Smite!</col>" }
+    },
+    "magic": {
+        "3": { "item": "rs:staff", "text": "You can now cast <col=000080>Confuse</col>!" },
+        "5": { "item": "rs:staff", "text": "You can now cast <col=000080>Water Strike</col>!" },
+        "7": { "item": "rs:staff", "text": "You can now enchant <col=000080>Sapphire Jewellery</col>!" },
+        "9": { "item": "rs:staff", "text": "You can now cast <col=000080>Earth Strike</col>!" },
+        "11": { "item": "rs:staff", "text": "You can now cast <col=000080>Weaken</col>!" },
+        "13": { "item": "rs:staff", "text": "You can now cast <col=000080>Fire Strike</col>!" },
+        "15": { "item": "rs:staff", "text": "You can now cast <col=000080>Bones to Bananas</col>!" },
+        "17": { "item": "rs:staff", "text": "You can now cast <col=000080>Wind Bolt</col>!" },
+        "19": { "item": "rs:staff", "text": "You can now cast <col=000080>Curse</col>!" },
+        "20": { "item": "rs:staff", "text": "You can now cast <col=000080>Bind</col>!" },
+        "21": { "item": "rs:staff", "text": "You can now cast <col=000080>Low Level Alchemy</col>!" },
+        "23": { "item": "rs:staff", "text": "You can now cast <col=000080>Water Bolt</col>!" },
+        "25": { "item": "rs:staff", "text": "You can now <col=000080>Teleport to Varrock</col>!" },
+        "27": { "item": "rs:staff", "text": "You can now enchant <col=000080>Emerald Jewellery</col>!" },
+        "29": { "item": "rs:staff", "text": "You can now cast <col=000080>Earth Bolt</col>!" },
+        "31": { "item": "rs:staff", "text": "You can now <col=000080>Teleport to Lumbridge</col>!" },
+        "33": { "item": "rs:staff", "text": "You can now cast <col=000080>Telekinetic Grab</col>!" },
+        "35": { "item": "rs:staff", "text": "You can now cast <col=000080>Fire Bolt</col>!" },
+        "37": { "item": "rs:staff", "text": "You can now <col=000080>Teleport to Falador</col>!" },
+        "39": { "item": "rs:staff", "text": "You can now cast <col=000080>Crumble Undead</col>!" },
+        "41": { "item": "rs:staff", "text": "You can now cast <col=000080>Wind Blast</col>!" },
+        "43": { "item": "rs:staff", "text": "You can now cast <col=000080>Superheat Item</col>!" },
+        "45": { "item": "rs:staff", "text": "Members can now <col=000080>Teleport to Camelot</col>!" },
+        "47": { "item": "rs:staff", "text": "You can now cast <col=000080>Water Blast</col>!" },
+        "49": { "item": "rs:staff", "text": "You can now enchant <col=000080>Ruby Jewellery</col>!" },
+        "50": { "item": "rs:staff", "text": "Members can now cast <col=000080>Snare</col>!" },
+        "51": { "item": "rs:staff", "text": "Members can now <col=000080>Teleport to Ardougne</col>!" },
+        "52": { "book": "ancient", "item": "rs:ancient_staff", "text": "Members can now cast <col=000080>Shadow Rush</col>!" },
+        "53": { "item": "rs:staff", "text": "You can now cast <col=000080>Earth Blast</col>!" },
+        "55": { "item": "rs:staff", "text": "You can now cast <col=000080>High Level Alchemy</col>!" },
+        "56": { "item": "rs:staff", "text": "Members can now <col=000080>Charge Water Orbs</col>!" },
+        "57": { "item": "rs:staff", "text": "You can now enchant <col=000080>Diamond Jewellery</col>!" },
+        "58": { "item": "rs:staff", "text": "Members can now <col=000080>Teleport to the Watchtower</col>!" },
+        "59": { "item": "rs:staff", "text": "You can now cast <col=000080>Fire Blast</col>!" },
+        "60": { "item": "rs:staff", "text": "Members can now <col=000080>Charge Earth Orbs</col>!" },
+        "61": { "item": "rs:staff", "text": "Members can now <col=000080>Teleport to Trollheim</col>!" },
+        "62": { "item": "rs:staff", "text": "Members can now cast <col=000080>Wind Wave</col>!" },
+        "63": { "item": "rs:staff", "text": "Members can now <col=000080>Charge Fire Orbs</col>!" },
+        "65": { "item": "rs:staff", "text": "Members can now cast <col=000080>Water Wave</col>!" },
+        "66": {
+            "item": "rs:staff",
+            "text": "Members can now cast <col=000080>Vulnerability and Charge Air Orbs! Members can also enter the Wizards' Guild!</col>"
+        },
+        "68": { "item": "rs:staff", "text": "Members can now enchant <col=000080>Dragonstone Jewellery</col>!" },
+        "70": { "item": "rs:staff", "text": "Members can now cast <col=000080>Earth Wave</col>!" },
+        "73": { "item": "rs:staff", "text": "Members can now cast <col=000080>Enfeeble</col>!" },
+        "74": { "item": "rs:staff", "text": "Members can now cast <col=000080>Teleother Lumbridge</col>!" },
+        "75": { "item": "rs:staff", "text": "Members can now cast <col=000080>Fire Wave</col>!" },
+        "79": { "item": "rs:staff", "text": "Members can now cast <col=000080>Entangle</col>!" },
+        "80": { "item": "rs:staff", "text": "Members can now cast <col=000080>Stun</col>!" },
+        "94": { "book": "ancient", "item": "rs:ancient_staff", "text": "Members can now cast <col=000080>Ice Barrage</col>!" }
+    },
+    "cooking": {
+        "5": { "item": "rs:herring", "text": "You can now cook <col=000080>Herring</col>." },
+        "10": {
+            "item": "rs:mackerel",
+            "second": "rs:redberry_pie:0",
+            "text": "You can now cook <col=000080>Redberry Pies</col>. Members can cook <col=000080>Mackerel</col>."
+        },
+        "15": { "item": "rs:trout", "text": "You can now cook <col=000080>Trout</col>." },
+        "18": { "item": "rs:cod", "text": "Members can now cook <col=000080>Cod</col>." },
+        "20": {
+            "item": "rs:pike",
+            "second": "rs:meat_pie:0",
+            "text": "You can now cook <col=000080>Meat Pies</col> and <col=000080>Pike</col>."
+        },
+        "25": {
+            "item": "rs:salmon",
+            "second": "rs:stew",
+            "text": "You can now cook <col=000080>Stews</col> and <col=000080>Salmon</col>."
+        },
+        "30": {
+            "item": "rs:tuna",
+            "second": "rs:apple_pie:1",
+            "text": "You can now cook <col=000080>Apple Pies</col> and <col=000080>Tuna</col>."
+        },
+        "32": { "item": "rs:chef_s_hat", "text": "You are now qualified to enter the prestigious <col=000080>Chefs' Guild</col>." },
+        "35": {
+            "item": "rs:plain_pizza:0",
+            "second": "rs:wine",
+            "text": "You can now cook <col=000080>Pizzas</col> and <col=000080>Wine</col>."
+        },
+        "40": {
+            "item": "rs:lobster",
+            "second": "rs:cake:0",
+            "text": "You can now cook <col=000080>Cakes</col> and <col=000080>Lobsters</col>."
+        },
+        "43": { "item": "rs:bass", "text": "Members can now cook <col=000080>Bass</col>." },
+        "45": {
+            "item": "rs:swordfish",
+            "second": "rs:meat_pizza:0",
+            "text": "You can now cook <col=000080>Meat Pizzas</col> and <col=000080>Swordfish</col>."
+        },
+        "50": { "item": "rs:chocolate_cake:0", "y": 16, "text": "You can now cook <col=000080>Chocolate Cakes</col>." },
+        "53": { "item": "rs:lava_eel", "text": "Members can now cook <col=000080>Lava Eel</col>." },
+        "55": { "item": "rs:anchovy_pizza:0", "text": "You can now cook <col=000080>Anchovy Pizza</col>." },
+        "58": { "item": "rs:pitta_bread", "text": "Members can now cook <col=000080>Pitta Bread</col>." },
+        "60": { "item": "rs:curry", "y": 16, "text": "Members can now cook <col=000080>Curry</col>." },
+        "65": { "item": "rs:pineapple_pizza:0", "text": "Members can now cook <col=000080>Pineapple Pizza</col>." },
+        "80": { "item": "rs:raw_shark", "text": "Members can now cook <col=000080>Shark</col>." },
+        "82": { "item": "rs:raw_sea_turtle", "text": "Members can now cook <col=000080>Sea Turtle</col>." },
+        "91": { "item": "rs:raw_manta_ray", "text": "Members can now cook <col=000080>Manta Rays</col>." }
+    },
+    "woodcutting": {
+        "15": { "item": "rs:oak_logs", "scale": 180, "y": 10, "text": "You can now cut down <col=000080>Oak Trees.</col>" },
+        "30": { "item": "rs:willow_logs", "scale": 180, "y": 10, "text": "You can now cut down <col=000080>Willow Trees.</col>" },
+        "45": { "item": "rs:maple_logs", "scale": 180, "y": 10, "text": "You can now cut down <col=000080>Maple Trees.</col>" },
+        "60": { "item": "rs:yew_logs", "scale": 180, "y": 10, "text": "You can now cut down <col=000080>Yew Trees.</col>" },
+        "75": { "item": "rs:magic_logs", "scale": 180, "y": 10, "text": "Members can now cut down <col=000080>Magic Trees.</col>" }
+    },
+    "fletching": {
+        "5": { "item": "rs:shortbow", "text": "You can now make <col=000080>Shortbows.</col>" },
+        "10": { "item": "rs:longbow", "text": "You can now make <col=000080>Longbows.</col>" },
+        "15": { "item": "rs:iron_arrow:stack_5", "text": "You can now make <col=000080>Iron Arrows.</col>" },
+        "20": { "item": "rs:oak_shortbow", "text": "You can now make <col=000080>Oak Shortbows.</col>" },
+        "25": { "item": "rs:oak_longbow", "text": "You can now make <col=000080>Oak Longbows.</col>" },
+        "30": { "item": "rs:steel_arrow:stack_5", "text": "You can now make <col=000080>Steel Arrows.</col>" },
+        "35": { "item": "rs:willow_shortbow", "text": "You can now make <col=000080>Willow Shortbows.</col>" },
+        "40": { "item": "rs:willow_longbow", "text": "You can now make <col=000080>Willow Longbows.</col>" },
+        "45": { "item": "rs:mithril_arrow:stack_5", "text": "You can now make <col=000080>Mithril Arrows.</col>" },
+        "50": { "item": "rs:maple_shortbow", "text": "You can now make <col=000080>Maple Shortbows.</col>" },
+        "55": { "item": "rs:maple_longbow", "text": "You can now make <col=000080>Maple Longbows.</col>" },
+        "60": { "item": "rs:adamant_arrow:stack_5", "text": "You can now make <col=000080>Adamant Arrows.</col>" },
+        "65": { "item": "rs:yew_shortbow", "text": "You can now make <col=000080>Yew Shortbows.</col>" },
+        "70": { "item": "rs:yew_longbow", "text": "You can now make <col=000080>Yew Longbows.</col>" },
+        "75": { "item": "rs:rune_arrow:stack_5", "text": "You can now make <col=000080>Rune Arrows.</col>" },
+        "80": { "item": "rs:magic_shortbow", "text": "You can now make <col=000080>Magic Shortbows.</col>" },
+        "85": { "item": "rs:magic_longbow", "text": "You can now make <col=000080>Magic Longbows.</col>" }
+    },
+    "fishing": {
+        "5": { "item": "rs:raw_sardine", "text": "You can now try fishing for <col=000080>Sardines.</col>" },
+        "10": { "item": "rs:raw_herring", "text": "You can now try fishing for <col=000080>Herring.</col>" },
+        "15": {
+            "item": "rs:raw_anchovies",
+            "second": "rs:small_fishing_net",
+            "text": "You can now try to net <col=000080>Anchovies.</col>"
+        },
+        "16": {
+            "item": "rs:raw_mackerel",
+            "second": "rs:casket",
+            "text": "You can now try fishing for <col=000080>Mackerel</col>, <col=000080>Oysters</col> and <col=000080>Caskets</col> with a large net."
+        },
+        "20": {
+            "item": "rs:raw_trout",
+            "second": "rs:fly_fishing_rod",
+            "text": "You can now try fly fishing for <col=000080>Trout.</col>"
+        },
+        "23": {
+            "item": "rs:raw_cod",
+            "second": "rs:small_fishing_net",
+            "text": "Members can now try fishing for <col=000080>Cod with a large net.</col>"
+        },
+        "25": { "item": "rs:raw_pike", "second": "rs:fishing_rod", "text": "You can now try fishing for <col=000080>Pike.</col>" },
+        "30": {
+            "item": "rs:raw_salmon",
+            "second": "rs:fly_fishing_rod",
+            "text": "You can now try fly fishing for <col=000080>Salmon.</col>"
+        },
+        "35": { "item": "rs:raw_tuna", "second": "rs:harpoon", "text": "You can now try harpooning <col=000080>Tuna.</col>" },
+        "40": { "item": "rs:raw_lobster", "second": "rs:lobster_pot", "text": "You can now try to catch <col=000080>Lobsters.</col>" },
+        "46": {
+            "item": "rs:raw_bass",
+            "second": "rs:big_fishing_net",
+            "text": "Members can now try fishing for <col=000080>Sea Bass with a large net.</col>"
+        },
+        "50": { "item": "rs:raw_swordfish", "second": "rs:harpoon", "text": "You can now try harpooning <col=000080>Swordfish.</col>" },
+        "53": {
+            "item": "rs:raw_lava_eel",
+            "second": "rs:oily_fishing_rod",
+            "text": "Members can now try catching <col=000080>Lava Eels.</col>"
+        },
+        "68": { "text": "Members are now qualified to enter the <col=000080>Fishing Guild.</col>" },
+        "76": { "item": "rs:raw_shark", "second": "rs:harpoon", "text": "Members can now try harpooning <col=000080>Sharks.</col>" },
+        "79": {
+            "item": "rs:raw_sea_turtle",
+            "second": "rs:bucket",
+            "text": "Members can now catch <col=000080>Sea Turtles on the Trawler.</col>"
+        },
+        "81": {
+            "item": "rs:raw_manta_ray",
+            "second": "rs:bucket",
+            "text": "Members can now catch <col=000080>Manta Rays on the Trawler.</col>"
+        }
+    },
+    "firemaking": {
+        "15": { "item": "rs:oak_logs", "scale": 180, "y": 10, "text": "You can now burn <col=000080>Oak Logs.</col>" },
+        "30": { "item": "rs:willow_logs", "scale": 180, "y": 10, "text": "You can now burn <col=000080>Willow Logs.</col>" },
+        "45": { "item": "rs:maple_logs", "scale": 180, "y": 10, "text": "You can now burn <col=000080>Maple Logs.</col>" },
+        "60": { "item": "rs:yew_logs", "scale": 180, "y": 10, "text": "You can now burn <col=000080>Yew Logs.</col>" },
+        "75": { "item": "rs:magic_logs", "scale": 180, "y": 10, "text": "Members can now burn <col=000080>Magic Logs.</col>" }
+    },
+    "crafting": {
+        "5": { "item": "rs:gold_ring", "text": "You can now craft <col=000080>Gold Rings</col>." },
+        "6": { "item": "rs:gold_necklace", "scale": 180, "y": -16, "text": "You can now craft <col=000080>Gold Necklaces</col>." },
+        "7": {
+            "item": "rs:leather_boots",
+            "second": "rs:pie_dish",
+            "text": "You can now craft <col=000080>Boots</col> and <col=000080>Pie Dishes</col>."
+        },
+        "8": {
+            "item": "rs:gold_amulet:1692",
+            "second": "rs:bowl",
+            "scale": 180,
+            "y": -16,
+            "text": "You can now craft <col=000080>Bowls</col> and <col=000080>Gold Amulets</col>."
+        },
+        "9": { "item": "rs:leather_cowl", "y": 32, "text": "You can now craft <col=000080>Leather Cowls</col>." },
+        "10": { "item": "rs:bow_string", "text": "Members can now craft <col=000080>Bow Strings</col>." },
+        "11": { "item": "rs:leather_vambraces", "text": "You can now craft <col=000080>Leather Vambraces</col>." },
+        "13": { "item": "rs:jade", "y": 16, "text": "Members can now cut <col=000080>Jade</col>." },
+        "14": { "item": "rs:leather_body", "text": "You can now make <col=000080>Leather Armour</col>." },
+        "16": {
+            "item": "rs:holy_symbol",
+            "second": "rs:red_topaz",
+            "text": "You can now craft <col=000080>Holy Symbols of Saradomin</col> and members can cut <col=000080>Red Topaz</col>."
+        },
+        "18": { "item": "rs:leather_chaps", "text": "You can now craft <col=000080>Leather Chaps</col>." },
+        "20": {
+            "item": "rs:sapphire",
+            "second": "rs:sapphire_ring",
+            "text": "You can now cut <col=000080>Sapphires</col> and craft <col=000080>Sapphire Rings</col>."
+        },
+        "22": { "item": "rs:sapphire_necklace", "scale": 180, "y": -16, "text": "You can now craft <col=000080>Sapphire Necklaces</col>." },
+        "24": {
+            "item": "rs:sapphire_amulet:1694",
+            "scale": 180,
+            "y": -16,
+            "text": "You can now craft <col=000080>Sapphire Amulets</col>."
+        },
+        "27": {
+            "item": "rs:emerald",
+            "second": "rs:emerald_ring",
+            "text": "You can now cut <col=000080>Emeralds</col> and craft <col=000080>Emerald Rings</col>."
+        },
+        "28": { "item": "rs:hardleather_body", "text": "You can now craft <col=000080>Hard Leather Armour</col>." },
+        "29": { "item": "rs:emerald_necklace", "scale": 180, "y": -16, "text": "You can now craft <col=000080>Emerald Necklaces</col>." },
+        "31": { "item": "rs:emerald_amulet:1696", "scale": 180, "y": -16, "text": "You can now craft <col=000080>Emerald Amulets</col>." },
+        "33": { "item": "rs:vial", "y": 32, "text": "Members can now craft <col=000080>Vials</col>." },
+        "34": {
+            "item": "rs:ruby",
+            "second": "rs:ruby_ring",
+            "text": "You can now cut <col=000080>Rubies</col> and craft <col=000080>Ruby Rings</col>."
+        },
+        "38": { "item": "rs:coif", "y": 32, "text": "Members can now craft <col=000080>Leather Coifs</col>." },
+        "40": { "item": "rs:chisel", "second": "rs:hammer", "text": "You can now enter the <col=000080>Crafting Guild.</col>" },
+        "41": { "item": "rs:studded_body", "text": "Members can now craft <col=000080>Studded Leather Body Armour</col>." },
+        "43": {
+            "item": "rs:diamond",
+            "second": "rs:diamond_ring",
+            "text": "You can now cut <col=000080>Diamonds</col> and craft <col=000080>Diamond Rings</col>."
+        },
+        "44": { "item": "rs:studded_chaps", "text": "Members can now craft <col=000080>Studded Leather Chaps</col>." },
+        "46": { "item": "rs:unpowered_orb", "text": "Members can now craft <col=000080>Orbs</col>." },
+        "50": { "item": "rs:ruby_amulet:1698", "scale": 180, "y": -16, "text": "You can now craft <col=000080>Ruby Amulets</col>." },
+        "54": { "item": "rs:water_battlestaff", "text": "Members can now craft <col=000080>Water Battlestaffs</col>." },
+        "55": {
+            "item": "rs:dragonstone",
+            "second": "rs:dragonstone_ring",
+            "text": "Members can now cut <col=000080>Dragonstones</col> and craft <col=000080>Dragonstone Rings.</col>"
+        },
+        "56": { "item": "rs:diamond_necklace", "scale": 180, "y": -16, "text": "You can now craft <col=000080>Diamond Necklaces</col>." },
+        "57": { "item": "rs:green_d_hide_vamb", "text": "Members can now craft <col=000080>Green Dragonhide Vambraces</col>." },
+        "58": { "item": "rs:earth_battlestaff", "text": "Members can now craft <col=000080>Earth Battlestaffs</col>." },
+        "60": { "item": "rs:green_d_hide_chaps", "text": "Members can now craft <col=000080>Green Dragonhide Chaps</col>." },
+        "62": { "item": "rs:fire_battlestaff", "text": "Members can now craft <col=000080>Fire Battlestaffs</col>." },
+        "63": { "item": "rs:green_d_hide_body", "y": 16, "text": "Members can now craft <col=000080>Green Dragonhide Armour</col>." },
+        "66": {
+            "item": "rs:air_battlestaff",
+            "second": "rs:blue_d_hide_vamb",
+            "text": "Members can now craft <col=000080>Air Battlestaffs. and Blue Dragonhide Vambraces.</col>"
+        },
+        "68": { "item": "rs:blue_d_hide_chaps", "text": "Members can now craft <col=000080>Blue Dragonhide Chaps</col>." },
+        "70": { "item": "rs:diamond_amulet:1700", "scale": 180, "y": -16, "text": "You can now craft <col=000080>Diamond Amulets</col>." },
+        "71": { "item": "rs:blue_d_hide_body", "y": 16, "text": "Members can now craft <col=000080>Blue Dragonhide Armour</col>." },
+        "72": {
+            "item": "rs:dragon_necklace",
+            "scale": 180,
+            "y": -16,
+            "text": "Members can now craft <col=000080>Dragonstone Necklaces</col>."
+        },
+        "73": { "item": "rs:red_d_hide_vamb", "text": "Members can now craft <col=000080>Red Dragonhide Vambraces</col>." },
+        "75": { "item": "rs:red_d_hide_chaps", "text": "Members can now craft <col=000080>Red Dragonhide Chaps</col>." },
+        "77": { "item": "rs:red_d_hide_body", "y": 16, "text": "Members can now craft <col=000080>Red Dragonhide Armour</col>." },
+        "79": { "item": "rs:black_d_hide_vamb", "text": "Members can now craft <col=000080>Black Dragonhide Vambraces</col>." },
+        "80": {
+            "item": "rs:dragonstone_ammy:1702",
+            "scale": 180,
+            "y": -16,
+            "text": "Members can now craft <col=000080>Dragonstone Amulets</col>."
+        },
+        "82": { "item": "rs:black_d_hide_chaps", "text": "Members can now craft <col=000080>Black Dragonhide Chaps</col>." },
+        "84": { "item": "rs:black_d_hide_body", "y": 16, "text": "Members can now craft <col=000080>Black Dragonhide Armour</col>." }
+    },
+    "smithing": {
+        "2": { "item": "rs:bronze_mace", "y": 16, "text": "You can now make <col=000080>Bronze Maces.</col>" },
+        "3": { "item": "rs:bronze_med_helm", "y": 32, "text": "You can now make <col=000080>Bronze Medium Helms.</col>" },
+        "4": {
+            "item": "rs:bronze_sword",
+            "second": "rs:bronze_dart_tip",
+            "text": "You can now make <col=000080>Bronze Short Swords</col> and members can make <col=000080>Bronze Dart Tips</col> and <col=000080>Bronze Wire.</col>"
+        },
+        "5": {
+            "item": "rs:bronze_scimitar",
+            "second": "rs:bronze_arrowtips",
+            "text": "You can now make <col=000080>Bronze Scimitars</col> and members can make <col=000080>Bronze Arrow Heads.</col>"
+        },
+        "6": { "item": "rs:bronze_longsword", "text": "You can now make <col=000080>Bronze Long Swords.</col>" },
+        "7": {
+            "item": "rs:bronze_full_helm",
+            "second": "rs:bronze_knife",
+            "text": "You can now make <col=000080>Bronze Full Helms</col> and members can make <col=000080>Bronze Throwing Knives.</col>"
+        },
+        "8": { "item": "rs:bronze_sq_shield", "text": "You can now make <col=000080>Bronze Square Shields.</col>" },
+        "9": { "item": "rs:bronze_warhammer", "text": "You can now make <col=000080>Bronze Warhammers.</col>" },
+        "10": { "item": "rs:bronze_battleaxe", "text": "You can now make <col=000080>Bronze Battle Axes.</col>" },
+        "11": { "item": "rs:bronze_chainbody", "text": "You can now make <col=000080>Bronze Chainmail Bodies.</col>" },
+        "12": { "item": "rs:bronze_kiteshield", "text": "You can now make <col=000080>Bronze Kite Shields.</col>" },
+        "14": { "item": "rs:bronze_2h_sword", "text": "You can now make <col=000080>Bronze Two Handed Swords.</col>" },
+        "15": { "item": "rs:iron_dagger", "text": "You can now make <col=000080>Iron Daggers.</col>" },
+        "16": {
+            "item": "rs:bronze_platelegs",
+            "second": "rs:iron_axe",
+            "text": "You can now make <col=000080>Bronze Plate Legs</col>, <col=000080>Bronze Plate Skirts</col> and <col=000080>Iron Axes.</col>"
+        },
+        "17": { "item": "rs:iron_mace", "y": 16, "text": "You can now make <col=000080>Iron Maces.</col>" },
+        "18": {
+            "item": "rs:bronze_platebody",
+            "second": "rs:iron_med_helm",
+            "text": "You can now make <col=000080>Bronze Plate Bodies and Iron Medium Helms.</col>"
+        },
+        "19": {
+            "item": "rs:iron_sword",
+            "second": "rs:iron_dart_tip",
+            "text": "You can now make <col=000080>Iron Short Swords</col> and members can make <col=000080>Iron Dart Tips.</col>"
+        },
+        "20": {
+            "item": "rs:silver_ore",
+            "second": "rs:iron_scimitar",
+            "text": "You can now smelt <col=000080>Silver Ore</col> and make <col=000080>Iron Scimitars</col> and members can make <col=000080>Iron Arrow Heads.</col>"
+        },
+        "21": { "item": "rs:iron_longsword", "text": "You can now make <col=000080>Iron Long Swords.</col>" },
+        "22": {
+            "item": "rs:iron_full_helm",
+            "second": "rs:iron_knife",
+            "text": "You can now make <col=000080>Iron Full Helms</col> and members can make <col=000080>Iron Throwing Knives.</col>"
+        },
+        "23": { "item": "rs:iron_sq_shield", "text": "You can now make <col=000080>Iron Square Shields.</col>" },
+        "24": { "item": "rs:iron_warhammer", "text": "You can now make <col=000080>Iron Warhammers.</col>" },
+        "25": { "item": "rs:iron_battleaxe", "text": "You can now make <col=000080>Iron Battleaxes.</col>" },
+        "26": { "item": "rs:iron_chainbody", "text": "You can now make <col=000080>Iron Chainmail Bodies.</col>" },
+        "27": { "item": "rs:iron_kiteshield", "text": "You can now make <col=000080>Iron Kite Shields.</col>" },
+        "29": { "item": "rs:iron_2h_sword", "text": "You can now make <col=000080>Iron Two Handed Swords.</col>" },
+        "30": { "item": "rs:steel_dagger", "text": "You can now make <col=000080>Steel Daggers.</col>" },
+        "31": {
+            "item": "rs:iron_platelegs",
+            "second": "rs:steel_axe",
+            "text": "You can now make <col=000080>Iron Plate Legs</col>, <col=000080>Iron Plate Skirts</col> and <col=000080>Steel Axes.</col>"
+        },
+        "32": { "item": "rs:steel_mace", "y": 16, "text": "You can now make <col=000080>Steel Maces.</col>" },
+        "33": {
+            "item": "rs:iron_platebody",
+            "second": "rs:steel_med_helm",
+            "text": "You can now make <col=000080>Iron Plate Bodies and Steel Medium Helms.</col>"
+        },
+        "34": {
+            "item": "rs:steel_sword",
+            "second": "rs:steel_dart_tip",
+            "text": "You can now make <col=000080>Steel Short Swords</col> and members can make <col=000080>Steel Dart Tips.</col>"
+        },
+        "35": {
+            "item": "rs:steel_scimitar",
+            "second": "rs:steel_arrowtips",
+            "text": "You can now make <col=000080>Steel Scimitars and members can make Steel Arrow Heads.</col>"
+        },
+        "36": {
+            "item": "rs:steel_longsword",
+            "second": "rs:steel_studs",
+            "text": "You can now make <col=000080>Steel Long Swords</col>. Members can make <col=000080>Steel Studs.</col>"
+        },
+        "37": {
+            "item": "rs:steel_full_helm",
+            "second": "rs:steel_knife",
+            "text": "You can now make <col=000080>Steel Full Helms</col> and members can make <col=000080>Steel Throwing Knives.</col>"
+        },
+        "38": { "item": "rs:steel_sq_shield", "text": "You can now make <col=000080>Steel Square Shields.</col>" },
+        "39": { "item": "rs:steel_warhammer", "text": "You can now make <col=000080>Steel Warhammers.</col>" },
+        "40": {
+            "item": "rs:gold_ore",
+            "second": "rs:steel_battleaxe",
+            "text": "You can now smelt <col=000080>Gold Ore</col> and make <col=000080>Steel Battleaxes.</col>"
+        },
+        "41": { "item": "rs:steel_chainbody", "text": "You can now make <col=000080>Steel Chainmail Bodies.</col>" },
+        "42": { "item": "rs:steel_kiteshield", "text": "You can now make <col=000080>Steel Kite Shields.</col>" },
+        "44": { "item": "rs:steel_2h_sword", "text": "You can now make <col=000080>Steel Two Handed Swords.</col>" },
+        "46": {
+            "item": "rs:steel_platelegs",
+            "second": "rs:steel_plateskirt",
+            "text": "You can now make <col=000080>Steel Plate Legs</col> and <col=000080>Steel Plate Skirts.</col>"
+        },
+        "48": { "item": "rs:steel_platebody", "text": "You can now make <col=000080>Steel Plate Bodies.</col>" },
+        "50": { "item": "rs:mithril_dagger", "text": "You can now make <col=000080>Mithril Daggers.</col>" },
+        "51": { "item": "rs:mithril_axe", "text": "You can now make <col=000080>Mithril Axes.</col>" },
+        "52": { "item": "rs:mithril_mace", "y": 16, "text": "You can now make <col=000080>Mithril Maces.</col>" },
+        "53": { "item": "rs:mithril_med_helm", "y": 16, "text": "You can now make <col=000080>Mithril Medium Helms.</col>" },
+        "54": {
+            "item": "rs:mithril_sword",
+            "second": "rs:mithril_dart",
+            "text": "You can now make <col=000080>Mithril Short Swords</col> and members can make <col=000080>Mithril Dart Tips.</col>"
         },
         "55": {
-            "item": "rs:turoth",
-            "text": "You can now kill <col=000080>Turoths</col>!"
+            "item": "rs:mithril_scimitar",
+            "second": "rs:mithril_arrowtips",
+            "text": "You can now make <col=000080>Mithril Scimitars</col> and members can make <col=000080>Mithril Arrow Heads.</col>"
         },
+        "56": { "item": "rs:mithril_longsword", "text": "You can now make <col=000080>Mithril Long Swords.</col>" },
         "57": {
-            "item": "rs:mutated_zygomite",
-            "text": "You can now kill <col=000080>Mutated Zygomites</col>!"
+            "item": "rs:mithril_full_helm",
+            "second": "rs:mithril_knife",
+            "text": "You can now make <col=000080>Mithril Full Helms</col> and members can make <col=000080>Mithril Throwing Knives.</col>"
         },
-        "58": {
-            "item": "rs:cave_horror",
-            "text": "You can now kill <col=000080>Cave Horrors</col>!"
+        "58": { "item": "rs:mithril_sq_shield", "text": "You can now make <col=000080>Mithril Square Shields.</col>" },
+        "59": { "item": "rs:mithril_warhammer", "text": "You can now make <col=000080>Mithril Warhammers.</col>" },
+        "60": { "item": "rs:mithril_battleaxe", "text": "You can now make <col=000080>Mithril Battleaxes.</col>" },
+        "61": { "item": "rs:mithril_chainbody", "text": "You can now make <col=000080>Mithril Chainmail Bodies.</col>" },
+        "62": { "item": "rs:mithril_kiteshield", "text": "You can now make <col=000080>Mithril Kite Shields.</col>" },
+        "64": { "item": "rs:mithril_2h_sword", "text": "You can now make <col=000080>Mithril Two Handed Swords.</col>" },
+        "66": {
+            "item": "rs:mithril_platelegs",
+            "second": "rs:mithril_plateskirt",
+            "text": "You can now make <col=000080>Mithril Plate Legs</col> and <col=000080>Mithril Plate Skirts.</col>"
         },
-        "60": {
-            "item": "rs:aberrant_specter",
-            "text": "You can now kill <col=000080>Aberrant Specters</col>!"
-        },
-        "65": {
-            "item": "rs:dust_devil",
-            "text": "You can now kill <col=000080>Dust Devils</col>!"
-        },
-        "70": {
-            "item": "rs:kurask",
-            "text": "You can now kill <col=000080>Kurasks</col>!"
-        },
-        "72": {
-            "item": "rs:skeletal_wyvern",
-            "text": "You can now kill <col=000080>Skeletal Wyverns</col>!"
+        "68": { "item": "rs:mithril_platebody", "text": "You can now make <col=000080>Mithril Plate Bodies.</col>" },
+        "70": { "item": "rs:adamant_dagger", "text": "You can now make <col=000080>Adamant Daggers.</col>" },
+        "71": { "item": "rs:adamant_axe", "text": "You can now make <col=000080>Adamant Axes.</col>" },
+        "72": { "item": "rs:adamant_mace", "y": 16, "text": "You can now make <col=000080>Adamant Maces.</col>" },
+        "73": { "item": "rs:adamant_med_helm", "y": 16, "text": "You can now make <col=000080>Adamant Medium Helms.</col>" },
+        "74": {
+            "item": "rs:adamant_sword",
+            "second": "rs:adamant_dart_tip",
+            "text": "You can now make <col=000080>Adamant Short Swords</col> and members can make <col=000080>Adamant Dart Tips.</col>"
         },
         "75": {
-            "item": "rs:gargoyle",
-            "text": "You can now kill <col=000080>Gargoyles</col>!"
+            "item": "rs:adamant_scimitar",
+            "second": "rs:adamant_arrowtips",
+            "text": "You can now make <col=000080>Adamant Scimitars</col> and members can make <col=000080>Adamant Arrow Heads.</col>"
         },
-        "80": {
-            "item": "rs:nechryael",
-            "text": "You can now kill <col=000080>Nechryael</col>!"
+        "76": { "item": "rs:adamant_longsword", "text": "You can now make <col=000080>Adamant Long Swords.</col>" },
+        "77": {
+            "item": "rs:adamant_full_helm",
+            "second": "rs:adamant_knife",
+            "text": "You can now make <col=000080>Adamant Full Helms</col> and members can make <col=000080>Adamant Throwing Knives.</col>"
         },
-        "85": {
-            "item": "rs:abyssal_demon",
-            "text": "You can now kill <col=000080>Abyssal Demons</col>!"
+        "78": { "item": "rs:adamant_sq_shield", "text": "You can now make <col=000080>Adamant Square Shields.</col>" },
+        "79": { "item": "rs:adamant_warhammer", "text": "You can now make <col=000080>Adamant Warhammers.</col>" },
+        "80": { "item": "rs:adamant_battleaxe", "text": "You can now make <col=000080>Adamant Battleaxes.</col>" },
+        "81": { "item": "rs:adamant_chainbody", "text": "You can now make <col=000080>Adamant Chainmail Bodies.</col>" },
+        "82": { "item": "rs:adamant_kiteshield", "text": "You can now make <col=000080>Adamant Kite Shields.</col>" },
+        "84": { "item": "rs:adamant_2h_sword", "text": "You can now make <col=000080>Adamant Two Handed Swords.</col>" },
+        "85": { "item": "rs:rune_dagger", "text": "You can now make <col=000080>Rune Daggers.</col>" },
+        "86": {
+            "item": "rs:adamant_platelegs",
+            "second": "rs:adamant_plateskirt",
+            "text": "You can now make <col=000080>Adamant Plate Legs</col>, <col=000080>Adamant Plate Skirts</col> and <col=000080>Rune Axes.</col>"
+        },
+        "87": { "item": "rs:rune_mace", "y": 16, "text": "You can now make <col=000080>Rune Maces.</col>" },
+        "88": {
+            "item": "rs:adamant_platebody",
+            "second": "rs:rune_med_helm",
+            "text": "You can now make <col=000080>Adamant Plate Bodies and Rune Medium Helms.</col>"
+        },
+        "89": {
+            "item": "rs:rune_sword",
+            "second": "rs:rune_dart_tip",
+            "text": "You can now make <col=000080>Rune Short Swords</col> and members can make <col=000080>Rune Dart Tips.</col>"
         },
         "90": {
-            "item": "rs:dark_beast",
-            "text": "You can now kill <col=000080>Dark Beasts</col>!"
+            "item": "rs:rune_scimitar",
+            "second": "rs:rune_arrowtips",
+            "text": "You can now make <col=000080>Rune Scimitars</col> and members can make <col=000080>Rune Arrow Heads.</col>"
         },
+        "91": { "item": "rs:rune_longsword", "text": "You can now make <col=000080>Rune Long Swords.</col>" },
+        "92": {
+            "item": "rs:rune_full_helm",
+            "second": "rs:rune_knife",
+            "text": "You can now make <col=000080>Rune Full Helms</col> and members can make <col=000080>Rune Throwing Knives.</col>"
+        },
+        "93": { "item": "rs:rune_sq_shield", "text": "You can now make <col=000080>Rune Square Shields.</col>" },
+        "94": { "item": "rs:rune_warhammer", "text": "You can now make <col=000080>Rune Warhammers.</col>" },
+        "95": { "item": "rs:rune_battleaxe", "text": "You can now make <col=000080>Rune Battleaxes.</col>" },
+        "96": { "item": "rs:rune_chainbody", "text": "You can now make <col=000080>Rune Chainmail Bodies.</col>" },
+        "97": { "item": "rs:rune_kiteshield", "text": "You can now make <col=000080>Rune Kite Shields.</col>" },
+        "99": {
+            "item": "rs:rune_2h_sword",
+            "second": "rs:rune_platebody",
+            "text": "You can now make <col=000080>Rune Two Handed Swords</col>, <col=000080>Plate Legs, Plate Skirts</col>, and <col=000080>Plate Bodies.</col>"
+        }
+    },
+    "mining": {
+        "6": { "item": "rs:steel_pickaxe", "text": "You can now mine with <col=000080>Steel Pickaxes.</col>" },
+        "15": { "item": "rs:iron_ore", "text": "You can now mine <col=000080>Iron.</col>" },
+        "20": { "item": "rs:silver_ore", "text": "You can now mine <col=000080>Silver.</col>" },
+        "21": { "item": "rs:mithril_pickaxe", "text": "You can now mine with <col=000080>Mithril Pickaxes.</col>" },
+        "30": { "item": "rs:coal", "text": "You can now mine <col=000080>Coal.</col>" },
+        "31": { "item": "rs:adamant_pickaxe", "text": "You can now mine with <col=000080>Adamant Pickaxes.</col>" },
+        "35": { "item": "rs:sandstone_10kg", "text": "Members can now mine <col=000080>Sandstone</col>." },
+        "40": {
+            "item": "rs:gold_ore",
+            "second": "rs:red_topaz",
+            "text": "You can now mine <col=000080>Gold</col>. Members can mine <col=000080>Gem rocks</col>."
+        },
+        "41": { "item": "rs:rune_pickaxe", "text": "You can now mine with <col=000080>Rune Pickaxes.</col>" },
+        "55": { "item": "rs:mithril_ore", "text": "You can now mine <col=000080>Mithril.</col>" },
+        "60": { "item": "rs:mithril_ore", "text": "You can now enter the world famous <col=000080>Mining Guild.</col>" },
+        "70": { "item": "rs:adamantite_ore", "text": "You can now mine <col=000080>Adamantite.</col>" },
+        "85": { "item": "rs:runite_ore", "text": "You can now mine <col=000080>Runite.</col>" }
+    },
+    "herblore": {
+        "3": {
+            "item": "rs:attack_potion_3",
+            "y": 32,
+            "text": "You can now make <col=000080>Attack Potions</col>. You can now identify <col=000080>Guam Leaf</col>, <col=000080>Snake Weed</col> and <col=000080>Rogues Purse</col>."
+        },
+        "5": {
+            "item": "rs:antipoison_3",
+            "y": 32,
+            "text": "You can now make <col=000080>Antipoison Potions</col>. You can now identify <col=000080>Marrentill</col>."
+        },
+        "11": { "item": "rs:tarromin", "text": "You can now identify <col=000080>Tarromin</col>." },
+        "12": { "item": "rs:strength_potion_3", "y": 32, "text": "You can now make <col=000080>Strength Potions</col>." },
+        "20": { "item": "rs:harralander", "text": "You can now identify <col=000080>Harralander</col>." },
+        "22": { "item": "rs:restore_potion_3", "y": 32, "text": "You can now make <col=000080>Stat Restore Potions</col>." },
+        "25": { "item": "rs:ranarr_weed", "text": "You can now identify <col=000080>Ranarr Weed</col>." },
+        "30": { "item": "rs:defence_potion_3", "y": 32, "text": "You can now make <col=000080>Defence Potions</col>." },
+        "38": { "item": "rs:prayer_potion_3", "y": 32, "text": "You can now make <col=000080>Prayer Restore Potions</col>." },
+        "40": { "item": "rs:irit_leaf", "text": "You can now identify <col=000080>Irit Leaf</col>." },
+        "45": { "item": "rs:super_attack_3", "y": 32, "text": "You can now make <col=000080>Super Attack Potions</col>." },
+        "48": {
+            "item": "rs:superantipoison_3",
+            "y": 32,
+            "text": "You can now make <col=000080>Super Antipoison Potions</col>. You can now identify <col=000080>Avantoe</col>."
+        },
+        "50": { "item": "rs:fishing_potion_3", "y": 32, "text": "You can now make <col=000080>Fishing Potions</col>." },
+        "54": { "item": "rs:kwuarm", "text": "You can now identify <col=000080>Kwuarm</col>." },
+        "55": { "item": "rs:super_strength_3", "y": 32, "text": "You can now make <col=000080>Super Strength Potions</col>." },
+        "60": { "item": "rs:weapon_poison", "y": 32, "text": "You can now make <col=000080>Weapon Poisons.</col>" },
+        "65": { "item": "rs:cadantine", "text": "You can now identify <col=000080>Cadantine</col>." },
+        "66": { "item": "rs:super_defence_3", "y": 32, "text": "You can now make <col=000080>Super Defence Potions</col>." },
+        "67": { "item": "rs:lantadyme", "text": "You can now identify <col=000080>Lantadyme</col>." },
+        "69": { "item": "rs:antifire_potion_3", "y": 32, "text": "You can now make <col=000080>Anti-FireBreath Potions</col>." },
+        "70": { "item": "rs:dwarf_weed", "text": "You can now identify <col=000080>Dwarf Weed</col>." },
+        "72": { "item": "rs:ranging_potion_3", "y": 32, "text": "You can now make <col=000080>Ranging Potions</col>." },
+        "75": { "item": "rs:torstol", "text": "You can now identify <col=000080>Torstol</col>." },
+        "78": { "item": "rs:zamorak_brew_3", "y": 32, "text": "You can now make <col=000080>Zamorak Brews</col>." }
+    },
+    "agility": {
+        "35": { "item": "rs:steel_battleaxe", "text": "You can now enter the <col=000080>Barbarian Agility Course</col>." },
+        "52": { "item": "rs:skull", "y": 32, "text": "You can now enter the <col=000080>Wilderness Agility Course</col>." }
+    },
+    "thieving": {
+        "5": { "text": "You can now steal from <col=000080>Cake Stalls</col> and <col=000080>Tea Stalls</col>!" },
+        "10": { "text": "You can now pickpocket from <col=000080>Farmers</col>!" },
+        "13": { "text": "You can now steal from certain <col=000080>chests</col> in Ardougne and the Wilderness!" },
+        "20": { "text": "You can now steal from <col=000080>Silk Stalls</col>!" },
+        "25": { "text": "You can now pickpocket from <col=000080>Warriors</col>!" },
+        "32": { "text": "You can now pickpocket from <col=000080>Rogues</col>!" },
+        "35": { "text": "You can now steal from <col=000080>Fur Stalls</col>!" },
+        "40": { "text": "You can now pickpocket from <col=000080>City Guards</col>!" },
+        "43": { "text": "You can now steal from certain <col=000080>chests</col> upstairs in Ardougne!" },
+        "47": { "text": "You can now steal from certain <col=000080>chests</col> in Hemenster with the aid of a lockpick!" },
+        "50": { "text": "You can now steal from <col=000080>Silver Stalls</col>!" },
+        "55": { "text": "You can now pickpocket from <col=000080>Knights of Ardougne</col>!" },
+        "59": { "text": "You can now steal from certain <col=000080>chests</col> under the Chaos Druid Tower near Ardougne!" },
+        "65": { "text": "You can now steal from <col=000080>Spice Stalls</col> and pickpocket from <col=000080>Watchmen</col>!" },
+        "70": { "text": "You can now pickpocket from <col=000080>Paladins</col>!" },
+        "72": { "text": "You can now steal from certain <col=000080>chests</col> in the castle in Ardougne!" },
+        "75": { "text": "You can now steal from <col=000080>Gem Stalls</col> and pickpocket from <col=000080>Gnomes</col>!" },
+        "80": { "text": "You can now pickpocket from <col=000080>Heroes</col>!" }
+    },
+    "slayer": {
+        "5": { "item": "rs:crawling_hand", "y": 32, "text": "You can now kill <col=000080>Crawling Hands</col>!" },
+        "7": { "item": "rs:swamp_cave_bug", "y": 32, "text": "You can now kill <col=000080>Cave Bugs</col>!" },
+        "10": { "item": "rs:cave_crawler", "y": 32, "text": "You can now kill <col=000080>Cave Crawlers</col>!" },
+        "15": { "item": "rs:banshee", "y": 32, "text": "You can now kill <col=000080>Banshees</col>!" },
+        "17": { "item": "rs:swamp_cave_slime", "y": 32, "text": "You can now kill <col=000080>Cave Slimes</col>!" },
+        "20": { "item": "rs:rockslug", "y": 32, "text": "You can now kill <col=000080>Rockslugs</col>!" },
+        "22": { "item": "rs:desert_lizard", "y": 32, "text": "You can now kill <col=000080>Desert Lizards</col>!" },
+        "25": { "item": "rs:cockatrice", "y": 32, "text": "You can now kill <col=000080>Cockatrice</col>!" },
+        "30": { "item": "rs:pyrefiend", "y": 32, "text": "You can now kill <col=000080>Pyrefiends</col>!" },
+        "32": { "item": "rs:mogre", "y": 32, "text": "You can now kill <col=000080>Mogres</col>!" },
+        "33": { "item": "rs:swarm", "y": 32, "text": "You can now kill <col=000080>Harpie Bug Swarms</col>!" },
+        "35": { "item": "rs:swamp_wallbeast", "y": 32, "text": "You can now kill <col=000080>Wall Beasts</col>!" },
+        "37": { "item": "rs:killerwatt", "y": 32, "text": "You can now kill <col=000080>Killerwatts</col>!" },
+        "40": { "item": "rs:basilisk", "y": 32, "text": "You can now kill <col=000080>Basilisks</col>!" },
+        "42": { "item": "rs:fever_spider", "y": 32, "text": "You can now kill <col=000080>Fever Spiders</col>!" },
+        "45": { "item": "rs:infernal_mage", "y": 32, "text": "You can now kill <col=000080>Infernal Mages</col>!" },
+        "50": { "item": "rs:bloodveld", "y": 32, "text": "You can now kill <col=000080>Bloodvelds</col>!" },
+        "52": { "item": "rs:jelly", "y": 32, "text": "You can now kill <col=000080>Jellies</col>!" },
+        "55": { "item": "rs:turoth", "y": 32, "text": "You can now kill <col=000080>Turoths</col>!" },
+        "57": { "item": "rs:mutated_zygomite", "y": 32, "text": "You can now kill <col=000080>Mutated Zygomites</col>!" },
+        "58": { "item": "rs:cave_horror", "y": 32, "text": "You can now kill <col=000080>Cave Horrors</col>!" },
+        "60": { "item": "rs:aberrant_specter", "y": 32, "text": "You can now kill <col=000080>Aberrant Specters</col>!" },
+        "65": { "item": "rs:dust_devil", "y": 32, "text": "You can now kill <col=000080>Dust Devils</col>!" },
+        "70": { "item": "rs:kurask", "y": 32, "text": "You can now kill <col=000080>Kurasks</col>!" },
+        "72": { "item": "rs:skeletal_wyvern", "y": 32, "text": "You can now kill <col=000080>Skeletal Wyverns</col>!" },
+        "75": { "item": "rs:gargoyle", "y": 32, "text": "You can now kill <col=000080>Gargoyles</col>!" },
+        "80": { "item": "rs:nechryael", "y": 32, "text": "You can now kill <col=000080>Nechryael</col>!" },
+        "85": { "item": "rs:abyssal_demon", "y": 32, "text": "You can now kill <col=000080>Abyssal Demons</col>!" },
+        "90": { "item": "rs:dark_beast", "y": 32, "text": "You can now kill <col=000080>Dark Beasts</col>!" },
         "99": {
             "text": "Congratulations! You are now a master of Slayer! Why not visit the Slayer Master in Shilo Village to get something special that is only available to true masters of the Slayer skill!"
         }
+    },
+    "farming": {
+        "3": { "item": "rs:barley", "text": "You can now grow <col=000080>Barley</col>." },
+        "50": { "item": "rs:avantoe", "text": "You can now grow <col=000080>Avantoe</col>." },
+        "63": { "item": "rs:nightshade", "y": 32, "text": "You can now grow <col=000080>Belladonna</col>." },
+        "68": { "item": "rs:coconut", "y": 32, "text": "You can now grow <col=000080>Palm Trees</col>." },
+        "75": { "item": "rs:magic_logs", "y": 32, "text": "You can now grow <col=000080>Magic Trees</col>." }
+    },
+    "runecrafting": {
+        "2": { "item": "rs:mind_rune", "text": "You can now craft <col=000080>Mind Runes.</col>" },
+        "5": { "item": "rs:water_rune", "text": "You can now craft <col=000080>Water Runes.</col>" },
+        "9": { "item": "rs:earth_rune", "text": "You can now craft <col=000080>Earth Runes.</col>" },
+        "11": { "item": "rs:air_rune", "text": "You can now receive 2 <col=000080>Air Runes</col>." },
+        "14": { "item": "rs:fire_rune", "text": "You can now craft <col=000080>Fire Runes.</col>" },
+        "19": { "item": "rs:water_rune", "text": "You can now receive 2 <col=000080>Water Runes</col>." },
+        "20": { "item": "rs:body_rune", "text": "You can now craft <col=000080>Body Runes.</col>" },
+        "22": { "item": "rs:air_rune", "text": "You can now receive 3 <col=000080>Air Runes</col>." },
+        "26": { "item": "rs:earth_rune", "text": "You can now receive 2 <col=000080>Earth Runes</col>." },
+        "27": { "item": "rs:cosmic_rune", "text": "You can now craft <col=000080>Cosmic Runes.</col>" },
+        "28": { "item": "rs:mind_rune", "text": "You can now receive 3 <col=000080>Mind Runes</col>." },
+        "33": { "item": "rs:air_rune", "text": "You can now receive 4 <col=000080>Air Runes</col>." },
+        "35": { "item": "rs:chaos_rune", "text": "You can now craft <col=000080>Chaos Runes.</col>" },
+        "38": { "item": "rs:water_rune", "text": "You can now receive 3 <col=000080>Water Runes</col>." },
+        "42": { "item": "rs:mind_rune", "text": "You can now receive 4 <col=000080>Mind Runes</col>." },
+        "44": { "item": "rs:nature_rune", "text": "You can now craft <col=000080>Nature Runes.</col>" },
+        "46": { "item": "rs:body_rune", "text": "You can now receive 2 <col=000080>Body Runes</col>." },
+        "52": { "item": "rs:earth_rune", "text": "You can now receive 3 <col=000080>Earth Runes</col>." },
+        "54": { "item": "rs:law_rune", "text": "You can now craft <col=000080>Law Runes</col>." },
+        "55": { "item": "rs:air_rune", "text": "You can now receive 6 <col=000080>Air Runes</col>." },
+        "56": { "item": "rs:mind_rune", "text": "You can now receive 5 <col=000080>Mind Runes</col>." },
+        "57": { "item": "rs:water_rune", "text": "You can now receive 4 <col=000080>Water Runes</col>." },
+        "59": { "item": "rs:cosmic_rune", "text": "You can now receive 2 <col=000080>Cosmic Runes</col>." },
+        "65": { "item": "rs:death_rune", "text": "You can now craft <col=000080>Death Runes</col>." },
+        "66": { "item": "rs:air_rune", "text": "You can now receive 7 <col=000080>Air Runes</col>." },
+        "70": {
+            "item": "rs:mind_rune",
+            "second": "rs:fire_rune",
+            "text": "You can now receive 6 <col=000080>Mind Runes</col> and you can now receive 3 <col=000080>Fire Runes</col>."
+        },
+        "74": { "item": "rs:chaos_rune", "text": "You can now receive 2 <col=000080>Chaos Runes</col>." },
+        "76": { "item": "rs:water_rune", "text": "You can now receive 5 <col=000080>Water Runes</col>." },
+        "77": { "item": "rs:air_rune", "text": "You can now receive 8 <col=000080>Air Runes</col>." },
+        "78": { "item": "rs:earth_rune", "text": "You can now receive 4 <col=000080>Earth Runes</col>." },
+        "84": { "item": "rs:mind_rune", "text": "You can now receive 7 <col=000080>Mind Runes</col>." },
+        "88": { "item": "rs:air_rune", "text": "You can now receive 9 <col=000080>Air Runes</col>." },
+        "91": { "item": "rs:nature_rune", "text": "You can now receive 2 <col=000080>Nature Runes</col>." },
+        "92": { "item": "rs:body_rune", "text": "You can now receive 3 <col=000080>Body Runes</col>." },
+        "95": { "item": "rs:water_rune", "text": "You can now receive 6 <col=000080>Water Runes</col>." },
+        "98": { "item": "rs:mind_rune", "text": "You can now receive 8 <col=000080>Mind Runes</col>." },
+        "99": { "item": "rs:air_rune", "text": "You can now receive 10 <col=000080>Air Runes</col>." }
     }
 }

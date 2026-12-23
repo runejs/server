@@ -153,18 +153,6 @@ const twoItemDialogueZoom = 200;
 const itemDialogueZoom = 150;
 export const itemDialogueWidgetIds = [...itemWidgets, ...twoItemWidgets].map(widget => widget.widgetId);
 
-/** Whether a chatbox interface is one of a conversation's boxes (a chathead, a choice, a message box), not a level-up. */
-export const isConversationBox = (widgetId: number): boolean =>
-    [
-        ...playerWidgetIds,
-        ...npcWidgetIds,
-        ...optionWidgetIds,
-        ...continuableTextWidgetIds,
-        ...textWidgetIds,
-        titledTextWidgetId,
-        ...itemDialogueWidgetIds,
-    ].includes(widgetId);
-
 /** `q8_full`, the font of every dialogue interface. */
 const DIALOGUE_FONT = 'q8_full';
 /**
@@ -295,7 +283,7 @@ interface ItemDialogueAction extends DialogueAction {
 
 /**
  * How an item box draws its item (RuneScript's ~objbox scale, x, y): the scale it is drawn at, and how far it is moved
- * from where the box lays it. `item => [key, text, { scale: 250, y: 16 }]`.
+ * from where the box lays it. `item => [key, text, { scale: 250, y: 16 }]`. Of two items it is the first's.
  */
 export interface ItemBoxLook {
     scale?: number;
@@ -454,7 +442,7 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
         } else if (dialogueType === 'items') {
             // Text beside a picture of two items, four lines to a box.
 
-            const [first, second, text]: [string, string, string] = dialogueAction();
+            const [first, second, text, look]: [string, string, string, ItemBoxLook?] = dialogueAction();
             const [itemId, secondItemId] = [first, second].map(key => findItem(key)?.gameId);
             if (itemId === undefined || secondItemId === undefined) {
                 logger.error(`Item dialogue names an unknown item: ${first} or ${second}`);
@@ -464,7 +452,7 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
             const lines = wrapDialogueText(text, 'ACTOR');
             for (let start = 0; start < lines.length; start += 4) {
                 const page = lines.slice(start, start + 4);
-                parsedDialogueTree.push({ itemId, secondItemId, lines: page, tag, type: 'ITEM' } as ItemDialogueAction);
+                parsedDialogueTree.push({ itemId, secondItemId, lines: page, tag, type: 'ITEM', look } as ItemDialogueAction);
             }
         } else if (dialogueType === 'titled') {
             // Text-only dialogue (no option to continue).

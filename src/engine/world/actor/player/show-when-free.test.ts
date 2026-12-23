@@ -6,10 +6,11 @@ import { Player } from './player';
 describe('what is shown once the player is free', () => {
     let queue: TickQueue;
     let modal: boolean;
+    let chatbox: boolean;
     const show = jest.fn();
     const ask = (wait: 0 | 1 = 0) =>
         void Player.prototype.showWhenFree.call(
-            { tickQueue: queue, conversationOpen: () => false, interfaceState: { hasModalOpen: () => modal } } as unknown as Player,
+            { tickQueue: queue, interfaceState: { hasModalOpen: () => modal, widgetOpen: () => chatbox } } as unknown as Player,
             show,
             { wait },
         );
@@ -26,6 +27,7 @@ describe('what is shown once the player is free', () => {
     beforeEach(async () => {
         show.mockClear();
         modal = false;
+        chatbox = false;
         queue = new TickQueue(createMockActor('player').actor);
         await turn(1);
     });
@@ -69,6 +71,26 @@ describe('what is shown once the player is free', () => {
         expect(show).not.toHaveBeenCalled();
         await turn(5);
         expect(show).toHaveBeenCalledTimes(1);
+    });
+
+    it("does not open one level-up over another's box, but a tick after it is gone (OSRS cap70 t3458)", async () => {
+        const second = jest.fn();
+        ask(1);
+        void Player.prototype.showWhenFree.call(
+            { tickQueue: queue, interfaceState: { hasModalOpen: () => modal, widgetOpen: () => chatbox } } as unknown as Player,
+            second,
+            { wait: 1 },
+        );
+        show.mockImplementationOnce(() => (chatbox = true));
+        await turn(2);
+        await turn(3);
+        await turn(4);
+        expect([show.mock.calls.length, second.mock.calls.length]).toEqual([1, 0]);
+        chatbox = false;
+        await turn(5);
+        expect(second).not.toHaveBeenCalled();
+        await turn(6);
+        expect(second).toHaveBeenCalledTimes(1);
     });
 
     it('waits again for a box that opens meanwhile', async () => {
