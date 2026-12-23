@@ -13,6 +13,32 @@ const boxes = unlocks.flatMap(([skill, levels]) => Object.entries(levels).map(([
 /** The skill's farewell at 99 opens nothing. */
 const opens = ({ skill, level }: { skill: string; level: number }): boolean => !(skill === 'slayer' && level === 99);
 
+/** The level our own rules make a thing at, by skill and item. */
+const madeAt = ((): Map<string, number> => {
+    const levels = new Map<string, number>();
+    for (const product of Object.values(products)) {
+        for (const metal of metals) {
+            const key = product.keys[metal];
+            if (key && product.levels[metal]) {
+                levels.set(`smithing ${key}`, product.levels[metal]);
+            }
+        }
+    }
+    for (const { product, level } of [...crafting.leather.rows, ...crafting.jewellery.rows.flatMap(({ items }) => items)]) {
+        levels.set(`crafting ${product}`, level);
+    }
+    for (const { cut, level } of crafting.gems) {
+        levels.set(`crafting ${cut}`, level);
+    }
+    for (const { product, level } of fletching.stringing) {
+        levels.set(`fletching ${product}`, level);
+    }
+    for (const { cooked, level } of Object.values(cooking.items) as { cooked: string; level: number }[]) {
+        levels.set(`cooking ${cooked}`, level);
+    }
+    return levels;
+})();
+
 describe('what a level opens', () => {
     it('is there for the nineteen skills that open something', () => {
         expect(unlocks.map(([skill]) => skill)).toHaveLength(19);
@@ -44,27 +70,6 @@ describe('what a level opens', () => {
     });
 
     it('is what our own rules let the player make then', () => {
-        const madeAt = new Map<string, number>();
-        for (const product of Object.values(products)) {
-            for (const metal of metals) {
-                const key = product.keys[metal];
-                if (key && product.levels[metal]) {
-                    madeAt.set(`smithing ${key}`, product.levels[metal]);
-                }
-            }
-        }
-        for (const { product, level } of [...crafting.leather.rows, ...crafting.jewellery.rows.flatMap(({ items }) => items)]) {
-            madeAt.set(`crafting ${product}`, level);
-        }
-        for (const { cut, level } of crafting.gems) {
-            madeAt.set(`crafting ${cut}`, level);
-        }
-        for (const { product, level } of fletching.stringing) {
-            madeAt.set(`fletching ${product}`, level);
-        }
-        for (const { cooked, level } of Object.values(cooking.items) as { cooked: string; level: number }[]) {
-            madeAt.set(`cooking ${cooked}`, level);
-        }
         const compared = boxes.flatMap(({ skill, level, box }) =>
             [box.item, box.second].flatMap(item => {
                 const made = madeAt.get(`${skill} ${item}`);
@@ -90,5 +95,18 @@ describe('what a level opens', () => {
             const id = gameId(`rs:${rune.toLowerCase()}_rune`);
             expect([rune, level, runeMultiplier(id, level - 1), runeMultiplier(id, level)]).toEqual([rune, level, count - 1, count]);
         }
+    });
+});
+
+describe('the skill guides', () => {
+    it.each(['smithing', 'crafting', 'fletching', 'cooking'])('give the levels our own rules have: %s', skill => {
+        const { sub_guides: tabs } = JSON.parse(readFileSync(`${__dirname}/skill-guides/${skill}.json`, 'utf8')) as {
+            sub_guides: { lines: { item?: string; level: number }[] }[];
+        };
+        const wrong = tabs
+            .flatMap(({ lines }) => lines)
+            .map(({ item, level }) => ({ item, level, made: madeAt.get(`${skill} ${item}`) }))
+            .filter(({ level, made }) => made !== undefined && made !== level);
+        expect(wrong).toEqual([]);
     });
 });

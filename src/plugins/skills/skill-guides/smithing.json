@@ -277,18 +277,13 @@
                     "level": 17
                 },
                 {
-                    "item": "rs:iron_med_helm",
-                    "text": "Iron medium helms\\nrequires 1 bar",
-                    "level": 17
-                },
-                {
                     "item": "rs:iron_bolt",
                     "text": "Members: Iron crossbow bolts\\nrequires 1 bar to make 10",
                     "level": 18
                 },
                 {
-                    "item": "rs:iron_sword",
-                    "text": "Iron swords\\nrequires 1 bar",
+                    "item": "rs:iron_med_helm",
+                    "text": "Iron medium helms\\nrequires 1 bar",
                     "level": 18
                 },
                 {
@@ -299,6 +294,11 @@
                 {
                     "item": "rs:iron_nails",
                     "text": "Iron nails\\nrequires 1 bar to make 10",
+                    "level": 19
+                },
+                {
+                    "item": "rs:iron_sword",
+                    "text": "Iron swords\\nrequires 1 bar",
                     "level": 19
                 },
                 {
@@ -459,17 +459,17 @@
                 {
                     "item": "rs:steel_full_helm",
                     "text": "Steel full helms\\nrequires 2 bars",
-                    "level": 33
+                    "level": 37
                 },
                 {
                     "item": "rs:steel_knife",
                     "text": "Members: Steel throwing knives\\nrequires 1 bar to make 5",
-                    "level": 33
+                    "level": 37
                 },
                 {
                     "item": "rs:steel_sq_shield",
                     "text": "Steel square shields\\nrequires 2 bars",
-                    "level": 34
+                    "level": 38
                 },
                 {
                     "item": "rs:steel_warhammer",
@@ -514,7 +514,7 @@
                 {
                     "item": "rs:steel_platebody",
                     "text": "Steel platebodies \\nrequires 5 bars",
-                    "level": 44
+                    "level": 48
                 }
             ]
         },
