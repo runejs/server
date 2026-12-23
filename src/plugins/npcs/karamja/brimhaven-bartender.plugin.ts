@@ -1,6 +1,7 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { extraChoices } from '@plugins/npcs/extra-choices';
 import { Mood } from '@plugins/quests/mesanim';
 import { giveOrDrop } from '@plugins/quests/romeo-and-juliet/stages';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
@@ -9,7 +10,7 @@ import { coinsHeld, payCoins } from '@plugins/travel/fare';
  * The bartender of the Dead Man's Chest, Brimhaven (735). No OSRS transcript records him, so his talk is Lost City
  * 377's bartender.rs2 (289's), moods and all: grog for three coins, Karamjan rum for 27. The script checks for three
  * coins before the rum and then takes 27 (2004scape's copy has the same slip, 2009scape's takes 27); a player short of
- * the 27 he asks for is told so. Not here: Alfred Grimhand's Barcrawl (its quest).
+ * the 27 he asks for is told so. Alfred Grimhand's Barcrawl adds a choice (extra-choices.ts).
  */
 interface Drink {
     item: string;
@@ -22,6 +23,7 @@ const RUM: Drink = { item: 'rs:karamjan_rum', price: 27, bought: 'You buy a bott
 
 const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     const participants = [player, { npc, key: 'bartender' }];
+    const extra = extraChoices(player, npc);
     let drink: Drink | null = null;
     await dialogue(participants, [
         bartender => [Mood.laugh, `Yohoho me hearty what would you like to drink?`],
@@ -40,8 +42,10 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
                 bartender => [Mood.happy, `That'll be 27 coins.`],
                 execute(() => (drink = RUM)),
             ],
+            ...extra.options,
         ],
     ]);
+    await extra.follow();
     if (drink) {
         await buy(player, participants, drink);
     }

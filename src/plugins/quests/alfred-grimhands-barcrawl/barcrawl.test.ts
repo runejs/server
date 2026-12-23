@@ -1,10 +1,11 @@
-import { PlayerQuest } from '@engine/config/quest-config';
-import type { Player } from '@engine/world/actor/player/player';
-import plugin from './alfred-grimhands-barcrawl.plugin';
-import { cardLines } from './card';
 import { PASS } from '@engine/action/hook/action-hook';
 import type { NpcInteractionAction } from '@engine/action/pipe/npc-interaction.action';
-import { barcrawlFirst } from './pub';
+import { PlayerQuest } from '@engine/config/quest-config';
+import type { Npc } from '@engine/world/actor/npc';
+import type { Player } from '@engine/world/actor/player/player';
+import { extraChoices } from '@plugins/npcs/extra-choices';
+import plugin, { blurberryFirst } from './alfred-grimhands-barcrawl.plugin';
+import { cardLines } from './card';
 import { DRINKS, drinkDamage } from './drinks';
 import { BARS, CARD, QUEST_ID, Stage, allSigned, blankCard, hasSigned, offersBarcrawl, sign, signedBars } from './stages';
 
@@ -43,7 +44,7 @@ describe("Alfred Grimhand's Barcrawl", () => {
             expect(allSigned({ signed: [...BARS] })).toBe(true);
         });
 
-        it('reads each bar completed or not, as 2004scape’s scroll does', () => {
+        it('reads each bar completed or not, as Lost City 377’s scroll does', () => {
             const lines = cardLines({ signed: ['blurberry'] });
             expect(lines).toHaveLength(12);
             expect(lines[0]).toBe('@blu@The Official Alfred Grimhand Barcrawl!');
@@ -70,7 +71,7 @@ describe("Alfred Grimhand's Barcrawl", () => {
     });
 
     describe('the drinks', () => {
-        it('cost what 2004scape’s barkeepers ask', () => {
+        it('cost what Lost City 377’s barkeepers ask', () => {
             const prices = Object.fromEntries(BARS.map(bar => [bar, DRINKS[bar].price]));
             expect(prices).toEqual({
                 blueMoon: 50,
@@ -100,14 +101,38 @@ describe("Alfred Grimhand's Barcrawl", () => {
         });
     });
 
-    it('passes a player Blurberry has no drink for to whoever else answers, and with nobody behind gives the ordinary answer', () => {
-        const hook = barcrawlFirst('rs:blurberry', BARS[0]);
+    it('leaves a player Blurberry has no drink for to whoever else answers, and with nobody behind gives the usual answer', () => {
         const messages: string[] = [];
         const player = { ...playerWith(0), sendMessage: (text: string) => messages.push(text) } as unknown as Player;
         const action = (fallback: boolean) => ({ player, npc: { name: 'Blurberry' }, fallback }) as unknown as NpcInteractionAction;
-        expect(hook.handler!(action(true))).toBe(PASS);
+        expect(blurberryFirst.handler!(action(true))).toBe(PASS);
         expect(messages).toEqual([]);
-        expect(hook.handler!(action(false))).toBeUndefined();
-        expect(messages).toEqual(['Blurberry is not interested in talking.']);
+        expect(blurberryFirst.handler!(action(false))).toBeUndefined();
+        expect(messages).toEqual(['Nothing interesting happens.']);
+    });
+
+    describe("the choice in the barkeepers' own talk", () => {
+        const choicesAt = (npcKey: string, player: Player) =>
+            extraChoices(player, { key: npcKey } as Npc).options.filter(each => typeof each === 'string');
+        const drinker = () => {
+            const player = playerWith(Stage.started, [CARD]);
+            blankCard(player);
+            return player;
+        };
+
+        it('stands at nine bars and at Blurberry’s barman, for a player with the card until the bar has signed', () => {
+            const keepers = ['rs:blue_moon_inn_bartender', 'rs:bartender', 'rs:bartender:735', 'rs:bartender:737', 'rs:bartender:738'];
+            keepers.push('rs:bartender:739', 'rs:zambo', 'rs:emily', 'rs:kaylee', 'rs:tina', 'rs:rusty_anchor_bartender', 'rs:barman:849');
+            const player = drinker();
+            expect(keepers.map(key => choicesAt(key, player).length)).toEqual(keepers.map(() => 1));
+            BARS.forEach(bar => sign(player, bar));
+            expect(keepers.flatMap(key => choicesAt(key, player))).toEqual([]);
+        });
+
+        it('is not there for anybody else', () => {
+            expect(choicesAt('rs:bartender', playerWith(Stage.notStarted))).toEqual([]);
+            expect(choicesAt('rs:bartender', playerWith(Stage.started))).toEqual([]);
+            expect(choicesAt('rs:dancing_donkey_bartender', drinker())).toEqual([]);
+        });
     });
 });

@@ -2,6 +2,7 @@ import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-intera
 import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { Emote, dialogue, execute } from '@engine/world/actor/dialogue';
+import { extraChoices } from '@plugins/npcs/extra-choices';
 import { Mood } from '@plugins/quests/mesanim';
 import { giveOrDrop } from '@plugins/quests/romeo-and-juliet/stages';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
@@ -10,13 +11,14 @@ import { coinsHeld, payCoins } from '@plugins/travel/fare';
  * The Blue Moon Inn's bartender, Varrock. His talk is the OSRS wiki's Transcript:Bartender (Blue Moon Inn) (rev
  * 15386423): its "Historical" section, the text before OSRS rewrote it ("a computer game... called RuneScape", where OSRS
  * now has "an online game... called Old School RuneScape"), which Lost City 377's bartender.rs2 (289's) matches line for
- * line; the moods and "You buy a pint of beer." are bartender.rs2's. Not here: Alfred Grimhand's Barcrawl (its quest)
+ * line; the moods and "You buy a pint of beer." are bartender.rs2's. Alfred Grimhand's Barcrawl adds a choice (extra-choices.ts)
  * and his treasure trail lines.
  */
 const BEER_PRICE = 2;
 
 const talkToBartender: npcInteractionActionHandler = async ({ player, npc }) => {
     const participants = [player, { npc, key: 'bartender' }];
+    const extra = extraChoices(player, npc);
     let buys = false;
     await dialogue(participants, [
         bartender => [Mood.quiz, `What can I do yer for?`],
@@ -60,8 +62,10 @@ const talkToBartender: npcInteractionActionHandler = async ({ player, npc }) => 
                     `Well, there's the sword shop across the road, or there's also all sorts of shops up around the market.`,
                 ],
             ],
+            ...extra.options,
         ],
     ]);
+    await extra.follow();
     if (!buys) {
         return;
     }

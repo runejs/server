@@ -12,7 +12,7 @@ import { type BarId, hasSigned, offersBarcrawl, sign, underWay } from './stages'
 type MoodName = keyof typeof Mood;
 
 /**
- * One beat of a barcrawl drink, after 2004scape's labels: a game message, a `p_delay`, `stat_sub(skill, 5, 5)` on
+ * One beat of a barcrawl drink, after Lost City 377's labels: a game message, a `p_delay`, `stat_sub(skill, 5, 5)` on
  * each skill named, the card signed, `~damage_self` of a share of the player's hitpoints, an overhead `say`, a line
  * the player says, and the Rising Sun's camera shake and its reset.
  */
@@ -42,7 +42,15 @@ export interface Drink {
 
 const ASKING = "I'm doing Alfred Grimhand's Barcrawl.";
 
-/** The ten drinks, each from its barkeeper's 2004scape script (the `*_barcrawl` label). */
+/**
+ * The ten drinks, each from its barkeeper's script in Lost City 377 (the `*_barcrawl` label); the OSRS transcript has the same
+ * lines. On a film of all ten (yrKOp0Jhbs4, 26 September 2007) the player stands still as they drink, the hits are the ordinary red
+ * ones, and the Rising Sun sways the screen for eight ticks and lets go of it with the hit, as here.
+ */
+// UNVERIFIED (CQ-60): how far apart the messages come, what each drink lowers and hurts, and that none makes a sound: that film has no
+// chatbox and music over it. 2009scape has other numbers. A film with the chatbox and its own sound would settle it.
+// UNVERIFIED (CQ-61): "The barmaid giggles." and "The barmaid signs your card." are from before Kaylee and Tina came, on 20 February
+// 2006; OSRS has "Tina giggles and signs your card." The film does not show the words. One with the chatbox would settle it.
 export const DRINKS: Record<BarId, Drink> = {
     // area_varrock/bartender.rs2 @bluemoon_barcrawl
     blueMoon: {
@@ -285,10 +293,10 @@ export const DRINKS: Record<BarId, Drink> = {
     },
 };
 
-/** 2004scape's `p_delay(n)`: the player held for n + 1 ticks. */
+/** Lost City 377's `p_delay(n)`: the player held for n + 1 ticks. */
 const pDelay = (player: Player, n: number): Promise<void> => player.delayManager.scriptDelay(n);
 
-/** 2004scape's `~damage_self(calc((stat(hitpoints) * share) / 100))`, of the hitpoints the player has now. */
+/** Lost City 377's `~damage_self(calc((stat(hitpoints) * share) / 100))`, of the hitpoints the player has now. */
 export const drinkDamage = (hitpoints: number, share: number): number => Math.floor((hitpoints * share) / 100);
 
 const runStep = async (player: Player, drink: Drink, step: Step): Promise<void> => {
@@ -355,7 +363,9 @@ export const orderBarcrawlDrink = async (player: Player, npc: Npc, bar: BarId): 
     }
 };
 
-/** Using the card on a barkeeper (2004scape's opnpcu): the drink, if this bar has not signed yet. */
+/** Using the card on a barkeeper, as on the film at Blurberry's: the drink, if this bar has not signed yet. */
+// UNVERIFIED (CQ-62): what a barkeeper who has signed says to it. Lost City 377 has the game's usual answer at the Rusty Anchor and at
+// Blurberry's barman, and nothing at all at the others, which looks like an omission. A film would settle it.
 export const cardOnBarkeeper =
     (bar: BarId): itemOnNpcActionHandler =>
     ({ player, npc }) => {
@@ -364,3 +374,26 @@ export const cardOnBarkeeper =
         }
         player.sendMessage('Nothing interesting happens.');
     };
+
+/** Blurberry's barman, who serves none of it himself: Lost City 377's gnome_barman.rs2 and the OSRS transcript. */
+export const BARMAN_ASKED = "I'm trying to do Alfred Grimhand's barcrawl.";
+export const askBarman = async (player: Player, npc: Npc): Promise<void> => {
+    await dialogue(
+        [player, { npc, key: 'barman' }],
+        [
+            player => [Mood.happy, BARMAN_ASKED],
+            barman => [
+                Mood.laugh,
+                `Oh, another silly human come to have his mind melted? You should take that barcrawl card to Blurberry - he always likes to serve the Fire Toad Blast himself!`,
+            ],
+            player => [Mood.confused, `Um... thanks?!`],
+        ],
+    );
+};
+
+export const cardOnBarman: itemOnNpcActionHandler = ({ player, npc }) => {
+    if (offersBarcrawl(player, 'blurberry')) {
+        return askBarman(player, npc);
+    }
+    player.sendMessage('Nothing interesting happens.');
+};

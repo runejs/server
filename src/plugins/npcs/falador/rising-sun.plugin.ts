@@ -4,6 +4,7 @@ import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, type Emote, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { extraChoices } from '@plugins/npcs/extra-choices';
 import { Mood } from '@plugins/quests/mesanim';
 import { giveOrDrop } from '@plugins/quests/romeo-and-juliet/stages';
 import { coinsHeld, payCoins, takeItems } from '@plugins/travel/fare';
@@ -12,8 +13,8 @@ import { coinsHeld, payCoins, takeItems } from '@plugins/travel/fare';
  * The barmaids of the Rising Sun, Falador: Emily, and since 20 Feb 2006 Kaylee and Tina. Three ales at three coins, and
  * two coins for an empty glass. The words are the OSRS wiki's Transcript:Kaylee (rev 14961759), the same for all three;
  * Lost City 377's barmaid.rs2 is from before the two came, and gives the ales' and the refusal's moods, 2009scape's
- * bartender the rest (community). Not here: news of a full drop chest (the Party Room's), Alfred Grimhand's Barcrawl and
- * the treasure trails (their quests).
+ * bartender the rest (community). Alfred Grimhand's Barcrawl adds a choice (extra-choices.ts), after the ales as in
+ * that transcript. Not here: news of a full drop chest (the Party Room's) and the treasure trails.
  */
 const BARMAIDS = ['rs:emily', 'rs:kaylee', 'rs:tina'];
 const ALE_PRICE = 3;
@@ -92,14 +93,16 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
             [player => [Mood.neutral, `I don't feel like any of those.`]],
         ],
     ];
-    const glasses = glassTalk(player, () => (deal = 'glasses'));
+    const extra = extraChoices(player, npc);
+    const more = [...extra.options, ...glassTalk(player, () => (deal = 'glasses'))];
     await dialogue(
         [player, { npc, key: 'barmaid' }],
         [
             barmaid => [Mood.happy, `Heya! What can I get you?`],
-            ...(glasses.length > 0 ? [options => [`What ales are you serving?`, ales, ...glasses]] : ales),
+            ...(more.length > 0 ? [options => [`What ales are you serving?`, ales, ...more]] : ales),
         ],
     );
+    await extra.follow();
     await settle(player, npc, deal);
 };
 

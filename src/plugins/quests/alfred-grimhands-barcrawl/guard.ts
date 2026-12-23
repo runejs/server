@@ -2,26 +2,18 @@ import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-intera
 import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { CARD, QUEST_ID, Stage, blankCard, stageOf, visitedAllBars } from './stages';
 
 /**
- * The barbarian guard at the outpost's gate: 2004scape's barbarian_outpost_guard.rs2 (Lost City 377's is the same,
- * but that it takes every card from the bank). He starts the barcrawl, gives a new card for a lost one, and takes the
- * signed card and lets the player in. The gate sends a player who has not finished to him.
+ * The barbarian guard at the outpost's gate: Lost City 377's barbarian_outpost_guard.rs2, whose lines the OSRS transcript has too.
+ * He starts the barcrawl, gives a new card for a lost one, and takes the signed card and lets the player in. The gate sends a player
+ * who has not finished to him.
  */
-
-/** How long a card that did not fit the inventory lies at the player's feet for them. */
-const DROPPED_TICKS = 300;
-
-const giveCard = (player: Player): void => {
-    if (!player.giveItem(CARD)) {
-        player.instance.spawnWorldItem({ itemId: gameId(CARD), amount: 1 }, player.position.copy(), {
-            owner: player,
-            expires: DROPPED_TICKS,
-        });
-    }
-};
+// UNVERIFIED (CQ-62): his boxes and faces, and "my barcrawl card is in my bank now", which is RuneScape Classic's: OSRS shows the card in
+// the boxes, and has "stored somewhere for safe-keeping" for its later kinds of storage. He is on no film; one would settle it.
+const giveCard = (player: Player): void => giveOrDrop(player, { itemId: gameId(CARD), amount: 1 });
 
 /** Every card the player has, carried or banked: the guard keeps the signed one, and its copies go with it. */
 const takeCards = (player: Player): void => {

@@ -1,13 +1,14 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { extraChoices } from '@plugins/npcs/extra-choices';
 import { Mood } from '@plugins/quests/mesanim';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
 
 /**
  * The bartender of the Forester's Arms, Seers' Village (737). No OSRS transcript records him, so his talk is Lost City
  * 377's bartender.rs2 (289's), moods and all: beer for 2 coins, a meat pie for 16, stew for 20, refused to a player
- * with no room or too few coins. Not here: Alfred Grimhand's Barcrawl (its quest).
+ * with no room or too few coins. Alfred Grimhand's Barcrawl adds a choice (extra-choices.ts).
  */
 interface Order {
     item: string;
@@ -20,6 +21,7 @@ const STEW: Order = { item: 'rs:stew', price: 20 };
 
 const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     const participants = [player, { npc, key: 'bartender' }];
+    const extra = extraChoices(player, npc);
     let order: Order | null = null;
     const beer: DialogueTree = [
         player => [Mood.happy, `Beer please.`],
@@ -56,10 +58,12 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
             ],
             `Beer please.`,
             beer,
+            ...extra.options,
             `I don't really want anything thanks.`,
             nothing,
         ],
     ]);
+    await extra.follow();
     if (order) {
         await serve(player, participants, order);
     }

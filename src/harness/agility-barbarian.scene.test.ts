@@ -1,10 +1,9 @@
-import { findQuest } from '@engine/config/config-handler';
-import { questMap } from '@engine/plugins/loader';
-import type { Quest } from '@engine/world/actor/player/quest';
+import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
 import * as obstacles from '@plugins/skills/agility/obstacles';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
+import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 
@@ -18,6 +17,7 @@ describe('the Barbarian Outpost agility course', () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    let guard: Npc;
     const self = () => scene.world.findPlayer(scene.username)!;
     const xp = () => self().skills.agility.exp;
     const where = () => `${self().position.x},${self().position.y},${self().position.level}`;
@@ -54,49 +54,55 @@ describe('the Barbarian Outpost agility course', () => {
     beforeAll(async () => {
         scene = await Scene.create({ seed: 85 });
         scene.placePlayer({ at: { x: 2543, y: 3570 }, skills: { agility: 34, hitpoints: 99 } });
+        guard = await scene.spawnNpc('rs:barbarian_guard:384', { x: 2544, y: 3571 });
         ({ player, time } = await scene.begin());
         await time.advance(2);
     }, 180_000);
 
     afterAll(async () => {
-        delete questMap[BARCRAWL];
         await scene.destroy();
     });
 
-    it('lets anyone in and out by the gate while the Barcrawl is not on the server', async () => {
-        expect(findQuest(BARCRAWL)).toBeNull();
-        for (const [from, to] of [
-            [2544, 2546],
-            [2547, 2545],
-        ]) {
-            self().teleport(new Position(from, 3570, 0));
-            await time.advance(4);
-            const gate = (await player.look(8)).entities.find(entity => entity.type === 'object' && entity.id === 2115)!;
-            await clickInView(player, time, gate.ref, 'Open');
-            for (let tick = 0; tick < 8 && self().position.x !== to; tick++) {
-                await time.advance(1);
-            }
-            expect(where()).toBe(`${to},3570,0`);
-            await time.advance(4);
+    it('lets out anybody who is inside', async () => {
+        self().teleport(new Position(2547, 3570, 0));
+        await time.advance(4);
+        const gate = (await player.look(8)).entities.find(entity => entity.type === 'object' && entity.id === 2115)!;
+        await clickInView(player, time, gate.ref, 'Open');
+        for (let tick = 0; tick < 8 && self().position.x !== 2545; tick++) {
+            await time.advance(1);
         }
-        self().teleport(new Position(2543, 3570, 0));
+        expect(where()).toBe('2545,3570,0');
         await time.advance(4);
     });
 
-    it("keeps out of the outpost anyone who hasn't done the Barcrawl, once it is on the server", async () => {
-        questMap[BARCRAWL] = { id: BARCRAWL } as Quest;
+    it("keeps out anybody who hasn't done the Barcrawl, and has the guard say so, who begins it", async () => {
+        self().teleport(new Position(2543, 3570, 0));
+        await time.advance(4);
         const gate = (await player.look(15)).entities.find(entity => entity.type === 'object' && entity.id === 2115)!;
         await clickInView(player, time, gate.ref, 'Open');
-        await time.advance(6);
+        const said = await talkThrough(player, time, ['I want to come through this gate.', "Hmm, yep you've got me there."], 60);
+        expect(said).toContain('Oi, whaddya want?');
+        expect(said).toContain('Barbarians only.');
         // The gate closes its tile's east edge: a player refused stands on its tile at most
         expect(self().position.x).toBeLessThanOrEqual(2545);
     });
 
+    it('opens for anybody with no guard within five tiles', async () => {
+        guard.teleport(new Position(2535, 3560, 0));
+        await time.advance(2);
+        const gate = (await player.look(15)).entities.find(entity => entity.type === 'object' && entity.id === 2115)!;
+        await clickInView(player, time, gate.ref, 'Open');
+        for (let tick = 0; tick < 8 && self().position.x !== 2546; tick++) {
+            await time.advance(1);
+        }
+        expect(where()).toBe('2546,3570,0');
+        guard.teleport(new Position(2544, 3571, 0));
+        self().teleport(new Position(2543, 3570, 0));
+        await time.advance(4);
+    });
+
     it('lets a barcrawler through the gate', async () => {
-        const { PlayerQuest } = await import('@engine/config/quest-config');
-        const barcrawl = new PlayerQuest(BARCRAWL);
-        barcrawl.complete = true;
-        self().quests.push(barcrawl);
+        self().getQuest(BARCRAWL).complete = true;
         const play = jest.spyOn(self().outgoingPackets, 'playSound');
         // The open leaf 1563 on the tile east of the gate: the world tick it is set and the tick it is taken away
         const leafAt = { x: 2546, y: 3570 };

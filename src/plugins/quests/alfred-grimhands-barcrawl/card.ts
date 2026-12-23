@@ -3,9 +3,10 @@ import type { Player } from '@engine/world/actor/player/player';
 import { BARS, CARD_NAMES, type CardState, QUEST_ID, signedBars, visitedAllBars } from './stages';
 
 /**
- * Reading the barcrawl card: 2004scape's scroll_barcrawl_card on the scroll (220 in the 435 cache, whose text lines
- * 1-12 are 2004scape's com_2 to com_13): the title, a blank line, and each bar completed or not. Once every bar has
- * signed, the player is too drunk to read it.
+ * Reading the barcrawl card: Lost City 377's scroll_barcrawl_card on the scroll (220 in the 435 cache, whose text lines
+ * 1-12 are Lost City 377's com_2 to com_13): the title, a blank line, and each bar completed or not. Once every bar has
+ * signed, the player is too drunk to read it. Read three times on a film of 26 September 2007 (yrKOp0Jhbs4, 1:29, 2:14 and 2:58),
+ * word for word as here, blue, green and red.
  */
 const SCROLL = 220;
 const TITLE_LINE = 1;

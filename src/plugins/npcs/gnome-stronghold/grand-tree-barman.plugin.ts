@@ -1,6 +1,7 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { findShop } from '@engine/config/config-handler';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
+import { extraChoices } from '@plugins/npcs/extra-choices';
 import { Mood } from '@plugins/quests/mesanim';
 import { giveOrDrop } from '@plugins/quests/romeo-and-juliet/stages';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
@@ -9,7 +10,7 @@ import { coinsHeld, payCoins } from '@plugins/travel/fare';
  * The barman of Blurberry's bar, the Grand Tree (849). No OSRS transcript records him, so his talk is Lost City 377's
  * gnome_barman.rs2 (289's; its greeting from a 2005 screenshot), moods and all: the menu (the bar's shop), a lemon, an
  * orange or a cocktail shaker for 20 coins, and, to a player carrying a gnome cocktail, word that Blurberry buys them.
- * Not here: Alfred Grimhand's Barcrawl (its quest).
+ * Alfred Grimhand's Barcrawl adds a choice before them (extra-choices.ts).
  */
 const INGREDIENT_PRICE = 20;
 
@@ -18,6 +19,7 @@ const COCKTAILS = [2028, 2030, 2032, 2034, 2036, 2038, 2040, 2048, 2054, 2064, 2
 
 const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     const participants = [player, { npc, key: 'barman' }];
+    const extra = extraChoices(player, npc);
     const hasCocktail = COCKTAILS.some(id => player.inventory.has(id));
     let next: 'menu' | 'ingredient' | null = null;
     let ingredient: string | null = null;
@@ -32,6 +34,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     await dialogue(participants, [
         barman => [Mood.happy, `Good day to you. What can I get you to drink?`],
         options => [
+            ...extra.options,
             `What do you have?`,
             [
                 player => [Mood.quiz, `What do you have.`],
@@ -72,6 +75,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
         ],
     ]);
 
+    await extra.follow();
     if (next === 'menu') {
         findShop('rs:shop/blurberrybar')?.open(player);
     } else if (next === 'ingredient' && ingredient) {

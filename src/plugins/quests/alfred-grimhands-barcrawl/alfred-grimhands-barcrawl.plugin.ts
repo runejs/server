@@ -1,23 +1,16 @@
+import { PASS } from '@engine/action/hook/action-hook';
+import type { NpcInteractionActionHook } from '@engine/action/pipe/npc-interaction.action';
 import { widgets } from '@engine/config/config-handler';
 import { Quest } from '@engine/world/actor/player/quest';
+import { offerChoice } from '@plugins/npcs/extra-choices';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
-import { talkToBlueMoonBartender } from './blue-moon-inn';
 import { readCard } from './card';
-import { talkToDeadMansChestBartender } from './dead-mans-chest';
-import { talkToDragonInnBartender } from './dragon-inn';
-import { cardOnBarkeeper } from './drinks';
-import { talkToFlyingHorseBartender } from './flying-horse-inn';
-import { talkToForestersArmsBartender } from './foresters-arms';
+import { BARMAN_ASKED, askBarman, cardOnBarkeeper, cardOnBarman, orderBarcrawlDrink } from './drinks';
 import { talkToGuard } from './guard';
-import { talkToJollyBoarBartender } from './jolly-boar-inn';
-import { talkToZambo } from './karamja-spirits';
-import { barcrawlFirst, underWayTalk } from './pub';
-import { talkToRisingSunBarmaid } from './rising-sun';
-import { talkToRustyAnchorBartender } from './rusty-anchor';
-import { type BarId, GUARD, QUEST_ID } from './stages';
+import { BARS, type BarId, CARD, GUARD, QUEST_ID, offersBarcrawl } from './stages';
 
 /**
- * Each bar's barkeepers by NPC key (several are a "Bartender" each, told apart by id): 2004scape's names and ids,
+ * Each bar's barkeepers by NPC key (several are a "Bartender" each, told apart by id): Lost City 377's names and ids,
  * which the 435 cache has the same.
  */
 const BARKEEPERS: Record<BarId, string[]> = {
@@ -44,10 +37,52 @@ const BARKEEPERS: Record<BarId, string[]> = {
     rustyAnchor: ['rs:rusty_anchor_bartender'],
 };
 
+/** The choice in each barkeeper's own talk, as Lost City 377 writes it. Blurberry has no other talk: he asks for the card at once. */
+const CHOICES: Record<Exclude<BarId, 'blurberry'>, string> = {
+    blueMoon: "I'm doing Alfred Grimhand's Barcrawl.",
+    deadMansChest: "I'm doing Alfred Grimhand's barcrawl.",
+    dragonInn: "I'm doing Alfred Grimhand's Barcrawl.",
+    flyingHorse: "I'm doing Alfred Grimhand's Barcrawl.",
+    forestersArms: "I'm doing Alfred Grimhand's Barcrawl.",
+    jollyBoar: "I'm doing Alfred Grimhands Barcrawl.",
+    karamjaSpirits: "I'm doing Alfred Grimhand's barcrawl.",
+    risingSun: "I'm doing Alfred Grimhand's Barcrawl.",
+    rustyAnchor: "I'm doing Alfred Grimhand's barcrawl.",
+};
+const BARMAN = 'rs:barman:849';
+
+for (const [bar, label] of Object.entries(CHOICES) as [keyof typeof CHOICES, string][]) {
+    offerChoice(`barcrawl:${bar}`, BARKEEPERS[bar], (player, npc) =>
+        offersBarcrawl(player, bar) ? { label, chosen: () => orderBarcrawlDrink(player, npc, bar) } : undefined,
+    );
+}
+offerChoice('barcrawl:barman', [BARMAN], (player, npc) =>
+    offersBarcrawl(player, 'blurberry') ? { label: BARMAN_ASKED, chosen: () => askBarman(player, npc) } : undefined,
+);
+
+/** Blurberry, for a player he may still serve; anyone else is left to whoever answers for him, or to the game's usual answer. */
+export const blurberryFirst: NpcInteractionActionHook = {
+    type: 'npc_interaction',
+    npcs: BARKEEPERS.blurberry,
+    options: 'talk-to',
+    walkTo: true,
+    priority: 10,
+    mayPass: true,
+    handler: ({ player, npc, fallback }) => {
+        if (offersBarcrawl(player, 'blurberry')) {
+            return orderBarcrawlDrink(player, npc, 'blurberry');
+        }
+        if (fallback) {
+            return PASS;
+        }
+        player.sendMessage('Nothing interesting happens.');
+    },
+};
+
 const cardOn = (bar: BarId) => ({
     type: 'item_on_npc',
     npcs: BARKEEPERS[bar],
-    itemIds: 'rs:barcrawl_card',
+    itemIds: CARD,
     walkTo: true,
     handler: cardOnBarkeeper(bar),
 });
@@ -60,17 +95,9 @@ export default {
     ],
     hooks: [
         ...classicTalkHooks(GUARD, QUEST_ID, talkToGuard),
-        underWayTalk(BARKEEPERS.blueMoon, talkToBlueMoonBartender),
-        barcrawlFirst(BARKEEPERS.blurberry, 'blurberry'),
-        ...classicTalkHooks(BARKEEPERS.deadMansChest, QUEST_ID, talkToDeadMansChestBartender),
-        ...classicTalkHooks(BARKEEPERS.dragonInn, QUEST_ID, talkToDragonInnBartender),
-        ...classicTalkHooks(BARKEEPERS.flyingHorse, QUEST_ID, talkToFlyingHorseBartender),
-        ...classicTalkHooks(BARKEEPERS.forestersArms, QUEST_ID, talkToForestersArmsBartender),
-        ...classicTalkHooks(BARKEEPERS.jollyBoar, QUEST_ID, talkToJollyBoarBartender),
-        ...classicTalkHooks(BARKEEPERS.karamjaSpirits, QUEST_ID, talkToZambo),
-        ...classicTalkHooks(BARKEEPERS.risingSun, QUEST_ID, talkToRisingSunBarmaid),
-        ...classicTalkHooks(BARKEEPERS.rustyAnchor, QUEST_ID, talkToRustyAnchorBartender),
-        ...(Object.keys(BARKEEPERS) as BarId[]).map(cardOn),
-        { type: 'item_interaction', widgets: widgets.inventory, itemIds: 'rs:barcrawl_card', options: 'read', handler: readCard },
+        blurberryFirst,
+        ...BARS.map(cardOn),
+        { type: 'item_on_npc', npcs: BARMAN, itemIds: CARD, walkTo: true, handler: cardOnBarman },
+        { type: 'item_interaction', widgets: widgets.inventory, itemIds: CARD, options: 'read', handler: readCard },
     ],
 };

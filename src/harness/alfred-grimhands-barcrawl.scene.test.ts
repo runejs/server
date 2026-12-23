@@ -1,5 +1,4 @@
 import { findItem } from '@engine/config/config-handler';
-import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -9,10 +8,9 @@ import { clickInView } from './util/click-in-view';
 
 /**
  * Alfred Grimhand's Barcrawl played through the client: the barbarian guard hands over the card, the outpost's gate
- * sends a player who has not finished back to him, the Blue Moon Inn, the Jolly Boar and the Rising Sun's new barmaid
- * sell their drinks through their menus, the Rusty Anchor's bartender is handed the card, a relog, the card read, the
- * other bars signed through the same talk, the player too drunk to read it, the guard taking it, and the gate open.
- * A miniquest: no scroll on completion, no points.
+ * sends a player who has not finished back to him, all ten bars sell their drinks, each from one more choice in the
+ * barkeeper's own talk or for the card used on them, a relog, the card read, the player too drunk to read it, the guard
+ * taking it, and the gate open. A miniquest: no scroll on completion, no points.
  */
 describe("Alfred Grimhand's Barcrawl", () => {
     const SEED = 127;
@@ -22,6 +20,7 @@ describe("Alfred Grimhand's Barcrawl", () => {
     const BY_THE_GATE = { x: 2543, y: 3570, level: 0 };
     const THROUGH_THE_GATE = '2546,3570,0';
     const GATE = 2115;
+    const BARMAN = 849;
     const STARTING_COINS = 500;
     const BARCRAWL = "I'm doing Alfred Grimhand's Barcrawl.";
     /** The barkeepers by NPC id, and where the world spawns them. */
@@ -87,20 +86,23 @@ describe("Alfred Grimhand's Barcrawl", () => {
         server().interfaceState.closeAllSlots();
         await time.advance(1);
     };
-    /** The same talk without the click: the server player asks the barkeeper, the client plays it through. */
-    const orderAt = async (bar: keyof typeof BARS, choices: string[]) => {
-        const { npc: npcId, at } = BARS[bar];
-        await goTo(at);
-        // The nearest: some barkeepers stand in two places (the Dragon Inn's bartender also far to the north)
-        const npc = scene.world.npcList
-            .filter((each): each is Npc => !!each && each.id === npcId && each.instanceId === server().instance.instanceId)
-            .sort((a, b) => a.position.distanceBetween(server().position) - b.position.distanceBetween(server().position))[0];
-        if (!npc) {
-            throw new Error(`No NPC ${npcId} for ${bar} in the world.`);
-        }
-        server().actionPipeline.call('npc_interaction', server(), npc, npc.position, 'talk-to');
-        await talkThrough(player, time, choices, 300);
+    /** Uses the card on a barkeeper, as a player does. */
+    const useCardOn = async (npcId: number): Promise<string> => {
+        await npcInReach(npcId, 'Talk-to');
+        await player.openTab(INVENTORY_TAB);
+        await time.advance(1);
+        await player.click(`item:${server().inventory.findIndex(id('rs:barcrawl_card'))}`, 'Use');
+        await time.advance(1);
+        const { npc, row } = await npcInReach(npcId, 'Use');
+        await player.click(npc.ref, row.option);
+        return talkThrough(player, time, [], 120);
+    };
+    /** Orders a bar's drink from its menu, and drinks it: what was said, and the last messages. */
+    const orderAt = async (bar: keyof typeof BARS, choices: string[]): Promise<{ said: string; told: string[] }> => {
+        await goTo(BARS[bar].at);
+        const said = await talkTo(BARS[bar].npc, choices);
         await drunkAt(bar);
+        return { said, told: await chat() };
     };
     const readCard = async () => {
         await player.openTab(INVENTORY_TAB);
@@ -128,6 +130,18 @@ describe("Alfred Grimhand's Barcrawl", () => {
     afterAll(async () => {
         await scene.destroy();
     });
+
+    it('leaves the barkeepers their own talk for everybody else', async () => {
+        await goTo(BARS.risingSun.at);
+        const barmaid = await talkTo(BARS.risingSun.npc, ["I don't feel like any of those."]);
+        expect(barmaid).toContain('Heya! What can I get you?');
+        expect(barmaid).toContain('all for only 3 coins.');
+        await goTo(BARS.rustyAnchor.at);
+        const bartender = await talkTo(BARS.rustyAnchor.npc, ['Have you heard any rumours here?']);
+        expect(bartender).toContain('the goblins up by the mountain are arguing again');
+        expect(barmaid + bartender).not.toMatch(/barcrawl/i);
+        await goTo(BY_THE_GATE);
+    }, 180_000);
 
     it('starts with the barbarian guard, who hands over a barcrawl card', async () => {
         const said = await talkTo(384, ['I want to come through this gate.', 'Looks can be deceiving, I am in fact a barbarian.']);
@@ -194,14 +208,7 @@ describe("Alfred Grimhand's Barcrawl", () => {
 
     it("hands the card to the Rusty Anchor's bartender for a Black Skull Ale", async () => {
         await goTo(BARS.rustyAnchor.at);
-        await npcInReach(BARS.rustyAnchor.npc, 'Talk-to');
-        await player.openTab(INVENTORY_TAB);
-        await time.advance(1);
-        await player.click(`item:${server().inventory.findIndex(id('rs:barcrawl_card'))}`, 'Use');
-        await time.advance(1);
-        const { npc, row } = await npcInReach(BARS.rustyAnchor.npc, 'Use');
-        await player.click(npc.ref, row.option);
-        const said = await talkThrough(player, time, [], 120);
+        const said = await useCardOn(BARS.rustyAnchor.npc);
         expect(said).toContain('Are you sure? You look a bit skinny for that.');
         expect(said).toContain('Ok one Black Skull Ale coming up, 8 coins please.');
         await drunkAt('rustyAnchor');
@@ -225,13 +232,28 @@ describe("Alfred Grimhand's Barcrawl", () => {
         await time.advance(1);
     }, 180_000);
 
-    it('signs the other six through the same talk', async () => {
-        await orderAt('blurberry', []);
-        await orderAt('deadMansChest', ["I'm doing Alfred Grimhand's barcrawl."]);
-        await orderAt('dragonInn', [BARCRAWL]);
-        await orderAt('flyingHorse', [BARCRAWL]);
-        await orderAt('forestersArms', [BARCRAWL]);
-        await orderAt('karamjaSpirits', ["I'm doing Alfred Grimhand's barcrawl."]);
+    it('is sent on to Blurberry by his barman, and hands him the card for a Fire Toad Blast', async () => {
+        await goTo(BARS.blurberry.at);
+        const sent = await talkTo(BARMAN, ["I'm trying to do Alfred Grimhand's barcrawl."]);
+        expect(sent).toContain('Oh, another silly human come to have his mind melted?');
+        expect(sent).toContain('Um... thanks?!');
+        expect(signed()).not.toContain('blurberry');
+        expect(await useCardOn(BARS.blurberry.npc)).toContain("I'll give you my famous Fire Toad Blast! It'll cost you 10 coins.");
+        await drunkAt('blurberry');
+        expect(await chat()).toContain('Blurberry signs your card.');
+    }, 180_000);
+
+    it('drinks at the other five, each from the menu', async () => {
+        const deadMan = await orderAt('deadMansChest', ["I'm doing Alfred Grimhand's barcrawl."]);
+        expect(deadMan.said).toContain('A bottle of rum please.');
+        expect(deadMan.told).toContain('You think you see 2 bartenders signing 2 barcrawl cards.');
+        const dragon = await orderAt('dragonInn', [BARCRAWL]);
+        expect(dragon.said).toContain('oh and some cheap beer.');
+        expect(dragon.told).toContain('You can just about make out the bartender signing your barcrawl card.');
+        expect((await orderAt('flyingHorse', [BARCRAWL])).told).toContain('signing your barcrawl card');
+        expect((await orderAt('forestersArms', [BARCRAWL])).told).toContain('The bartender scrawls his signature on your card.');
+        const zambo = await orderAt('karamjaSpirits', ["I'm doing Alfred Grimhand's barcrawl."]);
+        expect(zambo.told).toContain('Zambo signs your card.');
         expect(signed()).toHaveLength(10);
         expect(held('rs:coins')).toBe(STARTING_COINS - 138 - (10 + 15 + 12 + 8 + 18 + 7));
         await readCard();
