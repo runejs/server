@@ -19,8 +19,8 @@ interface Way {
     to: Tile;
 }
 const BURTHORPE: Tile = [2899, 3550];
-/** Where Trollheim Teleport lands. */
-const TOP: Tile = [2891, 3676];
+/** The middle of where Trollheim Teleport lands (magic-teleports.plugin.ts), two tiles round. */
+const TOP: Tile = [2890, 3679];
 const UP: Way[] = [
     { id: 3723, option: 'Climb', from: [2880, 3593], to: [2880, 3596] },
     { id: 3748, option: 'Climb', from: [2857, 3611], to: [2857, 3613] },
@@ -123,8 +123,9 @@ describe('the way over Trollheim', () => {
     });
 
     it('asks 15 Agility of those going up', async () => {
-        self().skills.setLevel('agility', 14);
         for (const way of [UP[1], UP[2], UP[3]]) {
+            // Each time: a lowered level comes back by a point a minute
+            self().skills.setLevel('agility', 14);
             await use(way);
             expect([way.id, where()]).toEqual([way.id, way.from]);
             expect(await told()).toContain('You need an Agility level of at least 15 to attempt this.');
