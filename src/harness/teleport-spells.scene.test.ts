@@ -4,7 +4,7 @@ import type { PlayerQuest } from '@engine/config/quest-config';
 import { questMap } from '@engine/plugins/loader';
 import type { Quest } from '@engine/world/actor/player/quest';
 import { Position } from '@engine/world/position';
-import { combatStateOf } from '@plugins/combat/core/combat-state';
+import { dealDamage } from '@plugins/combat/core/hits';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -211,11 +211,14 @@ describe('teleport spells', () => {
 
     it('will not start the home teleport within ten seconds of a blow', async () => {
         delete self().savedMetadata[HOME_CAST_AT];
-        combatStateOf(self()).attackers.set({} as never, self().tickQueue.currentTick);
+        // Whoever dealt it is dead and gone by then
+        const goblin = await scene.world.spawnNpc('rs:goblin', self().position.copy(), 'SOUTH', 0);
+        dealDamage(self(), { damage: 0, source: goblin });
+        await time.advance(1);
+        goblin.despawn();
         await cast(HOME, 30);
         expect(stillHere()).toBe(true);
         expect(self().savedMetadata[HOME_CAST_AT]).toBeUndefined();
-        combatStateOf(self()).attackers.clear();
     });
 
     it('recharges the home teleport for half an hour', async () => {
