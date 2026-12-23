@@ -320,7 +320,7 @@ describe('Fight Arena', () => {
         expect(read.join(' ')).toContain('You must remain here so that I may at least have the pleasure of killing you myself.');
         // He who stands in the arena, and no second one
         expect([all('rs:general_khazard').length, fighter('rs:general_khazard')?.respawns]).toEqual([1, true]);
-        expect(await journal()).toContain('He challenged me to fight him, but I ran away.');
+        expect(await journal()).toContain('I can stay to fight him, or I can run away.');
     }, 400_000);
 
     it('kills the General, and has Lady Servil reward the player', async () => {

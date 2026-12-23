@@ -35,9 +35,11 @@ const playerAt = (progress: QuestKey, metadata: Record<string, unknown> = {}, wo
     };
 };
 
-const journalAt = (progress: QuestKey, metadata: Record<string, unknown> = {}): string => {
+const journalAt = (progress: QuestKey, metadata: Record<string, unknown> = {}, position = { x: 2570, y: 3200, level: 0 }): string => {
     const entry = journalEntryFor(FIGHT_ARENA_JOURNAL, progress);
-    return typeof entry === 'function' ? (entry(playerAt(progress, metadata).player) as string) : (entry ?? '');
+    return typeof entry === 'function'
+        ? (entry(Object.assign(playerAt(progress, metadata).player, { position })) as string)
+        : (entry ?? '');
 };
 
 /** The camera steps of a cutscene, by tick, as RuneScript's calls would read them. */
@@ -93,17 +95,33 @@ describe('Fight Arena', () => {
         }
         expect(journalAt(Stage.notStarted)).toContain('<col=800000>level 137</col>');
         expect(journalAt(Stage.givenKhaliBrew)).toContain('<str>After plying one of the guards with some Khali Brew');
-        expect(journalAt(Stage.defeatedScorpion)).toContain('ordered me to fight his pet, <col=800000>Bouncer</col>.');
-        expect(journalAt(Stage.freedServils)).toContain('but I ran away.');
-        expect(journalAt(Stage.defeatedGeneral)).toContain('<str>General Khazard was a tough foe, but I eventually killed him.</str>');
+        expect(journalAt(Stage.defeatedScorpion)).toContain('ordered\nme to fight his pet, <col=800000>Bouncer</col>.');
+        expect(journalAt(Stage.defeatedGeneral)).toContain(
+            '<str>General Khazard was a tough foe, but I eventually killed\nhim.</str>\nNow I should go and tell',
+        );
+    });
+
+    it('names the scorpion alone until Bouncer is dead, then both in one line, as the films have it', () => {
+        const alone = 'I was led to the Fight Arena';
+        const both = 'I defeated a giant Scorpion and a monstrous dog';
+        const says = (stage: number) => [journalAt(stage).includes(alone), journalAt(stage).includes(both)];
+        expect(says(Stage.defeatedScorpion)).toEqual([true, false]);
+        for (const stage of [Stage.defeatedBouncer, Stage.freedServils, Stage.defeatedGeneral]) {
+            expect(says(stage)).toEqual([false, true]);
+        }
+    });
+
+    it('lets a player still in the arena stay or run, and has one outside it run', () => {
+        expect(journalAt(Stage.freedServils, {}, IN_THE_ARENA)).toContain('I can stay to fight him, or I can run\naway.');
+        expect(journalAt(Stage.freedServils)).toContain('but I ran away.\nI should go and tell <col=800000>Lady Servil</col>');
     });
 
     it('ends the journal as the player ended the quest', () => {
         expect(journalAt('complete', { defeatedGeneral: false })).toBe(completeJournal(false));
         expect(completeJournal(false)).toContain(
-            '<str>General Khazard agreed to release the Servils. He challenged me to fight him, but I ran away.</str>',
+            '<str>General Khazard agreed to release the Servils. He\nchallenged me to fight him, but I ran away.</str>',
         );
-        expect(completeJournal(true)).toContain('<str>General Khazard was a tough foe, but I eventually killed him.</str>');
+        expect(completeJournal(true)).toContain('<str>General Khazard was a tough foe, but I eventually killed\nhim.</str>');
         expect(completeJournal(true)).toMatch(/QUEST COMPLETE!<\/col>$/);
     });
 
