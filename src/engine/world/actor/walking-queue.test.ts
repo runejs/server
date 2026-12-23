@@ -3,8 +3,22 @@ import { turnClock } from '@engine/world/actor/tick-queue';
 import { WalkingQueue } from '@engine/world/actor/walking-queue';
 import { Position } from '@engine/world/position';
 
+/** Who is on the chunk west of x 3200, and on the one from there. */
+const mockOnChunk: Record<'west' | 'east', Set<unknown>> = { west: new Set(), east: new Set() };
 jest.mock('@engine/world', () => ({
-    activeWorld: { chunkManager: { getChunkForWorldPosition: () => ({ equals: () => true }) } },
+    activeWorld: {
+        chunkManager: {
+            getChunkForWorldPosition: ({ x }: { x: number }) => {
+                const side = x < 3200 ? 'west' : 'east';
+                return {
+                    side,
+                    equals: (other: { side: string }) => other.side === side,
+                    addNpc: (npc: unknown) => mockOnChunk[side].add(npc),
+                    removeNpc: (npc: unknown) => mockOnChunk[side].delete(npc),
+                };
+            },
+        },
+    },
 }));
 
 /**
@@ -14,6 +28,7 @@ function createWalker() {
     const WALL_X = 3202;
     const actor = {
         type: 'npc',
+        inWorld: true,
         position: new Position(3200, 3200, 0),
         metadata: {},
         delayManager: { isDelayed: () => false },
@@ -55,6 +70,30 @@ describe('a walking queue', () => {
 
         expect(turns(2)).toEqual([3201, 3201]);
         expect(queue.moving()).toBe(false);
+    });
+
+    describe('over the edge of a chunk', () => {
+        const stepOver = (onTheWay: (actor: Actor) => void): Actor => {
+            const { actor, queue, walk, turns } = createWalker();
+            actor.position = new Position(3199, 3200, 0);
+            mockOnChunk.west = new Set([actor]);
+            mockOnChunk.east = new Set();
+            queue.movementEvent.subscribe(() => onTheWay(actor));
+            walk([3200, 3200]);
+            turns(1);
+            return actor;
+        };
+
+        it('takes an NPC from the one to the other', () => {
+            const actor = stepOver(() => undefined);
+            expect([...mockOnChunk.west, ...mockOnChunk.east]).toEqual([actor]);
+            expect(mockOnChunk.east.size).toBe(1);
+        });
+
+        it('leaves one that the step killed on neither', () => {
+            stepOver(actor => Object.assign(actor, { inWorld: false }));
+            expect(mockOnChunk.west.size + mockOnChunk.east.size).toBe(0);
+        });
     });
 
     describe('with a wall across the way', () => {
