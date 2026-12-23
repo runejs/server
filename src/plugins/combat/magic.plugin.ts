@@ -20,8 +20,14 @@ const cast: magiconnpcActionHandler = ({ player, npc, widgetId, buttonId }) => {
     if (!spell || (spell.book ?? 'standard') !== spellbookOf(player)) {
         return;
     }
-    // A spell for players alone is not cast on an NPC (what the game said to the attempt is not known)
-    if (spell.playersOnly || attackRefused(player, npc, 'magic') || !mayAttackNpc(player, npc) || !canCast(player, spell)) {
+    // Tele Block: the client offers it on an NPC too (its click mask, 10, has both NPCs and players)
+    // UNVERIFIED (CB-38): the line. It is the RuneScape wiki's, written there in October 2021 of the game of that day. A film of the
+    // spell tried on a monster before 2007 would settle it.
+    if (spell.playersOnly) {
+        player.sendMessage("You can't use that against an NPC.");
+        return;
+    }
+    if (attackRefused(player, npc, 'magic') || !mayAttackNpc(player, npc) || !canCast(player, spell)) {
         return;
     }
     if (spell.undeadOnly && !npcDetailsOf(npc)?.combat?.undead) {
