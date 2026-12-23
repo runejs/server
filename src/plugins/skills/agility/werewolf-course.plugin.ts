@@ -216,7 +216,7 @@ const throwStick = (player: Player): void => {
             offset,
         );
     }
-    player.instance.spawnWorldItem({ itemId: gameId(STICK), amount: 1 }, landing, { owner: player, expires: 300 });
+    player.instance.spawnWorldItem({ itemId: gameId(STICK), amount: 1 }, landing, { owner: player, expires: 200 });
 };
 
 const hurdle = ({ player, position }: ObjectInteractionAction) => {

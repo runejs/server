@@ -1,16 +1,22 @@
 import { gameId } from '@engine/config/item-keys';
 import * as rng from '@engine/util/rng';
 import { Position } from '@engine/world/position';
+import * as respawn from '@engine/world/skill-util/respawn';
 import { die } from '@plugins/combat/core/death';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { lightFire } from '@plugins/skills/firemaking/light-fire';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { fillPack } from './util/full-pack';
+
+const POTATO = 312;
+const CABBAGE = 1161;
 
 /**
  * How long what a script puts in the world stands there, tick by tick as the client draws it: the tick it is put there in is
- * one of the script's (Lost City), so 100 ticks are seen as 99. All of these are recorded in OSRS.
+ * one of the script's (Lost City), so 100 ticks are seen as 99. OSRS records the fire, its ashes, the drops, the chest and the potato.
  */
 describe('how long what a script puts in the world stands there', () => {
     let scene: Scene;
@@ -38,6 +44,8 @@ describe('how long what a script puts in the world stands there', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 23 });
+        scene.spawnObject({ id: POTATO, at: { x: 3225, y: 3214 } });
+        scene.spawnObject({ id: CABBAGE, at: { x: 3225, y: 3215 } });
         scene.placePlayer({ at: { x: 3222, y: 3218 }, skills: { thieving: 13, hitpoints: 99 } });
         ({ player, time } = await scene.begin());
         await time.advance(2);
@@ -47,7 +55,7 @@ describe('how long what a script puts in the world stands there', () => {
         await scene?.destroy();
     });
 
-    it('a fire lit for 100 burns 99, and its ashes come the tick after it is gone', async () => {
+    it('a fire lit for 100 burns 99, and its ashes come the tick after it is gone, for 49', async () => {
         const least = jest.spyOn(rng, 'randomBetween').mockImplementation(low => low);
         lightFire(self(), new Position(3223, 3219, 0));
         least.mockRestore();
@@ -55,7 +63,7 @@ describe('how long what a script puts in the world stands there', () => {
         expect(await seenFor(burning, 130)).toBe(99);
         expect(await lies('rs:ashes')).toBe(false);
         await time.advance(1);
-        expect(await lies('rs:ashes')).toBe(true);
+        expect(await seenFor(() => lies('rs:ashes'), 130)).toBe(49);
     }, 120_000);
 
     it("a monster's bones lie 199, a thing dropped by hand 299", async () => {
@@ -72,6 +80,30 @@ describe('how long what a script puts in the world stands there', () => {
         await time.advance(1);
         await player.click('item:0', 'Drop');
         expect(await seenFor(() => lies('rs:logs'), 330)).toBe(299);
+    }, 240_000);
+
+    it('what a full pack has no room for lies 199, under the player', async () => {
+        fillPack(self(), {});
+        giveOrDrop(self(), { itemId: gameId('rs:beer'), amount: 1 });
+        expect(await seenFor(() => lies('rs:beer'), 330)).toBe(199);
+        self().inventory.clear();
+    }, 120_000);
+
+    it('a potato is gone 49 ticks on a quiet world and 24 on a full one, a cabbage 69 on both', async () => {
+        const online = jest.spyOn(respawn, 'playersOnline');
+        const goneFor = async (id: number, y: number) => {
+            await put(3223, y);
+            await clickInView(player, time, `object:${id}@3225,${y}`, 'Pick');
+            return seenFor(async () => !(await objectsAt(3225, y)).includes(id), 90);
+        };
+        try {
+            online.mockReturnValue(1);
+            expect([await goneFor(POTATO, 3214), await goneFor(CABBAGE, 3215)]).toEqual([49, 69]);
+            online.mockReturnValue(2000);
+            expect([await goneFor(POTATO, 3214), await goneFor(CABBAGE, 3215)]).toEqual([24, 69]);
+        } finally {
+            online.mockRestore();
+        }
     }, 240_000);
 
     it("a looted chest stands open for three ticks, then empty for one fewer than its script's fifteen", async () => {

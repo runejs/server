@@ -1,12 +1,14 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import type { DialogueTree } from '@engine/world/actor/dialogue';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import { playCutscene } from '@engine/world/actor/player/cutscene/runner';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { JULIET_CUTSCENE } from './cutscenes';
-import { CADAVA_POTION, MESSAGE, QUEST_ID, Stage, carries, carriesOrBanks, giveOrDrop, stageOf } from './stages';
+import { CADAVA_POTION, MESSAGE, QUEST_ID, Stage, carries, carriesOrBanks, stageOf } from './stages';
 
 /**
  * Juliet on her father's upper floor: 2009scape's JulietDialogue, 2004scape's moods where it has the line. While she lies in
@@ -17,7 +19,7 @@ import { CADAVA_POTION, MESSAGE, QUEST_ID, Stage, carries, carriesOrBanks, giveO
 
 const givesMessage = (player: Player, npc: Npc): DialogueTree => [
     execute(() => {
-        giveOrDrop(player, MESSAGE, npc.position);
+        giveOrDrop(player, { itemId: gameId(MESSAGE), amount: 1 });
         player.setQuestProgress(QUEST_ID, Stage.spokenJuliet);
     }),
     item => [MESSAGE, `Juliet gives you a message.`],
@@ -88,7 +90,7 @@ const messageNews = (player: Player, npc: Npc): DialogueTree => [
                   `How could you lose that message? It was incredibly important...and it took me an age to write! I used joined up writing and everything!`,
               ],
               juliet => [Mood.sad, `Please, take this new message to him, and please don't lose it.`],
-              execute(() => giveOrDrop(player, MESSAGE, npc.position)),
+              execute(() => giveOrDrop(player, { itemId: gameId(MESSAGE), amount: 1 })),
               item => [MESSAGE, `Juliet gives you another message.`],
           ] as DialogueTree)),
 ];

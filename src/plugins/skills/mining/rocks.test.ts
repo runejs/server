@@ -111,18 +111,19 @@ describe('the quarry (OSRS)', () => {
 });
 
 describe('respawn time (Lost City scale_by_playercount)', () => {
-    it('is the base on an empty world', () => {
-        expect(respawnTicks(2400, 0)).toBe(2400);
+    it('is a tick under the base on an empty world, and with a player on it', () => {
+        expect(respawnTicks(2400, 0)).toBe(2399);
+        expect(respawnTicks(10, 1)).toBe(9);
     });
 
-    it('rounds down as players come', () => {
-        expect(respawnTicks(10, 1)).toBe(9);
-        expect(respawnTicks(100, 1000)).toBe(75);
+    it('shortens as players come', () => {
+        expect(respawnTicks(10, 400)).toBe(8);
+        expect(respawnTicks(100, 1000)).toBe(74);
     });
 
     it('halves at 2000 players and goes no lower', () => {
-        expect(respawnTicks(800, 2000)).toBe(400);
-        expect(respawnTicks(800, 5000)).toBe(400);
+        expect(respawnTicks(800, 2000)).toBe(399);
+        expect(respawnTicks(800, 5000)).toBe(399);
     });
 });
 
