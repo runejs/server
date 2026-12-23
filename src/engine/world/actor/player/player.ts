@@ -843,7 +843,7 @@ export class Player extends Actor {
             // Queued before the rewards, so the scroll comes before a level-up they bring (Lost City's
             // send_quest_complete, then stat_advance)
             if (questData.onComplete.questCompleteWidget) {
-                void this.showWhenFree(() => this.showQuestComplete(questData));
+                void this.showWhenFree(() => this.showQuestComplete(questData), { wait: 0 });
             }
 
             this.sendQuestVarps(questData);
@@ -861,21 +861,33 @@ export class Player extends Actor {
     }
 
     /**
-     * Shows something on the player's next turn with no conversation or screen open: a quest's scroll, a level-up. In
+     * Shows something once the player has no conversation or screen open: a quest's scroll, a level-up. In
      * the order asked, each waiting for a screen the one before it opened, as the game's queued scripts do. It is shown
      * in the same step as the check: the tick queue lets everything due on a tick go at once, so what came second would
      * otherwise find no screen open yet, and be hidden under the first. Not shown at all to a player who has left.
      *
-     * Asked by a click, between ticks, that turn is the click's own: a quest's scroll opens in the tick its conversation's last
-     * page is clicked away (OSRS: cap1695 t2411, cap3333 t1260, and all 31 recorded).
+     * `wait` is how many ticks it comes after it is asked for, and after the click that closes what was in its way (asked in
+     * the player's own turn, a tick at least). None for a quest's scroll, which opens in the tick its conversation's last page
+     * is clicked away (OSRS: cap1695 t2411, cap3333 t1260, and all 31 recorded). One for a level-up, which is never on the
+     * tick of its experience (34 at one tick, 93 at two), and comes a tick after a box is clicked away (cap1843 t7571).
      */
-    public async showWhenFree(show: () => void): Promise<void> {
-        let ticks = turnClock.inProgress ? 1 : 0;
+    public async showWhenFree(show: () => void, { wait }: { wait: 0 | 1 }): Promise<void> {
+        const busy = (): boolean => this.conversationOpen() || this.interfaceState.hasModalOpen();
+        let ticks = turnClock.inProgress ? 1 : wait;
         try {
-            do {
+            for (;;) {
                 await this.tickQueue.requestTicks({ ticks });
-                ticks = 1;
-            } while (this.conversationOpen() || this.interfaceState.hasModalOpen());
+                if (!busy()) {
+                    break;
+                }
+                while (busy()) {
+                    await this.tickQueue.requestTicks({ ticks: 1 });
+                }
+                if (wait === 0) {
+                    break;
+                }
+                ticks = wait;
+            }
         } catch {
             return;
         }
