@@ -2,7 +2,7 @@ import { readFileSync } from 'fs';
 import { join } from 'path';
 import { findItem } from '@engine/config/config-handler';
 import type { Npc } from '@engine/world/actor/npc';
-import type { Player } from '@engine/world/actor/player/player';
+import { FULL_RUN_ENERGY, type Player } from '@engine/world/actor/player/player';
 import { openArena } from '@engine/world/arena';
 import { Position } from '@engine/world/position';
 import { combatStateOf, stillInTheFight } from '@plugins/combat/core/combat-state';
@@ -127,6 +127,7 @@ describe('a player who closes their client', () => {
                 activatePrayer(player, prayerByKey('protect_item')!);
             }
             const from = player.position.copy();
+            player.setRunEnergy(1000);
             dealDamage(player, { damage: HITPOINTS });
             await time.advance(1);
             expect(combatStateOf(player).dying).toBe(true);
@@ -136,6 +137,7 @@ describe('a player who closes their client', () => {
             expect(online()).toBeNull();
             expect(savedThings()).toHaveLength(kept);
             expect(saved().position).toMatchObject(LUMBRIDGE);
+            expect(player.runEnergy).toBe(FULL_RUN_ENERGY);
             expect(lying(from)).toEqual(Array(THINGS.length - kept).fill(1));
         },
         120_000,
