@@ -44,4 +44,22 @@ describe('cake', () => {
         expect(kitchen.held).toEqual(['rs:chocolate_cake:0']);
         expect(kitchen.experience - before).toBeCloseTo(30, 5);
     });
+
+    it('leaves chocolate to spare for a drink: ground with a knife, mixed into milk from level 4, and cured with snape grass', async () => {
+        await kitchen.carry('rs:chocolate_bar', 'rs:knife', 'rs:bucket_of_milk', 'rs:snape_grass');
+        expect(await kitchen.use('rs:knife', 'rs:chocolate_bar')).toEqual(['You grind the chocolate to dust.']);
+        expect([...kitchen.held].sort()).toEqual(['rs:bucket_of_milk', 'rs:chocolate_dust', 'rs:knife', 'rs:snape_grass']);
+        kitchen.setLevel(3);
+        await kitchen.use('rs:chocolate_dust', 'rs:bucket_of_milk');
+        expect(await kitchen.box()).toContain('You need a Cooking level of 4 to make chocolatey milk.');
+        kitchen.setLevel(4);
+        const before = kitchen.experience;
+        await kitchen.use('rs:chocolate_dust', 'rs:bucket_of_milk');
+        expect(await kitchen.box()).toContain('You mix the chocolate into the bucket.');
+        expect([...kitchen.held].sort()).toEqual(['rs:chocolatey_milk', 'rs:knife', 'rs:snape_grass']);
+        await kitchen.use('rs:snape_grass', 'rs:chocolatey_milk');
+        expect(await kitchen.box()).toContain('You mix the snape grass into the bucket.');
+        expect([...kitchen.held].sort()).toEqual(['rs:hangover_cure', 'rs:knife']);
+        expect(kitchen.experience).toBe(before);
+    });
 });

@@ -131,6 +131,31 @@
             "says": "You make a chocolate cake."
         },
         {
+            "___source": "A knife for the pestle: Jagex's Cooking FAQ (article 2191 of the manual, 2 November 2006).",
+            "___unverified": "UNVERIFIED (MF-88): the line is the pestle's. A film or recording of a knife used on it would settle it.",
+            "use": ["rs:chocolate_bar", "rs:knife"],
+            "keeps": "rs:knife",
+            "makes": "rs:chocolate_dust",
+            "says": "You grind the chocolate to dust."
+        },
+        {
+            "___source": "Level 4 and no experience: Jagex's manual (Cooking - Drinks, article 2060, 18 July 2006). The line and its box are recorded (OSRS cap3299 t17277), and Lost City 377's.",
+            "___unverified": "UNVERIFIED (MF-88): what a cook below level 4 is told, worded as for the other dishes. A film would settle it.",
+            "use": ["rs:chocolate_dust", "rs:bucket_of_milk"],
+            "makes": "rs:chocolatey_milk",
+            "level": 4,
+            "a": "chocolatey milk",
+            "says": "You mix the chocolate into the bucket.",
+            "boxed": true
+        },
+        {
+            "___source": "Recorded (OSRS cap3299 t17279), and Lost City 377's, which has it for anybody, quest or none.",
+            "use": ["rs:snape_grass", "rs:chocolatey_milk"],
+            "makes": "rs:hangover_cure",
+            "says": "You mix the snape grass into the bucket.",
+            "boxed": true
+        },
+        {
             "use": ["rs:potato", "rs:bowl_of_water"],
             "makes": "rs:incomplete_stew",
             "level": 25,

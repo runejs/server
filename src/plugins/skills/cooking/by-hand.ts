@@ -15,8 +15,12 @@ export type Recipe = {
     makes: string;
     /** What is left over beside it, as an emptied bowl. */
     alsoGives?: string[];
+    /** One of the two that is a tool, and stays. */
+    keeps?: string;
     experience?: number;
     says?: string;
+    /** Said in a box with a picture of what is made, not in the chatbox. */
+    boxed?: boolean;
 } & Needs &
     With;
 
@@ -61,15 +65,23 @@ export const makeByHand = async (player: Player, recipe: Recipe): Promise<boolea
         player.sendMessage(recipe.withoutTool);
         return false;
     }
-    if (!take(player, recipe.use)) {
+    if (
+        !take(
+            player,
+            recipe.use.filter(key => key !== recipe.keeps),
+        )
+    ) {
         return false;
     }
     give(player, [recipe.makes, ...(recipe.alsoGives ?? [])]);
     if (recipe.experience) {
         player.skills.addExp(Skill.COOKING, recipe.experience);
     }
-    if (recipe.says) {
-        player.sendMessage(recipe.says);
+    const { says } = recipe;
+    if (says && recipe.boxed) {
+        void dialogue([player], [item => [gameId(recipe.makes), says]]).catch(() => undefined);
+    } else if (says) {
+        player.sendMessage(says);
     }
     return true;
 };
