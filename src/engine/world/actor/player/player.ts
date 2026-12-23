@@ -525,9 +525,16 @@ export class Player extends Actor {
         attempt('leaving their instance', () => (this.instance = null));
         attempt('leaving the map', () => chunk.removePlayer(this));
         activeWorld.deregisterPlayer(this);
+        this.forgetWhoWasNear();
         activeWorld.social.loggedOut(this.social);
 
         logger.info(`${this.username} has logged out.`);
+    }
+
+    /** One who has left keeps no one: a script that still holds the player would hold everyone their client was shown. */
+    private forgetWhoWasNear(): void {
+        this.trackedPlayers = [];
+        this.trackedNpcs = [];
     }
 
     public save(): void {
@@ -676,6 +683,10 @@ export class Player extends Actor {
         this.camera.flush(regionSent);
 
         await Promise.all([this.playerUpdateTask.execute(), this.npcUpdateTask.execute()]);
+        if (!this.active) {
+            // Logged out earlier in this tick
+            this.forgetWhoWasNear();
+        }
     }
 
     public async reset(): Promise<void> {

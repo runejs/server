@@ -104,8 +104,9 @@ export const forgetAttackers = (actor: Actor): void => {
 };
 
 /**
- * An actor that has left is forgotten by all it fought: a monster that lives on would otherwise hold every player who
- * ever struck it. Its own log stays as it is, for whoever is still settling its death.
+ * An actor that has left is forgotten by all it fought, and forgets them: a monster that lives on would otherwise hold every
+ * player who ever struck it, and one waiting for its turn a chain of the dead and departed, each remembering the next. Its
+ * death is settled by now (core/death.ts); its log is set aside, not emptied, for a script that still has it in hand.
  */
 const forgetLeaver = (actor: Actor): void => {
     const state = combatStateOf(actor);
@@ -122,6 +123,9 @@ const forgetLeaver = (actor: Actor): void => {
     for (const attacker of [...state.attackers.keys(), ...state.damageLog.keys()]) {
         attacker.metadata.combat?.rememberedBy.delete(actor);
     }
+    state.attackers = new Map();
+    state.damageLog = new Map();
+    state.target = null;
 };
 
 export const isDying = (actor: Actor): boolean => actor.metadata.combat?.dying === true;
