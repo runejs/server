@@ -1,5 +1,5 @@
 {
-    "___source": "Lost City 377's skill_fletching (2004 behaviour carried over, ranked with 2004scape): the logs, what each cuts into at what level and XP, the stringing, arrowheads and dart tips, whole XP. The make-1/5/10/X chatbox (303/304) is the 435 cache's; arrows and darts go a set at a time per use, as Lost City and OSRS before its 2018 rework have them. Bolts, gem bolt tips and tipped bolts (Crossbows, 31 July 2006, after Lost City) are the OSRS wiki's levels, XP (per bolt) and counts, by item id; ogre arrows (Big Chompy Bird Hunting) are Lost City's ogre_arrows.rs2. Review fletching #4, #5: barbed bolts (barb bolttips on bronze bolts, 51, 9.5 XP a bolt: Lost City's bolts.dbrow and the OSRS wiki); a gem cut into bolt tips shows its own cutting animation with the chisel sound (Lost City's opal row; OSRS, the others), pearls neither (Lost City). Crossbows (31 Jul 2006; review fletching #1-#3, the OSRS wiki's levels and XP, the recordings): a knife on logs offers a stock too ('You carefully cut the wood into a crossbow stock.'), teak and mahogany only a stock; a stock on its limbs, with a hammer held, makes the unstrung crossbow with its own animation (4436-4442) and fletch_crossbow, 'You attach the stock to the limbs and create an unstrung crossbow.'; a crossbow string on it strings it. Open with research, not guessed: the no-hammer line and the stringing line (review N9), and the stringing animation (N8: OSRS's are not in the 435). The mith grapple (31 Jul 2006): a grapple tip on one mithril bolt (59, 11 XP) makes 9418, the unfinished one that 'needs a rope', and a rope on it 9419 (no XP; needs-source NS-69, the OSRS wiki's recipes); both lines, their sound and the tick's wait are recorded (OSRS cap801, cap1134).",
+    "___source": "Lost City 377's skill_fletching (2004 behaviour carried over, ranked with 2004scape): the logs, what each cuts into at what level and XP, the stringing, arrowheads and dart tips. XP is Jagex's own manual's (articles 1954, 1955 and 1959, 2 November 2006; crossbows 2737, 27 February 2007), which gives a yew shortbow 68.5 twice over, a log's fifteen shafts 5, and ogre shafts and flighted ogre arrows 1.6 and 0.9. The make-1/5/10/X chatbox (303/304) is the 435 cache's; arrows and darts go a set at a time per use, as Lost City and OSRS before its 2018 rework have them. Bolts, gem bolt tips and tipped bolts (Crossbows, 31 July 2006, after Lost City) are the OSRS wiki's levels, XP (per bolt) and counts, by item id; ogre arrows (Big Chompy Bird Hunting) are Lost City's ogre_arrows.rs2. Review fletching #4, #5: barbed bolts (barb bolttips on bronze bolts, 51, 9.5 XP a bolt: Lost City's bolts.dbrow and the OSRS wiki); a gem cut into bolt tips shows its own cutting animation with the chisel sound (Lost City's opal row; OSRS, the others), pearls neither (Lost City). Crossbows (31 Jul 2006; review fletching #1-#3, the OSRS wiki's levels and XP, the recordings): a knife on logs offers a stock too ('You carefully cut the wood into a crossbow stock.'), teak and mahogany only a stock; a stock on its limbs, with a hammer held, makes the unstrung crossbow with its own animation (4436-4442) and fletch_crossbow, 'You attach the stock to the limbs and create an unstrung crossbow.'; a crossbow string on it strings it. Open with research, not guessed: the no-hammer line and the stringing line (review N9), and the stringing animation (N8: OSRS's are not in the 435). The mith grapple (31 Jul 2006): a grapple tip on one mithril bolt (59, 11 XP) makes 9418, the unfinished one that 'needs a rope', and a rope on it 9419 (no XP; needs-source NS-69, the OSRS wiki's recipes); both lines, their sound and the tick's wait are recorded (OSRS cap801, cap1134).",
     "logs": [
         {
             "log": "rs:logs",
@@ -101,7 +101,7 @@
             "shortbow": {
                 "item": "rs:yew_shortbow_u",
                 "level": 65,
-                "xp": 67.5
+                "xp": 68.5
             },
             "longbow": {
                 "item": "rs:yew_longbow_u",
@@ -163,7 +163,7 @@
             "product": "rs:willow_shortbow",
             "count": 1,
             "level": 35,
-            "xp": 33.2
+            "xp": 33.3
         },
         {
             "item": "rs:willow_longbow_u",
@@ -184,14 +184,14 @@
             "product": "rs:maple_longbow",
             "count": 1,
             "level": 55,
-            "xp": 58.2
+            "xp": 58.3
         },
         {
             "item": "rs:yew_shortbow_u",
             "product": "rs:yew_shortbow",
             "count": 1,
             "level": 65,
-            "xp": 67.5
+            "xp": 68.5
         },
         {
             "item": "rs:yew_longbow_u",
@@ -205,7 +205,7 @@
             "product": "rs:magic_shortbow",
             "count": 1,
             "level": 80,
-            "xp": 83.2
+            "xp": 83.3
         },
         {
             "item": "rs:magic_longbow_u",
@@ -310,7 +310,7 @@
         }
     ],
     "headlessXpEach": 1,
-    "shaftXpEach": 0.5,
+    "shaftsXp": 5,
     "animation": 1248,
     "sounds": {
         "fletch": "rs:sound/fletch",
@@ -568,12 +568,12 @@
             "log": "rs:achey_logs",
             "min": 2,
             "max": 6,
-            "xpEach": 1.8
+            "xpEach": 1.6
         },
         "flight": {
             "feathersEach": 4,
             "most": 6,
-            "xpEach": 1.5
+            "xpEach": 0.9
         },
         "arrows": {
             "tips": "rs:wolfbone_arrowtips",
