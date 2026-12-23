@@ -15,9 +15,9 @@ import { GENERALS, GOLD_BAR, QUEST_ID, Stage, type Wanted, grubfootFor, stageOf,
 /**
  * Generals Bentnoze and Wartface. Their talk is the OSRS wiki's transcript, each general with his own lines whoever is
  * clicked: Wartface wants green, Bentnoze red. Its "Start the Goblin Diplomacy quest?" box is later OSRS; its two
- * answers are ordinary options here, worded as the player says them. Where a film of 2006 has other words, they are the film's. While the quest is under way the third question
- * is 2009scape's (where to get the armour, or handing it over), as the transcript only says "above". Moods: goblin
- * chat, and 2004scape's for the player where it has the line.
+ * answers are ordinary options here, worded as the player says them. Where a film of 2006 has other words, they are the
+ * film's. While the quest is under way the third question is 2009scape's (where to get the armour, or handing it over), as
+ * the transcript only says "above". Moods: goblin chat, and 2004scape's for the player where it has the line.
  */
 
 type General = 'bentnoze' | 'wartface';
