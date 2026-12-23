@@ -1,10 +1,12 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { type GoTo, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
-import { type GoTo, converse } from '@plugins/quests/conversation';
 import { NEW_KEY_PRICE, hasDisguise, hasEscapeKit, lostTheKey } from './recipes';
 import {
     BLONDE_WIG,
@@ -15,7 +17,6 @@ import {
     ROPE,
     Stage,
     carries,
-    giveOrDrop,
     keyStatusOf,
     ownsKey,
     setKeyStatus,
@@ -54,7 +55,7 @@ const help = (player: Player, npc: Npc, goTo: GoTo<Label>): DialogueTree => {
             player => [Mood.neutral, `Here, I have 15 coins.`],
             execute(() => {
                 payCoins(player, NEW_KEY_PRICE);
-                giveOrDrop(player, BRONZE_KEY, npc.position);
+                giveOrDrop(player, { itemId: gameId(BRONZE_KEY), amount: 1 });
             }),
             text => `Leela gives you another key.`,
         ];
@@ -188,7 +189,7 @@ const parts = (player: Player, npc: Npc) => ({
         leela => [Mood.neutral, `My father sent this key for you. Be careful not to lose it.`],
         text => `Leela gives you a copy of the key to the prince's door.`,
         execute(() => {
-            giveOrDrop(player, BRONZE_KEY, npc.position);
+            giveOrDrop(player, { itemId: gameId(BRONZE_KEY), amount: 1 });
             setKeyStatus(player, KeyStatus.claimed);
         }),
         goTo('help'),

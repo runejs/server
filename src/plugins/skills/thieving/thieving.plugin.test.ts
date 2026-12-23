@@ -8,7 +8,7 @@ import * as turning from '@plugins/combat/core/turn-on';
 import * as pockets from './thieving';
 import thieving from './thieving.plugin';
 
-const world: { npcList: unknown[] } = { npcList: [] };
+const world: { npcList: unknown[]; playerList: unknown[] } = { npcList: [], playerList: [] };
 jest.mock('@engine/world', () => ({
     get activeWorld() {
         return world;

@@ -1,4 +1,6 @@
 import { readFileSync } from 'fs';
+import { join } from 'path';
+import { MADE_BY, itemSources } from './report';
 import { WAITING_ITEMS, type WaitingItems, givenTwice, stillWaiting, withoutReason } from './waiting';
 
 describe('the options that wait for something', () => {
@@ -16,6 +18,12 @@ describe('the options that wait for something', () => {
     it('drops what works by now, and a reason with nothing left', () => {
         expect(stillWaiting(waiting, entry => entry === 'rs:compost empty')).toEqual({ Farming: ['rs:compost empty'] });
         expect(givenTwice({ ...waiting, 'Something else': ['rs:basket fill'] })).toEqual(['rs:basket fill']);
+    });
+
+    it('are asked of what a skill makes too, which only its data names', () => {
+        const made = MADE_BY.map(skill => join('data', 'config', `${skill}.json`));
+        const sourcesOf = itemSources({ shop: [], drop: [], ground: [], content: [], made });
+        expect(sourcesOf('rs:unfinished_potion')).toEqual(['made']);
     });
 
     it('each have one reason, in words', () => {

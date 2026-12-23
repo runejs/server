@@ -35,6 +35,8 @@ describe('XP as it was in late 2006', () => {
         ['rs:bones_monkey_bearded_gorilla', 20],
         ['rs:bones_monkey_skeleton_gorilla', 3],
         ['rs:burnt_jogre_bones', 16],
+        ['rs:marinated_j_bones', 18],
+        ['rs:marinated_j_bones:3133', 17],
         ['rs:bones_zogre', 22.5],
         ['rs:shaikahan_bones', 25],
         ['rs:bones_babydragon', 30],

@@ -1,9 +1,10 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { findItem, findShop } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
-import { giveOrDrop } from '@plugins/quests/romeo-and-juliet/stages';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
 
 /**
@@ -53,7 +54,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
             Mood.neutral,
             `I have some empty boxes though, they have the ingredients written on the back. I'm sure if you pick up a pestle and mortar you will be able to make your own.`,
         ],
-        execute(() => giveOrDrop(player, 'rs:an_empty_box', player.position)),
+        execute(() => giveOrDrop(player, { itemId: gameId('rs:an_empty_box'), amount: 1 })),
         harry => [Mood.neutral, `Here. I can hardly charge you for an empty box.`],
     ];
 
@@ -81,7 +82,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
             return;
         }
         payCoins(player, NET_PRICE);
-        giveOrDrop(player, 'rs:tiny_net', player.position);
+        giveOrDrop(player, { itemId: gameId('rs:tiny_net'), amount: 1 });
         await dialogue(participants, [harry => [Mood.neutral, `Here you go!`]]);
     }
 };

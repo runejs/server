@@ -5,7 +5,7 @@ import { type DeadClick, type Group, WORK } from './register';
 import type { Scripted } from './scripts-377';
 
 /** Where players get an item from, as far as the data says; `content` is a plugin that names it. */
-export const ITEM_SOURCES = ['shop', 'drop', 'ground', 'content'] as const;
+export const ITEM_SOURCES = ['shop', 'drop', 'ground', 'content', 'made'] as const;
 export type ItemSource = (typeof ITEM_SOURCES)[number];
 
 export interface DeadItem {
@@ -18,6 +18,19 @@ export interface DeadItem {
     sources: ItemSource[];
     scripted: Scripted;
 }
+
+/** The data of the skills that make items: a plugin reads them there, and names none itself. */
+export const MADE_BY = [
+    'churning',
+    'cooking',
+    'cooking-recipes',
+    'crafting',
+    'drinks',
+    'fishing',
+    'fletching',
+    'herblore',
+    'utility-spells',
+];
 
 /** Which of the files name an item's key, so that players may come by it. */
 export const itemSources = (files: Record<ItemSource, string[]>): ((key: string) => ItemSource[]) => {

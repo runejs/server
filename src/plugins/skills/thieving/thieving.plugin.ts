@@ -10,6 +10,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import { Position } from '@engine/world/position';
 import { standsFor } from '@engine/world/script-length';
+import { playersOnline, respawnTicks } from '@engine/world/skill-util/respawn';
 import { inCombat } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { turnOn } from '@plugins/combat/core/turn-on';
@@ -161,7 +162,11 @@ const stealFromStall = async ({ player, object }: ObjectInteractionAction): Prom
         player.sendMessage(`You steal ${loot.message}.`);
     }
     player.skills.addExp('thieving', stall.xp);
-    void player.instance.replaceGameObject(stall.empty ? objectId(stall.empty) : MARKET_STALL, object, standsFor(stall.respawnTicks));
+    void player.instance.replaceGameObject(
+        stall.empty ? objectId(stall.empty) : MARKET_STALL,
+        object,
+        respawnTicks(stall.respawnTicks, playersOnline()),
+    );
 };
 
 type Chest = (typeof data.chests)[number];
@@ -191,6 +196,9 @@ const openChest = async ({ player, object }: ObjectInteractionAction): Promise<v
 };
 
 const CHEST_OPEN_TICKS = 3;
+/** Sooner on a full world, but for the locked chest of arrowtips (Lost City 377's attempt_locked_chest). */
+const stockedAgainAfter = ({ respawnTicks: ticks, lockpick }: Chest): number =>
+    lockpick ? standsFor(ticks) : respawnTicks(ticks, playersOnline());
 
 /** The chest is opened, its treasure taken, and it stands looted for its respawn. */
 const lootChest = async (player: Player, object: ObjectInteractionAction['object'], chest: Chest): Promise<void> => {
@@ -199,8 +207,7 @@ const lootChest = async (player: Player, object: ObjectInteractionAction['object
     rollEach(player, chest.loot as Loot[]);
     player.skills.addExp('thieving', chest.xp);
     // Open for a moment, then looted until it is stocked again (Lost City's two loc_changes; recorded, OSRS cap3273: open three
-    // ticks), on the world's clock
-    // so the chest changes whether or not the player stays to see it
+    // ticks), on the world's clock, so the chest changes whether or not the player stays to see it
     const instance = player.instance;
     const open = { ...object, objectId: objectId(data.openChest) };
     const emptied = { ...object, objectId: objectId(data.lootedChest) };
@@ -210,7 +217,7 @@ const lootChest = async (player: Player, object: ObjectInteractionAction['object
         await activeWorld.ticks(CHEST_OPEN_TICKS);
         instance.despawnGameObject(open);
         instance.spawnGameObject(emptied);
-        await activeWorld.ticks(standsFor(chest.respawnTicks));
+        await activeWorld.ticks(stockedAgainAfter(chest));
         instance.despawnGameObject(emptied);
         instance.showGameObject(object);
     })();

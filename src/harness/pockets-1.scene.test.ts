@@ -20,7 +20,15 @@ describe('more pockets', () => {
         ['rs:narf', 1, 8, 'rs:coins', 3],
         ['rs:rusty', 1, 8, 'rs:coins', 3],
         ['rs:jeff', 1, 8, 'rs:coins', 3],
+        ['rs:hengel', 1, 8, 'rs:coins', 3],
+        ['rs:anja', 1, 8, 'rs:coins', 3],
         ['rs:guard:3241', 40, 46.8, 'rs:coins', 30],
+        // Upstairs in Port Sarim's jail, who are robbed as other guards (the OSRS wiki)
+        ['rs:guard:2699', 40, 46.8, 'rs:coins', 30],
+        ['rs:guard:2700', 40, 46.8, 'rs:coins', 30],
+        ['rs:guard:2701', 40, 46.8, 'rs:coins', 30],
+        ['rs:guard:2702', 40, 46.8, 'rs:coins', 30],
+        ['rs:guard:2703', 40, 46.8, 'rs:coins', 30],
         ['rs:paladin:2256', 70, 151.8, 'rs:coins', 80],
     ];
     const FARMERS = ['rs:master_farmer', 'rs:master_farmer:2235', 'rs:martin_the_master_gardener'];
