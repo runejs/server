@@ -11,7 +11,8 @@ export const handler: buttonActionHandler = details => {
         return;
     }
     if (stillInTheFight(player)) {
-        player.sendMessage("You can't log out until 10 seconds after the end of combat.");
+        // On film, "logout" as one word: video 3icqmjL5Nm8, 16 July 2006, at 1:34 (Lost City 377 and OSRS have two)
+        player.sendMessage("You can't logout until 10 seconds after the end of combat.");
         return;
     }
     player.logout();

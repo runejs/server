@@ -26,7 +26,7 @@ import { TravelLocations } from '@engine/world/config/travel-locations';
 import type { Direction } from '@engine/world/direction';
 import { WorldInstance } from '@engine/world/instances';
 import { ChunkManager } from '@engine/world/map/chunk-manager';
-import type { ConstructedRegion } from '@engine/world/map/region';
+import { type ConstructedRegion, onCustomMap } from '@engine/world/map/region';
 import { getTemplateLocalX, getTemplateLocalY } from '@engine/world/map/region';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
@@ -204,7 +204,7 @@ export class World {
         const objectChunk = this.chunkManager.getChunkForWorldPosition(objectPosition);
 
         let customMap = false;
-        if (isPlayer(actor) && actor.metadata.customMap) {
+        if (isPlayer(actor) && actor.metadata.customMap && onCustomMap(objectPosition)) {
             customMap = true;
             const templateMapObject = this.findCustomMapObject(actor, objectId, objectPosition);
             if (templateMapObject) {
