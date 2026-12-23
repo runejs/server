@@ -7,8 +7,8 @@ import { ItemRegistry } from './item-registry';
  * 475 values on 344 items were those of after the changes. The old values are the wiki's, in each item's dated changes; Lost City 377
  * has the same wherever it has the item.
  *
- * Jagex's own manual of 2 November 2006 prints the bonuses of 150 of the pieces (articles 1728, 1942, 1972, 1975, 2736), dragonhide, robes and
- * staves among them. Ours are the same but for nine misprints there.
+ * Jagex's own manual of 2 November 2006 prints the bonuses of 430 pieces, of every metal, hide and robe. Ours are the same but for its misprints
+ * (listed in the review's manual-combat.md).
  */
 type Stat = 'attack.magic' | 'attack.ranged' | 'defence.magic' | 'strength' | 'ranged_strength' | 'magic_damage' | 'prayer';
 
@@ -105,6 +105,14 @@ describe('the bonuses of 2006', () => {
         const item = items.find(({ name }) => name?.toLowerCase() === `${colour} d'hide ${piece}`)!;
         const { stab, slash, crush, magic, ranged } = item.equipmentData!.defensiveBonuses!;
         expect([stab, slash, crush, magic, ranged]).toEqual(defences);
+    });
+
+    // Three where the manual and the RuneScape wiki of late 2007 agree against OSRS (articles 2157, 2250 and the metal ones)
+    it('of an adamant warhammer, Khazard armour and the red decorative sword', () => {
+        const named = (key: string) => items.find(item => item.key === key)!.equipmentData!;
+        expect(named('rs:adamant_warhammer').offensiveBonuses?.crush).toBe(33);
+        expect(named('rs:khazard_armour').defensiveBonuses?.stab).toBe(0);
+        expect(named('rs:decorative_sword').offensiveBonuses).toMatchObject({ stab: 9, slash: 14 });
     });
 
     it('and what took both hands', () => {
