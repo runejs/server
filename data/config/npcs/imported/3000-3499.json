@@ -1575,6 +1575,7 @@
             "death": 2987
         },
         "combat": {
+            "projectile_origin": "centre_toward_target",
             "type": "melee",
             "attack_type": "stab",
             "attack_range": 8,
@@ -2107,6 +2108,7 @@
             "death": 2987
         },
         "combat": {
+            "projectile_origin": "centre_toward_target",
             "type": "melee",
             "attack_type": "stab",
             "attack_range": 8,
@@ -2639,6 +2641,7 @@
             "death": 2987
         },
         "combat": {
+            "projectile_origin": "centre_toward_target",
             "type": "melee",
             "attack_type": "stab",
             "attack_range": 8,
@@ -3171,6 +3174,7 @@
             "death": 2987
         },
         "combat": {
+            "projectile_origin": "centre_toward_target",
             "type": "melee",
             "attack_type": "stab",
             "attack_range": 8,
@@ -8861,6 +8865,7 @@
             "death": 3147
         },
         "combat": {
+            "projectile_origin": "centre",
             "type": "magic",
             "attack_type": "magic",
             "attack_range": 10,

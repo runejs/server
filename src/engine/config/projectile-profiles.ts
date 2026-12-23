@@ -75,6 +75,11 @@ export type ProjectileOrigin = 'south_west' | 'centre' | 'centre_toward_target';
 
 export const PROJECTILE_ORIGINS: ProjectileOrigin[] = ['south_west', 'centre', 'centre_toward_target'];
 
+/** What an NPC's shot counts its flight from: the edge of the NPC nearest the target, or its south-west tile. */
+export type ProjectileDistance = 'edge' | 'south_west';
+
+export const PROJECTILE_DISTANCES: ProjectileDistance[] = ['edge', 'south_west'];
+
 const FIELDS: Array<[keyof ProjectileProfileConfig, number, number]> = [
     ['start_height', 0, 255],
     ['end_height', 0, 255],

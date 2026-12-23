@@ -8,12 +8,12 @@ import { Position } from '@engine/world/position';
 export const footprintOf = (actor: Actor): number => actor.size;
 
 /**
- * The tiles between two footprints on each axis: zero where they overlap on it, one where they touch.
+ * The tiles between two footprints on each axis: zero where they overlap on it, one where they touch. The attacker's
+ * may be taken as fewer tiles than it covers, `as` of them from its south-west one.
  */
-const gapsBetween = (attacker: Actor, target: Actor): { dx: number; dy: number } => {
+export const gapsBetween = (attacker: Actor, target: Actor, as = footprintOf(attacker)): { dx: number; dy: number } => {
     const a = attacker.position;
     const t = target.position;
-    const as = footprintOf(attacker);
     const ts = footprintOf(target);
     return {
         dx: Math.max(t.x - (a.x + as - 1), 0, a.x - (t.x + ts - 1)),

@@ -6,7 +6,9 @@ import type { DefensiveBonuses } from '@engine/config/item-config';
 import { type NpcCacheBlock, npcDefinitionFromBlock } from '@engine/config/npc-cache-config';
 import type { NpcRegistry } from '@engine/config/npc-registry';
 import {
+    PROJECTILE_DISTANCES,
     PROJECTILE_ORIGINS,
+    type ProjectileDistance,
     type ProjectileOrigin,
     type ProjectileProfile,
     type ProjectileProfileConfig,
@@ -222,9 +224,12 @@ export interface NpcCombatServerConfig {
     // A ranged NPC's graphics: the one over its head as it shoots, and the one that flies
     projectile?: NpcProjectileRef;
     // Where its projectiles leave from: its south-west tile (2004scape's npc_coord, the default), its centre (the
-    // tile floor(size / 2) in from the south-west, as OSRS), or its centre and one tile toward the target (the King
-    // Black Dragon's own script)
+    // tile floor((size - 1) / 2) in from the south-west, as OSRS), or one tile from its middle toward the target on each
+    // axis (the King Black Dragon's own script, and the metal dragons in recordings)
     projectile_origin?: ProjectileOrigin;
+    // What their flight is counted from: its edge nearest the target (the default), or its south-west tile (Dagannoth
+    // Supreme and Prime). Nothing to do with the tile they leave from
+    projectile_distance?: ProjectileDistance;
     // The item key of what a ranged NPC shoots, for the odd one to fall at its target's feet
     ammunition?: string;
     // The key of the combat spell a magic NPC casts, from data/config/combat-spells.json
@@ -296,6 +301,7 @@ export interface NpcCombatConfig {
     deathTicks?: number;
     projectile?: { launch?: number; travel?: number; profile?: ProjectileProfile };
     projectileOrigin: ProjectileOrigin;
+    projectileDistance: ProjectileDistance;
     ammunition?: string;
     spell?: string;
     retreatHitpoints?: number;
@@ -420,6 +426,9 @@ export const npcProjectileProblems = (key: string, combat: NpcCombatServerConfig
     const problems: string[] = [];
     if (combat.projectile_origin !== undefined && !PROJECTILE_ORIGINS.includes(combat.projectile_origin)) {
         problems.push(`${key}'s projectile_origin is "${combat.projectile_origin}"; known: ${PROJECTILE_ORIGINS.join(', ')}`);
+    }
+    if (combat.projectile_distance !== undefined && !PROJECTILE_DISTANCES.includes(combat.projectile_distance)) {
+        problems.push(`${key}'s projectile_distance is "${combat.projectile_distance}"; known: ${PROJECTILE_DISTANCES.join(', ')}`);
     }
     const projectiles = [
         { projectile: combat.projectile, spell: combat.spell, impact: undefined, range: combat.attack_range },
@@ -558,6 +567,7 @@ export function translateNpcServerConfig(
                   deathTicks: config.combat.death_ticks,
                   projectile: resolveProjectile(config.combat.projectile, ref, npcKey ?? 'An NPC'),
                   projectileOrigin: config.combat.projectile_origin ?? 'south_west',
+                  projectileDistance: config.combat.projectile_distance ?? 'edge',
                   ammunition: config.combat.ammunition,
                   spell: config.combat.spell,
                   retreatHitpoints: config.combat.retreat_hitpoints,

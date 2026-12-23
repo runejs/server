@@ -214,7 +214,7 @@
             "combat": {
                 "aggressive": true,
                 "aggression_radius": 8,
-                "projectile_origin": "centre",
+                "projectile_origin": "centre_toward_target",
                 "dragonfire": {
                     "chance": 0.25,
                     "range": 8,
@@ -227,7 +227,7 @@
                             "end_height": 31,
                             "delay": 51,
                             "slope": 32,
-                            "length": -15,
+                            "length": -5,
                             "offset": 127,
                             "step": 10
                         }

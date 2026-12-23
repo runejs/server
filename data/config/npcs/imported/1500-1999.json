@@ -6827,7 +6827,7 @@
                             "end_height": 40,
                             "delay": 32,
                             "slope": 5,
-                            "length": 4,
+                            "length": 14,
                             "offset": 0,
                             "step": 10,
                             "launch_height": 500
@@ -7175,7 +7175,7 @@
                             "end_height": 40,
                             "delay": 32,
                             "slope": 5,
-                            "length": 4,
+                            "length": 14,
                             "offset": 0,
                             "step": 10,
                             "launch_height": 500
@@ -7523,7 +7523,7 @@
                             "end_height": 40,
                             "delay": 32,
                             "slope": 5,
-                            "length": 4,
+                            "length": 14,
                             "offset": 0,
                             "step": 10,
                             "launch_height": 500
@@ -7871,7 +7871,7 @@
                             "end_height": 40,
                             "delay": 32,
                             "slope": 5,
-                            "length": 4,
+                            "length": 14,
                             "offset": 0,
                             "step": 10,
                             "launch_height": 500

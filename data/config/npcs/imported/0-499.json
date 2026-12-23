@@ -3127,6 +3127,7 @@
             "death": 92
         },
         "combat": {
+            "projectile_origin": "centre_toward_target",
             "type": "melee",
             "attack_type": "stab",
             "attack_range": 15,

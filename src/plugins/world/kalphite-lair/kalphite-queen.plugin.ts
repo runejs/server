@@ -75,7 +75,7 @@ interface Form {
     castSound: { id: number; radius?: number };
 }
 
-const FORMS = new Map<string, Form>([
+export const FORMS = new Map<string, Form>([
     [
         FORM_1,
         {
@@ -84,10 +84,10 @@ const FORMS = new Map<string, Form>([
             lightningAnimation: 1172,
             glow: 278,
             spine: 288,
-            // 120→124, start 30, angle 20, progress 255, ending 10 + 8 per tile
-            spineProfile: profile(30, 31, 30, 20, -20, 255, 8),
-            // 260→175, start 45, angle 10, progress 144, ending 10 + 15 per tile
-            lightningProfile: profile(65, 44, 45, 10, -35, 144, 15),
+            // 120→124, start 30, angle 20, progress 255, ending 26 + 8 per tile from her edge (107 shots)
+            spineProfile: profile(30, 31, 30, 20, -4, 255, 8),
+            // 260→175, start 45, angle 10, progress 144, ending 40 + 15 per tile (99)
+            lightningProfile: profile(65, 44, 45, 10, -5, 144, 15),
             castSound: { id: 557, radius: 16 },
         },
     ],
@@ -99,10 +99,10 @@ const FORMS = new Map<string, Form>([
             lightningAnimation: 1170,
             glow: 279,
             spine: 289,
-            // 200→124, start 10, angle 10, progress 170, ending 34
-            spineProfile: profile(50, 31, 10, 10, 24, 170, 0),
-            // 255→124, start 10, angle 10, progress 170, ending 19
-            lightningProfile: profile(64, 31, 10, 10, 9, 170, 0),
+            // 200→124, start 10, angle 10, progress 170, ending 26 + 8 per tile (65)
+            spineProfile: profile(50, 31, 10, 10, 16, 170, 8),
+            // 255→124, start 10, angle 10, progress 170, ending 16 + 3 per tile (63)
+            lightningProfile: profile(64, 31, 10, 10, 6, 170, 3),
             castSound: { id: 558 },
         },
     ],
