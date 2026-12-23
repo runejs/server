@@ -99,15 +99,28 @@ describe('Dragon Slayer', () => {
             const repaired = plain(underWayJournal(Stage.repairedShip, view({}, { ...toldAll, planks: 3 })));
             expect(repaired).toContain('I have repaired my ship using wooden planks and steel nails.');
             const mapGiven = plain(underWayJournal(Stage.nedGivenMap, view({}, { planks: 3 })));
-            expect(mapGiven).toContain('I found the piece of the map that the goblin, Wormbrain, stole.');
+            expect(mapGiven).toContain('I now had all three pieces of the map to Crandor.');
             expect(mapGiven).toContain('Now I should go to my ship in Port Sarim and set sail for Crandor!');
         });
 
         it('on Crandor, has the secret passage replace the ship once found', () => {
-            expect(plain(underWayJournal(Stage.sailedToCrandor, view()))).toContain('Now all I need to do is kill the dragon!');
-            expect(plain(underWayJournal(Stage.sailedToCrandor, view({}, { knowsTheWall: true })))).toContain(
-                'Now that I have found the secret passage leading from Karamja to Crandor',
+            expect(plain(underWayJournal(Stage.sailedToCrandor, view()))).toContain('Captain Ned from Draynor Village has agreed');
+            // The whole page, as a video of 12 November 2006 has it (LJvL-T55ujc, 2:18)
+            const page = underWayJournal(Stage.sailedToCrandor, view({ ownsShield: true }, { knowsTheWall: true }));
+            const struck = [
+                'I now had all three pieces of the map to Crandor.',
+                "I successfully got the first map piece from Melzar's Maze.",
+                'I retrieved the second map piece from the Dwarven Mines.',
+                'I got the third map piece from a Goblin called Wormbrain.',
+                "Now that I have found the secret passage leading from Karamja to Crandor I don't need to worry about having a seaworthy ship or a captain fit to sail it anymore.",
+            ];
+            expect(plain(page)).toBe(
+                [
+                    'Oziach will sell me Rune Plate Mail if I can prove myself worthy by killing the Dragon Elvarg who lives on Crandor',
+                    ...struck,
+                ].join('\n'),
             );
+            struck.forEach(line => expect(page).toContain(`<str>${line}</str>`));
         });
 
         it('ends struck through, with QUEST COMPLETE!', () => {

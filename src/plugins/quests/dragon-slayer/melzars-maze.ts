@@ -23,7 +23,7 @@ import {
 } from './stages';
 
 /**
- * Melzar's Maze, north-west of Rimmington: 2004scape's melzars_maze.rs2. Oziach's maze key opens the front door
+ * Melzar's Maze, north-west of Rimmington: Lost City 377's melzars_maze.rs2. Oziach's maze key opens the front door
  * (which never opens by hand); inside, each of the maze's creatures drops the key to the next coloured door, which
  * crumbles as it opens it: the giant rats the red, the ghosts the orange, the skeletons the yellow, and in the
  * cellar the zombies the blue, Melzar the magenta and the lesser demon the green. Past the green door is the chest
@@ -40,7 +40,13 @@ const CELLAR_OFFSET_Y = 6400;
 
 export const MELZARS_CHEST: MapChest = { shut: 2603, open: 2604, piece: MELZARS_MAP_PART };
 
-/** The key each of the maze's creatures drops, for whoever killed it. */
+/**
+ * The key each of the maze's creatures drops, for whoever killed it. One of each kind bears it, among others that look the same
+ * (a video of 28 February 2007, tmPf68hogzw: the first rat and two ghosts without, and every guide's "until you get a key"): the
+ * cache has a rat and a skeleton of its own for each, and four of the five ghosts are ordinary ones (104) here.
+ */
+// UNVERIFIED (CQ-52): which of the five ghosts it is, and that both zombies have the blue key, as Lost City has them. A film of
+// the cellar's zombies, and of the ghosts killed one after the other, would settle it.
 export const KEY_DROPS: Record<string, string> = {
     [MAZE_RAT]: RED_KEY,
     [MAZE_GHOST]: ORANGE_KEY,

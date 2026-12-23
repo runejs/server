@@ -213,7 +213,7 @@ describe('Dragon Slayer, the other ways', () => {
         expect(await intoTheHold()).toBe(3);
         const said = await talkTo('Ned', ['Yep, lets go!']);
         expect(said).toContain('Ah! There you are! Ready to go?');
-        expect(said + (await talkThrough(player, time, [], 60))).toContain('Gee.. you think?');
+        expect(said + (await talkThrough(player, time, [], 60))).toContain('Gee... you think?');
         expect(at()).toEqual([CRANDOR_LANDING.x, CRANDOR_LANDING.y, 0]);
         expect([quest().progress, quest().metadata.planks, quest().metadata.nedHired]).toEqual([9, 0, false]);
     }, 180_000);

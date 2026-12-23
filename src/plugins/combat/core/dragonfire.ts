@@ -116,6 +116,12 @@ export const breathesThisTurn = (npc: Npc, target: Actor): boolean => {
 };
 
 /**
+ * Elvarg's fire burns a tick later than she bites: on a video of 21 July 2006 (zmYEl97Smxs, 1:56 to 3:41) three seconds pass from
+ * a bite's number to a fire's, 1.8 from a fire's to a bite's and 2.4 between two bites.
+ */
+const ELVARGS_FIRE_LANDS = 1;
+
+/**
  * The breath: the animation, the fire graphic and the sound, then a hit of up to the protected maximum that no
  * protection prayer turns aside; Elvarg's also takes a tenth of the player's prayer.
  */
@@ -131,7 +137,7 @@ export const breathe = (npc: Npc, player: Player): void => {
         drainCurrentStat(player, 'prayer', 0, 10);
     }
     const damage = randomBetween(0, maxHit);
-    queueHit(player, { source: npc, damage, kind: damage > 0 ? 'hit' : 'miss', delay: 0 });
+    queueHit(player, { source: npc, damage, kind: damage > 0 ? 'hit' : 'miss', delay: rules === 'elvarg' ? ELVARGS_FIRE_LANDS : 0 });
 };
 
 /**

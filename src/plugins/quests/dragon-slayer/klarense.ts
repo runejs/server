@@ -82,7 +82,7 @@ const parts = (player: Player) => ({
         ];
     },
     crandorForMe: (): DialogueTree => [
-        player => [Mood.quiz, `So would you like to sail this ship to Crandor for me?`],
+        player => [Mood.quiz, `So would you like to sail this ship to Crandor Isle for me?`],
         klarense => [Mood.scared, `No not me, I'm frightened of dragons.`],
     ],
     fixing: (): DialogueTree => [

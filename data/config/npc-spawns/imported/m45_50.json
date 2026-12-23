@@ -133,7 +133,7 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:ghost:749",
+        "npc": "rs:ghost:104",
         "spawn_x": 2925,
         "spawn_y": 3255,
         "spawn_level": 1,
@@ -141,7 +141,7 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:ghost:749",
+        "npc": "rs:ghost:104",
         "spawn_x": 2926,
         "spawn_y": 3254,
         "spawn_level": 1,
@@ -157,7 +157,7 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:ghost:749",
+        "npc": "rs:ghost:104",
         "spawn_x": 2929,
         "spawn_y": 3249,
         "spawn_level": 1,
@@ -165,7 +165,7 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:ghost:749",
+        "npc": "rs:ghost:104",
         "spawn_x": 2930,
         "spawn_y": 3253,
         "spawn_level": 1,

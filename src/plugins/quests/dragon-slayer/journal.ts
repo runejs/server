@@ -23,7 +23,8 @@ import {
  * journal's own wrapping, so each of its paragraphs is one line here.
  */
 
-// UNVERIFIED (CQ-50): all of it, for that reason. A film of its pages would settle them.
+// UNVERIFIED (CQ-50): all of it, for that reason, but the page of a player on Crandor who knows the secret wall, which is on film
+// (LJvL-T55ujc, 12 November 2006): the two pages before it are shaped after it. A film of the others would settle them.
 
 /** What the journal looks at besides the stage: the quest's state, the player's quest points and what they hold. */
 export interface JournalView {
@@ -52,6 +53,18 @@ const melzarsPieceDone = done(`I found the piece of the map that was hidden in M
 const minePieceDone = done(`I found the piece of the map that was hidden in beneath Ice Mountain.`);
 const wormbrainsPieceDone = done(`I found the piece of the map that the goblin, Wormbrain, stole.`);
 
+/** What the map's lines come to once Ned has it: read off a page of 12 November 2006 (LJvL-T55ujc, 2:18). */
+const wholeMap = [
+    done(`I now had all three pieces of the map to Crandor.`),
+    done(`I successfully got the first map piece from Melzar's Maze.`),
+    done(`I retrieved the second map piece from the Dwarven Mines.`),
+    done(`I got the third map piece from a Goblin called Wormbrain.`),
+];
+/** The last line of that page. */
+const secretPassageDone = done(
+    `Now that I have found the secret passage leading from Karamja to Crandor I don't need to worry about having a seaworthy ship or a captain fit to sail it anymore.`,
+);
+
 /** The Oracle's rhyme, each of its lines a line of the journal. */
 const ORACLE_RHYME = [
     `I asked the ${red('Oracle')} about the lost map piece, and she told me the following rhyme:`,
@@ -65,11 +78,8 @@ const ORACLE_RHYME = [
     red(`Last, a bowl that's not seen heat.`),
 ];
 
-/** `~ds_map_pieces`: each piece found, or where it is; all three found once Ned has the map. */
+/** `~ds_map_pieces`: each piece found, or where it is, until Ned has the map. */
 export const mapPieces = (stage: number, view: JournalView): string[] => {
-    if (stage >= Stage.nedGivenMap) {
-        return [melzarsPieceDone, minePieceDone, wormbrainsPieceDone];
-    }
     return [
         view.melzarsPiece ? melzarsPieceDone : `One-third of the map is in ${red("Melzar's Maze")}, near ${red('Rimmington')}.`,
         ...(view.minePiece
@@ -134,27 +144,17 @@ export const underWayJournal = (stage: number, view: JournalView): string => {
     } else if (stage === Stage.repairedShip) {
         lines.push(whatIsNeeded, ...mapPieces(stage, view), shieldCheck(view), boughtShipDone, shipRepairs(view), needCaptain);
     } else if (stage === Stage.nedGivenMap) {
-        lines.push(
-            ...mapPieces(stage, view),
-            shieldCheck(view),
+        return journal(
+            oziachTask,
+            ...wholeMap,
             boughtShipDone,
-            shipRepairs(view),
             nedAgreedDone,
             `Now I should go to my ship in ${red('Port Sarim')} and set sail for ${red('Crandor')}!`,
         );
     } else if (stage === Stage.sailedToCrandor) {
-        lines.push(
-            ...mapPieces(stage, view),
-            shieldCheck(view),
-            ...(view.state.knowsTheWall
-                ? [
-                      done(
-                          `Now that I have found the secret passage leading from Karamja to Crandor I don't need to worry about having a seaworthy ship or a captain fit to sail it anymore.`,
-                      ),
-                  ]
-                : [nedAgreedDone, shipRepairs(view)]),
-            `Now all I need to do is kill the ${red('dragon')}!`,
-        );
+        return view.state.knowsTheWall
+            ? journal(oziachTask, ...wholeMap, secretPassageDone)
+            : journal(oziachTask, ...wholeMap, shipRepairs(view), nedAgreedDone);
     }
     return journal(...lines);
 };
@@ -162,10 +162,7 @@ export const underWayJournal = (stage: number, view: JournalView): string => {
 export const COMPLETE_JOURNAL = journal(
     guildmasterDone,
     done(`Oziach would sell me Rune Plate Mail if I could prove myself worthy by killing the Dragon Elvarg who lives on Crandor`),
-    done(`I now had all three pieces of the map to Crandor`),
-    done(`I successfully got the first map piece from Melzar's Maze.`),
-    done(`I retrieved the second map piece from the Dwarven Mines.`),
-    done(`I got the third map piece from a Goblin called Wormbrain.`),
+    ...wholeMap,
     '',
     boughtShipDone,
     done(`Captain Ned from Draynor Village had agreed to sail the ship to Crandor for me.`),

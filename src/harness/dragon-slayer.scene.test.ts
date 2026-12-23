@@ -44,6 +44,7 @@ describe('Dragon Slayer', () => {
     const RUNE_SCIMITAR = 1333;
     const RED_KEY = 1543;
     const BREATH = 84;
+    const DEATH = 92;
 
     let scene: Scene;
     let player: PlayerChannel;
@@ -431,9 +432,9 @@ describe('Dragon Slayer', () => {
         expect(stage()).toBe(9);
         const crash = await talkThrough(player, time, [], 60);
         expect(crash).toContain('You hear a loud crack as the ship comes to a juddering halt.');
-        expect(crash).toContain('Gee.. you think?');
+        expect(crash).toContain('Gee... you think?');
         expect(at()).toEqual([CRANDOR_LANDING.x, CRANDOR_LANDING.y, CRANDOR_LANDING.level]);
-        expect((await journal()).text).toContain('Now all I need to do is kill the dragon!');
+        expect((await journal()).text).toContain('I now had all three pieces of the map to Crandor.');
     }, 180_000);
 
     it('goes through her gate and kills Elvarg behind the shield, which holds her fire to ten', async () => {
@@ -453,11 +454,17 @@ describe('Dragon Slayer', () => {
         expect(breaths.length).toBeGreaterThan(0);
         expect(said).toContain('Your shield absorbs most of the dragon fire!');
         const breathHits = seen.filter(
-            observation => observation.type === 'self.hit' && breaths.some(breath => breath.tick === observation.tick),
+            // A tick after she breathes: later than a bite's, which shows as she bites
+            observation => observation.type === 'self.hit' && breaths.some(breath => breath.tick + 1 === observation.tick),
         );
         expect(breathHits.every(hit => Number(hit.damage) <= 10)).toBe(true);
 
-        await time.until({ observation: 'message.ShowScreenWidget', maxTicks: 6 });
+        // The scroll some four ticks after she starts to fall, and the player outside in the same moment
+        const fell = seen.find(observation => observation.type === 'npc.animation' && observation.animation === DEATH)!.tick;
+        const scroll = [...seen, ...(await time.until({ observation: 'message.ShowScreenWidget', maxTicks: 6 })).observations].find(
+            observation => observation.type === 'message.ShowScreenWidget',
+        )!.tick;
+        expect(scroll - fell).toBe(4);
         expect(quest()).toMatchObject({ progress: 'complete', complete: true });
         expect(await screenText()).toEqual(
             expect.arrayContaining([

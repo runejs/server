@@ -432,6 +432,7 @@
             "magic": 70
         },
         "combat": {
+            "death_ticks": 3,
             "max_range": 7,
             "dragonfire": {
                 "chance": 0.25,

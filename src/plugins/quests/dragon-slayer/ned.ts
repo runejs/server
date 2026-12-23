@@ -45,8 +45,8 @@ const ROUTE_PORT_SARIM_TO_CRANDOR = 3;
 const JOURNEY_TEXT = 25;
 const JOURNEY_TEXT_DEFAULT = 'You Journey on the ship....';
 const SAILING_JINGLE = 'rs:sailing_journey';
-/** p_delay(11) under the journey. */
-const VOYAGE_DELAY = 11;
+/** The map stands thirteen ticks: 7.9 and 7.8 seconds on videos of 21 July 2006 and 7 January 2007 (zmYEl97Smxs, bU8sQbojKH4). */
+const VOYAGE_DELAY = 12;
 /** ^crandor_tele_coord, 0_44_50_35_35: on the wreck. */
 export const CRANDOR_LANDING = new Position(2851, 3235, 0);
 /** How near the wreck's Ned has to be to speak after the crash. */
@@ -220,9 +220,7 @@ export const mapOnNed: itemOnNpcActionHandler = ({ player, npc }) => {
     dialogue([player, { npc, key: 'ned' }], giveMap(player));
 };
 
-// UNVERIFIED (CQ-51): what is shown and for how long (the journey's map for eleven ticks), Lost City's alone; its two messages, the
-// crack and Ned's line are on film. A film watched frame by frame would settle it.
-/** The voyage: the journey shown over the game while the player is put on the wreck, then the crash. */
+/** The voyage, as on those videos, with no black screen, camera or fire (the rework's of 2007): the journey shown over the game while the player is put on the wreck, then the crash. */
 const sailToCrandor = async (player: Player, ned: Npc): Promise<void> => {
     player.sendMessage('You feel the ship begin to move...');
     player.sendMessage('The ship is sailing across the ocean...');
@@ -247,7 +245,7 @@ const sailToCrandor = async (player: Player, ned: Npc): Promise<void> => {
         [
             text => `You hear a loud crack as the ship comes to a juddering halt.`,
             ned => [Mood.neutral, `Um.... I think we're there. I probably should have paid closer attention.`],
-            player => [Mood.angry, `Gee.. you think?`],
+            player => [Mood.angry, `Gee... you think?`],
         ],
     );
 };

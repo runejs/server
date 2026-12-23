@@ -121,8 +121,9 @@ export const repairHole: objectInteractionActionHandler = ({ player }) => {
     dialogue([player], [text => `You'll need to use wooden planks on this hole to patch it up.`]);
 };
 
-// UNVERIFIED (CQ-51): that a plank goes in without an animation or a sound, and that the climbs in the ship look the same up and
-// down: Lost City has none. The three boxes are on film. A film watched closely would settle it.
+// No animation, and the hole looks the same until the third plank: a video of 14 January 2007 (kCMB4I_aJJM, 1:41).
+// UNVERIFIED (CQ-51): that a plank makes no sound, and that the climbs in the ship look the same up and down, as Lost City has
+// them. A film with its sound would settle it.
 /** A plank on the hole: 30 steel nails and a hammer to fix it, three to close it. */
 export const plankOnHole: itemOnObjectActionHandler = async ({ player }) => {
     const say = (line: string) => dialogue([player], [text => line]);
