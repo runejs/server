@@ -1,13 +1,10 @@
 const getMapFile = jest.fn();
 const getLandscapeFile = jest.fn();
 
-jest.mock('@server/game/game-server', () => ({
-    filestore: {
-        regionStore: {
-            getMapFile: (x: number, y: number) => getMapFile(x, y),
-            getLandscapeFile: (x: number, y: number) => getLandscapeFile(x, y),
-        },
-    },
+jest.mock('@server/game/game-server', () => ({ filestore: {} }));
+jest.mock('@engine/cache/map-square-files', () => ({
+    readMapFile: (_filestore: unknown, x: number, y: number) => getMapFile(x, y),
+    readLandscapeFile: (_filestore: unknown, x: number, y: number) => getLandscapeFile(x, y),
 }));
 
 // A chunk asks the world to load its map square; the tests give it the squares themselves

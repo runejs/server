@@ -49,6 +49,9 @@ export interface ClientProcessOptions {
     soundbank?: string;
 }
 
+/** How long a client that records its music gets to close the file. */
+const RECORDING_GRACE_MS = 2000;
+
 export class ClientProtocolError extends Error {}
 
 /**
@@ -64,6 +67,8 @@ export class ClientProcess {
     private constructor(
         private readonly child: ChildProcess,
         private readonly socket: Socket,
+        /** Whether it has a file to finish as it quits. */
+        private readonly finishes: boolean,
     ) {
         createInterface({ input: socket }).on('line', line => this.receive(line));
         socket.on('close', () => this.failPending(new Error('The client connection closed.')));
@@ -77,6 +82,10 @@ export class ClientProcess {
         const child = spawn(
             'java',
             [
+                // Quick code only: Java's optimising compiler takes five seconds of processor time for each client, and most are
+                // gone before it pays. A long scene is no slower without it
+                '-XX:TieredStopAtLevel=1',
+                '-XX:+UseSerialGC',
                 '-Djava.awt.headless=true',
                 `-Drunejs.client.config=${options.configPath}`,
                 // The music recorder opens the software synthesizer as a stream, through an interface Java keeps private
@@ -118,7 +127,7 @@ export class ClientProcess {
             socket.once('error', reject);
         });
 
-        return new ClientProcess(child, socket);
+        return new ClientProcess(child, socket, options.musicRecording !== undefined);
     }
 
     /**
@@ -168,9 +177,9 @@ export class ClientProcess {
                 resolve();
                 return;
             }
-            const timer = setTimeout(() => {
-                this.child.kill('SIGKILL');
-            }, 2000);
+            // It has answered and has nothing left to do, but lingers for seconds closing its threads. Only one that
+            // records its music has a file to finish
+            const timer = setTimeout(() => this.child.kill('SIGKILL'), this.finishes ? RECORDING_GRACE_MS : 0);
             this.child.once('exit', () => {
                 clearTimeout(timer);
                 resolve();

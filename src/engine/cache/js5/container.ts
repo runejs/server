@@ -15,6 +15,13 @@ export interface Container {
     version?: number;
 }
 
+/**
+ * The gzip header's byte for the system that wrote it, which zlib sets to 19 on a Mac and 3 on Linux; all else is the same. A group
+ * whose bytes differ is one every client fetches again, so a cache built on a Mac says what the deployed server's own build says.
+ */
+const GZIP_SYSTEM_BYTE = 9;
+const GZIP_UNIX = 3;
+
 const bzip2RoundTrips = (payload: Buffer, data: Buffer): boolean => {
     try {
         return Buffer.from(Bzip2.decompress(ByteBuffer.fromNodeBuffer(Buffer.from(payload)))).equals(data);
@@ -44,6 +51,7 @@ export const encodeContainer = (data: Buffer, wanted: Compression, version?: num
         payload = payload!;
     } else if (compression === 2) {
         payload = Buffer.from(Gzip.compress(ByteBuffer.fromNodeBuffer(data)));
+        payload[GZIP_SYSTEM_BYTE] = GZIP_UNIX;
     } else {
         throw new Error(`Unknown compression type ${compression}.`);
     }

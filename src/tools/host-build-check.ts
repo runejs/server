@@ -6,11 +6,14 @@ import { canonRoot } from '@engine/config/canon-root';
 import { setupConfig } from '@server/game/game-server';
 
 /**
- * `printf '%s' "$host_config" | node dist/tools/host-build-check.js --config - [--soundbank <local SF2>] [--write]`:
+ * `printf '%s' "$host_config" | node dist/tools/host-build-check.js --config - [--soundbank <local SF2>] [--keep <dir>] [--write]`:
  * whether the deployed server, whose registries are read-only, can build its cache from this checkout. It builds the
  * cache here as that server would (its mods, sequence format, client minimums and soundbank, everything else this
  * checkout's), with the registries read-only, and refuses when a group's build is not one the registries record: the
  * host would refuse it too and never start. deploy/host/deploy.sh runs it before syncing anything.
+ *
+ * With --keep the cache it built stays, for the deploy to ship: the host uses it when all it was made from is the same there
+ * (build-stamp), and builds its own otherwise.
  *
  * With --write it is the fix: the same build with writable registries, which records the builds; commit
  * data/config's registries after.
@@ -65,7 +68,7 @@ export const WRITE_COMMAND =
  */
 export const checkHostBuild = async (
     host: Record<string, unknown>,
-    options: { repo: string; localSoundbank?: string; write?: boolean },
+    options: { repo: string; localSoundbank?: string; write?: boolean; keep?: string },
 ): Promise<string | null> => {
     const work = mkdtempSync(join(tmpdir(), 'runejs-host-build-'));
     const env = { readonly: process.env.RUNEJS_REGISTRY_READONLY, canon: process.env.RUNEJS_DYNAMIC_QUESTS };
@@ -74,7 +77,7 @@ export const checkHostBuild = async (
         mkdirSync(configDir);
         const config = hostBuildConfig(host, {
             repo: options.repo,
-            builtCacheDir: join(work, 'build'),
+            builtCacheDir: options.keep ?? join(work, 'build'),
             localSoundbank: options.localSoundbank,
         });
         writeFileSync(join(configDir, 'server-config.json'), JSON.stringify(config, null, 4));
@@ -121,16 +124,20 @@ const argument = (name: string): string | undefined => {
 const main = async (): Promise<void> => {
     const source = argument('--config');
     if (!source) {
-        console.error('Usage: node dist/tools/host-build-check.js --config <server-config.json | -> [--soundbank <local SF2>] [--write]');
+        console.error(
+            'Usage: node dist/tools/host-build-check.js --config <server-config.json | -> [--soundbank <local SF2>] [--keep <dir>] [--write]',
+        );
         process.exit(2);
     }
     const host = JSON.parse(readFileSync(source === '-' ? 0 : source, 'utf8'));
     const soundbank = argument('--soundbank');
     const write = process.argv.includes('--write');
+    const keep = argument('--keep');
     const problem = await checkHostBuild(host, {
         repo: resolve(__dirname, '..', '..'),
         localSoundbank: soundbank && existsSync(soundbank) ? resolve(soundbank) : undefined,
         write,
+        keep: keep && resolve(keep),
     });
     if (problem) {
         console.error(`The host cannot build its cache from this checkout: ${problem}`);

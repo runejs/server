@@ -67,7 +67,7 @@ const CHOICES_IN: Record<PinState, number[]> = {
 /** How far a number wanders from its place at the foot of its button, as the screenshot has them. */
 const WANDER = { right: 45, up: 42 };
 
-/** The first is on the screenshot. UNVERIFIED (FD-5): the other three, as they are remembered; no source found. */
+/** The first is on the screenshot; the other three are on a player's film of 8 September 2006 (WBCLlsh-s_c, 3:52 to 4:00). */
 const WHICH_DIGIT = [
     'First click the FIRST digit.',
     'Now click the SECOND digit.',
