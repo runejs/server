@@ -1,7 +1,7 @@
+import { PlayerQuest } from '@engine/config/quest-config';
 import { cutsceneProblems, stageBounds } from '@engine/world/actor/player/cutscene/problems';
 import { BLUE_TRY_ON, BROWN_TRY_ON, ORANGE_TRY_ON } from './cutscenes';
-import { Stage, goblinDiplomacyVarps, grubfootFor, GRUBFOOT } from './stages';
-import { PlayerQuest } from '@engine/config/quest-config';
+import { GRUBFOOT, Stage, goblinDiplomacyVarps, grubfootFor } from './stages';
 
 describe('Goblin Diplomacy', () => {
     it.each([
