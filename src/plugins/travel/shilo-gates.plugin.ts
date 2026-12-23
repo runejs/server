@@ -5,7 +5,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import type { WorldInstance } from '@engine/world/instances';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
-import { DOOR_SWING_TICKS, INVISIBLE_WALL } from '@plugins/objects/doors/walk-through-door';
+import { DOOR_SWING_TICKS, INVISIBLE_WALL, stepThrough } from '@plugins/objects/doors/walk-through-door';
 import type { LandscapeObject } from '@runejs/filestore';
 import { SHILO_VILLAGE_QUEST, shiloIsOverrun } from './shilo-village';
 
@@ -76,8 +76,7 @@ const swing = async (instance: WorldInstance, gate: Gate): Promise<void> => {
 const goThrough = (player: Player, gate: Gate, to: Position, message: string): void => {
     player.sendMessage(message);
     player.playSound(gate.sound);
-    // Not a teleport: that reloads the map, and what changes on it in the same tick lands a chunk off in the client
-    player.jumpTo(to);
+    stepThrough(player, to);
     void swing(player.instance, gate);
 };
 

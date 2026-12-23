@@ -8,7 +8,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { scriptedStance } from '@engine/world/actor/player/sync/stance';
 import { Position } from '@engine/world/position';
 import { dealDamage } from '@plugins/combat/core/hits';
-import { swingDoor } from '@plugins/objects/doors/walk-through-door';
+import { stepThrough, swingDoor } from '@plugins/objects/doors/walk-through-door';
 import * as course from '../../../../data/config/agility/barbarian-outpost.json';
 import {
     Glide,
@@ -57,8 +57,6 @@ const CRUMBLED_WALL = 840;
 const STUMBLE = 764;
 /** The gate's sound: iron_door_open, as recorded (cap1060 tick 439) and as Lost City's outpost_gate.rs2 has it. */
 const GATE_SOUND = 71;
-/** The gate's leaves stand open two ticks: recorded, opened at tick 439 and shut at 441 (cap1060). */
-const GATE_OPEN_TICKS = 2;
 /** Lost City's spotanim_map(watersplash, ..., 0, 3) where the player goes into the water off the log. */
 const WATERSPLASH = 68;
 const WATERSPLASH_DELAY = 3;
@@ -99,7 +97,7 @@ const gate = async ({ player, object }: ObjectInteractionAction) => {
     }
     player.playSound(GATE_SOUND);
     const gateTile = new Position(object.x, object.y, object.level);
-    player.teleport(player.position.x > object.x ? gateTile : new Position(object.x + 1, object.y, object.level));
+    stepThrough(player, player.position.x > object.x ? gateTile : new Position(object.x + 1, object.y, object.level));
     for (const [id, open, orientation] of [
         [GATE_RIGHT, GATE_RIGHT_OPEN, 3],
         [GATE_LEFT, GATE_LEFT_OPEN, 1],
@@ -107,7 +105,7 @@ const gate = async ({ player, object }: ObjectInteractionAction) => {
         const at = id === object.objectId ? gateTile : new Position(object.x, object.y + (id === GATE_LEFT ? 1 : -1), object.level);
         const { object: leaf } = activeWorld.findObjectAtLocation(player, id, at);
         if (leaf) {
-            void swingDoor(player.instance, leaf, open, orientation, GATE_OPEN_TICKS);
+            void swingDoor(player.instance, leaf, open, orientation);
         }
     }
 };

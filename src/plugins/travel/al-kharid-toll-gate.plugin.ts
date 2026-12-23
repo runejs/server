@@ -7,7 +7,7 @@ import { Emote, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
-import { swingDoor } from '@plugins/objects/doors/walk-through-door';
+import { stepThrough, swingDoor } from '@plugins/objects/doors/walk-through-door';
 import { isFriendOfAlKharid } from '@plugins/quests/f2p-quest-states';
 import { coinsHeld, payCoins } from './fare';
 
@@ -15,7 +15,7 @@ import { coinsHeld, payCoins } from './fare';
  * The toll gate between Lumbridge and Al-Kharid, as 2004Scape's border_gate.rs2 has it. A border guard asks 10 coins
  * of anyone who wants through, and lets a friend of Al-Kharid (Prince Ali saved) through for free. Opening the gate
  * talks to the guard on the player's side, if one stands next to the player; paying the toll at the gate skips the
- * talk. Through the gate, both leaves swing open for three ticks and the player is put on the other side.
+ * talk. Through the gate, both leaves swing open for two ticks and the player steps to the other side.
  */
 
 const TOLL = 10;
@@ -55,12 +55,12 @@ const pDelay = (player: Player, n: number): Promise<void> => player.delayManager
 const forceMove = async (player: Player, to: Position): Promise<void> => {
     while (!player.position.equals(to)) {
         const { x, y } = player.position;
-        player.teleport(new Position(x + Math.sign(to.x - x), y + Math.sign(to.y - y), to.level));
+        stepThrough(player, new Position(x + Math.sign(to.x - x), y + Math.sign(to.y - y), to.level));
         await pDelay(player, 0);
     }
 };
 
-/** Both leaves swung open for three ticks. A leaf already open for someone else is left to them. */
+/** Both leaves swung open for two ticks. A leaf already open for someone else is left to them. */
 const openGate = (player: Player): void => {
     for (const [i, { gate, leaf, turn }] of LEAVES.entries()) {
         const at = new Position(GATE_X, GATE_ROWS[i], 0);
@@ -80,8 +80,7 @@ const enterThrough = async (player: Player, goingEast: boolean, gateRow: number 
     const destination = goingEast ? new Position(x + 1, y, 0) : new Position(GATE_X - 1, gateRow ?? y, 0);
     openGate(player);
     player.playSound(GATE_SOUND);
-    player.face(destination);
-    player.teleport(destination);
+    stepThrough(player, destination);
     await pDelay(player, 0);
 };
 
@@ -94,7 +93,7 @@ const passTollGate = async (player: Player, gate: Position | null): Promise<void
     if (gate && distance(player.position, gate) <= 1) {
         const onGate = player.position.x === GATE_X && GATE_ROWS.includes(player.position.y);
         if (!goingEast && !onGate) {
-            player.teleport(gate);
+            stepThrough(player, gate);
             await pDelay(player, 2);
         } else {
             await pDelay(player, 1);

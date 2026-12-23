@@ -3,7 +3,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { combatStateOf } from '@plugins/combat/core/combat-state';
 import { turnOn } from '@plugins/combat/core/turn-on';
-import { doorOpenOffset, onDoorAxis, swingDoor, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
+import { doorOpenOffset, onDoorAxis, stepThrough, swingDoor, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import { action as climbLadder } from '@plugins/objects/ladders/ladder.plugin';
 import { BLACK_KNIGHT, npcsNear } from './stages';
 
@@ -76,13 +76,13 @@ export const pushWall: objectInteractionActionHandler = async ({ player, object 
     let destination = wallTile;
     if (onDoorAxis(player, object)) {
         if (!player.position.equals(wallTile)) {
-            player.teleport(wallTile);
+            stepThrough(player, wallTile);
             await player.delayManager.applyDelay(ONTO_WALL_TICKS);
         }
         const [dx, dy] = doorOpenOffset(object);
         destination = new Position(object.x + dx, object.y + dy, object.level);
     }
-    player.teleport(destination);
+    stepThrough(player, destination);
     void swingDoor(player.instance, object, SECRET_WALL_LEAF);
 };
 

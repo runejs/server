@@ -4,7 +4,7 @@ import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
-import { INVISIBLE_WALL, onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
+import { DOOR_SWING_TICKS, INVISIBLE_WALL, onDoorAxis, stepThrough, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import type { LandscapeObject } from '@runejs/filestore';
 import { CLOSET_KEY, setLevers } from './stages';
 
@@ -51,7 +51,6 @@ const FRONT_DOOR_Y = 3353;
  * The front doors as OSRS recording 3209 has them: they open with bigdoor_open on the tick the player steps in, the
  * slam comes the next tick with its message and bigdoor_close, and they are shut again the tick after.
  */
-const FRONT_DOORS_OPEN_TICKS = 2;
 const FRONT_DOORS_OPEN_SOUND = 'rs:sound/bigdoor_open';
 const FRONT_DOORS_SLAM_SOUND = 'rs:sound/bigdoor_close';
 
@@ -73,10 +72,10 @@ export const openFrontDoors: objectInteractionActionHandler = async ({ player, p
         player,
         doors.map(({ object }) => object),
         [...walls, ...leaves],
-        FRONT_DOORS_OPEN_TICKS,
+        DOOR_SWING_TICKS,
     );
     player.playSound(FRONT_DOORS_OPEN_SOUND);
-    player.teleport(new Position(position.x, FRONT_DOOR_Y + 1, 0));
+    stepThrough(player, new Position(position.x, FRONT_DOOR_Y + 1, 0));
     // p_delay(0): the next tick
     await pDelay(player, 0);
     player.sendMessage('The doors slam shut behind you.');
@@ -116,7 +115,7 @@ export const keyOnClosetDoor: itemOnObjectActionHandler = async ({ player, objec
 };
 
 /**
- * The secret passage behind the library's bookcases (155 to the south, 156 to the north): both give way for three
+ * The secret passage behind the library's bookcases (155 to the south, 156 to the north): both give way for two
  * ticks, their open halves (157) standing a tile further along the wall and an invisible wall in the gap, and the
  * player is through (2004scape's `@manor_bookcase_door`).
  */
@@ -126,7 +125,6 @@ const BOOKCASES = [
 ];
 const BOOKCASE_X = 3097;
 const OPEN_BOOKCASE = 157;
-const BOOKCASES_OPEN_TICKS = 3;
 
 const openBookcases = (player: Player): void => {
     const closed = BOOKCASES.map(bookcase => objectAt(player, bookcase.id, BOOKCASE_X, bookcase.y)).filter(
@@ -134,7 +132,7 @@ const openBookcases = (player: Player): void => {
     );
     const walls = closed.map(object => ({ ...object, objectId: INVISIBLE_WALL }));
     const open = closed.map((object, i) => ({ ...object, objectId: OPEN_BOOKCASE, y: BOOKCASES[i].open.y }));
-    void swapFor(player, closed, [...walls, ...open], BOOKCASES_OPEN_TICKS);
+    void swapFor(player, closed, [...walls, ...open], DOOR_SWING_TICKS);
     player.playSound(BOOKCASE_SOUND);
 };
 
@@ -146,7 +144,7 @@ export const searchBookcase: objectInteractionActionHandler = async ({ player, o
     player.sendMessage("You've found a secret door!");
     await pDelay(player, 0);
     openBookcases(player);
-    player.teleport(new Position(BOOKCASE_X - 1, object.y, 0));
+    stepThrough(player, new Position(BOOKCASE_X - 1, object.y, 0));
 };
 
 /**

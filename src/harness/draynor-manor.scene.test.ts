@@ -108,7 +108,7 @@ describe('Draynor Manor, walked', () => {
     it('walks through the whistle door and back', async () => {
         await use(WHISTLE_DOOR, 3106, 3361, 'Open', arrivedAt('3106,3361,2'));
         expect(at()).toBe('3106,3361,2');
-        // Swung, the door is an invisible wall and an open leaf for three ticks; then it stands shut again
+        // Swung, the door is an invisible wall and an open leaf for two ticks; then it stands shut again
         await time.advance(4);
         await use(WHISTLE_DOOR, 3106, 3361, 'Open', arrivedAt('3106,3362,2'));
         expect(at()).toBe('3106,3362,2');

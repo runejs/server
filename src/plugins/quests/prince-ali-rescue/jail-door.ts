@@ -3,14 +3,14 @@ import type { objectInteractionActionHandler } from '@engine/action/pipe/object-
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
-import { doorOpenOffset, swingDoor } from '@plugins/objects/doors/walk-through-door';
+import { doorOpenOffset, stepThrough, swingDoor } from '@plugins/objects/doors/walk-through-door';
 import type { LandscapeObject } from '@runejs/filestore';
 import { LADY_KELI, Stage, nearestNpc, stageOf } from './stages';
 
 /**
  * The prison door of Prince Ali's cell (2881), 2004scape's `alidoor`: it closes its tile's north edge, the cell to the
  * south. Anyone inside walks out; from outside it is locked, and the key opens it once the door guard is drunk and Lady
- * Keli is out of the way. The door swings for its three ticks as 2004scape's `~open_and_close_metal_gate2` swings it.
+ * Keli is out of the way. The door swings for two ticks as 2004scape's `~open_and_close_metal_gate2` swings it.
  */
 
 /** 2004scape's poshdooropen, the door swung open. */
@@ -34,13 +34,13 @@ const walkThrough = async (player: Player, door: LandscapeObject, leaving: boole
     let destination = doorTile;
     if (leaving) {
         if (!player.position.equals(doorTile)) {
-            player.teleport(doorTile);
+            stepThrough(player, doorTile);
             await player.delayManager.scriptDelay(1);
         }
         const [dx, dy] = doorOpenOffset(door);
         destination = new Position(door.x + dx, door.y + dy, door.level);
     }
-    player.teleport(destination);
+    stepThrough(player, destination);
     void swingDoor(player.instance, door, OPEN_DOOR);
 };
 

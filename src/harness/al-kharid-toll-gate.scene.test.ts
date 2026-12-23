@@ -96,8 +96,8 @@ describe('the Al-Kharid toll gate', () => {
         expect(through.shutGateDrawn).toBe(false);
     });
 
-    it('shuts the gate again three ticks on', async () => {
-        await time.advance(4);
+    it('shuts the gate again two ticks on', async () => {
+        await time.advance(2);
         const look = await player.look(4);
         expect(look.entities.filter(entity => entity.type === 'object' && (entity.id === LEFT_LEAF || entity.id === RIGHT_LEAF))).toEqual(
             [],
