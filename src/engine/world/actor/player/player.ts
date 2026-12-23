@@ -68,6 +68,7 @@ import { MusicPlayerMode } from '@engine/world/sound/music';
 import { PlayerMusic } from '@engine/world/sound/player-music';
 import { logger } from '@runejs/common';
 import { filestore, serverConfig } from '@server/game/game-server';
+import { startsOnTutorialIsland } from '@server/game/game-server-config';
 import { Subject } from 'rxjs';
 import { v4 } from 'uuid';
 import { Actor } from '../actor';
@@ -117,6 +118,15 @@ export const registerPlayerOption = (option: PlayerOption): void => {
     if (!playerOptions.some(existing => existing.index === option.index)) {
         playerOptions.push(option);
     }
+};
+
+/** How a character starts on Tutorial Island: in the RuneScape Guide's house (Lost City 377's start_tutorial), bare. */
+const TUTORIAL_ISLAND_KIT: typeof newPlayerKit = {
+    position: { x: 3094, y: 3106, level: 0 },
+    skills: {},
+    equipment: [],
+    inventory: [],
+    bank: [],
 };
 
 export const defaultPlayerTabWidgets = () => [
@@ -296,13 +306,13 @@ export class Player extends Actor {
         }
 
         if (this.firstTimePlayer) {
-            if (!serverConfig.tutorialEnabled) {
+            if (!startsOnTutorialIsland(serverConfig)) {
                 this.interfaceState.openWidget(widgets.characterDesign, {
                     slot: 'screen',
                     multi: false,
                 });
             }
-        } else if (serverConfig.showWelcome && (!serverConfig.tutorialEnabled || this.savedMetadata.tutorialComplete)) {
+        } else if (serverConfig.showWelcome && this.savedMetadata.tutorialIslandStep === undefined) {
             const daysSinceLogin = daysSinceLastLogin(this.loginDate);
             let loginDaysStr = '';
 
@@ -1801,8 +1811,9 @@ export class Player extends Actor {
 
             this._lastAddress = playerSave.lastLogin?.address || (this._socket?.address() as AddressInfo)?.address || '127.0.0.1';
         } else {
-            // Brand new player logging in: where and with what the new-player config says, else Lumbridge with nothing
-            const kit = newPlayerKit;
+            // Brand new player logging in: to Tutorial Island with nothing when that is on, else where and with what the
+            // new-player config says, else Lumbridge with nothing
+            const kit = startsOnTutorialIsland(serverConfig) ? TUTORIAL_ISLAND_KIT : newPlayerKit;
             this.position = kit.position ? new Position(kit.position.x, kit.position.y, kit.position.level) : new Position(3231, 3239);
             this.inventory.setAll(kit.inventory.map(item => ({ ...item })));
             this.bank.setAll(kit.bank.map(item => ({ ...item })));
@@ -1815,10 +1826,7 @@ export class Player extends Actor {
             }
             this._appearance = defaultAppearance();
             this._rights = Rights.USER;
-            this.savedMetadata = {
-                tutorialProgress: 0,
-                tutorialComplete: false,
-            };
+            this.savedMetadata = {};
         }
 
         if (!this._settings) {

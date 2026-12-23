@@ -183,7 +183,7 @@ const bootIn = async (workDir: string, options: HarnessWorldOptions): Promise<Ha
         playerSavePath: saveDir,
         checkCredentials: true,
         showWelcome: false,
-        tutorialEnabled: false,
+        newPlayerStart: 'demo',
         ...(options.modsDir ? { modsDir: resolve(options.modsDir) } : {}),
         ...(options.mods ? { mods: options.mods } : {}),
         ...(options.modsCacheDir ? { modsCacheDir: resolve(options.modsCacheDir) } : {}),

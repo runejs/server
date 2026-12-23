@@ -1,6 +1,20 @@
 import { Skill, Skills, expToAddFor, levelUpLines } from './skills';
 
 jest.mock('@engine/config/config-handler', () => ({ jingleEvents: { levelUp: jest.fn() } }));
+jest.mock('@server/game/game-server', () => ({ serverConfig: { expRate: 1 } }));
+
+describe('the experience limit', () => {
+    it('stops a skill that has reached its level, and no other', () => {
+        const taught = new Skills({ type: 'npc' } as never);
+        taught.experienceLimit = 3;
+        // Level 3 is 174 experience and level 2 is 83
+        taught.setExp('attack', 174);
+        taught.setExp('strength', 83);
+        taught.addExp('attack', 10);
+        taught.addExp('strength', 10);
+        expect([taught.get('attack').exp, taught.get('strength').exp]).toEqual([174, 93]);
+    });
+});
 
 describe('experience to the next level', () => {
     const skills = () => new Skills(null as never);

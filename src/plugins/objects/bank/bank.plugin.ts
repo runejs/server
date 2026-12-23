@@ -391,13 +391,13 @@ const BANKERS = [
 export default {
     pluginId: 'rs:banking',
     hooks: [
-        // The bankers' Talk-to, heard after any quest that speaks through one
+        // The bankers' Talk-to, heard after any quest that speaks through one, and after Tutorial Island's own banker's
         {
             type: 'npc_interaction',
             npcs: BANKERS,
             options: 'talk-to',
             walkTo: true,
-            priority: -20,
+            priority: -21,
             mayPass: true,
             approachRange: ACROSS_THE_BOOTH,
             handler: talkToBanker,
