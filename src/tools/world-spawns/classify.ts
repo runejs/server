@@ -444,10 +444,17 @@ export interface ItemPlacementFacts {
 
 /**
  * Items renamed and redrawn between the source and 435, so that neither name nor model tells they are the same: what the source calls
- * them, by the 435's name. Plain bolts became bronze ones with the crossbows of July 2006. Jagex's manual of 2 November 2006 still has
- * them in the houses west of the Rusty Anchor, and OSRS has all 13 of the source's piles on the same tiles.
+ * them, by the 435's name. OSRS has every pile of the three on the source's tiles.
+ *
+ * - Plain bolts became bronze ones with the crossbows of July 2006. Jagex's manual of 2 November 2006 still has them in the houses west
+ *   of the Rusty Anchor.
+ * - The gnomes' ready-made cocktails: one by the glider on Karamja, one in Brimstail's cave.
  */
-const REDRAWN: ReadonlyMap<string, string> = new Map([['bronze bolts', 'bolts']]);
+const REDRAWN: ReadonlyMap<string, string> = new Map([
+    ['bronze bolts', 'bolts'],
+    ["premade burb' sp.", 'blurberry special'],
+    ["premade choc s'dy", 'choc saturday'],
+]);
 
 /** Whether the 435 item of the id is the source's object renamed: another name, and the same inventory model or a known redrawing. */
 export const itemRenamed = ({ name435, nameSource, sameModel }: ItemPlacementFacts): boolean => {
