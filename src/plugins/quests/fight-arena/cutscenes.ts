@@ -7,15 +7,19 @@ import { BOUNCER, JEREMY, JUSTIN, LEAD_GUARD, OGRE, SCORPION } from './stages';
  * cell's own Jeremy walks out, the cages' own creatures come out, and others see the doors and gates open. On film too:
  * another player stands by at the fights (YouTube, Y6eWjQnV4Mo of 3 June 2007).
  *
- * The camera blocks were laid out by `npm run cam-bridge` and finished by hand; their camMoveTo/camLookAt/camReset
- * calls keep Lost City's own numbers. No recording of this quest exists (none of the 397 recordings through the
- * arena's map square shows it), so those numbers are Lost City's estimates: its own comments call them "eyeballed"
- * and "guessed", and so are ours. The bridge's provenance lines head each one.
+ * The scripts' order is Lost City's; when each thing happens and where the camera stands are measured on film, for Lost
+ * City calls its own numbers "eyeballed" and "guessed". The films, by YouTube id:
+ * - e97JyqxsPc8 of 6 August 2006: the scorpion and Bouncer let out.
+ * - Y6eWjQnV4Mo of 3 June 2007: every scene, and two players doing the quest side by side.
+ * - nptASzjG_Xk, the restored game of August 2007: Jeremy, the way in and the ogre. It runs 1.79 times too fast (a
+ *   hitsplat lasts 0.78 seconds in it, 1.4 in the client), and agrees with Y6eWjQnV4Mo once stretched.
+ * The camera's places are those whose picture in our own client fits the films' stills best. The heights looked at on the
+ * way in and as the ogre's scene opens make no difference to the picture (the client never pitches flatter than 128) and are
+ * Lost City's.
  *
- * Doors and gates open as the scripts' loc_change/loc_add have them, for as long as they say (3 ticks for a door,
- * 6 for a cage's gates); the open leaf is put down and the shut door taken away, and the map's own door is put back
- * when they shut. Lost City's invisible wall in the doorway (inviswall) is left out: nothing walks the stage but
- * what the steps move. Sounds by the 435's synth ids: door_open 62, grate_open 69.
+ * The open leaf is put down and the shut door taken away, and the map's own door is put back when they shut. Lost City's
+ * invisible wall in the doorway (inviswall) is left out: nothing walks the stage but what the steps move. Sounds by the
+ * 435's synth ids: door_open 62, grate_open 69.
  */
 
 const DOOR_OPEN_SOUND = 62;
@@ -93,8 +97,8 @@ const shutCage = (tick: number, south: Tile): Step[] => {
 export const OGRE_CAGE = rsCoord('0_40_49_47_29');
 export const SCORPION_CAGE = rsCoord('0_40_49_47_23');
 export const BOUNCER_CAGE = rsCoord('0_40_49_47_26');
-/** Where the ogre stands over Justin when the cutscene ends. */
-export const OGRE_AT_JUSTIN = rsCoord('0_40_49_41_32');
+/** The ogre's way on film, straight out, north, and west to Justin: eight tiles, the last where it strikes at him. */
+const OGRES_WAY = [rsCoord('0_40_49_44_29'), rsCoord('0_40_49_44_32'), rsCoord('0_40_49_42_32')];
 /** Where the arena entrance leaves the player. */
 export const INSIDE_THE_ARENA = rsCoord('0_40_49_43_19');
 
@@ -106,7 +110,9 @@ const BESIDE_THE_GATE = rsCoord('0_40_49_57_32');
  * Jeremy let out of his cell: jeremy_servil.rs2 `[label,free_jeremy_servil]` and the queues it starts on him
  * (`ai_queue10` to `ai_queue12`). No camera: the player walks to beside the door and faces south, the gate opens and Jeremy
  * runs ahead; then the arena entrance follows. Everything waits for the player's walk ($delay, their distance from where Jeremy
- * stops). Without Jeremy, when he is just running ahead of somebody else, the player sees the gate open and follows all the same.
+ * stops). On both films of 2007 he speaks a tick after the gate opens, it shuts a tick later, and the arena follows five ticks
+ * after it opened, where Lost City has two, three and seven. Without Jeremy, when he is just running ahead of somebody else,
+ * the player sees the gate open and follows all the same.
  */
 export const jeremySetFree = (player: Tile, withJeremy: boolean): Cutscene => {
     const delay = Math.max(1, Math.max(Math.abs(player.x - JEREMY_STOPS.x), Math.abs(player.y - JEREMY_STOPS.y)));
@@ -129,13 +135,13 @@ export const jeremySetFree = (player: Tile, withJeremy: boolean): Cutscene => {
             { at: later + 2, sound: { id: GRATE_OPEN_SOUND } },
             // ai_queue11, $delay + 1 ticks on: npc_tele(movecoord(0_40_49_56_31, 1, 0, 0))
             ...jeremys({ at: later + 2, actor: 'jeremy', teleport: JEREMYS_DOOR_AT }),
-            // ai_queue12, two ticks on
-            ...jeremys({ at: later + 4, actor: 'jeremy', say: "I'll run ahead.", walk: [rsCoord('0_40_49_57_26')], ticks: 5 }),
-            ...shut(later + 5, JEREMYS_DOOR, JEREMYS_DOOR_AT, GATE_LEAF, JEREMYS_DOOR_LEAF_AT, WALL, 0),
-            // p_delay(6); npc_del: his cell is empty until he comes back to it
-            ...jeremys({ at: later + 9, actor: 'jeremy', despawn: true }),
+            // ai_queue12
+            ...jeremys({ at: later + 3, actor: 'jeremy', say: "I'll run ahead.", walk: [rsCoord('0_40_49_57_26')], cutShort: true }),
+            ...shut(later + 4, JEREMYS_DOOR, JEREMYS_DOOR_AT, GATE_LEAF, JEREMYS_DOOR_LEAF_AT, WALL, 0),
+            // npc_del: his cell is empty until he comes back to it
+            ...jeremys({ at: later + 6, actor: 'jeremy', despawn: true }),
         ],
-        length: later + 10,
+        length: later + 7,
         end: 'stay',
     });
 };
@@ -147,8 +153,9 @@ export const jeremySetFree = (player: Tile, withJeremy: boolean): Cutscene => {
  * last changed 91c0a0c7b 2026-08-14 chore: Syncing a few names and fixes
  * no "(377)" commit: carried over from 2004, or a later fix
  * [label,arena_enter]: 11 ticks
- * Lost City: "these numbers are all eyeballed (cam packets) since OSRS has changed this part entirely". No recording
- * of the quest exists: the camera is Lost City's estimate. The numbers are those camera-bridge.scene.test.ts plays.
+ * Lost City's camera is "eyeballed (cam packets) since OSRS has changed this part entirely", and it stands a little lower and
+ * glides in two stages. Y6eWjQnV4Mo at 0:12 has one glide between Lost City's own two places, the door open from the first
+ * tick to the third, and the player's camera back at the seventh.
  * The script's closing lines (Jeremy's, or the announcer's) are the quest's, after the cutscene.
  */
 export const ARENA_ENTER: Cutscene = Cutscene.parse({
@@ -158,27 +165,21 @@ export const ARENA_ENTER: Cutscene = Cutscene.parse({
     player: { at: at(rsCoord('0_40_49_47_16')), face: 'WEST' },
     fade: false,
     steps: [
-        // these numbers are all eyeballed (cam packets) since OSRS has changed this part entirely (Lost City's note)
-        camMoveTo(0, '0_40_49_45_24', 270, 0, 100),
+        camMoveTo(0, '0_40_49_45_24', 350, 0, 100),
         camLookAt(0, '0_40_49_43_17', 200, 0, 100),
-        // p_delay(1); the door opens
-        ...swing(2, ARENA_DOOR, ARENA_DOOR_AT, ARENA_DOOR_LEAF, ARENA_DOOR_LEAF_AT, DIAGONAL_WALL, 1),
-        { at: 2, sound: { id: DOOR_OPEN_SOUND } },
-        camMoveTo(2, '0_40_49_43_26', 270, 1, 1),
-        camLookAt(2, '0_40_49_43_15', 270, 1, 1),
+        ...swing(1, ARENA_DOOR, ARENA_DOOR_AT, ARENA_DOOR_LEAF, ARENA_DOOR_LEAF_AT, DIAGONAL_WALL, 1),
+        { at: 1, sound: { id: DOOR_OPEN_SOUND } },
+        camMoveTo(1, '0_40_49_43_26', 350, 1, 10),
+        camLookAt(1, '0_40_49_43_15', 270, 1, 10),
         // ~forcemove(movecoord(coord, -2, 0, 0))
-        { at: 2, actor: 'player', walk: [rsCoord('0_40_49_45_16')], ticks: 2 },
-        camReset(4),
-        camMoveTo(4, '0_40_49_43_26', 270, 2, 1),
-        camLookAt(4, '0_40_49_43_15', 270, 2, 1),
+        { at: 1, actor: 'player', walk: [rsCoord('0_40_49_45_16')], ticks: 2 },
         // ~forcemove(movecoord(coord, -2, 0, 2)); ~forcemove(movecoord(coord, 0, 0, 1))
-        { at: 4, actor: 'player', walk: [rsCoord('0_40_49_43_18')], ticks: 2 },
-        ...shut(5, ARENA_DOOR, ARENA_DOOR_AT, ARENA_DOOR_LEAF, ARENA_DOOR_LEAF_AT, DIAGONAL_WALL, 0),
-        { at: 6, actor: 'player', walk: [INSIDE_THE_ARENA], ticks: 1 },
-        // p_delay(1)
-        camReset(9),
+        { at: 3, actor: 'player', walk: [rsCoord('0_40_49_43_18')], ticks: 2 },
+        ...shut(3, ARENA_DOOR, ARENA_DOOR_AT, ARENA_DOOR_LEAF, ARENA_DOOR_LEAF_AT, DIAGONAL_WALL, 0),
+        { at: 5, actor: 'player', walk: [INSIDE_THE_ARENA], ticks: 1 },
+        camReset(7),
     ],
-    length: 10,
+    length: 8,
     end: 'stay',
 });
 
@@ -189,8 +190,9 @@ export const ARENA_ENTER: Cutscene = Cutscene.parse({
  * last changed 91c0a0c7b 2026-08-14 chore: Syncing a few names and fixes
  * no "(377)" commit: carried over from 2004, or a later fix
  * [label,ogre_attack_justin]: 11 ticks
- * Lost City's camera is its estimate (no recording of the quest exists). `p_delay($delay)` is the ogre's walk to its gate
- * from where it stands in the cage; every later step waits for it. Both are the world's own: Justin, whom the script walks out
+ * The camera and the ticks are Y6eWjQnV4Mo's, from 1:18: it stands a tile east of Lost City's place and turns with the ogre
+ * from a tick after the gate opens, the ogre walks without a stop, and strikes eight ticks after the gate. `p_delay($delay)`
+ * is the ogre's walk to its gate from where it stands in the cage; every later step waits for it. Both are the world's own: Justin, whom the script walks out
  * to meet the ogre, and the ogre from its cage, which then fights the player. Without Justin, when he is in somebody else's
  * scene, the ogre comes out all the same.
  */
@@ -210,30 +212,24 @@ export const ogreAttacksJustin = (player: Tile, ogreAt: Tile, withJustin: boolea
         fade: false,
         steps: [
             camReset(0),
-            // cam_moveto(movecoord($ogre_to, -7, 0, -4), 400, 0, 100); cam_lookat(movecoord($ogre_to, -1, 0, 0), 200, 0, 100)
-            camMoveTo(0, '0_40_49_39_25', 400, 0, 100),
+            camMoveTo(0, '0_40_49_40_25', 400, 0, 100),
             camLookAt(0, '0_40_49_45_29', 200, 0, 100),
             // .npc_walk(0_40_49_40_32); .npc_facesquare(0_40_49_42_32)
-            ...justins({ at: 0, actor: 'justin', walk: [rsCoord('0_40_49_40_32')], ticks: 11 + later }),
+            ...justins({ at: 0, actor: 'justin', walk: [rsCoord('0_40_49_40_32')], ticks: 10 + later }),
             // npc_walk(movecoord($ogre_to, 1, 0, 0))
             { at: 0, actor: 'ogre', walk: [OGRE_CAGE], ticks: delay + 1 },
             // p_delay($delay): the cage opens and the ogre comes out
             ...openCage(later + 2, rsCoord('0_40_49_46_29')),
-            { at: later + 2, actor: 'ogre', walk: [rsCoord('0_40_49_44_32')], ticks: 3 },
-            // p_delay(2)
-            camReset(later + 5),
-            camLookAt(later + 5, '0_40_49_40_32', 270, 2, 1),
-            // p_delay(1)
-            { at: later + 7, actor: 'ogre', walk: [OGRE_AT_JUSTIN], ticks: 3 },
+            { at: later + 2, actor: 'ogre', walk: OGRES_WAY, ticks: 8 },
+            camLookAt(later + 3, '0_40_49_41_32', 50, 1, 9),
             ...shutCage(later + 8, rsCoord('0_40_49_46_29')),
-            // p_delay(3): the ogre swings, Justin shies away
-            ...justins({ at: later + 11, actor: 'justin', face: rsCoord('0_40_49_42_32') }),
-            { at: later + 11, actor: 'ogre', anim: OGRE_ATTACK },
-            ...justins({ at: later + 11, actor: 'justin', anim: UNARMED_DEFEND }),
-            // p_delay(0)
-            camReset(later + 12),
+            // The ogre swings, Justin shies away
+            ...justins({ at: later + 10, actor: 'justin', face: rsCoord('0_40_49_42_32') }),
+            { at: later + 10, actor: 'ogre', anim: OGRE_ATTACK },
+            ...justins({ at: later + 10, actor: 'justin', anim: UNARMED_DEFEND }),
+            camReset(later + 11),
         ],
-        length: later + 13,
+        length: later + 12,
         end: 'stay',
     });
 };
@@ -245,8 +241,9 @@ export const ogreAttacksJustin = (player: Tile, ogreAt: Tile, withJustin: boolea
  * last changed 91c0a0c7b 2026-08-14 chore: Syncing a few names and fixes
  * no "(377)" commit: carried over from 2004, or a later fix
  * [label,general_khazard_belong_nobody]: 16 ticks
- * Lost City's camera is its estimate (no recording of the quest exists). The block's five opening lines are the
- * General's conversation, before the cutscene; it starts at the script's p_teleport(0_40_49_45_5), its tick 5.
+ * The block's five opening lines are the General's conversation, before the cutscene; it starts at the script's
+ * p_teleport(0_40_49_45_5), its tick 5. The camera and the ticks are Y6eWjQnV4Mo's, from 2:21: Lost City has the camera
+ * 100 lower, its look a tile further east, and the walk and the gate a tick earlier.
  */
 export const TO_THE_CELLS: Cutscene = Cutscene.parse({
     id: 'fight_arena_to_the_cells',
@@ -259,19 +256,19 @@ export const TO_THE_CELLS: Cutscene = Cutscene.parse({
     fade: false,
     steps: [
         camReset(0),
-        camMoveTo(0, '0_40_49_47_3', 600, 0, 100),
-        camLookAt(0, '0_40_49_42_5', 0, 0, 100),
-        { at: 0, actor: 'guard', walk: [rsCoord('0_40_49_41_5')], ticks: 6 },
+        camMoveTo(0, '0_40_49_47_3', 700, 0, 100),
+        camLookAt(0, '0_40_49_41_5', 0, 0, 100),
+        { at: 1, actor: 'guard', walk: [rsCoord('0_40_49_41_5')], ticks: 6 },
         // ~forcemove(0_40_49_40_5)
-        { at: 0, actor: 'player', walk: [rsCoord('0_40_49_40_5')], ticks: 5 },
-        ...swing(5, PRISON_DOOR, CELL_DOOR_AT, GATE_LEAF, CELL_DOOR_LEAF_AT, WALL, 0),
-        { at: 5, sound: { id: GRATE_OPEN_SOUND } },
+        { at: 1, actor: 'player', walk: [rsCoord('0_40_49_40_5')], ticks: 5 },
+        ...swing(6, PRISON_DOOR, CELL_DOOR_AT, GATE_LEAF, CELL_DOOR_LEAF_AT, WALL, 0),
+        { at: 6, sound: { id: GRATE_OPEN_SOUND } },
         // ~forcemove(movecoord(coord, 0, 0, 1)): into the cell
-        { at: 5, actor: 'player', walk: [CELL_DOOR_AT], ticks: 1 },
+        { at: 6, actor: 'player', walk: [CELL_DOOR_AT], ticks: 1 },
         // p_delay(0): "looks right?"
-        { at: 7, actor: 'guard', anim: CLOSE_DOOR_LEFT },
-        { at: 8, actor: 'guard', walk: [rsCoord('0_40_49_40_5')], ticks: 1 },
-        ...shut(8, PRISON_DOOR, CELL_DOOR_AT, GATE_LEAF, CELL_DOOR_LEAF_AT, WALL, 3),
+        { at: 8, actor: 'guard', anim: CLOSE_DOOR_LEFT },
+        { at: 9, actor: 'guard', walk: [rsCoord('0_40_49_40_5')], ticks: 1 },
+        ...shut(9, PRISON_DOOR, CELL_DOOR_AT, GATE_LEAF, CELL_DOOR_LEAF_AT, WALL, 3),
         // p_delay(1)
         camReset(10),
         {
@@ -294,7 +291,8 @@ export const TO_THE_CELLS: Cutscene = Cutscene.parse({
  * The guard comes for the player in the cell and takes them out to the arena: hengrad.rs2 `[apnpc1,hengrad]` after
  * Hengrad's last line. No camera. The guard walks from the cells' west end ("the guard can get stuck at any point,
  * doesnt interrupt anything", Lost City's note): thirteen tiles, which the script gives ten ticks before he speaks,
- * so he speaks on the way. The player stands at the cell door as the script puts them ($delay_diff 0).
+ * so he speaks on the way. The player stands at the cell door as the script puts them ($delay_diff 0). In Y6eWjQnV4Mo, from
+ * 2:44, the cell opens and the arena's door twenty ticks after it as here, and each stands open for two ticks, not Lost City's three.
  */
 export const OUT_TO_FIGHT: Cutscene = Cutscene.parse({
     id: 'fight_arena_out_to_fight',
@@ -319,7 +317,7 @@ export const OUT_TO_FIGHT: Cutscene = Cutscene.parse({
         // p_delay(1)
         { at: 19, actor: 'guard', walk: [rsCoord('0_40_49_46_6')], ticks: 7 },
         { at: 19, actor: 'player', walk: [rsCoord('0_40_49_42_5'), rsCoord('0_40_49_47_6')], ticks: 7 },
-        ...shut(20, PRISON_DOOR, CELL_DOOR_AT, GATE_LEAF, CELL_DOOR_LEAF_AT, WALL, 3),
+        ...shut(19, PRISON_DOOR, CELL_DOOR_AT, GATE_LEAF, CELL_DOOR_LEAF_AT, WALL, 3),
         { at: 26, actor: 'guard', walk: [rsCoord('0_40_49_48_14')], ticks: 8 },
         { at: 26, actor: 'player', walk: [rsCoord('0_40_49_47_15')], ticks: 9 },
         // p_delay(1)
@@ -328,7 +326,7 @@ export const OUT_TO_FIGHT: Cutscene = Cutscene.parse({
         { at: 37, sound: { id: DOOR_OPEN_SOUND } },
         // ~forcemove(movecoord(coord, -4, 0, 4))
         { at: 37, actor: 'player', walk: [INSIDE_THE_ARENA], ticks: 4 },
-        ...shut(40, ARENA_DOOR, ARENA_DOOR_AT, ARENA_DOOR_LEAF, ARENA_DOOR_LEAF_AT, DIAGONAL_WALL, 0),
+        ...shut(39, ARENA_DOOR, ARENA_DOOR_AT, ARENA_DOOR_LEAF, ARENA_DOOR_LEAF_AT, DIAGONAL_WALL, 0),
         // npc_del
         { at: 41, actor: 'guard', despawn: true },
     ],
@@ -337,68 +335,48 @@ export const OUT_TO_FIGHT: Cutscene = Cutscene.parse({
 });
 
 /**
- * A creature let out of its cage at the player: its gates swing open and it steps out, the camera sweeping in from
- * the arena's west side. The scorpion's and Bouncer's blocks are one script with the cage three tiles apart, and
- * Bouncer's holds the camera a tick longer.
+ * A creature let out of its cage at the player: it walks to its gate, the gates swing open and it walks on out, the camera
+ * gliding in from the arena's west side. The scorpion's and Bouncer's blocks are one script with the cage three tiles apart.
+ *
+ * From content-377/scripts/quests/quest_arena/scripts/quest_arena.rs2
+ * last changed 91c0a0c7b 2026-08-14 chore: Syncing a few names and fixes
+ * no "(377)" commit: carried over from 2004, or a later fix
+ * [label,arena_release_scorp]: 6 ticks; [label,arena_release_bouncer]: 7 ticks
+ * Lost City: "again, guessed numbers". The camera is e97JyqxsPc8's (0:40 and 1:16) and Y6eWjQnV4Mo's (3:12 and 3:51), which
+ * agree. In the first the gates open when the creature has walked to them, as the ogre's do, it walks out where Lost City
+ * moves it at once, and the camera is back two ticks later.
+ *
+ * UNVERIFIED (FAR-2): that the wait is the creature's walk is read from the ogre's script, and Y6eWjQnV4Mo holds the scorpion's
+ * camera five ticks after the gates, Bouncer's two. More films of the scorpion's release would settle it.
  */
-const release = (id: string, npc: string, cage: Tile, player: Tile, camera: { from: string; at: string; to: string }, resetAt: number) =>
-    Cutscene.parse({
+const release = (id: string, npc: string, cage: Tile, player: Tile, creatureAt: Tile): Cutscene => {
+    const delay = Math.max(Math.abs(creatureAt.x - cage.x), Math.abs(creatureAt.y - cage.y));
+    const opens = delay + 1;
+    return Cutscene.parse({
         id,
         stage: 'shared',
         player: { at: player },
-        actors: { creature: { npc, at: cage } },
+        actors: { creature: { npc, at: creatureAt } },
         fade: false,
         steps: [
-            // again, guessed numbers (Lost City's note)
-            camMoveTo(0, camera.from, 700, 0, 100),
-            camLookAt(0, camera.at, 100, 0, 100),
-            camMoveTo(0, camera.to, 450, 4, 2),
-            // npc_walk($scorp_spawn)
-            { at: 0, actor: 'creature', walk: [cage], ticks: 3 },
-            // p_delay(2): the gates open, and npc_tele(movecoord(npc_coord, -1, 0, 0))
-            ...openCage(3, { x: cage.x - 1, y: cage.y }),
-            { at: 3, actor: 'creature', teleport: { x: cage.x - 1, y: cage.y } },
-            camReset(resetAt),
+            camMoveTo(0, { x: cage.x - 11, y: cage.y }, 600, 0, 100),
+            camLookAt(0, cage, 50, 0, 100),
+            camMoveTo(0, { x: cage.x - 6, y: cage.y }, 400, 2, 6),
+            ...(delay > 0 ? [{ at: 0, actor: 'creature', walk: [cage], ticks: opens }] : []),
+            ...openCage(opens, { x: cage.x - 1, y: cage.y }),
+            { at: opens, actor: 'creature', walk: [outOfCage(cage)], ticks: 2 },
+            camReset(opens + 2),
         ],
-        length: resetAt + 1,
+        length: opens + 3,
         end: 'stay',
     });
+};
 
 /** Where a released creature stands as its cutscene ends, and starts its fight. */
-export const outOfCage = (cage: Tile): Tile => ({ x: cage.x - 1, y: cage.y });
+export const outOfCage = (cage: Tile): Tile => ({ x: cage.x - 2, y: cage.y });
 
-/**
- * From content-377/scripts/quests/quest_arena/scripts/quest_arena.rs2
- * last changed 91c0a0c7b 2026-08-14 chore: Syncing a few names and fixes
- * no "(377)" commit: carried over from 2004, or a later fix
- * [label,arena_release_scorp]: 6 ticks
- * Lost City: "again, guessed numbers". No recording of the quest exists: the camera is Lost City's estimate.
- */
-export const releaseScorpion = (player: Tile): Cutscene =>
-    release(
-        'fight_arena_release_scorpion',
-        SCORPION,
-        SCORPION_CAGE,
-        player,
-        { from: '0_40_49_35_23', at: '0_40_49_47_23', to: '0_40_49_41_23' },
-        // p_delay(1); cam_reset
-        5,
-    );
+export const releaseScorpion = (player: Tile, creatureAt: Tile): Cutscene =>
+    release('fight_arena_release_scorpion', SCORPION, SCORPION_CAGE, player, creatureAt);
 
-/**
- * From content-377/scripts/quests/quest_arena/scripts/quest_arena.rs2
- * last changed 91c0a0c7b 2026-08-14 chore: Syncing a few names and fixes
- * no "(377)" commit: carried over from 2004, or a later fix
- * [label,arena_release_bouncer]: 7 ticks
- * Lost City: "again, guessed numbers". No recording of the quest exists: the camera is Lost City's estimate.
- */
-export const releaseBouncer = (player: Tile): Cutscene =>
-    release(
-        'fight_arena_release_bouncer',
-        BOUNCER,
-        BOUNCER_CAGE,
-        player,
-        { from: '0_40_49_35_26', at: '0_40_49_47_26', to: '0_40_49_41_26' },
-        // p_delay(2); cam_reset
-        6,
-    );
+export const releaseBouncer = (player: Tile, creatureAt: Tile): Cutscene =>
+    release('fight_arena_release_bouncer', BOUNCER, BOUNCER_CAGE, player, creatureAt);

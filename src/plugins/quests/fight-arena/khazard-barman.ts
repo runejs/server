@@ -8,18 +8,17 @@ import { BEER, COINS, KHALI_BREW, Stage, carried, giveOrDrop, stageOf } from './
 
 /**
  * The Khazard barman, west of the prison's west door: 377's khazard_barman.rs2. The Khali brew is on his menu once a
- * guard has said he wants some. The transcript has him name the price before every sale and say it again as he
- * hands the drink over; 377 names it only to a player short of money ("two coins").
+ * guard has said he wants some. He names the price only to a player short of money, as 377 has it: two films of the restored
+ * game of 2007 have no line between the order and the drink (nptASzjG_Xk at 2:27, etS0gMlcxx8 at 2:17).
  */
 
 export const BEER_PRICE = 2;
 export const KHALI_BREW_PRICE = 5;
 
-/** A drink sold: the price named, then the drink for the coins, or the player short of them. */
-const sell = (player: Player, drink: string, price: number, priceInWords: string, handed: string): DialogueTree => [
-    barman => [Mood.neutral, `That'll be ${priceInWords} gold coins please.`],
-    ...(carried(player, COINS) < price
-        ? [player => [Mood.sad, `Oh, I don't have enough money with me.`]]
+/** A drink sold for the coins, or the price asked of a player short of them. */
+const sell = (player: Player, drink: string, price: number, asked: string, handed: string): DialogueTree =>
+    carried(player, COINS) < price
+        ? [barman => [Mood.neutral, asked], player => [Mood.sad, `Oh, I don't have enough money with me.`]]
         : [
               execute(() => {
                   // The coins counted again: the player may have dropped some while the barman spoke
@@ -29,12 +28,11 @@ const sell = (player: Player, drink: string, price: number, priceInWords: string
                   }
               }),
               barman => [Mood.happy, handed],
-          ]),
-];
+          ];
 
 const beer = (player: Player): DialogueTree => [
     player => [Mood.happy, `I'll have a beer please.`],
-    ...sell(player, BEER, BEER_PRICE, 'two', `There you go, that's two gold coins.`),
+    ...sell(player, BEER, BEER_PRICE, `That'll be two coins please.`, `There you go, that's two gold coins.`),
 ];
 
 const khaliBrew = (player: Player): DialogueTree => [
@@ -43,7 +41,7 @@ const khaliBrew = (player: Player): DialogueTree => [
         player,
         KHALI_BREW,
         KHALI_BREW_PRICE,
-        'five',
+        `That'll be five gold coins please.`,
         `There you go, that's five gold coins. I suggest lying down before you drink it. That way you have less distance to collapse.`,
     ),
 ];

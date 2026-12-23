@@ -5,10 +5,10 @@ import { Mood } from '@plugins/quests/mesanim';
 import { COINS, REWARD_COINS, Stage, completeQuest, giveOrDrop, setStage, stageOf } from './stages';
 
 /**
- * Lady Servil by her broken cart north-west of the arena: 377's lady_servil.rs2, in the transcript's words where they
- * differ (her sobs written "...", "I have managed to infiltrate"). Her first menu is 377's: the transcript's "Start
- * the Fight Arena quest?" is later OSRS. She rewards the player once the Servils are free, whether or not the General
- * is dead (377's queue arena_quest_complete).
+ * Lady Servil by her broken cart north-west of the arena: 377's lady_servil.rs2, in 377's words. Films of the restored
+ * game of 2007 show her opening as 377 has it, sobs and all (nptASzjG_Xk at 0:53, etS0gMlcxx8 at 0:18), where the later
+ * transcript differs. Her first menu is 377's too: the transcript's "Start the Fight Arena quest?" is later OSRS. She
+ * rewards the player once the Servils are free, whether or not the General is dead (377's queue arena_quest_complete).
  */
 const tree = (player: Player): DialogueTree => {
     switch (stageOf(player)) {
@@ -44,7 +44,7 @@ const tree = (player: Player): DialogueTree => {
         case Stage.spokenDrunkGuard:
         case Stage.givenKhaliBrew:
             return [
-                player => [Mood.neutral, `Lady Servil, I have managed to infiltrate General Khazard's arena.`],
+                player => [Mood.neutral, `Lady Servil, I've managed to infiltrate General Khazard's arena.`],
                 lady => [Mood.quiz, `And my family?`],
                 player => [Mood.neutral, `I'm working on it.`],
                 lady => [Mood.sad, `Please hurry.`],
@@ -58,8 +58,8 @@ const tree = (player: Player): DialogueTree => {
             ];
         case Stage.notStarted:
             return [
-                player => [Mood.neutral, `Hi there. Looks like you're in some trouble.`],
-                lady => [Mood.sad, `Oh I wish this broken cart was my only problem... I've got to find my family...`],
+                player => [Mood.neutral, `Hi there, looks like you're in some trouble.`],
+                lady => [Mood.sad, `Oh I wish this broken cart was my only problem. sob.. I've got to find my family.. sob.`],
                 options => [
                     `I hope you can, good luck.`,
                     [player => [Mood.neutral, `I hope you can, good luck.`]],

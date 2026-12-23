@@ -13,7 +13,7 @@ import { Conversation } from './util/conversation';
 /**
  * Fight Arena played through the client: Lady Servil's plea, the Khazard armour from the guard's chest, the prison's
  * door opened by a guard fooled by it, Jeremy talked to through his cell's bars, the guard by the stairs and the
- * barman's Khali brew for his keys, a relog, Jeremy let out (his cell, the arena's entrance with Lost City's camera,
+ * barman's Khali brew for his keys, a relog, Jeremy let out (his cell, the arena's entrance with its camera,
  * the ogre let out on his father), the ogre, the General's bargain and the cells, Hengrad and the guard who takes the
  * player out, the scorpion, Bouncer, the General himself, and Lady Servil's reward.
  *
@@ -144,7 +144,12 @@ describe('Fight Arena', () => {
     const journal = async (): Promise<string> => {
         server().interfaceState.closeAllSlots();
         await time.advance(1);
-        const { text } = await readJournal(player, time, QUEST_NAME);
+        let { text } = await readJournal(player, time, QUEST_NAME);
+        // A blow that lands as it opens shuts it. The General's come every fourth tick, as long as opening it takes: a tick later, then
+        for (let again = 0; again < 2 && text === ''; again++) {
+            await time.advance(1);
+            ({ text } = await readJournal(player, time, QUEST_NAME));
+        }
         server().interfaceState.closeAllSlots();
         await time.advance(1);
         return text;
@@ -170,7 +175,7 @@ describe('Fight Arena', () => {
     it("starts with Lady Servil's plea", async () => {
         expect(await journal()).toContain('Lady Servil just North-West of the Khazard Port.');
         const said = await talkTo('rs:lady_servil', ['Can I help you?']);
-        expect(said).toContain("Oh I wish this broken cart was my only problem... I've got to find my family...");
+        expect(said).toContain("Oh I wish this broken cart was my only problem. sob.. I've got to find my family.. sob.");
         expect(said).toContain("He's been after me ever since I declined his hand in marriage.");
         expect(said).toContain("I'll be waiting here for you.");
         expect(stage()).toBe(1);
@@ -220,7 +225,8 @@ describe('Fight Arena', () => {
 
         await goTo(IN_THE_BAR);
         const bought = await talkTo('rs:khazard_barman', ["I'd like a Khali brew please."]);
-        expect(bought).toContain("That'll be five gold coins please.");
+        expect(bought).toContain("There you go, that's five gold coins.");
+        expect(bought).not.toContain("That'll be");
         expect(bought).toContain('I suggest lying down before you drink it.');
         expect([held('rs:khali_brew'), held('rs:coins')]).toEqual([1, 5]);
 
@@ -240,7 +246,7 @@ describe('Fight Arena', () => {
         expect(text).toContain("Now I've got the keys I should try to rescue Lady Servil's family.");
     }, 120_000);
 
-    it("lets Jeremy out, follows him into the arena under Lost City's camera, and sees the ogre let out on his father", async () => {
+    it('lets Jeremy out, follows him into the arena under the filmed camera, and sees the ogre let out on his father', async () => {
         await goTo(BY_JEREMYS_CELL);
         await player.click(await npcInReach('rs:jeremy_servil', 'Talk-to'), 'Talk-to');
         const read: string[] = [];
@@ -264,7 +270,7 @@ describe('Fight Arena', () => {
         expect(read.join(' ')).toContain("Quick, help him! That beast will kill him. He's too old to fight.");
         expect(stage()).toBe(6);
         // arena_enter's two camera calls, in order, then the ogre's opening shot
-        expect(cameras.slice(0, 3)).toEqual(['2605,3160@270 2603,3153@200', '2603,3162@270 2603,3151@270', '2599,3161@400 2605,3165@200']);
+        expect(cameras.slice(0, 3)).toEqual(['2605,3160@350 2603,3153@200', '2603,3162@350 2603,3151@270', '2600,3161@400 2605,3165@200']);
         expect(server().position).toMatchObject({ x: 2603, y: 3155, level: 0 });
         expect(await journal()).toContain('I need to protect Jeremy and his father from a huge Ogre.');
     }, 300_000);

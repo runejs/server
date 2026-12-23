@@ -176,9 +176,18 @@ export const ogreGoesForJustin = async (player: Player): Promise<void> => {
 };
 
 /** A creature let out of its cage at the player, who fights it if they are still at that fight. */
-const letOut = async (player: Player, npcKey: string, scene: (player: Tile) => Cutscene, stage: number): Promise<void> => {
+const letOut = async (
+    player: Player,
+    npcKey: string,
+    scene: (player: Tile, creatureAt: Tile) => Cutscene,
+    stage: number,
+): Promise<void> => {
     const creature = await fromItsCage(player, npcKey);
-    if (creature && (await playOut(player, scene(standing(player)), { creature })) && stageOf(player) === stage) {
+    if (!creature) {
+        return;
+    }
+    const { x, y } = creature.position;
+    if ((await playOut(player, scene(standing(player), { x, y }), { creature })) && stageOf(player) === stage) {
         turnOn(creature, player);
     }
 };

@@ -117,8 +117,8 @@ describe('Fight Arena', () => {
             jeremySetFree({ x: 2619, y: 3165, level: 0 }, false),
             ogreAttacksJustin(IN_THE_ARENA, { x: 2607, y: 3165 }, true),
             ogreAttacksJustin(IN_THE_ARENA, { x: 2609, y: 3166 }, false),
-            releaseScorpion(IN_THE_ARENA),
-            releaseBouncer({ x: 2585, y: 3168, level: 0 }),
+            releaseScorpion(IN_THE_ARENA, { x: 2609, y: 3160 }),
+            releaseBouncer({ x: 2585, y: 3168, level: 0 }, BOUNCER_CAGE),
         ];
         for (const cutscene of cutscenes) {
             expect({ id: cutscene.id, problems: cutsceneProblems(cutscene) }).toEqual({ id: cutscene.id, problems: [] });
@@ -126,31 +126,41 @@ describe('Fight Arena', () => {
         }
     });
 
-    it("keeps Lost City's camera numbers: arena_enter's as the camera bridge plays them", () => {
+    it('moves the camera as the films of 2006 and 2007 have it', () => {
         expect(cameraOf(ARENA_ENTER)).toEqual([
-            { at: 0, camera: { moveTo: { x: 2605, y: 3160, height: 270 } } },
+            { at: 0, camera: { moveTo: { x: 2605, y: 3160, height: 350 } } },
             { at: 0, camera: { lookAt: { x: 2603, y: 3153, height: 200 } } },
-            { at: 2, camera: { moveTo: { x: 2603, y: 3162, height: 270 }, speed: { base: 1, scale: 1 } } },
-            { at: 2, camera: { lookAt: { x: 2603, y: 3151, height: 270 }, speed: { base: 1, scale: 1 } } },
+            { at: 1, camera: { moveTo: { x: 2603, y: 3162, height: 350 }, speed: { base: 1, scale: 10 } } },
+            { at: 1, camera: { lookAt: { x: 2603, y: 3151, height: 270 }, speed: { base: 1, scale: 10 } } },
+            { at: 7, camera: 'reset' },
+        ]);
+        expect(cameraOf(ogreAttacksJustin(IN_THE_ARENA, { x: 2607, y: 3165 }, true))).toEqual([
+            { at: 0, camera: 'reset' },
+            { at: 0, camera: { moveTo: { x: 2600, y: 3161, height: 400 } } },
+            { at: 0, camera: { lookAt: { x: 2605, y: 3165, height: 200 } } },
+            { at: 3, camera: { lookAt: { x: 2601, y: 3168, height: 50 }, speed: { base: 1, scale: 9 } } },
+            { at: 11, camera: 'reset' },
+        ]);
+        expect(cameraOf(TO_THE_CELLS)).toEqual([
+            { at: 0, camera: 'reset' },
+            { at: 0, camera: { moveTo: { x: 2607, y: 3139, height: 700 } } },
+            { at: 0, camera: { lookAt: { x: 2601, y: 3141, height: 0 } } },
+            { at: 10, camera: 'reset' },
+        ]);
+        expect(cameraOf(releaseScorpion(IN_THE_ARENA, { x: 2608, y: 3159 }))).toEqual([
+            { at: 0, camera: { moveTo: { x: 2596, y: 3159, height: 600 } } },
+            { at: 0, camera: { lookAt: { x: 2607, y: 3159, height: 50 } } },
+            { at: 0, camera: { moveTo: { x: 2601, y: 3159, height: 400 }, speed: { base: 2, scale: 6 } } },
             { at: 4, camera: 'reset' },
-            { at: 4, camera: { moveTo: { x: 2603, y: 3162, height: 270 }, speed: { base: 2, scale: 1 } } },
-            { at: 4, camera: { lookAt: { x: 2603, y: 3151, height: 270 }, speed: { base: 2, scale: 1 } } },
-            { at: 9, camera: 'reset' },
         ]);
-        expect(cameraOf(releaseScorpion(IN_THE_ARENA))).toEqual([
-            { at: 0, camera: { moveTo: { x: 2595, y: 3159, height: 700 } } },
-            { at: 0, camera: { lookAt: { x: 2607, y: 3159, height: 100 } } },
-            { at: 0, camera: { moveTo: { x: 2601, y: 3159, height: 450 }, speed: { base: 4, scale: 2 } } },
-            { at: 5, camera: 'reset' },
-        ]);
-        expect(cameraOf(releaseBouncer(IN_THE_ARENA)).map(step => step.at)).toEqual([0, 0, 0, 6]);
+        expect(cameraOf(releaseBouncer(IN_THE_ARENA, BOUNCER_CAGE)).map(step => step.at)).toEqual([0, 0, 0, 3]);
     });
 
     it('waits for the player to walk to the gate before Jeremy comes out, and for the ogre to walk to its own', () => {
         const opens = (cutscene: Cutscene) => cutscene.steps.find(step => 'object' in step)!.at;
         const beside = jeremySetFree({ x: 2617, y: 3168, level: 0 }, true);
         const away = jeremySetFree({ x: 2618, y: 3169, level: 0 }, true);
-        expect([opens(beside), beside.length, opens(away), away.length]).toEqual([2, 10, 3, 11]);
+        expect([opens(beside), beside.length, opens(away), away.length]).toEqual([2, 7, 3, 8]);
         expect(away.player?.at).toEqual({ x: 2618, y: 3169, level: 0 });
         expect(away.steps[0]).toMatchObject({ at: 0, actor: 'player', walk: [{ x: 2617, y: 3168 }] });
         // From just inside its gate as Lost City's added one is, from beside it sooner, from outside later
@@ -160,10 +170,15 @@ describe('Fight Arena', () => {
         expect(Object.keys(jeremySetFree({ x: 2617, y: 3168, level: 0 }, false).actors ?? {})).toEqual([]);
     });
 
-    it('lets each creature out of its cage onto the tile west of it, where its fight starts', () => {
-        expect(outOfCage(SCORPION_CAGE)).toEqual({ x: 2606, y: 3159 });
-        expect(outOfCage(BOUNCER_CAGE)).toEqual({ x: 2606, y: 3162 });
-        const scorpionOut = releaseScorpion(IN_THE_ARENA).steps.find(step => 'actor' in step && step.teleport);
-        expect(scorpionOut).toMatchObject({ at: 3, actor: 'creature', teleport: outOfCage(SCORPION_CAGE) });
+    it('has each creature walk to its gate, and out of it as the gate opens', () => {
+        expect(outOfCage(SCORPION_CAGE)).toEqual({ x: 2605, y: 3159 });
+        expect(outOfCage(BOUNCER_CAGE)).toEqual({ x: 2605, y: 3162 });
+        const walks = (creatureAt: { x: number; y: number }) =>
+            releaseScorpion(IN_THE_ARENA, creatureAt).steps.flatMap(step => ('actor' in step && step.walk ? [[step.at, step.walk]] : []));
+        expect(walks({ x: 2609, y: 3160 })).toEqual([
+            [0, [SCORPION_CAGE]],
+            [3, [outOfCage(SCORPION_CAGE)]],
+        ]);
+        expect(walks(SCORPION_CAGE)).toEqual([[1, [outOfCage(SCORPION_CAGE)]]]);
     });
 });
