@@ -22,13 +22,10 @@ import { teleportBlocked } from '@plugins/combat/core/teleblock';
  * (30 for the glory, with its own words; 20 for the ring and the necklace, with the spell's); then the standard
  * teleport (sound 200, 714, 111 at height 92) lands three ticks on (recorded for the ring and the necklace). The glory
  * says its charges before it goes and loses one as the player lands; the ring and the necklace lose theirs and say so
- * as the player lands. Their words are on film (TJ-4), the ring in small letters until it crumbles and the necklace in
- * capitals: "Your ring of dueling has 6 uses left." (video YkJQDvB14-U, 12 December 2006, at 0:07), "Your Ring of Dueling
- * crumbles to dust." (dTLr_7HhgXw, 4 July 2006, at 0:28), and "Your Games Necklace has 3 uses left." (Um6gmCg91Do, 17 May
- * 2006, at 0:01) and "7 uses" (yH6YaavzuMc, 26 November 2006, at 0:39). The necklace's small letters came in late 2007.
- *
- * UNVERIFIED (MF-75): the ring's small letters. Their oldest film is from after our cache, and Lost City 377 has "Your Ring of
- * Dueling has 6 uses left." A film from before November 2006 would settle it.
+ * as the player lands. Their words are on film (TJ-4), and Lost City 377's: "Your Ring of Dueling has 2 uses left." (video
+ * 0PO_74rYNZI, 26 July 2006, at 2:41), "Your Ring of Dueling crumbles to dust." (dTLr_7HhgXw, 4 July 2006, at 0:28), and "Your
+ * Games Necklace has 3 uses left." (Um6gmCg91Do, 17 May 2006, at 0:01) and "7 uses" (yH6YaavzuMc, 26 November 2006, at 0:39).
+ * Small letters came after our cache: the ring's by 12 December 2006 (YkJQDvB14-U), the necklace's in late 2007.
  */
 const MENU_TITLE = 'Where would you like to teleport to ?';
 const NOWHERE = 'Nowhere.';
@@ -109,7 +106,7 @@ const ring: Jewel = {
     tooDeep: tooDeepInTheWilderness,
     charges: byCharges(RINGS),
     lessOne: charges => (charges > 1 ? findItem(RINGS[RINGS.length - charges + 1])!.gameId : undefined),
-    after: charges => (charges > 1 ? `Your ring of dueling has ${uses(charges - 1)} left.` : 'Your Ring of Dueling crumbles to dust.'),
+    after: charges => (charges > 1 ? `Your Ring of Dueling has ${uses(charges - 1)} left.` : 'Your Ring of Dueling crumbles to dust.'),
 };
 
 const necklace: Jewel = {
