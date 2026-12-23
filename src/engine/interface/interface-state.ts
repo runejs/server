@@ -337,6 +337,11 @@ export class InterfaceState {
         return this.widgetOpen('full') || this.widgetOpen('screen');
     }
 
+    /** Whether anything is open, in any of the places an interface can have. */
+    public hasAnyOpen(): boolean {
+        return Object.values(this.widgetSlots).some(widget => widget !== null && widget !== undefined);
+    }
+
     public closeAllSlots(): void {
         this.closedByClient();
         this.player.outgoingPackets.closeActiveWidgets();

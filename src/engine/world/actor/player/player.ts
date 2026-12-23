@@ -182,6 +182,8 @@ export interface LostPlayerHold {
     keeps: (player: Player) => boolean;
     /** Kept while it says so, however long: what has begun with them is finished first. */
     finishes?: (player: Player) => boolean;
+    /** Notes, as a new login of theirs takes the place of the one who was kept, what it is to give to that one. */
+    carries?: (player: Player) => (next: Player) => void;
 }
 
 const lostPlayerHolds = new Map<string, LostPlayerHold>();
@@ -452,6 +454,11 @@ export class Player extends Actor {
         }
         this._linkDead = true;
         logger.info(`${this.username} lost their connection in a fight or the like; held in the world.`);
+        // Nobody is there to answer what is on their screen: a trade ends for the other at once, a shop is left. An encounter's own
+        // words stay up, for whoever reconnects to it
+        if (!this.lock.has('encounter')) {
+            this.interfaceState.closeAllSlots();
+        }
         const holdOut = async (): Promise<void> => {
             for (let tick = 0; this._linkDead && (finishes() || (tick < LINK_DEAD_TICKS && kept())); tick++) {
                 await activeWorld.ticks(1);
@@ -465,6 +472,29 @@ export class Player extends Actor {
     }
 
     /**
+     * The player has logged in anew, from a client that knows nothing, while their character was kept in the world: it is saved
+     * and leaves now, so that they get themselves back as they stood, and what goes on with them goes on with the one who comes
+     * in (`carries`), which is told what by the function this resolves to. What has begun with them, as a death, is finished
+     * first. Null when they may not come in yet: an encounter cannot be entered halfway, only reconnected to.
+     */
+    public async makeWay(): Promise<((next: Player) => void) | null> {
+        const holds = [...lostPlayerHolds.values()];
+        while (this._linkDead && holds.some(hold => hold.finishes?.(this))) {
+            await activeWorld.ticks(1);
+        }
+        if (!this.active) {
+            return () => undefined;
+        }
+        if (!this._linkDead || this.lock.has('encounter')) {
+            return null;
+        }
+        const carried = holds.map(hold => hold.carries?.(this));
+        this._linkDead = false;
+        this.logout();
+        return next => carried.forEach(give => give?.(next));
+    }
+
+    /**
      * A reconnecting client takes over a link-dead player: the game carries on writing to the new connection, and
      * the client, which kept its own state through the reconnection, resumes where it was.
      */
@@ -474,6 +504,10 @@ export class Player extends Actor {
         this._outCipher = outCipher;
         this._outgoingPackets.attach(socket);
         this._linkDead = false;
+        // Their client still shows what was closed while it was away
+        if (!this.interfaceState.hasAnyOpen()) {
+            this._outgoingPackets.closeActiveWidgets();
+        }
         logger.info(`${this.username} reconnected.`);
     }
 

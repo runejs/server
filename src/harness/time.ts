@@ -86,6 +86,11 @@ export class Lockstep implements Clock {
         }
     }
 
+    /** Steps this client with the others from now on. */
+    public follow(link: ClientLink): void {
+        this.live.links.push(link);
+    }
+
     public get tick(): number {
         return this.world.currentTick;
     }
