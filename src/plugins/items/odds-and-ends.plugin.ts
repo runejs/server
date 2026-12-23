@@ -12,8 +12,8 @@ const VIAL = 'rs:vial';
 const BUCKET = 'rs:bucket';
 
 /**
- * Vials of what is no drink, which empty as every potion does (Lost City 377's empty_vial.rs2; weapon poison is one of its
- * potions).
+ * Vials that herblore.plugin.ts does not empty with the potions of potions.json, and that empty as those do: all that Lost City
+ * 377's empty_vial.rs2 has, the unfinished potions and weapon poison among its potions.
  */
 const OTHER_VIALS = [
     'rs:weapon_poison',
@@ -21,7 +21,17 @@ const OTHER_VIALS = [
     'rs:weapon_poison_plus_plus',
     ...[4, 3, 2, 1].flatMap(doses => [`rs:olive_oil_${doses}`, `rs:sacred_oil_${doses}`]),
     'rs:plant_cure',
-    ...[4, 3, 2, 1].map(doses => `rs:relicym_s_balm_${doses}`),
+    ...[4, 3, 2, 1].flatMap(doses =>
+        ['relicym_s_balm', 'antidote_plus', 'antidote_plus_plus', 'compost_potion', 'guthix_balance', 'serum_207', 'serum_208'].map(
+            vial => `rs:${vial}_${doses}`,
+        ),
+    ),
+    'rs:cat_antipoison',
+    'rs:coconut_milk',
+    'rs:unfinished_potion',
+    ...[93, 95, 97, 99, 101, 103, 105, 107, 109, 111, 2483, 3002, 3004, 4840, 5936, 5939, 5942, 5951, 7652, 7654, 7656, 7658].map(
+        id => `rs:unfinished_potion:${id}`,
+    ),
 ];
 
 const emptyVial: itemInteractionActionHandler = ({ player, itemId, itemSlot }) => {

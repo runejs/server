@@ -55,7 +55,14 @@ describe("members' items", () => {
         await use('rs:fishing_potion_3', 'Drink', 3);
         expect(self().skills.fishing.level).toBe(43);
         expect(held()).toEqual([gameId('rs:fishing_potion_2')]);
-        for (const key of ['rs:fishing_potion_3', 'rs:weapon_poison', 'rs:olive_oil_3', 'rs:plant_cure']) {
+        for (const key of [
+            'rs:fishing_potion_3',
+            'rs:weapon_poison',
+            'rs:olive_oil_3',
+            'rs:plant_cure',
+            'rs:unfinished_potion',
+            'rs:serum_207_4',
+        ]) {
             await use(key, 'Empty');
             expect([key, held(), said]).toEqual([key, [gameId('rs:vial')], ['You empty the contents of the vial on the floor.']]);
         }
