@@ -16,9 +16,21 @@ A scene may take four times the time limits written in it, since a busy machine 
 another factor (`patient-environment.ts`).
 
 Set `RUNEJS_CLIENT_DIR` if the client checkout is not a sibling of this one. Every scene runs on one client: a build of
-client master 19cfb4d3 or later, which reads group 64 (feature bit 2) and has the harness op `release` that has it
-present a release id at login (docs/CLIENT-RELEASES.md). A few scenes take an older client besides, to prove it is
-turned away or served differently: `RUNEJS_LEGACY_CLIENT_DIR`, one from before the definitions feature and group 64. Nothing touches the checked-in
+client master 39572e0c or later, which reads the ignore list sent at login, group 64 (feature bit 2) and has the harness op
+`release` that has it present a release id at login (docs/CLIENT-RELEASES.md).
+
+Some scenes need more, each named by a variable (`scene-needs.ts`):
+
+| Variable | Scenes |
+|---|---|
+| `RUNEJS_DEFINITIONS_CLIENT_DIR`, `RUNEJS_PROJECTILE_CLIENT_DIR`, `RUNEJS_BLIT_TRACE_CLIENT_DIR`, `RUNEJS_MUSIC_CLIENT_DIR`, `RUNEJS_SOUNDBANK_CLIENT_DIR` | A client with that feature. Each is `RUNEJS_CLIENT_DIR`'s unless set itself |
+| `RUNEJS_SOUNDBANK_FILE`, `RUNEJS_MUSIC_SOUNDBANK` | `soundbank`; `soundbank-kits` and part of `music`: a soundbank (SF2), which is not in the repository |
+| `RUNEJS_TICK_COST=1` | `tick-cost`, a measurement |
+
+A scene without what it needs is skipped, and **a file of which every test was skipped fails**, naming what it wants: jest would
+call it passed. `RUNEJS_ALLOW_SKIPPED=1` lets such a file pass.
+
+Nothing touches the checked-in
 config, `data/saves`, `~/client-435.conf.yaml` or `~/.filestore_435`: each scene gets a temporary directory, and the
 client cache is built once from `cache/` into `.harness/client-cache`.
 

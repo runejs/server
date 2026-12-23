@@ -1,5 +1,6 @@
 import type { Circus } from '@jest/types';
 import NodeEnvironment from 'jest-environment-node';
+import { MISSING, allSkipped } from './scene-needs';
 
 /**
  * How much longer than it asks for a scene may take. A scene waits by the game's ticks, so its limits only end one that
@@ -25,12 +26,27 @@ const stretch = (block: Circus.DescribeBlock): void => {
     }
 };
 
-/** Runs a scene test with each of its own time limits, and jest's, multiplied by {@link PATIENCE}. */
+/**
+ * Runs a scene test with each of its own time limits, and jest's, multiplied by {@link PATIENCE}, and fails a file of
+ * which not one test ran (scene-needs.ts).
+ */
 export default class PatientEnvironment extends NodeEnvironment {
+    private readonly tests = { ran: 0, skipped: 0 };
+
     public handleTestEvent(event: Circus.Event | Circus.AsyncEvent, state: Circus.State): void {
         if (event.name === 'run_start') {
             state.testTimeout *= PATIENCE;
             stretch(state.rootDescribeBlock);
+        } else if (event.name === 'test_done') {
+            this.tests.ran++;
+        } else if (event.name === 'test_skip') {
+            this.tests.skipped++;
+        } else if (event.name === 'run_finish' && !state.testNamePattern) {
+            const missing = (this.global as unknown as Record<string, string[] | undefined>)[MISSING] ?? [];
+            const problem = allSkipped(this.tests, { missing, env: process.env });
+            if (problem) {
+                throw new Error(problem);
+            }
         }
     }
 }
