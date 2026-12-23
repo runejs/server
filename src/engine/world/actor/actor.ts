@@ -5,14 +5,16 @@ import { activeWorld } from '@engine/world';
 import { DelayManager } from '@engine/world/actor/delay-manager';
 import { Interaction, type InteractionRequest } from '@engine/world/actor/interaction';
 import type { Interruption } from '@engine/world/actor/interruption';
-import { RequestTickOptions, TickQueue } from '@engine/world/actor/tick-queue';
+import { RequestTickOptions, TickQueue, turnClock } from '@engine/world/actor/tick-queue';
 import { directionFromIndex } from '@engine/world/direction';
 import type { WorldInstance } from '@engine/world/instances';
 import type { Item } from '@engine/world/items/item';
 import { ItemContainer } from '@engine/world/items/item-container';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
+import type { QuadtreeKey } from '@engine/world/world';
 import { logger } from '@runejs/common';
+import type Quadtree from 'quadtree-lib';
 import { type Observable, Subject } from 'rxjs';
 import type { ActorMetadata } from './metadata';
 import { Pathfinding } from './pathfinding';
@@ -49,6 +51,11 @@ export abstract class Actor {
     public readonly actionPipeline = new ActionPipeline(this);
     public readonly delayManager = new DelayManager(this);
     private frozenUntil = Number.NEGATIVE_INFINITY;
+
+    private readonly leaveListeners = new Set<() => void>();
+    private _hasLeft = false;
+    /** Takes off the listener that ends the facing of another actor when that one leaves. */
+    private stopFacing: (() => void) | null = null;
 
     private readonly interruptions = new Subject<Interruption>();
 
@@ -89,6 +96,8 @@ export abstract class Actor {
 
     private wandering = false;
     private _position: Position;
+    /** Where the world's searches have the actor, while it is in the world. */
+    private mapEntry: { map: Quadtree<QuadtreeKey>; key: QuadtreeKey } | null = null;
     private _lastMapRegionUpdatePosition: Position;
     private _worldIndex: number;
     private _walkDirection: number;
@@ -228,8 +237,11 @@ export abstract class Actor {
         if (face instanceof Position) {
             this.updateFlags.facePosition = face;
         } else if (face instanceof Actor) {
+            this.stopFacing?.();
             this.updateFlags.faceActor = face;
             this.metadata.faceActor = face;
+            // Gone, they are not to be faced: the client knows them by a number that someone else gets
+            this.stopFacing = face.onLeave(() => this.clearFaceActor());
             this.metadata.faceActorClearedByWalking = clearedByWalking;
 
             if (autoClear) {
@@ -248,6 +260,8 @@ export abstract class Actor {
             this.updateFlags.faceActor = 'CLEAR';
             this.metadata.faceActor = undefined;
         }
+        this.stopFacing?.();
+        this.stopFacing = null;
     }
 
     public playAnimation(animation: number | Animation | null): void {
@@ -303,7 +317,7 @@ export abstract class Actor {
     }
 
     public canMove(): boolean {
-        if (this.delayManager.isDelayed() || this.isFrozen()) {
+        if (this.delayManager.isDelayed() || this.delayManager.holdsFeet() || this.isFrozen()) {
             return false;
         }
         return true;
@@ -319,13 +333,19 @@ export abstract class Actor {
         this.frozenUntil = this.tickQueue.currentTick + ticks;
         this.frozenLine = line;
         this.walkingQueue.clear();
+        this.interaction.hold();
     }
 
     /** What a player held by the last freeze is told when they try to walk. */
     public frozenLine: string = '';
 
+    /**
+     * Whether a freeze holds the actor in this tick; asked between ticks, by a click, in the coming one, which the click is
+     * played in and the queue has not counted yet.
+     */
     public isFrozen(): boolean {
-        return this.tickQueue.currentTick < this.frozenUntil;
+        const tick = this.tickQueue.currentTick + (turnClock.inProgress ? 0 : 1);
+        return tick < this.frozenUntil;
     }
 
     /**
@@ -554,9 +574,28 @@ export abstract class Actor {
      *
      * This will stop the processing of its action queue.
      */
+    /**
+     * Calls the listener once when the actor leaves the world: a player logs out, an NPC dies or is removed. Whoever
+     * keeps an actor longer than a moment lets go of it here, or it is never freed. Returns what takes the listener off.
+     */
+    public onLeave(listener: () => void): () => void {
+        this.leaveListeners.add(listener);
+        return () => this.leaveListeners.delete(listener);
+    }
+
+    /** Whether the actor has been in the world and left it. A player who comes back, or an NPC, is a new actor. */
+    public get hasLeft(): boolean {
+        return this._hasLeft;
+    }
+
     protected destroy() {
         this.vacate();
         this.active = false;
+        this._hasLeft = true;
+        for (const listener of [...this.leaveListeners]) {
+            listener();
+        }
+        this.leaveListeners.clear();
 
         this.tickQueue.destroy();
         this.delayManager.destroy();
@@ -593,6 +632,24 @@ export abstract class Actor {
         });
     }
 
+    /**
+     * Puts the actor where searches of the map find it, there to be moved along with its position. The world does it
+     * as it registers an actor: one only made, or waiting to come back to life, is near nobody.
+     */
+    public enterMap(map: Quadtree<QuadtreeKey>): void {
+        this.leaveMap();
+        this.mapEntry = { map, key: { x: this._position.x, y: this._position.y, actor: this } };
+        map.push(this.mapEntry.key);
+    }
+
+    /** Takes the actor out of the searches, for good: a later change of its position does not bring it back. */
+    public leaveMap(): void {
+        if (this.mapEntry) {
+            this.mapEntry.map.remove(this.mapEntry.key);
+            this.mapEntry = null;
+        }
+    }
+
     public get position(): Position {
         return this._position;
     }
@@ -606,6 +663,9 @@ export abstract class Actor {
         this.vacate();
         this._position = value;
         this.occupy();
+        if (this.mapEntry) {
+            this.enterMap(this.mapEntry.map);
+        }
     }
 
     /** Where the player stood when their client was last sent a map: what it counts tiles from, whatever has been asked for since. */

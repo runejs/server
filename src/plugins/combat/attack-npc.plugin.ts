@@ -7,7 +7,7 @@ import { attackRefused } from './core/attack-rules';
 import { isAutocasting } from './core/autocast';
 import { startCombat } from './core/combat-loop';
 import { combatStateOf, flinchTicks, isDying } from './core/combat-state';
-import { npcDetailsOf } from './core/npc-details';
+import { goesUnnoticed, npcDetailsOf } from './core/npc-details';
 import { mayAttackNpc, wieldsRequiredWeapon } from './core/npc-rules';
 import { playerStrategy } from './core/strategies/player';
 import { isWalkingOn } from './core/walking-on';
@@ -29,7 +29,7 @@ const retaliate: combatHitActionHandler = ({ source, target }) => {
     if (!source || !player.settings.autoRetaliateEnabled || player.interaction.active || isDying(player) || isDying(source)) {
         return;
     }
-    if (isWalkingOn(player)) {
+    if (isWalkingOn(player) || goesUnnoticed(source)) {
         return;
     }
     // A creature that only one weapon can touch is not fought back without it

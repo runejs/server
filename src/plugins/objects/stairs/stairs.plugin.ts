@@ -26,6 +26,11 @@ const SCRIPT_ARRIVE_DELAYED_IDS = [
     'rs:object/9584',
     'rs:object/11498',
     'rs:object/11499',
+    // Burthorpe Castle's and its games room's, two ticks as recorded (cap3252 t4165 and t4998)
+    'rs:object/4620',
+    'rs:object/4622',
+    'rs:object/4625',
+    'rs:object/4626',
 ];
 
 /** Climbed, or walked: Draynor Manor's basement stairs say Walk-Down and Walk-up. */

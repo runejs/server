@@ -39,7 +39,7 @@ describe('the last option on an item', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 101 });
-        scene.placePlayer({ at: { x: 3222, y: 3218 } });
+        scene.placePlayer({ at: { x: 3222, y: 3218 }, rights: 'admin' });
         ({ player, time } = await scene.begin());
         await time.advance(2);
         said = jest.spyOn(self().outgoingPackets, 'chatboxMessage');
@@ -88,6 +88,32 @@ describe('the last option on an item', () => {
         self().inventory.set(0, { itemId: gameId('rs:logs'), amount: 1 });
         await answer('Yes.');
         expect(held()).toBe(2);
+    });
+
+    it("knows the dwarf remains, whose id is 0: taken from the ground, given by command, and destroyed", async () => {
+        const REMAINS = 'rs:dwarf_remains';
+        expect(gameId(REMAINS)).toBe(0);
+        expect(findItem(0)?.name).toBe('Dwarf remains');
+        await carry();
+        self().instance.spawnWorldItem({ itemId: 0, amount: 1 }, self().position);
+        await time.advance(2);
+        const lying = (await player.look(2)).groundItems.find(({ id }) => id === 0)!;
+        await player.click(lying.ref, 'Take');
+        await time.advance(3);
+        expect(self().inventory.has(0)).toBe(true);
+        expect(onGround()).toEqual([]);
+
+        await player.say('::give dwarf_remains');
+        await time.advance(2);
+        expect(self().inventory.amount(0)).toBe(2);
+
+        await player.click('item:0', 'Destroy');
+        await time.advance(2);
+        expect((await box()).map(({ text }) => text)).toContain('Dwarf remains');
+        await answer('Yes.');
+        expect(self().inventory.amount(0)).toBe(1);
+        expect(self().isItemEquipped(REMAINS)).toBe(false);
+        expect(self().isItemEquipped('rs:no_such_item')).toBe(false);
     });
 
     it('lets one toad go, or all of them, and still drops what has Drop', async () => {

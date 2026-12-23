@@ -21,6 +21,7 @@ export function createMockActor(type: ActorType = 'player') {
     const closeAllSlotsMock = jest.fn();
     const hasModalOpenMock = jest.fn().mockReturnValue(false);
     const wakeMock = jest.fn();
+    const leaveListeners = new Set<() => void>();
 
     const actor = {
         type,
@@ -31,6 +32,11 @@ export function createMockActor(type: ActorType = 'player') {
         delayManager: { isDelayed: isDelayedMock },
         tickQueue: { currentTick: 0 },
         wake: wakeMock,
+        hasLeft: false,
+        onLeave: (listener: () => void) => {
+            leaveListeners.add(listener);
+            return () => leaveListeners.delete(listener);
+        },
         interfaceState:
             type === 'player'
                 ? {
@@ -40,7 +46,13 @@ export function createMockActor(type: ActorType = 'player') {
                 : undefined,
     } as unknown as Actor;
 
-    return { actor, movementEvent, interrupted, isDelayedMock, closeAllSlotsMock, hasModalOpenMock, wakeMock };
+    /** The actor leaves the world. */
+    const leave = (): void => {
+        Object.assign(actor, { hasLeft: true });
+        leaveListeners.forEach(listener => listener());
+    };
+
+    return { actor, leave, leaveListeners, movementEvent, interrupted, isDelayedMock, closeAllSlotsMock, hasModalOpenMock, wakeMock };
 }
 
 /**

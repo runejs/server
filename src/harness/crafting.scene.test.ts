@@ -428,6 +428,32 @@ describe('crafting', () => {
         }
     });
 
+    it('spins at the recorded rhythm: the wheel at the choice, a ball two ticks on, then every three (r227/cap1718 t7454)', async () => {
+        give('rs:wool', 'rs:wool', 'rs:wool');
+        self().teleport(new Position(3209, 3213, 1));
+        await time.advance(6);
+        await player.click('object:2644@3209,3212', 'Spin');
+        for (let tick = 0; tick < 10 && (await player.look(0)).interfaces.screen !== 459; tick++) {
+            await time.advance(1);
+        }
+        const balls: number[] = [];
+        let had = 0;
+        const events = await timeline(async () => {
+            await player.click(`widget:${(459 << 16) | 99}`);
+            for (let tick = 0; tick < 12; tick++) {
+                await time.advance(1);
+                if (count('rs:ball_of_wool') > had) {
+                    had++;
+                    balls.push(scene.world.currentTick);
+                }
+            }
+        });
+        const turns = ticksOf(events, 'anim', d => d === 894);
+        expect(turns.map(tick => tick - turns[0])).toEqual([0, 2, 5]);
+        // The choice comes in between two ticks, and is played in the one after
+        expect(balls.map(tick => tick - (turns[0] + 1))).toEqual([2, 5, 8]);
+    });
+
     it('turns the wheel with every ball spun, and says nothing when the player walks off', async () => {
         give('rs:wool', 'rs:wool', 'rs:wool');
         self().teleport(new Position(3209, 3213, 1));

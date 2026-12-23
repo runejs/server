@@ -195,7 +195,13 @@ export class WalkingQueue {
         if (this.scriptSteppedOn === turnClock.tick && turnClock.inProgress) {
             return;
         }
-        if (this.queue.length === 0 || !this.valid || this.actor.delayManager.isDelayed() || this.actor.isFrozen()) {
+        if (
+            this.queue.length === 0 ||
+            !this.valid ||
+            this.actor.delayManager.isDelayed() ||
+            this.actor.delayManager.holdsFeet() ||
+            this.actor.isFrozen()
+        ) {
             this.resetDirections();
             return;
         }
@@ -305,7 +311,10 @@ export class WalkingQueue {
             } else if (isNpc(this.actor)) {
                 // Handle NPC chunk updates
                 oldChunk.removeNpc(this.actor);
-                newChunk.addNpc(this.actor);
+                // The step may have been its last, onto something that killed it: gone, it would stay on the chunk for good
+                if (this.actor.inWorld) {
+                    newChunk.addNpc(this.actor);
+                }
             }
         }
     }

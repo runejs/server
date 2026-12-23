@@ -58,6 +58,9 @@ describe('friends', () => {
             .slice(0, 2)
             .map(widget => widget.text)
             .join(' ');
+    /** Every word on the side tab. */
+    const tabNames = async (who: PlayerChannel): Promise<(string | null | undefined)[]> =>
+        ((await who.interfaces()).widgets.tabArea ?? []).filter(({ visible }) => visible).map(({ text }) => text);
     const chat = async (who: PlayerChannel): Promise<string[]> =>
         (await who.look(0)).chat.map(line => `${line.type} ${line.name} ${line.text}`);
 
@@ -91,7 +94,7 @@ describe('friends', () => {
         await second.openTab(IGNORE_TAB);
         await time.advance(1);
         await add(second, 'harness');
-        expect(scene.world.findPlayer(scene.secondUsername)!.ignoreList).toEqual(['harness']);
+        expect(scene.world.findPlayer(scene.secondUsername)!.social.ignored).toEqual(['harness']);
         expect(await listed(player)).toBe('Harness2 Offline');
         await remove(second);
         expect(await listed(player)).toBe('Harness2 World1');
@@ -126,5 +129,32 @@ describe('friends', () => {
         await second.click(other.ref, 'Trade with');
         await time.advance(4);
         expect(await chat(player)).toContain('4 Harness2 wishes to trade with you.');
+    }, 240_000);
+
+    it('one ignored stays ignored over logins, until taken off the list', async () => {
+        await start(121);
+        await player.openTab(IGNORE_TAB);
+        await time.advance(1);
+        await add(player, 'harness2');
+        const heard = async (text: string): Promise<boolean> => {
+            await type(second, text);
+            return (await chat(player)).some(line => line.endsWith(text));
+        };
+        expect(await heard('First words')).toBe(false);
+        for (const words of ['Second words', 'Third words']) {
+            await scene.relog(time);
+            await player.openTab(IGNORE_TAB);
+            await time.advance(1);
+            expect(await tabNames(player)).toContain('Harness2');
+            expect(await heard(words)).toBe(false);
+        }
+        await remove(player);
+        expect(await tabNames(player)).not.toContain('Harness2');
+        expect(scene.world.findPlayer(scene.username)!.social.ignored).toEqual([]);
+        expect(await heard('Fourth words')).toBe(true);
+        await scene.relog(time);
+        await player.openTab(IGNORE_TAB);
+        await time.advance(1);
+        expect(await tabNames(player)).not.toContain('Harness2');
     }, 240_000);
 });

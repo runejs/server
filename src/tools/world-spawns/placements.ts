@@ -43,8 +43,12 @@ export const parseSection = (text: string, section: Section, squareX: number, sq
     return placements;
 };
 
-/** A map square's NPCs (its `==== NPC ====` section). */
-export const parseNpcSection = (text: string, squareX: number, squareY: number): Placement[] => parseSection(text, 'NPC', squareX, squareY);
+/** A map square's NPCs (its `==== NPC ====` section), one the source gives twice on a tile once. */
+export const parseNpcSection = (text: string, squareX: number, squareY: number): Placement[] =>
+    parseSection(text, 'NPC', squareX, squareY).filter(
+        (npc, index, all) =>
+            all.findIndex(({ id, x, y, level }) => id === npc.id && x === npc.x && y === npc.y && level === npc.level) === index,
+    );
 
 /** Every placement of a section in a source's maps (`<data/src>/maps/m<x>_<z>.jm2`), square by square: NPCs unless asked. */
 export const readPlacements = (source: string, section: Section = 'NPC'): Placement[] => {
@@ -53,7 +57,10 @@ export const readPlacements = (source: string, section: Section = 'NPC'): Placem
         .map(name => name.match(/^m(\d+)_(\d+)\.jm2$/))
         .filter((match): match is RegExpMatchArray => match !== null)
         .sort((a, b) => Number(a[1]) - Number(b[1]) || Number(a[2]) - Number(b[2]))
-        .flatMap(match => parseSection(readFileSync(join(dir, match[0]), 'utf8'), section, Number(match[1]), Number(match[2])));
+        .flatMap(match => {
+            const [text, x, y] = [readFileSync(join(dir, match[0]), 'utf8'), Number(match[1]), Number(match[2])];
+            return section === 'NPC' ? parseNpcSection(text, x, y) : parseSection(text, section, x, y);
+        });
 };
 
 /**

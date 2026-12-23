@@ -3,6 +3,7 @@ import { handleAdminRequest } from '@server/admin/admin-server';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { SILENT_NPC, expectSilent } from './util/silent-npc';
 
 const INVENTORY_TAB = 3;
 const BUCKET = 1925;
@@ -15,26 +16,27 @@ describe('unhandled actions', () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
-    let pelleas: string;
+    let robert: string;
     let chat: string[] = [];
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 37 });
         scene.placePlayer({ at: { x: 3222, y: 3218 }, inventory: [BUCKET] });
-        const spawned = await scene.spawnNpc('rs:sir_pelleas', { x: 3224, y: 3218 });
+        expectSilent();
+        const spawned = await scene.spawnNpc(SILENT_NPC, { x: 3224, y: 3218 });
         const begun = await scene.begin();
         player = begun.player;
         time = begun.time;
-        pelleas = `npc:${spawned.worldIndex}`;
+        robert = `npc:${spawned.worldIndex}`;
 
-        await player.click(pelleas, 'Talk-to');
+        await player.click(robert, 'Talk-to');
         await time.advance(4);
         await player.openTab(INVENTORY_TAB);
         await time.advance(1);
         await player.click('item:0', 'Use');
         await time.advance(1);
-        const use = (await player.menuFor(pelleas)).menu.find(row => row.option.startsWith('Use'));
-        await player.click(pelleas, use!.option);
+        const use = (await player.menuFor(robert)).menu.find(row => row.option.startsWith('Use'));
+        await player.click(robert, use!.option);
         await time.advance(4);
         chat = (await player.look()).chat.map(line => line.text);
     });
@@ -54,8 +56,8 @@ describe('unhandled actions', () => {
         const catalogue = (await handleAdminRequest({ op: 'unhandled_actions' })) as UnhandledEntry[];
         expect(catalogue).toEqual(
             expect.arrayContaining([
-                expect.objectContaining({ kind: 'npc', target: 'rs:sir_pelleas', option: 'talk-to', count: 1, players: [scene.username] }),
-                expect.objectContaining({ kind: 'item_on_npc', target: 'rs:sir_pelleas', used: 'rs:bucket', players: [scene.username] }),
+                expect.objectContaining({ kind: 'npc', target: SILENT_NPC, option: 'talk-to', count: 1, players: [scene.username] }),
+                expect.objectContaining({ kind: 'item_on_npc', target: SILENT_NPC, used: 'rs:bucket', players: [scene.username] }),
             ]),
         );
     });

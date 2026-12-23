@@ -204,6 +204,8 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
             await time.advance(1);
         }
         expect(killCount()).toBeGreaterThanOrEqual(40);
+        // The last of them are still falling, and count for the player whether they are in the world by then or have been away
+        await time.advance(10);
     });
 
     it('keeps the kill count through a logout inside the dungeon, and shows it again on logging in', async () => {
@@ -420,8 +422,10 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
 
     it('takes the kill count off the screen as the player leaves the dungeon', async () => {
         expect((await player.interfaces()).interfaces.walkable).toBe(KILL_COUNT_OVERLAY);
+        // One is still falling as they go: it counts for no one outside
+        void die(followers()[0], me());
         me().teleport(new Position(3222, 3218, 0));
-        await time.advance(3);
+        await time.advance(10);
         expect((await player.interfaces()).interfaces.walkable ?? -1).toBe(-1);
         expect(killCount()).toBe(0);
     });
