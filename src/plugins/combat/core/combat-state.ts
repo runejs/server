@@ -21,6 +21,8 @@ export interface CombatState {
     nextAttackTick: number;
     // The tick the actor last swung or was last hit
     lastCombatTick: number;
+    // The tick of the last attack on the actor, kept after whoever made it has died or left
+    lastAttackedTick: number;
     // The tick each attacker last hit the actor
     attackers: Map<Actor, number>;
     // Damage each actor in the world has dealt since the actor was last whole
@@ -60,6 +62,7 @@ export const combatStateOf = (actor: Actor): CombatState => {
             dying: false,
             maxHitpoints: null,
             poison: 0,
+            lastAttackedTick: Number.NEGATIVE_INFINITY,
         };
         actor.onLeave(() => forgetLeaver(actor));
     }
@@ -85,6 +88,7 @@ export const rememberAttack = (target: Actor, attacker: Actor, damage?: number):
     const state = combatStateOf(target);
     if (!goesUnnoticed(attacker)) {
         state.attackers.set(attacker, target.tickQueue.currentTick);
+        state.lastAttackedTick = target.tickQueue.currentTick;
     }
     if (damage !== undefined) {
         state.lastHitBy = nameOf(attacker);
@@ -112,6 +116,7 @@ export const forgetAttackers = (actor: Actor): void => {
         attacker.metadata.combat?.rememberedBy.delete(actor);
     }
     attackers.clear();
+    combatStateOf(actor).lastAttackedTick = Number.NEGATIVE_INFINITY;
     forgetDamage(actor);
 };
 
@@ -187,20 +192,10 @@ const LEAVING_COMBAT_TICKS = 16;
 
 /**
  * Whether a hit was taken within the last ten seconds (Lost City 377's p_preventlogout of 16), asked by a click. The click is
- * played in the coming tick, which the actor's clock has not counted yet.
+ * played in the coming tick, which the actor's clock has not counted yet. Whoever dealt it may be dead and gone by then.
  */
-export const stillInTheFight = (actor: Actor): boolean => actor.tickQueue.currentTick + 1 - lastHitTick(actor) < LEAVING_COMBAT_TICKS;
-
-/**
- * The tick the actor was last attacked, or negative infinity when never.
- */
-export const lastHitTick = (actor: Actor): number => {
-    let last = Number.NEGATIVE_INFINITY;
-    for (const tick of combatStateOf(actor).attackers.values()) {
-        last = Math.max(last, tick);
-    }
-    return last;
-};
+export const stillInTheFight = (actor: Actor): boolean =>
+    actor.tickQueue.currentTick + 1 - combatStateOf(actor).lastAttackedTick < LEAVING_COMBAT_TICKS;
 
 /**
  * Whoever gets the kill and the drops: the player who has dealt the actor the most damage since it was last whole.
