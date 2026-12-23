@@ -1,5 +1,5 @@
-# Only what the image copies: dist, data (without saves), cache, mods and the fetched git mods, the start script and
-# the package files.
+# Only what the image copies: dist, data (without saves), cache, mods and the fetched git mods, the built client cache,
+# the start script and the package files.
 *
 !package.json
 !package-lock.json
@@ -10,4 +10,5 @@ data/saves
 !mods/**
 !mods.lock.json
 !.cache/mods/**
+!.cache/build/**
 !deploy/host/start.sh
