@@ -50,6 +50,9 @@ describe("a source's ground items", () => {
         expect(itemExclusionOf({ ...facts, nameSource: 'Cog', name435: 'White cog', sameModel: true })).toBeNull();
         expect(itemRenamed({ ...facts, nameSource: 'Cog', name435: 'White cog', sameModel: true })).toBe(true);
         expect(itemRenamed(facts)).toBe(false);
+        // Renamed and redrawn, so known by name alone; the same words on another item are not enough
+        expect(itemExclusionOf({ ...facts, nameSource: 'Bolts', name435: 'Bronze bolts' })).toBeNull();
+        expect(itemExclusionOf({ ...facts, nameSource: 'Bolts', name435: 'Iron bolts' })).toEqual({ reason: 'id' });
         expect(itemExclusionOf({ ...facts, name435: null })).toEqual({ reason: 'id' });
         expect(itemExclusionOf({ ...facts, hasKey: false })).toEqual({ reason: 'key' });
         expect(itemExclusionOf({ ...facts, handSpawnNear: true })).toEqual({ reason: 'near-hand-spawn' });

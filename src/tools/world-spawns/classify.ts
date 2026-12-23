@@ -442,9 +442,18 @@ export interface ItemPlacementFacts {
     floorChanged: boolean;
 }
 
-/** Whether the 435 item of the id is the source's object renamed: another name, the same inventory model. */
-export const itemRenamed = (facts: ItemPlacementFacts): boolean =>
-    !!facts.name435 && !!facts.nameSource && facts.name435.toLowerCase() !== facts.nameSource.toLowerCase() && facts.sameModel;
+/**
+ * Items renamed and redrawn between the source and 435, so that neither name nor model tells they are the same: what the source calls
+ * them, by the 435's name. Plain bolts became bronze ones with the crossbows of July 2006. Jagex's manual of 2 November 2006 still has
+ * them in the houses west of the Rusty Anchor, and OSRS has all 13 of the source's piles on the same tiles.
+ */
+const REDRAWN: ReadonlyMap<string, string> = new Map([['bronze bolts', 'bolts']]);
+
+/** Whether the 435 item of the id is the source's object renamed: another name, and the same inventory model or a known redrawing. */
+export const itemRenamed = ({ name435, nameSource, sameModel }: ItemPlacementFacts): boolean => {
+    const [ours, theirs] = [name435?.toLowerCase(), nameSource?.toLowerCase()];
+    return !!ours && !!theirs && ours !== theirs && (sameModel || REDRAWN.get(ours) === theirs);
+};
 
 /**
  * Why a ground item placement is left out, or null when it is imported: an id that is another item in 435 (another
