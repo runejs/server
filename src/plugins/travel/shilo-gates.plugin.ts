@@ -5,6 +5,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import type { WorldInstance } from '@engine/world/instances';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
+import { breakRum } from '@plugins/items/teleports/crossing';
 import { DOOR_SWING_TICKS, INVISIBLE_WALL } from '@plugins/objects/doors/walk-through-door';
 import type { LandscapeObject } from '@runejs/filestore';
 import { SHILO_VILLAGE_QUEST, shiloIsOverrun } from './shilo-village';
@@ -124,8 +125,14 @@ const lookAtCart = async ({ player }: ObjectInteractionAction): Promise<void> =>
  * together, and the third as the player lands.
  *
  * UNVERIFIED (MF-72): that they land a tick later. It is 0.6 seconds in one film and 1.2 in the other. A third would settle it.
+ *
+ * Karamjan rum does not come along: whoever tries to climb over drops it, and it is gone (the OSRS wiki's Karamjan rum).
+ *
+ * UNVERIFIED (MT-30): the line is the teleports'; the wiki has none for the cart, nor says when the rule came or whether it
+ * goes for the way out too. A recording of the climb with rum in the pack would settle all three.
  */
 const jump = async (player: Player, x: number): Promise<void> => {
+    breakRum(player);
     player.sendMessage(`You climb up onto the cart.`);
     player.sendMessage(`You nimbly jump from one side of the cart...`);
     try {

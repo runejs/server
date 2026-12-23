@@ -179,6 +179,27 @@ describe('a stay in Shilo Village', () => {
         const gates = (await player.look(12)).entities.filter(({ id }) => [2259, 2260, 2261, 2262].includes(id ?? -1));
         expect(gates).toHaveLength(4);
     });
+
+    it('breaks the Karamjan rum of whoever climbs the cart, but not of one who thinks better of it', async () => {
+        const said = jest.spyOn(self(), 'sendMessage');
+        const broken = () => said.mock.calls.filter(([line]) => line === 'Your Karamjan rum gets broken and spilled.').length;
+        self().inventory.clear();
+        self().giveItem(gameId('rs:karamjan_rum'));
+        self().giveItem(gameId('rs:karamjan_rum'));
+        await go(2880, 2952);
+        await use(2216, 'Search', ['No, I am happy where I am thanks!'], 30);
+        expect([held('rs:karamjan_rum'), broken()]).toEqual([2, 0]);
+        await use(2216, 'Search', ['Yes, I am very nimble and agile!'], 30);
+        await arrive('2876,2952,0', 10);
+        // All of it, with one line
+        expect([held('rs:karamjan_rum'), broken()]).toEqual([0, 1]);
+        // And on the way out alike
+        self().giveItem(gameId('rs:karamjan_rum'));
+        await use(2216, 'Search', [], 12);
+        await arrive('2880,2952,0', 10);
+        expect([held('rs:karamjan_rum'), broken()]).toEqual([0, 2]);
+        said.mockRestore();
+    });
 });
 
 /** What Shilo Village's quest will lock, from the day it is registered: everything, until it is done. */
