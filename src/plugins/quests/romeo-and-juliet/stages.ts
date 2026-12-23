@@ -38,9 +38,6 @@ export const MESSAGE = 'rs:message';
 export const CADAVA_BERRIES = 'rs:cadava_berries';
 export const CADAVA_POTION = 'rs:cadava_potion';
 
-/** How long an item that did not fit the inventory lies on the ground for its owner. */
-const DROPPED_TICKS = 300;
-
 export const stageOf = (player: Player): number | 'complete' => {
     const quest = player.getQuest(QUEST_ID);
     return quest.complete ? 'complete' : quest.progress;
@@ -49,10 +46,3 @@ export const stageOf = (player: Player): number | 'complete' => {
 export const carries = (player: Player, itemKey: string): boolean => player.inventory.has(itemKey);
 
 export const carriesOrBanks = (player: Player, itemKey: string): boolean => player.inventory.has(itemKey) || player.bank.has(itemKey);
-
-/** Gives an item, or puts it on the ground at `where` for the player when the inventory is full (2009scape's). */
-export const giveOrDrop = (player: Player, itemKey: string, where: Position): void => {
-    if (!player.giveItem(itemKey)) {
-        player.instance.spawnWorldItem(gameId(itemKey), where.copy(), { owner: player, expires: DROPPED_TICKS });
-    }
-};

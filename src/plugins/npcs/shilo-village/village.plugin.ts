@@ -7,9 +7,9 @@ import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import { Mood } from '@plugins/quests/mesanim';
-import { giveOrDrop } from '@plugins/quests/romeo-and-juliet/stages';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
 import { shiloIsOverrun } from '@plugins/travel/shilo-village';
 import type { LandscapeObject } from '@runejs/filestore';
@@ -107,7 +107,7 @@ const kaleb = inPeace(async (player, npc) => {
     player.sendMessage(bought);
     payCoins(player, price);
     for (let k = 0; k < amount; k++) {
-        giveOrDrop(player, item, player.position);
+        giveOrDrop(player, { itemId: gameId(item), amount: 1 });
     }
 });
 
@@ -229,7 +229,7 @@ const seravel = inPeace(async (player, npc) => {
         return;
     }
     payCoins(player, SHIP_TICKET_PRICE);
-    giveOrDrop(player, SHIP_TICKET, player.position);
+    giveOrDrop(player, { itemId: gameId(SHIP_TICKET), amount: 1 });
     await dialogue(participants, [seravel => [Mood.neutral, `Great, nice doing business with you.`]]);
 });
 

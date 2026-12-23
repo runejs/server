@@ -5,6 +5,7 @@ import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
 import { turnOn } from '../../combat/core/turn-on';
@@ -472,10 +473,7 @@ export const searchChest = (player: Player): void => {
             logger.warn(`[barrows] the chest named ${reward.item}, which is no item`);
             continue;
         }
-        const given = { itemId: item.gameId, amount: reward.amount };
-        if (!player.inventory.add(given)) {
-            player.instance.spawnWorldItem(given, player.position, { owner: player, expires: 300 });
-        }
+        giveOrDrop(player, { itemId: item.gameId, amount: reward.amount });
     }
     showRun(player);
     // Looted (cap3275 31105): the jingle, the camera shaking at random by 5 east-west, and the kill-count overlay
