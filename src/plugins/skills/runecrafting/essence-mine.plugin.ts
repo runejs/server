@@ -18,7 +18,9 @@ export const ESSENCE_MINE_EXITS = {
     aubury: new Position(3253, 3401, 0),
     sedridor: new Position(3106, 9572, 0),
     distentor: new Position(2591, 3086, 0),
-    brimstail: new Position(2390, 9810, 0),
+    // UNVERIFIED (MR-34): his own tile, as 2004scape's was, but in the cave as The Eyes of Glouphrie rebuilt it on 15 August 2006, where
+    // the old tile is part of a machine. A recording of his way back would settle it
+    brimstail: new Position(2409, 9817, 0),
     cromperty: new Position(2684, 3322, 0),
 };
 

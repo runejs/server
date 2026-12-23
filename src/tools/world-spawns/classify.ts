@@ -113,6 +113,12 @@ export const MOVED_BY_2006: readonly {
     unverified?: string;
 }[] = [
     {
+        id: 171,
+        from: { x: 2390, y: 9810, level: 0 },
+        to: { x: 2409, y: 9817, level: 0 },
+        source: "The Eyes of Glouphrie, 15 August 2006, rebuilt his cave: Brimstail's old tile is part of the machine in the 435 map. The OSRS wiki and 2009scape's npc_spawns.json have him at the new one",
+    },
+    {
         id: 2564,
         from: { x: 1936, y: 4966, level: 0 },
         to: { x: 1936, y: 4966, level: 0 },
@@ -187,6 +193,22 @@ export const MOVED_BY_2006: readonly {
     })),
 ];
 
+/** A herd of the desert's goats: the area the RuneScape wiki had on 18 October 2006, and where each stands. */
+const herd = (area: string, goats: readonly (readonly [x: number, y: number])[], billies: readonly (readonly [x: number, y: number])[]) =>
+    [
+        // The two goats differ in their model alone
+        ...goats.map(([x, y], index) => ({ id: index % 2 ? GOAT_TWO : GOAT_ONE, x, y })),
+        ...billies.map(([x, y]) => ({ id: BILLY_GOAT, x, y })),
+    ].map(({ id, x, y }) => ({
+        id,
+        at: { x, y, level: 0 },
+        wander: 5,
+        source: `Desert goats, 18 October 2006: ${area} (the RuneScape wiki of that day, Goat, rev 30811, and Billy goat, rev 30356; the tiles are the OSRS wiki's pins)`,
+    }));
+const GOAT_ONE = 4930;
+const GOAT_TWO = 4931;
+const BILLY_GOAT = 4932;
+
 /**
  * NPCs the game added by 2006-07 that the source's map does not have, each where it stood and with the source that
  * says so (skipped where the source does place it, in the same square): placed as if the source had them, checked like any placement (an NPC by its 435 id; no wander unless the
@@ -198,6 +220,66 @@ export const ADDED_BY_2006: readonly {
     wander?: number;
     source: string;
 }[] = [
+    // UNVERIFIED (MR-33): which herds are of the tan kind (4933 to 4935), which tile each goat stands on, that they wander as far as
+    // most, and the billy goats of Pollnivneach and Sophanem, which the wiki's page names in a sentence and not in its list. A
+    // recording or a film of a herd would settle them
+    ...herd(
+        'north of Pollnivneach',
+        [
+            [3364, 3033],
+            [3365, 3036],
+            [3366, 3034],
+            [3335, 3019],
+            [3337, 3020],
+            [3338, 3021],
+        ],
+        [[3364, 3034]],
+    ),
+    ...herd(
+        'north of Sophanem',
+        [
+            [3325, 2843],
+            [3325, 2845],
+            [3326, 2847],
+            [3327, 2844],
+        ],
+        [[3324, 2841]],
+    ),
+    ...herd(
+        'north-west of Uzer, near the mine',
+        [
+            [3438, 3152],
+            [3438, 3153],
+            [3439, 3154],
+            [3440, 3152],
+        ],
+        [[3437, 3154]],
+    ),
+    ...herd(
+        'west of the Kalphite Lair, by fairy ring BIQ',
+        [
+            [3206, 3082],
+            [3207, 3081],
+            [3207, 3083],
+            [3208, 3082],
+            [3209, 3081],
+        ],
+        [[3208, 3080]],
+    ),
+    ...herd(
+        "north-west of Nardah (Jagex's manual too, 5 January 2007), and south-west of it, as the wiki had it by August 2007",
+        [
+            [3395, 2932],
+            [3396, 2934],
+            [3409, 2889],
+            [3411, 2885],
+            [3415, 2885],
+        ],
+        [
+            [3397, 2932],
+            [3413, 2888],
+        ],
+    ),
     {
         id: 3324,
         at: { x: 3159, y: 3433, level: 0 },

@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
-import { classifyId, exclusionOf, itemExclusionOf, itemRenamed, placedBy2006, wanderOf } from './classify';
+import { ADDED_BY_2006, classifyId, exclusionOf, itemExclusionOf, itemRenamed, placedBy2006, wanderOf } from './classify';
 import { floorFlagsOf, parseNpcSection, parseSection } from './placements';
 
 describe("2004scape's NPC placements", () => {
@@ -152,6 +152,24 @@ describe("an NPC's wander range", () => {
         expect(wanderOf({ moverestrict: 'nomove' })).toBe(0);
         expect(wanderOf({ moverestrict: 'nomove', wanderrange: '3' })).toBe(0);
         expect(wanderOf({ name: 'Fishing spot' })).toBe(0);
+    });
+});
+
+describe("the desert's goats of 18 October 2006", () => {
+    it('stand in five herds, each with a billy goat, Nardah with two', () => {
+        const goats = ADDED_BY_2006.filter(({ id }) => id >= 4930 && id <= 4935);
+        const herds = new Map<string, number[]>();
+        for (const { id, source } of goats) {
+            herds.set(source, [...(herds.get(source) ?? []), id]);
+        }
+        expect([...herds.values()].map(ids => [ids.length, ids.filter(id => id === 4932).length])).toEqual([
+            [7, 1],
+            [5, 1],
+            [5, 1],
+            [6, 1],
+            [7, 2],
+        ]);
+        expect(goats.every(({ wander }) => wander === 5)).toBe(true);
     });
 });
 

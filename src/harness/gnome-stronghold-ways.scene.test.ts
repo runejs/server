@@ -1,4 +1,5 @@
 import { Position } from '@engine/world/position';
+import { ESSENCE_MINE_EXITS } from '@plugins/skills/runecrafting/essence-mine.plugin';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -83,7 +84,7 @@ describe("the Tree Gnome Stronghold's ways", () => {
     });
 
     it('lets out a player whom Brimstail brings back from the essence mine', async () => {
-        await put([2390, 9810]);
+        await put([ESSENCE_MINE_EXITS.brimstail.x, ESSENCE_MINE_EXITS.brimstail.y]);
         expect(leadsTo(self().instance, where(), [2409, 9812])).toBe(true);
         await put([2407, 9813]);
         await click(17222, 'Exit');

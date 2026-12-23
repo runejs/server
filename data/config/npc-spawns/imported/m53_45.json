@@ -1,5 +1,26 @@
 [
     {
+        "npc": "rs:goat",
+        "spawn_x": 3395,
+        "spawn_y": 2932,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goat:4931",
+        "spawn_x": 3396,
+        "spawn_y": 2934,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:billy_goat",
+        "spawn_x": 3397,
+        "spawn_y": 2932,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:monkey:2301",
         "spawn_x": 3400,
         "spawn_y": 2918,
@@ -21,9 +42,37 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:goat",
+        "spawn_x": 3409,
+        "spawn_y": 2889,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goat:4931",
+        "spawn_x": 3411,
+        "spawn_y": 2885,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:billy_goat",
+        "spawn_x": 3413,
+        "spawn_y": 2888,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:kazemde",
         "spawn_x": 3414,
         "spawn_y": 2906,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goat",
+        "spawn_x": 3415,
+        "spawn_y": 2885,
         "movement_radius": 5,
         "face": "SOUTH"
     },
