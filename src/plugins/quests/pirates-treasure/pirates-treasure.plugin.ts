@@ -22,12 +22,12 @@ export default {
             points: 2,
             journalHandler: PIRATES_TREASURE_JOURNAL,
             onComplete: {
-                // The rework's scroll: Hector's casket (2009scape's zoom) and a screenshot of early 2007's two lines;
+                // The rework's scroll: Hector's casket and a screenshot of early 2007's two lines;
                 // 2009scape's Pay-fare lines after them are later
                 questCompleteWidget: {
                     rewardText: ["One-Eyed Hector's Treasure", 'Chest'],
                     itemId: gameId(CASKET),
-                    modelZoom: 230,
+                    modelZoom: 260,
                 },
             },
         }),

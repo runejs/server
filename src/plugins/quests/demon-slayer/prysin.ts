@@ -8,6 +8,7 @@ import { Position } from '@engine/world/position';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { type GoTo, type Parts, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
+import { onObstacle, walkOver } from '@plugins/skills/agility/obstacles';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
 import type { LandscapeObject } from '@runejs/filestore';
 import {
@@ -37,9 +38,10 @@ import {
  */
 const CASE = { objectId: 17428, x: 3204, y: 3469, level: 0, type: 4, orientation: 3 } as LandscapeObject;
 const CASE_OPENS = 4596;
-/** Prysin at the case, the player behind him (capture 1843, t10051). */
+/** Prysin at the case, the player behind him (capture 1843, t10051), after his two ticks' walk. */
 const PRYSIN_AT_CASE = new Position(3204, 3469, 0);
 const PLAYER_AT_CASE = new Position(3204, 3470, 0);
+const WALK_TICKS = 2;
 const FACING_CASE = new Position(3204, 3468, 0);
 const OPEN_ANIMATION = 4597;
 const TAKING_ANIMATION = 4598;
@@ -236,16 +238,39 @@ export const keysReport = (has: { traiborn: boolean; rovin: boolean; drain: bool
 const allKeys = (player: Player): boolean => carries(player, TRAIBORN_KEY) && carries(player, ROVIN_KEY) && carries(player, PRYSIN_KEY);
 
 /**
+ * To the case, as recorded (1843, t10049-10051): Prysin turns from the player and walks two ticks towards it, and is then put
+ * before it as the player comes up behind him, two tiles in a tick.
+ */
+// UNVERIFIED (CQ-55): what happens when they talk elsewhere in the room, for he wanders: recorded only with him three tiles from
+// the case and the player two from theirs. He walks the same two ticks here, and a player further off than two tiles is put there. A recording would settle it.
+const goToTheCase = async (player: Player, npc: Npc): Promise<void> => {
+    npc.haltRandomMovement();
+    npc.face(null);
+    npc.walkingQueue.clear();
+    npc.walkingQueue.valid = true;
+    npc.walkingQueue.scripted = true;
+    npc.walkingQueue.add(PLAYER_AT_CASE.x, PLAYER_AT_CASE.y);
+    await activeWorld.ticks(WALK_TICKS);
+    npc.teleport(PRYSIN_AT_CASE);
+    npc.face(FACING_CASE);
+    const { x, y } = player.position;
+    const [dx, dy] = [PLAYER_AT_CASE.x - x, PLAYER_AT_CASE.y - y];
+    if (Math.max(Math.abs(dx), Math.abs(dy)) <= 2) {
+        await walkOver(player, dx, dy, 'run');
+    } else {
+        player.teleport(PLAYER_AT_CASE);
+        await activeWorld.ticks(1);
+    }
+    player.face(npc);
+};
+
+/**
  * Silverlight out of its case and into the player's hands, the recording's ticks: the keys go and the sword comes as
  * Prysin holds it out, and the case stands empty from then on.
  */
 const presentSilverlight = async (player: Player, npc: Npc): Promise<boolean> => {
-    npc.haltRandomMovement();
-    npc.teleport(PRYSIN_AT_CASE);
-    player.teleport(PLAYER_AT_CASE);
-    npc.face(FACING_CASE);
-    player.face(npc);
-    await activeWorld.ticks(2);
+    await goToTheCase(player, npc);
+    await activeWorld.ticks(1);
     npc.playAnimation({ id: OPEN_ANIMATION, delay: OPENING_DELAY });
     player.playSound(UNLOCK_SOUND, 1, OPENING_DELAY);
     await activeWorld.ticks(5);
@@ -281,12 +306,20 @@ const presentSilverlight = async (player: Player, npc: Npc): Promise<boolean> =>
 const keyHunt = async (player: Player, npc: Npc): Promise<void> => {
     const participants = [player, { npc, key: 'prysin' }];
     if (allKeys(player)) {
+        let handedOver = false;
         const asked = await dialogue(participants, [
             prysin => [Mood.neutral, `So how are you doing with getting the keys?`],
             player => [Mood.happy, `I've got all three keys!`],
             prysin => [Mood.happy, `Excellent! Now I can give you Silverlight.`],
         ]);
-        if (!asked || !(await presentSilverlight(player, npc))) {
+        if (!asked) {
+            return;
+        }
+        // Held until the sword is theirs, as the script's own waits hold a player
+        await onObstacle(player, async () => {
+            handedOver = await presentSilverlight(player, npc);
+        });
+        if (!handedOver) {
             return;
         }
         await dialogue(participants, [

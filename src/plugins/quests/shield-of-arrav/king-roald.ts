@@ -9,6 +9,8 @@ import { Mood } from '@plugins/quests/mesanim';
 import { takeItems } from '@plugins/travel/fare';
 import { BLACK_ARM_HALF, CERTIFICATE, COINS, PHOENIX_HALF, carried, completeQuest, isBlackArm, isComplete, isPhoenix } from './stages';
 
+const HEAP_OF_COINS = 'rs:coins:stack_250';
+
 /**
  * King Roald in Varrock's palace: 377's king_roald.rs2. He pays half the old bounty for the shield, 600 coins, to each
  * gang member who shows the curator's certificate, once. His Priest in Peril lines, which 377 has him open with for
@@ -62,7 +64,8 @@ const tree = (player: Player): DialogueTree => {
                 Mood.happy,
                 `I see you are claiming half the reward, so I will give you half of the bounty. That comes to exactly 600 gold coins!`,
             ],
-            item => [COINS, `You hand over a certificate. The king gives you 600 gold coins.`],
+            // Shown as a heap (Lost City 377's coins_250), not the single coin
+            item => [HEAP_OF_COINS, `You hand over a certificate. The king gives you 600 gold coins.`],
             execute(() => completeQuest(player)),
         ];
     }

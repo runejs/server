@@ -380,11 +380,39 @@ describe('Demon Slayer', () => {
     it('has Sir Prysin take the three keys and hand over Silverlight', async () => {
         await goTo(BY_PRYSIN);
         expect((await journal()).text).toContain('all 3 keys');
+        // Where the recording has them: he at his post, the player beside him (1843, t10046)
+        const prysin = scene.world.npcList.find((npc): npc is Npc => npc?.key === 'rs:sir_prysin')!;
+        prysin.haltRandomMovement();
+        prysin.teleport(new Position(3204, 3472, 0));
+        await goTo({ x: 3205, y: 3472, level: 0 });
+        const { npc: shown } = await npcInReach('Sir Prysin', 'Talk-to');
         const sword = record('rs:sir_prysin');
-        expect(await talkTo('Sir Prysin')).toContain('Excellent! Now I can give you Silverlight.');
+        const stood: string[] = [];
+        const advance = time.advance.bind(time);
+        const turns = jest.spyOn(time, 'advance').mockImplementation(async ticks => {
+            const advanced = await advance(ticks);
+            // As the client has been shown it: between ticks the server is already on to the next
+            const seen = (await player.look(5)).entities.find(entity => entity.type === 'npc' && entity.name === 'Sir Prysin');
+            stood.push(`${seen?.at.x},${seen?.at.y} ${server().position.x},${server().position.y}`);
+            return advanced;
+        });
+        const jump = jest.spyOn(server(), 'teleport');
+        await player.click(shown.ref, 'Talk-to');
+        expect(await talkThrough(player, time, [], 80)).toContain('Excellent! Now I can give you Silverlight.');
         // He opens the case and holds the sword out: the box comes after
         const handed = await talkThrough(player, time, [], 60);
         sword.stop();
+        turns.mockRestore();
+        // Two ticks' walk, then he is before the case and the player, two tiles in a tick, behind him (t10049-10051)
+        const setOff = stood.findIndex(each => each.startsWith('3204,3471'));
+        expect(stood.slice(setOff - 1, setOff + 3)).toEqual([
+            '3204,3472 3205,3472',
+            '3204,3471 3205,3472',
+            '3204,3470 3205,3472',
+            '3204,3469 3204,3470',
+        ]);
+        expect(jump).not.toHaveBeenCalled();
+        jump.mockRestore();
         // Recording 1843, t10053-10066
         expect(sword.ticksOf('cupboard_open', 'anim 4597', 'casket_open', 'loc 4596', 'equip_silverlight')).toEqual([0, 0, 5, 5, 13]);
         expect(handed).toContain('Sir Prysin hands you a very shiny sword.');

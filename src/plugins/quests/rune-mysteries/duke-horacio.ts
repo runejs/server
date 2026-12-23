@@ -52,7 +52,11 @@ const start = (player: Player): DialogueTree => [
 const onlyTask: DialogueTree = [
     duke => [
         Mood.neutral,
-        `The only task remotely approaching a quest is the delivery of that talisman I gave you to the head wizard of the Wizards' Tower, south-west of here. I suggest you deliver it to him as soon as possible. I have the oddest feeling that it is important...`,
+        `The only task remotely approaching a quest is the delivery of that talisman I gave you to the head wizard of the Wizards' Tower,`,
+    ],
+    duke => [
+        Mood.neutral,
+        `south-west of here. I suggest you deliver it to him as soon as possible. I have the oddest feeling that it is important...`,
     ],
 ];
 
@@ -61,7 +65,11 @@ const lostTalisman = (player: Player): DialogueTree => [
     player => [Mood.neutral, `No, I lost that talisman that you gave me.`],
     duke => [
         Mood.neutral,
-        `Ah, that would explain it. One of my servants found this outside, and it seemed too much of a coincidence that more than one strange object would appear on my land in such a short period of time. Please take this to the head wizard at the Wizards' Tower, south-west of here, and don't lose it this time.`,
+        `Ah, that would explain it. One of my servants found this outside, and it seemed too much of a coincidence that more than one strange`,
+    ],
+    duke => [
+        Mood.neutral,
+        `object would appear on my land in such a short period of time. Please take this to the head wizard at the Wizards' Tower, south-west of here, and don't lose it this time.`,
     ],
     execute(() => giveOrDrop(player, { itemId: gameId(TALISMAN), amount: 1 })),
     text => `The Duke hands you an @blu@air talisman.`,

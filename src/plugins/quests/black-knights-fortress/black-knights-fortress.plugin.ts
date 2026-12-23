@@ -2,16 +2,13 @@ import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { Quest } from '@engine/world/actor/player/quest';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
+import { readDossier } from './dossier';
 import { climbDownIntoMeeting, frontDoor, openHallDoor, pushWall } from './fortress';
 import { openEntrance, openMeetingDoor, talkToFortressGuard } from './fortress-guard';
-import { readDossier } from './dossier';
 import { BLACK_KNIGHTS_FORTRESS_JOURNAL } from './journal';
 import { listenAtGrill, useOnHole } from './potion';
 import { talkToSirAmik } from './sir-amik';
 import { BROKEN_CAULDRON, FORTRESS_GUARD, QUEST_ID, SIR_AMIK, blackKnightsFortressVarps, payReward } from './stages';
-
-/** 2009scape's finish: the Broken cauldron at zoom 230, and the coins in its words. */
-const SCROLL_ZOOM = 230;
 
 export default {
     pluginId: 'rs:black_knights_fortress_quest',
@@ -28,7 +25,7 @@ export default {
                     title: `You have completed Black Knights' Fortress!`,
                     rewardText: ['2500 Coins'],
                     itemId: gameId(BROKEN_CAULDRON),
-                    modelZoom: SCROLL_ZOOM,
+                    modelZoom: 260,
                 },
                 giveRewards: payReward,
             },
