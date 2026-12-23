@@ -91,15 +91,18 @@ describe('the inns, the Crafting Guild and the camels', () => {
     it('sells the Skillcape of Crafting to a master, for 99,000 coins and with its hood', async () => {
         self().skills.setExp('crafting', self().skills.getExpForLevel(99));
         self().skills.setLevel('crafting', 99);
-        expect(await talkTo(npcs.eldest, ["That's fine."])).toContain('Well, come back and see me when you do.');
+        // Skillcape or Hood, before the player has either
+        await talkTo(npcs.eldest, ['Hood']);
+        expect([held('rs:crafting_cape_t'), held('rs:crafting_hood')]).toEqual([0, 1]);
+        expect(await talkTo(npcs.eldest, ['Skillcape', "That's fine."])).toContain('Well, come back and see me when you do.');
         await give('rs:coins', 99_005);
-        await talkTo(npcs.eldest, ['99000 gold! Are you mad?']);
+        await talkTo(npcs.eldest, ['Skillcape', '99000 gold! Are you mad?']);
         expect(held('rs:coins')).toBe(99_005);
         // Hitpoints are at 99 too, so the cape is the trimmed one
-        expect(await talkTo(npcs.eldest, ["That's fine."])).toContain('Wear that cape with pride my friend.');
-        expect([held('rs:crafting_cape_t'), held('rs:crafting_hood'), held('rs:coins')]).toEqual([1, 1, 5]);
+        expect(await talkTo(npcs.eldest, ['Skillcape', "That's fine."])).toContain('Wear that cape with pride my friend.');
+        expect([held('rs:crafting_cape_t'), held('rs:crafting_hood'), held('rs:coins')]).toEqual([1, 2, 5]);
         await talkTo(npcs.eldest, ['Hood']);
-        expect(held('rs:crafting_hood')).toBe(2);
+        expect(held('rs:crafting_hood')).toBe(3);
     });
 
     it('has the camel take offence', async () => {

@@ -1,7 +1,7 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, dialogue, execute, titled } from '@engine/world/actor/dialogue';
-import { canAffordSkillcape, hasRoomForSkillcape, isMaster, ownsSkillcape, sellSkillcape } from '@plugins/items/capes/skillcape-sale';
+import { canAffordSkillcape, hasRoomForSkillcape, isMaster, sellSkillcape } from '@plugins/items/capes/skillcape-sale';
 import { Mood } from '@plugins/quests/mesanim';
 
 /**
@@ -63,7 +63,8 @@ const eldest: npcInteractionActionHandler = async ({ player, npc }) => {
     ];
     await dialogue(participants, [
         crafter => [Mood.happy, WELCOME],
-        ...(ownsSkillcape(player, 'crafting') ? [options => [`Skillcape`, cape, `Hood`, hood]] : cape),
+        // Both to every master, with the cape or without: the transcript has no condition, where the head chef's has one
+        options => [`Skillcape`, cape, `Hood`, hood],
     ]);
 
     if (wants === 'hood') {
