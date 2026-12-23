@@ -159,7 +159,13 @@ export const announceScorpionFight = (player: Player): Promise<boolean> => annou
 
 // --- The fights ---
 
-/** 377's `[label,ogre_attack_justin]`: the ogre let out on Justin, then on the player. One already out just fights. */
+/**
+ * 377's `[label,ogre_attack_justin]`: the ogre let out on Justin, over whom it then stands until somebody attacks it, unlike the
+ * scorpion and Bouncer: both players of Y6eWjQnV4Mo wait some ten seconds beside it (0:22 and 1:24), and the one of
+ * nptASzjG_Xk seven. One already out goes for the player.
+ *
+ * UNVERIFIED (FAR-7): that it stands there for as long as nobody fights it; no film waits longer.
+ */
 export const ogreGoesForJustin = async (player: Player): Promise<void> => {
     const ogre = await fromItsCage(player, OGRE);
     if (!ogre) {
@@ -170,8 +176,9 @@ export const ogreGoesForJustin = async (player: Player): Promise<void> => {
     const cast: Record<string, Npc> = justin && !isPerforming(justin) ? { ogre, justin } : { ogre };
     const { x: ogreX, y: ogreY } = ogre.position;
     const scene = ogreAttacksJustin(standing(player), { x: ogreX, y: ogreY }, 'justin' in cast);
-    if ((await playOut(player, scene, cast)) && stageOf(player) === Stage.enteredOgreFight) {
-        turnOn(ogre, player);
+    if ((await playOut(player, scene, cast)) && !inCombat(ogre)) {
+        ogre.haltRandomMovement();
+        ogre.walkingQueue.clear();
     }
 };
 

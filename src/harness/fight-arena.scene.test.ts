@@ -257,14 +257,13 @@ describe('Fight Arena', () => {
                 most.jeremy = Math.max(most.jeremy, all('rs:jeremy_servil').length);
                 most.justin = Math.max(most.justin, all('rs:justin_servil').length);
                 most.ogre = Math.max(most.ogre, all('rs:khazard_ogre').length);
-                return fighting('rs:khazard_ogre');
+                return stage() === 6 && !server().lock.has('cutscene') && all('rs:khazard_ogre').some(ogre => ogre.position.y > 3167);
             },
             read,
             cameras,
         );
         // The world's own three, never a second of any, and the ogre out of its cage with him it was let out on
         expect(most).toEqual({ jeremy: 1, justin: 1, ogre: 1 });
-        expect(fighter('rs:khazard_ogre')!.respawns).toBe(true);
         seen.cameras = cameras;
         expect(read.join(' ')).toContain('Jeremy look, I have the keys.');
         expect(read.join(' ')).toContain("Quick, help him! That beast will kill him. He's too old to fight.");
@@ -275,7 +274,19 @@ describe('Fight Arena', () => {
         expect(await journal()).toContain('I need to protect Jeremy and his father from a huge Ogre.');
     }, 300_000);
 
-    it('beats the ogre, and is locked up for it by the General', async () => {
+    it('beats the ogre, who stands over Justin until attacked, and is locked up for it by the General', async () => {
+        const [ogre] = all('rs:khazard_ogre');
+        const stood = `${ogre.position.x},${ogre.position.y}`;
+        expect(stood).toBe('2602,3168');
+        for (let tick = 0; tick < 18; tick++) {
+            await time.advance(1);
+            expect([`${ogre.position.x},${ogre.position.y}`, fighting('rs:khazard_ogre')]).toEqual([stood, false]);
+        }
+        await player.click(await npcInReach('rs:khazard_ogre', 'Attack'), 'Attack');
+        for (let tick = 0; tick < 30 && !fighting('rs:khazard_ogre'); tick++) {
+            await time.advance(1);
+        }
+        expect(fighter('rs:khazard_ogre')?.respawns).toBe(true);
         await beat('rs:khazard_ogre');
         const read: string[] = [];
         await readThrough(() => stage() === 9 && !server().lock.has('cutscene'), read);
