@@ -3,14 +3,14 @@ import type { objectInteractionActionHandler } from '@engine/action/pipe/object-
 import { activeWorld } from '@engine/world';
 import { type DialogueTree, dialogue } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
-import { playCutscene } from '@engine/world/actor/player/cutscene/runner';
-import type { Tile } from '@engine/world/actor/player/cutscene/schema';
+import { isPerforming, playCutscene } from '@engine/world/actor/player/cutscene/runner';
+import type { Cutscene, Tile } from '@engine/world/actor/player/cutscene/schema';
 import type { Player } from '@engine/world/actor/player/player';
 import { soundIds } from '@engine/world/config/sound-ids';
 import type { Direction } from '@engine/world/direction';
 import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import { Position } from '@engine/world/position';
-import { isDying } from '@plugins/combat/core/combat-state';
+import { inCombat } from '@plugins/combat/core/combat-state';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { swingDoor } from '@plugins/objects/doors/walk-through-door';
 import { Mood } from '@plugins/quests/mesanim';
@@ -18,12 +18,11 @@ import type { LandscapeObject } from '@runejs/filestore';
 import {
     ARENA_ENTER,
     BOUNCER_CAGE,
-    FREE_JEREMY,
-    OGRE_AT_JUSTIN,
+    OGRE_CAGE,
     SCORPION_CAGE,
     TO_THE_CELLS,
+    jeremySetFree,
     ogreAttacksJustin,
-    outOfCage,
     releaseBouncer,
     releaseScorpion,
 } from './cutscenes';
@@ -41,6 +40,7 @@ import {
     TOWN_GUARD,
     inArena,
     npcNear,
+    npcNearTile,
     setStage,
     stageOf,
     tile,
@@ -53,57 +53,67 @@ import {
  * and the death scripts of the ogre, the scorpion, Bouncer and the General. The words are the OSRS transcript's where
  * they differ from Lost City's.
  *
- * Lost City adds the ogre, the scorpion, Bouncer and the angry General to the shared world. Here they are the
- * player's own: put up in the player's personal instance, seen and fought by them alone, ordinary deaths (keep 3,
- * drop the rest) when they win. They go when the player leaves the arena floor (377's zone, where the kills count),
- * as the General gives up a player who runs. The shared world's arena keeps its own creatures in their cages, and
- * its Jeremy, Justin and General to talk to.
+ * The fights are in the world everyone is in, with its own people: the ogre, the scorpion and Bouncer come out of their
+ * cages, and the General who stands there fights. Another player may stand by, and be told that somebody else is fighting
+ * (YouTube, Y6eWjQnV4Mo of 3 June 2007). One already taken gets a second beside it, for a while, as Lost City adds them.
  */
 
-type Fighter = 'ogre' | 'scorpion' | 'bouncer' | 'general';
+/**
+ * The cages, each three tiles by two from its place just inside the gate (377's inzone): a creature in it waits to be let out.
+ */
+const CAGES: Record<string, Tile> = { [OGRE]: OGRE_CAGE, [SCORPION]: SCORPION_CAGE, [BOUNCER]: BOUNCER_CAGE };
+const inCage = (npc: Npc, { x, y }: Tile): boolean =>
+    npc.position.x >= x && npc.position.x <= x + 2 && npc.position.y >= y && npc.position.y <= y + 1;
 
-const FIGHTER_NPCS: Record<Fighter, string> = { ogre: OGRE, scorpion: SCORPION, bouncer: BOUNCER, general: GENERAL_KHAZARD };
+/** 377's npc_find distances: a creature from its cage, Justin, and the General. */
+const CREATURE_NEAR = 14;
+const JUSTIN_NEAR = 14;
+const GENERAL_NEAR = 15;
 
-/** Where the angry General comes in: 377's npc_add(0_40_49_46_18, general_khazard). */
+/** Where a second General comes in: 377's npc_add(0_40_49_46_18, general_khazard, 500). */
 const GENERAL_COMES_IN = { x: 2606, y: 3154 };
+/** How long one added stays, if nobody kills it (377's npc_add, 500; the General's are Lost City's guess). */
+const ADDED_FOR_TICKS = 500;
 
 /** 377's p_aprange(2): how near an approach-option NPC answers from, through cell bars. */
 const APPROACH_RANGE = 2;
 
-const fightersOf = new WeakMap<Player, Map<Fighter, Npc>>();
-
-const alive = (npc: Npc | undefined): npc is Npc => npc !== undefined && npc.exists && !isDying(npc);
-
-/** The player's own creature or General, while it stands. */
-export const fighterOf = (player: Player, fighter: Fighter): Npc | undefined => {
-    const npc = fightersOf.get(player)?.get(fighter);
-    return alive(npc) ? npc : undefined;
-};
-
-/** Puts up one of the player's fights where the script adds it, in place of any of that kind still standing. */
-const putUp = async (player: Player, fighter: Fighter, at: Tile, face: Direction): Promise<Npc> => {
-    fighterOf(player, fighter)?.despawn();
-    const npc = await activeWorld.spawnNpc(FIGHTER_NPCS[fighter], tile(at.x, at.y), face, 0, player.personalInstance, {
-        respawn: false,
+/** Adds one of a kind to the world for a while (377's npc_add), when the one that belongs there is taken. */
+const addFor = async (player: Player, npcKey: string, at: Tile, face: Direction): Promise<Npc> => {
+    const npc = await activeWorld.spawnNpc(npcKey, tile(at.x, at.y), face, 0, player.instance, { respawn: false });
+    void activeWorld.ticks(ADDED_FOR_TICKS).then(() => {
+        if (npc.exists) {
+            npc.despawn();
+        }
     });
-    let fighters = fightersOf.get(player);
-    if (!fighters) {
-        fighters = new Map();
-        fightersOf.set(player, fighters);
-    }
-    fighters.set(fighter, npc);
     return npc;
 };
 
-/** The player left the arena floor: their fights there are over. */
-export const leftArena = (player: Player): void => {
-    for (const npc of fightersOf.get(player)?.values() ?? []) {
-        if (alive(npc)) {
-            npc.despawn();
+/**
+ * The creature a fight is with, as 377's releases find it: the one in its cage; one that is out and in no fight, which goes
+ * for the player at once (null: there is nothing to let out); or, when it fights somebody else, another in its cage.
+ *
+ * UNVERIFIED (FAR-1): the second one is Lost City's reading, without a source of its own, and that one busy in somebody
+ * else's scene counts as taken is ours. A film of two players at the same fight would settle it.
+ */
+const fromItsCage = async (player: Player, npcKey: string): Promise<Npc | null> => {
+    const cage = CAGES[npcKey];
+    const creature = npcNearTile(player, cage, npcKey, CREATURE_NEAR);
+    if (creature && !isPerforming(creature)) {
+        if (inCage(creature, cage)) {
+            return creature;
+        }
+        if (!inCombat(creature)) {
+            turnOn(creature, player);
+            return null;
         }
     }
-    fightersOf.delete(player);
+    return addFor(player, npcKey, cage, 'WEST');
 };
+
+/** Plays one of the quest's scenes where everybody sees it, the world's own people in their parts. */
+export const playOut = async (player: Player, cutscene: Cutscene, cast: Record<string, Npc> = {}): Promise<boolean> =>
+    (await playCutscene(player, cutscene, { openly: true, cast })) === 'finished';
 
 /** Where the player stands, as a cutscene's tile. */
 const standing = (player: Player): Tile => ({ x: player.position.x, y: player.position.y, level: player.position.level });
@@ -149,44 +159,35 @@ export const announceScorpionFight = (player: Player): Promise<boolean> => annou
 
 // --- The fights ---
 
-/** 377's `[label,ogre_attack_justin]`: the ogre let out on Justin, then on the player. An ogre already out just fights. */
+/** 377's `[label,ogre_attack_justin]`: the ogre let out on Justin, then on the player. One already out just fights. */
 export const ogreGoesForJustin = async (player: Player): Promise<void> => {
-    const standingOgre = fighterOf(player, 'ogre');
-    if (standingOgre) {
-        turnOn(standingOgre, player);
+    const ogre = await fromItsCage(player, OGRE);
+    if (!ogre) {
         return;
     }
-    if ((await playCutscene(player, ogreAttacksJustin(standing(player)))) !== 'finished' || stageOf(player) !== Stage.enteredOgreFight) {
-        return;
+    const { x, y } = player.position;
+    const justin = npcNearTile(player, { x, y: y + 8 }, JUSTIN, JUSTIN_NEAR);
+    const cast: Record<string, Npc> = justin && !isPerforming(justin) ? { ogre, justin } : { ogre };
+    const { x: ogreX, y: ogreY } = ogre.position;
+    const scene = ogreAttacksJustin(standing(player), { x: ogreX, y: ogreY }, 'justin' in cast);
+    if ((await playOut(player, scene, cast)) && stageOf(player) === Stage.enteredOgreFight) {
+        turnOn(ogre, player);
     }
-    turnOn(await putUp(player, 'ogre', OGRE_AT_JUSTIN, 'WEST'), player);
 };
 
-/** 377's `[label,arena_release_scorp]`: the scorpion let out at the player. One already out just fights. */
-export const letOutScorpion = async (player: Player): Promise<void> => {
-    const standingScorpion = fighterOf(player, 'scorpion');
-    if (standingScorpion) {
-        turnOn(standingScorpion, player);
-        return;
+/** A creature let out of its cage at the player, who fights it if they are still at that fight. */
+const letOut = async (player: Player, npcKey: string, scene: (player: Tile) => Cutscene, stage: number): Promise<void> => {
+    const creature = await fromItsCage(player, npcKey);
+    if (creature && (await playOut(player, scene(standing(player)), { creature })) && stageOf(player) === stage) {
+        turnOn(creature, player);
     }
-    if ((await playCutscene(player, releaseScorpion(standing(player)))) !== 'finished' || stageOf(player) !== Stage.sentToJail) {
-        return;
-    }
-    turnOn(await putUp(player, 'scorpion', outOfCage(SCORPION_CAGE), 'WEST'), player);
 };
+
+/** 377's `[label,arena_release_scorp]`. */
+export const letOutScorpion = (player: Player): Promise<void> => letOut(player, SCORPION, releaseScorpion, Stage.sentToJail);
 
 /** 377's `[label,arena_release_bouncer]`. */
-export const letOutBouncer = async (player: Player): Promise<void> => {
-    const standingBouncer = fighterOf(player, 'bouncer');
-    if (standingBouncer) {
-        turnOn(standingBouncer, player);
-        return;
-    }
-    if ((await playCutscene(player, releaseBouncer(standing(player)))) !== 'finished' || stageOf(player) !== Stage.defeatedScorpion) {
-        return;
-    }
-    turnOn(await putUp(player, 'bouncer', outOfCage(BOUNCER_CAGE), 'WEST'), player);
-};
+export const letOutBouncer = (player: Player): Promise<void> => letOut(player, BOUNCER, releaseBouncer, Stage.defeatedScorpion);
 
 /** The next fight for a player sent to the cells: the scorpion, or after it Bouncer. */
 export const nextFight = (player: Player): Promise<void> =>
@@ -194,7 +195,7 @@ export const nextFight = (player: Player): Promise<void> =>
 
 /** 377's `[label,arena_enter]`: through the door into the arena, and what waits there. */
 export const enterArena = async (player: Player): Promise<void> => {
-    if ((await playCutscene(player, ARENA_ENTER)) !== 'finished') {
+    if (!(await playOut(player, ARENA_ENTER))) {
         return;
     }
     const stage = stageOf(player);
@@ -218,7 +219,7 @@ export const enterArena = async (player: Player): Promise<void> => {
 };
 
 /** 377's `[label,free_jeremy_servil]`: the keys shown, the gate opened, Jeremy away to the arena and the player after him. */
-export const freeJeremy = async (player: Player, jeremy: Npc | string): Promise<void> => {
+export const freeJeremy = async (player: Player, jeremy: Npc): Promise<void> => {
     const talked = await dialogue(
         [player, { npc: jeremy, key: 'jeremy' }],
         [
@@ -233,11 +234,12 @@ export const freeJeremy = async (player: Player, jeremy: Npc | string): Promise<
     if (!talked || stageOf(player) !== Stage.givenKhaliBrew) {
         return;
     }
-    if ((await playCutscene(player, FREE_JEREMY)) !== 'finished' || stageOf(player) !== Stage.givenKhaliBrew) {
-        return;
-    }
+    // 377 moves the stage on before the gate opens
     setStage(player, Stage.enteredOgreFight);
-    await enterArena(player);
+    const free = jeremy.exists && !isPerforming(jeremy);
+    if (await playOut(player, jeremySetFree(standing(player), free), free ? { jeremy } : {})) {
+        await enterArena(player);
+    }
 };
 
 // --- General Khazard's set pieces ---
@@ -258,7 +260,7 @@ export const wellDone: DialogueTree = [
  */
 const belongToNobody: DialogueTree = [
     player => [Mood.angry, `They belong to nobody.`],
-    general => [SKULL, `Well, I suppose we could find some arrangement for their freedom... hmm?`],
+    general => [SKULL, `Well, I suppose we could find some arrangement for their freedom... hmmm?`],
     player => [Mood.quiz, `What do you mean?`],
     general => [
         SKULL,
@@ -280,9 +282,9 @@ export const sentToTheCells = async (
     if (!talked || stageOf(player) !== Stage.defeatedOgre) {
         return;
     }
-    if ((await playCutscene(player, TO_THE_CELLS)) === 'finished' && stageOf(player) === Stage.defeatedOgre) {
-        setStage(player, Stage.sentToJail);
-    }
+    // As 377 has it, before the player is taken there
+    setStage(player, Stage.sentToJail);
+    await playOut(player, TO_THE_CELLS);
 };
 
 /** Justin's thanks for his life: the transcript's comma when the ogre falls. */
@@ -304,9 +306,12 @@ const summonBouncer = async (player: Player): Promise<void> => {
     }
 };
 
-/** The General who comes for the player: their own, put up where 377 adds him unless he is already about. */
-const angryGeneral = async (player: Player): Promise<Npc> =>
-    fighterOf(player, 'general') ?? putUp(player, 'general', GENERAL_COMES_IN, 'SOUTH');
+/** The General who comes for the player: he who stands in the arena, or another when somebody else is fighting him. */
+const angryGeneral = async (player: Player): Promise<Npc> => {
+    const { x, y } = player.position;
+    const general = npcNearTile(player, { x: x + 8, y }, GENERAL_KHAZARD, GENERAL_NEAR);
+    return general && !inCombat(general) ? general : addFor(player, GENERAL_KHAZARD, GENERAL_COMES_IN, 'SOUTH');
+};
 
 /** 377's `[label,general_khazard_attack]`: the Servils go free, and the General comes at the player. */
 const generalAttacks: DialogueTree = [
@@ -370,11 +375,10 @@ export const generalsAgreement = async (
     }
 };
 
-/** The General talked to after he set on the player: he (the player's own) comes on. */
-export const generalComesOn = async (player: Player, clicked: Npc): Promise<void> => {
-    const general = clicked.instanceId === player.personalInstance.instanceId ? clicked : await angryGeneral(player);
-    general.overhead('You shall die for your insolence.');
+/** The General talked to after he set on the player: he comes on. */
+export const generalComesOn = (player: Player, general: Npc): void => {
     turnOn(general, player);
+    general.overhead('You shall die for your insolence.');
 };
 
 // --- Deaths ---

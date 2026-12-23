@@ -1,11 +1,11 @@
-import type { areaLeaveActionHandler } from '@engine/action/pipe/area-leave.action';
 import type { npcDeathActionHandler } from '@engine/action/pipe/npc-death.action';
 import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
 import { Quest } from '@engine/world/actor/player/quest';
 import { isPlayer } from '@engine/world/actor/util';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
-import { approach, leftArena, npcDied, openArenaDoor } from './arena';
+import { approach, npcDied, openArenaDoor } from './arena';
+import { talkToFightslave, talkToJoe, talkToKelvin } from './fightslaves';
 import { talkToGeneral } from './general-khazard';
 import { talkToHengrad } from './hengrad';
 import { talkToJeremyInArena, talkToJeremyInCell } from './jeremy-servil';
@@ -15,10 +15,8 @@ import { talkToBarman } from './khazard-barman';
 import { openPrisonDoor, talkToDrunkGuard, talkToGuard, talkToHouseGuard, talkToTownGuard } from './khazard-guards';
 import { payReward, talkToLadyServil } from './lady-servil';
 import { talkToLocal } from './local';
-import { talkToFightslave, talkToJoe, talkToKelvin } from './fightslaves';
 import { closeChest, keysOnJeremysCell, keysOnPrisonCell, openChest, openJeremysCell, openPrisonCell, searchChest } from './prison';
 import {
-    ARENA,
     BARMAN,
     BOUNCER,
     CELL_KEYS,
@@ -43,18 +41,11 @@ import {
     REWARD_THIEVING_XP,
     SCORPION,
     TOWN_GUARD,
-    inArena,
 } from './stages';
 
 const died: npcDeathActionHandler = ({ npc, killer }) => {
     if (killer && isPlayer(killer)) {
         npcDied(npc, killer);
-    }
-};
-
-const left: areaLeaveActionHandler = ({ player, to }) => {
-    if (!inArena(to)) {
-        leftArena(player);
     }
 };
 
@@ -125,8 +116,7 @@ export default {
         { type: 'object_interaction', objectIds: 'rs:object/80', options: 'open', walkTo: true, handler: openJeremysCell },
         { type: 'item_on_object', objectIds: 'rs:object/79', itemIds: CELL_KEYS, walkTo: true, handler: keysOnPrisonCell },
         { type: 'item_on_object', objectIds: 'rs:object/80', itemIds: CELL_KEYS, walkTo: true, handler: keysOnJeremysCell },
-        // The fights: the kills that count, and leaving the arena floor
+        // The fights: the kills that count
         { type: 'npc_death', npcs: [OGRE, SCORPION, BOUNCER, GENERAL_KHAZARD], handler: died },
-        { type: 'area_leave', areas: ARENA, handler: left },
     ],
 };

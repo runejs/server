@@ -1,8 +1,8 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { random } from '@engine/util/rng';
 import { type DialogueTree, dialogue } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
-import { random } from '@engine/util/rng';
 import { Mood } from '@plugins/quests/mesanim';
 import { JOE, KELVIN, Stage, npcNear, stageOf, wearsKhazardArmour } from './stages';
 

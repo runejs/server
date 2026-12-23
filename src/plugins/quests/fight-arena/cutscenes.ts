@@ -1,10 +1,11 @@
 import { camLookAt, camMoveTo, camReset, rsCoord } from '@engine/world/actor/player/cutscene/runescript';
 import { Cutscene, type Step, type Tile } from '@engine/world/actor/player/cutscene/schema';
-import { JEREMY, JUSTIN, LEAD_GUARD, OGRE, SCORPION, BOUNCER } from './stages';
+import { BOUNCER, JEREMY, JUSTIN, LEAD_GUARD, OGRE, SCORPION } from './stages';
 
 /**
- * Fight Arena's scripted moments, from Lost City 377's quest_arena scripts, played on the shared world for the player
- * alone: the actors and the opened doors and gates are theirs, everyone else sees nothing.
+ * Fight Arena's scripted moments, from Lost City 377's quest_arena scripts, played in the world everyone is in (`openly`): the
+ * cell's own Jeremy walks out, the cages' own creatures come out, and others see the doors and gates open. On film too:
+ * another player stands by at the fights (YouTube, Y6eWjQnV4Mo of 3 June 2007).
  *
  * The camera blocks were laid out by `npm run cam-bridge` and finished by hand; their camMoveTo/camLookAt/camReset
  * calls keep Lost City's own numbers. No recording of this quest exists (none of the 397 recordings through the
@@ -88,7 +89,8 @@ const shutCage = (tick: number, south: Tile): Step[] => {
     ];
 };
 
-/** Where the fights start: each creature's cage gate (377's $scorp_spawn, $bouncer_spawn and $ogre_to, a tile west). */
+/** Each creature's place just inside its cage's gate (377's $scorp_spawn, $bouncer_spawn, and a tile east of $ogre_to). */
+export const OGRE_CAGE = rsCoord('0_40_49_47_29');
 export const SCORPION_CAGE = rsCoord('0_40_49_47_23');
 export const BOUNCER_CAGE = rsCoord('0_40_49_47_26');
 /** Where the ogre stands over Justin when the cutscene ends. */
@@ -96,35 +98,47 @@ export const OGRE_AT_JUSTIN = rsCoord('0_40_49_41_32');
 /** Where the arena entrance leaves the player. */
 export const INSIDE_THE_ARENA = rsCoord('0_40_49_43_19');
 
+/** Where Jeremy stops inside his gate (377's $move_to), and where the player waits beside it. */
+export const JEREMY_STOPS = rsCoord('0_40_49_56_31');
+const BESIDE_THE_GATE = rsCoord('0_40_49_57_32');
+
 /**
  * Jeremy let out of his cell: jeremy_servil.rs2 `[label,free_jeremy_servil]` and the queues it starts on him
- * (`ai_queue10` to `ai_queue12`). No camera: the player watches from beside the door, facing south, as the gate
- * opens and Jeremy runs ahead; then the arena entrance follows. Lost City's timings with the player beside the door,
- * one tile from where Jeremy stops ($delay 1).
+ * (`ai_queue10` to `ai_queue12`). No camera: the player walks to beside the door and faces south, the gate opens and Jeremy
+ * runs ahead; then the arena entrance follows. Everything waits for the player's walk ($delay, their distance from where Jeremy
+ * stops). Without Jeremy, when he is just running ahead of somebody else, the player sees the gate open and follows all the same.
  */
-export const FREE_JEREMY: Cutscene = Cutscene.parse({
-    id: 'fight_arena_free_jeremy',
-    stage: 'shared',
-    player: { at: at(rsCoord('0_40_49_57_32')), face: 'SOUTH' },
-    actors: { jeremy: { npc: JEREMY, at: rsCoord('0_40_49_56_32'), face: 'SOUTH' } },
-    fade: false,
-    steps: [
-        // ai_queue10: npc_walk(0_40_49_56_31)
-        { at: 0, actor: 'jeremy', walk: [rsCoord('0_40_49_56_31')], ticks: 1 },
-        // p_delay($delay): the gate opens
-        ...swing(2, JEREMYS_DOOR, JEREMYS_DOOR_AT, GATE_LEAF, JEREMYS_DOOR_LEAF_AT, WALL, 1),
-        { at: 2, sound: { id: GRATE_OPEN_SOUND } },
-        // ai_queue11, $delay + 1 ticks on: npc_tele(movecoord(0_40_49_56_31, 1, 0, 0))
-        { at: 2, actor: 'jeremy', teleport: JEREMYS_DOOR_AT },
-        // ai_queue12, two ticks on
-        { at: 4, actor: 'jeremy', say: "I'll run ahead.", walk: [rsCoord('0_40_49_57_26')], ticks: 5 },
-        ...shut(5, JEREMYS_DOOR, JEREMYS_DOOR_AT, GATE_LEAF, JEREMYS_DOOR_LEAF_AT, WALL, 0),
-        // p_delay(6); npc_del
-        { at: 9, actor: 'jeremy', despawn: true },
-    ],
-    length: 10,
-    end: 'stay',
-});
+export const jeremySetFree = (player: Tile, withJeremy: boolean): Cutscene => {
+    const delay = Math.max(1, Math.max(Math.abs(player.x - JEREMY_STOPS.x), Math.abs(player.y - JEREMY_STOPS.y)));
+    const later = delay - 1;
+    const away = player.x !== BESIDE_THE_GATE.x || player.y !== BESIDE_THE_GATE.y;
+    const jeremys = (...steps: Step[]): Step[] => (withJeremy ? steps : []);
+    return Cutscene.parse({
+        id: 'fight_arena_free_jeremy',
+        stage: 'shared',
+        player: { at: player },
+        actors: withJeremy ? { jeremy: { npc: JEREMY, at: rsCoord('0_40_49_56_32') } } : {},
+        fade: false,
+        steps: [
+            ...(away ? [{ at: 0, actor: 'player', walk: [BESIDE_THE_GATE], ticks: delay + 1 }] : []),
+            // ai_queue10: npc_walk(0_40_49_56_31)
+            ...jeremys({ at: later, actor: 'jeremy', walk: [JEREMY_STOPS], ticks: 1 }),
+            // p_delay($delay): the gate opens
+            { at: later + 2, actor: 'player', face: { x: BESIDE_THE_GATE.x, y: BESIDE_THE_GATE.y - 1 } },
+            ...swing(later + 2, JEREMYS_DOOR, JEREMYS_DOOR_AT, GATE_LEAF, JEREMYS_DOOR_LEAF_AT, WALL, 1),
+            { at: later + 2, sound: { id: GRATE_OPEN_SOUND } },
+            // ai_queue11, $delay + 1 ticks on: npc_tele(movecoord(0_40_49_56_31, 1, 0, 0))
+            ...jeremys({ at: later + 2, actor: 'jeremy', teleport: JEREMYS_DOOR_AT }),
+            // ai_queue12, two ticks on
+            ...jeremys({ at: later + 4, actor: 'jeremy', say: "I'll run ahead.", walk: [rsCoord('0_40_49_57_26')], ticks: 5 }),
+            ...shut(later + 5, JEREMYS_DOOR, JEREMYS_DOOR_AT, GATE_LEAF, JEREMYS_DOOR_LEAF_AT, WALL, 0),
+            // p_delay(6); npc_del: his cell is empty until he comes back to it
+            ...jeremys({ at: later + 9, actor: 'jeremy', despawn: true }),
+        ],
+        length: later + 10,
+        end: 'stay',
+    });
+};
 
 /**
  * The way into the arena through its door from the prison.
@@ -175,20 +189,23 @@ export const ARENA_ENTER: Cutscene = Cutscene.parse({
  * last changed 91c0a0c7b 2026-08-14 chore: Syncing a few names and fixes
  * no "(377)" commit: carried over from 2004, or a later fix
  * [label,ogre_attack_justin]: 11 ticks
- * Lost City's camera is its estimate (no recording of the quest exists). The bridge could not count
- * `p_delay($delay)`, the ogre's walk to its gate: with the ogre added at its gate ($delay 1) it is two ticks, which
- * puts every later step two ticks past the bridge's layout, 13 ticks in all. Justin, whom the script walks out to
- * meet the ogre, and the ogre itself are the cutscene's; the ogre the player fights is put where this one ends.
+ * Lost City's camera is its estimate (no recording of the quest exists). `p_delay($delay)` is the ogre's walk to its gate
+ * from where it stands in the cage; every later step waits for it. Both are the world's own: Justin, whom the script walks out
+ * to meet the ogre, and the ogre from its cage, which then fights the player. Without Justin, when he is in somebody else's
+ * scene, the ogre comes out all the same.
  */
-export const ogreAttacksJustin = (player: Tile): Cutscene =>
-    Cutscene.parse({
+export const ogreAttacksJustin = (player: Tile, ogreAt: Tile, withJustin: boolean): Cutscene => {
+    const cage = rsCoord('0_40_49_48_29');
+    const delay = Math.max(Math.abs(ogreAt.x - cage.x), Math.abs(ogreAt.y - cage.y));
+    const later = delay - 1;
+    const justins = (...steps: Step[]): Step[] => (withJustin ? steps : []);
+    return Cutscene.parse({
         id: 'fight_arena_ogre_attacks_justin',
         stage: 'shared',
         player: { at: player },
         actors: {
-            // npc_add(movecoord($ogre_to, 1, 0, 0), arena_ogre, 500)
-            ogre: { npc: OGRE, at: rsCoord('0_40_49_47_29'), face: 'WEST' },
-            justin: { npc: JUSTIN, at: rsCoord('0_40_49_41_32'), face: 'SOUTH' },
+            ogre: { npc: OGRE, at: ogreAt },
+            ...(withJustin ? { justin: { npc: JUSTIN, at: rsCoord('0_40_49_41_32') } } : {}),
         },
         fade: false,
         steps: [
@@ -197,26 +214,29 @@ export const ogreAttacksJustin = (player: Tile): Cutscene =>
             camMoveTo(0, '0_40_49_39_25', 400, 0, 100),
             camLookAt(0, '0_40_49_45_29', 200, 0, 100),
             // .npc_walk(0_40_49_40_32); .npc_facesquare(0_40_49_42_32)
-            { at: 0, actor: 'justin', walk: [rsCoord('0_40_49_40_32')], ticks: 1 },
-            { at: 2, actor: 'justin', face: rsCoord('0_40_49_42_32') },
+            ...justins({ at: 0, actor: 'justin', walk: [rsCoord('0_40_49_40_32')], ticks: 11 + later }),
+            // npc_walk(movecoord($ogre_to, 1, 0, 0))
+            { at: 0, actor: 'ogre', walk: [OGRE_CAGE], ticks: delay + 1 },
             // p_delay($delay): the cage opens and the ogre comes out
-            ...openCage(2, rsCoord('0_40_49_46_29')),
-            { at: 2, actor: 'ogre', walk: [rsCoord('0_40_49_44_32')], ticks: 3 },
+            ...openCage(later + 2, rsCoord('0_40_49_46_29')),
+            { at: later + 2, actor: 'ogre', walk: [rsCoord('0_40_49_44_32')], ticks: 3 },
             // p_delay(2)
-            camReset(5),
-            camLookAt(5, '0_40_49_40_32', 270, 2, 1),
+            camReset(later + 5),
+            camLookAt(later + 5, '0_40_49_40_32', 270, 2, 1),
             // p_delay(1)
-            { at: 7, actor: 'ogre', walk: [OGRE_AT_JUSTIN], ticks: 3 },
-            ...shutCage(8, rsCoord('0_40_49_46_29')),
+            { at: later + 7, actor: 'ogre', walk: [OGRE_AT_JUSTIN], ticks: 3 },
+            ...shutCage(later + 8, rsCoord('0_40_49_46_29')),
             // p_delay(3): the ogre swings, Justin shies away
-            { at: 11, actor: 'ogre', anim: OGRE_ATTACK },
-            { at: 11, actor: 'justin', anim: UNARMED_DEFEND },
+            ...justins({ at: later + 11, actor: 'justin', face: rsCoord('0_40_49_42_32') }),
+            { at: later + 11, actor: 'ogre', anim: OGRE_ATTACK },
+            ...justins({ at: later + 11, actor: 'justin', anim: UNARMED_DEFEND }),
             // p_delay(0)
-            camReset(12),
+            camReset(later + 12),
         ],
-        length: 13,
+        length: later + 13,
         end: 'stay',
     });
+};
 
 /**
  * The player taken to the cells, after General Khazard's "Guards! Take him to the cells."
@@ -326,14 +346,15 @@ const release = (id: string, npc: string, cage: Tile, player: Tile, camera: { fr
         id,
         stage: 'shared',
         player: { at: player },
-        // npc_add($scorp_spawn, arena_scorpion, 500)
-        actors: { creature: { npc, at: cage, face: 'WEST' } },
+        actors: { creature: { npc, at: cage } },
         fade: false,
         steps: [
             // again, guessed numbers (Lost City's note)
             camMoveTo(0, camera.from, 700, 0, 100),
             camLookAt(0, camera.at, 100, 0, 100),
             camMoveTo(0, camera.to, 450, 4, 2),
+            // npc_walk($scorp_spawn)
+            { at: 0, actor: 'creature', walk: [cage], ticks: 3 },
             // p_delay(2): the gates open, and npc_tele(movecoord(npc_coord, -1, 0, 0))
             ...openCage(3, { x: cage.x - 1, y: cage.y }),
             { at: 3, actor: 'creature', teleport: { x: cage.x - 1, y: cage.y } },
@@ -343,7 +364,7 @@ const release = (id: string, npc: string, cage: Tile, player: Tile, camera: { fr
         end: 'stay',
     });
 
-/** Where a released creature stands as its cutscene ends, and where the one the player fights is put. */
+/** Where a released creature stands as its cutscene ends, and starts its fight. */
 export const outOfCage = (cage: Tile): Tile => ({ x: cage.x - 1, y: cage.y });
 
 /**

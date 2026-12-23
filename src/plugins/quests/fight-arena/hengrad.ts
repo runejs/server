@@ -1,8 +1,7 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { type DialogueTree, dialogue } from '@engine/world/actor/dialogue';
-import { playCutscene } from '@engine/world/actor/player/cutscene/runner';
 import { Mood } from '@plugins/quests/mesanim';
-import { announceScorpionFight, letOutScorpion } from './arena';
+import { announceScorpionFight, letOutScorpion, playOut } from './arena';
 import { OUT_TO_FIGHT } from './cutscenes';
 import { Stage, stageOf, wearsKhazardArmour } from './stages';
 
@@ -32,7 +31,7 @@ export const talkToHengrad: npcInteractionActionHandler = async ({ player, npc }
                 hengrad => [Mood.shifty, `Wait.. sshh, the guard is coming. Looks like you'll be going into the arena. Good luck friend.`],
             ],
         );
-        if (!talked || (await playCutscene(player, OUT_TO_FIGHT)) !== 'finished' || stageOf(player) !== Stage.sentToJail) {
+        if (!talked || !(await playOut(player, OUT_TO_FIGHT)) || stageOf(player) !== Stage.sentToJail) {
             return;
         }
         if (await announceScorpionFight(player)) {

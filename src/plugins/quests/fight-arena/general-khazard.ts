@@ -28,7 +28,7 @@ export const talkToGeneral: npcInteractionActionHandler = async ({ player, npc }
                 [player, general],
                 [player => [Mood.neutral, `Hello.`], general => [SKULL, `You killed my pet, and yet still you dare to speak to me?`]],
             );
-            await generalComesOn(player, npc);
+            generalComesOn(player, npc);
             return;
         case Stage.sentToJail:
         case Stage.defeatedScorpion:

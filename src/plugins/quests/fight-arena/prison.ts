@@ -1,15 +1,15 @@
 import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { dialogue } from '@engine/world/actor/dialogue';
+import { standsFor } from '@engine/world/script-length';
 import { Mood } from '@plugins/quests/mesanim';
-import { showLocAs } from '@plugins/quests/personal-locs';
 import type { LandscapeObject } from '@runejs/filestore';
 import { freeJeremy } from './arena';
 import { JEREMY, KHAZARD_ARMOUR, KHAZARD_HELMET, Stage, giveOrDrop, hasOnPerson, npcNear, setStage, stageOf } from './stages';
 
 /**
  * The guard's chest with the Khazard armour, in the house on the town's north-east edge, and the prison's cell doors:
- * 377's quest_arena.rs2. The chest opens for the player alone (as the other quests' chests here); its boxes break
+ * 377's quest_arena.rs2 and chests.rs2. The chest opens for everybody, a tick after the hands reach it; its boxes break
  * where 377 has them from a 2005 screenshot. The armour is found again by a player who lost a piece; 377 does not look
  * in the bank, and neither does this.
  */
@@ -17,26 +17,28 @@ import { JEREMY, KHAZARD_ARMOUR, KHAZARD_HELMET, Stage, giveOrDrop, hasOnPerson,
 /** 377's arena_guard_chest_shut and arena_guard_chest_open. */
 const SHUT_CHEST = 75;
 const OPEN_CHEST = 76;
-const CHEST_OPEN_TICKS = 300;
+const CHEST_OPEN_TICKS = standsFor(300);
 /** human_openchest and human_closechest; chest_open and chest_close by their 435 ids. */
 const OPEN_ANIMATION = 536;
 const CLOSE_ANIMATION = 535;
 const CHEST_OPEN_SOUND = 52;
 const CHEST_CLOSE_SOUND = 51;
 
-const shutChest = (object: LandscapeObject): LandscapeObject => ({ ...object, objectId: SHUT_CHEST }) as LandscapeObject;
-
-export const openChest: objectInteractionActionHandler = ({ player, object }) => {
+export const openChest: objectInteractionActionHandler = async ({ player, object }) => {
     player.sendMessage('You open the chest.');
     player.playAnimation(OPEN_ANIMATION);
     player.playSound(CHEST_OPEN_SOUND);
-    showLocAs(player, shutChest(object), OPEN_CHEST, CHEST_OPEN_TICKS);
+    // ~open_chest: p_delay(0), and then the lid
+    await player.delayManager.scriptDelay(0);
+    void player.instance.replaceGameObject(OPEN_CHEST, object, CHEST_OPEN_TICKS);
 };
 
-export const closeChest: objectInteractionActionHandler = ({ player, object }) => {
+export const closeChest: objectInteractionActionHandler = async ({ player, object }) => {
     player.playAnimation(CLOSE_ANIMATION);
     player.playSound(CHEST_CLOSE_SOUND);
-    showLocAs(player, shutChest(object), SHUT_CHEST);
+    await player.delayManager.scriptDelay(0);
+    player.instance.despawnGameObject(object);
+    player.instance.showGameObject({ ...object, objectId: SHUT_CHEST } as LandscapeObject);
 };
 
 export const searchChest: objectInteractionActionHandler = async ({ player }) => {

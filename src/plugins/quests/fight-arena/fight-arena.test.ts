@@ -7,10 +7,10 @@ import { Position } from '@engine/world/position';
 import {
     ARENA_ENTER,
     BOUNCER_CAGE,
-    FREE_JEREMY,
     OUT_TO_FIGHT,
     SCORPION_CAGE,
     TO_THE_CELLS,
+    jeremySetFree,
     ogreAttacksJustin,
     outOfCage,
     releaseBouncer,
@@ -109,11 +109,14 @@ describe('Fight Arena', () => {
 
     it('builds every cutscene without a problem, wherever in the arena the player stands', () => {
         const cutscenes = [
-            FREE_JEREMY,
             ARENA_ENTER,
             TO_THE_CELLS,
             OUT_TO_FIGHT,
-            ogreAttacksJustin(IN_THE_ARENA),
+            jeremySetFree({ x: 2617, y: 3168, level: 0 }, true),
+            jeremySetFree({ x: 2617, y: 3169, level: 0 }, true),
+            jeremySetFree({ x: 2619, y: 3165, level: 0 }, false),
+            ogreAttacksJustin(IN_THE_ARENA, { x: 2607, y: 3165 }, true),
+            ogreAttacksJustin(IN_THE_ARENA, { x: 2609, y: 3166 }, false),
             releaseScorpion(IN_THE_ARENA),
             releaseBouncer({ x: 2585, y: 3168, level: 0 }),
         ];
@@ -141,6 +144,20 @@ describe('Fight Arena', () => {
             { at: 5, camera: 'reset' },
         ]);
         expect(cameraOf(releaseBouncer(IN_THE_ARENA)).map(step => step.at)).toEqual([0, 0, 0, 6]);
+    });
+
+    it('waits for the player to walk to the gate before Jeremy comes out, and for the ogre to walk to its own', () => {
+        const opens = (cutscene: Cutscene) => cutscene.steps.find(step => 'object' in step)!.at;
+        const beside = jeremySetFree({ x: 2617, y: 3168, level: 0 }, true);
+        const away = jeremySetFree({ x: 2618, y: 3169, level: 0 }, true);
+        expect([opens(beside), beside.length, opens(away), away.length]).toEqual([2, 10, 3, 11]);
+        expect(away.player?.at).toEqual({ x: 2618, y: 3169, level: 0 });
+        expect(away.steps[0]).toMatchObject({ at: 0, actor: 'player', walk: [{ x: 2617, y: 3168 }] });
+        // From just inside its gate as Lost City's added one is, from beside it sooner, from outside later
+        const ogreFrom = (x: number) => opens(ogreAttacksJustin(IN_THE_ARENA, { x, y: 3165 }, true));
+        expect([2606, 2607, 2608].map(ogreFrom)).toEqual([3, 2, 1]);
+        // Without him, nobody plays his part
+        expect(Object.keys(jeremySetFree({ x: 2617, y: 3168, level: 0 }, false).actors ?? {})).toEqual([]);
     });
 
     it('lets each creature out of its cage onto the tile west of it, where its fight starts', () => {

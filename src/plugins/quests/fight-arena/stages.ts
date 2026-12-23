@@ -141,8 +141,8 @@ export const giveOrDrop = (player: Player, itemKey: string, amount = 1): void =>
 export const tilesApart = (a: { x: number; y: number }, b: { x: number; y: number }): number =>
     Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 
-/** RuneScript's npc_find(coord, npc, distance, 0): the nearest living one of a kind the player can see within `distance`. */
-export const npcNear = (player: Player, npcKey: string, distance: number): Npc | undefined =>
+/** RuneScript's npc_find(coord, npc, distance, 0): the living one of a kind nearest a tile, of those the player can see within `distance`. */
+export const npcNearTile = (player: Player, at: { x: number; y: number }, npcKey: string, distance: number): Npc | undefined =>
     activeWorld.npcList
         .filter(
             (npc): npc is Npc =>
@@ -152,9 +152,13 @@ export const npcNear = (player: Player, npcKey: string, distance: number): Npc |
                 !isDying(npc) &&
                 npc.visibleTo(player) &&
                 npc.position.level === player.position.level &&
-                tilesApart(npc.position, player.position) <= distance,
+                tilesApart(npc.position, at) <= distance,
         )
-        .sort((a, b) => tilesApart(a.position, player.position) - tilesApart(b.position, player.position))[0];
+        .sort((a, b) => tilesApart(a.position, at) - tilesApart(b.position, at))[0];
+
+/** The same from where the player stands. */
+export const npcNear = (player: Player, npcKey: string, distance: number): Npc | undefined =>
+    npcNearTile(player, player.position, npcKey, distance);
 
 /** A tile on the ground floor. */
 export const tile = (x: number, y: number): Position => new Position(x, y, 0);

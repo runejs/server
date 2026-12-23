@@ -2,6 +2,7 @@ import { findItem } from '@engine/config/config-handler';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
+import { combatStateOf, isDying } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import type { CutsceneCameraView, PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -16,7 +17,7 @@ import { Conversation } from './util/conversation';
  * the ogre let out on his father), the ogre, the General's bargain and the cells, Hengrad and the guard who takes the
  * player out, the scorpion, Bouncer, the General himself, and Lady Servil's reward.
  *
- * The fights' creatures are the player's own, put up in their personal instance; the scene brings each to nothing as
+ * The fights are with the world's own creatures, out of their cages, and its General; the scene brings each to nothing as
  * an author would, and the kill is the player's. A level-75 fighter would win them anyway (the quest asks for a
  * level-137 foe beaten).
  */
@@ -51,13 +52,15 @@ describe('Fight Arena', () => {
         server().teleport(new Position(at.x, at.y, at.level));
         await time.advance(3);
     };
-    /** The player's own creature or General, put up in their personal instance. */
-    const ownFighter = (key: string): Npc | undefined =>
-        activeWorld.npcList.find(
-            (npc): npc is Npc => !!npc && npc.key === key && npc.exists && npc.instanceId === server().personalInstance.instanceId,
+    /** Everyone of a key there is, in the world and in the player's own instance: a copy made for the player would be one too many. */
+    const all = (key: string): Npc[] =>
+        activeWorld.npcList.filter(
+            (npc): npc is Npc =>
+                !!npc && npc.key === key && npc.exists && npc.visibleTo(server()) && npc.position.level === 0 && !isDying(npc),
         );
-    /** One of the player's fights under way: put up once the cutscene that lets it out is over (its actor is gone). */
-    const fighting = (key: string): boolean => !server().lock.has('cutscene') && ownFighter(key) !== undefined;
+    /** The one who fights the player, once the scene that lets it out is over. */
+    const fighter = (key: string): Npc | undefined => all(key).find(npc => combatStateOf(npc).target === server());
+    const fighting = (key: string): boolean => !server().lock.has('cutscene') && fighter(key) !== undefined;
     /** The nearest NPC of a key the player sees, in the mouse's reach: the camera swings round when it is off screen. */
     const npcInReach = async (key: string, option: string): Promise<string> => {
         for (let tries = 0; ; tries++) {
@@ -131,9 +134,9 @@ describe('Fight Arena', () => {
         for (let tick = 0; tick < 20 && !fighting(key); tick++) {
             await time.advance(1);
         }
-        const npc = ownFighter(key);
+        const npc = fighter(key);
         if (!npc) {
-            throw new Error(`the player has no ${key} to fight`);
+            throw new Error(`no ${key} fights the player`);
         }
         dealDamage(npc, { damage: 500, source: server() });
         await time.advance(1);
@@ -242,7 +245,20 @@ describe('Fight Arena', () => {
         await player.click(await npcInReach('rs:jeremy_servil', 'Talk-to'), 'Talk-to');
         const read: string[] = [];
         const cameras: string[] = [];
-        await readThrough(() => fighting('rs:khazard_ogre'), read, cameras);
+        const most = { jeremy: 0, justin: 0, ogre: 0 };
+        await readThrough(
+            () => {
+                most.jeremy = Math.max(most.jeremy, all('rs:jeremy_servil').length);
+                most.justin = Math.max(most.justin, all('rs:justin_servil').length);
+                most.ogre = Math.max(most.ogre, all('rs:khazard_ogre').length);
+                return fighting('rs:khazard_ogre');
+            },
+            read,
+            cameras,
+        );
+        // The world's own three, never a second of any, and the ogre out of its cage with him it was let out on
+        expect(most).toEqual({ jeremy: 1, justin: 1, ogre: 1 });
+        expect(fighter('rs:khazard_ogre')!.respawns).toBe(true);
         seen.cameras = cameras;
         expect(read.join(' ')).toContain('Jeremy look, I have the keys.');
         expect(read.join(' ')).toContain("Quick, help him! That beast will kill him. He's too old to fight.");
@@ -256,7 +272,7 @@ describe('Fight Arena', () => {
     it('beats the ogre, and is locked up for it by the General', async () => {
         await beat('rs:khazard_ogre');
         const read: string[] = [];
-        await readThrough(() => stage() === 9, read);
+        await readThrough(() => stage() === 9 && !server().lock.has('cutscene'), read);
         const said = read.join(' ');
         expect(said).toContain("You saved my life and my son's, I am eternally in your debt brave traveller.");
         expect(said).toContain("I am the great General Khazard, and the two men you just 'saved' are my property.");
@@ -274,16 +290,19 @@ describe('Fight Arena', () => {
         expect(read.join(' ')).toContain("everyone's favourite scorpion commence.");
         // Out of the cell and through the arena's door
         expect(server().position).toMatchObject({ x: 2603, y: 3155, level: 0 });
+        expect([all('rs:khazard_scorpion').length, fighter('rs:khazard_scorpion')!.respawns]).toEqual([1, true]);
         await beat('rs:khazard_scorpion');
         await readThrough(() => fighting('rs:bouncer'), read);
         expect(stage()).toBe(10);
         expect(read.join(' ')).toContain('Time for my puppy. Guards! Guards! Bring on Bouncer!');
         expect(read.join(' ')).toContain("Today's second round of battle is between the outsider and Bouncer.");
+        expect([all('rs:bouncer').length, fighter('rs:bouncer')!.respawns]).toEqual([1, true]);
         await beat('rs:bouncer');
         await readThrough(() => stage() === 12, read);
         expect(read.join(' ')).toContain('Nooooo! Bouncer! How dare you?');
         expect(read.join(' ')).toContain('You must remain here so that I may at least have the pleasure of killing you myself.');
-        expect(ownFighter('rs:general_khazard')).toBeDefined();
+        // He who stands in the arena, and no second one
+        expect([all('rs:general_khazard').length, fighter('rs:general_khazard')?.respawns]).toEqual([1, true]);
         expect(await journal()).toContain('He challenged me to fight him, but I ran away.');
     }, 400_000);
 
@@ -295,7 +314,6 @@ describe('Fight Arena', () => {
         expect(stage()).toBe(13);
         const attackBefore = server().skills.attack.exp;
         await goTo(BY_LADY_SERVIL);
-        expect(ownFighter('rs:general_khazard')).toBeUndefined();
         const said = await talkTo('rs:lady_servil');
         expect(said).toContain("You're alive, I thought Khazard's men had taken you.");
         expect(said).toContain('Please take these coins as a sign of my gratitude.');
