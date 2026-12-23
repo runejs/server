@@ -67,6 +67,29 @@ export interface SkillDetail {
     readonly advancementWidgetId?: number;
 }
 
+/** What a level-up says of a skill with words of its own. */
+const LEVEL_UP_WORDS: Partial<Record<Skill, { chat?: string; box?: string; now: string }>> = {
+    [Skill.HITPOINTS]: { now: 'hitpoints are' },
+    [Skill.RANGED]: { chat: 'ranging', now: 'ranging level is' },
+    [Skill.RUNECRAFTING]: { chat: 'runecraft', box: 'runecraft', now: 'runecraft level is' },
+};
+
+/**
+ * What a player who gains a level is told: a line in the chat, and the two of the box. Lost City 377's levelup.dbrow, and on
+ * film for ranged (OnW0ZwXLze4, 10 June 2006, at 7:00; its chat line, where Lost City has "ranged", ztZe1OwCQqk, 4 August 2006,
+ * at 0:06), hitpoints (xb1PjNHJW8w, 2 January 2007, at 6:21) and runecrafting (KIuXgWDMYbk, 5 June 2006, at 0:22).
+ */
+export const levelUpLines = (skill: Skill, level: number): { chat: string; box: [string, string] } => {
+    const name = skillDetails[skill].name.toLowerCase();
+    const words = LEVEL_UP_WORDS[skill];
+    const advanced = (called: string): string =>
+        `Congratulations, you just advanced ${startsWithVowel(called) ? 'an' : 'a'} ${called} level.`;
+    return {
+        chat: advanced(words?.chat ?? name),
+        box: [advanced(words?.box ?? name), `Your ${words?.now ?? `${name} level is`} now ${level}.`],
+    };
+};
+
 export const skillDetails: SkillDetail[] = [
     { name: 'Attack', advancementWidgetId: 158 },
     { name: 'Defence', advancementWidgetId: 161 },
@@ -312,10 +335,7 @@ export class Skills extends SkillShortcuts {
                 // scroll or a conversation is open: opened under the scroll, it was closed with it, unseen
                 const player = this.actor;
                 void player.showWhenFree(() => {
-                    const skillName = achievementDetails.name.toLowerCase();
-                    // "an attack level", "an agility level" (LC 377's levelup.dbrow)
-                    const article = /^[aeiou]/.test(skillName) ? 'an' : 'a';
-                    player.sendMessage(`Congratulations, you just advanced ${article} ${skillName} level.`);
+                    player.sendMessage(levelUpLines(this.getSkillId(skill), finalLevel).chat);
                     // The skill's jingle, or its other one on a level that unlocks something
                     const jingle = jingleEvents.levelUp(Skill[this.getSkillId(skill)]?.toLowerCase() ?? '', finalLevel);
                     if (jingle) {
@@ -340,17 +360,9 @@ export class Skills extends SkillShortcuts {
             return;
         }
 
-        const skillName = achievementDetails.name.toLowerCase();
-
-        player.modifyWidget(widgetId, {
-            childId: 0,
-            text:
-                `<col=000080>Congratulations, you just advanced ${startsWithVowel(skillName) ? 'an' : 'a'} ` + `${skillName} level.</col>`,
-        });
-        player.modifyWidget(widgetId, {
-            childId: 1,
-            text: `Your ${skillName} level is now ${level}.`,
-        });
+        const [advanced, now] = levelUpLines(this.getSkillId(skill), level).box;
+        player.modifyWidget(widgetId, { childId: 0, text: `<col=000080>${advanced}</col>` });
+        player.modifyWidget(widgetId, { childId: 1, text: now });
 
         player.interfaceState.openWidget(widgetId, {
             slot: 'chatbox',
