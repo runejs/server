@@ -90,8 +90,8 @@ const RECEIVING_SILVERLIGHT = 4604; // qip_ds_recieving_silverlight
 const SWORD_GLINT = 778; // qip_ds_sword_glint
 // Where the player stands for the quest's end, back in the world (t10227)
 const COMPLETED_AT = new Position(3226, 3368, 0);
-// UNVERIFIED (NS-71): Delrith left weakened is himself again after 100 ticks, at full hitpoints as a wrong incantation
-// leaves him. Lost City's note, "lasts 100 ticks in osrs" (quest_demon/delrith.rs2:10); the OSRS wiki says he "will
+// UNVERIFIED (NS-71): Delrith left weakened is himself again after 100 ticks, at full hitpoints and waiting to be struck, as a
+// wrong incantation leaves him. Lost City's note, "lasts 100 ticks in osrs" (quest_demon/delrith.rs2:10); the OSRS wiki says he "will
 // disappear", with no time. A recording or 2006 video of a player leaving him weakened would settle it.
 const WEAKENED_TICKS = 100;
 /** How long each word of the incantation stands in the chatbox (t10179, 10186, 10195, 10201, 10206). */

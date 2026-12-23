@@ -18,7 +18,7 @@ export interface WeakenedStep {
     /** A sound the player hears as the boss weakens (Delrith's portal opening). */
     sound?: CacheRef;
     /**
-     * How many ticks the boss stays weakened before it is itself again, at full hitpoints and fighting on, unless the
+     * How many ticks the boss stays weakened before it is itself again, at full hitpoints, unless the
      * player has finished it by then. For ever when absent.
      */
     lasts?: number;
@@ -120,11 +120,6 @@ export const askAgain = async (npc: Npc, player: Player): Promise<void> => {
     }
 };
 
-// How long a restored boss waits before it fights again, unless the box saying so is read sooner: a hit closes the box.
-// UNVERIFIED (DS-1): the five ticks are ours. 2009scape's Delrith fights on at once, and no recording has a wrong
-// incantation; one, or a video of 2006-07, would settle it
-const RISES_AFTER_TICKS = 5;
-
 /** The boss itself again, at full hitpoints. */
 const healed = (npc: Npc, boss: string): void => {
     npc.changeType(boss);
@@ -132,10 +127,14 @@ const healed = (npc: Npc, boss: string): void => {
     setHitpoints(npc, maxHitpointsOf(npc));
 };
 
-/** The boss fights on: set on the player, its phases started over from the first, as from a fresh boss. */
+/** The fight over again, as from a fresh boss: one that leaves the player alone until struck does so now too. */
 const fightOn = (npc: Npc, player: Player): void => {
-    turnOn(npc, player);
-    fightOf(npc)?.enter(0);
+    const fight = fightOf(npc);
+    if (fight) {
+        fight.begin();
+    } else {
+        turnOn(npc, player);
+    }
 };
 
 const rise = (npc: Npc, { player, boss }: Weakened): void => {
@@ -143,16 +142,24 @@ const rise = (npc: Npc, { player, boss }: Weakened): void => {
     fightOn(npc, player);
 };
 
+/**
+ * Risen after a wrong answer, the fight goes on once the box saying so is gone.
+ *
+ * Delrith then waits to be struck, as at the fight's start. On a video uploaded 5 January 2007 (rjQprrDDUfE, 5:57 to 6:01) the
+ * box is clicked away, he stands there, the player's blow lands and only then does he strike back; Lost City 377 cites it for
+ * the same ("On restore Delrith does not keep attacking you"). It shows the quest before its rework of 2006; one after it, of
+ * 12 April 2007 (dNKWBS7xVls, 1:04 to 1:07), has him stand for nearly six ticks too, up to where it is cut.
+ */
 const restore = async (npc: Npc, { player, boss, step }: Weakened): Promise<void> => {
     healed(npc, boss);
     if (step.wrong.animation !== undefined) {
         npc.playAnimation(step.wrong.animation);
     }
-    await Promise.race([box(player, step.wrong.message), activeWorld.ticks(RISES_AFTER_TICKS)]);
-    if (!npc.exists) {
-        return;
+    await box(player, step.wrong.message);
+    // Struck down again meanwhile, he is asked about afresh
+    if (npc.exists && !weakened.has(npc)) {
+        fightOn(npc, player);
     }
-    fightOn(npc, player);
 };
 
 const finish = async (npc: Npc, { player, step }: Weakened): Promise<void> => {
