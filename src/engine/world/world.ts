@@ -29,6 +29,7 @@ import { ChunkManager } from '@engine/world/map/chunk-manager';
 import type { ConstructedRegion } from '@engine/world/map/region';
 import { getTemplateLocalX, getTemplateLocalY } from '@engine/world/map/region';
 import { Position } from '@engine/world/position';
+import { slowTicks } from '@engine/world/slow-ticks';
 import { schedule } from '@engine/world/task';
 import { IntervalTickDriver, type TickDriver } from '@engine/world/tick-driver';
 import { isPlayer } from './actor/util';
@@ -681,6 +682,8 @@ export class World {
             );
         };
 
+        slowTicks.start(this._currentTick);
+        slowTicks.stage('scheduled work');
         try {
             this.scheduler.tick();
         } catch (error) {
@@ -716,14 +719,17 @@ export class World {
             turnClock.tick = this._currentTick;
             turnClock.inProgress = true;
             try {
+                slowTicks.stage(`turns of ${activeNpcs.length} NPCs`);
                 await forEach(activeNpcs, npc => npc.tick());
                 await settled();
+                slowTicks.stage(`turns of ${activePlayers.length} players`);
                 await forEach(activePlayers, player => player.tick());
                 await settled();
             } finally {
                 turnClock.inProgress = false;
             }
 
+            slowTicks.stage('updates to clients');
             await forEach(activePlayers, player => player.update());
             await forEach([...activePlayers, ...activeNpcs], actor => actor.reset());
             // A paused NPC something marked for an update anyway (a world event): cleared, so no one later sees it late
@@ -735,7 +741,9 @@ export class World {
 
         this._currentTick++;
         this.tickErrors.tickDone(this._currentTick);
+        slowTicks.stage('after the turns');
         this.tickComplete.next();
+        slowTicks.end(this._currentTick - 1);
         if (errors.length !== 0) {
             throw new TickFailed(errors[0]);
         }
