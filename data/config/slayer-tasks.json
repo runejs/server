@@ -2235,6 +2235,7 @@
         },
         "mogres": {
             "name": "mogres",
+            "appears": true,
             "npcs": [
                 "rs:mogre"
             ],
@@ -2303,6 +2304,7 @@
         },
         "mutated_zygomites": {
             "name": "mutated zygomites",
+            "appears": true,
             "npcs": [
                 "rs:zygomite",
                 "rs:zygomite:3347"
@@ -2388,6 +2390,7 @@
         },
         "shades": {
             "name": "shades",
+            "appears": true,
             "npcs": [
                 "rs:asyn_shade",
                 "rs:fiyr_shade",
@@ -2580,6 +2583,7 @@
         },
         "wall_beasts": {
             "name": "wall beasts",
+            "appears": true,
             "npcs": [
                 "rs:wall_beast"
             ],

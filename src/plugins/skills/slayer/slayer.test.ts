@@ -3,7 +3,9 @@ import { join } from 'path';
 import * as data from '../../../../data/config/slayer-tasks.json';
 import {
     type Assignment,
+    type SlayerTask,
     bestMaster,
+    canBeHunted,
     countsFor,
     eligibleAssignments,
     masterByNpc,
@@ -30,6 +32,23 @@ const npcKeys = (): Set<string> => {
         }
     };
     walk('data/config/npcs');
+    return keys;
+};
+
+/** The NPCs the world's spawns place, off the disk: the config's own list is empty in a unit test. */
+const placed = (): Set<string> => {
+    const keys = new Set<string>();
+    const walk = (dir: string) => {
+        for (const entry of readdirSync(dir, { withFileTypes: true })) {
+            const path = join(dir, entry.name);
+            if (entry.isDirectory()) {
+                walk(path);
+            } else if (entry.name.endsWith('.json')) {
+                JSON.parse(readFileSync(path, 'utf8')).forEach(({ npc }: { npc: string }) => keys.add(npc));
+            }
+        }
+    };
+    walk('data/config/npc-spawns');
     return keys;
 };
 
@@ -76,13 +95,44 @@ describe('slayer', () => {
         expect(bestMaster(100, 50)).toBe('duradel');
     });
 
+    it("gives no task whose monsters stand nowhere: the Stronghold of Security's, and those of quests the world lacks", () => {
+        const standing = placed();
+        const nowhere = Object.entries(data.tasks).filter(([, task]) => !canBeHunted(task, standing));
+        expect(nowhere.map(([id]) => id).sort()).toEqual([
+            'ankou',
+            'catablepon',
+            'flesh_crawlers',
+            'jungle_horrors',
+            'minotaurs',
+            'sea_snakes',
+            'suqah',
+        ]);
+        const huntable = (task: SlayerTask) => canBeHunted(task, standing);
+        const turael = eligibleAssignments(slayerMaster('turael')!, { combatLevel: 30, slayerLevel: 10, questDone: () => true, huntable });
+        expect(turael.map(each => each.task)).not.toContain('minotaurs');
+        expect(turael.map(each => each.task)).toContain('goblins');
+    });
+
+    it('counts a task whose monsters something brings out: what each comes from is there', () => {
+        const standing = placed();
+        expect(Object.entries(data.tasks).flatMap(([id, task]) => ('appears' in task ? [id] : []))).toEqual([
+            'mogres',
+            'mutated_zygomites',
+            'shades',
+            'wall_beasts',
+        ]);
+        expect(['rs:fungi', 'rs:loar_shadow', 'rs:hole_in_the_wall'].filter(key => !standing.has(key))).toEqual([]);
+    });
+
     it('always has a task for whoever a master takes on', () => {
+        const standing = placed();
         for (const id of slayerMasterIds()) {
             const master = slayerMaster(id)!;
             const weakest = {
                 combatLevel: master.combatLevel ?? 3,
                 slayerLevel: master.slayerLevel ?? 1,
                 questDone: (quest?: string) => !quest,
+                huntable: (task: SlayerTask) => canBeHunted(task, standing),
             };
             expect(eligibleAssignments(master, weakest)).not.toEqual([]);
         }
@@ -105,17 +155,24 @@ describe('slayer', () => {
 
     it('assigns only what the player meets the Slayer and combat needs of', () => {
         const turael = slayerMaster('turael')!;
-        const weakling = eligibleAssignments(turael, { combatLevel: 3, slayerLevel: 1, questDone: () => true }).map(each => each.task);
+        const weakling = eligibleAssignments(turael, { combatLevel: 3, slayerLevel: 1, questDone: () => true, huntable: () => true }).map(
+            each => each.task,
+        );
         expect(weakling).toEqual(expect.arrayContaining(['goblins', 'birds', 'rats', 'spiders']));
         // Cows want combat 5, as OSRS has it
         expect(weakling).not.toContain('cows');
         expect(weakling).not.toContain('cave_crawlers');
         expect(weakling).not.toContain('wolves');
-        const strong = eligibleAssignments(turael, { combatLevel: 30, slayerLevel: 10, questDone: () => true }).map(each => each.task);
-        expect(strong).toEqual(expect.arrayContaining(['cave_crawlers', 'wolves']));
-        const noQuest = eligibleAssignments(turael, { combatLevel: 30, slayerLevel: 30, questDone: quest => !quest }).map(
+        const strong = eligibleAssignments(turael, { combatLevel: 30, slayerLevel: 10, questDone: () => true, huntable: () => true }).map(
             each => each.task,
         );
+        expect(strong).toEqual(expect.arrayContaining(['cave_crawlers', 'wolves']));
+        const noQuest = eligibleAssignments(turael, {
+            combatLevel: 30,
+            slayerLevel: 30,
+            questDone: quest => !quest,
+            huntable: () => true,
+        }).map(each => each.task);
         expect(noQuest).not.toContain('banshees');
     });
 

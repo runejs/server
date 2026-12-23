@@ -1,3 +1,4 @@
+import { npcSpawns } from '@engine/config/config-handler';
 import { questMap } from '@engine/plugins/loader';
 import type { Player } from '@engine/world/actor/player/player';
 import { slayerLevelOf } from '@plugins/combat/slayer.plugin';
@@ -11,6 +12,8 @@ export interface SlayerTask {
     npcs: string[];
     combatLevel?: number;
     quest?: string;
+    /** Its monsters stand nowhere until something brings them out: a mogre fished up, a shade out of its shadow. */
+    appears?: boolean;
 }
 
 export interface Assignment {
@@ -68,6 +71,19 @@ const questDone = (player: Player, name: string | undefined): boolean => {
     return quest ? player.hasQuestRequirement(quest.id) : true;
 };
 
+/** The NPCs the world's spawns place, listed again only when the spawns are loaded anew. */
+let listed: { spawns: typeof npcSpawns; keys: ReadonlySet<string> } | null = null;
+const standingNpcs = (): ReadonlySet<string> => {
+    if (listed?.spawns !== npcSpawns) {
+        listed = { spawns: npcSpawns, keys: new Set(npcSpawns.map(({ npcKey }) => npcKey)) };
+    }
+    return listed.keys;
+};
+
+/** Whether a task can be done at all: one of its monsters stands somewhere in the world, or is brought out. */
+export const canBeHunted = (task: SlayerTask, standing = standingNpcs()): boolean =>
+    task.appears === true || task.npcs.some(npc => standing.has(npc));
+
 /** Whether a master takes a player of these levels on. */
 export const masterTakes = (master: SlayerMaster, combatLevel: number, slayerLevel: number): boolean =>
     combatLevel >= (master.combatLevel ?? 0) && slayerLevel >= (master.slayerLevel ?? 1);
@@ -81,14 +97,21 @@ export const bestMaster = (combatLevel: number, slayerLevel: number): string =>
         .reverse()
         .find(id => masterTakes(masters[id], combatLevel, slayerLevel))!;
 
-/** The assignments a master may give this player: those whose Slayer, combat and quest needs they meet. */
+/** The assignments a master may give this player: those that can be done, and whose Slayer, combat and quest needs they meet. */
 export const eligibleAssignments = (
     master: SlayerMaster,
-    { combatLevel, slayerLevel, questDone: done }: { combatLevel: number; slayerLevel: number; questDone: (quest?: string) => boolean },
+    {
+        combatLevel,
+        slayerLevel,
+        questDone: done,
+        huntable = task => canBeHunted(task),
+    }: { combatLevel: number; slayerLevel: number; questDone: (quest?: string) => boolean; huntable?: (task: SlayerTask) => boolean },
 ): Assignment[] =>
     master.assigns.filter(assignment => {
         const task = tasks[assignment.task];
-        return !!task && slayerLevel >= taskSlayerLevel(task) && combatLevel >= (task.combatLevel ?? 1) && done(task.quest);
+        return (
+            !!task && huntable(task) && slayerLevel >= taskSlayerLevel(task) && combatLevel >= (task.combatLevel ?? 1) && done(task.quest)
+        );
     });
 
 /** One assignment by weight, and an amount in its range; `roll(lo, hi)` gives a whole number between, inclusive. */
@@ -121,7 +144,8 @@ export const eligibleFor = (player: Player, master: SlayerMaster): Assignment[] 
 /** Whether Turael would replace this task: only one he never sets himself (Jagex's Slayer FAQ, 2007). */
 export const turaelReplaces = (taskId: string): boolean => !masters.turael.assigns.some(assignment => assignment.task === taskId);
 
+/** The task a player is on. One given before its monsters were found to stand nowhere is none: they may have another. */
 export const currentTask = (player: Player): PlayerSlayerTask | null => {
     const task = player.savedMetadata[SLAYER_KEY] as PlayerSlayerTask | undefined;
-    return task && task.remaining > 0 ? task : null;
+    return task && task.remaining > 0 && tasks[task.task] && canBeHunted(tasks[task.task]) ? task : null;
 };
