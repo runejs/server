@@ -7,6 +7,7 @@ import { resolveMelee } from '../core/rolls';
 import { specialAttackHandler } from '../core/specials';
 import './bone-weapons.plugin';
 import './darklight.plugin';
+import './dragon-mace.plugin';
 import './rune-claws.plugin';
 
 const LEVEL = 40;
@@ -24,7 +25,7 @@ jest.mock('../core/rolls', () => ({
     resolveMelee: jest.fn(),
 }));
 
-describe('the specials of the rune claws, Darklight and the bone dagger', () => {
+describe('the specials of the rune claws, the dragon mace, Darklight and the bone dagger', () => {
     let player: Player;
     let monster: Actor;
     const levels = () => (['attack', 'strength', 'defence'] as const).map(skill => monster.skills.get(skill).level);
@@ -52,6 +53,11 @@ describe('the specials of the rune claws, Darklight and the bone dagger', () => 
         await perform('rs:rune_claws', {});
         expect(jest.mocked(resolveMelee).mock.lastCall![2].maxHit).toBe(MAX_HIT * 1.1);
         expect(combatStateOf(player).nextAttackTick).toBe(8);
+    });
+
+    it('Shatter strikes half again as hard, no surer than a plain blow', async () => {
+        await perform('rs:dragon_mace', {});
+        expect(jest.mocked(resolveMelee).mock.lastCall![2]).toEqual({ attackRoll: 100, maxHit: MAX_HIT * 1.5, attackType: 'slash' });
     });
 
     it('Weaken takes one and a twentieth off three levels, and as much again', async () => {
