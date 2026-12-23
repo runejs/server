@@ -12,11 +12,12 @@ export interface AttackStyle {
     name: string;
     // The child of the weapon's widget that selects this style
     button: number;
-    // Other children of the tab that choose the same style: the staff tab has two Spell buttons
-    altButtons?: number[];
-    // The value of varp 43 that shows this style selected; also the style's index in its table
+    // The value of varp 43 that shows this style selected; also the style's index in its table, but for the staff's
+    // defensive casting, which varbit 2668 tells from the other (autocast.ts)
     varp: number;
     stance: Stance;
+    // Casts defensively: the staff tab's upper Spell button, the one with the shield
+    defensive?: boolean;
     attackType: AttackType;
     animation: string;
     // A sound of the style's own, where the weapon style's sound for the attack type does not fit (the kick)

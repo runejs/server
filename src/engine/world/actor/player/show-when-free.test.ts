@@ -7,10 +7,11 @@ describe('what is shown once the player is free', () => {
     let queue: TickQueue;
     let modal: boolean;
     const show = jest.fn();
-    const ask = () =>
+    const ask = (wait: 0 | 1 = 0) =>
         void Player.prototype.showWhenFree.call(
             { tickQueue: queue, conversationOpen: () => false, interfaceState: { hasModalOpen: () => modal } } as unknown as Player,
             show,
+            { wait },
         );
 
     const turn = async (tick: number, during?: () => void): Promise<void> => {
@@ -41,9 +42,49 @@ describe('what is shown once the player is free', () => {
     });
 
     it('comes the tick after, asked in the player’s own turn', async () => {
-        await turn(2, ask);
+        await turn(2, () => ask());
         expect(show).not.toHaveBeenCalled();
         await turn(3);
+        expect(show).toHaveBeenCalledTimes(1);
+    });
+
+    it.each([
+        ['by a click', () => ask(1)],
+        ["in the player's own turn", null],
+    ])('comes the tick after, when a level-up is asked for %s', async (_how, click) => {
+        click?.();
+        await turn(2, click ? undefined : () => ask(1));
+        expect(show).not.toHaveBeenCalled();
+        await turn(3);
+        expect(show).toHaveBeenCalledTimes(1);
+    });
+
+    it('comes a tick after the box in its way is clicked away, when a level-up', async () => {
+        modal = true;
+        ask(1);
+        await turn(2);
+        await turn(3);
+        modal = false;
+        await turn(4);
+        expect(show).not.toHaveBeenCalled();
+        await turn(5);
+        expect(show).toHaveBeenCalledTimes(1);
+    });
+
+    it('waits again for a box that opens meanwhile', async () => {
+        modal = true;
+        ask(1);
+        await turn(2);
+        await turn(3);
+        modal = false;
+        await turn(4);
+        modal = true;
+        await turn(5);
+        await turn(6);
+        expect(show).not.toHaveBeenCalled();
+        modal = false;
+        await turn(7);
+        await turn(8);
         expect(show).toHaveBeenCalledTimes(1);
     });
 

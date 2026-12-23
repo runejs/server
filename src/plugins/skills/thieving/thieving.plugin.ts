@@ -150,7 +150,7 @@ const stealFromStall = async ({ player, object }: ObjectInteractionAction): Prom
     }
     // The owner remembers it (Lost City sets the stall's timer before the reward)
     rememberStallTheft(player, stall.object);
-    const loot = rollOne(stall.loot as Loot[], stall.lootTotal);
+    const loot = rollOne(stall.loot, stall.lootTotal);
     if (loot) {
         // Bread sounds again as it comes away (recorded, OSRS cap1554 t1104)
         if (loot.item === BREAD) {

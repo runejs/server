@@ -212,6 +212,24 @@ describe('the Werewolf agility course', () => {
         expect(await cross([3529, 9911], 5139, [3528, 9911], 'Teeth-grip', [3529, 9873])).toBeCloseTo(200);
     });
 
+    it('hears the trainer by the ladder on every twelfth tick, of the stick and the bonus', async () => {
+        await put(3533, 9865);
+        const trainer = scene.world.npcList.find(npc => npc?.key === 'rs:agility_trainer:1664')!;
+        const said: { tick: number; line: string }[] = [];
+        const say = jest.spyOn(trainer, 'say').mockImplementation(line => void said.push({ tick: scene.world.currentTick, line }));
+        await time.advance(12 * 20 + 1);
+        say.mockRestore();
+        expect(said).toHaveLength(20);
+        expect(new Set(said.slice(1).map(({ tick }, i) => tick - said[i].tick))).toEqual(new Set([12]));
+        expect(new Set(said.map(({ line }) => line))).toEqual(
+            new Set([
+                'Remember - no stick, no agility bonus!',
+                "Bring me the stick when you've finished the course!",
+                "Don't forget to give me the stick when you're done!",
+            ]),
+        );
+    }, 60_000);
+
     it("hands an Agility Trainer the stick for the lap's 190", async () => {
         self().giveItem({ itemId: id('rs:stick'), amount: 1 });
         await put(3528, 9867);

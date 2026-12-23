@@ -9,11 +9,10 @@
         "src/plugins/skills/woodcutting/canoes/ride.ts": [1843]
     },
     "byDeed": {
+        "Demon Slayer": [2569],
         "Ernest the Chicken": [1788, 1789, 1790, 1791, 1792, 1793, 1794, 1795, 1796, 1797, 1798, 1799, 1800, 1801, 1802]
     },
-    "wrong": {
-        "Demon Slayer: leave Delrith's fight, or die in it, and the summoning plays again with all its wizards": [2569]
-    },
+    "wrong": {},
     "quests": {
         "A Soul's Bane": [2014, 2015, 2016, 2017, 2018, 2025, 2026, 2028, 2029, 2030, 2031, 2032, 2034],
         "A Tail of Two Cats": [1028, 1029, 1030, 1031, 1032, 1033, 1036],

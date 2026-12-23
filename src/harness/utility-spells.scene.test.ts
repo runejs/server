@@ -3,10 +3,14 @@ import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { fillPack } from './util/full-pack';
 
 const SPELLBOOK = 192;
 const MAGIC_TAB = 6;
 const INVENTORY_TAB = 3;
+const HIGH_ALCHEMY = 26;
+/** human_casttelegrab. */
+const CAST_TELEGRAB = 723;
 
 /**
  * The standard spellbook's spells that are not for fighting, cast as a player casts them: the spell picked on the
@@ -98,22 +102,95 @@ describe('the spells that are not for fighting', () => {
         expect(count('rs:bones')).toBe(0);
     });
 
-    it('grabs an item off the ground from a distance', async () => {
-        give({ 'rs:air_rune': 1, 'rs:law_rune': 1 });
-        const spot = new Position(3222, 3222, 0);
-        self().instance.spawnWorldItem(gameId('rs:bronze_dagger'), spot, { expires: 500 });
-        await time.advance(2);
+    it('leaves a quest item and a kitten as they are, spending no rune', async () => {
+        give({ 'rs:nature_rune': 2, 'rs:fire_rune': 10, 'rs:research_package': 1, 'rs:pet_kitten': 1 });
+        const said = jest.spyOn(self(), 'sendMessage');
+        await castOn(HIGH_ALCHEMY, 'rs:research_package');
+        await castOn(HIGH_ALCHEMY, 'rs:pet_kitten');
+        expect(said.mock.calls.map(([line]) => line)).toEqual([
+            'You cannot use alchemy on that item.',
+            "You can't do that to a defenceless kitten!",
+        ]);
+        said.mockRestore();
+        expect(['rs:nature_rune', 'rs:fire_rune', 'rs:research_package', 'rs:pet_kitten'].map(count)).toEqual([2, 10, 1, 1]);
+    });
+
+    /** Picks Telekinetic Grab and casts it on the item lying in view. */
+    const grab = async (key: string, ticks = 8) => {
         await player.openTab(MAGIC_TAB);
         await time.advance(1);
         await player.click(`widget:${(SPELLBOOK << 16) | 16}`);
         await time.advance(1);
-        const ground = (await player.look(8)).groundItems.find(item => item.id === gameId('rs:bronze_dagger'))!;
-        const row = (await player.menuFor(ground.ref)).menu.find(each => each.option.startsWith('Cast'))!;
-        await player.click(ground.ref, row.option);
-        await time.advance(8);
-        expect(count('rs:bronze_dagger')).toBe(1);
-        // Fetched by the spell, not picked up: the player never stood on it
-        expect(self().position.equals(spot)).toBe(false);
+        const ground = (await player.look(18)).groundItems.find(item => item.id === gameId(key))!;
+        await player.click(ground.ref, (await player.menuFor(ground.ref)).menu.find(each => each.option.startsWith('Cast'))!.option);
+        await time.advance(ticks);
+    };
+
+    describe('Telekinetic Grab', () => {
+        const SPOT = new Position(3222, 3222, 0);
+        const onSpot = (key: string) =>
+            self()
+                .instance.getTileModifications(SPOT)
+                .mods.worldItems.filter(item => item.itemId === gameId(key));
+        const lay = async (key: string) => {
+            self().instance.spawnWorldItem(gameId(key), SPOT, { expires: 500 });
+            await time.advance(2);
+        };
+        it('fetches an item off the ground from a distance, and holds the caster six ticks', async () => {
+            give({ 'rs:air_rune': 1, 'rs:law_rune': 1 });
+            await lay('rs:bronze_dagger');
+            await grab('rs:bronze_dagger', 0);
+            let cast = -1;
+            let fetched = -1;
+            let free = -1;
+            for (let tick = 0; tick < 10; tick++) {
+                const { observations } = await time.advance(1);
+                if (observations.some(o => o.type === 'self.animation' && o.id === CAST_TELEGRAB)) cast = tick;
+                if (fetched < 0 && count('rs:bronze_dagger') === 1) fetched = tick;
+                if (cast >= 0 && free < 0 && !self().delayManager.isDelayed()) free = tick;
+            }
+            // p_delay(2) and p_delay(1): free as the fifth tick after the cast ends, so a click is played in the sixth
+            expect([fetched - cast, free - cast]).toEqual([3, 5]);
+            // Fetched by the spell, not picked up: the player never stood on it
+            expect(self().position.equals(SPOT)).toBe(false);
+        });
+
+        it('leaves the item lying when the pack fills while the spell flies', async () => {
+            give({ 'rs:air_rune': 1, 'rs:law_rune': 1 });
+            await lay('rs:bronze_dagger');
+            await grab('rs:bronze_dagger', 1);
+            fillPack(self());
+            await time.advance(6);
+            expect(count('rs:bronze_dagger')).toBe(0);
+            expect(onSpot('rs:bronze_dagger')).toHaveLength(1);
+        });
+
+        it('walks up to an item too far to grab, and no nearer than ten tiles', async () => {
+            give({ 'rs:air_rune': 1, 'rs:law_rune': 1 });
+            self().teleport(new Position(3222, 3218, 0));
+            // To the north, where the view reaches farthest
+            const spot = new Position(3222, 3230, 0);
+            self().instance.spawnWorldItem(gameId('rs:iron_dagger'), spot, { expires: 500 });
+            await time.advance(2);
+            await grab('rs:iron_dagger', 14);
+            expect(count('rs:iron_dagger')).toBe(1);
+            expect(self().position).toMatchObject({ x: 3222, y: 3220 });
+        });
+
+        it("refuses to grab or to alchemise the ghost's skull, the runes kept", async () => {
+            const skull = 'rs:ghosts_skull';
+            const said = jest.spyOn(self(), 'sendMessage');
+            give({ 'rs:air_rune': 1, 'rs:law_rune': 1, 'rs:nature_rune': 1, 'rs:fire_rune': 5 });
+            self().instance.spawnWorldItem(gameId(skull), new Position(self().position.x + 2, self().position.y, 0), { expires: 500 });
+            await time.advance(2);
+            await grab(skull);
+            expect(said.mock.calls.map(([line]) => line)).toContain("I can't use Telekinetic Grab on this object.");
+            self().giveItem(gameId(skull));
+            await castOn(26, skull);
+            expect(said.mock.calls.map(([line]) => line)).toContain('You cannot use alchemy on that item.');
+            said.mockRestore();
+            expect([count(skull), count('rs:law_rune'), count('rs:nature_rune')]).toEqual([1, 1, 1]);
+        });
     });
 
     it('charges an orb at the water obelisk', async () => {

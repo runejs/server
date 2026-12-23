@@ -45,7 +45,8 @@
         "offensive_stats": {
             "speed": 6,
             "attack": 0,
-            "strength": 0
+            "strength": 0,
+            "magic": 25
         },
         "defensive_stats": {
             "stab": 20,
@@ -137,7 +138,8 @@
         "offensive_stats": {
             "speed": 6,
             "attack": 0,
-            "strength": 0
+            "strength": 0,
+            "magic": 25
         },
         "defensive_stats": {
             "stab": 20,
@@ -10471,7 +10473,8 @@
         "offensive_stats": {
             "speed": 4,
             "attack": 0,
-            "strength": 0
+            "strength": 0,
+            "magic": 60
         },
         "defensive_stats": {
             "stab": 0,
@@ -10493,6 +10496,7 @@
                     "type": "magic",
                     "attack_type": "magic",
                     "animation": 2647,
+                    "sound": 598,
                     "attack_range": 10,
                     "projectile": {
                         "travel": 445,
@@ -10550,7 +10554,8 @@
         "offensive_stats": {
             "speed": 4,
             "attack": 0,
-            "strength": 0
+            "strength": 0,
+            "magic": 60
         },
         "defensive_stats": {
             "stab": 0,
@@ -10572,6 +10577,7 @@
                     "type": "magic",
                     "attack_type": "magic",
                     "animation": 2647,
+                    "sound": 598,
                     "attack_range": 10,
                     "projectile": {
                         "travel": 445,
@@ -10628,7 +10634,8 @@
         "offensive_stats": {
             "speed": 8,
             "attack": 0,
-            "strength": 0
+            "strength": 0,
+            "magic": 60
         },
         "defensive_stats": {
             "stab": 0,
@@ -10650,6 +10657,7 @@
                     "type": "magic",
                     "attack_type": "magic",
                     "animation": 2656,
+                    "sound": 159,
                     "attack_range": 10,
                     "projectile": {
                         "launch": 447,
@@ -17767,6 +17775,7 @@
         }
     },
     "rs:fever_spider": {
+        "___unverified": "UNVERIFIED (CB-31): its attack, block and death are the giant spider's, whose stand and walk the 435 cache gives it. OSRS has given both the one new set of spider animations since. A film of one fought before 5 December 2006 would settle it.",
         "cache": {
             "name": "Fever Spider",
             "models": [9907],
@@ -18579,6 +18588,8 @@
                     "type": "ranged",
                     "attack_type": "ranged",
                     "animation": 2855,
+                    "sound": 1624,
+                    "sound_radius": 10,
                     "attack_range": 10,
                     "projectile": {
                         "travel": 475,
@@ -19129,6 +19140,8 @@
                     "type": "magic",
                     "attack_type": "magic",
                     "animation": 2854,
+                    "sound": 213,
+                    "sound_radius": 10,
                     "attack_range": 10,
                     "projectile": {
                         "travel": 162,
@@ -21670,6 +21683,8 @@
                     "type": "ranged",
                     "attack_type": "ranged",
                     "animation": 2868,
+                    "sound": 1623,
+                    "sound_radius": 10,
                     "attack_range": 8,
                     "projectile": {
                         "travel": 294,
@@ -21777,6 +21792,8 @@
                     "type": "ranged",
                     "attack_type": "ranged",
                     "animation": 2868,
+                    "sound": 1623,
+                    "sound_radius": 10,
                     "attack_range": 8,
                     "projectile": {
                         "travel": 294,
@@ -21884,6 +21901,8 @@
                     "type": "ranged",
                     "attack_type": "ranged",
                     "animation": 2868,
+                    "sound": 1623,
+                    "sound_radius": 10,
                     "attack_range": 8,
                     "projectile": {
                         "travel": 294,

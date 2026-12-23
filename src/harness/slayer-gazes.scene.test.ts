@@ -157,3 +157,39 @@ describe('a basilisk at a player without a mirror shield, praying against melee'
         expect(seen.find(o => o.type === 'levels')!.attack).toBe(40);
     });
 });
+
+/**
+ * A cockatrice turns on a player who sets out to attack it without a mirror shield before they have reached it (the OSRS
+ * wiki: from within 10 tiles); one with the shield walks up to it unmolested.
+ */
+describe.each([
+    ['without a mirror shield', false],
+    ['with one', true],
+])('walking up to attack a cockatrice %s', (_name, shield) => {
+    let scene: Scene;
+    let turned: string | null;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 283 });
+        scene.placePlayer({
+            at: AT,
+            skills: SKILLS,
+            equipment: shield ? { off_hand: { itemId: findItem('rs:mirror_shield')!.gameId, amount: 1 } } : {},
+        });
+        // North of the player, where the client's view reaches farthest
+        await scene.spawnNpc('rs:cockatrice', { x: AT.x, y: AT.y + 6 }, 'SOUTH', { respawn: false });
+        const { player, time } = await scene.begin();
+        const target = (await player.look(10)).entities.find(entity => entity.type === 'npc' && entity.name === 'Cockatrice')!;
+        await player.click(target.ref, 'Attack');
+        await time.advance(2);
+        turned = scene.truth().npcs.find(n => n.key === 'rs:cockatrice')!.target;
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it(shield ? 'does not trouble it' : 'has it turn on them', () => {
+        expect(turned).toBe(shield ? null : scene.username);
+    });
+});

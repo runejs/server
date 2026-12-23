@@ -119,5 +119,9 @@ export const written = (known: KnownVarbits): string => {
                 ([heading, list]) => `\n        ${JSON.stringify(heading)}: [${list.map(variable => JSON.stringify(variable)).join(', ')}]`,
             )
             .join(',');
-    return `{\n${SECTIONS.map(name => `    "${name}": {${lines(known[name])}\n    }`).join(',\n')}\n}\n`;
+    const section = (name: (typeof SECTIONS)[number]): string => {
+        const headings = lines(known[name]);
+        return `    "${name}": {${headings && `${headings}\n    `}}`;
+    };
+    return `{\n${SECTIONS.map(section).join(',\n')}\n}\n`;
 };

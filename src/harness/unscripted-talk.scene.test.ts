@@ -3,6 +3,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { SILENT_NPC, expectSilent } from './util/silent-npc';
 
 /**
  * Talk-to on an NPC with no script answers as the 2006 engine did, "Nothing interesting happens." (Lost City 377's
@@ -26,8 +27,8 @@ describe('Talk-to with no conversation', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 69 });
-        // Sir Pelleas has no conversation outside a quest's cast
-        npcs.pelleas = await scene.spawnNpc('rs:sir_pelleas', { x: 3220, y: 3222 }, 'SOUTH');
+        expectSilent();
+        npcs.robert = await scene.spawnNpc(SILENT_NPC, { x: 3220, y: 3222 }, 'SOUTH');
         npcs.jonny = await scene.spawnNpc('rs:jonny_the_beard', { x: 3224, y: 3222 }, 'SOUTH');
         npcs.donny = await scene.spawnNpc('rs:donny_the_lad', { x: 3226, y: 3219 }, 'WEST');
         scene.placePlayer({ at: { x: 3222, y: 3218 }, skills: { hitpoints: 99 } });
@@ -43,8 +44,8 @@ describe('Talk-to with no conversation', () => {
     });
 
     it('answers an NPC with no script "Nothing interesting happens."', () => {
-        expect(said.pelleas).toContain('Nothing interesting happens.');
-        expect(said.pelleas.some(line => line.includes('not interested in talking'))).toBe(false);
+        expect(said.robert).toContain('Nothing interesting happens.');
+        expect(said.robert.some(line => line.includes('not interested in talking'))).toBe(false);
     });
 
     it("has Jonny the Beard refuse in his script's words", () => {
