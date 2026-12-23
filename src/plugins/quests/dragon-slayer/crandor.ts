@@ -8,7 +8,14 @@ import { isPlayer } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { combatStateOf } from '@plugins/combat/core/combat-state';
-import { DOOR_SWING_TICKS, INVISIBLE_WALL, doorOpenOffset, onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
+import {
+    DOOR_SWING_TICKS,
+    INVISIBLE_WALL,
+    doorOpenOffset,
+    onDoorAxis,
+    stepThrough,
+    walkThroughDoor,
+} from '@plugins/objects/doors/walk-through-door';
 import type { LandscapeObject } from '@runejs/filestore';
 import { DRAGON_COMPLETE, QUEST_ID, Stage, dragonquest, stateOf, updateState } from './stages';
 
@@ -65,7 +72,7 @@ const MIRRORED_OPEN_OFFSETS: [number, number][] = [
     [1, -1],
 ];
 
-/** A metal gate swung for three ticks, an invisible wall in its place and its leaf beside, as a door is. */
+/** A metal gate swung for two ticks, an invisible wall in its place and its leaf beside, as a door is. */
 const swingGate = async (player: Player, gate: LandscapeObject, leafId: number, mirrored: boolean): Promise<void> => {
     const [dx, dy] = mirrored ? MIRRORED_OPEN_OFFSETS[gate.orientation & 3] : doorOpenOffset(gate);
     const instance = player.instance;
@@ -90,9 +97,11 @@ const throughGate = async (player: Player, gate: LandscapeObject, leafId: number
     }
     const gateTile = new Position(gate.x, gate.y, gate.level);
     let destination = gateTile;
+    // Heard as the player is put on its tile, and stepped through at a walk, as every door is (walk-through-door.ts)
+    player.playSound(GATE_SOUND);
     if (fromLair) {
         if (!player.position.equals(gateTile)) {
-            player.teleport(gateTile);
+            stepThrough(player, gateTile);
             try {
                 await player.delayManager.scriptDelay(ONTO_GATE_TICKS);
             } catch {
@@ -102,9 +111,8 @@ const throughGate = async (player: Player, gate: LandscapeObject, leafId: number
         const [dx, dy] = doorOpenOffset(gate);
         destination = new Position(gate.x + dx, gate.y + dy, gate.level);
     }
-    player.teleport(destination);
+    stepThrough(player, destination);
     void swingGate(player, gate, leafId, mirrored);
-    player.playSound(GATE_SOUND);
 };
 
 export const openRightGate: objectInteractionActionHandler = ({ player, object }) => throughGate(player, object, RIGHT_GATE_OPEN, true);

@@ -88,6 +88,6 @@ describe('the quest scrolls', () => {
     });
 
     it.each(Object.entries(PICTURE_SIZES))('%s draws its picture at the screenshot’s size, %i', (questId, size) => {
-        expect(quests.find(each => each.id === questId)!.onComplete.questCompleteWidget.modelZoom).toBe(size);
+        expect(quests.find(each => each.id === questId)!.onComplete.questCompleteWidget?.modelZoom).toBe(size);
     });
 });
