@@ -349,10 +349,11 @@ export const OUT_TO_FIGHT: Cutscene = Cutscene.parse({
  * [label,arena_release_scorp]: 6 ticks; [label,arena_release_bouncer]: 7 ticks
  * Lost City: "again, guessed numbers". The camera is e97JyqxsPc8's (0:40 and 1:16) and Y6eWjQnV4Mo's (3:12 and 3:51), which
  * agree. In the first the gates open when the creature has walked to them, as the ogre's do, it walks out where Lost City
- * moves it at once, and the camera is back two ticks later.
+ * moves it at once, and the camera is back two ticks later. Four films from 23 May 2007 on hold the scorpion's for five: it had
+ * a new, bigger model since 8 May 2007, and the 435 has the old one.
  *
- * UNVERIFIED (FAR-2): that the wait is the creature's walk is read from the ogre's script, and Y6eWjQnV4Mo holds the scorpion's
- * camera five ticks after the gates, Bouncer's two. More films of the scorpion's release would settle it.
+ * UNVERIFIED (FAR-2): that the wait for the gates is the creature's walk is read from the ogre's script. It does differ from film
+ * to film; one that shows where the creature starts would settle it.
  */
 const release = (id: string, npc: string, cage: Tile, player: Tile, creatureAt: Tile): Cutscene => {
     const delay = Math.max(Math.abs(creatureAt.x - cage.x), Math.abs(creatureAt.y - cage.y));

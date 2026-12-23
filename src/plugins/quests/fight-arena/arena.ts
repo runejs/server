@@ -55,7 +55,8 @@ import {
  *
  * The fights are in the world everyone is in, with its own people: the ogre, the scorpion and Bouncer come out of their
  * cages, and the General who stands there fights. Another player may stand by, and be told that somebody else is fighting
- * (YouTube, Y6eWjQnV4Mo of 3 June 2007). One already taken gets a second beside it, for a while, as Lost City adds them.
+ * (YouTube, Y6eWjQnV4Mo of 3 June 2007). One already taken gets a second beside it, for a while, as Lost City adds them: two
+ * Bouncers and two Generals, one for each player, are on zZdJtsTwnWo of 2 January 2008 (0:39 and 3:09).
  */
 
 /**
@@ -93,8 +94,8 @@ const addFor = async (player: Player, npcKey: string, at: Tile, face: Direction)
  * The creature a fight is with, as 377's releases find it: the one in its cage; one that is out and in no fight, which goes
  * for the player at once (null: there is nothing to let out); or, when it fights somebody else, another in its cage.
  *
- * UNVERIFIED (FAR-1): the second one is Lost City's reading, without a source of its own, and that one busy in somebody
- * else's scene counts as taken is ours. A film of two players at the same fight would settle it.
+ * UNVERIFIED (FAR-1): how the second one comes (here from the cage, with the scene) and that it goes after 500 ticks are Lost
+ * City's, and that one busy in somebody else's scene counts as taken is ours. A film of the second one let out would settle it.
  */
 const fromItsCage = async (player: Player, npcKey: string): Promise<Npc | null> => {
     const cage = CAGES[npcKey];
