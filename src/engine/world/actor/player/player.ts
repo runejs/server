@@ -844,7 +844,7 @@ export class Player extends Actor {
         for (let i = 0; i < 5; i++) {
             this.modifyWidget(widgets.questReward, { childId: 9 + i, text: rewardText[i] ?? '' });
         }
-        if (scroll.itemId) {
+        if (scroll.itemId !== undefined) {
             // The item as the item (if_setobject): its own recolours and retextures, which its bare model lacks
             this.outgoingPackets.setItemOnWidget(widgets.questReward, 3, scroll.itemId, scroll.modelZoom ?? 0);
         } else if (scroll.modelId) {

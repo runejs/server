@@ -20,7 +20,6 @@
         "rs:red_monkey talk-to",
         "rs:teleport_crystal_1 activate"
     ],
-    "Item 0, which the server takes for no item at all: a fault of its own to mend": ["rs:dwarf_remains option-5"],
     "A pet fish: what is said is OSRS's, of its own kind of pet; how playing and feeding look is not known": [
         "rs:fishbowl:6670 feed",
         "rs:fishbowl:6670 play-with",
