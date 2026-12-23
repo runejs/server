@@ -6,7 +6,8 @@ import { type DialogueTree, dialogue, execute, titled } from '@engine/world/acto
 import { Skill } from '@engine/world/actor/skills';
 import { statRandom } from '@engine/world/skill-util/stat-random';
 import * as data from '../../../../data/config/cooking-recipes.json';
-import { box, give, makeByHand, type Recipe, take } from './by-hand';
+import { type Recipe, box, give, makeByHand, take } from './by-hand';
+import { WATER, mixDough } from './dough';
 
 /**
  * What is made in the hand for cooking: two items used on one another become a third (data/config/cooking-recipes.json,
@@ -15,7 +16,6 @@ import { box, give, makeByHand, type Recipe, take } from './by-hand';
  */
 const { dough, emptied, cake, kebab } = data;
 const recipes: Recipe[] = data.recipes;
-const water = dough.water as Record<string, string>;
 const { ___unverified: _unverified, ...emptiedInto } = emptied as unknown as Record<string, { gives: string; says: string }>;
 /** By what the player is told: the pairs that make nothing, or not yet. */
 const { ___source: _source, ...notYet } = data.notYet as unknown as Record<string, string[][]>;
@@ -28,14 +28,14 @@ const make =
     async ({ player }) =>
         void (await makeByHand(player, recipe));
 
-/** Flour and water: which dough is asked, and the pot and what held the water are kept. */
-const mixDough: itemOnItemActionHandler = async ({ player, usedItem, usedWithItem }) => {
+/** Flour and water: which dough is asked. */
+const askForDough: itemOnItemActionHandler = async ({ player, usedItem, usedWithItem }) => {
     // Two items go and three come
     if (player.inventory.getOpenSlotCount() < 1) {
         player.sendMessage(dough.noRoom);
         return;
     }
-    const held = [usedItem, usedWithItem].map(item => keyOf(item.itemId)).find(key => key in water)!;
+    const held = [usedItem, usedWithItem].map(item => keyOf(item.itemId)).find(key => key in WATER)!;
     let chosen: (typeof dough.choices)[number] | undefined;
     const choices = dough.choices.flatMap((each): (string | DialogueTree)[] => [each.choice, [execute(() => (chosen = each))]]);
     try {
@@ -44,11 +44,9 @@ const mixDough: itemOnItemActionHandler = async ({ player, usedItem, usedWithIte
         // The question was closed, or the player did something else
         return;
     }
-    if (!chosen || !take(player, [dough.flour, held])) {
-        return;
+    if (chosen && mixDough(player, dough.flour, held, chosen.makes)) {
+        player.sendMessage(chosen.says);
     }
-    give(player, [dough.emptied, water[held], chosen.makes]);
-    player.sendMessage(chosen.says);
 };
 
 /** Egg, flour and milk in a tin: used one on the tin, the other two are looked for, and asked for by name. */
@@ -98,8 +96,8 @@ const plugin: ContentPlugin = {
     hooks: [
         {
             type: 'item_on_item',
-            items: Object.keys(water).map(holder => ({ item1: dough.flour, item2: holder })),
-            handler: mixDough,
+            items: Object.keys(WATER).map(holder => ({ item1: dough.flour, item2: holder })),
+            handler: askForDough,
         },
         ...recipes.map(recipe => ({
             type: 'item_on_item' as const,

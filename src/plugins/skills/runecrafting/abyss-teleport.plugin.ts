@@ -1,13 +1,14 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import type { playerInitActionHandler } from '@engine/action/pipe/player-init.action';
+import { randomBetween } from '@engine/util/rng';
+import { setVarbit } from '@engine/util/varbits';
 import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
 import { Position } from '@engine/world/position';
-import { randomBetween } from '@engine/util/rng';
-import { setVarbit } from '@engine/util/varbits';
 import { isDying } from '@plugins/combat/core/combat-state';
 import { skull } from '@plugins/combat/core/skull';
 import { deactivateAllPrayers } from '@plugins/combat/prayer/prayers';
+import { landByTeleport } from '@plugins/items/teleports/crossing';
 
 /**
  * The Mage of Zamorak's Teleport into the Abyss, from the Wilderness north of Edgeville. The 435 cache gates it: the
@@ -81,7 +82,7 @@ const enterTheAbyss = (player: Player): void => {
     setVarbit(player, LAYOUT, layout);
     const tiles = walkableAround(player, BEFORE_THE_BLOCKAGE[layout]);
     player.stopAnimation();
-    player.teleport(tiles[randomBetween(0, tiles.length - 1)]);
+    landByTeleport(player, tiles[randomBetween(0, tiles.length - 1)]);
 
     player.skills.setLevel(Skill.PRAYER, 0);
     player.outgoingPackets.updateSkill(Skill.PRAYER, 0, player.skills.prayer.exp);

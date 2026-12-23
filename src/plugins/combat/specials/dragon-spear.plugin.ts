@@ -5,7 +5,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { isNpc } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
 import { footprintOf } from '../core/reach';
-import { registerSpecialAttack } from '../core/specials';
+import { type SpecialShow, registerSpecialAttack, showSpecial } from '../core/specials';
 
 /**
  * Shove: for a quarter of the bar, no damage, but anything a tile wide is pushed a tile straight away from the
@@ -16,20 +16,18 @@ import { registerSpecialAttack } from '../core/specials';
  * not moved this tick is pushed: NPCs have had their turn, so the step stands, where a player's own turn may still
  * come this tick and overwrite it. A player is stunned where they stand.
  */
-const ANIMATION = 1064;
-const GRAPHIC = 253;
+const SHOW: SpecialShow = { animation: 1064, graphic: 253, sound: 2544 };
 const STUN_GRAPHIC = 254;
-const GRAPHIC_HEIGHT = 100;
+const STUN_GRAPHIC_HEIGHT = 96;
 export const SHOVE_STUN_TICKS = 3;
 
 const shove = (attacker: Player, target: Actor): void => {
-    attacker.playAnimation(ANIMATION);
-    attacker.playGraphics({ id: GRAPHIC, delay: 0, height: GRAPHIC_HEIGHT });
+    showSpecial(attacker, target, SHOW);
     if (footprintOf(target) > 1) {
         attacker.sendMessage('That creature is too large to knock back!');
         return;
     }
-    target.playGraphics({ id: STUN_GRAPHIC, delay: 0, height: GRAPHIC_HEIGHT });
+    target.playGraphics({ id: STUN_GRAPHIC, delay: 0, height: STUN_GRAPHIC_HEIGHT });
     if (isNpc(target)) {
         knockBack(target, attacker);
     }

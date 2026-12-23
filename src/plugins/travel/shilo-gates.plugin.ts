@@ -119,15 +119,27 @@ const lookAtCart = async ({ player }: ObjectInteractionAction): Promise<void> =>
     await dialogue([player], [text => `You see a broken cart has been placed here.\nYou suspect it's intended to keep people out.`]);
 };
 
-const jump = (player: Player, x: number): void => {
+/**
+ * Over the cart, as on film (videos TwihE8LB6FE, 2 July 2006, at 1:11, and mxX7rB1PnEM, 20 May 2007, at 0:51): two lines
+ * together, and the third as the player lands.
+ *
+ * UNVERIFIED (MF-72): that they land a tick later. It is 0.6 seconds in one film and 1.2 in the other. A third would settle it.
+ */
+const jump = async (player: Player, x: number): Promise<void> => {
+    player.sendMessage(`You climb up onto the cart.`);
     player.sendMessage(`You nimbly jump from one side of the cart...`);
+    try {
+        await player.delayManager.scriptDelay(0);
+    } catch {
+        return;
+    }
     player.sendMessage(`...to the other and climb down again.`);
     player.jumpTo(new Position(x, CART.y + 1, 0));
 };
 
 const climbCart = async ({ player }: ObjectInteractionAction): Promise<void> => {
     if (player.position.x <= CART.x) {
-        jump(player, CART.x + CART_SIZE);
+        await jump(player, CART.x + CART_SIZE);
         return;
     }
     let climbs = false;
@@ -152,7 +164,7 @@ const climbCart = async ({ player }: ObjectInteractionAction): Promise<void> => 
         ],
     );
     if (climbs) {
-        jump(player, CART.x - 1);
+        await jump(player, CART.x - 1);
     } else if (thinksBetter) {
         player.sendMessage(`You think better of clambering over the cart, you might get dirty.`);
         try {
