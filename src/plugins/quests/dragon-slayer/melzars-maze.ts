@@ -87,10 +87,6 @@ export const keyOnColouredDoor: itemOnObjectActionHandler = async ({ player, obj
     await walkThroughDoor(player, object, DOOR_LEAF, onDoorAxis(player, object));
 };
 
-export const climbBrokenLadder: objectInteractionActionHandler = ({ player }) => {
-    player.sendMessage("The ladder is broken, I can't climb it.");
-};
-
 /** Down into the cellar, straight below the player (no arrive delay, as 2004scape's funladdertop). */
 export const climbDownToCellar: objectInteractionActionHandler = async ({ player }) => {
     const below = player.position.clone();

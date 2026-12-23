@@ -19,7 +19,6 @@ import { talkToJenkins, talkToKlarense } from './klarense';
 import { boardShip, climbDownIntoHold, climbUpToDeck, leaveShip, plankOnHole, repairHole } from './lady-lumbridge';
 import {
     MELZARS_CHEST,
-    climbBrokenLadder,
     climbDownToCellar,
     keyOnColouredDoor,
     mazeCreatureDied,
@@ -174,7 +173,7 @@ export default {
             ],
             handler: joinPieces,
         },
-        // Melzar's Maze: the front door, the exit, the coloured doors, the broken ladders, the cellar and the chest
+        // Melzar's Maze: the front door, the exit, the coloured doors, the cellar and the chest
         { type: 'object_interaction', objectIds: 'rs:object/2595', options: 'open', walkTo: true, handler: openFrontDoor },
         { type: 'item_on_object', objectIds: 'rs:object/2595', itemIds: MAZE_KEY, walkTo: true, handler: mazeKeyOnFrontDoor },
         { type: 'object_interaction', objectIds: 'rs:object/2602', options: 'open', walkTo: true, handler: openExitDoor },
@@ -191,7 +190,6 @@ export default {
         { type: 'item_on_object', objectIds: 'rs:object/2599', itemIds: BLUE_KEY, walkTo: true, handler: keyOnColouredDoor },
         { type: 'item_on_object', objectIds: 'rs:object/2600', itemIds: MAGENTA_KEY, walkTo: true, handler: keyOnColouredDoor },
         { type: 'item_on_object', objectIds: 'rs:object/2601', itemIds: GREEN_KEY, walkTo: true, handler: keyOnColouredDoor },
-        { type: 'object_interaction', objectIds: 'rs:object/1752', options: 'climb-up', walkTo: true, handler: climbBrokenLadder },
         { type: 'object_interaction', objectIds: 'rs:object/2605', options: 'climb-down', walkTo: true, handler: climbDownToCellar },
         {
             type: 'object_interaction',

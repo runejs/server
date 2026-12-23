@@ -170,6 +170,15 @@ describe('Dragon Slayer, the other ways', () => {
         expect(at()).toEqual([OUTSIDE_WORMBRAINS_CELL.x, OUTSIDE_WORMBRAINS_CELL.y, 0]);
     }, 180_000);
 
+    it("says once that a broken ladder in Melzar's Maze cannot be climbed", async () => {
+        const broken = "The ladder is broken, I can't climb it.";
+        await goTo({ x: 2937, y: 3246, level: 1 });
+        await clickObject('Ladder', { x: 2937, y: 3247 }, 'Climb-up');
+        const said = [...(await messagesUntil(broken)), ...messages((await time.advance(3)).observations)];
+        expect(said.filter(line => line === broken)).toHaveLength(1);
+        expect(server().position.level).toBe(1);
+    }, 180_000);
+
     it('has Melzar rave nearly all the while he fights', async () => {
         await goTo({ x: 2930, y: 9649, level: 0 });
         const melzar = scene.world.npcList.find((npc): npc is Npc => npc?.key === 'rs:melzar_the_mad')!;
