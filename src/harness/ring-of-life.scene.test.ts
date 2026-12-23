@@ -1,6 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
 import { queueHit } from '@plugins/combat/core/hits';
+import { POISON_INTERVAL_TICKS, poison, poisonDamage } from '@plugins/combat/core/poison';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -65,6 +66,24 @@ describe('a wearer of the ring of life', () => {
         expect(ring()).toBeUndefined();
         expect(me().skills.hitpoints.level).toBe(9);
         expect((await player.look(0)).chat.filter(({ text }) => text === LINE)).toHaveLength(1);
+    }, 120_000);
+
+    it('is not caught by poison on the way: it shows the tick after they land', async () => {
+        me().skills.setLevel('hitpoints', 20);
+        // Its first hit comes thirty ticks on, a tick or two into the cast
+        poison(me(), 20);
+        await time.advance(POISON_INTERVAL_TICKS - 2);
+        blow(11);
+        const landed: boolean[] = [];
+        const poisoned: boolean[] = [];
+        for (let tick = 0; tick < 10; tick++) {
+            const { observations } = await time.advance(1);
+            poisoned.push(observations.some(({ type, hitpoints }) => type === 'self.hit' && Number(hitpoints) < 9));
+            landed.push((await fromLumbridge()) <= 2);
+        }
+        expect(landed.indexOf(true)).toBeGreaterThan(0);
+        expect(poisoned.indexOf(true)).toBe(landed.indexOf(true) + 1);
+        expect([me().skills.hitpoints.level, ring()]).toEqual([9 - poisonDamage(20), undefined]);
     }, 120_000);
 
     it('dies all the same of a blow that takes the last at once', async () => {

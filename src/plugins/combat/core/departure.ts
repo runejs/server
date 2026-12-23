@@ -1,5 +1,6 @@
 import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
+import { turnClock } from '@engine/world/actor/tick-queue';
 import { combatStateOf } from './combat-state';
 
 /**
@@ -39,7 +40,8 @@ export const depart = (player: Player): (() => void) => {
     return () => {
         departure.away = false;
         departure.made++;
-        departure.arrivedAt = player.tickQueue.currentTick;
+        // Between ticks (jewellery, tablets, the ring of life) they arrive in the coming one, which their queue has not counted yet
+        departure.arrivedAt = player.tickQueue.currentTick + (turnClock.inProgress ? 0 : 1);
     };
 };
 
