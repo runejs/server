@@ -13005,7 +13005,144 @@
                 }
             ],
             "demon": true
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "7/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "29/128",
+                "amount": 40,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "30/128",
+                "amount": 120,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "10/128",
+                "amount": 200,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "1/128",
+                "amount": 450,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "8/128",
+                "amount": 60,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "3/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "5/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "1/128",
+                "amount": 30,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_axe",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_full_helm",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_scimitar",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:black_boots",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_sq_shield",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_chainbody",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_med_helm",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:gold_ore",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:meat_pizza:0",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:bones_and_big_bones",
+                "frequency": "7/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:bones_and_three_big_bones",
+                "frequency": "3/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "1/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "4/128",
+                "group": "main"
+            }
+        ],
+        "drop_source": "Items: tip.it's bestiary, 9 September 2006 (all of them), and RuneScape wiki \"Bloodveld\", 1 December 2006; Jagex's manual 2159, 14 July 2006 (black boots). Rates: OSRS wiki \"Bloodveld\", December 2026, which Lost City 377 has too but for the gem table (there 1 in 128). Only inferred: that the rates of 2006 were OSRS's. Bones, not the vile ashes of 16 June 2021. Left out: looting bag, ensouled head, ecumenical and brimstone keys (OSRS), clue scrolls (there are no treasure trails)",
+        "___unverified": "UNVERIFIED (MR-29): the rates are OSRS's of today, the items October 2006's. A list of 2005 to 2007 with rates, or some hundred kills on film, would settle them"
     },
     "rs:bloodveld:1619": {
         "cache": {
@@ -13067,7 +13204,144 @@
                 }
             ],
             "demon": true
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "7/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "29/128",
+                "amount": 40,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "30/128",
+                "amount": 120,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "10/128",
+                "amount": 200,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "1/128",
+                "amount": 450,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "8/128",
+                "amount": 60,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "3/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "5/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "1/128",
+                "amount": 30,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_axe",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_full_helm",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_scimitar",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:black_boots",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_sq_shield",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_chainbody",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_med_helm",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:gold_ore",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:meat_pizza:0",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:bones_and_big_bones",
+                "frequency": "7/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:bones_and_three_big_bones",
+                "frequency": "3/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "1/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "4/128",
+                "group": "main"
+            }
+        ],
+        "drop_source": "Items: tip.it's bestiary, 9 September 2006 (all of them), and RuneScape wiki \"Bloodveld\", 1 December 2006; Jagex's manual 2159, 14 July 2006 (black boots). Rates: OSRS wiki \"Bloodveld\", December 2026, which Lost City 377 has too but for the gem table (there 1 in 128). Only inferred: that the rates of 2006 were OSRS's. Bones, not the vile ashes of 16 June 2021. Left out: looting bag, ensouled head, ecumenical and brimstone keys (OSRS), clue scrolls (there are no treasure trails)",
+        "___unverified": "UNVERIFIED (MR-29): the rates are OSRS's of today, the items October 2006's. A list of 2005 to 2007 with rates, or some hundred kills on film, would settle them"
     },
     "rs:cockatrice": {
         "cache": {
@@ -30673,7 +30947,99 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "21/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "3/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_battleaxe",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_axe",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "23/128",
+                "amount": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "12/128",
+                "amount": 20,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "1/128",
+                "amount": 30,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "6/128",
+                "amount": 45,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coal",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_bar",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "14/128",
+                "group": "main"
+            }
+        ],
+        "drop_source": "Items: tip.it's bestiary, 12 October 2006, levels 57 and 74; rates: OSRS wiki \"Bandit (Bandit Camp)\", December 2026. Only inferred: that the rates of 2006 were OSRS's; the steel axe, where tip.it has a steel battleaxe. OSRS has one list for both levels; tip.it's for level 74 is shorter but has nothing else. In 30 of 128 only the bones",
+        "___unverified": "UNVERIFIED (MR-29): the rates are OSRS's of today, the items October 2006's. A list of 2005 to 2007 with rates, or some hundred kills on film, would settle them. UNVERIFIED (MR-32): the steel axe is OSRS's; tip.it, 12 October 2006, has a steel battleaxe"
     },
     "rs:bandit:1927": {
         "cache": {
@@ -30787,7 +31153,99 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "21/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "3/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_battleaxe",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_axe",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "23/128",
+                "amount": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "12/128",
+                "amount": 20,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "1/128",
+                "amount": 30,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "6/128",
+                "amount": 45,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coal",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_bar",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "14/128",
+                "group": "main"
+            }
+        ],
+        "drop_source": "Items: tip.it's bestiary, 12 October 2006, levels 57 and 74; rates: OSRS wiki \"Bandit (Bandit Camp)\", December 2026. Only inferred: that the rates of 2006 were OSRS's; the steel axe, where tip.it has a steel battleaxe. OSRS has one list for both levels; tip.it's for level 74 is shorter but has nothing else. In 30 of 128 only the bones",
+        "___unverified": "UNVERIFIED (MR-29): the rates are OSRS's of today, the items October 2006's. A list of 2005 to 2007 with rates, or some hundred kills on film, would settle them. UNVERIFIED (MR-32): the steel axe is OSRS's; tip.it, 12 October 2006, has a steel battleaxe"
     },
     "rs:unnamed_1932": {
         "cache": {
@@ -36233,7 +36691,128 @@
                 "defend": 779,
                 "death": 777
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "8/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "25/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "24/128",
+                "amount": 20,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "8/128",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "4/128",
+                "amount": 90,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "1/128",
+                "amount": 120,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_med_helm",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_sword",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_scimitar",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_axe",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_arrow",
+                "frequency": "2/128",
+                "amount": 24,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:air_rune",
+                "frequency": "3/128",
+                "amount": 30,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:water_rune",
+                "frequency": "3/128",
+                "amount": 18,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "3/128",
+                "amount": 8,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "1/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "2/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_bar",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "13/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "2/128",
+                "group": "main"
+            }
+        ],
+        "drop_source": "Items: tip.it's bestiary, 12 October 2006, every one of them; rates: OSRS wiki \"Giant skeleton (Shadow Dungeon)\", December 2026. Only inferred: that the rates of 2006 were OSRS's. Left out: the long and curved bones and the champion scroll",
+        "___unverified": "UNVERIFIED (MR-29): the rates are OSRS's of today, the items October 2006's. A list of 2005 to 2007 with rates, or some hundred kills on film, would settle them"
     },
     "rs:damis": {
         "cache": {

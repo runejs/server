@@ -49,7 +49,6 @@ describe('the imported monsters', () => {
         'rs:pyrefiend:1634',
         'rs:pyrefiend:1635',
         'rs:pyrefiend:1636',
-        'rs:bouncer',
         'rs:chronozon',
         'rs:holthion',
         'rs:othainian',
@@ -58,6 +57,26 @@ describe('the imported monsters', () => {
         expect(all[key].drop_table?.filter(({ itemKey }) => itemKey === 'rs:ashes')).toEqual([
             { itemKey: 'rs:ashes', frequency: 'always', amount: 1 },
         ]);
+    });
+
+    it('leave bones where that is all they left in October 2006', () => {
+        for (const [key, bones] of [
+            ['rs:bouncer', 'rs:bones'],
+            ['rs:halla', 'rs:bones'],
+            ['rs:giant_crypt_spider', 'rs:bones'],
+            ['rs:death_wing', 'rs:bones_bat'],
+            ['rs:thrower_troll:1132', 'rs:bones_big'],
+            ['rs:skeleton:1471', 'rs:bones_monkey_skeleton_gorilla'],
+        ]) {
+            expect(all[key].drop_table).toEqual([{ itemKey: bones, frequency: 'always', amount: 1 }]);
+        }
+    });
+
+    it("leave the pieces Jagex's manual names for bloodvelds and desert lizards (article 2159, 14 July 2006)", () => {
+        for (const key of ['rs:bloodveld', 'rs:bloodveld:1619']) expect(drops(key)).toContain('rs:black_boots');
+        for (const key of ['rs:desert_lizard', 'rs:desert_lizard:2805', 'rs:desert_lizard:2806']) {
+            expect(drops(key)).toEqual(expect.arrayContaining(['rs:mystic_gloves:4115', 'rs:mystic_boots:4117']));
+        }
     });
 
     it.each(['rs:ghost:104', 'rs:salarin_the_twisted'])('%s attacks first', key => {

@@ -7988,7 +7988,141 @@
                     "max_hit": 11
                 }
             ]
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:boots",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:robe_top",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:robe_bottoms",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:pineapple",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toad_crunchies",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:worm_batta",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blurberry_special",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:swamp_toad",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mahogany_logs",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:teak_logs",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:teak_logs",
+                "frequency": "1/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_arrow",
+                "frequency": "10/128",
+                "amount": 6,
+                "amountMax": 11,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_arrow",
+                "frequency": "10/128",
+                "amount": 12,
+                "amountMax": 23,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "10/128",
+                "amount": 10,
+                "amountMax": 14,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "10/128",
+                "amount": 1,
+                "amountMax": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cabbage_seed",
+                "frequency": "10/128",
+                "amount": 10,
+                "amountMax": 19,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cabbage:noted",
+                "frequency": "10/128",
+                "amount": 20,
+                "amountMax": 59,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tortoise_shell",
+                "frequency": "8/128",
+                "amount": 1,
+                "amountMax": 3,
+                "group": "main"
+            },
+            {
+                "table": "rs:tortoise_seeds_and_arrows",
+                "frequency": "10/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:tortoise_herb_and_cabbages",
+                "frequency": "10/128",
+                "group": "main"
+            }
+        ],
+        "drop_source": "Items: tip.it's bestiary, 12 October 2006, Tortoise, level 92; rates: OSRS wiki \"Tortoise\", December 2026. Only inferred: that the rates of 2006 were OSRS's. Bones: OSRS and the RuneScape wiki of 29 May 2007 (three of them, the three gnomes'); tip.it has big bones. The pink clothes are the boots, robe top and robe bottoms 626, 636 and 646. Left out: the perfect shell (2 in 128), which came on 20 March 2007, and the bone for Rag and Bone Man",
+        "___unverified": "UNVERIFIED (MR-29): the rates are OSRS's of today, the items October 2006's. A list of 2005 to 2007 with rates, or some hundred kills on film, would settle them"
     },
     "rs:captain_dalbur": {
         "cache": {

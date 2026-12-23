@@ -13117,7 +13117,113 @@
                 "defend": 607,
                 "death": 606
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:mystic_gloves:4115",
+                "frequency": "1/512",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "30/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "4/128",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "4/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "22/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coal",
+                "frequency": "13/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:silver_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:silver_bar",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_ore",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:kebab",
+                "frequency": "13/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:waterskin_0",
+                "frequency": "4/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_and_fire_runes",
+                "frequency": "10/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:allotment_seeds_and_waterskins",
+                "frequency": "9/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "4/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:two_gem_drops",
+                "frequency": "2/128",
+                "group": "main"
+            }
+        ],
+        "drop_source": "Items: tip.it's bestiary, 12 October 2006 (levels 12 and 24) and 9 September 2006 (level 42), captures/tipit_2006/monsters.tsv; RuneScape wiki \"Desert lizard\", 1 December 2006; Jagex's manual 2159, 14 July 2006 (the mystic gloves). Rates and what falls together: OSRS wiki \"Desert Lizard\", \"Small Lizard\" and \"Lizard\" as of 18 August 2026, before OSRS put energy potions in place of the coal and waterskins. Only inferred: that the rates of 2006 were OSRS's. Left out: snape grass seeds (2019), the bones for Rag and Bone Man. Lost City 377's own script is not to be followed: it rolls below 128 and has entries to 146. Big bones: all of them",
+        "___unverified": "UNVERIFIED (MR-29): the rates are OSRS's of today, the items October 2006's. A list of 2005 to 2007 with rates, or some hundred kills on film, would settle them"
     },
     "rs:desert_lizard": {
         "cache": {
@@ -13183,7 +13289,118 @@
                 "defend": 607,
                 "death": 606
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:mystic_gloves:4115",
+                "frequency": "1/512",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "30/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "4/128",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "4/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "22/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coal",
+                "frequency": "13/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:silver_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:silver_bar",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_ore",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:kebab",
+                "frequency": "13/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:waterskin_0",
+                "frequency": "4/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_and_fire_runes",
+                "frequency": "10/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:allotment_seeds_and_waterskins",
+                "frequency": "9/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "4/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:two_gem_drops",
+                "frequency": "2/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mystic_boots:4117",
+                "frequency": "1/512",
+                "amount": 1
+            }
+        ],
+        "drop_source": "Items: tip.it's bestiary, 12 October 2006 (levels 12 and 24) and 9 September 2006 (level 42), captures/tipit_2006/monsters.tsv; RuneScape wiki \"Desert lizard\", 1 December 2006; Jagex's manual 2159, 14 July 2006 (the mystic gloves). Rates and what falls together: OSRS wiki \"Desert Lizard\", \"Small Lizard\" and \"Lizard\" as of 18 August 2026, before OSRS put energy potions in place of the coal and waterskins. Only inferred: that the rates of 2006 were OSRS's. Left out: snape grass seeds (2019), the bones for Rag and Bone Man. Lost City 377's own script is not to be followed: it rolls below 128 and has entries to 146. The mystic boots are tip.it's (12 October 2006, level 24 alone) and Jagex's (manual 2159); OSRS has them from cockatrices only. UNVERIFIED: their rate, taken as the gloves', 1 in 512",
+        "___unverified": "UNVERIFIED (MR-29): the rates are OSRS's of today, the items October 2006's. A list of 2005 to 2007 with rates, or some hundred kills on film, would settle them. UNVERIFIED (MR-30): the mystic boots are Jagex's and tip.it's of 2006, their rate the gloves', a guess: OSRS has them from cockatrices alone"
     },
     "rs:desert_lizard:2805": {
         "cache": {
@@ -13249,7 +13466,118 @@
                 "defend": 607,
                 "death": 606
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:mystic_gloves:4115",
+                "frequency": "1/512",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "30/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "4/128",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "4/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "22/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coal",
+                "frequency": "13/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:silver_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:silver_bar",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_ore",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:kebab",
+                "frequency": "13/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:waterskin_0",
+                "frequency": "4/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_and_fire_runes",
+                "frequency": "10/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:allotment_seeds_and_waterskins",
+                "frequency": "9/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "4/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:two_gem_drops",
+                "frequency": "2/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mystic_boots:4117",
+                "frequency": "1/512",
+                "amount": 1
+            }
+        ],
+        "drop_source": "Items: tip.it's bestiary, 12 October 2006 (levels 12 and 24) and 9 September 2006 (level 42), captures/tipit_2006/monsters.tsv; RuneScape wiki \"Desert lizard\", 1 December 2006; Jagex's manual 2159, 14 July 2006 (the mystic gloves). Rates and what falls together: OSRS wiki \"Desert Lizard\", \"Small Lizard\" and \"Lizard\" as of 18 August 2026, before OSRS put energy potions in place of the coal and waterskins. Only inferred: that the rates of 2006 were OSRS's. Left out: snape grass seeds (2019), the bones for Rag and Bone Man. Lost City 377's own script is not to be followed: it rolls below 128 and has entries to 146. The mystic boots are tip.it's (12 October 2006, level 24 alone) and Jagex's (manual 2159); OSRS has them from cockatrices only. UNVERIFIED: their rate, taken as the gloves', 1 in 512",
+        "___unverified": "UNVERIFIED (MR-29): the rates are OSRS's of today, the items October 2006's. A list of 2005 to 2007 with rates, or some hundred kills on film, would settle them. UNVERIFIED (MR-30): the mystic boots are Jagex's and tip.it's of 2006, their rate the gloves', a guess: OSRS has them from cockatrices alone"
     },
     "rs:desert_lizard:2806": {
         "cache": {
@@ -13315,7 +13643,118 @@
                 "defend": 607,
                 "death": 606
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:mystic_gloves:4115",
+                "frequency": "1/512",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "30/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "4/128",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "4/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "22/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coal",
+                "frequency": "13/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:silver_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:silver_bar",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_ore",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:kebab",
+                "frequency": "13/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:waterskin_0",
+                "frequency": "4/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_and_fire_runes",
+                "frequency": "10/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:allotment_seeds_and_waterskins",
+                "frequency": "9/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "4/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:two_gem_drops",
+                "frequency": "2/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mystic_boots:4117",
+                "frequency": "1/512",
+                "amount": 1
+            }
+        ],
+        "drop_source": "Items: tip.it's bestiary, 12 October 2006 (levels 12 and 24) and 9 September 2006 (level 42), captures/tipit_2006/monsters.tsv; RuneScape wiki \"Desert lizard\", 1 December 2006; Jagex's manual 2159, 14 July 2006 (the mystic gloves). Rates and what falls together: OSRS wiki \"Desert Lizard\", \"Small Lizard\" and \"Lizard\" as of 18 August 2026, before OSRS put energy potions in place of the coal and waterskins. Only inferred: that the rates of 2006 were OSRS's. Left out: snape grass seeds (2019), the bones for Rag and Bone Man. Lost City 377's own script is not to be followed: it rolls below 128 and has entries to 146. The mystic boots are tip.it's (12 October 2006, level 24 alone) and Jagex's (manual 2159); OSRS has them from cockatrices only. UNVERIFIED: their rate, taken as the gloves', 1 in 512",
+        "___unverified": "UNVERIFIED (MR-29): the rates are OSRS's of today, the items October 2006's. A list of 2005 to 2007 with rates, or some hundred kills on film, would settle them. UNVERIFIED (MR-30): the mystic boots are Jagex's and tip.it's of 2006, their rate the gloves', a guess: OSRS has them from cockatrices alone"
     },
     "rs:small_lizard": {
         "cache": {
@@ -13378,7 +13817,113 @@
                 "defend": 607,
                 "death": 606
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:mystic_gloves:4115",
+                "frequency": "1/512",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "30/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "4/128",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "4/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "22/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coal",
+                "frequency": "13/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:silver_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:silver_bar",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_ore",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:kebab",
+                "frequency": "13/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:waterskin_0",
+                "frequency": "4/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_and_fire_runes",
+                "frequency": "10/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:allotment_seeds_and_waterskins",
+                "frequency": "9/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "4/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:two_gem_drops",
+                "frequency": "2/128",
+                "group": "main"
+            }
+        ],
+        "drop_source": "Items: tip.it's bestiary, 12 October 2006 (levels 12 and 24) and 9 September 2006 (level 42), captures/tipit_2006/monsters.tsv; RuneScape wiki \"Desert lizard\", 1 December 2006; Jagex's manual 2159, 14 July 2006 (the mystic gloves). Rates and what falls together: OSRS wiki \"Desert Lizard\", \"Small Lizard\" and \"Lizard\" as of 18 August 2026, before OSRS put energy potions in place of the coal and waterskins. Only inferred: that the rates of 2006 were OSRS's. Left out: snape grass seeds (2019), the bones for Rag and Bone Man. Lost City 377's own script is not to be followed: it rolls below 128 and has entries to 146",
+        "___unverified": "UNVERIFIED (MR-29): the rates are OSRS's of today, the items October 2006's. A list of 2005 to 2007 with rates, or some hundred kills on film, would settle them"
     },
     "rs:small_lizard:2808": {
         "cache": {
@@ -13442,7 +13987,113 @@
                 "defend": 607,
                 "death": 606
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:mystic_gloves:4115",
+                "frequency": "1/512",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "30/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "4/128",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "4/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "22/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coal",
+                "frequency": "13/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:silver_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:silver_bar",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_ore",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:kebab",
+                "frequency": "13/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:waterskin_0",
+                "frequency": "4/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_and_fire_runes",
+                "frequency": "10/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:allotment_seeds_and_waterskins",
+                "frequency": "9/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "4/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:two_gem_drops",
+                "frequency": "2/128",
+                "group": "main"
+            }
+        ],
+        "drop_source": "Items: tip.it's bestiary, 12 October 2006 (levels 12 and 24) and 9 September 2006 (level 42), captures/tipit_2006/monsters.tsv; RuneScape wiki \"Desert lizard\", 1 December 2006; Jagex's manual 2159, 14 July 2006 (the mystic gloves). Rates and what falls together: OSRS wiki \"Desert Lizard\", \"Small Lizard\" and \"Lizard\" as of 18 August 2026, before OSRS put energy potions in place of the coal and waterskins. Only inferred: that the rates of 2006 were OSRS's. Left out: snape grass seeds (2019), the bones for Rag and Bone Man. Lost City 377's own script is not to be followed: it rolls below 128 and has entries to 146",
+        "___unverified": "UNVERIFIED (MR-29): the rates are OSRS's of today, the items October 2006's. A list of 2005 to 2007 with rates, or some hundred kills on film, would settle them"
     },
     "rs:al_the_camel": {
         "cache": {
@@ -21108,7 +21759,308 @@
             ],
             "aggressive": true,
             "aggression_radius": 1
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:gloves:3799",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fremennik_shirt",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fremennik_cloak:3761",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:spined_boots",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:spined_gloves",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fremennik_shield",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fremennik_helm",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fremennik_blade",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:casket",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:oyster_pearls",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:raw_bass",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:flattened_hide",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:stretched_hide",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:circular_hide",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:keg_of_beer:3801",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_javelin",
+                "frequency": "2/128",
+                "amount": 1,
+                "amountMax": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_arrow",
+                "frequency": "10/128",
+                "amount": 1,
+                "amountMax": 30,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:opal_bolt_tips",
+                "frequency": "10/128",
+                "amount": 1,
+                "amountMax": 20,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:seaweed",
+                "frequency": "30/128",
+                "amount": 1,
+                "amountMax": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:edible_seaweed",
+                "frequency": "8/128",
+                "amount": 1,
+                "amountMax": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "10/128",
+                "amount": 1,
+                "amountMax": 140,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:berserker_helm",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:archer_helm",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:farseer_helm",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:warrior_helm",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "8/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "1/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toadflax_seed",
+                "frequency": "1/645.9",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:irit_seed",
+                "frequency": "1/942.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:belladonna_seed",
+                "frequency": "1/975.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:poison_ivy_seed",
+                "frequency": "1/1354.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:avantoe_seed",
+                "frequency": "1/1381.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cactus_seed",
+                "frequency": "1/1453.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:kwuarm_seed",
+                "frequency": "1/2022",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:snapdragon_seed",
+                "frequency": "1/3033",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cadantine_seed",
+                "frequency": "1/4360",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lantadyme_seed",
+                "frequency": "1/6066.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarf_weed_seed",
+                "frequency": "1/9965.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:torstol_seed",
+                "frequency": "1/15502.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:air_talisman",
+                "frequency": "1/179.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:body_talisman",
+                "frequency": "1/179.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_talisman",
+                "frequency": "1/179.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_talisman",
+                "frequency": "1/179.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mind_talisman",
+                "frequency": "1/179.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:water_talisman",
+                "frequency": "1/179.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_talisman",
+                "frequency": "1/448",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_talisman",
+                "frequency": "1/597.36",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/597.36",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "Items: tip.it's bestiary, 12 October 2006 (Dagannoth, level 88), and OSRS wiki \"Dagannoth (Waterbirth Island)\", level 88, 18 November 2026; amounts and rates OSRS's. Only inferred: that the rates of 2006 were OSRS's, and the items OSRS has and tip.it lacks: the Fremennik shirt, oyster pearls, opal bolt tips and coins but for 23 and 38. tip.it has a tinderbox besides, which OSRS gives the level 90 one only: left out. The seeds and talismans are the level 90 dagannoth's as our import has them, the talismans at 5 in 128 for 4. Left out: potato cactus and snape grass seeds, ensouled head, brimstone key (OSRS), clue scrolls (there are no treasure trails), the ribs for Rag and Bone Man",
+        "___unverified": "UNVERIFIED (MR-29): the rates are OSRS's of today, the items October 2006's. A list of 2005 to 2007 with rates, or some hundred kills on film, would settle them. UNVERIFIED (MR-31): the Fremennik shirt, oyster pearls, opal bolt tips and the coins but for 23 and 38 are OSRS's alone; a list of 2005 to 2007 with them would settle it"
     },
     "rs:dagannoth:2888": {
         "cache": {
