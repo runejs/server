@@ -147,7 +147,6 @@ const MOST_SOUND_RADIUS = 15;
 const soundAround = (at: Position, instance: WorldInstance, sound: number, radius: number, delay = 0): void => {
     for (const player of activeWorld.findNearbyPlayers(at, radius * 2 + 1, instance.instanceId)) {
         if (player.position.level === at.level && chebyshev(player.position, at) <= radius) {
-            player.outgoingPackets.updateReferencePosition(at);
             player.outgoingPackets.playSoundAtPosition(sound, at.x, at.y, 1, Math.min(radius, MOST_SOUND_RADIUS), delay);
         }
     }
