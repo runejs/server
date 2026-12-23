@@ -9,7 +9,7 @@ import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { standsFor } from '@engine/world/script-length';
 import { schedule } from '@engine/world/task';
-import { canLightFireAt, stepOffTheLogs } from '@plugins/skills/firemaking/light-fire';
+import { ASHES_TICKS, canLightFireAt, stepOffTheLogs } from '@plugins/skills/firemaking/light-fire';
 import type { LandscapeObject } from '@runejs/filestore';
 import { type Gate, passThroughGate } from './gates';
 import { goToTutorialStep, showInstruction, showTutorialStep } from './instructions';
@@ -47,7 +47,6 @@ const CHOP_TICKS = 10;
 const TREE_REGROWS_TICKS = standsFor(16);
 const ENOUGH_LOGS = 3;
 const FIRE_TICKS = standsFor(150);
-const ASHES_TICKS = 100;
 const LOGS_LIE_TICKS = 200;
 
 /** A message box. */
