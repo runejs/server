@@ -15,7 +15,7 @@ import { GENERALS, GOLD_BAR, QUEST_ID, Stage, type Wanted, grubfootFor, stageOf,
 /**
  * Generals Bentnoze and Wartface. Their talk is the OSRS wiki's transcript, each general with his own lines whoever is
  * clicked: Wartface wants green, Bentnoze red. Its "Start the Goblin Diplomacy quest?" box is later OSRS; its two
- * answers are ordinary options here, worded as the player says them. While the quest is under way the third question
+ * answers are ordinary options here, worded as the player says them. Where a film of 2006 has other words, they are the film's. While the quest is under way the third question
  * is 2009scape's (where to get the armour, or handing it over), as the transcript only says "above". Moods: goblin
  * chat, and 2004scape's for the player where it has the line.
  */
@@ -132,7 +132,7 @@ const parts = (player: Player, wanted: Wanted | undefined, onHandingOver: () => 
         }
         return player.inventory.has(wanted.mail)
             ? [`I have some ${wanted.colour} armour here.`, [...hasIt(wanted), execute(onHandingOver)]]
-            : [`How am I meant to get ${wanted.colour} armour?`, [goTo('howToGetIt')]];
+            : [`Where am I meant to get ${wanted.colour} armour?`, [goTo('howToGetIt')]];
     };
     const colour = wanted?.colour ?? 'orange';
     return {
@@ -261,30 +261,25 @@ const parts = (player: Player, wanted: Wanted | undefined, onHandingOver: () => 
             ],
         ],
         howToGetIt: goTo => [
-            player => [Mood.confused, `How am I meant to get ${colour} armour?`],
+            player => [Mood.confused, `Where am I meant to get ${colour} armour?`],
             bentnoze => [Mood.goblin, `Well first you get goblin armour...`],
             wartface => [Mood.goblin, `...and then you dye it ${colour}!`],
             bentnoze => [Mood.goblin, `Even human should be able to work that out!`],
             goTo('where'),
         ],
+        // Two choices, and the talk is over once the first is answered: a video of 7 October 2006 (CZ0g7pr1-9g, 0:41 to 0:51)
         where: goTo => [
-            options => [
-                `Where do I get goblin armour?`,
-                [goTo('whereArmour')],
-                `Where do I get dye?`,
-                [goTo('whereDye')],
-                `Okay, I'll be back soon.`,
-                [player => [Mood.neutral, `Okay, I'll be back soon.`]],
-            ],
+            options => [`But where do I get goblin armour?`, [goTo('whereArmour')], `But where do I get dye?`, [goTo('whereDye')]],
         ],
-        whereArmour: goTo => [
-            player => [Mood.confused, `Where do I get goblin armour?`],
+        whereArmour: () => [
+            player => [Mood.confused, `But where do I get goblin armour?`],
             wartface => [Mood.goblin, `There some spare armour around village somewhere. You can take that.`],
             bentnoze => [Mood.goblin, `It in crates somewhere. Can't remember which crates now.`],
-            goTo('where'),
         ],
-        whereDye: goTo => [
-            player => [Mood.confused, `Where do I get dye?`],
+        // UNVERIFIED (CQ-53): that this answer ends the talk too, and that the player says the choice as it stands: the video chooses
+        // only the other, which does both. A film of this one chosen would settle it.
+        whereDye: () => [
+            player => [Mood.confused, `But where do I get dye?`],
             bentnoze => [Mood.goblin, `You go north of here into wilderness. There you find many ways to die!`],
             player => [Mood.neutral, `No, D-Y-E, not D-I-E.`],
             wartface => [Mood.goblin, `Stupid Bentnoze, you not know how to spell!`],
@@ -294,7 +289,6 @@ const parts = (player: Player, wanted: Wanted | undefined, onHandingOver: () => 
             player => [Mood.neutral, `Well where did you get your red and green dye from?`],
             wartface => [Mood.goblin, `Some goblin or other, he steal it. Say he steal it from old witch in Draynor Village.`],
             bentnoze => [Mood.goblin, `Maybe you can get more dye from her?`],
-            goTo('where'),
         ],
         leave: () => [player => [Mood.neutral, `I'll leave you to it.`]],
     };

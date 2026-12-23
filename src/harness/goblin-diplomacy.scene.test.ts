@@ -180,16 +180,16 @@ describe('Goblin Diplomacy', () => {
             'Do you want me to pick an armour colour for you?',
             'What about a different colour?',
             'I can do that.',
-            'Where do I get goblin armour?',
-            'Where do I get dye?',
-            "Okay, I'll be back soon.",
+            'But where do I get goblin armour?',
         ]);
         expect(said).toContain('That would mean me wrong... but at least Wartface not right!');
         expect(said).toContain('Yep, bring us orange armour.');
         expect(said).toContain('...and then you dye it orange!');
         expect(said).toContain("It in crates somewhere. Can't remember which crates now.");
-        expect(said).toContain('Say he steal it from old witch in Draynor Village.');
-        expect(said).toContain('Maybe you can get more dye from her?');
+        // The talk is over with that answer; the dye takes another
+        const again = await talkTo('General Bentnoze', [NOT_FAT, 'Where am I meant to get orange armour?', 'But where do I get dye?']);
+        expect(again).toContain('Say he steal it from old witch in Draynor Village.');
+        expect(again).toContain('Maybe you can get more dye from her?');
         expect(stage()).toBe(3);
         expect(await varbit(2378)).toBe(3);
     }, 180_000);
