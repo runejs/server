@@ -61,11 +61,14 @@ const changingThings = (): Changing[] => {
 const tabName = (line: number): string | undefined =>
     ((filestore.widgetStore.decodeWidget(widgets.questTab) as ParentWidget).children[line] as { text?: string } | undefined)?.text;
 
-/** What a quest sends at each stage its journal has an entry for, for a player who has done nothing but reach it. */
+/**
+ * What a quest sends at each stage its journal has an entry for, for a player who has done nothing but reach it; and before and after
+ * it, which is all that is known of a miniquest, as it has no journal.
+ */
 const valuesOf = ({ id, name, questTabId, questTabText, journalHandler, varps }: Quest): QuestValues => {
     const sends: QuestValues['sends'] = new Map();
     const player = new Player(null as any, null as any, null as any, 1, 'varbits', 'varbits', true);
-    for (const stage of varps ? Object.keys(journalHandler) : []) {
+    for (const stage of varps ? new Set(['0', ...Object.keys(journalHandler), 'complete']) : []) {
         const quest = new PlayerQuest(id);
         quest.complete = stage === 'complete';
         quest.progress = quest.complete ? 'complete' : Number(stage);
