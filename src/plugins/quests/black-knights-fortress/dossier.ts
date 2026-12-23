@@ -20,6 +20,7 @@ const READING = 4549;
 const EXPLOSION = 770;
 const COOLING_HANDS = 4551;
 
+// UNVERIFIED (CQ-39): the three waits, 2009scape's alone. A video or a recording of the dossier read would settle them.
 const READS_AFTER = 1;
 const EXPLODES_AFTER = 4;
 const COOLED_AFTER = 2;

@@ -1,8 +1,10 @@
+import type { PlayerInitAction } from '@engine/action/pipe/player-init.action';
 import { gameId } from '@engine/config/item-keys';
 import { Quest } from '@engine/world/actor/player/quest';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
 import { fishFoodOnFountain, poisonFishFood, poisonedFoodOnFountain, searchCompost, searchFountain, spadeOnCompost } from './grounds';
 import { ERNEST_JOURNAL } from './journal';
+import { ernestRewards, finishIfRestored } from './machine';
 import {
     climbDownToMaze,
     climbUpFromMaze,
@@ -14,7 +16,7 @@ import {
     searchBookcase,
 } from './manor';
 import { inspectLever, openMazeDoor, pullLever } from './maze';
-import { ernestRewards, talkToOddenstein } from './oddenstein';
+import { talkToOddenstein } from './oddenstein';
 import { CLOSET_KEY, FISH_FOOD, ODDENSTEIN, POISON, POISONED_FISH_FOOD, QUEST_ID, SPADE, VERONICA, ernestVarps } from './stages';
 import { talkToVeronica } from './veronica';
 
@@ -58,6 +60,7 @@ export default {
         }),
     ],
     hooks: [
+        { type: 'player_init', handler: ({ player }: PlayerInitAction) => void finishIfRestored(player) },
         ...classicTalkHooks(VERONICA, QUEST_ID, talkToVeronica),
         ...classicTalkHooks(ODDENSTEIN, QUEST_ID, talkToOddenstein),
         {

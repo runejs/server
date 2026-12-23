@@ -39,13 +39,14 @@ export const ownsAnywhere = (player: Player, itemKey: string): boolean =>
 /**
  * The three objects the rework shows differently once the skull is taken and once it is back, all bits of varp 728 in
  * the 435 cache: varbit 2128 hides the skeleton lying in the altar's corner (it has come to life), 2130 empties the
- * altar of its skull (15050 → 15051), 2129 puts the skull back into the open coffin (15052 → 15053).
+ * altar of its skull (15050 → 15051), 2129 puts the skull back into the open coffin (15052 → 15053). Once the quest is
+ * done the skeleton lies there again: all 168 of our OSRS recordings from ordinary worlds have its bit down (NS-84).
  */
 export const restlessGhostVarps: QuestVarps = quest => {
     const done = quest.complete;
     const skullTaken = done || (typeof quest.progress === 'number' && quest.progress >= Stage.obtainedSkull);
     return [
-        { varbit: 2128, value: skullTaken ? 1 : 0 },
+        { varbit: 2128, value: skullTaken && !done ? 1 : 0 },
         { varbit: 2130, value: skullTaken ? 1 : 0 },
         { varbit: 2129, value: done ? 1 : 0 },
     ];

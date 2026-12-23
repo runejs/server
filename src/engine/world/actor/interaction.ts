@@ -8,6 +8,7 @@ import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import { objectFootprint } from '@engine/world/map/object-footprint';
 import { reachesEntity, reachesObject } from '@engine/world/map/reach';
 import { Position } from '@engine/world/position';
+import { slowTicks } from '@engine/world/slow-ticks';
 import { logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
 import type { Subscription } from 'rxjs';
@@ -124,6 +125,20 @@ const CARDINAL_STEPS: [number, number][] = [
     [0, -1],
 ];
 
+/** A target for the log: what it is, and where. */
+const nameOf = (target: InteractionTarget): string => {
+    const at = target.kind === 'actor' ? target.actor.position : target.kind === 'item' ? target.item.position : target.position;
+    const what =
+        target.kind === 'actor'
+            ? isPlayer(target.actor)
+                ? `player ${target.actor.username}`
+                : `NPC ${(target.actor as Npc).key}`
+            : target.kind === 'object'
+              ? `object ${target.object.objectId}`
+              : target.kind;
+    return `${what} at ${at?.x},${at?.y},${at?.level}`;
+};
+
 /**
  * The actor's current interaction: the one thing they are walking to and will act on when they get there.
  *
@@ -167,6 +182,14 @@ export class Interaction {
      * Makes this the actor's interaction, replacing any other, and starts them walking towards it.
      */
     public start(request: InteractionRequest): void {
+        slowTicks.time(
+            this.actor,
+            () => `setting out for ${nameOf(request.target)}`,
+            () => this.setOut(request),
+        );
+    }
+
+    private setOut(request: InteractionRequest): void {
         this.actor.wake();
         this.current = {
             distance: 1,
@@ -224,6 +247,15 @@ export class Interaction {
      * Without an interaction the turn is only the walk the actor was already on.
      */
     public tick(): void {
+        const { current } = this;
+        slowTicks.time(
+            this.actor,
+            () => (current ? `on the way to or busy with ${nameOf(current.target)}` : 'walking'),
+            () => this.takeTurn(),
+        );
+    }
+
+    private takeTurn(): void {
         const current = this.current;
         if (!current) {
             this.actor.walkingQueue.process();

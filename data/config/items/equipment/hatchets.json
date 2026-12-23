@@ -307,7 +307,7 @@
         "equipment_data": {
             "requirements": {
                 "skills": {
-                    "attack": 61
+                    "attack": 60
                 }
             },
             "offensive_bonuses": {
@@ -338,6 +338,10 @@
                         "crush": 401
                     },
                     "block": 397
+                },
+                "special_attack": {
+                    "energy": 100,
+                    "key": "rs:dragon_axe"
                 }
             }
         },

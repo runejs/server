@@ -7,6 +7,9 @@ import { combatStateOf } from './combat-state';
  * they arrive, and one in the air is lost: of 56 shots due in that time, 51 were followed by no hit within ten ticks, where
  * 92% of others land when due. Damage no one dealt is only put off: poison never shows during the cast, and does the tick
  * after the arrival (25 times).
+ *
+ * A ladder, stairs or a cave's way out is no teleport: a blow due as its target leaves by one lands on them (eight of ten
+ * recorded; blow-after-a-climb.scene.test.ts).
  */
 export interface Departure {
     away: boolean;

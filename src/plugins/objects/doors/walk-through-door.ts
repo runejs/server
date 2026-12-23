@@ -95,6 +95,8 @@ export const swingDoor = async (
 export interface WalkThroughOptions {
     mirrored?: boolean;
     sound?: CacheRef;
+    /** Heard as the player steps onto the door's tile, before it opens, rather than as it does. */
+    soundFirst?: boolean;
     /** How long it stands open, for a door recorded otherwise than {@link DOOR_SWING_TICKS}. */
     ticks?: number;
 }
@@ -109,9 +111,12 @@ export const walkThroughDoor = async (
     door: LandscapeObject,
     leafId: number,
     entering: boolean,
-    { mirrored = false, sound = soundIds.openDoor, ticks }: WalkThroughOptions = {},
+    { mirrored = false, sound = soundIds.openDoor, soundFirst = false, ticks }: WalkThroughOptions = {},
 ): Promise<void> => {
     const doorTile = new Position(door.x, door.y, door.level);
+    if (soundFirst) {
+        player.playSound(sound);
+    }
     let destination = doorTile;
     if (entering) {
         if (!player.position.equals(doorTile)) {
@@ -123,7 +128,9 @@ export const walkThroughDoor = async (
     }
     player.teleport(destination);
     void swingDoor(player.instance, door, leafId, (door.orientation + (mirrored ? 3 : 1)) & 3, ticks);
-    player.playSound(sound);
+    if (!soundFirst) {
+        player.playSound(sound);
+    }
 };
 
 /** A double door's two leaves: the closed left and right doors' object numbers, and the open leaf each swings to. */

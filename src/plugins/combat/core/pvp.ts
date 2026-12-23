@@ -23,7 +23,8 @@ export const canAttackPlayer = (player: Player, other: Player): boolean => {
     const difference = Math.abs(player.skills.getCombatLevel() - other.skills.getCombatLevel());
     if (level < difference) {
         player.sendMessage('Your level difference is too great!');
-        player.sendMessage('You need to move deeper into the wilderness.');
+        // The capital is on film: videos s5sDZdBzapk, 6 October 2005, at 2:17, and 8G92ZQxRamY, 13 September 2006, at 1:00
+        player.sendMessage('You need to move deeper into the Wilderness.');
         return false;
     }
     if (!inMultiwayArea(other.position)) {

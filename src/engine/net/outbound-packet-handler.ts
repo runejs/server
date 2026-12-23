@@ -1,6 +1,7 @@
 import type { Socket } from 'net';
 import { xteaRegions } from '@engine/config/config-handler';
 import { Packet, PacketType } from '@engine/net/packet';
+import { keyedMapSquares } from '@engine/net/region-keys';
 import type { SocialPlayer } from '@engine/social/social';
 import { stringToLong } from '@engine/util/strings';
 import { activeWorld } from '@engine/world';
@@ -849,19 +850,12 @@ export class OutboundPacketHandler {
         packet.put(this.player.position.chunkY + 6, 'short', 'le');
         packet.put(this.player.position.level);
 
-        const startX = Math.floor(this.player.position.chunkX / 8);
-        const endX = Math.floor((this.player.position.chunkX + 12) / 8);
-        const startY = Math.floor(this.player.position.chunkY / 8);
-        const endY = Math.floor((this.player.position.chunkY + 12) / 8);
-
         const encryptionEnabled = serverConfig.encryptionEnabled === undefined ? true : serverConfig.encryptionEnabled;
 
-        for (let mapX = startX; mapX <= endX; mapX++) {
-            for (let mapY = startY; mapY <= endY; mapY++) {
-                const xteaRegion = xteaRegions[`l${mapX}_${mapY}`];
-                for (let seeds = 0; seeds < 4; seeds++) {
-                    packet.put(encryptionEnabled ? (xteaRegion?.key[seeds] ?? 0) : 0, 'int');
-                }
+        for (const [mapX, mapY] of keyedMapSquares(this.player.position.chunkX + 6, this.player.position.chunkY + 6)) {
+            const xteaRegion = xteaRegions[`l${mapX}_${mapY}`];
+            for (let seeds = 0; seeds < 4; seeds++) {
+                packet.put(encryptionEnabled ? (xteaRegion?.key[seeds] ?? 0) : 0, 'int');
             }
         }
 

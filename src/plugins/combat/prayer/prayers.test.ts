@@ -249,7 +249,7 @@ describe('praying at an altar', () => {
 
         prayAtAltar(who.player, 645);
 
-        expect(who.actor.sendMessage).toHaveBeenCalledWith('You already have full Prayer points.');
+        expect(who.actor.sendMessage).toHaveBeenCalledWith('You already have full prayer points.');
         expect(who.actor.playAnimation).not.toHaveBeenCalled();
     });
 });

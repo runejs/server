@@ -18,6 +18,7 @@ import { stillInTheFight } from '@plugins/combat/core/combat-state';
 import { depart, onDeparture } from '@plugins/combat/core/departure';
 import { type CombatSpell, canCast, consumeRunes } from '@plugins/combat/core/spells';
 import { teleportBlocked } from '@plugins/combat/core/teleblock';
+import { breakRum, landByTeleport } from '@plugins/items/teleports/crossing';
 import { openHouse } from '@plugins/skills/construction/house';
 import { serverConfig } from '@server/game/game-server';
 
@@ -233,9 +234,6 @@ const BANANA_TELEPORTS: number[] = [Teleports.Ape_atoll];
 const ARRIVE_AT = 3;
 const ARRIVE_HOUSE_AT = 4;
 
-/** Karamjan rum, broken by a teleport's landing. */
-const KARAMJAN_RUM = 'rs:karamjan_rum';
-
 /**
  * The home teleport's stages, by the tick after the click each shows on, and the tick the player leaves: the ten complete
  * casts recorded are alike to the tick. Until then a player who walks off or starts something else interrupts it.
@@ -399,7 +397,7 @@ const homeTeleport = async (player: Player): Promise<void> => {
         homeTeleportBreakers.delete(player);
     }
 
-    player.teleport(landing);
+    landByTeleport(player, landing);
     stand();
     player.savedMetadata[HOME_TELEPORT_CAST_AT] = Date.now();
 };
@@ -462,7 +460,12 @@ const castTeleport = async (player: Player, spell: Teleports): Promise<void> => 
     player.playGraphics({ id: gfxIds.teleport, delay: 0, height: 92 });
     try {
         // Counted from the tick the click is played in, in which the animation shows
-        await player.delayManager.scriptDelay((spell === Teleports.House ? ARRIVE_HOUSE_AT : ARRIVE_AT) - 1);
+        await player.delayManager.scriptDelay(ARRIVE_AT - 1);
+        if (!landing) {
+            // The tick before the house is there (OSRS recording 1653)
+            breakRum(player);
+            await player.delayManager.scriptDelay(ARRIVE_HOUSE_AT - ARRIVE_AT - 1);
+        }
     } catch {
         return;
     } finally {
@@ -476,22 +479,7 @@ const castTeleport = async (player: Player, spell: Teleports): Promise<void> => 
         return;
     }
 
-    player.teleport(landing);
-    landedSafely(player);
-};
-
-/**
- * What a teleport spell's landing does to what the player carries, as 2004scape's and Lost City's p_telejump_safe:
- * Karamjan rum does not survive the crossing, which is why Pirate's Treasure has it smuggled off Karamja in a crate.
- */
-const landedSafely = (player: Player): void => {
-    const rum = player.inventory.findAll(gameId(KARAMJAN_RUM)).length;
-    if (rum > 0) {
-        for (let i = 0; i < rum; i++) {
-            player.inventory.removeFirst(KARAMJAN_RUM);
-        }
-        player.sendMessage('Your Karamjan rum gets broken and spilled.');
-    }
+    landByTeleport(player, landing);
 };
 
 export default {

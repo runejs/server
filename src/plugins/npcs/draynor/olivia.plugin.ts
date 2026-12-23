@@ -2,14 +2,18 @@ import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-intera
 import { findShop } from '@engine/config/config-handler';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import { Mood } from '@plugins/quests/mesanim';
+import { stallOwnerCatchesThief } from '@plugins/skills/thieving/stall-memory';
 
 /**
  * Olivia, who sells seeds in Draynor's market (2233). The words are the OSRS wiki's Transcript:Olivia (rev 15124527), the
- * faces 2009scape's (community). Trade is the shops plugin's.
+ * faces 2009scape's (community). Trade is the shops plugin's. She calls the guards on someone who has robbed her stall.
  */
 const SHOP = 'rs:shop/seed_stall';
 
 const talk: npcInteractionActionHandler = async ({ player, npc }) => {
+    if (await stallOwnerCatchesThief(player, npc)) {
+        return;
+    }
     let trades = false;
     await dialogue(
         [player, { npc, key: 'olivia' }],
