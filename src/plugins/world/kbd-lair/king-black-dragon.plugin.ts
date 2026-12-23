@@ -165,6 +165,7 @@ const breathe = (npc: Npc, player: Player, kind: Kind): void => {
     showBlock(player, landing);
 };
 
+/** A claw or a bite at even odds, as Lost City 377 has every dragon (npc/scripts/dragon.rs2, dragon_melee). */
 const strike = async (npc: Npc, player: Player): Promise<void> => {
     npc.playAnimation(random() < 0.5 ? CLAW : BITE);
     playFightSound([player], npcSoundsOf(npc).attack);

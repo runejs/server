@@ -28,6 +28,29 @@ describe('Ahrim casting at a player', () => {
     }, 240_000);
 });
 
+/** A spell that fails splashes as high on the player as one that lands: recorded of Ahrim 196 times. */
+describe("Ahrim's spells on a player hard to hit", () => {
+    const SPLASH = 85;
+
+    it('splash at the height of a hit', async () => {
+        const scene = await Scene.create({ seed: 469 });
+        scene.placePlayer({ at: AT, skills: { defence: 99, magic: 99, hitpoints: 99 }, settings: { autoRetaliateEnabled: false } });
+        const ahrim = await scene.spawnNpc('rs:ahrim_the_blighted', { x: AT.x + 4, y: AT.y }, 'WEST', { respawn: false });
+        const { time } = await scene.begin();
+        const me = scene.world.findPlayer(scene.username)!;
+        me.skills.setLevel('hitpoints', 5000);
+        const graphics = jest.spyOn(me, 'playGraphics');
+        const splashes = () =>
+            graphics.mock.calls.flatMap(([graphic]) => (typeof graphic === 'object' && graphic.id === SPLASH ? [graphic.height] : []));
+        turnOn(ahrim as Npc, me);
+        for (let tick = 0; tick < 200 && splashes().length < 2; tick++) {
+            await time.advance(1);
+        }
+        await scene.destroy();
+        expect(splashes()).toEqual([124, 124]);
+    }, 240_000);
+});
+
 /** Each heard as recorded with its own sequence. */
 describe.each([
     ["an aberrant specter's goo", 'rs:aberrant_specter', 1507, 272],

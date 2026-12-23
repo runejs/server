@@ -23,7 +23,9 @@ export const CYCLES_PER_TICK = 30;
  * Spells whose projectile flies otherwise, as their magic.dbtable rows have it: the other curses and Iban Blast leave
  * lower, the binding spells come down to the ground, Crumble Undead flies low and slow. The Ancient Magicks (2005, not in
  * 2004scape) fly in a strike's time and curve in the recordings, the ice, blood and shadow spells down to the ground.
- * Blood Rush's own flight is not recorded, nor Magic Dart's, which flies as a strike does.
+ *
+ * UNVERIFIED (CB-37): the flights of Blood Rush, as the other blood spells', and of Magic Dart, as a strike's. Neither is recorded; a
+ * recording of each cast from two distances would settle them.
  */
 const SPELL_PROFILES: Record<string, ProjectileProfile> = {
     'rs:confuse': { ...SPELL, startHeight: 36 },
