@@ -3,9 +3,10 @@ export enum MusicPlayerMode {
     AUTO = 1,
 }
 
+/** The LOOP button's varp: the 435's music tab (widget 239, child 251) lights the button at 1. */
 export enum MusicPlayerLoopMode {
-    ENABLED = 0,
-    DISABLED = 1,
+    OFF = 0,
+    ON = 1,
 }
 
 export enum MusicTabButtonIds {

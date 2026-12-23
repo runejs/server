@@ -1017,7 +1017,7 @@ export class Player extends Actor {
             return;
         }
         this.showNowPlaying(songName);
-        this.outgoingPackets.playSong(songId);
+        this.music.play(songId);
     }
 
     /**
@@ -1317,7 +1317,11 @@ export class Player extends Actor {
             this.sendMessage(`You don't have enough energy left to run!`);
             return;
         }
+        const before = this.settings[config.setting];
         this.settings[config.setting] = config.value;
+        if (config.setting === 'musicVolume') {
+            this.music.volumeChanged(before);
+        }
     }
 
     /**
