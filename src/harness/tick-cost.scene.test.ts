@@ -1,6 +1,7 @@
 import { Position } from '@engine/world/position';
 import { performance } from 'perf_hooks';
 import { Scene } from './scene';
+import { describeNeeding } from './scene-needs';
 
 /**
  * What a busy tick costs the server: four hundred goblins wandering round a player in Lumbridge, and forty more that
@@ -8,7 +9,7 @@ import { Scene } from './scene';
  * pass or fail: it runs only with RUNEJS_TICK_COST=1, prints the mean and the 95th percentile, and fails only on a
  * tick so slow that the game could not keep its 600 ms.
  */
-const describeWhenAsked = process.env.RUNEJS_TICK_COST === '1' ? describe : describe.skip;
+const describeWhenAsked = describeNeeding('RUNEJS_TICK_COST');
 
 describeWhenAsked('the cost of a busy tick', () => {
     const CENTRE = { x: 3222, y: 3218 };

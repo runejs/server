@@ -1,6 +1,7 @@
 import { join, resolve } from 'path';
 import { DEFAULT_MODS_CACHE_DIR, DEFAULT_MODS_LOCK_PATH, readModsLock } from '@engine/mods/sources';
 import { fetchMod } from '../tools/mods-remote/remote';
+import { noteMissing } from './scene-needs';
 
 /**
  * A git mod the committed lock pins (mods.lock.json, docs/MODS.md#remote-mods), for a scene or test that needs its
@@ -32,5 +33,6 @@ export const describeWithLockedMod = (namespace: string, mod: LockedMod): jest.D
         return describe;
     }
     console.warn(`Skipping the scenes that need the ${namespace} mod: ${mod.why}`);
+    noteMissing(`the ${namespace} mod (${mod.why})`);
     return describe.skip;
 };
