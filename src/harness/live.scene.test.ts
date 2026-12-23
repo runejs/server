@@ -1,7 +1,7 @@
+import { gameId } from '@engine/config/item-keys';
 import { LiveSession } from './live';
 import { writePlacedSave } from './save';
 import { type HarnessWorld, bootHarnessWorld } from './server/harness-world';
-import { gameId } from '@engine/config/item-keys';
 
 /**
  * Live mode: a server ticking on its own timer, an admin channel into it, and a client that free-runs at 20 ms.
@@ -33,6 +33,8 @@ describe('a live client on a real-time server with an admin channel', () => {
             password: USERNAME,
         });
 
+        // Just logged in, the client still has updates of earlier ticks to read, which would count as well
+        await session.time.advance(5);
         tickBefore = session.time.tick;
         advanced = await session.time.advance(3);
         seen = await session.player.look(2);
