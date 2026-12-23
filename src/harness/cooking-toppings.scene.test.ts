@@ -27,7 +27,7 @@ describe('potato toppings', () => {
         await step('rs:egg', 'rs:bowl');
         expect(await step('rs:uncooked_egg', 'range', 50)).toEqual(['You successfully cook a scrambled egg.']);
         await step('rs:tomato', 'rs:scrambled_egg');
-        await step('rs:scrambled_egg_and_tomato', BUTTERED, 45);
+        await step('rs:scrambled_egg_and_tomato', BUTTERED, 50);
         expect([...kitchen.held].sort()).toEqual(['rs:baked_potato_with_egg_and_tomato', 'rs:bowl']);
     });
 

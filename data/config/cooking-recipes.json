@@ -418,7 +418,8 @@
             "alsoGives": ["rs:bowl"],
             "level": 51,
             "a": "an Egg potato",
-            "experience": 45
+            "___sourceExperience": "50: Jagex's 195.5 for one from nothing (article 2049 of the manual, 2 November 2006), as his other potatoes add up to theirs. OSRS has 45.",
+            "experience": 50
         },
         {
             "___unverified": "UNVERIFIED (CK-82): the OSRS wiki has the items, the level and the experience, and no line, so nothing is said, and the bowl left over is by sense where the wiki does not list it; the refusal is worded as cooking's others. A recording or a 2005-07 video would settle both.",

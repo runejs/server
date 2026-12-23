@@ -1,5 +1,7 @@
 import { readFileSync, readdirSync } from 'fs';
 import { join } from 'path';
+import * as churning from '../../../../data/config/churning.json';
+import * as byHand from '../../../../data/config/cooking-recipes.json';
 import * as cooking from '../../../../data/config/cooking.json';
 import * as drinks from '../../../../data/config/drinks.json';
 
@@ -115,5 +117,29 @@ describe("food as Jagex's manual has it", () => {
         ['rs:nettle_tea', 3],
     ] as const)('%s heals %d', (key, healing) => {
         expect(drinks[key].heal).toEqual([['hitpoints', healing, 0]]);
+    });
+
+    it.each([
+        ['rs:baked_potato_with_butter', 95.5],
+        ['rs:baked_potato_with_butter_and_cheese', 199.5],
+        ['rs:chilli_potato', 165.5],
+        ['rs:baked_potato_with_egg_and_tomato', 195.5],
+        ['rs:baked_potato_with_mushroom_and_onion', 270.5],
+        ['rs:baked_potato_with_tuna_and_sweetcorn', 309.5],
+    ])('%s from nothing: %d experience, all that goes into it made as well', (key, total) => {
+        const churned = churning.makes as Record<string, unknown>;
+        const milk = churning.from['rs:bucket_of_milk'].into as Record<string, { experience: number }>;
+        // The first way there is, and all that goes into it
+        const worth = (item: string): number => {
+            if (item in churned) {
+                return milk[item].experience;
+            }
+            const recipe = (byHand.recipes as { makes: string; use: string[]; experience?: number }[]).find(({ makes }) => makes === item);
+            if (recipe) {
+                return (recipe.experience ?? 0) + recipe.use.reduce((sum, used) => sum + worth(used), 0);
+            }
+            return cooked.find(row => row.cooked === item)?.experience ?? 0;
+        };
+        expect(worth(key)).toBeCloseTo(total, 5);
     });
 });
