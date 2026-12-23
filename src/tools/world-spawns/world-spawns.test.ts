@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
-import { classifyId, exclusionOf, itemExclusionOf, itemRenamed, placedBy2006, wanderOf } from './classify';
+import { classifyId, exclusionOf, itemExclusionOf, itemMeant, itemRenamed, placedBy2006, wanderOf } from './classify';
 import { floorFlagsOf, parseNpcSection, parseSection } from './placements';
 
 describe("2004scape's NPC placements", () => {
@@ -57,6 +57,14 @@ describe("a source's ground items", () => {
         expect(itemExclusionOf({ ...facts, hasKey: false })).toEqual({ reason: 'key' });
         expect(itemExclusionOf({ ...facts, handSpawnNear: true })).toEqual({ reason: 'near-hand-spawn' });
         expect(itemExclusionOf({ ...facts, floorChanged: true })).toEqual({ reason: 'floor' });
+    });
+});
+
+describe("the source's slips among the ground items", () => {
+    it("are put right on their own tile alone: the seers' garlic", () => {
+        expect(itemMeant(155, { x: 2714, y: 3478, level: 0 })).toBe(1550);
+        expect(itemMeant(155, { x: 2714, y: 3479, level: 0 })).toBe(155);
+        expect(itemMeant(1550, { x: 2646, y: 3299, level: 0 })).toBe(1550);
     });
 });
 

@@ -425,6 +425,22 @@ export const STANDS_STILL: ReadonlySet<number> = new Set([2891, 2892, 2893, 2894
 export const wanderOf = (props: Record<string, string>): number =>
     props.moverestrict === 'nomove' || props.name === 'Fishing spot' ? 0 : props.wanderrange !== undefined ? Number(props.wanderrange) : 5;
 
+/**
+ * The source's slips of the pen among its ground items: the id it gives on a tile, and what lies there, each with its source.
+ */
+const MISTYPED: readonly { id: number; at: { x: number; y: number; level: number }; meant: number; source: string }[] = [
+    {
+        id: 155,
+        at: { x: 2714, y: 3478, level: 0 },
+        meant: 1550,
+        source: 'garlic, not a dose of fishing potion: "another building in which someone has carelessly left some garlic", right next to the seers\' house (Jagex\'s manual, 2 November 2006); the OSRS wiki has it on this tile',
+    },
+];
+
+/** The item a source's placement means: the id it gives, but for its known slips. */
+export const itemMeant = (id: number, at: { x: number; y: number; level: number }): number =>
+    MISTYPED.find(slip => slip.id === id && slip.at.x === at.x && slip.at.y === at.y && slip.at.level === at.level)?.meant ?? id;
+
 /** Why a ground item placement is left out. */
 export type ItemExclusion = { reason: 'id' } | { reason: 'key' } | { reason: 'near-hand-spawn' } | { reason: 'floor' };
 
