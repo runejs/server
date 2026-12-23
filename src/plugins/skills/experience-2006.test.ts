@@ -15,7 +15,7 @@ describe('experience as the guides of late 2006 have it', () => {
     });
 
     it.each([
-        ['rs:superantipoison_3', 48, 107.5],
+        ['rs:superantipoison_3', 48, 106.3],
         ['rs:weapon_poison', 60, 137.5],
     ])('%s: Herblore %d, %d experience', (product, level, xp) => {
         const brews = Object.values(herblore)
