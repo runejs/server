@@ -2566,10 +2566,10 @@
     },
     "rs:marinated_j_bones": {
         "___source": "XP: OSRS.",
-        "___unverified": "UNVERIFIED (MF-56): Salmoneus has 18 in December 2006. A second source of 2006 would settle it.",
+        "___prayerBuryXp": "Made from burnt jogre bones: 18 in Salmoneus's guide of November 2006 and on the OSRS wiki, whose 17 is for those from plain ones.",
         "tradable": false,
         "metadata": {
-            "prayerBuryXp": 17
+            "prayerBuryXp": 18
         },
         "cache": {
             "name": "Marinated j' bones",
@@ -2665,7 +2665,7 @@
     },
     "rs:marinated_j_bones:3133": {
         "___source": "XP: OSRS.",
-        "___unverified": "UNVERIFIED (MF-56): Salmoneus has 18 in December 2006. A second source of 2006 would settle it.",
+        "___unverified": "UNVERIFIED (MF-56): the OSRS wiki alone. Salmoneus's 18 of November 2006 names no kind. A dated source would settle it.",
         "tradable": false,
         "metadata": {
             "prayerBuryXp": 17

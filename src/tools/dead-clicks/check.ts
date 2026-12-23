@@ -8,7 +8,7 @@ import { filestore, loadServerConfiguration } from '@server/game/game-server';
 import { keepOutOfTheCatalogue } from './answers';
 import { itemOptions, npcOptions, objectOptions } from './dead';
 import { type Dead, KNOWN_DEAD, type KnownDead, extended, notKnown, trimmed, written } from './known';
-import { itemSources } from './report';
+import { MADE_BY, itemSources } from './report';
 import { WAITING_ITEMS, type WaitingItems, stillWaiting, withoutReason } from './waiting';
 
 /**
@@ -20,7 +20,7 @@ import { WAITING_ITEMS, type WaitingItems, stillWaiting, withoutReason } from '.
  * the list has that this checkout does not spawn (a branch's, before its merge) while nothing answers it, and writes the
  * file only when something goes.
  *
- * An option on an item players can come by (a shop, a drop, the ground, a plugin that names it) must work or have its reason in
+ * An option on an item players can come by (a shop, a drop, the ground, a plugin that names it, a skill that makes it) must work or have its reason in
  * waiting-items.json as well, which --trim shortens and nothing adds to: the reason is for a person to write.
  *
  * --add puts the new ones in, for an NPC or item whose content comes later: say so in the merge. Then it exits 0.
@@ -132,6 +132,7 @@ const main = async (): Promise<number> => {
         drop: files(join('data', 'config', 'npcs'), '.json'),
         ground: files(join('data', 'config', 'item-spawns'), '.json'),
         content: files(join('src', 'plugins'), '.ts'),
+        made: MADE_BY.map(skill => join('data', 'config', `${skill}.json`)),
     });
     const unexplained = withoutReason(
         deadItems.filter(({ key }) => sources(key).length),

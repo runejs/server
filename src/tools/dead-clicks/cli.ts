@@ -14,7 +14,7 @@ import { type Option, itemOptions, npcOptions, objectOptions } from './dead';
 import { loadWholeMap, objectsOn } from './map';
 import { Places } from './places';
 import { type DeadClick, groupClicks, groupLaterForms } from './register';
-import { type DeadItem, itemSources, reportOf, tsvOf } from './report';
+import { type DeadItem, MADE_BY, itemSources, reportOf, tsvOf } from './report';
 import { Scripts377 } from './scripts-377';
 import { type PlacedObject, Reach, landings } from './walk';
 
@@ -133,6 +133,7 @@ const main = async (): Promise<void> => {
         drop: walk(dataPath('config', 'npcs'), '.json'),
         ground: walk(dataPath('config', 'item-spawns'), '.json'),
         content: walk(join('src', 'plugins'), '.ts').filter(file => !file.endsWith('.test.ts')),
+        made: MADE_BY.map(skill => dataPath('config', `${skill}.json`)),
     });
     const items: DeadItem[] = itemOptions().flatMap(({ id, key, name, option, index, answer }) =>
         answer === 'always'
