@@ -6,6 +6,7 @@ import {
     activePrayers,
     deactivateAllPrayers,
     drainResistance,
+    injure,
     isPraying,
     prayAtAltar,
     prayerByKey,
@@ -274,5 +275,36 @@ describe('losing points to something else', () => {
         takePrayerPoints(who.player, 1);
         expect(isPraying(who.player, 'protect_from_melee')).toBe(false);
         expect(who.actor.sendMessage).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe('an injury', () => {
+    const BROKEN = "You've been injured and can't use protection prayers!";
+    const REFUSED = "You've been injured and can't use that prayer!";
+
+    it('ends the protection prayer, and no other, with a word', () => {
+        const who = priest(70);
+        activatePrayer(who.player, prayer('steel_skin'));
+        activatePrayer(who.player, prayer('protect_from_melee'));
+        injure(who.player, 8);
+        expect(activePrayers(who.player).map(({ key }) => key)).toEqual(['steel_skin']);
+        expect(who.actor.sendMessage).toHaveBeenCalledWith(BROKEN);
+    });
+
+    it('says nothing to one who was not protected', () => {
+        const who = priest(70);
+        injure(who.player, 8);
+        expect(who.actor.sendMessage).not.toHaveBeenCalled();
+    });
+
+    it('keeps them from protecting themselves until it is over, and from nothing else', async () => {
+        const who = priest(70);
+        injure(who.player, 8);
+        await who.advance(6);
+        expect(activatePrayer(who.player, prayer('protect_from_magic'))).toBe(false);
+        expect(who.actor.sendMessage).toHaveBeenLastCalledWith(REFUSED);
+        expect(activatePrayer(who.player, prayer('steel_skin'))).toBe(true);
+        await who.advance(1);
+        expect(activatePrayer(who.player, prayer('protect_from_magic'))).toBe(true);
     });
 });
