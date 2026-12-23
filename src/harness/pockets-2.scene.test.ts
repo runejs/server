@@ -12,6 +12,11 @@ import { clickInView } from './util/click-in-view';
 describe('the pockets of the desert and of Rellekka', () => {
     const PARKED = { x: 3222, y: 3228 };
     const BANDITS = ['rs:bandit:1926', 'rs:bandit:1931'];
+    /** Pollnivneach's: the level, the XP and the coins of the bearded ones, and of the others. */
+    const POLLNIVNEACH: [string, number, number, number][] = [
+        ['rs:unnamed_1882', 45, 65, 40],
+        ['rs:unnamed_1879', 55, 84.3, 50],
+    ];
     const CITIZENS = ['rs:agnar', 'rs:freidir', 'rs:inga'];
     let scene: Scene;
     let player: PlayerChannel;
@@ -41,7 +46,7 @@ describe('the pockets of the desert and of Rellekka', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 106 });
-        for (const key of [...BANDITS, ...CITIZENS]) {
+        for (const key of [...BANDITS, ...POLLNIVNEACH.map(([bandit]) => bandit), ...CITIZENS]) {
             people[key] = await scene.spawnNpc(key, PARKED, 'SOUTH', { respawn: false });
         }
         scene.placePlayer({ at: { x: 3222, y: 3219 }, skills: { thieving: 70, hitpoints: 99 } });
@@ -68,6 +73,13 @@ describe('the pockets of the desert and of Rellekka', () => {
         expect(lines()).toEqual(["You attempt to pick the bandit's pocket.", "You pick the bandit's pocket."]);
         expect(held()).toHaveLength(1);
         expect(things).toContainEqual(held()[0]);
+    });
+
+    it.each(POLLNIVNEACH)("picks the pocket of Pollnivneach's %s, at %d", async (key, level, xp, coins) => {
+        expect(await pick(key, level - 1)).toBe(0);
+        expect(await pick(key, level)).toBeCloseTo(xp);
+        expect(lines()).toEqual(["You attempt to pick the bandit's pocket.", "You pick the bandit's pocket."]);
+        expect(held()).toEqual([[gameId('rs:coins'), coins]]);
     });
 
     it('pays five, one and one in seven', () => {

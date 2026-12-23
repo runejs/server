@@ -16,7 +16,7 @@ describe('too little leather', () => {
     });
 
     it('is one line of any other leather', () => {
-        expect(tooLittleLeather(rowOf('rs:leather_body'))).toEqual(["You don't have enough leather to make a leather body."]);
+        expect(tooLittleLeather(rowOf('rs:leather_body'))).toEqual(["You don't have enough leather to make a Leather Body."]);
         expect(tooLittleLeather(rowOf('rs:snakeskin_body'))).toEqual(["You don't have enough leather to make a snakeskin body."]);
     });
 });

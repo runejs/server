@@ -42,7 +42,8 @@ import {
 
 /** 2004Scape's attempt_pick_pocket and pick_pocket. */
 const pickpocket = async ({ player, npc }: NpcInteractionAction): Promise<void> => {
-    const pocket = pocketOf(npc.key);
+    // By the form the player sees, for one whom a quest changes
+    const pocket = pocketOf(player.getMorphedNpcDetails(npc)?.key ?? npc.key);
     if (!pocket || ambientOf(npc)) {
         return;
     }

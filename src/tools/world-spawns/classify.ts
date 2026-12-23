@@ -419,10 +419,11 @@ export const STANDS_STILL: ReadonlySet<number> = new Set([2891, 2892, 2893, 2894
 
 /**
  * How far an NPC wanders from its spawn: 2004scape's `wanderrange` (5 when unset), and none at all for a type that
- * may not move (`moverestrict=nomove`: shopkeepers, guards at their posts), as 2004scape's random walk skips them.
+ * may not move (`moverestrict=nomove`: shopkeepers, guards at their posts), as 2004scape's random walk skips them. Nor does
+ * a fishing spot, the few without that flag included: none takes a step in OSRS's recordings; they come up somewhere else.
  */
 export const wanderOf = (props: Record<string, string>): number =>
-    props.moverestrict === 'nomove' ? 0 : props.wanderrange !== undefined ? Number(props.wanderrange) : 5;
+    props.moverestrict === 'nomove' || props.name === 'Fishing spot' ? 0 : props.wanderrange !== undefined ? Number(props.wanderrange) : 5;
 
 /** Why a ground item placement is left out. */
 export type ItemExclusion = { reason: 'id' } | { reason: 'key' } | { reason: 'near-hand-spawn' } | { reason: 'floor' };

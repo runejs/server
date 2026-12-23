@@ -317,13 +317,13 @@
             "message": "You mix the unicorn horn dust into your potion."
         },
         {
-            "___source": "107.5 XP: Tip.It's herblore guide and calculator (October and November 2006) and Salmoneus's (November 2006). OSRS gives 106.3.",
+            "___source": "106.3 XP: Jagex's own table (Herblore - The Potions, article 1941 of the manual, 2 November 2006), Lost City 377 and OSRS. The 107.5 of Tip.It and Salmoneus is the fan pages' alone.",
             "name": "3dose2antipoison",
             "ingredient": "rs:unicorn_horn_dust",
             "solvent": "rs:unfinished_potion:101",
             "product": "rs:superantipoison_3",
             "level": 48,
-            "xp": 107.5,
+            "xp": 106.3,
             "message": "You mix the unicorn horn dust into your potion."
         },
         {
