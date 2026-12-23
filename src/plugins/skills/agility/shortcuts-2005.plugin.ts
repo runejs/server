@@ -6,6 +6,7 @@ import { Position } from '@engine/world/position';
 import {
     CLIMBING,
     Glide,
+    LOG_BALANCE,
     Sound,
     fallDamage,
     hurt as hurtBy,
@@ -330,6 +331,48 @@ const brimhavenStones = ({ player }: ObjectInteractionAction) => {
     });
 };
 
+/** The log's end to the west, crossed eastwards, and the end the player is put out at after a fall from either. */
+const BRIMHAVEN_LOG = { west: 5088, east: 5090, ashore: { west: new Position(2681, 9507, 0), east: new Position(2688, 9508, 0) } };
+const BRIMHAVEN_LOG_LEVEL = 30;
+/**
+ * Brimhaven Dungeon's log over the lava, to the red dragons (30, 10 XP; the OSRS wiki). Going back west asks no level, there
+ * and in Lost City 289's karam_dungeon.rs2, whose lines, gait and sounds these are; OSRS's landings (the Shortest Path data).
+ */
+// UNVERIFIED (CW-62): the way over and the fall are Lost City 289's, odds and all; the wait before it is the recorded logs'. A
+// recording of one crossing and one fall would settle it.
+const brimhavenLog = ({ player, object, position }: ObjectInteractionAction) => {
+    const eastwards = object.objectId === BRIMHAVEN_LOG.west;
+    if (eastwards && player.skills.getLevel('agility') < BRIMHAVEN_LOG_LEVEL) {
+        player.sendMessage(`You need an Agility level of ${BRIMHAVEN_LOG_LEVEL} to cross the log.`, true);
+        return;
+    }
+    const way = eastwards ? 1 : -1;
+    return onObstacle(player, async () => {
+        await walkOverTo(player, new Position(position.x - way, position.y, position.level));
+        await pDelay(1);
+        player.sendMessage('You walk carefully across the slippery log...');
+        player.overrideStance(LOG_BALANCE);
+        await walkOver(player, way, 0);
+        player.playSound(Sound.LOG_BALANCE, 4);
+        await walkOver(player, way, 0);
+        if (!keepsFooting(player, 210, 275)) {
+            const { x, y, level } = player.position;
+            const ashore = eastwards ? BRIMHAVEN_LOG.ashore.west : BRIMHAVEN_LOG.ashore.east;
+            const line = '...You lose your footing and fall into the lava.';
+            await stumbleAndFall(player, new Position(x, y + way, level), ashore, fallDamage(player, 0.1), line);
+            player.overrideStance(null);
+            player.playSound(Sound.SIZZLE);
+            return;
+        }
+        player.playSound(Sound.LOG_BALANCE, 2);
+        await walkOver(player, 2 * way, 0);
+        player.sendMessage('...You make it safely to the other side.');
+        await walkOver(player, way, 0);
+        player.overrideStance(null);
+        player.skills.addExp('agility', 10);
+    });
+};
+
 /**
  * The stepping stones between Draynor Manor and the Champions' Guild (31): a click and a leap for each of the four, 3 XP a
  * stone, as recorded both ways (r230 #355 t7320-7334, t7354-7369, May 2025). OSRS cut them to one stone in April 2026, and
@@ -559,6 +602,7 @@ export default {
         hook(['rs:object/5099'], 'squeeze-through', brimhavenPipe),
         hook(['rs:object/3803', 'rs:object/3804'], 'climb', veryEasyRocks),
         hook(['rs:object/5110', 'rs:object/5111'], 'jump-from', brimhavenStones),
+        hook(['rs:object/5088', 'rs:object/5090'], 'walk-across', brimhavenLog),
         { ...hook(['rs:object/9315'], 'jump-onto', championsStone), arriveDelay: true },
         hook(['rs:object/9328', 'rs:object/9329', 'rs:object/9330'], 'walk-across', log(33, 'x', ARDOUGNE_LOG)),
         hook(['rs:object/9322', 'rs:object/9324'], 'walk-across', log(48, 'y', SINCLAIR_LOG)),
