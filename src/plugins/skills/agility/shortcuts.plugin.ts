@@ -433,7 +433,7 @@ export default {
     pluginId: 'rs:agility_shortcuts',
     hooks: [
         hook('rs:object/11844', 'climb-over', faladorWall),
-        hook(['rs:object/993', 'rs:object/7527', 'rs:object/12982'], 'climb-over', stile),
+        hook(['rs:object/993', 'rs:object/7527', 'rs:object/12982', 'rs:object/3730'], 'climb-over', stile),
         hook('rs:object/2298', 'climb-up', yanilleRocks),
         hook('rs:object/2296', 'walk-across', coalTrucksLog),
         hook('rs:object/2332', 'cross', shiloLog),

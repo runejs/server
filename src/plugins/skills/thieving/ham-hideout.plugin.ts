@@ -1,14 +1,11 @@
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
-import { randomBetween } from '@engine/util/rng';
 import { setVarbit } from '@engine/util/varbits';
 import type { Player } from '@engine/world/actor/player/player';
-import { QueueType } from '@engine/world/actor/tick-queue';
 import { Position } from '@engine/world/position';
-import { statRandom } from '@engine/world/skill-util/stat-random';
-import { drainCurrentStat } from '@plugins/combat/core/effects';
 import { onObstacle, walkOverTo } from '@plugins/skills/agility/obstacles';
-import { Seq, ThievingSound, thievingLevel } from './thieving';
+import { type Odds, wait, workLock } from './lock';
+import { Seq, ThievingSound } from './thieving';
 
 /**
  * The H.A.M. hideout's two locks, its trapdoor and its jail door, and the ladder back up. A lock is worked at by itself, a try
@@ -17,7 +14,7 @@ import { Seq, ThievingSound, thievingLevel } from './thieving';
  *
  * Every tick, line, sound and animation is recorded (OSRS cap1723, cap3199, cap3275; the ladder, cap3202). The odds, with and
  * without a lockpick, are Jagex's charts on the OSRS wiki, the jail door's better with each try up to the fourth. The XP is its
- * pages' too, the trapdoor's failure XP being the jail door's: Mod Ash calls one lock's code a copy of the other's.
+ * pages' too.
  */
 const TRAPDOOR = 'rs:object/5492';
 const LADDER = 'rs:object/5493';
@@ -27,12 +24,6 @@ const TRAPDOOR_VARBIT = 235;
 const OPEN = 1;
 const SHUT = 0;
 
-type Chance = readonly [low: number, high: number];
-/** The odds of each try, the last standing for every one after it. */
-interface Odds {
-    byHand: readonly Chance[];
-    withLockpick: readonly Chance[];
-}
 const TRAPDOOR_ODDS: Odds = { byHand: [[10, 250]], withLockpick: [[60, 254]] };
 const JAIL_DOOR_ODDS: Odds = {
     byHand: [
@@ -49,11 +40,6 @@ const JAIL_DOOR_ODDS: Odds = {
     ],
 };
 const XP = 3.8;
-const FAILURE_XP = 0.5;
-/** One failure in this many numbs the fingers: a Thieving level gone until it wears back (the RuneScape wiki's 20%). */
-const NUMB_ONE_IN = 5;
-/** From the hand going to the lock to how the try ends. */
-const TRY_TICKS = 6;
 
 /** From stepping towards the jail door's own tile to trying its lock, a tick after getting there. */
 const ONTO_DOOR_TICKS = 2;
@@ -67,55 +53,6 @@ const CLIMB_UP_ANIMATION = 828;
 const JAIL_DOOR_HAND_DELAY = 30;
 const TRAPDOOR_SOUND = 'rs:sound/trapdoor_open';
 const JAIL_DOOR_SOUND = 'rs:sound/iron_door_open';
-
-const wait = (player: Player, ticks: number): Promise<void> => player.tickQueue.requestTicks({ ticks, type: QueueType.WEAK });
-
-const lockGives = (player: Player, { byHand, withLockpick }: Odds, failures: number): boolean => {
-    const tries = player.hasItemInInventory('rs:lockpick') ? withLockpick : byHand;
-    const [low, high] = tries[Math.min(failures, tries.length - 1)];
-    return statRandom(thievingLevel(player), low, high);
-};
-
-const failed = (player: Player): void => {
-    player.playSound(ThievingSound.PICK);
-    player.skills.addExp('thieving', FAILURE_XP);
-    if (randomBetween(1, NUMB_ONE_IN) === 1) {
-        player.sendMessage('You fail to pick the lock - your fingers get numb from fumbling with the lock.');
-        drainCurrentStat(player, 'thieving', 1, 0);
-    }
-};
-
-interface Lock {
-    odds: Odds;
-    attempt: string;
-    success: string;
-    /** The hand going to the lock, and coming away from it at the end of a try. */
-    reach(): void;
-    letGo(): void;
-}
-
-/** Tries the lock until it gives, from the hand going to it: false if the player left off, walking away or clicking elsewhere. */
-const workLock = async (player: Player, { odds, attempt, success, reach, letGo }: Lock): Promise<boolean> => {
-    try {
-        for (let failures = 0; ; failures++) {
-            reach();
-            player.playSound(ThievingSound.LOCKED);
-            await wait(player, TRY_TICKS);
-            player.sendMessage(attempt);
-            letGo();
-            if (lockGives(player, odds, failures)) {
-                break;
-            }
-            failed(player);
-            await wait(player, 1);
-        }
-    } catch {
-        return false;
-    }
-    player.sendMessage(success);
-    player.playSound(ThievingSound.LOCKED);
-    return true;
-};
 
 const pickTrapdoor = async ({ player }: ObjectInteractionAction): Promise<void> => {
     const attempt = 'You attempt to pick the lock on the trap door.';

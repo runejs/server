@@ -4,21 +4,21 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 
+/** The Cooking level for it, and what a cook below that is told they cannot make: 'a Redberry Pie'. */
+type Needs = { level: number; a: string } | { level?: undefined; a?: undefined };
+/** What has to be carried for it, and stays, a knife, and what is said without it. */
+type With = { tool: string; withoutTool: string } | { tool?: undefined; withoutTool?: undefined };
+
 /** Two items that become a third in the hand. */
-export interface Recipe {
+export type Recipe = {
     use: string[];
     makes: string;
     /** What is left over beside it, as an emptied bowl. */
     alsoGives?: string[];
-    level?: number;
-    /** What a cook below the level is told they cannot make: 'a Redberry Pie'. */
-    a?: string;
     experience?: number;
-    /** What has to be carried for it, and stays: a knife. */
-    tool?: string;
-    withoutTool?: string;
     says?: string;
-}
+} & Needs &
+    With;
 
 /** A line in a box to be read before going on. */
 export const box = async (player: Player, line: string): Promise<void> => {
@@ -49,8 +49,7 @@ export const take = (player: Player, keys: string[]): boolean => {
 };
 
 /** Gives one of each; what does not fit is put on the ground for the player. */
-export const give = (player: Player, keys: string[]): void =>
-    keys.forEach(key => giveOrDrop(player, { itemId: gameId(key), amount: 1 }));
+export const give = (player: Player, keys: string[]): void => keys.forEach(key => giveOrDrop(player, { itemId: gameId(key), amount: 1 }));
 
 /** Makes one, and says so; false when the cook's level is too low or something is missing. */
 export const makeByHand = async (player: Player, recipe: Recipe): Promise<boolean> => {
@@ -59,7 +58,7 @@ export const makeByHand = async (player: Player, recipe: Recipe): Promise<boolea
         return false;
     }
     if (recipe.tool && !player.inventory.has(recipe.tool)) {
-        player.sendMessage(recipe.withoutTool!);
+        player.sendMessage(recipe.withoutTool);
         return false;
     }
     if (!take(player, recipe.use)) {

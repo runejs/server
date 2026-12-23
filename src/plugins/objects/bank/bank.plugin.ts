@@ -13,7 +13,7 @@ import { cleanData, fromNote, sameData, toNote } from '@engine/world/items/item'
 import type { ItemContainer } from '@engine/world/items/item-container';
 import { Mood } from '@plugins/quests/mesanim';
 import { logger } from '@runejs/common';
-import { openPinSettings, withBankPin } from './bank-pin-screens';
+import { openBankPastPin, openPinSettings } from './bank-pin-screens';
 
 const buttonIds: number[] = [
     92, // as note
@@ -23,7 +23,7 @@ const buttonIds: number[] = [
 ];
 
 /** Opens the player's bank, once they have entered their PIN if they have one. */
-export const openBankInterface: objectInteractionActionHandler = ({ player }) => withBankPin(player, () => showBank(player));
+export const openBankInterface: objectInteractionActionHandler = ({ player }) => openBankPastPin(player, () => showBank(player));
 
 const showBank = (player: Player): void => {
     player.interfaceState.openWidget(widgets.bank.screenWidget.widgetId, {

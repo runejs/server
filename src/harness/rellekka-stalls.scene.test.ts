@@ -101,6 +101,8 @@ describe("Rellekka's market stalls", () => {
     );
 
     it('is stopped by the owner and by a market guard, who comes for the thief, and the owner remembers', async () => {
+        // Well above the stall's 42: the player's own level is 34, and a level set above it wears off
+        self().skills.setLevel('thieving', 50);
         for (const watcher of [monger, guard]) {
             await bring(watcher, { x: 2642, y: 3673 });
             const cry = jest.spyOn(watcher, 'say');

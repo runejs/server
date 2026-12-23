@@ -107,6 +107,7 @@ const WATER = [
     ['rs:bucket_of_water', 'rs:bucket'],
     ['rs:jug_of_water', 'rs:jug'],
 ] as const;
+/** The second line comes two ticks after the first: on film, 27 January 2007 (YouTube, 48JsDRNXWAc at 4:01), as Lost City's. */
 const softenClay =
     (water: string, emptied: string) =>
     async ({ player }: ItemOnItemAction): Promise<void> => {
@@ -200,7 +201,8 @@ const fire = async (player: Player, piece: Pottery): Promise<boolean> => {
     if (statRandom(level(player), data.oven.low, data.oven.high)) {
         player.giveItem(piece.fired);
         player.skills.addExp('crafting', piece.fireXp);
-        player.sendMessage(`You remove the ${name} from the oven.`);
+        // On film: video 48JsDRNXWAc, 27 January 2007, at 6:18; Lost City has 'the'
+        player.sendMessage(`You remove a ${name} from the oven.`);
     } else {
         player.sendMessage(`The ${name} cracks in the oven.`);
     }

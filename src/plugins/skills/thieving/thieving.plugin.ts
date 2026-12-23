@@ -12,14 +12,15 @@ import { Position } from '@engine/world/position';
 import { inCombat } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { turnOn } from '@plugins/combat/core/turn-on';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import * as data from '../../../../data/config/thieving.json';
 import { rememberStallTheft } from './stall-memory';
-import { giveOrDrop } from '@plugins/items/give-or-drop';
 import {
     type Loot,
     Seq,
     ThievingSound,
     fightingTooLately,
+    hold,
     isStunned,
     mesbox,
     pickpocketSucceeds,
@@ -36,10 +37,6 @@ import {
  * (data/config/thieving.json). NPCs with a character of their own (the Falador guards) are left to their plugin,
  * which uses this skill's roll and reward.
  */
-
-const wait = async (player: Player, ticks: number): Promise<void> => {
-    await player.tickQueue.requestTicks({ ticks });
-};
 
 /** 2004Scape's attempt_pick_pocket and pick_pocket. */
 const pickpocket = async ({ player, npc }: NpcInteractionAction): Promise<void> => {
@@ -60,7 +57,7 @@ const pickpocket = async ({ player, npc }: NpcInteractionAction): Promise<void> 
     }
     player.sendMessage(`You attempt to pick the ${pocket.pocket}.`);
     try {
-        await wait(player, 1);
+        await hold(player, 1);
     } catch {
         return;
     }
@@ -70,7 +67,7 @@ const pickpocket = async ({ player, npc }: NpcInteractionAction): Promise<void> 
     }
     if (!pickpocketSucceeds(player, pocket)) {
         try {
-            await stun(player, npc, pocket, ticks => wait(player, ticks));
+            await stun(player, npc, pocket);
         } catch {
             // The player left mid-stun
         }
@@ -91,6 +88,9 @@ const MARKET_STALL = 634;
 /** The object id an `rs:object/N` key names. */
 const objectId = (key: string): number => Number(key.slice('rs:object/'.length));
 const STALL_WATCH_RANGE = 5;
+/** A stall is closed to a fighter two ticks longer than a pocket (Lost City's stealing.rs2). */
+const STALL_COMBAT_TICKS = 10;
+const BREAD = 'rs:bread';
 
 /** Someone of `keys` within five tiles of the player who can see them, or none. */
 const watcher = (player: Player, keys: string[], fighting: boolean): Npc | undefined =>
@@ -114,19 +114,7 @@ const stealFromStall = async ({ player, object }: ObjectInteractionAction): Prom
     if (!stall || keptByQuest(player, stall)) {
         return;
     }
-    // A guard who sees it stops the theft and goes for the thief; the stall's owner only stops it
-    const guard = watcher(player, stall.guards, false);
-    if (guard) {
-        guard.say('Hey! Get your hands off there!');
-        turnOn(guard, player);
-        return;
-    }
-    const owner = stall.owner ? watcher(player, [stall.owner], true) : undefined;
-    if (owner) {
-        owner.say('Hey! Get your hands off there!');
-        return;
-    }
-    if (inCombat(player)) {
+    if (inCombat(player, STALL_COMBAT_TICKS)) {
         player.sendMessage("You can't steal from the market stall during combat!");
         return;
     }
@@ -141,17 +129,33 @@ const stealFromStall = async ({ player, object }: ObjectInteractionAction): Prom
         mesbox(player, 'Your inventory is too full to hold any more.');
         return;
     }
+    // A guard who sees it stops the theft and goes for the thief; the stall's owner only stops it
+    const guard = watcher(player, stall.guards, false);
+    if (guard) {
+        guard.say('Hey! Get your hands off there!');
+        turnOn(guard, player);
+        return;
+    }
+    const owner = stall.owner ? watcher(player, [stall.owner], true) : undefined;
+    if (owner) {
+        owner.say('Hey! Get your hands off there!');
+        return;
+    }
     player.playAnimation(Seq.STEAL);
     player.playSound(ThievingSound.PICK);
     try {
-        await wait(player, 1);
+        await hold(player, 1);
     } catch {
         return;
     }
     // The owner remembers it (Lost City sets the stall's timer before the reward)
     rememberStallTheft(player, stall.object);
-    const loot = rollOne(stall.loot as Loot[], stall.lootTotal);
+    const loot = rollOne(stall.loot, stall.lootTotal);
     if (loot) {
+        // Bread sounds again as it comes away (recorded, OSRS cap1554 t1104)
+        if (loot.item === BREAD) {
+            player.playSound(ThievingSound.PICK);
+        }
         giveOrDrop(player, { itemId: gameId(loot.item), amount: loot.min });
         player.sendMessage(`You steal ${loot.message}.`);
     }
@@ -177,7 +181,7 @@ const openChest = async ({ player, object }: ObjectInteractionAction): Promise<v
     player.playAnimation(Seq.SEARCH_CHEST);
     player.playSound(ThievingSound.LEVER);
     try {
-        await wait(player, 1);
+        await hold(player, 1);
     } catch {
         return;
     }
@@ -206,7 +210,7 @@ const lootChest = async (player: Player, object: ObjectInteractionAction['object
         instance.despawnGameObject(emptied);
         instance.showGameObject(object);
     })();
-    await wait(player, 2);
+    await hold(player, 2);
     if (chest.teleport) {
         player.sendMessage('Suddenly a second magical trap triggers.');
         player.playSound(ThievingSound.LEVER);
@@ -233,13 +237,13 @@ const searchChest = async ({ player, object }: ObjectInteractionAction): Promise
             return;
         }
         player.sendMessage('You find a trap on the chest, ');
-        await wait(player, 2);
+        await hold(player, 2);
         player.sendMessage('You disable the trap.');
         player.playSound(ThievingSound.LOCKED);
-        await wait(player, 2);
+        await hold(player, 2);
         player.sendMessage('You open the chest.');
         player.playSound(ThievingSound.CHEST_OPEN);
-        await wait(player, 2);
+        await hold(player, 2);
         await lootChest(player, object, chest);
     } catch {
         // The player did something else
@@ -259,10 +263,10 @@ const pickChestLock = async (player: Player, object: ObjectInteractionAction['ob
         return;
     }
     player.sendMessage('You manage to pick the lock.');
-    await wait(player, 2);
+    await hold(player, 2);
     player.sendMessage('You open the chest.');
     player.playSound(ThievingSound.CHEST_OPEN);
-    await wait(player, 2);
+    await hold(player, 2);
     await lootChest(player, object, chest);
 };
 

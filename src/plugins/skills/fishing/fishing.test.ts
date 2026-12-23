@@ -1,0 +1,64 @@
+import { gameId } from '@engine/config/item-keys';
+import { seedRandom, unseedRandom } from '@engine/util/rng';
+import * as fishing from '../../../../data/config/fishing.json';
+import { landed } from './big-fish';
+
+const { fish, methods, spots, fixedSpots, burnsInLava, tools } = fishing;
+
+describe('the big fish', () => {
+    afterEach(unseedRandom);
+
+    const bass = methods.big_net.haul.find(({ item }) => item === 'rs:raw_bass')!;
+    const kinds: [string, { item: string; message?: string; big?: { item: string; oneIn: number; message: string } }, number][] = [
+        ['bass', bass, 1000],
+        ['swordfish', { item: 'rs:raw_swordfish', ...fish['rs:raw_swordfish'] }, 2500],
+        ['shark', { item: 'rs:raw_shark', ...fish['rs:raw_shark'] }, 5000],
+    ];
+
+    it.each(kinds)('brings up a big %s now and then, and else the usual one', (name, row, oneIn) => {
+        seedRandom(2006);
+        const catches = Array.from({ length: oneIn * 20 }, () => landed(row));
+        const big = catches.filter(({ item }) => item === `rs:big_${name}`);
+        expect(row.big?.oneIn).toBe(oneIn);
+        expect(big.length).toBeGreaterThan(8);
+        expect(big.length).toBeLessThan(35);
+        expect(big[0].message).toBe(`You catch an enormous ${name}!`);
+        expect(catches.filter(({ item }) => item === row.item)).toHaveLength(catches.length - big.length);
+    });
+
+    it('is not for the other fish', () => {
+        expect(landed({ item: 'rs:raw_pike', ...fish['rs:raw_pike'] })).toMatchObject({ item: 'rs:raw_pike' });
+    });
+});
+
+describe('the fishing data', () => {
+    it('casts a second time only for pike', () => {
+        const recasting = Object.entries(methods).filter(([, method]) => 'recastOneIn' in method);
+        expect(recasting.map(([name]) => name)).toEqual(['river_bait']);
+    });
+
+    it('has the big fish of the 435 cache', () => {
+        expect(['rs:big_bass', 'rs:big_swordfish', 'rs:big_shark'].map(gameId)).toEqual([7989, 7991, 7993]);
+    });
+
+    it('knows every way of fishing its spots name', () => {
+        const waters = [...spots, ...fixedSpots];
+        const ways = waters.flatMap(({ options }) => Object.values(options as Record<string, string>));
+        expect(ways.filter(way => !(way in methods))).toEqual([]);
+    });
+
+    it("has nothing for a fly rod at the salt water's net and bait (Lost City's saltfish.rs2)", () => {
+        const salt = spots.filter(({ kind }) => kind === 'salt');
+        expect(salt).toHaveLength(9);
+        expect(salt.every(({ items }) => (items as Record<string, unknown>)['rs:fly_fishing_rod'] === null)).toBe(true);
+    });
+
+    it('burns every tool over lava but the oily rod', () => {
+        const lava = [...spots, ...fixedSpots].filter(water => 'burns' in water);
+        expect(lava).toHaveLength(2);
+        expect(lava.every(({ items }) => Object.keys(items).join() === 'rs:oily_fishing_rod')).toBe(true);
+        const safe = Object.keys(tools).filter(tool => !(tool in burnsInLava));
+        expect(safe.sort()).toEqual(['rs:karambwan_vessel:3159', 'rs:lobster_pot', 'rs:oily_fishing_rod']);
+        expect(Object.keys(burnsInLava).every(key => gameId(key) > 0)).toBe(true);
+    });
+});

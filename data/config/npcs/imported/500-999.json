@@ -3101,10 +3101,17 @@
                 "attack": 397,
                 "defend": 399,
                 "death": 398
-            }
+            },
+            "experience_share": 0.25
         },
-        "drop_table": [],
-        "drop_source": "OSRS wiki \"Chronozon\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 170; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Vile ashes, Looting bag; left out, no item id on the wiki to match by: Crest part (Johnathon)"
+        "drop_table": [
+            {
+                "itemKey": "rs:ashes",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Chronozon\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 170; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; left out, no item id on the wiki to match by: Crest part (Johnathon); plain ashes, which its Vile ashes replaced on 16 June 2021"
     },
     "rs:johnathon": {
         "cache": {
@@ -13426,12 +13433,17 @@
         },
         "drop_table": [
             {
+                "itemKey": "rs:ashes",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
                 "itemKey": "rs:amulet_of_othanian",
                 "frequency": "always",
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Othainian\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 91; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Vile ashes"
+        "drop_source": "OSRS wiki \"Othainian\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 91; the herb, gem and rare drop tables flattened into one main roll at their overall rates; plain ashes, which its Vile ashes replaced on 16 June 2021"
     },
     "rs:doomion": {
         "cache": {
@@ -13482,11 +13494,16 @@
         },
         "drop_table": [
             {
+                "itemKey": "rs:ashes",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
                 "itemKey": "rs:amulet_of_doomion",
                 "frequency": "always",
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Doomion\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 91; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Vile ashes"
+        "drop_source": "OSRS wiki \"Doomion\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 91; the herb, gem and rare drop tables flattened into one main roll at their overall rates; plain ashes, which its Vile ashes replaced on 16 June 2021"
     }
 }

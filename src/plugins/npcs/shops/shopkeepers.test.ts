@@ -11,6 +11,11 @@ const entries = <T>(folder: string): [string, T][] =>
         .filter(file => file.endsWith('.json'))
         .flatMap(file => Object.entries(JSON.parse(readFileSync(join(CONFIG, folder, file), 'utf8')) as Record<string, T>));
 
+/** Every NPC placed in the world, by its key, as often as it is placed. */
+const spawned = readdirSync(join(CONFIG, 'npc-spawns'), { recursive: true, encoding: 'utf8' })
+    .filter(file => file.endsWith('.json'))
+    .flatMap(file => (JSON.parse(readFileSync(join(CONFIG, 'npc-spawns', file), 'utf8')) as { npc: string }[]).map(({ npc }) => npc));
+
 const shops = new Map(entries<ShopConfiguration>('shops'));
 /** What each NPC can be asked to do, by its key; a variation has its base's options unless it brings its own. */
 const options = new Map<string, unknown>();
@@ -39,6 +44,19 @@ describe('the shopkeepers', () => {
         expect(options.get(keeper)).toContain('Talk-to');
         expect(options.get(keeper)).not.toContain('Trade');
         expect(shops.has(shop)).toBe(true);
+    });
+
+    it('each have one key, the name everything else knows them by', () => {
+        const keepers = [...Object.keys(data.keepers), ...Object.keys(data.byTalk).filter(key => !key.startsWith('___'))];
+        expect([...standsFor].filter(([key, as]) => key !== as && (keepers.includes(key) || keepers.includes(as)))).toEqual([]);
+    });
+
+    it.each([
+        ["Lumbridge's", 'rs:shop/generalshop1', ['rs:shop_keeper', 'rs:varrock_shop_assistant']],
+        ["Varrock's", 'rs:shop/generalshop2', ['rs:shop_keeper:522', 'rs:shop_assistant']],
+    ])('%s general store has a keeper and an assistant, each there once', (_, shop, staff) => {
+        const keepers = new Set(Object.entries(data.keepers).flatMap(([keeper, kept]) => (kept === shop ? [keeper] : [])));
+        expect(spawned.filter(npc => keepers.has(npc)).sort()).toEqual([...staff].sort());
     });
 
     it.each([...shops].map(([key, shop]) => [key, shop] as const))('%s sells items there are, at a known price step', (_key, shop) => {

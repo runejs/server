@@ -671,7 +671,8 @@
         "offensive_stats": {
             "speed": 6,
             "attack": 0,
-            "strength": 68
+            "strength": 68,
+            "magic": 73
         },
         "defensive_stats": {
             "stab": 103,
@@ -891,7 +892,9 @@
         "offensive_stats": {
             "speed": 4,
             "attack": 0,
-            "strength": 0
+            "strength": 0,
+            "ranged": 134,
+            "ranged_strength": 55
         },
         "defensive_stats": {
             "stab": 79,
@@ -1134,7 +1137,8 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "hunts_any_level": true
         }
     },
     "rs:crypt_rat": {
@@ -8599,7 +8603,8 @@
         "offensive_stats": {
             "speed": 4,
             "attack": -42,
-            "strength": -42
+            "strength": -42,
+            "ranged_strength": 2
         },
         "defensive_stats": {
             "stab": -42,
@@ -8746,7 +8751,8 @@
         "offensive_stats": {
             "speed": 4,
             "attack": -42,
-            "strength": -42
+            "strength": -42,
+            "ranged_strength": 2
         },
         "defensive_stats": {
             "stab": -42,
@@ -9233,7 +9239,8 @@
                 "attack": 232,
                 "defend": 231,
                 "death": 230
-            }
+            },
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -9411,7 +9418,8 @@
             "sounds": {
                 "defend": 238,
                 "death": 237
-            }
+            },
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -9577,7 +9585,8 @@
                 "attack": 233,
                 "defend": 235,
                 "death": 234
-            }
+            },
+            "experience_share": 0.25
         },
         "drop_table": [
             {
@@ -17990,7 +17999,8 @@
         "offensive_stats": {
             "speed": 6,
             "attack": 0,
-            "strength": 0
+            "strength": 0,
+            "magic": 25
         },
         "defensive_stats": {
             "stab": 20,

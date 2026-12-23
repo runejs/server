@@ -147,7 +147,7 @@ describe('the Al-Kharid toll gate, paid with Pay-toll', () => {
         await scene.destroy();
     });
 
-    it('takes the toll at the gate without a word, and lets the player through', async () => {
+    it('takes the toll at the gate without a talk, and lets the player through', async () => {
         scene = await Scene.create({ seed: 43 });
         await guards(scene);
         scene.placePlayer({ at: { x: 3266, y: 3227 }, inventory: [{ itemId: COINS, amount: 10 }] });
@@ -161,6 +161,6 @@ describe('the Al-Kharid toll gate, paid with Pay-toll', () => {
         }
         expect(`${me.position.x},${me.position.y}`).toBe('3268,3227');
         expect(me.inventory.amount(COINS)).toBe(0);
-        expect((await player.look(0)).chat.map(line => line.text)).toContain('You pay the guard.');
+        expect((await player.look(0)).chat.map(line => line.text)).toContain('You quickly pay the 10 gold toll and go through the gates.');
     }, 180_000);
 });

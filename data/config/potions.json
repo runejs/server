@@ -98,11 +98,6 @@
         "message": "You drink some of your energy potion.",
         "energy": 10
     },
-    "rs:fishing_potion": {
-        "doses": [2438, 151, 153, 155],
-        "message": "You drink some of your fishing potion.",
-        "boost": [["fishing", 3, 0]]
-    },
     "rs:agility_potion": {
         "doses": [3032, 3034, 3036, 3038],
         "message": "You drink some of your agility potion.",

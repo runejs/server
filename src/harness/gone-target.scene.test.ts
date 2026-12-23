@@ -2,6 +2,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
 import { startCombat } from '@plugins/combat/core/combat-loop';
 import { combatStateOf } from '@plugins/combat/core/combat-state';
+import { queueHit } from '@plugins/combat/core/hits';
 import { npcStrategy } from '@plugins/combat/core/strategies/npc';
 import { Scene } from './scene';
 
@@ -56,4 +57,45 @@ describe('a player who logs out', () => {
         expect(goblinStillFighting).toBe(false);
         expect(goblinTarget).toBeNull();
     });
+});
+
+/**
+ * A blow already on its way lands on a player who has taken a ladder (a teleport's is lost: core/departure.ts), and
+ * auto-retaliate turns them on whoever struck it. The dungeons are on the same level as the land above them, 6,400 tiles
+ * north, so that may be a very long way off.
+ */
+describe('a player who climbs out of a dungeon with a blow in the air', () => {
+    const DUNGEON = { x: 3096, y: 9867 };
+    const LUMBRIDGE = { x: 3222, y: 3218 };
+    let scene: Scene;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 55 });
+        scene.placePlayer({ at: DUNGEON, skills: { hitpoints: 99 } });
+    }, 120_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('does not hold the world up looking for a way back to who struck it', async () => {
+        const { time } = await scene.begin();
+        await time.advance(2);
+        const player = scene.world.findPlayer(scene.username)!;
+        const goblin = await scene.world.spawnNpc('rs:goblin', new Position(DUNGEON.x + 3, DUNGEON.y, 0), 'WEST', 0);
+        const chunks = () => (scene.world.chunkManager as unknown as { chunkMap: Map<string, unknown> }).chunkMap.size;
+
+        queueHit(player, { source: goblin, damage: 1, kind: 'hit', combatType: 'ranged', delay: 3 });
+        player.teleport(new Position(LUMBRIDGE.x, LUMBRIDGE.y, 0));
+        await time.advance(1);
+        const [before, startedAt] = [chunks(), Date.now()];
+        await time.advance(6);
+
+        expect(combatStateOf(player).attackers.has(goblin)).toBe(true);
+        // A search all the way makes a chunk of every 8 tiles of the void around: over two million
+        expect(chunks() - before).toBeLessThan(2_000);
+        expect(Date.now() - startedAt).toBeLessThan(30_000);
+        expect(player.position.withinInteractionDistance(new Position(LUMBRIDGE.x, LUMBRIDGE.y, 0), 2)).toBe(true);
+        expect(player.interaction.active).toBe(false);
+    }, 120_000);
 });

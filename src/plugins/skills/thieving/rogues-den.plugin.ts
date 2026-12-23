@@ -16,7 +16,7 @@ import { type Loot, rollOne, thievingLevel } from './thieving';
  * The Rogues' Den under the Toad and Chicken in Burthorpe: the way in and out, and the four wall safes of its lobby. The maze
  * is not built.
  *
- * The trapdoor is recorded (OSRS cap3247). A safe is worked at by itself, a try every four ticks, until it opens or springs a
+ * The trapdoor is recorded: a tick after the player gets there (OSRS cap3247 t1300, cap3131 t17378). A safe is worked at by itself, a try every four ticks, until it opens or springs a
  * trap: the OSRS wiki's Wall safe (lobby), whose odds are Jagex's and whose share of traps was measured over 4,780 tries.
  *
  * UNVERIFIED (MF-40): the safe's lines are 2009scape's; which of the cache's animations and sounds goes where, and how long the
@@ -135,7 +135,7 @@ const crackSafe = async ({ player, object }: ObjectInteractionAction): Promise<v
 const plugin: ContentPlugin = {
     pluginId: 'rs:thieving_rogues_den',
     hooks: [
-        { type: 'object_interaction', objectIds: TRAPDOOR, options: 'enter', walkTo: true, scriptArriveDelay: true, handler: enterDen },
+        { type: 'object_interaction', objectIds: TRAPDOOR, options: 'enter', walkTo: true, handler: enterDen },
         { type: 'object_interaction', objectIds: PASSAGE, options: 'enter', walkTo: true, handler: leaveDen },
         { type: 'object_interaction', objectIds: SAFE, options: 'crack', walkTo: true, handler: crackSafe },
     ],

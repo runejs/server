@@ -5,7 +5,7 @@ import { combatLevelOf } from '@engine/world/actor/skills';
 import { maxHit, npcEffectiveLevel } from './formulas';
 
 /**
- * The free players' monsters that could not be fought ("You can't attack that."), and those that fought as another kind:
+ * The free players' monsters that could not be fought ("You can't attack this npc."), and those that fought as another kind:
  * goblins above level 2 and the dwarf guard. Hitpoints and max hits are OSRS's, by the level the 435 cache gives each.
  */
 const NPCS = join(__dirname, '../../../../data/config/npcs');

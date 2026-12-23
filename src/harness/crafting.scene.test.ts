@@ -406,6 +406,54 @@ describe('crafting', () => {
         expect([count('rs:willow_roots'), count('rs:crossbow_string')]).toEqual([0, 1]);
     });
 
+    it('says the level a bow string needs, in a box, and leaves the flax (OSRS cap69 t966, at this wheel)', async () => {
+        give('rs:flax');
+        const { skills } = self();
+        const { level, exp } = skills.crafting;
+        Object.assign(skills.crafting, { level: 9, exp: skills.getExpForLevel(9) });
+        const messages = jest.spyOn(self(), 'sendMessage');
+        try {
+            await player.click('object:2644@3209,3212', 'Spin');
+            for (let tick = 0; tick < 10 && (await player.look(0)).interfaces.screen !== 459; tick++) {
+                await time.advance(1);
+            }
+            await player.click(`widget:${(459 << 16) | 95}`);
+            await time.advance(3);
+            expect(messages.mock.calls).toEqual([['You need level 10 Crafting to make that.', true]]);
+            expect([count('rs:flax'), count('rs:bow_string')]).toEqual([1, 0]);
+        } finally {
+            messages.mockRestore();
+            Object.assign(skills.crafting, { level, exp });
+            self().interfaceState.closeAllSlots();
+        }
+    });
+
+    it('spins at the recorded rhythm: the wheel at the choice, a ball two ticks on, then every three (r227/cap1718 t7454)', async () => {
+        give('rs:wool', 'rs:wool', 'rs:wool');
+        self().teleport(new Position(3209, 3213, 1));
+        await time.advance(6);
+        await player.click('object:2644@3209,3212', 'Spin');
+        for (let tick = 0; tick < 10 && (await player.look(0)).interfaces.screen !== 459; tick++) {
+            await time.advance(1);
+        }
+        const balls: number[] = [];
+        let had = 0;
+        const events = await timeline(async () => {
+            await player.click(`widget:${(459 << 16) | 99}`);
+            for (let tick = 0; tick < 12; tick++) {
+                await time.advance(1);
+                if (count('rs:ball_of_wool') > had) {
+                    had++;
+                    balls.push(scene.world.currentTick);
+                }
+            }
+        });
+        const turns = ticksOf(events, 'anim', d => d === 894);
+        expect(turns.map(tick => tick - turns[0])).toEqual([0, 2, 5]);
+        // The choice comes in between two ticks, and is played in the one after
+        expect(balls.map(tick => tick - (turns[0] + 1))).toEqual([2, 5, 8]);
+    });
+
     it('turns the wheel with every ball spun, and says nothing when the player walks off', async () => {
         give('rs:wool', 'rs:wool', 'rs:wool');
         self().teleport(new Position(3209, 3213, 1));

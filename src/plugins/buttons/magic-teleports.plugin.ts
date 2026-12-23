@@ -11,9 +11,10 @@ import { isPlayer } from '@engine/world/actor/util';
 import { animationIds } from '@engine/world/config/animation-ids';
 import { gfxIds } from '@engine/world/config/gfx-ids';
 import { soundIds } from '@engine/world/config/sound-ids';
-import type { TravelLocation } from '@engine/world/config/travel-locations';
+import { landingAround } from '@engine/world/map/landing';
 import { Position } from '@engine/world/position';
 import { wildernessLevel } from '@plugins/combat/core/areas';
+import { stillInTheFight } from '@plugins/combat/core/combat-state';
 import { depart, onDeparture } from '@plugins/combat/core/departure';
 import { type CombatSpell, canCast, consumeRunes } from '@plugins/combat/core/spells';
 import { teleportBlocked } from '@plugins/combat/core/teleblock';
@@ -89,19 +90,32 @@ const MagicCosts: Record<number, MagicCost> = {
 };
 
 /**
- * Mapping of the various teleport locations. Some are usable directly from
- * the `activeWorld.travelLocations` lookups, but others are not.
+ * Where each spell lands: anywhere within `radius` of the centre that one can walk straight to it from. The centres are Lost
+ * City 377's (magic_spells.dbrow), with the radius of its teleport.rs2, and over 450 landings in OSRS recordings fill those very
+ * squares; they put Ardougne's a tile further north, and the home teleport's landings within one tile.
+ *
+ * UNVERIFIED (MR-21): Trollheim's and Ape Atoll's centres, which are read from nine and three recorded landings and may be a
+ * tile off to the east or west. More landings would settle them.
  */
-export const TeleportLocations: Record<number, Position> = {
-    [Teleports.Home]: new Position(3218, 3218),
-    [Teleports.Varrock]: new Position(3212, 3424),
-    [Teleports.Lumbridge]: new Position(3224, 3218),
-    [Teleports.Falador]: new Position(2965, 3380),
-    [Teleports.Camelot]: new Position(2757, 3478),
-    [Teleports.Ardougne]: new Position(2662, 3307),
-    [Teleports.Watchtower]: new Position(2934, 4714, 2),
-    [Teleports.Trollheim]: (activeWorld.travelLocations.find('Trollheim') as TravelLocation).position,
-    [Teleports.Ape_atoll]: new Position(2798, 2798, 1),
+const LANDINGS: Partial<Record<Teleports, { centre: Position; radius: number }>> = {
+    [Teleports.Home]: { centre: new Position(3221, 3218), radius: 1 },
+    [Teleports.Varrock]: { centre: new Position(3213, 3424), radius: 2 },
+    [Teleports.Lumbridge]: { centre: new Position(3221, 3218), radius: 2 },
+    [Teleports.Falador]: { centre: new Position(2965, 3378), radius: 2 },
+    [Teleports.Camelot]: { centre: new Position(2757, 3478), radius: 2 },
+    [Teleports.Ardougne]: { centre: new Position(2661, 3302), radius: 2 },
+    [Teleports.Watchtower]: { centre: new Position(2933, 4713, 2), radius: 2 },
+    [Teleports.Trollheim]: { centre: new Position(2890, 3679), radius: 2 },
+    [Teleports.Ape_atoll]: { centre: new Position(2796, 2798, 1), radius: 2 },
+};
+
+/** A tile for this landing of a spell, or a tablet of it. The house has none: it has its own way in. */
+export const landingOf = (spell: Teleports): Position => {
+    const landing = LANDINGS[spell];
+    if (!landing) {
+        throw new Error(`Teleport ${spell} has no landing.`);
+    }
+    return landingAround(landing.centre, landing.radius, activeWorld.globalInstance);
 };
 
 /** The Magic level each spell needs (Lost City 377's magic_spells.dbrow and the 435 spellbook). */
@@ -249,8 +263,6 @@ const HOME_TELEPORT_TICKS = 24;
 const HOME_TELEPORT_SOUND_RADIUS = 4;
 
 const insufficient = 'You do not have enough runes to cast this spell.';
-const alreadyTeleporting = 'You are already teleporting.';
-
 const homeTeleporting = new WeakSet<Player>();
 
 /**
@@ -309,6 +321,8 @@ const homeTeleportBreakers = new Map<Player, () => void>();
 /**
  * Someone's attack landing on a player casting the home teleport breaks it. A hit with no one behind it (poison)
  * does not: the cast is broken by being attacked, as by the player's own actions.
+ * UNVERIFIED (MR-18): that a hit of 0 breaks it too, that poison does not, and that nothing is said; the wiki has only
+ * "interrupted at any time by combat". A film of an attack during the cast would settle them.
  */
 const attackedWhileHomeTeleporting: combatHitActionHandler = ({ source, target }) => {
     if (source && isPlayer(target)) {
@@ -320,16 +334,17 @@ const attackedWhileHomeTeleporting: combatHitActionHandler = ({ source, target }
  * Casts the home teleport spell (not their player owned home).
  */
 const homeTeleport = async (player: Player): Promise<void> => {
-    if (
-        teleportBlocked(player) ||
-        tooDeepInTheWilderness(player) ||
-        homeTeleportRecharging(player) ||
-        heldHere(player, TeleportLocations[Teleports.Home])
-    ) {
+    // A click while held, or while the spell is being cast, is dropped
+    if (player.delayManager.isDelayed() || homeTeleporting.has(player)) {
         return;
     }
-    if (homeTeleporting.has(player)) {
-        player.sendMessage(alreadyTeleporting);
+    const landing = landingOf(Teleports.Home);
+    if (teleportBlocked(player) || tooDeepInTheWilderness(player) || homeTeleportRecharging(player) || heldHere(player, landing)) {
+        return;
+    }
+    // "This teleport cannot be used to evade combat" (Jagex, on its release), nor within ten seconds of it (RuneScape wiki)
+    // UNVERIFIED (MR-20): what the game says to it, so nothing is said. A film of a refusal would settle it
+    if (stillInTheFight(player)) {
         return;
     }
 
@@ -384,29 +399,32 @@ const homeTeleport = async (player: Player): Promise<void> => {
         homeTeleportBreakers.delete(player);
     }
 
-    player.teleport(TeleportLocations[Teleports.Home]);
+    player.teleport(landing);
     stand();
     player.savedMetadata[HOME_TELEPORT_CAST_AT] = Date.now();
 };
 
 /**
- * Casts a teleport spell: the runes go, the player is held for the cast, then arrives with the experience.
+ * Casts a teleport spell: the runes go and the experience comes, the player is held for the cast, then arrives.
  */
 const castTeleport = async (player: Player, spell: Teleports): Promise<void> => {
+    // Dropped without a word, as any click of a player who is held (Lost City's p_finduid)
+    if (player.delayManager.isDelayed()) {
+        return;
+    }
+    // Whether or not the spell is then refused (its if_close comes first)
+    player.interfaceState.closeAllSlots();
     // A Tele Block, or the deep Wilderness, stops the spell before the runes go
     if (teleportBlocked(player) || tooDeepInTheWilderness(player)) {
         return;
     }
-    if (player.delayManager.isDelayed()) {
-        player.sendMessage(alreadyTeleporting);
-        return;
-    }
 
     // An encounter the player may not leave refuses the spell before the runes go
-    if (spell !== Teleports.House && heldHere(player, TeleportLocations[spell])) {
+    const landing = spell === Teleports.House ? null : landingOf(spell);
+    if (landing && heldHere(player, landing)) {
         return;
     }
-    if (spell === Teleports.House && player.lock.has('encounter')) {
+    if (!landing && player.lock.has('encounter')) {
         player.sendMessage(player.lock.leaveRefusal);
         return;
     }
@@ -433,11 +451,15 @@ const castTeleport = async (player: Player, spell: Teleports): Promise<void> => 
     }
 
     player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
+    player.skills.addExp(Skill.MAGIC, TeleportXP[spell]);
+    // First, so that a home teleport this one replaces leaves the new cast's animation alone
+    const arrived = depart(player);
+    // Lost City's p_stopaction: what the player was doing ends with the cast
+    player.interrupt('interaction');
+    player.walkingQueue.clear();
     player.playAnimation(animationIds.teleport);
     player.outgoingPackets.playSound(soundIds.teleport);
-    player.playGraphics({ id: gfxIds.teleport, delay: 0, height: 100 });
-
-    const arrived = depart(player);
+    player.playGraphics({ id: gfxIds.teleport, delay: 0, height: 92 });
     try {
         // Counted from the tick the click is played in, in which the animation shows
         await player.delayManager.scriptDelay((spell === Teleports.House ? ARRIVE_HOUSE_AT : ARRIVE_AT) - 1);
@@ -448,14 +470,13 @@ const castTeleport = async (player: Player, spell: Teleports): Promise<void> => 
     }
 
     player.playAnimation(animationIds.reset);
-    player.skills.addExp(Skill.MAGIC, TeleportXP[spell]);
 
-    if (spell === Teleports.House) {
+    if (!landing) {
         openHouse(player);
         return;
     }
 
-    player.teleport(TeleportLocations[spell]);
+    player.teleport(landing);
     landedSafely(player);
 };
 

@@ -2,7 +2,7 @@ import { type ShopVisit, visitShops } from './util/shop-visits';
 
 const visits: ShopVisit[] = [
     {
-        keeper: 'rs:lumbridge_shop_keeper',
+        keeper: 'rs:shop_keeper',
         shop: 'rs:shop/generalshop1',
         title: 'Lumbridge General Store',
         item: 'rs:newcomer_map',

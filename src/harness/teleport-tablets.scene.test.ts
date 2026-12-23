@@ -122,6 +122,9 @@ describe('a Watchtower teleport tablet broken in Lumbridge', () => {
     it('takes the player there while the server has no such quest', async () => {
         await breakOne();
         expect(tabletsLeft()).toBe(0);
-        expect(self().position).toMatchObject({ x: 2934, y: 4714, level: 2 });
+        const { x, y, level } = self().position;
+        expect(level).toBe(2);
+        // Within two tiles of the middle, as its spell
+        expect(Math.max(Math.abs(x - 2933), Math.abs(y - 4713))).toBeLessThanOrEqual(2);
     });
 });

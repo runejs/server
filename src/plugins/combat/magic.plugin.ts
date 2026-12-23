@@ -45,9 +45,10 @@ const castOnPlayer: magicOnPlayerActionHandler = ({ player, otherPlayer, widgetI
     ) {
         return;
     }
-    // One already blocked takes no other block until theirs wears off, so none is cast (the game's words to the caster
-    // are not known)
+    // One already blocked takes no other block until theirs wears off, so none is cast (the words on film: 1A_AITzasxE,
+    // 7 October 2005, 3:46)
     if (spell.teleblock && isTeleblocked(otherPlayer)) {
+        player.sendMessage('That player is already being affected by this spell.');
         return;
     }
     startCombat(player, otherPlayer, pvpStrategy(player, otherPlayer, magic(spell)));
