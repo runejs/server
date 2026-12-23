@@ -8,6 +8,11 @@ import { CELL_KEYS, Stage, carried, stageOf, wearsKhazardArmour } from './stages
  * Jeremy Servil: in his cell (265, 377's `[apnpc1,jeremy_servil]`, talked to through the bars) and in the arena (266,
  * its `[opnpc1,jeremy_servil_arena]`). 377 gives the cell's Jeremy nothing to say before the armour; it leaves out
  * stage 13 for him too, where he is as rescued as at 12.
+ *
+ * His faces in the cells' and the General's aftermath are plain on films of the restored game of 2007 (NHsQfeSPUb0 at 3:35,
+ * DMYjQrzmBT8 at 7:44), as Lost City guessed.
+ * UNVERIFIED (FAR-4): his and the player's faces after Bouncer's death and before the General's, Lost City's guesses.
+ * UNVERIFIED (FAR-5): the line in his cell once the General is dead, reused from the stage before. Films of either would settle them.
  */
 
 const RESCUED: number[] = [Stage.freedServils, Stage.defeatedGeneral, Stage.complete, Stage.completeDefeatedGeneral];

@@ -24,7 +24,12 @@ import { BOUNCER, JEREMY, JUSTIN, LEAD_GUARD, OGRE, SCORPION } from './stages';
 
 const DOOR_OPEN_SOUND = 62;
 const GRATE_OPEN_SOUND = 69;
-/** 377's human_closedoorl and human_closedoorr. */
+/**
+ * 377's human_closedoorl and human_closedoorr. The guard does reach for the cell's door on film, as he shuts it
+ * (Y6eWjQnV4Mo at 2:27) and before he opens it (NHsQfeSPUb0 at 3:10).
+ *
+ * UNVERIFIED (FAR-3): which of the two each is; Lost City asks "looks right?" itself. A film from closer by would settle it.
+ */
 const CLOSE_DOOR_LEFT = 552;
 const CLOSE_DOOR_RIGHT = 553;
 /** 377's ogre_attack (the ogre's attack_anim param) and human_unarmed_def. */

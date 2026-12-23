@@ -198,6 +198,7 @@ export const talkToDrunkGuard: npcInteractionActionHandler = async ({ player, np
         ]);
         return;
     }
+    // UNVERIFIED (FAR-5): neither Lost City nor the transcript has a line of his before the armour or after the quest; the other guards'
     await talk(player, npc, restricted);
 };
 

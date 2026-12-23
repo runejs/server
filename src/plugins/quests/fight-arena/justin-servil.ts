@@ -8,6 +8,9 @@ import { Stage, stageOf } from './stages';
  * Justin Servil in the arena: 377's justin_servil.rs2, in the transcript's words. After the ogre his thanks end in a
  * full stop where the ogre's fall has a comma: the transcript's two. The transcript's second "Don't worry, I'll get
  * us out of here." after his Bouncer warning is left out: it is the scorpion fight's line, copied in.
+ *
+ * His faces are as on film: glad, sad at Bouncer's name, plain afterwards (nptASzjG_Xk at 4:14, Oltfw1gvWjQ at 9:59,
+ * Y6eWjQnV4Mo at 6:43, DMYjQrzmBT8 at 7:37). UNVERIFIED (FAR-4): those after Bouncer's death, Lost City's guesses.
  */
 export const talkToJustin: npcInteractionActionHandler = async ({ player, npc }) => {
     const justin = { npc, key: 'justin' };

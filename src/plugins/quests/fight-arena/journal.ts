@@ -7,6 +7,8 @@ import { QUEST_ID, Stage } from './stages';
  * Lost City 377's arena_journal.rs2, line for line: its authors' port of the 2009 quest-journal screenshots
  * (Indio3/quest-journals, quest_arena). Its @dre@ is red here and its @str@ struck through; its lines, broken by hand
  * to the journal's width, are joined into paragraphs the journal wraps itself. Its "collossal" is the screenshots'.
+ *
+ * UNVERIFIED (FAR-6): that the journal read so in 2006. No film of the quest opens it; one of before 2008 that does would settle it.
  */
 
 const metLadyServil = done(

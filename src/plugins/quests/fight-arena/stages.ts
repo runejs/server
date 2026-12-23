@@ -90,7 +90,7 @@ export const COINS = 'rs:coins';
 
 /**
  * General Khazard's chathead mood: 377's general_khazard.mesanim `skull`, seqs 558-561 (chatskull1-4), which the
- * engine's Emote calls UNKOWN_CREATURE.
+ * engine's Emote calls UNKOWN_CREATURE. On film the skull turns and its jaw moves (nptASzjG_Xk at 4:15).
  */
 export const SKULL = Emote.UNKOWN_CREATURE;
 

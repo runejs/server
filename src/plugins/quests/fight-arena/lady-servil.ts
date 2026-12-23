@@ -9,6 +9,8 @@ import { COINS, REWARD_COINS, Stage, completeQuest, giveOrDrop, setStage, stageO
  * game of 2007 show her opening as 377 has it, sobs and all (nptASzjG_Xk at 0:53, etS0gMlcxx8 at 0:18), where the later
  * transcript differs. Her first menu is 377's too: the transcript's "Start the Fight Arena quest?" is later OSRS. She
  * rewards the player once the Servils are free, whether or not the General is dead (377's queue arena_quest_complete).
+ *
+ * UNVERIFIED (FAR-4): the faces once the quest is done, Lost City's guesses. A film of that talk would settle them.
  */
 const tree = (player: Player): DialogueTree => {
     switch (stageOf(player)) {
