@@ -6,7 +6,7 @@ import type { Lockstep } from './time';
 /**
  * The world's ground items, imported from Lost City 377's maps (data/config/item-spawns/imported, npm run
  * items:spawns): Fred's shears, the cow field's bucket, the Lumbridge castle kitchen's bowl, pot, jug and knife, the
- * castle's top-floor bronze pickaxes, and Draynor Manor's bucket, as the client sees them. The 2020 test pile of 25
+ * castle's top-floor bronze pickaxes, Draynor Manor's bucket, and the bolts upstairs in Port Sarim, as the client sees them. The 2020 test pile of 25
  * coins outside the castle is gone.
  */
 describe('the world ground items', () => {
@@ -31,6 +31,7 @@ describe('the world ground items', () => {
     let castleTop: GroundItemView[];
     let draynorManor: GroundItemView[];
     let outsideCastle: GroundItemView[];
+    let portSarim: GroundItemView[][];
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 1735, leaveOutItemSpawns: [] });
@@ -42,6 +43,7 @@ describe('the world ground items', () => {
         castleTop = await itemsAround(3229, 3219, 2);
         draynorManor = await itemsAround(3119, 3361);
         outsideCastle = await itemsAround(3211, 3238);
+        portSarim = [await itemsAround(3015, 3244, 1), await itemsAround(3027, 3259, 1)];
     }, 180_000);
 
     afterAll(async () => {
@@ -66,6 +68,11 @@ describe('the world ground items', () => {
     it("has Draynor Manor's bucket by the spade", () => {
         expect(named(draynorManor, 'Bucket')).toEqual(['3121,3359']);
         expect(named(draynorManor, 'Spade')).toEqual(['3120,3359']);
+    });
+
+    // Jagex's manual, 2 November 2006: "a couple of spawn points in the houses west of the Rusty Anchor"
+    it('has bronze bolts upstairs in two houses of Port Sarim', () => {
+        expect(portSarim.map(items => named(items, 'Bronze bolts'))).toEqual([['3016,3244'], ['3028,3259']]);
     });
 
     it('has no coins outside Lumbridge castle', () => {
