@@ -25,6 +25,8 @@ const BREATH_SOUND = 585;
 
 // Elvarg's breath from afar: the fire blast's flight and impact. 2004scape plays `fire_wave_all`, which matches
 // no sound in this cache; the fire wave's cast sound stands in
+// UNVERIFIED (CB-36): that sound, for her and for the metal dragons. OSRS plays `dragonslayer_dragonball` (3749, recorded), which came
+// after the 435. A film with sound of either breathing from afar before 2007 would settle it.
 const FIREBLAST_TRAVEL = 130;
 const FIREBLAST_IMPACT = 131;
 const FAR_BREATH_SOUND = 162;

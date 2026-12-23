@@ -83,7 +83,7 @@ const playLanding = (target: Actor, attack: NpcAttackConfig, accurate: boolean, 
         target.playGraphics({
             id: graphic,
             delay: landing,
-            height: accurate ? (attack.impactHeight ?? IMPACT_HEIGHT) : CAST_HEIGHT,
+            height: accurate ? (attack.impactHeight ?? IMPACT_HEIGHT) : graphic === SPLASH_GRAPHIC ? IMPACT_HEIGHT : CAST_HEIGHT,
         });
     }
 };
@@ -201,7 +201,8 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
     playFightSound([target], hit.accurate ? spell.sounds?.hit : spell.sounds?.fail, landingCycles);
     if (!hit.accurate) {
         hit.splat = false;
-        target.playGraphics({ id: SPLASH_GRAPHIC, delay: landingCycles, height: CAST_HEIGHT });
+        // As high as a hit's impact: 5,372 recorded on a player, of every caster but two dragons of 2017
+        target.playGraphics({ id: SPLASH_GRAPHIC, delay: landingCycles, height: IMPACT_HEIGHT });
     } else {
         target.playGraphics({ id: spell.graphics.impact, delay: landingCycles, height: IMPACT_HEIGHT });
         applySpellEffects(npc, target, spell);
