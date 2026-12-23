@@ -5,7 +5,8 @@ import { Mood } from '@plugins/quests/mesanim';
 /**
  * The Guild master of the Champions' Guild. With no other question to ask, the player goes straight to what the place is,
  * as in Lost City 377's guild_master.rs2, whose moods these are; the words are the OSRS wiki's Transcript:Guildmaster (rev
- * 15279257) too. He starts Dragon Slayer and has its spare key, and knows of champions' scrolls: none of them built.
+ * 15279257) too. A player who may start Dragon Slayer has a menu of him (quests/dragon-slayer/guildmaster.ts); he knows of
+ * champions' scrolls too, which are not built.
  */
 const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     await dialogue(

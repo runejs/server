@@ -94,12 +94,32 @@ const quests = (player: Player): DialogueTree => {
     return underWay(player);
 };
 
+/**
+ * Other quests' choices in his menu, ahead of his own (Dragon Slayer's shield, which 2004scape's duke_horacio.rs2 puts
+ * first): each quest gives its choice for the player, or none.
+ */
+/** A menu choice for the player, its text then what follows, or nothing. */
+export type DukeChoice = [] | [string, DialogueTree];
+
+const otherChoices = new Map<string, (player: Player) => DukeChoice>();
+
+/** Adds a quest's choice to the Duke's menu (once per quest). */
+export const offerAtDuke = (questId: string, choice: (player: Player) => DukeChoice): void => {
+    otherChoices.set(questId, choice);
+};
+
 export const talkToDuke: npcInteractionActionHandler = ({ player, npc }) => {
     dialogue(
         [player, { npc, key: 'duke' }],
         [
             duke => [Mood.neutral, `Greetings. Welcome to my castle.`],
-            options => [`Have you any quests for me?`, quests(player), `Where can I find money?`, money],
+            options => [
+                ...[...otherChoices.values()].flatMap(choice => choice(player)),
+                `Have you any quests for me?`,
+                quests(player),
+                `Where can I find money?`,
+                money,
+            ],
         ],
     );
 };

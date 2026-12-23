@@ -3,13 +3,19 @@ import { findItem } from '@engine/config/config-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { random } from '@engine/util/rng';
 import type { Npc } from '@engine/world/actor/npc';
+import { isNpc } from '@engine/world/actor/util';
 import { hasLineOfSight, standable } from '@engine/world/map/line-of-sight';
 import { Position } from '@engine/world/position';
+import { schedule } from '@engine/world/task';
+import { onFightStart } from '@plugins/combat/core/combat-loop';
+import { combatStateOf, isDying } from '@plugins/combat/core/combat-state';
 
 /**
- * Melzar the Mad, as 2004scape's melzar_the_mad.rs2 has him beside a player: one turn in five he says one of his
- * lines, and 20 turns in 128 he conjures a cabbage onto the ground somewhere near him, with a puff of smoke, and does
- * nothing else for five ticks. His other turns (his kick, Weaken, Curse and Fire Strike) are his combat config's.
+ * Melzar the Mad, as Lost City 377's melzar_the_mad.rs2 has him beside a player: one tick in five he shouts one of his lines,
+ * whether he strikes on it or not, so that there is nearly always one over him while he fights (in some 20 of 25 stills two
+ * seconds apart on a video of 28 February 2007, tmPf68hogzw); and 20 turns in 128 he conjures a cabbage onto the ground
+ * somewhere near him, with a puff of smoke, and does nothing else for five ticks. His other turns (his kick, Weaken, Curse and
+ * Fire Strike) are his combat config's.
  */
 
 const MELZAR = 'rs:melzar_the_mad';
@@ -70,11 +76,31 @@ const conjureCabbage = (npc: Npc): void => {
     npc.instance.playGraphic(at, SMOKEPUFF, SMOKE_HEIGHT);
 };
 
-const melzarTurn: npcAttackActionHandler = ({ npc, replace }) => {
-    const line = Math.floor(random() * LINE_ROLL);
-    if (line < LINES.length) {
-        npc.say(LINES[line]);
+const raving = new WeakSet<Npc>();
+
+/** Shouts, rolled every tick for as long as he has somebody to fight. */
+const rave = async (melzar: Npc): Promise<void> => {
+    if (raving.has(melzar)) {
+        return;
     }
+    raving.add(melzar);
+    while (melzar.exists && !isDying(melzar) && combatStateOf(melzar).target) {
+        const line = Math.floor(random() * LINE_ROLL);
+        if (line < LINES.length) {
+            melzar.say(LINES[line]);
+        }
+        await schedule(1);
+    }
+    raving.delete(melzar);
+};
+
+onFightStart('melzar', attacker => {
+    if (isNpc(attacker) && attacker.key === MELZAR) {
+        void rave(attacker);
+    }
+});
+
+const melzarTurn: npcAttackActionHandler = ({ npc, replace }) => {
     if (Math.floor(random() * ATTACK_ROLL) < CABBAGE_SHARE) {
         replace(() => conjureCabbage(npc), { speed: CABBAGE_DELAY_TICKS });
     }

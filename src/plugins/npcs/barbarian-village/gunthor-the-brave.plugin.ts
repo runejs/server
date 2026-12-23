@@ -1,8 +1,8 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { randomBetween } from '@engine/util/rng';
 import { type DialogueTree, dialogue } from '@engine/world/actor/dialogue';
-import { Mood } from '@plugins/quests/mesanim';
 import { turnOn } from '@plugins/combat/core/turn-on';
+import { Mood } from '@plugins/quests/mesanim';
 
 /**
  * Gunthor the brave, Barbarian Village. His talk is the OSRS wiki's Transcript:Gunthor the brave (rev 14305728), one of
