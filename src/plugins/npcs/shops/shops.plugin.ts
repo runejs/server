@@ -1,10 +1,11 @@
 import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
 import type { NpcInteractionAction, NpcInteractionActionHook } from '@engine/action/pipe/npc-interaction.action';
-import { findQuest, findShop } from '@engine/config/config-handler';
+import { findQuest } from '@engine/config/config-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { shopFor } from '@plugins/items/capes/skillcape-shops';
 import { Mood } from '@plugins/quests/mesanim';
 import { stallOwnerCatchesThief } from '@plugins/skills/thieving/stall-memory';
 import * as data from '../../../../data/config/shopkeepers.json';
@@ -18,7 +19,7 @@ import * as data from '../../../../data/config/shopkeepers.json';
 const keepers = data.keepers as Record<string, string>;
 
 export const openShopOf = (player: Player, npc: Npc): void => {
-    findShop(keepers[npc.key])?.open(player);
+    shopFor(player, keepers[npc.key])?.open(player);
 };
 
 /** Keepers of more than one shop, or whose option is not the plain Trade: the shop each option opens, by keeper. */
@@ -74,7 +75,7 @@ const trade = async ({ player, npc, option }: NpcInteractionAction): Promise<voi
     if (owner && (await stallOwnerCatchesThief(player, npc, owner))) {
         return;
     }
-    findShop(shopsByOption[keeper]?.[option] ?? keepers[keeper])?.open(player, titles[keeper]);
+    shopFor(player, shopsByOption[keeper]?.[option] ?? keepers[keeper])?.open(player, titles[keeper]);
 };
 
 /**

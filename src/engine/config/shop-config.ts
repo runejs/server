@@ -7,7 +7,8 @@ import { ItemContainer } from '@engine/world/items/item-container';
 import { loadConfigurationFiles } from '@runejs/common/fs';
 import type { Subscription } from 'rxjs';
 
-export type ShopStock = { itemKey: string; amount: number; restock?: number }[];
+/** A shop's row: the item, how many it has and how soon one comes back, and what is given along with each one bought, at no price. */
+export type ShopStock = { itemKey: string; amount: number; restock?: number; with?: string }[];
 
 /** What a shop deals in, if not coins: the item, and what its messages call one of them and more. */
 export interface ShopCurrency {
@@ -213,6 +214,8 @@ export class Shop {
 }
 
 export interface ShopConfiguration {
+    /** Another shop this one is a copy of, with a stock of its own: all it does not say itself is the other's, and its rows come after. */
+    extends?: string;
     name: string;
     general_store?: boolean;
     shop_sell_rate?: number;
@@ -244,16 +247,27 @@ export function shopFactory(key: string, config: ShopConfiguration): Shop {
     );
 }
 
+/** The shop's config with what it takes over from the one it extends. */
+export const completed = (key: string, configs: Record<string, ShopConfiguration>): ShopConfiguration => {
+    const { extends: base, ...own } = configs[key];
+    if (!base) {
+        return own;
+    }
+    if (!configs[base]) {
+        throw new Error(`The shop ${key} extends ${base}, which is not there.`);
+    }
+    const other = completed(base, configs);
+    return { ...other, ...own, stock: [...other.stock, ...own.stock] };
+};
+
 export async function loadShopConfigurations(path: string): Promise<{ [key: string]: Shop }> {
     const shops: { [key: string]: Shop } = {};
 
     const files = await loadConfigurationFiles<{ [key: string]: ShopConfiguration }>(path);
-    files.forEach(shopConfigs => {
-        const shopKeys = Object.keys(shopConfigs);
-        shopKeys.forEach(key => {
-            shops[key] = shopFactory(key, shopConfigs[key]);
-        });
-    });
+    const configs: Record<string, ShopConfiguration> = Object.assign({}, ...files);
+    for (const key of Object.keys(configs)) {
+        shops[key] = shopFactory(key, completed(key, configs));
+    }
 
     return shops;
 }

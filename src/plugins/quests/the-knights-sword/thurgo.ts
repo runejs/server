@@ -1,8 +1,10 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
-import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
+import { type DialogueTree, dialogue, execute, titled } from '@engine/world/actor/dialogue';
+import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
-import { Mood } from '@plugins/quests/mesanim';
+import { closeSkillcapeSale, isMaster } from '@plugins/items/capes/skillcape-sale';
 import { type GoTo, type Parts, converse } from '@plugins/quests/conversation';
+import { Mood } from '@plugins/quests/mesanim';
 import {
     BLURITE_ORE,
     BLURITE_SWORD,
@@ -19,7 +21,7 @@ import {
 /**
  * Thurgo, the Imcando dwarf on the cliffs south of Port Sarim: 2004scape's thurgo.rs2 and quest_squire.rs2. He talks
  * once Reldo has told of him, takes a redberry pie for his trust, studies the portrait, and makes the sword from a
- * blurite ore and two iron bars.
+ * blurite ore and two iron bars. To a master of Smithing he sells the Skillcape, from 18 October 2006.
  */
 
 type Label = 'inquire' | 'whoWants' | 'prePie' | 'pie';
@@ -178,8 +180,59 @@ const aboutSword = (player: Player, stage: number | 'complete'): DialogueTree =>
     ];
 };
 
+/**
+ * The Skillcape of Smithing: word for word on film, 18 August 2007 (vQixsBb7wPQ, 3:10), with the faces recorded (OSRS cap3131).
+ * UNVERIFIED (MR-36): his answer to "too much money" is OSRS's, recorded; that he sells it whatever the player's quest has come to is
+ * ours, as the film's player had done it. A film of either would settle it.
+ */
+const sellCape = async (player: Player, npc: Npc): Promise<void> => {
+    let pays = false;
+    await dialogue(
+        [player, { npc, key: 'thurgo' }],
+        [
+            player => [Mood.quiz, `Now that I am so skilled at Smithing, can I buy a Skillcape of Smithing from you?`],
+            thurgo => [Mood.neutral, `I reckon so; us master smiths must stick together, so I'll give it to you for just 99000 coins.`],
+            options => [
+                `Sorry, that's too much money.`,
+                [
+                    player => [Mood.sad, `Sorry, that's too much money.`],
+                    thurgo => [Mood.quiz, `Too much money? A smith of your calibre should be able to make that amount in an hour!`],
+                ],
+                `Of course I'll pay you.`,
+                [player => [Mood.happy, `Of course I'll pay you.`], execute(() => (pays = true))],
+            ],
+        ],
+    );
+    if (pays) {
+        await closeSkillcapeSale(player, npc, {
+            skill: 'smithing',
+            hood: 'rs:smithing_hood',
+            farewell: `Excellent! Wear that cape with pride my friend.`,
+            noRoom: `All Skillcapes come with a free hood. It's part of a deal: buy one get one free, you know. So you'll need to free up some inventory space before I can sell you one.`,
+        });
+    }
+};
+
 export const talkToThurgo: npcInteractionActionHandler = async ({ player, npc }) => {
     const participants = [player, { npc, key: 'thurgo' }];
+    if (isMaster(player, 'smithing')) {
+        let about: 'cape' | 'else' | null = null;
+        await dialogue(participants, [
+            options =>
+                titled(`What would you like to ask about?`, [
+                    `Skillcape of Smithing.`,
+                    [execute(() => (about = 'cape'))],
+                    `Something else.`,
+                    [execute(() => (about = 'else'))],
+                ]),
+        ]);
+        if (about === 'cape') {
+            await sellCape(player, npc);
+        }
+        if (about !== 'else') {
+            return;
+        }
+    }
     const stage = stageOf(player);
     if (stage === Stage.spokenReldo) {
         // Asked whether he would like a pie only by a player who has one

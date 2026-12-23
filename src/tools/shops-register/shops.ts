@@ -3,6 +3,7 @@ import { join } from 'path';
 import { activeMods, findItem, npcSpawns } from '@engine/config/config-handler';
 import { dataPath } from '@engine/config/data-dir';
 import { type NpcSpawn, loadNpcSpawnConfigurations } from '@engine/config/npc-spawn-config';
+import { type ShopConfiguration, completed } from '@engine/config/shop-config';
 import { modSources } from '@engine/mods/content';
 import { questMap } from '@engine/plugins/loader';
 import { activateGameWorld } from '@engine/world';
@@ -40,9 +41,11 @@ const NOBODY_OPENS = 'nobody opens it';
 
 const shopFiles = (): Map<string, ShopFile> => {
     const folders = [dataPath('config', 'shops'), ...modSources(activeMods, 'shops').map(({ dir }) => dir)];
-    return new Map(
-        folders.flatMap(folder => walk(folder, '.json')).flatMap(file => Object.entries(JSON.parse(readFileSync(file, 'utf8')))),
+    const written: Record<string, ShopConfiguration> = Object.assign(
+        {},
+        ...folders.flatMap(folder => walk(folder, '.json')).map(file => JSON.parse(readFileSync(file, 'utf8'))),
     );
+    return new Map(Object.keys(written).map(key => [key, completed(key, written) as ShopFile]));
 };
 
 /** Where the plugins name each shop, by its key in quotes. The keepers' list is not among them: its NPCs are asked. */

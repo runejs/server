@@ -10,6 +10,7 @@ import { Emote, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { closeSkillcapeSale, isMaster } from '@plugins/items/capes/skillcape-sale';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import * as data from '../../../../data/config/agility/brimhaven-arena.json';
 import { changePlanks, clockBetween, raiseTimedBlades } from './brimhaven-arena-traps.plugin';
@@ -181,9 +182,42 @@ const payFee = (player: Player): void => {
     takeCoins(player, data.fee);
 };
 
+/** Word for word on film, 11 June 2007 (yhYNW-cNZ68, 2:58); the faces are recorded (OSRS cap3366). */
+const sellCape = async (player: Player, npc: Npc): Promise<void> => {
+    let pays = false;
+    await dialogue(
+        [player, { npc, key: 'izzy' }],
+        [
+            player => [Emote.POMPOUS, 'May I buy a Skillcape of Agility, please?'],
+            izzy => [Emote.GENERIC, "Most certainly, I think it'll really suit you. All that remains to be done is pay me 99000 gold!"],
+            options => [
+                "I'm afraid I can't afford that.",
+                [
+                    // UNVERIFIED (MR-36): his answer is the OSRS wiki's, and both faces are ours
+                    player => [Emote.SAD, "I'm afraid I can't afford that."],
+                    izzy => [
+                        Emote.GENERIC,
+                        "So sad, too bad. Go and pickpocket some wealthy people and come back here once you're richer.",
+                    ],
+                ],
+                'Certainly, here you go.',
+                [player => [Emote.HAPPY, 'Certainly, here you go.'], execute(() => (pays = true))],
+            ],
+        ],
+    );
+    if (pays) {
+        await closeSkillcapeSale(player, npc, {
+            skill: 'agility',
+            hood: 'rs:agility_hood',
+            farewell: 'Excellent! That cape really does suit you.',
+        });
+    }
+};
+
 const clerkTalk = async ({ player, npc }: NpcInteractionAction): Promise<void> => {
     const izzy = { npc, key: 'izzy' };
-    let choice: 'place' | 'do' | 'use' | 'bye' | null = null;
+    let choice: 'place' | 'do' | 'use' | 'cape' | 'bye' | null = null;
+    const master = isMaster(player, 'agility');
     const ask = (options: unknown) => [
         'What is this place?',
         [execute(() => (choice = 'place'))],
@@ -191,6 +225,8 @@ const clerkTalk = async ({ player, npc }: NpcInteractionAction): Promise<void> =
         [execute(() => (choice = 'do'))],
         "I'd like to use the Agility Arena, please.",
         [execute(() => (choice = 'use'))],
+        master ? 'Is it true you sell Skillcapes of Agility?' : 'Can you tell me a bit about the Skillcape of Agility, please?',
+        [execute(() => (choice = 'cape'))],
         'See you later.',
         [execute(() => (choice = 'bye'))],
     ];
@@ -238,6 +274,23 @@ const clerkTalk = async ({ player, npc }: NpcInteractionAction): Promise<void> =
             );
         } else if (asked === 'use') {
             await useArena(player, npc);
+        } else if (asked === 'cape' && master) {
+            await sellCape(player, npc);
+        } else if (asked === 'cape') {
+            await dialogue(
+                [player, izzy],
+                [
+                    // UNVERIFIED (MR-36): what he says below level 99 is the OSRS wiki's, less the clause about the cape's later perk, and
+                    // its faces ours. A film of 2006-07 would settle it
+                    player => [Emote.POMPOUS, 'Can you tell me a bit about the Skillcape of Agility, please?'],
+                    izzy => [
+                        Emote.HAPPY,
+                        'Aye, to be sure! The Skillcape of Agility be the symbol of the master of dexterity! One who wears it can climb like a cat, run like the wind and jump like...err, well, jump like a jumping thing!',
+                    ],
+                    izzy => [Emote.GENERIC, "Now, be there anything else ye'd like to know?"],
+                    ask,
+                ],
+            );
         } else {
             await dialogue([player, izzy], [player => [Emote.GENERIC, 'See you later.']]);
         }

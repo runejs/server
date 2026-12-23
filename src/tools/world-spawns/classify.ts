@@ -217,6 +217,12 @@ export const ADDED_BY_2006: readonly {
     wander?: number;
     source: string;
 }[] = [
+    {
+        id: 4946,
+        at: { x: 2720, y: 3430, level: 0 },
+        wander: 4,
+        source: "Capes of Achievement, 18 October 2006: Ignatius Vulcan, Master of Firemaking, in the woods south of Seers' Village (the RuneScape wiki, 10 November 2006, rev 36528). The tile and how far he wanders are the OSRS wiki's (UNVERIFIED, MR-36)",
+    },
     // UNVERIFIED (MR-33): which kind stands on which tile is OSRS's of 2024-25, no source of 2006 has it. The goat at 3366,3034 was in no
     // recording: its kind is a guess, that of the goat beside it. A film of the herds from 2006-07 would settle them
     ...herd('north of Pollnivneach', [
