@@ -1,6 +1,6 @@
 {
     "rs:shantays_shop": {
-        "___source": "Lost City 377's shantayshop (scripts/_unpack/727/all.inv, Jagex's own rev-727 data: stock, amount, restock, the rope 20/200 last) and its keeper's multipliers 1000/700/10 (_unpack/377/all.npc). 2004scape left the rope out as a guess. OSRS's feather, bucket and jug packs are later items.",
+        "___source": "Lost City 377's shantayshop (scripts/_unpack/727/all.inv): which items is Jagex's list of revision 727, the amounts and restocking are Lost City's; the rope 20/200 last, and its keeper's multipliers 1000/700/10 (_unpack/377/all.npc). 2004scape left the rope out as a guess. OSRS's feather, bucket and jug packs are later items.",
         "name": "Shantay Pass Shop",
         "shop_sell_rate": 1.0,
         "shop_buy_rate": 0.7,

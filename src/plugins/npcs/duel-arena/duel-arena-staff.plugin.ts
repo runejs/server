@@ -16,9 +16,11 @@ import { Mood } from '@plugins/quests/mesanim';
  *   the player's hitpoints plus two (OSRS's rule; Lost City's fixed 12 is the same rule at 50), with the pickpocket
  *   animation (881), the heal sound and "You feel a little better.", by talk or by the Heal option; a player at full
  *   hitpoints "looks healthy". The nurses' "Hi. How can I help?" is the transcript's (Lost City: "...help you?").
+ * - Surgeon General Tafani talks and heals as the nurses do (Transcript:Surgeon General Tafani 11236694). Her Hitpoints cape,
+ *   for those with 99, is not sold yet.
  * - Mubariz (Transcript:Mubariz 11236735): his stake answer is 2009scape's older text, "offer items as a stake" with no
  *   platinum or tax (platinum is not in the 435 cache), and his duels still go by a "Duel-with option" (NS-47).
- * - Fadli (Transcript:Fadli 11310143): 2009scape's four choices (the collection box is 2015's), "I should be winning
+ * - Fadli (Transcript:Fadli 11310143): its choices but for the collection box, which is 2015's, "I should be winning
  *   duels in an arena! I'm the best warrior in Al Kharid!", and his rotten fruit with no members'
  *   gate (NS-48). His Bank and Buy options are the bank's and fadli.plugin's.
  */
@@ -204,9 +206,9 @@ const fadli: npcInteractionActionHandler = async ({ player, npc }) => {
                     fadli => [Mood.neutral, `Isn't it obvious?`],
                     fadli => [Mood.neutral, `This is the Duel Arena...duh!`],
                 ],
-                `I'd like to store some items, please.`,
+                `I'd like to access my bank, please.`,
                 [
-                    player => [Mood.neutral, `I'd like to store some items, please.`],
+                    player => [Mood.neutral, `I'd like to access my bank, please.`],
                     fadli => [Mood.neutral, `Sure.`],
                     execute(() => (next = 'bank')),
                 ],
@@ -238,7 +240,7 @@ export default {
     hooks: [
         {
             type: 'npc_interaction',
-            npcs: ['rs:a_abla', 'rs:sabreen'],
+            npcs: ['rs:a_abla', 'rs:sabreen', 'rs:surgeon_general_tafani'],
             options: 'talk-to',
             priority: -20,
             mayPass: true,
@@ -246,7 +248,13 @@ export default {
             handler: nurse,
         },
         { type: 'npc_interaction', npcs: 'rs:jaraah', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: jaraah },
-        { type: 'npc_interaction', npcs: ['rs:a_abla', 'rs:sabreen', 'rs:jaraah'], options: 'heal', walkTo: true, handler: healOption },
+        {
+            type: 'npc_interaction',
+            npcs: ['rs:a_abla', 'rs:sabreen', 'rs:jaraah', 'rs:surgeon_general_tafani'],
+            options: 'heal',
+            walkTo: true,
+            handler: healOption,
+        },
         { type: 'npc_interaction', npcs: 'rs:mubariz', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: mubariz },
         { type: 'npc_interaction', npcs: 'rs:fadli', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: fadli },
     ],

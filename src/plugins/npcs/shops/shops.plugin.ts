@@ -60,7 +60,8 @@ const trade = async ({ player, npc, option }: NpcInteractionAction): Promise<voi
     if (refused?.message) {
         player.sendMessage(refused.message);
     } else if (refused?.says) {
-        await dialogue([player, { npc, key: 'keeper' }], [keeper => [Mood.neutral, refused.says!]]);
+        const { says } = refused;
+        await dialogue([player, { npc, key: 'keeper' }], [keeper => [Mood.neutral, says]]);
     }
     if (refused) {
         return;

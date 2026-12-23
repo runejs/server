@@ -33,7 +33,21 @@ const player = (main?: number, quiver?: number) =>
         getEquippedItem: (slot: string) =>
             slot === 'main_hand' && main ? { itemId: main } : slot === 'quiver' && quiver ? { itemId: quiver } : null,
     }) as unknown as Actor;
-const npc = (key: string) => ({ type: 'npc', key, playAnimation: jest.fn(), changeType: jest.fn() }) as unknown as Actor;
+const npc = (key: string) => {
+    const waiting: { ticks: number; done: () => void }[] = [];
+    return {
+        type: 'npc',
+        key,
+        playAnimation: jest.fn(),
+        changeType: jest.fn(),
+        tickQueue: { requestTicks: ({ ticks }: { ticks: number }) => new Promise<void>(done => waiting.push({ ticks, done })) },
+        /** Lets the waits of so many ticks run out. */
+        async after(ticks: number) {
+            waiting.filter(wait => wait.ticks === ticks).forEach(wait => wait.done());
+            await new Promise(setImmediate);
+        },
+    } as unknown as Actor & { changeType: jest.Mock; after(ticks: number): Promise<void> };
+};
 const roll = (attacker: Actor, defender: Actor, combatType: CombatModifierAction['combatType'], spell?: string): number[] => {
     const action = {
         stage: 'damage',
@@ -78,7 +92,7 @@ describe('a gargoyle', () => {
         expect(setTo).toEqual([1]);
     });
 
-    it('cracks apart under the rock hammer at 8 hitpoints or fewer (recorded), broken, and then may die', () => {
+    it('cracks apart under the rock hammer at 8 hitpoints or fewer, a tick and two ticks on as recorded, and then may die', async () => {
         const sendMessage = jest.fn();
         const player = { sendMessage, playAnimation: jest.fn(), playSound: jest.fn() };
         const gargoyle = npc('rs:gargoyle');
@@ -86,17 +100,24 @@ describe('a gargoyle', () => {
         finishWithItem({ player, npc: gargoyle } as never);
         expect(sendMessage).toHaveBeenLastCalledWith("The gargoyle isn't weak enough to be harmed by the hammer.");
         expect(died).toEqual([]);
-        // The pound and its sound, early or not
+        // The pound, early or not, and no sound to it
         expect(player.playAnimation).toHaveBeenLastCalledWith(401);
-        expect(player.playSound).toHaveBeenLastCalledWith(2567);
         hitpoints = 8;
         finishWithItem({ player, npc: gargoyle } as never);
+        expect(sendMessage).toHaveBeenCalledTimes(1);
+        await gargoyle.after(1);
         expect(sendMessage).toHaveBeenLastCalledWith('The gargoyle cracks apart.');
-        expect((gargoyle as unknown as { changeType: jest.Mock }).changeType).toHaveBeenCalledWith('rs:gargoyle:1611');
-        expect(died).toEqual([gargoyle]);
-        // Hammered, its death is no longer spared
+        // A blow that lands before it breaks does not take the crack from it
         const spare = jest.fn();
         standsAtAHitpoint({ npc: gargoyle as never, killer: null, spare });
-        expect(spare).not.toHaveBeenCalled();
+        expect(spare).toHaveBeenCalledTimes(1);
+        expect(died).toEqual([]);
+        await gargoyle.after(2);
+        expect(gargoyle.changeType).toHaveBeenCalledWith('rs:gargoyle:1611');
+        expect(died).toEqual([gargoyle]);
+        expect(player.playSound).not.toHaveBeenCalled();
+        // Broken, its death is no longer spared
+        standsAtAHitpoint({ npc: gargoyle as never, killer: null, spare });
+        expect(spare).toHaveBeenCalledTimes(1);
     });
 });

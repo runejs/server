@@ -608,7 +608,7 @@ export class WorldInstance {
         if (this.instanceId !== activeWorld.globalInstance.instanceId && this.players.size === 0) {
             this.chunkModifications.clear();
             const instancedNpcs = activeWorld.findNpcsByInstance(this.instanceId);
-            instancedNpcs?.forEach(npc => activeWorld.deregisterNpc(npc));
+            instancedNpcs?.forEach(npc => npc.despawn());
         }
     }
 

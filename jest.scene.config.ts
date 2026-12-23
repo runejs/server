@@ -17,6 +17,7 @@ export default {
     testPathIgnorePatterns: [],
     testTimeout: 120000,
     testEnvironment: './src/harness/patient-environment.ts',
+    setupFilesAfterEnv: ['<rootDir>/src/harness/no-broken-text.ts'],
     maxWorkers: 1,
     // A hook that ran out of time leaves its client connected, and jest would wait for it for ever
     forceExit: true,

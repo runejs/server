@@ -7,11 +7,12 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:william",
+        "npc": "rs:ian",
         "spawn_x": 2967,
         "spawn_y": 3765,
         "movement_radius": 5,
-        "face": "SOUTH"
+        "face": "SOUTH",
+        "___unverified": "UNVERIFIED (MR-24): that the cape seller Lost City's list has on this tile, as a second William, is Ian; the OSRS wiki has Ian here and William by the Lava Dragon Isle only. A recording or a 2005-07 video of him would settle his tile."
     },
     {
         "npc": "rs:ghost",

@@ -6,6 +6,7 @@ import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { isPraying } from '../prayer/prayers';
 import { hitpointsOf, isDying, maxHitpointsOf, setHitpoints } from './combat-state';
 import { baseLevelOf } from './effects';
+import { npcDetailsOf } from './npc-details';
 
 /**
  * The stats a curse can lower on an NPC, which come back with its hitpoints.
@@ -52,11 +53,21 @@ const wait = async (actor: Actor, ticks: number, pausable?: () => boolean): Prom
     }
 };
 
+/**
+ * The ticks to an actor's next hitpoint: Rapid Heal doubles a player's rate, and a few NPCs heal at one of their own.
+ */
+const ticksToHeal = (actor: Actor): number => {
+    if (isPlayer(actor)) {
+        return isPraying(actor, 'rapid_heal') ? HITPOINTS_REGENERATION_TICKS / 2 : HITPOINTS_REGENERATION_TICKS;
+    }
+    return (isNpc(actor) && npcDetailsOf(actor)?.combat?.regenerationTicks) || HITPOINTS_REGENERATION_TICKS;
+};
+
 const regenerateHitpoints = async (actor: Actor, run: number): Promise<void> => {
     const state = stateOf(actor);
+    let sinceStats = 0;
     while (state.hitpointsRun === run) {
-        // Rapid Heal doubles the rate
-        const ticks = isPlayer(actor) && isPraying(actor, 'rapid_heal') ? HITPOINTS_REGENERATION_TICKS / 2 : HITPOINTS_REGENERATION_TICKS;
+        const ticks = ticksToHeal(actor);
         // An NPC with nothing to restore may let the timer wait with its turn while nobody is near (Npc.mayPause);
         // a hurt or drained one keeps healing, watched or not
         if (!(await wait(actor, ticks, isNpc(actor) ? npcWholeCheck(actor) : undefined))) {
@@ -69,7 +80,10 @@ const regenerateHitpoints = async (actor: Actor, run: number): Promise<void> => 
         if (hitpoints < maxHitpointsOf(actor)) {
             setHitpoints(actor, hitpoints + 1);
         }
-        if (isNpc(actor)) {
+        // An NPC's stats keep the common pace, however fast it heals
+        sinceStats += ticks;
+        if (isNpc(actor) && sinceStats >= STAT_REGENERATION_TICKS) {
+            sinceStats = 0;
             restoreNpcStats(actor);
         }
     }
@@ -87,7 +101,7 @@ const npcWholeCheck = (npc: Npc): (() => boolean) => {
 };
 
 /**
- * An NPC's lowered stats come back a point a run of the same timer, as the game's NPC regeneration does.
+ * An NPC's lowered stats come back a point a minute on the same timer, as the game's NPC regeneration does.
  */
 const restoreNpcStats = (npc: Npc): void => {
     for (const skill of NPC_COMBAT_SKILLS) {

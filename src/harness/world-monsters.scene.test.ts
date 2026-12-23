@@ -9,7 +9,7 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 
 /**
- * One of each family of the members' monsters that said "You can't attack that.", fought to the death through the client: it
+ * One of each family of the members' monsters that said "You can't attack this npc.", fought to the death through the client: it
  * strikes with its own blow, dies its own death and leaves what its kind always does. Their looks are Jagex's by name
  * (src/tools/npc-looks.ts), their levels and drops the OSRS wiki's.
  */

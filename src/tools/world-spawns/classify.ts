@@ -163,6 +163,16 @@ export const MOVED_BY_2006: readonly {
         unverified:
             "UNVERIFIED (NS-76): that he roams all the Barrows mounds is OSRS's recordings; no 2006 source gives his tile or range. A 2005-07 video would settle it.",
     },
+    {
+        // The source has William twice, here and by the Lava Dragon Isle where he belongs, and no Ian
+        id: 1778,
+        from: { x: 2967, y: 3765, level: 0 },
+        to: { x: 2967, y: 3765, level: 0 },
+        becomes: 1779,
+        source: 'Ian of the team-2 cape walks along the northern border of the Forgotten Cemetery (OSRS wiki, Ian), whose northernmost graves are at y 3764 on the 435 map',
+        unverified:
+            "UNVERIFIED (MR-24): that the cape seller Lost City's list has on this tile, as a second William, is Ian; the OSRS wiki has Ian here and William by the Lava Dragon Isle only. A recording or a 2005-07 video of him would settle his tile.",
+    },
     // Father Lawrence's sleeping congregation, on the source's tiles, turned to the lectern
     ...[
         { id: 3326, at: { x: 3256, y: 3481, level: 0 } },

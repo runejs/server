@@ -314,7 +314,6 @@
     "animation": 1248,
     "sounds": {
         "fletch": "rs:sound/fletch",
-        "string": "rs:sound/string_bow",
         "fletchCrossbow": "rs:sound/fletch_crossbow"
     },
     "bolts": [

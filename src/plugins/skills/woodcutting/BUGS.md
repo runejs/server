@@ -7,15 +7,15 @@ drives the real client. What the old plugin got wrong, and what is fixed:
 
 - **The success formula was inverted.** It read `random() * (baseChance + bonus) < level + bonus`, so trees with a
   low or negative base chance (teak, maple, hollow at 0; mahogany, yew, magic negative) succeeded on every swing,
-  and higher-level trees were easier than lower ones. Replaced with `chance.ts`: per-tree odds out of 256,
-  interpolated by level and scaled by axe speed, rolled once per swing. Verified statistically over seeded runs.
+  and higher-level trees were easier than lower ones. Replaced with `chance.ts`: Jagex's own pair of odds for each axe
+  on each tree, through the game's `stat_random`. Verified statistically over seeded runs.
 
 - **The chop-sound volume cycle never advanced.** `handleSoundCycle` took `currentTick % 3` but was called only on
   the 3-tick timer, so it always landed on the same volume. Every swing now plays one of the three axe-swing
   sounds at a normal volume; the dead cycle is gone.
 
 - **The animation cadence was wrong and irregular.** The old loop re-sent the animation on `% 2` of a 3-tick wait.
-  The swing is now sent every four ticks, the real chop cycle. Note the swing animation itself is ~1.3 ticks long
+  The first roll now comes two ticks after the first swing and one every four from there, each with a swing. Note the swing animation itself is ~1.3 ticks long
   (40 client cycles), so the player is briefly idle between swings; the scene test asserts both facts.
 
 - **Axe item ids were the battleaxes.** The old plugin read `itemIds.axes.iron`/`steel` from the global

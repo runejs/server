@@ -271,7 +271,8 @@
             "tool": "rs:lobster_pot",
             "level": 40,
             "tooLow": "You need at least 40 Fishing to catch Lobsters.",
-            "full": "You can't carry any more lobsters.",
+            "___source": "The full pack's capital L is on film: video U_TRFGTfIY0, 9 August 2007, at 2:19; the uncut sapphire of JK0PIOx6RRY, 12 November 2006, at 1:37, shows the same habit. Lost City 377 has a small one.",
+            "full": "You can't carry any more Lobsters.",
             "fish": ["rs:raw_lobster"],
             "start": [
                 {
@@ -463,6 +464,8 @@
             "tool": "rs:small_fishing_net",
             "level": 1,
             "fish": ["rs:raw_shrimp", "rs:raw_karambwanji"],
+            "___says": "The shrimps of this spot alone (the OSRS wiki, Raw shrimps, its change log of November 2024).",
+            "says": { "rs:raw_shrimp": "You catch some shrimp." },
             "start": [
                 {
                     "at": 1,
@@ -764,7 +767,8 @@
             "items": {
                 "rs:small_fishing_net": "small_net",
                 "rs:fishing_rod": "sea_bait",
-                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net.",
+                "rs:fly_fishing_rod": null
             },
             "moves": "fishing_platform"
         },
@@ -778,7 +782,8 @@
             "items": {
                 "rs:small_fishing_net": "small_net",
                 "rs:fishing_rod": "sea_bait",
-                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net.",
+                "rs:fly_fishing_rod": null
             },
             "moves": "entrana2"
         },
@@ -792,7 +797,8 @@
             "items": {
                 "rs:small_fishing_net": "small_net",
                 "rs:fishing_rod": "sea_bait",
-                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net.",
+                "rs:fly_fishing_rod": null
             },
             "moves": "catherby"
         },
@@ -806,7 +812,8 @@
             "items": {
                 "rs:small_fishing_net": "small_net",
                 "rs:fishing_rod": "sea_bait",
-                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net.",
+                "rs:fly_fishing_rod": null
             },
             "moves": "musa_point"
         },
@@ -820,7 +827,8 @@
             "items": {
                 "rs:small_fishing_net": "small_net",
                 "rs:fishing_rod": "sea_bait",
-                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net.",
+                "rs:fly_fishing_rod": null
             },
             "moves": "rimmington"
         },
@@ -834,7 +842,8 @@
             "items": {
                 "rs:small_fishing_net": "small_net",
                 "rs:fishing_rod": "sea_bait",
-                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net.",
+                "rs:fly_fishing_rod": null
             },
             "moves": "wilderness_camp"
         },
@@ -848,7 +857,8 @@
             "items": {
                 "rs:small_fishing_net": "small_net",
                 "rs:fishing_rod": "sea_bait",
-                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net.",
+                "rs:fly_fishing_rod": null
             },
             "moves": "draynor_village"
         },
@@ -862,7 +872,8 @@
             "items": {
                 "rs:small_fishing_net": "small_net",
                 "rs:fishing_rod": "sea_bait",
-                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net.",
+                "rs:fly_fishing_rod": null
             },
             "moves": "lumbridge_swamp"
         },
@@ -876,7 +887,8 @@
             "items": {
                 "rs:small_fishing_net": "small_net",
                 "rs:fishing_rod": "sea_bait",
-                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net.",
+                "rs:fly_fishing_rod": null
             },
             "moves": "al_kharid"
         },

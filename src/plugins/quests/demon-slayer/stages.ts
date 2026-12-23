@@ -104,7 +104,40 @@ export const drainKeyOf = (quest: PlayerQuest, player: Player): number => {
     return quest.metadata.keyWashed === true ? DrainKey.inSewer : DrainKey.inDrain;
 };
 
+/**
+ * Delrith's summoning, which plays once (OSRS recording 1843, varp 222): varbit 2569 goes up as it ends, and the stone table
+ * (multiloc 17454) is broken for the player from then on, until he is banished; varbit 2572 counts the dark wizards the
+ * player has killed in the fight, who stay dead ("do not respawn in the instance", the OSRS wiki).
+ */
+export const SUMMONING_SEEN_VARBIT = 2569;
+export const WIZARDS_KILLED_VARBIT = 2572;
+
+export const summoningSeen = (quest: PlayerQuest): boolean => quest.metadata.summoningSeen === true;
+
+export const wizardsKilled = (quest: PlayerQuest): string[] =>
+    Array.isArray(quest.metadata.wizardsKilled) ? (quest.metadata.wizardsKilled as string[]) : [];
+
+export const setSummoningSeen = (player: Player, seen: boolean): void => {
+    const { metadata } = player.getQuest(QUEST_ID);
+    if (seen) {
+        metadata.summoningSeen = true;
+    } else {
+        delete metadata.summoningSeen;
+    }
+    player.sendQuestVarps(QUEST_ID);
+};
+
+export const wizardKilled = (player: Player, wizard: string): void => {
+    const quest = player.getQuest(QUEST_ID);
+    if (!wizardsKilled(quest).includes(wizard)) {
+        quest.metadata.wizardsKilled = [...wizardsKilled(quest), wizard];
+        player.sendQuestVarps(QUEST_ID);
+    }
+};
+
 export const demonSlayerVarps: QuestVarps = (quest, player) => [
     { varbit: DRAIN_KEY_VARBIT, value: drainKeyOf(quest, player) },
     { varbit: SWORD_CASE_VARBIT, value: reachedSilverlight(quest) ? 1 : 0 },
+    { varbit: SUMMONING_SEEN_VARBIT, value: summoningSeen(quest) ? 1 : 0 },
+    { varbit: WIZARDS_KILLED_VARBIT, value: wizardsKilled(quest).length },
 ];
