@@ -97,6 +97,8 @@ describe("food as Jagex's manual has it", () => {
         ['rs:ugthanki_kebab', 19],
         ['rs:chilli_potato', 14],
         ['rs:jubbly', 15],
+        // Not a cook's: his page on holiday things (article 2529)
+        ['rs:easter_egg', 12],
     ])('%s heals %d', (key, healing) => {
         expect(heals(key)).toBe(healing);
     });
