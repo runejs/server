@@ -1,5 +1,5 @@
 {
-    "___source": "Lost City 377's skill_crafting (2004 behaviour carried over, ranked with 2004scape): gem cutting (levels, whole XP, the semi-precious gems' slip rates), battlestaves, stringing amulets (4 XP each), pottery (soft clay, the wheel and the oven, the oven's stat_random(180, 800)). The wheel's plant pot and pot lid (2005-06) are in its data but not its 2004 menu; they are offered here. Gem cutting repeats at the pace of an OSRS recording (7 ticks); a stand-in, since that recording is from a modern world. Leather (screen 154, Make 10/5/1) and glassblowing (screen 137, Make X/10/5/1) are the 435's own screens; the rows, levels and XP Lost City's, its unused weakqueue's three ticks between pieces (OSRS's pace).",
+    "___source": "Lost City 377's skill_crafting (2004 behaviour carried over, ranked with 2004scape): gem cutting (levels, whole XP, the semi-precious gems' slip rates), battlestaves, stringing amulets (4 XP each), pottery (soft clay, the wheel and the oven, the oven's stat_random(180, 800)). The wheel's plant pot and pot lid (2005-06) are in its data but not its 2004 menu; they are offered here. Gem cutting: a cut every 2 ticks, the first a tick after the choice (OSRS recordings r227/cap1875, agility/cap1102). Leather (screen 154, Make 10/5/1) and glassblowing (screen 137, Make X/10/5/1) are the 435's own screens; the rows, levels and XP Lost City's, its unused weakqueue's three ticks between pieces (OSRS's pace). Studded leather is Lost City's (studded.struct); snakeskin (Tai Bwo Wannai Clean-Up, Aug 2005) and the silver casting screen's pieces past the symbols and sickle (438, in the 435 cache) take their levels, XP and counts from the OSRS wiki. Glass, leather, dragonhide and the wheel run at the recorded rhythm (batch.ts); glassblowing plays glassblowing (2724, delay 10) with each animation; the made-piece lines are the recorded lower-case ones (\"You make a leather body.\", \"a pair of leather chaps\", \"a lantern lens\"; the other chaps by the leather chaps), and the used-up reel comes after the piece's line. The fishbowl's 42.5 XP is Tip.It's guide and calculator of October 2006 and OSRS's, against Lost City's 62.5.",
     "gems": [
         {
             "uncut": "rs:uncut_diamond",
@@ -198,13 +198,14 @@
     "sounds": {
         "chisel": "rs:sound/chisel",
         "pottery": "rs:sound/pottery",
-        "furnace": "rs:sound/furnace"
+        "furnace": "rs:sound/furnace",
+        "glassblowing": "rs:sound/glassblowing"
     },
     "oven": {
         "low": 180,
         "high": 800
     },
-    "gemCutTicks": 7,
+    "gemCutTicks": 2,
     "leather": {
         "screen": 154,
         "items": [
@@ -226,7 +227,7 @@
                 "product": "rs:leather_gloves",
                 "level": 1,
                 "xp": 13.8,
-                "name": "a pair of Leather Gloves",
+                "name": "a pair of leather gloves",
                 "leather": "rs:leather",
                 "count": 1
             },
@@ -234,7 +235,7 @@
                 "product": "rs:leather_boots",
                 "level": 7,
                 "xp": 16.3,
-                "name": "a pair of Leather Boots",
+                "name": "a pair of leather boots",
                 "leather": "rs:leather",
                 "count": 1
             },
@@ -242,7 +243,7 @@
                 "product": "rs:leather_vambraces",
                 "level": 11,
                 "xp": 22.0,
-                "name": "a pair of Leather Vambraces",
+                "name": "a pair of leather vambraces",
                 "leather": "rs:leather",
                 "count": 1
             },
@@ -258,7 +259,7 @@
                 "product": "rs:leather_chaps",
                 "level": 18,
                 "xp": 27.0,
-                "name": "some Leather Chaps",
+                "name": "a pair of leather chaps",
                 "leather": "rs:leather",
                 "count": 1
             },
@@ -274,7 +275,7 @@
                 "product": "rs:leather_body",
                 "level": 14,
                 "xp": 25.0,
-                "name": "a Leather Body",
+                "name": "a leather body",
                 "leather": "rs:leather",
                 "count": 1
             },
@@ -282,7 +283,8 @@
                 "product": "rs:hardleather_body",
                 "level": 28,
                 "xp": 35.0,
-                "name": "a Hard Leather Body",
+                "___unverified": "UNVERIFIED (MF-73): the capital is on film on 30 June 2007 (video A0V4NJn11ow, at 0:16); Lost City 377 has 'a Hard Leather Body'. A film of 2006 would settle it.",
+                "name": "a Hard leather body",
                 "leather": "rs:hard_leather",
                 "count": 1
             },
@@ -298,7 +300,7 @@
                 "product": "rs:leather_cowl",
                 "level": 9,
                 "xp": 18.5,
-                "name": "a Leather Cowl",
+                "name": "a leather cowl",
                 "leather": "rs:leather",
                 "count": 1
             },
@@ -306,7 +308,7 @@
                 "product": "rs:coif",
                 "level": 38,
                 "xp": 37.0,
-                "name": "a Coif",
+                "name": "a coif",
                 "leather": "rs:leather",
                 "count": 1
             },
@@ -381,6 +383,46 @@
                 "name": "a black Dragonhide Body",
                 "leather": "rs:black_d_leather",
                 "count": 3
+            },
+            {
+                "product": "rs:snakeskin_boots",
+                "level": 45,
+                "xp": 30,
+                "name": "a pair of snakeskin boots",
+                "leather": "rs:snakeskin",
+                "count": 6
+            },
+            {
+                "product": "rs:snakeskin_v_brace",
+                "level": 47,
+                "xp": 35,
+                "name": "a pair of snakeskin vambraces",
+                "leather": "rs:snakeskin",
+                "count": 8
+            },
+            {
+                "product": "rs:snakeskin_bandana",
+                "level": 48,
+                "xp": 45,
+                "name": "a snakeskin bandana",
+                "leather": "rs:snakeskin",
+                "count": 5
+            },
+            {
+                "product": "rs:snakeskin_chaps",
+                "level": 51,
+                "xp": 50,
+                "name": "a pair of snakeskin chaps",
+                "leather": "rs:snakeskin",
+                "count": 12
+            },
+            {
+                "product": "rs:snakeskin_body",
+                "level": 53,
+                "xp": 55,
+                "name": "a snakeskin body",
+                "leather": "rs:snakeskin",
+                "count": 15
             }
         ],
         "threadEvery": 5,
@@ -424,12 +466,12 @@
                 "product": "rs:lantern_lens",
                 "level": 49,
                 "xp": 55.0,
-                "name": "a bullseye lantern lens"
+                "name": "a lantern lens"
             },
             {
                 "product": "rs:fishbowl",
                 "level": 42,
-                "xp": 62.5,
+                "xp": 42.5,
                 "name": "a fishbowl"
             }
         ],
@@ -443,6 +485,10 @@
         "molten": {
             "xp": 20,
             "animation": 899
+        },
+        "sound": {
+            "key": "rs:sound/glassblowing",
+            "delay": 10
         }
     },
     "jewellery": {
@@ -623,7 +669,122 @@
                 "placeholder": "rs:unnamed_1685"
             }
         ],
+        "amounts": ["X", 10, 5, 1]
+    },
+    "studded": [
+        {
+            "leather": "rs:leather_body",
+            "product": "rs:studded_body",
+            "level": 41,
+            "xp": 40,
+            "message": "You make a studded body.",
+            "tooLow": "You need a Crafting level of 41 to make a studded body."
+        },
+        {
+            "leather": "rs:leather_chaps",
+            "product": "rs:studded_chaps",
+            "level": 44,
+            "xp": 42,
+            "message": "You make some studded chaps.",
+            "tooLow": "You need a Crafting level of 44 to make studded chaps."
+        }
+    ],
+    "weaving": {
+        "___source": "Levels, materials and XP: Tip.It's Crafting calculator (7 Oct 2006) and guide (11 Oct 2006) and the RS wiki of 2006; the sack's 38 XP is the calculator's and the wiki's (the guide has 37.5). Loom 8717, animation 2270 farming_useloom and sound loom_weave (2587, delay 2) by Jagex name, every 3 ticks from the choice as recorded on an OSRS loom (dialogue/cap3467 t6724-6742).",
+        "___unverified": "UNVERIFIED (LO-1 to LO-3): the chooser is the cache's own box for three products (304), as no 2006 source shows the loom's; the first piece comes 3 ticks after the choice, as the OSRS wiki's '4 ticks, then 3' reads with the choice's tick counted; the recording has no item lines. Too low a level or too few materials says nothing: no source has the lines. A 2005-07 video of a loom would settle it.",
+        "looms": [8717],
+        "animation": 2270,
+        "sound": "rs:sound/loom_weave",
+        "soundDelay": 2,
+        "firstPieceTicks": 3,
+        "products": [
+            { "item": "rs:strip_of_cloth", "material": "rs:ball_of_wool", "amount": 4, "level": 10, "xp": 12 },
+            { "item": "rs:empty_sack", "material": "rs:jute_fibre", "amount": 4, "level": 21, "xp": 38 },
+            { "item": "rs:basket", "material": "rs:willow_branch", "amount": 6, "level": 36, "xp": 56 }
+        ]
+    },
+    "silver": {
+        "screen": 438,
+        "links": {
+            "first": 91,
+            "step": 11
+        },
+        "models": {
+            "first": 95,
+            "step": 11
+        },
+        "mouldTexts": {
+            "first": 99,
+            "step": 11
+        },
         "amounts": ["X", 10, 5, 1],
-        "ticks": 3
+        "items": [
+            {
+                "mould": "rs:holy_mould",
+                "product": "rs:unstrung_symbol",
+                "count": 1,
+                "level": 16,
+                "xp": 50,
+                "name": "Holy Symbol of Saradomin"
+            },
+            {
+                "mould": "rs:unholy_mould",
+                "product": "rs:unstrung_emblem",
+                "count": 1,
+                "level": 17,
+                "xp": 50,
+                "name": "Unholy Symbol of Zamorak"
+            },
+            {
+                "mould": "rs:sickle_mould",
+                "product": "rs:silver_sickle",
+                "count": 1,
+                "level": 18,
+                "xp": 50,
+                "name": "Silver sickle"
+            },
+            {
+                "mould": "rs:conductor_mould",
+                "product": "rs:conductor",
+                "count": 1,
+                "level": 20,
+                "xp": 50,
+                "name": "lightning rod"
+            },
+            {
+                "mould": "rs:tiara_mould",
+                "product": "rs:tiara",
+                "count": 1,
+                "level": 23,
+                "xp": 52.5,
+                "name": "tiara"
+            },
+            {
+                "mould": "rs:rod_clay_mould",
+                "product": "rs:silvthrill_rod:7637",
+                "count": 1,
+                "level": 25,
+                "xp": 55,
+                "name": "silvthrill rod",
+                "with": ["rs:mithril_bar", "rs:sapphire"],
+                "___unverified": "UNVERIFIED (CR-1): without the mithril bar or the sapphire nothing is said, as no source has the line. The materials are Tip.It's (Oct 2006) and the OSRS wiki's. A 2006 video of a rod being cast would settle it."
+            },
+            {
+                "mould": "rs:demonic_sigil_mould",
+                "product": "rs:demonic_sigil",
+                "count": 1,
+                "level": 30,
+                "xp": 50,
+                "name": "demonic sigil"
+            },
+            {
+                "mould": "rs:bolt_mould",
+                "product": "rs:silver_bolts_unf",
+                "count": 10,
+                "level": 21,
+                "xp": 50,
+                "name": "set of silver bolts"
+            }
+        ]
     }
 }

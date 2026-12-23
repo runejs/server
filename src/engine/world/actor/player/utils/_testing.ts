@@ -1,5 +1,5 @@
-import { createActorHarness } from '@engine/world/actor/utils/_testing';
 import type { Player } from '@engine/world/actor/player/player';
+import { createActorHarness } from '@engine/world/actor/utils/_testing';
 import { Position } from '@engine/world/position';
 
 /**
@@ -14,6 +14,7 @@ export function createPlayerHarness(options: { inventory?: number[] } = {}) {
 
     const player = Object.assign(actor.actor, {
         username: 'harness',
+        displayName: 'Harness',
         position: new Position(3222, 3218, 0),
         faceDirection: 0,
         savedMetadata,
@@ -28,8 +29,8 @@ export function createPlayerHarness(options: { inventory?: number[] } = {}) {
         sendMessage: jest.fn(),
         face: jest.fn(),
         teleport: jest.fn(),
-        giveItem: jest.fn((itemId: number) => {
-            inventory.push(itemId);
+        giveItem: jest.fn((item: number | { itemId: number }) => {
+            inventory.push(typeof item === 'number' ? item : item.itemId);
             return true;
         }),
         removeFirstItem: jest.fn((itemId: number) => {

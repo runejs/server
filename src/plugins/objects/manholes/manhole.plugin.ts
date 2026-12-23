@@ -2,6 +2,7 @@ import { objectNumber } from '@engine/action/hook/hook-refs';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import type { WorldInstance } from '@engine/world/instances';
 import { Position } from '@engine/world/position';
+import { standsFor } from '@engine/world/script-length';
 import { schedule } from '@engine/world/task';
 import type { LandscapeObject } from '@runejs/filestore';
 
@@ -19,13 +20,32 @@ const MANHOLE_OPEN = 'rs:object/882';
 const MANHOLE_COVER = 'rs:object/883';
 
 /** How long a manhole stays open, and its cover off, before the map has it closed again (2004Scape's 400). */
-export const MANHOLE_OPEN_TICKS = 400;
+export const MANHOLE_OPEN_TICKS = standsFor(400);
 
 /** coffin_open, the cover scraping off (2004Scape's sound; the id is the cache's, as OSRS numbers it). */
 const COVER_OFF_SOUND = 54;
 
 /** The sewers lie 6400 tiles north of the streets above them. */
 const SEWER_OFFSET = 6400;
+
+/** A manhole with its open form and its cover, and what is said and heard. */
+export interface ManholeKind {
+    closed: string;
+    open: string;
+    cover: string;
+    ticks: number;
+    opened?: { line: string; sound: number };
+    closedLine?: string;
+}
+
+const SEWERS: ManholeKind = {
+    closed: MANHOLE_CLOSED,
+    open: MANHOLE_OPEN,
+    cover: MANHOLE_COVER,
+    ticks: MANHOLE_OPEN_TICKS,
+    opened: { line: 'You pull back the cover from over the manhole.', sound: COVER_OFF_SOUND },
+    closedLine: 'You place the cover back over the manhole.',
+};
 
 interface Opened {
     /** The latest opening, so that only its timer closes the manhole. */
@@ -53,43 +73,57 @@ const close = (instance: WorldInstance, key: string): void => {
     instance.showGameObject(manhole.original);
 };
 
-const open: objectInteractionActionHandler = async ({ player, object, cacheOriginal }) => {
-    if (!cacheOriginal) {
-        return;
-    }
-    const instance = player.instance;
+/** Takes the cover off a manhole of the map's, for its while, unless it is off already. */
+export const uncover = async (instance: WorldInstance, object: LandscapeObject, kind: ManholeKind): Promise<void> => {
     const key = keyOf(instance, object.x, object.y, object.level);
     if (opened.has(key)) {
         return;
     }
-    player.sendMessage('You pull back the cover from over the manhole.');
-    player.playSound(COVER_OFF_SOUND);
     const manhole = {
         opening: ++lastOpening,
         original: object,
-        open: { ...object, objectId: objectNumber(MANHOLE_OPEN)! },
-        cover: { ...object, objectId: objectNumber(MANHOLE_COVER)!, y: object.y - 1 },
+        open: { ...object, objectId: objectNumber(kind.open)! },
+        cover: { ...object, objectId: objectNumber(kind.cover)!, y: object.y - 1 },
     };
     opened.set(key, manhole);
     instance.hideGameObject(object);
     instance.spawnGameObject(manhole.open);
     instance.spawnGameObject(manhole.cover);
 
-    await schedule(MANHOLE_OPEN_TICKS);
+    await schedule(kind.ticks);
     if (opened.get(key)?.opening === manhole.opening) {
         close(instance, key);
     }
 };
 
-const closeCover: objectInteractionActionHandler = ({ player, object }) => {
-    player.sendMessage('You place the cover back over the manhole.');
-    const instance = player.instance;
-    const key = keyOf(instance, object.x, object.y + 1, object.level);
-    if (opened.has(key)) {
-        close(instance, key);
-    } else {
-        instance.despawnGameObject(object);
-    }
+/** The clicks that open a manhole and put its cover back. */
+export const coverHooks = (kind: ManholeKind) => {
+    const open: objectInteractionActionHandler = ({ player, object, cacheOriginal }) => {
+        if (!cacheOriginal || opened.has(keyOf(player.instance, object.x, object.y, object.level))) {
+            return;
+        }
+        if (kind.opened) {
+            player.sendMessage(kind.opened.line);
+            player.playSound(kind.opened.sound);
+        }
+        void uncover(player.instance, object, kind);
+    };
+    const closeCover: objectInteractionActionHandler = ({ player, object }) => {
+        if (kind.closedLine) {
+            player.sendMessage(kind.closedLine);
+        }
+        const { instance } = player;
+        const key = keyOf(instance, object.x, object.y + 1, object.level);
+        if (opened.has(key)) {
+            close(instance, key);
+        } else {
+            instance.despawnGameObject(object);
+        }
+    };
+    return [
+        { type: 'object_interaction', objectIds: kind.closed, options: 'open', walkTo: true, handler: open },
+        { type: 'object_interaction', objectIds: kind.cover, options: 'close', walkTo: true, handler: closeCover },
+    ];
 };
 
 const climbDown: objectInteractionActionHandler = ({ player }) => {
@@ -101,8 +135,7 @@ const climbDown: objectInteractionActionHandler = ({ player }) => {
 export default {
     pluginId: 'rs:manholes',
     hooks: [
-        { type: 'object_interaction', objectIds: MANHOLE_CLOSED, options: 'open', walkTo: true, handler: open },
-        { type: 'object_interaction', objectIds: MANHOLE_COVER, options: 'close', walkTo: true, handler: closeCover },
+        ...coverHooks(SEWERS),
         { type: 'object_interaction', objectIds: MANHOLE_OPEN, options: 'climb down', walkTo: true, handler: climbDown },
     ],
 };

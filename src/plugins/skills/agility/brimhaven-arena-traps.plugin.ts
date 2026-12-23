@@ -3,9 +3,8 @@ import { rollBetween, streamOf } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
-import { dealDamage } from '@plugins/combat/core/hits';
 import type { LandscapeObject } from '@runejs/filestore';
-import { Glide, glide, keepsFooting, onObstacle, pDelay, walkOverTo } from './obstacles';
+import { Glide, glide, hurt, keepsFooting, onObstacle, pDelay, walkOverTo } from './obstacles';
 
 /**
  * The traps of Brimhaven's Agility Arena, as Lost City's 377 scripts spring them (agilityarena_zones.rs2,
@@ -29,6 +28,8 @@ const TrapSound = {
     DART_HIT: 1382,
     DART_AVOID: 1378,
     SAW_RISE: 1386,
+    SLICED: 1393,
+    BLADE_SWING: 1377,
 };
 const FLOOR_SPIKES = 3582;
 const PRESSURE_PAD = 3585;
@@ -46,6 +47,9 @@ const objectAt = (player: Player, objectId: number, at: Position): LandscapeObje
     activeWorld.findObjectAtLocation(player, objectId, at).object;
 const directionOf = (dx: number, dy: number): number => (dy > 0 ? Glide.NORTH : dy < 0 ? Glide.SOUTH : dx > 0 ? Glide.EAST : Glide.WEST);
 
+// UNVERIFIED (CW-9): how likely each trap is to fail (every dodges below) is Lost City 377's, unsourced;
+// Lost City 289's chances differ (the rope swing 100/310 there, 225/285 here). OSRS has changed its own since, so only a
+// source of 2005-07 would settle it.
 /** Whether the player's Agility gets them past a trap: a level below which it always springs, then a roll. */
 const dodges = (player: Player, minimum: number, low: number, high: number): boolean => {
     if (player.skills.getLevel('agility') < minimum) {
@@ -79,7 +83,7 @@ const floorSpikes = (player: Player, spikes: LandscapeObject) =>
             player.instance.animateGameObject(spikes, Seq.SPIKES);
             const back = new Position(player.position.x - dx, player.position.y - dy, ARENA_LEVEL);
             await glide(player, Seq.SPIKED_BACK, 11, back, 30, 60, directionOf(dx, dy), 1);
-            dealDamage(player, { damage: trapDamage(player) });
+            hurt(player, trapDamage(player));
             return;
         }
         const over = new Position(player.position.x + 2 * dx, player.position.y + 2 * dy, ARENA_LEVEL);
@@ -103,14 +107,16 @@ const pressurePad = (player: Player, pad: Position) =>
             player.playSound(TrapSound.ROOF_COLLAPSE2);
             player.instance.playGraphic(pad, ROOF_COLLAPSE);
             await pDelay(0);
-            dealDamage(player, { damage: trapDamage(player) });
+            hurt(player, trapDamage(player));
             return;
         }
+        // As OSRS records it: the dive, the rocks and collapse_avoid on one tick, both 20 cycles on, and the rocks again
+        // two ticks later (Lost City 377 plays the sound at once and the rocks only once)
         const over = new Position(player.position.x + 2 * dx, player.position.y + 2 * dy, ARENA_LEVEL);
-        await glide(player, Seq.DIVE, 20, over, 30, 49, directionOf(dx, dy), 0);
         player.instance.playGraphic(pad, ROOF_COLLAPSE, 0, 20);
-        player.playSound(TrapSound.COLLAPSE_AVOID);
-        await pDelay(0);
+        player.playSound(TrapSound.COLLAPSE_AVOID, 1, 20);
+        await glide(player, Seq.DIVE, 20, over, 30, 49, directionOf(dx, dy), 1);
+        player.instance.playGraphic(pad, ROOF_COLLAPSE, 0, 0);
         player.skills.addExp('agility', XP.pressurePad);
     });
 
@@ -168,9 +174,11 @@ const sawBlades = (player: Player, way: BladeLane) =>
             player.instance.animateGameObject(blade, Seq.SAW_TWIST);
             player.playSound(TrapSound.BLADE_HIT);
             await pDelay(0);
-            dealDamage(player, { damage: trapDamage(player) });
+            hurt(player, trapDamage(player));
             return;
         }
+        // The swing with the dive, as OSRS records it (Lost City 377 leaves it out); the blades and the landing a tick on
+        player.playSound(TrapSound.BLADE_SWING, 1, 20);
         await glide(player, Seq.DIVE, 20, side.dive, 30, 49, side.diveDir, 0);
         player.instance.animateGameObject(blade, Seq.SAW_TWIST);
         player.playSound(TrapSound.LAND_FLAT, 1, 30);
@@ -178,18 +186,32 @@ const sawBlades = (player: Player, way: BladeLane) =>
         player.skills.addExp('agility', XP.sawBlades);
     });
 
-/** The dart traps (377's get_poisondart_vals): where the player steps, the pillar that fires, the dart's mark, the
- * landing past it, and the landing a hit throws them to. */
-const DARTS: { at: Position; pillar: Position; target: Position; dest: Position; fail: Position; direction: number }[] = [
-    [42, 38, 42, 32, 38, 42, 42, 36, 42, 39, Glide.SOUTH],
-    [42, 37, 42, 43, 46, 33, 42, 39, 42, 36, Glide.NORTH],
-    [37, 21, 31, 21, 41, 25, 35, 21, 38, 21, Glide.WEST],
-    [36, 21, 42, 21, 32, 17, 38, 21, 35, 21, Glide.EAST],
-    [26, 32, 20, 32, 30, 36, 24, 32, 27, 32, Glide.WEST],
-    [25, 32, 31, 32, 21, 28, 27, 32, 24, 32, Glide.WEST],
-].map(([x, y, px, py, tx, ty, dx, dy, fx, fy, direction]) => ({
+/**
+ * The dart traps, as Lost City 377's get_poisondart_vals has them: where the player steps, the pillar that fires, where
+ * the camera goes and then goes on to, the dart's mark (the tile past the player), the landing past the trap, and the
+ * landing a hit throws them to. OSRS records every value at the 2778,9568 trap.
+ */
+const DARTS: {
+    at: Position;
+    pillar: Position;
+    camera: Position;
+    cameraOn: Position;
+    target: Position;
+    dest: Position;
+    fail: Position;
+    direction: number;
+}[] = [
+    [42, 38, 42, 32, 42, 28, 38, 42, 42, 40, 42, 36, 42, 39, Glide.SOUTH],
+    [42, 37, 42, 43, 42, 47, 46, 33, 42, 35, 42, 39, 42, 36, Glide.NORTH],
+    [37, 21, 31, 21, 27, 21, 41, 25, 39, 21, 35, 21, 38, 21, Glide.WEST],
+    [36, 21, 42, 21, 46, 21, 32, 17, 34, 21, 38, 21, 35, 21, Glide.EAST],
+    [26, 32, 20, 32, 16, 32, 30, 36, 28, 32, 24, 32, 27, 32, Glide.WEST],
+    [25, 32, 31, 32, 35, 32, 21, 28, 23, 32, 27, 32, 24, 32, Glide.WEST],
+].map(([x, y, px, py, cx, cy, ox, oy, tx, ty, dx, dy, fx, fy, direction]) => ({
     at: tile(2752 + x, 9536 + y),
     pillar: tile(2752 + px, 9536 + py),
+    camera: tile(2752 + cx, 9536 + cy),
+    cameraOn: tile(2752 + ox, 9536 + oy),
     target: tile(2752 + tx, 9536 + ty),
     dest: tile(2752 + dx, 9536 + dy),
     fail: tile(2752 + fx, 9536 + fy),
@@ -212,15 +234,21 @@ const darts = (player: Player, trap: (typeof DARTS)[number]) =>
             player.sendMessage('You were hit by some darts, something on them makes you feel dizzy!');
             const agility = player.skills.getLevel('agility');
             player.skills.setLevel('agility', Math.max(0, agility - 2));
-            dealDamage(player, { damage: trapDamage(player) });
+            hurt(player, trapDamage(player));
             return;
         }
+        // The camera turns on the player and swings round to watch the dart go by (cam_lookat, cam_moveto twice)
         player.playSound(TrapSound.DART_AVOID);
+        const { x, y } = player.position;
+        player.camera.lookAt({ x, y, height: 100 }, { base: 100, scale: 100 });
+        player.camera.moveTo({ x: trap.camera.x, y: trap.camera.y, height: 400 }, { base: 232, scale: 232 });
         await pDelay(0);
         player.playAnimation({ id: Seq.DART_DUCK, delay: 70 });
         fireDart(player, trap.pillar, trap.target, 150);
+        player.camera.moveTo({ x: trap.cameraOn.x, y: trap.cameraOn.y, height: 440 }, { base: 5, scale: 4 });
         await pDelay(6);
         await walkOverTo(player, trap.dest);
+        player.camera.reset();
         player.skills.addExp('agility', XP.darts);
     });
 
@@ -309,9 +337,11 @@ export const raiseTimedBlades = (): void => {
                         ? Glide.EAST
                         : Glide.NORTH;
             player.sendMessage('You were hit by the saw blade!');
+            // OSRS records sliced with the rise on the hit's tick (Lost City 377 leaves it out)
+            player.playSound(TrapSound.SLICED);
             player.playAnimation({ id: Seq.STUMBLE_BACK, delay: 30 });
             player.exactMove(dest, 56, direction as 0 | 1 | 2 | 3, false, 30);
-            dealDamage(player, { damage: trapDamage(player) });
+            hurt(player, trapDamage(player));
         }
     }
 };

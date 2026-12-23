@@ -11,16 +11,13 @@ export default {
         const { buffer } = packet;
 
         const nameLong = BigInt(buffer.get('long'));
-        const username = longToString(nameLong).toLowerCase();
+        const username = longToString(nameLong);
         const messageLength = buffer.length - 8;
         const messageBytes = new Array(messageLength);
         for (let i = 0; i < messageLength; i++) {
             messageBytes[i] = buffer[buffer.readerIndex + i];
         }
 
-        const otherPlayer = activeWorld.findActivePlayerByUsername(username);
-        if (otherPlayer) {
-            otherPlayer.privateMessageReceived(player, messageBytes);
-        }
+        activeWorld.social.sendMessage(player.social, username, messageBytes);
     },
 };

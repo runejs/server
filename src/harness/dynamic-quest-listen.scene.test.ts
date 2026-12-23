@@ -6,6 +6,7 @@ import type { ObservationEntry } from '../plugins/quests/dynamic/observe';
 import type { World } from '../plugins/quests/dynamic/schema';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
+import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 
 // The keeper redraws the quest's area into its folder, so the scene works on a copy of the fixture, given an area
@@ -48,6 +49,8 @@ describe('a dynamic quest listening in its area', () => {
         scene.placePlayer({ at: { x: 3222, y: 3218 } });
         const spawned = await scene.spawnNpc('rs:sir_pelleas', { x: 3223, y: 3218 });
         const romeo = await scene.spawnNpc('rs:romeo', { x: 3220, y: 3214 });
+        // The game's own, in Varrock and no part of the quest's area: a scene leaves the world's imported NPCs out
+        await scene.spawnNpc('rs:romeo', { x: 3211, y: 3424 });
         const begun = await scene.begin();
         player = begun.player;
         time = begun.time;
@@ -62,8 +65,9 @@ describe('a dynamic quest listening in its area', () => {
     it('answers a knight outside the cast the ordinary way, and records it for the keeper', async () => {
         await player.click(pelleas, 'Talk-to');
         await time.advance(3);
-        const chat = (await player.look()).chat.map(line => line.text);
-        expect(chat).toContain('Sir Pelleas is not interested in talking.');
+        const said = await talkThrough(player, time, [], 30);
+        expect(said).toContain('I believe he has a quest at the moment.');
+        expect(said).not.toContain('Gudrun the Patient');
 
         const { signals } = await observations();
         expect(signals).toEqual([

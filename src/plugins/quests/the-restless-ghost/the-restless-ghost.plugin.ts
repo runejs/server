@@ -1,7 +1,7 @@
+import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
 import { Quest } from '@engine/world/actor/player/quest';
-import { widgets } from '@engine/config/config-handler';
 import { talkToAereck } from './aereck';
 import {
     closeCoffin,
@@ -32,7 +32,7 @@ export default {
                 questCompleteWidget: {
                     rewardText: ['1125 Prayer XP'],
                     itemId: gameId(SKULL),
-                    modelZoom: 220,
+                    modelZoom: 200,
                 },
                 // 2004scape's priest_quest_complete: stat_advance(prayer, 11250)
                 giveRewards: (player: Player): void => player.skills.prayer.addExp(1125),

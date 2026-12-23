@@ -9,9 +9,11 @@ interface SkillGuideConfiguration {
     sub_guides: {
         name: string;
         lines: {
-            item: string;
+            /** What the icon shows; none where the cache has no item for it (a spell, a prayer, a market stall). */
+            item?: string;
             text: string;
-            level: number;
+            /** Empty for a line that is no unlock. */
+            level: number | '';
         }[];
     }[];
 }
@@ -28,7 +30,7 @@ export interface SkillSubGuide {
     lines: {
         item: ItemDetails | undefined;
         text: string;
-        level: number;
+        level: number | '';
     }[];
 }
 
@@ -52,7 +54,7 @@ export async function loadSkillGuideConfigurations(path: string): Promise<SkillG
             subGuide.lines.forEach(line => {
                 subGuideLines.push({
                     // findItem falls back to the first variation, so a base such as rs:meat_pie resolves to rs:meat_pie:0.
-                    item: findItem(line.item) ?? undefined,
+                    item: line.item ? (findItem(line.item) ?? undefined) : undefined,
                     text: line.text,
                     level: line.level,
                 });

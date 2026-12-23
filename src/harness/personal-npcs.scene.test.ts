@@ -1,9 +1,12 @@
+import type { UnhandledEntry } from '@engine/action/unhandled';
+import { findNpc } from '@engine/config/config-handler';
 import { Position } from '@engine/world/position';
+import { handleAdminRequest } from '@server/admin/admin-server';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
-import { findNpc } from '@engine/config/config-handler';
+import { SILENT_NPC, expectSilent } from './util/silent-npc';
 
 /**
  * An NPC spawned into one player's personal instance is that player's alone: the owner sees it, talks to it and
@@ -12,9 +15,9 @@ import { findNpc } from '@engine/config/config-handler';
 describe('an NPC for one player', () => {
     const FIRST = { x: 3222, y: 3218 };
     const SECOND = { x: 3224, y: 3218 };
-    const KNIGHT_AT = new Position(3223, 3220, 0);
+    const ROBERT_AT = new Position(3223, 3220, 0);
     // NPCs by key: their numbers are the registry's, never the test's (the NPC id shuffle test).
-    const KNIGHT = () => findNpc('rs:sir_tristram').gameId;
+    const ROBERT = () => findNpc(SILENT_NPC).gameId;
     const SHOUT = 'Only you can hear me.';
 
     let scene: Scene;
@@ -30,8 +33,8 @@ describe('an NPC for one player', () => {
     let talk: string[];
     let presentAfterLogout: boolean;
 
-    const seesKnight = async (channel: PlayerChannel) =>
-        (await channel.look(8)).entities.some(entity => entity.type === 'npc' && entity.id === KNIGHT());
+    const seesRobert = async (channel: PlayerChannel) =>
+        (await channel.look(8)).entities.some(entity => entity.type === 'npc' && entity.id === ROBERT());
     const overheads = (observations: Observation[]) =>
         observations.filter(o => o.type === 'npc.chat').map(o => String((o as { text?: unknown }).text));
 
@@ -45,20 +48,21 @@ describe('an NPC for one player', () => {
         time = begun.time;
 
         const owner = scene.world.findPlayer(scene.username)!;
-        const knight = await scene.world.spawnNpc('rs:sir_tristram', KNIGHT_AT, 'SOUTH', 0, owner.personalInstance, { respawn: false });
+        expectSilent();
+        const robert = await scene.world.spawnNpc(SILENT_NPC, ROBERT_AT, 'SOUTH', 0, owner.personalInstance, { respawn: false });
         await time.advanceAll(2);
 
-        ownerSees = await seesKnight(player);
-        otherSees = await seesKnight(second);
-        ownerTruthKnows = scene.truthOf(scene.username).npcs.some(npc => npc.key === 'rs:sir_tristram');
-        otherTruthKnows = scene.truthOf(scene.secondUsername).npcs.some(npc => npc.key === 'rs:sir_tristram');
+        ownerSees = await seesRobert(player);
+        otherSees = await seesRobert(second);
+        ownerTruthKnows = scene.truthOf(scene.username).npcs.some(npc => npc.key === SILENT_NPC);
+        otherTruthKnows = scene.truthOf(scene.secondUsername).npcs.some(npc => npc.key === SILENT_NPC);
 
-        knight.say(SHOUT);
+        robert.say(SHOUT);
         const [toOwner, toOther] = await time.advanceAll(2);
         ownerHeard = overheads(toOwner);
         otherHeard = overheads(toOther);
 
-        const ref = (await player.look(8)).entities.find(entity => entity.type === 'npc' && entity.id === KNIGHT())!.ref;
+        const ref = (await player.look(8)).entities.find(entity => entity.type === 'npc' && entity.id === ROBERT())!.ref;
         await player.click(ref, 'Talk-to');
         talk = (await time.advance(4)).observations
             .filter(o => o.type === 'message.ReceiveChatboxMessage')
@@ -66,7 +70,7 @@ describe('an NPC for one player', () => {
 
         owner.logout();
         await time.advanceAll(2);
-        presentAfterLogout = scene.world.npcList.some(npc => npc && npc.uuid === knight.uuid);
+        presentAfterLogout = scene.world.npcList.some(npc => npc && npc.uuid === robert.uuid);
     }, 240_000);
 
     afterAll(async () => {
@@ -88,9 +92,13 @@ describe('an NPC for one player', () => {
         expect(otherHeard).not.toContain(SHOUT);
     });
 
-    it('answers its owner as the NPC its config key names', () => {
-        // No plugin talks for Sir Tristram (Gawain is in a quest's cast): the fallback answers by the NPC's own name
-        expect(talk).toContain('Sir Tristram is not interested in talking.');
+    it('answers its owner as the NPC its config key names', async () => {
+        // No plugin talks for him: the game's answer for an option with no script, and the catalogue has it under his key
+        expect(talk).toContain('Nothing interesting happens.');
+        const catalogue = (await handleAdminRequest({ op: 'unhandled_actions' })) as UnhandledEntry[];
+        expect(catalogue).toEqual(
+            expect.arrayContaining([expect.objectContaining({ kind: 'npc', target: SILENT_NPC, option: 'talk-to' })]),
+        );
     });
 
     it('leaves when its owner logs out', () => {

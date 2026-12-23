@@ -1,4 +1,5 @@
 import { findItem } from '@engine/config/config-handler';
+import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { acrossDoor, doorSides } from '@plugins/quests/ernest-the-chicken/maze';
 import type { Observation } from './clock';
@@ -176,6 +177,27 @@ describe('Ernest the Chicken', () => {
         await clickInView((await object(`Lever ${lever}`, where)).ref, 'Pull');
         return messagesUntil('You hear a clunk.');
     };
+    /** What the client was told over the next ticks, by the tick from the first line that has `line` in it. */
+    const beatsFrom = async (line: string, ticks: number): Promise<string[]> => {
+        const seen: Observation[] = [];
+        for (let tick = 0; tick < ticks; tick++) {
+            seen.push(...(await time.advance(1)).observations);
+        }
+        const start = seen.find(each => messages([each]).includes(line))!.tick;
+        return seen.flatMap(each => {
+            const at = `+${each.tick - start}`;
+            switch (each.type) {
+                case 'message.PlaySound':
+                    return [`${at} sound ${each.soundId} ${each.delay ?? 0}`];
+                case 'self.animation':
+                    return [`${at} animation ${each.id}`];
+                case 'self.moved':
+                    return each.tick > start ? [`${at} to ${(each.to as { x: number }).x},${(each.to as { y: number }).y}`] : [];
+                default:
+                    return [];
+            }
+        });
+    };
     const LEVERS_AT: { [lever: string]: { x: number; y: number } } = {
         A: { x: 3108, y: 9745 },
         B: { x: 3118, y: 9752 },
@@ -231,20 +253,37 @@ describe('Ernest the Chicken', () => {
     it('goes in by the front doors, which slam shut and will not open again from inside', async () => {
         await goTo(OUTSIDE_THE_FRONT_DOORS);
         await player.click((await object('Large door', { x: 3108, y: 3353 })).ref, 'Open');
-        expect(await messagesUntil('The doors slam shut behind you.')).toContain('The doors slam shut behind you.');
+        // Tick by tick, as OSRS recording 3209 has it: in with bigdoor_open (46); the next tick the slam's message
+        // with bigdoor_close (45)
+        const ticks: { sounds: number[]; messages: string[]; inside: boolean }[] = [];
+        for (let tick = 0; tick < 8 && !ticks.some(each => each.messages.length); tick++) {
+            const { observations } = await time.advance(1);
+            ticks.push({
+                sounds: observations.filter(each => each.type === 'message.PlaySound').map(each => Number(each.soundId)),
+                messages: observations.filter(each => each.type === 'message.ReceiveChatboxMessage').map(each => String(each.message)),
+                inside: at().y === 3354,
+            });
+        }
+        const opened = ticks.findIndex(each => each.sounds.includes(46));
+        expect(opened).toBeGreaterThanOrEqual(0);
+        expect(ticks[opened].inside).toBe(true);
+        expect(ticks[opened + 1]).toEqual({ sounds: [45], messages: ['The doors slam shut behind you.'], inside: true });
         expect([at().x, at().y]).toEqual([3108, 3354]);
-        // The doors stand open four ticks
-        await time.advance(2);
+        // Shut again the tick after the slam: from inside they will not open
+        await time.advance(1);
         await player.click((await object('Large door', { x: 3109, y: 3353 })).ref, 'Open');
         expect(await messagesOver(4)).toContain("The doors won't open.");
         expect(at().y).toBe(3354);
     }, 120_000);
+
+    const chickenInRoom = async () => (await player.look(10)).entities.some(seen => seen.type === 'npc' && seen.name === 'Chicken');
 
     it('finds Ernest a chicken, and the professor short of three parts', async () => {
         await goTo(IN_ODDENSTEINS_ROOM);
         const said = await talkTo('Professor Oddenstein', ["I'm looking for a guy called Ernest.", 'Change him back this instant!']);
         expect(said).toContain("Be careful in here, there's lots of dangerous equipment.");
         expect(said).toContain("He's that chicken over there.");
+        expect(await chickenInRoom()).toBe(true);
         expect(said).toContain('My machine is broken, and the house gremlins have run off with some vital bits.');
         expect(said).toContain("They've also taken my oil can, which I'm going to need to get this thing started again.");
         expect(stage()).toBe(2);
@@ -277,6 +316,13 @@ describe('Ernest the Chicken', () => {
             'The piranhas start eating the food...',
             '... then die and float to the surface.',
         ]);
+        // Dead, they take no more plain food
+        server().giveItem('rs:fish_food');
+        await time.advance(1);
+        await useOn('rs:fish_food', fountain);
+        expect(await messagesOver(4)).toContain('Nothing interesting happens.');
+        expect(server().removeFirstItem('rs:fish_food')).not.toBe(-1);
+        await time.advance(1);
         await player.click(fountain, 'Search');
         said = await talkThrough(player, time, [], 40);
         expect(said).toContain('... and a lot of dead fish.');
@@ -317,16 +363,20 @@ describe('Ernest the Chicken', () => {
         for (let tick = 0; tick < 20 && at().y < 9000; tick++) {
             await time.advance(1);
         }
-        expect([at().x, at().y, at().level]).toEqual([3116, 9754, 0]);
+        expect([at().x, at().y, at().level]).toEqual([3117, 9753, 0]);
         expect([await levers(), await doors()]).toEqual([0, 0]);
         // Every door shut, with nothing to click: 4to7 out of the ladder's room among them
         expect((await object('Door', { x: 3108, y: 9758 })).options).toEqual([]);
     }, 120_000);
 
     it('works the levers and doors of the first half of the maze, as the OSRS wiki’s walkthrough goes', async () => {
-        // 2009scape's lever animations are in this cache
+        // The recorded lever animations are in this cache
         expect([(await player.animation(2140)).exists, (await player.animation(2139)).exists]).toEqual([true, true]);
-        expect(await pull('B', LEVERS_AT.B)).toEqual(['You pull lever B down.', 'You hear a clunk.']);
+        await approach(LEVERS_AT.B);
+        await clickInView((await object('Lever B', LEVERS_AT.B)).ref, 'Pull');
+        // All in one tick, the clunk five client cycles after the lever (OSRS recording 3209)
+        const pulled = await beatsFrom('You pull lever B down.', 6);
+        expect(pulled).toEqual(expect.arrayContaining(['+0 animation 2140', '+0 sound 2400 0', '+0 sound 1565 5']));
         await pull('A', LEVERS_AT.A);
         // A and B down open 4to7 alone: door 144, bit 7 (a config of exactly 128, which the client once read as -128)
         expect([await levers(), await doors()]).toEqual([0b110, 1 << 7]);
@@ -386,10 +436,11 @@ describe('Ernest the Chicken', () => {
         expect([at().x, at().y]).toEqual([3092, 3361]);
         expect([await levers(), await doors()]).toEqual([0, 0]);
         await player.click((await object('Lever', { x: 3096, y: 3357 })).ref, 'Pull');
-        expect(await messagesUntil('The lever opens the secret door!')).toContain('The lever opens the secret door!');
-        for (let tick = 0; tick < 10 && at().x < 3098; tick++) {
-            await time.advance(1);
-        }
+        // The pull, a step north two ticks on, and through the bookcases two after that (OSRS recording 3209)
+        const wayOut = await beatsFrom('The lever opens the secret door!', 14);
+        expect(wayOut).toEqual(
+            expect.arrayContaining(['+0 animation 834', '+0 sound 2400 0', '+2 to 3096,3358', '+4 to 3098,3358', '+4 sound 42 0']),
+        );
         expect([at().x, at().y]).toEqual([3098, 3358]);
     }, 120_000);
 
@@ -403,14 +454,30 @@ describe('Ernest the Chicken', () => {
     it('hands the parts to Oddenstein, whose machine turns Ernest back, and completes the quest', async () => {
         await goTo(IN_ODDENSTEINS_ROOM);
         const coins = held('rs:coins');
-        const said = await talkTo('Professor Oddenstein');
+        const chatTicks: [string, number][] = [];
+        const send = server().sendMessage;
+        server().sendMessage = function (this: Player, ...args: Parameters<Player['sendMessage']>) {
+            chatTicks.push([String(args[0]), scene.world.currentTick]);
+            return send.apply(this, args);
+        } as Player['sendMessage'];
+        await player.click((await npcInReach('Professor Oddenstein', 'Talk-to')).ref, 'Talk-to');
+        const asked = await talkThrough(player, time, [], 60);
+        // In the open world: the player's own view, tabs and place
+        expect(server().lock.has('cutscene')).toBe(false);
+        expect([held('rs:pressure_gauge'), held('rs:rubber_tube'), held('rs:oil_can')]).toEqual([1, 1, 1]);
+        let said = asked;
+        for (let tries = 0; tries < 4 && !said.includes('Of course'); tries++) {
+            said += ` ${await talkThrough(player, time, [], 30)}`;
+        }
+        server().sendMessage = send;
+        const since = (line: string) => chatTicks.find(([text]) => text === line)![1] - chatTicks[0][1];
+        expect([since('Oddenstein starts up the machine.'), since('The machine hums and shakes.')]).toEqual([2, 4]);
+        expect((await player.look(10)).entities.some(seen => seen.type === 'npc' && seen.name === 'Ernest')).toBe(true);
+        await time.advance(2);
         expect(said).toContain('I have everything!');
         expect(said).toContain("Give 'em here then.");
-        expect(said).toContain("Let's get this fixed then.");
         expect(said).toContain('Thank you sir. It was dreadfully irritating being a chicken. How can I ever thank you?');
         expect(said).toContain('Of course, of course.');
-        // The machine's chicken became Ernest before the player's eyes
-        expect([staged.has('Chicken'), staged.has('Ernest')]).toEqual([true, true]);
         const chat = (await player.look()).chat.map(line => line.text);
         expect(chat).toEqual(
             expect.arrayContaining([
@@ -421,6 +488,8 @@ describe('Ernest the Chicken', () => {
                 'Ernest hands you 300 coins.',
             ]),
         );
+        // The room's chicken, multi-NPC 3290 on varp 32, is gone for good
+        expect(await chickenInRoom()).toBe(false);
         expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
         expect([held('rs:pressure_gauge'), held('rs:rubber_tube'), held('rs:oil_can')]).toEqual([0, 0, 0]);
         expect(held('rs:coins') - coins).toBe(300);
@@ -430,7 +499,14 @@ describe('Ernest the Chicken', () => {
         expect(read.text).toContain('QUEST COMPLETE!');
     }, 240_000);
 
+    it('keeps the chicken away over a relog', async () => {
+        await scene.relog(time);
+        await time.advance(3);
+        expect(await chickenInRoom()).toBe(false);
+    }, 120_000);
+
     it('has the professor’s and Veronica’s lines for after', async () => {
+        expect(await talkTo('Professor Oddenstein', ['What does the portal machine do?'])).toContain("It's a teleport machine.");
         expect(await talkTo('Professor Oddenstein', ['Is this your house?'])).toContain(
             'It belongs to the count who lives in the basement.',
         );

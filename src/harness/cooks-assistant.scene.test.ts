@@ -29,7 +29,7 @@ describe("Cook's Assistant", () => {
     };
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: SEED });
+        scene = await Scene.create({ seed: SEED, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at: IN_THE_KITCHEN, inventory: [id('rs:bucket_of_milk')] });
         ({ player, time } = await scene.begin());
     }, 240_000);
@@ -45,7 +45,10 @@ describe("Cook's Assistant", () => {
             said = await talkToCook([
                 "What's wrong?",
                 "I'm always happy to help a cook in distress.",
-                'Actually, I know where to find this stuff.',
+                'Where do I find some flour?',
+                'How about milk?',
+                'And eggs? Where are they found?',
+                "I've got all the information I need. Thanks.",
             ]);
         }, 120_000);
 
@@ -63,18 +66,39 @@ describe("Cook's Assistant", () => {
             expect(server().getQuest(QUEST).progress).toBe(50);
         });
 
-        it('asks where the ingredients are, and can be told they are known', () => {
+        it('hears of the pot and the bucket to bring for the flour and the milk', () => {
+            expect(said).toContain('Make sure you take a pot with you for the flour though,');
+            expect(said).toContain("You'll need an empty bucket for the milk itself.");
+        });
+
+        it('asks where the ingredients are, the way out of the menu reading otherwise once something has been asked', () => {
             expect(said).toContain('So where do I find these ingredients then?');
-            expect(said).toContain("I've got all the information I need. Thanks.");
+            const [first, later] = ['Actually, I know where to find this stuff.', "I've got all the information I need. Thanks."];
+            expect(said).toContain(first);
+            expect(said.indexOf(later)).toBeGreaterThan(said.indexOf('There is a Mill fairly close'));
+            expect(said).toContain('But any chicken should lay eggs.');
         });
     });
 
     describe('handing in the milk, then relogging', () => {
+        let handed: string;
+        let back: string;
+
         beforeAll(async () => {
-            await talkToCook();
+            handed = await talkToCook();
+            back = await talkToCook();
             await scene.relog(time);
             await time.advance(2);
         }, 180_000);
+
+        it('is thanked, told what is missing, and not thanked again for coming back with nothing', () => {
+            expect(handed).toContain('Thanks for the ingredients you have got so far');
+            expect(handed).toContain('You still need to get: A pot of flour. An egg.');
+            expect(back).toContain('How are you getting on with finding the ingredients?');
+            expect(back).toContain("I'll get right on it.");
+            expect(back).not.toContain('Thanks for the ingredients');
+            expect(back).not.toContain('You still need to get');
+        });
 
         it('keeps the milk as given', () => {
             expect(server().getQuest(QUEST).metadata.givenMilk).toBe(true);
@@ -101,8 +125,8 @@ describe("Cook's Assistant", () => {
 
         it('completes the quest with its scroll', () => {
             expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
-            expect(scroll).toContain("You have completed Cook's Assistant!");
-            expect(scroll).toContain("Access to the Cook's range");
+            expect(scroll).toContain("You have completed the Cook's Assistant Quest!");
+            expect(scroll).toContain('300 Cooking XP');
         });
     });
 

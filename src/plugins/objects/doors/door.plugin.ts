@@ -1,8 +1,10 @@
-import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import type { ObjectInteractionAction, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { activeWorld } from '@engine/world';
 import { soundIds } from '@engine/world/config/sound-ids';
 import { WNES, directionData } from '@engine/world/direction';
 import type { WorldInstance } from '@engine/world/instances';
 import { Position } from '@engine/world/position';
+import { standsFor } from '@engine/world/script-length';
 import { schedule } from '@engine/world/task';
 import type { LandscapeObject } from '@runejs/filestore';
 
@@ -10,26 +12,44 @@ interface DoorConfig {
     closed: number;
     open: number;
     hinge: 'LEFT' | 'RIGHT';
-    /**
-     * A gate creaks rather than a door's knock when it swings.
-     */
-    gate?: boolean;
+    /** What it sounds like, when that is not a door's knock. */
+    sounds?: { open: number; close: number };
 }
+
+/**
+ * The wrought-iron gates grate as they swing (Lost City 377's doubledoors.loc: open_sound grate_open, close_sound
+ * grate_close; the 435 cache's numbers, as the OSRS gamevals name them).
+ */
+const GRATE = { open: 69, close: 68 };
+
+/**
+ * The members' gates: iron_door_open, as OSRS records the one at 2933,3320, south of Taverley (cap1551 t97). Lost City
+ * has them grate.
+ */
+// UNVERIFIED (CW-18): shutting them is not recorded; iron_door_close is the pair of the sound they open with. A recording
+// of one shut would settle it.
+const IRON_DOOR = { open: 71, close: 70 };
+
+/** bigdoor_open, as OSRS records the Slayer Tower's doors (cap1044 t114), and its pair. */
+// UNVERIFIED (CW-19): shutting them is not recorded. A recording of it would settle the sound.
+const BIG_DOOR = { open: 46, close: 45 };
 
 /**
  * How long a door the player swung stays that way before it swings back by itself: the duration 2004Scape's door
  * scripts give `loc_del` and `loc_add`, five minutes.
  */
-export const DOOR_RESET_TICKS = 500;
+export const DOOR_RESET_TICKS = standsFor(500);
 
 // @TODO move to yaml config
-const doors: DoorConfig[] = [
+/** Every door that swings, each hooked below or as a leaf of a double door (doors.test.ts holds the two to each other). */
+export const doors: DoorConfig[] = [
     {
         closed: 1530,
         open: 1531,
         hinge: 'RIGHT',
     },
     {
+        // Falador's houses, among others (Lost City 377's loc_11707, an ordinary door_closed opening as loc_11708)
         closed: 11707,
         open: 11708,
         hinge: 'RIGHT',
@@ -75,6 +95,139 @@ const doors: DoorConfig[] = [
         hinge: 'RIGHT',
     },
     {
+        // Its other colour, which Varrock's palace has standing open (Lost City 377's loc_1513 and loc_1514)
+        closed: 1513,
+        open: 1514,
+        hinge: 'RIGHT',
+    },
+    {
+        // West Ardougne's houses and the Underground Pass (Lost City 377's loc_2997)
+        closed: 2997,
+        open: 2998,
+        hinge: 'RIGHT',
+    },
+    {
+        // The Fremennik houses' (viking_abode_door)
+        // UNVERIFIED (CW-35): their swing and sound, the ordinary door's, as no recording or script of theirs is known. A
+        // recording of one opening would settle it
+        closed: 4247,
+        open: 4248,
+        hinge: 'RIGHT',
+    },
+    {
+        // The barred double doors by the Barbarian Outpost and under the Heroes' Guild, and West Ardougne's double doors
+        closed: 1544,
+        open: 1545,
+        hinge: 'LEFT',
+        sounds: GRATE,
+    },
+    {
+        closed: 1542,
+        open: 1543,
+        hinge: 'RIGHT',
+        sounds: GRATE,
+    },
+    {
+        closed: 2546,
+        open: 2547,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 2548,
+        open: 2549,
+        hinge: 'RIGHT',
+    },
+    {
+        // Yanille's western houses', single and double
+        // UNVERIFIED (CW-39): their swing and sound, the ordinary door's, as no recording or script of theirs is known. A
+        // recording of one opening would settle it
+        closed: 17089,
+        open: 17090,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 17091,
+        open: 17092,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 17093,
+        open: 17094,
+        hinge: 'RIGHT',
+    },
+    {
+        // The doors of Lumbridge Castle's dining room, from the kitchen and from the hall: Recipe for Disaster's look-alikes of
+        // the ordinary doors that stood there before it (Lost City 289's map; hundred_lumbridge_door and its doubledoorl and r)
+        // UNVERIFIED (CW-34): that they opened as those did for a player who had not begun that quest. What a click did then is
+        // not known: a video of 2006 would settle it. Once the quest is built, they are its own
+        closed: 12348,
+        open: 1537,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 12349,
+        open: 1517,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 12350,
+        open: 1520,
+        hinge: 'RIGHT',
+    },
+    {
+        // The Barbarian Village's huts, and its longhall by Jagex's names (fai_barbarian_large_doubledoor_l and r)
+        closed: 11616,
+        open: 11617,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 11621,
+        open: 11625,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 11620,
+        open: 11624,
+        hinge: 'RIGHT',
+    },
+    {
+        // Al Kharid's palace, among others (Lost City 377's loc_1508 and loc_1506)
+        closed: 1508,
+        open: 1511,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 1506,
+        open: 1507,
+        hinge: 'RIGHT',
+    },
+    {
+        // The Dark Knights' Fortress's (wild_doubledoor_l and r), and the Goblin Village's (goblin_outpost_poordoor and its double)
+        closed: 14751,
+        open: 14753,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 14752,
+        open: 14754,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 12444,
+        open: 12445,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 12446,
+        open: 12447,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 12448,
+        open: 12449,
+        hinge: 'RIGHT',
+    },
+    {
         closed: 13001,
         open: 13002,
         hinge: 'RIGHT',
@@ -87,20 +240,95 @@ const doors: DoorConfig[] = [
         hinge: 'RIGHT',
     },
     {
+        // The Rogues' Den, between the way in and the lobby; swings as recorded (OSRS cap3247)
+        closed: 7259,
+        open: 7260,
+        hinge: 'RIGHT',
+    },
+    {
         // The wrought-iron double gates, Camelot's main gate among them: two leaves, each turning about its own
         // hinge like a double door's (2004Scape's loc_1557 and fencegate_l)
         closed: 1557,
         open: 1560,
         hinge: 'LEFT',
-        gate: true,
+        sounds: GRATE,
     },
     {
         closed: 1558,
         open: 1561,
         hinge: 'RIGHT',
-        gate: true,
+        sounds: GRATE,
+    },
+    {
+        // The members' gates (Lost City 377's membergatel and membergater): the same gate, open to the same leaves
+        closed: 1596,
+        open: 1560,
+        hinge: 'LEFT',
+        sounds: IRON_DOOR,
+    },
+    {
+        closed: 1597,
+        open: 1561,
+        hinge: 'RIGHT',
+        sounds: IRON_DOOR,
+    },
+    {
+        // Falador's houses and the farms south of it, from the 2006 rework: Jagex's names pair them (24056 and 24055, 24057
+        // and 24058 in OSRS), and recordings show both swing (cap4101 t9078 and t9136, cap359 t72)
+        closed: 11713,
+        open: 11712,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 11714,
+        open: 11715,
+        hinge: 'RIGHT',
+    },
+    {
+        // farmdoor (Lost City 377, category door_closed)
+        closed: 8695,
+        open: 8696,
+        hinge: 'RIGHT',
+    },
+    {
+        // The White Knights' Castle's double doors, by Jagex's names (castledoubledoorl and r, double_door_l and r)
+        closed: 11716,
+        open: 11722,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 11721,
+        open: 11723,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 11717,
+        open: 11718,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 11719,
+        open: 11720,
+        hinge: 'RIGHT',
+    },
+    {
+        // The Slayer Tower's great doors (slayer-tower-doors.plugin.ts)
+        closed: 4487,
+        open: 4491,
+        hinge: 'LEFT',
+        sounds: BIG_DOOR,
+    },
+    {
+        closed: 4490,
+        open: 4492,
+        hinge: 'RIGHT',
+        sounds: BIG_DOOR,
     },
 ];
+
+/** Whether the map itself has the object on the tile. */
+const onTheMap = (objectId: number, at: Position): boolean =>
+    !!activeWorld.chunkManager.getChunkForWorldPosition(at).getFilestoreLandscapeObject(objectId, at);
 
 /**
  * The latest swing of each door that is not as the map has it, by the tile the map has it on, so that only the
@@ -146,7 +374,11 @@ const rightHingeDir: { [key: string]: string } = {
     EAST: 'SOUTH',
 };
 
-export const action: objectInteractionActionHandler = ({ player, object: door, position, cacheOriginal }): void => {
+/**
+ * Swings a door or one leaf of a double door, without a sound, and says what sound the swing makes; nothing for an
+ * object that is no door.
+ */
+export const swingDoor = ({ player, object: door, position, cacheOriginal }: ObjectInteractionAction): number | null => {
     let opening = true;
     let doorConfig = doors.find(d => d.closed === door.objectId);
     let hingeConfig;
@@ -154,11 +386,14 @@ export const action: objectInteractionActionHandler = ({ player, object: door, p
     if (!doorConfig) {
         doorConfig = doors.find(d => d.open === door.objectId);
         if (!doorConfig) {
-            return;
+            return null;
         }
 
         opening = false;
         hingeConfig = doorConfig.hinge === 'LEFT' ? rightHingeDir : leftHingeDir;
+        // Two gates open to the same leaves: it shuts as the one the map has there
+        const shutAt = position.step(-1, hingeConfig[WNES[door.orientation]]);
+        doorConfig = doors.find(d => d.open === door.objectId && onTheMap(d.closed, shutAt)) ?? doorConfig;
         replacementDoorId = doorConfig.closed;
     } else {
         hingeConfig = doorConfig.hinge === 'LEFT' ? leftHingeDir : rightHingeDir;
@@ -188,10 +423,14 @@ export const action: objectInteractionActionHandler = ({ player, object: door, p
         swings.delete(swingKey(instance, replacementDoor));
     }
 
-    if (doorConfig.gate) {
-        player.playSound(opening ? soundIds.openGate : soundIds.closeGate);
-    } else {
-        player.playSound(opening ? soundIds.openDoor : soundIds.closeDoor);
+    const sounds = doorConfig.sounds ?? { open: soundIds.openDoor, close: soundIds.closeDoor };
+    return opening ? sounds.open : sounds.close;
+};
+
+export const action: objectInteractionActionHandler = details => {
+    const sound = swingDoor(details);
+    if (sound !== null) {
+        details.player.playSound(sound);
     }
 };
 
@@ -202,28 +441,44 @@ export default {
             type: 'object_interaction',
             objectIds: [
                 'rs:object/1530',
-                'rs:object/4465',
-                'rs:object/4467',
-                'rs:object/3014',
-                'rs:object/3017',
-                'rs:object/3018',
-                'rs:object/3019',
+                'rs:object/11707',
+                'rs:object/11708',
                 'rs:object/1536',
                 'rs:object/1537',
                 'rs:object/1533',
                 'rs:object/1531',
                 'rs:object/1534',
-                'rs:object/12348',
                 'rs:object/11993',
                 'rs:object/11994',
                 'rs:object/13001',
                 'rs:object/13002',
                 'rs:object/11470',
                 'rs:object/11471',
+                'rs:object/7259',
+                'rs:object/7260',
                 'rs:object/1512',
                 'rs:object/1515',
+                'rs:object/1513',
+                'rs:object/1514',
+                'rs:object/12444',
+                'rs:object/12445',
+                'rs:object/2997',
+                'rs:object/2998',
+                'rs:object/4247',
+                'rs:object/4248',
+                'rs:object/17089',
+                'rs:object/17090',
+                'rs:object/12348',
+                'rs:object/11616',
+                'rs:object/11617',
                 'rs:object/14749',
                 'rs:object/14750',
+                'rs:object/8695',
+                'rs:object/8696',
+                'rs:object/11712',
+                'rs:object/11713',
+                'rs:object/11714',
+                'rs:object/11715',
             ],
             options: ['open', 'close'],
             walkTo: true,

@@ -6,6 +6,7 @@ import { Skill } from '@engine/world/actor/skills';
 import { serverConfig } from '@server/game/game-server';
 import type { ClientMusic, PlayerChannel } from './player';
 import { Scene } from './scene';
+import { describeNeeding } from './scene-needs';
 import type { Lockstep } from './time';
 
 /** Records the jingles the server sends a player, by id. */
@@ -44,6 +45,9 @@ describe('jingles', () => {
             act();
             await time.advance(3);
             heard[name] = sent.splice(0);
+            // The next level-up waits for this one's box to be read
+            actor.interfaceState.closeAllSlots();
+            await time.advance(1);
         };
 
         await step('attack 2', () => raiseTo(actor, Skill.ATTACK, 2));
@@ -52,6 +56,9 @@ describe('jingles', () => {
         await step('magic 3', () => raiseTo(actor, Skill.MAGIC, 3));
         await step('magic 4', () => raiseTo(actor, Skill.MAGIC, 4));
         await step('agility 2', () => raiseTo(actor, Skill.AGILITY, 2));
+        // Construction's second jingle at every tenth level, as recorded: 39 plays the first, 40 the second
+        await step('construction 39', () => raiseTo(actor, Skill.CONSTRUCTION, 39));
+        await step('construction 40', () => raiseTo(actor, Skill.CONSTRUCTION, 40));
         await step('quest complete', () => {
             actor.setQuestProgress('rs:cooks_assistant', 1);
             actor.setQuestProgress('rs:cooks_assistant', 'complete');
@@ -69,6 +76,8 @@ describe('jingles', () => {
         ['magic 3', 52],
         ['magic 4', 51],
         ['agility 2', 28],
+        ['construction 39', 31],
+        ['construction 40', 32],
     ])('plays one jingle on %s: %i', (step, id) => {
         expect(heard[step]).toEqual([id]);
     });
@@ -111,7 +120,7 @@ describe('the death jingle', () => {
  * jingle plays over Lumbridge's song, and the song comes back when the jingle is over.
  */
 const musicClient = process.env.RUNEJS_MUSIC_CLIENT_DIR;
-(musicClient ? describe : describe.skip)('a level-up jingle in the client', () => {
+describeNeeding('RUNEJS_MUSIC_CLIENT_DIR')('a level-up jingle in the client', () => {
     const HARMONY = 76;
     const ADVANCE_ATTACK = 29;
     let clientDir: string | undefined;

@@ -50,10 +50,8 @@ describe('the mill', () => {
             expect(harness.player.savedMetadata[MILL_GRAIN]).toBe(1);
         });
 
-        it('tells the player to pull the lever', () => {
-            expect(harness.player.sendMessage).toHaveBeenCalledWith(
-                'You put the grain in the hopper. You should now pull the lever nearby to operate',
-            );
+        it('says so, and nothing of the lever', () => {
+            expect((harness.player.sendMessage as jest.Mock).mock.calls).toEqual([['You put the grain in the hopper.']]);
         });
 
         it('leaves the player free to move on', () => {
@@ -95,7 +93,7 @@ describe('the mill', () => {
         });
 
         it('describes the grain sliding down', () => {
-            expect(harness.player.sendMessage).toHaveBeenCalledWith('You operate the hopper. The grain slide down the chute.');
+            expect(harness.player.sendMessage).toHaveBeenCalledWith('You operate the hopper. The grain slides down the chute.');
         });
     });
 

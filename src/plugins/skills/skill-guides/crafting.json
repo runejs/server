@@ -7,17 +7,12 @@
             "name": "Weaving",
             "lines": [
                 {
-                    "item": "rs:vegetable_sack",
+                    "item": "rs:empty_sack",
                     "text": "Vegetable sack",
                     "level": 21
                 },
                 {
-                    "item": "rs:drift_net",
-                    "text": "Drift net",
-                    "level": 26
-                },
-                {
-                    "item": "rs:fruit_basket",
+                    "item": "rs:basket",
                     "text": "Fruit basket",
                     "level": 36
                 }
@@ -39,7 +34,7 @@
                 {
                     "item": "rs:leather_cowl",
                     "text": "Leather cowl",
-                    "level": 5
+                    "level": 9
                 },
                 {
                     "item": "rs:leather_vambraces",
@@ -52,12 +47,12 @@
                     "level": 14
                 },
                 {
-                    "item": "rs:snelmet",
+                    "item": "rs:myre_snelm",
                     "text": "Members: Snail helmet",
                     "level": 15
                 },
                 {
-                    "item": "rs:crab_shell_armour",
+                    "item": "rs:crab_helmet",
                     "text": "Crab shell armour",
                     "level": 15
                 },
@@ -67,7 +62,7 @@
                     "level": 18
                 },
                 {
-                    "item": "rs:hard_leather_body",
+                    "item": "rs:hardleather_body",
                     "text": "Hard leather body",
                     "level": 28
                 },
@@ -97,7 +92,7 @@
                     "level": 45
                 },
                 {
-                    "item": "rs:snakeskin_vambraces",
+                    "item": "rs:snakeskin_v_brace",
                     "text": "Members: Snakeskin vambraces",
                     "level": 47
                 },
@@ -117,12 +112,12 @@
                     "level": 53
                 },
                 {
-                    "item": "rs:green_dragonhide_vambraces",
+                    "item": "rs:green_d_hide_vamb",
                     "text": "Members: Green Dragonhide vambraces",
                     "level": 57
                 },
                 {
-                    "item": "rs:green_dragonhide_chaps",
+                    "item": "rs:green_d_hide_chaps",
                     "text": "Members: Green dragonhide chaps",
                     "level": 60
                 },
@@ -132,8 +127,8 @@
                     "level": 60
                 },
                 {
-                    "item": "rs:splitbark_boots",
-                    "text": "Members: Splitbark boots",
+                    "item": "rs:splitbark_greaves",
+                    "text": "Members: Splitbark greaves",
                     "level": 60
                 },
                 {
@@ -152,52 +147,52 @@
                     "level": 62
                 },
                 {
-                    "item": "rs:green_dragonhide_chaps",
-                    "text": "Members: Green dragonhide chaps",
+                    "item": "rs:green_d_hide_body",
+                    "text": "Members: Green dragonhide body",
                     "level": 63
                 },
                 {
-                    "item": "rs:blue_dragonhide_chaps",
-                    "text": "Members: Blue dragonhide chaps",
+                    "item": "rs:blue_d_hide_vamb",
+                    "text": "Members: Blue dragonhide vambraces",
                     "level": 66
                 },
                 {
-                    "item": "rs:blue_dragonhide_chaps",
+                    "item": "rs:blue_d_hide_chaps",
                     "text": "Members: Blue dragonhide chaps",
                     "level": 68
                 },
                 {
-                    "item": "rs:blue_dragonhide_body",
+                    "item": "rs:blue_d_hide_body",
                     "text": "Members: Blue dragonhide body",
                     "level": 71
                 },
                 {
-                    "item": "rs:red_dragonhide_vambraces",
+                    "item": "rs:red_d_hide_vamb",
                     "text": "Members: Red dragonhide vambraces",
                     "level": 73
                 },
                 {
-                    "item": "rs:red_dragonhide_chaps",
+                    "item": "rs:red_d_hide_chaps",
                     "text": "Members: Red dragonhide chaps",
                     "level": 75
                 },
                 {
-                    "item": "rs:red_dragonhide_body",
+                    "item": "rs:red_d_hide_body",
                     "text": "Members: Red dragonhide body",
                     "level": 77
                 },
                 {
-                    "item": "rs:black_dragonhide_vambraces",
-                    "text": "Members: Snakeskin chaps",
+                    "item": "rs:black_d_hide_vamb",
+                    "text": "Members: Black dragonhide vambraces",
                     "level": 79
                 },
                 {
-                    "item": "rs:black_dragonhide_chaps",
-                    "text": "Members: Snakeskin chaps",
+                    "item": "rs:black_d_hide_chaps",
+                    "text": "Members: Black dragonhide chaps",
                     "level": 82
                 },
                 {
-                    "item": "rs:black_dragonhide_body",
+                    "item": "rs:black_d_hide_body",
                     "text": "Members: Black dragonhide body",
                     "level": 84
                 }
@@ -212,24 +207,19 @@
                     "level": 1
                 },
                 {
-                    "item": "rs:bow_strings",
+                    "item": "rs:bow_string",
                     "text": "Members: Flax into bow strings",
                     "level": 10
                 },
                 {
-                    "item": "rs:sinew_strings",
+                    "item": "rs:sinew",
                     "text": "Members: Sinew into crossbow strings",
                     "level": 10
                 },
                 {
-                    "item": "rs:magic_strings",
+                    "item": "rs:magic_string",
                     "text": "Members: Magic tree roots into magic strings",
                     "level": 19
-                },
-                {
-                    "item": "rs:yak_hair",
-                    "text": "Members: Yak hair into rope",
-                    "level": 30
                 }
             ]
         },
@@ -297,13 +287,13 @@
                     "level": 42
                 },
                 {
-                    "item": "rs:glass_orb",
+                    "item": "rs:unpowered_orb",
                     "text": "Glass orb",
                     "level": 46
                 },
                 {
-                    "item": "rs:bullseye_lantern_lens",
-                    "text": "Bullsye lantern lens",
+                    "item": "rs:lantern_lens",
+                    "text": "Bullseye lantern lens",
                     "level": 49
                 }
             ]
@@ -312,19 +302,9 @@
             "name": "Jewellery",
             "lines": [
                 {
-                    "item": "rs:cut_opal",
+                    "item": "rs:opal",
                     "text": "Cut opal",
                     "level": 1
-                },
-                {
-                    "item": "rs:opal_ring",
-                    "text": "Opal ring",
-                    "level": 1
-                },
-                {
-                    "item": "rs:polished_buttons",
-                    "text": "Polished buttons",
-                    "level": 3
                 },
                 {
                     "item": "rs:gold_ring",
@@ -342,13 +322,8 @@
                     "level": 8
                 },
                 {
-                    "item": "rs:cut_jade",
+                    "item": "rs:jade",
                     "text": "Cut jade",
-                    "level": 13
-                },
-                {
-                    "item": "rs:jade_ring",
-                    "text": "Jade ring",
                     "level": 13
                 },
                 {
@@ -357,12 +332,12 @@
                     "level": 16
                 },
                 {
-                    "item": "rs:cut_red_topaz",
+                    "item": "rs:red_topaz",
                     "text": "Members: Cut red topaz",
                     "level": 16
                 },
                 {
-                    "item": "rs:cut_sapphire",
+                    "item": "rs:sapphire",
                     "text": "Cut sapphire",
                     "level": 20
                 },
@@ -387,7 +362,7 @@
                     "level": 24
                 },
                 {
-                    "item": "rs:cut_emerald",
+                    "item": "rs:emerald",
                     "text": "Cut emerald",
                     "level": 27
                 },
@@ -407,7 +382,7 @@
                     "level": 31
                 },
                 {
-                    "item": "rs:cut_ruby",
+                    "item": "rs:ruby",
                     "text": "Cut ruby",
                     "level": 34
                 },
@@ -422,7 +397,7 @@
                     "level": 40
                 },
                 {
-                    "item": "rs:cut_diamond",
+                    "item": "rs:diamond",
                     "text": "Cut diamond",
                     "level": 43
                 },
@@ -437,7 +412,7 @@
                     "level": 50
                 },
                 {
-                    "item": "rs:cut_dragonstone",
+                    "item": "rs:dragonstone",
                     "text": "Members: Cut Dragonstone",
                     "level": 55
                 },
@@ -452,7 +427,7 @@
                     "level": 56
                 },
                 {
-                    "item": "rs:cut_onyx",
+                    "item": "rs:onyx",
                     "text": "Members: Cut onyx",
                     "level": 67
                 },
@@ -467,7 +442,7 @@
                     "level": 70
                 },
                 {
-                    "item": "rs:dragonstone_amulet",
+                    "item": "rs:dragonstone_ammy",
                     "text": "Members: Dragonstone amulet",
                     "level": 80
                 },
@@ -492,7 +467,7 @@
                     "level": 18
                 },
                 {
-                    "item": "rs:silver_crossbow_bolts",
+                    "item": "rs:silver_bolt",
                     "text": "Silver crossbow bolts",
                     "level": 21
                 },

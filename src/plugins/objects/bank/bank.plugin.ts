@@ -1,9 +1,10 @@
 import type { buttonActionHandler } from '@engine/action/pipe/button.action';
-import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
+import type { ItemInteractionAction, itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { widgets } from '@engine/config/config-handler';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
+import { MAX_STACK, amountOptions, withItemAmount } from '@engine/world/actor/player/item-amount';
 import type { Player } from '@engine/world/actor/player/player';
 import { objectIds } from '@engine/world/config/object-ids';
 import { widgetScripts } from '@engine/world/config/widget';
@@ -12,6 +13,7 @@ import { cleanData, fromNote, sameData, toNote } from '@engine/world/items/item'
 import type { ItemContainer } from '@engine/world/items/item-container';
 import { Mood } from '@plugins/quests/mesanim';
 import { logger } from '@runejs/common';
+import { openBankPastPin, openPinSettings } from './bank-pin-screens';
 
 const buttonIds: number[] = [
     92, // as note
@@ -20,7 +22,10 @@ const buttonIds: number[] = [
     99, // insert
 ];
 
-export const openBankInterface: objectInteractionActionHandler = ({ player }) => {
+/** Opens the player's bank, once they have entered their PIN if they have one. */
+export const openBankInterface: objectInteractionActionHandler = ({ player }) => openBankPastPin(player, () => showBank(player));
+
+const showBank = (player: Player): void => {
     player.interfaceState.openWidget(widgets.bank.screenWidget.widgetId, {
         slot: 'screen',
         multi: true,
@@ -36,18 +41,17 @@ export const openBankInterface: objectInteractionActionHandler = ({ player }) =>
     player.outgoingPackets.updateClientConfig(widgetScripts.bankWithdrawNoteMode, player.settings.bankWithdrawNoteMode);
 };
 
-export const openPinSettings: objectInteractionActionHandler = ({ player }) => {
-    player.interfaceState.openWidget(widgets.bank.pinSettingsWidget.widgetId, {
-        slot: 'screen',
+export const depositItem: itemInteractionActionHandler = details =>
+    withItemAmount(details.player, details.option, amount => {
+        // Check if player might be spawning widget client-side
+        if (details.player.interfaceState.findWidget(widgets.bank.screenWidget.widgetId)) {
+            depositToBank(details, amount);
+            updateBankingInterface(details.player);
+        }
     });
-};
 
-export const depositItem: itemInteractionActionHandler = details => {
-    // Check if player might be spawning widget client-side
-    if (!details.player.interfaceState.findWidget(widgets.bank.screenWidget.widgetId)) {
-        return;
-    }
-
+/** Moves up to `amount` of the clicked item from the inventory to the bank: from the bank's screen or a deposit box. */
+export const depositToBank = (details: ItemInteractionAction, amount: number): void => {
     // Check if the player has the item
     if (!details.player.hasItemInInventory(details.itemId)) {
         return;
@@ -59,29 +63,6 @@ export const depositItem: itemInteractionActionHandler = details => {
         itemIdToAdd = fromNoteId;
     }
 
-    let countToRemove: number;
-    switch (details.option) {
-        case 'deposit-1':
-            // Deposit 1
-            countToRemove = 1;
-            break;
-        case 'deposit-5':
-            // Deposit 5
-            countToRemove = 5;
-            break;
-        case 'deposit-10':
-            // Deposit 10
-            countToRemove = 10;
-            break;
-        case 'deposit-all':
-            // Deposit all
-            countToRemove = -1;
-            break;
-        default:
-            // Should never happen
-            throw new Error('Unhandled option in banking plugin: ' + details.option);
-    }
-
     const playerInventory = details.player.inventory;
     const playerBank = details.player.bank;
 
@@ -89,8 +70,7 @@ export const depositItem: itemInteractionActionHandler = details => {
     // the same data; never mixed with others of its id, never noted.
     const clicked = playerInventory.items[details.itemSlot];
     if (clicked?.itemId === details.itemId && cleanData(clicked.data)) {
-        moveSameStacks(playerInventory, playerBank, clicked, countToRemove, details.player);
-        updateBankingInterface(details.player);
+        moveSameStacks(playerInventory, playerBank, clicked, amount, details.player);
         return;
     }
 
@@ -110,12 +90,10 @@ export const depositItem: itemInteractionActionHandler = details => {
 
         itemAmount += item.amount;
     });
-    if (countToRemove === -1 || countToRemove > itemAmount) {
-        countToRemove = itemAmount;
-    }
+    const countToRemove = Math.min(amount, itemAmount);
 
     if (!playerBank.canFit({ itemId: itemIdToAdd, amount: countToRemove }, true)) {
-        details.player.sendMessage('Your bank is full.');
+        details.player.sendMessage(BANK_FULL);
         return;
     }
 
@@ -125,10 +103,35 @@ export const depositItem: itemInteractionActionHandler = details => {
     };
 
     playerBank.addStacking(itemToAdd);
-    updateBankingInterface(details.player);
 };
 
-export const withdrawItem: itemInteractionActionHandler = details => {
+/**
+ * What the bank says when not everything asked for fits; what does fit is moved. All three are read off videos of
+ * 2006: a full pack, Zv7Wh3TIDOc at 0:25 (21 October), which also has the second; too many for the slots left,
+ * HnEZFSGbYqM at 1:17 (23 September); a stack past its most, 8vNeG5bHg0Q at 7:23 (uploaded 6 December).
+ */
+const PACK_FULL = "You don't have enough inventory space.";
+const TOO_MANY = "You don't have enough inventory space to withdraw that many.";
+const STACK_TOO_BIG = "You're not going to be able to carry all that!";
+/** A member's full bank: video 2g24mbejmdA, 3 October 2006, at 1:56 (FD-11). */
+const BANK_FULL = "You don't have enough space in your bank account.";
+
+/** How many of an item an inventory still takes. */
+const roomFor = (inventory: ItemContainer, itemId: number, stackable: boolean): number => {
+    if (!stackable) {
+        return inventory.getOpenSlotCount();
+    }
+    const stack = inventory.items[inventory.findIndex(itemId)];
+    if (stack) {
+        return MAX_STACK - stack.amount;
+    }
+    return inventory.hasSpace() ? MAX_STACK : 0;
+};
+
+export const withdrawItem: itemInteractionActionHandler = details =>
+    withItemAmount(details.player, details.option, amount => withdraw(details, amount));
+
+const withdraw = (details: ItemInteractionAction, amount: number): void => {
     // Check if player might be spawning widget client-side
     if (!details.player.interfaceState.findWidget(widgets.bank.screenWidget.widgetId)) {
         return;
@@ -152,29 +155,6 @@ export const withdrawItem: itemInteractionActionHandler = details => {
         }
     }
 
-    let countToRemove: number;
-    switch (details.option) {
-        case 'withdraw-1':
-            // Withdraw 1
-            countToRemove = 1;
-            break;
-        case 'withdraw-5':
-            // Withdraw 5
-            countToRemove = 5;
-            break;
-        case 'withdraw-10':
-            // Withdraw 10
-            countToRemove = 10;
-            break;
-        case 'withdraw-all':
-            // Withdraw all
-            countToRemove = -1;
-            break;
-        default:
-            // Should never happen
-            throw new Error('Unhandled option in banking plugin: ' + details.option);
-    }
-
     const playerBank = details.player.bank;
     const playerInventory = details.player.inventory;
 
@@ -183,7 +163,7 @@ export const withdrawItem: itemInteractionActionHandler = details => {
         if (details.player.settings.bankWithdrawNoteMode) {
             details.player.sendMessage('This item can not be withdrawn as a note.');
         }
-        moveSameStacks(playerBank, playerInventory, clicked, countToRemove, details.player);
+        moveSameStacks(playerBank, playerInventory, clicked, amount, details.player);
         updateBankingInterface(details.player);
         return;
     }
@@ -196,20 +176,14 @@ export const withdrawItem: itemInteractionActionHandler = details => {
         return;
     }
 
-    const itemAmount = itemInBank.amount;
-    if (countToRemove === -1 || countToRemove > itemAmount) {
-        countToRemove = itemAmount;
-    }
-
-    if (!stackable) {
-        const slots = playerInventory.getOpenSlotCount();
-        if (slots < countToRemove) {
-            countToRemove = slots;
+    const wanted = Math.min(amount, itemInBank.amount);
+    const countToRemove = Math.min(wanted, roomFor(playerInventory, itemIdToAdd, stackable));
+    if (countToRemove < wanted) {
+        if (!playerInventory.hasSpace()) {
+            details.player.sendMessage(PACK_FULL);
+            return;
         }
-    }
-    if (!playerInventory.canFit({ itemId: itemIdToAdd, amount: countToRemove }) || countToRemove === 0) {
-        details.player.sendMessage('Your inventory is full.');
-        return;
+        details.player.sendMessage(stackable ? STACK_TOO_BIG : TOO_MANY);
     }
 
     const itemToAdd: Item = {
@@ -229,11 +203,11 @@ export const withdrawItem: itemInteractionActionHandler = details => {
 };
 
 /**
- * Moves up to `count` (-1: all) of a stack that carries data, and of the stacks carrying the same, from one container
+ * Moves up to `count` of a stack that carries data, and of the stacks carrying the same, from one container
  * to the other. Into the bank they stack; into the pack each takes a slot, as items with data never stack there.
  */
 const moveSameStacks = (from: ItemContainer, to: ItemContainer, like: Item, count: number, player: Player): void => {
-    let left = count === -1 ? Number.MAX_SAFE_INTEGER : count;
+    let left = count;
     const toBank = to === player.bank;
     for (let slot = 0; slot < from.size && left > 0; slot++) {
         const stack = from.items[slot];
@@ -244,7 +218,7 @@ const moveSameStacks = (from: ItemContainer, to: ItemContainer, like: Item, coun
             const taken = toBank ? Math.min(stack.amount, left) : 1;
             const moved = toBank ? to.addStacking({ ...stack, amount: taken }) : to.add({ ...stack, amount: taken });
             if (!moved) {
-                player.sendMessage(toBank ? 'Your bank is full.' : 'Your inventory is full.');
+                player.sendMessage(toBank ? BANK_FULL : left === count ? PACK_FULL : TOO_MANY);
                 return;
             }
             stack.amount -= taken;
@@ -371,7 +345,7 @@ const useBankBoothAction: objectInteractionActionHandler = async details => {
     if (choice === 'bank') {
         openBankInterface(details as any);
     } else if (choice === 'pin') {
-        openPinSettings(details);
+        openPinSettings(details.player);
     }
 };
 
@@ -381,12 +355,19 @@ const talkToBanker = async ({ player, npc }: { player: Player; npc: Npc }): Prom
     if (choice === 'bank') {
         openBankInterface({ player } as Parameters<typeof openBankInterface>[0]);
     } else if (choice === 'pin') {
-        openPinSettings({ player } as Parameters<typeof openPinSettings>[0]);
+        openPinSettings(player);
     }
 };
 
-/** Every Banker the cache gives Talk-to, by id. */
+/** A banker is spoken to from two tiles away, with the booth between (Lost City 377's banker.rs2). */
+export const ACROSS_THE_BOOTH = 2;
+
+/**
+ * Every Banker the cache gives Talk-to, by id, and the Gnome banker (166), whom Lost City 377 files with them
+ * (category bank_teller, banker.rs2's talk_to_banker).
+ */
 const BANKERS = [
+    'rs:gnome_banker',
     'rs:banker',
     'rs:banker:495',
     'rs:banker:496',
@@ -410,14 +391,15 @@ const BANKERS = [
 export default {
     pluginId: 'rs:banking',
     hooks: [
-        // The bankers' Talk-to, heard after any quest that speaks through one
+        // The bankers' Talk-to, heard after any quest that speaks through one, and after Tutorial Island's own banker's
         {
             type: 'npc_interaction',
             npcs: BANKERS,
             options: 'talk-to',
             walkTo: true,
-            priority: -20,
+            priority: -21,
             mayPass: true,
+            approachRange: ACROSS_THE_BOOTH,
             handler: talkToBanker,
         },
         // Any NPC that offers Bank (the bankers, Fadli, Arnold Lydspor) opens it: nothing answered that option before
@@ -425,6 +407,7 @@ export default {
             type: 'npc_interaction',
             options: 'bank',
             walkTo: true,
+            approachRange: ACROSS_THE_BOOTH,
             handler: ({ player }) => openBankInterface({ player } as Parameters<typeof openBankInterface>[0]),
         },
         {
@@ -451,13 +434,13 @@ export default {
         {
             type: 'item_interaction',
             widgets: widgets.bank.tabWidget,
-            options: ['deposit-1', 'deposit-5', 'deposit-10', 'deposit-all'],
+            options: amountOptions('deposit'),
             handler: depositItem,
         },
         {
             type: 'item_interaction',
             widgets: widgets.bank.screenWidget,
-            options: ['withdraw-1', 'withdraw-5', 'withdraw-10', 'withdraw-all'],
+            options: amountOptions('withdraw'),
             handler: withdrawItem,
         },
         {

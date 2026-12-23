@@ -2,13 +2,16 @@ import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.act
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { gameId } from '@engine/config/item-keys';
 import type { QuestJournalHandler } from '@engine/config/quest-config';
+import { activeWorld } from '@engine/world';
 import type { DialogueTree } from '@engine/world/actor/dialogue';
 import { Emote, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Quest } from '@engine/world/actor/player/quest';
 import { animationIds } from '@engine/world/config/animation-ids';
-import { soundIds } from '@engine/world/config/sound-ids';
+import { schedule } from '@engine/world/task';
+import { callOffRetreat, retreat } from '@plugins/combat/core/retreat';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { SHEEP_SHEARER_JOURNAL } from './journal';
 
 /**
@@ -24,6 +27,12 @@ import { SHEEP_SHEARER_JOURNAL } from './journal';
 export const QUEST_ID = 'rs:sheep_shearer';
 export const STARTED = 1;
 export const BALLS_WANTED = 20;
+
+/** The world map's icons as items for Fred's boxes (Jagex's general_store_icon_dummy, crafting_icon_dummy). */
+const GENERAL_STORE_ICON = 'rs:unnamed_5094';
+const CRAFTING_ICON = 'rs:unnamed_7670';
+/** ~objbox(..., 250, 0, divide(^objbox_height, 2)): drawn at 250, moved down half the box's 32. */
+const MAP_ICON_BOX = { scale: 250, y: 16 };
 
 const BALL_OF_WOOL = () => gameId('rs:ball_of_wool');
 const WOOL = () => gameId('rs:wool');
@@ -50,7 +59,7 @@ const lost: DialogueTree = [
 const theThingTold = (player: Player): DialogueTree => [
     player => [Emote.SHOCKED, `Fred! Fred! I've seen The Thing!`],
     fred => [Emote.SHOCKED, `You ... you actually saw it?`],
-    fred => [Emote.SHOCKED, `Run for the hills! ${player.username} grab as many chickens as you can! We have to ...`],
+    fred => [Emote.SHOCKED, `Run for the hills! ${player.displayName} grab as many chickens as you can! We have to ...`],
     player => [Emote.ANGRY, `Fred!`],
     fred => [Emote.SHOCKED, `... flee! Oh, woe is me! The shapeshifter is coming! We're all ...`],
     player => [Emote.ANGRY, `FRED!`],
@@ -76,6 +85,8 @@ const spinning: DialogueTree = [
             fred => [Emote.HAPPY, `Don't worry, it's quite simple!`],
             fred => [Emote.GENERIC, `The nearest Spinning Wheel can be found on the first floor of Lumbridge Castle.`],
             fred => [Emote.GENERIC, `To get to Lumbridge Castle just follow the road east.`],
+            // Lost City 377's rework (fred_the_farmer.rs2): the map icon's box
+            item => [CRAFTING_ICON, `This icon denotes a Spinning Wheel on the world map.`, MAP_ICON_BOX],
             player => [Emote.HAPPY, `Thank you!`],
         ],
     ],
@@ -98,6 +109,8 @@ const howToShear = (player: Player): DialogueTree =>
               fred => [Emote.GENERIC, `Well, first things first, you need a pair of shears, there's a pair in the house on the table.`],
               fred => [Emote.GENERIC, `Or you could buy your own pair from the General Store in Lumbridge.`],
               fred => [Emote.GENERIC, `To get to Lumbridge travel east on the road outside.`],
+              // Lost City 377's rework (fred_the_farmer.rs2, from 2008 videos): the map icon's box
+              item => [GENERAL_STORE_ICON, `General Stores are marked on the map by this symbol.`, MAP_ICON_BOX],
               fred => [Emote.GENERIC, `Once you get some shears use them on the sheep in my field.`],
               player => [Emote.HAPPY, `Sounds easy!`],
               fred => [Emote.LAUGH, `That's what they all say!`],
@@ -108,7 +121,8 @@ const howToShear = (player: Player): DialogueTree =>
           ];
 
 const accept = (player: Player): DialogueTree => [
-    player => [Emote.HAPPY, `Yes, okay. I can do that.`],
+    // As a video of 2007 has it by Lost City 377 (rMVyZP5Y4xQ), and 2009scape; "Yes, okay." is OSRS's
+    player => [Emote.HAPPY, `Yes okay. I can do that.`],
     execute(() => player.setQuestProgress(QUEST_ID, STARTED)),
     fred => [Emote.GENERIC, `Good! Now one more thing, do you actually know how to shear a sheep?`],
     options => [
@@ -193,14 +207,16 @@ const startQuest = (player: Player, npc: Npc): void => {
 
 /**
  * The balls handed over, all at once, and what Fred says to the count: the last one pays (completion runs after the
- * dialogue), anything less leaves him wanting the rest.
+ * dialogue, also for a player who walks off before its last line: he has their wool), anything less leaves him wanting
+ * the rest.
  */
-const handIn = (player: Player, stage: number): { tree: DialogueTree; completes: boolean } => {
+const handIn = (player: Player, stage: number): { tree: DialogueTree; completes: () => boolean } => {
     const carried = ballsCarried(player);
     const still = BALLS_WANTED - ballsGiven(stage);
     const giving = Math.min(carried, still);
     const completes = giving === still;
     const after = stage + giving;
+    let handedOver = false;
 
     const tree: DialogueTree = [
         player => [Emote.HAPPY, `I have some.`],
@@ -209,13 +225,14 @@ const handIn = (player: Player, stage: number): { tree: DialogueTree; completes:
             for (let i = 0; i < giving; i++) {
                 player.removeFirstItem(BALL_OF_WOOL());
             }
+            handedOver = true;
             if (!completes) {
                 player.setQuestProgress(QUEST_ID, after);
             }
         }),
-        text => `You give Fred ${giving} ${giving === 1 ? 'ball' : 'balls'} of wool.`,
     ];
     if (completes) {
+        // No box for the last of them (the OSRS wiki's transcript, 2009scape)
         tree.push(
             player => [Emote.HAPPY, `That's the last of them.`],
             fred => [Emote.SAD, `I guess I'd better pay you then.`],
@@ -223,16 +240,17 @@ const handIn = (player: Player, stage: number): { tree: DialogueTree; completes:
     } else {
         const remaining = still - giving;
         tree.push(
+            text => `You give Fred ${giving} ${giving === 1 ? 'ball' : 'balls'} of wool.`,
             player => [Emote.GENERIC, `That's all I've got so far.`],
             fred => [Emote.GENERIC, `I need ${remaining} more before I can pay you.`],
             player => [Emote.GENERIC, `Ok I'll work on it.`],
         );
     }
-    return { tree, completes };
+    return { tree, completes: () => completes && handedOver };
 };
 
 /** Fred asking after the wool (2009scape; 2004scape's fred_progressed opens the same way). */
-const shearingTalk = (player: Player, stage: number): { tree: DialogueTree; completes: boolean } => {
+const shearingTalk = (player: Player, stage: number): { tree: DialogueTree; completes: () => boolean } => {
     const asked: DialogueTree = [fred => [Emote.GENERIC, `How are you doing getting those balls of wool?`]];
     if (ballsCarried(player) > 0) {
         const { tree, completes } = handIn(player, stage);
@@ -253,7 +271,7 @@ const shearingTalk = (player: Player, stage: number): { tree: DialogueTree; comp
                     `Well go find a spinning wheel then. You can find one on the first floor of Lumbridge Castle, just walk east on the road outside my house and you'll find Lumbridge.`,
                 ],
             ],
-            completes: false,
+            completes: () => false,
         };
     }
     return {
@@ -263,19 +281,19 @@ const shearingTalk = (player: Player, stage: number): { tree: DialogueTree; comp
             player => [Emote.SAD, `I haven't got any at the moment.`],
             fred => [Emote.HAPPY, `Ah well at least you haven't been eaten.`],
         ],
-        completes: false,
+        completes: () => false,
     };
 };
 
 const questUnderWay: npcInteractionActionHandler = async ({ player, npc }) => {
     const stage = player.getQuest(QUEST_ID).progress as number;
-    const { tree, completes } = shearingTalk(player, stage);
-    let finished = false;
-    const wool: DialogueTree = [...tree, execute(() => (finished = completes))];
+    const { tree: wool, completes } = shearingTalk(player, stage);
 
-    // Once The Thing has been met, the player has news for Fred (2009scape: "I'm back!" or the news)
+    // Once The Thing has been met, the player has news for Fred: Lost City 377's fred_progressed, whose "I'm back!" is on a
+    // video of July 2007 (gJkcYE-6luc)
     const conversation: DialogueTree = sawTheThing(player)
         ? [
+              fred => [Emote.ANGRY, `What are you doing on my land?`],
               options => [
                   `I'm back!`,
                   [player => [Emote.HAPPY, `I'm back!`], ...wool],
@@ -287,7 +305,7 @@ const questUnderWay: npcInteractionActionHandler = async ({ player, npc }) => {
 
     await dialogue([player, { npc, key: 'fred' }], conversation);
 
-    if (finished) {
+    if (completes()) {
         player.setQuestProgress(QUEST_ID, 'complete');
     }
 };
@@ -305,19 +323,61 @@ const afterQuest: npcInteractionActionHandler = ({ player, npc }) => {
 
 /**
  * The Thing: a penguin in a sheep's coat (npc 3579, whose only option is Shear). It always gets away; trying is what
- * lets the player tell Fred about it. The message is the OSRS wiki's. Without shears nothing happens, as with a sheep.
+ * lets the player tell Fred about it. As OSRS recorded it (recordings 69, t821 to 830, and 1718, t7256 to 7266, alike to the
+ * tick): the shearing animation with shear_once, the next tick The Thing's own the_thing_shear and penguinsheep_escape as it
+ * turns to the player, the message two ticks later, which is when the player may move again, and from the tick after that
+ * it runs from them, for five ticks. Without shears nothing happens, as with a sheep.
  */
+const THE_THING_SHEAR = 3570;
+const SHEAR_ONCE_SOUND = 'rs:sound/shear_once';
+const ESCAPE_SOUND = 'rs:sound/penguinsheep_escape';
+/** From its squeak to the message, and how long it runs. */
+const SQUIRMS_FOR = 2;
+const RUNS_FOR = 5;
+
+/** The latest shearing of each: one sheared again while it runs, runs from the new shearer for the whole time. */
+const shearings = new WeakMap<Npc, object>();
+
 const shearTheThing = async (player: Player, npc: Npc): Promise<void> => {
     if (!SHEARS().some(shears => player.hasItemInInventory(shears))) {
+        // UNVERIFIED (CQ-16): the game's usual answer; Lost City's line for this is from 2025.
         player.sendMessage(`Nothing interesting happens.`);
         return;
     }
-    player.playAnimation(animationIds.shearSheep);
-    player.playSound(soundIds.shearSheep, 5);
-    npc.face(player.position);
-    await player.delayManager.applyDelay(1);
-    player.sendMessage(`The... whatever it is... manages to get away from you!`);
+    const shearing = {};
+    shearings.set(npc, shearing);
+    const isLatest = (): boolean => npc.exists && shearings.get(npc) === shearing;
     player.getQuest(QUEST_ID).metadata.sawTheThing = true;
+    callOffRetreat(npc);
+    npc.haltRandomMovement();
+    npc.walkingQueue.clear();
+    player.playAnimation(animationIds.shearSheep);
+    player.playSound(SHEAR_ONCE_SOUND);
+    player.delayManager.scriptDelay(SQUIRMS_FOR).catch(() => undefined);
+
+    // On the world's clock: it gets away whether or not its shearer is still there
+    await schedule(1);
+    if (isLatest()) {
+        npc.face(player, false, false, false);
+        npc.playAnimation(THE_THING_SHEAR);
+        player.playSound(ESCAPE_SOUND);
+    }
+    await schedule(SQUIRMS_FOR);
+    if (activeWorld.playerOnline(player)) {
+        player.sendMessage(`The... whatever it is... manages to get away from you!`);
+    }
+    await schedule(1);
+    if (!isLatest()) {
+        return;
+    }
+    void retreat(npc, player);
+    await schedule(RUNS_FOR);
+    if (isLatest()) {
+        shearings.delete(npc);
+        callOffRetreat(npc);
+        npc.clearFaceActor();
+        npc.resumeWandering();
+    }
 };
 
 const shearOption: npcInteractionActionHandler = ({ player, npc }) => shearTheThing(player, npc);
@@ -335,14 +395,15 @@ export default {
             points: 1,
             journalHandler: journal,
             onComplete: {
+                // Lost City 377's rework: the shears at 250
                 questCompleteWidget: {
                     rewardText: ['150 Crafting XP', '60 coins'],
-                    itemId: gameId('rs:coins'),
-                    modelZoom: 250,
+                    itemId: gameId('rs:shears'),
+                    modelZoom: 260,
                 },
                 // 2004scape's sheep_complete: 60 coins and 150 Crafting experience
                 giveRewards: (player: Player): void => {
-                    player.giveItem({ itemId: gameId('rs:coins'), amount: 60 });
+                    giveOrDrop(player, { itemId: gameId('rs:coins'), amount: 60 });
                     player.skills.crafting.addExp(150);
                 },
             },

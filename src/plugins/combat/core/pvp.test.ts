@@ -41,7 +41,7 @@ describe('canAttackPlayer', () => {
         levelled(other, 40);
         expect(canAttackPlayer(player, other)).toBe(false);
         expect(first.sendMessage).toHaveBeenCalledWith('Your level difference is too great!');
-        expect(first.sendMessage).toHaveBeenCalledWith('You need to move deeper into the wilderness.');
+        expect(first.sendMessage).toHaveBeenCalledWith('You need to move deeper into the Wilderness.');
     });
 
     it('allows equals in the Wilderness', () => {

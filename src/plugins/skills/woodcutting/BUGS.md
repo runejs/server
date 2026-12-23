@@ -7,23 +7,23 @@ drives the real client. What the old plugin got wrong, and what is fixed:
 
 - **The success formula was inverted.** It read `random() * (baseChance + bonus) < level + bonus`, so trees with a
   low or negative base chance (teak, maple, hollow at 0; mahogany, yew, magic negative) succeeded on every swing,
-  and higher-level trees were easier than lower ones. Replaced with `chance.ts`: per-tree odds out of 256,
-  interpolated by level and scaled by axe speed, rolled once per swing. Verified statistically over seeded runs.
+  and higher-level trees were easier than lower ones. Replaced with `chance.ts`: Jagex's own pair of odds for each axe
+  on each tree, through the game's `stat_random`. Verified statistically over seeded runs.
 
 - **The chop-sound volume cycle never advanced.** `handleSoundCycle` took `currentTick % 3` but was called only on
   the 3-tick timer, so it always landed on the same volume. Every swing now plays one of the three axe-swing
   sounds at a normal volume; the dead cycle is gone.
 
 - **The animation cadence was wrong and irregular.** The old loop re-sent the animation on `% 2` of a 3-tick wait.
-  The swing is now sent every four ticks, the real chop cycle. Note the swing animation itself is ~1.3 ticks long
+  The first roll now comes two ticks after the first swing and one every four from there, each with a swing. Note the swing animation itself is ~1.3 ticks long
   (40 client cycles), so the player is briefly idle between swings; the scene test asserts both facts.
 
 - **Axe item ids were the battleaxes.** The old plugin read `itemIds.axes.iron`/`steel` from the global
   `src/engine/world/config/item-ids.ts` list, where they point at 1363/1365, the battleaxes. Woodcutting now keeps
   its own cache-validated axe table (matching the `rs:*_axe` tags in `data/config/items/equipment/hatchets.json`):
   iron 1349, steel 1353, plus black (1361) and dragon (6739) with the 2006 levels (black 11, dragon 61 as of the
-  August 2006 speed buff). The global id list is being retired and is not touched; note that smithing's forging
-  table still reads the same wrong `itemIds.axes.iron`/`steel` entries, so it forges battleaxes where it means axes.
+  August 2006 speed buff). The global id list is being retired and is not touched. Smithing's forging table, which
+  forged battleaxes where it meant axes the same way, now names its products by key (`rs:iron_axe`, `rs:steel_axe`).
 
 - **Trees were listed twice and farming-patch trees were choppable.** Dramen and hollow trees had duplicate,
   disagreeing entries; the willow and oak farming-patch objects (8487, 8467) were in the choppable set via the
@@ -68,7 +68,7 @@ drives the real client. What the old plugin got wrong, and what is fixed:
 - **Searching bird's nests** (`birds-nest.plugin.ts`): the nest is right-clicked in the inventory and "Search" chosen;
   the egg of its colour, a seed or a ring comes out and the nest is left empty in its slot. Nests, eggs, seeds and
   rings are defined in `data/config` (`items/skills/woodcutting.json`, `items/skills/farming.json`,
-  `items/equipment/rings.json`); seed and ring odds are calibrated to the 2006 tables' shape, not sourced exactly.
+  `items/equipment/rings.json`); seed and ring odds are the OSRS wiki's (the seeds' of 2005-2019).
 - **The Varrock sawmill** (`src/plugins/npcs/varrock/sawmill-operator.plugin.ts`): the operator (cache NPC 4250,
   defined in `data/config/npcs/varrock.json`, spawned at the lumber yard) cuts wood, oak, teak and mahogany planks
   for 100, 250, 500 and 1500 coins each, through the "Buy-plank" dialogue, as many as asked, held and affordable.

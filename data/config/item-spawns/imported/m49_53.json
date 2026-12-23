@@ -1,0 +1,101 @@
+[
+    {
+        "item": "rs:chocolate_bar",
+        "spawn_x": 3143,
+        "spawn_y": 3452,
+        "respawn": 100
+    },
+    {
+        "item": "rs:doogle_leaves",
+        "spawn_x": 3151,
+        "spawn_y": 3399,
+        "respawn": 100
+    },
+    {
+        "item": "rs:doogle_leaves",
+        "spawn_x": 3152,
+        "spawn_y": 3399,
+        "respawn": 100
+    },
+    {
+        "item": "rs:doogle_leaves",
+        "spawn_x": 3152,
+        "spawn_y": 3401,
+        "respawn": 100
+    },
+    {
+        "item": "rs:doogle_leaves",
+        "spawn_x": 3156,
+        "spawn_y": 3401,
+        "respawn": 100
+    },
+    {
+        "item": "rs:doogle_leaves",
+        "spawn_x": 3157,
+        "spawn_y": 3400,
+        "respawn": 100
+    },
+    {
+        "item": "rs:cooking_apple",
+        "spawn_x": 3140,
+        "spawn_y": 3447,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bowl",
+        "spawn_x": 3140,
+        "spawn_y": 3452,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:cooking_apple",
+        "spawn_x": 3141,
+        "spawn_y": 3447,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:cake_tin",
+        "spawn_x": 3141,
+        "spawn_y": 3452,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:pie_dish",
+        "spawn_x": 3142,
+        "spawn_y": 3447,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:cooking_apple",
+        "spawn_x": 3140,
+        "spawn_y": 3447,
+        "spawn_level": 2,
+        "respawn": 100
+    },
+    {
+        "item": "rs:jug",
+        "spawn_x": 3141,
+        "spawn_y": 3447,
+        "spawn_level": 2,
+        "respawn": 100
+    },
+    {
+        "item": "rs:pot",
+        "spawn_x": 3144,
+        "spawn_y": 3449,
+        "spawn_level": 2,
+        "respawn": 100
+    },
+    {
+        "item": "rs:grapes",
+        "spawn_x": 3144,
+        "spawn_y": 3450,
+        "spawn_level": 2,
+        "respawn": 80
+    }
+]

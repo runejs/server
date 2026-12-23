@@ -1,0 +1,72 @@
+[
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2921,
+        "spawn_y": 9653,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2923,
+        "spawn_y": 9639,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:melzar_the_mad",
+        "spawn_x": 2929,
+        "spawn_y": 9649,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 2929,
+        "spawn_y": 9659,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 2930,
+        "spawn_y": 9648,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:751",
+        "spawn_x": 2932,
+        "spawn_y": 9642,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:zombie:751",
+        "spawn_x": 2933,
+        "spawn_y": 9640,
+        "movement_radius": 9,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2936,
+        "spawn_y": 9648,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lesser_demon:752",
+        "spawn_x": 2936,
+        "spawn_y": 9650,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spider",
+        "spawn_x": 2936,
+        "spawn_y": 9654,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    }
+]

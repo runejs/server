@@ -7,14 +7,15 @@ import { Scene } from './scene';
 
 /**
  * A banshee, cockatrice and basilisk at a player with and without what protects them (slayer.plugin.ts, after LC 377
- * skill_slayer (#148)). Without it the NPC stays off and gazes from up to 5 tiles: a share of the player's base
- * Hitpoints (99 here: banshee 10% = 9, cockatrice 12% = 11, basilisk 13% = 12), none under Protect from Melee, and a
+ * skill_slayer (#148)). Without it the NPC stays off and gazes from up to 5 tiles: the banshee hits 6 and the cockatrice
+ * 11 (the OSRS wiki), the basilisk 13% of base Hitpoints (50 here: 6), none under Protect from Melee, and a
  * share of their current levels drained whatever they pray (of 99: 20% leaves 80, 40% 60, 60% 40; 10% 90, 20% 80, 30%
  * 70). With it the NPC closes in and strikes as any other, at most 2 or 5, and drains nothing. The players don't fight
  * back, so the NPC alone decides where it stands.
  */
 const AT = { x: 3222, y: 3218 };
-const ALL_99 = { attack: 99, strength: 99, defence: 99, ranged: 99, magic: 99, prayer: 99, agility: 99, hitpoints: 99, slayer: 99 };
+// Base Hitpoints 50, so a fixed hit and a share of base Hitpoints differ
+const SKILLS = { attack: 99, strength: 99, defence: 99, ranged: 99, magic: 99, prayer: 99, agility: 99, hitpoints: 50, slayer: 99 };
 
 interface Case {
     name: string;
@@ -23,21 +24,25 @@ interface Case {
     item: { slot: 'head' | 'off_hand'; key: string };
     // Without the item: the hit, and Attack, Defence and Agility after one gaze
     hit: number;
+    // The gaze's sound, by Jagex's name
+    sound: number;
     after: { attack: number; defence: number; agility: number };
     maxHit: number;
 }
 const CASES: Case[] = [
     {
         name: 'a banshee',
+        sound: 284,
         key: 'rs:banshee',
         attack: 1523,
         item: { slot: 'head', key: 'rs:ear_muffs' },
-        hit: 9,
+        hit: 6,
         after: { attack: 80, defence: 90, agility: 99 },
         maxHit: 2,
     },
     {
         name: 'a cockatrice',
+        sound: 363,
         key: 'rs:cockatrice',
         attack: 1562,
         item: { slot: 'off_hand', key: 'rs:mirror_shield' },
@@ -47,10 +52,11 @@ const CASES: Case[] = [
     },
     {
         name: 'a basilisk',
+        sound: 288,
         key: 'rs:basilisk',
         attack: 1546,
         item: { slot: 'off_hand', key: 'rs:mirror_shield' },
-        hit: 12,
+        hit: 6,
         after: { attack: 40, defence: 70, agility: 70 },
         maxHit: 5,
     },
@@ -61,7 +67,7 @@ const fight = async (c: Case, options: { protectedBy: boolean; prayer?: boolean;
     const item = findItem(c.item.key)!.gameId;
     scene.placePlayer({
         at: AT,
-        skills: ALL_99,
+        skills: SKILLS,
         equipment: options.protectedBy ? { [c.item.slot]: { itemId: item, amount: 1 } } : {},
         settings: { autoRetaliateEnabled: false },
     });
@@ -110,8 +116,9 @@ describe.each(CASES)('$name', c => {
             expect(distances[0]).toBeGreaterThan(1);
         });
 
-        it("hits its share of the player's base Hitpoints, and drains their current levels", () => {
+        it('hits for its own damage with its own sound, and drains their current levels', () => {
             expect(seen.filter(o => o.type === 'self.hit').map(o => Number(o.damage))).toEqual([c.hit]);
+            expect(seen.some(o => /PlaySound/.test(o.type) && Number(o.soundId) === c.sound)).toBe(true);
             const levels = seen.find(o => o.type === 'levels')!;
             expect({ attack: levels.attack, defence: levels.defence, agility: levels.agility }).toEqual(c.after);
         });
@@ -148,5 +155,41 @@ describe('a basilisk at a player without a mirror shield, praying against melee'
     it('hits nothing, and drains as ever', () => {
         expect(seen.filter(o => o.type === 'self.hit').map(o => Number(o.damage))).toEqual([0]);
         expect(seen.find(o => o.type === 'levels')!.attack).toBe(40);
+    });
+});
+
+/**
+ * A cockatrice turns on a player who sets out to attack it without a mirror shield before they have reached it (the OSRS
+ * wiki: from within 10 tiles); one with the shield walks up to it unmolested.
+ */
+describe.each([
+    ['without a mirror shield', false],
+    ['with one', true],
+])('walking up to attack a cockatrice %s', (_name, shield) => {
+    let scene: Scene;
+    let turned: string | null;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 283 });
+        scene.placePlayer({
+            at: AT,
+            skills: SKILLS,
+            equipment: shield ? { off_hand: { itemId: findItem('rs:mirror_shield')!.gameId, amount: 1 } } : {},
+        });
+        // North of the player, where the client's view reaches farthest
+        await scene.spawnNpc('rs:cockatrice', { x: AT.x, y: AT.y + 6 }, 'SOUTH', { respawn: false });
+        const { player, time } = await scene.begin();
+        const target = (await player.look(10)).entities.find(entity => entity.type === 'npc' && entity.name === 'Cockatrice')!;
+        await player.click(target.ref, 'Attack');
+        await time.advance(2);
+        turned = scene.truth().npcs.find(n => n.key === 'rs:cockatrice')!.target;
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it(shield ? 'does not trouble it' : 'has it turn on them', () => {
+        expect(turned).toBe(shield ? null : scene.username);
     });
 });

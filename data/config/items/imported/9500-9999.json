@@ -513,6 +513,14 @@
         }
     },
     "rs:fruit_batta:9527": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 11
+                }
+            }
+        },
         "cache": {
             "name": "Fruit batta",
             "members": true,
@@ -541,6 +549,14 @@
         }
     },
     "rs:toad_batta:9529": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 11
+                }
+            }
+        },
         "cache": {
             "name": "Toad batta",
             "members": true,
@@ -563,6 +579,14 @@
         }
     },
     "rs:worm_batta:9531": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 11
+                }
+            }
+        },
         "cache": {
             "name": "Worm batta",
             "members": true,
@@ -585,6 +609,14 @@
         }
     },
     "rs:vegetable_batta:9533": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 10
+                }
+            }
+        },
         "cache": {
             "name": "Vegetable batta",
             "members": true,
@@ -617,6 +649,14 @@
         }
     },
     "rs:cheese_plus_tom_batta:9535": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 11
+                }
+            }
+        },
         "cache": {
             "name": "Cheese+tom batta",
             "members": true,
@@ -655,6 +695,14 @@
         }
     },
     "rs:toad_crunchies:9538": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 8
+                }
+            }
+        },
         "cache": {
             "name": "Toad crunchies",
             "members": true,
@@ -675,6 +723,14 @@
         }
     },
     "rs:spicy_crunchies:9540": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 7
+                }
+            }
+        },
         "cache": {
             "name": "Spicy crunchies",
             "inventory_options": [
@@ -694,6 +750,14 @@
         }
     },
     "rs:worm_crunchies:9542": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 8
+                }
+            }
+        },
         "cache": {
             "name": "Worm crunchies",
             "members": true,
@@ -714,6 +778,14 @@
         }
     },
     "rs:chocchip_crunchies:9544": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 7
+                }
+            }
+        },
         "cache": {
             "name": "Chocchip crunchies",
             "members": true,
@@ -765,6 +837,14 @@
         }
     },
     "rs:worm_hole:9547": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 12
+                }
+            }
+        },
         "cache": {
             "name": "Worm hole",
             "members": true,
@@ -786,6 +866,14 @@
         }
     },
     "rs:veg_ball:9549": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 12
+                }
+            }
+        },
         "cache": {
             "name": "Veg ball",
             "members": true,
@@ -817,6 +905,14 @@
         }
     },
     "rs:tangled_toad_s_legs:9551": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 15
+                }
+            }
+        },
         "cache": {
             "name": "Tangled toad's legs",
             "members": true,
@@ -838,6 +934,14 @@
         }
     },
     "rs:chocolate_bomb:9553": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 15
+                }
+            }
+        },
         "cache": {
             "name": "Chocolate bomb",
             "members": true,
@@ -921,6 +1025,7 @@
         }
     },
     "rs:half_made_bowl": {
+        "tradable": false,
         "cache": {
             "name": "Half made bowl",
             "value": 2,
@@ -935,6 +1040,7 @@
         }
     },
     "rs:half_made_bowl:9559": {
+        "tradable": false,
         "cache": {
             "name": "Half made bowl",
             "value": 2,
@@ -949,6 +1055,7 @@
         }
     },
     "rs:unfinished_bowl:9560": {
+        "tradable": false,
         "cache": {
             "name": "Unfinished bowl",
             "value": 2,
@@ -963,6 +1070,7 @@
         }
     },
     "rs:half_made_bowl:9561": {
+        "tradable": false,
         "cache": {
             "name": "Half made bowl",
             "value": 2,
@@ -977,6 +1085,7 @@
         }
     },
     "rs:unfinished_bowl:9562": {
+        "tradable": false,
         "cache": {
             "name": "Unfinished bowl",
             "value": 2,
@@ -991,6 +1100,7 @@
         }
     },
     "rs:half_made_bowl:9563": {
+        "tradable": false,
         "cache": {
             "name": "Half made bowl",
             "value": 2,
@@ -1005,6 +1115,7 @@
         }
     },
     "rs:unfinished_bowl:9564": {
+        "tradable": false,
         "cache": {
             "name": "Unfinished bowl",
             "value": 2,
@@ -1019,6 +1130,7 @@
         }
     },
     "rs:mixed_blizzard": {
+        "tradable": false,
         "cache": {
             "name": "Mixed blizzard",
             "value": 2,
@@ -1040,6 +1152,7 @@
         }
     },
     "rs:mixed_sgg": {
+        "tradable": false,
         "cache": {
             "name": "Mixed sgg",
             "value": 2,
@@ -1061,6 +1174,7 @@
         }
     },
     "rs:mixed_blast": {
+        "tradable": false,
         "cache": {
             "name": "Mixed blast",
             "value": 2,
@@ -1082,6 +1196,7 @@
         }
     },
     "rs:mixed_punch": {
+        "tradable": false,
         "cache": {
             "name": "Mixed punch",
             "value": 2,
@@ -1103,6 +1218,7 @@
         }
     },
     "rs:mixed_special": {
+        "tradable": false,
         "cache": {
             "name": "Mixed special",
             "value": 2,
@@ -1124,6 +1240,7 @@
         }
     },
     "rs:mixed_saturday": {
+        "tradable": false,
         "cache": {
             "name": "Mixed saturday",
             "value": 2,
@@ -1145,6 +1262,7 @@
         }
     },
     "rs:mixed_saturday:9572": {
+        "tradable": false,
         "cache": {
             "name": "Mixed saturday",
             "value": 2,
@@ -1166,6 +1284,7 @@
         }
     },
     "rs:mixed_saturday:9573": {
+        "tradable": false,
         "cache": {
             "name": "Mixed saturday",
             "value": 2,
@@ -1194,6 +1313,7 @@
         }
     },
     "rs:mixed_dragon": {
+        "tradable": false,
         "cache": {
             "name": "Mixed dragon",
             "value": 2,
@@ -1215,6 +1335,7 @@
         }
     },
     "rs:mixed_dragon:9575": {
+        "tradable": false,
         "cache": {
             "name": "Mixed dragon",
             "value": 2,
@@ -1243,6 +1364,7 @@
         }
     },
     "rs:mixed_dragon:9576": {
+        "tradable": false,
         "cache": {
             "name": "Mixed dragon",
             "value": 2,
@@ -1264,6 +1386,7 @@
         }
     },
     "rs:half_made_crunchy": {
+        "tradable": false,
         "cache": {
             "name": "Half made crunchy",
             "value": 2,
@@ -1285,6 +1408,7 @@
         }
     },
     "rs:unfinished_crunchy:9578": {
+        "tradable": false,
         "cache": {
             "name": "Unfinished crunchy",
             "value": 2,
@@ -1305,6 +1429,7 @@
         }
     },
     "rs:half_made_crunchy:9579": {
+        "tradable": false,
         "cache": {
             "name": "Half made crunchy",
             "value": 2,
@@ -1326,6 +1451,7 @@
         }
     },
     "rs:unfinished_crunchy:9580": {
+        "tradable": false,
         "cache": {
             "name": "Unfinished crunchy",
             "value": 2,
@@ -1345,6 +1471,7 @@
         }
     },
     "rs:half_made_crunchy:9581": {
+        "tradable": false,
         "cache": {
             "name": "Half made crunchy",
             "value": 2,
@@ -1366,6 +1493,7 @@
         }
     },
     "rs:unfinished_crunchy:9582": {
+        "tradable": false,
         "cache": {
             "name": "Unfinished crunchy",
             "value": 2,
@@ -1385,6 +1513,7 @@
         }
     },
     "rs:half_made_crunchy:9583": {
+        "tradable": false,
         "cache": {
             "name": "Half made crunchy",
             "value": 2,
@@ -1406,6 +1535,7 @@
         }
     },
     "rs:unfinished_crunchy:9584": {
+        "tradable": false,
         "cache": {
             "name": "Unfinished crunchy",
             "value": 2,
@@ -1425,6 +1555,7 @@
         }
     },
     "rs:dossier": {
+        "tradable": false,
         "cache": {
             "name": "Dossier",
             "inventory_options": [
@@ -1445,6 +1576,7 @@
         }
     },
     "rs:dossier:9590": {
+        "tradable": false,
         "cache": {
             "name": "Dossier",
             "model": {
@@ -1472,6 +1604,7 @@
         }
     },
     "rs:broken_cauldron": {
+        "tradable": false,
         "cache": {
             "name": "Broken cauldron",
             "model": {
@@ -1485,6 +1618,7 @@
         }
     },
     "rs:magic_glue": {
+        "tradable": false,
         "cache": {
             "name": "Magic glue",
             "value": 1,
@@ -1512,6 +1646,7 @@
         }
     },
     "rs:weird_gloop": {
+        "tradable": false,
         "cache": {
             "name": "Weird gloop",
             "value": 1,
@@ -1539,6 +1674,7 @@
         }
     },
     "rs:ground_mud_runes": {
+        "tradable": false,
         "cache": {
             "name": "Ground mud runes",
             "members": true,
@@ -1553,6 +1689,7 @@
         }
     },
     "rs:hazelmere_s_book": {
+        "tradable": false,
         "cache": {
             "name": "Hazelmere's book",
             "members": true,
@@ -1578,6 +1715,7 @@
         }
     },
     "rs:a_eyeglo_null": {
+        "tradable": false,
         "cache": {
             "name": "A eyeglo null",
             "value": 10,
@@ -1591,6 +1729,7 @@
         }
     },
     "rs:a_red_circle": {
+        "tradable": false,
         "cache": {
             "name": "A red circle",
             "stackable": true,
@@ -1604,6 +1743,7 @@
         }
     },
     "rs:a_red_triangle": {
+        "tradable": false,
         "cache": {
             "name": "A red triangle",
             "stackable": true,
@@ -1619,6 +1759,7 @@
         }
     },
     "rs:a_red_square": {
+        "tradable": false,
         "cache": {
             "name": "A red square",
             "stackable": true,
@@ -1634,6 +1775,7 @@
         }
     },
     "rs:a_red_pentagon": {
+        "tradable": false,
         "cache": {
             "name": "A red pentagon",
             "stackable": true,
@@ -1649,6 +1791,7 @@
         }
     },
     "rs:an_orange_circle": {
+        "tradable": false,
         "cache": {
             "name": "An orange circle",
             "stackable": true,
@@ -1676,6 +1819,7 @@
         }
     },
     "rs:an_orange_triangle": {
+        "tradable": false,
         "cache": {
             "name": "An orange triangle",
             "stackable": true,
@@ -1705,6 +1849,7 @@
         }
     },
     "rs:an_orange_square": {
+        "tradable": false,
         "cache": {
             "name": "An orange square",
             "stackable": true,
@@ -1734,6 +1879,7 @@
         }
     },
     "rs:orange_pentagon": {
+        "tradable": false,
         "cache": {
             "name": "Orange pentagon",
             "stackable": true,
@@ -1763,6 +1909,7 @@
         }
     },
     "rs:a_yellow_circle": {
+        "tradable": false,
         "cache": {
             "name": "A yellow circle",
             "stackable": true,
@@ -1790,6 +1937,7 @@
         }
     },
     "rs:a_yellow_triangle": {
+        "tradable": false,
         "cache": {
             "name": "A yellow triangle",
             "stackable": true,
@@ -1819,6 +1967,7 @@
         }
     },
     "rs:a_yellow_square": {
+        "tradable": false,
         "cache": {
             "name": "A yellow square",
             "stackable": true,
@@ -1848,6 +1997,7 @@
         }
     },
     "rs:a_yellow_pentagon": {
+        "tradable": false,
         "cache": {
             "name": "A yellow pentagon",
             "stackable": true,
@@ -1877,6 +2027,7 @@
         }
     },
     "rs:a_green_circle": {
+        "tradable": false,
         "cache": {
             "name": "A green circle",
             "stackable": true,
@@ -1904,6 +2055,7 @@
         }
     },
     "rs:a_green_triangle": {
+        "tradable": false,
         "cache": {
             "name": "A green triangle",
             "stackable": true,
@@ -1933,6 +2085,7 @@
         }
     },
     "rs:a_green_square": {
+        "tradable": false,
         "cache": {
             "name": "A green square",
             "stackable": true,
@@ -1962,6 +2115,7 @@
         }
     },
     "rs:a_green_pentagon": {
+        "tradable": false,
         "cache": {
             "name": "A green pentagon",
             "stackable": true,
@@ -1991,6 +2145,7 @@
         }
     },
     "rs:a_blue_circle": {
+        "tradable": false,
         "cache": {
             "name": "A blue circle",
             "stackable": true,
@@ -2018,6 +2173,7 @@
         }
     },
     "rs:a_blue_triangle": {
+        "tradable": false,
         "cache": {
             "name": "A blue triangle",
             "stackable": true,
@@ -2047,6 +2203,7 @@
         }
     },
     "rs:a_blue_square": {
+        "tradable": false,
         "cache": {
             "name": "A blue square",
             "stackable": true,
@@ -2076,6 +2233,7 @@
         }
     },
     "rs:a_blue_pentagon": {
+        "tradable": false,
         "cache": {
             "name": "A blue pentagon",
             "stackable": true,
@@ -2105,6 +2263,7 @@
         }
     },
     "rs:an_indigo_circle": {
+        "tradable": false,
         "cache": {
             "name": "An indigo circle",
             "stackable": true,
@@ -2132,6 +2291,7 @@
         }
     },
     "rs:an_indigo_triangle": {
+        "tradable": false,
         "cache": {
             "name": "An indigo triangle",
             "stackable": true,
@@ -2161,6 +2321,7 @@
         }
     },
     "rs:an_indigo_square": {
+        "tradable": false,
         "cache": {
             "name": "An indigo square",
             "stackable": true,
@@ -2190,6 +2351,7 @@
         }
     },
     "rs:an_indigo_pentagon": {
+        "tradable": false,
         "cache": {
             "name": "An indigo pentagon",
             "stackable": true,
@@ -2219,6 +2381,7 @@
         }
     },
     "rs:a_violet_circle": {
+        "tradable": false,
         "cache": {
             "name": "A violet circle",
             "stackable": true,
@@ -2246,6 +2409,7 @@
         }
     },
     "rs:a_violet_triangle": {
+        "tradable": false,
         "cache": {
             "name": "A violet triangle",
             "stackable": true,
@@ -2275,6 +2439,7 @@
         }
     },
     "rs:a_violet_square": {
+        "tradable": false,
         "cache": {
             "name": "A violet square",
             "stackable": true,
@@ -2304,6 +2469,7 @@
         }
     },
     "rs:a_violet_pentagon": {
+        "tradable": false,
         "cache": {
             "name": "A violet pentagon",
             "stackable": true,
@@ -2333,6 +2499,7 @@
         }
     },
     "rs:crystal_saw": {
+        "tradable": false,
         "cache": {
             "name": "Crystal saw",
             "value": 10,
@@ -2359,6 +2526,7 @@
         }
     },
     "rs:small_crystal_seed": {
+        "tradable": false,
         "cache": {
             "name": "Small crystal seed",
             "value": 10000,
@@ -2388,6 +2556,7 @@
         }
     },
     "rs:a_handwritten_book": {
+        "tradable": false,
         "cache": {
             "name": "A handwritten book",
             "value": 2,
@@ -2532,6 +2701,7 @@
         }
     },
     "rs:daeyalt_ore": {
+        "tradable": false,
         "cache": {
             "name": "Daeyalt ore",
             "value": 100,
@@ -2557,6 +2727,7 @@
         }
     },
     "rs:message:9633": {
+        "tradable": false,
         "cache": {
             "name": "Message",
             "members": true,
@@ -3086,6 +3257,7 @@
         }
     },
     "rs:castle_sketch_1": {
+        "tradable": false,
         "cache": {
             "name": "Castle sketch 1",
             "members": true,
@@ -3119,6 +3291,7 @@
         }
     },
     "rs:castle_sketch_2": {
+        "tradable": false,
         "cache": {
             "name": "Castle sketch 2",
             "members": true,
@@ -3152,6 +3325,7 @@
         }
     },
     "rs:castle_sketch_3": {
+        "tradable": false,
         "cache": {
             "name": "Castle sketch 3",
             "members": true,
@@ -3185,6 +3359,7 @@
         }
     },
     "rs:message:9649": {
+        "tradable": false,
         "cache": {
             "name": "Message",
             "members": true,
@@ -3206,6 +3381,7 @@
         }
     },
     "rs:blood_tithe_pouch": {
+        "tradable": false,
         "cache": {
             "name": "Blood tithe pouch",
             "members": true,
@@ -3219,6 +3395,7 @@
         }
     },
     "rs:large_ornate_key": {
+        "tradable": false,
         "cache": {
             "name": "Large ornate key",
             "value": 1,
@@ -3240,6 +3417,7 @@
         }
     },
     "rs:haemalchemy": {
+        "tradable": false,
         "cache": {
             "name": "Haemalchemy",
             "members": true,
@@ -3262,6 +3440,7 @@
         }
     },
     "rs:sealed_message": {
+        "tradable": false,
         "cache": {
             "name": "Sealed message",
             "members": true,
@@ -3283,6 +3462,7 @@
         }
     },
     "rs:door_key:9654": {
+        "tradable": false,
         "cache": {
             "name": "Door key",
             "value": 1,
@@ -3315,6 +3495,7 @@
         }
     },
     "rs:ladder_top": {
+        "tradable": false,
         "cache": {
             "name": "Ladder top",
             "members": true,
@@ -3335,6 +3516,7 @@
         }
     },
     "rs:tome_of_xp_3": {
+        "tradable": false,
         "cache": {
             "name": "Tome of xp (3)",
             "value": 1,
@@ -3381,6 +3563,7 @@
         }
     },
     "rs:tome_of_xp_2": {
+        "tradable": false,
         "cache": {
             "name": "Tome of xp (2)",
             "value": 1,
@@ -3427,6 +3610,7 @@
         }
     },
     "rs:tome_of_xp_1": {
+        "tradable": false,
         "cache": {
             "name": "Tome of xp (1)",
             "value": 1,
@@ -3474,6 +3658,7 @@
         }
     },
     "rs:bucket_of_water:9659": {
+        "tradable": false,
         "cache": {
             "name": "Bucket of water",
             "value": 1,
@@ -3513,6 +3698,7 @@
         }
     },
     "rs:bucket:9660": {
+        "tradable": false,
         "cache": {
             "name": "Bucket",
             "value": 1,
@@ -3570,6 +3756,7 @@
         }
     },
     "rs:shortcut_key": {
+        "tradable": false,
         "cache": {
             "name": "Shortcut key",
             "value": 1,
@@ -4111,6 +4298,7 @@
         }
     },
     "rs:sea_slug_glue": {
+        "tradable": false,
         "cache": {
             "name": "Sea slug glue",
             "members": true,
@@ -4125,6 +4313,7 @@
         }
     },
     "rs:commorb_v2": {
+        "tradable": false,
         "cache": {
             "name": "Commorb v2",
             "members": true,
@@ -4163,6 +4352,7 @@
         }
     },
     "rs:door_transcription": {
+        "tradable": false,
         "cache": {
             "name": "Door transcription",
             "members": true,
@@ -4190,6 +4380,7 @@
         }
     },
     "rs:dead_sea_slug": {
+        "tradable": false,
         "cache": {
             "name": "Dead sea slug",
             "value": 0,
@@ -4212,6 +4403,7 @@
         }
     },
     "rs:page_1": {
+        "tradable": false,
         "cache": {
             "name": "Page 1",
             "members": true,
@@ -4233,6 +4425,7 @@
         }
     },
     "rs:page_2": {
+        "tradable": false,
         "cache": {
             "name": "Page 2",
             "members": true,
@@ -4252,6 +4445,7 @@
         }
     },
     "rs:page_3": {
+        "tradable": false,
         "cache": {
             "name": "Page 3",
             "members": true,
@@ -4272,6 +4466,7 @@
         }
     },
     "rs:fragment_1": {
+        "tradable": false,
         "cache": {
             "name": "Fragment 1",
             "members": true,
@@ -4292,6 +4487,7 @@
         }
     },
     "rs:fragment_2": {
+        "tradable": false,
         "cache": {
             "name": "Fragment 2",
             "members": true,
@@ -4313,6 +4509,7 @@
         }
     },
     "rs:fragment_3": {
+        "tradable": false,
         "cache": {
             "name": "Fragment 3",
             "members": true,
@@ -4333,6 +4530,7 @@
         }
     },
     "rs:blank_water_rune": {
+        "tradable": false,
         "cache": {
             "name": "Blank water rune",
             "members": true,
@@ -4354,6 +4552,7 @@
         }
     },
     "rs:water_rune:9691": {
+        "tradable": false,
         "cache": {
             "name": "Water rune",
             "members": true,
@@ -4375,6 +4574,7 @@
         }
     },
     "rs:blank_air_rune": {
+        "tradable": false,
         "cache": {
             "name": "Blank air rune",
             "members": true,
@@ -4395,6 +4595,7 @@
         }
     },
     "rs:air_rune:9693": {
+        "tradable": false,
         "cache": {
             "name": "Air rune",
             "members": true,
@@ -4415,6 +4616,7 @@
         }
     },
     "rs:blank_earth_rune": {
+        "tradable": false,
         "cache": {
             "name": "Blank earth rune",
             "members": true,
@@ -4435,6 +4637,7 @@
         }
     },
     "rs:earth_rune:9695": {
+        "tradable": false,
         "cache": {
             "name": "Earth rune",
             "members": true,
@@ -4455,6 +4658,7 @@
         }
     },
     "rs:blank_mind_rune": {
+        "tradable": false,
         "cache": {
             "name": "Blank mind rune",
             "members": true,
@@ -4477,6 +4681,7 @@
         }
     },
     "rs:mind_rune:9697": {
+        "tradable": false,
         "cache": {
             "name": "Mind rune",
             "members": true,
@@ -4499,6 +4704,7 @@
         }
     },
     "rs:blank_fire_rune": {
+        "tradable": false,
         "cache": {
             "name": "Blank fire rune",
             "members": true,
@@ -4521,6 +4727,7 @@
         }
     },
     "rs:fire_rune:9699": {
+        "tradable": false,
         "cache": {
             "name": "Fire rune",
             "members": true,
@@ -4543,6 +4750,7 @@
         }
     },
     "rs:qc_dummy": {
+        "tradable": false,
         "cache": {
             "name": "Qc dummy",
             "model": {
@@ -4556,6 +4764,7 @@
         }
     },
     "rs:stick:9702": {
+        "tradable": false,
         "cache": {
             "name": "Stick",
             "inventory_options": [
@@ -4670,7 +4879,9 @@
                         "shoot": 426
                     },
                     "block": 424
-                }
+                },
+                "ammunition": "training_arrows",
+                "attack_range": 7
             }
         },
         "metadata": {
@@ -4741,7 +4952,7 @@
         "groups": [
             "equipment",
             "quiver",
-            "arrows"
+            "training_arrows"
         ],
         "equipment_data": {
             "equipment_slot": "quiver",
@@ -4968,6 +5179,7 @@
         }
     },
     "rs:slashed_book": {
+        "tradable": false,
         "cache": {
             "name": "Slashed book",
             "value": 10,
@@ -5013,6 +5225,7 @@
         }
     },
     "rs:rock:9716": {
+        "tradable": false,
         "cache": {
             "name": "Rock",
             "members": true,
@@ -5022,6 +5235,7 @@
         }
     },
     "rs:beaten_book": {
+        "tradable": false,
         "cache": {
             "name": "Beaten book",
             "members": true,
@@ -5058,6 +5272,7 @@
         }
     },
     "rs:crane_schematic": {
+        "tradable": false,
         "cache": {
             "name": "Crane schematic",
             "members": true,
@@ -5080,6 +5295,7 @@
         }
     },
     "rs:lever_schematic": {
+        "tradable": false,
         "cache": {
             "name": "Lever schematic",
             "members": true,
@@ -5102,6 +5318,7 @@
         }
     },
     "rs:crane_claw": {
+        "tradable": false,
         "cache": {
             "name": "Crane claw",
             "members": true,
@@ -5122,6 +5339,7 @@
         }
     },
     "rs:scroll:9721": {
+        "tradable": false,
         "cache": {
             "name": "Scroll",
             "members": true,
@@ -5143,6 +5361,7 @@
         }
     },
     "rs:key:9722": {
+        "tradable": false,
         "cache": {
             "name": "Key",
             "members": true,
@@ -5157,6 +5376,7 @@
         }
     },
     "rs:pipe": {
+        "tradable": false,
         "cache": {
             "name": "Pipe",
             "members": true,
@@ -5185,6 +5405,7 @@
         }
     },
     "rs:large_cog": {
+        "tradable": false,
         "cache": {
             "name": "Large cog",
             "members": true,
@@ -5199,6 +5420,7 @@
         }
     },
     "rs:medium_cog": {
+        "tradable": false,
         "cache": {
             "name": "Medium cog",
             "members": true,
@@ -5211,6 +5433,7 @@
         }
     },
     "rs:small_cog": {
+        "tradable": false,
         "cache": {
             "name": "Small cog",
             "members": true,
@@ -5223,6 +5446,7 @@
         }
     },
     "rs:primed_bar": {
+        "tradable": false,
         "cache": {
             "name": "Primed bar",
             "members": true,
@@ -5243,6 +5467,7 @@
         }
     },
     "rs:primed_mind_bar": {
+        "tradable": false,
         "cache": {
             "name": "Primed mind bar",
             "members": true,
@@ -5669,6 +5894,7 @@
         }
     },
     "rs:bobble_hat:9815": {
+        "tradable": false,
         "cache": {
             "name": "Bobble hat",
             "model": {
@@ -5704,6 +5930,7 @@
         }
     },
     "rs:bobble_scarf:9816": {
+        "tradable": false,
         "cache": {
             "name": "Bobble scarf",
             "model": {
@@ -5731,6 +5958,7 @@
         }
     },
     "rs:oak_cape_rack": {
+        "tradable": false,
         "cache": {
             "name": "Oak cape rack",
             "model": {
@@ -5748,6 +5976,7 @@
         }
     },
     "rs:teak_cape_rack": {
+        "tradable": false,
         "cache": {
             "name": "Teak cape rack",
             "model": {
@@ -5765,6 +5994,7 @@
         }
     },
     "rs:m_gany_cape_rack": {
+        "tradable": false,
         "cache": {
             "name": "M'gany cape rack",
             "model": {
@@ -5782,6 +6012,7 @@
         }
     },
     "rs:gilded_cape_rack": {
+        "tradable": false,
         "cache": {
             "name": "Gilded cape rack",
             "model": {
@@ -5799,6 +6030,7 @@
         }
     },
     "rs:marble_cape_rack": {
+        "tradable": false,
         "cache": {
             "name": "Marble cape rack",
             "model": {
@@ -5816,6 +6048,7 @@
         }
     },
     "rs:magical_cape_rack": {
+        "tradable": false,
         "cache": {
             "name": "Magical cape rack",
             "model": {
@@ -5831,6 +6064,7 @@
         }
     },
     "rs:oak_costume_box": {
+        "tradable": false,
         "cache": {
             "name": "Oak costume box",
             "model": {
@@ -5848,6 +6082,7 @@
         }
     },
     "rs:teak_costume_box": {
+        "tradable": false,
         "cache": {
             "name": "Teak costume box",
             "model": {
@@ -5865,6 +6100,7 @@
         }
     },
     "rs:mahogany_cos_box": {
+        "tradable": false,
         "cache": {
             "name": "Mahogany cos. box",
             "model": {
@@ -5882,6 +6118,7 @@
         }
     },
     "rs:oak_armour_case": {
+        "tradable": false,
         "cache": {
             "name": "Oak armour case",
             "model": {
@@ -5899,6 +6136,7 @@
         }
     },
     "rs:teak_armour_case": {
+        "tradable": false,
         "cache": {
             "name": "Teak armour case",
             "model": {
@@ -5916,6 +6154,7 @@
         }
     },
     "rs:m_gany_arm_r_case": {
+        "tradable": false,
         "cache": {
             "name": "M'gany arm'r case",
             "model": {
@@ -5933,6 +6172,7 @@
         }
     },
     "rs:oak_wardrobe:9829": {
+        "tradable": false,
         "cache": {
             "name": "Oak wardrobe",
             "model": {
@@ -5949,6 +6189,7 @@
         }
     },
     "rs:carved_oak_drobe": {
+        "tradable": false,
         "cache": {
             "name": "Carved oak 'drobe",
             "model": {
@@ -5965,6 +6206,7 @@
         }
     },
     "rs:teak_wardrobe:9831": {
+        "tradable": false,
         "cache": {
             "name": "Teak wardrobe",
             "model": {
@@ -5981,6 +6223,7 @@
         }
     },
     "rs:carved_teak_drobe": {
+        "tradable": false,
         "cache": {
             "name": "Carved teak 'drobe",
             "model": {
@@ -5997,6 +6240,7 @@
         }
     },
     "rs:mahogany_drobe:9833": {
+        "tradable": false,
         "cache": {
             "name": "Mahogany 'drobe",
             "model": {
@@ -6013,6 +6257,7 @@
         }
     },
     "rs:gilded_wardrobe:9834": {
+        "tradable": false,
         "cache": {
             "name": "Gilded wardrobe",
             "model": {
@@ -6030,6 +6275,7 @@
         }
     },
     "rs:marble_wardrobe": {
+        "tradable": false,
         "cache": {
             "name": "Marble wardrobe",
             "model": {
@@ -6046,6 +6292,7 @@
         }
     },
     "rs:oak_toy_box": {
+        "tradable": false,
         "cache": {
             "name": "Oak toy box",
             "model": {
@@ -6063,6 +6310,7 @@
         }
     },
     "rs:teak_toy_box": {
+        "tradable": false,
         "cache": {
             "name": "Teak toy box",
             "model": {
@@ -6080,6 +6328,7 @@
         }
     },
     "rs:mahogany_toy_box": {
+        "tradable": false,
         "cache": {
             "name": "Mahogany toy box",
             "model": {
@@ -6097,6 +6346,7 @@
         }
     },
     "rs:oak_treasure_chest": {
+        "tradable": false,
         "cache": {
             "name": "Oak treasure chest",
             "model": {
@@ -6113,6 +6363,7 @@
         }
     },
     "rs:teak_treas_chest": {
+        "tradable": false,
         "cache": {
             "name": "Teak treas' chest",
             "model": {
@@ -6129,6 +6380,7 @@
         }
     },
     "rs:m_gany_tres_chest": {
+        "tradable": false,
         "cache": {
             "name": "M'gany tres' chest",
             "model": {
@@ -6145,6 +6397,7 @@
         }
     },
     "rs:costume_room": {
+        "tradable": false,
         "cache": {
             "name": "Costume room",
             "value": 50000,
@@ -6788,6 +7041,7 @@
         }
     },
     "rs:goutweedy_lump": {
+        "tradable": false,
         "cache": {
             "name": "Goutweedy lump",
             "value": 5,
@@ -6810,6 +7064,7 @@
         }
     },
     "rs:hardy_gout_tubers": {
+        "tradable": false,
         "cache": {
             "name": "Hardy gout tubers",
             "value": 5,
@@ -6833,6 +7088,7 @@
         }
     },
     "rs:farming_manual": {
+        "tradable": false,
         "cache": {
             "name": "Farming manual",
             "value": 20,
@@ -6855,6 +7111,7 @@
         }
     },
     "rs:sailing_book": {
+        "tradable": false,
         "cache": {
             "name": "Sailing book",
             "model": {
@@ -6893,6 +7150,7 @@
         }
     },
     "rs:ghost_buster_500": {
+        "tradable": false,
         "cache": {
             "name": "Ghost buster 500",
             "value": 1,
@@ -6927,6 +7185,7 @@
         }
     },
     "rs:ghost_buster_500:9907": {
+        "tradable": false,
         "cache": {
             "name": "Ghost buster 500",
             "value": 1,
@@ -6971,6 +7230,7 @@
         }
     },
     "rs:ghost_buster_500:9908": {
+        "tradable": false,
         "cache": {
             "name": "Ghost buster 500",
             "value": 1,
@@ -7015,6 +7275,7 @@
         }
     },
     "rs:ghost_buster_500:9909": {
+        "tradable": false,
         "cache": {
             "name": "Ghost buster 500",
             "value": 1,
@@ -7059,6 +7320,7 @@
         }
     },
     "rs:ghost_buster_500:9910": {
+        "tradable": false,
         "cache": {
             "name": "Ghost buster 500",
             "value": 1,
@@ -7103,6 +7365,7 @@
         }
     },
     "rs:ghost_buster_500:9911": {
+        "tradable": false,
         "cache": {
             "name": "Ghost buster 500",
             "value": 1,
@@ -7147,6 +7410,7 @@
         }
     },
     "rs:ghost_buster_500:9912": {
+        "tradable": false,
         "cache": {
             "name": "Ghost buster 500",
             "value": 1,
@@ -7181,6 +7445,7 @@
         }
     },
     "rs:white_destabiliser": {
+        "tradable": false,
         "cache": {
             "name": "White destabiliser",
             "value": 1,
@@ -7218,6 +7483,7 @@
         }
     },
     "rs:red_destabiliser": {
+        "tradable": false,
         "cache": {
             "name": "Red destabiliser",
             "value": 1,
@@ -7265,6 +7531,7 @@
         }
     },
     "rs:blue_destabiliser": {
+        "tradable": false,
         "cache": {
             "name": "Blue destabiliser",
             "value": 1,
@@ -7312,6 +7579,7 @@
         }
     },
     "rs:green_destabiliser": {
+        "tradable": false,
         "cache": {
             "name": "Green destabiliser",
             "value": 1,
@@ -7359,6 +7627,7 @@
         }
     },
     "rs:yellow_destabiliser": {
+        "tradable": false,
         "cache": {
             "name": "Yellow destabiliser",
             "value": 1,
@@ -7406,6 +7675,7 @@
         }
     },
     "rs:black_destabiliser": {
+        "tradable": false,
         "cache": {
             "name": "Black destabiliser",
             "value": 1,
@@ -7453,6 +7723,7 @@
         }
     },
     "rs:evil_root": {
+        "tradable": false,
         "cache": {
             "name": "Evil root",
             "value": 1,

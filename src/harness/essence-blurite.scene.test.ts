@@ -10,11 +10,11 @@ const id = (key: string) => findItem(key)!.gameId;
 const ESSENCE_ROCK = 2491;
 const PORTAL = 2492;
 const BLURITE_ROCK = 2110;
-const EMPTY_ROCK = 452;
+const EMPTY_ROCK = 10587;
 
 /**
  * The essence mine for Rune Mysteries: Aubury teleports the player in, the Rune Essence rock yields an unbound rune
- * stone every swing and never runs out (pure essence from level 30), and a portal takes the player back to Aubury.
+ * stone every roll and never runs out (pure essence from level 30), and a portal takes the player back to Aubury.
  */
 describe('the essence mine', () => {
     const AT = { x: 3253, y: 3401 };
@@ -25,7 +25,8 @@ describe('the essence mine', () => {
     const inMine = () => self().position.x >= 2880 && self().position.x < 2944 && self().position.y >= 4800 && self().position.y < 4864;
     const held = (key: string) => self().inventory.items.filter(item => item?.itemId === id(key)).length;
     const nearest = async (objectId: number) =>
-        (await player.look(15)).entities
+        // Wide enough from any of the mine's landing spots: the middle ones lie 17 tiles and more from the rocks
+        (await player.look(45)).entities
             .filter(entity => entity.type === 'object' && entity.id === objectId)
             .sort(
                 (a, b) =>
@@ -61,18 +62,20 @@ describe('the essence mine', () => {
         await time.advance(2);
         const rock = (await nearest(ESSENCE_ROCK))!;
         await player.click(rock.ref, 'Mine');
-        for (let tick = 0; tick < 20 && held('rs:rune_essence') < 3; tick++) {
+        // A bronze pickaxe rolls every eight ticks, and every roll on the essence yields
+        for (let tick = 0; tick < 40 && held('rs:rune_essence') < 3; tick++) {
             await time.advance(1);
         }
         expect(held('rs:rune_essence')).toBeGreaterThanOrEqual(3);
-        expect((await player.look()).chat.map(line => line.text)).toContain('You manage to mine an unbound rune stone.');
+        // Lost City sends no line per essence (its "You manage to mine an unbound rune stone." is commented out)
+        expect((await player.look()).chat.map(line => line.text)).not.toContain('You manage to mine an unbound rune stone.');
         expect(await nearest(ESSENCE_ROCK)).toBeDefined();
         expect(self().skills.get(Skill.MINING).exp).toBe(5 * held('rs:rune_essence'));
     });
 
     it('yields pure essence from level 30', async () => {
         self().skills.setLevel(Skill.MINING, 30);
-        for (let tick = 0; tick < 12 && held('rs:pure_essence') === 0; tick++) {
+        for (let tick = 0; tick < 20 && held('rs:pure_essence') === 0; tick++) {
             await time.advance(1);
         }
         expect(held('rs:pure_essence')).toBeGreaterThan(0);
@@ -128,7 +131,7 @@ describe('a blurite rock', () => {
     it('yields blurite ore from level 10, and empties', async () => {
         self().skills.setLevel(Skill.MINING, 10);
         await player.click(rock, 'Mine');
-        for (let tick = 0; tick < 60 && ore() === 0; tick++) {
+        for (let tick = 0; tick < 120 && ore() === 0; tick++) {
             await time.advance(1);
         }
         await time.advance(1);

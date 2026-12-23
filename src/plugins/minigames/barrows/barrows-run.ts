@@ -52,6 +52,8 @@ export interface BarrowsData {
         ladders: { loc: number; room: number; bit: number; landing: Tile }[];
         connections: { name: string; bit: number; rooms: [number, number] }[];
         doorLocs: { first: number; last: number; secondFirst: number; secondLast: number };
+        /** The leaves a door swings to as the player goes through: the right leaves' and the left leaves'. */
+        openLeaves: { right: number; left: number };
         chest: { loc: number; bit: number };
         hiddenBrotherSpawn: Tile;
     };
@@ -69,7 +71,6 @@ export interface BarrowsData {
         table: ChestEntry[];
         jingle: string;
     };
-    collapse: { everyTicks: number; minDamage: number; maxDamage: number };
 }
 
 export const loadBarrowsData = (): BarrowsData => JSON.parse(readFileSync(dataPath('config', 'barrows.json'), 'utf8'));
@@ -192,6 +193,23 @@ export const killsVarp = (data: BarrowsData, run: BarrowsRun): number => {
 /** The prayer points the crypts and tunnels drain each time, by the brothers killed. */
 export const prayerDrain = (data: BarrowsData, run: BarrowsRun): number =>
     data.prayerDrain.base + data.prayerDrain.perBrother * run.killed.length;
+
+/** What a tunnel door lets out as it opens: a brother, a monster, or (most often) nothing. */
+export const rollDoorSpawn = (data: BarrowsData, random: Random): 'brother' | { npc: string } | null => {
+    const { outOf, brother, npcs } = data.doorSpawns;
+    let roll = Math.floor(random() * outOf);
+    if (roll < brother) {
+        return 'brother';
+    }
+    roll -= brother;
+    for (const { npc, weight } of npcs) {
+        if (roll < weight) {
+            return { npc };
+        }
+        roll -= weight;
+    }
+    return null;
+};
 
 export interface Reward {
     item: string;

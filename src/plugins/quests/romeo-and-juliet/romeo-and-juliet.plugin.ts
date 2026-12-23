@@ -1,26 +1,16 @@
-import type { QuestVarps } from '@engine/config/quest-config';
-import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
-import { dialogue } from '@engine/world/actor/dialogue';
+import type { QuestVarps } from '@engine/config/quest-config';
 import { Quest } from '@engine/world/actor/player/quest';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
 import { talkToApothecary } from './apothecary';
+import { drinkCadavaPotion, lookAtCadavaPotion } from './cadava-potion';
 import { talkToFatherLawrence } from './father-lawrence';
 import { ROMEO_AND_JULIET_JOURNAL } from './journal';
 import { talkToJuliet } from './juliet';
 import { talkToDraul, talkToPhillipa } from './juliets-house';
-import { talkToRomeo } from './romeo';
-import { CADAVA_POTION, QUEST_ID, Stage } from './stages';
-
-/** 2009scape's CadavaPotionListener: the potion is for Juliet, not for drinking. */
-const drinkCadavaPotion: itemInteractionActionHandler = ({ player }) => {
-    dialogue([player], [item => [CADAVA_POTION, `You dare not drink.`]]);
-};
-
-const lookAtCadavaPotion: itemInteractionActionHandler = ({ player }) => {
-    dialogue([player], [item => [CADAVA_POTION, `This looks very colourful.`]]);
-};
+import { messageOnRomeo, talkToRomeo } from './romeo';
+import { CADAVA_POTION, JULIETS, MESSAGE, QUEST_ID, Stage } from './stages';
 
 /**
  * The 2006 world's Juliet is 3323, shown as Juliet (637) or not at all by varbit 1838 (0 and 2 show her, 1 hides
@@ -44,18 +34,19 @@ export default {
                 questCompleteWidget: {
                     rewardText: [],
                     itemId: gameId(CADAVA_POTION),
-                    modelZoom: 250,
+                    modelZoom: 200,
                 },
             },
         }),
     ],
     hooks: [
         ...classicTalkHooks('rs:romeo', QUEST_ID, talkToRomeo),
-        ...classicTalkHooks('rs:juliet', QUEST_ID, talkToJuliet),
+        ...classicTalkHooks(JULIETS, QUEST_ID, talkToJuliet),
         ...classicTalkHooks('rs:father_lawrence', QUEST_ID, talkToFatherLawrence),
         ...classicTalkHooks('rs:apothecary', QUEST_ID, talkToApothecary),
         ...classicTalkHooks('rs:draul_leptoc', QUEST_ID, talkToDraul),
         ...classicTalkHooks('rs:phillipa', QUEST_ID, talkToPhillipa),
+        { type: 'item_on_npc', npcs: 'rs:romeo', itemIds: gameId(MESSAGE), walkTo: true, handler: messageOnRomeo },
         {
             type: 'item_interaction',
             widgets: widgets.inventory,

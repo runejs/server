@@ -39,7 +39,7 @@
     },
     "rs:amulet_mould": {
         "extends": "rs:mould_base",
-        "examine": "Used to make gold amulets.",
+        "examine": "Used to make gold amulets",
         "cache": {
             "name": "Amulet mould",
             "value": 5,
@@ -56,7 +56,7 @@
     },
     "rs:holy_mould": {
         "extends": "rs:mould_base",
-        "examine": "Used to make holy symbols of Saradomin.",
+        "examine": "Used to make Holy Symbols of Saradomin.",
         "cache": {
             "name": "Holy mould",
             "value": 5,

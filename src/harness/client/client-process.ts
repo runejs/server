@@ -1,6 +1,6 @@
 import { type ChildProcess, spawn } from 'child_process';
 import { readdirSync } from 'fs';
-import { createConnection, type Socket } from 'net';
+import { type Socket, createConnection } from 'net';
 import { join, resolve } from 'path';
 import { createInterface } from 'readline';
 import { dieWithParent } from '../server/harness-world';
@@ -49,6 +49,9 @@ export interface ClientProcessOptions {
     soundbank?: string;
 }
 
+/** How long a client that records its music gets to close the file. */
+const RECORDING_GRACE_MS = 2000;
+
 export class ClientProtocolError extends Error {}
 
 /**
@@ -59,10 +62,13 @@ export class ClientProtocolError extends Error {}
 export class ClientProcess {
     private readonly pending: Array<{ resolve: (value: any) => void; reject: (error: Error) => void }> = [];
     private closed = false;
+    private lost = false;
 
     private constructor(
         private readonly child: ChildProcess,
         private readonly socket: Socket,
+        /** Whether it has a file to finish as it quits. */
+        private readonly finishes: boolean,
     ) {
         createInterface({ input: socket }).on('line', line => this.receive(line));
         socket.on('close', () => this.failPending(new Error('The client connection closed.')));
@@ -76,6 +82,10 @@ export class ClientProcess {
         const child = spawn(
             'java',
             [
+                // Quick code only: Java's optimising compiler takes five seconds of processor time for each client, and most are
+                // gone before it pays. A long scene is no slower without it
+                '-XX:TieredStopAtLevel=1',
+                '-XX:+UseSerialGC',
                 '-Djava.awt.headless=true',
                 `-Drunejs.client.config=${options.configPath}`,
                 // The music recorder opens the software synthesizer as a stream, through an interface Java keeps private
@@ -117,14 +127,14 @@ export class ClientProcess {
             socket.once('error', reject);
         });
 
-        return new ClientProcess(child, socket);
+        return new ClientProcess(child, socket, options.musicRecording !== undefined);
     }
 
     /**
      * Sends one operation and resolves with its answer. Rejects if the client answered with an error.
      */
     public call<T = any>(op: string, params: Record<string, unknown> = {}): Promise<T> {
-        if (this.closed) {
+        if (this.closed || this.lost) {
             return Promise.reject(new Error('The client process has exited.'));
         }
 
@@ -134,7 +144,24 @@ export class ClientProcess {
         });
     }
 
+    /**
+     * Ends the client's part in the game as real ones end: `killed`, its process gone and its socket cut by the
+     * system; or `frozen`, the process stopped with its connection open and nothing more said, as when a network cable
+     * is pulled. It answers no call after either.
+     */
+    public lose(how: 'killed' | 'frozen'): void {
+        this.child.kill(how === 'killed' ? 'SIGKILL' : 'SIGSTOP');
+        this.lost = true;
+        this.failPending(new Error(`The client was ${how}.`));
+    }
+
     public async close(): Promise<void> {
+        if (this.lost) {
+            // It cannot quit: a frozen process takes no signal but this one
+            this.child.kill('SIGKILL');
+            this.closed = true;
+            return;
+        }
         if (this.closed) {
             return;
         }
@@ -150,9 +177,9 @@ export class ClientProcess {
                 resolve();
                 return;
             }
-            const timer = setTimeout(() => {
-                this.child.kill('SIGKILL');
-            }, 2000);
+            // It has answered and has nothing left to do, but lingers for seconds closing its threads. Only one that
+            // records its music has a file to finish
+            const timer = setTimeout(() => this.child.kill('SIGKILL'), this.finishes ? RECORDING_GRACE_MS : 0);
             this.child.once('exit', () => {
                 clearTimeout(timer);
                 resolve();

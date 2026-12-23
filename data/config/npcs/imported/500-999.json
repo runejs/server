@@ -57,7 +57,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 260,
             "defend": 261,
@@ -197,7 +199,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 299,
             "defend": 300,
@@ -265,7 +269,9 @@
             "attack": 4,
             "strength": 5
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 299,
             "defend": 300,
@@ -348,7 +354,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 299,
             "defend": 300,
@@ -488,7 +496,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 123,
             "defend": 124,
@@ -2004,7 +2014,8 @@
             "stab": 14,
             "slash": 18,
             "crush": 15,
-            "magic": -4
+            "magic": -4,
+            "ranged": 15
         },
         "animations": {
             "attack": 428,
@@ -2613,6 +2624,7 @@
         "drop_source": "OSRS wiki \"Weaponsmaster\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:straven": {
+        "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
         "cache": {
             "name": "Straven",
             "models": [215, 246, 292, 151, 176, 254, 181, 322],
@@ -2837,7 +2849,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 123,
             "defend": 124,
@@ -3068,7 +3082,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 64,
             "defend": 65,
@@ -3085,10 +3101,17 @@
                 "attack": 397,
                 "defend": 399,
                 "death": 398
-            }
+            },
+            "experience_share": 0.25
         },
-        "drop_table": [],
-        "drop_source": "OSRS wiki \"Chronozon\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 170; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Vile ashes, Looting bag; left out, no item id on the wiki to match by: Crest part (Johnathon)"
+        "drop_table": [
+            {
+                "itemKey": "rs:ashes",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Chronozon\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 170; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; left out, no item id on the wiki to match by: Crest part (Johnathon); plain ashes, which its Vile ashes replaced on 16 June 2021"
     },
     "rs:johnathon": {
         "cache": {
@@ -3217,7 +3240,8 @@
         },
         "defensive_stats": {
             "slash": 1,
-            "crush": 1
+            "crush": 1,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -3299,7 +3323,8 @@
             "speed": 4
         },
         "defensive_stats": {
-            "magic": -10
+            "magic": -10,
+            "ranged": 0
         },
         "animations": {
             "attack": 64,
@@ -5101,7 +5126,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 309,
             "defend": 312,
@@ -5183,7 +5210,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4933,
             "defend": 4934,
@@ -5258,7 +5287,7 @@
             }
         },
         "drop_table": [],
-        "drop_source": "OSRS wiki \"Ghost\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 19; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Ghost\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 19; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag"
     },
     "rs:skeleton:750": {
         "cache": {
@@ -5281,10 +5310,10 @@
         "killable": true,
         "respawn_time": 70,
         "skills": {
-            "hitpoints": 17,
-            "attack": 24,
-            "strength": 24,
-            "defence": 24
+            "hitpoints": 29,
+            "attack": 15,
+            "strength": 18,
+            "defence": 17
         },
         "offensive_stats": {
             "speed": 4,
@@ -5656,7 +5685,8 @@
             "speed": 4
         },
         "defensive_stats": {
-            "magic": -10
+            "magic": -10,
+            "ranged": 0
         },
         "animations": {
             "attack": 64,
@@ -5831,7 +5861,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "defend": 425,
             "death": 836
@@ -5953,7 +5985,8 @@
         "defensive_stats": {
             "stab": 2,
             "slash": 1,
-            "crush": 3
+            "crush": 3,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -6550,7 +6583,8 @@
         "defensive_stats": {
             "stab": 16,
             "slash": 27,
-            "crush": 22
+            "crush": 22,
+            "ranged": 0
         },
         "animations": {
             "attack": 395,
@@ -6733,7 +6767,8 @@
         "defensive_stats": {
             "stab": 30,
             "slash": 39,
-            "crush": 30
+            "crush": 30,
+            "ranged": 0
         },
         "animations": {
             "attack": 390,
@@ -6837,7 +6872,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 422,
             "defend": 425,
@@ -7297,7 +7334,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 422,
             "defend": 424,
@@ -7657,7 +7696,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 75,
             "defend": 76,
@@ -7680,14 +7721,9 @@
                 "itemKey": "rs:bones_wolf",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:wolf_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Desert Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 27; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Desert Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 27; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Wolf bone left out: it drops only for Rag and Bone Man"
     },
     "rs:ugthanki": {
         "cache": {
@@ -7715,7 +7751,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 49,
             "defend": 50,
@@ -8009,7 +8047,8 @@
         "defensive_stats": {
             "stab": 10,
             "slash": 21,
-            "crush": 16
+            "crush": 16,
+            "ranged": 0
         },
         "animations": {
             "attack": 359,
@@ -8171,14 +8210,9 @@
                 "frequency": "1/7060.2",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:ogre_ribs",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Ogre chieftain\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 81; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Ensouled ogre head, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Ogre chieftain\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 81; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Ogre ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Ensouled ogre head, Long bone, Curved bone"
     },
     "rs:og": {
         "cache": {
@@ -8251,7 +8285,8 @@
         "defensive_stats": {
             "stab": 15,
             "slash": 27,
-            "crush": 21
+            "crush": 21,
+            "ranged": 0
         },
         "animations": {
             "attack": 359,
@@ -8416,14 +8451,9 @@
                 "itemKey": "rs:ogre_tooth",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:ogre_ribs",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Gorad\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 68; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Ensouled ogre head, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Gorad\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 68; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Ogre ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Ensouled ogre head, Long bone, Curved bone"
     },
     "rs:ogre_guard": {
         "cache": {
@@ -8524,7 +8554,8 @@
         "defensive_stats": {
             "stab": 13,
             "slash": 24,
-            "crush": 19
+            "crush": 19,
+            "ranged": 0
         },
         "animations": {
             "attack": 359,
@@ -8816,7 +8847,8 @@
         "defensive_stats": {
             "stab": 13,
             "slash": 24,
-            "crush": 19
+            "crush": 19,
+            "ranged": 0
         },
         "animations": {
             "attack": 359,
@@ -8976,14 +9008,9 @@
                 "frequency": "1/7060.2",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:ogre_ribs",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Enclave guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 83; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Ensouled ogre head, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Enclave guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 83; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Ogre ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Ensouled ogre head, Long bone, Curved bone"
     },
     "rs:ogre_shaman": {
         "cache": {
@@ -9009,7 +9036,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 359,
             "defend": 360,
@@ -9052,6 +9081,7 @@
         }
     },
     "rs:ogre_trader": {
+        "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
         "cache": {
             "name": "Ogre trader",
             "models": [2878, 2874],
@@ -9100,6 +9130,7 @@
         ]
     },
     "rs:ogre_merchant": {
+        "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
         "cache": {
             "name": "Ogre merchant",
             "models": [2878, 2874],
@@ -9148,6 +9179,7 @@
         ]
     },
     "rs:ogre_trader:875": {
+        "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
         "cache": {
             "name": "Ogre trader",
             "models": [2878, 2874],
@@ -9196,6 +9228,7 @@
         ]
     },
     "rs:ogre_trader:876": {
+        "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
         "cache": {
             "name": "Ogre trader",
             "models": [2878, 2874],
@@ -9276,7 +9309,8 @@
         "defensive_stats": {
             "stab": 23,
             "slash": 35,
-            "crush": 28
+            "crush": 28,
+            "ranged": 0
         },
         "animations": {
             "attack": 386,
@@ -9455,7 +9489,8 @@
         "defensive_stats": {
             "stab": 39,
             "slash": 31,
-            "crush": 34
+            "crush": 34,
+            "ranged": 0
         },
         "animations": {
             "attack": 395,
@@ -9828,7 +9863,8 @@
         "defensive_stats": {
             "stab": 5,
             "slash": 6,
-            "crush": 8
+            "crush": 8,
+            "ranged": 0
         },
         "animations": {
             "attack": 390,
@@ -9903,7 +9939,8 @@
         "defensive_stats": {
             "stab": 5,
             "slash": 6,
-            "crush": 8
+            "crush": 8,
+            "ranged": 0
         },
         "animations": {
             "attack": 419,
@@ -9960,7 +9997,8 @@
         "defensive_stats": {
             "stab": 5,
             "slash": 6,
-            "crush": 8
+            "crush": 8,
+            "ranged": 0
         },
         "animations": {
             "attack": 414,
@@ -10041,7 +10079,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 255,
             "defend": 256,
@@ -10082,7 +10122,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 143,
             "defend": 144,
@@ -10125,7 +10167,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4925,
             "defend": 4927,
@@ -10166,7 +10210,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 75,
             "defend": 76,
@@ -10378,7 +10424,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 422,
             "defend": 415,
@@ -10430,7 +10478,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 422,
             "defend": 415,
@@ -10479,7 +10529,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 191,
             "defend": 193,
@@ -10834,7 +10886,9 @@
             "attack": 7,
             "strength": 3
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 414,
             "defend": 415,
@@ -10892,7 +10946,9 @@
             "attack": 7,
             "strength": 3
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 414,
             "defend": 415,
@@ -10948,7 +11004,9 @@
             "attack": 8,
             "strength": 10
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 428,
             "defend": 431,
@@ -11034,7 +11092,9 @@
         "offensive_stats": {
             "speed": 5
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "defend": 65,
             "death": 67
@@ -11071,7 +11131,7 @@
                     },
                     "impact": 197,
                     "impact_height": 0,
-                    "impact_sound": 132,
+                    "sound": 132,
                     "miss_sound": 227,
                     "max_hit": 18
                 }
@@ -11116,7 +11176,9 @@
             "attack": 7,
             "strength": 3
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 414,
             "defend": 415,
@@ -11511,7 +11573,8 @@
         "defensive_stats": {
             "stab": -100,
             "slash": -100,
-            "crush": -100
+            "crush": -100,
+            "ranged": -100
         },
         "animations": {
             "attack": 4933,
@@ -11533,10 +11596,17 @@
                 "itemKey": "rs:bones:2530",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "___unverified": "UNVERIFIED (MT-6): Lost City 377's raw rat meat; a guide of December 2005 says these rats drop runes. A video of a rat's drop on Tutorial Island would settle it.",
+                "itemKey": "rs:raw_rat_meat",
+                "frequency": "always",
+                "amount": 1
             }
         ]
     },
     "rs:chicken:951": {
+        "___unverified": "UNVERIFIED (NS-62): the 2021 rows of a level 3 chicken disagree on its ranged defence (0 or -42); 0. Which OSRS chicken this one is would settle it.",
         "cache": {
             "name": "Chicken",
             "models": [2849],
@@ -12210,14 +12280,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:giant_rat_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Blessed giant rat\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 9; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Blessed giant rat\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 9; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Giant rat bone left out: it drops only for Rag and Bone Man"
     },
     "rs:slave": {
         "cache": {
@@ -13351,7 +13416,8 @@
             "speed": 4
         },
         "defensive_stats": {
-            "magic": -10
+            "magic": -10,
+            "ranged": 0
         },
         "animations": {
             "attack": 64,
@@ -13373,12 +13439,17 @@
         },
         "drop_table": [
             {
+                "itemKey": "rs:ashes",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
                 "itemKey": "rs:amulet_of_othanian",
                 "frequency": "always",
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Othainian\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 91; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Vile ashes"
+        "drop_source": "OSRS wiki \"Othainian\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 91; the herb, gem and rare drop tables flattened into one main roll at their overall rates; plain ashes, which its Vile ashes replaced on 16 June 2021"
     },
     "rs:doomion": {
         "cache": {
@@ -13406,7 +13477,8 @@
             "speed": 4
         },
         "defensive_stats": {
-            "magic": -10
+            "magic": -10,
+            "ranged": 0
         },
         "animations": {
             "attack": 64,
@@ -13428,11 +13500,16 @@
         },
         "drop_table": [
             {
+                "itemKey": "rs:ashes",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
                 "itemKey": "rs:amulet_of_doomion",
                 "frequency": "always",
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Doomion\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 91; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Vile ashes"
+        "drop_source": "OSRS wiki \"Doomion\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 91; the herb, gem and rare drop tables flattened into one main roll at their overall rates; plain ashes, which its Vile ashes replaced on 16 June 2021"
     }
 }

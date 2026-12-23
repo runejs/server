@@ -8,6 +8,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Quest } from '@engine/world/actor/player/quest';
 import { Position } from '@engine/world/position';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { bars } from '@plugins/skills/smithing/forging-constants';
 import { DORICS_QUEST_JOURNAL } from './journal';
@@ -16,14 +17,18 @@ import { DORICS_QUEST_JOURNAL } from './journal';
  * Doric's Quest as reworked on 16 January 2006, when Doric became a maker of pickaxes (2004scape still has the older
  * RuneScape Classic Doric, who makes amulets). Stages are 2004scape's `doricquest` (0, 10, then 100 complete); the
  * dialogue is the OSRS wiki's transcript of the rework without its later additions: the "Start Doric's Quest?" box,
- * the materials-already-held shortcut (26 Jul 2018), the whetstone (the 435 cache has none in his house), and the
- * pickaxe he now gives at the start, whose date no source gives. Moods follow 2004scape where its lines match.
+ * the materials-already-held shortcut (26 Jul 2018), and the pickaxe he now gives at the start: tip.it's guide of
+ * 12 March 2006, after the rework, lists what he gives without it, and the first dated mention of it is of 29 May 2008.
+ * That guide has the whetstone. Moods follow 2004scape where its lines match.
  */
 export const QUEST_ID = 'rs:dorics_quest';
 const STARTED = 10;
 const DORIC = 'rs:doric';
 /** Doric's own anvil, smithing on which waits for the quest (2004scape's doric_anvil). */
 const DORICS_ANVIL = 'rs:object/2782';
+/** His whetstone (named so in the 435 cache), and what it sharpens: Devious Minds' sword (tip.it's guide, July 2006). */
+const DORICS_WHETSTONE = 'rs:object/10641';
+const SHARPENED = 'rs:mithril_2h_sword';
 /** How close Doric has to be to catch someone at his anvil (2004scape: npc_find within 5). */
 const WATCHING_DISTANCE = 5;
 
@@ -91,6 +96,15 @@ const notStarted = (player: Player): DialogueTree => [
             doric => [
                 Mood.neutral,
                 `My anvils get enough work with my own use. I make pickaxes, and it takes a lot of hard work. If you could get me some more materials, then I could let you use them.`,
+            ],
+            ...startOptions(player),
+        ],
+        `I want to use your whetstone.`,
+        [
+            player => [Mood.neutral, `I wanted to use your whetstone.`],
+            doric => [
+                Mood.neutral,
+                `The whetstone is for more advanced smithing, but I could let you use it as well as my anvils if you could get me some more materials.`,
             ],
             ...startOptions(player),
         ],
@@ -181,7 +195,7 @@ const materials = (player: Player): { tree: DialogueTree; completes: () => boole
                 }
                 handedOver = true;
             }),
-            text => `You hand the clay, copper, and iron to Doric.`,
+            item => ['rs:copper_ore', `You hand the clay, copper, and iron to Doric.`],
         ],
         completes: () => handedOver,
     };
@@ -248,6 +262,11 @@ const useDoricsAnvil: itemOnObjectActionHandler = async ({ player, object }) => 
     ]);
 };
 
+/** The whetstone is his too, until the quest is done (the OSRS wiki's transcript). */
+const useDoricsWhetstone: itemOnObjectActionHandler = async ({ player }) => {
+    await dialogue([player], [text => `You should probably ask before using that.`]);
+};
+
 export default {
     pluginId: 'rs:dorics_quest',
     quests: [
@@ -259,13 +278,14 @@ export default {
             journalHandler: DORICS_QUEST_JOURNAL,
             onComplete: {
                 questCompleteWidget: {
-                    rewardText: ['1300 Mining XP', '180 coins', "Use of Doric's anvils"],
+                    title: `You have completed Doric's Quest!`,
+                    rewardText: ['1300 Mining XP', '180 coins', "Use of Doric's Anvils"],
                     itemId: gameId('rs:steel_pickaxe'),
-                    modelZoom: 250,
+                    modelZoom: 260,
                 },
                 // 2004scape: 180 coins from Doric, stat_advance(mining, 13000)
                 giveRewards: (player: Player): void => {
-                    player.giveItem({ itemId: gameId('rs:coins'), amount: 180 });
+                    giveOrDrop(player, { itemId: gameId('rs:coins'), amount: 180 });
                     player.skills.mining.addExp(1300);
                 },
             },
@@ -281,6 +301,14 @@ export default {
             itemIds: [...bars.keys()],
             walkTo: true,
             handler: useDoricsAnvil,
+        },
+        {
+            type: 'item_on_object',
+            questRequirement: { questId: QUEST_ID, stages: [0, STARTED] },
+            objectIds: DORICS_WHETSTONE,
+            itemIds: gameId(SHARPENED),
+            walkTo: true,
+            handler: useDoricsWhetstone,
         },
     ],
 };

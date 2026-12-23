@@ -1,9 +1,10 @@
 {
     "rs:shantays_shop": {
-        "___source": "2004scape's shantayshop (area_desert/configs/shantaypass.inv: stock, amount, restock), which 2004scape says it made OSRS's from a Runevillage page of Oct 2006, without the rope.",
+        "___source": "Lost City 377's shantayshop (scripts/_unpack/727/all.inv): which items is Jagex's list of revision 727, the amounts and restocking are Lost City's; the rope 20/200 last, and its keeper's multipliers 1000/700/10 (_unpack/377/all.npc). 2004scape left the rope out as a guess. OSRS's feather, bucket and jug packs are later items.",
         "name": "Shantay Pass Shop",
         "shop_sell_rate": 1.0,
-        "shop_buy_rate": 0.55,
+        "shop_buy_rate": 0.7,
+        "rate_modifier": 0.01,
         "stock": [
             {
                 "itemKey": "rs:waterskin_4",
@@ -84,6 +85,11 @@
                 "itemKey": "rs:shantay_pass",
                 "amount": 500,
                 "restock": 1
+            },
+            {
+                "itemKey": "rs:rope",
+                "amount": 20,
+                "restock": 200
             }
         ]
     }

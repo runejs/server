@@ -29,12 +29,25 @@ describe('Tele Block on another player in the Wilderness', () => {
     const SKILLS = { magic: 85, defence: 1 };
 
     let scene: Scene;
+    let player: PlayerChannel;
     let second: PlayerChannel;
     let time: Lockstep;
     const seen: Observation[] = [];
 
-    const blockedMessage = () => `A Tele Block has been cast on you by ${scene.username}. It will expire in 5 minutes.`;
+    const blockedMessage = () => 'A teleport block has been cast on you!';
     const secondChat = async () => (await second.look(1)).chat.map(line => line.text);
+
+    const cast = async (): Promise<Observation[]> => {
+        const other = (await player.look(6)).entities.find(
+            entity => entity.type === 'player' && entity.name?.toLowerCase() === scene.secondUsername,
+        )!;
+        await player.openTab(6);
+        await time.advance(1);
+        await player.scroll(`widget:${(SPELLBOOK << 16) | TELE_BLOCK}`);
+        await player.click(`widget:${(SPELLBOOK << 16) | TELE_BLOCK}`);
+        await player.click(other.ref, 'Cast');
+        return (await time.advance(5)).observations;
+    };
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 53 });
@@ -58,22 +71,14 @@ describe('Tele Block on another player in the Wilderness', () => {
             settings: { autoRetaliateEnabled: false },
         });
         const begun = await scene.begin();
-        const player = begun.player;
+        player = begun.player;
         second = begun.second!;
         time = begun.time;
 
         // A spell can splash; cast until one lands, a cast each five ticks as the spell timer allows. Tele Block sits
         // below the fold of the spellbook, so the client scrolls it into view first, as a player does
         for (let casts = 0; casts < 10 && !(await secondChat()).includes(blockedMessage()); casts++) {
-            const other = (await player.look(6)).entities.find(
-                entity => entity.type === 'player' && entity.name?.toLowerCase() === scene.secondUsername,
-            )!;
-            await player.openTab(6);
-            await time.advance(1);
-            await player.scroll(`widget:${(SPELLBOOK << 16) | TELE_BLOCK}`);
-            await player.click(`widget:${(SPELLBOOK << 16) | TELE_BLOCK}`);
-            await player.click(other.ref, 'Cast');
-            seen.push(...(await time.advance(5)).observations);
+            seen.push(...(await cast()));
         }
     }, 300_000);
 
@@ -91,14 +96,57 @@ describe('Tele Block on another player in the Wilderness', () => {
         expect(sounds).toEqual(expect.arrayContaining([CAST_SOUND, IMPACT_SOUND]));
     });
 
+    it('tells the caster when the target is blocked already, and casts nothing', async () => {
+        const runes = () => scene.world.findPlayer(scene.username)!.inventory.amount(LAW_RUNE);
+        const before = runes();
+        const again = await cast();
+        const said = again.filter(({ type }) => type === 'message.ReceiveChatboxMessage').map(({ message }) => message);
+        expect(said).toContain('That player is already being affected by this spell.');
+        expect(again.some(({ type, id }) => type === 'self.animation' && Number(id) === CAST_ANIMATION)).toBe(false);
+        expect(runes()).toBe(before);
+    });
+
     it("stops the target's teleport where they stand, and keeps their runes", async () => {
         await second.openTab(6);
         await time.advanceAll(1);
         await second.click(`widget:${(SPELLBOOK << 16) | VARROCK_TELEPORT}`);
         await time.advanceAll(5);
         expect(scene.truthOf(scene.secondUsername).player.position).toEqual({ ...SECOND, level: 0 });
-        expect(await secondChat()).toContain('A magical force stops you from teleporting.');
+        expect(await secondChat()).toContain('A teleport block has been cast on you.');
         const law = scene.world.findPlayer(scene.secondUsername)!.inventory.items.find(item => item?.itemId === LAW_RUNE);
         expect(law?.amount).toBe(RUNES);
     });
+});
+
+/** The client offers the spell on a monster as well; the server refuses it with a line. */
+describe('Tele Block on a goblin', () => {
+    const AT = { x: 3222, y: 3218 };
+
+    it('is refused with a line, and casts nothing', async () => {
+        const scene = await Scene.create({ seed: 54 });
+        try {
+            scene.placePlayer({
+                at: AT,
+                skills: { magic: 85 },
+                inventory: [LAW_RUNE, CHAOS_RUNE, DEATH_RUNE].map(itemId => ({ itemId, amount: RUNES })),
+                settings: { autoRetaliateEnabled: false },
+            });
+            scene.removeNpcsInView(AT);
+            await scene.spawnNpc('rs:goblin', { x: AT.x, y: AT.y + 3 }, 'SOUTH', { respawn: false });
+            const { player, time } = await scene.begin();
+            const goblin = (await player.look(6)).entities.find(({ type, name }) => type === 'npc' && name === 'Goblin')!;
+            await player.openTab(6);
+            await time.advance(1);
+            await player.scroll(`widget:${(SPELLBOOK << 16) | TELE_BLOCK}`);
+            await player.click(`widget:${(SPELLBOOK << 16) | TELE_BLOCK}`);
+            await player.click(goblin.ref, 'Cast');
+            const { observations } = await time.advance(5);
+            const said = observations.filter(({ type }) => type === 'message.ReceiveChatboxMessage').map(({ message }) => message);
+            expect(said).toContain("You can't use that against an NPC.");
+            expect(observations.some(({ type, id }) => type === 'self.animation' && Number(id) === CAST_ANIMATION)).toBe(false);
+            expect(scene.world.findPlayer(scene.username)!.inventory.amount(LAW_RUNE)).toBe(RUNES);
+        } finally {
+            await scene.destroy();
+        }
+    }, 240_000);
 });

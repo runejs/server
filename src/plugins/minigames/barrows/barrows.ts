@@ -7,9 +7,10 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
-import { dealDamage } from '../../combat/core/hits';
 import { turnOn } from '../../combat/core/turn-on';
 import { takePrayerPoints } from '../../combat/prayer/prayers';
+import { doorCloseOffset, swingDoor } from '../../objects/doors/walk-through-door';
+import { walkOverTo } from '../../skills/agility/obstacles';
 import {
     BROTHERS,
     type BarrowsData,
@@ -25,6 +26,7 @@ import {
     newRun,
     prayerDrain,
     rollChest,
+    rollDoorSpawn,
     rollDoors,
     rollPuzzle,
     runVarp,
@@ -33,7 +35,7 @@ import {
 /**
  * The Barrows in the world: the run kept in the player's save and shown by the cache's two varps, digging into the
  * mounds, the brothers rising from their sarcophagi for the player alone, the hidden tunnel, its doors and puzzle,
- * the chest, the prayer the crypts drain and the collapse after looting. The brothers' fighting is combat's.
+ * the chest, the prayer the crypts drain and the shaking after looting. The brothers' fighting is combat's.
  */
 export const data: BarrowsData = loadBarrowsData();
 
@@ -45,6 +47,17 @@ export const useRandom = (source: Random): void => {
 
 const SAVE_KEY = 'barrows';
 const DIG_ANIMATION = 830;
+
+// The sounds of the run, by Jagex name (cap3275: the dig at 30573/30806, the puzzle at 31026, a door at 31027, the
+// chest at 31103)
+const DIG_SOUND = 'rs:sound/digspade';
+const DOOR_OPEN_SOUND = 'rs:sound/door_open';
+const BARROWS_DOOR_OPEN_SOUND = 'rs:sound/barrows_door_open';
+const DOOR_UNLOCK_SOUND = 'rs:sound/barrows_door_unlock';
+const CHEST_OPEN_SOUND = 'rs:sound/coffin_open';
+
+/** How far the camera shakes at random once the chest is looted (cap3275 31105: CAM_SHAKE type 0, random 5). */
+const LOOT_SHAKE_JITTER = 5;
 
 const tile = (at: Tile): Position => new Position(at.x, at.y, at.level);
 
@@ -119,7 +132,8 @@ const putToRest = (player: Player): void => {
 // --- Being underground: the overlay, the minimap and the prayer drain ---
 
 const draining = new WeakSet<Player>();
-const collapsing = new WeakSet<Player>();
+/** Players whose camera shakes since they looted the chest. */
+const shaken = new WeakSet<Player>();
 
 /** The crypts and tunnels drain prayer while the player is down there; one timer however they move between them. */
 const drain = async (player: Player): Promise<void> => {
@@ -148,8 +162,14 @@ export const wentUnderground = (player: Player): void => {
 };
 
 export const cameUp = (player: Player): void => {
-    player.interfaceState.closeScreenOverlayWidget();
+    player.interfaceState.closeScreenOverlayWidget(data.overlay);
     player.outgoingPackets.setMinimapState(MinimapState.NORMAL);
+    // The looting's shake stops when the player comes up. OSRS sends no camera reset (none after 186 lootings in five
+    // recordings), but the 435 client ends a shake only on that packet (CutsceneExitMessageHandler): the map's rebuild
+    // clears just the cutscene camera (MovedStatics.java:3531), so without it the shake would follow them up
+    if (shaken.delete(player)) {
+        player.camera.reset();
+    }
     putToRest(player);
 };
 
@@ -159,6 +179,7 @@ const move = (player: Player, to: Tile): boolean => player.teleport(tile(to));
 
 export const dig = async (player: Player): Promise<void> => {
     player.playAnimation(DIG_ANIMATION);
+    player.playSound(DIG_SOUND);
     const at = player.position;
     const brother = at.level === 0 ? BROTHERS.find(candidate => inBox(data.brothers[candidate].mound, at.x, at.y)) : undefined;
     if (!brother) {
@@ -179,6 +200,10 @@ const brotherOfStairs = (objectId: number): Brother | undefined => BROTHERS.find
 const brotherOfSarcophagus = (objectId: number): Brother | undefined =>
     BROTHERS.find(brother => data.brothers[brother].sarcophagus === objectId);
 
+/**
+ * Up a crypt's stairs. Walked up to, the climb comes a tick after the last step, which is the engine's arrive delay
+ * for any object (cap3275: the last step 30814, the teleport 30815).
+ */
 export const climbStairs = (player: Player, objectId: number): void => {
     const brother = brotherOfStairs(objectId);
     if (!brother) {
@@ -207,8 +232,10 @@ export const searchSarcophagus = async (player: Player, objectId: number): Promi
         );
         return;
     }
+    // Searched, the sarcophagus holds nothing either way; a brother not yet laid to rest rises from it in the same tick
+    // (cap3275 30577, 30636, 30700, 30765)
+    player.sendMessage(data.messages.nothing);
     if (run.killed.includes(brother) || alive(risenOf(player).get(brother))) {
-        player.sendMessage(data.messages.nothing);
         return;
     }
     await raise(player, brother, data.brothers[brother].spawn, data.messages.awake);
@@ -232,6 +259,8 @@ export const npcDied = (npc: Npc, killer: Player): void => {
         showRun(killer);
         return;
     }
+    // UNVERIFIED (MR-3): that the tunnels' monsters better the chest, as OSRS has it; our cache keeps the sum of their
+    // levels (varbit 463), but the wiki of February 2007 says that only killing the brothers does
     if (!brother && inTunnels(npc.position)) {
         run.killCount++;
         run.levelSum += npc.combatLevel ?? 0;
@@ -275,52 +304,73 @@ const roomBeyond = (rooms: [number, number], door: LandscapeObject): number => {
     return distance(rooms[0]) <= distance(rooms[1]) ? rooms[0] : rooms[1];
 };
 
-interface PendingPuzzle {
-    puzzle: Puzzle;
-    door: LandscapeObject;
-}
-
-const puzzles = new WeakMap<Player, PendingPuzzle>();
+const puzzles = new WeakMap<Player, Puzzle>();
 
 /** The puzzle a player has open, if any: for a scene that must answer it as a player who can see the shapes. */
-export const puzzleOf = (player: Player): Puzzle | null => puzzles.get(player)?.puzzle ?? null;
+export const puzzleOf = (player: Player): Puzzle | null => puzzles.get(player) ?? null;
 
 const monstersIn = (player: Player, room: number): number =>
     activeWorld.npcList.filter(npc => npc && npc.instanceId === player.personalInstance.instanceId && inRoom(room, npc.position)).length;
 
 /** A door opened may bring out a tunnel monster or a brother not yet laid to rest. */
 const doorSpawn = async (player: Player, room: number): Promise<void> => {
-    const spawns = data.doorSpawns;
-    if (monstersIn(player, room) >= spawns.roomLimit) {
+    if (monstersIn(player, room) >= data.doorSpawns.roomLimit) {
         return;
     }
     const run = runOf(player);
-    let roll = Math.floor(random() * spawns.outOf);
-    if (roll < spawns.brother) {
+    const out = rollDoorSpawn(data, random);
+    if (out === 'brother') {
         const standing = BROTHERS.filter(brother => !run.killed.includes(brother) && !alive(risenOf(player).get(brother)));
         if (standing.length > 0) {
             const brother = standing[Math.floor(random() * standing.length)];
             const at = player.position;
             await raise(player, brother, { x: at.x, y: at.y, level: at.level }, data.messages.robbed);
         }
-        return;
-    }
-    roll -= spawns.brother;
-    for (const entry of spawns.npcs) {
-        if (roll < entry.weight) {
-            const npc = await activeWorld.spawnNpc(entry.npc, player.position.clone(), 'SOUTH', 2, player.personalInstance, {
-                respawn: false,
-            });
-            turnOn(npc, player);
-            return;
-        }
-        roll -= entry.weight;
+    } else if (out) {
+        const npc = await activeWorld.spawnNpc(out.npc, player.position.clone(), 'SOUTH', 2, player.personalInstance, { respawn: false });
+        turnOn(npc, player);
     }
 };
 
+/**
+ * A tunnel door's two leaves swing open for two ticks, an invisible wall standing in each doorway. The
+ * doors of the first set (6716-6731) are right leaves and swing to the cache's inactive door 6713, those of the second
+ * (6735-6750) left leaves and swing to 6732: OSRS's barrows_door_*_r and _l, which open to barrows_door_inactive_r and
+ * _l (cap3275 31027: barrows_door_l_l 20711 and its partner 20692 swung to 20697 and 20678). A left leaf's partner
+ * stands along the wall the way a double door's does, and the two turn opposite ways.
+ */
+const swingDoors = (player: Player, door: LandscapeObject): void => {
+    const { first, last, secondFirst, secondLast } = data.tunnel.doorLocs;
+    const left = door.objectId >= secondFirst && door.objectId <= secondLast;
+    const right = door.objectId >= first && door.objectId <= last;
+    if (!left && !right) {
+        return;
+    }
+    const partnerId = left ? door.objectId - (secondFirst - first) : door.objectId + (secondFirst - first);
+    const [cx, cy] = doorCloseOffset(door);
+    const partnerAt = new Position(door.x + (left ? cx : -cx), door.y + (left ? cy : -cy), door.level);
+    const { object: partner } = activeWorld.findObjectAtLocation(player, partnerId, partnerAt);
+    const openLeaf = (leftLeaf: boolean) => (leftLeaf ? data.tunnel.openLeaves.left : data.tunnel.openLeaves.right);
+    // The left leaf turns back a quarter and the right on a quarter
+    const turn = (leftLeaf: boolean) => (door.orientation + (leftLeaf ? 3 : 1)) & 3;
+    void swingDoor(player.instance, door, openLeaf(left), turn(left));
+    if (partner) {
+        void swingDoor(player.instance, partner, openLeaf(!left), turn(!left));
+    }
+};
+
+/**
+ * Through a door the run opens: its leaves swing open with the door's two sounds and the player walks through, a
+ * step at walking pace whatever their run setting (cap3275 31027: the step with temporary move speed 1, the loc
+ * changes and SYNTH 62 and 41 in one tick).
+ */
 const passDoor = async (player: Player, door: LandscapeObject, rooms: [number, number]): Promise<void> => {
     const to = acrossDoor(door, player.position);
-    if (!player.teleport(to)) {
+    swingDoors(player, door);
+    player.playSound(DOOR_OPEN_SOUND);
+    player.playSound(BARROWS_DOOR_OPEN_SOUND);
+    await walkOverTo(player, to);
+    if (!online(player) || !player.position.equals(to)) {
         return;
     }
     await doorSpawn(player, roomBeyond(rooms, door));
@@ -338,15 +388,15 @@ export const openDoor = async (player: Player, door: LandscapeObject): Promise<v
     }
     const intoChestRoom = connection.rooms.includes(data.tunnel.chestRoom) && !inRoom(data.tunnel.chestRoom, player.position);
     if (intoChestRoom && !run.puzzleSolved && roomBeyond(connection.rooms, door) === data.tunnel.chestRoom) {
-        askPuzzle(player, door);
+        askPuzzle(player);
         return;
     }
     await passDoor(player, door, connection.rooms);
 };
 
-const askPuzzle = (player: Player, door: LandscapeObject): void => {
+const askPuzzle = (player: Player): void => {
     const puzzle = rollPuzzle(data, random);
-    puzzles.set(player, { puzzle, door });
+    puzzles.set(player, puzzle);
     player.sendMessage(data.messages.puzzleLocked);
     const { widget, sequence, answers } = data.puzzle;
     sequence.forEach((child, index) => player.outgoingPackets.updateWidgetModel1(widget, child, puzzle.sequence[index]));
@@ -354,14 +404,18 @@ const askPuzzle = (player: Player, door: LandscapeObject): void => {
     player.interfaceState.openWidget(widget, { slot: 'screen' });
     // Closed any other way (walking off, another screen), the puzzle is withdrawn: a new one is asked next time
     void player.interfaceState.widgetClosed('screen').then(() => {
-        if (puzzles.get(player)?.puzzle === puzzle) {
+        if (puzzles.get(player) === puzzle) {
             puzzles.delete(player);
         }
     });
 };
 
-/** An answer to the puzzle: the right one opens the way; a wrong one moves the doors about. */
-export const answerPuzzle = async (player: Player, button: number): Promise<void> => {
+/**
+ * An answer to the puzzle: the right one unlocks the door, which the player then opens as any other (cap3275 31026:
+ * the message and SYNTH 37 as the puzzle closes, the player where they stood; the door opened by their next click,
+ * 31027); a wrong one moves the doors about.
+ */
+export const answerPuzzle = (player: Player, button: number): void => {
     const pending = puzzles.get(player);
     const place = data.puzzle.answers.indexOf(button);
     if (!pending || place === -1) {
@@ -370,7 +424,7 @@ export const answerPuzzle = async (player: Player, button: number): Promise<void
     puzzles.delete(player);
     player.interfaceState.closeAllSlots();
     const run = runOf(player);
-    if (pending.puzzle.answers[place] !== pending.puzzle.right) {
+    if (pending.answers[place] !== pending.right) {
         run.open = rollDoors(data, run.ladder, random);
         run.puzzleSolved = false;
         showRun(player);
@@ -379,18 +433,20 @@ export const answerPuzzle = async (player: Player, button: number): Promise<void
     }
     run.puzzleSolved = true;
     player.sendMessage(data.messages.puzzleSolved);
-    const connection = connectionOfDoor(pending.door.objectId);
-    if (connection) {
-        await passDoor(player, pending.door, connection.rooms);
-    }
+    player.playSound(DOOR_UNLOCK_SOUND);
 };
 
-// --- The chest and the collapse ---
+// --- The chest ---
 
+/**
+ * The chest opened, with its sound: walked up to, a tick after the last step, the engine's arrive delay (cap3275: the
+ * last step 31102, SYNTH 54 at 31103).
+ */
 export const openChest = async (player: Player): Promise<void> => {
     const run = runOf(player);
     run.chestOpen = true;
     showRun(player);
+    player.playSound(CHEST_OPEN_SOUND);
     const brother = run.tunnelCrypt;
     if (!run.killed.includes(brother) && !alive(risenOf(player).get(brother))) {
         await raise(player, brother, data.tunnel.hiddenBrotherSpawn, data.messages.robbed);
@@ -400,27 +456,6 @@ export const openChest = async (player: Player): Promise<void> => {
 export const closeChest = (player: Player): void => {
     runOf(player).chestOpen = false;
     showRun(player);
-};
-
-/** Falling rocks hurt the player until they leave the tunnels. */
-const collapse = async (player: Player): Promise<void> => {
-    if (collapsing.has(player)) {
-        return;
-    }
-    collapsing.add(player);
-    const { everyTicks, minDamage, maxDamage } = data.collapse;
-    try {
-        for (;;) {
-            await activeWorld.ticks(everyTicks);
-            if (!online(player) || !inTunnels(player.position)) {
-                return;
-            }
-            dealDamage(player, { damage: minDamage + Math.floor(random() * (maxDamage - minDamage + 1)) });
-            player.outgoingPackets.shakeCamera(0, 0, 5, 4);
-        }
-    } finally {
-        collapsing.delete(player);
-    }
 };
 
 export const searchChest = (player: Player): void => {
@@ -443,10 +478,13 @@ export const searchChest = (player: Player): void => {
         }
     }
     showRun(player);
+    // Looted (cap3275 31105): the jingle, the camera shaking at random by 5 east-west, and the kill-count overlay
+    // closed. The collapse has no message or damage: the RS wiki of December 2006 names only it and the shake, and no
+    // recording has either (NS-77).
     player.music.jingle(data.chest.jingle);
-    player.outgoingPackets.shakeCamera(0, 0, 5, 4);
-    player.sendMessage(data.messages.collapse);
-    void collapse(player);
+    player.camera.shake('x', LOOT_SHAKE_JITTER, 0, 0);
+    shaken.add(player);
+    player.interfaceState.closeScreenOverlayWidget(data.overlay);
 };
 
 /** A player who logs in down there is shown the run and drained as before. */

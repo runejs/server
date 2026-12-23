@@ -2,16 +2,19 @@ import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-intera
 import { findShop, widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { randomBetween } from '@engine/util/rng';
-import { type DialogueTree, Emote, dialogue, execute } from '@engine/world/actor/dialogue';
+import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
-import { QueueType } from '@engine/world/actor/tick-queue';
 import { Position } from '@engine/world/position';
+import { schedule } from '@engine/world/task';
 import { openBankInterface } from '@plugins/objects/bank/bank.plugin';
+import { Mood } from '@plugins/quests/mesanim';
 
 /**
- * Shantay, at the Shantay Pass (2004scape's shantay.rs2): his shop, his 5-coin pass, and his jail for a player who
- * calls themself an outlaw, with a fine or a transfer to Port Sarim's prison.
+ * Shantay, at the Shantay Pass: his shop, his 5-coin pass, and his jail for a player who calls themself an outlaw, with
+ * a fine or a transfer to Port Sarim's prison. Lost City 377's shantay.rs2, and where it differs the OSRS wiki's
+ * Transcript:Shantay (his words before Port Sarim, a full inventory). Every face is the script's own, neutral. His
+ * gate, guard, cell door and chest are shantay-pass.plugin.ts.
  */
 
 const SHOP = 'rs:shantays_shop';
@@ -25,34 +28,27 @@ const PORT_SARIM_PRISON = new Position(3017, 3182, 0);
 const KEY = 'shantay';
 type Progress = 'talked' | 'jailed' | 'paid';
 
-const progress = (player: Player): Progress | undefined => player.savedMetadata[KEY] as Progress | undefined;
+export const progress = (player: Player): Progress | undefined => player.savedMetadata[KEY] as Progress | undefined;
 
 const coins = (player: Player): number => player.inventory.amount(gameId(COINS));
 
-/** Takes coins from the inventory's stack. */
-const takeCoins = (player: Player, amount: number): void => {
-    const slot = player.inventory.findIndex(gameId(COINS));
+/** Takes some of an inventory stack (coins, passes), leaving the rest where it was; false when they hold none. */
+export const takeFromStack = (player: Player, key: string, amount: number): boolean => {
+    const slot = player.inventory.findIndex(gameId(key));
     const stack = player.inventory.items[slot];
     if (!stack) {
-        return;
+        return false;
     }
     player.inventory.remove(slot, false);
     if (stack.amount > amount) {
         player.inventory.set(slot, { itemId: stack.itemId, amount: stack.amount - amount }, false);
     }
     player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
+    return true;
 };
 
 const openShop = (player: Player): void => {
     findShop(SHOP)?.open(player);
-};
-
-const wait = async (player: Player, ticks: number): Promise<void> => {
-    try {
-        await player.tickQueue.requestTicks({ ticks, type: QueueType.WEAK });
-    } catch {
-        // Interrupted: carry on
-    }
 };
 
 /** "I want to buy a shantay pass for 5 gold coins." */
@@ -60,18 +56,47 @@ const buyPass = async (player: Player, npc: Npc, said = true): Promise<void> => 
     const shantay = { npc, key: 'shantay' };
     if (coins(player) < PRICE) {
         const tree: DialogueTree = [
-            ...(said ? [(player: Player) => [Emote.GENERIC, 'I want to buy a shantay pass for 5 gold coins.']] : []),
-            (shantay: Npc) => [Emote.GENERIC, "Sorry friend, the Shantay Pass is 5 gold coins. You don't seem to have enough money!"],
+            ...(said ? [(player: Player) => [Mood.neutral, 'I want to buy a shantay pass for 5 gold coins.']] : []),
+            (shantay: Npc) => [Mood.neutral, "Sorry friend, the Shantay Pass is 5 gold coins. You don't seem to have enough money!"],
         ];
         await dialogue([player, shantay], tree);
         return;
     }
-    if (said) {
-        await dialogue([player, shantay], [player => [Emote.GENERIC, 'I want to buy a shantay pass for 5 gold coins.']]);
+    if (!player.inventory.hasSpace() && !player.inventory.has(gameId(PASS))) {
+        const tree: DialogueTree = [
+            ...(said ? [(player: Player) => [Mood.neutral, 'I want to buy a shantay pass for 5 gold coins.']] : []),
+            (shantay: Npc) => [Mood.neutral, "Sorry friend, you'll need more inventory space to buy a pass."],
+        ];
+        await dialogue([player, shantay], tree);
+        return;
     }
-    takeCoins(player, PRICE);
+    // Walked off, the talk just ends: here and below, nothing is sold, fined or sent anywhere (a script's own end)
+    if (said && !(await dialogue([player, shantay], [player => [Mood.neutral, 'I want to buy a shantay pass for 5 gold coins.']]))) {
+        return;
+    }
+    takeFromStack(player, COINS, PRICE);
     player.giveItem(gameId(PASS));
     await dialogue([player], [item => [gameId(PASS), 'You purchase a Shantay Pass.']]);
+};
+
+/**
+ * Off to Port Sarim's prison, with his parting words, said on every way there but one: one box, as filmed on 22 December 2007
+ * (video musebDgKTpU) and in Lost City 377.
+ */
+const transport = async (player: Player, npc: Npc): Promise<void> => {
+    const heard = await dialogue(
+        [player, { npc, key: 'shantay' }],
+        [
+            shantay => [
+                Mood.neutral,
+                "You are to be transported to a maximum security prison in Port Sarim. I hope you've learnt an important lesson from this.",
+            ],
+        ],
+    );
+    if (!heard) {
+        return;
+    }
+    sendToPortSarim(player);
 };
 
 const sendToPortSarim = (player: Player): void => {
@@ -82,136 +107,178 @@ const sendToPortSarim = (player: Player): void => {
 
 /** "I'll pay the fine.": with too little on them, from the bank. */
 const payFromBank = async (player: Player, npc: Npc): Promise<void> => {
-    await dialogue(
+    const heard = await dialogue(
         [player, { npc, key: 'shantay' }],
-        [player => [Emote.GENERIC, "I'll pay the fine."], shantay => [Emote.GENERIC, "Okay then..., you'll need access to your bank."]],
+        [player => [Mood.neutral, "I'll pay the fine."], shantay => [Mood.neutral, "Okay then..., you'll need access to your bank."]],
     );
+    if (!heard) {
+        return;
+    }
     openBankInterface({ player } as Parameters<typeof openBankInterface>[0]);
+};
+
+/** "No thanks, you're not having my money.", asked whether to pay from the bank: straight to Port Sarim. */
+// UNVERIFIED (MF-4): "Very well, I grow tired of you…" is OSRS's, from the wiki's transcript; Lost City 377 repeats "You have a
+// choice…" here. A 2005-07 video of a player with the fine only in the bank would settle it.
+const refuseBank = async (player: Player, npc: Npc): Promise<void> => {
+    const heard = await dialogue(
+        [player, { npc, key: 'shantay' }],
+        [
+            player => [Mood.neutral, "No thanks, you're not having my money."],
+            shantay => [Mood.neutral, "Very well, I grow tired of you, you'll be taken to a new jail in Port Sarim."],
+        ],
+    );
+    if (!heard) {
+        return;
+    }
+    sendToPortSarim(player);
 };
 
 /** "No thanks, you're not having my money.": pay after all, or Port Sarim. */
 const refuseFine = async (player: Player, npc: Npc): Promise<void> => {
-    let pays = false;
+    let choice = 0;
     await dialogue(
         [player, { npc, key: 'shantay' }],
         [
-            player => [Emote.GENERIC, "No thanks, you're not having my money."],
+            player => [Mood.neutral, "No thanks, you're not having my money."],
             shantay => [
-                Emote.GENERIC,
+                Mood.neutral,
                 'You have a choice. You can either pay five gold pieces or... You can be transported to a maximum security prison in Port Sarim.',
             ],
-            shantay => [Emote.GENERIC, 'Will you pay the five gold pieces?'],
-            options => [
-                'Yes, okay.',
-                [execute(() => (pays = true))],
-                'No, do your worst!',
-                [player => [Emote.ANGRY, 'No, do your worst!']],
-            ],
+            shantay => [Mood.neutral, 'Will you pay the five gold pieces?'],
+            options => ['Yes, okay.', [execute(() => (choice = 1))], 'No, do your worst!', [execute(() => (choice = 2))]],
         ],
     );
-    if (pays) {
-        await payFromBank(player, npc);
-        return;
+    if (choice === 1) {
+        await payFine(player, npc);
+    } else if (choice === 2) {
+        await transport(player, npc);
     }
-    await dialogue(
-        [player, { npc, key: 'shantay' }],
-        [
-            shantay => [
-                Emote.GENERIC,
-                "You are to be transported to a maximum security prison in Port Sarim. I hope you've learnt an important lesson from this.",
-            ],
-        ],
-    );
-    sendToPortSarim(player);
 };
 
 /** "Yes, okay.": the fine from the inventory, else the bank or Port Sarim. */
 const payFine = async (player: Player, npc: Npc): Promise<void> => {
     const shantay = { npc, key: 'shantay' };
-    await dialogue(
+    const heard = await dialogue(
         [player, shantay],
-        [player => [Emote.GENERIC, 'Yes, okay.'], shantay => [Emote.GENERIC, 'Good, I see that you have come to your senses.']],
+        [player => [Mood.neutral, 'Yes, okay.'], shantay => [Mood.neutral, 'Good, I see that you have come to your senses.']],
     );
+    if (!heard) {
+        return;
+    }
     if (coins(player) < PRICE) {
-        await dialogue([player, shantay], [shantay => [Emote.GENERIC, "You don't have that kind of cash on you I see."]]);
+        if (!(await dialogue([player, shantay], [shantay => [Mood.neutral, "You don't have that kind of cash on you I see."]]))) {
+            return;
+        }
         if (player.bank.amount(gameId(COINS)) >= PRICE) {
-            let fromBank = false;
+            let choice = 0;
             await dialogue(
                 [player, shantay],
                 [
                     shantay => [
-                        Emote.GENERIC,
+                        Mood.neutral,
                         'But perhaps you have some in your bank? Or would you prefer the maximum security prison in Port Sarim.',
                     ],
-                    shantay => [Emote.GENERIC, 'Which is it going to be?'],
-                    options => ["I'll pay the fine.", [execute(() => (fromBank = true))], "No thanks, you're not having my money.", []],
+                    shantay => [Mood.neutral, 'Which is it going to be?'],
+                    options => [
+                        "I'll pay the fine.",
+                        [execute(() => (choice = 1))],
+                        "No thanks, you're not having my money.",
+                        [execute(() => (choice = 2))],
+                    ],
                 ],
             );
-            await (fromBank ? payFromBank(player, npc) : refuseFine(player, npc));
+            if (choice === 1) {
+                await payFromBank(player, npc);
+            } else if (choice === 2) {
+                await refuseBank(player, npc);
+            }
             return;
         }
-        sendToPortSarim(player);
+        await transport(player, npc);
         return;
     }
-    takeCoins(player, PRICE);
+    takeFromStack(player, COINS, PRICE);
     player.savedMetadata[KEY] = 'paid';
     player.sendMessage('You hand over five gold pieces to Shantay.');
-    await dialogue([player, shantay], [shantay => [Emote.HAPPY, 'Great Effendi, now please try to keep the peace.']]);
+    await dialogue([player, shantay], [shantay => [Mood.neutral, 'Great Effendi, now please try to keep the peace.']]);
     player.sendMessage('Shantay unlocks the door to the cell.');
 };
 
 /** "I am definitely an outlaw, prepare to die!" */
 const arrest = async (player: Player, npc: Npc): Promise<void> => {
-    await dialogue(
+    const heard = await dialogue(
         [player, { npc, key: 'shantay' }],
         [
-            player => [Emote.ANGRY, 'I am definitely an outlaw, prepare to die!'],
-            shantay => [Emote.LAUGH, 'Ha, very funny.....'],
-            shantay => [Emote.ANGRY, `Guards arrest ${player.appearance.gender === 0 ? 'him' : 'her'}!`],
+            player => [Mood.neutral, 'I am definitely an outlaw, prepare to die!'],
+            shantay => [Mood.neutral, 'Ha, very funny.....'],
+            shantay => [Mood.neutral, `Guards arrest ${player.appearance.gender === 0 ? 'him' : 'her'}!`],
         ],
     );
+    if (!heard) {
+        return;
+    }
     player.sendMessage('The guards arrest you and place you in the jail.');
-    await wait(player, 2);
+    await player.delayManager.scriptDelay(2);
     player.savedMetadata[KEY] = 'jailed';
     player.teleport(JAIL);
-    let pays = false;
+    await askForFine(player, npc, "You'll have to stay in there until you pay the fine of five gold pieces. Do you want to pay now?");
+};
+
+/** Shantay asks a jailed player for the fine: on the arrest, and again whenever they try the cell's door. */
+export const askForFine = async (player: Player, npc: Npc, question: string): Promise<void> => {
+    let choice = 0;
     await dialogue(
         [player, { npc, key: 'shantay' }],
         [
-            shantay => [Emote.GENERIC, "You'll have to stay in there until you pay the fine of five gold pieces. Do you want to pay now?"],
-            options => ['Yes, okay.', [execute(() => (pays = true))], "No thanks, you're not having my money.", []],
+            shantay => [Mood.neutral, question],
+            options => [
+                'Yes, okay.',
+                [execute(() => (choice = 1))],
+                "No thanks, you're not having my money.",
+                [execute(() => (choice = 2))],
+            ],
         ],
     );
-    await (pays ? payFine(player, npc) : refuseFine(player, npc));
+    if (choice === 1) {
+        await payFine(player, npc);
+    } else if (choice === 2) {
+        await refuseFine(player, npc);
+    }
+};
+
+/** A player who got out of jail without paying, met again: he lets it go. */
+export const scoldEscapee = async (player: Player, npc: Npc): Promise<void> => {
+    player.savedMetadata[KEY] = 'talked';
+    await dialogue(
+        [player, { npc, key: 'shantay' }],
+        [
+            shantay => [
+                Mood.neutral,
+                "You should be in jail! Well, no doubt the authorities in Port Sarim know what they're doing. But if you get into any more trouble, you'll be stuck back in jail.",
+            ],
+        ],
+    );
 };
 
 /** "What is this place?" */
 const whatIsThisPlace = async (player: Player, npc: Npc): Promise<void> => {
     const shantay = { npc, key: 'shantay' };
     if (progress(player) === 'jailed') {
-        player.savedMetadata[KEY] = 'talked';
-        await dialogue(
-            [player, shantay],
-            [
-                shantay => [
-                    Emote.GENERIC,
-                    "You should be in jail! Well, no doubt the authorities in Port Sarim know what they're doing. But if you get into any more trouble, you'll be stuck back in jail.",
-                ],
-            ],
-        );
+        await scoldEscapee(player, npc);
         return;
     }
     let choice = 0;
     await dialogue(
         [player, shantay],
         [
-            player => [Emote.GENERIC, 'What is this place?'],
+            player => [Mood.neutral, 'What is this place?'],
             shantay => [
-                Emote.GENERIC,
+                Mood.neutral,
                 'This is the pass of Shantay. I guard this area with my men. I am responsible for keeping this pass open and repaired.',
             ],
             shantay => [
-                Emote.GENERIC,
+                Mood.neutral,
                 'My men and I prevent outlaws from getting out of the desert. And we stop the inexperienced from a dry death in the sands. Which would you say you were?',
             ],
             options => [
@@ -232,17 +299,17 @@ const whatIsThisPlace = async (player: Player, npc: Npc): Promise<void> => {
         await dialogue(
             [player, shantay],
             [
-                player => [Emote.GENERIC, 'I am a little inexperienced.'],
+                player => [Mood.neutral, 'I am a little inexperienced.'],
                 shantay => [
-                    Emote.GENERIC,
+                    Mood.neutral,
                     'Can I recommend that you purchase a full waterskin and a knife! These items will no doubt save your life. A waterskin will keep water from evaporating in the desert.',
                 ],
                 shantay => [
-                    Emote.GENERIC,
+                    Mood.neutral,
                     "And a keen woodsman with a knife can extract the juice from a cactus. Before you go into the desert, it's advisable to wear desert clothes. It's very hot in the desert and you'll surely cook if you wear armour.",
                 ],
                 shantay => [
-                    Emote.GENERIC,
+                    Mood.neutral,
                     'To keep the pass bandit free, we charge a small toll of five gold pieces. You can buy a desert pass from me, just ask me to open the shop. You can also use our free banking services by clicking on the chest.',
                 ],
             ],
@@ -251,17 +318,17 @@ const whatIsThisPlace = async (player: Player, npc: Npc): Promise<void> => {
         await dialogue(
             [player, shantay],
             [
-                player => [Emote.GENERIC, "Er, neither, I'm an adventurer."],
+                player => [Mood.neutral, "Er, neither, I'm an adventurer."],
                 shantay => [
-                    Emote.GENERIC,
+                    Mood.neutral,
                     "Great, I have just the thing for the desert adventurer. I sell desert clothes which will keep you cool in the heat of the desert. I also sell waterskins so that you won't die in the desert.",
                 ],
                 shantay => [
-                    Emote.GENERIC,
+                    Mood.neutral,
                     "A waterskin and a knife help you survive from the juice of a cactus. Use the chest to store your items, we'll take them to the bank. It's hot in the desert, you'll bake in all that armour.",
                 ],
                 shantay => [
-                    Emote.GENERIC,
+                    Mood.neutral,
                     'To keep the pass open we ask for 5 gold pieces. And we give you a Shantay Pass, just ask to see what I sell to buy one.',
                 ],
             ],
@@ -283,7 +350,7 @@ const afterwards = async (player: Player, npc: Npc): Promise<void> => {
                 'Can I see what you have to sell please?',
                 [execute(() => (next = 'shop'))],
                 'I must be going.',
-                [player => [Emote.GENERIC, 'I must be going.'], shantay => [Emote.GENERIC, 'So long...']],
+                [player => [Mood.neutral, 'I must be going.'], shantay => [Mood.neutral, 'So long...']],
                 'Why do I have to pay to go into the desert?',
                 [execute(() => (next = 'why'))],
             ],
@@ -292,26 +359,26 @@ const afterwards = async (player: Player, npc: Npc): Promise<void> => {
     if (next === 'shop') {
         await seeShop(player, npc);
     } else if (next === 'why') {
-        await dialogue([player, shantay], [player => [Emote.GENERIC, 'Why do I have to pay to go into the desert?']]);
+        await dialogue([player, shantay], [player => [Mood.neutral, 'Why do I have to pay to go into the desert?']]);
         player.sendMessage('Shantay opens his arms wide as if to embrace you.');
-        await wait(player, 3);
+        await player.delayManager.scriptDelay(3);
         let shop = false;
         await dialogue(
             [player, shantay],
             [
                 shantay => [
-                    Emote.ANGRY,
+                    Mood.neutral,
                     'Effendi, you insult me! I am not interested in making a profit from you! I merely seek to cover my expenses in keeping this pass open.',
                 ],
                 shantay => [
-                    Emote.GENERIC,
+                    Mood.neutral,
                     "There is repair work to carry out and also the men's wages to consider. For the paltry sum of 5 Gold pieces, I think we offer a great service.",
                 ],
                 options => [
                     'Can I see what you have to sell please?',
                     [execute(() => (shop = true))],
                     'I must be going.',
-                    [player => [Emote.GENERIC, 'I must be going.'], shantay => [Emote.GENERIC, 'So long...']],
+                    [player => [Mood.neutral, 'I must be going.'], shantay => [Mood.neutral, 'So long...']],
                 ],
             ],
         );
@@ -325,18 +392,27 @@ const afterwards = async (player: Player, npc: Npc): Promise<void> => {
 const seeShop = async (player: Player, npc: Npc): Promise<void> => {
     await dialogue(
         [player, { npc, key: 'shantay' }],
-        [player => [Emote.GENERIC, 'Can I see what you have to sell please?'], shantay => [Emote.HAPPY, 'Absolutely Effendi!']],
+        [player => [Mood.neutral, 'Can I see what you have to sell please?'], shantay => [Mood.neutral, 'Absolutely Effendi!']],
     );
     openShop(player);
 };
 
-const talk: npcInteractionActionHandler = async ({ player, npc }) => {
-    // Now and then a scrumpled paper falls from his pocket (2004scape's guess from OSRS: about one talk in a hundred)
-    if (randomBetween(0, 99) === 0) {
-        player.sendMessage("Something drops out of Shantay's pocket onto the floor.");
-        player.sendMessage('It looks like a piece of paper.');
-        player.instance.spawnWorldItem({ itemId: gameId('rs:scrumpled_paper'), amount: 1 }, npc.position, { owner: player, expires: 300 });
+/** The odds of the paper, once a talk has been open this long (the OSRS wiki's 1/128; the ten ticks are RuneScape's). */
+const PAPER_ODDS = 128;
+const PAPER_TICKS = 10;
+
+/** A scrumpled paper falls from his pocket, now and then, while a talk with him stays open. */
+const dropPaperWhile = async (player: Player, npc: Npc, talking: () => boolean): Promise<void> => {
+    await schedule(PAPER_TICKS);
+    if (!talking() || randomBetween(1, PAPER_ODDS) !== 1) {
+        return;
     }
+    player.sendMessage("Something drops out of Shantay's pocket onto the floor.");
+    player.sendMessage('It looks like a piece of paper.');
+    player.instance.spawnWorldItem({ itemId: gameId('rs:scrumpled_paper'), amount: 1 }, npc.position, { owner: player, expires: 300 });
+};
+
+const converse = async (player: Player, npc: Npc): Promise<void> => {
     const first = progress(player) === undefined;
     if (first) {
         player.savedMetadata[KEY] = 'talked';
@@ -344,7 +420,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     let next = '';
     const greeting: DialogueTree = [
         (shantay: Npc) => [
-            Emote.GENERIC,
+            Mood.neutral,
             first
                 ? 'Hello effendi, I am Shantay.'
                 : "Hello again friend. Please read the billboard poster before going into the desert. It'll give yer details on the dangers you can face.",
@@ -352,7 +428,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
         ...(first
             ? [
                   (shantay: Npc) => [
-                      Emote.GENERIC,
+                      Mood.neutral,
                       "I see you're new. Please read the billboard poster before going into the desert. It'll give yer details on the dangers you can face.",
                   ],
               ]
@@ -363,7 +439,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
             'Can I see what you have to sell please?',
             [execute(() => (next = 'shop'))],
             'I must be going.',
-            [(player: Player) => [Emote.GENERIC, 'I must be going.'], (shantay: Npc) => [Emote.GENERIC, 'So long...']],
+            [(player: Player) => [Mood.neutral, 'I must be going.'], (shantay: Npc) => [Mood.neutral, 'So long...']],
             'I want to buy a shantay pass for 5 gold coins.',
             [execute(() => (next = 'pass'))],
         ],
@@ -378,10 +454,20 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     }
 };
 
+const talk: npcInteractionActionHandler = async ({ player, npc }) => {
+    let talking = true;
+    void dropPaperWhile(player, npc, () => talking);
+    try {
+        await converse(player, npc);
+    } finally {
+        talking = false;
+    }
+};
+
 export default {
     pluginId: 'rs:shantay',
     hooks: [
-        { type: 'npc_interaction', npcs: 'rs:shantay', options: 'talk-to', walkTo: true, handler: talk },
+        { type: 'npc_interaction', npcs: 'rs:shantay', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talk },
         { type: 'npc_interaction', npcs: 'rs:shantay', options: 'trade', walkTo: true, handler: ({ player }) => openShop(player) },
         {
             type: 'npc_interaction',

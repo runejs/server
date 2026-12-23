@@ -4,7 +4,7 @@ import type { SkillName } from '@engine/world/actor/skills';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { protectsFrom } from '../prayer/prayers';
 import { npcDetailsOf } from './npc-details';
-import type { CombatSpell } from './spells';
+import type { CombatSpell, DrainOnHit } from './spells';
 
 /**
  * The effects of the curse and binding spells, as `player_magic.rs2` and `npc_combat_magic.rs2` have them: a
@@ -26,6 +26,11 @@ export const baseLevelOf = (actor: Actor, skill: SkillName): number => {
     return actor.skills.get(skill).level;
 };
 
+/**
+ * Whether a curse has already taken hold: it is not cast again on a stat below its level.
+ * UNVERIFIED (MR-1): that this holds for an NPC's curses too (Ahrim's), and that his take 1 and 5% as a player's do. A
+ * recording of Ahrim against a player who drinks nothing would settle both.
+ */
 export const isDrained = (actor: Actor, skill: SkillName): boolean => actor.skills.get(skill).level < baseLevelOf(actor, skill);
 
 /**
@@ -114,22 +119,36 @@ export const spellEffectAllowed = (caster: Player, target: Actor, spell: CombatS
     return true;
 };
 
+const drainOnHit = (caster: Actor, target: Actor, { skill, constant, percent, when, monsters, line }: DrainOnHit): void => {
+    if (monsters === false && isNpc(caster)) {
+        return;
+    }
+    const current = target.skills.get(skill).level;
+    const base = baseLevelOf(target, skill);
+    if (when !== 'always' && (current < base || (when === 'at_base' && current > base))) {
+        return;
+    }
+    drainStat(target, skill, constant, percent);
+    if (line && isPlayer(target)) {
+        target.sendMessage(line);
+    }
+};
+
 /**
  * The spell has landed: the curse takes, the binding holds. An NPC is held a tick longer, as the game holds it;
  * a player protecting from magic is held half as long.
  */
-export const applySpellEffects = (target: Actor, spell: CombatSpell): void => {
+export const applySpellEffects = (caster: Actor, target: Actor, spell: CombatSpell): void => {
     if (spell.drain && !isDrained(target, spell.drain.skill)) {
         drainStat(target, spell.drain.skill, spell.drain.constant, spell.drain.percent);
         if (isPlayer(target)) {
             target.sendMessage('You feel weakened.');
         }
     }
-    if (spell.drainOnHit && !isDrained(target, spell.drainOnHit.skill)) {
-        drainStat(target, spell.drainOnHit.skill, spell.drainOnHit.constant, spell.drainOnHit.percent);
+    if (spell.drainOnHit) {
+        drainOnHit(caster, target, spell.drainOnHit);
     }
     if (spell.freeze) {
-        target.walkingQueue.clear();
         if (isNpc(target)) {
             target.freeze(spell.freeze + 1);
         } else {

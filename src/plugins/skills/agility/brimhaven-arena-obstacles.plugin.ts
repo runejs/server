@@ -3,8 +3,7 @@ import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { scriptedStance } from '@engine/world/actor/player/sync/stance';
 import { Position } from '@engine/world/position';
-import { dealDamage } from '@plugins/combat/core/hits';
-import { Glide, LOG_BALANCE, Sound, glide, keepsFooting, onObstacle, pDelay, walkOver, walkOverTo } from './obstacles';
+import { Glide, LOG_BALANCE, Sound, glide, hurt, keepsFooting, onObstacle, pDelay, walkOver, walkOverTo } from './obstacles';
 
 /**
  * The obstacles between Brimhaven's Agility Arena's platforms, as Lost City's 377 scripts play them (agilityarena.rs2,
@@ -39,6 +38,9 @@ const ROPESWING_REACH = 10;
 /** The hand holds' middle pieces, which say which way a run of them goes. */
 const HANDHOLDS_MIDDLE = 3584;
 const BROKEN_PLANK = 3576;
+// UNVERIFIED (CW-9): how likely each obstacle is to fail (every keepsFooting below) is Lost City 377's, unsourced;
+// Lost City 289's chances differ (the rope swing 100/310 there, 225/285 here). OSRS has changed its own since, so only a
+// source of 2005-07 would settle it.
 /** Every fall in the arena: 5% of hitpoints, and 2. */
 const arenaFall = (player: Player): number => Math.floor((player.skills.getLevel('hitpoints') * 5) / 100) + 2;
 /** The arena's XP (377's stat_advance, in tenths there). */
@@ -72,7 +74,7 @@ const ropeBalance = ({ player, object, position }: ObjectInteractionAction) =>
             await pDelay(0);
             player.sendMessage('You lost your balance!');
             await walkOver(player, 0, -way);
-            dealDamage(player, { damage: arenaFall(player) });
+            hurt(player, arenaFall(player));
             return;
         }
         await walkOver(player, 0, way);
@@ -117,7 +119,7 @@ const ropeswing = ({ player, object, position }: ObjectInteractionAction) => {
             player.playSound(ArenaSound.FALL_LAND);
             dropBelow(player);
             await pDelay(0);
-            dealDamage(player, { damage: arenaFall(player) });
+            hurt(player, arenaFall(player));
             return;
         }
         player.instance.animateGameObject(object, Seq.ROPE_ANIMATION);
@@ -127,7 +129,10 @@ const ropeswing = ({ player, object, position }: ObjectInteractionAction) => {
     });
 };
 
-/** A run of six jumps from pillar top to pillar top, the way the first is from the player. */
+/**
+ * A run of seven jumps, onto the first pillar and from pillar top to pillar top to the far side, the way the first is
+ * from the player: two, the footing roll, then five more (Lost City 377's agilityarena.rs2; OSRS records seven).
+ */
 const pillarTops = ({ player, position }: ObjectInteractionAction) =>
     onObstacle(player, async () => {
         await pDelay(0);
@@ -147,10 +152,10 @@ const pillarTops = ({ player, position }: ObjectInteractionAction) =>
             await pDelay(0);
             player.sendMessage('You lost your balance!');
             await walkOver(player, -dy, dx);
-            dealDamage(player, { damage: arenaFall(player) });
+            hurt(player, arenaFall(player));
             return;
         }
-        for (let left = 0; left < 4; left++) {
+        for (let left = 0; left < 5; left++) {
             await jump();
         }
         player.skills.addExp('agility', XP.pillars);
@@ -195,7 +200,7 @@ const handholds = ({ player, object, position }: ObjectInteractionAction) => {
             player.teleport(step(player, -dx, -dy));
             player.playSound(Sound.STUMBLE_LOOP, 5);
             await pDelay(0);
-            dealDamage(player, { damage: arenaFall(player) });
+            hurt(player, arenaFall(player));
             return;
         }
         for (let hold = 0; hold < 5; hold++) {
@@ -258,7 +263,7 @@ const monkeybars = ({ player, object, position }: ObjectInteractionAction) => {
             dropBelow(player);
             await pDelay(0);
             await walkOver(player, 0, -dy);
-            dealDamage(player, { damage: arenaFall(player) });
+            hurt(player, arenaFall(player));
             return;
         }
         await walkOver(player, dx, dy);
@@ -314,7 +319,7 @@ const log = ({ player, position }: ObjectInteractionAction) =>
             await pDelay(0);
             player.sendMessage('You lost your balance!');
             await walkOver(player, -dx, -dy);
-            dealDamage(player, { damage: arenaFall(player) });
+            hurt(player, arenaFall(player));
             return;
         }
         await walkOver(player, dx, dy);
@@ -347,7 +352,7 @@ const plank = ({ player, position }: ObjectInteractionAction) =>
             player.sendMessage('You stepped on a broken piece of plank!');
             player.teleport(step(player, -way, 0));
             await pDelay(0);
-            dealDamage(player, { damage: arenaFall(player) });
+            hurt(player, arenaFall(player));
             return;
         }
         player.playSound(ArenaSound.PLANKWALK, 4, 10);

@@ -4,7 +4,7 @@ import { dialogueAction } from '@engine/world/actor/player/dialogue-action';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { logger } from '@runejs/common';
-import { STAIRCASES, STAIRCASE_IDS, STRAIGHT_UP_OR_DOWN_IDS, type Staircase } from './staircases';
+import { STAIRCASES, STAIRCASE_IDS, STRAIGHT_UP_OR_DOWN_IDS, type Staircase, spiralLanding } from './staircases';
 
 /**
  * Staircases whose script waits the arrive delay itself, as 2004Scape's do for 1722 and 1723 (p_arrivedelay): a
@@ -15,11 +15,22 @@ import { STAIRCASES, STAIRCASE_IDS, STRAIGHT_UP_OR_DOWN_IDS, type Staircase } fr
 const SCRIPT_ARRIVE_DELAYED_IDS = [
     'rs:object/1722',
     'rs:object/1723',
+    'rs:object/1733',
+    'rs:object/1736',
+    'rs:object/1737',
+    'rs:object/1734',
+    'rs:object/16173',
     'rs:object/2616',
     'rs:object/2617',
+    'rs:object/9582',
     'rs:object/9584',
     'rs:object/11498',
     'rs:object/11499',
+    // Burthorpe Castle's and its games room's, two ticks as recorded (cap3252 t4165 and t4998)
+    'rs:object/4620',
+    'rs:object/4622',
+    'rs:object/4625',
+    'rs:object/4626',
 ];
 
 /** Climbed, or walked: Draynor Manor's basement stairs say Walk-Down and Walk-up. */
@@ -40,25 +51,28 @@ export const landingFor = (stairs: Staircase, from: Position, way: Way = 'up'): 
 };
 
 /**
- * The jump to the far end, at once, as 2004scape's p_telejump.
+ * The jump to the far end, at once, as 2004scape's p_telejump, without a word: 2004scape's stairs send no message, nor
+ * do OSRS's ordinary ones (only Trouble Brewing's 10136 and 10137 talk, and they are not in this table). The way out of the
+ * pit under Yanille's dungeon does, in Lost City 377.
  */
-const climb = (player: Player, landing: Position, way: Way, name: string, silent = false): void => {
-    if (!silent) {
-        player.sendMessage(`You climb ${way} the ${name}.`);
+const climb = (player: Player, landing: Position, line?: string): void => {
+    if (line !== undefined) {
+        player.sendMessage(line);
     }
     player.teleport(landing);
 };
 
-export const action: objectInteractionActionHandler = ({ player, object, objectConfig, position, option }) => {
+export const action: objectInteractionActionHandler = async ({ player, object, objectConfig, position, option }) => {
     const stairs = findStaircase(object.objectId, position);
     const name = (objectConfig.name || 'staircase').toLowerCase();
 
-    if (!stairs && !STRAIGHT_UP_OR_DOWN_IDS.includes(object.objectId)) {
+    const spiral = spiralLanding(object, 'up') ?? spiralLanding(object, 'down');
+    if (!stairs && !spiral && !STRAIGHT_UP_OR_DOWN_IDS.includes(object.objectId)) {
         logger.warn(`Staircase ${object.objectId} at ${position.x},${position.y},${position.level} has no landing.`);
-        player.sendMessage('These stairs do not lead anywhere yet.');
+        player.sendMessage('Nothing interesting happens.');
         return;
     }
-    if (!stairs) {
+    if (!stairs && !spiral) {
         logger.warn(
             `Staircase ${object.objectId} at ${position.x},${position.y},${position.level} has no landing; going straight up or down.`,
         );
@@ -67,6 +81,10 @@ export const action: objectInteractionActionHandler = ({ player, object, objectC
     const landing = (way: Way): Position => {
         if (stairs) {
             return landingFor(stairs, player.position, way);
+        }
+        const landed = spiralLanding(object, way);
+        if (landed) {
+            return new Position(...landed);
         }
         const { x, y, level } = player.position;
         return new Position(x, y, level + (way === 'up' ? 1 : -1));
@@ -80,14 +98,17 @@ export const action: objectInteractionActionHandler = ({ player, object, objectC
                 d.close();
                 if (d.action === 1 || d.action === 2) {
                     const chosen: Way = d.action === 1 ? 'up' : 'down';
-                    climb(player, landing(chosen), chosen, name, stairs?.silent);
+                    climb(player, landing(chosen), stairs?.line);
                 }
             });
         return;
     }
 
+    if (stairs?.pause) {
+        await player.delayManager.applyDelay(stairs.pause);
+    }
     const way: Way = option === 'climb-down' || option === 'walk-down' ? 'down' : 'up';
-    climb(player, landing(way), way, name, stairs?.silent);
+    climb(player, landing(way), stairs?.line);
 };
 
 export default {

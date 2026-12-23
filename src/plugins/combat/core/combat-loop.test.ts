@@ -1,11 +1,14 @@
 import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
 import { createCombatActor } from './_testing';
-import { startCombat } from './combat-loop';
-import { combatStateOf } from './combat-state';
+import { onFightStart, startCombat } from './combat-loop';
+import { combatStateOf, underAttackBy } from './combat-state';
 import type { AttackStrategy } from './strategy';
 
-jest.mock('@engine/config/config-handler', () => ({ findItem: jest.fn(), findNpc: jest.fn() }));
+jest.mock('@engine/config/config-handler', () => ({
+    findItem: jest.fn(),
+    findNpc: (key: string) => (key === 'rs:death_spawn' ? { combat: { unnoticed: true } } : undefined),
+}));
 
 describe('the combat loop', () => {
     let attacker: ReturnType<typeof createCombatActor>;
@@ -21,6 +24,69 @@ describe('the combat loop', () => {
             perform: jest.fn(),
             ended: jest.fn(),
         };
+    });
+
+    it('should tell content as a fight is set out on, before a swing', () => {
+        const told = jest.fn();
+        onFightStart('test', told);
+
+        startCombat(attacker.actor, target.actor, strategy);
+        onFightStart('test', () => undefined);
+
+        expect(told).toHaveBeenCalledWith(attacker.actor, target.actor);
+        expect(strategy.perform).not.toHaveBeenCalled();
+    });
+
+    it.each([
+        ['rs:goblin', 1],
+        ['rs:death_spawn', 0],
+    ])('should count %s against its target as %i attackers', async (key, attackers) => {
+        const monster = createCombatActor('npc', key);
+        startCombat(monster.actor, attacker.actor, strategy);
+        await monster.advance(1);
+
+        expect(strategy.perform).toHaveBeenCalledTimes(1);
+        expect(underAttackBy(attacker.actor)).toHaveLength(attackers);
+    });
+
+    describe('leaves nothing of itself on either fighter', () => {
+        const listeners = () => [attacker, target].map(({ leaveListeners }) => leaveListeners.size);
+        const interruptions = () => attacker.interrupted.observers.length;
+        let before: number[];
+        let interruptionsBefore: number;
+
+        beforeEach(() => {
+            // What each fighter's own combat state listens for, whatever the fight
+            [attacker, target].forEach(({ actor }) => combatStateOf(actor));
+            before = listeners();
+            interruptionsBefore = interruptions();
+            startCombat(attacker.actor, target.actor, strategy);
+            expect(listeners()).not.toEqual(before);
+        });
+
+        it('when it ends by itself, however often', async () => {
+            for (let fight = 0; fight < 5; fight++) {
+                combatStateOf(target.actor).dying = true;
+                await attacker.advance(1);
+                combatStateOf(target.actor).dying = false;
+                expect(listeners()).toEqual(before);
+                expect(interruptions()).toBe(interruptionsBefore);
+                startCombat(attacker.actor, target.actor, strategy);
+            }
+        });
+
+        it('when the target leaves the world, though the attacker has no turn after it', () => {
+            target.leave();
+            expect(attacker.leaveListeners.size).toBe(before[0]);
+            expect(interruptions()).toBe(interruptionsBefore);
+            expect(combatStateOf(attacker.actor).target).toBeNull();
+        });
+
+        it('when the attacker leaves the world', () => {
+            attacker.leave();
+            expect(target.leaveListeners.size).toBe(before[1]);
+            expect(interruptions()).toBe(interruptionsBefore);
+        });
     });
 
     describe('against a player watching a cutscene', () => {

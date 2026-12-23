@@ -21,8 +21,8 @@ export default {
             journalHandler: DEMON_SLAYER_JOURNAL,
             varps: demonSlayerVarps,
             onComplete: {
-                // Silverlight on the scroll at 2004scape's zoom; the player keeps it
-                questCompleteWidget: { rewardText: ['Silverlight'], itemId: gameId(SILVERLIGHT), modelZoom: 250 },
+                // Silverlight on the scroll; the player keeps it
+                questCompleteWidget: { rewardText: ['Silverlight'], itemId: gameId(SILVERLIGHT), modelZoom: 260 },
             },
         }),
     ],

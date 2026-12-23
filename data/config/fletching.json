@@ -1,5 +1,5 @@
 {
-    "___source": "Lost City 377's skill_fletching (2004 behaviour carried over, ranked with 2004scape): the logs, what each cuts into at what level and XP, the stringing, arrowheads and dart tips, whole XP. The make-1/5/10/X chatbox (303/304) is the 435 cache's; arrows and darts go a set at a time per use, as Lost City and OSRS before its 2018 rework have them.",
+    "___source": "Lost City 377's skill_fletching (2004 behaviour carried over, ranked with 2004scape): the logs, what each cuts into at what level and XP, the stringing, arrowheads and dart tips, whole XP. The make-1/5/10/X chatbox (303/304) is the 435 cache's; arrows and darts go a set at a time per use, as Lost City and OSRS before its 2018 rework have them. Bolts, gem bolt tips and tipped bolts (Crossbows, 31 July 2006, after Lost City) are the OSRS wiki's levels, XP (per bolt) and counts, by item id; ogre arrows (Big Chompy Bird Hunting) are Lost City's ogre_arrows.rs2. Review fletching #4, #5: barbed bolts (barb bolttips on bronze bolts, 51, 9.5 XP a bolt: Lost City's bolts.dbrow and the OSRS wiki); a gem cut into bolt tips shows its own cutting animation with the chisel sound (Lost City's opal row; OSRS, the others), pearls neither (Lost City). Crossbows (31 Jul 2006; review fletching #1-#3, the OSRS wiki's levels and XP, the recordings): a knife on logs offers a stock too ('You carefully cut the wood into a crossbow stock.'), teak and mahogany only a stock; a stock on its limbs, with a hammer held, makes the unstrung crossbow with its own animation (4436-4442) and fletch_crossbow, 'You attach the stock to the limbs and create an unstrung crossbow.'; a crossbow string on it strings it. Open with research, not guessed: the no-hammer line and the stringing line (review N9), and the stringing animation (N8: OSRS's are not in the 435). The mith grapple (31 Jul 2006): a grapple tip on one mithril bolt (59, 11 XP) makes 9418, the unfinished one that 'needs a rope', and a rope on it 9419 (no XP; needs-source NS-69, the OSRS wiki's recipes); both lines, their sound and the tick's wait are recorded (OSRS cap801, cap1134).",
     "logs": [
         {
             "log": "rs:logs",
@@ -13,6 +13,11 @@
                 "item": "rs:longbow_u",
                 "level": 10,
                 "xp": 10.0
+            },
+            "stock": {
+                "item": "rs:wooden_stock",
+                "level": 9,
+                "xp": 6
             }
         },
         {
@@ -27,6 +32,11 @@
                 "item": "rs:oak_longbow_u",
                 "level": 25,
                 "xp": 25.0
+            },
+            "stock": {
+                "item": "rs:oak_stock",
+                "level": 24,
+                "xp": 16
             }
         },
         {
@@ -41,6 +51,20 @@
                 "item": "rs:willow_longbow_u",
                 "level": 40,
                 "xp": 41.5
+            },
+            "stock": {
+                "item": "rs:willow_stock",
+                "level": 39,
+                "xp": 22
+            }
+        },
+        {
+            "log": "rs:teak_logs",
+            "shafts": 0,
+            "stock": {
+                "item": "rs:teak_stock",
+                "level": 46,
+                "xp": 27
             }
         },
         {
@@ -55,6 +79,20 @@
                 "item": "rs:maple_longbow_u",
                 "level": 55,
                 "xp": 58.3
+            },
+            "stock": {
+                "item": "rs:maple_stock",
+                "level": 54,
+                "xp": 32
+            }
+        },
+        {
+            "log": "rs:mahogany_logs",
+            "shafts": 0,
+            "stock": {
+                "item": "rs:mahogany_stock",
+                "level": 61,
+                "xp": 41
             }
         },
         {
@@ -69,6 +107,11 @@
                 "item": "rs:yew_longbow_u",
                 "level": 70,
                 "xp": 75.0
+            },
+            "stock": {
+                "item": "rs:yew_stock",
+                "level": 69,
+                "xp": 50
             }
         },
         {
@@ -271,7 +314,385 @@
     "animation": 1248,
     "sounds": {
         "fletch": "rs:sound/fletch",
-        "string": "rs:sound/string_bow"
+        "fletchCrossbow": "rs:sound/fletch_crossbow"
     },
-    "cutTicks": 3
+    "bolts": [
+        {
+            "item": "rs:bronze_bolts_unf",
+            "product": "rs:bronze_bolt",
+            "count": 10,
+            "level": 9,
+            "xp": 0.5
+        },
+        {
+            "item": "rs:blurite_bolts_unf",
+            "product": "rs:blurite_bolt",
+            "count": 10,
+            "level": 24,
+            "xp": 1.0
+        },
+        {
+            "item": "rs:iron_bolts_unf",
+            "product": "rs:iron_bolt",
+            "count": 10,
+            "level": 39,
+            "xp": 1.5
+        },
+        {
+            "item": "rs:silver_bolts_unf",
+            "product": "rs:silver_bolt",
+            "count": 10,
+            "level": 43,
+            "xp": 2.5
+        },
+        {
+            "item": "rs:steel_bolts_unf",
+            "product": "rs:steel_bolt",
+            "count": 10,
+            "level": 46,
+            "xp": 3.5
+        },
+        {
+            "item": "rs:mithril_bolts_unf",
+            "product": "rs:mithril_bolt",
+            "count": 10,
+            "level": 54,
+            "xp": 5.0
+        },
+        {
+            "item": "rs:adamant_bolts_unf",
+            "product": "rs:adamant_bolt",
+            "count": 10,
+            "level": 61,
+            "xp": 7.0
+        },
+        {
+            "item": "rs:runite_bolts_unf",
+            "product": "rs:runite_bolt",
+            "count": 10,
+            "level": 69,
+            "xp": 10.0
+        }
+    ],
+    "boltTips": [
+        {
+            "gem": "rs:opal",
+            "tips": "rs:opal_bolt_tips",
+            "count": 12,
+            "level": 11,
+            "xp": 1.5,
+            "animation": 890,
+            "sound": "rs:sound/chisel"
+        },
+        {
+            "gem": "rs:jade",
+            "tips": "rs:jade_bolt_tips",
+            "count": 12,
+            "level": 26,
+            "xp": 2,
+            "animation": 891,
+            "sound": "rs:sound/chisel"
+        },
+        {
+            "gem": "rs:oyster_pearl",
+            "tips": "rs:pearl_bolt_tips",
+            "count": 6,
+            "level": 41,
+            "xp": 3.2
+        },
+        {
+            "gem": "rs:oyster_pearls",
+            "tips": "rs:pearl_bolt_tips",
+            "count": 24,
+            "level": 41,
+            "xp": 3.2
+        },
+        {
+            "gem": "rs:red_topaz",
+            "tips": "rs:topaz_bolt_tips",
+            "count": 12,
+            "level": 48,
+            "xp": 3.9,
+            "animation": 892,
+            "sound": "rs:sound/chisel"
+        },
+        {
+            "gem": "rs:sapphire",
+            "tips": "rs:sapphire_bolt_tips",
+            "count": 12,
+            "level": 56,
+            "xp": 4,
+            "animation": 888,
+            "sound": "rs:sound/chisel"
+        },
+        {
+            "gem": "rs:emerald",
+            "tips": "rs:emerald_bolt_tips",
+            "count": 12,
+            "level": 58,
+            "xp": 5.5,
+            "animation": 889,
+            "sound": "rs:sound/chisel"
+        },
+        {
+            "gem": "rs:ruby",
+            "tips": "rs:ruby_bolt_tips",
+            "count": 12,
+            "level": 63,
+            "xp": 6.3,
+            "animation": 887,
+            "sound": "rs:sound/chisel"
+        },
+        {
+            "gem": "rs:diamond",
+            "tips": "rs:diamond_bolt_tips",
+            "count": 12,
+            "level": 65,
+            "xp": 7,
+            "animation": 886,
+            "sound": "rs:sound/chisel"
+        },
+        {
+            "gem": "rs:dragonstone",
+            "tips": "rs:dragon_bolt_tips",
+            "count": 12,
+            "level": 71,
+            "xp": 8.2,
+            "animation": 885,
+            "sound": "rs:sound/chisel"
+        },
+        {
+            "gem": "rs:onyx",
+            "tips": "rs:onyx_bolt_tips",
+            "count": 24,
+            "level": 73,
+            "xp": 9.4,
+            "animation": 2717,
+            "sound": "rs:sound/chisel"
+        }
+    ],
+    "tippedBolts": [
+        {
+            "bolts": "rs:bronze_bolt",
+            "tips": "rs:opal_bolt_tips",
+            "product": "rs:opal_bolt",
+            "count": 10,
+            "level": 11,
+            "xp": 1.6
+        },
+        {
+            "bolts": "rs:blurite_bolt",
+            "tips": "rs:jade_bolt_tips",
+            "product": "rs:jade_bolts",
+            "count": 10,
+            "level": 26,
+            "xp": 2.4
+        },
+        {
+            "bolts": "rs:iron_bolt",
+            "tips": "rs:pearl_bolt_tips",
+            "product": "rs:pearl_bolts",
+            "count": 10,
+            "level": 41,
+            "xp": 3.2
+        },
+        {
+            "bolts": "rs:steel_bolt",
+            "tips": "rs:topaz_bolt_tips",
+            "product": "rs:topaz_bolts",
+            "count": 10,
+            "level": 48,
+            "xp": 3.9
+        },
+        {
+            "bolts": "rs:mithril_bolt",
+            "tips": "rs:sapphire_bolt_tips",
+            "product": "rs:sapphire_bolt",
+            "count": 10,
+            "level": 56,
+            "xp": 4.7
+        },
+        {
+            "bolts": "rs:mithril_bolt",
+            "tips": "rs:emerald_bolt_tips",
+            "product": "rs:emerald_bolt",
+            "count": 10,
+            "level": 58,
+            "xp": 5.5
+        },
+        {
+            "bolts": "rs:adamant_bolt",
+            "tips": "rs:ruby_bolt_tips",
+            "product": "rs:ruby_bolts",
+            "count": 10,
+            "level": 63,
+            "xp": 6.3
+        },
+        {
+            "bolts": "rs:adamant_bolt",
+            "tips": "rs:diamond_bolt_tips",
+            "product": "rs:diamond_bolts",
+            "count": 10,
+            "level": 65,
+            "xp": 7.0
+        },
+        {
+            "bolts": "rs:runite_bolt",
+            "tips": "rs:dragon_bolt_tips",
+            "product": "rs:dragon_bolts",
+            "count": 10,
+            "level": 71,
+            "xp": 8.2
+        },
+        {
+            "bolts": "rs:runite_bolt",
+            "tips": "rs:onyx_bolt_tips",
+            "product": "rs:onyx_bolt",
+            "count": 10,
+            "level": 73,
+            "xp": 9.4
+        },
+        {
+            "bolts": "rs:bronze_bolt",
+            "tips": "rs:barb_bolttips",
+            "product": "rs:barbed_bolts",
+            "count": 10,
+            "level": 51,
+            "xp": 9.5
+        }
+    ],
+    "ogre": {
+        "quest": "rs:big_chompy_bird_hunting",
+        "level": 5,
+        "shafts": {
+            "log": "rs:achey_logs",
+            "min": 2,
+            "max": 6,
+            "xpEach": 1.8
+        },
+        "flight": {
+            "feathersEach": 4,
+            "most": 6,
+            "xpEach": 1.5
+        },
+        "arrows": {
+            "tips": "rs:wolfbone_arrowtips",
+            "most": 6,
+            "xpEach": 1
+        }
+    },
+    "limbs": [
+        {
+            "stock": "rs:wooden_stock",
+            "limbs": "rs:bronze_limbs",
+            "product": "rs:bronze_c_bow_u",
+            "level": 9,
+            "xp": 12,
+            "animation": 4436
+        },
+        {
+            "stock": "rs:oak_stock",
+            "limbs": "rs:blurite_limbs",
+            "product": "rs:blurite_c_bow_u",
+            "level": 24,
+            "xp": 32,
+            "animation": 4437
+        },
+        {
+            "stock": "rs:willow_stock",
+            "limbs": "rs:iron_limbs",
+            "product": "rs:iron_c_bow_u",
+            "level": 39,
+            "xp": 44,
+            "animation": 4438
+        },
+        {
+            "stock": "rs:teak_stock",
+            "limbs": "rs:steel_limbs",
+            "product": "rs:steel_c_bow_u",
+            "level": 46,
+            "xp": 54,
+            "animation": 4439
+        },
+        {
+            "stock": "rs:maple_stock",
+            "limbs": "rs:mithril_limbs",
+            "product": "rs:mithril_c_bow_u",
+            "level": 54,
+            "xp": 64,
+            "animation": 4440
+        },
+        {
+            "stock": "rs:mahogany_stock",
+            "limbs": "rs:adamantite_limbs",
+            "product": "rs:adamant_c_bow_u",
+            "level": 61,
+            "xp": 82,
+            "animation": 4441
+        },
+        {
+            "stock": "rs:yew_stock",
+            "limbs": "rs:runite_limbs",
+            "product": "rs:runite_c_bow_u",
+            "level": 69,
+            "xp": 100,
+            "animation": 4442
+        }
+    ],
+    "crossbowStringing": [
+        {
+            "item": "rs:bronze_c_bow_u",
+            "product": "rs:bronze_crossbow",
+            "level": 9,
+            "xp": 6
+        },
+        {
+            "item": "rs:blurite_c_bow_u",
+            "product": "rs:blurite_c_bow",
+            "level": 24,
+            "xp": 16
+        },
+        {
+            "item": "rs:iron_c_bow_u",
+            "product": "rs:iron_crossbow",
+            "level": 39,
+            "xp": 22
+        },
+        {
+            "item": "rs:steel_c_bow_u",
+            "product": "rs:steel_crossbow",
+            "level": 46,
+            "xp": 27
+        },
+        {
+            "item": "rs:mithril_c_bow_u",
+            "product": "rs:mithril_crossbow",
+            "level": 54,
+            "xp": 32
+        },
+        {
+            "item": "rs:adamant_c_bow_u",
+            "product": "rs:adamant_crossbow",
+            "level": 61,
+            "xp": 41
+        },
+        {
+            "item": "rs:runite_c_bow_u",
+            "product": "rs:rune_crossbow",
+            "level": 69,
+            "xp": 50
+        }
+    ],
+    "grapple": {
+        "tip": "rs:mith_grapple_tip",
+        "bolt": "rs:mithril_bolt",
+        "unfinished": "rs:mith_grapple",
+        "rope": "rs:rope",
+        "product": "rs:mith_grapple:9419",
+        "level": 59,
+        "xp": 11,
+        "tipped": "You add a grapple tip to a mithril bolt.",
+        "roped": "You attach a rope to the mithril grapple.",
+        "sound": "rs:sound/fletch"
+    }
 }

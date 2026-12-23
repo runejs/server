@@ -6,9 +6,10 @@ import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { itemSelectionDialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
-import { objectIds } from '@engine/world/config/object-ids';
+import { furnacesToUse } from '@plugins/skills/smithing/furnaces';
 import { take } from 'rxjs/operators';
 import * as data from '../../../../data/config/crafting.json';
+import { makeInBatches } from './batch';
 
 /**
  * Crafting's leather and glass (data/config/crafting.json, from Lost City 377, on the 435's own screens): a needle on
@@ -48,49 +49,63 @@ const takeOne = (player: Player, itemId: number): void => {
     }
 };
 
-/** One piece of leather work, or false when it cannot be made (the level, the leather, the thread). */
-const sewOnce = (player: Player, row: LeatherRow): boolean => {
+/**
+ * What a player with too little of the leather is told. Of dragon leather it is two lines, broken before the piece's name, as
+ * "You make a green Dragonhide Body." has its capitals: video 1vY_uGOq6qM, 3 December 2006, at 0:42 and 0:28. Only the body
+ * is on film; Lost City 377 has the same for the vambraces and chaps.
+ */
+export const tooLittleLeather = ({ name }: LeatherRow): string[] => {
+    const piece = name.indexOf('Dragonhide');
+    if (piece === -1) {
+        return [`You don't have enough leather to make ${name}.`];
+    }
+    const start = name.slice(0, piece).trimEnd();
+    return [`You don't have enough ${start.slice(start.lastIndexOf(' ') + 1)} Dragon Leather to make ${start}`, `${name.slice(piece)}.`];
+};
+
+/** Whether a piece of leather work can be made, saying why not (the level, the leather, the thread). */
+const canSew = (player: Player, row: LeatherRow): boolean => {
     if (level(player) < row.level) {
         void player.sendMessage(`You need a Crafting level of ${row.level} to make ${row.name}.`, true);
         return false;
     }
     if (player.inventory.amount(gameId(row.leather)) < row.count) {
-        player.sendMessage(`You don't have enough leather to make ${row.name}.`);
+        for (const line of tooLittleLeather(row)) {
+            player.sendMessage(line);
+        }
         return false;
     }
-    if (!hasThread(player)) {
+    return hasThread(player);
+};
+
+/** One piece sewn; every fifth uses up a reel of thread, said after the piece (recorded, r235/cap3333 t1635). */
+const sew = (player: Player, row: LeatherRow): boolean => {
+    if (player.inventory.amount(gameId(row.leather)) < row.count || !player.inventory.has(gameId('rs:thread'))) {
         return false;
-    }
-    const used = (threadUsed.get(player) ?? 0) + 1;
-    if (used >= data.leather.threadEvery) {
-        takeOne(player, gameId('rs:thread'));
-        player.sendMessage('You use up one of your reels of Thread.');
-        threadUsed.set(player, 0);
-    } else {
-        threadUsed.set(player, used);
     }
     for (let each = 0; each < row.count; each++) {
         player.removeFirstItem(gameId(row.leather));
     }
     player.giveItem(row.product);
-    player.playAnimation(data.leather.animation);
     player.skills.addExp('crafting', row.xp);
     player.sendMessage(`You make ${row.name}.`);
+    const used = (threadUsed.get(player) ?? 0) + 1;
+    if (used >= data.leather.threadEvery) {
+        takeOne(player, gameId('rs:thread'));
+        player.sendMessage('You use up one of your reels of thread.');
+        threadUsed.set(player, 0);
+    } else {
+        threadUsed.set(player, used);
+    }
     return true;
 };
 
-const sewMany = async (player: Player, row: LeatherRow, amount: number): Promise<void> => {
-    for (let made = 0; made < amount; made++) {
-        try {
-            await wait(player, made === 0 ? 1 : data.leather.ticks);
-        } catch {
-            return;
-        }
-        if (!sewOnce(player, row)) {
-            return;
-        }
-    }
-};
+const sewMany = (player: Player, row: LeatherRow, amount: number): Promise<void> =>
+    makeInBatches(player, amount, {
+        ready: () => canSew(player, row),
+        start: () => player.playAnimation(data.leather.animation),
+        make: () => sew(player, row),
+    });
 
 const rowFor = (product: string): LeatherRow | undefined => data.leather.rows.find(row => row.product === product);
 
@@ -116,7 +131,7 @@ const leatherLink = ({ player, childId }: { player: Player; childId: number }): 
     }
 };
 
-/** A needle on dragon leather: body, vambraces or chaps of its colour, through the chatbox. */
+/** A needle on dragon leather or snakeskin: its pieces through the make chatbox. */
 const needleOnDragonLeather = async ({ player, usedItem, usedWithItem }: ItemOnItemAction): Promise<void> => {
     const leatherId = usedItem.itemId === gameId('rs:needle') ? usedWithItem.itemId : usedItem.itemId;
     const rows = data.leather.rows.filter(row => gameId(row.leather) === leatherId);
@@ -137,11 +152,11 @@ const needleOnDragonLeather = async ({ player, usedItem, usedWithItem }: ItemOnI
     await sewMany(player, row, chosen.amount);
 };
 
-/** A needle on hard leather: a hard leather body, one at a time. */
+/** A needle on hard leather: a hard leather body, one at a time (Lost City's craft_leather, as the rest). */
 const needleOnHardLeather = ({ player }: ItemOnItemAction): void => {
     const row = data.leather.rows.find(each => each.leather === 'rs:hard_leather');
     if (row) {
-        sewOnce(player, row);
+        void sewMany(player, row, 1);
     }
 };
 
@@ -160,17 +175,20 @@ const askHowMany = (player: Player): Promise<number> =>
         player.outgoingPackets.showNumberInputDialogue();
     });
 
-const blowOnce = (player: Player, piece: GlassPiece): boolean => {
+const canBlow = (player: Player, piece: GlassPiece): boolean => {
     if (level(player) < piece.level) {
         player.sendMessage(`You need level ${piece.level} Crafting to make ${piece.name}.`);
         return false;
     }
+    return player.inventory.has(gameId('rs:molten_glass'));
+};
+
+const blow = (player: Player, piece: GlassPiece): boolean => {
     if (!player.inventory.has(gameId('rs:molten_glass'))) {
         return false;
     }
     player.removeFirstItem(gameId('rs:molten_glass'));
     player.giveItem(piece.product);
-    player.playAnimation(data.glass.animation);
     player.skills.addExp('crafting', piece.xp);
     player.sendMessage(`You make ${piece.name}.`);
     return true;
@@ -196,16 +214,14 @@ const glassLink = async ({ player, childId }: { player: Player; childId: number 
     } catch {
         return;
     }
-    for (let made = 0; made < amount; made++) {
-        try {
-            await wait(player, made === 0 ? 1 : data.glass.ticks);
-        } catch {
-            return;
-        }
-        if (!blowOnce(player, piece)) {
-            return;
-        }
-    }
+    await makeInBatches(player, amount, {
+        ready: () => canBlow(player, piece),
+        start: () => {
+            player.playAnimation(data.glass.animation);
+            player.playSound(data.glass.sound.key, 1, data.glass.sound.delay);
+        },
+        make: () => blow(player, piece),
+    });
 };
 
 /** Soda ash and a bucket of sand into molten glass at a furnace, the bucket kept. */
@@ -227,7 +243,7 @@ const smeltGlass = ({ player }: ItemOnObjectAction): void => {
 const pair = (a: string, b: string) => ({ item1: gameId(a), item2: gameId(b) });
 const linkRange = ({ first, perItem }: { first: number; perItem: number }, count: number): number[] =>
     Array.from({ length: count * perItem }, (_, offset) => first + offset);
-/** The dragon leathers: every leather the rows use but plain and hard. */
+/** The dragon leathers and snakeskin: every leather the rows use but plain and hard. */
 const dragonLeathers = [...new Set(data.leather.rows.map(row => row.leather))].filter(
     key => key !== 'rs:leather' && key !== 'rs:hard_leather',
 );
@@ -271,7 +287,7 @@ export default {
         },
         {
             type: 'item_on_object',
-            objectIds: [objectIds.furnace, 'rs:object/11666'],
+            objectIds: furnacesToUse,
             itemIds: ['rs:soda_ash', 'rs:bucket_of_sand'],
             walkTo: true,
             handler: smeltGlass,

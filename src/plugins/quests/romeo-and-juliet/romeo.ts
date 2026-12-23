@@ -1,4 +1,6 @@
+import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.action';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { randomBetween } from '@engine/util/rng';
 import type { DialogueTree } from '@engine/world/actor/dialogue';
 import { dialogue, execute, goto } from '@engine/world/actor/dialogue';
 import { playCutscene } from '@engine/world/actor/player/cutscene/runner';
@@ -8,9 +10,9 @@ import { CRYPT_CUTSCENE } from './cutscenes';
 import { CADAVA_POTION, MESSAGE, QUEST_ID, Stage, carries, stageOf } from './stages';
 
 /**
- * Romeo in Varrock square: 2009scape's RJCutscenePlugin.RomeoDialogue, 2004scape's moods where it has the line.
- * 2009scape's accept ends on Romeo saying the player's "Ok, thanks." and its "maybe later" hangs; both are the OSRS
- * transcript's here (the menu 2009scape stubbed at its stage 105, and Romeo's "Absinthe" reply).
+ * Romeo in Varrock square. His talk is the OSRS wiki's transcript of the 2006 rework, and 2009scape's RomeoDialogue
+ * where the transcript only says "above"; moods are 2004scape's where it has the line. The transcript's "Start the
+ * Romeo & Juliet quest?" box is later OSRS: its two answers are ordinary options, in the player's own words.
  */
 
 /** OSRS: the questions Romeo answers once the player has agreed to find Juliet. */
@@ -58,6 +60,67 @@ const whereIsJuliet: DialogueTree = [
     ],
 ];
 
+/** "...tell her that she is the love of my long", put right, and the quest taken on or not: every way in ends here. */
+const tellHerThat = (player: Player): DialogueTree => [
+    romeo => [Mood.neutral, `Oh yeah...what you said...tell her that, it sounds much better! Oh you're so good at this!`],
+    options => [
+        `Yes, okay. I'll let her know.`,
+        [
+            player => [Mood.neutral, `Yes, okay. I'll let her know.`],
+            execute(() => {
+                if (stageOf(player) === Stage.notStarted) {
+                    player.setQuestProgress(QUEST_ID, Stage.spokenRomeo);
+                }
+            }),
+            romeo => [Mood.happy, `Oh great! And tell her that I want to kiss her a give.`],
+            player => [Mood.neutral, `You mean you want to give her a kiss!`],
+            romeo => [Mood.neutral, `Oh you're good...you are good!`],
+            romeo => [Mood.neutral, `I see I've picked a true professional...!`],
+            ...whereIsJuliet,
+        ],
+        `Sorry Romeo, I've got better things to do right now. Maybe later?`,
+        [
+            player => [Mood.quiz, `Sorry Romeo, I've got better things to do right now. Maybe later?`],
+            romeo => [
+                Mood.neutral,
+                `Oh, okay, well, I guess my Juliet and I can spend some time apart.  And as the old saying goes, 'Absinthe makes the heart glow longer'.`,
+            ],
+            player => [Mood.quiz, `Don't you mean that, 'Absence makes the...`],
+            player => [Mood.neutral, `Actually forget it...`],
+            romeo => [Mood.happy, `Okay!`],
+        ],
+    ],
+];
+
+const seenHer = (player: Player): DialogueTree => [
+    player => [Mood.happy, `Yes, I have seen her actually!`],
+    player => [Mood.neutral, `At least, I think it was her... Blonde? A bit stressed?`],
+    romeo => [Mood.happy, `Golly...yes, yes...you make her sound very interesting!`],
+    romeo => [Mood.happy, `And I'll bet she's a bit of a fox!`],
+    player => [Mood.neutral, `Well, I guess she could be considered attractive...`],
+    romeo => [Mood.happy, `I'll bet she is! Wooooooooo!`],
+    romeo => [Mood.neutral, `Sorry, all that jubilation has made me forget what we were talking about.`],
+    player => [Mood.neutral, `You were asking me about Juliet? You seemed to know her?`],
+    romeo => [Mood.happy, `Oh yes, Juliet!`],
+    romeo => [Mood.neutral, `The fox...could you tell her that she is the love of my long and that I life to be with her?`],
+    player => [Mood.quiz, `What? Surely you mean that she is the love of your life and that you long to be with her?`],
+    ...tellHerThat(player),
+];
+
+const notSeenHer = (player: Player): DialogueTree => [
+    player => [Mood.neutral, `No sorry, I haven't seen her.`],
+    romeo => [Mood.sad, `Oh...well, that's a shame...I was rather hoping you had.`],
+    player => [Mood.quiz, `Why? Is she a fugitive? Does she owe you some money or something?`],
+    romeo => [Mood.neutral, `Hmmm, she might do? Perhaps she does? How do you know?`],
+    player => [Mood.neutral, `I don't know? I was asking 'YOU' how 'YOU' know Juliet!`],
+    romeo => [
+        Mood.neutral,
+        `Ahh, yes Juliet, she's my one true love. Well, one of my one true loves! If you see her, could you tell her that she is the love of my long and that I life to be with her?`,
+    ],
+    player => [Mood.quiz, `What? Surely you mean that 'she is the love of your life and that you long to be with her?'`],
+    ...tellHerThat(player),
+];
+
 const describeJuliet = (player: Player): DialogueTree => [
     player => [Mood.neutral, `Perhaps I can help find her for you? What does she look like?`],
     romeo => [Mood.happy, `Oh would you? That would be great! She has this sort of hair...`],
@@ -70,41 +133,48 @@ const describeJuliet = (player: Player): DialogueTree => [
         Mood.neutral,
         `Oh yes, Juliet is very different...please tell her that she is the love of my long and that I life to be with her?`,
     ],
-    player => [Mood.neutral, `What? Surely you mean that 'she is the love of your life and that you long to be with her?`],
-    romeo => [Mood.neutral, `Oh yeah...what you said...tell her that, it sounds much better! Oh you're so good at this!`],
-    options => [
-        `Yes okay, I'll let her know.`,
-        [
-            player => [Mood.neutral, `Yes, ok, I'll let her know.`],
-            execute(() => player.setQuestProgress(QUEST_ID, Stage.spokenRomeo)),
-            romeo => [Mood.happy, `Oh great! And tell her that I want to kiss her a give.`],
-            player => [Mood.neutral, `You mean you want to give her a kiss!`],
-            romeo => [Mood.neutral, `Oh you're good...you are good!`],
-            romeo => [Mood.neutral, `I see I've picked a true professional...!`],
-            ...whereIsJuliet,
-        ],
-        `Sorry Romeo, I've got better things to do right now but maybe later?`,
-        [
-            player => [Mood.quiz, `Sorry Romeo, I've got better things to do right now but maybe later?`],
-            romeo => [
-                Mood.neutral,
-                `Oh, okay, well, I guess my Juliet and I can spend some time apart.  And as the old saying goes, 'Absinthe makes the heart glow longer'.`,
-            ],
-            player => [Mood.quiz, `Don't you mean that, 'Absence makes the...`],
-            player => [Mood.neutral, `Actually forget it...`],
-            romeo => [Mood.happy, `Okay!`],
-        ],
-    ],
+    player => [Mood.quiz, `What? Surely you mean that 'she is the love of your life and that you long to be with her?'`],
+    ...tellHerThat(player),
 ];
 
-const notStarted = (player: Player): DialogueTree => [
-    romeo => [Mood.sad, `Juliet. Juliet, where art thou Juliet? Have you seen my Juliet?`],
-    options => [
-        `No sorry. I haven't seen her.`,
-        [player => [Mood.neutral, `No sorry. I haven't seen her.`], romeo => [Mood.sad, `If you do see her please tell me!`]],
-        `Perhaps I could help to find her for you?`,
-        describeJuliet(player),
+/** What Romeo says first, one of six picked at random. */
+const LAMENTS = [
+    `Blub! Blub...where is my Juliet? Have you seen her?`,
+    `Looking for a blonde girl, goes by the name of Juliet..quite pretty...haven't seen her have you?`,
+    `Juliet, Juliet, wherefore art thou Juliet? Have you seen my Juliet?`,
+    `Oh woe is me that I cannot find my Juliet! You haven't seen Juliet have you?`,
+    `Sadness surrounds me now that Juliet's father forbids us to meet. Have you seen my Juliet?`,
+    `What is to become of me and my darling Juliet, I cannot find her anywhere, have you seen her?`,
+];
+
+const notStarted = (player: Player): DialogueTree => {
+    const lament = LAMENTS[randomBetween(0, LAMENTS.length - 1)];
+    return [
+        romeo => [Mood.sad, lament],
+        options => [
+            `Yes, I have seen her actually!`,
+            seenHer(player),
+            `No sorry, I haven't seen her.`,
+            notSeenHer(player),
+            `Perhaps I could help to find her for you?`,
+            describeJuliet(player),
+        ],
+    ];
+};
+
+/** Back before Juliet has been found. */
+const nothingSoFar: DialogueTree = [
+    player => [Mood.neutral, `Hello again, remember me?`],
+    romeo => [Mood.neutral, `Of course, yes....how are.. you....ermmm...`],
+    player => [Mood.neutral, `You haven't got a clue who I am do you?`],
+    romeo => [
+        Mood.neutral,
+        `Not a clue my friend, but you seem to have a friendly face...a little blood stained, and perhaps in need of a wash, but friendly none the less.`,
     ],
+    player => [Mood.neutral, `You asked me to look for Juliet for you!`],
+    romeo => [Mood.happy, `Ah yes, Juliet...my sweet darling...what news?`],
+    player => [Mood.neutral, `Nothing so far, but I need to ask a few questions?`],
+    ...whereIsJuliet,
 ];
 
 const lostMessage: DialogueTree = [
@@ -172,7 +242,7 @@ const readsTheMessage = (player: Player): DialogueTree => [
     player => [Mood.neutral, `Well are you going to open it or not?`],
     romeo => [
         Mood.neutral,
-        `Oh yes, yes, of course! 'Dearest Romeo, I am very pleased that you sent ${player.username} to look for me and to tell me that you still hold affliction...', Affliction! She thinks I'm diseased?`,
+        `Oh yes, yes, of course! 'Dearest Romeo, I am very pleased that you sent ${player.displayName} to look for me and to tell me that you still hold affliction...', Affliction! She thinks I'm diseased?`,
     ],
     player => [Mood.neutral, `'Affection?'`],
     romeo => [
@@ -208,19 +278,54 @@ const readsTheMessage = (player: Player): DialogueTree => [
 ];
 
 const sermon: DialogueTree = [
+    player => [Mood.neutral, `Hello again Romeo!`],
     romeo => [
         Mood.quiz,
         `Ooh did you manage to survive one of Lather Fawrences sermons? I bet not, you were ages! I bet you snoozed on the welcome mat just as soon as you heard his voice!`,
     ],
     player => [Mood.neutral, `Did not!`],
     romeo => [Mood.neutral, `Oh, come on, come on, what did he say?`],
-    player => [Mood.neutral, `He wants me to go to the Apothecary!`],
-    romeo => [Mood.neutral, `The Apothecary?`],
-    romeo => [Mood.neutral, `Oh...is he the one who mixes up all them magical potion-ey things?`],
-    player => [Mood.neutral, `Yeah, I think so...but the word potion-ey doesn't exist.`],
-    romeo => [Mood.neutral, `Well, you just used it...so I guess it does exist!`],
-    player => [Mood.neutral, `It doesn't matter...do you know where the Apothecary is?`],
-    romeo => [Mood.neutral, `It is Wouth Sest of here and near a sword shop.`],
+    (options, tag_SERMON_QUESTIONS) => [
+        `He wants me to go to the Apothecary!`,
+        [
+            player => [Mood.neutral, `He wants me to go to the Apothecary!`],
+            romeo => [Mood.neutral, `The Apothecary?`],
+            romeo => [Mood.neutral, `Oh...is he the one who mixes up all them magical potion-ey things?`],
+            player => [Mood.neutral, `Yeah, I think so...but the word potion-ey doesn't exist.`],
+            romeo => [Mood.neutral, `Well, you just used it...so I guess it does exist!`],
+            player => [Mood.neutral, `It doesn't matter...do you know where the Apothecary is?`],
+            romeo => [Mood.neutral, `Why should I tell you?`],
+            player => [Mood.neutral, `Because I'm doing you a favour!`],
+            romeo => [
+                Mood.neutral,
+                `Right, yes...of course! Well, I think the potion-ey place is Wouth Sest of here and near a sword shop.`,
+            ],
+            goto('tag_SERMON_QUESTIONS'),
+        ],
+        `He seems keen for you to marry Juliet.`,
+        [
+            player => [Mood.neutral, `He seems very keen for you to marry Juliet.`],
+            romeo => [Mood.happy, `Me too! I can't wait! Do you think it will be soon?`],
+            player => [
+                Mood.neutral,
+                `I don't know, but I'll do what I can. It just seems a bit odd that Father Lawrence is so keen for you to marry?`,
+            ],
+            romeo => [
+                Mood.neutral,
+                `I can't imagine why he's so keen? Though, he was our messenger before you. Of course, he had a lot more hair back then...and I think we may have gone to school together...`,
+            ],
+            player => [Mood.quiz, `What, since you were kids?`],
+            romeo => [Mood.happy, `Yeah! Thinking about it now, we called him 'Diddy Dorrence' back then!`],
+            player => [
+                Mood.neutral,
+                `So, maybe, he just wants a bit of peace? And when you two are married, he won't have to traipse around delivering your messages anymore?`,
+            ],
+            romeo => [Mood.neutral, `Yes, the years haven't been good to him.`],
+            goto('tag_SERMON_QUESTIONS'),
+        ],
+        `Ok, thanks.`,
+        [player => [Mood.neutral, `Ok, thanks.`]],
+    ],
 ];
 
 const preparingThePotion: DialogueTree = [
@@ -239,6 +344,14 @@ const spotsThePotion: DialogueTree = [
     item => [CADAVA_POTION, `Romeo spots the Cadava potion.`],
     romeo => [Mood.neutral, `Ooohh, that's the potion is it? Rather you than me!`],
     player => [Mood.neutral, `I'm not drinking it! It's for Juliet!`],
+    romeo => [
+        Mood.neutral,
+        `Well, I mean...it's probably delicious...and not dangerous at all. And you quite often see harmless drinks in a glowing sort of pink colour.`,
+    ],
+    player => [Mood.neutral, `Hmm, I'm not convinced...maybe you ought to try some before I give it to Juliet?`],
+    romeo => [Mood.neutral, `Urgh! No way! Not in a million years!`],
+    player => [Mood.neutral, `Ok...but you know what to do when I've given this to Juliet?`],
+    romeo => [Mood.neutral, `Oh, yeah...sure Lather Fawrence explained all that to me...`],
 ];
 
 const toTheCrypt: DialogueTree = [
@@ -267,7 +380,7 @@ export const talkToRomeo: npcInteractionActionHandler = async ({ player, npc }) 
     } else if (stage === Stage.notStarted) {
         await talk(notStarted(player));
     } else if (stage === Stage.spokenRomeo) {
-        await talk([romeo => [Mood.sad, `Go and speak with Juliet!`]]);
+        await talk(nothingSoFar);
     } else if (stage === Stage.spokenJuliet) {
         await talk(carries(player, MESSAGE) ? readsTheMessage(player) : lostMessage);
     } else if (stage === Stage.passedMessage) {
@@ -285,4 +398,19 @@ export const talkToRomeo: npcInteractionActionHandler = async ({ player, npc }) 
             player.setQuestProgress(QUEST_ID, 'complete');
         }
     }
+};
+
+/** A second message shown to Romeo, who has read the first (the OSRS wiki's transcript). */
+// UNVERIFIED (CQ-46): that he said it in 2006, his face, and that he does from when he has read it on; before that nothing
+// comes of it. A film would settle them.
+export const messageOnRomeo: itemOnNpcActionHandler = async ({ player, npc }) => {
+    const stage = stageOf(player);
+    if (stage !== 'complete' && stage < Stage.passedMessage) {
+        player.sendMessage('Nothing interesting happens.');
+        return;
+    }
+    await dialogue(
+        [player, { npc, key: 'romeo' }],
+        [romeo => [Mood.quiz, `Why are you waving that around at me as if it's something important?`]],
+    );
 };

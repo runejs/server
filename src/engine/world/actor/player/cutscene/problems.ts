@@ -131,6 +131,12 @@ export const cutsceneProblems = (cutscene: Cutscene): string[] => {
         }
         if ('dialogue' in step) {
             step.dialogue.forEach((line, lineIndex) => {
+                if (line.continue === false && lineIndex !== step.dialogue.length - 1) {
+                    problem(
+                        `${where}.dialogue.${lineIndex}`,
+                        'a line without continue is the last of its step: the cutscene goes on past it',
+                    );
+                }
                 if (line.actor === undefined) {
                     return;
                 }
@@ -173,8 +179,8 @@ export const cutsceneProblems = (cutscene: Cutscene): string[] => {
                 return;
             }
         }
-        if (ref === PLAYER && (step.transform !== undefined || step.despawn !== undefined)) {
-            problem(where, 'the player cannot be transformed or taken off the stage');
+        if (ref === PLAYER && step.despawn !== undefined) {
+            problem(where, 'the player cannot be taken off the stage');
         }
         if (step.exactMove) {
             if (ref !== PLAYER) {
@@ -209,7 +215,7 @@ export const cutsceneProblems = (cutscene: Cutscene): string[] => {
                 if (step.ticks !== undefined && step.ticks < needs) {
                     problem(`${where}.ticks`, `${tiles} tiles take ${needs} ticks ${step.run ? 'running' : 'walking'}, not ${step.ticks}`);
                 }
-                if (step.at + (step.ticks ?? needs) > length) {
+                if (!step.cutShort && step.at + (step.ticks ?? needs) > length) {
                     problem(where, `the ${step.run ? 'run' : 'walk'} is still going when the cutscene ends on tick ${length}`);
                 }
             }

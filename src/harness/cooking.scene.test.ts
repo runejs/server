@@ -72,9 +72,10 @@ describe('cooking on fires and ranges', () => {
         expect(held('rs:shrimps')).toBe(1);
         expect(self().skills.get(Skill.COOKING).exp - before).toBe(30);
         expect(seen.some(observation => observation.type === 'self.animation' && observation.id === 897)).toBe(true);
-        expect(await chat(player)).toEqual(
-            expect.arrayContaining(['You cook the shrimps on the fire...', 'The shrimps are now nicely cooked.']),
-        );
+        // Only the result is said, as recorded (cap559, cap1102)
+        const lines = await chat(player);
+        expect(lines).toContain('You successfully cook some shrimps.');
+        expect(lines.filter(line => /on the fire|on the stove|nicely cooked/.test(line))).toEqual([]);
     });
 
     it('refuses bread dough on a fire: it needs an oven', async () => {
@@ -93,14 +94,14 @@ describe('cooking on fires and ranges', () => {
         }
         expect(held('rs:cooked_meat')).toBe(0);
         expect(held('rs:burnt_meat')).toBe(1);
-        expect(await chat(player)).toContain('You burn the meat.');
+        expect(await chat(player)).toContain('You deliberately burn the nicely cooked meat.');
     });
 
     it('refuses a swordfish to a cook below level 45', async () => {
         self().skills.setLevel(Skill.COOKING, 44);
         await useOn(player, time, self().inventory.findIndex(id('rs:raw_swordfish')), fire);
         await time.advance(3);
-        expect(await chatbox(player)).toEqual(expect.arrayContaining(['You need a Cooking level of 45 to cook swordfish.']));
+        expect(await chatbox(player)).toEqual(expect.arrayContaining(['You need a Cooking level of 45 to cook a swordfish.']));
         expect(held('rs:raw_swordfish')).toBe(1);
     });
 
@@ -117,14 +118,37 @@ describe('cooking on fires and ranges', () => {
             await time.advance(1);
         }
         expect((await player.look(0)).interfaces.dialogue).toBe(HOW_MANY);
-        await player.click(`widget:${(HOW_MANY << 16) | ALL}`, 'Cook All');
+        // When each shrimp goes on (its animation), by the world's tick
+        const on: number[] = [];
+        const at = () => scene.world.currentTick;
+        const animation = jest.spyOn(self(), 'playAnimation');
+        animation.mockImplementation(function (this: unknown, ...args) {
+            on.push(at());
+            return (jest.requireActual('@engine/world/actor/player/player').Player.prototype.playAnimation as Function).apply(self(), args);
+        });
+        // The tick the choice is played in: the one the box closes in
+        let chosen = -1;
+        void self()
+            .interfaceState.widgetClosed('chatbox')
+            .then(() => {
+                chosen = at();
+            });
         const seen: Observation[] = [];
-        for (let tick = 0; tick < 30 && held('rs:raw_shrimp') > 0; tick++) {
-            seen.push(...(await time.advance(1)).observations);
+        try {
+            await player.click(`widget:${(HOW_MANY << 16) | ALL}`, 'Cook All');
+            for (let tick = 0; tick < 30 && held('rs:raw_shrimp') > 0; tick++) {
+                seen.push(...(await time.advance(1)).observations);
+            }
+            await time.advance(2);
+        } finally {
+            animation.mockRestore();
         }
-        await time.advance(2);
+        // The second three ticks after the first, the third four after that (recorded, see cooking-timing), and none before
+        // the choice
+        expect(on[0]).toBeGreaterThanOrEqual(chosen);
+        expect(on.slice(0, 3).map(tick => tick - on[0])).toEqual([0, 3, 7]);
         const cooked = held('rs:shrimps') - 1;
-        const burnt = held('rs:burnt_fish');
+        const burnt = held('rs:burnt_shrimp');
         expect(held('rs:raw_shrimp')).toBe(0);
         expect(cooked + burnt).toBe(5);
         expect(self().skills.get(Skill.COOKING).exp - before).toBe(30 * cooked);
@@ -150,7 +174,8 @@ describe.each([
     const self = () => scene.world.findPlayer(scene.username)!;
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: 33 });
+        // The cook who refuses it is one of the world's own NPCs
+        scene = await Scene.create({ seed: 33, leaveOutNpcSpawns: [] });
         scene.placePlayer({
             at: AT,
             skills: { cooking: 99 },

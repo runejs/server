@@ -1,12 +1,15 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { standsFor } from '@engine/world/script-length';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { showLocAs } from '@plugins/quests/personal-locs';
 import type { LandscapeObject } from '@runejs/filestore';
-import { PORTRAIT, SIR_VYVIN, Stage, giveOrDrop, owns, reachedStage } from './stages';
+import { PORTRAIT, SIR_VYVIN, Stage, owns, reachedStage } from './stages';
 
 /**
  * Sir Vyvin's cupboard, in his room on the castle's top floor (2271 shut, 2272 open): 2004scape's cupboards.rs2. It
@@ -17,7 +20,7 @@ export const SHUT_CUPBOARD = 2271;
 export const OPEN_CUPBOARD = 2272;
 export const CUPBOARD_AT = { x: 2984, y: 3336, level: 2 };
 const CUPBOARD = { objectId: SHUT_CUPBOARD, ...CUPBOARD_AT, type: 10, orientation: 1 } as LandscapeObject;
-const OPEN_TICKS = 300;
+const OPEN_TICKS = standsFor(300);
 const OPEN_ANIMATION = 536;
 const CLOSE_ANIMATION = 535;
 /** cupboard_open and cupboard_close by their 435 ids. */
@@ -74,7 +77,7 @@ export const searchCupboard: objectInteractionActionHandler = ({ player }) => {
         return;
     }
     if (outcome === 'portrait') {
-        giveOrDrop(player, PORTRAIT);
+        giveOrDrop(player, { itemId: gameId(PORTRAIT), amount: 1 });
         void dialogue([player], [text => `You find a small portrait in here which you take.`]);
         return;
     }

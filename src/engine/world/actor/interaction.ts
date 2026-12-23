@@ -4,9 +4,11 @@ import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import type { WorldItem } from '@engine/world/items/world-item';
+import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import { objectFootprint } from '@engine/world/map/object-footprint';
 import { reachesEntity, reachesObject } from '@engine/world/map/reach';
 import { Position } from '@engine/world/position';
+import { slowTicks } from '@engine/world/slow-ticks';
 import { logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
 import type { Subscription } from 'rxjs';
@@ -34,14 +36,21 @@ export interface InteractionRequest {
      */
     holds?: () => boolean;
     /**
-     * Called when the target is gone (left the world, or the actor's level), after the interaction has ended: a
-     * fight's end, so that the NPC goes back to what it was doing.
+     * Called when the target is gone (left the world, or the actor's level) or cannot be reached, after the
+     * interaction has ended: a fight's end, so that the NPC goes back to what it was doing.
      */
     lost?: () => void;
     /**
      * How many tiles away still counts as reached. Defaults to one, adjacent.
      */
     distance?: number;
+    /**
+     * For an object: reached anywhere within this many tiles of its footprint, a wall or the object's own sides
+     * notwithstanding, and walked towards until then (2004Scape's ap-ops with p_aprange: lava fished from beside it).
+     * For an actor: reached within this many tiles of theirs with a line of sight, so over a counter but not through a
+     * wall (a banker, spoken to across the booth).
+     */
+    approachRange?: number;
     /**
      * Decides reach instead of `distance`: melee wants orthogonal adjacency, ranged a line of sight.
      */
@@ -116,6 +125,20 @@ const CARDINAL_STEPS: [number, number][] = [
     [0, -1],
 ];
 
+/** A target for the log: what it is, and where. */
+const nameOf = (target: InteractionTarget): string => {
+    const at = target.kind === 'actor' ? target.actor.position : target.kind === 'item' ? target.item.position : target.position;
+    const what =
+        target.kind === 'actor'
+            ? isPlayer(target.actor)
+                ? `player ${target.actor.username}`
+                : `NPC ${(target.actor as Npc).key}`
+            : target.kind === 'object'
+              ? `object ${target.object.objectId}`
+              : target.kind;
+    return `${what} at ${at?.x},${at?.y},${at?.level}`;
+};
+
 /**
  * The actor's current interaction: the one thing they are walking to and will act on when they get there.
  *
@@ -159,6 +182,14 @@ export class Interaction {
      * Makes this the actor's interaction, replacing any other, and starts them walking towards it.
      */
     public start(request: InteractionRequest): void {
+        slowTicks.time(
+            this.actor,
+            () => `setting out for ${nameOf(request.target)}`,
+            () => this.setOut(request),
+        );
+    }
+
+    private setOut(request: InteractionRequest): void {
         this.actor.wake();
         this.current = {
             distance: 1,
@@ -216,6 +247,15 @@ export class Interaction {
      * Without an interaction the turn is only the walk the actor was already on.
      */
     public tick(): void {
+        const { current } = this;
+        slowTicks.time(
+            this.actor,
+            () => (current ? `on the way to or busy with ${nameOf(current.target)}` : 'walking'),
+            () => this.takeTurn(),
+        );
+    }
+
+    private takeTurn(): void {
         const current = this.current;
         if (!current) {
             this.actor.walkingQueue.process();
@@ -251,6 +291,7 @@ export class Interaction {
 
         this.reached = false;
         this.keepWalking(current);
+        this.stopIfHeld(current);
         this.actor.walkingQueue.process();
         if (this.current === current && this.withinReach()) {
             this.arrive(current);
@@ -348,12 +389,24 @@ export class Interaction {
             return reach(this.actor, target);
         }
         if (target.kind === 'object') {
+            if (current.approachRange !== undefined) {
+                return (
+                    this.actor.position.level === target.position.level &&
+                    this.actor.position.withinInteractionDistance(target.object, current.approachRange)
+                );
+            }
             if (distance === 1) {
                 return this.reachesObject(target.object, target.position.level);
             }
             return this.actor.position.withinInteractionDistance(target.object, distance);
         }
 
+        if (target.kind === 'actor' && current.approachRange !== undefined) {
+            return this.approaches(target.actor, this.actor.position, current.approachRange);
+        }
+        if (target.kind === 'item' && current.approachRange !== undefined) {
+            return this.seesTile(target.item.position, this.actor.position, current.approachRange);
+        }
         if (target.kind === 'actor' && distance === 1) {
             return this.reachesActor(target.actor);
         }
@@ -370,6 +423,25 @@ export class Interaction {
             return false;
         }
         return reachesEntity((x, y) => pathfinding.tileFlags(x, y, position.level), position, this.actor.size, other.position, other.size);
+    }
+
+    /** Whether another can be used from a tile across what does not block sight, or from right beside them. */
+    private approaches(other: Actor, from: Position, range: number): boolean {
+        if (from.level !== other.position.level) {
+            return false;
+        }
+        const gap = (at: number, start: number): number => Math.max(start - at, at - (start + other.size - 1), 0);
+        const distance = Math.max(gap(from.x, other.position.x), gap(from.y, other.position.y));
+        return distance <= range && hasLineOfSight(from, other.position, this.actor.size, other.size, this.actor.instance);
+    }
+
+    /** Whether a tile lies within range of another, with nothing between that blocks sight. */
+    private seesTile(tile: Position, from: Position, range: number): boolean {
+        return (
+            from.level === tile.level &&
+            from.withinInteractionDistance(tile, range) &&
+            hasLineOfSight(from, tile, 1, 1, this.actor.instance)
+        );
     }
 
     /**
@@ -410,6 +482,49 @@ export class Interaction {
         }
     }
 
+    /**
+     * A player held where they stand who still has a way to go is told so, by what they clicked. A fight is kept: the line
+     * comes once a tick, never "I can't reach that!". On film, a player held by the King Black Dragon clicks Attack twice (video
+     * 7nY0kuIooZk, 14 September 2006, 3:23); OSRS repeats it every tick, 128 of 130, until the hold ends, and one within reach
+     * by then strikes without another click (cap1857 t98 to t106). An item is given up: the line once, then "I can't reach
+     * that!" (video BOtsghQGQEk, 21 December 2006, 5:43 and 5:47; OSRS says the line twice). Following ends with the line. An
+     * NPC keeps its target until it can move again.
+     */
+    // UNVERIFIED (CW-52): scenery, and an NPC or a player clicked for anything but a fight, are answered as an item is: no
+    // recording or film has one clicked while held. One of it would settle it.
+    // UNVERIFIED (CW-53): once free, a player whose fight is still out of reach walks to it by themselves, as Lost City 377 has
+    // it (p_aprange keeps the target). No recording shows one: a player free with their target still away, and no other click.
+    private stopIfHeld(current: ActiveInteraction): void {
+        const frozen = this.actor.isFrozen();
+        if (!isPlayer(this.actor) || !this.actor.walkingQueue.moving() || (!frozen && !this.actor.delayManager.holdsFeet())) {
+            return;
+        }
+        this.actor.walkingQueue.clear();
+        if (frozen) {
+            this.actor.sendMessage(this.actor.frozenLine);
+        } else {
+            // A stun's last tick, in which the hands are free and the feet are not
+            this.actor.walkTrigger?.();
+        }
+        if (current.pursuit === 'follow') {
+            this.cancel();
+        } else if (!current.repeat) {
+            this.giveUp();
+        }
+    }
+
+    /**
+     * The actor is held where they stand: what a player was on their way to is out of reach now, and they are told so and no
+     * more (an item, in video BOtsghQGQEk, 21 December 2006, 5:42; Lost City 377's engine too, and OSRS without the word). A
+     * fight is kept, and so is what they are already beside.
+     */
+    public hold(): void {
+        const { current } = this;
+        if (current && !current.repeat && isPlayer(this.actor) && !this.withinReach()) {
+            this.giveUp();
+        }
+    }
+
     private targetMovedSincePlanned(target: InteractionTarget): boolean {
         if (target.kind !== 'actor') {
             return false;
@@ -432,7 +547,9 @@ export class Interaction {
     }
 
     private giveUp(): void {
+        const { current } = this;
         this.cancel();
+        current?.lost?.();
         if (isPlayer(this.actor)) {
             this.actor.sendMessage("I can't reach that!");
         }
@@ -464,7 +581,14 @@ export class Interaction {
                 return;
             }
             this.actor.walkingQueue.clear();
-            if (current.distance === 1 && !current.reach) {
+            if (current.approachRange !== undefined) {
+                const { level } = this.actor.position;
+                const range = current.approachRange;
+                const near = (x: number, y: number): boolean => this.approaches(target.actor, new Position(x, y, level), range);
+                if (this.actor.pathfinding.walkToReach(near, searchRadius)) {
+                    return;
+                }
+            } else if (current.distance === 1 && !current.reach) {
                 // To the nearest tile it is used from, beside it and square on, as the game routes to an entity
                 const other = target.actor;
                 const level = this.actor.position.level;
@@ -495,6 +619,27 @@ export class Interaction {
         }
 
         this.actor.walkingQueue.clear();
+        if (target.kind === 'item' && current.approachRange !== undefined) {
+            const { level } = this.actor.position;
+            const range = current.approachRange;
+            this.actor.pathfinding.walkToReach(
+                (x, y) => this.seesTile(destination, new Position(x, y, level), range),
+                searchRadius,
+                // Out of sight from everywhere: as near to it as the actor can get, and "I can't reach that!" there
+                { x: destination.x, y: destination.y, width: 1, length: 1 },
+            );
+            return;
+        }
+        if (target.kind === 'object' && current.approachRange !== undefined) {
+            // To the nearest tile within the range, as the game walks a player towards an ap-op's target
+            const range = current.approachRange;
+            const at = (x: number, y: number) => new Position(x, y, target.position.level);
+            this.actor.pathfinding.walkToReach(
+                (x, y) => at(x, y).withinInteractionDistance(target.object, range),
+                Math.max(OBJECT_SEARCH_RADIUS, searchRadius),
+            );
+            return;
+        }
         if (target.kind === 'object' && current.distance === 1) {
             // To the nearest tile the object is used from, as the game routes a click on it
             const { object } = target;

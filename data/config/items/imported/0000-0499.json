@@ -1,5 +1,6 @@
 {
     "rs:toolkit": {
+        "tradable": false,
         "cache": {
             "name": "Toolkit",
             "members": true,
@@ -21,6 +22,7 @@
         }
     },
     "rs:cannonball": {
+        "tradable": true,
         "cache": {
             "name": "Cannonball",
             "value": 5,
@@ -36,6 +38,7 @@
         }
     },
     "rs:nulodion_s_notes": {
+        "tradable": false,
         "cache": {
             "name": "Nulodion's notes",
             "members": true,
@@ -67,6 +70,7 @@
         }
     },
     "rs:ammo_mould": {
+        "tradable": false,
         "cache": {
             "name": "Ammo mould",
             "value": 5,
@@ -81,6 +85,7 @@
         }
     },
     "rs:instruction_manual": {
+        "tradable": false,
         "cache": {
             "name": "Instruction manual",
             "value": 10,
@@ -181,6 +186,7 @@
         }
     },
     "rs:railing": {
+        "tradable": false,
         "cache": {
             "name": "Railing",
             "stackable": true,
@@ -197,6 +203,7 @@
         }
     },
     "rs:white_cog": {
+        "tradable": false,
         "cache": {
             "name": "White cog",
             "members": true,
@@ -208,6 +215,7 @@
         }
     },
     "rs:black_cog": {
+        "tradable": false,
         "cache": {
             "name": "Black cog",
             "members": true,
@@ -225,6 +233,7 @@
         }
     },
     "rs:blue_cog": {
+        "tradable": false,
         "cache": {
             "name": "Blue cog",
             "members": true,
@@ -242,6 +251,7 @@
         }
     },
     "rs:red_cog": {
+        "tradable": false,
         "cache": {
             "name": "Red cog",
             "members": true,
@@ -259,6 +269,7 @@
         }
     },
     "rs:rat_poison": {
+        "tradable": false,
         "cache": {
             "name": "Rat poison",
             "members": true,
@@ -271,6 +282,7 @@
         }
     },
     "rs:red_vine_worm": {
+        "tradable": false,
         "cache": {
             "name": "Red vine worm",
             "stackable": true,
@@ -292,6 +304,7 @@
         }
     },
     "rs:fishing_trophy": {
+        "tradable": false,
         "cache": {
             "name": "Fishing trophy",
             "members": true,
@@ -306,6 +319,7 @@
         }
     },
     "rs:fishing_pass": {
+        "tradable": false,
         "cache": {
             "name": "Fishing pass",
             "members": true,
@@ -356,6 +370,7 @@
         }
     },
     "rs:lit_candle": {
+        "tradable": false,
         "cache": {
             "name": "Lit candle",
             "value": 3,
@@ -377,6 +392,7 @@
         }
     },
     "rs:lit_candle:34": {
+        "tradable": false,
         "cache": {
             "name": "Lit candle",
             "value": 3,
@@ -399,6 +415,7 @@
         }
     },
     "rs:bronze_arrowtips": {
+        "tradable": true,
         "cache": {
             "name": "Bronze arrowtips",
             "value": 1,
@@ -425,6 +442,7 @@
         }
     },
     "rs:iron_arrowtips": {
+        "tradable": true,
         "cache": {
             "name": "Iron arrowtips",
             "value": 2,
@@ -451,6 +469,7 @@
         }
     },
     "rs:steel_arrowtips": {
+        "tradable": true,
         "cache": {
             "name": "Steel arrowtips",
             "value": 6,
@@ -467,6 +486,7 @@
         }
     },
     "rs:mithril_arrowtips": {
+        "tradable": true,
         "cache": {
             "name": "Mithril arrowtips",
             "value": 16,
@@ -493,6 +513,7 @@
         }
     },
     "rs:adamant_arrowtips": {
+        "tradable": true,
         "cache": {
             "name": "Adamant arrowtips",
             "value": 40,
@@ -519,6 +540,7 @@
         }
     },
     "rs:rune_arrowtips": {
+        "tradable": true,
         "cache": {
             "name": "Rune arrowtips",
             "value": 200,
@@ -545,6 +567,7 @@
         }
     },
     "rs:opal_bolt_tips": {
+        "tradable": true,
         "cache": {
             "name": "Opal bolt tips",
             "value": 30,
@@ -584,6 +607,7 @@
         }
     },
     "rs:pearl_bolt_tips": {
+        "tradable": true,
         "cache": {
             "name": "Pearl bolt tips",
             "value": 40,
@@ -617,6 +641,7 @@
         }
     },
     "rs:barb_bolttips": {
+        "tradable": true,
         "cache": {
             "name": "Barb bolttips",
             "value": 95,
@@ -633,6 +658,7 @@
         }
     },
     "rs:headless_arrow": {
+        "tradable": true,
         "cache": {
             "name": "Headless arrow",
             "value": 1,
@@ -837,6 +863,7 @@
         }
     },
     "rs:khazard_cell_keys": {
+        "tradable": false,
         "cache": {
             "name": "Khazard cell keys",
             "members": true,
@@ -851,6 +878,7 @@
         }
     },
     "rs:khali_brew": {
+        "tradable": false,
         "cache": {
             "name": "Khali brew",
             "value": 5,
@@ -932,7 +960,7 @@
                 }
             ]
         },
-        "examine": "Can only be fired from yew, magic, dark or twisted bows.",
+        "examine": "Can only be fired with yew or magic bows.",
         "tradable": false,
         "weight": 0,
         "equippable": true,
@@ -1109,6 +1137,7 @@
         }
     },
     "rs:lever": {
+        "tradable": false,
         "cache": {
             "name": "Lever",
             "value": 15,
@@ -1123,6 +1152,7 @@
         }
     },
     "rs:staff_of_armadyl": {
+        "tradable": false,
         "cache": {
             "name": "Staff of armadyl",
             "value": 15,
@@ -1144,6 +1174,7 @@
         }
     },
     "rs:shiny_key": {
+        "tradable": false,
         "cache": {
             "name": "Shiny key",
             "value": 1,
@@ -1199,7 +1230,7 @@
                 ]
             ]
         },
-        "examine": "An amulet made by Lucien.",
+        "examine": "The amulet that Lucien gave you.",
         "tradable": false,
         "weight": 0.01,
         "equippable": true,
@@ -1276,7 +1307,7 @@
                 ]
             ]
         },
-        "examine": "Worn by followers of Armadyl.",
+        "examine": "Yet another amulet.",
         "tradable": false,
         "weight": 0.01,
         "equippable": true,
@@ -1411,6 +1442,7 @@
         }
     },
     "rs:child_s_blanket": {
+        "tradable": false,
         "cache": {
             "name": "Child's blanket",
             "value": 5,
@@ -2932,6 +2964,7 @@
         }
     },
     "rs:pressure_gauge": {
+        "tradable": false,
         "cache": {
             "name": "Pressure gauge",
             "model": {
@@ -2986,6 +3019,7 @@
         }
     },
     "rs:poisoned_fish_food": {
+        "tradable": false,
         "cache": {
             "name": "Poisoned fish food",
             "model": {
@@ -2999,6 +3033,7 @@
         }
     },
     "rs:key": {
+        "tradable": false,
         "cache": {
             "name": "Key",
             "model": {
@@ -3012,6 +3047,7 @@
         }
     },
     "rs:rubber_tube": {
+        "tradable": false,
         "cache": {
             "name": "Rubber tube",
             "value": 3,
@@ -3025,6 +3061,7 @@
         }
     },
     "rs:oil_can": {
+        "tradable": false,
         "cache": {
             "name": "Oil can",
             "value": 3,
@@ -3123,6 +3160,7 @@
         "___animations": "not yet watched"
     },
     "rs:sheep_feed": {
+        "tradable": false,
         "cache": {
             "name": "Sheep feed",
             "value": 3,
@@ -3137,6 +3175,7 @@
         }
     },
     "rs:sheep_bones_1": {
+        "tradable": false,
         "cache": {
             "name": "Sheep bones (1)",
             "members": true,
@@ -3150,6 +3189,7 @@
         }
     },
     "rs:sheep_bones_2": {
+        "tradable": false,
         "cache": {
             "name": "Sheep bones (2)",
             "members": true,
@@ -3163,6 +3203,7 @@
         }
     },
     "rs:sheep_bones_3": {
+        "tradable": false,
         "cache": {
             "name": "Sheep bones (3)",
             "members": true,
@@ -3176,6 +3217,7 @@
         }
     },
     "rs:sheep_bones_4": {
+        "tradable": false,
         "cache": {
             "name": "Sheep bones (4)",
             "members": true,
@@ -3332,6 +3374,7 @@
         }
     },
     "rs:orange_goblin_mail": {
+        "tradable": false,
         "cache": {
             "name": "Orange goblin mail",
             "value": 40,
@@ -3357,6 +3400,7 @@
         }
     },
     "rs:blue_goblin_mail": {
+        "tradable": false,
         "cache": {
             "name": "Blue goblin mail",
             "value": 40,
@@ -3402,6 +3446,7 @@
         }
     },
     "rs:research_package": {
+        "tradable": false,
         "cache": {
             "name": "Research package",
             "value": 2,
@@ -3425,6 +3470,7 @@
         }
     },
     "rs:notes": {
+        "tradable": false,
         "cache": {
             "name": "Notes",
             "value": 5,
@@ -3439,6 +3485,7 @@
         }
     },
     "rs:book_on_baxtorian": {
+        "tradable": false,
         "cache": {
             "name": "Book on baxtorian",
             "value": 2,
@@ -3465,6 +3512,7 @@
         }
     },
     "rs:a_key": {
+        "tradable": false,
         "cache": {
             "name": "A key",
             "members": true,
@@ -3479,6 +3527,7 @@
         }
     },
     "rs:glarial_s_pebble": {
+        "tradable": false,
         "cache": {
             "name": "Glarial's pebble",
             "members": true,
@@ -3567,6 +3616,7 @@
         }
     },
     "rs:glarial_s_urn": {
+        "tradable": false,
         "cache": {
             "name": "Glarial's urn",
             "members": true,
@@ -3580,6 +3630,7 @@
         }
     },
     "rs:glarial_s_urn:297": {
+        "tradable": false,
         "cache": {
             "name": "Glarial's urn",
             "members": true,
@@ -3593,6 +3644,7 @@
         }
     },
     "rs:a_key:298": {
+        "tradable": false,
         "cache": {
             "name": "A key",
             "members": true,
@@ -3607,6 +3659,7 @@
         }
     },
     "rs:mithril_seeds": {
+        "tradable": true,
         "cache": {
             "name": "Mithril seeds",
             "value": 200,
@@ -3636,6 +3689,7 @@
         }
     },
     "rs:fishing_bait": {
+        "tradable": true,
         "cache": {
             "name": "Fishing bait",
             "value": 3,
@@ -3674,6 +3728,7 @@
         }
     },
     "rs:raw_giant_carp": {
+        "tradable": false,
         "cache": {
             "name": "Raw giant carp",
             "value": 50,
@@ -3933,6 +3988,14 @@
         }
     },
     "rs:edible_seaweed": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 4
+                }
+            }
+        },
         "cache": {
             "name": "Edible seaweed",
             "value": 2,
@@ -4078,6 +4141,7 @@
         }
     },
     "rs:ethenea": {
+        "tradable": false,
         "cache": {
             "name": "Ethenea",
             "value": 10,
@@ -4092,6 +4156,7 @@
         }
     },
     "rs:liquid_honey": {
+        "tradable": false,
         "cache": {
             "name": "Liquid honey",
             "value": 0,
@@ -4112,6 +4177,7 @@
         }
     },
     "rs:sulphuric_broline": {
+        "tradable": false,
         "cache": {
             "name": "Sulphuric broline",
             "value": 1,
@@ -4132,6 +4198,7 @@
         }
     },
     "rs:plague_sample": {
+        "tradable": false,
         "cache": {
             "name": "Plague sample",
             "value": 1,
@@ -4146,6 +4213,7 @@
         }
     },
     "rs:touch_paper": {
+        "tradable": false,
         "cache": {
             "name": "Touch paper",
             "value": 1,
@@ -4161,6 +4229,7 @@
         }
     },
     "rs:distillator": {
+        "tradable": false,
         "cache": {
             "name": "Distillator",
             "value": 1,
@@ -4247,6 +4316,7 @@
         }
     },
     "rs:bird_feed": {
+        "tradable": false,
         "cache": {
             "name": "Bird feed",
             "value": 1,
@@ -4262,6 +4332,7 @@
         }
     },
     "rs:key:423": {
+        "tradable": false,
         "cache": {
             "name": "Key",
             "value": 1,
@@ -4277,6 +4348,7 @@
         }
     },
     "rs:pigeon_cage": {
+        "tradable": false,
         "cache": {
             "name": "Pigeon cage",
             "value": 1,
@@ -4299,6 +4371,7 @@
         }
     },
     "rs:pigeon_cage:425": {
+        "tradable": false,
         "cache": {
             "name": "Pigeon cage",
             "value": 1,
@@ -4541,6 +4614,7 @@
         }
     },
     "rs:karamjan_rum": {
+        "tradable": false,
         "cache": {
             "name": "Karamjan rum",
             "value": 30,
@@ -4561,6 +4635,7 @@
         }
     },
     "rs:chest_key": {
+        "tradable": false,
         "cache": {
             "name": "Chest key",
             "value": 1,
@@ -4575,6 +4650,7 @@
         }
     },
     "rs:pirate_message": {
+        "tradable": false,
         "cache": {
             "name": "Pirate message",
             "value": 1,
@@ -4596,6 +4672,7 @@
         }
     },
     "rs:perfect_gold_ore": {
+        "tradable": false,
         "cache": {
             "name": "'perfect' gold ore",
             "value": 150,
@@ -4621,6 +4698,7 @@
         }
     },
     "rs:barcrawl_card": {
+        "tradable": false,
         "cache": {
             "name": "Barcrawl card",
             "value": 10,
@@ -4643,6 +4721,7 @@
         }
     },
     "rs:scorpion_cage": {
+        "tradable": false,
         "cache": {
             "name": "Scorpion cage",
             "value": 10,
@@ -4657,6 +4736,7 @@
         }
     },
     "rs:scorpion_cage:457": {
+        "tradable": false,
         "cache": {
             "name": "Scorpion cage",
             "value": 10,
@@ -4671,6 +4751,7 @@
         }
     },
     "rs:scorpion_cage:458": {
+        "tradable": false,
         "cache": {
             "name": "Scorpion cage",
             "value": 10,
@@ -4685,6 +4766,7 @@
         }
     },
     "rs:scorpion_cage:459": {
+        "tradable": false,
         "cache": {
             "name": "Scorpion cage",
             "value": 10,
@@ -4699,6 +4781,7 @@
         }
     },
     "rs:scorpion_cage:460": {
+        "tradable": false,
         "cache": {
             "name": "Scorpion cage",
             "value": 10,
@@ -4713,6 +4796,7 @@
         }
     },
     "rs:scorpion_cage:461": {
+        "tradable": false,
         "cache": {
             "name": "Scorpion cage",
             "value": 10,
@@ -4727,6 +4811,7 @@
         }
     },
     "rs:scorpion_cage:462": {
+        "tradable": false,
         "cache": {
             "name": "Scorpion cage",
             "value": 10,
@@ -4741,6 +4826,7 @@
         }
     },
     "rs:scorpion_cage:463": {
+        "tradable": false,
         "cache": {
             "name": "Scorpion cage",
             "value": 10,

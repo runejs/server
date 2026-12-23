@@ -1,0 +1,60 @@
+import type { Actor } from '@engine/world/actor/actor';
+import { Position } from '@engine/world/position';
+import { Pathfinding } from './pathfinding';
+
+const mockSearches: number[] = [];
+let mockTilesRead = 0;
+/** Open ground without end, as the void past the map's edge is to a search. */
+jest.mock('@engine/world/map/search-flags', () => ({
+    SearchFlags: class {
+        public constructor(_instance: unknown, _x: number, _y: number, size: number) {
+            mockSearches.push(size);
+        }
+        public open(): boolean {
+            mockTilesRead++;
+            return true;
+        }
+        public cornerOpen(): boolean {
+            return true;
+        }
+    },
+}));
+jest.mock('@engine/world', () => ({ activeWorld: {} }));
+
+describe('a search for a route', () => {
+    const FROM = { x: 3096, y: 3468 };
+    /** The dungeons lie this far north of the land above them, on the same level: how far one who climbs out goes. */
+    const UNDERGROUND = 6400;
+    let steps: [number, number][];
+    let pathfinding: Pathfinding;
+
+    beforeEach(() => {
+        mockSearches.length = 0;
+        mockTilesRead = 0;
+        steps = [];
+        const walkingQueue = {
+            valid: false,
+            clear: () => (steps = []),
+            add: (x: number, y: number) => steps.push([x, y]),
+            moving: () => steps.length !== 0,
+        };
+        pathfinding = new Pathfinding({ position: new Position(FROM.x, FROM.y, 0), size: 1, walkingQueue } as unknown as Actor);
+    });
+
+    it('goes no farther than the 128-tile square of the game, however far the target is', () => {
+        const target = new Position(FROM.x, FROM.y + UNDERGROUND, 0);
+        pathfinding.walkTo(target, { pathingSearchRadius: UNDERGROUND + 2, ignoreDestination: true });
+        const near = { x: target.x, y: target.y, width: 1, length: 1 };
+        expect(pathfinding.walkToReach((x, y) => x === target.x && y === target.y, UNDERGROUND + 2, near)).toBe(false);
+        expect(steps).toEqual([]);
+        // 64 each way, the tile itself, and a rim of one that a step over the edge would read
+        expect(mockSearches).toEqual([131, 131]);
+        expect(mockTilesRead).toBeLessThan(2 * 129 * 129 * 8);
+    });
+
+    it('still finds a target as far as the client lets one click', () => {
+        pathfinding.walkTo(new Position(FROM.x + 52, FROM.y - 52, 0), { pathingSearchRadius: 76 });
+        expect(steps).toHaveLength(52);
+        expect(steps[51]).toEqual([FROM.x + 52, FROM.y - 52]);
+    });
+});

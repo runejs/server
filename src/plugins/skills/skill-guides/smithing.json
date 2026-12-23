@@ -42,7 +42,7 @@
                     "level": 50
                 },
                 {
-                    "item": "rs:adamant_bar",
+                    "item": "rs:adamantite_bar",
                     "text": "Adamant bar\\n6 coal & 1 adamantite ore",
                     "level": 70
                 },
@@ -62,7 +62,7 @@
                     "level": 1
                 },
                 {
-                    "item": "rs:bronze_axes",
+                    "item": "rs:bronze_axe",
                     "text": "Bronze axes \\nrequires 1 bar",
                     "level": 1
                 },
@@ -72,12 +72,12 @@
                     "level": 2
                 },
                 {
-                    "item": "rs:bronze_medium_helm",
+                    "item": "rs:bronze_med_helm",
                     "text": "Bronze medium helms\\nrequires 1 bar",
                     "level": 3
                 },
                 {
-                    "item": "rs:bronze_crossbow_bolts",
+                    "item": "rs:bronze_bolt",
                     "text": "Members: Bronze crossbow bolts\\nrequires 1 bar to make 10",
                     "level": 3
                 },
@@ -87,7 +87,7 @@
                     "level": 4
                 },
                 {
-                    "item": "rs:bronze_dart_tips",
+                    "item": "rs:bronze_dart_tip",
                     "text": "Members: Bronze dart tips\\nrequires 1 bar to make 10",
                     "level": 4
                 },
@@ -102,27 +102,22 @@
                     "level": 4
                 },
                 {
-                    "item": "rs:bronze_scimitars",
+                    "item": "rs:bronze_scimitar",
                     "text": "Bronze scimitars\\nrequires 2 bars",
                     "level": 5
                 },
                 {
-                    "item": "rs:bronze_spears",
+                    "item": "rs:bronze_spear",
                     "text": "Bronze spears\\nrequires 1 bar",
                     "level": 5
                 },
                 {
-                    "item": "rs:bronze_hastae",
-                    "text": "Bronze hastae\\nrequires 1 bar & 1 log",
-                    "level": 5
-                },
-                {
-                    "item": "rs:bronze_arrowheads",
+                    "item": "rs:bronze_arrowtips",
                     "text": "Bronze arrowheads\\nrequires 1 bar to make 15",
                     "level": 5
                 },
                 {
-                    "item": "rs:bronze_crossbow_limb",
+                    "item": "rs:bronze_limbs",
                     "text": "Bronze crossbow limbs\\nrequires 1 bar",
                     "level": 6
                 },
@@ -132,22 +127,17 @@
                     "level": 6
                 },
                 {
-                    "item": "rs:bronze_javelin_heads",
-                    "text": "Members: Bronze javelin heads\\nrequires 1 bar to make 5",
-                    "level": 6
-                },
-                {
                     "item": "rs:bronze_full_helm",
                     "text": "Bronze full helms\\nrequires 2 bars",
                     "level": 7
                 },
                 {
-                    "item": "rs:bronze_throwing_knives",
+                    "item": "rs:bronze_knife",
                     "text": "Members: Bronze throwing knives\\nrequires 1 bar to make 5",
                     "level": 7
                 },
                 {
-                    "item": "rs:bronze_square_shield",
+                    "item": "rs:bronze_sq_shield",
                     "text": "Bronze square shields\\nrequires 2 bars",
                     "level": 8
                 },
@@ -177,7 +167,7 @@
                     "level": 13
                 },
                 {
-                    "item": "rs:bronze_two_handed_sword",
+                    "item": "rs:bronze_2h_sword",
                     "text": "Bronze two-handed swords\\nrequires 3 bars",
                     "level": 14
                 },
@@ -187,7 +177,7 @@
                     "level": 16
                 },
                 {
-                    "item": "rs:bronze_skirt",
+                    "item": "rs:bronze_plateskirt",
                     "text": "Bronze plateskirts\\nrequires 3 bars",
                     "level": 16
                 },
@@ -277,7 +267,7 @@
                     "level": 15
                 },
                 {
-                    "item": "rs:iron_axes",
+                    "item": "rs:iron_axe",
                     "text": "Iron axes \\nrequires 1 bar",
                     "level": 16
                 },
@@ -287,28 +277,18 @@
                     "level": 17
                 },
                 {
-                    "item": "rs:iron_medium_helm",
-                    "text": "Iron medium helms\\nrequires 1 bar",
-                    "level": 17
-                },
-                {
-                    "item": "rs:iron_crossbow_bolts",
+                    "item": "rs:iron_bolt",
                     "text": "Members: Iron crossbow bolts\\nrequires 1 bar to make 10",
                     "level": 18
                 },
                 {
-                    "item": "rs:iron_sword",
-                    "text": "Iron swords\\nrequires 1 bar",
+                    "item": "rs:iron_med_helm",
+                    "text": "Iron medium helms\\nrequires 1 bar",
                     "level": 18
                 },
                 {
-                    "item": "rs:iron_dart_tips",
+                    "item": "rs:iron_dart_tip",
                     "text": "Members: Iron dart tips\\nrequires 1 bar to make 10",
-                    "level": 19
-                },
-                {
-                    "item": "rs:iron_wire",
-                    "text": "Iron wire\\nrequires 1 bar",
                     "level": 19
                 },
                 {
@@ -317,28 +297,23 @@
                     "level": 19
                 },
                 {
-                    "item": "rs:iron_scimitars",
+                    "item": "rs:iron_sword",
+                    "text": "Iron swords\\nrequires 1 bar",
+                    "level": 19
+                },
+                {
+                    "item": "rs:iron_scimitar",
                     "text": "Iron scimitars\\nrequires 2 bars",
                     "level": 20
                 },
                 {
-                    "item": "rs:iron_spears",
+                    "item": "rs:iron_spear",
                     "text": "Iron spears\\nrequires 1 bar",
                     "level": 20
                 },
                 {
-                    "item": "rs:iron_hastae",
-                    "text": "Iron hastae\\nrequires 1 bar & 1 log",
-                    "level": 20
-                },
-                {
-                    "item": "rs:iron_arrowheads",
+                    "item": "rs:iron_arrowtips",
                     "text": "Iron arrowheads\\nrequires 1 bar to make 15",
-                    "level": 20
-                },
-                {
-                    "item": "rs:iron_crossbow_limb",
-                    "text": "Iron crossbow limbs\\nrequires 1 bar",
                     "level": 20
                 },
                 {
@@ -347,23 +322,23 @@
                     "level": 21
                 },
                 {
-                    "item": "rs:iron_javelin_heads",
-                    "text": "Members: Iron javelin heads\\nrequires 1 bar to make 5",
-                    "level": 21
-                },
-                {
                     "item": "rs:iron_full_helm",
                     "text": "Iron full helms\\nrequires 2 bars",
                     "level": 22
                 },
                 {
-                    "item": "rs:iron_throwing_knives",
+                    "item": "rs:iron_knife",
                     "text": "Members: Iron throwing knives\\nrequires 1 bar to make 5",
                     "level": 22
                 },
                 {
-                    "item": "rs:iron_square_shield",
+                    "item": "rs:iron_sq_shield",
                     "text": "Iron square shields\\nrequires 2 bars",
+                    "level": 23
+                },
+                {
+                    "item": "rs:iron_limbs",
+                    "text": "Iron crossbow limbs\\nrequires 1 bar",
                     "level": 23
                 },
                 {
@@ -392,7 +367,7 @@
                     "level": 28
                 },
                 {
-                    "item": "rs:iron_two_handed_sword",
+                    "item": "rs:iron_2h_sword",
                     "text": "Iron two-handed swords\\nrequires 3 bars",
                     "level": 29
                 },
@@ -402,7 +377,7 @@
                     "level": 31
                 },
                 {
-                    "item": "rs:iron_skirt",
+                    "item": "rs:iron_plateskirt",
                     "text": "Iron plateskirts\\nrequires 3 bars",
                     "level": 31
                 },
@@ -417,144 +392,129 @@
             "name": "Steel",
             "lines": [
                 {
-                    "item": "rs:Steel_dagger",
+                    "item": "rs:steel_dagger",
                     "text": "Steel daggers\\nrequires 1 bar",
                     "level": 30
                 },
                 {
-                    "item": "rs:Steel_axes",
+                    "item": "rs:steel_axe",
                     "text": "Steel axes \\nrequires 1 bar",
                     "level": 31
                 },
                 {
-                    "item": "rs:Steel_mace",
+                    "item": "rs:steel_mace",
                     "text": "Steel maces\\nrequires 1 bar",
                     "level": 32
                 },
                 {
-                    "item": "rs:Steel_medium_helm",
+                    "item": "rs:steel_med_helm",
                     "text": "Steel medium helms\\nrequires 1 bar",
                     "level": 33
                 },
                 {
-                    "item": "rs:Steel_crossbow_bolts",
+                    "item": "rs:steel_bolt",
                     "text": "Members: Steel crossbow bolts\\nrequires 1 bar to make 10",
                     "level": 33
                 },
                 {
-                    "item": "rs:Steel_sword",
+                    "item": "rs:steel_sword",
                     "text": "Steel swords\\nrequires 1 bar",
                     "level": 34
                 },
                 {
-                    "item": "rs:Steel_dart_tips",
+                    "item": "rs:steel_dart_tip",
                     "text": "Members: Steel dart tips\\nrequires 1 bar to make 10",
                     "level": 34
                 },
                 {
-                    "item": "rs:Steel_wire",
-                    "text": "Steel wire\\nrequires 1 bar",
-                    "level": 34
-                },
-                {
-                    "item": "rs:Steel_nails",
+                    "item": "rs:steel_nails",
                     "text": "Steel nails\\nrequires 1 bar to make 10",
                     "level": 34
                 },
                 {
-                    "item": "rs:Steel_scimitars",
+                    "item": "rs:steel_scimitar",
                     "text": "Steel scimitars\\nrequires 2 bars",
                     "level": 35
                 },
                 {
-                    "item": "rs:Steel_spears",
+                    "item": "rs:steel_spear",
                     "text": "Steel spears\\nrequires 1 bar",
                     "level": 35
                 },
                 {
-                    "item": "rs:Steel_hastae",
-                    "text": "Steel hastae\\nrequires 1 bar & 1 Willow log",
-                    "level": 35
-                },
-                {
-                    "item": "rs:Steel_arrowheads",
+                    "item": "rs:steel_arrowtips",
                     "text": "Steel arrowheads\\nrequires 1 bar to make 15",
                     "level": 35
                 },
                 {
-                    "item": "rs:Steel_crossbow_limb",
+                    "item": "rs:steel_limbs",
                     "text": "Steel crossbow limbs\\nrequires 1 bar",
                     "level": 36
                 },
                 {
-                    "item": "rs:Steel_longsword",
+                    "item": "rs:steel_longsword",
                     "text": "Steel longswords\\nrequires 2 bars",
                     "level": 36
                 },
                 {
-                    "item": "rs:Steel_javelin_heads",
-                    "text": "Members: Steel javelin heads\\nrequires 1 bar to make 5",
-                    "level": 36
-                },
-                {
-                    "item": "rs:Steel_full_helm",
+                    "item": "rs:steel_full_helm",
                     "text": "Steel full helms\\nrequires 2 bars",
-                    "level": 33
+                    "level": 37
                 },
                 {
-                    "item": "rs:Steel_throwing_knives",
+                    "item": "rs:steel_knife",
                     "text": "Members: Steel throwing knives\\nrequires 1 bar to make 5",
-                    "level": 33
+                    "level": 37
                 },
                 {
-                    "item": "rs:Steel_square_shield",
+                    "item": "rs:steel_sq_shield",
                     "text": "Steel square shields\\nrequires 2 bars",
-                    "level": 34
+                    "level": 38
                 },
                 {
-                    "item": "rs:Steel_warhammer",
+                    "item": "rs:steel_warhammer",
                     "text": "Steel warhammers\\nrequires 3 bars",
                     "level": 39
                 },
                 {
-                    "item": "rs:Steel_battleaxe",
+                    "item": "rs:steel_battleaxe",
                     "text": "Steel battleaxes\\nrequires 3 bars",
                     "level": 40
                 },
                 {
-                    "item": "rs:Steel_chainbody",
+                    "item": "rs:steel_chainbody",
                     "text": "Steel chainbodies\\nrequires 3 bars",
                     "level": 41
                 },
                 {
-                    "item": "rs:Steel_kiteshield",
+                    "item": "rs:steel_kiteshield",
                     "text": "Steel kiteshields\\nrequires 3 bars",
                     "level": 42
                 },
                 {
-                    "item": "rs:Steel_claws",
+                    "item": "rs:steel_claws",
                     "text": "Members: Steel claws\\nrequires 2 bars",
                     "level": 43
                 },
                 {
-                    "item": "rs:Steel_two_handed_sword",
+                    "item": "rs:steel_2h_sword",
                     "text": "Steel two-handed swords\\nrequires 3 bars",
                     "level": 44
                 },
                 {
-                    "item": "rs:Steel_platelegs",
+                    "item": "rs:steel_platelegs",
                     "text": "Steel platelegs\\nrequires 3 bars",
                     "level": 46
                 },
                 {
-                    "item": "rs:Steel_skirt",
+                    "item": "rs:steel_plateskirt",
                     "text": "Steel plateskirts\\nrequires 3 bars",
                     "level": 46
                 },
                 {
-                    "item": "rs:Steel_platebody",
+                    "item": "rs:steel_platebody",
                     "text": "Steel platebodies \\nrequires 5 bars",
-                    "level": 44
+                    "level": 48
                 }
             ]
         },
@@ -567,7 +527,7 @@
                     "level": 50
                 },
                 {
-                    "item": "rs:mithril_axes",
+                    "item": "rs:mithril_axe",
                     "text": "Mithril axes \\nrequires 1 bar",
                     "level": 51
                 },
@@ -577,12 +537,12 @@
                     "level": 52
                 },
                 {
-                    "item": "rs:mithril_medium_helm",
+                    "item": "rs:mithril_med_helm",
                     "text": "Mithril medium helms\\nrequires 1 bar",
                     "level": 53
                 },
                 {
-                    "item": "rs:mithril_crossbow_bolts",
+                    "item": "rs:mithril_bolt",
                     "text": "Members: Mithril crossbow bolts\\nrequires 1 bar to make 10",
                     "level": 53
                 },
@@ -592,13 +552,8 @@
                     "level": 54
                 },
                 {
-                    "item": "rs:mithril_dart_tips",
+                    "item": "rs:mithril_dart_tip",
                     "text": "Members: Mithril dart tips\\nrequires 1 bar to make 10",
-                    "level": 54
-                },
-                {
-                    "item": "rs:mithril_wire",
-                    "text": "Mithril wire\\nrequires 1 bar",
                     "level": 54
                 },
                 {
@@ -607,27 +562,22 @@
                     "level": 54
                 },
                 {
-                    "item": "rs:mithril_scimitars",
+                    "item": "rs:mithril_scimitar",
                     "text": "Mithril scimitars\\nrequires 2 bars",
                     "level": 55
                 },
                 {
-                    "item": "rs:mithril_spears",
+                    "item": "rs:mithril_spear",
                     "text": "Mithril spears\\nrequires 1 bar",
                     "level": 55
                 },
                 {
-                    "item": "rs:mithril_hastae",
-                    "text": "Mithril hastae\\nrequires 1 bar & 1 maple log",
-                    "level": 55
-                },
-                {
-                    "item": "rs:mithril_arrowheads",
+                    "item": "rs:mithril_arrowtips",
                     "text": "Mithril arrowheads\\nrequires 1 bar to make 15",
                     "level": 55
                 },
                 {
-                    "item": "rs:mithril_crossbow_limb",
+                    "item": "rs:mithril_limbs",
                     "text": "Mithril crossbow limbs\\nrequires 1 bar",
                     "level": 56
                 },
@@ -637,22 +587,17 @@
                     "level": 56
                 },
                 {
-                    "item": "rs:mithril_javelin_heads",
-                    "text": "Members: Mithril javelin heads\\nrequires 1 bar to make 5",
-                    "level": 56
-                },
-                {
                     "item": "rs:mithril_full_helm",
                     "text": "Mithril full helms\\nrequires 2 bars",
                     "level": 57
                 },
                 {
-                    "item": "rs:mithril_throwing_knives",
+                    "item": "rs:mithril_knife",
                     "text": "Members: Mithril throwing knives\\nrequires 1 bar to make 5",
                     "level": 57
                 },
                 {
-                    "item": "rs:mithril_square_shield",
+                    "item": "rs:mithril_sq_shield",
                     "text": "Mithril square shields\\nrequires 2 bars",
                     "level": 58
                 },
@@ -682,7 +627,7 @@
                     "level": 63
                 },
                 {
-                    "item": "rs:mithril_two_handed_sword",
+                    "item": "rs:mithril_2h_sword",
                     "text": "Mithril two-handed swords\\nrequires 3 bars",
                     "level": 64
                 },
@@ -692,7 +637,7 @@
                     "level": 66
                 },
                 {
-                    "item": "rs:mithril_skirt",
+                    "item": "rs:mithril_plateskirt",
                     "text": "Mithril plateskirts\\nrequires 3 bars",
                     "level": 66
                 },
@@ -712,7 +657,7 @@
                     "level": 70
                 },
                 {
-                    "item": "rs:adamant_axes",
+                    "item": "rs:adamant_axe",
                     "text": "Adamant axes \\nrequires 1 bar",
                     "level": 71
                 },
@@ -722,12 +667,12 @@
                     "level": 72
                 },
                 {
-                    "item": "rs:adamant_medium_helm",
+                    "item": "rs:adamant_med_helm",
                     "text": "Adamant medium helms\\nrequires 1 bar",
                     "level": 73
                 },
                 {
-                    "item": "rs:adamant_crossbow_bolts",
+                    "item": "rs:adamant_bolt",
                     "text": "Members: Adamant crossbow bolts\\nrequires 1 bar to make 10",
                     "level": 73
                 },
@@ -737,42 +682,32 @@
                     "level": 74
                 },
                 {
-                    "item": "rs:adamant_dart_tips",
+                    "item": "rs:adamant_dart_tip",
                     "text": "Members: Adamant dart tips\\nrequires 1 bar to make 10",
                     "level": 74
                 },
                 {
-                    "item": "rs:adamant_wire",
-                    "text": "Adamant wire\\nrequires 1 bar",
-                    "level": 74
-                },
-                {
-                    "item": "rs:adamant_nails",
+                    "item": "rs:adamantite_nails",
                     "text": "Adamant nails\\nrequires 1 bar to make 10",
                     "level": 74
                 },
                 {
-                    "item": "rs:adamant_scimitars",
+                    "item": "rs:adamant_scimitar",
                     "text": "Adamant scimitars\\nrequires 2 bars",
                     "level": 75
                 },
                 {
-                    "item": "rs:adamant_spears",
+                    "item": "rs:adamant_spear",
                     "text": "Adamant spears\\nrequires 1 bar",
                     "level": 75
                 },
                 {
-                    "item": "rs:adamant_hastae",
-                    "text": "Adamant hastae\\nrequires 1 bar & 1 yew log",
-                    "level": 75
-                },
-                {
-                    "item": "rs:adamant_arrowheads",
+                    "item": "rs:adamant_arrowtips",
                     "text": "Adamant arrowheads\\nrequires 1 bar to make 15",
                     "level": 75
                 },
                 {
-                    "item": "rs:adamant_crossbow_limb",
+                    "item": "rs:adamantite_limbs",
                     "text": "Adamant crossbow limbs\\nrequires 1 bar",
                     "level": 76
                 },
@@ -782,22 +717,17 @@
                     "level": 76
                 },
                 {
-                    "item": "rs:adamant_javelin_heads",
-                    "text": "Members: Adamant javelin heads\\nrequires 1 bar to make 5",
-                    "level": 76
-                },
-                {
                     "item": "rs:adamant_full_helm",
                     "text": "Adamant full helms\\nrequires 2 bars",
                     "level": 77
                 },
                 {
-                    "item": "rs:adamant_throwing_knives",
+                    "item": "rs:adamant_knife",
                     "text": "Members: Adamant throwing knives\\nrequires 1 bar to make 5",
                     "level": 77
                 },
                 {
-                    "item": "rs:adamant_square_shield",
+                    "item": "rs:adamant_sq_shield",
                     "text": "Adamant square shields\\nrequires 2 bars",
                     "level": 78
                 },
@@ -827,7 +757,7 @@
                     "level": 83
                 },
                 {
-                    "item": "rs:adamant_two_handed_sword",
+                    "item": "rs:adamant_2h_sword",
                     "text": "Adamant two-handed swords\\nrequires 3 bars",
                     "level": 84
                 },
@@ -837,7 +767,7 @@
                     "level": 86
                 },
                 {
-                    "item": "rs:adamant_skirt",
+                    "item": "rs:adamant_plateskirt",
                     "text": "Adamant plateskirts\\nrequires 3 bars",
                     "level": 86
                 },
@@ -857,7 +787,7 @@
                     "level": 85
                 },
                 {
-                    "item": "rs:rune_axes",
+                    "item": "rs:rune_axe",
                     "text": "Rune axes \\nrequires 1 bar",
                     "level": 86
                 },
@@ -867,12 +797,12 @@
                     "level": 87
                 },
                 {
-                    "item": "rs:rune_medium_helm",
+                    "item": "rs:rune_med_helm",
                     "text": "Rune medium helms\\nrequires 1 bar",
                     "level": 88
                 },
                 {
-                    "item": "rs:rune_crossbow_bolts",
+                    "item": "rs:runite_bolt",
                     "text": "Members: Rune crossbow bolts\\nrequires 1 bar to make 10",
                     "level": 88
                 },
@@ -882,42 +812,32 @@
                     "level": 89
                 },
                 {
-                    "item": "rs:rune_dart_tips",
+                    "item": "rs:rune_dart_tip",
                     "text": "Members: Rune dart tips\\nrequires 1 bar to make 10",
-                    "level": 89
-                },
-                {
-                    "item": "rs:rune_wire",
-                    "text": "Rune wire\\nrequires 1 bar",
                     "level": 89
                 },
                 {
                     "item": "rs:rune_nails",
                     "text": "Rune nails\\nrequires 1 bar to make 10",
-                    "level": 90
+                    "level": 89
                 },
                 {
-                    "item": "rs:rune_scimitars",
+                    "item": "rs:rune_scimitar",
                     "text": "Rune scimitars\\nrequires 2 bars",
                     "level": 90
                 },
                 {
-                    "item": "rs:rune_spears",
+                    "item": "rs:rune_spear",
                     "text": "Rune spears\\nrequires 1 bar",
                     "level": 90
                 },
                 {
-                    "item": "rs:rune_hastae",
-                    "text": "Rune hastae\\nrequires 1 bar & 1 magic log",
-                    "level": 90
-                },
-                {
-                    "item": "rs:rune_arrowheads",
+                    "item": "rs:rune_arrowtips",
                     "text": "Rune arrowheads\\nrequires 1 bar to make 15",
                     "level": 90
                 },
                 {
-                    "item": "rs:rune_crossbow_limb",
+                    "item": "rs:runite_limbs",
                     "text": "Rune crossbow limbs\\nrequires 1 bar",
                     "level": 91
                 },
@@ -927,22 +847,17 @@
                     "level": 91
                 },
                 {
-                    "item": "rs:rune_javelin_heads",
-                    "text": "Members: Rune javelin heads\\nrequires 1 bar to make 5",
-                    "level": 91
-                },
-                {
                     "item": "rs:rune_full_helm",
                     "text": "Rune full helms\\nrequires 2 bars",
                     "level": 92
                 },
                 {
-                    "item": "rs:rune_throwing_knives",
+                    "item": "rs:rune_knife",
                     "text": "Members: Rune throwing knives\\nrequires 1 bar to make 5",
                     "level": 92
                 },
                 {
-                    "item": "rs:rune_square_shield",
+                    "item": "rs:rune_sq_shield",
                     "text": "Rune square shields\\nrequires 2 bars",
                     "level": 93
                 },
@@ -972,7 +887,7 @@
                     "level": 98
                 },
                 {
-                    "item": "rs:rune_two_handed_sword",
+                    "item": "rs:rune_2h_sword",
                     "text": "Rune two-handed swords\\nrequires 3 bars",
                     "level": 99
                 },
@@ -982,7 +897,7 @@
                     "level": 99
                 },
                 {
-                    "item": "rs:rune_skirt",
+                    "item": "rs:rune_plateskirt",
                     "text": "Rune plateskirts\\nrequires 3 bars",
                     "level": 99
                 },
@@ -997,7 +912,7 @@
             "name": "Other",
             "lines": [
                 {
-                    "item": "rs:dragon_square_shield",
+                    "item": "rs:dragon_sq_shield",
                     "text": "Dragon square shield",
                     "level": 60
                 }

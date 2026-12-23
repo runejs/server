@@ -3,6 +3,7 @@ import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Item } from '@engine/world/items/item';
 import { ItemContainer } from '@engine/world/items/item-container';
+import { inWilderness } from '@plugins/combat/core/areas';
 import type { Subscription } from 'rxjs';
 import { type Offer, inventoryLessOffer, offerItems, offerLess, offerMore, offerStillHeld, settle } from './trade-offer';
 
@@ -57,14 +58,6 @@ const stacks = (itemId: number): boolean => {
     const item = findItem(itemId);
     return Boolean(item && (item.stackable || item.bankNoteId != null));
 };
-
-/** A name as the client shows it: "Harness 1" for "harness_1". */
-export const displayName = (player: Player): string =>
-    player.username
-        .split(/[_ ]+/)
-        .filter(Boolean)
-        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(' ');
 
 const sideOf = (trade: Trade, player: Player): Side => (trade.sides[0].player === player ? trade.sides[0] : trade.sides[1]);
 const otherSide = (trade: Trade, player: Player): Side => (trade.sides[0].player === player ? trade.sides[1] : trade.sides[0]);
@@ -180,7 +173,7 @@ const open = (first: Player, second: Player): void => {
         player.outgoingPackets.updateWidgetString(
             screens.offerScreen.widgetId,
             screens.offerScreen.tradingWith,
-            `Trading With: ${displayName(other)}`,
+            `Trading With: ${other.displayName}`,
         );
         player.outgoingPackets.updateWidgetString(screens.offerScreen.widgetId, screens.offerScreen.status, '');
         player.interfaceState.openWidget(screens.offerScreen.widgetId, { slot: 'screen', multi: true });
@@ -192,16 +185,21 @@ const open = (first: Player, second: Player): void => {
 /** "Trade with" another player, or accepting their request from the chatbox: the same packet. */
 export const requestTrade = (player: Player, other: Player): void => {
     if (busy(other)) {
-        player.sendMessage(`${displayName(other)} is busy at the moment.`);
+        // On film: video 6ot_WXoGYl8, 5 November 2006, at 2:43; Lost City and OSRS name the other player
+        player.sendMessage('Other player is busy at the moment.');
         return;
     }
     player.sendMessage('Sending trade offer...');
+    // On film: video vS_kBeGudFY, 9 May 2006, at 0:05. Either of the two being there is enough (Lost City's trade.rs2)
+    if (inWilderness(player.position) || inWilderness(other.position)) {
+        player.sendMessage('Trading in the Wilderness is dangerous - you might get killed!');
+    }
     if (requests.get(other) === player) {
         open(other, player);
         return;
     }
     requests.set(player, other);
-    other.sendMessage(`${player.username}:tradereq:`);
+    other.sendMessage(`${player.displayName}:tradereq:`);
 };
 
 /** Any change to an offer takes back both accepts. */
@@ -275,7 +273,7 @@ const showConfirm = (trade: Trade): void => {
         const other = otherSide(trade, player);
         player.interfaceState.openWidget(confirm.widgetId, { slot: 'screen' });
         player.outgoingPackets.updateWidgetString(confirm.widgetId, confirm.question, 'Are you sure you want to make this trade?');
-        player.outgoingPackets.updateWidgetString(confirm.widgetId, confirm.tradingWith, `Trading with:\\n${displayName(other.player)}`);
+        player.outgoingPackets.updateWidgetString(confirm.widgetId, confirm.tradingWith, `Trading with:\\n${other.player.displayName}`);
         const lists: [Offer, Player, { oneColumn: number; twoColumns: number }, number][] = [
             [side.offer, player, confirm.yourItems, confirm.yourNothing],
             [other.offer, other.player, confirm.theirItems, confirm.theirNothing],

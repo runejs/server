@@ -1,42 +1,47 @@
 import type { QuestJournalHandler } from '@engine/config/quest-config';
 import type { Player } from '@engine/world/actor/player/player';
 import { QUEST_COMPLETE, done, journal, red } from '@plugins/quests/journal-text';
-import { QUEST_POINTS_NEEDED, Stage } from './stages';
+import { QUEST_ID, QUEST_POINTS_NEEDED, Stage } from './stages';
 
 /**
- * Lost City 377's blackknight_journal.rs2, line for line (its stages from 2007 recordings and OSRS): @dre@ is red here
- * and @str@ struck through, its hand-broken lines joined into paragraphs the journal wraps itself, its blank line an
- * empty paragraph.
+ * As two videos of 2007 show it, line for line, until the plan is heard: 1Z7QAs_ydIY (1 August, 2:10, 4:27 and 4:56) and
+ * vNPISjaWfvQ (23 November, 0:33). The last two pages are 2009scape's BlackKnightsFortress journal's and Lost City 377's,
+ * which agree but for where the reward is claimed: Falador Castle, 2009scape's.
  */
 
-const investigated = done(`Sir Amik Varze asked me to investigate the Black Knights' Fortress. I sneaked inside disguised as a Guard.`);
-const eavesdropped = `I eavesdropped on a Witch and the Black Knight Captain and discovered that their invincibility potion can be destroyed with a normal`;
+const investigated = done(`Sir Amik Varze asked me to investigate the Black Knights'\nFortress. I sneaked inside disguised as a Guard.`);
+const eavesdropped = `I eavesdropped on a Witch and the Black Knight Captain\nand discovered that their invincibility potion can be\ndestroyed with a normal`;
+
+const askedToInvestigate = `${red('Sir Amik Varze')} has asked me to investigate the ${red("Black\nKnights' Fortress")} which is located on ${red('Ice Mountain.')}`;
+const needDisguise = `I need to disguise myself to gain entry to the ${red("Black\nKnights' Fortress.")}`;
+
+/** Under way: the disguise is not mentioned until a guard has turned the player away at the fortress's door. */
+export const startedJournal = (turnedAway: boolean): string =>
+    turnedAway ? journal(askedToInvestigate, needDisguise) : journal(askedToInvestigate);
 
 /** The quest not started: struck through, the quest points once the player has them. */
 export const notStartedJournal = (questPoints: number): string =>
     journal(
-        `I can start this quest by speaking to ${red('Sir Amik Varze')} at the ${red("White Knights' Castle")} in ${red('Falador.')}`,
+        `I can start this quest by speaking to ${red('Sir Amik Varze')} at the\n${red("White Knights' Castle")} in ${red('Falador')}`,
         questPoints >= QUEST_POINTS_NEEDED
             ? done(`I have a total of at least ${QUEST_POINTS_NEEDED} Quest Points`)
             : `I need a total of at least ${red(String(QUEST_POINTS_NEEDED))} Quest Points`,
-        `I would have an advantage if I could fight ${red('Level 33 Knights')} and if I had a smithing level of ${red('26.')}`,
+        `I would have an advantage if I could fight ${red('Level 33 Knights')}\nand if I had a smithing level of ${red('26')}`,
     );
 
 export const BLACK_KNIGHTS_FORTRESS_JOURNAL: QuestJournalHandler = {
     [Stage.notStarted]: (player: Player) => notStartedJournal(player.getQuestPoints()),
-    [Stage.started]: journal(
-        `${red('Sir Amik Varze')} asked me to investigate the ${red("Black Knights' Fortress")} which is located on ${red('Ice Mountain.')}`,
-    ),
+    [Stage.started]: (player: Player) => startedJournal(player.getQuest(QUEST_ID).metadata.turnedAway === true),
     [Stage.heardPlan]: journal(investigated, `${eavesdropped} ${red('cabbage.')}`),
     [Stage.sabotaged]: journal(
         investigated,
         done(`${eavesdropped} cabbage.`),
-        `Now that I have sabotaged the witch's potion, I can claim my ${red('reward')} from ${red('Sir Amik Varze')} in the ${red("White Knights' Castle")}`,
+        `Now that I have sabotaged the witch's potion, I can claim\nmy ${red('reward')} from ${red('Sir Amik Varze')} in ${red('Falador Castle.')}`,
     ),
     complete: journal(
         investigated,
         done(`${eavesdropped} cabbage.`),
-        done(`I found a cabbage, and used it to destroy the potion, then claimed my reward for a job well done.`),
+        done(`I found a cabbage, and used it to destroy the potion, then\nclaimed my reward for a job well done.`),
         '',
         QUEST_COMPLETE,
         red('Reward:'),

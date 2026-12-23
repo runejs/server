@@ -2,6 +2,7 @@ import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
 import { Quest } from '@engine/world/actor/player/quest';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
+import { CANDLES, burnFeet } from './candles';
 import { closeCoffin, openCoffin, searchCoffin } from './coffin';
 import { countDefeated, garlicMaxHit, smellGarlic } from './count-draynor';
 import { closeCupboard, openCupboard, searchCupboard } from './garlic-cupboard';
@@ -20,8 +21,7 @@ export default {
             points: 3,
             journalHandler: VAMPIRE_SLAYER_JOURNAL,
             onComplete: {
-                // The stake on the scroll at 2004scape's zoom
-                questCompleteWidget: { rewardText: ['4825 Attack XP'], itemId: gameId(STAKE), modelZoom: 250 },
+                questCompleteWidget: { rewardText: ['4825 Attack XP'], itemId: gameId(STAKE), modelZoom: 260 },
                 // 2004scape's quest_vampire_complete: stat_advance(attack, 48250)
                 giveRewards: (player: Player): void => player.skills.attack.addExp(4825),
             },
@@ -36,6 +36,7 @@ export default {
         { type: 'object_interaction', objectIds: 'rs:object/2614', options: 'open', walkTo: true, handler: openCoffin },
         { type: 'object_interaction', objectIds: 'rs:object/2615', options: 'search', walkTo: true, handler: searchCoffin },
         { type: 'object_interaction', objectIds: 'rs:object/2615', options: 'close', walkTo: true, handler: closeCoffin },
+        { type: 'area_enter', areas: CANDLES, handler: burnFeet },
         { type: 'combat_hit', npcs: COUNT, handler: smellGarlic },
         { type: 'npc_defeat', npcs: COUNT, handler: countDefeated },
         { type: 'combat_modifier', stages: 'maxHit', handler: garlicMaxHit },

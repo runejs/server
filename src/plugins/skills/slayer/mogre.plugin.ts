@@ -1,0 +1,142 @@
+import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
+import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { random } from '@engine/util/rng';
+import { activeWorld } from '@engine/world';
+import type { Npc } from '@engine/world/actor/npc';
+import type { Player } from '@engine/world/actor/player/player';
+import { QueueType } from '@engine/world/actor/tick-queue';
+import { Position } from '@engine/world/position';
+import { combatStateOf, isDying } from '@plugins/combat/core/combat-state';
+import { turnOn } from '@plugins/combat/core/turn-on';
+import { takeOne } from '@plugins/items/take-one';
+
+/**
+ * Mudskipper Point's mogres, which come only to a fishing explosive hurled at an ominous fishing spot. Everything here
+ * is from OSRS recording 464 (seven lures) but what is marked: the throw, the blast three ticks on, the mogre two after
+ * that on its spot's own tile, with a shout, set on the player.
+ *
+ * Skippy and the Mogres is not built: once it is, a player who hasn't done it is to be told "Sinister as that fishing
+ * spot is, why would I want to explode it?" instead (OSRS wiki).
+ */
+const EXPLOSIVE = 'rs:fishing_explosive:6664';
+/** Each spot, and where its mogre climbs out. */
+const SPOTS: Record<number, Position> = {
+    10087: new Position(2983, 3113, 0),
+    10088: new Position(2993, 3107, 0),
+    10089: new Position(3004, 3117, 0),
+};
+const spots = Object.keys(SPOTS).map(id => `rs:object/${id}` as const);
+
+const THROW = 929;
+const VIAL_LAUNCH = { id: 50, delay: 0, height: 96 };
+const VIAL_TRAVEL = 49;
+const VIAL = { startHeight: 41, endHeight: 8, delay: 41, slope: 15, length: 5, offset: 11, step: 5 };
+const THROWN_SOUND = 2708;
+const EXPLOSION_SOUND = 1487;
+/** The farthest throw recorded, and the farthest a script reaches by default. */
+const THROW_RANGE = 10;
+const TOO_CLOSE = 2;
+const BLAST_TICKS = 3;
+const CLIMB_OUT_TICKS = 2;
+/**
+ * How often a mogre looks whether it still has someone to fight: the two that left did so 130 and 390 ticks after they
+ * came, long after they had lost the player.
+ */
+const LOOK_TICKS = 130;
+/** UNVERIFIED (MO-1): 2009scape's list; the first four are recorded. A recording of any of the last three would settle it. */
+const SHOUTS = [
+    'Da boom-boom kill all da fishies!',
+    'I smack you good!',
+    'Smash stupid human!',
+    'Human scare all da fishies!',
+    'Tasty human!',
+    'Human hit me on the head!',
+    'I get you!',
+];
+
+/** The mogre each player has drawn out. */
+const mogres = new WeakMap<Player, Npc>();
+
+const chebyshev = (a: Position, b: Position): number => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
+
+/** Back into the water once there is nobody left to fight, and its player told so the tick after. */
+const diveBack = async (mogre: Npc, player: Player): Promise<void> => {
+    try {
+        do {
+            await mogre.tickQueue.requestTicks({ ticks: LOOK_TICKS, type: QueueType.SOFT });
+        } while (combatStateOf(mogre).target !== null || isDying(mogre));
+        mogre.despawn();
+        await player.tickQueue.requestTicks({ ticks: 1, type: QueueType.SOFT });
+        player.sendMessage('Splash! The Mogre dives back into the water to search for fish.');
+    } catch {
+        // Killed, or the player gone
+    }
+};
+
+const lure: itemOnObjectActionHandler = async ({ player, object, position }) => {
+    if (chebyshev(player.position, position) <= TOO_CLOSE) {
+        // UNVERIFIED (MO-2): the OSRS wiki's words; whether over the head or in the chatbox no source says
+        player.overhead('If this thing explodes, I think I should stand a liiiiittle further away...');
+        return;
+    }
+    if (mogres.get(player)?.exists) {
+        player.sendMessage('There is already one Mogre attacking you!');
+        return;
+    }
+    if (!takeOne(player, EXPLOSIVE)) {
+        return;
+    }
+    const from = player.position.copy();
+    const { instance } = player;
+    player.sendMessage('You hurl the shuddering vial into the water...');
+    player.face(position);
+    player.playAnimation(THROW);
+    player.playGraphics(VIAL_LAUNCH);
+    player.playSound(THROWN_SOUND);
+    for (const viewer of activeWorld.findNearbyPlayers(from, 31, instance.instanceId)) {
+        viewer.outgoingPackets.sendProjectile(
+            from,
+            position.x - from.x,
+            position.y - from.y,
+            VIAL_TRAVEL,
+            VIAL.startHeight,
+            VIAL.endHeight,
+            VIAL.delay + VIAL.length + VIAL.step * chebyshev(from, position),
+            0,
+            VIAL.delay,
+            VIAL.slope,
+            VIAL.offset,
+        );
+    }
+    try {
+        await player.tickQueue.requestTicks({ ticks: BLAST_TICKS, type: QueueType.SOFT });
+        player.playSound(EXPLOSION_SOUND);
+        await player.tickQueue.requestTicks({ ticks: CLIMB_OUT_TICKS, type: QueueType.SOFT });
+    } catch {
+        return;
+    }
+    const mogre = await activeWorld.spawnNpc('rs:mogre', SPOTS[object.objectId], 'NORTH', 0, instance, { respawn: false });
+    mogres.set(player, mogre);
+    player.sendMessage('...and a Mogre appears!');
+    mogre.say(SHOUTS[Math.floor(random() * SHOUTS.length)]);
+    turnOn(mogre, player);
+    void diveBack(mogre, player);
+};
+
+const scaredAway: objectInteractionActionHandler = ({ player }) =>
+    void player.sendMessage('Something seems to have scared all the fishes away...');
+
+export default {
+    pluginId: 'rs:mogre_lure',
+    hooks: [
+        {
+            type: 'item_on_object',
+            objectIds: spots,
+            itemIds: EXPLOSIVE,
+            walkTo: true,
+            approachRange: THROW_RANGE,
+            handler: lure,
+        },
+        { type: 'object_interaction', objectIds: spots, options: ['lure', 'bait'], walkTo: true, handler: scaredAway },
+    ],
+};

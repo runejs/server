@@ -18,6 +18,7 @@ import { spellByKey } from '@plugins/combat/core/spells';
 import { magic } from '@plugins/combat/core/strategies/magic';
 import type { PlayerChannel, ProjectileView } from './player';
 import { Scene } from './scene';
+import { describeNeeding } from './scene-needs';
 import type { Lockstep } from './time';
 
 /**
@@ -27,7 +28,7 @@ import type { Lockstep } from './time';
  * mirrored tile; these land each kind of shot on what it was aimed at.
  */
 const projectileClient = process.env.RUNEJS_PROJECTILE_CLIENT_DIR;
-const describeWithProjectiles = projectileClient ? describe : describe.skip;
+const describeWithProjectiles = describeNeeding('RUNEJS_PROJECTILE_CLIENT_DIR');
 
 /** How far a landing may be from the target's centre, in tiles: a loop's flight at most, and some. */
 const LANDED_WITHIN = 0.35;

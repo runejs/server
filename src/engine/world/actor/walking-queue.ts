@@ -7,6 +7,7 @@ import { Chunk } from '@engine/world/map/chunk';
 import { Subject } from 'rxjs';
 import { Position } from '../position';
 import type { Actor } from './actor';
+import { turnClock } from './tick-queue';
 
 /**
  * Controls an actor's movement.
@@ -129,6 +130,33 @@ export class WalkingQueue {
         return false;
     }
 
+    /** The world tick of the last step taken, and of the last that a script took ({@link stepOnto}). */
+    private steppedOn: number | null = null;
+    private scriptSteppedOn: number | null = null;
+
+    /**
+     * A script's own step in the actor's turn, one tile, over whatever stands in the way: the game's `p_teleport` onto
+     * the next tile, which the client shows as a walk (a crop stepped onto as it is picked). It is taken at once, so the
+     * script may hold the actor from this tick on. Whether it was: not onto a tile further off, nor in a tick that has
+     * had a step already, since the client is told of one a tick, nor where an encounter keeps the player.
+     */
+    public stepOnto(to: Position): boolean {
+        const { x, y } = this.actor.position;
+        const distance = Math.max(Math.abs(to.x - x), Math.abs(to.y - y));
+        this.clear();
+        if (distance !== 1 || !turnClock.inProgress || this.steppedOn === turnClock.tick) {
+            return false;
+        }
+        this._valid = true;
+        this.forced = true;
+        this.add(to.x, to.y);
+        this.takeStep();
+        this.clear();
+        const taken = this.actor.position.x === to.x && this.actor.position.y === to.y;
+        this.scriptSteppedOn = taken ? turnClock.tick : null;
+        return taken;
+    }
+
     public resetDirections(): void {
         this.actor.walkDirection = -1;
         this.actor.runDirection = -1;
@@ -163,11 +191,25 @@ export class WalkingQueue {
     }
 
     public process(): void {
-        if (this.queue.length === 0 || !this.valid || this.actor.delayManager.isDelayed() || this.actor.isFrozen()) {
+        // A script's step was this turn's: its direction is still to be sent, and no other is taken
+        if (this.scriptSteppedOn === turnClock.tick && turnClock.inProgress) {
+            return;
+        }
+        if (
+            this.queue.length === 0 ||
+            !this.valid ||
+            this.actor.delayManager.isDelayed() ||
+            this.actor.delayManager.holdsFeet() ||
+            this.actor.isFrozen()
+        ) {
             this.resetDirections();
             return;
         }
+        this.takeStep();
+    }
 
+    /** The next step of the walk, and at a run the one after it. */
+    private takeStep(): void {
         const walkPosition = this.queue.shift();
         if (!walkPosition) {
             return;
@@ -197,6 +239,7 @@ export class WalkingQueue {
                 return;
             }
 
+            this.steppedOn = turnClock.tick;
             this.actor.lastMovementPosition = this.actor.position;
             this.actor.position = walkPosition;
             if (isPlayer(this.actor)) {
@@ -253,7 +296,6 @@ export class WalkingQueue {
 
                 if (mapDiffX < 16 || mapDiffX > 87 || mapDiffY < 16 || mapDiffY > 87) {
                     this.actor.updateFlags.mapRegionUpdateRequired = true;
-                    this.actor.lastMapRegionUpdatePosition = this.actor.position;
                 }
 
                 // Update chunk references
@@ -269,7 +311,10 @@ export class WalkingQueue {
             } else if (isNpc(this.actor)) {
                 // Handle NPC chunk updates
                 oldChunk.removeNpc(this.actor);
-                newChunk.addNpc(this.actor);
+                // The step may have been its last, onto something that killed it: gone, it would stay on the chunk for good
+                if (this.actor.inWorld) {
+                    newChunk.addNpc(this.actor);
+                }
             }
         }
     }

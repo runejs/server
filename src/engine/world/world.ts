@@ -11,12 +11,14 @@ import type { CacheRef } from '@engine/config/cache-refs';
 import { findItem, findNpc, findObject, itemSpawns, modScenery, npcSpawns, soundId } from '@engine/config/config-handler';
 import { NpcSpawn } from '@engine/config/npc-spawn-config';
 import { loadPlugins } from '@engine/plugins/loader';
+import { Social } from '@engine/social/social';
 import type { Task } from '@engine/task/task';
 import { TaskScheduler } from '@engine/task/task-scheduler';
 import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import { Npc } from '@engine/world/actor/npc';
 import { Player } from '@engine/world/actor/player/player';
+import { playerExists } from '@engine/world/actor/player/player-data';
 import { turnClock } from '@engine/world/actor/tick-queue';
 import { ExamineCache } from '@engine/world/config/examine-data';
 import { parseScenerySpawns } from '@engine/world/config/scenery-spawns';
@@ -24,12 +26,14 @@ import { TravelLocations } from '@engine/world/config/travel-locations';
 import type { Direction } from '@engine/world/direction';
 import { WorldInstance } from '@engine/world/instances';
 import { ChunkManager } from '@engine/world/map/chunk-manager';
-import type { ConstructedRegion } from '@engine/world/map/region';
+import { type ConstructedRegion, onCustomMap } from '@engine/world/map/region';
 import { getTemplateLocalX, getTemplateLocalY } from '@engine/world/map/region';
 import { Position } from '@engine/world/position';
+import { slowTicks } from '@engine/world/slow-ticks';
 import { schedule } from '@engine/world/task';
 import { IntervalTickDriver, type TickDriver } from '@engine/world/tick-driver';
 import { isPlayer } from './actor/util';
+import { TickErrors } from './tick-errors';
 
 export interface QuadtreeKey {
     x: number;
@@ -51,6 +55,22 @@ const DEFAULT_NPC_RESPAWN_TICKS = 25;
  */
 const settled = (): Promise<void> => new Promise(resolve => setImmediate(resolve));
 
+/** A tick that went on to its end though something in it failed, and was written down there. */
+class TickFailed extends Error {
+    public constructor(cause: unknown) {
+        super(cause instanceof Error ? cause.message : String(cause), { cause });
+        this.name = 'TickFailed';
+        if (cause instanceof Error) {
+            this.stack = cause.stack;
+        }
+    }
+}
+
+const nameInLog = (actor: Player | Npc): string => {
+    const { x, y, level } = actor.position;
+    return `${isPlayer(actor) ? `player ${actor.username}` : `NPC ${(actor as Npc).key}`} at ${x},${y},${level}`;
+};
+
 /** How near a player an NPC must be, in tiles at least, to take its turn when it has nothing to do but wander. */
 export const WATCH_DISTANCE = 32;
 const BLOCK_SHIFT = 5; // blocks of 32 tiles
@@ -70,6 +90,20 @@ const watchedBlocks = (players: { position: { x: number; y: number } }[]): Set<n
     return blocks;
 };
 
+/**
+ * The next free slot of a list after the one taken last, round and round, or -1 when it is full. A slot just freed is
+ * so the last to be taken again: a click on its way to who had it does not reach who has it next.
+ */
+const nextFreeSlot = (list: readonly unknown[], last: number): number => {
+    for (let step = 1; step <= list.length; step++) {
+        const slot = (last + step) % list.length;
+        if (!list[slot]) {
+            return slot;
+        }
+    }
+    return -1;
+};
+
 export class World {
     public static readonly MAX_PLAYERS = 1600;
     public static readonly MAX_NPCS = 30000;
@@ -77,9 +111,12 @@ export class World {
 
     public readonly playerList: Player[] = new Array(World.MAX_PLAYERS).fill(null);
     public readonly npcList: Npc[] = new Array(World.MAX_NPCS).fill(null);
+    private lastPlayerSlot = -1;
+    private lastNpcSlot = -1;
     public readonly chunkManager: ChunkManager = new ChunkManager();
     public readonly examine: ExamineCache = new ExamineCache();
     public readonly scenerySpawns: LandscapeObject[];
+    public readonly social = new Social(playerExists);
     public readonly travelLocations: TravelLocations = new TravelLocations();
     public readonly playerTree: Quadtree<QuadtreeKey>;
     public readonly npcTree: Quadtree<QuadtreeKey>;
@@ -87,6 +124,7 @@ export class World {
     public readonly tickComplete: Subject<void> = new Subject<void>();
     private readonly scheduler = new TaskScheduler();
     private readonly tickDriver: TickDriver;
+    private readonly tickErrors = new TickErrors();
 
     /**
      * How many ticks this world has completed. This is the game's clock: every tick-scheduled event is
@@ -108,6 +146,8 @@ export class World {
                 this.debugCycleDuration
                     ? (duration, delay) => logger.info(`World tick completed in ${duration} ms, next tick in ${delay} ms.`)
                     : undefined,
+                // An actor's error is written down where it happened; anything else is the world's own
+                error => error instanceof TickFailed || this.tickErrors.report('the world', error, this._currentTick),
             );
         this.scenerySpawns = [...parseScenerySpawns(), ...modScenery];
         this.playerTree = new Quadtree<QuadtreeKey>({
@@ -165,7 +205,7 @@ export class World {
         const objectChunk = this.chunkManager.getChunkForWorldPosition(objectPosition);
 
         let customMap = false;
-        if (isPlayer(actor) && actor.metadata.customMap) {
+        if (isPlayer(actor) && actor.metadata.customMap && onCustomMap(objectPosition)) {
             customMap = true;
             const templateMapObject = this.findCustomMapObject(actor, objectId, objectPosition);
             if (templateMapObject) {
@@ -336,7 +376,14 @@ export class World {
 
         logger.info(`Saving player data...`);
 
-        this.playerList.filter(player => player !== null).forEach(player => player.save());
+        for (const player of this.playerList.filter(each => each !== null)) {
+            try {
+                player.save();
+            } catch (error) {
+                // One save that fails must not cost the players after it theirs
+                logger.error(`${player.username} could not be saved: ${error instanceof Error ? error.stack : error}`);
+            }
+        }
 
         logger.info(`Player data saved.`);
     }
@@ -347,13 +394,23 @@ export class World {
      * @param sound The sound effect: the 435's by number, a mod's by key.
      * @param plays How many times it plays back to back (the client has no volume for it): once by default.
      * @param distance The distance which the sound should reach, in tiles each way.
+     * @param radius How far from the tile the client hears it, falling off to nothing (the packet's radius): 5 unless given.
+     * @param delay The client cycles before it plays.
      */
-    public playLocationSound(position: Position, instanceId: string, sound: CacheRef, plays: number = 1, distance: number = 10): void {
+    public playLocationSound(
+        position: Position,
+        instanceId: string,
+        sound: CacheRef,
+        plays: number = 1,
+        distance: number = 10,
+        radius: number = 5,
+        delay: number = 0,
+    ): void {
         const id = soundId(sound);
         // findNearbyPlayers takes a square's side: this many tiles each way is twice it and one
         this.findNearbyPlayers(position, distance * 2 + 1, instanceId).forEach(player => {
             player.outgoingPackets.updateReferencePosition(position);
-            player.outgoingPackets.playSoundAtPosition(id, position.x, position.y, plays);
+            player.outgoingPackets.playSoundAtPosition(id, position.x, position.y, plays, radius, delay);
         });
     }
 
@@ -604,9 +661,34 @@ export class World {
      * The tick driver decides when the next one starts.
      */
     public async worldTick(): Promise<void> {
-        this.scheduler.tick();
-
         const activePlayers: Player[] = this.playerList.filter(player => player !== null);
+
+        // What goes wrong for one player or NPC is theirs alone: the others still take their turns and get their
+        // updates. The first error is thrown once the tick is done, so a test that steps the world hears of it.
+        const errors: unknown[] = [];
+        const failed = (who: string, error: unknown): void => {
+            this.tickErrors.report(who, error, this._currentTick);
+            errors.push(error);
+        };
+        const forEach = async <T extends Player | Npc>(actors: T[], work: (actor: T) => Promise<void>): Promise<void> => {
+            await Promise.all(
+                actors.map(async actor => {
+                    try {
+                        await work(actor);
+                    } catch (error) {
+                        failed(nameInLog(actor), error);
+                    }
+                }),
+            );
+        };
+
+        slowTicks.start(this._currentTick);
+        slowTicks.stage('scheduled work');
+        try {
+            this.scheduler.tick();
+        } catch (error) {
+            failed('scheduled work', error);
+        }
 
         if (activePlayers.length !== 0) {
             // An NPC nobody is near, with nothing to do but wander, skips its turn: thousands of them across the map
@@ -633,30 +715,38 @@ export class World {
             // continuation a turn started (a roll that awaited a pipe) has queued its effect where the next pass
             // will see it, and so the sync reads update flags that are complete for the tick
             // While the turns are played, a queue request on an actor whose turn is still to come counts from this
-            // tick (TickQueue.startTickForRequest)
+            // tick; one made between ticks (input) counts from the coming one (TickQueue.startTickForRequest)
             turnClock.tick = this._currentTick;
             turnClock.inProgress = true;
             try {
-                await Promise.all(activeNpcs.map(async npc => npc.tick()));
+                slowTicks.stage(`turns of ${activeNpcs.length} NPCs`);
+                await forEach(activeNpcs, npc => npc.tick());
                 await settled();
-                await Promise.all(activePlayers.map(async player => player.tick()));
+                slowTicks.stage(`turns of ${activePlayers.length} players`);
+                await forEach(activePlayers, player => player.tick());
                 await settled();
             } finally {
                 turnClock.inProgress = false;
             }
 
-            await Promise.all(activePlayers.map(async player => player.update()));
-            await Promise.all([...activePlayers.map(async player => player.reset()), ...activeNpcs.map(async npc => npc.reset())]);
+            slowTicks.stage('updates to clients');
+            await forEach(activePlayers, player => player.update());
+            await forEach([...activePlayers, ...activeNpcs], actor => actor.reset());
             // A paused NPC something marked for an update anyway (a world event): cleared, so no one later sees it late
-            for (const npc of pausedNpcs) {
-                if (npc.updateFlags.updateBlockRequired || npc.metadata.teleporting) {
-                    await npc.reset();
-                }
-            }
+            await forEach(
+                pausedNpcs.filter(npc => npc.updateFlags.updateBlockRequired || npc.metadata.teleporting),
+                npc => npc.reset(),
+            );
         }
 
         this._currentTick++;
+        this.tickErrors.tickDone(this._currentTick);
+        slowTicks.stage('after the turns');
         this.tickComplete.next();
+        slowTicks.end(this._currentTick - 1);
+        if (errors.length !== 0) {
+            throw new TickFailed(errors[0]);
+        }
     }
 
     public get currentTick(): number {
@@ -740,15 +830,17 @@ export class World {
             return false;
         }
 
-        const index = this.playerList.findIndex(p => p === null);
+        const index = nextFreeSlot(this.playerList, this.lastPlayerSlot);
 
         if (index === -1) {
             logger.warn('World full!');
             return false;
         }
 
+        this.lastPlayerSlot = index;
         player.worldIndex = index;
         this.playerList[index] = player;
+        player.enterMap(this.playerTree);
         return true;
     }
 
@@ -757,7 +849,11 @@ export class World {
      * @param player The player to remove from the world list.
      */
     public deregisterPlayer(player: Player): void {
-        delete this.playerList[player.worldIndex];
+        // Only their own slot: someone else may have it by now
+        if (this.playerList[player.worldIndex] === player) {
+            this.playerList[player.worldIndex] = null!;
+        }
+        player.leaveMap();
     }
 
     public npcExists(npc: Npc): boolean {
@@ -774,21 +870,27 @@ export class World {
             return false;
         }
 
-        const index = this.npcList.findIndex(n => n === null);
+        const index = nextFreeSlot(this.npcList, this.lastNpcSlot);
 
         if (index === -1) {
             logger.warn('NPC list full!');
             return false;
         }
 
+        this.lastNpcSlot = index;
         npc.worldIndex = index;
         this.npcList[index] = npc;
+        npc.enterMap(this.npcTree);
         await npc.init();
         return true;
     }
 
     public deregisterNpc(npc: Npc): void {
         npc.exists = false;
-        delete this.npcList[npc.worldIndex];
+        // Or nearby searches keep finding it: fifty such leftovers around a player hid every living NPC from them
+        npc.leaveMap();
+        if (this.npcList[npc.worldIndex] === npc) {
+            this.npcList[npc.worldIndex] = null!;
+        }
     }
 }

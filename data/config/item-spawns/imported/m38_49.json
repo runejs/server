@@ -1,0 +1,50 @@
+[
+    {
+        "item": "rs:antipoison_1",
+        "spawn_x": 2437,
+        "spawn_y": 3164,
+        "respawn": 100
+    },
+    {
+        "item": "rs:astrology_book",
+        "spawn_x": 2443,
+        "spawn_y": 3187,
+        "respawn": 100
+    },
+    {
+        "item": "rs:logs",
+        "spawn_x": 2458,
+        "spawn_y": 3191,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bucket_of_sand",
+        "spawn_x": 2461,
+        "spawn_y": 3178,
+        "respawn": 100
+    },
+    {
+        "item": "rs:logs",
+        "spawn_x": 2462,
+        "spawn_y": 3187,
+        "respawn": 100
+    },
+    {
+        "item": "rs:logs",
+        "spawn_x": 2464,
+        "spawn_y": 3191,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 2466,
+        "spawn_y": 3179,
+        "respawn": 100
+    },
+    {
+        "item": "rs:antipoison_1",
+        "spawn_x": 2467,
+        "spawn_y": 3177,
+        "respawn": 100
+    }
+]

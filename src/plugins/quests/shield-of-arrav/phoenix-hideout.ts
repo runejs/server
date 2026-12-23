@@ -5,25 +5,15 @@ import { gameId } from '@engine/config/item-keys';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { standsFor } from '@engine/world/script-length';
 import { turnOn } from '@plugins/combat/core/turn-on';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import { Mood } from '@plugins/quests/mesanim';
 import { showLocAs } from '@plugins/quests/personal-locs';
 import type { LandscapeObject } from '@runejs/filestore';
+import { PHOENIX_CROSSBOW, PHOENIX_HALF, Phoenix, STRAVEN, WEAPONSMASTER, gangsOf, isBlackArm, isPhoenix, npcNear, owns } from './stages';
 import { blackArmDog, cantEnter, mission, talkWithStraven } from './straven';
-import {
-    PHOENIX_CROSSBOW,
-    PHOENIX_HALF,
-    Phoenix,
-    STRAVEN,
-    WEAPONSMASTER,
-    gangsOf,
-    giveOrDrop,
-    isBlackArm,
-    isPhoenix,
-    npcNear,
-    owns,
-} from './stages';
 
 /**
  * The Phoenix Gang's places: the hideout under Varrock behind Straven's door (2397), its chest (2403, open 2404) with
@@ -44,7 +34,7 @@ const WEAPONSMASTER_SEES = 10;
 
 const OPEN_CHEST = 2404;
 const SHUT_CHEST = 2403;
-const CHEST_OPEN_TICKS = 300;
+const CHEST_OPEN_TICKS = standsFor(300);
 /** human_openchest and human_closechest; chest_open and chest_close by their 435 ids. */
 const OPEN_ANIMATION = 536;
 const CLOSE_ANIMATION = 535;
@@ -98,7 +88,7 @@ export const searchChest: objectInteractionActionHandler = async ({ player }) =>
     }
     // 377 adds it once the box is read
     if (await dialogue([player], [item => [PHOENIX_HALF, `You find half a shield, which you take.`]])) {
-        giveOrDrop(player, PHOENIX_HALF);
+        giveOrDrop(player, { itemId: gameId(PHOENIX_HALF), amount: 1 });
     }
 };
 

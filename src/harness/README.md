@@ -12,10 +12,25 @@ npm run build                                   # the plugin loader lists dist/p
 npm run test:scene                              # *.scene.test.ts, one scene per test
 ```
 
+A scene may take four times the time limits written in it, since a busy machine is no fault of its own; RUNEJS_SCENE_PATIENCE sets
+another factor (`patient-environment.ts`).
+
 Set `RUNEJS_CLIENT_DIR` if the client checkout is not a sibling of this one. Every scene runs on one client: a build of
-client master 19cfb4d3 or later, which reads group 64 (feature bit 2) and has the harness op `release` that has it
-present a release id at login (docs/CLIENT-RELEASES.md). A few scenes take an older client besides, to prove it is
-turned away or served differently: `RUNEJS_LEGACY_CLIENT_DIR`, one from before the definitions feature and group 64. Nothing touches the checked-in
+client master 39572e0c or later, which reads the ignore list sent at login, group 64 (feature bit 2) and has the harness op
+`release` that has it present a release id at login (docs/CLIENT-RELEASES.md).
+
+Some scenes need more, each named by a variable (`scene-needs.ts`):
+
+| Variable | Scenes |
+|---|---|
+| `RUNEJS_DEFINITIONS_CLIENT_DIR`, `RUNEJS_PROJECTILE_CLIENT_DIR`, `RUNEJS_BLIT_TRACE_CLIENT_DIR`, `RUNEJS_MUSIC_CLIENT_DIR`, `RUNEJS_SOUNDBANK_CLIENT_DIR` | A client with that feature. Each is `RUNEJS_CLIENT_DIR`'s unless set itself |
+| `RUNEJS_SOUNDBANK_FILE`, `RUNEJS_MUSIC_SOUNDBANK` | `soundbank`; `soundbank-kits` and part of `music`: a soundbank (SF2), which is not in the repository |
+| `RUNEJS_TICK_COST=1` | `tick-cost`, a measurement |
+
+A scene without what it needs is skipped, and **a file of which every test was skipped fails**, naming what it wants: jest would
+call it passed. `RUNEJS_ALLOW_SKIPPED=1` lets such a file pass.
+
+Nothing touches the checked-in
 config, `data/saves`, `~/client-435.conf.yaml` or `~/.filestore_435`: each scene gets a temporary directory, and the
 client cache is built once from `cache/` into `.harness/client-cache`.
 
@@ -66,7 +81,8 @@ Interfaces are read from the client's widget model laid out the way its own hit-
 dialogue, a quest journal or a side tab is read the way it is shown. A widget is clicked as `widget:<id>`, an
 inventory slot as `item:<slot>` while the inventory tab is open, and a side tab is opened by clicking its button
 with `openTab(tab)`. `click` without an option takes the entity's first, as a left click does, which is how a
-"Click here to continue" line and a dialogue option are chosen.
+"Click here to continue" line and a dialogue option are chosen. Two slots look alike on screen: a
+conversation is in `chatbox`, while a level's box and "What would you like to make?" are in `dialogue`.
 
 Observations are the client's decoded inbound messages, recorded by a listener on the message handler registry
 under their codec names (`message.ReceiveChatboxMessage`, `message.UpdateSkill`, ...), plus derived observations
@@ -78,6 +94,11 @@ The camera reaches only a few tiles south of the player at its default pitch, an
 what the view shows. `player.camera('left'|'right'|'up'|'down', loops)` turns it by holding an arrow key, as a
 person would, for tall or distant objects. `player.animation(id)` reports whether a sequence exists in the cache
 and its length in cycles and ticks.
+
+Some objects can be used from one side only: a spinning wheel from the south, a pottery oven from the east, before they
+are turned. A scene that puts one down itself should stand the player on that side. From another side the player walks
+round first, and never gets there when the way is blocked. The sides are the cache's (`rendering.face`, read by
+`src/engine/world/map/reach.ts`).
 
 ## Protocol
 

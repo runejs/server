@@ -1,20 +1,40 @@
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
+import { randomBetween } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
+import { scriptedStance } from '@engine/world/actor/player/sync/stance';
 import { Position } from '@engine/world/position';
-import { CLIMBING, Sound, keepsFooting, onObstacle, pDelay, tick, walkOver, walkOverTo } from './obstacles';
+import {
+    CLIMBING,
+    Glide,
+    LOG_BALANCE,
+    Sound,
+    fallDamage,
+    hurt as hurtBy,
+    keepsFooting,
+    onObstacle,
+    pDelay,
+    stumbleAndFall,
+    tick,
+    walkOver,
+    walkOverTo,
+} from './obstacles';
 import {
     Seq,
     ShortcutSound,
-    balanceLog,
+    type Slip,
+    WATERSPLASH,
+    crossLog,
     directionOf,
     hasAgility,
     hopStones,
     hurt,
     jumpOver,
+    leapToStone,
     squeezeCrevice,
     squeezePipe,
     squeezeRailing,
     towards,
+    walkUpTo,
 } from './shortcut-moves';
 
 /**
@@ -47,12 +67,14 @@ const jumpWay = (player: Player, object: { type: number; orientation: number }, 
     return player.position.equals(position) ? [ex, ey] : [-ex, -ey];
 };
 
-/** The strange floor's spikes on a slip: the OSRS wiki has the rate but not the hurt, so this is a stand-in. */
-const SPIKES: [number, number] = [1, 4];
+/** The Fremennik strange floor's trap: how often it catches a jumper is the OSRS wiki's chart (research NS-52). */
+// UNVERIFIED (CW-56): its line and the 0 to 6 hitpoints are 2009scape's; the OSRS wiki says no more than "a few points of damage", and
+// none of the recorded jumps is caught. A recording or a video of one caught would settle both.
+const FLOOR_TRAP: [number, number] = [0, 6];
 
 /**
- * A fence, or the Fremennik dungeon's strange floor: jumped two tiles over. The floor can catch the jumper on its
- * spikes (the OSRS wiki's rate; a slip was never recorded, so they land hurt and without the XP).
+ * A fence, or the Fremennik dungeon's strange floor: run up to and jumped over. The floor can catch the jumper in its
+ * trap, landing them hurt and without the XP.
  */
 const jumpTwo =
     (needed: number, xp: number, slip?: { low: number; high: number }) =>
@@ -64,14 +86,22 @@ const jumpTwo =
             const [dx, dy] = jumpWay(player, object, position);
             await jumpOver(player, new Position(player.position.x + 2 * dx, player.position.y + 2 * dy, player.position.level));
             if (slip && !keepsFooting(player, slip.low, slip.high)) {
-                hurt(player, SPIKES);
+                player.sendMessage('You trigger the trap as you jump over it.');
+                hurt(player, FLOOR_TRAP);
                 return;
             }
             player.skills.addExp('agility', xp);
         });
     };
 
-/** The dungeon pipes (Edgeville 51, Taverley 70): through in two squeezes of three tiles each, ten XP at the end. */
+/**
+ * The dungeon pipes (Edgeville 51, Taverley 70): through in two squeezes of three tiles each, ten XP at the end. A player who
+ * gets stuck still comes through and is paid, hurt as they come out (recorded in Taverley's, cap1437 t146), though never at
+ * six hitpoints or fewer (the OSRS wiki).
+ */
+// UNVERIFIED (CW-33): the odds of sticking are OSRS's (Jagex's, by its wiki's charts), as are Cairn Isle's below. That either
+// could fail in 2006 is not shown: a page or video of that year with a failure would settle it.
+const PIPE_STUCK: [number, number] = [1, 6];
 const pipe =
     (needed: number) =>
     ({ player, position }: ObjectInteractionAction) => {
@@ -81,6 +111,12 @@ const pipe =
         return onObstacle(player, async () => {
             const [dx, dy] = towards(player.position, position);
             await squeezePipe(player, dx, dy, [3, 3]);
+            if (!keepsFooting(player, 0, 254)) {
+                player.sendMessage('You get stuck...and have to force yourself through the pipe.');
+                if (player.skills.getLevel('hitpoints') > PIPE_STUCK[1]) {
+                    hurtBy(player, randomBetween(...PIPE_STUCK));
+                }
+            }
             player.skills.addExp('agility', 10);
         });
     };
@@ -108,7 +144,7 @@ const gnomeRocks = ({ player, position }: ObjectInteractionAction) => {
     });
 };
 
-/** Trollheim's easy scramble (41): three tiles across the rocks in one climb, done four ticks later. */
+/** Trollheim's easy scramble (41): three tiles across the rocks in one climb, done and paid four ticks later (recorded). */
 const trollheimRocks = ({ player, position }: ObjectInteractionAction) => {
     if (!hasAgility(player, 41)) {
         return;
@@ -117,24 +153,143 @@ const trollheimRocks = ({ player, position }: ObjectInteractionAction) => {
         const way = player.position.x > position.x ? -1 : 1;
         const { x, y, level: z } = player.position;
         player.playAnimation({ id: Seq.CLIMB_ROCKS, delay: 10 });
-        player.playSound(Sound.CLIMBING_LOOP, 4);
+        player.playSound(Sound.CLIMBING_LOOP, 4, 10);
         player.exactMove(new Position(x + 3 * way, y, z), 120, directionOf(way, 0));
         await pDelay(3);
+        // 8 XP as it ends (cap1461 t135, cap1463 t3610, ordinary worlds)
+        player.skills.addExp('agility', 8);
     });
 };
 
-/** The Lumbridge Swamp Caves' stepping stones (1): a mighty leap of two tiles, three XP. */
-const swampStone = ({ player, position }: ObjectInteractionAction) =>
-    onObstacle(player, async () => {
-        const [dx, dy] = towards(player.position, position);
-        player.sendMessage('You leap across with a mighty leap!');
-        player.playAnimation({ id: Seq.STONE_LEAP, delay: 30 });
-        player.playSound(ShortcutSound.JUMP, 1, 35);
-        const { x, y, level: z } = player.position;
-        player.exactMove(new Position(x + 2 * dx, y + 2 * dy, z), 70, directionOf(dx, dy), false, 58);
-        await tick();
-        player.skills.addExp('agility', 3);
+/**
+ * Trollheim's very easy rocks (3803, 3804; 15, 1 XP; Jagex's Knowledge Base of Oct 2006), as OSRS records the climb
+ * (cap1461 t108, cap1463 t3601, west-bound): two ticks after arriving, two tiles across in the climb down (740),
+ * facing back the way they came, the XP that tick, and the climb ended two ticks on. The fall: Lost City's rate and
+ * refusal, and the recorded rock fall (739 and two tiles back, stumble_loop; two ticks later the line and the hurt,
+ * 5% of hitpoints and one; research NS-49).
+ */
+// UNVERIFIED (CW-38): the pair at 2887,3661 lies side by side and is climbed north and south (OSRS's routes, the Shortest Path
+// data); how that climb looks is taken from the recorded pair. A recording of it would settle it.
+const NORTH_AND_SOUTH_Y = 3661;
+const TROLLHEIM_VERY_EASY = 15;
+const veryEasyRocks = ({ player, position }: ObjectInteractionAction) => {
+    if (player.skills.getLevel('agility') < TROLLHEIM_VERY_EASY) {
+        player.sendMessage(`You need an Agility level of at least ${TROLLHEIM_VERY_EASY} to attempt this.`);
+        return;
+    }
+    return onObstacle(player, async () => {
+        const [dx, dy] =
+            position.y === NORTH_AND_SOUTH_Y ? [0, player.position.y > position.y ? -1 : 1] : [player.position.x > position.x ? -1 : 1, 0];
+        // Climbing down backwards: facing east going west, as recorded
+        const facing = directionOf(-dx, -dy);
+        await pDelay(1);
+        const { x, y, level } = player.position;
+        if (!keepsFooting(player, 125, 250)) {
+            player.playSound(Sound.STUMBLE_LOOP, 10);
+            player.playAnimation(Seq.CLIMB_FALL);
+            player.exactMove(new Position(x - 2 * dx, y - 2 * dy, level), 50, facing);
+            await pDelay(1);
+            player.sendMessage('You fall and hurt yourself.');
+            hurtBy(player, Math.floor(player.skills.getLevel('hitpoints') * 0.05) + 1);
+            return;
+        }
+        player.playAnimation({ id: Seq.CLIMB_DOWN_ROCKS, delay: 15 });
+        player.exactMove(new Position(x + 2 * dx, y + 2 * dy, level), 50, facing);
+        player.skills.addExp('agility', 1);
+        await pDelay(1);
+        player.playAnimation(-1);
     });
+};
+
+/**
+ * The Lumbridge Swamp Caves' stepping stones (1), as recorded (cap3308 t147-153): a mighty leap onto the stone, and
+ * four ticks later another off it, two tiles each, 3 XP with the second. Or the slip, at Mod Ash's rate (research
+ * NS-53) and as recorded (cap1441 t34-43): four ticks after the first leap "You slip over on the slimy stone.", the
+ * fall (764) and stumble_loop; off the stone sideways into the water the next tick (a tile, the splash, the swimming gait,
+ * pool_plop); out on the far side two
+ * ticks later; "You scramble out of the muddy water." and 1 XP two ticks after that. A slip also puts out the
+ * player's light (Mod Ash): we have no lit lights to put out.
+ */
+const SWAMP_SWIM = scriptedStance(765, 765, 765);
+/** The open water beside each stone: south of the recorded one, east of the other, whose west is rock. */
+const SWAMP_WATER: Record<number, [dx: number, dy: number]> = { 5948: [0, -1], 5949: [1, 0] };
+const swampStone = async ({ player, object, position }: ObjectInteractionAction) => {
+    // From the tile two before the stone on the player's side of it, along the line they come from
+    const alongX = Math.abs(player.position.x - position.x) > Math.abs(player.position.y - position.y);
+    const [dx, dy] = alongX ? [Math.sign(position.x - player.position.x), 0] : [0, Math.sign(position.y - player.position.y)];
+    const launch = new Position(position.x - 2 * dx, position.y - 2 * dy, position.level);
+    if (!(await walkUpTo(player, launch))) {
+        return;
+    }
+    await tick();
+    return onObstacle(player, async () => {
+        const leap = () => {
+            player.playAnimation({ id: Seq.STONE_LEAP, delay: 30 });
+            player.playSound(ShortcutSound.JUMP, 1, 35);
+            const { x, y, level: z } = player.position;
+            player.exactMove(new Position(x + 2 * dx, y + 2 * dy, z), 70, directionOf(dx, dy), false, 58);
+        };
+        player.sendMessage('You leap across with a mighty leap!');
+        leap();
+        await pDelay(3);
+        if (!keepsFooting(player, 51, 252)) {
+            player.sendMessage('You slip over on the slimy stone.');
+            player.playAnimation(Seq.STUMBLE);
+            player.playSound(Sound.STUMBLE_LOOP, 7);
+            await tick();
+            const [sideX, sideY] = SWAMP_WATER[object.objectId];
+            const water = new Position(position.x + sideX, position.y + sideY, position.level);
+            player.exactMove(water, 5, directionOf(dx, dy), false, 0);
+            player.instance.playGraphic(water, WATERSPLASH, 0, 1);
+            player.overrideStance(SWAMP_SWIM);
+            player.playSound(Sound.POOL_PLOP);
+            await pDelay(1);
+            await walkOver(player, 2 * dx - sideX, 2 * dy - sideY, 'run');
+            player.overrideStance(null);
+            await tick();
+            player.sendMessage('You scramble out of the muddy water.');
+            player.skills.addExp('agility', 1);
+            return;
+        }
+        leap();
+        player.skills.addExp('agility', 3);
+        await tick();
+    });
+};
+
+/**
+ * Brimhaven Dungeon's pipe (22, 8.5 XP; the dated list and 2009scape): as recorded both ways (cap90 t5807, t5845):
+ * a three-tile squeeze (749, 30 to 126 cycles), squeeze_in four ticks on, two tiles on the next tick, the second
+ * squeeze the tick after, and squeeze_in with the XP four ticks later. North from 2698,9492 two ticks after arriving,
+ * south from 2698,9500 one tick after. The refusal's words have no source; the shortcuts' own line is used.
+ */
+const brimhavenPipe = ({ player }: ObjectInteractionAction) => {
+    if (!hasAgility(player, 22)) {
+        return;
+    }
+    const north = player.position.y < 9495;
+    const way = north ? 1 : -1;
+    const direction = north ? Glide.NORTH : Glide.SOUTH;
+    const squeeze = () => {
+        const { x, y, level } = player.position;
+        player.playAnimation({ id: Seq.PIPE, delay: 30 });
+        player.exactMove(new Position(x, y + 3 * way, level), 126, direction, false, 30);
+    };
+    return onObstacle(player, async () => {
+        await (north ? pDelay(1) : pDelay(0));
+        squeeze();
+        await pDelay(3);
+        player.playSound(Sound.SQUEEZE_IN);
+        await tick();
+        const { x, y, level } = player.position;
+        player.teleport(new Position(x, y + 2 * way, level));
+        await tick();
+        squeeze();
+        await pDelay(3);
+        player.playSound(Sound.SQUEEZE_IN);
+        player.skills.addExp('agility', 8.5);
+    });
+};
 
 /** Brimhaven dungeon's stepping stones (12): five jumps a tick each along the stones, 7.5 XP the tick after. */
 const BRIMHAVEN_STONES = [
@@ -145,11 +300,12 @@ const BRIMHAVEN_STONES = [
     [2647, 9557],
 ].map(([x, y]) => new Position(x, y, 0));
 const brimhavenStones = ({ player }: ObjectInteractionAction) => {
-    if (!hasAgility(player, 12)) {
+    // From the north end down the recorded path, or back up it from the south, which asks no level (Lost City 289's
+    // karam_dungeon_stone2)
+    const south = player.position.y > 9559;
+    if (south && !hasAgility(player, 12)) {
         return;
     }
-    // From the north end down the recorded path, or back up it from the south
-    const south = player.position.y > 9559;
     const path = south
         ? BRIMHAVEN_STONES
         : [...BRIMHAVEN_STONES]
@@ -159,25 +315,126 @@ const brimhavenStones = ({ player }: ObjectInteractionAction) => {
     return onObstacle(player, async () => {
         await pDelay(1);
         player.sendMessage('You carefully start crossing the stepping stones...');
-        await hopStones(player, path);
+        await hopStones(player, path.slice(0, 3));
+        // UNVERIFIED (CW-17): the fall is Lost City 289's (karam_dungeon.rs2), odds and all. A recording of one would settle it
+        if (!keepsFooting(player, 210, 275)) {
+            const { x, y, level } = player.position;
+            const ashore = new Position(2648, south ? 9562 : 9557, 0);
+            const line = '...You lose your footing and fall into the lava.';
+            await stumbleAndFall(player, new Position(x, y + (south ? 1 : -1), level), ashore, fallDamage(player, 0.1), line);
+            player.playSound(Sound.SIZZLE);
+            return;
+        }
+        await hopStones(player, path.slice(3));
         player.sendMessage('...You safely cross to the other side.');
         player.skills.addExp('agility', 7.5);
     });
 };
 
-/** East Ardougne's log (33): two tiles a tick in the log-balance gait, four XP three ticks after. */
-const ardougneLog = ({ player, position }: ObjectInteractionAction) => {
-    if (!hasAgility(player, 33)) {
+/** The log's end to the west, crossed eastwards, and the end the player is put out at after a fall from either. */
+const BRIMHAVEN_LOG = { west: 5088, east: 5090, ashore: { west: new Position(2681, 9507, 0), east: new Position(2688, 9508, 0) } };
+const BRIMHAVEN_LOG_LEVEL = 30;
+/**
+ * Brimhaven Dungeon's log over the lava, to the red dragons (30, 10 XP; the OSRS wiki). Going back west asks no level, there
+ * and in Lost City 289's karam_dungeon.rs2, whose lines, gait and sounds these are; OSRS's landings (the Shortest Path data).
+ */
+// UNVERIFIED (CW-62): the way over and the fall are Lost City 289's, odds and all; the wait before it is the recorded logs'. A
+// recording of one crossing and one fall would settle it.
+const brimhavenLog = ({ player, object, position }: ObjectInteractionAction) => {
+    const eastwards = object.objectId === BRIMHAVEN_LOG.west;
+    if (eastwards && player.skills.getLevel('agility') < BRIMHAVEN_LOG_LEVEL) {
+        player.sendMessage(`You need an Agility level of ${BRIMHAVEN_LOG_LEVEL} to cross the log.`, true);
+        return;
+    }
+    const way = eastwards ? 1 : -1;
+    return onObstacle(player, async () => {
+        await walkOverTo(player, new Position(position.x - way, position.y, position.level));
+        await pDelay(1);
+        player.sendMessage('You walk carefully across the slippery log...');
+        player.overrideStance(LOG_BALANCE);
+        await walkOver(player, way, 0);
+        player.playSound(Sound.LOG_BALANCE, 4);
+        await walkOver(player, way, 0);
+        if (!keepsFooting(player, 210, 275)) {
+            const { x, y, level } = player.position;
+            const ashore = eastwards ? BRIMHAVEN_LOG.ashore.west : BRIMHAVEN_LOG.ashore.east;
+            const line = '...You lose your footing and fall into the lava.';
+            await stumbleAndFall(player, new Position(x, y + way, level), ashore, fallDamage(player, 0.1), line);
+            player.overrideStance(null);
+            player.playSound(Sound.SIZZLE);
+            return;
+        }
+        player.playSound(Sound.LOG_BALANCE, 2);
+        await walkOver(player, 2 * way, 0);
+        player.sendMessage('...You make it safely to the other side.');
+        await walkOver(player, way, 0);
+        player.overrideStance(null);
+        player.skills.addExp('agility', 10);
+    });
+};
+
+/**
+ * The stepping stones between Draynor Manor and the Champions' Guild (31): a click and a leap for each of the four, 3 XP a
+ * stone, as recorded both ways (r230 #355 t7320-7334, t7354-7369, May 2025). OSRS cut them to one stone in April 2026, and
+ * since August 2017 walks the player off the last; in 2006 they walked off themselves.
+ */
+// UNVERIFIED (CW-16): these stones never fail. The OSRS wiki has a fall (1 XP, out on the far side, some damage); its odds,
+// its look and the damage are not known. A recording of one would settle it.
+const championsStone = async ({ player, position }: ObjectInteractionAction) => {
+    if (player.position.equals(position)) {
+        player.sendMessage("You're already standing there.");
+        return;
+    }
+    if (!hasAgility(player, 31)) {
         return;
     }
     return onObstacle(player, async () => {
-        const way = player.position.x < position.x ? 1 : -1;
-        await pDelay(1);
-        await balanceLog(player, 4 * way, 0);
-        await pDelay(2);
-        player.skills.addExp('agility', 4);
+        await leapToStone(player, position, { animation: 19, sound: 59, start: 47, end: 59 });
+        player.sendMessage('You manage to make the jump.');
+        player.skills.addExp('agility', 3);
     });
 };
+
+// UNVERIFIED (CW-17): what a fall looks like, and where the river takes a player, is Lost City 377's for Shilo Village's log,
+// ashore on the side they were going to. The odds (Jagex's) and the 2 XP are the OSRS wiki's, as is East Ardougne's hurt; the
+// other's is Shilo Village's. A recording of a fall off either would settle it.
+const at = (x: number, y: number): Position => new Position(x, y, 0);
+const ARDOUGNE_LOG: Slip = {
+    low: 90,
+    high: 250,
+    river: east => ({
+        into: at(2600, 3335),
+        flow: [0, -2],
+        turn: at(east ? 2601 : 2600, 3330),
+        edge: at(east ? 2602 : 2599, 3330),
+        bank: at(east ? 2603 : 2598, 3330),
+    }),
+    xp: 2,
+    damage: () => randomBetween(2, 6),
+};
+const SINCLAIR_LOG: Slip = {
+    low: 140,
+    high: 255,
+    river: north => ({
+        into: at(2723, 3594),
+        flow: [2, 0],
+        turn: at(2727, north ? 3595 : 3592),
+        edge: at(2727, north ? 3596 : 3591),
+        bank: at(2727, north ? 3597 : 3590),
+    }),
+    xp: 2,
+    damage: player => fallDamage(player, 0.06),
+};
+/** East Ardougne's log (33) and the one north of the Sinclair Mansion into the Fremennik Province (48): 4 XP. */
+const log =
+    (needed: number, along: 'x' | 'y', slip: Slip) =>
+    ({ player, position }: ObjectInteractionAction) => {
+        if (!hasAgility(player, needed)) {
+            return;
+        }
+        const way = player.position[along] < position[along] ? 4 : -4;
+        return onObstacle(player, () => crossLog(player, along === 'x' ? way : 0, along === 'y' ? way : 0, 4, slip));
+    };
 
 /**
  * The Slayer Tower's spiked chains, the medium one (61) by the entrance and the advanced (71) above: up or down a
@@ -189,17 +446,19 @@ const chain =
         if (!hasAgility(player, position.x === 3447 ? 71 : 61)) {
             return;
         }
+        // The reach (828) either way, a tick, the floor and 3 XP (cap1044, cap4101, ordinary worlds)
         return onObstacle(player, async () => {
-            player.playAnimation(up ? Seq.CLIMB_UP : Seq.CLIMB_DOWN);
+            player.playAnimation(Seq.CLIMB_UP);
             await tick();
             const { x, y, level: z } = player.position;
             player.teleport(new Position(x, y, z + (up ? 1 : -1)));
+            player.skills.addExp('agility', 3);
         });
     };
 
-/** The Fremennik Slayer Dungeon's crevice (61): in, four tiles through, out the far side. */
+/** The Fremennik Slayer Dungeon's crevice (62, Jagex's Knowledge Base of Oct 2006): in, four tiles through, out. */
 const crevice = ({ player, position }: ObjectInteractionAction) => {
-    if (!hasAgility(player, 61)) {
+    if (!hasAgility(player, 62)) {
         return;
     }
     return onObstacle(player, async () => {
@@ -208,7 +467,10 @@ const crevice = ({ player, position }: ObjectInteractionAction) => {
     });
 };
 
-/** Cairn Isle's rock slide (15): four tiles in the climbing gait. */
+/**
+ * Cairn Isle's rock slide (15): four tiles in the climbing gait. A fall halfway slides the player back where they started,
+ * hurt twice by the same amount, and pays nothing (recorded, cap73 t2811 to t2817).
+ */
 const rockSlide = ({ player }: ObjectInteractionAction) => {
     if (!hasAgility(player, 15)) {
         return;
@@ -216,8 +478,25 @@ const rockSlide = ({ player }: ObjectInteractionAction) => {
     return onObstacle(player, async () => {
         const way = player.position.x > 2792 ? -1 : 1;
         player.overrideStance(CLIMBING);
-        await walkOver(player, 4 * way, 0);
+        await walkOver(player, 2 * way, 0);
+        if (!keepsFooting(player, 170, 253)) {
+            await tick();
+            const { x, y, level } = player.position;
+            player.playSound(Sound.STUMBLE_LOOP, 10);
+            player.playAnimation(Seq.CLIMB_FALL);
+            player.exactMove(new Position(x - 2 * way, y, level), 50, directionOf(way, 0));
+            await pDelay(1);
+            player.overrideStance(null);
+            player.sendMessage('You fall and hurt yourself.');
+            const damage = Math.floor(player.skills.getLevel('hitpoints') * 0.05) + 1;
+            hurtBy(player, damage);
+            hurtBy(player, damage);
+            return;
+        }
+        await walkOver(player, 2 * way, 0);
         player.overrideStance(null);
+        // XP as the gait ends (recorded, cap1102 t15928, cap75 t4761); the amount is Lost City 377's
+        player.skills.addExp('agility', 1);
     });
 };
 
@@ -299,11 +578,11 @@ const weatheredWall =
         });
     };
 
-const hook = (objectIds: string[], options: string, handler: (action: ObjectInteractionAction) => unknown) => ({
+const hook = (objectIds: string[], options: string, handler: (action: ObjectInteractionAction) => unknown, walkTo = true) => ({
     type: 'object_interaction',
     objectIds,
     options,
-    walkTo: true,
+    walkTo,
     arriveDelay: false,
     handler,
 });
@@ -313,14 +592,20 @@ export default {
     hooks: [
         hook(['rs:object/9300'], 'jump-over', jumpTwo(13, 0)),
         hook(['rs:object/12776'], 'jump-over', jumpTwo(25, 0)),
-        hook(['rs:object/9326'], 'jump-over', jumpTwo(43, 5, { low: 1, high: 254 })),
+        // 81 in 2006 (Jagex's Knowledge Base, Oct 2006; OSRS lowered it in 2024)
+        hook(['rs:object/9326'], 'jump-over', jumpTwo(81, 5, { low: 1, high: 254 })),
         hook(['rs:object/9295'], 'squeeze-through', pipe(51)),
         hook(['rs:object/9293'], 'squeeze-through', pipe(70)),
         hook(['rs:object/9316', 'rs:object/9317'], 'climb', gnomeRocks),
         hook(['rs:object/9303'], 'climb', trollheimRocks),
-        hook(['rs:object/5948', 'rs:object/5949'], 'jump-across', swampStone),
-        hook(['rs:object/5110'], 'jump-from', brimhavenStones),
-        hook(['rs:object/9328', 'rs:object/9329', 'rs:object/9330'], 'walk-across', ardougneLog),
+        hook(['rs:object/5948', 'rs:object/5949'], 'jump-across', swampStone, false),
+        hook(['rs:object/5099'], 'squeeze-through', brimhavenPipe),
+        hook(['rs:object/3803', 'rs:object/3804'], 'climb', veryEasyRocks),
+        hook(['rs:object/5110', 'rs:object/5111'], 'jump-from', brimhavenStones),
+        hook(['rs:object/5088', 'rs:object/5090'], 'walk-across', brimhavenLog),
+        { ...hook(['rs:object/9315'], 'jump-onto', championsStone), arriveDelay: true },
+        hook(['rs:object/9328', 'rs:object/9329', 'rs:object/9330'], 'walk-across', log(33, 'x', ARDOUGNE_LOG)),
+        hook(['rs:object/9322', 'rs:object/9324'], 'walk-across', log(48, 'y', SINCLAIR_LOG)),
         hook(['rs:object/9319'], 'climb-up', chain(true)),
         hook(['rs:object/9320'], 'climb-down', chain(false)),
         hook(['rs:object/9321'], 'squeeze-through', crevice),

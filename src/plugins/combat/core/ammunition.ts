@@ -25,6 +25,10 @@ export interface Projectile {
     travel: number;
 }
 
+/** Whether the ammunition is of a kind the weapon fires, whatever levels either takes. */
+export const firesFrom = (weapon: ItemDetails, ammunition: ItemDetails): boolean =>
+    [weapon.equipmentData?.weaponInfo?.ammunition ?? []].flat().some(kind => ammunition.groups.includes(kind) || ammunition.key === kind);
+
 /**
  * What the wielded weapon fires: a thrown weapon is its own ammunition; a bow fires what is in the quiver, when
  * that is what it fires and the bow can fire it. Otherwise the player is told why, and null comes back.
@@ -39,8 +43,7 @@ export const ammunitionFor = (player: Player, weapon: ItemDetails): ItemDetails 
         player.sendMessage('There is no ammo left in your quiver.');
         return null;
     }
-    const fires = weapon.equipmentData?.weaponInfo?.ammunition;
-    if (!fires || !ammunition.groups.includes(fires)) {
+    if (!firesFrom(weapon, ammunition)) {
         player.sendMessage("You can't use that ammo with your bow.");
         return null;
     }
@@ -85,7 +88,8 @@ export const spendAmmunition = (player: Player, ammunition: ItemDetails): number
  * Where the arrow struck, it may fall for the archer to take back; one in five breaks instead.
  */
 export const dropSpentAmmunition = (player: Player, ammunition: ItemDetails, where: Position): void => {
-    if (random() < BREAK_CHANCE) {
+    // A bolt rack is gone once fired (the OSRS wiki)
+    if (ammunition.metadata?.breaks === 'always' || random() < BREAK_CHANCE) {
         return;
     }
     player.instance.spawnWorldItem({ itemId: ammunition.gameId, amount: 1 }, where, { owner: player, expires: SPENT_AMMUNITION_TICKS });

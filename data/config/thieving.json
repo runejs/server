@@ -1,5 +1,5 @@
 {
-    "___source": "Lost City 377's skill_thieving (2004 behaviour carried over, ranked with 2004scape): levels, whole XP, stat_random rates, stun ticks and damage, loot tables (weights out of 128 rolled from the last row up, as its *_check_for_reward), stall owners and guards, respawn ticks, chests' loot and teleports. Ids through its packs, which are our 435 ids.",
+    "___source": "Lost City 377's skill_thieving (2004 behaviour carried over, ranked with 2004scape): levels, whole XP, stat_random rates, stun ticks and damage, loot tables (weights out of 128 rolled from the last row up, as its *_check_for_reward), stall owners and guards, respawn ticks, chests' loot and teleports. Ids through its packs, which are our 435 ids. A theft from a stall is remembered by its owner for rememberedTicks (Lost City 377's stolen_from_stall_* longqueues: baker 1500, spice 600, the rest 1000), kept over logout and counted again in full at login, as Lost City does; talked to meanwhile, the owner says 'You're the one who stole something from me!', a tick on 'Guards guards!', and the Ardougne guards, knights, paladins and heroes within 5 tiles who see the thief and are not fighting them already attack (stall_owner_alert_guards).",
     "pickpocket": [
         {
             "npcs": [
@@ -11,7 +11,13 @@
                 "rs:drunken_man",
                 "rs:man:3223",
                 "rs:man:3224",
-                "rs:man:3225"
+                "rs:man:3225",
+                "rs:man:1086",
+                "rs:man:2675",
+                "rs:cuffs",
+                "rs:narf",
+                "rs:rusty",
+                "rs:jeff"
             ],
             "level": 1,
             "xp": 8.0,
@@ -48,7 +54,7 @@
             "pocket": "woman's pocket"
         },
         {
-            "npcs": ["rs:farmer"],
+            "npcs": ["rs:farmer", "rs:farmer:1757", "rs:farmer:1758"],
             "level": 10,
             "xp": 14.5,
             "stunTicks": 8,
@@ -126,6 +132,315 @@
             "pocket": "rogue's pocket"
         },
         {
+            "___source": "The Master Farmers (Farming, 11 Jul 2005): level, XP and stun from the 2006 guides, a hit of 3 recorded (OSRS 1098); the odds the OSRS wiki's chart (Jagex's). What was stolen is said after the pocket is picked, on film: 'You steal 3 potato seeds.', 'You steal 1 nasturtium seed.' (video O2n9Hc719YE, 15 November 2006, 1:03 to 2:01); the hops' names are those of Draynor's seed stall.",
+            "___unverified": "UNVERIFIED (MF-50): the seeds' rates are the OSRS wiki's of June 2020, from before herb seeds were tied to Farming, without what came after 2006; the amounts are today's. A 2006 table would settle them.",
+            "npcs": ["rs:master_farmer", "rs:master_farmer:2235", "rs:martin_the_master_gardener"],
+            "level": 38,
+            "xp": 43,
+            "stunTicks": 8,
+            "stunDamage": 3,
+            "low": 90,
+            "high": 240,
+            "pocket": "Master Farmer's pocket",
+            "oneOf": 100058,
+            "loot": [
+                {
+                    "item": "rs:potato_seed",
+                    "min": 1,
+                    "max": 4,
+                    "weight": 17857,
+                    "message": "potato seed"
+                },
+                {
+                    "item": "rs:onion_seed",
+                    "min": 1,
+                    "max": 3,
+                    "weight": 13387,
+                    "message": "onion seed"
+                },
+                {
+                    "item": "rs:cabbage_seed",
+                    "min": 1,
+                    "max": 3,
+                    "weight": 6993,
+                    "message": "cabbage seed"
+                },
+                {
+                    "item": "rs:tomato_seed",
+                    "min": 1,
+                    "max": 2,
+                    "weight": 6410,
+                    "message": "tomato seed"
+                },
+                {
+                    "item": "rs:barley_seed",
+                    "min": 1,
+                    "max": 12,
+                    "weight": 5556,
+                    "message": "barley seed"
+                },
+                {
+                    "item": "rs:hammerstone_seed",
+                    "min": 1,
+                    "max": 9,
+                    "weight": 5556,
+                    "message": "Hammerstone hop seed"
+                },
+                {
+                    "item": "rs:marigold_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 4587,
+                    "message": "marigold seed"
+                },
+                {
+                    "item": "rs:asgarnian_seed",
+                    "min": 1,
+                    "max": 6,
+                    "weight": 4184,
+                    "message": "Asgarnian hop seed"
+                },
+                {
+                    "item": "rs:jute_seed",
+                    "min": 1,
+                    "max": 9,
+                    "weight": 4149,
+                    "message": "jute seed"
+                },
+                {
+                    "item": "rs:redberry_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 3876,
+                    "message": "redberry seed"
+                },
+                {
+                    "item": "rs:nasturtium_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 3040,
+                    "message": "nasturtium seed"
+                },
+                {
+                    "item": "rs:yanillian_seed",
+                    "min": 1,
+                    "max": 6,
+                    "weight": 2770,
+                    "message": "Yanillian hop seed"
+                },
+                {
+                    "item": "rs:cadavaberry_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 2717,
+                    "message": "cadavaberry seed"
+                },
+                {
+                    "item": "rs:sweetcorn_seed",
+                    "min": 1,
+                    "max": 2,
+                    "weight": 2232,
+                    "message": "sweetcorn seed"
+                },
+                {
+                    "item": "rs:rosemary_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 1965,
+                    "message": "rosemary seed"
+                },
+                {
+                    "item": "rs:dwellberry_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 1942,
+                    "message": "dwellberry seed"
+                },
+                {
+                    "item": "rs:guam_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 1536,
+                    "message": "guam seed"
+                },
+                {
+                    "item": "rs:woad_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 1451,
+                    "message": "woad seed"
+                },
+                {
+                    "item": "rs:krandorian_seed",
+                    "min": 1,
+                    "max": 6,
+                    "weight": 1312,
+                    "message": "Krandorian hop seed"
+                },
+                {
+                    "item": "rs:strawberry_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 1212,
+                    "message": "strawberry seed"
+                },
+                {
+                    "item": "rs:limpwurt_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 1159,
+                    "message": "limpwurt seed"
+                },
+                {
+                    "item": "rs:marrentill_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 1046,
+                    "message": "marrentill seed"
+                },
+                {
+                    "item": "rs:jangerberry_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 775,
+                    "message": "jangerberry seed"
+                },
+                {
+                    "item": "rs:tarromin_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 714,
+                    "message": "tarromin seed"
+                },
+                {
+                    "item": "rs:wildblood_seed",
+                    "min": 1,
+                    "max": 3,
+                    "weight": 704,
+                    "message": "Wildblood hop seed"
+                },
+                {
+                    "item": "rs:watermelon_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 535,
+                    "message": "watermelon seed"
+                },
+                {
+                    "item": "rs:harralander_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 485,
+                    "message": "harralander seed"
+                },
+                {
+                    "item": "rs:ranarr_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 331,
+                    "message": "ranarr seed"
+                },
+                {
+                    "item": "rs:whiteberry_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 282,
+                    "message": "whiteberry seed"
+                },
+                {
+                    "item": "rs:mushroom_spore",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 250,
+                    "message": "mushroom spore"
+                },
+                {
+                    "item": "rs:toadflax_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 226,
+                    "message": "toadflax seed"
+                },
+                {
+                    "item": "rs:irit_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 154,
+                    "message": "irit seed"
+                },
+                {
+                    "item": "rs:belladonna_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 150,
+                    "message": "belladonna seed"
+                },
+                {
+                    "item": "rs:poison_ivy_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 107,
+                    "message": "poison ivy seed"
+                },
+                {
+                    "item": "rs:avantoe_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 106,
+                    "message": "avantoe seed"
+                },
+                {
+                    "item": "rs:cactus_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 100,
+                    "message": "cactus seed"
+                },
+                {
+                    "item": "rs:kwuarm_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 72,
+                    "message": "kwuarm seed"
+                },
+                {
+                    "item": "rs:snapdragon_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 48,
+                    "message": "snapdragon seed"
+                },
+                {
+                    "item": "rs:cadantine_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 34,
+                    "message": "cadantine seed"
+                },
+                {
+                    "item": "rs:lantadyme_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 24,
+                    "message": "lantadyme seed"
+                },
+                {
+                    "item": "rs:dwarf_weed_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 14,
+                    "message": "dwarf weed seed"
+                },
+                {
+                    "item": "rs:torstol_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 10,
+                    "message": "torstol seed"
+                }
+            ]
+        },
+        {
             "npcs": [
                 "rs:guard:0",
                 "rs:guard:1",
@@ -135,7 +450,8 @@
                 "rs:guard:3230",
                 "rs:guard:3231",
                 "rs:guard:3232",
-                "rs:guard:3233"
+                "rs:guard:3233",
+                "rs:guard:3241"
             ],
             "level": 40,
             "xp": 46.8,
@@ -152,6 +468,24 @@
                 }
             ],
             "pocket": "guard's pocket"
+        },
+        {
+            "___source": "The Bandit Camp's bandits (Desert Treasure, 18 Apr 2005): the OSRS wiki's level, XP, stun and chance (Jagex's); Tip.it's guide of Feb 2007 has the same level, hit and loot.",
+            "___unverified": "UNVERIFIED (MF-51): how often each thing comes, 5, 1 and 1 in 7, is the OSRS wiki's, from 12,910 pockets picked long after 2006. A 2006 count would settle it.",
+            "npcs": ["rs:bandit:1926", "rs:bandit:1931"],
+            "level": 53,
+            "xp": 79.4,
+            "stunTicks": 8,
+            "stunDamage": 3,
+            "low": 50,
+            "high": 240,
+            "oneOf": 7,
+            "loot": [
+                { "item": "rs:coins", "min": 30, "max": 30, "weight": 5 },
+                { "item": "rs:antipoison_1", "min": 1, "max": 1, "weight": 1 },
+                { "item": "rs:lockpick", "min": 1, "max": 1, "weight": 1 }
+            ],
+            "pocket": "bandit's pocket"
         },
         {
             "npcs": ["rs:knight:0", "rs:knight:1"],
@@ -196,7 +530,7 @@
             "pocket": "watchman's pocket"
         },
         {
-            "npcs": ["rs:paladin"],
+            "npcs": ["rs:paladin", "rs:paladin:2256"],
             "level": 70,
             "xp": 151.8,
             "stunTicks": 8,
@@ -364,7 +698,8 @@
             ],
             "lootTotal": 20,
             "stall": "baker's stall",
-            "what": null
+            "what": null,
+            "rememberedTicks": 1500
         },
         {
             "object": "rs:object/635",
@@ -384,7 +719,8 @@
             ],
             "lootTotal": 128,
             "stall": "tea stall",
-            "what": "a cup of tea"
+            "what": "a cup of tea",
+            "rememberedTicks": 1000
         },
         {
             "object": "rs:object/2560",
@@ -404,7 +740,8 @@
             ],
             "lootTotal": 128,
             "stall": "silk stall",
-            "what": "some silk"
+            "what": "some silk",
+            "rememberedTicks": 1000
         },
         {
             "object": "rs:object/2563",
@@ -424,7 +761,8 @@
             ],
             "lootTotal": 128,
             "stall": "fur stall",
-            "what": "some fur"
+            "what": "some fur",
+            "rememberedTicks": 1000
         },
         {
             "object": "rs:object/2565",
@@ -444,14 +782,16 @@
             ],
             "lootTotal": 128,
             "stall": "silver stall",
-            "what": "some silver"
+            "what": "some silver",
+            "rememberedTicks": 1000
         },
         {
+            "___source": "XP: tip.it's calculator and Salmoneus, late 2006 (research/TIPIT-2006.md); tip.it's guide rounds it to 81.",
             "object": "rs:object/2564",
             "owner": "rs:spice_seller",
             "guards": ["rs:guard:2", "rs:knight:0", "rs:knight:1", "rs:paladin", "rs:paladin:365"],
             "level": 65,
-            "xp": 81.0,
+            "xp": 81.3,
             "respawnTicks": 166,
             "loot": [
                 {
@@ -464,14 +804,17 @@
             ],
             "lootTotal": 128,
             "stall": "spice stall",
-            "what": "some spice"
+            "what": "some spice",
+            "rememberedTicks": 600
         },
         {
+            "___source": "XP: tip.it's guide and calculator and Salmoneus, late 2006 (research/TIPIT-2006.md). OSRS raised it from 16 to 160 on 29 May 2014.",
+            "___unverified": "UNVERIFIED (MF-75): the small u is Lost City 377's. A film of 12 November 2006 (JK0PIOx6RRY, at 1:37) has 'an Uncut sapphire', but Jagex put capitals into its lines in just those weeks, after our cache. A film from before November 2006 would settle it.",
             "object": "rs:object/2562",
             "owner": "rs:gem_merchant",
             "guards": ["rs:guard:2", "rs:knight:0", "rs:knight:1", "rs:paladin", "rs:paladin:365"],
             "level": 75,
-            "xp": 160.0,
+            "xp": 16.0,
             "respawnTicks": 600,
             "loot": [
                 {
@@ -505,7 +848,259 @@
             ],
             "lootTotal": 128,
             "stall": "gem stall",
-            "what": "a gem"
+            "what": "a gem",
+            "rememberedTicks": 1000
+        },
+        {
+            "___source": "Draynor's wine stall (Rag and Bone Man, 10 Apr 2006): the OSRS wiki's Market stall (wine), level, XP and loot; its bare stall is the cache's own (rag_market_stall_empty).",
+            "___unverified": "UNVERIFIED (MF-33): the ticks it stands bare (the OSRS wiki before May 2024; 2006 guides disagree), the ticks the owner remembers (the OSRS wiki) and the lines (the recorded pattern of other thefts). A recording or a 2006 video would settle them.",
+            "object": "rs:object/14011",
+            "empty": "rs:object/14012",
+            "owner": "rs:fortunato",
+            "guards": ["rs:market_guard:2236"],
+            "level": 22,
+            "xp": 27.0,
+            "respawnTicks": 16,
+            "loot": [
+                {
+                    "item": "rs:jug",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 39,
+                    "message": "a jug"
+                },
+                {
+                    "item": "rs:jug_of_water",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 20,
+                    "message": "a jug of water"
+                },
+                {
+                    "item": "rs:grapes",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 17,
+                    "message": "some grapes"
+                },
+                {
+                    "item": "rs:wine",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 13,
+                    "message": "a jug of wine"
+                },
+                {
+                    "item": "rs:bottle_of_wine",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 11,
+                    "message": "a bottle of wine"
+                }
+            ],
+            "lootTotal": 100,
+            "stall": "wine stall",
+            "what": null,
+            "rememberedTicks": 3000
+        },
+        {
+            "___source": "Draynor's two seed stalls (6 Jun 2005): the OSRS wiki's Seed Stall, level, XP and loot, out of 1000. The attempt, the barley seed and the Yanillian hop seed are on film: video JK0PIOx6RRY, 12 November 2006, 5:45 to 6:05; the other hops follow the Yanillian.",
+            "___unverified": "UNVERIFIED (MF-33): the ticks it stands bare (the OSRS wiki before May 2024; 2006 guides disagree) and the ticks the owner remembers (the OSRS wiki). A recording or a 2006 video would settle them.",
+            "object": "rs:object/7053",
+            "owner": "rs:olivia",
+            "guards": ["rs:market_guard:2236"],
+            "level": 27,
+            "xp": 10.0,
+            "respawnTicks": 15,
+            "loot": [
+                {
+                    "item": "rs:hammerstone_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 120,
+                    "message": "a Hammerstone hop seed"
+                },
+                {
+                    "item": "rs:potato_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 119,
+                    "message": "a potato seed"
+                },
+                {
+                    "item": "rs:marigold_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 119,
+                    "message": "a marigold seed"
+                },
+                {
+                    "item": "rs:barley_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 118,
+                    "message": "a barley seed"
+                },
+                {
+                    "item": "rs:onion_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 89,
+                    "message": "an onion seed"
+                },
+                {
+                    "item": "rs:asgarnian_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 83,
+                    "message": "an Asgarnian hop seed"
+                },
+                {
+                    "item": "rs:cabbage_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 71,
+                    "message": "a cabbage seed"
+                },
+                {
+                    "item": "rs:yanillian_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 47,
+                    "message": "a Yanillian hop seed"
+                },
+                {
+                    "item": "rs:rosemary_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 36,
+                    "message": "a rosemary seed"
+                },
+                {
+                    "item": "rs:nasturtium_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 35,
+                    "message": "a nasturtium seed"
+                },
+                {
+                    "item": "rs:tomato_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 35,
+                    "message": "a tomato seed"
+                },
+                {
+                    "item": "rs:jute_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 35,
+                    "message": "a jute seed"
+                },
+                {
+                    "item": "rs:sweetcorn_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 30,
+                    "message": "a sweetcorn seed"
+                },
+                {
+                    "item": "rs:krandorian_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 24,
+                    "message": "a Krandorian hop seed"
+                },
+                {
+                    "item": "rs:strawberry_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 18,
+                    "message": "a strawberry seed"
+                },
+                {
+                    "item": "rs:wildblood_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 12,
+                    "message": "a Wildblood hop seed"
+                },
+                {
+                    "item": "rs:watermelon_seed",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 9,
+                    "message": "a watermelon seed"
+                }
+            ],
+            "lootTotal": 1000,
+            "stall": "seed merchant's stall",
+            "what": "some seeds",
+            "rememberedTicks": 1000
+        },
+        {
+            "___source": "Rellekka's three fish stalls (2 Nov 2004): the OSRS wiki's Fish stall, level, XP, loot and the owner's 15 minutes; its bare stall, 4276, is recorded (OSRS 1768), and so is the guard's cry.",
+            "___unverified": "UNVERIFIED (MF-36): the ticks it stands bare (the OSRS wiki before May 2024; 2006 guides disagree) and the lines (the recorded pattern of other thefts). A recording outside Leagues or a 2006 video would settle them. UNVERIFIED (MF-37): it is open to all while The Fremennik Trials is not on the server, and what it says to an outerlander once it is, is not known.",
+            "object": "rs:object/4277",
+            "empty": "rs:object/4276",
+            "quest": "rs:fremennik_trials",
+            "owner": "rs:fish_monger",
+            "guards": ["rs:market_guard"],
+            "level": 42,
+            "xp": 42.0,
+            "respawnTicks": 15,
+            "loot": [
+                {
+                    "item": "rs:raw_salmon",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 14,
+                    "message": "a raw salmon"
+                },
+                {
+                    "item": "rs:raw_tuna",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 5,
+                    "message": "a raw tuna"
+                },
+                {
+                    "item": "rs:raw_lobster",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 1,
+                    "message": "a raw lobster"
+                }
+            ],
+            "lootTotal": 20,
+            "stall": "fish stall",
+            "what": null,
+            "rememberedTicks": 1500
+        },
+        {
+            "___source": "Rellekka's two fur stalls (2 Nov 2004): the RuneScape wiki's Fur stall, level, XP and loot; the bare stall is the fish stall's.",
+            "___unverified": "UNVERIFIED (MF-36): the ticks it stands bare, the ticks the owner remembers and the lines are those of Ardougne's fur stall. A recording or a 2006 video would settle them. UNVERIFIED (MF-37): it is open to all while The Fremennik Trials is not on the server, and what it says to an outerlander once it is, is not known.",
+            "object": "rs:object/4278",
+            "empty": "rs:object/4276",
+            "quest": "rs:fremennik_trials",
+            "owner": "rs:fur_trader:1316",
+            "guards": ["rs:market_guard"],
+            "level": 35,
+            "xp": 36.0,
+            "respawnTicks": 32,
+            "loot": [
+                {
+                    "item": "rs:grey_wolf_fur",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 128,
+                    "message": "a piece of fur"
+                }
+            ],
+            "lootTotal": 128,
+            "stall": "fur stall",
+            "what": "some fur",
+            "rememberedTicks": 1000
         }
     ],
     "chests": [
@@ -643,5 +1238,215 @@
         }
     ],
     "lootedChest": "rs:object/2572",
-    "openChest": "rs:object/2574"
+    "openChest": "rs:object/2574",
+    "lockedDoors": {
+        "___source": "Lost City 377's locked_door.dbrow and locked_door.rs2 for which doors, their open leaves, sides and lines; the OSRS wiki's Jagex success charts (low/high out of 256) for the rates, where Lost City rolls a flat 50% it calls arbitrary. The traps (Ross's house, the Chaos Druid tower, Ardougne Castle) are the OSRS wiki's rolls; no source has a line for them (MF-23), so they spring in silence.",
+        "messages": {
+            "attempt": "You attempt to pick the lock.",
+            "fail": "You fail to pick the lock.",
+            "success": "You manage to pick the lock.",
+            "locked": "This door is locked.",
+            "through": "You go through the door.",
+            "unlocked": "The door is already unlocked."
+        },
+        "sounds": {
+            "locked": "rs:sound/locked",
+            "door": "rs:sound/door_open",
+            "gate": "rs:sound/grate_open"
+        },
+        "doors": [
+            {
+                "___unverified": "UNVERIFIED (MF-24): the south door's success chart; no source has one for this door. A Jagex chart would settle it.",
+                "object": 2550,
+                "at": [[2674, 3305, 0]],
+                "level": 1,
+                "xp": 3.8,
+                "chance": [32, 250],
+                "leaf": 2055,
+                "place": "East Ardougne, north door"
+            },
+            {
+                "object": 2551,
+                "at": [[2674, 3304, 0]],
+                "level": 16,
+                "xp": 15,
+                "chance": [32, 250],
+                "leaf": 2055,
+                "place": "East Ardougne, south door (nature rune chest)"
+            },
+            {
+                "object": 2552,
+                "at": [[2655, 9715, 0]],
+                "level": 31,
+                "xp": 25,
+                "chance": [16, 100],
+                "leaf": 1562,
+                "gate": true,
+                "mirror": true,
+                "place": "Ardougne Sewers gate"
+            },
+            {
+                "object": 2553,
+                "at": [[2655, 9714, 0]],
+                "level": 31,
+                "xp": 25,
+                "chance": [16, 100],
+                "leaf": 1563,
+                "gate": true,
+                "place": "Ardougne Sewers gate"
+            },
+            {
+                "object": 2554,
+                "at": [[2565, 3356, 0]],
+                "level": 46,
+                "xp": 37.5,
+                "chance": [8, 75],
+                "leaf": 2055,
+                "trap": {
+                    "chance": [220, 280],
+                    "percent": 6,
+                    "of": "current"
+                },
+                "place": "Chaos Druid tower"
+            },
+            {
+                "object": 2555,
+                "at": [[2572, 3288, 1], [2572, 3305, 1]],
+                "level": 61,
+                "xp": 50,
+                "chance": [4, 40],
+                "leaf": 2001,
+                "trap": {
+                    "chance": [200, 270],
+                    "percent": 10,
+                    "of": "max"
+                },
+                "place": "Ardougne Castle, south wing"
+            },
+            {
+                "object": 2556,
+                "at": [[2610, 3316, 0]],
+                "level": 13,
+                "xp": 15,
+                "chance": [3, 38],
+                "leaf": 2001,
+                "trap": {
+                    "chance": [30, 250],
+                    "percent": 10,
+                    "of": "current",
+                    "above": 10
+                },
+                "place": "Ross's house"
+            },
+            {
+                "object": 2557,
+                "at": [[3190, 3957, 0], [3191, 3963, 0]],
+                "level": 23,
+                "xp": 22.5,
+                "chance": [24, 175],
+                "leaf": 1541,
+                "tool": "rs:lockpick",
+                "place": "Magic axe hut"
+            },
+            {
+                "object": 2558,
+                "at": [[3041, 3959, 0], [3044, 3956, 0]],
+                "level": 39,
+                "xp": 35,
+                "chance": [12, 87],
+                "leaf": 2055,
+                "tool": "rs:lockpick",
+                "inversed": true,
+                "place": "Pirates' hideout"
+            },
+            {
+                "object": 2559,
+                "at": [[2601, 9482, 0]],
+                "level": 82,
+                "xp": 50,
+                "chance": [4, 40],
+                "leaf": 2070,
+                "tool": "rs:lockpick",
+                "inversed": true,
+                "place": "Yanille agility dungeon"
+            },
+            {
+                "___source": "The odds by try are Jagex's (Mod Ash, 8 and 11 November 2025, quoted on the OSRS wiki's Door (H.A.M. Hideout Jail)): by hand 0% at level 1 and 39% at 99, rising in four equal steps to 82% and 127%; with a lockpick 23% and 117%, to 106% and 206%. The pairs are what gives those percentages. The two lines are on film, 22 December 2007.",
+                "___unverified": "UNVERIFIED (MF-29): the ticks, the hand and what a failed try gives and costs are the H.A.M. jail door's, whose code Jagex calls a copy with other numbers, and the sound is the bar gates'. A recording of the lock being picked would settle them.",
+                "object": 9565,
+                "at": [[3014, 3182, 0], [3018, 3182, 0], [3018, 3187, 0]],
+                "level": 1,
+                "xp": 4,
+                "tries": {
+                    "byHand": [[0, 100], [70, 175], [140, 250], [210, 325]],
+                    "withLockpick": [[58, 299], [129, 375], [200, 451], [271, 527]]
+                },
+                "leaf": 9566,
+                "gate": true,
+                "place": "Port Sarim jail's cells, where Shantay sends an outlaw (the OSRS wiki's Shantay: any level, 4 XP; leaf and swing recorded, OSRS cap3843)"
+            }
+        ]
+    },
+    "stallOwnerAlert": {
+        "___source": "The words are Lost City 377's (stealing.rs2) and the OSRS wiki's transcripts of the owners; Fortunato has a first line of his own (Transcript:Fortunato, rev 15347422).",
+        "lines": ["You're the one who stole something from me!", "Guards guards!"],
+        "ownLines": { "rs:fortunato": ["You're the thief who stole from me!", "Guards guards!"] },
+        "range": 5,
+        "guards": ["rs:guard:2", "rs:knight:0", "rs:knight:1", "rs:paladin", "rs:hero", "rs:market_guard:2236", "rs:market_guard"]
+    },
+    "workmen": {
+        "___source": "The Digsite's workmen, 'Steal-from' (Lost City 377's digsite_workman.rs2; the OSRS wiki's Digsite workman: 25, 10.4 XP, a hit of 1, the loot out of 11). Timing, the two lines of a success, sounds and that he does not swing back: recorded, OSRS cap90. The animal skull (3 in 11) belongs to The Dig Site, which is not built: until then those three are coins, as after the quest.",
+        "___unverified": "UNVERIFIED (MF-32): the odds are Lost City's loan of the warrior woman's, and the lines are its own but for the rope's and the bucket's, which are recorded. A recording or a Jagex chart would settle them.",
+        "npcs": ["rs:digsite_workman", "rs:doug_deeping"],
+        "level": 25,
+        "xp": 10.4,
+        "chance": [100, 240],
+        "stunTicks": 8,
+        "stunDamage": 1,
+        "lootTotal": 11,
+        "loot": [
+            {
+                "item": "rs:coins",
+                "min": 10,
+                "max": 10,
+                "weight": 4,
+                "message": "You steal some money."
+            },
+            {
+                "item": "rs:specimen_brush",
+                "min": 1,
+                "max": 1,
+                "weight": 3,
+                "message": "You find a specimen brush."
+            },
+            {
+                "item": "rs:spade",
+                "min": 1,
+                "max": 1,
+                "weight": 1,
+                "message": "You steal a spade."
+            },
+            {
+                "item": "rs:leather_gloves",
+                "min": 1,
+                "max": 1,
+                "weight": 1,
+                "message": "You steal a pair of leather gloves."
+            },
+            {
+                "item": "rs:bucket",
+                "min": 1,
+                "max": 1,
+                "weight": 1,
+                "message": "You steal a bucket."
+            },
+            {
+                "item": "rs:rope",
+                "min": 1,
+                "max": 1,
+                "weight": 1,
+                "message": "You steal some rope."
+            }
+        ]
+    }
 }

@@ -13,6 +13,9 @@ import { BUCKET, BUCKET_OF_WATER, DrainKey, PRYSIN_KEY, QUEST_ID, drainKeyOf, hu
  * 2004scape left a shared ground item in the sewer.
  */
 const POUR_ANIMATION = 827;
+/** The water going down, and the key's clink, both with the pour (OSRS recording 1723, t10678). */
+const DRAIN_SOUND = 'rs:sound/ds_drain';
+const KEY_FALLS_SOUND = 'rs:sound/ds_key_fall';
 
 const keyState = (player: Player): number => drainKeyOf(player.getQuest(QUEST_ID), player);
 
@@ -46,9 +49,11 @@ export const pourIntoDrain: itemOnObjectActionHandler = async ({ player }) => {
     player.inventory.set(slot, { itemId: gameId(BUCKET), amount: 1 });
     player.playAnimation(POUR_ANIMATION);
     player.sendMessage('You pour the liquid down the drain.');
+    player.playSound(DRAIN_SOUND);
     if (!huntingKeys(stageOf(player)) || keyState(player) !== DrainKey.inDrain) {
         return;
     }
+    player.playSound(KEY_FALLS_SOUND);
     player.getQuest(QUEST_ID).metadata.keyWashed = true;
     player.sendQuestVarps(QUEST_ID);
     await dialogue(

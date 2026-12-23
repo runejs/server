@@ -3,6 +3,7 @@ import { tmpdir } from 'os';
 import { join } from 'path';
 import type { PlayerChannel, SoundbankNote } from './player';
 import { Scene } from './scene';
+import { describeNeeding } from './scene-needs';
 
 /**
  * The game soundbank's drum kits, as the client plays them: every General MIDI drum key (35-81) on every kit the game's
@@ -17,7 +18,7 @@ import { Scene } from './scene';
 const musicClient = process.env.RUNEJS_MUSIC_CLIENT_DIR;
 const soundbank = process.env.RUNEJS_MUSIC_SOUNDBANK;
 
-(musicClient && soundbank ? describe : describe.skip)('drum kits through the game soundbank', () => {
+describeNeeding('RUNEJS_MUSIC_CLIENT_DIR', 'RUNEJS_MUSIC_SOUNDBANK')('drum kits through the game soundbank', () => {
     // The standard, room, power, electronic, 808, jazz, brush, orchestra and SFX kits of GS, and OSRS's kit 1
     const KITS = [0, 1, 8, 16, 24, 25, 32, 40, 48, 56];
     const FIRST_KEY = 35;

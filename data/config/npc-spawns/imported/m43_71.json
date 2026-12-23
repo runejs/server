@@ -1,0 +1,226 @@
+[
+    {
+        "npc": "rs:iron_pickaxe",
+        "spawn_x": 2769,
+        "spawn_y": 4593,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iron_pickaxe",
+        "spawn_x": 2770,
+        "spawn_y": 4591,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iron_pickaxe",
+        "spawn_x": 2774,
+        "spawn_y": 4592,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2776,
+        "spawn_y": 4577,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2777,
+        "spawn_y": 4582,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2780,
+        "spawn_y": 4592,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iron_pickaxe",
+        "spawn_x": 2783,
+        "spawn_y": 4591,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2783,
+        "spawn_y": 4593,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2785,
+        "spawn_y": 4580,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iron_pickaxe",
+        "spawn_x": 2785,
+        "spawn_y": 4594,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iron_pickaxe",
+        "spawn_x": 2785,
+        "spawn_y": 4598,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:haze",
+        "spawn_x": 2786,
+        "spawn_y": 4571,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2786,
+        "spawn_y": 4578,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2787,
+        "spawn_y": 4579,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:haze",
+        "spawn_x": 2791,
+        "spawn_y": 4560,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:haze",
+        "spawn_x": 2792,
+        "spawn_y": 4567,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iron_pickaxe",
+        "spawn_x": 2792,
+        "spawn_y": 4597,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:haze",
+        "spawn_x": 2796,
+        "spawn_y": 4587,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:haze",
+        "spawn_x": 2798,
+        "spawn_y": 4592,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:haze",
+        "spawn_x": 2798,
+        "spawn_y": 4596,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:corpse",
+        "spawn_x": 2800,
+        "spawn_y": 4573,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:corpse",
+        "spawn_x": 2801,
+        "spawn_y": 4580,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:corpse",
+        "spawn_x": 2802,
+        "spawn_y": 4580,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:haze",
+        "spawn_x": 2802,
+        "spawn_y": 4591,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2802,
+        "spawn_y": 4599,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:corpse",
+        "spawn_x": 2807,
+        "spawn_y": 4572,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:haze",
+        "spawn_x": 2808,
+        "spawn_y": 4597,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:haze",
+        "spawn_x": 2808,
+        "spawn_y": 4601,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:corpse",
+        "spawn_x": 2810,
+        "spawn_y": 4573,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:corpse",
+        "spawn_x": 2811,
+        "spawn_y": 4567,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2812,
+        "spawn_y": 4577,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:corpse",
+        "spawn_x": 2813,
+        "spawn_y": 4571,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

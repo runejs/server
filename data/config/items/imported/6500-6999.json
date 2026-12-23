@@ -289,6 +289,7 @@
         }
     },
     "rs:agility_climb:6521": {
+        "tradable": false,
         "cache": {
             "name": "Agility climb",
             "members": true,
@@ -857,6 +858,7 @@
         "___animations": "not yet watched"
     },
     "rs:tokkul": {
+        "tradable": false,
         "cache": {
             "name": "Tokkul",
             "stackable": true,
@@ -1043,6 +1045,7 @@
         "___animations": "not yet watched"
     },
     "rs:present": {
+        "tradable": false,
         "cache": {
             "name": "Present",
             "value": 1,
@@ -1064,6 +1067,7 @@
         }
     },
     "rs:antique_lamp:6543": {
+        "tradable": false,
         "cache": {
             "name": "Antique lamp",
             "members": true,
@@ -1136,6 +1140,7 @@
         }
     },
     "rs:chores": {
+        "tradable": false,
         "cache": {
             "name": "Chores",
             "value": 1,
@@ -1163,6 +1168,7 @@
         }
     },
     "rs:recipe": {
+        "tradable": false,
         "cache": {
             "name": "Recipe",
             "value": 1,
@@ -1308,7 +1314,7 @@
                 "female_offset": 0
             }
         },
-        "examine": "A nurse's hat, but does it have healing powers?",
+        "examine": "A nurses hat, but does it have healing powers?",
         "tradable": false,
         "weight": 0.2,
         "equippable": true,
@@ -1346,6 +1352,7 @@
         }
     },
     "rs:lazy_cat": {
+        "tradable": false,
         "cache": {
             "name": "Lazy cat",
             "members": true,
@@ -1379,6 +1386,7 @@
         }
     },
     "rs:lazy_cat:6550": {
+        "tradable": false,
         "cache": {
             "name": "Lazy cat",
             "members": true,
@@ -1394,6 +1402,7 @@
         }
     },
     "rs:lazy_cat:6551": {
+        "tradable": false,
         "cache": {
             "name": "Lazy cat",
             "members": true,
@@ -1423,6 +1432,7 @@
         }
     },
     "rs:lazy_cat:6552": {
+        "tradable": false,
         "cache": {
             "name": "Lazy cat",
             "members": true,
@@ -1452,6 +1462,7 @@
         }
     },
     "rs:lazy_cat:6553": {
+        "tradable": false,
         "cache": {
             "name": "Lazy cat",
             "members": true,
@@ -1481,6 +1492,7 @@
         }
     },
     "rs:lazy_cat:6554": {
+        "tradable": false,
         "cache": {
             "name": "Lazy cat",
             "members": true,
@@ -1510,6 +1522,7 @@
         }
     },
     "rs:wily_cat": {
+        "tradable": false,
         "cache": {
             "name": "Wily cat",
             "members": true,
@@ -1543,6 +1556,7 @@
         }
     },
     "rs:wily_cat:6556": {
+        "tradable": false,
         "cache": {
             "name": "Wily cat",
             "members": true,
@@ -1558,6 +1572,7 @@
         }
     },
     "rs:wily_cat:6557": {
+        "tradable": false,
         "cache": {
             "name": "Wily cat",
             "members": true,
@@ -1587,6 +1602,7 @@
         }
     },
     "rs:wily_cat:6558": {
+        "tradable": false,
         "cache": {
             "name": "Wily cat",
             "members": true,
@@ -1616,6 +1632,7 @@
         }
     },
     "rs:wily_cat:6559": {
+        "tradable": false,
         "cache": {
             "name": "Wily cat",
             "members": true,
@@ -1645,6 +1662,7 @@
         }
     },
     "rs:wily_cat:6560": {
+        "tradable": false,
         "cache": {
             "name": "Wily cat",
             "members": true,
@@ -1674,6 +1692,7 @@
         }
     },
     "rs:ahab_s_beer": {
+        "tradable": false,
         "cache": {
             "name": "Ahab's beer",
             "value": 2,
@@ -1775,11 +1794,16 @@
             }
         },
         "metadata": {
-            "wikiId": "Mystic_mud_staff"
+            "wikiId": "Mystic_mud_staff",
+            "rune_substitute": [
+                "water",
+                "earth"
+            ]
         },
         "___animations": "not yet watched"
     },
     "rs:onyx_ring": {
+        "tradable": false,
         "cache": {
             "name": "Onyx ring",
             "model": {
@@ -1789,6 +1813,7 @@
         }
     },
     "rs:onyx_necklace": {
+        "tradable": false,
         "cache": {
             "name": "Onyx necklace",
             "model": {
@@ -1799,6 +1824,7 @@
         }
     },
     "rs:onyx_amulet": {
+        "tradable": false,
         "cache": {
             "name": "Onyx amulet",
             "model": {
@@ -4353,6 +4379,7 @@
         }
     },
     "rs:commorb": {
+        "tradable": false,
         "cache": {
             "name": "Commorb",
             "members": true,
@@ -4391,6 +4418,7 @@
         }
     },
     "rs:solus_s_hat": {
+        "tradable": false,
         "cache": {
             "name": "Solus's hat",
             "members": true,
@@ -4405,6 +4433,7 @@
         }
     },
     "rs:dark_beast": {
+        "tradable": false,
         "cache": {
             "name": "Dark beast",
             "model": {
@@ -4416,6 +4445,7 @@
         }
     },
     "rs:colour_wheel": {
+        "tradable": false,
         "cache": {
             "name": "Colour wheel",
             "members": true,
@@ -4431,6 +4461,7 @@
         }
     },
     "rs:hand_mirror": {
+        "tradable": false,
         "cache": {
             "name": "Hand mirror",
             "members": true,
@@ -4450,6 +4481,7 @@
         }
     },
     "rs:red_crystal": {
+        "tradable": false,
         "cache": {
             "name": "Red crystal",
             "members": true,
@@ -4478,6 +4510,7 @@
         }
     },
     "rs:yellow_crystal": {
+        "tradable": false,
         "cache": {
             "name": "Yellow crystal",
             "members": true,
@@ -4506,6 +4539,7 @@
         }
     },
     "rs:green_crystal": {
+        "tradable": false,
         "cache": {
             "name": "Green crystal",
             "members": true,
@@ -4534,6 +4568,7 @@
         }
     },
     "rs:cyan_crystal": {
+        "tradable": false,
         "cache": {
             "name": "Cyan crystal",
             "members": true,
@@ -4562,6 +4597,7 @@
         }
     },
     "rs:blue_crystal": {
+        "tradable": false,
         "cache": {
             "name": "Blue crystal",
             "members": true,
@@ -4590,6 +4626,7 @@
         }
     },
     "rs:magenta_crystal": {
+        "tradable": false,
         "cache": {
             "name": "Magenta crystal",
             "members": true,
@@ -4618,6 +4655,7 @@
         }
     },
     "rs:fractured_crystal": {
+        "tradable": false,
         "cache": {
             "name": "Fractured crystal",
             "members": true,
@@ -4640,6 +4678,7 @@
         }
     },
     "rs:fractured_crystal:6647": {
+        "tradable": false,
         "cache": {
             "name": "Fractured crystal",
             "members": true,
@@ -4662,6 +4701,7 @@
         }
     },
     "rs:item_list": {
+        "tradable": false,
         "cache": {
             "name": "Item list",
             "members": true,
@@ -4682,6 +4722,7 @@
         }
     },
     "rs:edern_s_journal": {
+        "tradable": false,
         "cache": {
             "name": "Edern's journal",
             "value": 1,
@@ -4712,6 +4753,7 @@
         }
     },
     "rs:blackened_crystal": {
+        "tradable": false,
         "cache": {
             "name": "Blackened crystal",
             "members": true,
@@ -4736,6 +4778,7 @@
         }
     },
     "rs:newly_made_crystal": {
+        "tradable": false,
         "cache": {
             "name": "Newly made crystal",
             "members": true,
@@ -4754,6 +4797,7 @@
         }
     },
     "rs:newly_made_crystal:6652": {
+        "tradable": false,
         "cache": {
             "name": "Newly made crystal",
             "members": true,
@@ -4769,6 +4813,7 @@
         }
     },
     "rs:crystal_trinket": {
+        "tradable": false,
         "cache": {
             "name": "Crystal trinket",
             "members": true,
@@ -5004,6 +5049,7 @@
         }
     },
     "rs:camo_top:6657": {
+        "tradable": false,
         "cache": {
             "name": "Camo top",
             "stackable": true,
@@ -5032,6 +5078,7 @@
         }
     },
     "rs:camo_bottoms:6658": {
+        "tradable": false,
         "cache": {
             "name": "Camo bottoms",
             "stackable": true,
@@ -5060,6 +5107,7 @@
         }
     },
     "rs:camo_helmet:6659": {
+        "tradable": false,
         "cache": {
             "name": "Camo helmet",
             "stackable": true,
@@ -5093,6 +5141,7 @@
         }
     },
     "rs:fishing_explosive": {
+        "tradable": false,
         "cache": {
             "name": "Fishing explosive",
             "model": {
@@ -5104,6 +5153,7 @@
         }
     },
     "rs:mogre": {
+        "tradable": false,
         "cache": {
             "name": "Mogre",
             "model": {
@@ -5115,6 +5165,7 @@
         }
     },
     "rs:broken_fishing_rod": {
+        "tradable": false,
         "cache": {
             "name": "Broken fishing rod",
             "value": 0,
@@ -5130,6 +5181,7 @@
         }
     },
     "rs:forlorn_boot": {
+        "tradable": false,
         "cache": {
             "name": "Forlorn boot",
             "value": 0,
@@ -5145,6 +5197,7 @@
         }
     },
     "rs:fishing_explosive:6664": {
+        "tradable": false,
         "cache": {
             "name": "Fishing explosive",
             "value": 60,
@@ -5349,6 +5402,7 @@
         }
     },
     "rs:fishbowl:6668": {
+        "tradable": false,
         "cache": {
             "name": "Fishbowl",
             "value": 0,
@@ -5381,6 +5435,7 @@
         }
     },
     "rs:fishbowl:6669": {
+        "tradable": false,
         "cache": {
             "name": "Fishbowl",
             "value": 0,
@@ -5413,6 +5468,7 @@
         }
     },
     "rs:fishbowl:6670": {
+        "tradable": false,
         "cache": {
             "name": "Fishbowl",
             "value": 0,
@@ -5459,6 +5515,7 @@
         }
     },
     "rs:fishbowl:6671": {
+        "tradable": false,
         "cache": {
             "name": "Fishbowl",
             "value": 0,
@@ -5513,6 +5570,7 @@
         }
     },
     "rs:fishbowl:6672": {
+        "tradable": false,
         "cache": {
             "name": "Fishbowl",
             "value": 0,
@@ -5567,6 +5625,7 @@
         }
     },
     "rs:fishbowl_and_net": {
+        "tradable": false,
         "cache": {
             "name": "Fishbowl and net",
             "value": 0,
@@ -5607,6 +5666,7 @@
         }
     },
     "rs:tiny_net": {
+        "tradable": false,
         "cache": {
             "name": "Tiny net",
             "value": 10,
@@ -5641,6 +5701,7 @@
         }
     },
     "rs:guam_in_a_box": {
+        "tradable": false,
         "cache": {
             "name": "Guam in a box",
             "value": 5,
@@ -5655,6 +5716,7 @@
         }
     },
     "rs:guam_in_a_box:6678": {
+        "tradable": false,
         "cache": {
             "name": "Guam in a box?",
             "value": 5,
@@ -5669,6 +5731,7 @@
         }
     },
     "rs:seaweed_in_a_box": {
+        "tradable": false,
         "cache": {
             "name": "Seaweed in a box",
             "value": 5,
@@ -5683,6 +5746,7 @@
         }
     },
     "rs:seaweed_in_a_box:6680": {
+        "tradable": false,
         "cache": {
             "name": "Seaweed in a box?",
             "value": 5,
@@ -5867,6 +5931,7 @@
         }
     },
     "rs:desert_lizard": {
+        "tradable": false,
         "cache": {
             "name": "Desert lizard",
             "model": {
@@ -5878,6 +5943,7 @@
         }
     },
     "rs:ice_cooler": {
+        "tradable": false,
         "cache": {
             "name": "Ice cooler",
             "stackable": true,
@@ -5994,6 +6060,7 @@
         }
     },
     "rs:slayer_gloves": {
+        "tradable": false,
         "cache": {
             "name": "Slayer gloves",
             "model": {
@@ -6004,6 +6071,7 @@
         }
     },
     "rs:fever_spider": {
+        "tradable": false,
         "cache": {
             "name": "Fever spider",
             "model": {
@@ -6015,6 +6083,7 @@
         }
     },
     "rs:blindweed_seed": {
+        "tradable": false,
         "cache": {
             "name": "Blindweed seed",
             "value": 166,
@@ -6055,6 +6124,7 @@
         }
     },
     "rs:blindweed": {
+        "tradable": false,
         "cache": {
             "name": "Blindweed",
             "value": 1,
@@ -6069,6 +6139,7 @@
         }
     },
     "rs:bucket_of_water:6712": {
+        "tradable": false,
         "cache": {
             "name": "Bucket of water",
             "members": true,
@@ -6095,6 +6166,7 @@
         }
     },
     "rs:wrench": {
+        "tradable": false,
         "cache": {
             "name": "Wrench",
             "value": 5,
@@ -6124,6 +6196,7 @@
         }
     },
     "rs:holy_wrench": {
+        "tradable": false,
         "cache": {
             "name": "Holy wrench",
             "value": 5,
@@ -6152,6 +6225,7 @@
         }
     },
     "rs:sluglings": {
+        "tradable": false,
         "cache": {
             "name": "Sluglings",
             "members": true,
@@ -6166,6 +6240,7 @@
         }
     },
     "rs:karamthulhu": {
+        "tradable": false,
         "cache": {
             "name": "Karamthulhu",
             "members": true,
@@ -6180,6 +6255,7 @@
         }
     },
     "rs:karamthulhu:6717": {
+        "tradable": false,
         "cache": {
             "name": "Karamthulhu",
             "value": 20000,
@@ -6194,6 +6270,7 @@
         }
     },
     "rs:fever_spider_body": {
+        "tradable": false,
         "cache": {
             "name": "Fever spider body",
             "members": true,
@@ -6213,6 +6290,7 @@
         }
     },
     "rs:unsanitary_swill": {
+        "tradable": false,
         "cache": {
             "name": "Unsanitary swill",
             "value": 1,
@@ -6307,6 +6385,7 @@
         }
     },
     "rs:rusty_scimitar": {
+        "tradable": false,
         "cache": {
             "name": "Rusty scimitar",
             "members": true,
@@ -6335,6 +6414,7 @@
         }
     },
     "rs:zombie_head": {
+        "tradable": false,
         "cache": {
             "name": "Zombie head",
             "value": 0,
@@ -6384,6 +6464,7 @@
         }
     },
     "rs:bonemeal:6728": {
+        "tradable": false,
         "cache": {
             "name": "Bonemeal",
             "members": true,
@@ -6731,7 +6812,7 @@
                 ]
             ]
         },
-        "examine": "The magical sword 'Silverlight', stained black.",
+        "examine": "The magical sword 'Silverlight', stained black with mushroom ink.",
         "tradable": false,
         "weight": 1.814,
         "groups": [
@@ -6830,6 +6911,11 @@
                         "stab": 386
                     },
                     "block": 388
+                },
+                "demonbane": true,
+                "special_attack": {
+                    "energy": 50,
+                    "key": "rs:darklight"
                 }
             }
         },
@@ -6839,6 +6925,7 @@
         "___animations": "not yet watched"
     },
     "rs:demonic_sigil_mould": {
+        "tradable": false,
         "cache": {
             "name": "Demonic sigil mould",
             "value": 0,
@@ -6851,6 +6938,7 @@
         }
     },
     "rs:demonic_sigil": {
+        "tradable": false,
         "cache": {
             "name": "Demonic sigil",
             "value": 0,
@@ -6885,6 +6973,7 @@
         }
     },
     "rs:demonic_tome": {
+        "tradable": false,
         "cache": {
             "name": "Demonic tome",
             "value": 0,
@@ -6946,7 +7035,7 @@
             ],
             "noted": true
         },
-        "examine": "A desert shirt stained black.",
+        "examine": "A desert shirt stained black with mushroom ink.",
         "tradable": true,
         "weight": 0.907,
         "equippable": true,
@@ -7023,7 +7112,7 @@
             ],
             "noted": true
         },
-        "examine": "A desert robe stained black.",
+        "examine": "A desert robe stained black with mushroom ink.",
         "tradable": true,
         "weight": 0.907,
         "equippable": true,
@@ -7060,6 +7149,7 @@
         }
     },
     "rs:enchanted_key": {
+        "tradable": false,
         "cache": {
             "name": "Enchanted key",
             "members": true,
@@ -7090,6 +7180,7 @@
         }
     },
     "rs:journal:6755": {
+        "tradable": false,
         "cache": {
             "name": "Journal",
             "members": true,
@@ -7129,6 +7220,7 @@
         }
     },
     "rs:letter:6756": {
+        "tradable": false,
         "cache": {
             "name": "Letter",
             "members": true,
@@ -7149,6 +7241,7 @@
         }
     },
     "rs:letter:6757": {
+        "tradable": false,
         "cache": {
             "name": "Letter",
             "members": true,
@@ -7169,6 +7262,7 @@
         }
     },
     "rs:scroll:6758": {
+        "tradable": false,
         "cache": {
             "name": "Scroll",
             "members": true,
@@ -7196,6 +7290,7 @@
         }
     },
     "rs:chest": {
+        "tradable": false,
         "cache": {
             "name": "Chest",
             "members": true,
@@ -7492,6 +7587,7 @@
         "___animations": "not yet watched"
     },
     "rs:cat_antipoison": {
+        "tradable": false,
         "cache": {
             "name": "Cat antipoison",
             "members": true,
@@ -7518,6 +7614,7 @@
         }
     },
     "rs:book:6767": {
+        "tradable": false,
         "cache": {
             "name": "Book",
             "members": true,
@@ -7549,6 +7646,7 @@
         }
     },
     "rs:poisoned_cheese": {
+        "tradable": false,
         "cache": {
             "name": "Poisoned cheese",
             "members": true,
@@ -7574,6 +7672,7 @@
         }
     },
     "rs:music_scroll": {
+        "tradable": false,
         "cache": {
             "name": "Music scroll",
             "members": true,
@@ -7595,6 +7694,7 @@
         }
     },
     "rs:directions": {
+        "tradable": false,
         "cache": {
             "name": "Directions",
             "members": true,
@@ -7616,6 +7716,7 @@
         }
     },
     "rs:pot_of_weeds": {
+        "tradable": false,
         "cache": {
             "name": "Pot of weeds",
             "members": true,
@@ -7630,6 +7731,7 @@
         }
     },
     "rs:smouldering_pot": {
+        "tradable": false,
         "cache": {
             "name": "Smouldering pot",
             "members": true,
@@ -7945,6 +8047,7 @@
         "___animations": "not yet watched"
     },
     "rs:menaphite_thug": {
+        "tradable": false,
         "cache": {
             "name": "Menaphite thug",
             "model": {
@@ -7972,6 +8075,7 @@
         }
     },
     "rs:bandit:6781": {
+        "tradable": false,
         "cache": {
             "name": "Bandit",
             "model": {
@@ -7995,6 +8099,7 @@
         }
     },
     "rs:bandit:6782": {
+        "tradable": false,
         "cache": {
             "name": "Bandit",
             "model": {
@@ -8030,6 +8135,7 @@
         }
     },
     "rs:whoopsie:6784": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -8055,6 +8161,7 @@
         }
     },
     "rs:statuette:6785": {
+        "tradable": false,
         "cache": {
             "name": "Statuette",
             "members": true,
@@ -8221,6 +8328,7 @@
         }
     },
     "rs:torn_robe": {
+        "tradable": false,
         "cache": {
             "name": "Torn robe",
             "members": true,
@@ -8272,6 +8380,7 @@
         }
     },
     "rs:torn_robe:6789": {
+        "tradable": false,
         "cache": {
             "name": "Torn robe",
             "members": true,
@@ -8392,6 +8501,7 @@
         }
     },
     "rs:sole": {
+        "tradable": false,
         "cache": {
             "name": "Sole",
             "members": true,
@@ -8405,6 +8515,7 @@
         }
     },
     "rs:ancestral_key": {
+        "tradable": false,
         "cache": {
             "name": "Ancestral key",
             "members": true,
@@ -8433,6 +8544,7 @@
         }
     },
     "rs:ballad": {
+        "tradable": false,
         "cache": {
             "name": "Ballad",
             "members": true,
@@ -8454,6 +8566,14 @@
         }
     },
     "rs:choc_ice": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 7
+                }
+            }
+        },
         "cache": {
             "name": "Choc-ice",
             "value": 30,
@@ -8477,6 +8597,7 @@
         }
     },
     "rs:lamp:6796": {
+        "tradable": false,
         "cache": {
             "name": "Lamp",
             "members": true,
@@ -8501,6 +8622,7 @@
         }
     },
     "rs:watering_can:6797": {
+        "tradable": false,
         "cache": {
             "name": "Watering can",
             "model": {
@@ -8514,6 +8636,7 @@
         }
     },
     "rs:champion_scroll": {
+        "tradable": false,
         "cache": {
             "name": "Champion scroll",
             "members": true,
@@ -8564,6 +8687,7 @@
         }
     },
     "rs:champion_scroll:6799": {
+        "tradable": false,
         "cache": {
             "name": "Champion scroll",
             "members": true,
@@ -8614,6 +8738,7 @@
         }
     },
     "rs:champion_scroll:6800": {
+        "tradable": false,
         "cache": {
             "name": "Champion scroll",
             "members": true,
@@ -8664,6 +8789,7 @@
         }
     },
     "rs:champion_scroll:6801": {
+        "tradable": false,
         "cache": {
             "name": "Champion scroll",
             "members": true,
@@ -8714,6 +8840,7 @@
         }
     },
     "rs:champion_scroll:6802": {
+        "tradable": false,
         "cache": {
             "name": "Champion scroll",
             "members": true,
@@ -8764,6 +8891,7 @@
         }
     },
     "rs:champion_scroll:6803": {
+        "tradable": false,
         "cache": {
             "name": "Champion scroll",
             "members": true,
@@ -8814,6 +8942,7 @@
         }
     },
     "rs:champion_scroll:6804": {
+        "tradable": false,
         "cache": {
             "name": "Champion scroll",
             "members": true,
@@ -8864,6 +8993,7 @@
         }
     },
     "rs:champion_scroll:6805": {
+        "tradable": false,
         "cache": {
             "name": "Champion scroll",
             "members": true,
@@ -8914,6 +9044,7 @@
         }
     },
     "rs:champion_scroll:6806": {
+        "tradable": false,
         "cache": {
             "name": "Champion scroll",
             "members": true,
@@ -8964,6 +9095,7 @@
         }
     },
     "rs:champion_scroll:6807": {
+        "tradable": false,
         "cache": {
             "name": "Champion scroll",
             "members": true,
@@ -9014,6 +9146,7 @@
         }
     },
     "rs:champion_scroll:6808": {
+        "tradable": false,
         "cache": {
             "name": "Champion scroll",
             "members": true,
@@ -9113,6 +9246,7 @@
         }
     },
     "rs:bonemeal:6810": {
+        "tradable": false,
         "cache": {
             "name": "Bonemeal",
             "members": true,
@@ -9140,6 +9274,7 @@
         }
     },
     "rs:skeletal_wyvern": {
+        "tradable": false,
         "cache": {
             "name": "Skeletal wyvern",
             "model": {
@@ -9188,6 +9323,7 @@
         }
     },
     "rs:slender_blade": {
+        "tradable": false,
         "cache": {
             "name": "Slender blade",
             "members": true,
@@ -9229,6 +9365,7 @@
         }
     },
     "rs:bow_sword": {
+        "tradable": false,
         "cache": {
             "name": "Bow-sword",
             "members": true,
@@ -9269,6 +9406,7 @@
         }
     },
     "rs:large_pouch:6819": {
+        "tradable": false,
         "cache": {
             "name": "Large pouch",
             "members": true,
@@ -9310,6 +9448,7 @@
         }
     },
     "rs:relic": {
+        "tradable": false,
         "cache": {
             "name": "Relic",
             "members": true,
@@ -9331,6 +9470,7 @@
         }
     },
     "rs:orb": {
+        "tradable": false,
         "cache": {
             "name": "Orb",
             "members": true,
@@ -9369,6 +9509,7 @@
         }
     },
     "rs:star_bauble": {
+        "tradable": false,
         "cache": {
             "name": "Star bauble",
             "model": {
@@ -9382,6 +9523,7 @@
         }
     },
     "rs:star_bauble:6823": {
+        "tradable": false,
         "cache": {
             "name": "Star bauble",
             "model": {
@@ -9395,6 +9537,7 @@
         }
     },
     "rs:star_bauble:6824": {
+        "tradable": false,
         "cache": {
             "name": "Star bauble",
             "model": {
@@ -9414,6 +9557,7 @@
         }
     },
     "rs:star_bauble:6825": {
+        "tradable": false,
         "cache": {
             "name": "Star bauble",
             "model": {
@@ -9433,6 +9577,7 @@
         }
     },
     "rs:star_bauble:6826": {
+        "tradable": false,
         "cache": {
             "name": "Star bauble",
             "model": {
@@ -9452,6 +9597,7 @@
         }
     },
     "rs:star_bauble:6827": {
+        "tradable": false,
         "cache": {
             "name": "Star bauble",
             "model": {
@@ -9471,6 +9617,7 @@
         }
     },
     "rs:box_bauble": {
+        "tradable": false,
         "cache": {
             "name": "Box bauble",
             "model": {
@@ -9484,6 +9631,7 @@
         }
     },
     "rs:box_bauble:6829": {
+        "tradable": false,
         "cache": {
             "name": "Box bauble",
             "model": {
@@ -9497,6 +9645,7 @@
         }
     },
     "rs:box_bauble:6830": {
+        "tradable": false,
         "cache": {
             "name": "Box bauble",
             "model": {
@@ -9516,6 +9665,7 @@
         }
     },
     "rs:box_bauble:6831": {
+        "tradable": false,
         "cache": {
             "name": "Box bauble",
             "model": {
@@ -9535,6 +9685,7 @@
         }
     },
     "rs:box_bauble:6832": {
+        "tradable": false,
         "cache": {
             "name": "Box bauble",
             "model": {
@@ -9554,6 +9705,7 @@
         }
     },
     "rs:box_bauble:6833": {
+        "tradable": false,
         "cache": {
             "name": "Box bauble",
             "model": {
@@ -9573,6 +9725,7 @@
         }
     },
     "rs:diamond_bauble": {
+        "tradable": false,
         "cache": {
             "name": "Diamond bauble",
             "model": {
@@ -9586,6 +9739,7 @@
         }
     },
     "rs:diamond_bauble:6835": {
+        "tradable": false,
         "cache": {
             "name": "Diamond bauble",
             "model": {
@@ -9599,6 +9753,7 @@
         }
     },
     "rs:diamond_bauble:6836": {
+        "tradable": false,
         "cache": {
             "name": "Diamond bauble",
             "model": {
@@ -9618,6 +9773,7 @@
         }
     },
     "rs:diamond_bauble:6837": {
+        "tradable": false,
         "cache": {
             "name": "Diamond bauble",
             "model": {
@@ -9637,6 +9793,7 @@
         }
     },
     "rs:diamond_bauble:6838": {
+        "tradable": false,
         "cache": {
             "name": "Diamond bauble",
             "model": {
@@ -9656,6 +9813,7 @@
         }
     },
     "rs:diamond_bauble:6839": {
+        "tradable": false,
         "cache": {
             "name": "Diamond bauble",
             "model": {
@@ -9675,6 +9833,7 @@
         }
     },
     "rs:tree_bauble": {
+        "tradable": false,
         "cache": {
             "name": "Tree bauble",
             "model": {
@@ -9684,6 +9843,7 @@
         }
     },
     "rs:tree_bauble:6841": {
+        "tradable": false,
         "cache": {
             "name": "Tree bauble",
             "model": {
@@ -9693,6 +9853,7 @@
         }
     },
     "rs:tree_bauble:6842": {
+        "tradable": false,
         "cache": {
             "name": "Tree bauble",
             "model": {
@@ -9708,6 +9869,7 @@
         }
     },
     "rs:tree_bauble:6843": {
+        "tradable": false,
         "cache": {
             "name": "Tree bauble",
             "model": {
@@ -9723,6 +9885,7 @@
         }
     },
     "rs:tree_bauble:6844": {
+        "tradable": false,
         "cache": {
             "name": "Tree bauble",
             "model": {
@@ -9738,6 +9901,7 @@
         }
     },
     "rs:tree_bauble:6845": {
+        "tradable": false,
         "cache": {
             "name": "Tree bauble",
             "model": {
@@ -9753,6 +9917,7 @@
         }
     },
     "rs:bell_bauble": {
+        "tradable": false,
         "cache": {
             "name": "Bell bauble",
             "model": {
@@ -9765,6 +9930,7 @@
         }
     },
     "rs:bell_bauble:6847": {
+        "tradable": false,
         "cache": {
             "name": "Bell bauble",
             "model": {
@@ -9777,6 +9943,7 @@
         }
     },
     "rs:bell_bauble:6848": {
+        "tradable": false,
         "cache": {
             "name": "Bell bauble",
             "model": {
@@ -9795,6 +9962,7 @@
         }
     },
     "rs:bell_bauble:6849": {
+        "tradable": false,
         "cache": {
             "name": "Bell bauble",
             "model": {
@@ -9813,6 +9981,7 @@
         }
     },
     "rs:bell_bauble:6850": {
+        "tradable": false,
         "cache": {
             "name": "Bell bauble",
             "model": {
@@ -9831,6 +10000,7 @@
         }
     },
     "rs:bell_bauble:6851": {
+        "tradable": false,
         "cache": {
             "name": "Bell bauble",
             "model": {
@@ -9849,6 +10019,7 @@
         }
     },
     "rs:puppet_box": {
+        "tradable": false,
         "cache": {
             "name": "Puppet box",
             "inventory_options": [
@@ -9867,6 +10038,7 @@
         }
     },
     "rs:bauble_box": {
+        "tradable": false,
         "cache": {
             "name": "Bauble box",
             "inventory_options": [
@@ -9886,6 +10058,7 @@
         }
     },
     "rs:puppet_box:6854": {
+        "tradable": false,
         "cache": {
             "name": "Puppet box",
             "inventory_options": [
@@ -9904,6 +10077,7 @@
         }
     },
     "rs:bauble_box:6855": {
+        "tradable": false,
         "cache": {
             "name": "Bauble box",
             "inventory_options": [
@@ -10511,6 +10685,7 @@
         }
     },
     "rs:marionette_handle": {
+        "tradable": false,
         "cache": {
             "name": "Marionette handle",
             "value": 60000,
@@ -10546,6 +10721,7 @@
         }
     },
     "rs:blue_marionette": {
+        "tradable": false,
         "cache": {
             "name": "Blue marionette",
             "inventory_options": [
@@ -10579,6 +10755,7 @@
         }
     },
     "rs:green_marionette": {
+        "tradable": false,
         "cache": {
             "name": "Green marionette",
             "inventory_options": [
@@ -10612,6 +10789,7 @@
         }
     },
     "rs:red_marionette": {
+        "tradable": false,
         "cache": {
             "name": "Red marionette",
             "inventory_options": [
@@ -10645,6 +10823,7 @@
         }
     },
     "rs:blue_marionette:6868": {
+        "tradable": false,
         "cache": {
             "name": "Blue marionette",
             "model": {
@@ -10672,6 +10851,7 @@
         }
     },
     "rs:green_marionette:6869": {
+        "tradable": false,
         "cache": {
             "name": "Green marionette",
             "model": {
@@ -10699,6 +10879,7 @@
         }
     },
     "rs:red_marionette:6870": {
+        "tradable": false,
         "cache": {
             "name": "Red marionette",
             "model": {
@@ -10726,6 +10907,7 @@
         }
     },
     "rs:red_marionette:6871": {
+        "tradable": false,
         "cache": {
             "name": "Red marionette",
             "model": {
@@ -10753,6 +10935,7 @@
         }
     },
     "rs:red_marionette:6872": {
+        "tradable": false,
         "cache": {
             "name": "Red marionette",
             "model": {
@@ -10780,6 +10963,7 @@
         }
     },
     "rs:red_marionette:6873": {
+        "tradable": false,
         "cache": {
             "name": "Red marionette",
             "model": {
@@ -10807,6 +10991,7 @@
         }
     },
     "rs:red_marionette:6874": {
+        "tradable": false,
         "cache": {
             "name": "Red marionette",
             "model": {
@@ -10834,6 +11019,7 @@
         }
     },
     "rs:blue_marionette:6875": {
+        "tradable": false,
         "cache": {
             "name": "Blue marionette",
             "model": {
@@ -10861,6 +11047,7 @@
         }
     },
     "rs:blue_marionette:6876": {
+        "tradable": false,
         "cache": {
             "name": "Blue marionette",
             "model": {
@@ -10888,6 +11075,7 @@
         }
     },
     "rs:blue_marionette:6877": {
+        "tradable": false,
         "cache": {
             "name": "Blue marionette",
             "model": {
@@ -10915,6 +11103,7 @@
         }
     },
     "rs:blue_marionette:6878": {
+        "tradable": false,
         "cache": {
             "name": "Blue marionette",
             "model": {
@@ -10942,6 +11131,7 @@
         }
     },
     "rs:green_marionette:6879": {
+        "tradable": false,
         "cache": {
             "name": "Green marionette",
             "model": {
@@ -10969,6 +11159,7 @@
         }
     },
     "rs:green_marionette:6880": {
+        "tradable": false,
         "cache": {
             "name": "Green marionette",
             "model": {
@@ -10996,6 +11187,7 @@
         }
     },
     "rs:green_marionette:6881": {
+        "tradable": false,
         "cache": {
             "name": "Green marionette",
             "model": {
@@ -11023,6 +11215,7 @@
         }
     },
     "rs:green_marionette:6882": {
+        "tradable": false,
         "cache": {
             "name": "Green marionette",
             "model": {
@@ -11050,6 +11243,15 @@
         }
     },
     "rs:peach": {
+        "tradable": false,
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 8
+                }
+            }
+        },
         "cache": {
             "name": "Peach",
             "members": true,
@@ -11274,6 +11476,7 @@
         }
     },
     "rs:guardian_statue": {
+        "tradable": false,
         "cache": {
             "name": "Guardian statue",
             "members": true,
@@ -11399,6 +11602,7 @@
         }
     },
     "rs:leather_boots:6893": {
+        "tradable": false,
         "cache": {
             "name": "Leather boots",
             "value": 0,
@@ -11427,6 +11631,7 @@
         }
     },
     "rs:adamant_kiteshield:6894": {
+        "tradable": false,
         "cache": {
             "name": "Adamant kiteshield",
             "value": 0,
@@ -11459,6 +11664,7 @@
         }
     },
     "rs:adamant_med_helm:6895": {
+        "tradable": false,
         "cache": {
             "name": "Adamant med helm",
             "value": 0,
@@ -11487,6 +11693,7 @@
         }
     },
     "rs:emerald:6896": {
+        "tradable": false,
         "cache": {
             "name": "Emerald",
             "value": 0,
@@ -11521,6 +11728,7 @@
         }
     },
     "rs:rune_longsword:6897": {
+        "tradable": false,
         "cache": {
             "name": "Rune longsword",
             "value": 0,
@@ -11550,6 +11758,7 @@
         }
     },
     "rs:cylinder": {
+        "tradable": false,
         "cache": {
             "name": "Cylinder",
             "value": 0,
@@ -11569,6 +11778,7 @@
         }
     },
     "rs:cube": {
+        "tradable": false,
         "cache": {
             "name": "Cube",
             "value": 0,
@@ -11585,6 +11795,7 @@
         }
     },
     "rs:icosahedron": {
+        "tradable": false,
         "cache": {
             "name": "Icosahedron",
             "value": 0,
@@ -11600,6 +11811,7 @@
         }
     },
     "rs:pentamid": {
+        "tradable": false,
         "cache": {
             "name": "Pentamid",
             "value": 0,
@@ -11618,6 +11830,7 @@
         }
     },
     "rs:orb:6902": {
+        "tradable": false,
         "cache": {
             "name": "Orb",
             "members": true,
@@ -11632,6 +11845,7 @@
         }
     },
     "rs:dragonstone:6903": {
+        "tradable": false,
         "cache": {
             "name": "Dragonstone",
             "value": 0,
@@ -11666,6 +11880,7 @@
         }
     },
     "rs:animals_bones": {
+        "tradable": false,
         "cache": {
             "name": "Animals' bones",
             "members": true,
@@ -11679,6 +11894,7 @@
         }
     },
     "rs:animals_bones:6905": {
+        "tradable": false,
         "cache": {
             "name": "Animals' bones",
             "members": true,
@@ -11692,6 +11908,7 @@
         }
     },
     "rs:animals_bones:6906": {
+        "tradable": false,
         "cache": {
             "name": "Animals' bones",
             "members": true,
@@ -11705,6 +11922,7 @@
         }
     },
     "rs:animals_bones:6907": {
+        "tradable": false,
         "cache": {
             "name": "Animals' bones",
             "members": true,
@@ -11845,7 +12063,7 @@
             },
             "noted": true
         },
-        "examine": "An apprentice level wand.",
+        "examine": "A apprentice level wand.",
         "tradable": true,
         "weight": 0.255,
         "equippable": true,
@@ -12483,6 +12701,7 @@
         }
     },
     "rs:bones_to_peaches": {
+        "tradable": false,
         "cache": {
             "name": "Bones to peaches",
             "members": true,
@@ -12639,6 +12858,7 @@
         }
     },
     "rs:sandy_hand": {
+        "tradable": false,
         "cache": {
             "name": "Sandy hand",
             "members": true,
@@ -12660,6 +12880,7 @@
         }
     },
     "rs:beer_soaked_hand": {
+        "tradable": false,
         "cache": {
             "name": "Beer soaked hand",
             "members": true,
@@ -12687,6 +12908,7 @@
         }
     },
     "rs:bert_s_rota": {
+        "tradable": false,
         "cache": {
             "name": "Bert's rota",
             "members": true,
@@ -12708,6 +12930,7 @@
         }
     },
     "rs:sandy_s_rota": {
+        "tradable": false,
         "cache": {
             "name": "Sandy's rota",
             "members": true,
@@ -12729,6 +12952,7 @@
         }
     },
     "rs:a_magic_scroll:6949": {
+        "tradable": false,
         "cache": {
             "name": "A magic scroll",
             "members": true,
@@ -12749,6 +12973,7 @@
         }
     },
     "rs:magical_orb": {
+        "tradable": false,
         "cache": {
             "name": "Magical orb",
             "members": true,
@@ -12773,6 +12998,7 @@
         }
     },
     "rs:magical_orb_a": {
+        "tradable": false,
         "cache": {
             "name": "Magical orb (a)",
             "members": true,
@@ -12797,6 +13023,7 @@
         }
     },
     "rs:truth_serum": {
+        "tradable": false,
         "cache": {
             "name": "Truth serum",
             "members": true,
@@ -12823,6 +13050,7 @@
         }
     },
     "rs:bottled_water": {
+        "tradable": false,
         "cache": {
             "name": "Bottled water",
             "members": true,
@@ -12849,6 +13077,7 @@
         }
     },
     "rs:redberry_juice": {
+        "tradable": false,
         "cache": {
             "name": "Redberry juice",
             "members": true,
@@ -12869,6 +13098,7 @@
         }
     },
     "rs:pink_dye": {
+        "tradable": false,
         "cache": {
             "name": "Pink dye",
             "members": true,
@@ -12895,6 +13125,7 @@
         }
     },
     "rs:rose_tinted_lens": {
+        "tradable": false,
         "cache": {
             "name": "Rose tinted lens",
             "members": true,
@@ -12922,6 +13153,7 @@
         }
     },
     "rs:wizard_s_head": {
+        "tradable": false,
         "cache": {
             "name": "Wizard's head",
             "members": true,
@@ -12943,6 +13175,7 @@
         }
     },
     "rs:sand": {
+        "tradable": false,
         "cache": {
             "name": "Sand",
             "members": true,
@@ -13030,6 +13263,15 @@
         }
     },
     "rs:baguette": {
+        "tradable": false,
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 6
+                }
+            }
+        },
         "cache": {
             "name": "Baguette",
             "value": 25,
@@ -13051,6 +13293,15 @@
         }
     },
     "rs:triangle_sandwich": {
+        "tradable": true,
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 6
+                }
+            }
+        },
         "cache": {
             "name": "Triangle sandwich",
             "value": 25,
@@ -13073,6 +13324,15 @@
         }
     },
     "rs:roll": {
+        "tradable": false,
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 6
+                }
+            }
+        },
         "cache": {
             "name": "Roll",
             "value": 25,
@@ -13092,6 +13352,7 @@
         }
     },
     "rs:coins:6964": {
+        "tradable": false,
         "cache": {
             "name": "Coins",
             "value": 6,
@@ -13106,6 +13367,15 @@
         }
     },
     "rs:square_sandwich": {
+        "tradable": false,
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 6
+                }
+            }
+        },
         "cache": {
             "name": "Square sandwich",
             "value": 25,
@@ -13126,6 +13396,7 @@
         }
     },
     "rs:prison_key:6966": {
+        "tradable": false,
         "cache": {
             "name": "Prison key",
             "inventory_options": [
@@ -13152,6 +13423,7 @@
         }
     },
     "rs:dragon_med_helm:6967": {
+        "tradable": false,
         "cache": {
             "name": "Dragon med helm",
             "value": 6,
@@ -13179,6 +13451,7 @@
         }
     },
     "rs:abyssal_whip:6968": {
+        "tradable": false,
         "cache": {
             "name": "Abyssal whip",
             "value": 6,
@@ -13199,6 +13472,7 @@
         }
     },
     "rs:shark:6969": {
+        "tradable": false,
         "cache": {
             "name": "Shark",
             "value": 6,
@@ -13287,6 +13561,7 @@
         }
     },
     "rs:sandstone_20kg": {
+        "tradable": false,
         "cache": {
             "name": "Sandstone (20kg)",
             "members": true,
@@ -13308,6 +13583,7 @@
         }
     },
     "rs:sandstone_32kg": {
+        "tradable": false,
         "cache": {
             "name": "Sandstone (32kg)",
             "members": true,
@@ -13329,6 +13605,7 @@
         }
     },
     "rs:sandstone_body": {
+        "tradable": false,
         "cache": {
             "name": "Sandstone body",
             "members": true,
@@ -13350,6 +13627,7 @@
         }
     },
     "rs:sandstone_base": {
+        "tradable": false,
         "cache": {
             "name": "Sandstone base",
             "members": true,
@@ -13369,6 +13647,7 @@
         }
     },
     "rs:stone_head": {
+        "tradable": false,
         "cache": {
             "name": "Stone head",
             "members": true,
@@ -13391,6 +13670,7 @@
         }
     },
     "rs:stone_head:6990": {
+        "tradable": false,
         "cache": {
             "name": "Stone head",
             "members": true,
@@ -13413,6 +13693,7 @@
         }
     },
     "rs:stone_head:6991": {
+        "tradable": false,
         "cache": {
             "name": "Stone head",
             "members": true,
@@ -13434,6 +13715,7 @@
         }
     },
     "rs:stone_head:6992": {
+        "tradable": false,
         "cache": {
             "name": "Stone head",
             "members": true,
@@ -13455,6 +13737,7 @@
         }
     },
     "rs:z_sigil": {
+        "tradable": false,
         "cache": {
             "name": "Z sigil",
             "members": true,
@@ -13476,6 +13759,7 @@
         }
     },
     "rs:m_sigil": {
+        "tradable": false,
         "cache": {
             "name": "M sigil",
             "members": true,
@@ -13497,6 +13781,7 @@
         }
     },
     "rs:r_sigil": {
+        "tradable": false,
         "cache": {
             "name": "R sigil",
             "members": true,
@@ -13518,6 +13803,7 @@
         }
     },
     "rs:k_sigil": {
+        "tradable": false,
         "cache": {
             "name": "K sigil",
             "members": true,
@@ -13539,6 +13825,7 @@
         }
     },
     "rs:stone_left_arm": {
+        "tradable": false,
         "cache": {
             "name": "Stone left arm",
             "members": true,
@@ -13560,6 +13847,7 @@
         }
     },
     "rs:stone_right_arm": {
+        "tradable": false,
         "cache": {
             "name": "Stone right arm",
             "members": true,
@@ -13580,6 +13868,7 @@
         }
     },
     "rs:stone_left_leg": {
+        "tradable": false,
         "cache": {
             "name": "Stone left leg",
             "members": true,

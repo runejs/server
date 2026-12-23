@@ -1,24 +1,15 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { type GoTo, type Parts, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
-import {
-    COINS,
-    CRATE_PAY,
-    CRATE_SIZE,
-    CrateRum,
-    Employer,
-    type HuntState,
-    employ,
-    giveOrDrop,
-    stateOf,
-    updateState,
-    worksFor,
-} from './stages';
+import { COINS, CRATE_PAY, CRATE_SIZE, CrateRum, Employer, type HuntState, employ, stateOf, updateState, worksFor } from './stages';
 
 /**
- * Luthas, who runs the banana plantation on Karamja: 2004scape's luthas.rs2 (its members' clue scroll left out). He
+ * Luthas, who runs the banana plantation on Karamja: 2004scape's luthas.rs2 (its members' clue scroll left out), with
+ * the line the quest's rework of May 2006 gave him. He
  * gives the job of filling his export crate, and pays 30 coins for it full; the crate, and any rum hidden in it,
  * goes off to Wydin's store.
  */
@@ -43,6 +34,11 @@ const parts = (player: Player): Parts<Label> => ({
     employment: (): DialogueTree => [
         player => [Mood.quiz, EMPLOYMENT],
         luthas => [Mood.happy, `Yes, I can sort something out. There's a crate ready to be loaded onto the ship.`],
+        // UNVERIFIED (CQ-31): in a video of 15 May 2007 (SInMQzx1K1I, 1:43) and OSRS, not in 2004scape. See redbeard-frank.ts.
+        luthas => [
+            Mood.neutral,
+            `You wouldn't believe the demand for bananas from Wydin's shop over in Port Sarim. I think this is the third crate I've shipped him this month..`,
+        ],
         luthas => [Mood.happy, `If you could fill it up with bananas, I'll pay you 30 gold.`],
         execute(() => employ(player, Employer.plantation)),
     ],
@@ -109,7 +105,7 @@ export const talkToLuthas: npcInteractionActionHandler = async ({ player, npc })
         }
         player.interfaceState.closeAllSlots();
         player.sendMessage('Luthas hands you 30 coins.');
-        giveOrDrop(player, COINS, CRATE_PAY);
+        giveOrDrop(player, { itemId: gameId(COINS), amount: CRATE_PAY });
         updateState(player, paidFor(stateOf(player)));
         try {
             await player.delayManager.scriptDelay(AFTER_PAYMENT);

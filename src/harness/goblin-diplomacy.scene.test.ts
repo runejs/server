@@ -80,6 +80,10 @@ describe('Goblin Diplomacy', () => {
         const said = [await talkThrough(player, time, choices, 200)];
         for (let round = 0; round < 200 && server().lock.has('cutscene'); round++) {
             said.push(await talkThrough(player, time, [], 4));
+            // Over meanwhile: what is in view now is the village again, with its own Grubfoot
+            if (!server().lock.has('cutscene')) {
+                break;
+            }
             for (const seen of (await player.look(12)).entities.filter(each => each.type === 'npc')) {
                 staged.set(`npc:${seen.name}`, [...(staged.get(`npc:${seen.name}`) ?? []), { x: seen.at.x, y: seen.at.y }]);
             }
@@ -147,23 +151,47 @@ describe('Goblin Diplomacy', () => {
         await scene.destroy();
     });
 
-    it('starts with the generals, who want armour in a new colour', async () => {
+    /** One of their five quarrels asks the player something first. */
+    const NOT_FAT = "No, he doesn't look fat.";
+
+    it('argues with the generals over the goblin new century and a colour, and may still say no', async () => {
         expect((await journal()).text).toContain('I can start this quest by speaking to Generals Wartface and Bentnoze');
-        const said = await talkTo('General Wartface', ['Do you want me to pick an armour colour for you?']);
-        expect(said).toContain('That would mean me wrong... but at least Bentnoze not right!');
-        expect(said).toContain('Orange armour might be good.');
-        expect(said).toContain('Yes bring us orange armour.');
+        const said = await talkTo('General Wartface', [
+            NOT_FAT,
+            'Why are you arguing about the colour of your armour?',
+            'What is the goblin new century?',
+            'Do you want me to pick an armour colour for you?',
+            'You should wear red.',
+            'You should wear green.',
+            'What about a different colour?',
+            "Actually, I think I'll leave you to it.",
+        ]);
+        expect(said).toContain('Thorobshuun tribe colour is red!');
+        expect(said).toContain('Me bet Big High War God would pick red armour.');
+        expect(said).toContain('Go away human. You not helping.');
+        expect(said).toContain('That prove you a filthy human-lover!');
+        expect(said).toContain('Human! You bring us armour in new colour!');
+        expect(stage()).toBe(0);
+    }, 180_000);
+
+    it('starts when the player takes it on, and hears where the armour and the dye come from', async () => {
+        const said = await talkTo('General Bentnoze', [
+            NOT_FAT,
+            'Do you want me to pick an armour colour for you?',
+            'What about a different colour?',
+            'I can do that.',
+            'But where do I get goblin armour?',
+        ]);
+        expect(said).toContain('That would mean me wrong... but at least Wartface not right!');
+        expect(said).toContain('Yep, bring us orange armour.');
+        expect(said).toContain('...and then you dye it orange!');
+        expect(said).toContain("It in crates somewhere. Can't remember which crates now.");
+        // The talk is over with that answer; the dye takes another
+        const again = await talkTo('General Bentnoze', [NOT_FAT, 'Where am I meant to get orange armour?', 'But where do I get dye?']);
+        expect(again).toContain('Say he steal it from old witch in Draynor Village.');
+        expect(again).toContain('Maybe you can get more dye from her?');
         expect(stage()).toBe(3);
         expect(await varbit(2378)).toBe(3);
-    }, 120_000);
-
-    it('hears where the armour and the dye come from', async () => {
-        let said = await talkTo('General Bentnoze', ['Where am I meant to get orange armour?', 'But where do I get goblin armour?']);
-        expect(said).toContain('...And then you dye it orange!');
-        expect(said).toContain("It in crates somewhere. Can't remember which crates now.");
-        said = await talkTo('General Wartface', ['Where am I meant to get orange armour?', 'But where do I get dye?']);
-        expect(said).toContain('Say he steal it from old witch in Draynor Village.');
-        expect(said).toContain('Maybe you can get more dye from her?');
     }, 180_000);
 
     it('meets Grubfoot, still in brown, who cannot please both generals', async () => {
@@ -173,17 +201,17 @@ describe('Goblin Diplomacy', () => {
     }, 120_000);
 
     it('finds a goblin mail in the crate behind the generals’ hut, once', async () => {
-        expect(await searchCrate({ x: 2959, y: 3514 })).toContain('You find some goblin armour.');
+        expect(await searchCrate({ x: 2959, y: 3514 })).toContain('You find some goblin mail in the crate.');
         expect(held('rs:goblin_mail')).toBe(1);
         await player.click((await object('Crate', { x: 2959, y: 3514 })).ref, 'Search');
-        expect(await messagesOver(8)).toContain('You search the crate but find nothing.');
+        expect(await talkThrough(player, time, [], 30)).toContain('You search the crate, but but find nothing of interest.');
         expect(held('rs:goblin_mail')).toBe(1);
         expect(await varbit(2379)).toBe(1);
     }, 120_000);
 
     it('finds another in the western hut', async () => {
         await goTo(BY_THE_WESTERN_HUT);
-        expect(await searchCrate({ x: 2951, y: 3508 })).toContain('You find some goblin armour.');
+        expect(await searchCrate({ x: 2951, y: 3508 })).toContain('You find some goblin mail in the crate.');
         expect(held('rs:goblin_mail')).toBe(2);
     }, 120_000);
 
@@ -192,7 +220,7 @@ describe('Goblin Diplomacy', () => {
         await player.click((await object('Ladder', { x: 2954, y: 3497 })).ref, 'Climb-up');
         await time.advance(4);
         expect(server().position.level).toBe(2);
-        expect(await searchCrate({ x: 2955, y: 3498 })).toContain('You find some goblin armour.');
+        expect(await searchCrate({ x: 2955, y: 3498 })).toContain('You find some goblin mail in the crate.');
         expect(held('rs:goblin_mail')).toBe(3);
         await player.click((await object('Ladder', { x: 2954, y: 3497 })).ref, 'Climb-down');
         await time.advance(4);
@@ -217,30 +245,36 @@ describe('Goblin Diplomacy', () => {
 
     it('has Aggie make red and yellow dye from a talk, and blue from woad leaves handed to her', async () => {
         await goTo(BY_AGGIE);
+        // Round her menu and back to it: where the leaves grow, then another colour
         let said = await talkTo('Aggie', [
             'Can you make dyes for me please?',
+            'What do you need to make blue dye?',
+            'Where do I get woad leaves?',
+            'What other colours can you make?',
             'What do you need to make red dye?',
             'Okay, make me some red dye please.',
         ]);
+        expect(said).toContain('My other customers tell me the chief gardener in Falador grows them.');
+        expect(said).toContain('Red, yellow and blue. Which one would you like?');
         expect(said).toContain('3 lots of redberries and 5 coins to you.');
-        expect(said).toContain('takes a red bottle from nowhere');
+        expect(said).toContain('Aggie produces a red bottle and hands it to you.');
         said = await talkTo('Aggie', [
             'What could you make for me?',
             'What do you need to make yellow dye?',
             'Okay, make me some yellow dye please.',
         ]);
         expect(said).toContain('I can make red, yellow and blue dyes. Would you like some?');
-        expect(said).toContain('takes a yellow bottle from nowhere');
+        expect(said).toContain('Aggie produces a yellow bottle and hands it to you.');
         said = await useOnNpc('rs:woad_leaf', 'Aggie');
-        expect(said).toContain('takes a blue bottle from nowhere');
+        expect(said).toContain('Aggie produces a blue bottle and hands it to you.');
         expect([held('rs:red_dye'), held('rs:yellow_dye'), held('rs:blue_dye')]).toEqual([1, 1, 1]);
         expect([held('rs:redberries'), held('rs:onion'), held('rs:woad_leaf'), held('rs:coins')]).toEqual([0, 0, 0, 15]);
     }, 180_000);
 
     it('mixes orange dye and dyes two of the goblin mails', async () => {
         expect(await useOnItem('rs:red_dye', 'rs:yellow_dye')).toContain('You mix the two dyes and make an orange one.');
-        expect(await useOnItem('rs:orange_dye', 'rs:goblin_mail')).toContain('You dye the goblin mail orange.');
-        expect(await useOnItem('rs:blue_dye', 'rs:goblin_mail')).toContain('You dye the goblin mail blue.');
+        expect(await useOnItem('rs:orange_dye', 'rs:goblin_mail')).toContain('You dye the goblin armour orange.');
+        expect(await useOnItem('rs:blue_dye', 'rs:goblin_mail')).toContain('You dye the goblin armour blue.');
         expect([held('rs:goblin_mail'), held('rs:orange_goblin_mail'), held('rs:blue_goblin_mail')]).toEqual([1, 1, 1]);
         expect([held('rs:red_dye'), held('rs:yellow_dye'), held('rs:orange_dye'), held('rs:blue_dye')]).toEqual([0, 0, 0, 0]);
         await player.click(`item:${server().inventory.findIndex(id('rs:goblin_mail'))}`, 'Wear');
@@ -250,7 +284,7 @@ describe('Goblin Diplomacy', () => {
 
     it('has Grubfoot try on the orange armour, which the generals do not like', async () => {
         await goTo(BY_THE_GENERALS);
-        const said = await talkTo('General Bentnoze', ['I have some orange armour here.']);
+        const said = await talkTo('General Bentnoze', [NOT_FAT, 'I have some orange armour here.']);
         expect(said).toContain('Grubfoot!');
         expect(said).toContain('Grubfoot goes into the changing room...');
         expect(said).toContain('...And emerges wearing orange armour.');
@@ -258,7 +292,9 @@ describe('Goblin Diplomacy', () => {
         expect(server().lock.has('cutscene')).toBe(false);
         expect(stage()).toBe(4);
         expect(held('rs:orange_goblin_mail')).toBe(0);
-        // The cutscene's Grubfoot came out to stand before Wartface; the world's now wears orange
+        // He is judged from beside the curtain, in full view, not from before Wartface; the world's now wears orange
+        const places = (staged.get('npc:Grubfoot') ?? []).map(({ x, y }) => `${x},${y}`);
+        expect(places[places.length - 1]).toBe('2954,3511');
         expect(seenAt('npc:Grubfoot', { x: 2957, y: 3511 })).toBe(true);
         expect(await varbit(2378)).toBe(4);
         expect(await talkTo('Grubfoot')).toContain('Me not like this orange armour. Make me look like that thing.');
@@ -276,7 +312,7 @@ describe('Goblin Diplomacy', () => {
 
     it('settles the argument with the plain brown armour, and completes the quest', async () => {
         const craftingBefore = server().skills.crafting.exp;
-        const said = await talkTo('General Wartface', ['I have some brown armour here.']);
+        const said = await talkTo('General Wartface', [NOT_FAT, 'I have some brown armour here.']);
         expect(said).toContain('...And emerges wearing brown armour.');
         expect(said).toContain('It a deal then. Brown armour it is.');
         expect(said).toContain('Thank you for sorting out our argument. Take this gold bar as reward!');
@@ -299,6 +335,12 @@ describe('Goblin Diplomacy', () => {
         expect(((await player.interfaces()).widgets.screen ?? []).find(widget => widget.ref === last!.ref)!.visible).toBe(true);
         server().interfaceState.closeAllSlots();
         await time.advance(1);
-        expect(await talkTo('General Bentnoze')).toContain('Yep, we bored now.');
+        // One of their five talks for after, and one of Grubfoot's
+        expect(await talkTo('General Bentnoze')).toMatch(
+            /Shut up goblins!|Thanks human\.|we sort this one out ourselves!|Beetle pie give you wind!|Yep, we bored now\./,
+        );
+        expect(await talkTo('Grubfoot')).toMatch(
+            /left out of both groups|whenever I talk|never satisfied!|not even say anything!|weren't so small/,
+        );
     }, 240_000);
 });

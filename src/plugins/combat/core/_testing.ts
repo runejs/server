@@ -3,7 +3,7 @@ import type { InteractionRequest } from '@engine/world/actor/interaction';
 import { PlayerLock } from '@engine/world/actor/player/lock';
 import { Skills } from '@engine/world/actor/skills';
 import { UpdateFlags } from '@engine/world/actor/update-flags';
-import { createActorHarness, flushPromises } from '@engine/world/actor/utils/_testing';
+import { createActorHarness, flushPromises, playTick } from '@engine/world/actor/utils/_testing';
 import { Position } from '@engine/world/position';
 
 /**
@@ -30,6 +30,7 @@ export function createCombatActor(type: ActorType = 'player', key = 'rs:goblin')
             interaction.request = request;
         }),
         playAnimation: jest.fn(),
+        playSound: jest.fn(),
         kill: jest.fn(),
         sendMessage: jest.fn(),
         teleport: jest.fn(),
@@ -52,6 +53,7 @@ export function createCombatActor(type: ActorType = 'player', key = 'rs:goblin')
         interaction: typeof interaction;
         interact: jest.Mock;
         playAnimation: jest.Mock;
+        playSound: jest.Mock;
         kill: jest.Mock;
         sendMessage: jest.Mock;
         teleport: jest.Mock;
@@ -62,19 +64,21 @@ export function createCombatActor(type: ActorType = 'player', key = 'rs:goblin')
     Object.assign(actor, { skills: new Skills(actor) });
 
     /**
-     * One tick: delays, then the queue, then the interaction handler if there is one.
+     * One tick, played on the turn clock (`playTick`): delays, then the queue, then the interaction handler if
+     * there is one.
      */
     const advance = async (ticks = 1): Promise<void> => {
         for (let i = 0; i < ticks; i++) {
-            harness.tick();
-            await flushPromises();
-            const outcome = interaction.active ? interaction.request?.run() : undefined;
-            if (outcome instanceof Promise) {
-                await outcome;
-            } else if (outcome === false) {
-                interaction.active = false;
-            }
-            await flushPromises();
+            await playTick(async () => {
+                harness.tick();
+                await flushPromises();
+                const outcome = interaction.active ? interaction.request?.run() : undefined;
+                if (outcome instanceof Promise) {
+                    await outcome;
+                } else if (outcome === false) {
+                    interaction.active = false;
+                }
+            });
         }
     };
 

@@ -8,16 +8,18 @@ import { queueHit, showBlock } from '../core/hits';
 import { npcDetailsOf } from '../core/npc-details';
 import { withinMeleeReach } from '../core/reach';
 import { playerMeleeRoll, resolveMelee } from '../core/rolls';
-import { registerSpecialAttack } from '../core/specials';
+import { type SpecialShow, registerSpecialAttack, showSpecial } from '../core/specials';
 
 /**
  * Powerstab: for 60% of the bar, a spin that strikes the target and, in a multi-way area, up to thirteen more
  * creatures within reach, each with an ordinary roll. The dragon 2h sword came on 20 February 2006.
  */
-const ANIMATION = 3157;
-const GRAPHIC = 559;
+/**
+ * UNVERIFIED (CB-32): its sound, `dragon_axe_thunder` to Jagex, which is 2009scape's choice; no recording has the special and Lost City
+ * has none of it. A film of it with sound, or a recording, would settle it.
+ */
+const SHOW: SpecialShow = { animation: 3157, graphic: 559, height: 0, sound: 2530 };
 const MAX_TARGETS = 14;
-const NPC_BLOCK_DELAY = 20;
 
 const bystanders = (attacker: Player, target: Actor): Actor[] => {
     if (!inMultiwayArea(attacker.position)) {
@@ -30,11 +32,10 @@ const bystanders = (attacker: Player, target: Actor): Actor[] => {
 };
 
 const powerstab = async (attacker: Player, target: Actor): Promise<void> => {
-    attacker.playAnimation(ANIMATION);
-    attacker.playGraphics({ id: GRAPHIC, delay: 0, height: 0 });
+    showSpecial(attacker, target, SHOW);
     for (const struck of [target, ...bystanders(attacker, target)]) {
         queueHit(struck, await resolveMelee(attacker, struck, playerMeleeRoll(attacker)));
-        showBlock(struck, NPC_BLOCK_DELAY);
+        showBlock(struck);
     }
 };
 

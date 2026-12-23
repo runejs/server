@@ -1,7 +1,7 @@
+import { findItem } from '@engine/config/config-handler';
 import type { NpcWeaponRequirement } from '@engine/config/npc-config';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
-import { findItem } from '@engine/config/config-handler';
 import { inMultiwayArea } from './areas';
 import { isDying, underAttackBy } from './combat-state';
 import { npcDetailsOf } from './npc-details';
@@ -26,7 +26,8 @@ export const wieldsRequiredWeapon = (player: Player, requirement: NpcWeaponRequi
 export const mayAttackNpc = (player: Player, npc: Npc): boolean => {
     const combat = npcDetailsOf(npc)?.combat;
     if (!combat) {
-        player.sendMessage("You can't attack that.");
+        // On film: video UFgMqvI4to8, 8 December 2005, at 0:18; Lost City the same
+        player.sendMessage("You can't attack this npc.");
         return false;
     }
     if (isDying(npc)) {
@@ -44,7 +45,8 @@ export const mayAttackNpc = (player: Player, npc: Npc): boolean => {
     // Single-way combat, the rule everywhere but the multi-way areas, judged where the NPC stands
     if (!inMultiwayArea(npc.position)) {
         if (underAttackBy(player).some(attacker => attacker !== npc)) {
-            player.sendMessage("I'm already under attack!");
+            // With a full stop, the 2006 form (recorded 460 times; the "!" was 2004's)
+            player.sendMessage("I'm already under attack.");
             return false;
         }
         if (underAttackBy(npc).some(attacker => attacker !== player)) {

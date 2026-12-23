@@ -10,7 +10,7 @@ const talkToAction: npcInteractionActionHandler = details => {
         .then(async d => d.npc(npc, DialogueEmote.CALM_TALK_1, ['Would you like to buy some crafting equipment?']))
         .then(async d =>
             d.options('Would you like to buy some crafting equipment?', [
-                "No thanks. I've got all the Crafting equipment I need.",
+                "No thanks; I've got all the Crafting equipment I need.",
                 "Let's see what you've got, then.",
             ]),
         )
@@ -25,7 +25,7 @@ const talkToAction: npcInteractionActionHandler = details => {
                             return d;
                         });
                 case 2:
-                    return d.player(DialogueEmote.CALM_TALK_1, ['No, thank you.']).then(d => {
+                    return d.player(DialogueEmote.CALM_TALK_1, ["Let's see what you've got, then."]).then(d => {
                         tradeAction(details);
                         return d;
                     });
@@ -37,6 +37,14 @@ export default {
     pluginId: 'rs:dommik_crafting_shop',
     hooks: [
         { type: 'npc_interaction', npcs: 'rs:alkharid_dommik', options: 'trade', walkTo: true, handler: tradeAction },
-        { type: 'npc_interaction', npcs: 'rs:alkharid_dommik', options: 'talk-to', walkTo: true, handler: talkToAction },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:alkharid_dommik',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talkToAction,
+        },
     ],
 };

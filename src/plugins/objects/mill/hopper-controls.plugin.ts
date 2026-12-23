@@ -1,9 +1,15 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { standsFor } from '@engine/world/script-length';
 import { MILL_FLOUR, MILL_GRAIN } from './hopper.plugin';
+
+/** The millstones turning below, as the grain slides down (recorded, OSRS cap1098 t15538; Lost City). */
+const MILLSTONES_SOUND = 2579;
 
 const OPERATE_ANIMATION = 3571;
 const OPERATE_SOUND = 2400;
 const LEVER_PULLED_OBJECT = 2722;
+/** Lost City's loc_change(hoppercontrol_inuse, 3). */
+const LEVER_DOWN_TICKS = standsFor(3);
 /**
  * Pulling the lever takes a tick, during which the player is delayed.
  */
@@ -29,13 +35,15 @@ export const action: objectInteractionActionHandler = async details => {
 
     player.playAnimation(OPERATE_ANIMATION);
     player.playSound(OPERATE_SOUND);
-    player.personalInstance.replaceGameObject(LEVER_PULLED_OBJECT, details.object, 1);
+    player.personalInstance.replaceGameObject(LEVER_PULLED_OBJECT, details.object, LEVER_DOWN_TICKS);
     await player.delayManager.applyDelay(OPERATE_TICKS);
 
     if (grain < 1) {
         return;
     }
-    player.sendMessage(`You operate the hopper. The grain slide down the chute.`);
+    // On film: video doMzNSoNalU, 29 January 2007, at 2:49; Lost City the same
+    player.sendMessage(`You operate the hopper. The grain slides down the chute.`);
+    player.playSound(MILLSTONES_SOUND);
     player.savedMetadata[MILL_FLOUR] = (player.savedMetadata[MILL_FLOUR] || 0) + grain;
     player.savedMetadata[MILL_GRAIN] = 0;
     player.outgoingPackets.updateClientConfig(FLOUR_BIN_CONFIG, 1);
@@ -46,7 +54,8 @@ export default {
     hooks: [
         {
             type: 'object_interaction',
-            objectIds: ['rs:object/2718', 'rs:object/2721'],
+            // The mills north of Lumbridge, in the Cooks' Guild, in Zanaris and north of Ardougne
+            objectIds: ['rs:object/2718', 'rs:object/2719', 'rs:object/2720', 'rs:object/2721'],
             options: ['operate'],
             walkTo: true,
             handler: action,

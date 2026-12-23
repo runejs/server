@@ -26,7 +26,7 @@ const styleTables = JSON.parse(readFileSync('data/config/combat-styles.json', 'u
  * keyed in a mod's namespace, apart from the game's rs: items. A logged-in client sees it at once;
  * an admin's examine names its key; it is given, wielded, banked and withdrawn as a note; a relog and a restart keep
  * it; the client's cache still matches the build all along; a live change to its special gives the wielder the new
- * combat tab; a client that cannot show it is turned away. An item added before keys had namespaces (the host's
+ * combat tab. A client that cannot show it is turned away at login, by its release (client-release.scene.test.ts). An item added before keys had namespaces (the host's
  * rs:hennings_whip) is renamed into a namespace while held and wielded, and a save that names its old key still loads it.
  */
 describe('a static item added live', () => {
@@ -335,36 +335,5 @@ describe('a static item added live', () => {
                 expect(await examine()).toEqual(["Henning's own whip. It hums with a faint purple glow.", `Item: ${NEW}`]);
             });
         });
-    });
-});
-
-const describeWithLegacy = process.env.RUNEJS_LEGACY_CLIENT_DIR ? describe : describe.skip;
-
-describeWithLegacy('a client that cannot show items added live', () => {
-    const clientDir = process.env.RUNEJS_CLIENT_DIR;
-    let scene: Scene;
-    let shown: string[] = [];
-
-    beforeAll(async () => {
-        process.env.RUNEJS_CLIENT_DIR = process.env.RUNEJS_LEGACY_CLIENT_DIR;
-        // The canon copy still holds the whip added above, as a restarted host's would.
-        scene = await Scene.create({ seed: 43 });
-        scene.placePlayer({ at: { x: 2725, y: 3492 } });
-        const { player, time } = await scene.begin();
-        for (let tick = 0; tick < 10 && !shown.some(line => line.includes('cannot show')); tick++) {
-            shown = (await player.look()).chat.map(line => line.text);
-            await time.advance(1);
-        }
-        await time.advance(12);
-    }, 180_000);
-
-    afterAll(async () => {
-        await scene.destroy();
-        process.env.RUNEJS_CLIENT_DIR = clientDir;
-    });
-
-    it('is told why and turned away as it logs in', () => {
-        expect(shown.join(' ')).toContain('items your client cannot show');
-        expect(scene.world.playerOnline(scene.username)).toBe(false);
     });
 });

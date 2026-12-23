@@ -2,6 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import { itemIdentity } from '@engine/config/config-handler';
 import type { PlayerQuest } from '@engine/config/quest-config';
+import type { PrivateChatMode, SavedSocial } from '@engine/social/social';
 import { hasValueNotNull } from '@engine/util/data';
 import type { SkillValue } from '@engine/world/actor/skills';
 import type { Item } from '@engine/world/items/item';
@@ -51,7 +52,6 @@ export class PlayerSettings {
     bankInsertMode: number = 0;
     bankWithdrawNoteMode: number = 0;
     publicChatMode: number = 0;
-    privateChatMode: number = 0;
     tradeMode: number = 0;
 }
 
@@ -74,7 +74,8 @@ export interface PlayerSave {
     bank: (SavedItem | null)[];
     equipment: (SavedItem | null)[];
     skills: SkillValue[];
-    settings: PlayerSettings;
+    /** The private chat mode is saved among the settings, though `social` has it in the game. */
+    settings: PlayerSettings & { privateChatMode?: PrivateChatMode };
     savedMetadata: { [key: string]: any };
     /** Run energy in hundredths of a percent, 0 to 10000; an older save without it logs in full. */
     runEnergy?: number;
@@ -122,6 +123,18 @@ export const validateSettings = (player: Player): void => {
     }
 };
 
+/** The settings of a save, without the private chat mode among them. */
+export const loadSettings = ({ settings }: Pick<PlayerSave, 'settings'>): PlayerSettings => {
+    const { privateChatMode: _, ...others } = settings ?? defaultSettings();
+    return others;
+};
+
+export const loadSocial = ({ friendsList, ignoreList, settings }: Pick<PlayerSave, 'friendsList' | 'ignoreList' | 'settings'>): SavedSocial => ({
+    friends: friendsList,
+    ignored: ignoreList,
+    chatMode: settings?.privateChatMode,
+});
+
 export function savePlayerData(player: Player): boolean {
     const filePath = saveFilePath(player.username);
 
@@ -145,14 +158,14 @@ export function savePlayerData(player: Player): boolean {
         }),
         equipment: player.equipment.items,
         skills: player.skills.values,
-        settings: player.settings,
+        settings: { ...player.settings, privateChatMode: player.social.chatMode },
         savedMetadata: player.savedMetadata,
         runEnergy: player.runEnergy,
         questList: player.quests,
         musicTracks: player.musicTracks,
         achievements: player.achievements,
-        friendsList: player.friendsList,
-        ignoreList: player.ignoreList,
+        friendsList: [...player.social.friends],
+        ignoreList: [...player.social.ignored],
     };
 
     try {
@@ -171,9 +184,9 @@ export function savePlayerData(player: Player): boolean {
 const TUTORIAL_QUEST_ID = 'tyn:goblin_diplomacy';
 
 /**
- * Brings a save written by an older server up to date. Moves the tutorial's old quest entry into the saved metadata
- * the tutorial now reads (`tutorialProgress`, `tutorialComplete`), keeping whatever is there already, and drops it
- * from the quest list. A save already current comes back unchanged.
+ * Brings a save written by an older server up to date. Moves the mini tutorial's old quest entry into the saved metadata
+ * it had after that (`tutorialProgress`, `tutorialComplete`), keeping whatever is there already, and drops it from the
+ * quest list. Nothing has read either since Tutorial Island replaced it (its own step is `tutorialIslandStep`). A save already current comes back unchanged.
  */
 export function migrateSave(playerSave: PlayerSave): PlayerSave {
     const questList = playerSave.questList ?? [];

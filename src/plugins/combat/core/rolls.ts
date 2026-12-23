@@ -79,6 +79,16 @@ export const npcMagicRoll = (npc: Npc, maxHit: number): MeleeRoll => ({
 });
 
 /**
+ * Whether a spell cast now trains Defence as well: by a staff's defensive Spell style, or with the tab on any defensive one
+ * (Lost City 377's player_magic.rs2; the RuneScape wiki, 22 December 2007: Defence is trained by "autocasting with a staff
+ * with a defensive cast style").
+ */
+const castsDefensively = (player: Player): boolean => {
+    const { style } = selectedStyle(player);
+    return style.stance === 'defensive' || !!style.defensive;
+};
+
+/**
  * A player's spell: the magic level under prayer with the style bonus of one every spell has, against the
  * worn magic attack bonus; the maximum hit is the spell's own.
  */
@@ -86,7 +96,7 @@ export const playerMagicRoll = (player: Player, maxHit: number): MeleeRoll => ({
     attackRoll: roll(effectiveLevel(player.skills.magic.level, MAGIC_STYLE_BONUS), player.bonuses.offensive.magic ?? 0),
     maxHit,
     attackType: 'magic',
-    stance: selectedStyle(player).style.stance === 'defensive' ? 'defensive' : 'autocast',
+    stance: castsDefensively(player) ? 'defensive' : 'autocast',
 });
 
 export interface MeleeRoll {
@@ -203,5 +213,5 @@ export const resolveSwing = async (
     };
 };
 
-export const resolveMelee = (attacker: Actor, defender: Actor, swing: MeleeRoll): Promise<PendingHit> =>
-    resolveSwing(attacker, defender, swing, 'melee');
+export const resolveMelee = (attacker: Actor, defender: Actor, swing: MeleeRoll, options?: SwingOptions): Promise<PendingHit> =>
+    resolveSwing(attacker, defender, swing, 'melee', 0, options);

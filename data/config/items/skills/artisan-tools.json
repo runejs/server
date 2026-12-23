@@ -1,6 +1,6 @@
 {
     "rs:chisel": {
-        "examine": "Good for detailed Crafting.",
+        "examine": "Good for detailed crafting.",
         "tradable": true,
         "weight": 0.453,
         "cache": {
@@ -148,7 +148,7 @@
     },
     "rs:shears:5603": {
         "examine": "For shearing sheep.",
-        "tradable": true,
+        "tradable": false,
         "weight": 0.113,
         "cache": {
             "name": "Shears",

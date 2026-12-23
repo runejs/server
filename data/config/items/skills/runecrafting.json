@@ -389,6 +389,7 @@
     },
     "rs:astral_rune": {
         "examine": "Used for Lunar spells.",
+        "tradable": true,
         "weight": 0.01,
         "cache": {
             "name": "Astral rune",
@@ -409,6 +410,7 @@
     },
     "rs:blood_rune": {
         "examine": "Used for high level missile spells.",
+        "tradable": true,
         "weight": 0.01,
         "cache": {
             "name": "Blood rune",
@@ -429,6 +431,7 @@
     },
     "rs:soul_rune": {
         "examine": "Used for high level curse spells.",
+        "tradable": true,
         "weight": 0.01,
         "cache": {
             "name": "Soul rune",
@@ -702,7 +705,7 @@
         }
     },
     "rs:law_talisman": {
-        "tradable": true,
+        "tradable": false,
         "examine": "A mysterious power emanates from the talisman...",
         "weight": 0.015,
         "cache": {
@@ -811,6 +814,7 @@
         }
     },
     "rs:small_pouch": {
+        "tradable": false,
         "cache": {
             "name": "Small pouch",
             "value": 150,
@@ -831,6 +835,7 @@
         }
     },
     "rs:medium_pouch": {
+        "tradable": false,
         "cache": {
             "name": "Medium pouch",
             "value": 300,
@@ -851,6 +856,7 @@
         }
     },
     "rs:large_pouch": {
+        "tradable": false,
         "cache": {
             "name": "Large pouch",
             "value": 600,
@@ -872,6 +878,7 @@
         }
     },
     "rs:giant_pouch": {
+        "tradable": false,
         "cache": {
             "name": "Giant pouch",
             "value": 1200,

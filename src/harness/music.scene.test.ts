@@ -7,6 +7,7 @@ import type { BossFight, BossOutcome } from '@plugins/bosses/boss-fight';
 import { startBossFight } from '@plugins/bosses/boss-fight';
 import type { ClientMusic, PlayerChannel } from './player';
 import { Scene } from './scene';
+import { describeNeeding } from './scene-needs';
 import type { Lockstep } from './time';
 
 /**
@@ -17,7 +18,7 @@ import type { Lockstep } from './time';
 const musicClient = process.env.RUNEJS_MUSIC_CLIENT_DIR;
 // A 16-bit sample louder than this is sound, not the silence around it
 const AUDIBLE_SAMPLE = 200;
-const describeWithMusic = musicClient ? describe : describe.skip;
+const describeWithMusic = describeNeeding('RUNEJS_MUSIC_CLIENT_DIR');
 
 /** Points the scene's client at the music client for the describe it is called in. */
 const useMusicClient = (): void => {
@@ -250,7 +251,7 @@ describeWithMusic('boss music when the player dies', () => {
  * programs the soundbank lacks played by stand-ins, and what it plays has sound.
  */
 const soundbank = process.env.RUNEJS_MUSIC_SOUNDBANK;
-(soundbank && musicClient ? describe : describe.skip)('music through the game soundbank', () => {
+describeNeeding('RUNEJS_MUSIC_CLIENT_DIR', 'RUNEJS_MUSIC_SOUNDBANK')('music through the game soundbank', () => {
     useMusicClient();
     const KEEP = { x: 2758, y: 3402 };
     // Made in beforeAll, so a skipped run leaves nothing behind

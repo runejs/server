@@ -37,14 +37,9 @@
                     "level": 20
                 },
                 {
-                    "item": "rs:hall_skill_trophies",
+                    "item": "rs:hall",
                     "text": "Hall (skill trophies)",
                     "level": 25
-                },
-                {
-                    "item": "rs:league_hall",
-                    "text": "Leauge hall",
-                    "level": 27
                 },
                 {
                     "item": "rs:games_room",
@@ -57,14 +52,9 @@
                     "level": 32
                 },
                 {
-                    "item": "rs:hall_quest_trophies",
+                    "item": "rs:hall",
                     "text": "Hall (quest trophies)",
                     "level": 35
-                },
-                {
-                    "item": "rs:menagerie",
-                    "text": "Menagerie",
-                    "level": 37
                 },
                 {
                     "item": "rs:study",
@@ -102,12 +92,7 @@
                     "level": 65
                 },
                 {
-                    "item": "rs:superior_garden",
-                    "text": "Superior garden",
-                    "level": 65
-                },
-                {
-                    "item": "rs:dungeon",
+                    "item": "rs:dungeon_corridor",
                     "text": "Dungeon",
                     "level": 70
                 },
@@ -115,16 +100,6 @@
                     "item": "rs:treasure_room",
                     "text": "Treasure room",
                     "level": 75
-                },
-                {
-                    "item": "rs:achievement_gallery",
-                    "text": "Achievement Gallery",
-                    "level": 80
-                },
-                {
-                    "item": "rs:league_hall",
-                    "text": "Garden",
-                    "level": 1
                 }
             ]
         },
@@ -133,7 +108,7 @@
             "lines": [
                 {
                     "item": "rs:clay_fireplace",
-                    "text": "Clay  fireplace",
+                    "text": "Clay fireplace",
                     "level": 3
                 },
                 {
@@ -167,7 +142,7 @@
                     "level": 16
                 },
                 {
-                    "item": "rs:firepit_with_pot",
+                    "item": "rs:fireplace_with_pot",
                     "text": "Firepit with pot",
                     "level": 17
                 },
@@ -237,7 +212,7 @@
                     "level": 42
                 },
                 {
-                    "item": "rs:steel_framed_workbench",
+                    "item": "rs:steel_framed_bench",
                     "text": "Steel framed workbench",
                     "level": 46
                 },
@@ -252,7 +227,7 @@
                     "level": 55
                 },
                 {
-                    "item": "rs:workbench_with_vice",
+                    "item": "rs:bench_with_vice",
                     "text": "Workbench with vice",
                     "level": 62
                 },
@@ -267,24 +242,9 @@
                     "level": 66
                 },
                 {
-                    "item": "rs:workbench_with_lathe",
+                    "item": "rs:bench_with_lathe",
                     "text": "Workbench with lathe",
                     "level": 77
-                },
-                {
-                    "item": "rs:ancient_altar",
-                    "text": "Ancient altar",
-                    "level": 80
-                },
-                {
-                    "item": "rs:lunar_altar",
-                    "text": "Lunar altar",
-                    "level": 80
-                },
-                {
-                    "item": "rs:dark_altar",
-                    "text": "Dark altar",
-                    "level": 80
                 }
             ]
         },
@@ -302,12 +262,12 @@
                     "level": 8
                 },
                 {
-                    "item": "rs:wooden_dining_table",
+                    "item": "rs:wood_dining_table",
                     "text": "Wooden dining table",
                     "level": 10
                 },
                 {
-                    "item": "rs:wooden_kitchen_table",
+                    "item": "rs:wood_kitchen_table",
                     "text": "Wooden kitchen table",
                     "level": 12
                 },
@@ -332,7 +292,7 @@
                     "level": 22
                 },
                 {
-                    "item": "rs:oak_dining_bench",
+                    "item": "rs:oak_bench",
                     "text": "Oak dining bench",
                     "level": 22
                 },
@@ -347,12 +307,12 @@
                     "level": 30
                 },
                 {
-                    "item": "rs:carved_oak_dining_table",
+                    "item": "rs:carved_oak_table",
                     "text": "Carved oak dining table",
                     "level": 31
                 },
                 {
-                    "item": "rs:carved_oak_dining_bench",
+                    "item": "rs:carved_oak_bench",
                     "text": "Carved oak dining bench",
                     "level": 31
                 },
@@ -372,7 +332,7 @@
                     "level": 35
                 },
                 {
-                    "item": "rs:teak_dining_table",
+                    "item": "rs:teak_table",
                     "text": "Teak dining table",
                     "level": 38
                 },
@@ -387,12 +347,12 @@
                     "level": 40
                 },
                 {
-                    "item": "rs:carved_teak_dining_bench",
+                    "item": "rs:carved_teak_bench",
                     "text": "Carved teak dining bench",
                     "level": 44
                 },
                 {
-                    "item": "rs:carved_teak_dining_table",
+                    "item": "rs:carved_teak_table",
                     "text": "Carved teak dining table",
                     "level": 45
                 },
@@ -407,12 +367,12 @@
                     "level": 50
                 },
                 {
-                    "item": "rs:mahogany_dining_table",
+                    "item": "rs:mahogany_table",
                     "text": "Mahogany dining table",
                     "level": 52
                 },
                 {
-                    "item": "rs:mahogany_dining_bench",
+                    "item": "rs:mahogany_bench",
                     "text": "Mahogany dining bench",
                     "level": 52
                 },
@@ -422,7 +382,7 @@
                     "level": 52
                 },
                 {
-                    "item": "rs:mahogany_four_poster_bed",
+                    "item": "rs:4_poster",
                     "text": "Mahogany four-poster bed",
                     "level": 53
                 },
@@ -432,12 +392,12 @@
                     "level": 60
                 },
                 {
-                    "item": "rs:gilded_mahogany_four_poster_bed",
+                    "item": "rs:gilded_4_poster",
                     "text": "Gilded mahogany four-poster bed",
                     "level": 60
                 },
                 {
-                    "item": "rs:gilded_mahogany_dining_bench",
+                    "item": "rs:gilded_bench",
                     "text": "Gilded mahogany dining bench",
                     "level": 61
                 },
@@ -447,7 +407,7 @@
                     "level": 67
                 },
                 {
-                    "item": "rs:gilded_mahogany_and_marble_table",
+                    "item": "rs:opulent_table",
                     "text": "Gilded mahogany and marble table",
                     "level": 72
                 },
@@ -457,24 +417,9 @@
                     "level": 74
                 },
                 {
-                    "item": "rs:gilded_mahogany_throne",
+                    "item": "rs:gilded_throne",
                     "text": "Gilded mahogany throne",
                     "level": 81
-                },
-                {
-                    "item": "rs:teak_kitchen_table",
-                    "text": "Teak kitchen table",
-                    "level": 52
-                },
-                {
-                    "item": "rs:teak_kitchen_table",
-                    "text": "Teak kitchen table",
-                    "level": 52
-                },
-                {
-                    "item": "rs:teak_kitchen_table",
-                    "text": "Teak kitchen table",
-                    "level": 52
                 },
                 {
                     "item": "rs:skeleton_throne",
@@ -532,7 +477,7 @@
                     "level": 15
                 },
                 {
-                    "item": "rs:asgarnian_ale_barrel",
+                    "item": "rs:asgarnian_ale:8241",
                     "text": "Asgarnian ale barrel",
                     "level": 18
                 },
@@ -542,7 +487,7 @@
                     "level": 20
                 },
                 {
-                    "item": "rs:wooden_shaving_stand",
+                    "item": "rs:shaving_stand",
                     "text": "Wooden shaving stand",
                     "level": 21
                 },
@@ -557,13 +502,13 @@
                     "level": 25
                 },
                 {
-                    "item": "rs:greenmans_ale_barrel",
+                    "item": "rs:greenman_s_ale:8242",
                     "text": "Greenman's Ale barrel",
                     "level": 26
                 },
                 {
-                    "item": "rs:oak_chest_of_drawers",
-                    "text": "oak chest of drawers",
+                    "item": "rs:oak_drawers",
+                    "text": "Oak chest of drawers",
                     "level": 27
                 },
                 {
@@ -592,7 +537,7 @@
                     "level": 35
                 },
                 {
-                    "item": "rs:dragon_bitter_barrel",
+                    "item": "rs:dragon_bitter:8243",
                     "text": "Dragon Bitter barrel",
                     "level": 36
                 },
@@ -602,18 +547,18 @@
                     "level": 37
                 },
                 {
-                    "item": "rs:oak_Wardrobe_bedroom",
+                    "item": "rs:oak_wardrobe",
                     "text": "Oak wardrobe (bedroom)",
                     "level": 39
                 },
                 {
-                    "item": "rs:mahogany_bookcase",
+                    "item": "rs:mahogany_b_kcase",
                     "text": "Mahogany bookcase",
                     "level": 40
                 },
                 {
-                    "item": "rs:oak_wardrobe_costume_room",
-                    "text": "Oak wardrobe (costtume room)",
+                    "item": "rs:oak_mage_wardrobe",
+                    "text": "Oak wardrobe (costume room)",
                     "level": 15
                 },
                 {
@@ -622,7 +567,7 @@
                     "level": 43
                 },
                 {
-                    "item": "rs:oak_fancy_dress_box",
+                    "item": "rs:oak_fdb",
                     "text": "Oak fancy dress box",
                     "level": 44
                 },
@@ -647,7 +592,7 @@
                     "level": 46
                 },
                 {
-                    "item": "rs:chefs_delight_barrel",
+                    "item": "rs:chef_s_delight:8244",
                     "text": "Chef's Delight barrel",
                     "level": 48
                 },
@@ -662,12 +607,12 @@
                     "level": 50
                 },
                 {
-                    "item": "rs:carved_oak_wardrobe_costume_room",
+                    "item": "rs:carved_oak_mw",
                     "text": "Carved oak wardrobe (costume room)",
                     "level": 51
                 },
                 {
-                    "item": "rs:teak_chest_of_drawers",
+                    "item": "rs:teak_drawers",
                     "text": "Teak chest of drawers",
                     "level": 51
                 },
@@ -692,22 +637,12 @@
                     "level": 56
                 },
                 {
-                    "item": "rs:servants_moneybag",
-                    "text": "Servant's moneybag",
-                    "level": 58
-                },
-                {
-                    "item": "rs:teak_wardrobe_costume_room",
+                    "item": "rs:teak_mw",
                     "text": "Teak wardrobe (costume room)",
                     "level": 60
                 },
                 {
-                    "item": "rs:spice_rack",
-                    "text": "Spice Rack",
-                    "level": 60
-                },
-                {
-                    "item": "rs:teak_fancy_dress_box",
+                    "item": "rs:teak_fdb",
                     "text": "Teak fancy dress box",
                     "level": 62
                 },
@@ -717,7 +652,7 @@
                     "level": 63
                 },
                 {
-                    "item": "rs:teak_wardrobe_bedroom",
+                    "item": "rs:teak_wardrobe",
                     "text": "Teak wardrobe (bedroom)",
                     "level": 63
                 },
@@ -732,69 +667,59 @@
                     "level": 64
                 },
                 {
-                    "item": "rs:teak_treasure_chest",
+                    "item": "rs:teak_treas_chest",
                     "text": "Teak treasure chest",
                     "level": 66
                 },
                 {
                     "item": "rs:teak_toy_box",
-                    "text": "Teak toyo boy",
+                    "text": "Teak toy box",
                     "level": 68
                 },
                 {
-                    "item": "rs:carved_teak_wardrobe_costume_room",
+                    "item": "rs:carved_teak_mw",
                     "text": "Carved teak wardrobe (costume room)",
                     "level": 69
                 },
                 {
-                    "item": "rs:mahogany_cape_rack",
+                    "item": "rs:m_gany_cape_rack:9845",
                     "text": "Mahogany cape rack",
                     "level": 72
                 },
                 {
-                    "item": "rs:gilded_mahogany_dresser",
+                    "item": "rs:gilded_dresser",
                     "text": "Gilded mahogany dresser",
                     "level": 74
                 },
                 {
-                    "item": "rs:mahogany_wardrobe_bedroom",
+                    "item": "rs:mahogany_drobe",
                     "text": "Mahogany wardrobe (bedroom)",
                     "level": 75
                 },
                 {
-                    "item": "rs:mahogany_wardrobe_costume_room",
+                    "item": "rs:mahogany_mw",
                     "text": "Mahogany wardrobe (costume room)",
                     "level": 78
                 },
                 {
-                    "item": "rs:mahogany_fancy_dress_box",
+                    "item": "rs:mahogany_fdb",
                     "text": "Mahogany fancy dress box",
                     "level": 80
                 },
                 {
-                    "item": "rs:basic_jewellery_box",
-                    "text": "Basic jewellery box",
-                    "level": 81
-                },
-                {
-                    "item": "rs:gilded_mahogany_cape_rack",
+                    "item": "rs:gilded_cape_rack:9846",
                     "text": "Gilded mahogany cape rack",
                     "level": 81
                 },
                 {
-                    "item": "rs:mahogany_armour_case",
+                    "item": "rs:m_gany_arm_r_case",
                     "text": "Mahogany armour case",
                     "level": 82
                 },
                 {
-                    "item": "rs:mahogany_treasure_chest",
+                    "item": "rs:m_gany_tres_chest",
                     "text": "Mahogany treasure chest",
                     "level": 84
-                },
-                {
-                    "item": "rs:fancy_jewellery_box",
-                    "text": "Fancy jewellery box",
-                    "level": 86
                 },
                 {
                     "item": "rs:mahogany_toy_box",
@@ -802,12 +727,12 @@
                     "level": 86
                 },
                 {
-                    "item": "rs:gilded_mahogany_wardrobe_costume_room",
+                    "item": "rs:gilded_mw",
                     "text": "Gilded mahogany wardrobe (costume room)",
                     "level": 87
                 },
                 {
-                    "item": "rs:gilded_mahogany_wardrobe_bedroom",
+                    "item": "rs:gilded_wardrobe",
                     "text": "Gilded mahogany wardrobe (Bedroom)",
                     "level": 87
                 },
@@ -817,12 +742,12 @@
                     "level": 90
                 },
                 {
-                    "item": "rs:marble_wardrobe_costume_room",
+                    "item": "rs:marble_mw",
                     "text": "Marble wardrobe (costume room)",
                     "level": 96
                 },
                 {
-                    "item": "rs:magic_stone_cape_rack",
+                    "item": "rs:magic_cape_rack",
                     "text": "Magic stone cape rack",
                     "level": 99
                 }
@@ -831,11 +756,6 @@
         {
             "name": "Decorative",
             "lines": [
-                {
-                    "item": "rs:redberry_bushes",
-                    "text": "Redberry bushes\\nPayment: Cabbages(10) x4",
-                    "level": 10
-                },
                 {
                     "item": "rs:brown_rug",
                     "text": "Brown rug",
@@ -873,7 +793,7 @@
                 },
                 {
                     "item": "rs:globe",
-                    "text": "globe",
+                    "text": "Globe",
                     "level": 41
                 },
                 {
@@ -887,12 +807,12 @@
                     "level": 44
                 },
                 {
-                    "item": "rs:oak_eagle_lectern",
+                    "item": "rs:eagle_lectern",
                     "text": "Oak eagle lectern",
                     "level": 47
                 },
                 {
-                    "item": "rs:oak_demon_lectern",
+                    "item": "rs:demon_lectern",
                     "text": "Oak demon lectern",
                     "level": 47
                 },
@@ -937,12 +857,12 @@
                     "level": 65
                 },
                 {
-                    "item": "rs:mahogany_eagle_lectern",
+                    "item": "rs:mahogany_eagle",
                     "text": "Mahogany eagle lectern",
                     "level": 67
                 },
                 {
-                    "item": "rs:mahogany_demon_lectern",
+                    "item": "rs:mahogany_demon",
                     "text": "Mahogany demon lectern",
                     "level": 67
                 },
@@ -952,12 +872,12 @@
                     "level": 68
                 },
                 {
-                    "item": "rs:dungeon_candles",
+                    "item": "rs:candles",
                     "text": "Dungeon candles",
                     "level": 72
                 },
                 {
-                    "item": "rs:decorative_dungeon_bloodstain",
+                    "item": "rs:decorative_blood",
                     "text": "Decorative dungeon bloodstain",
                     "level": 72
                 },
@@ -967,32 +887,31 @@
                     "level": 77
                 },
                 {
-                    "item": "rs:marble_lectern",
                     "text": "Marble lectern",
                     "level": 77
                 },
                 {
-                    "item": "rs:infernal chart",
+                    "item": "rs:infernal_chart",
                     "text": "Infernal chart",
                     "level": 83
                 },
                 {
-                    "item": "rs:decorative_dungeon_pipe",
+                    "item": "rs:decorative_pipe",
                     "text": "Decorative dungeon pipe",
                     "level": 83
                 },
                 {
-                    "item": "rs:dungeon_torches",
+                    "item": "rs:torches",
                     "text": "Dungeon torches",
                     "level": 84
                 },
                 {
-                    "item": "rs:mahoganys_scope",
-                    "text": "Mahogany's scope",
+                    "item": "rs:mahogany_scope",
+                    "text": "Mahogany telescope",
                     "level": 84
                 },
                 {
-                    "item": "rs:gilded_mahogany_clock",
+                    "item": "rs:gilded_clock",
                     "text": "Gilded mahogany clock",
                     "level": 85
                 },
@@ -1002,12 +921,12 @@
                     "level": 86
                 },
                 {
-                    "item": "rs:hanging_dungeon_skeleton",
+                    "item": "rs:hanging_skeleton",
                     "text": "Hanging dungeon skeleton",
                     "level": 94
                 },
                 {
-                    "item": "rs:dungeon_skull_torches",
+                    "item": "rs:skull_torches",
                     "text": "Dungeon skull torches",
                     "level": 94
                 },
@@ -1022,24 +941,9 @@
             "name": "Trophies",
             "lines": [
                 {
-                    "item": "rs:oak_wall_decoration",
+                    "item": "rs:oak_decoration",
                     "text": "Oak wall decoration",
                     "level": 16
-                },
-                {
-                    "item": "rs:trophy_pedestal",
-                    "text": "Trophy pedestal",
-                    "level": 27
-                },
-                {
-                    "item": "rug_league_hall",
-                    "text": "Rug (league hall)",
-                    "level": 28
-                },
-                {
-                    "item": "rs:trailblazer_rug",
-                    "text": "Trailblazer rug",
-                    "level": 28
                 },
                 {
                     "item": "rs:suit_of_armour",
@@ -1047,47 +951,22 @@
                     "level": 28
                 },
                 {
-                    "item": "rs:banner_stand",
-                    "text": "Banner stand",
-                    "level": 30
-                },
-                {
-                    "item": "rs:league_statue",
-                    "text": "League statue",
-                    "level": 32
-                },
-                {
-                    "item": "rs:trailblazer_globe",
-                    "text": "Trailblazer globe",
-                    "level": 32
-                },
-                {
-                    "item": "rs:oak_outfit_stand",
-                    "text": "Oak outfit stand",
-                    "level": 34
-                },
-                {
-                    "item": "rs:small_potrait",
-                    "text": "Small potrait",
+                    "item": "rs:small_portrait",
+                    "text": "Small portrait",
                     "level": 35
                 },
                 {
-                    "item": "rs:oak_trophy_case",
-                    "text": "Oak trophy case",
-                    "level": 36
-                },
-                {
                     "item": "rs:mounted_bass",
-                    "text": "mounted_bass",
+                    "text": "Mounted bass",
                     "level": 36
                 },
                 {
-                    "item": "rs:teak_wall_decoration",
+                    "item": "rs:teak_decoration",
                     "text": "Teak wall decoration",
                     "level": 36
                 },
                 {
-                    "item": "rs:minor_slayer_monster_head",
+                    "item": "rs:minor_head",
                     "text": "Minor Slayer monster head",
                     "level": 38
                 },
@@ -1097,7 +976,7 @@
                     "level": 38
                 },
                 {
-                    "item": "rs:rune_display_cases",
+                    "item": "rs:rune_display_case",
                     "text": "Rune display cases",
                     "level": 41
                 },
@@ -1112,37 +991,27 @@
                     "level": 44
                 },
                 {
-                    "item": "rs:mounted_anti_dragon_shield",
+                    "item": "rs:anti_dragon_shield:8282",
                     "text": "Mounted Anti-Dragon Shield",
                     "level": 47
                 },
                 {
-                    "item": "rs:mounted_amulet_of_glory",
+                    "item": "rs:amulet_of_glory:8283",
                     "text": "Mounted Amulet of Glory",
                     "level": 47
                 },
                 {
-                    "item": "rs:mounted_cape_of_legends",
+                    "item": "rs:cape_of_legends:8284",
                     "text": "Mounted Cape of Legends",
                     "level": 47
                 },
                 {
-                    "item": "rs:mounted_mythical_cape",
-                    "text": "Mounted Mythical Cape",
-                    "level": 47
-                },
-                {
-                    "item": "rs:leagues_accomplishment_scroll",
-                    "text": "Leaugues accomomplishment scroll",
-                    "level": 48
-                },
-                {
-                    "item": "rs:large_potrait",
-                    "text": "Large potrait",
+                    "item": "rs:large_portrait",
+                    "text": "Large portrait",
                     "level": 55
                 },
                 {
-                    "item": "rs:gilded_mahogany_wall_decoration",
+                    "item": "rs:gilded_decoration",
                     "text": "Gilded mahogany wall decoration",
                     "level": 56
                 },
@@ -1157,14 +1026,9 @@
                     "level": 58
                 },
                 {
-                    "item": "rs:medium_slayer_monster_head",
+                    "item": "rs:medium_head",
                     "text": "Medium Slayer monster head",
                     "level": 58
-                },
-                {
-                    "item": "rs:opulent_rug_league_hall",
-                    "text": "Opulent rug league hall",
-                    "level": 65
                 },
                 {
                     "item": "rs:large_landscape",
@@ -1172,14 +1036,9 @@
                     "level": 65
                 },
                 {
-                    "item": "rs:round_wall_mounted_shield",
+                    "item": "rs:round_shield",
                     "text": "Round wall mounted shield",
                     "level": 66
-                },
-                {
-                    "item": "rs:mahogany_outfit_stand",
-                    "text": "Mahogany outfit stand",
-                    "level": 74
                 },
                 {
                     "item": "rs:mounted_shark",
@@ -1187,17 +1046,12 @@
                     "level": 76
                 },
                 {
-                    "item": "rs:square_wall_mounted_shield",
+                    "item": "rs:square_shield",
                     "text": "Square wall-mounted shield",
                     "level": 76
                 },
                 {
-                    "item": "rs:mahogany_trophy_case",
-                    "text": "Mahogany trophy case",
-                    "level": 78
-                },
-                {
-                    "item": "rs:major_slayer_monster_head",
+                    "item": "rs:major_head",
                     "text": "Major Slayer monster head",
                     "level": 78
                 },
@@ -1205,31 +1059,6 @@
                     "item": "rs:large_map",
                     "text": "Large map",
                     "level": 78
-                },
-                {
-                    "item": "rs:quest_list",
-                    "text": "Quest list",
-                    "level": 80
-                },
-                {
-                    "item": "rs:mounted_emblem",
-                    "text": "Mounted emblem",
-                    "level": 80
-                },
-                {
-                    "item": "rs:mounted_coins",
-                    "text": "Mounted coins",
-                    "level": 80
-                },
-                {
-                    "item": "rs:cape_hanger",
-                    "text": "Cape hanger",
-                    "level": 80
-                },
-                {
-                    "item": "rs:mounted_digsite_pendant",
-                    "text": "Mounted Digsite Pendant",
-                    "level": 82
                 }
             ]
         },
@@ -1237,7 +1066,7 @@
             "name": "Games",
             "lines": [
                 {
-                    "item": "rs:hoop_and_stick_game",
+                    "item": "rs:hoop_and_stick",
                     "text": "Hoop-and-stick game",
                     "level": 30
                 },
@@ -1247,22 +1076,21 @@
                     "level": 32
                 },
                 {
-                    "item": "boxing_glove_rack",
                     "text": "Boxing glove rack",
                     "level": 34
                 },
                 {
                     "item": "rs:oak_prize_chest",
-                    "text": "Oak pricechest",
+                    "text": "Oak prize chest",
                     "level": 34
                 },
                 {
-                    "item": "rs:lesser_magical_balance",
+                    "item": "rs:magical_balance_1",
                     "text": "Lesser magical balance",
                     "level": 37
                 },
                 {
-                    "item": "rs:jester_game",
+                    "item": "rs:jester",
                     "text": "Jester game",
                     "level": 39
                 },
@@ -1283,16 +1111,11 @@
                 },
                 {
                     "item": "rs:teak_prize_chest",
-                    "text": "Teak_prize_chest",
+                    "text": "Teak prize chest",
                     "level": 44
                 },
                 {
-                    "item": "rs:combat_dummy",
-                    "text": "Combat dummy",
-                    "level": 48
-                },
-                {
-                    "item": "rs:treasure_hunt_fairy_house",
+                    "item": "rs:treasure_hunt",
                     "text": "Treasure hunt fairy house",
                     "level": 49
                 },
@@ -1302,13 +1125,8 @@
                     "level": 51
                 },
                 {
-                    "item": "rs:combat_dummy_undead_and_slayer",
-                    "text": "Combat dummy (Undead and slayer)",
-                    "level": 53
-                },
-                {
                     "item": "rs:dartboard",
-                    "text": "Dartboard)",
+                    "text": "Dartboard",
                     "level": 54
                 },
                 {
@@ -1317,17 +1135,17 @@
                     "level": 54
                 },
                 {
-                    "item": "rs:mahogany_prize_chest",
+                    "item": "rs:mahogany_chest:8167",
                     "text": "Mahogany prize chest",
                     "level": 54
                 },
                 {
-                    "item": "rs:medium_balance",
+                    "item": "rs:magical_balance_2",
                     "text": "Medium balance",
                     "level": 57
                 },
                 {
-                    "item": "rs:limestone_attack_stone",
+                    "item": "rs:attack_stone",
                     "text": "Limestone attack stone",
                     "level": 59
                 },
@@ -1337,28 +1155,23 @@
                     "level": 59
                 },
                 {
-                    "item": "rs:simple_pet_arena",
-                    "text": "Simple pet arena",
-                    "level": 63
-                },
-                {
-                    "item": "rs:ranging pedestals",
+                    "item": "rs:ranging_pedestals",
                     "text": "Ranging pedestals",
                     "level": 71
                 },
                 {
-                    "item": "rs:greater_magical_Balance",
+                    "item": "rs:magical_balance_3",
                     "text": "Greater magical balance",
                     "level": 77
                 },
                 {
-                    "item": "rs:marble_attack_stone",
+                    "item": "rs:marble_att_stone",
                     "text": "Marble attack stone",
                     "level": 79
                 },
                 {
                     "item": "rs:archery_target",
-                    "text": "Archergy target",
+                    "text": "Archery target",
                     "level": 81
                 },
                 {
@@ -1383,11 +1196,11 @@
                 },
                 {
                     "item": "rs:decorative_rock",
-                    "text": "Decorative_rock",
+                    "text": "Decorative rock",
                     "level": 5
                 },
                 {
-                    "item": "rs:con_tree",
+                    "item": "rs:tree",
                     "text": "Tree",
                     "level": 5
                 },
@@ -1427,11 +1240,6 @@
                     "level": 30
                 },
                 {
-                    "item": "rs:tip_jar",
-                    "text": "Tip jar",
-                    "level": 40
-                },
-                {
                     "item": "rs:maple_tree",
                     "text": "Maple tree",
                     "level": 45
@@ -1445,11 +1253,6 @@
                     "item": "rs:thorny_hedge",
                     "text": "Thorny hedge",
                     "level": 56
-                },
-                {
-                    "item": "rs:desert_pet_habitat",
-                    "text": "Desert_pet_habitat",
-                    "level": 57
                 },
                 {
                     "item": "rs:wooden_fence",
@@ -1482,16 +1285,6 @@
                     "level": 65
                 },
                 {
-                    "item": "rs:zen_theme",
-                    "text": "Zen theme",
-                    "level": 65
-                },
-                {
-                    "item": "rs:topiary_bush",
-                    "text": "Topiary bush",
-                    "level": 65
-                },
-                {
                     "item": "rs:sunflower",
                     "text": "Sunflower",
                     "level": 66
@@ -1499,11 +1292,6 @@
                 {
                     "item": "rs:rosemary",
                     "text": "Rosemary",
-                    "level": 66
-                },
-                {
-                    "item": "rs:teak_garden_bench",
-                    "text": "Teak garden bench",
                     "level": 66
                 },
                 {
@@ -1523,7 +1311,7 @@
                 },
                 {
                     "item": "rs:marigolds",
-                    "text": "marigolds",
+                    "text": "Marigolds",
                     "level": 71
                 },
                 {
@@ -1552,39 +1340,19 @@
                     "level": 75
                 },
                 {
-                    "item": "rs:otherwordly_theme",
-                    "text": "Otherworldly_theme",
-                    "level": 75
-                },
-                {
-                    "item": "rs:spirit_tree",
-                    "text": "Spirit tree",
-                    "level": 75
-                },
-                {
                     "item": "rs:large_fountain",
                     "text": "Large fountain",
                     "level": 75
                 },
                 {
                     "item": "rs:garden_fence",
-                    "text": "Garden_fence",
+                    "text": "Garden fence",
                     "level": 75
                 },
                 {
                     "item": "rs:tall_fancy_hedge",
                     "text": "Tall fancy hedge",
                     "level": 76
-                },
-                {
-                    "item": "rs:topiary_bush",
-                    "text": "Topiary bush",
-                    "level": 65
-                },
-                {
-                    "item": "rs:topiary_bush",
-                    "text": "Topiary bush",
-                    "level": 65
                 },
                 {
                     "item": "rs:roses",
@@ -1597,19 +1365,9 @@
                     "level": 76
                 },
                 {
-                    "item": "rs:gnome_bench",
-                    "text": "Gnome bench",
-                    "level": 77
-                },
-                {
                     "item": "rs:marble_wall",
-                    "text": "Marble wakk",
+                    "text": "Marble wall",
                     "level": 79
-                },
-                {
-                    "item": "rs:obelisk",
-                    "text": "Obelisk",
-                    "level": 80
                 },
                 {
                     "item": "rs:tall_box_hedge",
@@ -1620,16 +1378,6 @@
                     "item": "rs:posh_fountain",
                     "text": "Posh fountain",
                     "level": 81
-                },
-                {
-                    "item": "rs:fairy_ring",
-                    "text": "Fairy ring",
-                    "level": 85
-                },
-                {
-                    "item": "rs:marble_garden_bench",
-                    "text": "Marble garden bench (decoration only)",
-                    "level": 88
                 }
             ]
         },
@@ -1637,7 +1385,7 @@
             "name": "Dungeon",
             "lines": [
                 {
-                    "item": "rs:throne_room_floor_decoration",
+                    "item": "rs:floor_decoration",
                     "text": "2x Throne room floor decoration",
                     "level": 61
                 },
@@ -1647,7 +1395,7 @@
                     "level": 65
                 },
                 {
-                    "item": "rs:oubliette_spikes",
+                    "item": "rs:spikes",
                     "text": "Oubliette spikes",
                     "level": 65
                 },
@@ -1677,12 +1425,12 @@
                     "level": 72
                 },
                 {
-                    "item": "rs:large_trapdoor",
+                    "item": "rs:trapdoor:8369",
                     "text": "Large trapdoor",
                     "level": 74
                 },
                 {
-                    "item": "rs:oak_dungeon_door",
+                    "item": "rs:oak_door",
                     "text": "Oak dungeon door",
                     "level": 74
                 },
@@ -1692,7 +1440,7 @@
                     "level": 74
                 },
                 {
-                    "item": "rs:wooden_dungeon_treasure_crate",
+                    "item": "rs:wooden_crate",
                     "text": "Wooden dungeon treasure crate",
                     "level": 75
                 },
@@ -1712,7 +1460,7 @@
                     "level": 76
                 },
                 {
-                    "item": "rs:oubliette_flame_pit",
+                    "item": "rs:flame_pit",
                     "text": "Oubliette flame pit",
                     "level": 77
                 },
@@ -1722,7 +1470,7 @@
                     "level": 78
                 },
                 {
-                    "item": "rs:oak_dungeon_treasure_chest",
+                    "item": "rs:oak_chest",
                     "text": "Oak dungeon treasure chest",
                     "level": 79
                 },
@@ -1737,7 +1485,7 @@
                     "level": 80
                 },
                 {
-                    "item": "rs:Kalphite soldier",
+                    "item": "rs:kalphite_soldier",
                     "text": "Kalphite soldier",
                     "level": 80
                 },
@@ -1752,7 +1500,7 @@
                     "level": 82
                 },
                 {
-                    "item": "rs:teak_dungeon_treasure_chest",
+                    "item": "rs:teak_chest",
                     "text": "Teak dungeon treasure chest",
                     "level": 83
                 },
@@ -1762,7 +1510,7 @@
                     "level": 83
                 },
                 {
-                    "item": "rs:steel_plated_oak_door",
+                    "item": "rs:steel_plated_door",
                     "text": "Steel plated oak door",
                     "level": 84
                 },
@@ -1772,7 +1520,7 @@
                     "level": 84
                 },
                 {
-                    "item": "rs:tok-xil",
+                    "item": "rs:tok_xil",
                     "text": "Tok-Xil",
                     "level": 85
                 },
@@ -1787,7 +1535,7 @@
                     "level": 86
                 },
                 {
-                    "item": "rs:mahogany_dungeon_treasure_chest",
+                    "item": "rs:mahogany_chest",
                     "text": "Mahogany dungeon treasure chest",
                     "level": 87
                 },
@@ -1812,12 +1560,12 @@
                     "level": 90
                 },
                 {
-                    "item": "rs:magic_dungeon_treasure_chest",
+                    "item": "rs:magic_chest",
                     "text": "Magic dungeon treasure chest",
                     "level": 91
                 },
                 {
-                    "item": "rs:marble_dungeon_door",
+                    "item": "rs:marble_door",
                     "text": "Marble dungeon door",
                     "level": 94
                 },
@@ -1828,7 +1576,7 @@
                 },
                 {
                     "item": "rs:steel_dragon",
-                    "text": "steel_dragon",
+                    "text": "Steel dragon",
                     "level": 95
                 }
             ]
@@ -1842,47 +1590,46 @@
                     "level": 45
                 },
                 {
-                    "item": "rs:steel_torches_chapel",
-                    "text": "Steel torches chapel",
+                    "item": "rs:steel_torches",
+                    "text": "Steel torches (chapel)",
                     "level": 45
                 },
                 {
-                    "item": "rs:icon_of_gnome_child",
                     "text": "Icon of Gnome Child",
                     "level": 45
                 },
                 {
-                    "item": "rs:symbol_of_saradomin",
+                    "item": "rs:saradomin_symbol",
                     "text": "Symbol of Saradomin",
                     "level": 48
                 },
                 {
-                    "item": "rs:symbol_of_guthix",
+                    "item": "rs:guthix_symbol",
                     "text": "Symbol of Guthix",
                     "level": 48
                 },
                 {
-                    "item": "rs:symbol_of_zamorak",
+                    "item": "rs:zamorak_symbol",
                     "text": "Symbol of Zamorak",
                     "level": 48
                 },
                 {
-                    "item": "rs:wooden_torches_chapel",
+                    "item": "rs:wooden_torches",
                     "text": "Wooden torches (chapel)",
                     "level": 48
                 },
                 {
-                    "item": "rs:chapel_windchimes",
+                    "item": "rs:windchimes",
                     "text": "Chapel windchimes",
                     "level": 49
                 },
                 {
-                    "item": "rs:small_chapel_statue",
+                    "item": "rs:small_statues",
                     "text": "Small chapel statue",
                     "level": 49
                 },
                 {
-                    "item": "rs:shuttered_chapel_window",
+                    "item": "rs:shuttered_window",
                     "text": "Shuttered chapel window",
                     "level": 49
                 },
@@ -1897,7 +1644,7 @@
                     "level": 53
                 },
                 {
-                    "item": "rs:cloth_covered_teak_altar",
+                    "item": "rs:cloth_covered_altar",
                     "text": "Cloth covered teak altar",
                     "level": 56
                 },
@@ -1907,32 +1654,32 @@
                     "level": 57
                 },
                 {
-                    "item": "rs:chapel_bells",
+                    "item": "rs:bells",
                     "text": "Chapel bells",
                     "level": 58
                 },
                 {
-                    "item": "rs:icon_of_saradomin",
+                    "item": "rs:saradomin_icon",
                     "text": "Icon of Saradomin",
                     "level": 59
                 },
                 {
-                    "item": "rs:Icon of Guthix",
+                    "item": "rs:guthix_icon",
                     "text": "Icon of Guthix",
                     "level": 59
                 },
                 {
-                    "item": "rs:icon_of_zamorak",
+                    "item": "rs:zamorak_icon",
                     "text": "Icon of Zamorak",
                     "level": 59
                 },
                 {
-                    "item": "rs:cloth_covered_mahogany_altar",
+                    "item": "rs:mahogany_altar",
                     "text": "Cloth-covered mahogany altar",
                     "level": 60
                 },
                 {
-                    "item": "rs:oak_incense_burners",
+                    "item": "rs:incense_burners",
                     "text": "Oak incense burners",
                     "level": 61
                 },
@@ -1942,27 +1689,27 @@
                     "level": 64
                 },
                 {
-                    "item": "rs:mahogany_incense_burners",
+                    "item": "rs:mahogany_burners",
                     "text": "Mahogany incense burners",
                     "level": 65
                 },
                 {
-                    "item": "rs:medium_chapel_statue",
-                    "text": "Medium_chapel_statue",
+                    "item": "rs:medium_statues",
+                    "text": "Medium chapel statue",
                     "level": 69
                 },
                 {
-                    "item": "rs:chapel_organ",
+                    "item": "rs:organ",
                     "text": "Chapel organ",
                     "level": 69
                 },
                 {
-                    "item": "rs:decorative_chapel_window",
+                    "item": "rs:decorative_window",
                     "text": "Decorative chapel window",
                     "level": 69
                 },
                 {
-                    "item": "rs:marble_incense_burner",
+                    "item": "rs:marble_burners",
                     "text": "Marble incense burner",
                     "level": 69
                 },
@@ -1972,22 +1719,22 @@
                     "level": 70
                 },
                 {
-                    "item": "rs:icon_of_bob_the_cat",
-                    "text": "Icon of bob the Cat",
+                    "item": "rs:icon_of_bob",
+                    "text": "Icon of Bob the Cat",
                     "level": 71
                 },
                 {
-                    "item": "rs:gilded_marble_altar",
+                    "item": "rs:gilded_altar",
                     "text": "Gilded marble altar",
                     "level": 75
                 },
                 {
-                    "item": "rs:large_chapel_statue",
+                    "item": "rs:large_statues",
                     "text": "Large chapel statue",
                     "level": 89
                 },
                 {
-                    "item": "rs:stained_glass_chapel_window",
+                    "item": "rs:stained_glass",
                     "text": "Stained-glass chapel window",
                     "level": 89
                 }
@@ -1997,29 +1744,14 @@
             "name": "Other",
             "lines": [
                 {
-                    "item": "rs:cup_of_tea",
-                    "text": "Mahogany Homes (beginner)",
-                    "level": 1
-                },
-                {
                     "item": "rs:cat_blanket",
                     "text": "Cat blanket",
                     "level": 5
                 },
                 {
-                    "item": "rs:stash_units",
-                    "text": "STASH units (beginner)",
-                    "level": 12
-                },
-                {
                     "item": "rs:cat_basket",
                     "text": "Cat basket",
                     "level": 19
-                },
-                {
-                    "item": "rs:mahogany_homes",
-                    "text": "Mahogany Homes(novice)",
-                    "level": 20
                 },
                 {
                     "item": "rs:rope_bell_pull",
@@ -2032,17 +1764,12 @@
                     "level": 27
                 },
                 {
-                    "item": "rs:stash_units_easy",
-                    "text": "STASH units (easy)",
-                    "level": 27
-                },
-                {
-                    "item": "rs:cushioned_cat_basket",
+                    "item": "rs:cushioned_basket",
                     "text": "Cushioned cat basket",
                     "level": 33
                 },
                 {
-                    "item": "rs:teak_bell_pull",
+                    "item": "rs:bell_pull",
                     "text": "Teak bell pull",
                     "level": 37
                 },
@@ -2052,23 +1779,13 @@
                     "level": 42
                 },
                 {
-                    "item": "rs:stash_units_medium",
-                    "text": "STASH units (medium)",
-                    "level": 42
-                },
-                {
                     "item": "rs:teak_staircase",
                     "text": "Teak staircase",
                     "level": 48
                 },
                 {
-                    "item": "rs:teak_portal_frame",
+                    "item": "rs:teak_portal",
                     "text": "Teak portal frame",
-                    "level": 50
-                },
-                {
-                    "item": "rs:cup_of_tea",
-                    "text": "Mahogany Homes (adept)",
                     "level": 50
                 },
                 {
@@ -2077,27 +1794,17 @@
                     "level": 54
                 },
                 {
-                    "item": "rs:stash_units_hard",
-                    "text": "STASH units (hard)",
-                    "level": 50
-                },
-                {
-                    "item": "rs:hallowed_sepulchre",
-                    "text": "Hallowed Sepulchre - Repair bridge",
-                    "level": 56
-                },
-                {
-                    "item": "rs:gilded_teak_bell_pull",
+                    "item": "rs:posh_bell_pull",
                     "text": "Gilded teak bell pull",
                     "level": 60
                 },
                 {
-                    "item": "rs:greater_teleport_focus",
+                    "item": "rs:greater_focus",
                     "text": "Greater teleport focus",
                     "level": 65
                 },
                 {
-                    "item": "rs:mahogany_portal_frame",
+                    "item": "rs:mahogany_portal",
                     "text": "Mahogany portal frame",
                     "level": 65
                 },
@@ -2107,12 +1814,12 @@
                     "level": 66
                 },
                 {
-                    "item": "rs:limestone_spiral_staircase",
+                    "item": "rs:spiral_staircase",
                     "text": "Limestone spiral staircase",
                     "level": 67
                 },
                 {
-                    "item": "rs:oak_oubliette_ladrer",
+                    "item": "rs:oak_ladder",
                     "text": "Oak oubliette ladder",
                     "level": 68
                 },
@@ -2122,12 +1829,7 @@
                     "level": 68
                 },
                 {
-                    "item": "rs:stash_units_elite",
-                    "text": "STASH units (Elite)",
-                    "level": 77
-                },
-                {
-                    "item": "rs:teak_oubliette_ladder",
+                    "item": "rs:teak_ladder",
                     "text": "Teak oubliette ladder",
                     "level": 78
                 },
@@ -2137,7 +1839,7 @@
                     "level": 78
                 },
                 {
-                    "item": "rs:marble_portal_frame",
+                    "item": "rs:marble_portal",
                     "text": "Marble portal frame",
                     "level": 80
                 },
@@ -2152,18 +1854,13 @@
                     "level": 82
                 },
                 {
-                    "item": "rs:mahogany_oubliette_ladder",
+                    "item": "rs:mahogany_ladder",
                     "text": "Mahogany oubliette ladder",
                     "level": 88
                 },
                 {
                     "item": "rs:mahogany_lever",
                     "text": "Mahogany lever",
-                    "level": 88
-                },
-                {
-                    "item": "rs:stash_units_master",
-                    "text": "STASH units (master)",
                     "level": 88
                 },
                 {
@@ -2177,27 +1874,22 @@
             "name": "Servants",
             "lines": [
                 {
-                    "item": "rs:servant_rick",
                     "text": "Rick",
                     "level": 20
                 },
                 {
-                    "item": "rs:servant_maid",
                     "text": "Maid",
                     "level": 25
                 },
                 {
-                    "item": "rs:servant_cook",
                     "text": "Cook",
                     "level": 30
                 },
                 {
-                    "item": "rs:servant_butler",
                     "text": "Butler",
                     "level": 39
                 },
                 {
-                    "item": "rs:servant_demon_butler",
                     "text": "Demon Butler",
                     "level": 50
                 }
@@ -2206,11 +1898,6 @@
         {
             "name": "House Size",
             "lines": [
-                {
-                    "item": "rs:hammer",
-                    "text": "Maximum rooms: 24",
-                    "level": 1
-                },
                 {
                     "item": "rs:saw",
                     "text": "Maximum dimensions: 3x3",
@@ -2232,59 +1919,9 @@
                     "level": 45
                 },
                 {
-                    "item": "rs:hammer",
-                    "text": "Maximum rooms: 25",
-                    "level": 50
-                },
-                {
-                    "item": "rs:hammer",
-                    "text": "Maximum rooms: 26",
-                    "level": 56
-                },
-                {
                     "item": "rs:saw",
                     "text": "Maximum dimensions: 7x7",
                     "level": 60
-                },
-                {
-                    "item": "rs:hammer",
-                    "text": "Maximum rooms: 27",
-                    "level": 62
-                },
-                {
-                    "item": "rs:hammer",
-                    "text": "Maximum rooms: 28",
-                    "level": 68
-                },
-                {
-                    "item": "rs:hammer",
-                    "text": "Maximum rooms: 29",
-                    "level": 74
-                },
-                {
-                    "item": "rs:hammer",
-                    "text": "Maximum rooms: 30",
-                    "level": 80
-                },
-                {
-                    "item": "rs:hammer",
-                    "text": "Maximum rooms: 31",
-                    "level": 86
-                },
-                {
-                    "item": "rs:hammer",
-                    "text": "Maximum rooms: 32",
-                    "level": 92
-                },
-                {
-                    "item": "rs:hammer",
-                    "text": "Maximum rooms: 33",
-                    "level": 96
-                },
-                {
-                    "item": "rs:hammer",
-                    "text": "Maximum rooms: 34",
-                    "level": 99
                 }
             ]
         }

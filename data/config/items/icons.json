@@ -1,5 +1,6 @@
 {
     "rs:agility_jump_green": {
+        "tradable": false,
         "cache": {
             "name": "Agility jump",
             "members": true,
@@ -18,6 +19,7 @@
         }
     },
     "rs:agility_contortion_green": {
+        "tradable": false,
         "cache": {
             "name": "Agility contortion",
             "members": true,
@@ -36,6 +38,7 @@
         }
     },
     "rs:agility_balance_green": {
+        "tradable": false,
         "cache": {
             "name": "Agility balance",
             "members": true,
@@ -55,6 +58,7 @@
         }
     },
     "rs:agility_climb": {
+        "tradable": false,
         "cache": {
             "name": "Agility climb",
             "members": true,
@@ -71,6 +75,7 @@
         }
     },
     "rs:agility_jump_yellow": {
+        "tradable": false,
         "cache": {
             "name": "Agility jump",
             "members": true,
@@ -89,6 +94,7 @@
         }
     },
     "rs:agility_contortion_yellow": {
+        "tradable": false,
         "cache": {
             "name": "Agility contortion",
             "members": true,
@@ -107,6 +113,7 @@
         }
     },
     "rs:agility_balance_yellow": {
+        "tradable": false,
         "cache": {
             "name": "Agility balance",
             "members": true,

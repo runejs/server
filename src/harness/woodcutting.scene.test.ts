@@ -1,6 +1,6 @@
-import { findItem } from '@engine/config/config-handler';
+import { findItem, soundId } from '@engine/config/config-handler';
 import { Skills } from '@engine/world/actor/skills';
-import { chopChance } from '@plugins/skills/woodcutting/chance';
+import * as chance from '@plugins/skills/woodcutting/chance';
 import {
     ALL_TREES,
     AXES,
@@ -31,6 +31,8 @@ describe('woodcutting', () => {
     const PLAYER_AT = { x: 3222, y: 3218 };
     const TREE_AT = { x: 3222, y: 3220 };
     const TREE = 1276;
+    /** From the first swing to the first roll, which swings again (recorded, OSRS cap1540 t62 and t64). */
+    const FIRST_ROLL_TICKS = 2;
 
     const logId = (tag: string): number => findItem(tag)!.gameId;
 
@@ -40,11 +42,12 @@ describe('woodcutting', () => {
      */
     const AXE_FOR_TREE: Record<string, number> = {
         Tree: AXE_ITEM.bronze,
+        // The burnt dead tree, for its charcoal
+        'Dead tree': AXE_ITEM.bronze,
         'Achey Tree': AXE_ITEM.iron,
         Oak: AXE_ITEM.black,
         Willow: AXE_ITEM.mithril,
         Teak: AXE_ITEM.steel,
-        'Dramen tree': AXE_ITEM.adamant,
         'Maple tree': AXE_ITEM.rune,
         'Hollow tree': AXE_ITEM.adamant,
         Mahogany: AXE_ITEM.rune,
@@ -72,14 +75,15 @@ describe('woodcutting', () => {
      * Enough ticks for a log to be all but certain at these odds, generous over the seed's actual run.
      */
     const logBudget = (tree: Tree, axe: Axe, level: number): number => {
-        const perSwing = Math.min(chopChance(tree, axe, level), 256) / 256;
+        const perSwing = Math.min(chance.chopChance(tree, axe, level), 256) / 256;
         return Math.ceil(8 / perSwing) * CHOP_CYCLE_TICKS + CHOP_CYCLE_TICKS;
     };
 
     describe.each(TREES.map(tree => [tree.name, tree] as const))('a %s, met with the axe it calls for', (_, tree) => {
         const axe = axeFor(AXE_FOR_TREE[tree.name])!;
         const stump = tree.objects.get(firstObject(tree));
-        const falls = tree.fallChance === 1;
+        const { fallChance } = tree;
+        const falls = fallChance === 1;
         let scene: Scene;
         let found: ReturnType<typeof PlayerChannel.find>;
         let click: Awaited<ReturnType<PlayerChannel['click']>>;
@@ -95,6 +99,8 @@ describe('woodcutting', () => {
         let logTick: number;
 
         beforeAll(async () => {
+            // One log in eight fells a tree of many: this one stands, to be watched for a few swings
+            (tree as { fallChance: number }).fallChance = falls ? 1 : 0;
             scene = await Scene.create({ seed: SEED });
             scene.spawnObject({ id: firstObject(tree), at: TREE_AT });
             scene.placePlayer({ at: PLAYER_AT, skills: { woodcutting: tree.level }, inventory: [axe.itemId] });
@@ -103,7 +109,16 @@ describe('woodcutting', () => {
                 await player.camera('up', 45);
             }
 
-            found = PlayerChannel.find(await player.look(), tree.name);
+            // The tree spawned for the scene, where the map has others of its name nearby (dead trees)
+            const seen = await player.look();
+            found =
+                seen.entities.find(
+                    entity =>
+                        entity.type === 'object' &&
+                        entity.id === firstObject(tree) &&
+                        entity.at.x === TREE_AT.x &&
+                        entity.at.y === TREE_AT.y,
+                ) ?? PlayerChannel.find(seen, tree.name);
             click = await player.click(found!.ref, chopOption(tree));
             swing = await time.until({
                 observation: 'message.ReceiveChatboxMessage',
@@ -127,6 +142,7 @@ describe('woodcutting', () => {
         });
 
         afterAll(async () => {
+            (tree as { fallChance: number }).fallChance = fallChance;
             await scene.destroy();
         });
 
@@ -158,25 +174,25 @@ describe('woodcutting', () => {
             expect(log.matched).toBe(true);
         });
 
-        it('swings the axe every four ticks', () => {
+        it('rolls two ticks after the first swing and every four from there, swinging the axe each time', () => {
             const ticks = ofType(chopObs, 'self.animation')
                 .filter(o => o.id === axe.animationId && Number(o.tick) <= logTick)
                 .map(o => Number(o.tick));
             expect(ticks[0]).toBe(firstSwingTick);
-            expect(consecutiveDiffs(ticks)).toEqual(new Array(ticks.length - 1).fill(CHOP_CYCLE_TICKS));
+            expect(consecutiveDiffs(ticks)).toEqual(ticks.slice(1).map((_, i) => (i === 0 ? FIRST_ROLL_TICKS : CHOP_CYCLE_TICKS)));
         });
 
-        it('plays a chop every swing', () => {
+        it('plays a chop with every swing', () => {
             const ticks = ofType(chopObs, 'message.PlaySound')
-                .filter(o => WOODCUTTING_SOUNDS.CHOP.includes(Number(o.soundId)) && Number(o.tick) <= logTick)
+                .filter(o => Number(o.soundId) === soundId(WOODCUTTING_SOUNDS.CHOP) && Number(o.tick) <= logTick)
                 .map(o => Number(o.tick));
             expect(ticks[0]).toBe(firstSwingTick);
-            expect(consecutiveDiffs(ticks)).toEqual(new Array(ticks.length - 1).fill(CHOP_CYCLE_TICKS));
+            expect(consecutiveDiffs(ticks)).toEqual(ticks.slice(1).map((_, i) => (i === 0 ? FIRST_ROLL_TICKS : CHOP_CYCLE_TICKS)));
         });
 
-        it('plays one of the three chop sounds, from the cache', () => {
+        it("plays Lost City's woodchop1 (3037), which the cache has", () => {
             const sound = Number(ofType(swing.observations, 'message.PlaySound')[0].soundId);
-            expect(WOODCUTTING_SOUNDS.CHOP).toContain(sound);
+            expect(sound).toBe(3037);
             expect(filestore.soundStore.getSound(sound)).not.toBeNull();
         });
 
@@ -204,9 +220,8 @@ describe('woodcutting', () => {
             });
 
             it('plays the fall as it falls', () => {
-                expect(ofType(atTick(log.observations, logTick), 'message.PlaySound').map(o => Number(o.soundId))).toContain(
-                    WOODCUTTING_SOUNDS.TREE_FALLS,
-                );
+                // tree_fall (2734): Lost City's, and recorded as a tree falls in OSRS
+                expect(ofType(atTick(log.observations, logTick), 'message.PlaySound').map(o => Number(o.soundId))).toContain(2734);
             });
 
             it('stops the animation as it falls', () => {
@@ -592,11 +607,14 @@ describe('woodcutting', () => {
     describe('walking away a tick into the chop', () => {
         const AWAY = { x: 3222, y: 3215 };
         let scene: Scene;
+        let roll: jest.SpyInstance;
         let observations: Observation[] = [];
         let truth: ReturnType<Scene['truth']>;
         let seen: Look;
 
         beforeAll(async () => {
+            // The first roll comes two ticks after the swing, no later than the click to walk is read: it yields nothing here
+            roll = jest.spyOn(chance, 'rollChop').mockReturnValue(false);
             scene = await Scene.create({ seed: SEED });
             scene.spawnObject({ id: TREE, at: TREE_AT });
             scene.placePlayer({ at: PLAYER_AT, skills: { woodcutting: 40 }, inventory: [AXE_ITEM.bronze] });
@@ -620,6 +638,7 @@ describe('woodcutting', () => {
         });
 
         afterAll(async () => {
+            roll.mockRestore();
             await scene.destroy();
         });
 
@@ -668,7 +687,8 @@ describe('woodcutting', () => {
             expect(refusal?.message).toContain('"Chop" not offered');
         });
 
-        it('is told by the game that it has no axe', () => {
+        it('is told by the game that it has no axe, in both lines', () => {
+            expect(chat).toContain('You need an axe to chop down this tree.');
             expect(chat).toContain('You do not have an axe which you have the woodcutting level to use.');
         });
     });
@@ -759,18 +779,9 @@ describe('woodcutting', () => {
     });
 
     describe('the tree-fall sound', () => {
-        let scene: Scene;
-
-        beforeAll(async () => {
-            scene = await Scene.create({ seed: SEED });
-        });
-
-        afterAll(async () => {
-            await scene.destroy();
-        });
-
-        it.failing('is missing from this cache, so the fall is heard as the ore-depleted sound', () => {
-            expect(filestore.soundStore.getSound(WOODCUTTING_SOUNDS.TREE_FALLS)).not.toBeNull();
+        it('is tree_fall, which the cache has', () => {
+            expect(soundId(WOODCUTTING_SOUNDS.TREE_FALLS)).toBe(2734);
+            expect(filestore.soundStore.getSound(2734)).not.toBeNull();
         });
     });
 });

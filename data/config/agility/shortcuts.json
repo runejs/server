@@ -60,8 +60,9 @@
                 "level": 57,
                 "start": [2598, 9489, 0],
                 "end": [2599, 9494, 0],
-                "lowFail": 36,
-                "highFail": 330,
+                "lowFail": 45,
+                "highFail": 325,
+                "___unverified": "NS-6: the odds are OSRS's, from a remark of Mod Ash; nothing of 2006 gives them",
                 "exemptY": 9489
             }
         ]

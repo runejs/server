@@ -6,7 +6,7 @@ import { logger } from '@runejs/common';
 import { pickupRefused } from './item-rules';
 
 export const handler: spawnedItemInteractionHandler = ({ player, worldItem, itemDetails }) => {
-    if (pickupRefused(player, worldItem.itemId)) {
+    if (pickupRefused(player, worldItem)) {
         return;
     }
     const inventory = player.inventory;
@@ -31,7 +31,8 @@ export const handler: spawnedItemInteractionHandler = ({ player, worldItem, item
     }
 
     if (slot === -1) {
-        player.sendMessage(`You don't have enough free space to do that.`);
+        // On film: video 1Sk9hDUSq9E, 3 January 2007, at 3:48; Lost City 377 the same
+        player.sendMessage(`You don't have enough inventory space to hold that item.`);
         return;
     }
 

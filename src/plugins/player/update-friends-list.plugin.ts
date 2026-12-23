@@ -1,8 +1,8 @@
 import type { playerInitActionHandler } from '@engine/action/pipe/player-init.action';
-import { PrivateMessaging } from '@engine/world/actor/player/private-messaging';
+import { activeWorld } from '@engine/world';
 
 export const handler: playerInitActionHandler = ({ player }) => {
-    PrivateMessaging.playerLoggedIn(player);
+    activeWorld.social.loggedIn(player.social);
     player.outgoingPackets.sendFriendServerStatus(2);
 };
 

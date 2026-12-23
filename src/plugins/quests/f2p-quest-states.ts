@@ -41,8 +41,19 @@ const reached = (player: Player, questId: string, stage: number): boolean => {
 /** A friend of Al-Kharid, who passes the toll gate for free: Prince Ali is saved (%princequest >= ^prince_saved). */
 export const isFriendOfAlKharid = (player: Player): boolean => reached(player, PRINCE_ALI_RESCUE, PRINCE_SAVED);
 
-/** Known to Karamja's customs officer as a plantation worker, so not searched (%hunt >= 2). */
+/**
+ * Known to Karamja's customs officer as a plantation worker, so not searched (Lost City 377: %hunt >= 2).
+ *
+ * UNVERIFIED (SA-5): from when. The OSRS wiki's transcript has it only once Pirate's Treasure is done. A video of 2005-07 of the
+ * officer during the quest would settle it.
+ */
 export const worksAtThePlantation = (player: Player): boolean => reached(player, PIRATES_TREASURE, HUNT_RUM_HANDED_OVER);
+
+/**
+ * May use Pay-fare on the ship to and from Karamja: a reward of Pirate's Treasure, complete ("access to the Pay-fare
+ * option to travel to and from Karamja", 2009scape's quest journal; OSRS's reward the same).
+ */
+export const paysFareToKaramja = (player: Player): boolean => stageOf(player, PIRATES_TREASURE) === 'complete';
 
 /** On the way to Crandor: Oziach has been spoken to and the dragon is not yet slain. */
 export const isBoundForCrandor = (player: Player): boolean => {

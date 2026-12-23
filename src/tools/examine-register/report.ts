@@ -1,0 +1,168 @@
+import { NOTE_TEXT } from '@engine/world/config/examine-data';
+import { TIERS, type Tier } from '../dead-clicks/places';
+import { type Examined, isNote, lacks } from './examined';
+import { type Kind, sameText } from './texts-377';
+
+/** Something examined, with where players meet it. */
+export interface Met extends Examined {
+    /** How many are placed or spawned, and how many of those the walk reaches; for an item, 0 and 0. */
+    placed: number;
+    reached: number;
+    tier: Tier;
+    place: string;
+    /** An item's sources: shop, drop, ground, content. */
+    sources: string[];
+    /** Jagex's text of May 2006 for it. */
+    text377?: string;
+}
+
+const KINDS: Kind[] = ['object', 'npc', 'item'];
+const TITLES: Record<Kind, string> = { object: 'Objects', npc: 'NPCs', item: 'Items' };
+const IDS_SHOWN = 16;
+
+/** Whether players can meet it: something they reach, or an item our data hands out. */
+export const isMet = ({ kind, reached, sources }: Met): boolean => (kind === 'item' ? sources.length > 0 : reached > 0);
+const isFree = ({ tier }: Met): boolean => tier.startsWith('F2P');
+const differs = ({ text, text377 }: Met): boolean => !!text && !!text377 && !sameText(text, text377);
+
+interface Row {
+    name: string;
+    members: Met[];
+    text377?: string;
+    text: string | null;
+}
+
+/** Things of one name, one text and one lack are one row: thirty doors want one sentence. */
+const rowsOf = (all: Met[]): Row[] => {
+    const rows = new Map<string, Row>();
+    for (const met of all) {
+        const key = JSON.stringify([met.name, met.text377 ?? null, met.text]);
+        const row = rows.get(key) ?? { name: met.name, members: [], text377: met.text377, text: met.text };
+        row.members.push(met);
+        rows.set(key, row);
+    }
+    const best = ({ members }: Row): number => Math.min(...members.map(({ tier }) => TIERS.indexOf(tier)));
+    const count = ({ members }: Row): number => members.reduce((sum, { reached }) => sum + reached, 0);
+    return [...rows.values()].sort((a, b) => best(a) - best(b) || count(b) - count(a) || (a.name < b.name ? -1 : 1));
+};
+
+/** On one line, whatever breaks a text has. */
+const flat = (text: string): string => text.replace(/\s+/g, ' ').trim();
+const cell = (text: string): string => flat(text).replace(/\|/g, '\\|');
+const idsOf = (members: Met[]): string => {
+    const ids = [...new Set(members.map(({ id }) => id))].sort((a, b) => a - b);
+    return ids.slice(0, IDS_SHOWN).join(', ') + (ids.length > IDS_SHOWN ? ` +${ids.length - IDS_SHOWN}` : '');
+};
+const whereOf = (members: Met[]): string => {
+    const [most] = [...members].sort((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || b.reached - a.reached);
+    return most.kind === 'item' ? [...new Set(members.flatMap(({ sources }) => sources))].join(', ') : most.place;
+};
+const table = (all: Met[], withOurs = false): string[] => {
+    const rows = rowsOf(all);
+    return rows.length
+        ? [
+              `| Name | Ids | Reached | Where | ${withOurs ? 'Ours | ' : ''}Jagex, May 2006 |`,
+              `|---|---|---|---|${withOurs ? '---|' : ''}---|`,
+              ...rows.map(({ name, members, text, text377 }) => {
+                  const reached = members.reduce((sum, met) => sum + met.reached, 0);
+                  const cells = [name, idsOf(members), reached || '', whereOf(members), ...(withOurs ? [text ?? ''] : []), text377 ?? ''];
+                  return `| ${cells.map(each => cell(String(each))).join(' | ')} |`;
+              }),
+          ]
+        : ['None.'];
+};
+
+export const reportOf = (all: Met[]): string => {
+    const things = all.filter(({ kind, key }) => kind !== 'item' || !isNote(key!));
+    const notes = all.filter(({ kind, key }) => kind === 'item' && isNote(key!));
+    const lacking = things.filter(met => lacks(met));
+    const count = (list: Met[]): string => `${list.length}`;
+    const summary = KINDS.map(kind => {
+        const met = things.filter(each => each.kind === kind && isMet(each));
+        const missing = met.filter(each => lacks(each) === 'missing');
+        const placeholders = met.filter(each => lacks(each) === 'placeholder');
+        const told = [...missing, ...placeholders].filter(({ text377 }) => text377);
+        const free = [...missing, ...placeholders].filter(isFree);
+        const other = met.filter(differs);
+        const unmet = things.filter(each => each.kind === kind && !isMet(each) && lacks(each));
+        const cells = [met, missing, placeholders, kind === 'item' ? null : free, told, other, unmet];
+        return `| ${TITLES[kind]} | ${cells.map(each => (each ? count(each) : '-')).join(' | ')} |`;
+    });
+    const section = (kind: Kind, free: boolean): Met[] =>
+        lacking.filter(each => each.kind === kind && isMet(each) && (kind === 'item' || isFree(each) === free));
+    const silent = notes.filter(each => lacks(each)).length;
+    return [
+        '# Examine: what says nothing, or something else than Jagex wrote',
+        '',
+        'Generated by `npm run examine:register` (src/tools/examine-register): do not edit above the notes line, the next run replaces it.',
+        '',
+        'Counted by id: what an object or NPC shows as, which is what the client asks about. `examine-register.tsv` has a line for each',
+        'that lacks a text or differs, reached or not. The server answers nothing at all where it has no text.',
+        '',
+        "**Jagex, May 2006** is the text in Jagex's own cache of revision 377, the last to hold them, for an id still called what it was. An",
+        'empty cell: the id came after May 2006, has another name since, or had no text then either.',
+        '',
+        '## In short',
+        '',
+        '| | Players meet | Say nothing | Placeholder | Of those on F2P ground | Of those, Jagex has a text | Differ from Jagex | Say nothing, not known to be met |',
+        '|---|---|---|---|---|---|---|---|',
+        ...summary,
+        '',
+        `**Bank notes**: ${notes.length} kinds, of which ${silent} say nothing. One rule answers for them, with one text for all:`,
+        `"${NOTE_TEXT}", with no full stop (on film, 12 December 2006).`,
+        '',
+        '## How to read it',
+        '',
+        "- **Reached** is the dead-clicks register's walk, an estimate that reaches a little too much. Items: named by a shop, a drop table, a spawn or a plugin.",
+        '- **Placeholder**: nothing, or a word like "null". "Examine what?" is not one: Jagex wrote it for camouflage clothes.',
+        '- **Differ**: more than in case, punctuation or spaces. Jagex may have reworded one between May and October 2006; a later text than that is ours to lose.',
+        '',
+        '## 1. Objects that say nothing, F2P ground',
+        '',
+        ...table(section('object', true)),
+        '',
+        '## 2. NPCs that say nothing, F2P ground',
+        '',
+        ...table(section('npc', true)),
+        '',
+        '## 3. Items that say nothing',
+        '',
+        ...table(section('item', true)),
+        '',
+        "## 4. Objects that say nothing, members' ground only",
+        '',
+        ...table(section('object', false)),
+        '',
+        "## 5. NPCs that say nothing, members' ground only",
+        '',
+        ...table(section('npc', false)),
+        '',
+        '## 6. Say something else than Jagex wrote',
+        '',
+        ...KINDS.flatMap(kind => [
+            `### ${TITLES[kind]}`,
+            '',
+            ...table(
+                things.filter(each => each.kind === kind && isMet(each) && differs(each)),
+                true,
+            ),
+            '',
+        ]),
+    ].join('\n');
+};
+
+export const tsvOf = (all: Met[]): string =>
+    [
+        ['kind', 'id', 'key', 'name', 'says', 'placed', 'reached', 'ground', 'place', 'sources', 'ours', 'jagex377'].join('\t'),
+        ...all
+            .filter(met => lacks(met) || differs(met))
+            .sort((a, b) => KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind) || a.id - b.id)
+            .map(met =>
+                [
+                    ...[met.kind, met.id, met.key ?? '', met.name, lacks(met) ?? 'differs', met.placed, met.reached],
+                    ...(met.kind === 'item' ? ['', ''] : [met.tier, met.place]),
+                    ...[met.sources.join(','), flat(met.text ?? ''), flat(met.text377 ?? '')],
+                ].join('\t'),
+            ),
+        '',
+    ].join('\n');

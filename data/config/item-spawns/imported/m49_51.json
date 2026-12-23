@@ -1,0 +1,14 @@
+[
+    {
+        "item": "rs:shears",
+        "spawn_x": 3152,
+        "spawn_y": 3306,
+        "respawn": 100
+    },
+    {
+        "item": "rs:shears",
+        "spawn_x": 3192,
+        "spawn_y": 3272,
+        "respawn": 100
+    }
+]

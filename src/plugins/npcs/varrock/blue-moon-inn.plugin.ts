@@ -2,92 +2,76 @@ import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-intera
 import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { Emote, dialogue, execute } from '@engine/world/actor/dialogue';
+import { Mood } from '@plugins/quests/mesanim';
+import { giveOrDrop } from '@plugins/quests/romeo-and-juliet/stages';
+import { coinsHeld, payCoins } from '@plugins/travel/fare';
 
-const talkToBartender: npcInteractionActionHandler = details => {
-    const { player, npc } = details;
+/**
+ * The Blue Moon Inn's bartender, Varrock. His talk is the OSRS wiki's Transcript:Bartender (Blue Moon Inn) (rev
+ * 15386423): its "Historical" section, the text before OSRS rewrote it ("a computer game... called RuneScape", where OSRS
+ * now has "an online game... called Old School RuneScape"), which Lost City 377's bartender.rs2 (289's) matches line for
+ * line; the moods and "You buy a pint of beer." are bartender.rs2's. Not here: Alfred Grimhand's Barcrawl (its quest)
+ * and his treasure trail lines.
+ */
+const BEER_PRICE = 2;
 
-    dialogue(
-        [player, { npc, key: 'bartender' }],
-        [
-            bartender => [Emote.HAPPY, 'What can I do yer for?'],
-            options => [
-                `A glass of your finest ale please.`,
-                [
-                    player => [Emote.HAPPY, `A glass of your finest ale please.`],
-                    bartender => [Emote.HAPPY, `No problemo. That'll be 2 coins.`],
-                    execute(() => {
-                        const index = player.inventory.findIndex(gameId('rs:coins'));
-                        const hasCoins = player.inventory.has(gameId('rs:coins'));
-
-                        if (!hasCoins) {
-                            dialogue(
-                                [player, { npc, key: 'bartender' }],
-                                [player => [Emote.VERY_SAD, `Oh dear. I don't seem to have enough money.`]],
-                            );
-                        }
-
-                        if (hasCoins && player.inventory.amountInStack(index) >= 2) {
-                            const amount = player.inventory.amountInStack(index);
-                            // Check inventory.
-                            if (!player.inventory.hasSpace()) {
-                                player.sendMessage(`You don't have enough space in your inventory.`);
-                                return;
-                            }
-
-                            // Take the coins
-                            player.inventory.remove(index);
-                            if (amount - 2 !== 0) {
-                                player.inventory.add({
-                                    itemId: gameId('rs:coins'),
-                                    amount: amount - 2,
-                                });
-                            }
-
-                            // Give the beer.
-                            player.inventory.add(gameId('rs:beer'));
-                            player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
-                        }
-                    }),
-                ],
-                `Can you recommend where an adventurer might make his fortune?`,
-                [
-                    player => [Emote.WONDERING, `Can you recommend where an adventurer might make his fortune?`],
-                    bartender => [Emote.LAUGH, `Ooh I don't know if I should be giving away information, makes the game too easy.`],
-                    options => [
-                        `Oh ah well...`,
-                        [player => [Emote.WORRIED, `Oh ah well...`]],
-                        `Game? What are you talking about?`,
-                        [
-                            player => [Emote.WORRIED, `Game? What are you talking about?`],
-                            bartender => [Emote.GENERIC, `This world around us... is an online game... called Old School RuneScape.`],
-                            player => [Emote.GENERIC, `Nope, still don't understand what you are talking about. What does 'online' mean?`],
-                            bartender => [
-                                Emote.GENERIC,
-                                `It's a sort of connection between magic boxes across the world, big boxes on people's desktops and little ones people can carry. They can talk to each other to play games.`,
-                            ],
-                            player => [Emote.GENERIC, `I give up. You're obviously completely mad!`],
-                        ],
-                        `Just a small clue?`,
-                        [
-                            player => [Emote.WONDERING, `Just a small clue?`],
-                            bartender => [
-                                Emote.VERY_SAD,
-                                `Go and talk to the bartender at the Jolly Boar Inn, he doesn't seem to mind giving away clues.`,
-                            ],
-                        ],
+const talkToBartender: npcInteractionActionHandler = async ({ player, npc }) => {
+    const participants = [player, { npc, key: 'bartender' }];
+    let buys = false;
+    await dialogue(participants, [
+        bartender => [Mood.quiz, `What can I do yer for?`],
+        options => [
+            `A glass of your finest ale please.`,
+            [
+                player => [Mood.happy, `A glass of your finest ale please.`],
+                bartender => [Mood.happy, `No problemo. That'll be 2 coins.`],
+                execute(() => (buys = true)),
+            ],
+            `Can you recommend where an adventurer might make his fortune?`,
+            [
+                player => [Mood.quiz, `Can you recommend where an adventurer might make his fortune?`],
+                bartender => [Mood.shifty, `Ooh I don't know if I should be giving away information, makes the computer game too easy.`],
+                options => [
+                    `Oh ah well...`,
+                    [player => [Mood.confused, `Oh ah well...`]],
+                    `Computer game? What are you talking about?`,
+                    [
+                        player => [Mood.confused, `Computer game? What are you talking about?`],
+                        bartender => [Mood.shifty, `This world around us... is a computer game... called RuneScape.`],
+                        player => [Mood.confused, `Nope, still don't understand what you are talking about. What's a computer?`],
+                        bartender => [Mood.shifty, `It's a sort of magic box thing, which can do all sorts of stuff.`],
+                        player => [Mood.angry, `I give up. You're obviously completely mad!`],
                     ],
-                ],
-                `Do you know where I can get some good equipment?`,
-                [
-                    player => [Emote.WONDERING, `Do you know where I can get some good equipment?`],
-                    bartender => [
-                        Emote.HAPPY,
-                        `Well, there's the sword shop across the road, or there's also all sorts of shops up around the market.`,
+                    `Just a small clue?`,
+                    [
+                        player => [Mood.quiz, `Just a small clue?`],
+                        bartender => [
+                            Mood.shifty,
+                            `Go and talk to the bartender at the Jolly Boar Inn, he doesn't seem to mind giving away clues.`,
+                        ],
                     ],
                 ],
             ],
+            `Do you know where I can get some good equipment?`,
+            [
+                player => [Mood.quiz, `Do you know where I can get some good equipment?`],
+                bartender => [
+                    Mood.neutral,
+                    `Well, there's the sword shop across the road, or there's also all sorts of shops up around the market.`,
+                ],
+            ],
         ],
-    );
+    ]);
+    if (!buys) {
+        return;
+    }
+    if (coinsHeld(player) < BEER_PRICE) {
+        await dialogue(participants, [player => [Mood.sad, `Oh dear. I don't seem to have enough money.`]]);
+        return;
+    }
+    payCoins(player, BEER_PRICE);
+    giveOrDrop(player, 'rs:beer', player.position);
+    player.sendMessage(`You buy a pint of beer.`);
 };
 
 const talkToCook: npcInteractionActionHandler = details => {
@@ -194,11 +178,19 @@ export default {
         {
             type: 'npc_interaction',
             npcs: 'rs:blue_moon_inn_bartender',
+            options: 'talk-to',
+            walkTo: true,
+            priority: -20,
+            mayPass: true,
             handler: talkToBartender,
         },
         {
             type: 'npc_interaction',
             npcs: 'rs:blue_moon_inn_charlie',
+            options: 'talk-to',
+            walkTo: true,
+            priority: -20,
+            mayPass: true,
             handler: talkToCook,
         },
     ],

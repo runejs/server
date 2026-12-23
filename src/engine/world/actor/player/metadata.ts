@@ -63,12 +63,10 @@ export type PlayerMetadata = {
     lastOpenedShopKey: string;
 
     /**
-     * Where the player is in making a canoe: the station they are at (an index into the river's stations) and,
-     * once shaped, which canoe. Cleared when the canoe sinks at its destination.
+     * The canoe station the player is choosing a canoe or a destination at, as an index into the river's stations.
      */
     canoe: {
         station: number;
-        type?: number;
     };
 
     /**
@@ -116,13 +114,6 @@ export type PlayerMetadata = {
      * Used to provide `undo` functionality to the `spawn-scenery` command.
      */
     lastSpawnedScenery: LandscapeObject;
-
-    /**
-     * The world tick on which the player last lit a fire.
-     *
-     * Used to prevent the player from lighting fires too quickly.
-     */
-    lastFireTick: number;
 
     /**
      * The ID of the player's currently open skill guide.

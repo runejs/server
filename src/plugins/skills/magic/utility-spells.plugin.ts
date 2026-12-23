@@ -6,10 +6,10 @@ import { findItem, widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { activeWorld } from '@engine/world';
-import type { Player } from '@engine/world/actor/player/player';
-import { hasLineOfSight } from '@engine/world/map/line-of-sight';
-import { type CombatSpell, canCast, consumeRunes } from '@plugins/combat/core/spells';
-import { widgetButtonIds } from '@plugins/skills/smithing/smelting-constants';
+import { type Player, SidebarTab } from '@engine/world/actor/player/player';
+import { type CombatSpell, canCast, consumeRunes, runesSpent } from '@plugins/combat/core/spells';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { displayTeaGuarded } from '@plugins/npcs/varrock/display-tea';
 import * as data from '../../../../data/config/utility-spells.json';
 
 /**
@@ -70,23 +70,35 @@ const cast = (player: Player, spell: UtilitySpell, animation: number, graphic: n
     castLook(player, animation, graphic, sound);
 };
 
+/**
+ * Back to the spellbook, the open interface closed: Lost City's if_settabactive(^tab_magic) at the start of the
+ * cast ("osrs sets tab back no matter what") and its if_close.
+ */
 const backToSpellbook = (player: Player): void => {
     player.interfaceState.closeAllSlots();
+    player.outgoingPackets.setCurrentTab(SidebarTab.MAGIC);
 };
 
-/** A spell's delay before the next cast, as 2004Scape's p_delay(n): n + 1 ticks. */
+/**
+ * The cast's p_delay(n): the caster is held, and a click while held is dropped. From a click (between ticks) that is
+ * n + 2 ticks to the next cast: 3 for p_delay(1), 5 for High Alchemy's p_delay(3), as recorded.
+ */
 const pause = (player: Player, pDelay: number): void => {
-    player.delayManager.applyDelay(pDelay + 1);
+    void player.delayManager.scriptDelay(pDelay);
 };
 
 const keyOf = (itemId: number): string => findItem(itemId)?.key ?? '';
 
+/** What the game says to a spell cast on an item it is not for, or undefined: the quests' things, a pet. */
+const refusalOf = (refusals: { items: string[]; line: string }[], itemId: number): string | undefined =>
+    refusals.find(({ items }) => items.some(key => gameId(key) === itemId))?.line;
+
 /** The runes a spell needs, counted with the one being spent on it (alchemy on the very runes it takes). */
 const enoughLeftWith = (player: Player, spell: UtilitySpell, itemId: number): boolean => {
-    const key = keyOf(itemId);
-    const needed = spell.runes[key];
-    if (needed !== undefined && player.inventory.amount(itemId) - needed < 1) {
-        player.sendMessage(`You do not have enough ${findItem(itemId)?.name.replace(/ rune$/, '')} Runes to cast this spell.`);
+    const rune = findItem(itemId);
+    const spent = runesSpent(player, asCast(spell)).get(itemId) ?? 0;
+    if (rune && spent > 0 && player.inventory.amount(itemId) - spent < 1) {
+        player.sendMessage(`You do not have enough ${rune.name.replace(/ rune$/, '')} Runes to cast this spell.`);
         return false;
     }
     return true;
@@ -104,6 +116,11 @@ const alchemy =
             player.sendMessage('Coins are already made of gold.');
             return;
         }
+        const refusal = refusalOf(data.refusals.alchemy, item.itemId);
+        if (refusal) {
+            player.sendMessage(refusal);
+            return;
+        }
         const value = findItem(item.itemId)?.value ?? 0;
         const coins = Math.max(Math.floor((value * share) / 10), 1);
         cast(player, spell, look.animation, look.graphic, look.sound);
@@ -112,7 +129,7 @@ const alchemy =
         } else {
             player.removeItem(itemSlot);
         }
-        player.giveItem({ itemId: gameId('rs:coins'), amount: coins });
+        giveOrDrop(player, { itemId: gameId('rs:coins'), amount: coins });
         pause(player, pDelay);
     };
 
@@ -120,6 +137,7 @@ const alchemy =
 const enchant =
     (spell: UtilitySpell) =>
     ({ player, item, itemSlot }: MagicOnItemAction): void => {
+        backToSpellbook(player);
         if (!canCast(player, asCast(spell))) {
             return;
         }
@@ -145,10 +163,11 @@ const enchant =
         pause(player, 1);
     };
 
-/** The bars by the ore that goes into them, from Smithing's furnace table. */
-const barsByOre = new Map([...widgetButtonIds.values()].map(smeltable => [smeltable.bar.ingredients[0].itemId, smeltable.bar] as const));
+type SuperheatBar = { level: number; xp: number; ingredients: [string, number][]; missing?: string };
+const superheatBars = show.superheat.bars as unknown as Record<string, SuperheatBar>;
+const smeltsTo = show.superheat.smeltsTo as Record<string, string>;
 
-/** Superheat Item: an ore, with its coal, into a bar on the spot, with the Smithing XP of smelting it. */
+/** Superheat Item (Lost City 377's superheat.rs2): an ore, with its coal, into a bar on the spot, with the Smithing XP. */
 const superheat =
     (spell: UtilitySpell) =>
     ({ player, item }: MagicOnItemAction): void => {
@@ -156,47 +175,58 @@ const superheat =
         if (!canCast(player, asCast(spell))) {
             return;
         }
-        let bar = barsByOre.get(item.itemId);
-        if (!bar) {
+        const ore = keyOf(item.itemId);
+        if (ore === show.superheat.elementalOre.item) {
+            player.sendMessage(show.superheat.elementalOre.message);
+            return;
+        }
+        let barKey = smeltsTo[ore];
+        if (!barKey) {
             player.playSound(show.superheat.failSound);
             player.playGraphics({ id: show.superheat.failGraphic, height: CAST_HEIGHT });
             player.sendMessage('You need to cast superheat item on ore.');
             return;
         }
-        // Iron with coal to hand, and the level for it, goes to steel
-        const steel = [...barsByOre.values()].find(each => each.barId === gameId('rs:steel_bar'));
+        // Iron with more than one coal to hand, and Smithing 30, goes to steel
+        const { steel } = show.superheat;
         if (
-            item.itemId === gameId('rs:iron_ore') &&
-            steel &&
-            player.inventory.amount(gameId('rs:coal')) > 1 &&
-            player.skills.getLevel('smithing') >= 30
+            ore === 'rs:iron_ore' &&
+            player.inventory.amount(gameId('rs:coal')) > steel.coalMoreThan &&
+            player.skills.getLevel('smithing') >= steel.level
         ) {
-            bar = steel;
+            barKey = 'rs:steel_bar';
         }
-        const barName = findItem(bar.barId)?.name ?? 'bar';
-        if (player.skills.getLevel('smithing') < bar.requiredLevel) {
-            player.sendMessage(
-                `You need a smithing level of at least ${bar.requiredLevel} to smelt ${barName.replace(/ bar$/, '').toLowerCase()}.`,
-            );
+        const bar = superheatBars[barKey];
+        // The bar's name without " bar", as the game names it: "Mithril"
+        const metal = (findItem(barKey)?.name ?? '').replace(/ bar$/, '');
+        if (player.skills.getLevel('smithing') < bar.level) {
+            player.sendMessage(`You need a smithing level of at least ${bar.level} to smelt ${metal}.`);
             return;
         }
-        if (bar.ingredients.some(ingredient => player.inventory.amount(ingredient.itemId) < ingredient.amount)) {
-            const missingOre = show.superheat.missingOre as Record<string, string>;
-            player.sendMessage(missingOre[findItem(bar.barId)?.key ?? ''] ?? `You don't have the ores to make a ${barName.toLowerCase()}.`);
+        if (bar.ingredients.some(([key, count]) => player.inventory.amount(gameId(key)) < count)) {
+            if (bar.missing) {
+                player.sendMessage(bar.missing);
+            }
             return;
         }
         cast(player, spell, show.superheat.animation, show.superheat.graphic, show.superheat.sound);
-        for (const ingredient of bar.ingredients) {
-            for (let taken = 0; taken < ingredient.amount; taken++) {
-                player.removeFirstItem(ingredient.itemId);
+        const { goldsmithing } = show.superheat;
+        const xp =
+            barKey === goldsmithing.bar && player.isItemEquipped(gameId(goldsmithing.gauntlets)) ? bar.xp * goldsmithing.times : bar.xp;
+        player.skills.addExp('smithing', xp);
+        for (const [key, count] of bar.ingredients) {
+            for (let taken = 0; taken < count; taken++) {
+                player.removeFirstItem(gameId(key));
             }
         }
-        player.giveItem(bar.barId);
-        player.skills.addExp('smithing', bar.experience);
+        player.giveItem(barKey);
         pause(player, 1);
     };
 
-/** How far Telekinetic Grab reaches (2004Scape's approach range for an op on a ground item). */
+/**
+ * How far Telekinetic Grab reaches, with the item in sight (Lost City's approach to an op on a ground item): from farther the
+ * player walks nearer first.
+ */
 const TELEGRAB_RANGE = 10;
 
 /** Telekinetic Grab: the spell flies to the item and brings it back, if it is still there when it lands. */
@@ -206,11 +236,15 @@ const telegrab =
         if (!canCast(player, asCast(spell))) {
             return;
         }
-        const to = worldItem.position;
-        if (!player.position.withinInteractionDistance(to, TELEGRAB_RANGE) || !hasLineOfSight(player.position, to, 1, 1, player.instance)) {
-            player.sendMessage("I can't reach that!");
+        if (displayTeaGuarded(player, worldItem.itemId)) {
             return;
         }
+        const refusal = refusalOf(data.refusals.telegrab, worldItem.itemId);
+        if (refusal) {
+            player.sendMessage(refusal);
+            return;
+        }
+        const to = worldItem.position;
         const details = findItem(worldItem.itemId);
         if (player.inventory.isFull() && !(details?.stackable && player.inventory.has(worldItem.itemId))) {
             player.sendMessage("You don't have enough inventory space to hold that item.");
@@ -241,22 +275,30 @@ const telegrab =
             );
             viewer.outgoingPackets.sendStationaryGraphic(to, look.impact, 0, duration);
         }
-        player.delayManager.applyDelay(3);
-        await activeWorld.ticks(3);
+        try {
+            await player.delayManager.scriptDelay(2);
+        } catch {
+            // Left the world: the item stays where it is
+            return;
+        }
         player.skills.addExp('magic', spell.experience);
         if (!worldItem.instance || worldItem.removed) {
             player.sendMessage("Too late - it's gone!");
+            pause(player, 1);
             return;
         }
-        worldItem.instance.despawnWorldItem(worldItem);
         const added = player.inventory.add({
             itemId: worldItem.itemId,
             amount: worldItem.amount,
             ...(worldItem.data ? { data: worldItem.data } : {}),
         });
+        // UNVERIFIED (MR-22): that it stays where it lies when the pack has filled while the spell flew. Lost City's engine would
+        // lose it; a recording of it would settle what the game did
         if (added) {
+            worldItem.instance.despawnWorldItem(worldItem);
             player.outgoingPackets.sendUpdateSingleWidgetItem(widgets.inventory, added.slot, added.item);
         }
+        pause(player, 1);
     };
 
 /** Charging an orb: cast on the obelisk of its element, an unpowered orb in the pack. */
@@ -272,7 +314,7 @@ const chargeOrb =
         }
         if (spell.obelisk !== `rs:object/${object.objectId}`) {
             const element = spell.key.replace('rs:charge_', '').replace('_orb', '');
-            player.sendMessage(`This spell needs to be cast on an ${element} obelisk.`);
+            player.sendMessage(`This spell needs to be cast on ${/^[ae]/.test(element) ? 'an' : 'a'} ${element} obelisk.`);
             return;
         }
         const convert = spell.converts![0];
@@ -286,6 +328,16 @@ const chargeOrb =
 const bonesToBananas =
     (spell: UtilitySpell): buttonActionHandler =>
     ({ player }) => {
+        // A held player's click is dropped, as for the spells cast on something
+        if (player.delayManager.isDelayed()) {
+            return;
+        }
+        // Bones to Peaches is bought at the Mage Training Arena, which is not built.
+        // UNVERIFIED (MF-17): until it is bought nothing is said; no source has the refusal
+        const unlock = (spell as UtilitySpell & { unlock?: string }).unlock;
+        if (unlock && !player.savedMetadata[unlock]) {
+            return;
+        }
         if (!canCast(player, asCast(spell))) {
             return;
         }
@@ -301,6 +353,65 @@ const bonesToBananas =
         }
         cast(player, spell, convert.animation, convert.graphic, convert.sound);
         pause(player, 2);
+    };
+
+type BoltEnchantment = (typeof data.enchantBolts.bolts)[number];
+const bolts = data.enchantBolts;
+
+/** The spell as combat's rune check reads one, for a bolt's enchantment. */
+const boltSpell = (bolt: BoltEnchantment): UtilitySpell => ({
+    key: `rs:enchant_bolt_${bolt.name}`,
+    button: bolts.spellButton,
+    level: bolt.level,
+    runes: Object.fromEntries(Object.entries(bolt.runes).filter((entry): entry is [string, number] => entry[1] !== undefined)),
+    experience: bolt.experience,
+});
+
+/** Enchant Crossbow Bolt: its screen (432), every bolt listed with its level (the 435's). */
+const openBoltEnchanting: buttonActionHandler = ({ player }) => {
+    player.interfaceState.openWidget(bolts.screen, { slot: 'screen' });
+};
+
+/**
+ * A bolt on the screen: up to ten of them enchanted for the runes, 4462, 759 at the feet, enchanted_tipping and
+ * 'The magic of the runes coaxes out the true nature of the gem tips.' (recorded), three ticks to the next cast.
+ */
+const enchantBolts =
+    (bolt: BoltEnchantment): buttonActionHandler =>
+    ({ player }) => {
+        if (player.delayManager.isDelayed()) {
+            return;
+        }
+        const spell = boltSpell(bolt);
+        if (!canCast(player, asCast(spell))) {
+            return;
+        }
+        const from = gameId(bolt.from);
+        const held = player.inventory.amount(from);
+        if (held < 1) {
+            return;
+        }
+        const count = Math.min(held, bolts.perCast);
+        consumeRunes(player, asCast(spell));
+        let left = count;
+        for (const slot of player.inventory.findAll(from)) {
+            const stack = player.inventory.items[slot]!;
+            const taken = Math.min(stack.amount, left);
+            player.inventory.set(slot, stack.amount > taken ? { itemId: from, amount: stack.amount - taken } : null);
+            left -= taken;
+            if (left === 0) {
+                break;
+            }
+        }
+        // UNVERIFIED (FP-1): with no room they fall at the feet, Lost City's engine rule; it has no script for this spell. A
+        // recording of a cast with a full pack would settle it.
+        giveOrDrop(player, { itemId: gameId(bolt.to), amount: count });
+        player.skills.addExp('magic', bolt.experience);
+        player.playAnimation(bolts.animation);
+        player.playGraphics({ id: bolts.graphic, delay: 0, height: bolts.graphicHeight });
+        player.playSound(bolts.sound);
+        player.sendMessage(bolts.message);
+        pause(player, bolts.pDelay);
     };
 
 const on = (spell: UtilitySpell, handler: (action: MagicOnItemAction) => void) => ({
@@ -331,12 +442,14 @@ export default {
             type: 'magic_on_world_item',
             widgetIds: [SPELLBOOK],
             buttonIds: [spells['rs:telegrab'].button],
+            approachRange: TELEGRAB_RANGE,
             handler: telegrab(spells['rs:telegrab']),
         },
         ...orbs.map(key => ({
             type: 'magic_on_object',
             widgetIds: [SPELLBOOK],
             buttonIds: [spells[key].button],
+            walkTo: true,
             handler: chargeOrb(spells[key]),
         })),
         {
@@ -345,5 +458,13 @@ export default {
             buttonIds: [spells['rs:bones_to_bananas'].button],
             handler: bonesToBananas(spells['rs:bones_to_bananas']),
         },
+        {
+            type: 'button',
+            widgetId: SPELLBOOK,
+            buttonIds: [spells['rs:bones_to_peaches'].button],
+            handler: bonesToBananas(spells['rs:bones_to_peaches']),
+        },
+        { type: 'button', widgetId: SPELLBOOK, buttonIds: [bolts.spellButton], handler: openBoltEnchanting },
+        ...bolts.bolts.map(bolt => ({ type: 'button', widgetId: bolts.screen, buttonIds: [bolt.button], handler: enchantBolts(bolt) })),
     ],
 } as ContentPlugin;

@@ -40,9 +40,8 @@ describe('the axes', () => {
         expect(new Set(AXES.map(axe => axe.animationId)).size).toBe(AXES.length);
     });
 
-    it('get faster from bronze to dragon', () => {
-        const speeds = [...AXES].reverse().map(axe => axe.speed);
-        expect([...speeds].sort((a, b) => a - b)).toEqual(speeds);
+    it('are each of a metal of their own, for the odds', () => {
+        expect(AXES.map(axe => axe.itemId)).toEqual(AXES.map(axe => AXE_ITEM[axe.metal]));
     });
 
     it('find an axe by item', () => {
@@ -57,11 +56,11 @@ describe('the trees', () => {
     it('need the levels of late 2006', () => {
         expect(Object.fromEntries(TREES.map(tree => [tree.name, tree.level]))).toEqual({
             Tree: 1,
+            'Dead tree': 1,
             'Achey Tree': 1,
             Oak: 15,
             Willow: 30,
             Teak: 35,
-            'Dramen tree': 36,
             'Maple tree': 45,
             'Hollow tree': 45,
             Mahogany: 50,
@@ -73,11 +72,11 @@ describe('the trees', () => {
     it('give the experience of late 2006', () => {
         expect(Object.fromEntries(TREES.map(tree => [tree.name, tree.experience]))).toEqual({
             Tree: 25,
+            'Dead tree': 25,
             'Achey Tree': 25,
             Oak: 37.5,
             Willow: 67.5,
             Teak: 85,
-            'Dramen tree': 0,
             'Maple tree': 100,
             'Hollow tree': 82.5,
             Mahogany: 125,
@@ -89,11 +88,11 @@ describe('the trees', () => {
     it('name a log for every tree', () => {
         expect(TREES.map(tree => tree.logs)).toEqual([
             'rs:logs',
+            'rs:charcoal',
             'rs:achey_logs',
             'rs:oak_logs',
             'rs:willow_logs',
             'rs:teak_logs',
-            'rs:dramen_branch',
             'rs:maple_logs',
             'rs:bark',
             'rs:mahogany_logs',
@@ -109,10 +108,6 @@ describe('the trees', () => {
         expect(byName['Magic tree'].fallChance).toBe(1 / 8);
     });
 
-    it('never fell the dramen tree', () => {
-        expect(byName['Dramen tree'].fallChance).toBe(0);
-    });
-
     it('list each standing tree once', () => {
         const ids = treeIds();
         expect(new Set(ids).size).toBe(ids.length);
@@ -126,8 +121,8 @@ describe('the trees', () => {
         }
     });
 
-    it('lists the dramen tree, which has no stump', () => {
-        expect(byName['Dramen tree'].objects.get(1292)).toBeNull();
+    it('leaves the Dramen tree to Lost City, whose tree it is', () => {
+        expect(treeFor(1292)).toBeUndefined();
     });
 
     it('include dead trees as normal trees', () => {
@@ -141,6 +136,24 @@ describe('the trees', () => {
 
     it('know nothing of a stump', () => {
         expect(treeFor(1342)).toBeUndefined();
+    });
+});
+
+describe("how long a stump stands (Lost City 377's trees.dbrow respawnrate; review woodcutting WC-F7)", () => {
+    it.each([
+        ['Tree', 120, 199],
+        ['Dead tree', 120, 199],
+        ['Achey Tree', 120, 199],
+        ['Oak', 30, 30],
+        ['Willow', 30, 30],
+        ['Teak', 30, 30],
+        ['Maple tree', 120, 120],
+        ['Hollow tree', 86, 86],
+        ['Mahogany', 28, 28],
+        ['Yew', 200, 200],
+        ['Magic tree', 400, 400],
+    ])('%s: %i to %i ticks on an empty world', (name, low, high) => {
+        expect(TREES.find(tree => tree.name === name)!.respawn).toEqual({ low, high });
     });
 });
 
@@ -180,5 +193,31 @@ describe('the cycle', () => {
 
     it('shakes a nest loose one log in 256', () => {
         expect(NEST_CHANCE).toBe(1 / 256);
+    });
+});
+
+describe("the trees' stumps (Lost City 377's trees/*.loc next_loc_stage; review woodcutting WC-F2, WC-F3)", () => {
+    const stumpOf = (tree: number): number | null | undefined => treeFor(tree)?.objects.get(tree);
+
+    it.each([
+        [1282, 1348],
+        [1284, 1345],
+        [1291, 1353],
+        [1330, 1355],
+        [1331, 1355],
+        [1332, 1355],
+        [1281, 1355],
+        [1308, 1344],
+        [1307, 1344],
+        [1309, 1357],
+        [1306, 1342],
+    ])('%i falls to %i', (tree, stump) => {
+        expect(stumpOf(tree)).toBe(stump);
+    });
+
+    it('gives charcoal from the burnt dead tree 1384, falling to 1359', () => {
+        expect(treeFor(1384)?.logs).toBe('rs:charcoal');
+        expect(treeFor(1384)?.experience).toBe(25);
+        expect(stumpOf(1384)).toBe(1359);
     });
 });

@@ -1,6 +1,6 @@
 import { findItem } from '@engine/config/config-handler';
 import { setDarkness } from '@engine/interface/fade';
-import { type TabType, tabIndex } from '@engine/interface/interface-state';
+import { tabIndex } from '@engine/interface/interface-state';
 import { MinimapState } from '@engine/net/outbound-packet-handler';
 import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
@@ -8,16 +8,17 @@ import { Emote, dialogue } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Hold, HoldBreak } from '@engine/world/actor/player/lock';
 import type { Player } from '@engine/world/actor/player/player';
-import type { MusicHold } from '@engine/world/sound/player-music';
+import { projectileLockOn } from '@engine/world/actor/util';
 import { type Arena, type ArenaCloseReason, openArena } from '@engine/world/arena';
 import { type Direction, directionData } from '@engine/world/direction';
 import type { WorldInstance } from '@engine/world/instances';
 import type { WorldItem } from '@engine/world/items/world-item';
 import { areaContains } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
+import type { MusicHold } from '@engine/world/sound/player-music';
 import type { LandscapeObject } from '@runejs/filestore';
-import { projectileLockOn } from '@engine/world/actor/util';
 import { cutsceneLength, cutsceneProblems, isActorStep, stageLevel } from './problems';
+import { CYCLES_PER_TICK, projectileFlight } from './projectile';
 import { type ActorStep, type Cutscene, type DialogueLine, PLAYER, type Step, type Tile, type WorldStep } from './schema';
 
 /**
@@ -37,10 +38,6 @@ const DARKNESS_STEPS = 4;
 const WALK_GRACE_TICKS = 2;
 // How long a cutscene's song plays on after it ends, for a fight that follows it to take the music over seamlessly
 const MUSIC_LINGER_TICKS = 2;
-// Client cycles of 20 ms in a tick of 600
-const CYCLES_PER_TICK = 30;
-// How high a projectile flies when the step does not say, in units of 4 above the ground: about chest height
-const PROJECTILE_HEIGHT = 43;
 const EXACT_DIRECTIONS = { NORTH: 0, EAST: 1, SOUTH: 2, WEST: 3 } as const;
 
 type Abort = HoldBreak | ArenaCloseReason;
@@ -54,18 +51,45 @@ type Abort = HoldBreak | ArenaCloseReason;
  * A cutscene with structural problems (`cutsceneProblems`) is refused before it starts; ids are the content
  * validator's to check.
  */
-export const playCutscene = async (player: Player, cutscene: Cutscene, options: CutsceneOptions = {}): Promise<CutsceneOutcome> => {
+export const playCutscene = (player: Player, cutscene: Cutscene, options: CutsceneOptions = {}): Promise<CutsceneOutcome> =>
+    playCutscenes(player, [{ cutscene, options }]);
+
+/**
+ * Plays cutscenes one straight after the other, as one to the player: a minimap or tabs that one of them hid stay hidden
+ * into the next, and come back after the last. One cut short ends the row. All are checked before the first starts, and a
+ * player already watching one is refused.
+ */
+export const playCutscenes = async (
+    player: Player,
+    row: ReadonlyArray<{ cutscene: Cutscene; options?: CutsceneOptions }>,
+): Promise<CutsceneOutcome> => {
+    // The lock would let a second hold in, and two cutscenes would play over one another
     if (player.lock.has('cutscene')) {
         throw new Error(`${player.username} is already watching a cutscene.`);
     }
     // Content is checked when it loads; this catches a cutscene built in code, before it holds anyone
-    const problems = cutsceneProblems(cutscene);
-    if (problems.length !== 0) {
-        throw new Error(`Cutscene ${cutscene.id} cannot be played: ${problems.join('; ')}`);
+    for (const { cutscene } of row) {
+        const problems = cutsceneProblems(cutscene);
+        if (problems.length !== 0) {
+            throw new Error(`Cutscene ${cutscene.id} cannot be played: ${problems.join('; ')}`);
+        }
     }
-    const run = new CutsceneRun(player, cutscene, options);
-    return run.play();
+    let hidden: Hidden = { minimap: false, tabs: false };
+    for (const [index, { cutscene, options }] of row.entries()) {
+        const run = new CutsceneRun(player, cutscene, options ?? {}, hidden, index < row.length - 1);
+        if ((await run.play()) !== 'finished') {
+            return 'aborted';
+        }
+        hidden = run.hidden;
+    }
+    return 'finished';
 };
+
+/** What of the player's own screen is hidden: a black or locked minimap, and the side tabs. */
+interface Hidden {
+    minimap: boolean;
+    tabs: boolean;
+}
 
 class CutsceneRun {
     private readonly hold: Hold;
@@ -76,8 +100,9 @@ class CutsceneRun {
     private readonly spawnedObjects: LandscapeObject[] = [];
     private readonly hiddenObjects: LandscapeObject[] = [];
     private readonly items: WorldItem[] = [];
-    // Walks to settle when their budget runs out: the actor is put on the last tile if it has not arrived
-    private readonly settles: Array<{ tick: number; actor: Actor; tile: Tile }> = [];
+    // Walks to settle when their budget runs out: the actor is put on the last tile if it has not arrived, unless the
+    // walk is forced
+    private readonly settles: Array<{ tick: number; actor: Actor; tile: Tile; forced: boolean }> = [];
     private arena: Arena | null = null;
     private closingStage = false;
     private abortedBy: Abort | null = null;
@@ -85,8 +110,8 @@ class CutsceneRun {
     private signalAbort!: () => void;
     private darkness = 0;
     private fading: 'in' | 'out' | null = null;
-    private minimapChanged = false;
-    private tabsHidden = false;
+    // The player's own NPC look before a `transform` step gave them another, put back when the cutscene is over
+    private ownLook: { npc: number | undefined } | null = null;
     // The music a `song` step took, given back when the cutscene is over
     private music: MusicHold | null = null;
 
@@ -94,7 +119,12 @@ class CutsceneRun {
         private readonly player: Player,
         private readonly cutscene: Cutscene,
         private readonly options: CutsceneOptions,
+        // As the cutscene before it in a row left them, and as this one does
+        public readonly hidden: Hidden,
+        // Whether another follows at once, and takes over what is hidden
+        private readonly followed: boolean,
     ) {
+        this.hidden = { ...hidden };
         this.start = player.position.copy();
         // The floor the checks gave the cutscene's tiles; a shared stage plays where the player is when it names none
         this.level = stageLevel(cutscene) ?? player.position.level;
@@ -137,6 +167,10 @@ class CutsceneRun {
         if (reason === 'logout' && !this.arena && this.cutscene.end !== 'stay') {
             // The save follows at once; an arena puts its player back by itself
             this.player.position = this.start.copy();
+        }
+        if (reason === 'logout') {
+            // Nor is the cutscene's look saved with them
+            this.restoreLook();
         }
         this.abort(reason);
     }
@@ -273,7 +307,7 @@ class CutsceneRun {
         }
         const path = step.walk ?? step.run;
         if (path) {
-            this.walk(actor, path, step.run !== undefined, step.at, step.ticks);
+            this.walk(actor, path, step.run !== undefined, step.at, step.ticks, step.forced === true);
         }
         if (step.face !== undefined) {
             const target = typeof step.face === 'string' ? this.actor(step.face) : this.position(step.face);
@@ -295,7 +329,12 @@ class CutsceneRun {
             actor.overhead(step.say);
         }
         if (step.transform) {
-            (actor as Npc).transformInto(step.transform);
+            if (actor === this.player) {
+                this.ownLook ??= { npc: this.player.savedMetadata.npcTransformation };
+                this.player.transformInto(step.transform);
+            } else {
+                (actor as Npc).transformInto(step.transform);
+            }
         }
         if (step.despawn) {
             (actor as Npc).despawn();
@@ -303,13 +342,22 @@ class CutsceneRun {
         }
     }
 
-    private walk(actor: Actor, path: Tile[], running: boolean, at: number, budget: number | undefined): void {
+    private walk(actor: Actor, path: Tile[], running: boolean, at: number, budget: number | undefined, forced: boolean): void {
         const queue = actor.walkingQueue;
         queue.clear();
+        // A new walk replaces the one the actor was on, and its settling with it
+        for (let i = this.settles.length - 1; i >= 0; i--) {
+            if (this.settles[i].actor === actor) {
+                this.settles.splice(i, 1);
+            }
+        }
         queue.valid = true;
         queue.speed = running ? 'run' : 'walk';
         // A cutscene's walk goes where it is told: nobody standing in the way holds it up
         queue.scripted = true;
+        // A forced walk goes through walls as well, as Lost City's ~forcemove (agility.rs2:123-128); set before the
+        // steps are added, which checks them
+        queue.forced = forced;
         let tiles = 0;
         let from: Tile = actor.position;
         for (const tile of path) {
@@ -318,17 +366,24 @@ class CutsceneRun {
             from = tile;
         }
         const needs = Math.ceil(tiles / (running ? 2 : 1));
-        this.settles.push({ tick: at + (budget ?? needs + WALK_GRACE_TICKS), actor, tile: path[path.length - 1] });
+        this.settles.push({ tick: at + (budget ?? needs + WALK_GRACE_TICKS), actor, tile: path[path.length - 1], forced });
     }
 
     private settleWalks(clock: number): void {
         for (let i = this.settles.length - 1; i >= 0; i--) {
-            const { tick, actor, tile } = this.settles[i];
+            const { tick, actor, tile, forced } = this.settles[i];
             if (tick > clock) {
                 continue;
             }
             this.settles.splice(i, 1);
             actor.walkingQueue.speed = null;
+            if (forced) {
+                // Every step of a forced walk is taken, so it is not snapped; once it is over the actor keeps to the map
+                if (!actor.walkingQueue.moving()) {
+                    actor.walkingQueue.forced = false;
+                }
+                continue;
+            }
             if (actor.position.x !== tile.x || actor.position.y !== tile.y) {
                 actor.walkingQueue.clear();
                 this.place(actor, tile);
@@ -369,7 +424,7 @@ class CutsceneRun {
             const { id, at, height, delay } = step.spotAnim;
             this.stageInstance.playGraphic(this.position(at), id, height ?? 0, delay ?? 0);
         } else if ('sound' in step) {
-            player.playSound(step.sound.id, step.sound.volume ?? 10);
+            player.playSound(step.sound.id, 1, step.sound.delay ?? 0);
         } else if ('projectile' in step) {
             this.fire(step.projectile);
         } else if ('jingle' in step) {
@@ -385,7 +440,7 @@ class CutsceneRun {
         } else if ('minimap' in step) {
             const state = { normal: MinimapState.NORMAL, locked: MinimapState.UNCLICKABLE, black: MinimapState.BLACK }[step.minimap];
             player.outgoingPackets.setMinimapState(state);
-            this.minimapChanged = state !== MinimapState.NORMAL;
+            this.hidden.minimap = state !== MinimapState.NORMAL;
         } else if ('tabs' in step) {
             this.showTabs(step.tabs === 'shown');
         }
@@ -399,10 +454,12 @@ class CutsceneRun {
         for (const line of lines) {
             // An actor on stage speaks with their own face; a narrator off stage by their config's
             const speaker = line.actor ? this.actors.get(line.actor) : line.npc;
-            const participants = speaker ? [this.player, { npc: speaker, key: 'npc' }] : [this.player];
+            const participants = speaker ? [this.player, { npc: speaker, key: 'npc', name: line.name }] : [this.player];
+            // A line without continue is up as soon as it is shown, and the clock goes on
+            const options = line.continue === false ? { held: true } : undefined;
             let shown: boolean;
             try {
-                shown = await Promise.race([dialogue(participants, [dialogueLine(line)]), this.aborted.then(() => false)]);
+                shown = await Promise.race([dialogue(participants, [dialogueLine(line)], options), this.aborted.then(() => false)]);
             } catch {
                 shown = false;
             }
@@ -461,17 +518,19 @@ class CutsceneRun {
         // Locked on to an actor target, so the client follows it if it moves
         const target = typeof projectile.to === 'string' ? this.actor(projectile.to) : null;
         const lockon = target ? projectileLockOn(target) : 0;
-        const flight = (projectile.ticks ?? 1) * CYCLES_PER_TICK;
+        const flight = projectileFlight(projectile);
         this.player.outgoingPackets.sendProjectile(
             from,
             to.x - from.x,
             to.y - from.y,
             projectile.gfx,
-            projectile.startHeight ?? PROJECTILE_HEIGHT,
-            projectile.endHeight ?? PROJECTILE_HEIGHT,
-            flight,
+            flight.startHeight,
+            flight.endHeight,
+            flight.duration,
             lockon,
-            0,
+            flight.delay,
+            flight.slope,
+            flight.offset,
         );
     }
 
@@ -510,12 +569,19 @@ class CutsceneRun {
         return spawned ?? activeWorld.findObjectAtLocation(this.player, id, position).object;
     }
 
+    /**
+     * Hides the side tabs without forgetting them (straight to the client, past the player's own record), or puts back
+     * what each held, as the player's record has it.
+     */
     private showTabs(shown: boolean): void {
-        for (const [type, index] of Object.entries(tabIndex)) {
-            const widget = shown ? (this.player.interfaceState.getTab(type as TabType)?.widgetId ?? null) : null;
-            this.player.outgoingPackets.sendTabWidget(index, widget);
+        for (const index of Object.values(tabIndex)) {
+            if (shown) {
+                this.player.setSidebarWidget(index, this.player.sidebarWidget(index));
+            } else {
+                this.player.outgoingPackets.sendTabWidget(index, null);
+            }
         }
-        this.tabsHidden = !shown;
+        this.hidden.tabs = !shown;
     }
 
     private position(tile: Tile): Position {
@@ -541,6 +607,14 @@ class CutsceneRun {
         }
     }
 
+    /** Gives the player back the look they had before a `transform` step. */
+    private restoreLook(): void {
+        if (this.ownLook) {
+            this.player.transformInto(this.ownLook.npc ?? null);
+            this.ownLook = null;
+        }
+    }
+
     private faceDirection(actor: Actor, direction: Direction): void {
         const { deltaX, deltaY } = directionData[direction];
         actor.face(new Position(actor.position.x + deltaX, actor.position.y + deltaY, actor.position.level), false, false, false);
@@ -554,12 +628,14 @@ class CutsceneRun {
         player.camera.reset();
         this.music?.release({ lingerTicks: MUSIC_LINGER_TICKS });
         this.music = null;
-        if (this.minimapChanged) {
+        const handsOver = this.followed && reason === null;
+        if (this.hidden.minimap && !handsOver) {
             player.outgoingPackets.setMinimapState(MinimapState.NORMAL);
         }
-        if (this.tabsHidden) {
+        if (this.hidden.tabs && !handsOver) {
             this.showTabs(true);
         }
+        this.restoreLook();
         player.walkingQueue.speed = null;
         player.walkingQueue.clear();
         player.stopAnimation();

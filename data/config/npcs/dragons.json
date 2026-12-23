@@ -205,16 +205,16 @@
             "extends": "rs:dragon_base",
             "respawn_time": 30,
             "defensive_stats": {
-                "stab": 0,
+                "stab": 50,
                 "slash": 70,
                 "crush": 70,
                 "magic": 30,
-                "ranged": 0
+                "ranged": 90
             },
             "combat": {
                 "aggressive": true,
                 "aggression_radius": 8,
-                "projectile_origin": "centre",
+                "projectile_origin": "centre_toward_target",
                 "dragonfire": {
                     "chance": 0.25,
                     "range": 8,
@@ -227,7 +227,7 @@
                             "end_height": 31,
                             "delay": 51,
                             "slope": 32,
-                            "length": -15,
+                            "length": -5,
                             "offset": 127,
                             "step": 10
                         }
@@ -425,7 +425,7 @@
         "extends": "rs:dragon_base",
         "respawn_time": 100,
         "skills": {
-            "hitpoints": 120,
+            "hitpoints": 80,
             "attack": 70,
             "strength": 70,
             "defence": 70,

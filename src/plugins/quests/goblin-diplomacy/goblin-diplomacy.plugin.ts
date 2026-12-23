@@ -7,8 +7,10 @@ import { dyeHooks, wearGoblinMail } from './dyes';
 import { armourOnGenerals, goblinDiplomacyRewards, talkToGenerals } from './generals';
 import { talkToGrubfoot } from './grubfoot';
 import { GOBLIN_DIPLOMACY_JOURNAL } from './journal';
+import { ARMED_GOBLINS, settleInTheVillage } from './quarrel';
 import { ALL_GENERALS, CRATES, GOBLIN_MAIL, GOBLIN_MAILS, GRUBFOOT, QUEST_ID, goblinDiplomacyVarps } from './stages';
 import { searchCrate } from './village';
+import { talkToArmedGoblin } from './villagers';
 
 export default {
     pluginId: 'rs:goblin_diplomacy_quest',
@@ -21,11 +23,11 @@ export default {
             journalHandler: GOBLIN_DIPLOMACY_JOURNAL,
             varps: goblinDiplomacyVarps,
             onComplete: {
-                // 2009scape's scroll: the goblin mail at zoom 230 (2004scape's showed the gold bar)
+                // The goblin mail, where 2004scape's scroll showed the gold bar
                 questCompleteWidget: {
                     rewardText: ['200 Crafting XP', 'A gold bar'],
                     itemId: gameId(GOBLIN_MAIL),
-                    modelZoom: 230,
+                    modelZoom: 260,
                 },
                 giveRewards: goblinDiplomacyRewards,
             },
@@ -35,6 +37,8 @@ export default {
         ...classicTalkHooks(ALL_GENERALS, QUEST_ID, talkToGenerals),
         ...classicTalkHooks([GRUBFOOT.brown, GRUBFOOT.orange, GRUBFOOT.blue], QUEST_ID, talkToGrubfoot),
         ...classicTalkHooks('rs:aggie', QUEST_ID, talkToAggie),
+        { type: 'npc_interaction', npcs: ARMED_GOBLINS, options: 'talk-to', walkTo: true, handler: talkToArmedGoblin },
+        { type: 'npc_init', npcs: ARMED_GOBLINS, handler: settleInTheVillage },
         { type: 'item_on_npc', npcs: ALL_GENERALS, itemIds: GOBLIN_MAILS, walkTo: true, handler: armourOnGenerals },
         { type: 'item_on_npc', npcs: 'rs:aggie', itemIds: AGGIE_INGREDIENTS, walkTo: true, handler: ingredientOnAggie },
         {

@@ -1,4 +1,5 @@
 import type { Player } from '@engine/world/actor/player/player';
+import { Position } from '@engine/world/position';
 import { prayerStateOf } from '../prayer/prayers';
 import {
     TELEBLOCK_TICKS,
@@ -17,7 +18,13 @@ import {
 describe('Tele Block', () => {
     const playerNamed = (username: string) => {
         const messages: string[] = [];
-        const player = { username, savedMetadata: {}, metadata: {}, sendMessage: (text: string) => messages.push(text) };
+        const player = {
+            username,
+            savedMetadata: {},
+            metadata: {},
+            position: new Position(3090, 3530),
+            sendMessage: (text: string) => messages.push(text),
+        };
         return { player: player as unknown as Player, messages };
     };
     const caster = playerNamed('Caster').player;
@@ -26,7 +33,7 @@ describe('Tele Block', () => {
         const { player, messages } = playerNamed('target');
         expect(teleblock(player, caster)).toBe(true);
         expect(teleblockTicksLeft(player)).toBe(TELEBLOCK_TICKS);
-        expect(messages).toEqual(['A Tele Block has been cast on you by Caster. It will expire in 5 minutes.']);
+        expect(messages).toEqual(['A teleport block has been cast on you!']);
     });
 
     it('lasts half as long against Protect from Magic', () => {
@@ -34,7 +41,7 @@ describe('Tele Block', () => {
         prayerStateOf(player).active.add('protect_from_magic');
         teleblock(player, caster);
         expect(teleblockTicksLeft(player)).toBe(TELEBLOCK_TICKS / 2);
-        expect(messages[0]).toContain('2 minutes and 30 seconds');
+        expect(messages[0]).toBe('A teleport block has been cast on you!');
     });
 
     it('takes no second block while the first lasts', () => {
@@ -52,11 +59,21 @@ describe('Tele Block', () => {
             countDownTeleblock(player);
         }
         expect(teleportBlocked(player)).toBe(true);
-        expect(messages[messages.length - 1]).toBe('A magical force stops you from teleporting.');
+        expect(messages[messages.length - 1]).toBe('A teleport block has been cast on you.');
         countDownTeleblock(player);
         expect(isTeleblocked(player)).toBe(false);
         expect(teleportBlocked(player)).toBe(false);
         expect('teleblock' in (player.savedMetadata as object)).toBe(false);
+    });
+
+    it('ends on leaving the Wilderness', () => {
+        const { player } = playerNamed('target');
+        teleblock(player, caster);
+        countDownTeleblock(player);
+        expect(isTeleblocked(player)).toBe(true);
+        player.position = new Position(3090, 3500);
+        countDownTeleblock(player);
+        expect(isTeleblocked(player)).toBe(false);
     });
 
     it('is kept in the save, so a logout does not end it', () => {

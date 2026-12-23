@@ -1,0 +1,87 @@
+[
+    {
+        "npc": "rs:grail_maiden",
+        "spawn_x": 2760,
+        "spawn_y": 4688,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grail_maiden",
+        "spawn_x": 2763,
+        "spawn_y": 4690,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:peasant",
+        "spawn_x": 2765,
+        "spawn_y": 4722,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grail_maiden",
+        "spawn_x": 2766,
+        "spawn_y": 4680,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grail_maiden",
+        "spawn_x": 2769,
+        "spawn_y": 4686,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:peasant",
+        "spawn_x": 2776,
+        "spawn_y": 4718,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:peasant",
+        "spawn_x": 2777,
+        "spawn_y": 4703,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:peasant",
+        "spawn_x": 2788,
+        "spawn_y": 4721,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:peasant",
+        "spawn_x": 2789,
+        "spawn_y": 4698,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:black_knight_titan",
+        "spawn_x": 2791,
+        "spawn_y": 4722,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fisherman",
+        "spawn_x": 2802,
+        "spawn_y": 4706,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:the_fisher_king",
+        "spawn_x": 2762,
+        "spawn_y": 4688,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

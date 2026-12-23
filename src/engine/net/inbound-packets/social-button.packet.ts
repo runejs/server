@@ -1,6 +1,6 @@
 import type { PacketData } from '@engine/net/inbound-packet-handler';
+import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
-import { PrivateMessaging } from '@engine/world/actor/player/private-messaging';
 
 export default {
     opcode: 32,
@@ -8,14 +8,8 @@ export default {
     handler: (player: Player, packet: PacketData) => {
         const { buffer } = packet;
 
-        const currentPrivateChatMode = player.settings.privateChatMode;
-
         player.settings.publicChatMode = buffer.get('byte');
-        player.settings.privateChatMode = buffer.get('byte');
+        activeWorld.social.setChatMode(player.social, buffer.get('byte'));
         player.settings.tradeMode = buffer.get('byte');
-
-        if (currentPrivateChatMode !== player.settings.privateChatMode) {
-            PrivateMessaging.playerPrivateChatModeChanged(player);
-        }
     },
 };

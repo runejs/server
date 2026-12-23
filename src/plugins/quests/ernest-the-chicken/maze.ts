@@ -7,8 +7,8 @@ import { LEVERS, LEVER_IDS, QUEST_ID, doorOpens, isDown, leversOf, setLevers } f
 /**
  * The lever maze under the manor's secret passage, where the oil can lies. Six levers (A-F) open and shut nine doors
  * by 2004scape's truth table (stages.ts); the 435 cache draws both from the player's varps, so each lever pulled
- * sends the lot again. Pulling and inspecting are 2009scape's ErnestTheChickenPlugin (its animations, the tick before
- * the clunk), the locked door 2004scape's `[oploc1,_haunted_door]`.
+ * sends the lot again. Pulling is as OSRS recorded it (recording 3209, t10897 to 11594, four pulls); the locked door is
+ * 2004scape's `[oploc1,_haunted_door]`.
  *
  * The 435 cache's maze doors are free-standing objects filling the doorway's tile, not the walls 2004scape had, so
  * the player is walked across the door's tile to the far side, as 2009scape's getWalkData does: west to east for the
@@ -16,9 +16,11 @@ import { LEVERS, LEVER_IDS, QUEST_ID, doorOpens, isDown, leversOf, setLevers } f
  */
 
 const LEVER_SOUND = 'rs:sound/lever';
+/** The clunk of the doors, a moment after the lever or the foot of the ladder. */
+const CLUNK = { id: 'rs:sound/ernest_clunk', delay: 5 };
 const LOCKED_SOUND = 'rs:sound/locked';
 const DOOR_OPEN_SOUND = 'rs:sound/door_open';
-/** macro_lever_switch_down and _up, as 2009scape plays them. */
+/** macro_lever_switch_down and _up. */
 const LEVER_DOWN_ANIMATION = 2140;
 const LEVER_UP_ANIMATION = 2139;
 
@@ -26,13 +28,16 @@ const pDelay = (player: Player, n: number): Promise<void> => player.delayManager
 
 const leverAt = (objectId: number) => LEVERS[LEVER_IDS.indexOf(objectId)];
 
+export const playClunk = (player: Player): void => player.playSound(CLUNK.id, 1, CLUNK.delay);
+
 export const pullLever: objectInteractionActionHandler = async ({ player, object }) => {
     const lever = leverAt(object.objectId);
     const levers = leversOf(player.getQuest(QUEST_ID));
     const goingDown = !isDown(levers, lever);
+    await pDelay(player, 0);
     player.playAnimation(goingDown ? LEVER_DOWN_ANIMATION : LEVER_UP_ANIMATION);
     player.playSound(LEVER_SOUND);
-    await pDelay(player, 0);
+    playClunk(player);
     setLevers(player, levers ^ (1 << LEVERS.indexOf(lever)));
     player.sendMessage(`You pull lever ${lever} ${goingDown ? 'down' : 'up'}.`);
     player.sendMessage('You hear a clunk.');
@@ -57,6 +62,8 @@ export const doorSides = (door: { x: number; y: number; level: number; orientati
 export const acrossDoor = (door: { x: number; y: number; level: number; orientation: number }, from: Position): Position =>
     doorSides(door, from)[1];
 
+// UNVERIFIED (CQ-38): that the player is put in the doorway for a tick on the way across. A recording of a maze door used
+// would settle it.
 const crossDoor = async (player: Player, door: LandscapeObject): Promise<void> => {
     if (!doorOpens(door.objectId, leversOf(player.getQuest(QUEST_ID)))) {
         player.sendMessage('This door is locked.');

@@ -139,13 +139,14 @@ export class Js5Store {
             const crc = containerCrc(container, true);
             this.writeFile(indexId, groupId, container);
             const old = table.groups.get(groupId);
+            const oldNames = new Map(old?.children.map(child => [child.id, child.nameHash]));
             table.groups.set(groupId, {
                 ...old,
                 // A group added to a named index needs a name of its own; a replaced one keeps its old name otherwise
                 nameHash: nameHash ?? old?.nameHash,
                 crc,
                 version,
-                children: ids.map(id => ({ id, nameHash: old?.children.find(child => child.id === id)?.nameHash })),
+                children: ids.map(id => ({ id, nameHash: oldNames.get(id) })),
             });
             return crc;
         });

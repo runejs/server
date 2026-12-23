@@ -10,10 +10,8 @@ import { isPlayer } from '@engine/world/actor/util';
 import { logger } from '@runejs/common';
 import { npcDetailsOf } from './core/npc-details';
 
-/**
- * How long a drop lies on the ground for its owner before anyone else may see it, and then before it goes.
- */
-const DROP_EXPIRY_TICKS = 300;
+/** How long a drop lies there: Lost City's ^lootdrop_duration, and OSRS's (458 recorded). What a player drops lies 300. */
+const DROP_EXPIRY_TICKS = 200;
 
 /**
  * The chance of a drop as written in the table: `always`, or a fraction such as `1/128`.

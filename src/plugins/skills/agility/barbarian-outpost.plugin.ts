@@ -1,5 +1,6 @@
 import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
+import { findQuest } from '@engine/config/config-handler';
 import { activeWorld } from '@engine/world';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
@@ -7,7 +8,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { scriptedStance } from '@engine/world/actor/player/sync/stance';
 import { Position } from '@engine/world/position';
 import { dealDamage } from '@plugins/combat/core/hits';
-import { swingDoor } from '@plugins/objects/doors/walk-through-door';
+import { stepThrough, swingDoor } from '@plugins/objects/doors/walk-through-door';
 import * as course from '../../../../data/config/agility/barbarian-outpost.json';
 import {
     Glide,
@@ -31,6 +32,8 @@ import {
  * who finished Alfred Grimhand's Barcrawl through; to anyone else the guard speaks, if one stands near.
  */
 
+// UNVERIFIED (NS-6): how likely each obstacle is to fail (every keepsFooting below) is OSRS's, as its wiki charts it from
+// Jagex. Nothing of 2006 gives the odds; a Knowledge Base page or a post by Jagex from then would settle it.
 const COURSE = 'barbarian_outpost';
 const GUARD = 'rs:barbarian_guard:384';
 const GUARD_REACH = 5;
@@ -52,8 +55,11 @@ const SIDESTEP = scriptedStance(757, 756, 757);
 const SWIMMING = scriptedStance(773, 772, 773);
 const CRUMBLED_WALL = 840;
 const STUMBLE = 764;
-/** The gate's sound (grate_open: the same number in the 435 cache as the OSRS gamevals give it). */
-const GATE_SOUND = 69;
+/** The gate's sound: iron_door_open, as recorded (cap1060 tick 439) and as Lost City's outpost_gate.rs2 has it. */
+const GATE_SOUND = 71;
+/** Lost City's spotanim_map(watersplash, ..., 0, 3) where the player goes into the water off the log. */
+const WATERSPLASH = 68;
+const WATERSPLASH_DELAY = 3;
 
 const obstacle = (index: number) => course.obstacles[index];
 const done = (player: Player, index: number): void => courseObstacle(player, COURSE, index + 1, course.obstacles.length, course.lapBonus);
@@ -70,9 +76,13 @@ const inUse = (player: Player, what: string, ticks: number): boolean => {
     return false;
 };
 
-/** The outpost's gate: through for a barcrawler, the guard's word otherwise (the Barcrawl's own talk). */
+/**
+ * The outpost's gate: through for a barcrawler, the guard's word otherwise (the Barcrawl's own talk). The lock applies once
+ * the Barcrawl is on the server: before that nobody could ever pass.
+ */
+// UNVERIFIED (CW-21): open to all only because the Barcrawl is not built; in 2006 it was locked. Registering it settles it.
 const gate = async ({ player, object }: ObjectInteractionAction) => {
-    if (!questStageReached(questProgressOf(player, course.barcrawl), 'complete')) {
+    if (findQuest(course.barcrawl) && !questStageReached(questProgressOf(player, course.barcrawl), 'complete')) {
         const guard = activeWorld.npcList.find(
             (npc): npc is Npc =>
                 !!npc &&
@@ -87,7 +97,7 @@ const gate = async ({ player, object }: ObjectInteractionAction) => {
     }
     player.playSound(GATE_SOUND);
     const gateTile = new Position(object.x, object.y, object.level);
-    player.teleport(player.position.x > object.x ? gateTile : new Position(object.x + 1, object.y, object.level));
+    stepThrough(player, player.position.x > object.x ? gateTile : new Position(object.x + 1, object.y, object.level));
     for (const [id, open, orientation] of [
         [GATE_RIGHT, GATE_RIGHT_OPEN, 3],
         [GATE_LEFT, GATE_LEFT_OPEN, 1],
@@ -131,7 +141,7 @@ const ropeswing = ({ player, object, position }: ObjectInteractionAction) => {
     return onObstacle(player, async () => {
         const distance = Math.max(Math.abs(player.position.x - start.x), Math.abs(player.position.y - start.y));
         await pDelay(0);
-        if (!keepsFooting(player, 200, 260)) {
+        if (!keepsFooting(player, 200, 280)) {
             fall(player, ROPESWING_PIT, fallDamage(player, 0.15), 'You slip and fall to the pit below.');
             const { x, y, level } = player.position;
             player.teleport(new Position(x + 1, y - 1, level));
@@ -163,7 +173,7 @@ const log = ({ player, position }: ObjectInteractionAction) =>
         await walkOver(player, -2, 0);
         player.playSound(Sound.LOG_BALANCE, 4);
         await walkOver(player, -4, 0);
-        if (!keepsFooting(player, 185, 260)) {
+        if (!keepsFooting(player, 180, 260)) {
             const { x, y, level } = player.position;
             player.sendMessage('...You lose your footing and fall into the water.');
             player.playAnimation(STUMBLE);
@@ -173,6 +183,7 @@ const log = ({ player, position }: ObjectInteractionAction) =>
             player.sendMessage('Something in the water bites you!');
             player.playSound(Sound.WATERSPLASH);
             player.exactMove(new Position(x, y - 1, level), 5, Glide.SOUTH);
+            player.instance.playGraphic(new Position(x, y - 1, level), WATERSPLASH, 0, WATERSPLASH_DELAY);
             player.overrideStance(SWIMMING);
             await pDelay(0);
             player.teleport(new Position(x, y - 3, level));
@@ -211,7 +222,7 @@ const ledge = ({ player }: ObjectInteractionAction) =>
         await walkOver(player, -1, 0);
         player.playSound(Sound.BALANCING_LEDGE, 2, 10);
         await walkOver(player, -1, 0);
-        if (!keepsFooting(player, 210, 260)) {
+        if (!keepsFooting(player, 200, 280)) {
             player.playAnimation(STUMBLE);
             player.playSound(Sound.STUMBLE_LOOP, 10);
             player.sendMessage('You slip and fall onto the spikes below.');

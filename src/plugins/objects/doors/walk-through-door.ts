@@ -1,3 +1,4 @@
+import type { CacheRef } from '@engine/config/cache-refs';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { soundIds } from '@engine/world/config/sound-ids';
@@ -15,14 +16,28 @@ import type { LandscapeObject } from '@runejs/filestore';
 /** 2004Scape's inviswall, which keeps the doorway shut while the door stands swung. */
 export const INVISIBLE_WALL = 83;
 
-/** How long the door stands swung before it is shut again (2004Scape's 3). */
-export const DOOR_SWING_TICKS = 3;
+/**
+ * How long the door stands swung before it is shut again: two ticks for every kind of door recorded (OSRS, 1,300 openings: the
+ * guilds', the quests', double doors, metal gates, Al Kharid's toll gate). The Phoenix Gang's weapon store has it on film too,
+ * 1.2 seconds (iWb7Oj_H8bs, 19 November 2007, 2:46). Lost City's 3 counts the tick it opens in, and comes to the same.
+ */
+export const DOOR_SWING_TICKS = 2;
 
 /**
  * A player who is not yet on the door's tile is put on it first and held there p_delay(1), two ticks, before going
  * through.
  */
 const ONTO_DOOR_TICKS = 2;
+
+/**
+ * The player's step through a door, on the tick it opens: a walk of one tile whatever their run setting, as all but a handful
+ * of the 298 recorded are (OSRS). A script with no step left to take in this tick puts them there instead.
+ */
+export const stepThrough = (player: Player, to: Position): void => {
+    if (!player.position.equals(to) && !player.walkingQueue.stepOnto(to)) {
+        player.jumpTo(to);
+    }
+};
 
 /** Object types: a straight wall and a diagonal one. */
 const WALL_DIAGONAL = 9;
@@ -63,8 +78,9 @@ const STRAIGHT_CLOSE_OFFSETS: [number, number][] = [
 export const doorCloseOffset = (door: LandscapeObject): [number, number] => STRAIGHT_CLOSE_OFFSETS[door.orientation & 3];
 
 /**
- * Swings the door for {@link DOOR_SWING_TICKS}: an invisible wall in its place, and `leafId` swung onto the next
- * tile, turned a quarter (or as `leafOrientation` says, for a double door's leaves, which turn opposite ways).
+ * Swings the door for {@link DOOR_SWING_TICKS}: an invisible wall in its
+ * place, and `leafId` swung onto the next tile, turned a quarter (or as `leafOrientation` says, for a double door's
+ * leaves, which turn opposite ways).
  */
 export const swingDoor = async (
     instance: WorldInstance,
@@ -86,24 +102,40 @@ export const swingDoor = async (
 };
 
 /**
+ * How a door swings beyond the usual: a metal gate's leaf turns back a quarter when `mirrored`, as 2004Scape's
+ * `~open_and_close_metal_gate2` turns it, and plays its own `sound` (a sound id or key).
+ */
+export interface WalkThroughOptions {
+    mirrored?: boolean;
+    sound?: CacheRef;
+}
+
+/**
  * Takes the player through the door. `entering` is the guild script's own say, from {@link onDoorAxis}: a player
  * entering is put on the door's tile (and held there) and goes through to the tile it swings to; one leaving steps
- * onto the door's tile.
+ * onto the door's tile. The door is heard as they are put on its tile, two ticks before it opens for them (OSRS, 27 recorded:
+ * cap465 t7184, cap3219 t1384, cap1698 t3953).
  */
-export const walkThroughDoor = async (player: Player, door: LandscapeObject, leafId: number, entering: boolean): Promise<void> => {
+export const walkThroughDoor = async (
+    player: Player,
+    door: LandscapeObject,
+    leafId: number,
+    entering: boolean,
+    { mirrored = false, sound = soundIds.openDoor }: WalkThroughOptions = {},
+): Promise<void> => {
     const doorTile = new Position(door.x, door.y, door.level);
     let destination = doorTile;
+    player.playSound(sound);
     if (entering) {
         if (!player.position.equals(doorTile)) {
-            player.teleport(doorTile);
+            stepThrough(player, doorTile);
             await player.delayManager.applyDelay(ONTO_DOOR_TICKS);
         }
         const [dx, dy] = doorOpenOffset(door);
         destination = new Position(door.x + dx, door.y + dy, door.level);
     }
-    player.teleport(destination);
-    void swingDoor(player.instance, door, leafId);
-    player.playSound(soundIds.openDoor);
+    stepThrough(player, destination);
+    void swingDoor(player.instance, door, leafId, (door.orientation + (mirrored ? 3 : 1)) & 3);
 };
 
 /** A double door's two leaves: the closed left and right doors' object numbers, and the open leaf each swings to. */
@@ -124,6 +156,7 @@ export const walkThroughDoubleDoor = async (
     door: LandscapeObject,
     leaves: DoubleDoorLeaves,
     entering: boolean,
+    sound: CacheRef = soundIds.openDoor,
 ): Promise<void> => {
     const left = door.objectId === leaves.left;
     const [cx, cy] = doorCloseOffset(door);
@@ -132,17 +165,17 @@ export const walkThroughDoubleDoor = async (
     const { object: other } = activeWorld.findObjectAtLocation(player, otherId, otherAt);
     const doorway = new Position(door.x, door.y, door.level);
 
-    player.playSound(soundIds.openDoor);
+    player.playSound(sound);
     let destination = doorway;
     if (entering) {
         if (!player.position.equals(doorway) && !player.position.equals(otherAt)) {
-            player.teleport(doorway);
+            stepThrough(player, doorway);
             await player.delayManager.applyDelay(ONTO_DOOR_TICKS);
         }
         const [dx, dy] = doorOpenOffset(door);
         destination = new Position(door.x + dx, door.y + dy, door.level);
     }
-    player.teleport(destination);
+    stepThrough(player, destination);
 
     // The left leaf turns back a quarter and the right on a quarter, each the other way for the other leaf
     const turn = (quarters: number) => (door.orientation + quarters) & 3;

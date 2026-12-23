@@ -1,0 +1,38 @@
+[
+    {
+        "item": "rs:dragonstone:6903",
+        "spawn_x": 3353,
+        "spawn_y": 9635,
+        "respawn": 100
+    },
+    {
+        "item": "rs:dragonstone:6903",
+        "spawn_x": 3354,
+        "spawn_y": 9646,
+        "respawn": 100
+    },
+    {
+        "item": "rs:dragonstone:6903",
+        "spawn_x": 3359,
+        "spawn_y": 9632,
+        "respawn": 100
+    },
+    {
+        "item": "rs:dragonstone:6903",
+        "spawn_x": 3373,
+        "spawn_y": 9651,
+        "respawn": 100
+    },
+    {
+        "item": "rs:dragonstone:6903",
+        "spawn_x": 3374,
+        "spawn_y": 9643,
+        "respawn": 100
+    },
+    {
+        "item": "rs:dragonstone:6903",
+        "spawn_x": 3375,
+        "spawn_y": 9633,
+        "respawn": 100
+    }
+]

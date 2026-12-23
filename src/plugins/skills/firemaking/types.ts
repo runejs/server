@@ -18,4 +18,9 @@ export type Burnable = {
      * The experience gained for lighting the log.
      */
     experienceGained: number;
+
+    /**
+     * The fire it burns as, when not the ordinary one: coloured logs, which always catch at the first roll.
+     */
+    colouredFire?: number;
 };

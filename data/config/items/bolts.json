@@ -452,7 +452,7 @@
         "variations": [
             {
                 "suffix": "p",
-                "examine": "Vicious poisoned bolts.",
+                "examine": "Some poisoned bronze bolts.",
                 "metadata": {
                     "poison": {
                         "damage": 4
@@ -580,7 +580,7 @@
     },
     "rs:opal_bolt": {
         "extends": "rs:opal_bolts_base",
-        "examine": "Opal tipped Bronze crossbow bolts.",
+        "examine": "Great if you have a crossbow!",
         "tradable": true,
         "weight": 0,
         "metadata": {

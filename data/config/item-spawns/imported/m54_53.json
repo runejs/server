@@ -1,0 +1,116 @@
+[
+    {
+        "item": "rs:swamp_tar",
+        "spawn_x": 3459,
+        "spawn_y": 3419,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_tar",
+        "spawn_x": 3460,
+        "spawn_y": 3405,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_tar",
+        "spawn_x": 3461,
+        "spawn_y": 3413,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_tar",
+        "spawn_x": 3465,
+        "spawn_y": 3432,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_tar",
+        "spawn_x": 3466,
+        "spawn_y": 3416,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_tar",
+        "spawn_x": 3469,
+        "spawn_y": 3433,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_tar",
+        "spawn_x": 3470,
+        "spawn_y": 3429,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_tar",
+        "spawn_x": 3471,
+        "spawn_y": 3419,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_tar",
+        "spawn_x": 3472,
+        "spawn_y": 3403,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_tar",
+        "spawn_x": 3472,
+        "spawn_y": 3446,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_tar",
+        "spawn_x": 3473,
+        "spawn_y": 3435,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_tar",
+        "spawn_x": 3474,
+        "spawn_y": 3414,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_tar",
+        "spawn_x": 3477,
+        "spawn_y": 3442,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_tar",
+        "spawn_x": 3478,
+        "spawn_y": 3438,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_tar",
+        "spawn_x": 3480,
+        "spawn_y": 3419,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_tar",
+        "spawn_x": 3483,
+        "spawn_y": 3426,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_tar",
+        "spawn_x": 3494,
+        "spawn_y": 3395,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_tar",
+        "spawn_x": 3494,
+        "spawn_y": 3401,
+        "respawn": 100
+    },
+    {
+        "item": "rs:swamp_tar",
+        "spawn_x": 3502,
+        "spawn_y": 3401,
+        "respawn": 100
+    }
+]

@@ -1,15 +1,37 @@
 import { DamageType } from '@engine/world/actor/update-flags';
-import { flushPromises } from '@engine/world/actor/utils/_testing';
+import { flushPromises, playTick } from '@engine/world/actor/utils/_testing';
 import { createCombatActor } from './_testing';
-import { combatStateOf, hitpointsOf } from './combat-state';
+import { combatStateOf, hitpointsOf, inCombat } from './combat-state';
 import { type PendingHit, land, queueHit, showBlock } from './hits';
 
+jest.mock('@engine/world', () => ({ activeWorld: { findPlayer: () => null } }));
 jest.mock('@engine/config/config-handler', () => ({
     findItem: jest.fn(),
     findNpc: jest.fn((key: string) =>
-        key === 'rs:goblin' ? { combatAnimations: { defend: 312, death: 313 }, combat: { deathTicks: 3 } } : undefined,
+        key === 'rs:goblin'
+            ? { combatAnimations: { defend: 312, death: 313 }, combat: { deathTicks: 3 } }
+            : key === 'rs:death_spawn'
+              ? { combat: { unnoticed: true } }
+              : undefined,
     ),
 }));
+
+describe('a blow of an NPC whose blows put nobody in combat', () => {
+    it.each([
+        ['rs:goblin', true],
+        ['rs:death_spawn', false],
+    ])('%s: in combat %s, hurt and credited either way', async (key, fighting) => {
+        const player = createCombatActor('player');
+        const monster = createCombatActor('npc', key);
+        player.actor.skills.setLevel('hitpoints', 5);
+        await land(player.actor, { source: monster.actor, damage: 2, kind: 'hit', combatType: 'melee', attackType: 'slash', delay: 0 });
+
+        expect(hitpointsOf(player.actor)).toBe(3);
+        expect(combatStateOf(player.actor).damageLog.get(monster.actor)).toBe(2);
+        expect(inCombat(player.actor)).toBe(fighting);
+        expect(combatStateOf(player.actor).attackers.has(monster.actor)).toBe(fighting);
+    });
+});
 
 describe('a hit on a goblin', () => {
     let goblin: ReturnType<typeof createCombatActor>;
@@ -23,6 +45,18 @@ describe('a hit on a goblin', () => {
         delay: 0,
         ...overrides,
     });
+
+    /**
+     * A hit landing as the world lands one: in a tick, once the goblin has had its turn (an attacker's own turn, or
+     * the goblin's queue taking a delayed hit).
+     */
+    const inTurn = (then: () => unknown) =>
+        playTick(
+            () => goblin.tick(),
+            async () => {
+                await then();
+            },
+        );
 
     beforeEach(() => {
         goblin = createCombatActor('npc');
@@ -101,21 +135,28 @@ describe('a hit on a goblin', () => {
 
     describe('two hits in one tick', () => {
         beforeEach(async () => {
-            await land(goblin.actor, hit({ damage: 1 }));
-            await land(goblin.actor, hit({ damage: 1 }));
+            await inTurn(async () => {
+                await land(goblin.actor, hit({ damage: 1 }));
+                await land(goblin.actor, hit({ damage: 1 }));
+            });
         });
 
         it('should take both at once', () => {
             expect(hitpointsOf(goblin.actor)).toBe(3);
         });
 
-        it('should show the second splat a tick later, since an NPC shows one at a time', async () => {
+        it('should show both splats at once', () => {
             expect(goblin.actor.updateFlags.damage?.remainingHitpoints).toBe(4);
+            expect(goblin.actor.updateFlags.secondaryDamage?.remainingHitpoints).toBe(3);
+        });
+
+        it('should show a third a tick later', async () => {
+            await inTurn(() => land(goblin.actor, hit({ damage: 1 })));
 
             goblin.actor.updateFlags.reset();
             await goblin.advance(1);
 
-            expect(goblin.actor.updateFlags.damage?.remainingHitpoints).toBe(3);
+            expect(goblin.actor.updateFlags.damage?.remainingHitpoints).toBe(2);
         });
     });
 
@@ -134,7 +175,7 @@ describe('a hit on a goblin', () => {
     describe('queued with a delay of one', () => {
         it('should land on the next tick, even while the goblin is delayed', async () => {
             goblin.delayManager.applyDelay(5);
-            queueHit(goblin.actor, hit({ delay: 1 }));
+            await inTurn(() => queueHit(goblin.actor, hit({ delay: 1 })));
 
             await flushPromises();
             expect(hitpointsOf(goblin.actor)).toBe(5);
@@ -146,7 +187,7 @@ describe('a hit on a goblin', () => {
 
     describe('that takes the last hitpoint', () => {
         beforeEach(async () => {
-            await land(goblin.actor, hit({ damage: 5 }));
+            await inTurn(() => land(goblin.actor, hit({ damage: 5 })));
         });
 
         it('should start the death: dying, held, playing the death animation', () => {
@@ -174,6 +215,36 @@ describe('a hit on a goblin', () => {
                 expect.objectContaining({ npc: goblin.actor, killer: player.actor }),
             );
             expect(goblin.actor.kill).toHaveBeenCalledWith(true);
+        });
+    });
+
+    describe('whose kill it is', () => {
+        const killerTold = (): unknown =>
+            (goblin.actor.actionPipeline.call as jest.Mock).mock.calls.find(([pipe]) => pipe === 'npc_death')?.[1].killer;
+        let other: ReturnType<typeof createCombatActor>;
+
+        beforeEach(async () => {
+            other = createCombatActor('player');
+            await land(goblin.actor, hit({ damage: 4 }));
+        });
+
+        it('should be of who did the most', async () => {
+            await land(goblin.actor, hit({ source: other.actor, damage: 1 }));
+            await goblin.advance(4);
+            expect(killerTold()).toBe(player.actor);
+        });
+
+        it('should be counted anew once it has healed in full, however it did', async () => {
+            goblin.actor.skills.setLevel('hitpoints', 5);
+            await land(goblin.actor, hit({ source: other.actor, damage: 1 }));
+            expect([...combatStateOf(goblin.actor).damageLog]).toEqual([[other.actor, 1]]);
+        });
+
+        it("should be no one's when they log out while it falls", async () => {
+            await land(goblin.actor, hit({ damage: 1 }));
+            player.leave();
+            await goblin.advance(4);
+            expect(killerTold()).toBeNull();
         });
     });
 });

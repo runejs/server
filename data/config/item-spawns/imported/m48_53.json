@@ -1,0 +1,44 @@
+[
+    {
+        "item": "rs:pot",
+        "spawn_x": 3074,
+        "spawn_y": 3431,
+        "respawn": 100
+    },
+    {
+        "item": "rs:beer",
+        "spawn_x": 3077,
+        "spawn_y": 3439,
+        "respawn": 100
+    },
+    {
+        "item": "rs:cooked_meat",
+        "spawn_x": 3077,
+        "spawn_y": 3441,
+        "respawn": 200
+    },
+    {
+        "item": "rs:beer",
+        "spawn_x": 3077,
+        "spawn_y": 3443,
+        "respawn": 100
+    },
+    {
+        "item": "rs:beer",
+        "spawn_x": 3080,
+        "spawn_y": 3441,
+        "respawn": 100
+    },
+    {
+        "item": "rs:cooked_meat",
+        "spawn_x": 3080,
+        "spawn_y": 3443,
+        "respawn": 200
+    },
+    {
+        "item": "rs:bronze_pickaxe",
+        "spawn_x": 3081,
+        "spawn_y": 3429,
+        "respawn": 100
+    }
+]

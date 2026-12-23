@@ -1,6 +1,80 @@
 {
-    "___source": "Lost City 377's magic_spells.dbrow (levels, runes, whole XP, what each spell turns into what with its animation, graphic and sound, the obelisks, the messages), its alchemy/superheat/telegrab/convert_bones/charge_orb scripts for the rest; the buttons are widget 192's children as the 435 cache names them (spellName). Enchant level 6 is not in Lost City: its level, runes and XP are the OSRS wiki's and its animation, graphic and sound level 5's, a stand-in.",
+    "___source": "Lost City 377's magic_spells.dbrow (levels, runes, whole XP, what each spell turns into what with its animation, graphic and sound, the obelisks, the messages), its alchemy/superheat/telegrab/convert_bones/charge_orb scripts for the rest; the buttons are widget 192's children as the 435 cache names them (spellName). Enchant level 6 is not in Lost City: its level, runes and XP are the OSRS wiki's and its look OSRS's (below). Superheat's ores and bars are Lost City 377's smeltsto and smelting structs (superheat.rs2): copper or tin to bronze, iron to iron (steel with more than one coal and Smithing 30), perfect gold to its bar, gauntlets of goldsmithing 2.5x on gold. Every cast holds the caster p_delay(n): alchemy low 1, high 3, superheat and enchant 1, orbs and bones 2 (Lost City; recorded 3 and 5 ticks between alchemy casts). Lvl-6 (button 549 in the 435's spellbook, named Enchant Lvl-6 Jewelry there): the onyx ring 931 and 238 with enchant_onyx_ring (144), the onyx amulet 721 human_enchantamuletlvl3 and 452 enchant_amulet2_lvl6 with enchant_onyx_amulet (143), the OSRS look by Jagex's names, all in the 435 cache. Bones to Peaches (button 559, 60, 4 earth 4 water 2 nature, 35.5 XP; Bones to Bananas' look as OSRS) is bought at the Mage Training Arena, which is not built: until a player has it (savedMetadata mta_bones_to_peaches) the spell does nothing, the 2006 refusal line being unsourced (review N8). Enchant Crossbow Bolt (button 595, 31 Jul 2006) opens the 435's screen 432, which lists all ten bolts with their levels; each casts on up to ten bolts with the OSRS wiki's runes and XP, 4462, 759 at height 0, enchanted_tipping and the recorded line, 3 ticks between casts (recorded).",
     "widget": 192,
+    "refusals": {
+        "___source": "Lost City 377's alchemy.rs2 (is_alchable, no_alchemy) and telegrab.rs2, item by item; the Telekinetic Grab line is also OSRS's (r233 #465). Left out with what they belong to, none of it built: a second clue scroll, puzzle box or challenge scroll, the gems of the Legends' Quest, the strange box, Castle Wars.",
+        "alchemy": [
+            {
+                "line": "You cannot use alchemy on that item.",
+                "items": [
+                    "rs:khazard_cell_keys",
+                    "rs:research_package",
+                    "rs:notes",
+                    "rs:ghosts_skull",
+                    "rs:broken_shield",
+                    "rs:broken_shield:765",
+                    "rs:hazeel_scroll",
+                    "rs:chest_key:2404"
+                ]
+            },
+            {
+                "line": "You can't do that to the poor girl!",
+                "items": ["rs:ana_in_a_barrel"]
+            },
+            {
+                "line": "You can't do that to a defenceless kitten!",
+                "items": [
+                    "rs:pet_kitten",
+                    "rs:pet_kitten:1556",
+                    "rs:pet_kitten:1557",
+                    "rs:pet_kitten:1558",
+                    "rs:pet_kitten:1559",
+                    "rs:pet_kitten:1560"
+                ]
+            },
+            {
+                "line": "You can't do that to a defenceless cat!",
+                "items": [
+                    "rs:pet_cat",
+                    "rs:pet_cat:1562",
+                    "rs:pet_cat:1563",
+                    "rs:pet_cat:1564",
+                    "rs:pet_cat:1565",
+                    "rs:pet_cat:1566",
+                    "rs:pet_cat:1567",
+                    "rs:pet_cat:1568",
+                    "rs:pet_cat:1569",
+                    "rs:pet_cat:1570",
+                    "rs:pet_cat:1571",
+                    "rs:pet_cat:1572"
+                ]
+            }
+        ],
+        "telegrab": [
+            {
+                "line": "I can't use Telekinetic Grab on this object.",
+                "items": [
+                    "rs:holy_grail",
+                    "rs:ghosts_skull",
+                    "rs:ice_arrows",
+                    "rs:ball",
+                    "rs:black_cog",
+                    "rs:blue_cog",
+                    "rs:red_cog",
+                    "rs:white_cog",
+                    "rs:orb_of_light",
+                    "rs:orb_of_light:1482",
+                    "rs:orb_of_light:1483",
+                    "rs:orb_of_light:1484",
+                    "rs:fire_feather",
+                    "rs:grips_keyring",
+                    "rs:bunny_ears",
+                    "rs:scythe",
+                    "rs:blue_hat"
+                ]
+            }
+        ]
+    },
     "presentation": {
         "lowAlchemy": {
             "animation": 712,
@@ -18,11 +92,80 @@
             "sound": 190,
             "failSound": 191,
             "failGraphic": 85,
-            "missingOre": {
-                "rs:bronze_bar": "You need one copper ore and one tin ore to make bronze.",
-                "rs:mithril_bar": "You need four heaps of coal to smelt mithril.",
-                "rs:adamantite_bar": "You need six heaps of coal to smelt adamantite.",
-                "rs:runite_bar": "You need eight heaps of coal to smelt runite."
+            "elementalOre": {
+                "item": "rs:elemental_ore",
+                "message": "Even this spell is not hot enough to heat this item."
+            },
+            "smeltsTo": {
+                "rs:copper_ore": "rs:bronze_bar",
+                "rs:tin_ore": "rs:bronze_bar",
+                "rs:iron_ore": "rs:iron_bar",
+                "rs:silver_ore": "rs:silver_bar",
+                "rs:gold_ore": "rs:gold_bar",
+                "rs:perfect_gold_ore": "rs:perfect_gold_bar",
+                "rs:mithril_ore": "rs:mithril_bar",
+                "rs:adamantite_ore": "rs:adamantite_bar",
+                "rs:runite_ore": "rs:runite_bar"
+            },
+            "bars": {
+                "rs:bronze_bar": {
+                    "level": 1,
+                    "xp": 6.2,
+                    "ingredients": [["rs:copper_ore", 1], ["rs:tin_ore", 1]],
+                    "missing": "You need one copper ore and one tin ore to make bronze."
+                },
+                "rs:iron_bar": {
+                    "level": 15,
+                    "xp": 12.5,
+                    "ingredients": [["rs:iron_ore", 1]]
+                },
+                "rs:silver_bar": {
+                    "level": 20,
+                    "xp": 13.7,
+                    "ingredients": [["rs:silver_ore", 1]]
+                },
+                "rs:steel_bar": {
+                    "level": 30,
+                    "xp": 17.5,
+                    "ingredients": [["rs:iron_ore", 1], ["rs:coal", 2]]
+                },
+                "rs:gold_bar": {
+                    "level": 40,
+                    "xp": 22.5,
+                    "ingredients": [["rs:gold_ore", 1]]
+                },
+                "rs:perfect_gold_bar": {
+                    "level": 40,
+                    "xp": 22.5,
+                    "ingredients": [["rs:perfect_gold_ore", 1]]
+                },
+                "rs:mithril_bar": {
+                    "level": 50,
+                    "xp": 30,
+                    "ingredients": [["rs:mithril_ore", 1], ["rs:coal", 4]],
+                    "missing": "You need four heaps of coal to smelt mithril."
+                },
+                "rs:adamantite_bar": {
+                    "level": 70,
+                    "xp": 37.5,
+                    "ingredients": [["rs:adamantite_ore", 1], ["rs:coal", 6]],
+                    "missing": "You need six heaps of coal to smelt adamantite."
+                },
+                "rs:runite_bar": {
+                    "level": 85,
+                    "xp": 50,
+                    "ingredients": [["rs:runite_ore", 1], ["rs:coal", 8]],
+                    "missing": "You need eight heaps of coal to smelt runite."
+                }
+            },
+            "steel": {
+                "coalMoreThan": 1,
+                "level": 30
+            },
+            "goldsmithing": {
+                "gauntlets": "rs:goldsmith_gauntlet",
+                "bar": "rs:gold_bar",
+                "times": 2.5
             }
         },
         "telegrab": {
@@ -353,17 +496,178 @@
                     "to": "rs:ring_of_stone",
                     "animation": 931,
                     "graphic": 238,
-                    "sound": "rs:sound/enchant_dragon_ring"
+                    "sound": "rs:sound/enchant_onyx_ring"
                 },
                 {
                     "from": "rs:onyx_amulet:6581",
                     "to": "rs:amulet_of_fury",
-                    "animation": 720,
-                    "graphic": 154,
-                    "sound": "rs:sound/enchant_dragon_amulet"
+                    "animation": 721,
+                    "graphic": 452,
+                    "sound": "rs:sound/enchant_onyx_amulet"
                 }
             ],
+            "___unverified": "UNVERIFIED (MR-10): wrongItem, in the pattern of levels 1 to 5. A film or recording would settle it.",
             "wrongItem": "This spell can only be cast on onyx rings and amulets."
+        },
+        "rs:bones_to_peaches": {
+            "key": "rs:bones_to_peaches",
+            "button": 559,
+            "level": 60,
+            "runes": {
+                "rs:earth_rune": 4,
+                "rs:water_rune": 4,
+                "rs:nature_rune": 2
+            },
+            "experience": 35.5,
+            "converts": [
+                {
+                    "from": null,
+                    "to": "rs:peach",
+                    "animation": 722,
+                    "graphic": 141,
+                    "sound": "rs:sound/bones_to_bananas_all"
+                }
+            ],
+            "unlock": "mta_bones_to_peaches"
         }
+    },
+    "enchantBolts": {
+        "spellButton": 595,
+        "screen": 432,
+        "perCast": 10,
+        "animation": 4462,
+        "graphic": 759,
+        "graphicHeight": 0,
+        "sound": "rs:sound/enchanted_tipping",
+        "message": "The magic of the runes coaxes out the true nature of the gem tips.",
+        "pDelay": 1,
+        "bolts": [
+            {
+                "name": "opal",
+                "button": 93,
+                "level": 4,
+                "runes": {
+                    "rs:air_rune": 2,
+                    "rs:cosmic_rune": 1
+                },
+                "experience": 9,
+                "from": "rs:opal_bolt",
+                "to": "rs:opal_bolts_e"
+            },
+            {
+                "name": "jade",
+                "button": 98,
+                "level": 14,
+                "runes": {
+                    "rs:earth_rune": 2,
+                    "rs:cosmic_rune": 1
+                },
+                "experience": 19,
+                "from": "rs:jade_bolts",
+                "to": "rs:jade_bolt"
+            },
+            {
+                "name": "pearl",
+                "button": 103,
+                "level": 24,
+                "runes": {
+                    "rs:water_rune": 2,
+                    "rs:cosmic_rune": 1
+                },
+                "experience": 29,
+                "from": "rs:pearl_bolts",
+                "to": "rs:pearl_bolts_e"
+            },
+            {
+                "name": "red topaz",
+                "button": 107,
+                "level": 29,
+                "runes": {
+                    "rs:fire_rune": 2,
+                    "rs:cosmic_rune": 1
+                },
+                "experience": 33,
+                "from": "rs:topaz_bolts",
+                "to": "rs:topaz_bolts_e"
+            },
+            {
+                "name": "sapphire",
+                "button": 111,
+                "level": 7,
+                "runes": {
+                    "rs:water_rune": 1,
+                    "rs:mind_rune": 1,
+                    "rs:cosmic_rune": 1
+                },
+                "experience": 17.5,
+                "from": "rs:sapphire_bolt",
+                "to": "rs:sapphire_bolts_e"
+            },
+            {
+                "name": "emerald",
+                "button": 115,
+                "level": 27,
+                "runes": {
+                    "rs:air_rune": 3,
+                    "rs:nature_rune": 1,
+                    "rs:cosmic_rune": 1
+                },
+                "experience": 37,
+                "from": "rs:emerald_bolt",
+                "to": "rs:emerald_bolts_e"
+            },
+            {
+                "name": "ruby",
+                "button": 119,
+                "level": 49,
+                "runes": {
+                    "rs:fire_rune": 5,
+                    "rs:blood_rune": 1,
+                    "rs:cosmic_rune": 1
+                },
+                "experience": 59,
+                "from": "rs:ruby_bolts",
+                "to": "rs:ruby_bolts_e"
+            },
+            {
+                "name": "diamond",
+                "button": 123,
+                "level": 57,
+                "runes": {
+                    "rs:earth_rune": 10,
+                    "rs:law_rune": 2,
+                    "rs:cosmic_rune": 1
+                },
+                "experience": 67,
+                "from": "rs:diamond_bolts",
+                "to": "rs:diamond_bolts_e"
+            },
+            {
+                "name": "dragonstone",
+                "button": 127,
+                "level": 68,
+                "runes": {
+                    "rs:earth_rune": 15,
+                    "rs:soul_rune": 1,
+                    "rs:cosmic_rune": 1
+                },
+                "experience": 78,
+                "from": "rs:dragon_bolts",
+                "to": "rs:dragon_bolts_e"
+            },
+            {
+                "name": "onyx",
+                "button": 131,
+                "level": 87,
+                "runes": {
+                    "rs:fire_rune": 20,
+                    "rs:death_rune": 1,
+                    "rs:cosmic_rune": 1
+                },
+                "experience": 97,
+                "from": "rs:onyx_bolt",
+                "to": "rs:onyx_bolts_e"
+            }
+        ]
     }
 }

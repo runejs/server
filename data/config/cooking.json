@@ -1,47 +1,13 @@
 {
-    "___source": "2004scape's skill_cooking: cooking_generic.dbrow (rows by raw item; ids checked against the 435 items of those ids), cooking.rs2 and quest_cook.rs2. experience is per item cooked; fire, range, lumbridge and gauntlets are stat_random's [low, high] out of 256 for a fire, a range where it differs from a fire, the Lumbridge range once Cook's Assistant is done, and cooking gauntlets worn. A food without cooked cannot be cooked (its messages say why). messages: cookingFire and cookingRange as it goes on, cooked and burnt after, notOnFire and notOnRange for a food that needs the other; null for none, absent for the defaults (\"You cook the <cooked> on the fire...\", \"You put the <cooked> on the stove.\", \"The <cooked> is now nicely cooked.\", \"You accidentally burn the <cooked>.\"). also is an item given back with the result (a cake's tin). Gnome cooking and cocktails are left out: a system of their own.",
+    "___source": "2004scape's skill_cooking: cooking_generic.dbrow (rows by raw item; ids checked against the 435 items of those ids), cooking.rs2 and quest_cook.rs2. experience is per item cooked; fire, range, lumbridge and gauntlets are stat_random's [low, high] out of 256 for a fire, a range where it differs from a fire, the Lumbridge range once Cook's Assistant is done, and cooking gauntlets worn. A food without cooked cannot be cooked (its messages say why). messages: cooked and burnt after (nothing is said as it goes on: the OSRS recordings show only the result), notOnFire and notOnRange for a food that needs the other; null for none, absent for the defaults ('You successfully cook a <cooked>.' and 'You accidentally burn the <cooked>.', recorded). The lines and the stew, curry, pie, pizza and cake XP are the fidelity review's (review cooking C1-C5: recordings and the OSRS wiki); rat and bear meat's lines are marked on them (MF-18). also is an item given back with the result (a cake's tin). orOnRange is what a range can make of it instead, asked as 'What would you like to make?' (interface 303, the 435's only box for two items). Gnome cooking and cocktails are left out: a system of their own.",
+    "___unverified": "UNVERIFIED (CK-11): every roll (fire, range, lumbridge, gauntlets) is Lost City's, of 2004. The levels they stop burning at match the OSRS wiki's for 26 of the 30 foods compared; nothing gives the odds of October 2006. Many counted cooks from 2005-07 would settle them.",
     "___sources": "Objects cooked on: those 2004scape marks cooking_fire or cooking_oven (fire 2732, fireplaces 2724-2726, cooking pot 2727, ranges 2728-2731) and the Lumbridge range 114, and every 435 object named exactly Fire, Range or Cooking range with no option but Use. The OSRS cache's loc ids no longer match fires, so its categories are not used.",
     "sources": {
         "fire": [
-            2724,
-            2725,
-            2726,
-            2727,
-            2732,
-            3038,
-            3769,
-            3775,
-            4265,
-            4266,
-            5249,
-            5499,
-            5631,
-            5632,
-            5981,
-            10433,
-            11404,
-            11405,
-            11406,
-            12796,
-            13881,
-            15156
+            2724, 2725, 2726, 2727, 2732, 3038, 3769, 3775, 4265, 4266, 5249, 5499, 5631, 5632, 5981, 10433, 11404, 11405, 11406, 12796,
+            13881, 15156
         ],
-        "range": [
-            114,
-            2728,
-            2729,
-            2730,
-            2731,
-            2859,
-            3039,
-            4172,
-            5275,
-            8750,
-            9682,
-            12102,
-            14919,
-            16893
-        ],
+        "range": [114, 2728, 2729, 2730, 2731, 2859, 3039, 4172, 5275, 8750, 9682, 12102, 14919, 16893],
         "lumbridge": 114
     },
     "items": {
@@ -50,17 +16,9 @@
             "burnt": "rs:burnt_meat",
             "level": 1,
             "experience": 40,
-            "fire": [
-                40,
-                252
-            ],
-            "range": [
-                30,
-                253
-            ],
+            "fire": [40, 252],
+            "range": [30, 253],
             "messages": {
-                "cookingFire": "You cook the camel meat on the fire...",
-                "cookingRange": "You cook the camel meat on the stove...",
                 "cooked": "You cook the camel meat perfectly.",
                 "burnt": "You accidentally burn the camel meat."
             }
@@ -69,43 +27,45 @@
             "cooked": "rs:stew",
             "burnt": "rs:burnt_stew",
             "level": 25,
-            "experience": 90,
-            "fire": [
-                68,
-                392
-            ],
-            "lumbridge": [
-                78,
-                412
-            ]
+            "experience": 117,
+            "fire": [68, 392],
+            "lumbridge": [78, 412],
+            "messages": {
+                "cooked": "You cook some stew."
+            }
         },
         "rs:uncooked_curry": {
             "cooked": "rs:curry",
             "burnt": "rs:burnt_curry",
             "level": 60,
-            "experience": 125,
-            "fire": [
-                38,
-                332
-            ]
+            "experience": 280,
+            "fire": [38, 332],
+            "messages": {
+                "cooked": "You cook some curry."
+            }
         },
         "rs:raw_beef": {
             "cooked": "rs:cooked_meat",
             "burnt": "rs:burnt_meat",
             "level": 1,
             "experience": 30,
-            "fire": [
-                128,
-                512
-            ],
-            "lumbridge": [
-                138,
-                532
-            ],
+            "fire": [128, 512],
+            "lumbridge": [138, 532],
+            "orOnRange": {
+                "___source": "OSRS recording cap89: the second of two choices, 896 and fry as for food, and the line. The wiki's Sinew has the roll and the 3 experience.",
+                "___unverified": "UNVERIFIED (CK-59): that box 303 asks, as the 435's only make box for two items; and that a failed one is the meat burnt, with its line, by the wiki's roll and the meat's own rule. A recording or a video of 2006 would settle both.",
+                "cooked": "rs:sinew",
+                "burnt": "rs:burnt_meat",
+                "level": 1,
+                "experience": 3,
+                "range": [128, 512],
+                "messages": {
+                    "cooked": "You dry a piece of meat and extract the sinew.",
+                    "burnt": "You accidentally burn the meat."
+                }
+            },
             "messages": {
-                "cookingFire": "You cook the meat on the fire...",
-                "cookingRange": "You cook the meat on the stove...",
-                "cooked": "The meat is now nicely cooked.",
+                "cooked": "You cook a piece of beef.",
                 "burnt": "You accidentally burn the meat."
             }
         },
@@ -113,97 +73,83 @@
             "cooked": "rs:burnt_meat",
             "level": 0,
             "experience": 0,
-            "fire": [
-                1,
-                1
-            ],
+            "fire": [1, 1],
             "messages": {
-                "cookingFire": "You cook the meat on the fire...",
-                "cookingRange": "You cook the meat on the stove...",
-                "cooked": "You burn the meat."
+                "cooked": "You deliberately burn the nicely cooked meat."
             }
         },
         "rs:raw_rat_meat": {
+            "___unverified": "UNVERIFIED (MF-18): both lines are Lost City 377's own guess for rat meat. A recording or a 2005-07 video would settle them.",
             "cooked": "rs:cooked_meat",
             "burnt": "rs:burnt_meat",
             "level": 1,
             "experience": 30,
-            "fire": [
-                128,
-                512
-            ],
-            "lumbridge": [
-                138,
-                532
-            ],
+            "fire": [128, 512],
+            "lumbridge": [138, 532],
             "messages": {
-                "cookingFire": "You cook the rat meat on the fire...",
-                "cookingRange": "You cook the rat meat on the stove...",
-                "cooked": "The rat meat is now nicely cooked.",
-                "burnt": "You accidentally burn the rat meat."
+                "cooked": "You cook a piece of rat meat.",
+                "burnt": "You accidentally burn the meat."
             }
         },
         "rs:raw_bear_meat": {
+            "___unverified": "UNVERIFIED (MF-18): both lines are Lost City 377's own guess for bear meat. A recording or a 2005-07 video would settle them.",
             "cooked": "rs:cooked_meat",
             "burnt": "rs:burnt_meat",
             "level": 1,
             "experience": 30,
-            "fire": [
-                128,
-                512
-            ],
-            "lumbridge": [
-                138,
-                532
-            ],
+            "fire": [128, 512],
+            "lumbridge": [138, 532],
+            "orOnRange": {
+                "___source": "OSRS recording cap89: the second of two choices, 896 and fry as for food, and the line. The wiki's Sinew has the roll and the 3 experience.",
+                "___unverified": "UNVERIFIED (CK-59): that box 303 asks, as the 435's only make box for two items; and that a failed one is the meat burnt, with its line, by the wiki's roll and the meat's own rule. A recording or a video of 2006 would settle both.",
+                "cooked": "rs:sinew",
+                "burnt": "rs:burnt_meat",
+                "level": 1,
+                "experience": 3,
+                "range": [128, 512],
+                "messages": {
+                    "cooked": "You dry a piece of meat and extract the sinew.",
+                    "burnt": "You accidentally burn the meat."
+                }
+            },
             "messages": {
-                "cookingFire": "You cook the bear meat on the fire...",
-                "cookingRange": "You cook the bear meat on the stove...",
-                "cooked": "The bear meat is now nicely cooked.",
-                "burnt": "You accidentally burn the bear meat."
+                "cooked": "You cook a piece of bear meat.",
+                "burnt": "You accidentally burn the meat."
             }
         },
         "rs:raw_chicken": {
+            "___unverified": "UNVERIFIED (CK-20): no better roll on the Lumbridge range, as Lost City has it; the OSRS wiki gives it one (burning stops at 31 there). A 2005-07 guide would settle it.",
             "cooked": "rs:chicken",
             "burnt": "rs:burnt_chicken",
             "level": 1,
             "experience": 30,
-            "fire": [
-                128,
-                512
-            ],
+            "fire": [128, 512],
             "messages": {
-                "cookingFire": "You cook the chicken on the fire...",
-                "cookingRange": "You cook the chicken on the stove...",
-                "cooked": "The chicken is now nicely cooked.",
-                "burnt": "You accidentally burn the chicken."
+                "cooked": "You cook some chicken."
             }
         },
         "rs:raw_lava_eel": {
+            "___source": "Level 53 and 30 experience: tip.it's cooking table, 1 November 2006, and the OSRS wiki.",
+            "___unverified": "UNVERIFIED (CK-43): that it never burns is Lost City's, and the line is the recorded one for other fish. A 2005-07 guide would settle the first, a recording or a video the second.",
             "cooked": "rs:lava_eel",
             "burnt": "rs:lava_eel",
             "level": 53,
-            "experience": 140,
-            "fire": [
-                1,
-                1
-            ]
+            "experience": 30,
+            "fire": [1, 1]
         },
         "rs:wrapped_oomlie": {
             "cooked": "rs:cooked_oomlie_wrap",
             "burnt": "rs:burnt_oomlie_wrap",
             "level": 50,
             "experience": 30,
-            "fire": [
-                106,
-                450
-            ],
-            "range": [
-                112,
-                476
-            ]
+            "fire": [106, 450],
+            "range": [112, 476],
+            "messages": {
+                "cooked": "You cook the wrapped oomlie meat."
+            }
         },
         "rs:raw_oomlie": {
+            "___unverified": "UNVERIFIED (CK-56): the refusal is Lost City's; in OSRS it is cooked and always burns ('You cook the Oomlie Meat on the fire.'). A 2005-07 guide or video would settle it.",
             "messages": {
                 "notOnFire": "The meat is far too delicate to cook like this. Perhaps you should wrap it up to protect it from the heat.",
                 "notOnRange": "The meat is far too delicate to cook like this. Perhaps you should wrap it up to protect it from the heat."
@@ -214,26 +160,62 @@
             "burnt": "rs:burnt_pitta_bread",
             "level": 58,
             "experience": 40,
-            "fire": [
-                118,
-                492
-            ],
+            "fire": [118, 492],
             "messages": {
                 "notOnFire": "You need a proper oven to cook that."
             }
+        },
+        "rs:potato": {
+            "___unverified": "UNVERIFIED (CK-71): both lines are the recorded ones for other food; Lost City has none of its own. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:baked_potato",
+            "burnt": "rs:burnt_potato",
+            "level": 7,
+            "experience": 15,
+            "fire": [108, 472],
+            "messages": {
+                "notOnFire": "This has to be cooked on a range."
+            }
+        },
+        "rs:uncooked_egg": {
+            "___unverified": "UNVERIFIED (CK-72): both lines are the recorded ones for other food. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:scrambled_egg",
+            "burnt": "rs:burnt_egg",
+            "level": 13,
+            "experience": 50,
+            "fire": [90, 438]
+        },
+        "rs:chopped_onion": {
+            "___unverified": "UNVERIFIED (CK-73): both lines are the recorded ones for other food. Until October 2018 OSRS spoke of burnt eggs here (its change log); since when is not said. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:fried_onion",
+            "burnt": "rs:burnt_onion",
+            "level": 42,
+            "experience": 60,
+            "fire": [36, 322]
+        },
+        "rs:sliced_mushrooms": {
+            "___unverified": "UNVERIFIED (CK-73): both lines are the recorded ones for other food. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:fried_mushroom",
+            "burnt": "rs:burnt_mushroom",
+            "level": 46,
+            "experience": 60,
+            "fire": [16, 282]
+        },
+        "rs:sweetcorn:5986": {
+            "___unverified": "UNVERIFIED (CK-61): both lines are the recorded ones for other food. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:cooked_sweetcorn",
+            "burnt": "rs:burnt_sweetcorn",
+            "level": 28,
+            "experience": 104,
+            "fire": [78, 412]
         },
         "rs:uncooked_cake": {
             "cooked": "rs:cake:0",
             "burnt": "rs:burnt_cake",
             "also": "rs:cake_tin",
             "level": 40,
-            "experience": 120,
-            "fire": [
-                38,
-                332
-            ],
+            "experience": 180,
+            "fire": [38, 332],
             "messages": {
-                "cookingRange": "You cook the cake in the oven...",
                 "cooked": "You remove the cake from the oven.",
                 "notOnFire": "You need a proper oven to cook that."
             }
@@ -242,98 +224,300 @@
             "cooked": "rs:plain_pizza:0",
             "burnt": "rs:burnt_pizza",
             "level": 35,
-            "experience": 110,
-            "fire": [
-                48,
-                352
-            ],
+            "experience": 143,
+            "fire": [48, 352],
             "messages": {
-                "cookingRange": "You cook the pizza in the oven...",
-                "cooked": "You remove the pizza from the oven.",
+                "cooked": "You successfully bake a pizza.",
                 "notOnFire": "You need a proper oven to cook that."
             }
         },
         "rs:bread_dough": {
+            "___unverified": "UNVERIFIED (CK-20): no better roll on the Lumbridge range, as Lost City has it; the OSRS wiki gives it one (burning stops at 34 there). A 2005-07 guide would settle it.",
             "cooked": "rs:bread",
             "burnt": "rs:burnt_bread",
             "level": 1,
             "experience": 40,
-            "fire": [
-                118,
-                492
-            ],
+            "fire": [118, 492],
             "messages": {
-                "notOnFire": "You need a proper oven to cook that."
+                "notOnFire": "You need a proper oven to cook that.",
+                "cooked": "You successfully bake some bread."
             }
         },
         "rs:uncooked_apple_pie": {
             "cooked": "rs:apple_pie:0",
             "burnt": "rs:burnt_pie",
             "level": 30,
-            "experience": 100,
-            "fire": [
-                58,
-                372
-            ],
+            "experience": 130,
+            "fire": [58, 372],
             "messages": {
-                "cookingRange": "You cook the apple pie in the oven...",
-                "cooked": "You remove the apple pie from the oven.",
-                "notOnFire": "You need a proper oven to cook that."
+                "cooked": "You successfully bake a traditional apple pie.",
+                "notOnFire": "You need a proper oven to cook that.",
+                "burnt": "You accidentally burn the pie."
             }
         },
         "rs:uncooked_meat_pie": {
+            "___unverified": "UNVERIFIED (CK-66): the line for a burnt one is Lost City 377's guess, after the apple pie's, which it has from a video. A recording or a video would settle it.",
             "cooked": "rs:meat_pie:0",
             "burnt": "rs:burnt_pie",
             "level": 20,
-            "experience": 80,
-            "fire": [
-                78,
-                412
-            ],
-            "lumbridge": [
-                88,
-                432
-            ],
+            "experience": 110,
+            "fire": [78, 412],
+            "lumbridge": [88, 432],
             "messages": {
-                "cookingRange": "You cook the meat pie in the oven...",
-                "cooked": "You remove the meat pie from the oven.",
-                "notOnFire": "You need a proper oven to cook that."
+                "cooked": "You successfully bake a tasty meat pie.",
+                "notOnFire": "You need a proper oven to cook that.",
+                "burnt": "You accidentally burn the pie."
             }
         },
         "rs:uncooked_berry_pie": {
+            "___unverified": "UNVERIFIED (CK-65): the line for a burnt one is Lost City 377's guess, after the apple pie's, which it has from a video. A recording or a video would settle it.",
             "cooked": "rs:redberry_pie:0",
             "burnt": "rs:burnt_pie",
             "level": 10,
-            "experience": 60,
-            "fire": [
-                98,
-                452
-            ],
-            "lumbridge": [
-                108,
-                462
-            ],
+            "experience": 78,
+            "fire": [98, 452],
+            "lumbridge": [108, 462],
             "messages": {
-                "cookingRange": "You cook the redberry pie in the oven...",
-                "cooked": "You remove the redberry pie from the oven.",
+                "cooked": "You successfully bake a delicious redberry pie.",
+                "notOnFire": "You need a proper oven to cook that.",
+                "burnt": "You accidentally burn the pie."
+            }
+        },
+        "rs:raw_rabbit": {
+            "___source": "OSRS recording cap1098 (both lines) and the wiki: level, experience, rolls, and that it burns to burnt meat (the burnt rabbit is a roast one's).",
+            "cooked": "rs:cooked_rabbit",
+            "burnt": "rs:burnt_meat",
+            "level": 1,
+            "experience": 30,
+            "fire": [128, 512],
+            "messages": {
+                "cooked": "You cook the rabbit.",
+                "burnt": "You accidentally burn the rabbit."
+            }
+        },
+        "rs:thin_snail": {
+            "___source": "OSRS recording cap1846 (the line) and the wiki.",
+            "___unverified": "UNVERIFIED (CK-50): the line for a burnt one is worded as other food's. A recording would settle it.",
+            "cooked": "rs:thin_snail_meat",
+            "burnt": "rs:burnt_snail",
+            "level": 12,
+            "experience": 70,
+            "fire": [93, 444],
+            "lumbridge": [103, 464],
+            "messages": {
+                "cooked": "You cook the thin snail.",
+                "burnt": "You accidentally burn the snail."
+            }
+        },
+        "rs:lean_snail": {
+            "___source": "The OSRS wiki: level, experience and rolls.",
+            "___unverified": "UNVERIFIED (CK-50): both lines follow the thin snail's, whose own is recorded. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:lean_snail_meat",
+            "burnt": "rs:burnt_snail",
+            "level": 17,
+            "experience": 80,
+            "fire": [93, 444],
+            "range": [85, 428],
+            "lumbridge": [95, 448],
+            "messages": {
+                "cooked": "You cook the lean snail.",
+                "burnt": "You accidentally burn the snail."
+            }
+        },
+        "rs:fat_snail": {
+            "___source": "The OSRS wiki: level, experience and rolls.",
+            "___unverified": "UNVERIFIED (CK-50): both lines follow the thin snail's, whose own is recorded. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:fat_snail_meat",
+            "burnt": "rs:burnt_snail",
+            "level": 22,
+            "experience": 95,
+            "fire": [73, 402],
+            "lumbridge": [83, 422],
+            "messages": {
+                "cooked": "You cook the fat snail.",
+                "burnt": "You accidentally burn the snail."
+            }
+        },
+        "rs:raw_slimy_eel": {
+            "___source": "The OSRS wiki: level, experience and rolls.",
+            "___unverified": "UNVERIFIED (CK-36): both lines are the recorded ones for other food. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:cooked_slimy_eel",
+            "burnt": "rs:burnt_eel",
+            "level": 28,
+            "experience": 95,
+            "fire": [63, 382],
+            "messages": {
+                "cooked": "You successfully cook a slimy eel.",
+                "burnt": "You accidentally burn the slimy eel."
+            }
+        },
+        "rs:raw_cave_eel": {
+            "___source": "The OSRS wiki: level, experience and rolls.",
+            "___unverified": "UNVERIFIED (CK-39): both lines are the recorded ones for other food. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:cave_eel",
+            "burnt": "rs:burnt_cave_eel",
+            "level": 38,
+            "experience": 115,
+            "fire": [38, 332]
+        },
+        "rs:spider_on_stick": {
+            "___source": "OSRS recording cap1858 (the line) and the wiki.",
+            "___unverified": "UNVERIFIED (CK-51): the line for a burnt one is worded as other food's. A recording would settle it.",
+            "cooked": "rs:spider_on_stick:6297",
+            "burnt": "rs:burnt_spider",
+            "level": 16,
+            "experience": 80,
+            "fire": [91, 438],
+            "messages": {
+                "cooked": "You cook a spider.",
+                "burnt": "You accidentally burn the spider."
+            }
+        },
+        "rs:spider_on_shaft": {
+            "___source": "The OSRS wiki: level, experience and rolls.",
+            "___unverified": "UNVERIFIED (CK-51): both lines are the spider on a stick's, whose own is recorded. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:spider_on_shaft:6299",
+            "burnt": "rs:spider_on_shaft:6303",
+            "level": 16,
+            "experience": 80,
+            "fire": [91, 438],
+            "messages": {
+                "cooked": "You cook a spider.",
+                "burnt": "You accidentally burn the spider."
+            }
+        },
+        "rs:raw_fishcake": {
+            "___source": "The OSRS wiki: level, experience and rolls.",
+            "___unverified": "UNVERIFIED (CK-52): both lines are the recorded ones for other food. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:fish_cake",
+            "burnt": "rs:burnt_fishcake",
+            "level": 31,
+            "experience": 100,
+            "fire": [57, 377],
+            "messages": {
+                "cooked": "You successfully cook a fishcake.",
+                "burnt": "You accidentally burn the fishcake."
+            }
+        },
+        "rs:crab_meat": {
+            "___source": "The OSRS wiki: level, experience and rolls.",
+            "___unverified": "UNVERIFIED (CK-53): both lines are the recorded ones for other food. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:cooked_crab_meat",
+            "burnt": "rs:burnt_crab_meat",
+            "level": 21,
+            "experience": 100,
+            "fire": [57, 377],
+            "messages": {
+                "cooked": "You successfully cook some crab meat.",
+                "burnt": "You accidentally burn the crab meat."
+            }
+        },
+        "rs:nettle_water": {
+            "___source": "OSRS recording cap3299 (the line, 896 and fry) and the wiki: it can boil over, and leaves the bowl.",
+            "___unverified": "UNVERIFIED (CK-62): what is said as it boils over; nothing has the words, so nothing is. A recording would settle it.",
+            "cooked": "rs:nettle_tea",
+            "burnt": "rs:bowl",
+            "level": 20,
+            "experience": 52,
+            "fire": [78, 412],
+            "messages": {
+                "cooked": "You boil the water and make nettle tea.",
+                "burnt": null
+            }
+        },
+        "rs:raw_mud_pie": {
+            "___source": "The OSRS wiki: level, experience and rolls.",
+            "___unverified": "UNVERIFIED (CK-68): both lines are worded as the older pies'. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:mud_pie",
+            "burnt": "rs:burnt_pie",
+            "level": 29,
+            "experience": 128,
+            "fire": [58, 372],
+            "messages": {
+                "cooked": "You successfully bake a mud pie.",
+                "burnt": "You accidentally burn the pie.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:raw_garden_pie": {
+            "___source": "The OSRS wiki: level, experience and rolls.",
+            "___unverified": "UNVERIFIED (CK-68): both lines are worded as the older pies'. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:garden_pie:0",
+            "burnt": "rs:burnt_pie",
+            "level": 34,
+            "experience": 138,
+            "fire": [48, 352],
+            "messages": {
+                "cooked": "You successfully bake a garden pie.",
+                "burnt": "You accidentally burn the pie.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:raw_fish_pie": {
+            "___source": "The OSRS wiki: level, experience and rolls.",
+            "___unverified": "UNVERIFIED (CK-68): both lines are worded as the older pies'. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:fish_pie:0",
+            "burnt": "rs:burnt_pie",
+            "level": 47,
+            "experience": 164,
+            "fire": [38, 332],
+            "messages": {
+                "cooked": "You successfully bake a fish pie.",
+                "burnt": "You accidentally burn the pie.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:raw_admiral_pie": {
+            "___source": "The OSRS wiki: level, experience and rolls.",
+            "___unverified": "UNVERIFIED (CK-68): both lines are worded as the older pies'. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:admiral_pie:0",
+            "burnt": "rs:burnt_pie",
+            "level": 70,
+            "experience": 210,
+            "fire": [15, 270],
+            "messages": {
+                "cooked": "You successfully bake an admiral pie.",
+                "burnt": "You accidentally burn the pie.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:raw_wild_pie": {
+            "___source": "The OSRS wiki: level, experience and rolls.",
+            "___unverified": "UNVERIFIED (CK-68): both lines are worded as the older pies'. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:wild_pie:0",
+            "burnt": "rs:burnt_pie",
+            "level": 85,
+            "experience": 240,
+            "fire": [1, 222],
+            "messages": {
+                "cooked": "You successfully bake a wild pie.",
+                "burnt": "You accidentally burn the pie.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:raw_summer_pie": {
+            "___source": "The OSRS wiki: level, experience and rolls.",
+            "___unverified": "UNVERIFIED (CK-68): both lines are worded as the older pies'. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:summer_pie:0",
+            "burnt": "rs:burnt_pie",
+            "level": 95,
+            "experience": 260,
+            "fire": [1, 212],
+            "messages": {
+                "cooked": "You successfully bake a summer pie.",
+                "burnt": "You accidentally burn the pie.",
                 "notOnFire": "You need a proper oven to cook that."
             }
         },
         "rs:raw_shrimp": {
             "cooked": "rs:shrimps",
-            "burnt": "rs:burnt_fish",
+            "burnt": "rs:burnt_shrimp",
             "level": 1,
             "experience": 30,
-            "fire": [
-                128,
-                512
-            ],
-            "lumbridge": [
-                138,
-                532
-            ],
+            "fire": [128, 512],
+            "lumbridge": [138, 532],
             "messages": {
-                "cooked": "The shrimps are now nicely cooked."
+                "cooked": "You successfully cook some shrimps."
             }
         },
         "rs:raw_anchovies": {
@@ -341,16 +525,10 @@
             "burnt": "rs:burnt_fish",
             "level": 1,
             "experience": 30,
-            "fire": [
-                128,
-                512
-            ],
-            "lumbridge": [
-                138,
-                532
-            ],
+            "fire": [128, 512],
+            "lumbridge": [138, 532],
             "messages": {
-                "cooked": "The anchovies are now nicely cooked."
+                "cooked": "You successfully cook some anchovies."
             }
         },
         "rs:raw_sardine": {
@@ -358,227 +536,172 @@
             "burnt": "rs:burnt_fish:369",
             "level": 1,
             "experience": 40,
-            "fire": [
-                118,
-                492
-            ],
-            "lumbridge": [
-                128,
-                512
-            ]
+            "fire": [118, 492],
+            "lumbridge": [128, 512]
         },
         "rs:raw_salmon": {
             "cooked": "rs:salmon",
             "burnt": "rs:burnt_fish:343",
             "level": 25,
             "experience": 90,
-            "fire": [
-                68,
-                392
-            ],
-            "lumbridge": [
-                78,
-                402
-            ]
+            "fire": [68, 392],
+            "lumbridge": [78, 402]
         },
         "rs:raw_trout": {
             "cooked": "rs:trout",
             "burnt": "rs:burnt_fish:343",
             "level": 15,
             "experience": 70,
-            "fire": [
-                88,
-                432
-            ],
-            "lumbridge": [
-                98,
-                452
-            ]
+            "fire": [88, 432],
+            "lumbridge": [98, 452]
         },
         "rs:raw_giant_carp": {
             "cooked": "rs:giant_carp",
             "burnt": "rs:burnt_fish:343",
             "level": 10,
             "experience": 0,
-            "fire": [
-                98,
-                452
-            ],
-            "lumbridge": [
-                108,
-                472
-            ]
+            "fire": [98, 452],
+            "lumbridge": [108, 472]
         },
         "rs:raw_cod": {
             "cooked": "rs:cod",
             "burnt": "rs:burnt_fish:343",
             "level": 18,
             "experience": 75,
-            "fire": [
-                83,
-                422
-            ],
-            "range": [
-                88,
-                432
-            ],
-            "lumbridge": [
-                93,
-                442
-            ]
+            "fire": [83, 422],
+            "range": [88, 432],
+            "lumbridge": [93, 442]
         },
         "rs:raw_herring": {
             "cooked": "rs:herring",
             "burnt": "rs:burnt_fish:357",
             "level": 5,
             "experience": 50,
-            "fire": [
-                108,
-                472
-            ],
-            "lumbridge": [
-                118,
-                492
-            ]
+            "fire": [108, 472],
+            "lumbridge": [118, 492]
         },
         "rs:raw_pike": {
             "cooked": "rs:pike",
             "burnt": "rs:burnt_fish:343",
             "level": 20,
             "experience": 80,
-            "fire": [
-                78,
-                412
-            ],
-            "lumbridge": [
-                88,
-                432
-            ]
+            "fire": [78, 412],
+            "lumbridge": [88, 432]
         },
         "rs:raw_mackerel": {
             "cooked": "rs:mackerel",
             "burnt": "rs:burnt_fish:357",
             "level": 10,
             "experience": 60,
-            "fire": [
-                98,
-                452
-            ],
-            "lumbridge": [
-                108,
-                472
-            ]
+            "fire": [98, 452],
+            "lumbridge": [108, 472]
         },
         "rs:raw_tuna": {
             "cooked": "rs:tuna",
             "burnt": "rs:burnt_fish:367",
             "level": 30,
             "experience": 100,
-            "fire": [
-                58,
-                372
-            ]
+            "fire": [58, 372],
+            "messages": {
+                "cooked": "You manage to cook a tuna."
+            }
         },
         "rs:raw_bass": {
             "cooked": "rs:bass",
             "burnt": "rs:burnt_fish:367",
             "level": 43,
             "experience": 130,
-            "fire": [
-                33,
-                312
-            ]
+            "fire": [33, 312],
+            "messages": {
+                "cooked": "You cook a bass."
+            }
         },
         "rs:raw_swordfish": {
             "cooked": "rs:swordfish",
             "burnt": "rs:burnt_swordfish",
             "level": 45,
             "experience": 140,
-            "fire": [
-                18,
-                292
-            ],
-            "range": [
-                30,
-                310
-            ]
+            "fire": [18, 292],
+            "range": [30, 310],
+            "gauntlets": [30, 310]
         },
         "rs:raw_lobster": {
+            "___source": "'You roast a lobster.' is on film: video yv-H5-IoRLs, 18 July 2006, at 0:32 (Lost City 377 the same).",
             "cooked": "rs:lobster",
             "burnt": "rs:burnt_lobster",
+            "messages": {
+                "cooked": "You roast a lobster."
+            },
             "level": 40,
             "experience": 120,
-            "fire": [
-                38,
-                332
-            ],
-            "gauntlets": [
-                55,
-                368
-            ]
+            "fire": [38, 332],
+            "gauntlets": [55, 368]
+        },
+        "rs:raw_monkfish": {
+            "___source": "The OSRS wiki's Monkfish: level, experience and rolls.",
+            "___unverified": "UNVERIFIED (CK-44): both lines are the recorded ones for other fish. A recording or a 2005-07 video would settle them.",
+            "cooked": "rs:monkfish",
+            "burnt": "rs:burnt_monkfish",
+            "level": 62,
+            "experience": 150,
+            "fire": [11, 275],
+            "range": [13, 280],
+            "gauntlets": [24, 290]
+        },
+        "rs:raw_karambwan": {
+            "___source": "Cooked poorly, as everyone does until Tinsay teaches them after Tai Bwo Wannai Trio: OSRS recording cap75 (the line, 80 experience) and the wiki's Poison karambwan (level, roll). Item 3146 was called 'Cooked karambwan' until February 2007. Cooking one thoroughly (3144, level 30, 190 experience) comes with that quest.",
+            "___unverified": "UNVERIFIED (CK-84): the line for a burnt one is the recorded one for other fish. A recording would settle it.",
+            "cooked": "rs:cooked_karambwan:3146",
+            "burnt": "rs:burnt_karambwan",
+            "level": 1,
+            "experience": 80,
+            "fire": [70, 255],
+            "messages": {
+                "cooked": "You cook the karambwan. It looks very dodgy.",
+                "burnt": "You accidentally burn the karambwan."
+            }
+        },
+        "rs:burnt_karambwan": {
+            "___source": "The OSRS wiki's Burnt karambwan.",
+            "messages": {
+                "notOnFire": "There is nothing to be gained from heating a burnt octopus.",
+                "notOnRange": "There is nothing to be gained from heating a burnt octopus."
+            }
         },
         "rs:raw_shark": {
             "cooked": "rs:shark",
             "burnt": "rs:burnt_shark",
             "level": 80,
             "experience": 210,
-            "fire": [
-                1,
-                202
-            ],
-            "range": [
-                1,
-                232
-            ],
-            "gauntlets": [
-                15,
-                270
-            ]
+            "fire": [1, 202],
+            "range": [1, 232],
+            "gauntlets": [15, 270]
         },
         "rs:raw_manta_ray": {
             "cooked": "rs:manta_ray",
             "burnt": "rs:burnt_manta_ray",
             "level": 91,
             "experience": 216.3,
-            "fire": [
-                1,
-                202
-            ],
-            "range": [
-                1,
-                222
-            ]
+            "fire": [1, 202],
+            "range": [1, 222]
         },
         "rs:raw_sea_turtle": {
+            "___unverified": "UNVERIFIED (CK-46): both lines are the recorded ones for other fish. A recording or a 2005-07 video would settle them.",
             "cooked": "rs:sea_turtle",
             "burnt": "rs:burnt_sea_turtle",
             "level": 82,
             "experience": 211.3,
-            "fire": [
-                1,
-                202
-            ],
-            "range": [
-                1,
-                222
-            ]
+            "fire": [1, 202],
+            "range": [1, 222]
         },
         "rs:seaweed": {
             "cooked": "rs:soda_ash",
             "burnt": "rs:soda_ash",
             "level": 1,
             "experience": 0,
-            "fire": [
-                1,
-                1
-            ],
-            "range": [
-                1,
-                1
-            ],
+            "fire": [1, 1],
+            "range": [1, 1],
             "messages": {
-                "cookingFire": "You cook the seaweed on the fire.",
-                "cookingRange": "You put the seaweed on the stove.",
                 "cooked": "The seaweed burns to ashes.",
                 "burnt": null
             }
@@ -588,12 +711,8 @@
             "burnt": "rs:swamp_paste",
             "level": 1,
             "experience": 2,
-            "fire": [
-                500,
-                500
-            ],
+            "fire": [500, 500],
             "messages": {
-                "cookingFire": "You warm the paste over the fire.",
                 "cooked": "It thickens into a sticky goo.",
                 "notOnRange": "You need to warm that over a fire."
             }

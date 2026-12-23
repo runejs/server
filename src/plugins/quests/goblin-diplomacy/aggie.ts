@@ -1,10 +1,11 @@
 import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.action';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { gameId } from '@engine/config/item-keys';
-import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
+import { type DialogueTree, dialogue, execute, goto } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { skinPasteOption } from '@plugins/quests/prince-ali-rescue/disguise';
 import { coinsHeld, payCoins, takeItems } from '@plugins/travel/fare';
@@ -35,6 +36,8 @@ interface Dye {
     short: string;
     handed: string;
     recipe: string;
+    /** Where she says to find them. */
+    found: string;
 }
 
 const DYES: Dye[] = [
@@ -46,6 +49,7 @@ const DYES: Dye[] = [
         short: 'berries',
         handed: 'berries',
         recipe: `3 lots of redberries and 5 coins to you.`,
+        found: `I pick mine from the woods south of Varrock. The food shop in Port Sarim sometimes has some as well.`,
     },
     {
         colour: 'yellow',
@@ -55,6 +59,7 @@ const DYES: Dye[] = [
         short: 'onions',
         handed: 'onions',
         recipe: `Yellow is a strange colour to get, comes from onion skins. I need 2 onions and 5 coins to make yellow dye.`,
+        found: `There are some onions growing on a farm to the East of here, next to the sheep field.`,
     },
     {
         colour: 'blue',
@@ -64,8 +69,14 @@ const DYES: Dye[] = [
         short: 'woad leaves',
         handed: 'woad leaves',
         recipe: `2 woad leaves and 5 coins to you.`,
+        found: `Woad leaves are fairly hard to find. My other customers tell me the chief gardener in Falador grows them.`,
     },
 ];
+
+const OTHER_COLOURS = `What other colours can you make?`;
+
+/** The ingredient as the player asks after it. */
+const gathered = (dye: Dye): string => (dye.colour === 'red' ? 'redberries' : dye.short);
 
 /** 2004scape's @aggie_red_dye and the like: the ingredients and the coins are checked first, then she makes it. */
 const makes = (player: Player, npc: Npc, dye: Dye): DialogueTree => {
@@ -80,19 +91,34 @@ const makes = (player: Player, npc: Npc, dye: Dye): DialogueTree => {
         execute(() => {
             payCoins(player, DYE_PRICE);
             takeItems(player, gameId(dye.ingredient), dye.needed);
-            player.giveItem(dye.key);
+            // Woad leaves stack, so what she takes may leave no room
+            giveOrDrop(player, { itemId: gameId(dye.key), amount: 1 });
             npc.face(CAULDRON, false);
             npc.playAnimation(DYE_MAKING);
         }),
         item => [
             dye.key,
-            `You hand the ${dye.handed} and payment to Aggie. Aggie takes a ${dye.colour} bottle from nowhere and hands it to you.`,
+            // UNVERIFIED (CQ-32): "produces" is a video's of 25 May 2007 (FVdWI8uTVH8, 1:31); Lost City 377 has "takes a red
+            // bottle from nowhere". One of 2006 would settle it.
+            `You hand the ${dye.handed} and payment to Aggie. Aggie produces a ${dye.colour} bottle and hands it to you.`,
         ],
     ];
 };
 
+/** Asked for another colour, she lists them again. */
+const otherColours: DialogueTree = [
+    player => [Mood.quiz, OTHER_COLOURS],
+    aggie => [Mood.quiz, `Red, yellow and blue. Which one would you like?`],
+    goto('tag_DYE_MENU'),
+];
+
+/**
+ * What each dye takes, and what to do about it.
+ */
+// UNVERIFIED (CQ-32): the last two answers to a recipe are in that video (1:28, 1:58 and 2:21), which chooses neither; what
+// follows them is OSRS's transcript. Lost City 377 has only the first three.
 const dyeMenu = (player: Player, npc: Npc): DialogueTree => [
-    options => [
+    (options, tag_DYE_MENU) => [
         ...DYES.flatMap(dye => [
             `What do you need to make ${dye.colour} dye?`,
             [
@@ -114,6 +140,19 @@ const dyeMenu = (player: Player, npc: Npc): DialogueTree => [
                             `That's your choice, but I would think you have killed for less. I can see it in your eyes.`,
                         ],
                     ],
+                    `Where do I get ${gathered(dye)}?`,
+                    [
+                        player => [Mood.quiz, `Where do I get ${gathered(dye)}?`],
+                        aggie => [Mood.neutral, dye.found],
+                        options => [
+                            OTHER_COLOURS,
+                            otherColours,
+                            `Thanks`,
+                            [player => [Mood.happy, `Thanks.`], aggie => [Mood.happy, `You're welcome!`]],
+                        ],
+                    ],
+                    OTHER_COLOURS,
+                    otherColours,
                 ],
             ],
         ]),

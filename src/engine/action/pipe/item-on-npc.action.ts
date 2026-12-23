@@ -16,10 +16,12 @@ import type { Position } from '@engine/world/position';
 export interface ItemOnNpcActionHook extends ActionHook<ItemOnNpcAction, itemOnNpcActionHandler> {
     // A single npc key or a list of npc keys that this action applies to.
     npcs: string | string[];
-    // A single game item ID or a list of item IDs that this action applies to.
-    itemIds: ItemRef | ItemRef[];
+    // A single game item ID or a list of item IDs that this action applies to; any item when it names none.
+    itemIds?: ItemRef | ItemRef[];
     // Whether or not the player needs to walk to this NPC before performing the action.
     walkTo: boolean;
+    // From how many tiles away the item is used, with the NPC in sight; from beside it when absent.
+    approachRange?: number;
 }
 
 /**
@@ -96,6 +98,7 @@ const itemOnNpcActionPipe = (
             target: { kind: 'actor', actor: npc },
             // A moving entity is used the cycle the player reaches it, unlike scenery (2004scape's tryInteract)
             arriveDelay: false,
+            approachRange: walkToPlugins.find(plugin => plugin.approachRange !== undefined)?.approachRange,
             run: () =>
                 settled(
                     walkToPlugins.map(plugin =>

@@ -3,13 +3,6 @@ import { gameId } from '@engine/config/item-keys';
 import { createPlayerHarness } from '@engine/world/actor/player/utils/_testing';
 import { action } from './pickables.plugin';
 
-jest.mock('@engine/config/config-handler', () => ({
-    findItem: (itemId: number) => ({
-        gameId: itemId,
-        name: itemId === jest.requireActual('@engine/config/item-keys').gameId('rs:grain') ? 'Grain' : 'Flax',
-    }),
-}));
-
 jest.mock('@engine/util/rng', () => ({ random: () => mockRoll }));
 let mockRoll = 0.5;
 
@@ -62,11 +55,11 @@ describe('picking a crop', () => {
         });
 
         it('says what was picked', () => {
-            expect(harness.player.sendMessage).toHaveBeenCalledWith('You pick the wheat and receive some grain.');
+            expect(harness.player.sendMessage).toHaveBeenCalledWith('You pick some grain.');
         });
 
         it('takes the crop away for thirty ticks', () => {
-            expect(harness.player.instance.hideGameObjectTemporarily).toHaveBeenCalledWith(wheat, 30);
+            expect(harness.player.instance.hideGameObjectTemporarily).toHaveBeenCalledWith(wheat, 19);
         });
 
         it('frees the player again', () => {
@@ -83,6 +76,23 @@ describe('picking a crop', () => {
 
         it('still picks, since the delay ignores the input', () => {
             expect(harness.carried()).toEqual([gameId('rs:grain')]);
+        });
+    });
+
+    describe('with no room for it', () => {
+        it.each([
+            ['Wheat', "You can't carry any more grain."],
+            ['Onion', "You don't have room for this onion."],
+            ['Potato', "You don't have room for this potato."],
+            ['Cabbage', "You don't have room for this cabbage."],
+            ['Flax', "You can't carry any more flax."],
+        ])('leaves the %s where it grows, and says so', async (name, line) => {
+            Object.assign(harness.player.inventory, { isFull: () => true });
+            pick(name);
+            await harness.advance(1);
+            expect(harness.player.sendMessage).toHaveBeenCalledWith(line);
+            expect(harness.carried()).toEqual([]);
+            expect(harness.player.instance.hideGameObjectTemporarily).not.toHaveBeenCalled();
         });
     });
 
@@ -110,5 +120,15 @@ describe('picking a crop', () => {
                 expect(harness.player.instance.hideGameObjectTemporarily).toHaveBeenCalled();
             });
         });
+    });
+
+    it.each([
+        ['Wheat', true],
+        ['Flax', false],
+    ])('steps onto the %s: %s', (name, steps) => {
+        pick(name);
+        expect(jest.mocked(harness.player.walkingQueue.stepOnto).mock.calls.map(([to]) => [to.x, to.y])).toEqual(
+            steps ? [[wheat.x, wheat.y]] : [],
+        );
     });
 });

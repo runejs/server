@@ -1,0 +1,100 @@
+[
+    {
+        "npc": "rs:baby_tanglefoot",
+        "spawn_x": 2373,
+        "spawn_y": 4387,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_tanglefoot",
+        "spawn_x": 2373,
+        "spawn_y": 4391,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_tanglefoot:3320",
+        "spawn_x": 2375,
+        "spawn_y": 4381,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_tanglefoot",
+        "spawn_x": 2377,
+        "spawn_y": 4376,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_tanglefoot",
+        "spawn_x": 2377,
+        "spawn_y": 4386,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_tanglefoot",
+        "spawn_x": 2392,
+        "spawn_y": 4379,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_tanglefoot:3320",
+        "spawn_x": 2394,
+        "spawn_y": 4378,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:baby_tanglefoot:3320",
+        "spawn_x": 2397,
+        "spawn_y": 4358,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_3318",
+        "spawn_x": 2401,
+        "spawn_y": 4378,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fungi:3345",
+        "spawn_x": 2412,
+        "spawn_y": 4370,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fungi:3345",
+        "spawn_x": 2416,
+        "spawn_y": 4376,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fungi:3345",
+        "spawn_x": 2419,
+        "spawn_y": 4374,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fungi:3345",
+        "spawn_x": 2420,
+        "spawn_y": 4377,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fungi:3345",
+        "spawn_x": 2421,
+        "spawn_y": 4370,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

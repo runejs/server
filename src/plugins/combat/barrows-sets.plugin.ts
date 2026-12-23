@@ -35,6 +35,7 @@ const DHAROK = 'rs:dharok_the_wretched';
 const VERAC = 'rs:verac_the_defiled';
 const GUTHAN = 'rs:guthan_the_infested';
 const TORAG = 'rs:torag_the_corrupted';
+const KARIL = 'rs:karil_the_tainted';
 const isBrother = (actor: Actor | null, key: string): boolean => actor !== null && isNpc(actor) && actor.key === key;
 
 const procs = (): boolean => random() < PROC_CHANCE;
@@ -100,6 +101,10 @@ const verac: combatModifierActionHandler = action => {
 /**
  * A proc after a blow that did damage (an inference: the 2007 pages say only "a chance" of each), its graphic on
  * whoever it is played on.
+ *
+ * UNVERIFIED (MR-4): the three inferences here: only a blow that does damage has its effect, Guthan's set heals to the
+ * hitpoints level and no further, and Guthan heals through a prayer by a fresh roll. OSRS recordings of the sets, or a
+ * page of 2006 that says more than "a chance", would settle them.
  */
 export const barrowsHitEffects: combatHitActionHandler = ({ hit, source, target }) => {
     if (!source || hit.recoil) {
@@ -132,8 +137,9 @@ export const barrowsHitEffects: combatHitActionHandler = ({ hit, source, target 
         target.playGraphics({ id: TORAG_GRAPHIC, height: PROC_HEIGHT });
         return;
     }
-    // Karil's: a player struck loses a fifth of their agility
-    if (combatType === 'ranged' && wearsSet(source, 'karil') && isPlayer(target) && procs()) {
+    // Karil's, and Karil himself: a player struck loses a fifth of their agility (the 2007 page; his graphic recorded on
+    // players at Barrows 20 times and more, research's BARROWS-SETS.md)
+    if (combatType === 'ranged' && (wearsSet(source, 'karil') || isBrother(source, KARIL)) && isPlayer(target) && procs()) {
         drainCurrentStat(target, 'agility', 0, 20);
         target.playGraphics({ id: KARIL_GRAPHIC, height: PROC_HEIGHT });
         return;

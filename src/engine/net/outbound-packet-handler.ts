@@ -1,6 +1,8 @@
 import type { Socket } from 'net';
 import { xteaRegions } from '@engine/config/config-handler';
 import { Packet, PacketType } from '@engine/net/packet';
+import { keyedMapSquares } from '@engine/net/region-keys';
+import type { SocialPlayer } from '@engine/social/social';
 import { stringToLong } from '@engine/util/strings';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
@@ -46,8 +48,8 @@ export class OutboundPacketHandler {
     }
 
     /**
-     * Writes to a new connection from now on, for a player who reconnected. Whatever was queued for the old one was
-     * enciphered for it and is dropped.
+     * Writes to a new connection from now on, for a player who reconnected. Whatever was queued for the old one is
+     * dropped.
      */
     public attach(socket: Socket): void {
         this.socket = socket;
@@ -72,6 +74,13 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
+    /** Puts the crossed swords of a multi-way area in the corner of the game view, or takes them away. */
+    public showMultiCombatSign(shown: boolean): void {
+        const packet = new Packet(48);
+        packet.put(shown ? 1 : 0);
+        this.queue(packet);
+    }
+
     public setMinimapState(state: MinimapState): void {
         const packet = new Packet(235);
         packet.put(state);
@@ -93,17 +102,25 @@ export class OutboundPacketHandler {
     public updateSocialSettings(): void {
         const packet = new Packet(196);
         packet.put(this.player.settings.publicChatMode || 0);
-        packet.put(this.player.settings.privateChatMode || 0);
+        packet.put(this.player.social.chatMode);
         packet.put(this.player.settings.tradeMode || 0);
         this.queue(packet);
     }
 
-    public sendPrivateMessage(chatId: number, sender: Player, message: number[]): void {
+    public sendPrivateMessage(sender: Pick<SocialPlayer, 'username' | 'rights'>, message: number[]): void {
         const packet = new Packet(51, PacketType.DYNAMIC_SMALL);
         packet.put(stringToLong(sender.username.toLowerCase()), 'LONG');
         packet.put(32767, 'SHORT');
         packet.put(OutboundPacketHandler.privateMessageCounter++, 'INT24');
         packet.put(sender.rights);
+        packet.putBytes(Buffer.from(message));
+        this.queue(packet);
+    }
+
+    /** The sender's own private message, delivered: the client writes "To <name>: ..." of it. */
+    public echoPrivateMessage(recipient: string, message: number[]): void {
+        const packet = new Packet(71, PacketType.DYNAMIC_SMALL);
+        packet.put(stringToLong(recipient), 'LONG');
         packet.putBytes(Buffer.from(message));
         this.queue(packet);
     }
@@ -116,10 +133,13 @@ export class OutboundPacketHandler {
         id: number,
         startHeight: number,
         endHeight: number,
+        // The client cycle it lands on and the cycle it sets off, both counted from now (RuneScript's duration and
+        // delay; client CreateProjectileMessageHandler.java:23)
         speed: number,
         lockon: number,
         delay: number,
-        // The arc's slope and how far along its line the projectile starts: a spell's unless given
+        // The arc's slope and how far along its line the projectile starts (RuneScript's peak and arc): a spell's
+        // unless given
         slope = 16,
         startOffset = 64,
     ) {
@@ -154,6 +174,13 @@ export class OutboundPacketHandler {
         packet.put(id, 'SHORT', 'BIG_ENDIAN');
         packet.put(height);
         packet.put(delay, 'SHORT', 'BIG_ENDIAN');
+        this.queue(packet);
+    }
+
+    /** The whole ignore list, which the client filters chat, messages and requests by. */
+    public updateIgnoreList(names: readonly string[]): void {
+        const packet = new Packet(211, PacketType.DYNAMIC_LARGE);
+        names.forEach(name => packet.put(stringToLong(name), 'LONG'));
         this.queue(packet);
     }
 
@@ -536,9 +563,9 @@ export class OutboundPacketHandler {
         this.update(packet, widget, container);
     }
 
-    public sendUpdateAllWidgetItemsById(widget: { widgetId: number; containerId: number }, itemIds: number[]): void {
+    public sendUpdateAllWidgetItemsById(widget: { widgetId: number; containerId: number }, itemIds: (number | null)[]): void {
         const container = new ItemContainer(itemIds.length);
-        const items = itemIds.map(id => (!id ? null : { itemId: id, amount: 1 }));
+        const items = itemIds.map(id => (id === null ? null : { itemId: id, amount: 1 }));
         container.setAll(items, false);
 
         this.sendUpdateAllWidgetItems(widget, container);
@@ -561,11 +588,12 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
+    /** Moves a widget's child this far right and down of where the cache has it, whatever it was moved by before. */
     public moveWidgetChild(widgetId: number, childId: number, offsetX: number, offsetY: number): void {
         const packet = new Packet(3);
         packet.put((widgetId << 16) | childId, 'INT');
-        packet.put(offsetY, 'SHORT', 'LITTLE_ENDIAN');
         packet.put(offsetX, 'SHORT', 'LITTLE_ENDIAN');
+        packet.put(offsetY, 'SHORT', 'LITTLE_ENDIAN');
 
         this.queue(packet);
     }
@@ -584,6 +612,13 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
+    /** Makes a sidebar tab the open one (the 435's SET_CURRENT_TAB, opcode 6: the tab's index as a byte). */
+    public setCurrentTab(tabIndex: SidebarTab): void {
+        const packet = new Packet(6);
+        packet.put(tabIndex);
+        this.queue(packet);
+    }
+
     public blinkTabIcon(tabIndex: number): void {
         const packet = new Packet(88);
         packet.put(tabIndex);
@@ -595,6 +630,13 @@ export class OutboundPacketHandler {
         packet.put(secondaryWidgetId, 'SHORT');
         packet.put(widgetId, 'SHORT');
 
+        this.queue(packet);
+    }
+
+    /** The form the client opens, by itself, on its Report Abuse button and on a chat line's "Report abuse". */
+    public setReportAbuseWidget(widgetId: number): void {
+        const packet = new Packet(130);
+        packet.put(widgetId, 'SHORT', 'LITTLE_ENDIAN');
         this.queue(packet);
     }
 
@@ -681,11 +723,11 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
+    /** Sends the client to the login screen, after whatever is still queued. */
     public logout(): void {
-        this.packetQueue = [];
-        this.updatingQueue = [];
+        this.flushQueue();
 
-        this.socket.write(new Packet(181).toBuffer(this.player.outCipher));
+        this.socket.write(this.encipher(new Packet(181).toBuffer()));
     }
 
     public chatboxMessage(message: string): void {
@@ -720,6 +762,7 @@ export class OutboundPacketHandler {
     }
 
     public constructMapRegion(mapData: ConstructedRegion): void {
+        this.player.lastMapRegionUpdatePosition = this.player.position;
         const packet = new Packet(23, PacketType.DYNAMIC_LARGE);
 
         packet.put(this.player.position.chunkLocalY, 'short');
@@ -792,7 +835,14 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
+    /**
+     * Sends the map around where the player stands now. From here on, and not from when it was asked for, the client counts
+     * every tile from this map: it moves the objects and ground items it holds over to it, and drops its graphics,
+     * projectiles and sounds. So only sending a map moves {@link Actor.lastMapRegionUpdatePosition}, here and in
+     * {@link constructMapRegion}; what is sent between a teleport and its map is counted from the map before.
+     */
     public updateCurrentMapChunk(): void {
+        this.player.lastMapRegionUpdatePosition = this.player.position;
         const packet = new Packet(166, PacketType.DYNAMIC_LARGE);
         packet.put(this.player.position.chunkLocalY, 'short');
         packet.put(this.player.position.chunkX + 6, 'short', 'le');
@@ -800,19 +850,12 @@ export class OutboundPacketHandler {
         packet.put(this.player.position.chunkY + 6, 'short', 'le');
         packet.put(this.player.position.level);
 
-        const startX = Math.floor(this.player.position.chunkX / 8);
-        const endX = Math.floor((this.player.position.chunkX + 12) / 8);
-        const startY = Math.floor(this.player.position.chunkY / 8);
-        const endY = Math.floor((this.player.position.chunkY + 12) / 8);
-
         const encryptionEnabled = serverConfig.encryptionEnabled === undefined ? true : serverConfig.encryptionEnabled;
 
-        for (let mapX = startX; mapX <= endX; mapX++) {
-            for (let mapY = startY; mapY <= endY; mapY++) {
-                const xteaRegion = xteaRegions[`l${mapX}_${mapY}`];
-                for (let seeds = 0; seeds < 4; seeds++) {
-                    packet.put(encryptionEnabled ? (xteaRegion?.key[seeds] ?? 0) : 0, 'int');
-                }
+        for (const [mapX, mapY] of keyedMapSquares(this.player.position.chunkX + 6, this.player.position.chunkY + 6)) {
+            const xteaRegion = xteaRegions[`l${mapX}_${mapY}`];
+            for (let seeds = 0; seeds < 4; seeds++) {
+                packet.put(encryptionEnabled ? (xteaRegion?.key[seeds] ?? 0) : 0, 'int');
             }
         }
 
@@ -828,9 +871,11 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
-    public updatePlayerOption(option: string, index: number = 0, placement: 'TOP' | 'BOTTOM' = 'BOTTOM'): void {
+    /** Sets the option in one of the five places of other players' menu, or with `null` empties the place. */
+    public updatePlayerOption(option: string | null, index: number = 0, placement: 'TOP' | 'BOTTOM' = 'BOTTOM'): void {
         const packet = new Packet(223, PacketType.DYNAMIC_SMALL);
-        packet.putString(!option ? 'hidden' : option);
+        // The client empties a place on the word "null"
+        packet.putString(option ?? 'null');
         packet.put(placement === 'TOP' ? 1 : 0);
         packet.put(index + 1);
 
@@ -842,7 +887,7 @@ export class OutboundPacketHandler {
             return;
         }
 
-        const buffer = Buffer.concat([...this.packetQueue, ...this.updatingQueue]);
+        const buffer = Buffer.concat([...this.packetQueue, ...this.updatingQueue].map(packet => this.encipher(packet)));
         if (buffer.length !== 0) {
             this.socket.write(buffer);
         }
@@ -858,8 +903,17 @@ export class OutboundPacketHandler {
 
         const queue = updateTask ? this.updatingQueue : this.packetQueue;
 
-        const packetBuffer = packet.toBuffer(this.player.outCipher);
-        queue.push(packetBuffer);
+        queue.push(packet.toBuffer());
+    }
+
+    /**
+     * Enciphers a packet's opcode. The client deciphers them in the order they come, a step of its cipher each, so this
+     * is done as a packet is sent and never before: one enciphered and then dropped, or sent out of turn, would leave
+     * every packet after it unreadable.
+     */
+    private encipher(packet: Buffer): Buffer {
+        packet[0] = (packet[0] + (this.player.outCipher?.rand() ?? 0)) & 0xff;
+        return packet;
     }
 
     private putCameraPosition(packet: Packet, position: Position, height: number, speed: number, acceleration: number): void {

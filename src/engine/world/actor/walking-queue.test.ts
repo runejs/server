@@ -1,9 +1,24 @@
 import type { Actor } from '@engine/world/actor/actor';
+import { turnClock } from '@engine/world/actor/tick-queue';
 import { WalkingQueue } from '@engine/world/actor/walking-queue';
 import { Position } from '@engine/world/position';
 
+/** Who is on the chunk west of x 3200, and on the one from there. */
+const mockOnChunk: Record<'west' | 'east', Set<unknown>> = { west: new Set(), east: new Set() };
 jest.mock('@engine/world', () => ({
-    activeWorld: { chunkManager: { getChunkForWorldPosition: () => ({ equals: () => true }) } },
+    activeWorld: {
+        chunkManager: {
+            getChunkForWorldPosition: ({ x }: { x: number }) => {
+                const side = x < 3200 ? 'west' : 'east';
+                return {
+                    side,
+                    equals: (other: { side: string }) => other.side === side,
+                    addNpc: (npc: unknown) => mockOnChunk[side].add(npc),
+                    removeNpc: (npc: unknown) => mockOnChunk[side].delete(npc),
+                };
+            },
+        },
+    },
 }));
 
 /**
@@ -13,9 +28,10 @@ function createWalker() {
     const WALL_X = 3202;
     const actor = {
         type: 'npc',
+        inWorld: true,
         position: new Position(3200, 3200, 0),
         metadata: {},
-        delayManager: { isDelayed: () => false },
+        delayManager: { isDelayed: () => false, holdsFeet: () => false },
         isFrozen: () => false,
         pathfinding: {
             canMoveTo: (_from: Position, to: Position) => to.x !== WALL_X,
@@ -56,6 +72,30 @@ describe('a walking queue', () => {
         expect(queue.moving()).toBe(false);
     });
 
+    describe('over the edge of a chunk', () => {
+        const stepOver = (onTheWay: (actor: Actor) => void): Actor => {
+            const { actor, queue, walk, turns } = createWalker();
+            actor.position = new Position(3199, 3200, 0);
+            mockOnChunk.west = new Set([actor]);
+            mockOnChunk.east = new Set();
+            queue.movementEvent.subscribe(() => onTheWay(actor));
+            walk([3200, 3200]);
+            turns(1);
+            return actor;
+        };
+
+        it('takes an NPC from the one to the other', () => {
+            const actor = stepOver(() => undefined);
+            expect([...mockOnChunk.west, ...mockOnChunk.east]).toEqual([actor]);
+            expect(mockOnChunk.east.size).toBe(1);
+        });
+
+        it('leaves one that the step killed on neither', () => {
+            stepOver(actor => Object.assign(actor, { inWorld: false }));
+            expect(mockOnChunk.west.size + mockOnChunk.east.size).toBe(0);
+        });
+    });
+
     describe('with a wall across the way', () => {
         it('plans nothing past the wall, not even a leap to the far side', () => {
             const { walk, queue } = createWalker();
@@ -77,6 +117,54 @@ describe('a walking queue', () => {
             walk([3204, 3200], [3204, 3203]);
 
             expect(queue.getLastPosition()).toEqual(new Position(3201, 3200, 0));
+        });
+    });
+
+    describe("a script's own step", () => {
+        const EAST = 4;
+        beforeEach(() => {
+            turnClock.tick = 100;
+            turnClock.inProgress = true;
+        });
+        afterEach(() => {
+            turnClock.tick = 0;
+            turnClock.inProgress = false;
+        });
+
+        it('is taken at once, and still to be sent after the turn has processed the walk of an actor now held', () => {
+            const { actor, queue } = createWalker();
+            expect(queue.stepOnto(new Position(3201, 3200, 0))).toBe(true);
+            expect(actor.position.x).toBe(3201);
+
+            actor.delayManager.isDelayed = () => true;
+            queue.process();
+            expect(actor.walkDirection).toBe(EAST);
+
+            turnClock.tick++;
+            queue.process();
+            expect(actor.walkDirection).toBe(-1);
+        });
+
+        it('goes over a wall, and past whoever stands there', () => {
+            const { actor, queue, walk } = createWalker();
+            walk([3201, 3200]);
+            queue.process();
+            turnClock.tick++;
+            actor.pathfinding.canStep = () => false;
+
+            expect(queue.stepOnto(new Position(3202, 3200, 0))).toBe(true);
+            expect(actor.position.x).toBe(3202);
+        });
+
+        it('is refused in a tick that has had its step, and onto a tile further off', () => {
+            const { actor, queue, walk } = createWalker();
+            expect(queue.stepOnto(new Position(3202, 3200, 0))).toBe(false);
+            walk([3201, 3200]);
+            queue.process();
+
+            expect(queue.stepOnto(new Position(3202, 3200, 0))).toBe(false);
+            expect(actor.position.x).toBe(3201);
+            expect(actor.walkDirection).toBe(EAST);
         });
     });
 });

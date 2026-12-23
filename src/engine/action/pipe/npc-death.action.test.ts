@@ -2,19 +2,18 @@ import { actionHookMap } from '@engine/plugins/loader';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
 import npcDeathPipe, { type NpcDeathActionHook } from './npc-death.action';
+import npcDyingPipe from './npc-dying.action';
 
 jest.mock('@engine/plugins/loader', () => ({ actionHookMap: {} }));
-
-const [, pipe] = npcDeathPipe;
 
 const player = { type: 'player', quests: [] } as unknown as Actor;
 const goblin = { type: 'npc', key: 'rs:goblin' } as unknown as Npc;
 
-describe('the NPC death pipe', () => {
+describe.each([npcDeathPipe, npcDyingPipe])('the %s pipe', (type, pipe) => {
     const ran: string[] = [];
 
     const hook = (name: string, filters: Partial<NpcDeathActionHook> = {}): NpcDeathActionHook => ({
-        type: 'npc_death',
+        type,
         ...filters,
         handler: () => {
             ran.push(name);
@@ -23,7 +22,7 @@ describe('the NPC death pipe', () => {
 
     beforeEach(() => {
         ran.length = 0;
-        actionHookMap.npc_death = [
+        actionHookMap[type] = [
             hook('drops'),
             hook('goblin quest', { npcs: 'rs:goblin' }),
             hook('cow quest', { npcs: ['rs:cow'] }),

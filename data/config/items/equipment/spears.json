@@ -135,7 +135,8 @@
                 }
             },
             "offensive_bonuses": {
-                "speed": 6,
+                "speed": 5,
+                "___speed": "From 9 May 2005 to 21 April 2021 (the OSRS wiki)",
                 "stab": 55,
                 "slash": 55,
                 "crush": 55,
@@ -330,7 +331,7 @@
         "variations": [
             {
                 "suffix": "p",
-                "examine": "A bronze tipped spear.",
+                "examine": "A poisoned bronze tipped spear.",
                 "metadata": {
                     "poison": {
                         "damage": 4
@@ -491,7 +492,7 @@
         "variations": [
             {
                 "suffix": "p",
-                "examine": "An iron tipped spear.",
+                "examine": "A poisoned iron tipped spear.",
                 "metadata": {
                     "poison": {
                         "damage": 4
@@ -648,7 +649,7 @@
         "variations": [
             {
                 "suffix": "p",
-                "examine": "A steel tipped spear.",
+                "examine": "A poisoned steel tipped spear.",
                 "metadata": {
                     "poison": {
                         "damage": 4
@@ -809,7 +810,7 @@
         "variations": [
             {
                 "suffix": "p",
-                "examine": "A mithril tipped spear.",
+                "examine": "A poisoned mithril tipped spear.",
                 "metadata": {
                     "poison": {
                         "damage": 4
@@ -970,7 +971,7 @@
         "variations": [
             {
                 "suffix": "p",
-                "examine": "An adamantite tipped spear.",
+                "examine": "A poisoned adamantite tipped spear.",
                 "metadata": {
                     "poison": {
                         "damage": 4
@@ -1131,7 +1132,7 @@
         "variations": [
             {
                 "suffix": "p",
-                "examine": "A rune tipped spear.",
+                "examine": "A poisoned rune tipped spear.",
                 "metadata": {
                     "poison": {
                         "damage": 4

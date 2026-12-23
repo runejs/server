@@ -1,119 +1,112 @@
+import type { buttonActionHandler } from '@engine/action/pipe/button.action';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
-import { findItem, findShop, widgets } from '@engine/config/config-handler';
-import type { ContentPlugin } from '@engine/plugins/plugin.types';
-import { Emote, dialogue, execute } from '@engine/world/actor/dialogue';
+import { findShop } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
+import type { ContentPlugin, PluginHook } from '@engine/plugins/plugin.types';
+import { activeWorld } from '@engine/world';
+import { dialogue, execute } from '@engine/world/actor/dialogue';
+import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
-import { PLANK_TYPES, type PlankType, QUANTITIES, planksMakeable } from './sawmill.constants';
+import { screenAmount } from '@plugins/npcs/screen-amount';
+import { Mood } from '@plugins/quests/mesanim';
+import { PLANK_SCREEN, PLANK_TYPES, type PlankType } from './sawmill.constants';
 
 /**
- * The sawmill operator at the Varrock lumber yard: logs in, planks out, for a fee per plank. "Buy-plank" goes
- * straight to the choice of wood and how many; "Talk-to" explains the trade.
+ * The sawmill operator at the Varrock lumber yard: logs in, planks out, for a fee per plank, chosen on the 435's own
+ * screen, which closes on the choice as the tanners' is recorded to. His greeting, his line for a player without the
+ * logs and his neutral face are recorded (OSRS, cap73 and cap75: 590, 588); the rest is the OSRS wiki's
+ * Transcript:Sawmill operator.
  */
 
+// UNVERIFIED (MF-8): his lines other than those two recorded are OSRS's, from the wiki's transcript; RuneScape's text before
+// 2017 differs, and could be 2006's. A 2006-07 video would settle it.
+const OPERATOR = 'rs:sawmill_operator';
 const COINS = 'rs:coins';
 
-const held = (player: Player, itemId: number): number =>
-    player.inventory.items.reduce((sum, item) => (item && item.itemId === itemId ? sum + item.amount : sum), 0);
-
-const takeCoins = (player: Player, coinsId: number, amount: number): void => {
-    const index = player.inventory.findIndex(coinsId);
-    const stack = player.inventory.items[index];
-    if (!stack) {
-        return;
-    }
-    player.inventory.remove(index);
-    if (stack.amount > amount) {
-        player.inventory.add({ itemId: coinsId, amount: stack.amount - amount });
-    }
+const openPlanks = (player: Player): void => {
+    player.interfaceState.openWidget(PLANK_SCREEN, { slot: 'screen' });
 };
 
-const takeLogs = (player: Player, logsId: number, count: number): void => {
-    for (let i = 0; i < count; i++) {
-        player.inventory.removeFirst(logsId);
-    }
+const openSupplies = (player: Player): void => {
+    findShop('rs:construction_supplies')?.open(player);
 };
 
-/**
- * Cuts as many planks as asked, the logs held and the coins stretch to, and says how it went.
- */
-const cutPlanks = (player: Player, type: PlankType, wanted: number): void => {
-    const logs = findItem(type.logs);
-    const plank = findItem(type.plank);
-    const coins = findItem(COINS);
-    if (!logs || !plank || !coins) {
-        return;
-    }
-
-    const logsHeld = held(player, logs.gameId);
-    const coinsHeld = held(player, coins.gameId);
-    if (logsHeld === 0) {
-        player.sendMessage(`You don't have any ${logs.name.toLowerCase()} for me to cut.`);
-        return;
-    }
-    if (coinsHeld < type.price) {
-        player.sendMessage(`You need ${type.price} coins for each ${plank.name.toLowerCase()}.`);
-        return;
-    }
-
-    const count = planksMakeable(wanted, logsHeld, coinsHeld, type.price);
-    takeLogs(player, logs.gameId, count);
-    takeCoins(player, coins.gameId, count * type.price);
-    for (let i = 0; i < count; i++) {
-        player.inventory.add(plank.gameId);
-    }
-    player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
-    player.sendMessage(
-        `The sawmill operator cuts ${count} ${count === 1 ? plank.name.toLowerCase() : `${plank.name.toLowerCase()}s`} for ${count * type.price} coins.`,
-    );
+const says = async (player: Player, npc: Npc, line: string): Promise<void> => {
+    await dialogue([player, { npc, key: 'operator' }], [operator => [Mood.neutral, line]]);
 };
 
-/**
- * The dialogue engine reads a function's parameter name to know what it is: an `options =>` function yields the
- * label-then-branch pairs of a choice. These build those choices for a wood and for how many.
- */
-const quantityMenu = (player: Player, type: PlankType) => (options: unknown) =>
-    [...QUANTITIES, 'All'].flatMap(quantity => [
-        String(quantity),
-        [execute(() => cutPlanks(player, type, quantity === 'All' ? Number.MAX_SAFE_INTEGER : Number(quantity)))],
-    ]);
+/** A choice on the screen: every plank asked for that there are logs for, or none when the coins fall short. */
+const buyPlanks =
+    (type: PlankType): buttonActionHandler =>
+    async ({ player, buttonId }) => {
+        player.interfaceState.closeAllSlots();
+        const operator = activeWorld.findNpcsByKey(OPERATOR, player.instance.instanceId)[0];
+        const asked = await screenAmount(player, PLANK_SCREEN, buttonId);
+        if (!operator || asked === null) {
+            return;
+        }
+        const logs = gameId(type.logs);
+        const coins = gameId(COINS);
+        const count = Math.min(asked, player.inventory.amount(logs));
+        if (count < 1) {
+            await says(player, operator, "You'll need to bring me some more logs.");
+            return;
+        }
+        const cost = count * type.price;
+        const purse = player.inventory.findIndex(coins);
+        const held = player.inventory.items[purse]?.amount ?? 0;
+        if (held < cost) {
+            await says(player, operator, `Those planks cost ${cost} coins. You don't have enough money for all of them.`);
+            return;
+        }
+        player.inventory.set(purse, held > cost ? { itemId: coins, amount: held - cost } : null);
+        for (const slot of player.inventory.findAll(logs).slice(0, count)) {
+            player.inventory.set(slot, { itemId: gameId(type.plank), amount: 1 });
+        }
+    };
 
-const woodMenu = (player: Player) => (options: unknown) =>
-    PLANK_TYPES.flatMap(type => [`${type.name} (${type.price} coins each)`, [quantityMenu(player, type)]]);
-
-const buyPlank: npcInteractionActionHandler = ({ player, npc }) => {
-    dialogue([player, { npc, key: 'sawmill' }], [woodMenu(player)]);
-};
-
-const talkTo: npcInteractionActionHandler = ({ player, npc }) => {
-    dialogue(
-        [player, { npc, key: 'sawmill' }],
+const talkTo: npcInteractionActionHandler = async ({ player, npc }) => {
+    let next: ((player: Player) => void) | undefined;
+    await dialogue(
+        [player, { npc, key: 'operator' }],
         [
-            sawmill => [
-                Emote.GENERIC,
-                `Bring me logs and coins, and I'll cut you planks: ${PLANK_TYPES.map(type => `${type.name.toLowerCase()} for ${type.price}`).join(', ')} each.`,
+            operator => [
+                Mood.neutral,
+                'Do you want me to make some planks for you? I can make planks from wood, oak, teak and mahogany logs. Or would you like to buy some other housing supplies?',
             ],
             options => [
-                `Cut me some planks.`,
-                [player => [Emote.HAPPY, `Cut me some planks.`], woodMenu(player)],
-                `Not right now.`,
-                [player => [Emote.GENERIC, `Not right now.`]],
+                'Yes, please make me some planks.',
+                [player => [Mood.neutral, 'Yes, please make me some planks.'], execute(() => (next = openPlanks))],
+                'Can I buy some housing supplies?',
+                [
+                    player => [Mood.neutral, 'Can I buy some housing supplies?'],
+                    operator => [Mood.neutral, 'Of course!'],
+                    execute(() => (next = openSupplies)),
+                ],
+                "I'm good, thanks.",
+                [
+                    player => [Mood.neutral, "I'm good, thanks."],
+                    operator => [
+                        Mood.neutral,
+                        "Well come back when you want some. You'll struggle to find quality planks anywhere but here!",
+                    ],
+                ],
             ],
         ],
     );
+    next?.(player);
 };
 
-export default {
+const plugin: ContentPlugin = {
     pluginId: 'rs:varrock_sawmill_operator',
     hooks: [
-        { type: 'npc_interaction', npcs: 'rs:sawmill_operator', options: 'talk-to', walkTo: true, handler: talkTo },
-        { type: 'npc_interaction', npcs: 'rs:sawmill_operator', options: 'buy-plank', walkTo: true, handler: buyPlank },
-        // His fourth option, the Construction supplies shop (OSRS, marked in its data)
-        {
-            type: 'npc_interaction',
-            npcs: 'rs:sawmill_operator',
-            options: 'trade',
-            walkTo: true,
-            handler: ({ player }) => findShop('rs:construction_supplies')?.open(player),
-        },
+        { type: 'npc_interaction', npcs: OPERATOR, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talkTo },
+        { type: 'npc_interaction', npcs: OPERATOR, options: 'buy-plank', walkTo: true, handler: ({ player }) => openPlanks(player) },
+        { type: 'npc_interaction', npcs: OPERATOR, options: 'trade', walkTo: true, handler: ({ player }) => openSupplies(player) },
+        ...PLANK_TYPES.map(
+            (type): PluginHook => ({ type: 'button', widgetId: PLANK_SCREEN, buttonIds: [...type.buttons], handler: buyPlanks(type) }),
+        ),
     ],
-} as ContentPlugin;
+};
+
+export default plugin;

@@ -1,8 +1,8 @@
-import { type ObjectRef, objectNumbers } from '@engine/action/hook/hook-refs';
 import type { ActionPipe, RunnableHooks } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
-import { getActionHooks } from '@engine/action/hook/action-hook';
+import { getActionHooks, runHooks } from '@engine/action/hook/action-hook';
 import { advancedNumberHookFilter, questHookFilter } from '@engine/action/hook/hook-filters';
+import { type ObjectRef, objectNumbers } from '@engine/action/hook/hook-refs';
 import { reportUnhandled } from '@engine/action/unhandled';
 import { settled } from '@engine/world/actor/interaction';
 import type { Player } from '@engine/world/actor/player/player';
@@ -29,6 +29,9 @@ export interface ObjectInteractionActionHook extends ActionHook<ObjectInteractio
     // [optional] The tile, or tiles, of the object this hook is for. A hook pinned to the object's tile replaces the
     // hooks for that object id in general, so content can give one bookcase or chest its own behaviour.
     at?: TileCoords | TileCoords[];
+    // [optional] 2004Scape's ap-op with p_aprange: the action runs once the player is within this many tiles of the
+    // object, rather than where it is used from (lava fished from beside it).
+    approachRange?: number;
 }
 
 /**
@@ -149,19 +152,18 @@ const objectInteractionActionPipe = (
             target: { kind: 'object', object: landscapeObject, position, size: objectSize(objectConfig) },
             arriveDelay: walkToPlugins.every(plugin => plugin.arriveDelay !== false),
             arriveDelayTicks: walkToPlugins.some(plugin => plugin.scriptArriveDelay) ? 2 : 1,
+            approachRange: walkToPlugins.find(plugin => plugin.approachRange !== undefined)?.approachRange,
             run: () =>
                 settled(
-                    walkToPlugins.map(plugin =>
-                        plugin.handler?.({
-                            player,
-                            object: landscapeObject,
-                            objectConfig,
-                            position,
-                            option,
-                            cacheOriginal,
-                            arriveDelay: arriveDelayFor(player),
-                        }),
-                    ),
+                    runHooks(walkToPlugins, {
+                        player,
+                        object: landscapeObject,
+                        objectConfig,
+                        position,
+                        option,
+                        cacheOriginal,
+                        arriveDelay: arriveDelayFor(player),
+                    }),
                 ),
         });
 

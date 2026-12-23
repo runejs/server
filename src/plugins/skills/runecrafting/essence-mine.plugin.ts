@@ -3,10 +3,10 @@ import { randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
-import { QueueType } from '@engine/world/actor/tick-queue';
 import { projectileLockOn } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
 import { fireProjectile, flightDistance } from '@plugins/combat/core/projectiles';
+import { landByTeleport } from '@plugins/items/teleports/crossing';
 
 /**
  * The Rune Essence mine (2004scape's essence_mine.rs2): a wizard teleports the player in with an incantation and a
@@ -50,18 +50,27 @@ const LANDINGS: [number, number][] = [
 
 /** Where a player leaving goes back to, kept with them across logins. */
 const EXIT_KEY = 'essenceMineExit';
-const INCANTATION = 'Senventior disthine molenko!';
-/** `human_castcurse`; `curse_casting` on the wizard, `curse_travel` between, `curse_impact` on the player. */
-const CAST_ANIMATION = 718;
+/**
+ * The wizard's cast, as OSRS recordings 75 (Aubury) and 91 (Sedridor) show it, both alike: the incantation
+ * capitalised; `curse_casting` on the wizard, who does not animate; `curse_travel` to the player; `curse_impact`
+ * on them as it lands, 100 cycles on. Two area sounds, heard 10 tiles away: `curse_cast_and_fire` at the wizard,
+ * and `curse_hit` at the player as the curse lands.
+ */
+const INCANTATION = 'Senventior Disthine Molenko!';
 const CASTING = 108;
 const TRAVEL = 109;
 const IMPACT = 110;
-/** `curse_all`, `teleport_all`. */
-const CAST_SOUND = 125;
+const IMPACT_DELAY = 100;
+const CAST_SOUND = 127;
+const HIT_SOUND = 126;
+const CURSE_SOUND_RADIUS = 10;
+/** `teleport_all`, once, as the portal sends a player out. */
 const TELEPORT_SOUND = 200;
 /** As 2004scape's `~player_projectile(npc_coord, coord, uid, curse_travel, 31, 31, 61, 16, 0, 128, 5)`. */
 const CURSE_TRAVEL = { startHeight: 31, endHeight: 31, delay: 61, slope: 16, length: 0, offset: 128, step: 5 };
-const TELEPORT_TICKS = 4;
+/** The script's own delays after the curse, in and out of the mine: Lost City 377's p_delay(4) and p_delay(1). */
+const TELEPORT_DELAY = 4;
+const PORTAL_DELAY = 1;
 /**
  * The portal's curse: 2004scape's `~player_projectile(loc_coord, coord, uid, curse_travel, 15, 31, 0, 16, 0, 128, 5)`,
  * flying the 30 cycles its OSRS capture notes.
@@ -70,9 +79,10 @@ const PORTAL_TRAVEL = { startHeight: 15, endHeight: 31, slope: 16, offset: 128, 
 /** The players who see the portal's curse: those within the client's view of it. */
 const VIEW_SIDE = 31;
 
-const wait = async (player: Player, ticks: number): Promise<boolean> => {
+/** Holds the player for a script's p_delay(n), n + 1 ticks. False if they left the world meanwhile. */
+const held = async (player: Player, n: number): Promise<boolean> => {
     try {
-        await player.tickQueue.requestTicks({ ticks, type: QueueType.WEAK });
+        await player.delayManager.scriptDelay(n);
         return true;
     } catch {
         return false;
@@ -80,23 +90,33 @@ const wait = async (player: Player, ticks: number): Promise<boolean> => {
 };
 
 /**
- * A wizard teleports the player into the essence mine: the incantation, the curse cast and flying to them, four ticks,
- * then one of the mine's landing spots. `exit` is where the mine's portals send them back to.
+ * A wizard's curse cast on the player, as the recordings show the essence mine's: the incantation, `curse_casting` on
+ * the wizard, the curse flying to the player and landing, the two area sounds; then five ticks (Lost City 377's
+ * p_delay(4); the recordings show other players cast on, not when they land). False if the player left the world.
+ */
+export const castCurseTeleport = async (player: Player, wizard: Npc, incantation: string): Promise<boolean> => {
+    player.interfaceState.closeAllSlots();
+    wizard.say(incantation);
+    wizard.playGraphics({ id: CASTING, height: 92 });
+    const instance = player.instance.instanceId;
+    activeWorld.playLocationSound(wizard.position, instance, CAST_SOUND, 1, CURSE_SOUND_RADIUS, CURSE_SOUND_RADIUS);
+    activeWorld.playLocationSound(player.position, instance, HIT_SOUND, 1, CURSE_SOUND_RADIUS, CURSE_SOUND_RADIUS, IMPACT_DELAY);
+    fireProjectile(wizard, player, TRAVEL, flightDistance(wizard, player), CURSE_TRAVEL);
+    player.playGraphics({ id: IMPACT, height: 124, delay: IMPACT_DELAY });
+    return held(player, TELEPORT_DELAY);
+};
+
+/**
+ * A wizard teleports the player into the essence mine, to one of its landing spots. `exit` is where the mine's
+ * portals send them back to.
  */
 export const teleportToEssenceMine = async (player: Player, wizard: Npc, exit: Position): Promise<void> => {
-    player.interfaceState.closeAllSlots();
     player.savedMetadata[EXIT_KEY] = { x: exit.x, y: exit.y, level: exit.level };
-    wizard.say(INCANTATION);
-    wizard.playAnimation(CAST_ANIMATION);
-    wizard.playGraphics({ id: CASTING, height: 92 });
-    player.playSound(CAST_SOUND, 10);
-    fireProjectile(wizard, player, TRAVEL, flightDistance(wizard, player), CURSE_TRAVEL);
-    player.playGraphics({ id: IMPACT, height: 124, delay: 70 });
-    if (!(await wait(player, TELEPORT_TICKS))) {
+    if (!(await castCurseTeleport(player, wizard, INCANTATION))) {
         return;
     }
     const [x, y] = LANDINGS[randomBetween(0, LANDINGS.length - 1)];
-    player.teleport(new Position(x, y, 0));
+    landByTeleport(player, new Position(x, y, 0));
 };
 
 /** Where the mine's portals send a player: where they were sent in from, else the Wizards' Tower's basement. */
@@ -106,7 +126,7 @@ export const essenceMineExit = (player: Player): Position => {
 };
 
 /**
- * A portal out: the curse flies from the portal to the player and lands on them, the teleport sound, a tick, then back
+ * A portal out: the curse flies from the portal to the player and lands on them, the teleport sound, two ticks, then back
  * where they came from.
  */
 const leave: objectInteractionActionHandler = async ({ player, position }) => {
@@ -127,11 +147,11 @@ const leave: objectInteractionActionHandler = async ({ player, position }) => {
         );
     }
     player.playGraphics({ id: IMPACT, height: 124, delay: 30 });
-    player.playSound(TELEPORT_SOUND, 10);
-    if (!(await wait(player, 1))) {
+    player.playSound(TELEPORT_SOUND);
+    if (!(await held(player, PORTAL_DELAY))) {
         return;
     }
-    player.teleport(essenceMineExit(player));
+    landByTeleport(player, essenceMineExit(player));
 };
 
 export default {

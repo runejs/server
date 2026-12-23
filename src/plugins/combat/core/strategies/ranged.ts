@@ -6,18 +6,13 @@ import { ammunitionFor, dropSpentAmmunition, projectileOf, spendAmmunition } fro
 import { attackAnimationFor, selectedStyle } from '../attack-styles';
 import { queueHit, showBlock } from '../hits';
 import { RANGED_POISON_CHANCE, RANGED_POISON_PENALTY, venomOf } from '../poison';
-import { ARROW, THROWN, fireProjectile, flightCycles, flightTicks } from '../projectiles';
+import { ARROW, BOLT, type ProjectileProfile, THROWN, fireProjectile, flightCycles, playerShotTicks } from '../projectiles';
 import { distanceToFootprint, withinReach } from '../reach';
 import { type MeleeRoll, playerRangedRoll, resolveSwing } from '../rolls';
 import { npcSoundsOf, playFightSound, swingSoundOf } from '../sounds';
 import { takeSpecial } from '../specials';
 import type { AttackStrategy } from '../strategy';
 import { attackRangeOf, isThrownWeapon, weaponSpeedOf, wieldedWeapon } from '../weapons';
-
-/**
- * Client cycles between an arrow's arrival and the NPC's block, as for a blade.
- */
-const NPC_BLOCK_DELAY = 20;
 
 /**
  * The height the launch graphic plays at over the archer.
@@ -28,8 +23,15 @@ export interface ShotOptions {
     // The animation and launch graphic of a special, in place of the style's and the ammunition's
     animation?: number;
     launchGraphic?: number;
+    // How high the launch graphic plays, and how many client cycles on
+    launchHeight?: number;
+    launchDelay?: number;
+    // The sound of a special, in place of the bow's or the throw's; null for none
+    sound?: number | null;
     // The graphic that flies, in place of the ammunition's
     travelGraphic?: number;
+    // How it flies, when not as the weapon's shots do
+    profile?: ProjectileProfile;
     // The roll to shoot with, in place of the player's plain ranged roll
     roll?: (plain: MeleeRoll) => MeleeRoll;
     // The shot cannot miss
@@ -52,12 +54,19 @@ export const shoot = async (attacker: Player, target: Actor, options: ShotOption
     const { style } = selectedStyle(attacker);
     const projectile = projectileOf(ammunition);
     const distance = distanceToFootprint(attacker, target);
-    const profile = isThrownWeapon(weapon) ? THROWN : ARROW;
-    const delay = flightTicks(flightCycles(profile, distance));
+    const crossbow = weapon?.equipmentData?.weaponInfo?.style === 'crossbow';
+    const profile = options.profile ?? (crossbow ? BOLT : isThrownWeapon(weapon) ? THROWN : ARROW);
+    const landing = flightCycles(profile, distance);
+    const delay = playerShotTicks(profile, distance);
 
     attacker.playAnimation(options.animation ?? attackAnimationFor(attacker, style));
-    playFightSound([attacker, target], swingSoundOf(attacker, style));
-    attacker.playGraphics({ id: options.launchGraphic ?? projectile.launch, delay: 0, height: LAUNCH_HEIGHT });
+    playFightSound([attacker, target], options.sound === undefined ? swingSoundOf(attacker, style) : (options.sound ?? undefined));
+    // A crossbow shows none: its animation has the bolt in it. Recorded so with every crossbow of 31 July 2006 on; graphic 28, the
+    // launch of the crossbows before them (Lost City 377, May 2006), is a dragon knife in OSRS
+    const launch = options.launchGraphic ?? (crossbow ? undefined : projectile.launch);
+    if (launch !== undefined) {
+        attacker.playGraphics({ id: launch, delay: options.launchDelay ?? 0, height: options.launchHeight ?? LAUNCH_HEIGHT });
+    }
     fireProjectile(attacker, target, options.travelGraphic ?? projectile.travel, distance, profile);
     // The roll reads the worn bonuses, so it comes before the last dart leaves the hand
     const struck = target.position.copy();
@@ -73,9 +82,9 @@ export const shoot = async (attacker: Player, target: Actor, options: ShotOption
         options.onLanded?.(hit.damage);
     };
     queueHit(target, hit);
-    showBlock(target, delay * 30 + NPC_BLOCK_DELAY);
+    showBlock(target, landing);
     if (isNpc(target)) {
-        playFightSound([attacker], npcSoundsOf(target).defend, delay * 30 + NPC_BLOCK_DELAY);
+        playFightSound([attacker], npcSoundsOf(target).defend, landing);
     }
 
     if (left === 0 && isThrownWeapon(ammunition)) {

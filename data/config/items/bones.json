@@ -230,10 +230,11 @@
         }
     },
     "rs:bones_wyvern": {
+        "___source": "XP: tip.it's guide and calculator and Salmoneus, late 2006 (research/TIPIT-2006.md). OSRS raised it from 50 to 72 on 18 September 2014.",
         "tradable": true,
         "weight": 0.5,
         "metadata": {
-            "prayerBuryXp": 72,
+            "prayerBuryXp": 50,
             "wikiId": "Wyvern_bones"
         },
         "cache": {
@@ -336,6 +337,7 @@
         }
     },
     "rs:bones_monkey_gorilla": {
+        "___source": "XP: tip.it's guide and Salmoneus, late 2006 (the temple guards' bones), and OSRS.",
         "tradable": false,
         "weight": 0.5,
         "metadata": {
@@ -361,10 +363,12 @@
         }
     },
     "rs:bones_monkey_bearded_gorilla": {
+        "___source": "XP: OSRS.",
+        "___unverified": "UNVERIFIED (MF-56): the guides of late 2006 list nothing above 18 for the temple's guards. A dated page that names this bone would settle it.",
         "tradable": false,
         "weight": 0.8,
         "metadata": {
-            "prayerBuryXp": 18,
+            "prayerBuryXp": 20,
             "wikiId": "Bearded_gorilla_bones"
         },
         "cache": {
@@ -386,6 +390,7 @@
         }
     },
     "rs:bones_monkey_small_ninja": {
+        "___source": "XP: Salmoneus, December 2006 (medium monkey bones, the ninjas'), and OSRS.",
         "tradable": false,
         "weight": 0.5,
         "metadata": {
@@ -412,6 +417,7 @@
         }
     },
     "rs:bones_monkey_medium_ninja": {
+        "___source": "XP: OSRS; tip.it's guide and Salmoneus, late 2006, give 18 for the larger monkey bones.",
         "tradable": false,
         "weight": 0.5,
         "metadata": {
@@ -438,6 +444,7 @@
         }
     },
     "rs:bones_monkey_skeleton_gorilla": {
+        "___source": "XP: OSRS (Bones (Ape Atoll)), which logs no change.",
         "tradable": false,
         "weight": 0.5,
         "metadata": {

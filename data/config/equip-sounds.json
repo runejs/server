@@ -1,0 +1,631 @@
+{
+    "___source": "What is heard when a player puts an item on or takes it off: the same sound both ways, and on a swap only the new item's. recorded: OSRS recordings of the items the 435 has, one sound each (research/tools/equip_sounds.py, 445 recordings, 6,829 changes of the worn items). kinds: the items not recorded, by the first row of their slot whose name pattern matches; a row without ___unverified has recorded items of its own. The sounds are byte for byte those of the 435's cache; Lost City 377 has them and plays none.",
+    "recorded": {
+        "rs:sound/equip_axe": [
+            "rs:adamant_axe",
+            "rs:black_axe",
+            "rs:bronze_axe",
+            "rs:dragon_axe",
+            "rs:iron_axe",
+            "rs:rune_axe",
+            "rs:steel_axe"
+        ],
+        "rs:sound/equip_banner": ["rs:banner:8672"],
+        "rs:sound/equip_baxe": [
+            "rs:adamant_battleaxe",
+            "rs:adamant_pickaxe",
+            "rs:bronze_pickaxe",
+            "rs:dragon_battleaxe",
+            "rs:rune_battleaxe",
+            "rs:rune_pickaxe",
+            "rs:rune_thrownaxe",
+            "rs:steel_pickaxe"
+        ],
+        "rs:sound/equip_blunt": ["rs:adamant_warhammer", "rs:tzhaar_ket_om", "rs:willow_blackjack"],
+        "rs:sound/equip_bolt": ["rs:bone_bolts"],
+        "rs:sound/equip_feet": [
+            "rs:adamant_boots",
+            "rs:black_boots",
+            "rs:climbing_boots",
+            "rs:fancy_boots",
+            "rs:lunar_boots",
+            "rs:mithril_boots",
+            "rs:moonclan_boots",
+            "rs:rune_boots",
+            "rs:vyrewatch_shoes"
+        ],
+        "rs:sound/equip_fun": [
+            "rs:adamant_bolt",
+            "rs:adamant_defender",
+            "rs:amulet_of_fury",
+            "rs:amulet_of_glory",
+            "rs:amulet_of_power",
+            "rs:amulet_of_strength",
+            "rs:ancient_staff",
+            "rs:archers_ring",
+            "rs:berserker_ring",
+            "rs:black_defender",
+            "rs:black_mask:10",
+            "rs:black_robe",
+            "rs:black_shield_h1",
+            "rs:blood_tiara",
+            "rs:blue_wizard_hat",
+            "rs:broken_bark_snelm",
+            "rs:bronze_defender",
+            "rs:brown_apron",
+            "rs:bruise_blue_snelm:3343",
+            "rs:camo_bottoms",
+            "rs:camo_top",
+            "rs:cape",
+            "rs:cape:1021",
+            "rs:cape_of_legends",
+            "rs:chef_s_hat",
+            "rs:construction_cape",
+            "rs:construction_cape_t",
+            "rs:d_hide_body_g:7374",
+            "rs:damaged_book:3841",
+            "rs:defence_cape_t",
+            "rs:desert_boots",
+            "rs:desert_shirt",
+            "rs:diamond_ring",
+            "rs:diving_apparatus",
+            "rs:dragon_necklace",
+            "rs:dragonstone_ammy:1702",
+            "rs:ear_muffs",
+            "rs:enchanted_hat",
+            "rs:enchanted_top",
+            "rs:fire_cape",
+            "rs:flippers",
+            "rs:ghostly_cloak",
+            "rs:ghostspeak_amulet",
+            "rs:gloves:2942",
+            "rs:gold_amulet:1692",
+            "rs:gold_necklace",
+            "rs:gold_ring",
+            "rs:guthix_cape",
+            "rs:ham_cloak",
+            "rs:infinity_boots",
+            "rs:iron_defender",
+            "rs:leather_boots",
+            "rs:leather_gloves",
+            "rs:lederhosen_hat",
+            "rs:magic_cape_t",
+            "rs:mime_mask",
+            "rs:mime_top",
+            "rs:mith_grapple:9419",
+            "rs:mithril_claws",
+            "rs:mithril_defender",
+            "rs:moonclan_hat",
+            "rs:mouse_toy",
+            "rs:myre_snelm",
+            "rs:mystic_hat",
+            "rs:mystic_robe_top",
+            "rs:obsidian_cape",
+            "rs:onyx_amulet:6581",
+            "rs:onyx_bolts_e",
+            "rs:pendant_of_lucien",
+            "rs:progress_hat",
+            "rs:quest_cape",
+            "rs:ring_of_charos_a",
+            "rs:ring_of_life",
+            "rs:ring_of_visibility",
+            "rs:robe_of_elidinis",
+            "rs:robe_of_elidinis:6787",
+            "rs:robin_hood_hat",
+            "rs:rock_shell_boots",
+            "rs:rock_shell_gloves",
+            "rs:rock_shell_helm",
+            "rs:ruby_bolts_e",
+            "rs:rune_defender",
+            "rs:salve_amulet",
+            "rs:sapphire_amulet:1694",
+            "rs:sapphire_ring",
+            "rs:saradomin_cape",
+            "rs:seal_of_passage",
+            "rs:seers_ring",
+            "rs:silverlight:6745",
+            "rs:skeletal_boots",
+            "rs:skeletal_bottoms",
+            "rs:skeletal_gloves",
+            "rs:skeletal_helm",
+            "rs:skeletal_top",
+            "rs:spiny_helmet",
+            "rs:steel_defender",
+            "rs:toktz_xil_ul",
+            "rs:tribal_mask:6339",
+            "rs:tyras_helm",
+            "rs:villager_armband:6369",
+            "rs:villager_sandals:6367",
+            "rs:void_knight_gloves",
+            "rs:warrior_ring",
+            "rs:white_apron",
+            "rs:witchwood_icon",
+            "rs:wizard_hat_t",
+            "rs:wizard_robe_t",
+            "rs:zamorak_cape",
+            "rs:zamorak_robe",
+            "rs:zamorak_robe:1035"
+        ],
+        "rs:sound/equip_hands": ["rs:gloves:7462", "rs:ice_gloves", "rs:slayer_gloves:6720"],
+        "rs:sound/equip_helmet": [
+            "rs:adamant_full_helm",
+            "rs:ahrims_hood",
+            "rs:ahrims_hood_100",
+            "rs:archer_helm",
+            "rs:black_full_helm",
+            "rs:black_full_helm_g",
+            "rs:bronze_full_helm",
+            "rs:bronze_med_helm",
+            "rs:farseer_helm",
+            "rs:guthans_helm",
+            "rs:iron_full_helm",
+            "rs:iron_med_helm",
+            "rs:mithril_full_helm",
+            "rs:mithril_med_helm",
+            "rs:rune_full_helm",
+            "rs:saradomin_full_helm",
+            "rs:steel_med_helm",
+            "rs:torags_helm",
+            "rs:torags_helm_100",
+            "rs:torags_helm_75",
+            "rs:veracs_helm_100"
+        ],
+        "rs:sound/equip_leather": [
+            "rs:black_d_hide_body",
+            "rs:black_d_hide_chaps",
+            "rs:black_d_hide_vamb",
+            "rs:blue_d_hide_vamb",
+            "rs:green_d_hide_body",
+            "rs:green_d_hide_chaps",
+            "rs:green_d_hide_vamb",
+            "rs:hardleather_body",
+            "rs:leather_body",
+            "rs:moonclan_armour",
+            "rs:red_d_hide_body",
+            "rs:red_d_hide_chaps",
+            "rs:studded_body",
+            "rs:studded_chaps",
+            "rs:veracs_brassard",
+            "rs:veracs_top_100",
+            "rs:veracs_top_25",
+            "rs:veracs_top_50",
+            "rs:veracs_top_75"
+        ],
+        "rs:sound/equip_legs": [
+            "rs:adamant_platelegs",
+            "rs:adamant_plateskirt",
+            "rs:ahrims_robeskirt",
+            "rs:black_platelegs",
+            "rs:bronze_platelegs",
+            "rs:dragon_platelegs",
+            "rs:dragon_plateskirt",
+            "rs:karils_leatherskirt",
+            "rs:mithril_platelegs",
+            "rs:mithril_plateskirt",
+            "rs:rune_platelegs",
+            "rs:rune_plateskirt",
+            "rs:saradomin_plateskirt",
+            "rs:torags_legs_100",
+            "rs:torags_platelegs",
+            "rs:veracs_plateskirt",
+            "rs:veracs_skirt_100",
+            "rs:veracs_skirt_25",
+            "rs:veracs_skirt_75",
+            "rs:zamorak_plateskirt"
+        ],
+        "rs:sound/equip_metal_body": [
+            "rs:adamant_platebody",
+            "rs:ahrims_robetop",
+            "rs:ahrims_top_100",
+            "rs:black_platebody",
+            "rs:black_platebody_g",
+            "rs:dharoks_body_100",
+            "rs:dharoks_body_75",
+            "rs:dharoks_platebody",
+            "rs:dragon_chainbody:3140",
+            "rs:guthans_platebody",
+            "rs:iron_chainbody",
+            "rs:mithril_platebody",
+            "rs:rune_chainbody",
+            "rs:rune_platebody",
+            "rs:steel_platebody",
+            "rs:torags_body_100",
+            "rs:torags_body_50",
+            "rs:torags_platebody"
+        ],
+        "rs:sound/equip_metal_legs": ["rs:dharoks_platelegs"],
+        "rs:sound/equip_ranged": [
+            "rs:adamant_arrow",
+            "rs:adamant_dart",
+            "rs:bolt_rack",
+            "rs:broad_arrows",
+            "rs:bronze_arrow",
+            "rs:bronze_crossbow",
+            "rs:crossbow",
+            "rs:dorgeshuun_c_bow",
+            "rs:iron_arrow",
+            "rs:magic_shortbow",
+            "rs:maple_longbow",
+            "rs:maple_shortbow",
+            "rs:mithril_arrow",
+            "rs:oak_shortbow",
+            "rs:rune_arrow",
+            "rs:rune_crossbow",
+            "rs:rune_dart",
+            "rs:rune_knife",
+            "rs:shortbow",
+            "rs:steel_arrow",
+            "rs:steel_dart",
+            "rs:training_arrows",
+            "rs:willow_shortbow",
+            "rs:yew_shortbow"
+        ],
+        "rs:sound/equip_shield": [
+            "rs:adamant_sq_shield",
+            "rs:anti_dragon_shield",
+            "rs:guthix_kiteshield",
+            "rs:iron_kiteshield",
+            "rs:mirror_shield",
+            "rs:rune_kiteshield",
+            "rs:saradomin_kiteshield",
+            "rs:toktz_ket_xil"
+        ],
+        "rs:sound/equip_spiked": ["rs:rune_mace"],
+        "rs:sound/equip_staff": [
+            "rs:ahrims_staff",
+            "rs:dragon_halberd",
+            "rs:dramen_staff",
+            "rs:earth_battlestaff",
+            "rs:guthix_staff",
+            "rs:mithril_spear",
+            "rs:mud_battlestaff",
+            "rs:mystic_air_staff",
+            "rs:saradomin_staff",
+            "rs:slayer_staff",
+            "rs:staff_of_air",
+            "rs:staff_of_earth",
+            "rs:staff_of_fire",
+            "rs:zamorak_staff"
+        ],
+        "rs:sound/equip_sword": [
+            "rs:adamant_2h_sword",
+            "rs:adamant_dagger",
+            "rs:adamant_scimitar",
+            "rs:adamant_sword",
+            "rs:bronze_dagger",
+            "rs:bronze_sword",
+            "rs:dragon_dagger",
+            "rs:dragon_longsword",
+            "rs:fremennik_blade",
+            "rs:iron_dagger",
+            "rs:iron_scimitar",
+            "rs:mithril_scimitar",
+            "rs:opal_machete",
+            "rs:red_topaz_machete",
+            "rs:rune_dagger",
+            "rs:silverlight",
+            "rs:steel_longsword",
+            "rs:steel_scimitar",
+            "rs:toktz_xil_ak",
+            "rs:toktz_xil_ek",
+            "rs:wolfbane"
+        ],
+        "rs:sound/equip_whip": ["rs:abyssal_whip"],
+        "rs:sound/equip_wood": ["rs:moonclan_skirt", "rs:wooden_shield"],
+        "rs:sound/pop1": ["rs:fishbowl_helmet"]
+    },
+    "kinds": [
+        {
+            "slot": "head",
+            "name": "tiara|snelm|(mystic|wizard|infinity|moonclan|enchanted) hat|black mask|tribal mask|hood$(?<!ahrims hood)",
+            "sound": "rs:sound/equip_fun"
+        },
+        {
+            "slot": "torso",
+            "name": "(mystic|wizard|enchanted|zamorak) (robe|top)|infinity top|desert (shirt|top)|robe of elidinis|apron",
+            "sound": "rs:sound/equip_fun"
+        },
+        {
+            "slot": "legs",
+            "name": "mystic robe|enchanted robe|infinity bottoms|desert (robe|legs)|robe of elidinis|zamorak robe",
+            "sound": "rs:sound/equip_fun"
+        },
+        {
+            "slot": "hands",
+            "name": "^leather gloves|(mystic|infinity) gloves|villager armband",
+            "sound": "rs:sound/equip_fun"
+        },
+        {
+            "slot": "feet",
+            "name": "^leather boots|(desert|infinity|mystic|rock-shell|skeletal) boots|villager sandals",
+            "sound": "rs:sound/equip_fun"
+        },
+        {
+            "slot": "head",
+            "name": "saradomin full|full helm|med helm|heraldic helm|(dharok|torag|verac|guthan)s? helm|ahrims hood|(archer|berserker|warrior|farseer) helm",
+            "sound": "rs:sound/equip_helmet"
+        },
+        {
+            "slot": "head",
+            "name": "sallet|fremennik helm|decorative helm|khazard helmet",
+            "sound": "rs:sound/equip_helmet",
+            "___unverified": "UNVERIFIED (FD-3): no metal helmet of these is recorded; as the full and medium helms."
+        },
+        {
+            "slot": "back",
+            "sound": "rs:sound/equip_fun"
+        },
+        {
+            "slot": "neck",
+            "sound": "rs:sound/equip_fun"
+        },
+        {
+            "slot": "ring",
+            "sound": "rs:sound/equip_fun"
+        },
+        {
+            "slot": "torso",
+            "name": "(d'hide|leather|hardleather|studded) (body|top)|leather body|veracs",
+            "sound": "rs:sound/equip_leather"
+        },
+        {
+            "slot": "torso",
+            "name": "snakeskin|splitbark|spined|karils",
+            "sound": "rs:sound/equip_leather",
+            "___unverified": "UNVERIFIED (FD-3): not recorded; as the other bodies of hide."
+        },
+        {
+            "slot": "torso",
+            "name": "platebody|chainbody|saradomin plate|(ahrim|dharok|guthan|torag)s",
+            "sound": "rs:sound/equip_metal_body"
+        },
+        {
+            "slot": "torso",
+            "name": "hauberk|decorative armour|khazard armour|carnillean armour",
+            "sound": "rs:sound/equip_metal_body",
+            "___unverified": "UNVERIFIED (FD-3): not recorded; as the plate and chain bodies."
+        },
+        {
+            "slot": "legs",
+            "name": "dharoks",
+            "sound": "rs:sound/equip_metal_legs"
+        },
+        {
+            "slot": "legs",
+            "name": "plateleg|plateskirt|(saradomin|zamorak|guthix) (legs|skirt)|(ahrim|karil|torag|verac)s",
+            "sound": "rs:sound/equip_legs"
+        },
+        {
+            "slot": "legs",
+            "name": "cuisse|tasset|decorative armour|granite legs|guthans",
+            "sound": "rs:sound/equip_legs",
+            "___unverified": "UNVERIFIED (FD-3): not recorded; as the plate legs."
+        },
+        {
+            "slot": "legs",
+            "name": "d'hide chaps|studded chaps",
+            "sound": "rs:sound/equip_leather"
+        },
+        {
+            "slot": "legs",
+            "name": "chaps|splitbark",
+            "sound": "rs:sound/equip_leather",
+            "___unverified": "UNVERIFIED (FD-3): not recorded; as the dragonhide chaps."
+        },
+        {
+            "slot": "hands",
+            "name": "vamb",
+            "sound": "rs:sound/equip_leather"
+        },
+        {
+            "slot": "hands",
+            "name": "v'brace",
+            "sound": "rs:sound/equip_leather",
+            "___unverified": "UNVERIFIED (FD-3): not recorded; as the other vambraces."
+        },
+        {
+            "slot": "hands",
+            "name": "gauntlet",
+            "sound": "rs:sound/equip_hands",
+            "___unverified": "UNVERIFIED (FD-3): not recorded; as the gloves of the Culinaromancer and the Slayer."
+        },
+        {
+            "slot": "feet",
+            "name": "^(bronze|iron|steel|black|white|mithril|adamant|adam|addy|adamnt|rune|dragon|gilded) boots",
+            "sound": "rs:sound/equip_feet"
+        },
+        {
+            "slot": "feet",
+            "name": "climbing|spiked",
+            "sound": "rs:sound/equip_feet",
+            "___unverified": "UNVERIFIED (FD-3): the climbing boots are recorded, these variants of them are not."
+        },
+        {
+            "slot": "off_hand",
+            "name": "defender|crystal shield|shield ?\\(h",
+            "sound": "rs:sound/equip_fun"
+        },
+        {
+            "slot": "off_hand",
+            "name": "^wooden shield",
+            "sound": "rs:sound/equip_wood"
+        },
+        {
+            "slot": "off_hand",
+            "name": "broodoo|training shield|fremennik shield",
+            "sound": "rs:sound/equip_wood",
+            "___unverified": "UNVERIFIED (FD-3): not recorded; as the wooden shield."
+        },
+        {
+            "slot": "off_hand",
+            "name": "kite|sq shield",
+            "sound": "rs:sound/equip_shield"
+        },
+        {
+            "slot": "off_hand",
+            "name": "shield",
+            "sound": "rs:sound/equip_shield",
+            "___unverified": "UNVERIFIED (FD-3): not recorded; as the kite and square shields."
+        },
+        {
+            "slot": "main_hand",
+            "name": "^crystal bow|crystal bow",
+            "sound": "rs:sound/equip_fun",
+            "___unverified": "UNVERIFIED (FD-3): not recorded; as the crystal shield and the Bow of Faerdhinen made from it."
+        },
+        {
+            "slot": "main_hand",
+            "name": "bow|dart",
+            "sound": "rs:sound/equip_ranged"
+        },
+        {
+            "slot": "main_hand",
+            "name": "^(bronze|iron|steel|black|white|mithril|adamant|adam|addy|adamnt|rune|dragon|gilded) knife",
+            "sound": "rs:sound/equip_ranged"
+        },
+        {
+            "slot": "main_hand",
+            "name": "javelin",
+            "sound": "rs:sound/equip_staff",
+            "___unverified": "UNVERIFIED (FD-3): thrown by hand in 2006; the recorded one is the later ammunition."
+        },
+        {
+            "slot": "main_hand",
+            "name": "battleaxe|thrownaxe|pickaxe",
+            "sound": "rs:sound/equip_baxe"
+        },
+        {
+            "slot": "main_hand",
+            "name": "^dharoks (great)?axe",
+            "sound": "rs:sound/equip_baxe",
+            "___unverified": "UNVERIFIED (FD-3): not recorded; as the battleaxes."
+        },
+        {
+            "slot": "main_hand",
+            "name": "^(bronze|iron|steel|black|white|mithril|adamant|adam|addy|adamnt|rune|dragon|gilded) axe",
+            "sound": "rs:sound/equip_axe"
+        },
+        {
+            "slot": "main_hand",
+            "name": "warhammer|blackjack|torags hammer|tzhaar-ket-om",
+            "sound": "rs:sound/equip_blunt"
+        },
+        {
+            "slot": "main_hand",
+            "name": "maul|tzhaar-ket-em|club|gadderhammer|meat tenderiser|rolling pin",
+            "sound": "rs:sound/equip_blunt",
+            "___unverified": "UNVERIFIED (FD-3): not recorded; as the warhammers."
+        },
+        {
+            "slot": "main_hand",
+            "name": "veracs flail|void knight mace|anger mace|white mace",
+            "sound": "rs:sound/equip_spiked",
+            "___unverified": "UNVERIFIED (FD-3): not recorded; as the maces."
+        },
+        {
+            "slot": "main_hand",
+            "name": "mace$",
+            "sound": "rs:sound/equip_spiked"
+        },
+        {
+            "slot": "main_hand",
+            "name": " claws$",
+            "sound": "rs:sound/equip_fun"
+        },
+        {
+            "slot": "main_hand",
+            "name": "wand$",
+            "sound": "rs:sound/equip_fun",
+            "___unverified": "UNVERIFIED (FD-3): not recorded; as the later Kodai wand."
+        },
+        {
+            "slot": "main_hand",
+            "name": "staff|spear|halberd",
+            "sound": "rs:sound/equip_staff"
+        },
+        {
+            "slot": "main_hand",
+            "name": "mjolnir|toktz-mej-tal|rod of ivandis|pharoah",
+            "sound": "rs:sound/equip_staff",
+            "___unverified": "UNVERIFIED (FD-3): not recorded; as the staves (the Pharaoh's sceptre of 2022 is, and plays this)."
+        },
+        {
+            "slot": "main_hand",
+            "name": "darklight",
+            "sound": "rs:sound/equip_fun",
+            "___unverified": "UNVERIFIED (FD-3): not recorded; as Arclight made from it, and the dyed Silverlight."
+        },
+        {
+            "slot": "main_hand",
+            "name": "sword|scimitar|dagger|machete",
+            "sound": "rs:sound/equip_sword"
+        },
+        {
+            "slot": "main_hand",
+            "name": "sickle|cutlass|rapier|excalibur|secateurs|cleaver|kitchen knife",
+            "sound": "rs:sound/equip_sword",
+            "___unverified": "UNVERIFIED (FD-3): not recorded; as the other blades."
+        },
+        {
+            "slot": "main_hand",
+            "name": "flag|banner",
+            "sound": "rs:sound/equip_banner"
+        },
+        {
+            "slot": "quiver",
+            "name": "arrow|bolt rack",
+            "sound": "rs:sound/equip_ranged"
+        },
+        {
+            "slot": "quiver",
+            "name": "brutal",
+            "sound": "rs:sound/equip_ranged",
+            "___unverified": "UNVERIFIED (FD-3): not recorded; as the arrows."
+        },
+        {
+            "slot": "quiver",
+            "name": "jav",
+            "sound": "rs:sound/equip_staff"
+        },
+        {
+            "slot": "quiver",
+            "name": "bolts|grapple",
+            "sound": "rs:sound/equip_fun"
+        },
+        {
+            "slot": "head",
+            "sound": "rs:sound/equip_fun",
+            "___unverified": "UNVERIFIED (FD-3): not recorded, and like nothing that is; most of a slot's odd items play this one."
+        },
+        {
+            "slot": "torso",
+            "sound": "rs:sound/equip_fun",
+            "___unverified": "UNVERIFIED (FD-3): not recorded, and like nothing that is; most of a slot's odd items play this one."
+        },
+        {
+            "slot": "legs",
+            "sound": "rs:sound/equip_fun",
+            "___unverified": "UNVERIFIED (FD-3): not recorded, and like nothing that is; most of a slot's odd items play this one."
+        },
+        {
+            "slot": "hands",
+            "sound": "rs:sound/equip_fun",
+            "___unverified": "UNVERIFIED (FD-3): not recorded, and like nothing that is; most of a slot's odd items play this one."
+        },
+        {
+            "slot": "feet",
+            "sound": "rs:sound/equip_fun",
+            "___unverified": "UNVERIFIED (FD-3): not recorded, and like nothing that is; most of a slot's odd items play this one."
+        },
+        {
+            "slot": "off_hand",
+            "sound": "rs:sound/equip_fun",
+            "___unverified": "UNVERIFIED (FD-3): not recorded, and like nothing that is; most of a slot's odd items play this one."
+        },
+        {
+            "slot": "main_hand",
+            "sound": "rs:sound/equip_fun",
+            "___unverified": "UNVERIFIED (FD-3): not recorded, and like nothing that is; most of a slot's odd items play this one."
+        }
+    ]
+}

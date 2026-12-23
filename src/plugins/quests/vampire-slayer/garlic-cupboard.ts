@@ -1,7 +1,8 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { dialogue } from '@engine/world/actor/dialogue';
-import type { LandscapeObject } from '@runejs/filestore';
+import { standsFor } from '@engine/world/script-length';
 import { showLocAs } from '@plugins/quests/personal-locs';
+import type { LandscapeObject } from '@runejs/filestore';
 import { GARLIC, carries } from './stages';
 
 /**
@@ -12,7 +13,7 @@ import { GARLIC, carries } from './stages';
 export const SHUT_CUPBOARD = 2612;
 export const OPEN_CUPBOARD = 2613;
 const CUPBOARD = { objectId: SHUT_CUPBOARD, x: 3096, y: 3269, level: 1, type: 10, orientation: 0 } as LandscapeObject;
-const OPEN_TICKS = 300;
+const OPEN_TICKS = standsFor(300);
 const OPEN_ANIMATION = 536;
 const CLOSE_ANIMATION = 535;
 /** cupboard_open and cupboard_close by their 435 ids, which are OSRS's (2004scape numbers its sounds otherwise). */

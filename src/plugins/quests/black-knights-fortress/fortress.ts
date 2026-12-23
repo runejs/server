@@ -3,7 +3,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { combatStateOf } from '@plugins/combat/core/combat-state';
 import { turnOn } from '@plugins/combat/core/turn-on';
-import { doorOpenOffset, onDoorAxis, swingDoor, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
+import { doorOpenOffset, onDoorAxis, stepThrough, swingDoor, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import { action as climbLadder } from '@plugins/objects/ladders/ladder.plugin';
 import { BLACK_KNIGHT, npcsNear } from './stages';
 
@@ -14,19 +14,11 @@ import { BLACK_KNIGHT, npcsNear } from './stages';
  * the foot of that ladder (~black_knights_aggro).
  */
 
-/**
- * The swung leaf of the fortress's sturdy doors: 2340, the 435 cache's door with their model and colours and no option
- * (2004scape's inacbkfortressdoor). 2004scape swings poordoor (1535) and desertdoor_inactive (1532), which the 435 cache
- * draws as other doors.
- */
+/** The swung leaf of the fortress's sturdy doors, as OSRS recorded the entrance's (recording 1698, t3953). */
 export const FORTRESS_DOOR_LEAF = 2340;
-/**
- * The pushed wall, swung aside: 14543, the 435 cache's fortress wall with no option. 2004scape's inactivesecretdoor2
- * (1588) is a mossy brick wall in the 435 cache, unlike the fortress's.
- */
-const SECRET_WALL_LEAF = 14543;
-/** The stone grinding aside: 2004scape's ~open_and_close_door2 plays coffin_open for this wall. */
-const WALL_PUSHED_SOUND = 'rs:sound/coffin_open';
+/** The pushed wall, swung aside for two ticks, and the stone scraping (recording 1698, t3959). */
+const SECRET_WALL_LEAF = 17142;
+const WALL_PUSHED_SOUND = 'rs:sound/scrape';
 /** A player not yet on the wall's tile is put on it and held there p_delay(1), two ticks, before going through. */
 const ONTO_WALL_TICKS = 2;
 /** How far from where it looks 2004scape's ~black_knights_aggro finds the knights (npc_find and npc_findall, 5). */
@@ -36,11 +28,11 @@ export const THE_MEETING = new Position(3025, 3515, 0);
 
 /**
  * 2004scape's ~black_knights_aggro: the knight nearest `shoutFrom` shouts, and every knight near `attackFrom` that is
- * not fighting the player already attacks them.
+ * not fighting the player already attacks them. The shout is the rework's (the OSRS transcript and 2009scape's guard).
  */
 export const knightsAttack = (player: Player, shoutFrom: Position, attackFrom: Position): void => {
     const [shouter] = npcsNear(player, BLACK_KNIGHT, shoutFrom, AGGRO_REACH);
-    shouter?.say('Die intruder!!!');
+    shouter?.say('Die, intruder!');
     for (const knight of npcsNear(player, BLACK_KNIGHT, attackFrom, AGGRO_REACH)) {
         if (combatStateOf(knight).target !== player) {
             turnOn(knight, player);
@@ -74,13 +66,13 @@ export const pushWall: objectInteractionActionHandler = async ({ player, object 
     let destination = wallTile;
     if (onDoorAxis(player, object)) {
         if (!player.position.equals(wallTile)) {
-            player.teleport(wallTile);
+            stepThrough(player, wallTile);
             await player.delayManager.applyDelay(ONTO_WALL_TICKS);
         }
         const [dx, dy] = doorOpenOffset(object);
         destination = new Position(object.x + dx, object.y + dy, object.level);
     }
-    player.teleport(destination);
+    stepThrough(player, destination);
     void swingDoor(player.instance, object, SECRET_WALL_LEAF);
 };
 
