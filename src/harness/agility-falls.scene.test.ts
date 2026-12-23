@@ -113,6 +113,22 @@ describe('falling off agility shortcuts', () => {
     );
 
     it.each([
+        ['east', [2682, 9506], 5088, [2683, 9506], [2681, 9507]],
+        ['west', [2687, 9506], 5090, [2686, 9506], [2688, 9508]],
+    ] as [string, Tile, number, Tile, Tile][])(
+        "falls into the lava off Brimhaven Dungeon's log, back out where they came from: going %s",
+        async (_, from, id, at, out) => {
+            self().skills.setLevel('agility', STONES_LEVEL);
+            const fell = await unlucky(from, id, at, 'Walk-across');
+            self().skills.setLevel('agility', LEVEL);
+            expect(fell.messages.map(([, text]) => text)).toContain('...You lose your footing and fall into the lava.');
+            expect(fell.sounds.map(([, sound]) => sound)).toContain(2412);
+            expect(fell).toMatchObject({ at: out, lost: 10, xp: 0 });
+            expect(canStandAt(self().instance, self().position)).toBe(true);
+        },
+    );
+
+    it.each([
         ["East Ardougne's, going east", [2598, 3336], 9328, [2599, 3336], [2603, 3330], 6],
         ["East Ardougne's, going west", [2602, 3336], 9330, [2601, 3336], [2598, 3330], 6],
         ["the Sinclair Mansion's, going north", [2722, 3592], 9324, [2722, 3593], [2727, 3597], 6],

@@ -1,4 +1,5 @@
 import { SeededRandomSource } from '@engine/util/rng';
+import * as obstacles from '@plugins/skills/agility/obstacles';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { shortcutUser } from './util/use-shortcut';
@@ -59,6 +60,36 @@ describe('the 2005 and 2006 agility shortcuts', () => {
     it("crosses Brimhaven dungeon's stepping stones, and back", async () => {
         expect(await shortcut([2649, 9562], 5110, [2649, 9561], 'Jump-from', [2647, 9557])).toBeCloseTo(7.5);
         expect(await shortcut([2647, 9557], 5111, [2647, 9558], 'Jump-from', [2649, 9562])).toBeCloseTo(7.5);
+    });
+
+    it("walks Brimhaven Dungeon's log to the red dragons at 30, and back at any level", async () => {
+        const me = scene.world.findPlayer(scene.username)!;
+        me.skills.setLevel('agility', 30);
+        const footing = jest.spyOn(obstacles, 'keepsFooting').mockReturnValue(true);
+        const said = jest.spyOn(me, 'sendMessage');
+        const stance = jest.spyOn(me, 'overrideStance');
+        try {
+            expect(await shortcut([2682, 9506], 5088, [2683, 9506], 'Walk-across', [2687, 9506])).toBeCloseTo(10);
+            const lines = said.mock.calls.map(([line]) => String(line));
+            expect(lines).toEqual(
+                expect.arrayContaining(['You walk carefully across the slippery log...', '...You make it safely to the other side.']),
+            );
+            // The log-balance gait on, and off again at the end
+            expect(stance.mock.calls).toEqual([[obstacles.LOG_BALANCE], [null]]);
+            expect(seen.sounds.filter(sound => sound === obstacles.Sound.LOG_BALANCE)).toHaveLength(2);
+
+            me.skills.setLevel('agility', 1);
+            expect(await shortcut([2687, 9506], 5090, [2686, 9506], 'Walk-across', [2682, 9506])).toBeCloseTo(10);
+
+            me.skills.setLevel('agility', 29);
+            said.mockClear();
+            expect(await shortcut([2682, 9506], 5088, [2683, 9506], 'Walk-across', [2682, 9506])).toBe(0);
+            expect(said).toHaveBeenCalledWith('You need an Agility level of 30 to cross the log.', true);
+            me.interfaceState.closeAllSlots();
+        } finally {
+            [footing, said, stance].forEach(spy => spy.mockRestore());
+            me.skills.setLevel('agility', 99);
+        }
     });
 
     it("walks East Ardougne's log", async () => {
