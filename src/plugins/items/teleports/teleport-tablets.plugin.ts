@@ -10,6 +10,7 @@ import { Teleports, landingOf, teleportQuestLocked, tooDeepInTheWilderness } fro
 import { depart } from '@plugins/combat/core/departure';
 import { teleportBlocked } from '@plugins/combat/core/teleblock';
 import { openHouse } from '@plugins/skills/construction/house';
+import { breakRum, landByTeleport } from './crossing';
 
 /**
  * Teleport tablets (31 May 2006, with player-owned houses), broken from the inventory: recorded six times out of six
@@ -91,12 +92,13 @@ const breakTablet: itemInteractionActionHandler = async ({ player, itemId, itemS
 
 const arrive = (player: Player, landing: Position | null): void => {
     if (!landing) {
+        breakRum(player);
         openHouse(player);
         return;
     }
     // UNVERIFIED (MG-4): that a tablet lands as its spell does. Three landings are recorded, one in Falador and two on
     // Trollheim, each within two tiles of the middle; more would settle it
-    player.teleport(landing);
+    landByTeleport(player, landing);
 };
 
 const plugin: ContentPlugin = {

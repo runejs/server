@@ -1,0 +1,37 @@
+import { widgets } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
+import type { Player } from '@engine/world/actor/player/player';
+import type { Position } from '@engine/world/position';
+
+const KARAMJAN_RUM = 'rs:karamjan_rum';
+
+/**
+ * Lands a player who teleports: every teleport by magic arrives through here, so none carries over what does not survive
+ * the crossing. False, and nothing broken, when an encounter keeps them from the tile.
+ */
+export const landByTeleport = (player: Player, landing: Position): boolean => {
+    if (!player.teleport(landing)) {
+        return false;
+    }
+    breakRum(player);
+    return true;
+};
+
+/**
+ * Karamjan rum does not survive a teleport, which is why Pirate's Treasure has it smuggled off Karamja in a crate: "any
+ * spell or teleport item" (OSRS wiki, Transcript:Pirate's Treasure), the teleport into one's own house among them (OSRS
+ * recording 1653). All of it goes, with one line, as Lost City 377's p_telejump_safe has it, which its jewellery and levers
+ * land by too.
+ */
+// UNVERIFIED (CQ-37): that a teleport worked on the player breaks it too: the wizards' curse to and from the essence mine and
+// the depot, the Mage of Zamorak's, the Wilderness obelisks'. The transcript names spells and teleport items only. A
+// recording of one with rum in the pack would settle it.
+export const breakRum = (player: Player): void => {
+    const slots = player.inventory.findAll(gameId(KARAMJAN_RUM));
+    if (slots.length === 0) {
+        return;
+    }
+    slots.forEach(slot => player.inventory.remove(slot, false));
+    player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
+    player.sendMessage('Your Karamjan rum gets broken and spilled.');
+};
