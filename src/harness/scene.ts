@@ -100,6 +100,7 @@ const SECOND_USERNAME = 'harness2';
  * deliberately generous: a cold client needs a few hundred steps just to check its cache against the update server.
  */
 const STARTUP_STEP_BUDGET = 3000;
+const STARTUP_STEPS_AT_ONCE = 50;
 const LOGIN_STEP_BUDGET = 600;
 const SETTLE_TICKS = 1;
 const LOGIN_SCREEN = 10;
@@ -416,9 +417,16 @@ export class Scene {
         return client;
     }
 
+    /**
+     * A client that finds no server at its first try waits some 200 ms of real time before the next: the steps are not spent
+     * faster than that lets them be, or a quick machine is through its budget before the client has tried again.
+     */
     private async reachLoginScreen(time: Lockstep, index: number): Promise<void> {
         let status: ClientStatus | null = null;
         for (let i = 0; i < STARTUP_STEP_BUDGET; i++) {
+            if (i >= STARTUP_STEPS_AT_ONCE) {
+                await new Promise(resolve => setTimeout(resolve, 1));
+            }
             status = await time.clientStep(index);
             if (status.gameStatus === LOGIN_SCREEN) {
                 return;
