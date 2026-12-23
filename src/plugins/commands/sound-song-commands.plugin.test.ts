@@ -26,8 +26,7 @@ describe('::song', () => {
         const jingles: string[] = [];
         const messages: string[] = [];
         const player = {
-            outgoingPackets: { playSong: (id: number) => played.push(id) },
-            music: { jingle: (key: string) => jingles.push(key) },
+            music: { play: (id: number) => played.push(id), jingle: (key: string) => jingles.push(key) },
             sendMessage: (text: string) => messages.push(text),
         };
         hook.handler({ player, args: { song } });

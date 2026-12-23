@@ -38,7 +38,7 @@ export interface Appearance {
 export class PlayerSettings {
     musicVolume: number = 0;
     musicPlayerMode: number = MusicPlayerMode.AUTO;
-    musicPlayerLoopMode: number = MusicPlayerLoopMode.ENABLED;
+    musicPlayerLoopMode: number = MusicPlayerLoopMode.OFF;
     soundEffectVolume: number = 0;
     areaEffectVolume: number = 0;
     splitPrivateChatEnabled: boolean = false;

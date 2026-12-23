@@ -14,7 +14,7 @@ const PIECES = [39, 40];
 
 const play: objectInteractionActionHandler = ({ player }) => {
     if (!player.music.held) {
-        player.outgoingPackets.playSong(PIECES[randomBetween(0, PIECES.length - 1)]);
+        player.music.play(PIECES[randomBetween(0, PIECES.length - 1)]);
     }
 };
 
