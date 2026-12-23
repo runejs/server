@@ -17,6 +17,8 @@ export interface Bar {
     processMessage?: string;
     /** Chat message as the bar comes out; undefined awaits a source. */
     productMessage?: string;
+    /** Said when a batch asked for outlasts the ore. */
+    outOfOre?: string;
 }
 
 export interface Smeltable {

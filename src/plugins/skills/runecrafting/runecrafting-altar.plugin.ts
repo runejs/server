@@ -63,7 +63,8 @@ async function finishEnterAltar(player: Player, item: Item, altar: RunecraftingA
     // OSRS sends both lines as one message with a line break; the 435's chatbox has none, so two lines
     player.playAnimation(HOLD_TALISMAN_ANIMATION);
     player.playSound(TELEPORT_SOUND);
-    // The capital is on film for the Fire Talisman (video vGH1Nyp4IBU, 29 January 2007, at 0:42); the others follow it
+    // The capital is on film for the Fire Talisman (video KIuXgWDMYbk, 5 June 2006, at 0:08) and the Nature Talisman
+    // (Z1WZC3jBdpA, 27 October 2006, at 0:23); the others follow them
     player.sendMessage(`You hold the ${talisman.name.replace('talisman', 'Talisman')} towards the mysterious ruins.`);
     player.sendMessage(FORCE_MESSAGE);
     await player.tickQueue.requestTicks({ ticks: TALISMAN_TELEPORT_TICKS, type: QueueType.STRONG });

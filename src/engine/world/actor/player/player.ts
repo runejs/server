@@ -1238,8 +1238,10 @@ export class Player extends Actor {
 
         const config = settingsMappings[buttonId];
         if (config.setting === 'runEnabled' && config.value && this._runEnergy < 100) {
-            // Out of breath: the client lit the button, so it has to be put out again
+            // Out of breath: the client lit the button, so it has to be put out again. On film: video kovUX7iTHIw, 30 August
+            // 2007, at 2:34, and the line alone in 91eqk3Lu_Qw, 20 August 2006, at 0:00; OSRS has the same words
             this.outgoingPackets.updateClientConfig(widgetScripts.runMode, 0);
+            this.sendMessage(`You don't have enough energy left to run!`);
             return;
         }
         this.settings[config.setting] = config.value;
@@ -1490,7 +1492,8 @@ export class Player extends Actor {
     public unequipItem(slot: EquipmentSlot | number, updateRequired: boolean = true): boolean {
         const inventorySlot = this.inventory.getFirstOpenSlot();
         if (inventorySlot === -1) {
-            this.sendMessage(`You don't have enough free space to do that.`);
+            // On film: videos DwzDt3yw6k4, 28 November 2006, at 0:41, and 78BFTtWOKqU, 24 June 2006, at 6:03
+            this.sendMessage(`You don't have enough free inventory space to do that.`);
             return false;
         }
 

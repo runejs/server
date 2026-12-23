@@ -201,7 +201,9 @@ const fire = async (player: Player, piece: Pottery): Promise<boolean> => {
     if (statRandom(level(player), data.oven.low, data.oven.high)) {
         player.giveItem(piece.fired);
         player.skills.addExp('crafting', piece.fireXp);
-        // On film: video 48JsDRNXWAc, 27 January 2007, at 6:18; Lost City has 'the'
+        // On film: video 48JsDRNXWAc, 27 January 2007, at 6:18.
+        // UNVERIFIED (MF-75): the film is from after our cache, and Lost City 377 has 'the'. A film from before November 2006
+        // would settle it
         player.sendMessage(`You remove a ${name} from the oven.`);
     } else {
         player.sendMessage(`The ${name} cracks in the oven.`);
