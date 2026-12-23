@@ -175,7 +175,7 @@ describe('a player he has frozen', () => {
         const me = scene.world.findPlayer(scene.username)!;
         const from = me.position.copy();
         me.freeze(10, "You're frozen and can't move!");
-        await player.clickTile(3222, 3220);
+        await player.walkTo(3222, 3220);
         await time.advance(3);
         lines = (await player.look(0)).chat.map(line => line.text);
         stayed = me.position.equals(from);
