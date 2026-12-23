@@ -10,7 +10,7 @@ import { Position } from '@engine/world/position';
 import { ManualTickDriver } from '@engine/world/tick-driver';
 import { loadServerConfiguration } from '@server/game/game-server';
 import { readDefinitions, readPack } from '../npc-combat-import';
-import { type ItemExclusion, type ItemPlacementFacts, itemExclusionOf, itemRenamed } from './classify';
+import { type ItemExclusion, type ItemPlacementFacts, itemExclusionOf, itemMeant, itemRenamed } from './classify';
 import { type Placement, floorFlagsOf, readPlacements } from './placements';
 import { type Provenance, placementKey, provenances } from './provenance';
 
@@ -123,9 +123,10 @@ const main = async (): Promise<void> => {
         return decoded.get(id)!;
     };
 
-    const placements = readPlacements(source, 'OBJ');
-    const provenance = arg('--report') ? provenances(source, compare, placements, 'OBJ') : null;
-    const rows: Row[] = placements.map(placement => {
+    const written = readPlacements(source, 'OBJ');
+    const provenance = arg('--report') ? provenances(source, compare, written, 'OBJ') : null;
+    const placements = written.map(placement => ({ ...placement, id: itemMeant(placement.id, placement) }));
+    const rows: Row[] = placements.map((placement, index) => {
         const props = definitions.get(placement.id)?.props ?? {};
         const nameSource = props.name ?? null;
         const in435 = item435(placement.id);
@@ -154,7 +155,7 @@ const main = async (): Promise<void> => {
             renamed: itemRenamed(facts),
             respawn: props.respawnrate ? Number(props.respawnrate) : DEFAULT_RESPAWN_TICKS,
             exclusion: itemExclusionOf(facts),
-            provenance: provenance?.get(placementKey(placement)),
+            provenance: provenance?.get(placementKey(written[index])),
         };
     });
 
