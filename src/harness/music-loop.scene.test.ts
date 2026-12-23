@@ -1,10 +1,11 @@
 import { mkdtempSync, rmSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
-import { findMusicTrack } from '@engine/config/config-handler';
+import { findMusicTrack, findSong, songRegistry } from '@engine/config/config-handler';
 import type { Player } from '@engine/world/actor/player/player';
 import { widgetScripts } from '@engine/world/config/widget';
 import { Position } from '@engine/world/position';
+import { World } from '@engine/world/world';
 import type { ClientMusic, PlayerChannel } from './player';
 import { Scene } from './scene';
 import { describeNeeding } from './scene-needs';
@@ -32,6 +33,9 @@ describeNeeding('RUNEJS_MUSIC_CLIENT_DIR')('the LOOP button of the music tab', (
     const MUSIC_TAB = 13;
     const TAB = 239;
     const LOOP = `widget:${(TAB << 16) | 251}`;
+    const OPTIONS_TAB = 11;
+    const MUSIC_OFF = `widget:${(261 << 16) | 11}`;
+    const MUSIC_LOUDEST = `widget:${(261 << 16) | 15}`;
     const CLIENT_STOP = 0xffff;
     /** The two shortest songs of the tab: 82 seconds each. */
     const JUNGLY = 117;
@@ -126,5 +130,61 @@ describeNeeding('RUNEJS_MUSIC_CLIENT_DIR')('the LOOP button of the music tab', (
         await time.advance(PAST_THE_END * 2);
         expect(await lit()).toBe(false);
         expect(sent).toEqual([CLIENT_STOP, GNOME_VILLAGE]);
+    }, 300_000);
+
+    /**
+     * A song held as a boss fight holds its own, with LOOP dark, in ticks from when it was sent. A short one, for the
+     * suite's sake: Sir Mordred's theme, close to five minutes, went through this same case on 23 December 2026.
+     */
+    it('plays a held song to its end before it is repeated, and counts anew when the volume is turned off and on', async () => {
+        const held = findSong(`rs:song_${JUNGLY}`)!;
+        const songTicks = songRegistry.lengthMs(held)! / World.TICK_LENGTH;
+        // The client starts it 7.58 s after it is sent: 359 cycles of 20 ms to fade the old song out, and 20 of silence
+        const startTicks = 7580 / World.TICK_LENGTH;
+        // With the last song played out, the fade is silent, so the client itself shows when the new one starts
+        expect((await playedOut()).playing).toBe(false);
+
+        const ticks: number[] = [];
+        const playSong = actor().outgoingPackets.playSong;
+        const start = scene.world.currentTick;
+        actor().outgoingPackets.playSong = (id: number) => {
+            if (id === held.id) {
+                ticks.push(scene.world.currentTick - start);
+            }
+            playSong(id);
+        };
+        const hold = actor().music.hold(held.key)!;
+        let silentTicks = 0;
+        do {
+            await time.advance(1);
+            silentTicks++;
+        } while (!(await player.music()).playing && silentTicks < 30);
+        expect(silentTicks).toBeGreaterThanOrEqual(Math.floor(startTicks));
+        expect(silentTicks).toBeLessThanOrEqual(Math.ceil(startTicks) + 1);
+
+        expect((await playedOut()).playing).toBe(false);
+        const repeatAt = Math.ceil(startTicks + songTicks);
+        await time.advance(repeatAt - silentTicks - 2);
+        expect(ticks).toEqual([0]);
+        await time.advance(6);
+        expect(ticks).toEqual([0, repeatAt]);
+        expect(await player.music()).toMatchObject({ song: held.id, playing: true });
+
+        await player.openTab(OPTIONS_TAB);
+        await time.advance(1);
+        await player.click(MUSIC_OFF);
+        await time.advance(2);
+        expect(await player.music()).toMatchObject({ volume: 0, playing: false });
+        await player.click(MUSIC_LOUDEST);
+        await time.advance(2);
+        const on = scene.world.currentTick - start;
+        expect(await player.music()).toMatchObject({ song: held.id, volume: 255, playing: true });
+        await time.advance(Math.ceil(songTicks) + 2);
+        expect(ticks).toHaveLength(3);
+        expect(Math.abs(ticks[2] - on - songTicks)).toBeLessThanOrEqual(3);
+
+        hold.release();
+        await time.advance(2);
+        expect((await player.music()).song).toBe(GNOME_VILLAGE);
     }, 300_000);
 });
