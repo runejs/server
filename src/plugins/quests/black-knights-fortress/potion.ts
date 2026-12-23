@@ -31,7 +31,9 @@ import {
  * and the listening; Jagex's names (gamevals) for the rework's animations, spot animations and sounds.
  */
 
-/** 2009scape's listening: the player bends to listen (dttd_bend_to_listen_at_door), and two ticks on stays bent. */
+/** The player bends to listen (dttd_bend_to_listen_at_door), and two ticks on stays bent. */
+// UNVERIFIED (CQ-39): both animations' use here and the two ticks between them are 2009scape's alone. A video or a recording of
+// someone listening at the grill would settle them.
 const BENDING_TO_LISTEN = 4195;
 const BENT_LISTENING = 4552;
 const BENDS_FOR = 2;

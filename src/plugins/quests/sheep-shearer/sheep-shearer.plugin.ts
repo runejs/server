@@ -2,14 +2,15 @@ import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.act
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { gameId } from '@engine/config/item-keys';
 import type { QuestJournalHandler } from '@engine/config/quest-config';
+import { activeWorld } from '@engine/world';
 import type { DialogueTree } from '@engine/world/actor/dialogue';
 import { Emote, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Quest } from '@engine/world/actor/player/quest';
 import { animationIds } from '@engine/world/config/animation-ids';
-import { soundIds } from '@engine/world/config/sound-ids';
-import { retreat } from '@plugins/combat/core/retreat';
+import { schedule } from '@engine/world/task';
+import { callOffRetreat, retreat } from '@plugins/combat/core/retreat';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { SHEEP_SHEARER_JOURNAL } from './journal';
 
@@ -320,23 +321,61 @@ const afterQuest: npcInteractionActionHandler = ({ player, npc }) => {
 
 /**
  * The Thing: a penguin in a sheep's coat (npc 3579, whose only option is Shear). It always gets away; trying is what
- * lets the player tell Fred about it. Lost City 377's Sheep Shearer rework (its the_thing_shear): the shearing
- * animation and sound, The Thing's own the_thing_shear (3570), the message, and it runs from the player
- * (playerescape, combat's retreat). Without shears nothing happens, as with a sheep.
+ * lets the player tell Fred about it. As OSRS recorded it (recordings 69, t821 to 830, and 1718, t7256 to 7266, alike to the
+ * tick): the shearing animation with shear_once, the next tick The Thing's own the_thing_shear and penguinsheep_escape as it
+ * turns to the player, the message two ticks later, which is when the player may move again, and from the tick after that
+ * it runs from them, for five ticks. Without shears nothing happens, as with a sheep.
  */
 const THE_THING_SHEAR = 3570;
-const shearTheThing = (player: Player, npc: Npc): void => {
+const SHEAR_ONCE_SOUND = 'rs:sound/shear_once';
+const ESCAPE_SOUND = 'rs:sound/penguinsheep_escape';
+/** From its squeak to the message, and how long it runs. */
+const SQUIRMS_FOR = 2;
+const RUNS_FOR = 5;
+
+/** The latest shearing of each: one sheared again while it runs, runs from the new shearer for the whole time. */
+const shearings = new WeakMap<Npc, object>();
+
+const shearTheThing = async (player: Player, npc: Npc): Promise<void> => {
     if (!SHEARS().some(shears => player.hasItemInInventory(shears))) {
         // UNVERIFIED (CQ-16): the game's usual answer; Lost City's line for this is from 2025.
         player.sendMessage(`Nothing interesting happens.`);
         return;
     }
+    const shearing = {};
+    shearings.set(npc, shearing);
+    const isLatest = (): boolean => npc.exists && shearings.get(npc) === shearing;
     player.getQuest(QUEST_ID).metadata.sawTheThing = true;
+    callOffRetreat(npc);
+    npc.haltRandomMovement();
+    npc.walkingQueue.clear();
     player.playAnimation(animationIds.shearSheep);
-    player.playSound(soundIds.shearSheep);
-    npc.playAnimation(THE_THING_SHEAR);
-    player.sendMessage(`The... whatever it is... manages to get away from you!`);
+    player.playSound(SHEAR_ONCE_SOUND);
+    player.delayManager.scriptDelay(SQUIRMS_FOR).catch(() => undefined);
+
+    // On the world's clock: it gets away whether or not its shearer is still there
+    await schedule(1);
+    if (isLatest()) {
+        npc.face(player, false, false, false);
+        npc.playAnimation(THE_THING_SHEAR);
+        player.playSound(ESCAPE_SOUND);
+    }
+    await schedule(SQUIRMS_FOR);
+    if (activeWorld.playerOnline(player)) {
+        player.sendMessage(`The... whatever it is... manages to get away from you!`);
+    }
+    await schedule(1);
+    if (!isLatest()) {
+        return;
+    }
     void retreat(npc, player);
+    await schedule(RUNS_FOR);
+    if (isLatest()) {
+        shearings.delete(npc);
+        callOffRetreat(npc);
+        npc.clearFaceActor();
+        npc.resumeWandering();
+    }
 };
 
 const shearOption: npcInteractionActionHandler = ({ player, npc }) => shearTheThing(player, npc);

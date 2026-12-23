@@ -297,7 +297,7 @@ describe('Prince Ali Rescue', () => {
     it('will not unlock the door under Keli’s nose, and ties her up', async () => {
         await goTo(OUTSIDE_THE_CELL);
         await player.click((await prisonDoor()).ref, 'Open');
-        expect(await messagesOver(4)).toContain('The door is locked.');
+        expect(await messagesOver(4)).toContain('The gate is locked.');
         await use('rs:bronze_key');
         const door = await prisonDoor();
         const row = (await player.menuFor(door.ref)).menu.find(each => each.option.startsWith('Use'))!;

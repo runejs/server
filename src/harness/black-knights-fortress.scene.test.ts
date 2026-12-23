@@ -307,10 +307,20 @@ describe("Black Knights' Fortress", () => {
         await wear('rs:bronze_med_helm');
         await wear('rs:iron_chainbody');
         expect(await talkTo('Fortress Guard')).toContain('Hey! Get back on duty!');
-        await operate('Sturdy door', { x: 3016, y: 3514 }, 'Open');
-        expect(at()).toBe('3016,3515,0');
-        const { messages } = await operate('Wall', { x: 3016, y: 3517 }, 'Push');
-        expect(messages).toContain('You push against the wall. You find a secret passage.');
+        // The door and the wall as OSRS recorded them (1698): their open leaves for two ticks, and their own sounds
+        const { seen } = await observing(async () => {
+            await operate('Sturdy door', { x: 3016, y: 3514 }, 'Open');
+            expect(at()).toBe('3016,3515,0');
+            const { messages } = await operate('Wall', { x: 3016, y: 3517 }, 'Push');
+            expect(messages).toContain('You push against the wall. You find a secret passage.');
+        });
+        const sounds = ofType(seen, 'message.PlaySound', 'soundId');
+        const shown = ofType(seen, 'message.CreateObject');
+        const tickOf = (all: { tick: number; id: number }[], wanted: number) => all.find(each => each.id === wanted)!.tick;
+        expect(tickOf(shown, 2340) - tickOf(sounds, 46)).toBe(2);
+        expect(shown.filter(each => each.id === 2337).pop()!.tick - tickOf(shown, 2340)).toBe(2);
+        expect(tickOf(shown, 17142)).toBe(tickOf(sounds, 2410));
+        expect(shown.filter(each => each.id === 2341).pop()!.tick - tickOf(shown, 17142)).toBe(2);
         expect(at()).toBe('3016,3517,0');
     }, 180_000);
 

@@ -2,14 +2,10 @@ import { Cutscene } from '@engine/world/actor/player/cutscene/schema';
 import { Mood } from '@plugins/quests/mesanim';
 
 /**
- * The rework's two cutscenes, from 2009scape's JulietCutscenePlugin and RJCutscenePlugin. 2009scape plays both in a
- * private copy of the region; here each is a private stage around the same tiles. 2009scape's camera packets snap
- * (accel 100) except the crypt's glide over Juliet (accel 55); its chatheads are mostly null (the default head, here
- * Mood.neutral), THINKING is Mood.confused and FURIOUS Mood.angry. 2009scape plays no jingles: the OSRS wiki puts
- * "Cadava Potion" (120) on Juliet's drink and "Romeo Falls in Love" (168) on Romeo's "Wow! You're a fox!".
- *
- * Each cutscene opens with the fade's four ticks of lightening before its first line, as 2009scape's StartPulse opens
- * the dialogue a tick after the fade: a line on tick 0 would hold the clock, and the fade with it, in the dark.
+ * The rework's two cutscenes, each on a private stage: the words are 2009scape's (JulietCutscenePlugin, RJCutscenePlugin),
+ * how they play is filmed. Its chatheads are mostly null (the default head, here Mood.neutral), THINKING is Mood.confused
+ * and FURIOUS Mood.angry. The jingles are the OSRS wiki's: "Cadava Potion" (120) on Juliet's drink and "Romeo Falls in Love"
+ * (168) on Romeo's "Wow! You're a fox!".
  */
 
 /** The balcony door between Draul Leptoc's room and the balcony (435: wall 1533, type 0, rotation 2), and its open leaf. */

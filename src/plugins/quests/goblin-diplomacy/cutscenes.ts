@@ -3,18 +3,11 @@ import { Mood } from '@plugins/quests/mesanim';
 import { type Colour, GENERALS, GRUBFOOT } from './stages';
 
 /**
- * Grubfoot tries the armour on: 2009scape's GDiplomacyCutscene and GoblinGeneralDialogue, one cutscene for each
- * colour. 2009scape plays it in its own copy of the village's region; here it is a private stage around the generals'
- * hut. Its tiles are 2009scape's: Wartface (4494) and Bentnoze (4493) side by side at the hut's west end, Grubfoot by
- * the changing curtain (16558, on the east edge of 2953,3511), the player south of the generals, everyone facing
- * west. 2009scape stands its camera at the player's tile +4,+1 looking west; here it looks down at the hut towards
- * the curtain.
- *
- * 2009scape changes Grubfoot in view a tick before he steps behind the curtain; here he changes out of sight. The
- * curtain's opening and closing are Jagex's curtain_open (4346) and curtain_closing (4347), in the 435 cache.
- * Its two "Grubfoot goes into the changing room..." messages hold no click and are timed as 2009scape has them. He asks
- * "What do you think?" from beside the curtain, in full view, as the OSRS wiki's still of the scene has him, where
- * 2009scape walks him back to Wartface; then the player turns to each general as he speaks, as 2009scape has it. The
+ * Grubfoot tries the armour on, one cutscene for each colour, on a private stage around the generals' hut: Wartface (4494)
+ * and Bentnoze (4493) side by side, the player beside them, all looking west to the changing room's curtain (16558, on the
+ * east edge of 2953,3511), out of which Grubfoot comes changed. The player turns to each general as he speaks, and both turn
+ * to the player for the thanks. All of it is on a video of 25 May 2007 (FVdWI8uTVH8; see tryOn); the tiles are 2009scape's,
+ * which agree with it. The curtain's opening and closing are Jagex's curtain_open (4346) and curtain_closing (4347); the
  * verdicts are the OSRS transcript's.
  */
 
@@ -24,7 +17,7 @@ const CURTAIN_CLOSING = 4347;
 
 const BY_THE_CURTAIN = { x: 2954, y: 3511 };
 const BEHIND_THE_CURTAIN = { x: 2953, y: 3511 };
-/** Before Wartface, where 2009scape walks Grubfoot to stand. */
+/** Before Wartface, where Grubfoot stands to be sent off. */
 const BEFORE_WARTFACE = { x: 2957, y: 3511 };
 
 /** The tick he is sent off to change, and the one the generals start to judge, after his question. */

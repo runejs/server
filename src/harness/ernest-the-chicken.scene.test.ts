@@ -177,6 +177,27 @@ describe('Ernest the Chicken', () => {
         await clickInView((await object(`Lever ${lever}`, where)).ref, 'Pull');
         return messagesUntil('You hear a clunk.');
     };
+    /** What the client was told over the next ticks, by the tick from the first line that has `line` in it. */
+    const beatsFrom = async (line: string, ticks: number): Promise<string[]> => {
+        const seen: Observation[] = [];
+        for (let tick = 0; tick < ticks; tick++) {
+            seen.push(...(await time.advance(1)).observations);
+        }
+        const start = seen.find(each => messages([each]).includes(line))!.tick;
+        return seen.flatMap(each => {
+            const at = `+${each.tick - start}`;
+            switch (each.type) {
+                case 'message.PlaySound':
+                    return [`${at} sound ${each.soundId} ${each.delay ?? 0}`];
+                case 'self.animation':
+                    return [`${at} animation ${each.id}`];
+                case 'self.moved':
+                    return each.tick > start ? [`${at} to ${(each.to as { x: number }).x},${(each.to as { y: number }).y}`] : [];
+                default:
+                    return [];
+            }
+        });
+    };
     const LEVERS_AT: { [lever: string]: { x: number; y: number } } = {
         A: { x: 3108, y: 9745 },
         B: { x: 3118, y: 9752 },
@@ -342,16 +363,20 @@ describe('Ernest the Chicken', () => {
         for (let tick = 0; tick < 20 && at().y < 9000; tick++) {
             await time.advance(1);
         }
-        expect([at().x, at().y, at().level]).toEqual([3116, 9754, 0]);
+        expect([at().x, at().y, at().level]).toEqual([3117, 9753, 0]);
         expect([await levers(), await doors()]).toEqual([0, 0]);
         // Every door shut, with nothing to click: 4to7 out of the ladder's room among them
         expect((await object('Door', { x: 3108, y: 9758 })).options).toEqual([]);
     }, 120_000);
 
     it('works the levers and doors of the first half of the maze, as the OSRS wiki’s walkthrough goes', async () => {
-        // 2009scape's lever animations are in this cache
+        // The recorded lever animations are in this cache
         expect([(await player.animation(2140)).exists, (await player.animation(2139)).exists]).toEqual([true, true]);
-        expect(await pull('B', LEVERS_AT.B)).toEqual(['You pull lever B down.', 'You hear a clunk.']);
+        await approach(LEVERS_AT.B);
+        await clickInView((await object('Lever B', LEVERS_AT.B)).ref, 'Pull');
+        // All in one tick, the clunk five client cycles after the lever (OSRS recording 3209)
+        const pulled = await beatsFrom('You pull lever B down.', 6);
+        expect(pulled).toEqual(expect.arrayContaining(['+0 animation 2140', '+0 sound 2400 0', '+0 sound 1565 5']));
         await pull('A', LEVERS_AT.A);
         // A and B down open 4to7 alone: door 144, bit 7 (a config of exactly 128, which the client once read as -128)
         expect([await levers(), await doors()]).toEqual([0b110, 1 << 7]);
@@ -411,10 +436,11 @@ describe('Ernest the Chicken', () => {
         expect([at().x, at().y]).toEqual([3092, 3361]);
         expect([await levers(), await doors()]).toEqual([0, 0]);
         await player.click((await object('Lever', { x: 3096, y: 3357 })).ref, 'Pull');
-        expect(await messagesUntil('The lever opens the secret door!')).toContain('The lever opens the secret door!');
-        for (let tick = 0; tick < 10 && at().x < 3098; tick++) {
-            await time.advance(1);
-        }
+        // The pull, a step north two ticks on, and through the bookcases two after that (OSRS recording 3209)
+        const wayOut = await beatsFrom('The lever opens the secret door!', 14);
+        expect(wayOut).toEqual(
+            expect.arrayContaining(['+0 animation 834', '+0 sound 2400 0', '+2 to 3096,3358', '+4 to 3098,3358', '+4 sound 42 0']),
+        );
         expect([at().x, at().y]).toEqual([3098, 3358]);
     }, 120_000);
 

@@ -24,7 +24,8 @@ export const DIG_SPOT = { x: 2999, y: 3383, level: 0 };
 const DIG_ANIMATION = 830;
 /** p_delay(4) between the hole and the treasure. */
 const DIGGING = 4;
-/** How far the Gardener follows before he gives up and goes (2009scape's 16). */
+/** How far the Gardener follows before he gives up and goes. */
+// UNVERIFIED (CQ-40): 2009scape's alone. A video of someone running from him would settle it.
 const GARDENER_LEASH = 16;
 
 export const TREASURE_COINS = 450;
