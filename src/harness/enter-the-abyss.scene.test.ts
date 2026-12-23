@@ -196,7 +196,10 @@ describe('Enter the Abyss', () => {
         await time.advance(3);
         expect(await shownStage()).toBe(4);
         await goTo(WILDERNESS);
-        await talkToMage(['Yes']);
+        // One box, and no offer after it
+        expect(await talkToMage()).toMatch(/This is no place to talk! Meet me at the Varrock Chaos Temple!( Click here to continue)?$/);
+        expect(inTheAbyss()).toBe(false);
+        await clickNpc(MAGE, 'Teleport');
         for (let tick = 0; tick < 15 && !inTheAbyss(); tick++) {
             await time.advance(1);
         }
