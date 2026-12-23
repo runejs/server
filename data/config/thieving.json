@@ -497,7 +497,7 @@
         },
         {
             "___source": "Pollnivneach's bandits of combat level 41 (4 April 2005): Tip.it's thieving guide of October 2006.",
-            "___unverified": "UNVERIFIED (MF-86): how often it goes well and how long the stun lasts, as a knight's and the Bandit Camp's. A film or a chart of Jagex's would settle them.",
+            "___unverified": "UNVERIFIED (MF-86): how often it goes well and how long the stun lasts, as a knight's and the Bandit Camp's; and that they are robbed with bare hands. Jagex's manual (article 1967, 5 July 2006) says 'you will need a blackjack to pickpocket anyone in this area', but the 435 cache gives them Pickpocket without Knock-Out before The Feud, and Tip.it's 5 damage fits only one who is awake. A film of 2006 there would settle it.",
             "npcs": ["rs:bandit:1883", "rs:bandit:1884"],
             "level": 45,
             "xp": 65.0,
@@ -510,7 +510,7 @@
         },
         {
             "___source": "Pollnivneach's bandits of combat level 56 (4 April 2005): Tip.it's thieving guide of October 2006.",
-            "___unverified": "UNVERIFIED (MF-86): how often it goes well and how long the stun lasts, as a knight's and the Bandit Camp's. A film or a chart of Jagex's would settle them.",
+            "___unverified": "UNVERIFIED (MF-86): how often it goes well and how long the stun lasts, as a knight's and the Bandit Camp's; and that they are robbed with bare hands. Jagex's manual (article 1967, 5 July 2006) says 'you will need a blackjack to pickpocket anyone in this area', but the 435 cache gives them Pickpocket without Knock-Out before The Feud, and Tip.it's 5 damage fits only one who is awake. A film of 2006 there would settle it.",
             "npcs": ["rs:bandit:1880", "rs:bandit:1881"],
             "level": 55,
             "xp": 84.3,
@@ -1139,9 +1139,10 @@
     ],
     "chests": [
         {
+            "___source": "7.5 XP: Jagex's own table (Thieving - Chests, article 2011 of the manual, 2 November 2006) and Tip.It. Lost City and OSRS have 7.8.",
             "object": "rs:object/2566",
             "level": 13,
-            "xp": 7.8,
+            "xp": 7.5,
             "respawnTicks": 15,
             "loot": [
                 {

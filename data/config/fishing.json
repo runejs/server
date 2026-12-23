@@ -110,9 +110,9 @@
             "message": "You catch a monkfish."
         },
         "rs:raw_karambwanji": {
-            "___source": "10 XP: Tip.It's fishing guide and calculator (October 2006) and Salmoneus's (November 2006). OSRS gives 5 today.",
+            "___source": "5 XP: Jagex's own table (Fishing - Members Table, article 1858 of the manual, 2 November 2006) and OSRS. The 10 of Tip.It and Salmoneus is the fan pages' alone.",
             "level": 5,
-            "xp": 10,
+            "xp": 5,
             "low": 100,
             "high": 250,
             "message": "You catch some karambwanji."
@@ -318,11 +318,12 @@
                     "message": "You catch some boots."
                 },
                 {
+                    "___source": "1 XP: article 1858 of Jagex's manual (2 November 2006) and Tip.It. Lost City has a tenth.",
                     "item": "rs:seaweed",
                     "level": 16,
                     "low": 10,
                     "high": 10,
-                    "xp": 0.1,
+                    "xp": 1,
                     "message": "You catch some seaweed."
                 },
                 {
