@@ -1,4 +1,5 @@
 import { gameId } from '@engine/config/item-keys';
+import { defaultPlayerTabWidgets } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { rideCarpet } from '@plugins/travel/magic-carpets';
 import type { Observation } from './clock';
@@ -185,6 +186,40 @@ describe('the magic carpets', () => {
         expect([landed - rose, freed - rose, at()]).toEqual([ticks, CAMERA_FREE[`${from}>${to}`], off]);
         const { position } = (await player.look(0)).self;
         expect([position.x, position.y]).toEqual(off);
+    });
+
+    it('sets one down where they were going, as they were before, when something goes wrong in the air', async () => {
+        await goTo(...BESIDE.shantay_pass);
+        const rider = self();
+        const tabs = jest.spyOn(rider, 'setSidebarWidget');
+        const failed = rideCarpet(rider, 'shantay_pass', 'uzer').then(
+            () => 'nothing went wrong',
+            (error: Error) => error.message,
+        );
+        await time.advance(12);
+        expect([rider.lock.has('cutscene'), rider.shownInHand]).toEqual([true, gameId('rs:magic_carpet')]);
+        const glide = jest.spyOn(rider, 'exactMove').mockImplementation(() => {
+            throw new Error('a hole in the air');
+        });
+        await time.advance(6);
+        glide.mockRestore();
+        expect(await failed).toBe('a hole in the air');
+        expect(at()).toEqual([3470, 3113]);
+        expect([rider.lock.has('cutscene'), rider.shownInHand, rider.stanceOverride, rider.walkingQueue.speed]).toEqual([
+            false,
+            null,
+            null,
+            null,
+        ]);
+        expect(rider.camera.active).toBe(false);
+        // Every tab a player has that was put away has come back
+        const usual = defaultPlayerTabWidgets();
+        const last = new Map(tabs.mock.calls.map(([tab, widget]) => [tab, widget]));
+        tabs.mockRestore();
+        expect(last.size).toBeGreaterThan(5);
+        expect([...last].filter(([tab, widget]) => widget === null && usual[tab] !== null)).toEqual([]);
+        const { position } = (await player.look(0)).self;
+        expect([position.x, position.y]).toEqual([3470, 3113]);
     });
 
     it('leaves one who is lost on the way where they were going', async () => {

@@ -83,7 +83,11 @@ export const rideCarpet = async (player: Player, from: string, to: string): Prom
     const stepOff = new Position(lastX + 1, lastY, 0);
     // A player who is lost on the way has paid, and is found where they were going
     const stopListening = player.onLogout(() => player.teleport(stepOff));
+    let flying = true;
     const landed = (): void => {
+        flying = false;
+        player.walkingQueue.clear();
+        player.walkingQueue.speed = null;
         player.playAnimation(null);
         player.overrideStance(null);
         player.showInHand(null);
@@ -138,5 +142,10 @@ export const rideCarpet = async (player: Player, from: string, to: string): Prom
         await onObstacle(player, flight, { unhurt: true });
     } finally {
         stopListening();
+        // Something went wrong on the way: they are set down where they were going, as they were before
+        if (flying && player.inWorld) {
+            landed();
+            player.teleport(stepOff);
+        }
     }
 };
