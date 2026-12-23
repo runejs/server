@@ -323,7 +323,7 @@
                 "stab": 0,
                 "slash": -1,
                 "crush": 7,
-                "magic": 10,
+                "magic": 4,
                 "ranged": 0
             },
             "defensive_bonuses": {

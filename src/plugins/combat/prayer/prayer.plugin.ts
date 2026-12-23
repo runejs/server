@@ -62,9 +62,12 @@ const accuracy: combatModifierActionHandler = ({ attacker, defender, combatType,
 };
 
 /**
- * A player's protection prayer against another player takes forty percent off the hit instead.
+ * A player's protection prayer against another player takes half off the hit instead: "50% Damage reduction from player" attacks, says
+ * Jagex's manual of each of the three (article 1696, 5 December 2006; 2167, 2 November 2006), as does the RuneScape wiki of 24 November.
+ *
+ * UNVERIFIED (CB-39): OSRS and Lost City 377 have 40%. Hits on film before 2007, on a praying player of known gear, would settle it.
  */
-const PROTECTION_AGAINST_PLAYERS = 0.6;
+const PROTECTION_AGAINST_PLAYERS = 0.5;
 
 const maxHit: combatModifierActionHandler = ({ attacker, defender, combatType, multipliers, throughDefence }) => {
     if (isPlayer(attacker) && combatType === 'melee') {

@@ -85,7 +85,7 @@ export const startCombat = (attacker: Actor, target: Actor, strategy: AttackStra
             }
 
             const now = attacker.tickQueue.currentTick;
-            if (verdict === 'wait' || now < state.nextAttackTick) {
+            if (verdict === 'wait' || (now < state.nextAttackTick && !strategy.hastens?.(attacker))) {
                 return;
             }
             state.nextAttackTick = now + strategy.speed(attacker);
