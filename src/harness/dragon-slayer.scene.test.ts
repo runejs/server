@@ -461,10 +461,12 @@ describe('Dragon Slayer', () => {
         expect(quest()).toMatchObject({ progress: 'complete', complete: true });
         expect(await screenText()).toEqual(
             expect.arrayContaining([
-                'You have completed Dragon Slayer!',
+                'You have completed the Dragon Slayer Quest!',
+                '2 Quest Points',
+                'Ability to wear Rune',
+                'Platebody',
                 '18,650 Strength XP',
                 '18,650 Defence XP',
-                'Ability to equip Rune Platebodies',
             ]),
         );
         // Her fight trains attack (the scimitar's first style); the reward is all the strength and defence gained

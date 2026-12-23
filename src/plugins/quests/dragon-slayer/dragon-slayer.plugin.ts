@@ -1,17 +1,17 @@
 import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
-import type { Player } from '@engine/world/actor/player/player';
 import { setEquipRule } from '@engine/world/actor/player/equip-rules';
+import type { Player } from '@engine/world/actor/player/player';
 import { Quest } from '@engine/world/actor/player/quest';
 import { setAttackRule } from '@plugins/combat/core/attack-rules';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
+import { offerAtDuke } from '@plugins/quests/rune-mysteries/duke-horacio';
 import { heroesArmourRule } from './armour';
 import { talkToBentnozeForDragonSlayer } from './bentnoze';
 import { closeChest, openChest, searchChest } from './chests';
 import { climbDownRockOpening, climbRope, elvargDied, openLeftGate, openRightGate, openSecretWall } from './crandor';
 import { joinPieces, studyMap } from './crandor-map';
 import { offersShield, shieldBranch } from './duke-horacio';
-import { offerAtDuke } from '@plugins/quests/rune-mysteries/duke-horacio';
 import { MINE_CHEST, openMagicDoor } from './dwarven-mine';
 import { talkToGuildmaster } from './guildmaster';
 import { DRAGON_SLAYER_JOURNAL } from './journal';
@@ -99,11 +99,11 @@ export default {
             points: 2,
             journalHandler: DRAGON_SLAYER_JOURNAL,
             onComplete: {
-                // 2004scape's rune platebody at zoom 250; the reward lines are Lost City 377's
+                // As salmoneus.net's screenshot of February 2007 has it, the long line broken where it breaks
                 questCompleteWidget: {
-                    rewardText: ['18,650 Strength XP', '18,650 Defence XP', 'Ability to equip Rune Platebodies'],
+                    rewardText: ['Ability to wear Rune', 'Platebody', '18,650 Strength XP', '18,650 Defence XP'],
                     itemId: gameId(RUNE_PLATEBODY),
-                    modelZoom: 250,
+                    modelZoom: 220,
                 },
                 // stat_advance(strength, 186500) and stat_advance(defence, 186500)
                 giveRewards: (player: Player): void => {

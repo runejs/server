@@ -1,7 +1,6 @@
 import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.action';
-import { gameId } from '@engine/config/item-keys';
 import { type NpcInteractionAction, PASS, type npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
-import { type NedChoice, continueWithNed } from '@plugins/quests/prince-ali-rescue/ned';
+import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
@@ -9,8 +8,10 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { type GoTo, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
+import { type NedChoice, continueWithNed } from '@plugins/quests/prince-ali-rescue/ned';
 import { Stage as PrinceStage, stageBetween as princeStageBetween } from '@plugins/quests/prince-ali-rescue/stages';
 import { takeItems } from '@plugins/travel/fare';
+import { HoldLevel } from './lady-lumbridge';
 import {
     CRANDOR_MAP,
     SHIP_NED,
@@ -24,7 +25,6 @@ import {
     stateOf,
     updateState,
 } from './stages';
-import { HoldLevel } from './lady-lumbridge';
 
 /**
  * Ned, the old sailor of Draynor Village (918), who will captain the Lady Lumbridge, and Ned aboard her (743), who

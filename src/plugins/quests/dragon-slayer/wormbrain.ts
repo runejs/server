@@ -5,9 +5,9 @@ import { type DialogueTree, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import type { AttackRule } from '@plugins/combat/core/attack-rules';
-import { coinsHeld, payCoins } from '@plugins/travel/fare';
 import { type GoTo, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
+import { coinsHeld, payCoins } from '@plugins/travel/fare';
 import {
     LOOT_TICKS,
     WORMBRAIN,
