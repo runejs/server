@@ -3,6 +3,7 @@ import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
 
 /**
  * Falador Park's mole hills (world/mole-hole/mole-hills.plugin.ts; recording 1638): a spade dug on any of the six drops the
@@ -69,7 +70,7 @@ describe("Falador Park's mole hills", () => {
         me().teleport(new Position(1752, 5141));
         await time.advance(4);
         const rope = (await player.look(8)).entities.find(entity => entity.type === 'object' && entity.name === 'Rope')!;
-        await player.click(rope.ref, 'Climb');
+        await clickInView(player, time, rope.ref, 'Climb');
         await time.advance(10);
         expect(at()).toEqual({ x: 2985, y: 3316 });
         expect((await player.look(4)).entities.some(entity => entity.type === 'object' && entity.name === 'Well')).toBe(true);
