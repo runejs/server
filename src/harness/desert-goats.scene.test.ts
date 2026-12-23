@@ -7,11 +7,14 @@ import type { Lockstep } from './time';
 
 /**
  * The desert's goats, that came on 18 October 2006: the herd north-west of Nardah as the world spawns it, and one killed there with
- * the client's own Attack, which leaves its bones and the horn a combat potion is made of (herblore.scene.test.ts has the potion).
+ * the client's own Attack: it strikes and flinches as OSRS's recordings 101 and 1757 have it, and leaves its bones and the horn a
+ * combat potion is made of (herblore.scene.test.ts has the potion).
  */
 describe('the goats of the Kharidian Desert', () => {
     // Waterskin (4)
     const WATERSKIN = 1823;
+    const ATTACK = 4936;
+    const FLINCH = 3841;
     const BY_THE_HERD = { x: 3396, y: 2930 };
     let scene: Scene;
     let player: PlayerChannel;
@@ -25,7 +28,7 @@ describe('the goats of the Kharidian Desert', () => {
         // Water for the desert's heat
         scene.placePlayer({
             at: BY_THE_HERD,
-            skills: { hitpoints: 99, attack: 99, strength: 99, defence: 99 },
+            skills: { hitpoints: 99, attack: 99, defence: 99 },
             inventory: [WATERSKIN, WATERSKIN],
         });
         ({ player, time } = await scene.begin());
@@ -43,15 +46,24 @@ describe('the goats of the Kharidian Desert', () => {
         expect(goats.every(goat => goat.options?.includes('Attack'))).toBe(true);
     });
 
-    it('leave bones and a desert goat horn', async () => {
+    it('strike and flinch in their own way, and leave bones and a desert goat horn', async () => {
         const goat = scene.world.npcList.find(
-            npc => npc?.key === 'rs:goat' && npc.position.withinInteractionDistance(self().position, 14),
+            npc => npc?.key === 'rs:goat:4933' && npc.position.withinInteractionDistance(self().position, 14),
         )!;
-        setHitpoints(goat, 1);
         const view = (await player.look(14)).entities.find(
             entity => entity.type === 'npc' && entity.at.x === goat.position.x && entity.at.y === goat.position.y,
         )!;
         await player.click(view.ref, 'Attack');
+        const played = new Set<unknown>();
+        for (let tick = 0; tick < 30 && played.size < 2; tick++) {
+            for (const seen of (await time.advance(1)).observations) {
+                if (seen.type === 'npc.animation' && seen.index === goat.worldIndex) {
+                    played.add(seen.animation);
+                }
+            }
+        }
+        expect([...played].sort()).toEqual([FLINCH, ATTACK]);
+        setHitpoints(goat, 1);
         const lying = () =>
             goat.instance
                 .getTileModifications(new Position(goat.position.x, goat.position.y, 0))

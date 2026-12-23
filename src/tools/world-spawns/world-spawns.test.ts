@@ -162,7 +162,7 @@ describe("the desert's goats of 18 October 2006", () => {
         for (const { id, source } of goats) {
             herds.set(source, [...(herds.get(source) ?? []), id]);
         }
-        expect([...herds.values()].map(ids => [ids.length, ids.filter(id => id === 4932).length])).toEqual([
+        expect([...herds.values()].map(ids => [ids.length, ids.filter(id => id === 4932 || id === 4935).length])).toEqual([
             [7, 1],
             [5, 1],
             [5, 1],

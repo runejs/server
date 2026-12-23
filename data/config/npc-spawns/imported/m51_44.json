@@ -140,7 +140,7 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:billy_goat",
+        "npc": "rs:billy_goat:4935",
         "spawn_x": 3324,
         "spawn_y": 2841,
         "movement_radius": 5,
@@ -154,28 +154,28 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:goat",
+        "npc": "rs:goat:4934",
         "spawn_x": 3325,
         "spawn_y": 2843,
         "movement_radius": 5,
         "face": "SOUTH"
     },
     {
-        "npc": "rs:goat:4931",
+        "npc": "rs:goat:4934",
         "spawn_x": 3325,
         "spawn_y": 2845,
         "movement_radius": 5,
         "face": "SOUTH"
     },
     {
-        "npc": "rs:goat",
+        "npc": "rs:goat:4933",
         "spawn_x": 3326,
         "spawn_y": 2847,
         "movement_radius": 5,
         "face": "SOUTH"
     },
     {
-        "npc": "rs:goat:4931",
+        "npc": "rs:goat:4933",
         "spawn_x": 3327,
         "spawn_y": 2844,
         "movement_radius": 5,

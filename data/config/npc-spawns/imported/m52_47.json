@@ -1,13 +1,13 @@
 [
     {
-        "npc": "rs:goat:4931",
+        "npc": "rs:goat",
         "spawn_x": 3335,
         "spawn_y": 3019,
         "movement_radius": 5,
         "face": "SOUTH"
     },
     {
-        "npc": "rs:goat",
+        "npc": "rs:goat:4933",
         "spawn_x": 3337,
         "spawn_y": 3020,
         "movement_radius": 5,
@@ -21,7 +21,7 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:goat",
+        "npc": "rs:goat:4931",
         "spawn_x": 3364,
         "spawn_y": 3033,
         "movement_radius": 5,
@@ -42,7 +42,7 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:goat",
+        "npc": "rs:goat:4931",
         "spawn_x": 3366,
         "spawn_y": 3034,
         "movement_radius": 5,
