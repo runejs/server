@@ -7,7 +7,7 @@ import { takeItems } from '@plugins/travel/fare';
 import { CRANDOR_MAP, MELZARS_MAP_PART, MINE_MAP_PART, WORMBRAINS_MAP_PART, carried, carries, giveOrDrop } from './stages';
 
 /**
- * The three pieces of the map to Crandor and the map they make: 2004scape's crandor_map.rs2. Each piece says where
+ * The three pieces of the map to Crandor and the map they make: Lost City 377's crandor_map.rs2. Each piece says where
  * it came from; any one used on another joins all three, if all three are carried.
  */
 
@@ -21,7 +21,7 @@ export const STUDY: Record<string, string> = {
         "This is a piece of map that you found in Melzar's Maze. You will need to join it to the other two map pieces before you can see the route to Crandor.",
     [MINE_MAP_PART]:
         'This is a piece of map that you found in the chest in the Dwarven Mine. You will need to join it to the other two map pieces before you can see the route to Crandor.',
-    // 2004scape's own guess: no source has the line
+    // UNVERIFIED (CQ-50): Lost City's "complete guess". A film of the whole map read would settle it.
     [CRANDOR_MAP]: 'This is a map that shows the route through the reefs to Crandor. You will need a ship to follow this route.',
 };
 

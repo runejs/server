@@ -27,7 +27,7 @@ import {
 } from './stages';
 
 /**
- * The Lady Lumbridge at Port Sarim: 2004scape's lady_lumbridge.rs2. Her gangplank is the owner's only; her hold has
+ * The Lady Lumbridge at Port Sarim: Lost City 377's lady_lumbridge.rs2. Her gangplank is the owner's only; her hold has
  * three forms on three levels of the map, under the deck at 47,150: with the hole in her side (level 1), patched (level
  * 2), and with Ned aboard ready to sail (level 3), and the ladder down takes the player to the one that fits. Three
  * planks, each with 30 steel nails and a hammer, patch the hole.
@@ -121,6 +121,8 @@ export const repairHole: objectInteractionActionHandler = ({ player }) => {
     dialogue([player], [text => `You'll need to use wooden planks on this hole to patch it up.`]);
 };
 
+// UNVERIFIED (CQ-51): that a plank goes in without an animation or a sound, and that the climbs in the ship look the same up and
+// down: Lost City has none. The three boxes are on film. A film watched closely would settle it.
 /** A plank on the hole: 30 steel nails and a hammer to fix it, three to close it. */
 export const plankOnHole: itemOnObjectActionHandler = async ({ player }) => {
     const say = (line: string) => dialogue([player], [text => line]);

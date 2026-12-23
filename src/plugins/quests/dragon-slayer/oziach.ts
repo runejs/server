@@ -8,7 +8,7 @@ import { Mood } from '@plugins/quests/mesanim';
 import { MAZE_KEY, Oracle, Stage, carries, giveOrDrop, setStage, stageOf, stateOf, updateState } from './stages';
 
 /**
- * Oziach, in his hut by the cliffs west of Edgeville: 2004scape's oziach.rs2. Sent by the Guildmaster, the player
+ * Oziach, in his hut by the cliffs west of Edgeville: Lost City 377's oziach.rs2. Sent by the Guildmaster, the player
  * hears that his rune plate mail is for heroes, who prove themselves by killing Elvarg; he tells where the three
  * pieces of the map to Crandor are (with the maze key for the first) and where the anti-dragon shield is. Once the
  * dragon is dead he sells his rune platebodies. His treasure-trail puzzle is members' content and left out.
@@ -17,6 +17,8 @@ import { MAZE_KEY, Oracle, Stage, carries, giveOrDrop, setStage, stageOf, stateO
 /** His shop (data/config/shops), opened once the dragon is dead. */
 const RUNE_PLATE_SHOP = 'rs:shop/runeplateshop';
 
+// UNVERIFIED (CQ-48): his words, Classic's and OSRS's put together by Lost City, whose author left the harsher ones of OSRS out as
+// later. Six of the choices are in nomadgaming.com's guide of November 2005. A film of 2005 to early 2007 would settle them.
 type Label =
     | 'notFriend'
     | 'niceDay'

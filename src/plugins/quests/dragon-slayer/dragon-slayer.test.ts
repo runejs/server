@@ -1,11 +1,11 @@
 import type { ItemDetails } from '@engine/config/item-config';
 import type { Player } from '@engine/world/actor/player/player';
+import { ANSWERS } from '@plugins/npcs/barbarian-village/oracle-wisdom';
 import { REFUSAL, heroesArmourRule } from './armour';
 import { DOOR_ITEMS } from './dwarven-mine';
 import { COMPLETE_JOURNAL, type JournalView, notStartedJournal, underWayJournal } from './journal';
 import { HoldLevel, holdLevelFor, ownsTheShip } from './lady-lumbridge';
 import { KEY_DROPS } from './melzars-maze';
-import { SAYINGS } from './oracle';
 import { DRAGON_COMPLETE, type DragonState, Oracle, Stage, gettingMapParts, toldEverything, varpOf } from './stages';
 
 /** The journal's text without its colours. */
@@ -142,7 +142,7 @@ describe('Dragon Slayer', () => {
     });
 
     it('has the Oracle say one of thirty things', () => {
-        expect(SAYINGS).toHaveLength(30);
+        expect(ANSWERS).toHaveLength(30);
     });
 
     describe('the armour of heroes', () => {

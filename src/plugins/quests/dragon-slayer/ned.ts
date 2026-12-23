@@ -28,7 +28,7 @@ import {
 
 /**
  * Ned, the old sailor of Draynor Village (918), who will captain the Lady Lumbridge, and Ned aboard her (743), who
- * sails her onto Crandor's rocks: 2004scape's ned.rs2 and dragonslayer_ned.rs2.
+ * sails her onto Crandor's rocks: Lost City 377's ned.rs2 and dragonslayer_ned.rs2.
  *
  * Draynor's Ned is Prince Ali Rescue's (prince-ali-rescue/ned.ts). This hook answers ahead of it while Dragon Slayer
  * has something to say through him: hired, he talks of nothing but the voyage; back from Crandor, he asks after more
@@ -52,6 +52,9 @@ export const CRANDOR_LANDING = new Position(2851, 3235, 0);
 /** How near the wreck's Ned has to be to speak after the crash. */
 const NED_ON_THE_WRECK = 10;
 
+// UNVERIFIED (CQ-49): what he says before he is hired and while there is no ship to sail, Classic's and OSRS's by Lost City, one
+// line guessed; and once back from Crandor (the whale), OSRS's. That he sails again is in nomadgaming.com's guide of November 2005.
+// His two questions once hired, and all he says aboard and on the wreck but the menu there, are on film.
 type Label = 'beforeHired' | 'wheresYourShip' | 'hired' | 'backFromCrandor' | 'giveMap' | 'greeting';
 
 /** Prince Ali Rescue's wool choice in Ned's menu: while the prince is being rescued, after Osman's word. */
@@ -217,7 +220,9 @@ export const mapOnNed: itemOnNpcActionHandler = ({ player, npc }) => {
     dialogue([player, { npc, key: 'ned' }], giveMap(player));
 };
 
-/** The voyage, as 2004scape's: the journey shown over the game while the player is put on the wreck, then the crash. */
+// UNVERIFIED (CQ-51): what is shown and for how long (the journey's map for eleven ticks), Lost City's alone; its two messages, the
+// crack and Ned's line are on film. A film watched frame by frame would settle it.
+/** The voyage: the journey shown over the game while the player is put on the wreck, then the crash. */
 const sailToCrandor = async (player: Player, ned: Npc): Promise<void> => {
     player.sendMessage('You feel the ship begin to move...');
     player.sendMessage('The ship is sailing across the ocean...');

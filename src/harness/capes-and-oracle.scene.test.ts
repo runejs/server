@@ -76,7 +76,7 @@ describe('cape merchants and the Oracle', () => {
             answers.add(said);
         }
         expect(answers.size).toBeGreaterThan(1);
-        expect(await talkTo(npcs.master)).toContain("This is the Champions' Guild.");
+        expect(await talkTo(npcs.master, ['What is this place?'])).toContain("This is the Champions' Guild.");
         expect(await talkTo(npcs.boy)).toContain('The child is too busy playing to take any notice.');
         expect(await talkTo(npcs.doris, ['Pretty good!'])).toContain("That's good to hear.");
     });

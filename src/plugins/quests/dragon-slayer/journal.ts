@@ -23,6 +23,8 @@ import {
  * journal's own wrapping, so each of its paragraphs is one line here.
  */
 
+// UNVERIFIED (CQ-50): all of it, for that reason. A film of its pages would settle them.
+
 /** What the journal looks at besides the stage: the quest's state, the player's quest points and what they hold. */
 export interface JournalView {
     state: DragonState;

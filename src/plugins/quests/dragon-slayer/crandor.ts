@@ -9,7 +9,7 @@ import type { LandscapeObject } from '@runejs/filestore';
 import { DRAGON_COMPLETE, QUEST_ID, Stage, dragonquest, stateOf, updateState } from './stages';
 
 /**
- * Crandor: 2004scape's crandor.rs2 and elvarg.rs2. The rock opening and the climbing rope between the island and its
+ * Crandor: Lost City 377's crandor.rs2 and elvarg.rs2. The rock opening and the climbing rope between the island and its
  * dungeon; Elvarg's gates, which open into her lair only for a player who came to kill her; the secret wall into
  * Karamja's dungeon, found from the Crandor side (or open to anyone who has slain her); and her death, which ends the
  * quest for whoever killed her. Her fire is the combat plugin's (combat/core/dragonfire.ts, her `elvarg` rules).
@@ -110,8 +110,9 @@ export const openLeftGate: objectInteractionActionHandler = ({ player, object })
 const inLair = (position: Position): boolean =>
     position.level === 0 && position.x >= LAIR.x1 && position.x <= LAIR.x2 && position.y >= LAIR.y1 && position.y <= LAIR.y2;
 
+// UNVERIFIED (CQ-51): the tick on which it all happens. That the player is put outside the gate is on film (July 2006).
 /**
- * 2004scape's dragon_complete: out of her lair, the ship's hire and repairs forgotten, and the quest done (its
+ * Lost City's dragon_complete: out of her lair, the ship's hire and repairs forgotten, and the quest done (its
  * rewards are the quest's own, given as it completes).
  */
 export const slayElvarg = (player: Player): void => {

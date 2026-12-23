@@ -21,11 +21,13 @@ import {
 } from './stages';
 
 /**
- * Wormbrain, the goblin thief in Port Sarim's jail: 2004scape's wormbrain.rs2 and its npc_combat check. He sells the
+ * Wormbrain, the goblin thief in Port Sarim's jail: Lost City 377's wormbrain.rs2 and its npc_combat check. He sells the
  * piece of the map he stole for 10,000 coins, or drops it when killed; he cannot be attacked by a player who has no
  * reason to (not looking for the pieces, not told of the goblin by Oziach, or holding his piece already).
  */
 
+// UNVERIFIED (CQ-49): his talk, OSRS's with other faces by Lost City. The 10,000 coins are in every guide of 2005 and 2006. A film
+// of the talk would settle it.
 type Label = 'inFor' | 'zoo' | 'map' | 'forgetIt' | 'kill' | 'pay' | 'acceptPay' | 'story' | 'start';
 
 /** The menu that offers his piece: looking for the pieces, told of the goblin, and without his piece. */

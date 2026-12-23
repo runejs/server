@@ -4,7 +4,7 @@ import { Mood } from '@plugins/quests/mesanim';
 import { ANTI_DRAGON_SHIELD, carries, giveOrDrop, stageOf, stateOf, wears } from './stages';
 
 /**
- * Duke Horacio's anti-dragon shield: 2004scape's duke_horacio.rs2 offers "I seek a shield that will protect me from
+ * Duke Horacio's anti-dragon shield: Lost City 377's duke_horacio.rs2 offers "I seek a shield that will protect me from
  * the dragon's breath." first in his menu to a player Oziach sent to him (or who has slain the dragon) and who has
  * none carried or worn, and hands one over.
  *
@@ -17,6 +17,8 @@ export const offersShield = (player: Player): boolean =>
     !carries(player, ANTI_DRAGON_SHIELD) &&
     !wears(player, ANTI_DRAGON_SHIELD);
 
+// UNVERIFIED (CQ-49): his words and the player's, Classic's by Lost City (nomadgaming.com, November 2005, has the choice as
+// "... that will protect me from dragon breath."). A film would settle them.
 export const shieldBranch = (player: Player): [string, DialogueTree] => [
     `I seek a shield that will protect me from the dragon's breath.`,
     [

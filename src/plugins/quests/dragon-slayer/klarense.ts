@@ -8,11 +8,13 @@ import { coinsHeld, payCoins } from '@plugins/travel/fare';
 import { PLANKS_NEEDED, SHIP_PRICE, Stage, setStage, stageOf, stateOf } from './stages';
 
 /**
- * Klarense, who owns the Lady Lumbridge at Port Sarim's docks (2004scape's klarense.rs2), and Cabin Boy Jenkins
+ * Klarense, who owns the Lady Lumbridge at Port Sarim's docks (Lost City 377's klarense.rs2, whose menu is read off a video of January 2007), and Cabin Boy Jenkins
  * aboard her (cabin_boy_jenkins.rs2). Klarense sells her to a player on Oziach's errand for 2,000 coins; she needs her
  * hold patched before she will sail (lady-lumbridge.ts).
  */
 
+// UNVERIFIED (CQ-49): Jenkins' talk, for which Lost City names no source; Klarense's once the hole is mended, once the ship has
+// been to Crandor and after the quest, which are OSRS's ("no idea if this is supposed to exist"). A film would settle them.
 type Label = 'start' | 'whenSeaworthy' | 'crandorWhenReady' | 'buy' | 'nevermind' | 'crandorForMe' | 'fixing' | 'noShip' | 'boardShip';
 
 const NOT_SEAWORTHY = `You're interested in a trip on the Lady Lumbridge are you? I admit she looks fine, but she isn't seaworthy right now.`;
