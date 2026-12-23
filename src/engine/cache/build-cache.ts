@@ -178,7 +178,8 @@ export const encodeItemGroup = (items: { [key: string]: ItemDetails }): { files:
         byId.set(item.gameId, item);
     }
     const files: Buffer[] = [];
-    for (let id = 0; id < groupEnd(byId.keys(), NATIVE_ITEM_COUNT); id++) {
+    const end = groupEnd(byId.keys(), NATIVE_ITEM_COUNT);
+    for (let id = 0; id < end; id++) {
         files.push(encodeItemFile(byId.get(id)?.definition ?? new ItemConfig()));
     }
     return { files, hash: createHash('sha1').update(encodeGroupFiles(files)).digest('hex') };
@@ -210,7 +211,8 @@ export const hashSongs = (songs: BuiltSong[] = []): string | undefined => {
 /** One file per NPC id up to the highest the NPC registry has handed out; an id no NPC holds is an empty definition. */
 export const encodeNpcGroup = (definitions: Map<number, NpcDefinition>): { files: Buffer[]; hash: string } => {
     const files: Buffer[] = [];
-    for (let id = 0; id < groupEnd(definitions.keys(), NATIVE_NPC_COUNT); id++) {
+    const end = groupEnd(definitions.keys(), NATIVE_NPC_COUNT);
+    for (let id = 0; id < end; id++) {
         files.push(encodeNpcFile(definitions.get(id) ?? Object.assign(new NpcDefinition(), { gameId: id })));
     }
     return { files, hash: createHash('sha1').update(encodeGroupFiles(files)).digest('hex') };
@@ -225,7 +227,8 @@ export const encodeObjectGroup = (
     nativeFiles: Map<number, Buffer>,
 ): { files: Buffer[]; hash: string } => {
     const files: Buffer[] = [];
-    for (let id = 0; id < groupEnd(definitions.keys(), nativeFiles.size); id++) {
+    const end = groupEnd(definitions.keys(), nativeFiles.size);
+    for (let id = 0; id < end; id++) {
         const defined = definitions.get(id);
         files.push(
             defined
