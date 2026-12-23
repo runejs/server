@@ -97,7 +97,7 @@ export const writePlacedSave = (saveDir: string, username: string, placement: Pl
         equipment: worn,
         skills: skills.values,
         settings: { ...defaultSettings(), ...settingOverrides },
-        savedMetadata: { tutorialProgress: 0, tutorialComplete: true },
+        savedMetadata: {},
         runEnergy: runEnergy === undefined ? undefined : runEnergy * 100,
         questList: Object.entries(quests ?? {}).map(([questId, progress]) => ({
             questId,

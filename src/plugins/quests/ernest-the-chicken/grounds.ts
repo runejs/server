@@ -11,8 +11,8 @@ import { CLOSET_KEY, FISH_FOOD, POISON, POISONED_FISH_FOOD, PRESSURE_GAUGE, QUES
 
 /**
  * The manor's grounds: the compost heap that hides the closet key, and the fountain whose piranhas guard the pressure
- * gauge. 2009scape's DraynorManorPlugin, ManorFountainDialogue and PoisonFountainListener for the lines and timings,
- * 2004scape's quest_haunted for what 2009scape leaves out, the OSRS wiki's transcript for the fish food.
+ * gauge. 2009scape's DraynorManorPlugin, ManorFountainDialogue and PoisonFountainListener for the lines, Lost City 377's
+ * quest_haunted for the timings and for what 2009scape leaves out, the OSRS wiki's transcript for the fish food.
  */
 
 const pDelay = (player: Player, n: number): Promise<void> => player.delayManager.scriptDelay(n);
@@ -23,8 +23,8 @@ const DIG_ANIMATION = 830;
 /** human_pickpocket: a hand in the fountain, or the food poured in. */
 const FOUNTAIN_ANIMATION = 881;
 const FISH_SWIM_SOUND = 'rs:sound/fish_swim';
-/** 2009scape locks the player for the dig. */
-const DIG_TICKS = 3;
+/** p_delay(2) between the digging and what comes of it (Lost City 377). */
+const DIGGING = 2;
 
 /**
  * The compost heap: dug through with a spade, carried (2009scape's Search) or used on it (2004scape's), for the
@@ -33,7 +33,7 @@ const DIG_TICKS = 3;
 const dig = async (player: Player): Promise<void> => {
     player.playAnimation(DIG_ANIMATION);
     player.sendMessage('You dig through the compost...');
-    await player.delayManager.applyDelay(DIG_TICKS);
+    await pDelay(player, DIGGING);
     if (player.inventory.has(CLOSET_KEY)) {
         player.sendMessage('... but you find nothing of interest.');
         return;
@@ -93,8 +93,8 @@ export const searchFountain: objectInteractionActionHandler = async ({ player })
 const SPRINKLE_SOUND = 'rs:sound/ernest_sprinkle';
 
 /**
- * The poisoned food poured in: the piranhas eat it and die, a line a tick (2009scape's pulse). Poured in again it says
- * the same, as in Lost City 377 (quest_haunted.rs2).
+ * The poisoned food poured in: the piranhas eat it and die, line by line as in Lost City 377 (quest_haunted.rs2), which says
+ * the same when it is poured in again.
  */
 export const poisonedFoodOnFountain: itemOnObjectActionHandler = async ({ player }) => {
     if (player.removeFirstItem(POISONED_FISH_FOOD) === -1) {
@@ -104,9 +104,9 @@ export const poisonedFoodOnFountain: itemOnObjectActionHandler = async ({ player
     player.playSound(SPRINKLE_SOUND);
     player.sendMessage('You pour the poisoned fish food into the fountain.');
     player.getQuest(QUEST_ID).metadata.fountainPoisoned = true;
-    await player.delayManager.applyDelay(2);
+    await pDelay(player, 1);
     player.sendMessage('The piranhas start eating the food...');
-    await player.delayManager.applyDelay(1);
+    await pDelay(player, 2);
     player.sendMessage('... then die and float to the surface.');
 };
 
@@ -126,8 +126,8 @@ export const fishFoodOnFountain: itemOnObjectActionHandler = async ({ player }) 
     player.playAnimation(FOUNTAIN_ANIMATION);
     player.playSound(SPRINKLE_SOUND);
     player.sendMessage('You pour the fish food into the fountain.');
-    await player.delayManager.applyDelay(2);
+    await pDelay(player, 1);
     player.sendMessage('The piranhas start eating the food...');
-    await player.delayManager.applyDelay(1);
+    await pDelay(player, 2);
     player.sendMessage('Now they seem hungrier than ever!');
 };

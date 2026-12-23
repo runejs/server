@@ -79,6 +79,7 @@ describe('a stay in Shilo Village', () => {
     it("takes a player in on Hajedy's cart, for a twentieth of their coins", async () => {
         const said = await talkTo(npcs.hajedy, ["Yes please, I'd like to go to Shilo Village."]);
         expect(said).toContain('It will cost 50 gold coins. Is that Ok?');
+        expect(said).toContain('You hand Hajedy 50 gold coins.');
         expect(at()).toBe('2834,2951,0');
         expect(coins()).toBe(950);
     });
@@ -162,6 +163,11 @@ describe('a stay in Shilo Village', () => {
         await arrive('2875,2952,0', 10);
         await use(2216, 'Search', [], 12);
         await arrive('2880,2952,0', 10);
+        expect((await player.look(0)).chat.slice(-3).map(({ text }) => text)).toEqual([
+            'You climb up onto the cart.',
+            'You nimbly jump from one side of the cart...',
+            '...to the other and climb down again.',
+        ]);
         await use(2216, 'Search', ['Yes, I am very nimble and agile!'], 30);
         await arrive('2876,2952,0', 10);
         await use(2259, 'Open', [], 12);

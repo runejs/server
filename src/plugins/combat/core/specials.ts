@@ -1,7 +1,9 @@
 import type { ItemDetails } from '@engine/config/item-config';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
+import { isNpc } from '@engine/world/actor/util';
 import { attackStyleTables, weaponStyleOf } from './attack-styles';
+import { npcSoundsOf, playFightSound } from './sounds';
 import { wieldedWeapon } from './weapons';
 
 /**
@@ -28,6 +30,40 @@ export interface SpecialAttack {
  * the energy already taken and the special disarmed.
  */
 export type SpecialAttackHandler = (attacker: Player, target: Actor) => void | Promise<void>;
+
+/** How a special looks and sounds as it is made. */
+export interface SpecialShow {
+    animation: number;
+    graphic: number;
+    // The graphic's height, 96 unless it says otherwise
+    height?: number;
+    // The graphic is on whom it strikes, not on the attacker (the abyssal whip's)
+    onTarget?: boolean;
+    sound: number;
+    // What a player it strikes hears, when it is not the same
+    targetHears?: number;
+}
+
+const GRAPHIC_HEIGHT = 96;
+
+/**
+ * Shows a special: its animation and graphic, its sound to the attacker and to a player it strikes, and to the attacker the cry of
+ * an NPC, at once as with a plain blow. Recorded in OSRS: 63 of 63 of the dragon dagger's, 42 of 42 of the battleaxe's and 20 of 20
+ * of the halberd's have theirs, in the tick of the animation; the others' are Lost City 377's (specwep.rs2, specs/).
+ */
+export const showSpecial = (attacker: Player, target: Actor | null, show: SpecialShow): void => {
+    attacker.playAnimation(show.animation);
+    const wearer = show.onTarget && target ? target : attacker;
+    wearer.playGraphics({ id: show.graphic, delay: 0, height: show.height ?? GRAPHIC_HEIGHT });
+    playFightSound([attacker], show.sound);
+    if (!target) {
+        return;
+    }
+    playFightSound([target], show.targetHears ?? show.sound);
+    if (isNpc(target)) {
+        playFightSound([attacker], npcSoundsOf(target).defend);
+    }
+};
 
 const handlers = new Map<string, SpecialAttackHandler>();
 

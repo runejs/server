@@ -1,8 +1,5 @@
-import { PASS } from '@engine/action/hook/action-hook';
-import type { NpcInteractionAction } from '@engine/action/pipe/npc-interaction.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { ACROSS_THE_BOOTH } from '@plugins/objects/bank/bank.plugin';
-import { serverConfig } from '@server/game/game-server';
 import { bankerTutor } from './banker-tutor';
 import { cookingTutor } from './cooking-tutor';
 import { craftingTutor } from './crafting-tutor';
@@ -32,17 +29,10 @@ const talkTo = (npc: string, script: (talk: Talk) => Promise<void>) =>
 const claimFrom = (npc: string, script: (talk: Talk) => Promise<void>) =>
     ({ type: 'npc_interaction', npcs: npc, options: 'claim', walkTo: true, handler: conversation(script) }) as const;
 
-const harlan = conversation(meleeTutor);
-
 export default {
     pluginId: 'rs:skill_tutors',
     hooks: [
-        {
-            // On our own tutorial he is a step of it, and passes to it: tutorial.plugin's hook stands right behind this one
-            ...talkTo('rs:melee_combat_tutor', meleeTutor),
-            handler: (details: NpcInteractionAction) =>
-                serverConfig.tutorialEnabled && !details.player.savedMetadata.tutorialComplete ? PASS : harlan(details),
-        },
+        talkTo('rs:melee_combat_tutor', meleeTutor),
         talkTo('rs:ranged_combat_tutor', rangedTutor),
         claimFrom('rs:ranged_combat_tutor', claimFromRangedTutor),
         talkTo('rs:magic_combat_tutor', magicTutor),

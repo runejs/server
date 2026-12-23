@@ -40,8 +40,9 @@ const PLACE_SKULL_SOUND = 'rs:sound/rg_place_skull';
 const COFFIN_WITH_HEAD = 2129;
 /**
  * The skeleton that rises from the altar's corner: it gets up where the 435 cache seats it (loc 15060, a 1x1 at
- * 3120,9569). It goes once its player is more than 16 tiles away (2009scape's RestlessGhostNPC).
+ * 3120,9569). It goes once its player is more than 16 tiles away.
  */
+// UNVERIFIED (CQ-40): the 16, 2009scape's alone (RestlessGhostNPC). A video of someone running from it would settle it.
 const SKELETON = 'rs:skeleton:459';
 const SKELETON_AT = new Position(3120, 9569, 0);
 const SKELETON_LEASH = 16;

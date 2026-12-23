@@ -9,8 +9,8 @@ import type { NpcInteractionActionHook } from '@engine/action/pipe/npc-interacti
 const PLUGINS = join(__dirname, '..', '..');
 /** Below a classic quest's lines for one who has not begun it (-10, `classicTalkHooks`) and a dynamic quest's (0). */
 const BEHIND_QUESTS = -20;
-/** Our own tutorial's hook stands behind this tutor's, which passes while the tutorial is on. */
-const PASSES_TO_THE_TUTORIAL = 'rs:melee_combat_tutor';
+/** Tutorial Island's banker has words of his own for those in the tutorial, and passes everyone else to the bank's. */
+const PASSES_TO_THE_BANK = 'rs:banker:953';
 /** The hooks that answer every option of theirs, whose NPCs are never talked to: fishing spots. */
 const NEVER_TALKED_TO = ['rs:fishing'];
 /** The hooks that say nothing and hand something back, whoever answers: an arena's keeper. */
@@ -71,7 +71,7 @@ describe('ordinary talk', () => {
                 talkers.set(npc, (talkers.get(npc) ?? new Set()).add(who.split(':')[0]));
             }
         }
-        const twice = [...talkers].filter(([npc, files]) => files.size > 1 && npc !== PASSES_TO_THE_TUTORIAL);
+        const twice = [...talkers].filter(([npc, files]) => files.size > 1 && npc !== PASSES_TO_THE_BANK);
         expect(twice.map(([npc, files]) => `${npc}: ${[...files].join(', ')}`)).toEqual([]);
     });
 });

@@ -162,10 +162,13 @@ const open: objectInteractionActionHandler = async ({ player, position }) => {
 /**
  * Pay-toll(10gp), the 435's fourth option on the gate (OSRS's; 2004Scape has only Open): no talk, the toll paid and
  * the player through as if they had clicked Open and said yes. A friend of Al-Kharid goes through free. No recording
- * has this option; its paying message is on film (NS-1), and the short of coins line is 2004Scape's.
+ * has this option; what it says to one who pays (NS-1) and to a friend is on film, and the short of coins line is 2004Scape's.
  */
 const payToll: objectInteractionActionHandler = async ({ player, position }) => {
-    if (!isFriendOfAlKharid(player)) {
+    if (isFriendOfAlKharid(player)) {
+        // On film, the option clicked and no talk: video AeMRG94A5KY, 12 December 2006, at 3:25
+        player.sendMessage('The guards let you through for free.');
+    } else {
         if (coinsHeld(player) < TOLL) {
             await dialogue([player], [player => [QUIZ, "Oh dear, I don't actually seem to have enough money."]]);
             return;

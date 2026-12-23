@@ -1,5 +1,6 @@
 import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
+import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { talkThrough } from './talk';
@@ -55,6 +56,25 @@ describe('with a full pack', () => {
 
     afterAll(async () => {
         await scene.destroy();
+    });
+
+    it('refuses to take an item or to take one off, each in its own words', async () => {
+        fillPack(self(), {});
+        const { x, y, level } = self().position;
+        self().instance.spawnWorldItem(gameId('rs:bones'), new Position(x, y - 1, level), { owner: self(), expires: 50 });
+        self().equipment.set(3, { itemId: gameId('rs:bronze_dagger'), amount: 1 });
+        await time.advance(2);
+        const bones = (await player.look(3)).groundItems.find(({ id }) => id === gameId('rs:bones'))!;
+        await clickInView(player, time, bones.ref, 'Take');
+        await time.advance(4);
+        self().unequipItem('main_hand');
+        await time.advance(1);
+        expect((await player.look(0)).chat.slice(-2).map(({ text }) => text)).toEqual([
+            "You don't have enough inventory space to hold that item.",
+            "You don't have enough free inventory space to do that.",
+        ]);
+        expect([count('rs:bones'), count('rs:bronze_dagger')]).toEqual([0, 0]);
+        self().equipment.clear();
     });
 
     it('drops the coins of High Level Alchemy cast on one of a stack', async () => {

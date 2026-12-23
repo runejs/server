@@ -142,7 +142,7 @@ describe('thieving', () => {
             let steppedAt = 0;
             const steps = self().walkingQueue.movementEvent$.subscribe(() => (steppedAt ||= scene.world.currentTick));
             for (let tick = 0; tick < 12 && !steppedAt; tick++) {
-                await player.clickTile(from.x, from.y - 2);
+                await player.walkTo(from.x, from.y - 2);
                 await time.advance(1);
             }
             steps.unsubscribe();
@@ -234,8 +234,8 @@ describe('thieving', () => {
             let steppedAt = 0;
             const steps = self().walkingQueue.movementEvent$.subscribe(() => (steppedAt ||= scene.world.currentTick));
             for (let tick = 0; tick < 12 && !steppedAt; tick++) {
-                await player.clickTile(from.x, from.y - 2);
-                await player.clickTile(from.x, from.y - 2);
+                await player.walkTo(from.x, from.y - 2);
+                await player.walkTo(from.x, from.y - 2);
                 await time.advance(1);
             }
             steps.unsubscribe();

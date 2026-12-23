@@ -9,6 +9,7 @@ import { npcDetailsOf } from '../core/npc-details';
 import { THROWN, fireProjectile, flightTicks, playerShotTicks } from '../core/projectiles';
 import { distanceToFootprint } from '../core/reach';
 import { playerRangedRoll, resolveSwing } from '../core/rolls';
+import { playFightSound } from '../core/sounds';
 import { registerSpecialAttack, setSpecialEnergy, specialEnergyOf } from '../core/specials';
 import { shoot } from '../core/strategies/ranged';
 
@@ -20,6 +21,8 @@ import { shoot } from '../core/strategies/ranged';
 const ANIMATION = 1068;
 const LAUNCH_GRAPHIC = 257;
 const TRAVEL_GRAPHIC = 258;
+/** Heard for the throw and for each bounce, all in its tick (OSRS recording 1863: 11 for 11). */
+const SOUND = 2528;
 const BOUNCE_COST = 100;
 const BOUNCE_REACH = 3;
 const MAX_BOUNCES = 5;
@@ -33,7 +36,8 @@ const nextInChain = (attacker: Player, from: Actor, struck: Set<Actor>): Actor |
         .find(npc => !struck.has(npc) && !isDying(npc) && npcDetailsOf(npc)?.combat !== undefined);
 
 const chainHit = async (attacker: Player, target: Actor): Promise<void> => {
-    const left = await shoot(attacker, target, { animation: ANIMATION, launchGraphic: LAUNCH_GRAPHIC, travelGraphic: TRAVEL_GRAPHIC });
+    const show = { animation: ANIMATION, launchGraphic: LAUNCH_GRAPHIC, travelGraphic: TRAVEL_GRAPHIC, sound: SOUND };
+    const left = await shoot(attacker, target, show);
     if (left === null || !inMultiwayArea(target.position)) {
         return;
     }
@@ -49,6 +53,7 @@ const chainHit = async (attacker: Player, target: Actor): Promise<void> => {
         setSpecialEnergy(attacker, specialEnergyOf(attacker) - BOUNCE_COST);
         const distance = distanceToFootprint(from, next);
         delay += flightTicks(fireProjectile(from, next, TRAVEL_GRAPHIC, distance, THROWN));
+        playFightSound([attacker, next], SOUND);
         queueHit(next, await resolveSwing(attacker, next, playerRangedRoll(attacker), 'ranged', delay));
         struck.add(next);
         from = next;

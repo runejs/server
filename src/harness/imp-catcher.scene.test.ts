@@ -64,8 +64,8 @@ describe('Imp Catcher', () => {
 
     it('lists the beads in the journal, the one carried struck through', async () => {
         const journal = await readJournal(player, time, 'Imp Catcher');
-        expect(journal.text).toContain('1 Black Bead');
-        expect(journal.text).toContain('1 Yellow Bead');
+        expect(journal.text).toContain('1 Black Bead.');
+        expect(journal.text).toContain('1 Yellow Bead.');
         expect(journal.clipped).toEqual([]);
         server().interfaceState.closeAllSlots();
         await time.advance(1);
@@ -136,10 +136,10 @@ describe('Imp Catcher', () => {
         const cast = first(sound(BEADS_SPELL));
         const amulet = first(message('The wizard hands you an amulet.'));
         expect(beadsJingle).toBeGreaterThanOrEqual(0);
-        // The film's beats: he leans over the table after three ticks, the beads are on it after eight, all at once and
-        // with nothing over them, and after eighteen the player's own view is back and the amulet given
-        expect([working, placed, beadsOnTable, cast, amulet].map(at => at - beadsJingle)).toEqual([3, 3, 8, 8, 18]);
-        expect(spell).toBe(-1);
+        // The films' beats: he leans over the table after three ticks, the beads are on it after eight, all at once, the
+        // stars rise over them for the last second and a half (their animation waits four ticks first), and after eighteen
+        // the player's own view is back and the amulet given
+        expect([working, placed, beadsOnTable, cast, spell, amulet].map(at => at - beadsJingle)).toEqual([3, 3, 8, 8, 11, 18]);
         const views = ticks.flatMap((each, tick) => (each.camera ? [tick - beadsJingle] : []));
         expect(views).toEqual(Array.from({ length: 18 }, (_, tick) => tick));
         // The beads are the player's until it is over: a player who logs out during it keeps them
