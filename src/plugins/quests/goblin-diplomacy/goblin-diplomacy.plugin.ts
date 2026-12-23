@@ -23,11 +23,11 @@ export default {
             journalHandler: GOBLIN_DIPLOMACY_JOURNAL,
             varps: goblinDiplomacyVarps,
             onComplete: {
-                // 2009scape's scroll: the goblin mail at zoom 230 (2004scape's showed the gold bar)
+                // The goblin mail, where 2004scape's scroll showed the gold bar
                 questCompleteWidget: {
                     rewardText: ['200 Crafting XP', 'A gold bar'],
                     itemId: gameId(GOBLIN_MAIL),
-                    modelZoom: 230,
+                    modelZoom: 260,
                 },
                 giveRewards: goblinDiplomacyRewards,
             },

@@ -113,7 +113,8 @@ describe('Sheep Shearer', () => {
         });
 
         it('starts the quest when the player agrees, and asks if they can shear and spin', () => {
-            expect(said).toContain('Yes, okay. I can do that.');
+            expect(said).toContain('Yes okay. I can do that.');
+            expect(said).not.toContain('Yes, okay.');
             expect(said).toContain('Good! Now one more thing, do you actually know how to shear a sheep?');
             expect(said).toContain("Well, first things first, you need a pair of shears, there's a pair in the house on the table.");
             expect(stage()).toBe(1);
@@ -235,6 +236,8 @@ describe('Sheep Shearer', () => {
 
         it('ends with the last of them and Fred paying', () => {
             expect(said).toContain("That's the last of them.");
+            // No box says so for the last
+            expect(said).not.toContain('You give Fred');
             expect(said).toContain("I guess I'd better pay you then.");
             expect(balls()).toBe(0);
         });

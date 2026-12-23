@@ -121,7 +121,8 @@ const howToShear = (player: Player): DialogueTree =>
           ];
 
 const accept = (player: Player): DialogueTree => [
-    player => [Emote.HAPPY, `Yes, okay. I can do that.`],
+    // As a video of 2007 has it by Lost City 377 (rMVyZP5Y4xQ), and 2009scape; "Yes, okay." is OSRS's
+    player => [Emote.HAPPY, `Yes okay. I can do that.`],
     execute(() => player.setQuestProgress(QUEST_ID, STARTED)),
     fred => [Emote.GENERIC, `Good! Now one more thing, do you actually know how to shear a sheep?`],
     options => [
@@ -229,9 +230,9 @@ const handIn = (player: Player, stage: number): { tree: DialogueTree; completes:
                 player.setQuestProgress(QUEST_ID, after);
             }
         }),
-        text => `You give Fred ${giving} ${giving === 1 ? 'ball' : 'balls'} of wool.`,
     ];
     if (completes) {
+        // No box for the last of them (the OSRS wiki's transcript, 2009scape)
         tree.push(
             player => [Emote.HAPPY, `That's the last of them.`],
             fred => [Emote.SAD, `I guess I'd better pay you then.`],
@@ -239,6 +240,7 @@ const handIn = (player: Player, stage: number): { tree: DialogueTree; completes:
     } else {
         const remaining = still - giving;
         tree.push(
+            text => `You give Fred ${giving} ${giving === 1 ? 'ball' : 'balls'} of wool.`,
             player => [Emote.GENERIC, `That's all I've got so far.`],
             fred => [Emote.GENERIC, `I need ${remaining} more before I can pay you.`],
             player => [Emote.GENERIC, `Ok I'll work on it.`],
@@ -397,7 +399,7 @@ export default {
                 questCompleteWidget: {
                     rewardText: ['150 Crafting XP', '60 coins'],
                     itemId: gameId('rs:shears'),
-                    modelZoom: 250,
+                    modelZoom: 260,
                 },
                 // 2004scape's sheep_complete: 60 coins and 150 Crafting experience
                 giveRewards: (player: Player): void => {

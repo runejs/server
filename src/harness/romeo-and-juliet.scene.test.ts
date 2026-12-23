@@ -163,6 +163,20 @@ describe('Romeo & Juliet', () => {
         expect(server().inventory.has(id('rs:message'))).toBe(false);
     }, 180_000);
 
+    it('has a second message waved at him, and wonders why', async () => {
+        server().giveItem(id('rs:message'));
+        await time.advance(1);
+        await player.openTab(3);
+        await time.advance(1);
+        await player.click(`item:${server().inventory.findIndex(id('rs:message'))}`, 'Use');
+        const romeo = (await player.look(8)).entities.find(each => each.type === 'npc' && each.name === 'Romeo')!;
+        const row = (await player.menuFor(romeo.ref)).menu.find(each => each.option.startsWith('Use'))!;
+        await player.click(romeo.ref, row.option);
+        expect(await talkThrough(player, time, [], 30)).toContain("Why are you waving that around at me as if it's something important?");
+        server().removeFirstItem('rs:message');
+        await time.advance(1);
+    }, 120_000);
+
     it('hears Father Lawrence’s plan', async () => {
         await goTo(BESIDE_LAWRENCE);
         // His congregation asleep in the pews, on Lost City 377's tiles

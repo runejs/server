@@ -2,7 +2,7 @@ import { gameId } from '@engine/config/item-keys';
 import { Quest } from '@engine/world/actor/player/quest';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
 import { dyeWig } from './disguise';
-import { talkToHassan, payReward } from './hassan';
+import { payReward, talkToHassan } from './hassan';
 import { keyOnPrisonDoor, openPrisonDoor } from './jail-door';
 import { beerOnJoe, talkToJailGuard, talkToJoe } from './joe';
 import { PRINCE_ALI_RESCUE_JOURNAL } from './journal';
@@ -44,8 +44,8 @@ export default {
             points: 3,
             journalHandler: PRINCE_ALI_RESCUE_JOURNAL,
             onComplete: {
-                // 2004scape's scroll shows coins at zoom 250; the reward line is 2009scape's
-                questCompleteWidget: { rewardText: ['700 coins'], itemId: gameId(COINS), modelZoom: 250 },
+                // Coins; the reward line is on film too (AYgahiNzRkw, 18 February 2007)
+                questCompleteWidget: { rewardText: ['700 coins'], itemId: gameId(COINS), modelZoom: 260 },
                 giveRewards: payReward,
             },
         }),

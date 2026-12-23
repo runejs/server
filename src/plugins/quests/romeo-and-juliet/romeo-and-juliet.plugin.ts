@@ -9,8 +9,8 @@ import { talkToFatherLawrence } from './father-lawrence';
 import { ROMEO_AND_JULIET_JOURNAL } from './journal';
 import { talkToJuliet } from './juliet';
 import { talkToDraul, talkToPhillipa } from './juliets-house';
-import { talkToRomeo } from './romeo';
-import { CADAVA_POTION, JULIETS, QUEST_ID, Stage } from './stages';
+import { messageOnRomeo, talkToRomeo } from './romeo';
+import { CADAVA_POTION, JULIETS, MESSAGE, QUEST_ID, Stage } from './stages';
 
 /**
  * The 2006 world's Juliet is 3323, shown as Juliet (637) or not at all by varbit 1838 (0 and 2 show her, 1 hides
@@ -34,7 +34,7 @@ export default {
                 questCompleteWidget: {
                     rewardText: [],
                     itemId: gameId(CADAVA_POTION),
-                    modelZoom: 250,
+                    modelZoom: 200,
                 },
             },
         }),
@@ -46,6 +46,7 @@ export default {
         ...classicTalkHooks('rs:apothecary', QUEST_ID, talkToApothecary),
         ...classicTalkHooks('rs:draul_leptoc', QUEST_ID, talkToDraul),
         ...classicTalkHooks('rs:phillipa', QUEST_ID, talkToPhillipa),
+        { type: 'item_on_npc', npcs: 'rs:romeo', itemIds: gameId(MESSAGE), walkTo: true, handler: messageOnRomeo },
         {
             type: 'item_interaction',
             widgets: widgets.inventory,

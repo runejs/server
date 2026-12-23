@@ -77,7 +77,7 @@ const lookingForErnest = (player: Player): DialogueTree => [
     oddenstein => [Mood.happy, `Ah Ernest, top notch bloke. He's helping me with my experiments.`],
     player => [Mood.quiz, `So you know where he is then?`],
     oddenstein => [Mood.happy, `He's that chicken over there.`],
-    player => [Mood.confused, `Ernest is a chicken..? Are you sure..?`],
+    player => [Mood.confused, `Ernest is a chicken...? Are you sure?`],
     oddenstein => [Mood.happy, `Oh, he isn't normally a chicken, or at least he wasn't until he helped me test my pouletmorph machine.`],
     oddenstein => [
         Mood.happy,

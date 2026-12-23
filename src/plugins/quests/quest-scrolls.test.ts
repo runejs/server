@@ -1,11 +1,12 @@
-import { type Quest, questScrollPoints, questScrollTitle } from '@engine/world/actor/player/quest';
 import { readdirSync } from 'fs';
 import { join } from 'path';
+import { type Quest, questScrollPoints, questScrollTitle } from '@engine/world/actor/player/quest';
 
 /**
  * Every free-to-play quest's scroll as salmoneus.net's screenshots of 2006-07 show it (Wayback copies of December 2006
  * to March 2007; research/captures/galleries/salmoneus_quest_complete_scrolls_2006-07.tsv): the line under
- * "Congratulations!", then the lines under "You are awarded:".
+ * "Congratulations!", then the lines under "You are awarded:"; and the size of the picture, at which the client's own
+ * drawing of it covers the screenshot's to the pixel (measured 23 December 2026).
  */
 const SCROLLS: { [questId: string]: string[] } = {
     'rs:cooks_assistant': ["You have completed the Cook's Assistant Quest!", '1 Quest Point', '300 Cooking XP'],
@@ -25,6 +26,26 @@ const SCROLLS: { [questId: string]: string[] } = {
     'rs:shield_of_arrav': ['You have completed the Shield of Arrav Quest!', '1 Quest Points', '600 coins'],
     'rs:vampire_slayer': ['You have completed the Vampire Slayer Quest!', '3 Quest Points', '4825 Attack XP'],
     'rs:witchs_potion': ["You have completed the Witch's Potion Quest!", '1 Quest Point', '325 Magic XP'],
+};
+
+const PICTURE_SIZES: { [questId: string]: number } = {
+    'rs:cooks_assistant': 260,
+    'rs:demon_slayer': 260,
+    'rs:dorics_quest': 260,
+    'rs:ernest_the_chicken': 260,
+    'rs:goblin_diplomacy': 260,
+    'rs:imp_catcher': 200,
+    'rs:black_knights_fortress': 260,
+    'rs:the_knights_sword': 200,
+    'rs:pirates_treasure': 260,
+    'rs:prince_ali_rescue': 260,
+    'rs:the_restless_ghost': 200,
+    'rs:romeo_and_juliet': 200,
+    'rs:rune_mysteries': 260,
+    'rs:sheep_shearer': 260,
+    'rs:shield_of_arrav': 260,
+    'rs:vampire_slayer': 260,
+    'rs:witchs_potion': 400,
 };
 
 const questPlugins = (dir: string): string[] =>
@@ -50,5 +71,9 @@ describe('the quest scrolls', () => {
         expect([questScrollTitle(quest), questScrollPoints(quest), ...(quest.onComplete.questCompleteWidget.rewardText ?? [])]).toEqual(
             lines,
         );
+    });
+
+    it.each(Object.entries(PICTURE_SIZES))('%s draws its picture at the screenshot’s size, %i', (questId, size) => {
+        expect(quests.find(each => each.id === questId)!.onComplete.questCompleteWidget.modelZoom).toBe(size);
     });
 });

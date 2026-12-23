@@ -21,8 +21,7 @@ export default {
             points: 3,
             journalHandler: VAMPIRE_SLAYER_JOURNAL,
             onComplete: {
-                // The stake on the scroll at 2004scape's zoom
-                questCompleteWidget: { rewardText: ['4825 Attack XP'], itemId: gameId(STAKE), modelZoom: 250 },
+                questCompleteWidget: { rewardText: ['4825 Attack XP'], itemId: gameId(STAKE), modelZoom: 260 },
                 // 2004scape's quest_vampire_complete: stat_advance(attack, 48250)
                 giveRewards: (player: Player): void => player.skills.attack.addExp(4825),
             },

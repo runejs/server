@@ -195,7 +195,7 @@ const materials = (player: Player): { tree: DialogueTree; completes: () => boole
                 }
                 handedOver = true;
             }),
-            text => `You hand the clay, copper, and iron to Doric.`,
+            item => ['rs:copper_ore', `You hand the clay, copper, and iron to Doric.`],
         ],
         completes: () => handedOver,
     };
@@ -281,7 +281,7 @@ export default {
                     title: `You have completed Doric's Quest!`,
                     rewardText: ['1300 Mining XP', '180 coins', "Use of Doric's Anvils"],
                     itemId: gameId('rs:steel_pickaxe'),
-                    modelZoom: 250,
+                    modelZoom: 260,
                 },
                 // 2004scape: 180 coins from Doric, stat_advance(mining, 13000)
                 giveRewards: (player: Player): void => {

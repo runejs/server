@@ -1,3 +1,4 @@
+import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.action';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { randomBetween } from '@engine/util/rng';
 import type { DialogueTree } from '@engine/world/actor/dialogue';
@@ -397,4 +398,19 @@ export const talkToRomeo: npcInteractionActionHandler = async ({ player, npc }) 
             player.setQuestProgress(QUEST_ID, 'complete');
         }
     }
+};
+
+/** A second message shown to Romeo, who has read the first (the OSRS wiki's transcript). */
+// UNVERIFIED (CQ-46): that he said it in 2006, his face, and that he does from when he has read it on; before that nothing
+// comes of it. A film would settle them.
+export const messageOnRomeo: itemOnNpcActionHandler = async ({ player, npc }) => {
+    const stage = stageOf(player);
+    if (stage !== 'complete' && stage < Stage.passedMessage) {
+        player.sendMessage('Nothing interesting happens.');
+        return;
+    }
+    await dialogue(
+        [player, { npc, key: 'romeo' }],
+        [romeo => [Mood.quiz, `Why are you waving that around at me as if it's something important?`]],
+    );
 };

@@ -34,7 +34,7 @@ const DOOR_KEYS = [
     'rs:object/145',
 ];
 
-/** The feather on the scroll, at 2009scape's zoom (2004scape's 250). */
+/** The feather on the scroll. */
 const FEATHER = 'rs:feather';
 
 export default {
@@ -53,7 +53,7 @@ export default {
                     title: `You have completed the Ernest The Chicken Quest!`,
                     rewardText: ['300 coins'],
                     itemId: gameId(FEATHER),
-                    modelZoom: 230,
+                    modelZoom: 260,
                 },
                 giveRewards: ernestRewards,
             },
