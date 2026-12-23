@@ -134,7 +134,10 @@ describe('slayer', () => {
     it("gives the tasks of late 2006, and none that came to a master's list later", () => {
         const given = (id: string) => slayerMaster(id)!.assigns.map(each => each.task);
         expect(given('turael')).not.toContain('icefiends');
-        expect(given('mazchna')).toEqual(expect.arrayContaining(['moss_giants', 'hill_giants', 'cockatrice']));
+        // As Jagex's own page has him (knowledge base article 2382, 12 July 2006)
+        expect(given('mazchna')).toHaveLength(30);
+        expect(given('mazchna')).toEqual(expect.arrayContaining(['icefiends', 'moss_giants']));
+        expect(given('mazchna').filter(task => ['hill_giants', 'cockatrice'].includes(task))).toEqual([]);
         expect(given('vannaka').filter(task => ['abyssal_demons', 'gargoyles', 'nechryael'].includes(task))).toEqual([]);
         expect(given('chaeldar')).toEqual(expect.arrayContaining(['cave_bugs', 'crawling_hands']));
         expect(given('duradel').filter(task => ['trolls', 'skeletal_wyverns'].includes(task))).toEqual([]);
