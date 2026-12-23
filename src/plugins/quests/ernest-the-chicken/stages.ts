@@ -38,7 +38,8 @@ export const COINS = 'rs:coins';
 export const VERONICA = 'rs:veronica';
 export const ODDENSTEIN = 'rs:professor_oddenstein';
 export const ERNEST = 'rs:ernest';
-export const CHICKEN = 'rs:chicken:288';
+/** The chicken in Oddenstein's room: the multi-NPC of varp 32. */
+export const ROOM_CHICKEN = 'rs:unnamed_3290';
 
 /** The three machine parts, in the order the journal lists them (2009scape). */
 export const PARTS = [OIL_CAN, PRESSURE_GAUGE, RUBBER_TUBE] as const;
@@ -114,6 +115,6 @@ export const ernestVarps: QuestVarps = quest => {
     }
     // The rift in his portal machine, seen and entered once Ernest is himself again (2009scape sets it with the quest)
     values.push({ varbit: RIFT_VARBIT, value: quest.complete ? 1 : 0 });
-    values.push({ varp: STAGE_VARP, value: quest.complete ? COMPLETE : Number(quest.progress) });
+    values.push({ varp: STAGE_VARP, value: quest.complete || quest.metadata.ernestRestored ? COMPLETE : Number(quest.progress) });
     return values;
 };

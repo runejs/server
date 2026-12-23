@@ -5,9 +5,9 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { turnOn } from '@plugins/combat/core/turn-on';
+import { locShownAs, showLocAs } from '@plugins/quests/personal-locs';
 import type { LandscapeObject } from '@runejs/filestore';
 import { claimCount, risenCountOf } from './count-draynor';
-import { locShownAs, showLocAs } from '@plugins/quests/personal-locs';
 import { COUNT, RISING_COUNT, underWay } from './stages';
 
 /**
@@ -27,9 +27,9 @@ const COFFIN = { objectId: SHUT_COFFIN, x: 3077, y: 9775, level: 0, type: 10, or
  * A coffin opened outside the quest just stands open, without a word, on a video uploaded 21 October 2006 (LfUTWKG5Ey4,
  * from 2:26): still so 14 seconds on, some 23 ticks, when the player leaves. Lost City's and 2004scape's 10 is too short.
  */
-// UNVERIFIED (CQ-27): the video gives only a least time; this is The Restless Ghost's coffin's. One that shows it shut
-// would settle it.
-const OPEN_TICKS = 300;
+// UNVERIFIED (CQ-27): the video gives only a least time; this is how long the coffin stands open after the Count rises from
+// it (COFFIN_SHUTS). A video that shows it shut again off the quest would settle it.
+const OPEN_TICKS = 55;
 
 const ARISE_ANIMATION = 3114;
 const STEP_OUT_ANIMATION = 3115;
@@ -39,10 +39,14 @@ const STEP_OUT_ANIMATION = 3115;
  */
 const LID_LIFTS = 1;
 const COUNT_RISES = 5;
-const COFFIN_SHUT = 9;
 const COUNT_STEPS_OUT = 10;
 const COUNT_ATTACKS = 11;
-const COFFIN_SHUTS_AGAIN = 14;
+/**
+ * The coffin is never seen shut while he rises, and stays open some 55 ticks from the lid's lifting, on videos of 10
+ * September and 28 November 2006 (tNKmQDNKR3Y, 0:10 to 0:44; 67aR5-_INcU, 1:11 to 1:43). OSRS's recording shuts it for a
+ * tick before he steps out, and for good four ticks after.
+ */
+const COFFIN_SHUTS = LID_LIFTS + 55;
 /** Where he rises: the coffin's own tile, his size-2 model lying in it; facing south it lies along the coffin (seen in the client). */
 const RISING_AT = new Position(COFFIN.x, COFFIN.y, COFFIN.level);
 /** Where he steps out to: the south side of the coffin, the recording's tile east of the player there. */
@@ -64,12 +68,10 @@ const riseFromTheCoffin = async (player: Player): Promise<void> => {
         showLocAs(player, COFFIN, null);
         risingCount = await activeWorld.spawnNpc(RISING_COUNT, RISING_AT, 'SOUTH', 0, instance, { respawn: false });
         risingCount.playAnimation(ARISE_ANIMATION);
-        await wait(COUNT_RISES, COFFIN_SHUT);
-        showLocAs(player, COFFIN, SHUT_COFFIN);
-        await wait(COFFIN_SHUT, COUNT_STEPS_OUT);
+        await wait(COUNT_RISES, COUNT_STEPS_OUT);
         risingCount.despawn();
         risingCount = null;
-        showLocAs(player, COFFIN, OPEN_COFFIN, COFFIN_SHUTS_AGAIN - COUNT_STEPS_OUT);
+        showLocAs(player, COFFIN, OPEN_COFFIN, COFFIN_SHUTS - COUNT_STEPS_OUT);
         const out = STEPS_OUT_TO.find(tile => !tile.equals(player.position)) ?? STEPS_OUT_TO[0];
         const count = await activeWorld.spawnNpc(COUNT, out, 'WEST', 0, instance, { respawn: false });
         count.playAnimation(STEP_OUT_ANIMATION);

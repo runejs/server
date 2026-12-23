@@ -2,6 +2,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import type { Position } from '@engine/world/position';
 import { depart } from '@plugins/combat/core/departure';
 import { teleportBlocked } from '@plugins/combat/core/teleblock';
+import { landByTeleport } from '@plugins/items/teleports/crossing';
 import type { LandscapeObject } from '@runejs/filestore';
 
 /**
@@ -108,7 +109,7 @@ export const pullLever = async (player: Player, lever: LandscapeObject, pull: Le
         tick = step.at;
         step.run();
     }
-    player.teleport(pull.destination);
+    landByTeleport(player, pull.destination);
     arrived();
     player.stopAnimation();
     player.sendMessage(pull.arrival);

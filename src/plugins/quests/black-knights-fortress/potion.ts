@@ -2,11 +2,11 @@ import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-obje
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { soundId } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
+import { setVarbit } from '@engine/util/varbits';
 import { type DialogueTree, dialogue } from '@engine/world/actor/dialogue';
-import { playCutscene } from '@engine/world/actor/player/cutscene/runner';
+import { playCutscenes } from '@engine/world/actor/player/cutscene/runner';
 import { Cutscene } from '@engine/world/actor/player/cutscene/schema';
 import type { Player } from '@engine/world/actor/player/player';
-import { setVarbit } from '@engine/util/varbits';
 import { Mood } from '@plugins/quests/mesanim';
 import {
     BLACK_CAT,
@@ -31,7 +31,9 @@ import {
  * and the listening; Jagex's names (gamevals) for the rework's animations, spot animations and sounds.
  */
 
-/** 2009scape's listening: the player bends to listen (dttd_bend_to_listen_at_door), and two ticks on stays bent. */
+/** The player bends to listen (dttd_bend_to_listen_at_door), and two ticks on stays bent. */
+// UNVERIFIED (CQ-39): both animations' use here and the two ticks between them are 2009scape's alone. A video or a recording of
+// someone listening at the grill would settle them.
 const BENDING_TO_LISTEN = 4195;
 const BENT_LISTENING = 4552;
 const BENDS_FOR = 2;
@@ -111,6 +113,10 @@ export const listenAtGrill: objectInteractionActionHandler = async ({ player }) 
  * 500 is 125, 50 is 12). The recording holds the song "silence" under the jingle, as here, and starts "Knightmare"
  * after the scene: that song came out on 24 July 2007 with King's Ransom and is not in the 435, so the area's own song
  * comes back.
+ *
+ * Between the throw and the scene the picture goes black, and again at the end; the minimap is black and the side tabs are
+ * gone from the throw to the end: videos of 28 February, 1 August and 23 November 2007 (6RNx7Sbut8A, 1Z7QAs_ydIY,
+ * vNPISjaWfvQ).
  */
 const THROWING = 4553;
 const CABBAGE_THROWN = 771;
@@ -136,6 +142,8 @@ export const cabbageThrow = (at: { x: number; y: number; level: number }): Cutsc
         player: { at },
         fade: false,
         steps: [
+            { at: 0, minimap: 'black' },
+            { at: 0, tabs: 'hidden' },
             { at: 0, actor: 'player', anim: THROWING, gfx: { id: CABBAGE_THROWN, height: 96 } },
             {
                 at: 0,
@@ -168,8 +176,11 @@ export const cabbageScene = (): Cutscene =>
             captain: { npc: CAPTAIN, at: { x: 3028, y: 3509 } },
             cat: { npc: BLACK_CAT, at: { x: 3027, y: 3507 } },
         },
-        fade: false,
         steps: [
+            { at: 0, minimap: 'black' },
+            { at: 0, tabs: 'hidden' },
+            // Black for a second or more before it lightens
+            { at: 0, darkness: 4 },
             { at: 0, actor: 'player', face: 'witch' },
             {
                 at: 0,
@@ -181,6 +192,7 @@ export const cabbageScene = (): Cutscene =>
             },
             { at: 0, song: SILENCE },
             { at: 0, jingle: RUINED_POTION },
+            { at: 1, fade: 'in' },
             {
                 at: 13,
                 dialogue: [{ who: 'npc', npc: WITCH, emote: Mood.neutral, text: `Where has Greldo got to with that magic cabbage!` }],
@@ -252,16 +264,15 @@ export const useOnHole: itemOnObjectActionHandler = async ({ player, item }) => 
         return;
     }
     const at = { x: player.position.x, y: player.position.y, level: player.position.level };
-    if ((await playCutscene(player, cabbageThrow(at))) !== 'finished') {
-        return;
-    }
-    const outcome = await playCutscene(player, cabbageScene(), {
-        onTick: tick => {
-            if (tick === RUINS) {
-                setVarbit(player, CAULDRON_VARBIT, CAULDRON_SABOTAGED);
-            }
-        },
-    });
+    const ruining = (tick: number): void => {
+        if (tick === RUINS) {
+            setVarbit(player, CAULDRON_VARBIT, CAULDRON_SABOTAGED);
+        }
+    };
+    const outcome = await playCutscenes(player, [
+        { cutscene: cabbageThrow(at) },
+        { cutscene: cabbageScene(), options: { onTick: ruining } },
+    ]);
     const slot = player.inventory.findIndex(gameId(CABBAGE));
     if (outcome !== 'finished' || slot === -1) {
         // Cut short: the cauldron is as the player's progress has it

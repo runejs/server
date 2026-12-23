@@ -177,7 +177,7 @@ export const openForgingInterface: itemOnObjectActionHandler = ({ player, item, 
 };
 
 /** Make, Make 5, Make 10 on an item box; the fifth column's are "Make set", "Make 5 sets", "Make 10 sets". */
-const amounts: Record<string, number> = {
+export const amounts: Record<string, number> = {
     make: 1,
     'make-set': 1,
     'make-5': 5,

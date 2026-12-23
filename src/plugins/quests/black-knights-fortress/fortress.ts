@@ -14,21 +14,12 @@ import { BLACK_KNIGHT, npcsNear } from './stages';
  * the foot of that ladder (~black_knights_aggro).
  */
 
-/**
- * The swung leaf of the fortress's sturdy doors: 2340, the 435 cache's door with their model and colours and no option
- * (2004scape's inacbkfortressdoor). 2004scape swings poordoor (1535) and desertdoor_inactive (1532), which the 435 cache
- * draws as other doors.
- */
-// UNVERIFIED (CQ-8): how the open door looks. 2004scape's two open doors are other doors in the 435.
+/** The swung leaf of the fortress's sturdy doors, as OSRS recorded the entrance's (recording 1698, t3953). */
 export const FORTRESS_DOOR_LEAF = 2340;
-/**
- * The pushed wall, swung aside: 14543, the 435 cache's fortress wall with no option. 2004scape's inactivesecretdoor2
- * (1588) is a mossy brick wall in the 435 cache, unlike the fortress's.
- */
-// UNVERIFIED (CQ-23): how the pushed wall looks: the fortress's own wall. 2004scape's 1588 is a mossy one in the 435.
-const SECRET_WALL_LEAF = 14543;
-/** The stone grinding aside: 2004scape's ~open_and_close_door2 plays coffin_open for this wall. */
-const WALL_PUSHED_SOUND = 'rs:sound/coffin_open';
+/** The pushed wall, swung aside for two ticks, and the stone scraping (recording 1698, t3959). */
+const SECRET_WALL_LEAF = 17142;
+const WALL_OPEN_TICKS = 2;
+const WALL_PUSHED_SOUND = 'rs:sound/scrape';
 /** A player not yet on the wall's tile is put on it and held there p_delay(1), two ticks, before going through. */
 const ONTO_WALL_TICKS = 2;
 /** How far from where it looks 2004scape's ~black_knights_aggro finds the knights (npc_find and npc_findall, 5). */
@@ -83,7 +74,7 @@ export const pushWall: objectInteractionActionHandler = async ({ player, object 
         destination = new Position(object.x + dx, object.y + dy, object.level);
     }
     player.teleport(destination);
-    void swingDoor(player.instance, object, SECRET_WALL_LEAF);
+    void swingDoor(player.instance, object, SECRET_WALL_LEAF, undefined, WALL_OPEN_TICKS);
 };
 
 /**

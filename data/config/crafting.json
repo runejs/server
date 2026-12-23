@@ -283,7 +283,8 @@
                 "product": "rs:hardleather_body",
                 "level": 28,
                 "xp": 35.0,
-                "name": "a hard leather body",
+                "___unverified": "UNVERIFIED (MF-73): the capital is on film on 30 June 2007 (video A0V4NJn11ow, at 0:16); Lost City 377 has 'a Hard Leather Body'. A film of 2006 would settle it.",
+                "name": "a Hard leather body",
                 "leather": "rs:hard_leather",
                 "count": 1
             },

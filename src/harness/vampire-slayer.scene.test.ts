@@ -181,7 +181,7 @@ describe('Vampire Slayer', () => {
         expect(await crossing(3077, 9772)).toBe(0);
         const hitpoints = server().skills.hitpoints.level;
         expect(await crossing(3076, 9772)).toBe(1);
-        expect(overhead.mock.calls).toEqual([[expect.stringMatching(/^(Ow!|Eeek!)$/)]]);
+        expect(overhead.mock.calls).toEqual([[expect.stringMatching(/^(Ow!|Eeek!|Oooch!|Gah!)$/)]]);
         expect(server().skills.hitpoints.level).toBe(hitpoints);
         expect(await crossing(3077, 9772)).toBe(0);
         overhead.mockRestore();
@@ -196,7 +196,11 @@ describe('Vampire Slayer', () => {
         // The step out is one frame of four client cycles, gone before the next look: it is read as it arrives
         const played: { id: number; animation: number }[] = [];
         await player.click((await objectAt('Coffin', COFFIN_AT, 'Open')).ref, 'Open');
-        for (let tick = 0; tick < 20 && !counts.some(seen => seen.id === npcId('rs:count_draynor')); tick++) {
+        let lidLifted = -1;
+        let shutAgain = -1;
+        // Until the coffin has shut behind him, long into the fight, in which the player only stands there
+        for (let tick = 0; tick < 80 && shutAgain < 0; tick++) {
+            server().skills.setHitpoints(server().skills.hitpoints.levelForExp);
             const { observations } = await time.advance(1);
             fightMessages.push(...messages(observations));
             played.push(
@@ -209,6 +213,8 @@ describe('Vampire Slayer', () => {
             const form = coffin?.id ?? null;
             if (coffinForms[coffinForms.length - 1] !== form) {
                 coffinForms.push(form);
+                lidLifted = form === 11208 ? tick : lidLifted;
+                shutAgain = form === 2614 && lidLifted >= 0 ? tick : shutAgain;
             }
             counts.push(
                 ...seen
@@ -216,8 +222,10 @@ describe('Vampire Slayer', () => {
                     .map(each => ({ id: each.id!, animation: each.animation ?? null })),
             );
         }
-        // The lid lifts, the coffin goes while he rises in it, comes back shut, and stands open as he steps out
-        expect(coffinForms).toEqual([2614, 11208, null, 2614, 2615]);
+        // The lid lifts, the coffin goes while he rises in it (his own model has one), stands open as he steps out, never
+        // shut in between, and shuts some 55 ticks after the lid lifted, as on two videos of 2006
+        expect(coffinForms).toEqual([2614, 11208, null, 2615, 2614]);
+        expect(shutAgain - lidLifted).toBe(55);
         expect(counts).toContainEqual({ id: npcId('rs:count_draynor:3154'), animation: 3114 });
         expect(counts.map(seen => seen.id)).toContain(npcId('rs:count_draynor'));
         expect(played).toContainEqual({ id: npcId('rs:count_draynor'), animation: 3115 });

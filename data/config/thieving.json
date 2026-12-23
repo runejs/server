@@ -808,7 +808,8 @@
             "rememberedTicks": 600
         },
         {
-            "___source": "XP: tip.it's guide and calculator and Salmoneus, late 2006 (research/TIPIT-2006.md). OSRS raised it from 16 to 160 on 29 May 2014. The capital of 'an Uncut sapphire' is on film: video JK0PIOx6RRY, 12 November 2006, at 1:37 (Lost City 377 and OSRS have a small u); the other three gems follow it.",
+            "___source": "XP: tip.it's guide and calculator and Salmoneus, late 2006 (research/TIPIT-2006.md). OSRS raised it from 16 to 160 on 29 May 2014.",
+            "___unverified": "UNVERIFIED (MF-75): the small u is Lost City 377's. A film of 12 November 2006 (JK0PIOx6RRY, at 1:37) has 'an Uncut sapphire', but Jagex put capitals into its lines in just those weeks, after our cache. A film from before November 2006 would settle it.",
             "object": "rs:object/2562",
             "owner": "rs:gem_merchant",
             "guards": ["rs:guard:2", "rs:knight:0", "rs:knight:1", "rs:paladin", "rs:paladin:365"],
@@ -821,28 +822,28 @@
                     "min": 1,
                     "max": 1,
                     "weight": 105,
-                    "message": "an Uncut sapphire"
+                    "message": "an uncut sapphire"
                 },
                 {
                     "item": "rs:uncut_emerald",
                     "min": 1,
                     "max": 1,
                     "weight": 17,
-                    "message": "an Uncut emerald"
+                    "message": "an uncut emerald"
                 },
                 {
                     "item": "rs:uncut_ruby",
                     "min": 1,
                     "max": 1,
                     "weight": 5,
-                    "message": "an Uncut ruby"
+                    "message": "an uncut ruby"
                 },
                 {
                     "item": "rs:uncut_diamond",
                     "min": 1,
                     "max": 1,
                     "weight": 1,
-                    "message": "an Uncut diamond"
+                    "message": "an uncut diamond"
                 }
             ],
             "lootTotal": 128,
@@ -1388,7 +1389,9 @@
         ]
     },
     "stallOwnerAlert": {
+        "___source": "The words are Lost City 377's (stealing.rs2) and the OSRS wiki's transcripts of the owners; Fortunato has a first line of his own (Transcript:Fortunato, rev 15347422).",
         "lines": ["You're the one who stole something from me!", "Guards guards!"],
+        "ownLines": { "rs:fortunato": ["You're the thief who stole from me!", "Guards guards!"] },
         "range": 5,
         "guards": ["rs:guard:2", "rs:knight:0", "rs:knight:1", "rs:paladin", "rs:hero", "rs:market_guard:2236", "rs:market_guard"]
     },

@@ -1,6 +1,7 @@
 import { findItem, findNpc } from '@engine/config/config-handler';
 import { Skill } from '@engine/world/actor/skills';
 import { Position } from '@engine/world/position';
+import { isDying } from '@plugins/combat/core/combat-state';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -358,6 +359,8 @@ describe("Pirate's Treasure", () => {
 
     it('digs by the statue in Falador park, and the gardener comes at the player', async () => {
         await goTo(BY_THE_STATUE);
+        const arrowOver = jest.spyOn(server().outgoingPackets, 'showNpcHintIcon');
+        const arrowGone = jest.spyOn(server().outgoingPackets, 'hideHintIcon');
         await itemOption('rs:spade', 'Dig');
         let gardener: { ref: string } | undefined;
         const seen: Observation[] = [];
@@ -373,6 +376,10 @@ describe("Pirate's Treasure", () => {
         expect(seen.some(observation => observation.type === 'self.hit')).toBe(true);
         const spawned = scene.world.npcList.find(npc => npc?.key === 'rs:gardener' && npc.instance === server().personalInstance);
         expect(spawned).toBeDefined();
+        // The arrow over him, on two videos of 2007, until he dies
+        expect(arrowOver.mock.calls).toEqual([[spawned]]);
+        expect(seen.filter(observation => observation.type === 'message.SetHintIcon')).toHaveLength(1);
+        expect(arrowGone).not.toHaveBeenCalled();
         await itemOption('rs:spade', 'Dig');
         expect(await messagesUntil("I can't dig up anything with him attacking me!", 6)).toContain(
             "I can't dig up anything with him attacking me!",
@@ -380,10 +387,17 @@ describe("Pirate's Treasure", () => {
         expect(stage()).toBe(3);
         // This player's own gardener: the 2006 park has ordinary gardeners of the same id walking about too
         await player.click(`npc:${spawned!.worldIndex}`, 'Attack');
+        const gone: string[] = [];
         for (let tick = 0; tick < 60 && spawned!.exists; tick++) {
             await time.advance(1);
+            if (arrowGone.mock.calls.length !== 0) {
+                gone.push(isDying(spawned!) || !spawned!.exists ? 'as he dies' : 'before');
+            }
         }
         expect(spawned!.exists).toBe(false);
+        expect(arrowGone).toHaveBeenCalledTimes(1);
+        expect(gone[0]).toBe('as he dies');
+        jest.restoreAllMocks();
         await time.advance(2);
     }, 180_000);
 
@@ -415,7 +429,9 @@ describe("Pirate's Treasure", () => {
 
     it("opens Hector's casket for the treasure, and Frank wants no share", async () => {
         await itemOption('rs:casket:7956', 'Open');
-        expect(await talkThrough(player, time, [], 10)).toContain("You open the casket, and find One-Eyed Hector's treasure.");
+        // In the chat, not in a box, on two videos of 2007
+        expect(await messagesOver(2)).toContain("You open the casket, and find One-Eyed Hector's treasure.");
+        expect(server().interfaceState.chatboxWidget).toBeFalsy();
         expect([held('rs:casket:7956'), held('rs:coins'), held('rs:gold_ring'), held('rs:emerald')]).toEqual([
             0,
             STARTING_COINS + 450,
