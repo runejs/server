@@ -377,7 +377,7 @@
             "consume_effects": {
                 "skills": {
                     "hitpoints": [
-                        5,
+                        6,
                         8
                     ]
                 }
@@ -666,8 +666,8 @@
             "consume_effects": {
                 "skills": {
                     "hitpoints": [
-                        8,
-                        12
+                        7,
+                        11
                     ]
                 }
             }
