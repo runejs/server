@@ -232,6 +232,8 @@ export class Player extends Actor {
     public quests: PlayerQuest[] = [];
     /** The stance a script has put on (a log balance's walk), sent over the weapon's; null when none. */
     public stanceOverride: number[] | null = null;
+    /** The item a script shows in the player's right hand, their weapon and shield hidden, by game id; null when none. */
+    public shownInHand: number | null = null;
     public musicTracks: Array<number> = [...SONGS_FROM_THE_START];
     public achievements: string[] = [];
     /** Their friends, ignores and private chat, which the world's `social` looks after. */
@@ -688,6 +690,10 @@ export class Player extends Actor {
     }
 
     private updateRunEnergy(): void {
+        // A player a script holds neither spends nor recovers (Lost City 377, Player.updateEnergy)
+        if (this.lock.has('cutscene')) {
+            return;
+        }
         const ran = this.runDirection !== -1;
         if (ran && this.unlimitedRun) {
             return;
@@ -1186,6 +1192,12 @@ export class Player extends Actor {
      */
     public overrideStance(stance: readonly number[] | null): void {
         this.stanceOverride = stance ? [...stance] : null;
+        this.updateFlags.appearanceUpdateRequired = true;
+    }
+
+    /** Shows an item in the player's right hand, their weapon and shield hidden, or with null what they wield again. */
+    public showInHand(itemId: number | null): void {
+        this.shownInHand = itemId;
         this.updateFlags.appearanceUpdateRequired = true;
     }
 

@@ -1,7 +1,7 @@
 import { ByteBuffer } from '@runejs/common';
 
 import { findItem, findNpc } from '@engine/config/config-handler';
-import { type EquipmentSlot, type ItemDetails, headShows } from '@engine/config/item-config';
+import { type EquipmentSlot, type ItemDetails, equipmentIndex, headShows } from '@engine/config/item-config';
 import { Packet, PacketType } from '@engine/net/packet';
 import { stringToLong } from '@engine/util/strings';
 import { activeWorld } from '@engine/world';
@@ -281,10 +281,11 @@ export const appearanceBlock = (player: Player): ByteBuffer => {
         appearanceData.put(player.savedMetadata.npcTransformation, 'SHORT');
     } else {
         for (let i = 0; i < 4; i++) {
-            const item = equipment.items[i];
+            const itemId =
+                i === equipmentIndex('main_hand') && player.shownInHand !== null ? player.shownInHand : equipment.items[i]?.itemId;
 
-            if (item) {
-                appearanceData.put(0x200 + item.itemId, 'SHORT');
+            if (itemId !== undefined) {
+                appearanceData.put(0x200 + itemId, 'SHORT');
             } else {
                 appearanceData.put(0);
             }
@@ -299,7 +300,7 @@ export const appearanceBlock = (player: Player): ByteBuffer => {
             appearanceData.put(0x100 + player.appearance.torso, 'SHORT');
         }
 
-        const offHandItem = player.getEquippedItem('off_hand');
+        const offHandItem = player.shownInHand === null ? player.getEquippedItem('off_hand') : null;
         if (offHandItem) {
             appearanceData.put(0x200 + offHandItem.itemId, 'SHORT');
         } else {
