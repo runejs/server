@@ -1,7 +1,12 @@
+import { widgets } from '@engine/config/config-handler';
 import { handleAdminRequest } from '@server/admin/admin-server';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+
+const SETTINGS_TAB = 11;
+const RUN_BUTTON = 0;
+const RUN_VARP = 173;
 
 /**
  * Run energy: running spends it, standing brings it back, and the whip's Energy Drain takes a tenth of another
@@ -127,5 +132,18 @@ describe('unlimited running', () => {
         await player.walkTo(START.x, START.y);
         await time.advance(12);
         expect(scene.truth().player.runEnergy).toBeLessThan(100);
+    });
+
+    it('says so when run is clicked with no energy left, and puts the button out', async () => {
+        const self = scene.world.findPlayer(scene.username)!;
+        self.settings.runEnabled = false;
+        self.setRunEnergy(0);
+        await player.openTab(SETTINGS_TAB);
+        await time.advance(1);
+        await player.click(`widget:${(widgets.settingsTab << 16) | RUN_BUTTON}`);
+        await time.advance(2);
+        expect((await player.look(0)).chat.map(({ text }) => text)).toContain("You don't have enough energy left to run!");
+        expect(self.settings.runEnabled).toBe(false);
+        expect((await player.varp(RUN_VARP)).value).toBe(0);
     });
 });
