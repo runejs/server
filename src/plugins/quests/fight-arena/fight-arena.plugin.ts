@@ -60,11 +60,11 @@ export default {
             points: QUEST_POINTS,
             journalHandler: FIGHT_ARENA_JOURNAL,
             onComplete: {
-                // 377's scroll: coins at zoom 250, and its reward lines
+                // As salmoneus.net's screenshot has it (the Wayback Machine's copy of 10 February 2007)
                 questCompleteWidget: {
-                    rewardText: ['12175 Attack XP', '2175 Thieving XP', '1,000 Coins'],
+                    rewardText: ['1000 coins', '12,175 Attack XP', '2,175 Thieving XP'],
                     itemId: gameId(COINS),
-                    modelZoom: 250,
+                    modelZoom: 260,
                 },
                 giveRewards: (player: Player): void => {
                     player.skills.attack.addExp(REWARD_ATTACK_XP);
