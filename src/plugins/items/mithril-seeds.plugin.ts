@@ -7,6 +7,7 @@ import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { type Area, areaContains } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
+import { standsFor } from '@engine/world/script-length';
 import { schedule } from '@engine/world/task';
 import { canLightFireAt, stepOffTheLogs } from '@plugins/skills/firemaking/light-fire';
 import type { LandscapeObject } from '@runejs/filestore';
@@ -30,7 +31,7 @@ const FLOWERS: { object: number; item: string; weight: number }[] = [
 const TOTAL = FLOWERS.reduce((sum, { weight }) => sum + weight, 0);
 /** The shape of an object in the middle of its tile. */
 const CENTREPIECE = 10;
-const STAND_TICKS = 500;
+const STAND_TICKS = standsFor(500);
 const PICK_ANIMATION = 827;
 /** Seers' Village's party room, on both its floors. */
 const PARTY_ROOM: Area[] = [0, 1].map(level => ({ x: 2729, y: 3460, w: 18, h: 17, level }));

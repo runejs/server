@@ -4,10 +4,11 @@ import { dialogue } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { standsFor } from '@engine/world/script-length';
 import { turnOn } from '@plugins/combat/core/turn-on';
+import { locShownAs, showLocAs } from '@plugins/quests/personal-locs';
 import type { LandscapeObject } from '@runejs/filestore';
 import { claimCount, risenCountOf } from './count-draynor';
-import { locShownAs, showLocAs } from '@plugins/quests/personal-locs';
 import { COUNT, RISING_COUNT, underWay } from './stages';
 
 /**
@@ -29,7 +30,7 @@ const COFFIN = { objectId: SHUT_COFFIN, x: 3077, y: 9775, level: 0, type: 10, or
  */
 // UNVERIFIED (CQ-27): the video gives only a least time; this is The Restless Ghost's coffin's. One that shows it shut
 // would settle it.
-const OPEN_TICKS = 300;
+const OPEN_TICKS = standsFor(300);
 
 const ARISE_ANIMATION = 3114;
 const STEP_OUT_ANIMATION = 3115;

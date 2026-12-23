@@ -3,6 +3,7 @@ import type { objectInteractionActionHandler } from '@engine/action/pipe/object-
 import { soundIds } from '@engine/world/config/sound-ids';
 import type { WorldInstance } from '@engine/world/instances';
 import { Position } from '@engine/world/position';
+import { standsFor } from '@engine/world/script-length';
 import { schedule } from '@engine/world/task';
 import type { LandscapeObject } from '@runejs/filestore';
 
@@ -36,7 +37,7 @@ const OUT_BY_THE_BANK = new Position(3118, 3243, 0);
 const CLIMB_UP_ANIMATION = 828;
 
 /** How long a trapdoor stays open before the map has it shut again (2004Scape's 500). */
-export const TRAPDOOR_OPEN_TICKS = 500;
+export const TRAPDOOR_OPEN_TICKS = standsFor(500);
 
 /** human_pickupfloor, the player bending down to climb in. */
 const CLIMB_DOWN_ANIMATION = 827;

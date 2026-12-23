@@ -9,6 +9,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import { playCutscene } from '@engine/world/actor/player/cutscene/runner';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { standsFor } from '@engine/world/script-length';
 import { schedule } from '@engine/world/task';
 import { isDying } from '@plugins/combat/core/combat-state';
 import { turnOn } from '@plugins/combat/core/turn-on';
@@ -28,7 +29,7 @@ import { QUEST_ID, SKULL, Stage, ownsAnywhere, stageOf } from './stages';
 export const CLOSED_COFFIN = 2145;
 export const OPEN_COFFIN = 15061;
 /** 2004scape keeps the coffin open this long before it shuts by itself. */
-const COFFIN_OPEN_TICKS = 300;
+const COFFIN_OPEN_TICKS = standsFor(300);
 const OPEN_CHEST_ANIMATION = 536;
 const CLOSE_CHEST_ANIMATION = 535;
 /** coffin_open and coffin_close as the 435 cache numbers them (Jagex's names; 2004scape's own numbering has 300/301). */

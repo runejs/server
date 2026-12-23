@@ -7,6 +7,7 @@ import { SURROUNDING_CHUNK_RADIUS } from '@engine/world/map/chunk-manager';
 import { CollisionMap } from '@engine/world/map/collision-map';
 import { Occupancy } from '@engine/world/map/occupancy';
 import { Position } from '@engine/world/position';
+import { standsFor } from '@engine/world/script-length';
 import { schedule } from '@engine/world/task';
 import { World } from '@engine/world/world';
 import { logger } from '@runejs/common';
@@ -147,7 +148,7 @@ export class WorldInstance {
         // Revealed to everyone after OWNED_ITEM_REVEAL_TICKS, unless it cannot be traded: then, as 2004scape's revealObj
         // skips it, it stays its owner's alone until it expires, so nobody else can see it or pick it up
         if (owner && isTradeable(worldItem.itemId)) {
-            schedule(OWNED_ITEM_REVEAL_TICKS).then(() => {
+            schedule(standsFor(OWNED_ITEM_REVEAL_TICKS)).then(() => {
                 if (worldItem.removed) {
                     return;
                 }
@@ -161,8 +162,9 @@ export class WorldInstance {
 
         if (expires) {
             // If the world item is set to expire, set up a timeout to remove it from the game world after the
-            // specified number of game cycles.
-            schedule(expires).then(() => {
+            // specified number of game cycles, the one it is put down in counted (a drop for 200 is gone 199 later: OSRS, 458
+            // recorded).
+            schedule(standsFor(expires)).then(() => {
                 if (worldItem.removed) {
                     return;
                 }
@@ -217,7 +219,7 @@ export class WorldInstance {
             return;
         }
 
-        await schedule(worldItem.respawns);
+        await schedule(standsFor(worldItem.respawns));
 
         this.spawnWorldItem(
             {

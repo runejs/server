@@ -5,6 +5,7 @@ import { gameId } from '@engine/config/item-keys';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { standsFor } from '@engine/world/script-length';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
@@ -33,7 +34,7 @@ const WEAPONSMASTER_SEES = 10;
 
 const OPEN_CHEST = 2404;
 const SHUT_CHEST = 2403;
-const CHEST_OPEN_TICKS = 300;
+const CHEST_OPEN_TICKS = standsFor(300);
 /** human_openchest and human_closechest; chest_open and chest_close by their 435 ids. */
 const OPEN_ANIMATION = 536;
 const CLOSE_ANIMATION = 535;

@@ -1,5 +1,6 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import type { WorldInstance } from '@engine/world/instances';
+import { standsFor } from '@engine/world/script-length';
 import { schedule } from '@engine/world/task';
 import type { LandscapeObject } from '@runejs/filestore';
 
@@ -13,7 +14,7 @@ const PAIRS: [shut: number, open: number][] = [
     [4250, 4251],
 ];
 const OTHER_WAY = new Map(PAIRS.flatMap(([shut, open]) => [[shut, open] as const, [open, shut] as const]));
-const CURTAIN_TICKS = 200;
+const CURTAIN_TICKS = standsFor(200);
 
 /** The curtains not as the map has them, by their tile and side. */
 const drawn = new Map<string, { original: LandscapeObject; now: LandscapeObject }>();
