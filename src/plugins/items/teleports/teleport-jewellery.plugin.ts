@@ -14,6 +14,7 @@ import { wildernessLevel } from '@plugins/combat/core/areas';
 import { depart } from '@plugins/combat/core/departure';
 import { freeTileAround } from '@plugins/combat/core/squares';
 import { teleportBlocked } from '@plugins/combat/core/teleblock';
+import { landByTeleport } from './crossing';
 
 /**
  * Teleport jewellery rubbed from the inventory (435 objs have no worn options), as LC 377's enchanted_jewellry scripts
@@ -179,7 +180,7 @@ const rub: itemInteractionActionHandler = async ({ player, itemId, itemSlot }) =
     player.delayManager.applyDelay(ARRIVE_AT + 1).catch(() => undefined);
     await schedule(ARRIVE_AT);
     if (!isOnline(player)) return;
-    player.teleport(landing);
+    landByTeleport(player, landing);
     arrived();
     player.playAnimation(animationIds.reset);
 
