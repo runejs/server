@@ -57,7 +57,7 @@ export const openSecretWall: objectInteractionActionHandler = async ({ player, o
     await walkThroughDoor(player, object, OPEN_WALL, fromCrandor);
 };
 
-/** 2004scape's ~door_open_mirrored: where the right gate's leaf swings to, by its angle. */
+/** Lost City 377's ~door_open_mirrored: where the right gate's leaf swings to, by its angle. */
 const MIRRORED_OPEN_OFFSETS: [number, number][] = [
     [-1, -1],
     [-1, 1],

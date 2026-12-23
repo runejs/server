@@ -34,7 +34,7 @@ const view = (changes: Partial<JournalView> = {}, stateChanges: Partial<DragonSt
 const toldAll = { oracle: Oracle.knowsAboutOracle, knowsAboutShield: true, knowsAboutGoblin: true };
 
 describe('Dragon Slayer', () => {
-    it("keeps 2004scape's dragonquest varp values for its stages", () => {
+    it("keeps Lost City 377's dragonquest varp values for its stages", () => {
         expect(Stage).toEqual({
             notStarted: 0,
             spokenToGuildmaster: 1,

@@ -115,7 +115,7 @@ export const notStartedJournal = (questPoints: number): string =>
             : done(`To enter the Champions' Guild I need 32 Quest Points.`),
     );
 
-/** The journal for a quest under way, by its stage (2004scape's varp value, 1 to 9). */
+/** The journal for a quest under way, by its stage (Lost City 377's varp value, 1 to 9). */
 export const underWayJournal = (stage: number, view: JournalView): string => {
     const lines = [guildmasterDone];
     if (stage === Stage.spokenToGuildmaster) {

@@ -4,12 +4,11 @@ import type { Player } from '@engine/world/actor/player/player';
 import type { Position } from '@engine/world/position';
 
 /**
- * Dragon Slayer, which was not reworked before 2007: 2004scape's quest_dragon scripts and the NPC scripts its varps
- * touch (guild_master, oziach, oracle, duke_horacio, klarense, cabin_boy_jenkins, ned, general_bentnoze, npc_combat,
- * levelrequire), which Lost City 377 carries over unchanged but for its 30 steel nails a plank (377's "quest fixes"
- * commit) and the reward scroll's lines; 377's dragon_journal.rs2 for the journal.
+ * Dragon Slayer, which was not reworked before July 2007: films, screenshots and guides of 2005-07 where they show it, and Lost
+ * City 377 for the rest: its quest_dragon scripts and the NPC scripts its varps touch (guild_master, oziach, oracle,
+ * duke_horacio, klarense, cabin_boy_jenkins, ned, general_bentnoze, npc_combat, levelrequire).
  *
- * Stages are 2004scape's `dragonquest` varp values; its ^dragon_complete, 10, is the quest's `complete` here. The
+ * Stages are its `dragonquest` varp values; its ^dragon_complete, 10, is the quest's `complete` here. The
  * Karamja ship reads stages 2 to 10 (f2p-quest-states.ts): from Oziach to the dragon's death the sailors hear of
  * Crandor. The quest's other varps are kept in the quest's metadata ({@link DragonState}).
  */
@@ -47,7 +46,7 @@ export const Oracle = {
 
 /** Planks the hole takes (`dragonquestvar` counts them). */
 export const PLANKS_NEEDED = 3;
-/** Steel nails each plank takes: 30 in Lost City 377 (its "quest fixes" commit), 4 in 2004scape. */
+/** Steel nails each plank takes: 30 in tip.it's guide of July 2006 and on film (kCMB4I_aJJM, 14 January 2007), and in Lost City 377. */
 export const NAILS_PER_PLANK = 30;
 /** Klarense's price for the Lady Lumbridge. */
 export const SHIP_PRICE = 2000;
@@ -75,7 +74,7 @@ export const MAZE_ZOMBIE = 'rs:zombie:751';
 export const MAZE_DEMON = 'rs:lesser_demon:752';
 export const MELZAR = 'rs:melzar_the_mad';
 
-// Items, by key (2004scape's mappart1 is Melzar's, mappart2 Wormbrain's, mappart3 the Dwarven Mine's)
+// Items, by key (Lost City 377's mappart1 is Melzar's, mappart2 Wormbrain's, mappart3 the Dwarven Mine's)
 export const MELZARS_MAP_PART = 'rs:map_part';
 export const WORMBRAINS_MAP_PART = 'rs:map_part:1536';
 export const MINE_MAP_PART = 'rs:map_part:1537';
@@ -98,7 +97,7 @@ export const LOBSTER_POT = 'rs:lobster_pot';
 export const SILK = 'rs:silk';
 export const RUNE_PLATEBODY = 'rs:rune_platebody';
 
-/** The quest's saved state besides the stage: 2004scape's other dragon varps. */
+/** The quest's saved state besides the stage: Lost City 377's other dragon varps. */
 export interface DragonState {
     /** dragon_oracle. */
     oracle: number;
@@ -137,7 +136,7 @@ export const stageOf = (player: Player): number | 'complete' => {
 
 export const setStage = (player: Player, stage: number): void => player.setQuestProgress(QUEST_ID, stage);
 
-/** The stage as 2004scape's varp holds it: 10 once complete. */
+/** The stage as Lost City 377's varp holds it: 10 once complete. */
 export const varpOf = (stage: number | 'complete'): number => (stage === 'complete' ? DRAGON_COMPLETE : stage);
 
 /** The stage's varp value for the player. */
@@ -157,7 +156,7 @@ export const carried = (player: Player, itemKey: string): number => player.inven
 
 export const wears = (player: Player, itemKey: string): boolean => player.equipment.items.some(item => item?.itemId === gameId(itemKey));
 
-/** 2004scape's `~obj_gettotal`: carried, banked or worn. */
+/** Lost City 377's `~obj_gettotal`: carried, banked or worn. */
 export const ownsAnywhere = (player: Player, itemKey: string): boolean =>
     carries(player, itemKey) || player.bank.has(itemKey) || wears(player, itemKey);
 
@@ -177,7 +176,7 @@ export const giveOrDrop = (player: Player, itemKey: string, amount = 1): void =>
 export const tilesApart = (a: { x: number; y: number }, b: { x: number; y: number }): number =>
     Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 
-/** 2004scape's `npc_find(coord, …, distance, 0)`: the nearest NPC of a kind within `distance` of a tile. */
+/** Lost City 377's `npc_find(coord, …, distance, 0)`: the nearest NPC of a kind within `distance` of a tile. */
 export const nearestNpc = (at: Position, npcs: Npc[], distance: number): Npc | null =>
     npcs
         .filter(npc => npc.exists && npc.position.level === at.level && tilesApart(npc.position, at) <= distance)

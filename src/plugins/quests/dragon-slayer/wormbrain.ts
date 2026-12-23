@@ -119,7 +119,7 @@ export const talkToWormbrain: npcInteractionActionHandler = async ({ player, npc
     await converse([player, { npc, key: 'wormbrain' }], parts(player), 'start');
 };
 
-/** npc_is_attackable's word for him: a player with no reason to fight him is told so (2004scape's one line). */
+/** npc_is_attackable's word for him: a player with no reason to fight him is told so (Lost City 377's one line). */
 export const wormbrainAttackRule: AttackRule = (player, target) =>
     isNpc(target) && target.key === WORMBRAIN && !wantsHisPiece(player)
         ? 'The goblin is already in prison. You have no reason to attack him.'

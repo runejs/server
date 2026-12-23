@@ -5,7 +5,7 @@ import { LOBSTER_POT, MINE_MAP_PART, Oracle, SILK, UNFIRED_BOWL, WIZARDS_MIND_BO
 
 /**
  * The magic door in the Dwarven Mine beneath Ice Mountain (2586) and the chest behind it (2587, open 2588):
- * 2004scape's magic_door.rs2. Shut to anyone the Oracle has not spoken to; from outside it takes the Oracle's four
+ * Lost City 377's magic_door.rs2. Shut to anyone the Oracle has not spoken to; from outside it takes the Oracle's four
  * things once (a wizard's mind bomb, silk, a lobster pot and an unfired bowl) and opens freely after. The chest holds
  * a piece of the map to Crandor (chests.ts).
  */

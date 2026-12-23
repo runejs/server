@@ -2,7 +2,7 @@ import type { EquipRule } from '@engine/world/actor/player/equip-rules';
 import { QUEST_ID } from './stages';
 
 /**
- * The armour of heroes: 2004scape's levelrequire_dragon_slayer_quest, which the rune platebodies (plain, trimmed,
+ * The armour of heroes: Lost City 377's levelrequire_dragon_slayer_quest, which the rune platebodies (plain, trimmed,
  * gold-trimmed and the three gods') and the green dragonhide body ask of a player before they are worn. Taking one off
  * is never refused. The god platebodies' configs name the quest themselves, and refuse in the config's own words;
  * this rule leaves those to them rather than refusing twice.

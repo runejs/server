@@ -172,7 +172,7 @@ const parts = (player: Player, buy: () => void) => ({
     ],
     secondPiece: (goTo: GoTo<Label>): DialogueTree => [
         player => [Mood.quiz, `Where is the second piece of the map?`],
-        // 2004scape sets dragon_oracle back to 1 on every asking, undoing the Oracle's rhyme and the door; here it
+        // Lost City 377 sets dragon_oracle back to 1 on every asking, undoing the Oracle's rhyme and the door; here it
         // only ever goes forward
         execute(() => updateState(player, { oracle: Math.max(stateOf(player).oracle, Oracle.knowsAboutOracle) })),
         oziach => [Mood.neutral, `You will need to talk to the oracle on the ice mountain.`],
@@ -218,7 +218,7 @@ const parts = (player: Player, buy: () => void) => ({
     ],
 });
 
-/** What he opens with, by the stage: 2004scape's opnpc1 before its labels. */
+/** What he opens with, by the stage: Lost City 377's opnpc1 before its labels. */
 const opening =
     (stage: number) =>
     (goTo: GoTo<Label>): DialogueTree => {

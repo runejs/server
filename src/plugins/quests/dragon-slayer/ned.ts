@@ -37,11 +37,11 @@ import {
  * that choice (continueWithNed), without a second greeting.
  */
 
-/** The voyage: 2004scape's sail.constant route, drawn on the ship journey (interface 299) while varp 75 names it. */
+/** The voyage: Lost City 377's sail.constant route, drawn on the ship journey (interface 299) while varp 75 names it. */
 const SHIP_JOURNEY = 299;
 const JOURNEY_VARP = 75;
 const ROUTE_PORT_SARIM_TO_CRANDOR = 3;
-/** The journey's text line ("You Journey on the ship...."), which 2004scape writes the voyage on. */
+/** The journey's text line ("You Journey on the ship...."), which Lost City 377 writes the voyage on. */
 const JOURNEY_TEXT = 25;
 const JOURNEY_TEXT_DEFAULT = 'You Journey on the ship....';
 const SAILING_JINGLE = 'rs:sailing_journey';

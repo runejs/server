@@ -7,7 +7,7 @@ import { CRANDOR_MAP, dragonquest, gettingMapParts, giveOrDrop, ownsAnywhere } f
 
 /**
  * The two chests that hold a piece of the map to Crandor, Melzar's (2603, open 2604) and the one behind the Dwarven
- * Mine's magic door (2587, open 2588): 2004scape's funchest and oraclechest scripts, which are the same but for the
+ * Mine's magic door (2587, open 2588): Lost City 377's funchest and oraclechest scripts, which are the same but for the
  * piece. Each opens for the player alone, for 300 ticks; searched, it gives its piece to a player looking for the
  * pieces who has neither it nor the whole map, and shuts again.
  */
@@ -62,7 +62,7 @@ export const closeChest =
         }
     };
 
-/** Its piece found, or nothing, and the chest shut again (2004scape shuts it itself). */
+/** Its piece found, or nothing, and the chest shut again (Lost City 377 shuts it itself). */
 export const searchChest =
     (chest: MapChest): objectInteractionActionHandler =>
     async ({ player, object }) => {

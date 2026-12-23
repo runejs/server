@@ -87,7 +87,7 @@ export const keyOnColouredDoor: itemOnObjectActionHandler = async ({ player, obj
     await walkThroughDoor(player, object, DOOR_LEAF, onDoorAxis(player, object));
 };
 
-/** Down into the cellar, straight below the player (no arrive delay, as 2004scape's funladdertop). */
+/** Down into the cellar, straight below the player (no arrive delay, as Lost City 377's funladdertop). */
 export const climbDownToCellar: objectInteractionActionHandler = async ({ player }) => {
     const below = player.position.clone();
     below.y += CELLAR_OFFSET_Y;
