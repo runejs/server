@@ -1,7 +1,12 @@
 import type { ItemDetails } from '@engine/config/item-config';
+import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { Position } from '@engine/world/position';
+import { createCombatActor } from '@plugins/combat/core/_testing';
+import { rememberAttack } from '@plugins/combat/core/combat-state';
 import { ANSWERS } from '@plugins/npcs/barbarian-village/oracle-wisdom';
 import { REFUSAL, heroesArmourRule } from './armour';
+import { elvargDied } from './crandor';
 import { DOOR_ITEMS } from './dwarven-mine';
 import { COMPLETE_JOURNAL, type JournalView, notStartedJournal, underWayJournal } from './journal';
 import { HoldLevel, holdLevelFor, ownsTheShip } from './lady-lumbridge';
@@ -126,6 +131,42 @@ describe('Dragon Slayer', () => {
         it('ends struck through, with QUEST COMPLETE!', () => {
             expect(plain(COMPLETE_JOURNAL)).toContain('Oziach agreed to sell me Rune Plate, the armour of heroes!');
             expect(COMPLETE_JOURNAL).toContain('QUEST COMPLETE!');
+        });
+    });
+
+    describe("Elvarg's death", () => {
+        const slayer = (username: string) => {
+            const { actor } = createCombatActor('player');
+            const quest = { progress: Stage.sailedToCrandor as number | 'complete', complete: false, metadata: {} };
+            const setQuestProgress = jest.fn();
+            return Object.assign(actor, {
+                username,
+                getQuest: () => quest,
+                sendQuestVarps: jest.fn(),
+                position: new Position(2846, 9636, 0),
+                setQuestProgress,
+            }) as unknown as Player & { setQuestProgress: jest.Mock };
+        };
+        const died = (npc: Npc, killer: Player) => elvargDied({ npc, killer, damageLog: new Map() });
+
+        it('ends the quest for who hurt her most and hit her last, though another swings at her as she falls', () => {
+            const npc = createCombatActor('npc').actor as unknown as Npc;
+            const [killer, other] = [slayer('one'), slayer('other')];
+            rememberAttack(npc, other, 5);
+            rememberAttack(npc, killer, 75);
+            // A miss, or an arrow still in the air
+            rememberAttack(npc, other);
+            died(npc, killer);
+            expect(killer.setQuestProgress).toHaveBeenCalledWith('rs:dragon_slayer', 'complete');
+        });
+
+        it('ends it for nobody when another hit her last', () => {
+            const npc = createCombatActor('npc').actor as unknown as Npc;
+            const [killer, other] = [slayer('one'), slayer('other')];
+            rememberAttack(npc, killer, 75);
+            rememberAttack(npc, other, 5);
+            died(npc, killer);
+            expect(killer.setQuestProgress).not.toHaveBeenCalled();
         });
     });
 

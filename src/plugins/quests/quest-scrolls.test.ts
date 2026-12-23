@@ -43,6 +43,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:demon_slayer': 260,
     'rs:dorics_quest': 260,
     'rs:dragon_slayer': 220,
+    'rs:druidic_ritual': 200,
     'rs:ernest_the_chicken': 260,
     'rs:goblin_diplomacy': 260,
     'rs:imp_catcher': 200,

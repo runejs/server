@@ -1,13 +1,10 @@
 import type { npcDeathActionHandler } from '@engine/action/pipe/npc-death.action';
-import type { npcDyingActionHandler } from '@engine/action/pipe/npc-dying.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
-import type { Actor } from '@engine/world/actor/actor';
-import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { isPlayer } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
-import { combatStateOf } from '@plugins/combat/core/combat-state';
+import { isUnsuspecting } from '@plugins/combat/core/combat-state';
 import {
     DOOR_SWING_TICKS,
     INVISIBLE_WALL,
@@ -136,27 +133,16 @@ export const slayElvarg = (player: Player): void => {
     player.setQuestProgress(QUEST_ID, 'complete');
 };
 
-/** Who struck Elvarg last, noted as she starts to fall: whoever leaves while she does is forgotten by then. */
-const lastToStrike = new WeakMap<Npc, Actor>();
-
-export const elvargFalls: npcDyingActionHandler = ({ npc }) => {
-    const [last] = [...combatStateOf(npc).attackers].filter(([attacker]) => isPlayer(attacker)).sort(([, a], [, b]) => b - a);
-    if (last) {
-        lastToStrike.set(npc, last[0]);
-    } else {
-        lastToStrike.delete(npc);
-    }
-};
-
 /**
  * Her death ends the quest, if it was not done already, for the player who hurt her most (`killer`) and struck last. The last
  * blow alone is not enough: on a video of 9 April 2007 (6ZU7EIZcU4o, 2:22 to 2:41) a player finishes her for another she has
- * killed, and there is no scroll; it comes when they kill her again by themselves (4:04).
+ * killed, and there is no scroll; it comes when they kill her again by themselves (4:04). Whose hit landed last is combat's to say:
+ * a swing that misses her, or an arrow still in the air, is no last blow.
  */
 // UNVERIFIED (CQ-54): that the most damage is not enough either without the last blow, as Lost City 377 has it (elvarg.rs2). In the
 // video that player is dead. A film of two players at her, the one who hurt her most alive as the other finishes her, would settle it.
 export const elvargDied: npcDeathActionHandler = ({ npc, killer }) => {
-    if (!killer || !isPlayer(killer) || lastToStrike.get(npc) !== killer || dragonquest(killer) >= DRAGON_COMPLETE) {
+    if (!killer || !isPlayer(killer) || isUnsuspecting(npc, killer) || dragonquest(killer) >= DRAGON_COMPLETE) {
         return;
     }
     slayElvarg(killer);
