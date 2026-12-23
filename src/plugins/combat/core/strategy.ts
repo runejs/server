@@ -35,6 +35,10 @@ export interface AttackStrategy {
      */
     speed(attacker: Actor): number;
     /**
+     * Whether the attacker strikes now though the timer is not up yet (the granite maul's special). Defaults to never.
+     */
+    hastens?(attacker: Actor): boolean;
+    /**
      * One swing: the animation, the rolls, and the hits queued on the target. Returning `false` ends the fight,
      * as an archer's does with the quiver empty.
      */
