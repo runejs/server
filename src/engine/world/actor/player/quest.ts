@@ -57,7 +57,11 @@ export const questScrollPoints = (quest: Pick<Quest, 'points' | 'onComplete'>): 
 
 export class Quest {
     public id: string;
-    public questTabId: number;
+    /**
+     * The quest's line in the quest tab (a child of widget 274), which its colour, journal and points go with. A
+     * miniquest has none: the 2006 tab listed quests alone, so nothing colours a line or opens a journal for it.
+     */
+    public questTabId?: number;
     public name: string;
     public points: number;
     public journalHandler: QuestJournalHandler;
@@ -78,7 +82,7 @@ export class Quest {
 
     public constructor(options: {
         id: string;
-        questTabId: number;
+        questTabId?: number;
         name: string;
         points: number;
         journalHandler: QuestJournalHandler;

@@ -1,6 +1,7 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { extraChoices } from '@plugins/npcs/extra-choices';
 import { Mood } from '@plugins/quests/mesanim';
 import { giveOrDrop } from '@plugins/quests/romeo-and-juliet/stages';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
@@ -9,7 +10,7 @@ import { coinsHeld, payCoins } from '@plugins/travel/fare';
  * The bartender of the Rusty Anchor Inn, Port Sarim (734): beer for two coins, and what he has heard of the goblins. The
  * words are the OSRS wiki's Transcript:Bartender (Rusty Anchor Inn) (rev 15257742). The goblins are only a rumour since
  * Goblin Diplomacy's rework of 17 July 2006, whose generals start it; Lost City 377's bartender.rs2 is from before, still
- * starts the quest here, and gives the moods. Not here: Alfred Grimhand's Barcrawl (its quest).
+ * starts the quest here, and gives the moods. Alfred Grimhand's Barcrawl adds a choice (extra-choices.ts).
  */
 const BEER_PRICE = 2;
 const GOBLIN_DIPLOMACY = 'rs:goblin_diplomacy';
@@ -31,6 +32,7 @@ const rumours = (player: Player): DialogueTree =>
 
 const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     const participants = [player, { npc, key: 'bartender' }];
+    const extra = extraChoices(player, npc);
     let buys = false;
     await dialogue(participants, [
         options => [
@@ -42,8 +44,10 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
             ],
             `Have you heard any rumours here?`,
             [player => [Mood.neutral, `Have you heard any rumours here?`], ...rumours(player)],
+            ...extra.options,
         ],
     ]);
+    await extra.follow();
     if (!buys) {
         return;
     }

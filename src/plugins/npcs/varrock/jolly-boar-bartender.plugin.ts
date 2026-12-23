@@ -1,5 +1,6 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
+import { extraChoices } from '@plugins/npcs/extra-choices';
 import { Mood } from '@plugins/quests/mesanim';
 import { giveOrDrop } from '@plugins/quests/romeo-and-juliet/stages';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
@@ -7,12 +8,13 @@ import { coinsHeld, payCoins } from '@plugins/travel/fare';
 /**
  * The bartender of the Jolly Boar Inn, north-east of Varrock (731): beer for two coins, a hint and some gossip. The words
  * are the OSRS wiki's Transcript:Bartender (Jolly Boar Inn) (rev 14401734), which Lost City 377's bartender.rs2 agrees
- * with word for word; its moods, and what the player is told of the beer. Not here: Alfred Grimhand's Barcrawl (its quest).
+ * with word for word; its moods, and what the player is told of the beer. Alfred Grimhand's Barcrawl adds a choice (extra-choices.ts).
  */
 const BEER_PRICE = 2;
 
 const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     const participants = [player, { npc, key: 'bartender' }];
+    const extra = extraChoices(player, npc);
     let buys = false;
     await dialogue(participants, [
         bartender => [Mood.happy, `Can I help you?`],
@@ -43,8 +45,10 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
                 ],
                 bartender => [Mood.confused, `What that means, I don't know. That's probably old news by now though.`],
             ],
+            ...extra.options,
         ],
     ]);
+    await extra.follow();
     if (!buys) {
         return;
     }

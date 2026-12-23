@@ -77,12 +77,15 @@ const inUse = (player: Player, what: string, ticks: number): boolean => {
 };
 
 /**
- * The outpost's gate: through for a barcrawler, the guard's word otherwise (the Barcrawl's own talk). The lock applies once
- * the Barcrawl is on the server: before that nobody could ever pass.
+ * The outpost's gate: in for a barcrawler, and for anybody else the guard's word, with which the barcrawl begins (Lost City 377's
+ * outpost_gate.rs2, where it opens when he is not within five tiles). Out for everybody, as the operator has ruled: who trained here
+ * before the barcrawl was on the server is not shut in.
  */
-// UNVERIFIED (CW-21): open to all only because the Barcrawl is not built; in 2006 it was locked. Registering it settles it.
+// UNVERIFIED (CQ-63): that it opens with no guard near is Lost City 377's alone; the gate is on no film and in no recording of somebody
+// who has not done the barcrawl. One would settle it.
 const gate = async ({ player, object }: ObjectInteractionAction) => {
-    if (findQuest(course.barcrawl) && !questStageReached(questProgressOf(player, course.barcrawl), 'complete')) {
+    const leaving = player.position.x > object.x;
+    if (!leaving && findQuest(course.barcrawl) && !questStageReached(questProgressOf(player, course.barcrawl), 'complete')) {
         const guard = activeWorld.npcList.find(
             (npc): npc is Npc =>
                 !!npc &&
@@ -92,12 +95,12 @@ const gate = async ({ player, object }: ObjectInteractionAction) => {
         );
         if (guard) {
             player.actionPipeline.call('npc_interaction', player, guard, guard.position, 'talk-to');
+            return;
         }
-        return;
     }
     player.playSound(GATE_SOUND);
     const gateTile = new Position(object.x, object.y, object.level);
-    stepThrough(player, player.position.x > object.x ? gateTile : new Position(object.x + 1, object.y, object.level));
+    stepThrough(player, leaving ? gateTile : new Position(object.x + 1, object.y, object.level));
     for (const [id, open, orientation] of [
         [GATE_RIGHT, GATE_RIGHT_OPEN, 3],
         [GATE_LEFT, GATE_LEFT_OPEN, 1],

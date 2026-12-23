@@ -1,17 +1,19 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
+import { extraChoices } from '@plugins/npcs/extra-choices';
 import { Mood } from '@plugins/quests/mesanim';
 import { giveOrDrop } from '@plugins/quests/romeo-and-juliet/stages';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
 
 /**
  * The bartender of the Flying Horse Inn, East Ardougne (738). No OSRS transcript records him, so his talk is Lost City
- * 377's bartender.rs2 (289's), moods and all: beer for two coins. Not here: Alfred Grimhand's Barcrawl (its quest).
+ * 377's bartender.rs2 (289's), moods and all: beer for two coins. Alfred Grimhand's Barcrawl adds a choice (extra-choices.ts).
  */
 const BEER_PRICE = 2;
 
 const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     const participants = [player, { npc, key: 'bartender' }];
+    const extra = extraChoices(player, npc);
     let buys = false;
     await dialogue(participants, [
         bartender => [Mood.quiz, `Would you like to buy a drink?`],
@@ -26,8 +28,10 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
             ],
             `I'll not have anything then.`,
             [player => [Mood.neutral, `I'll not have anything then.`]],
+            ...extra.options,
         ],
     ]);
+    await extra.follow();
     if (!buys) {
         return;
     }

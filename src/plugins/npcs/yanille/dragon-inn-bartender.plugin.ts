@@ -1,6 +1,7 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { extraChoices } from '@plugins/npcs/extra-choices';
 import { Mood } from '@plugins/quests/mesanim';
 import { giveOrDrop } from '@plugins/quests/romeo-and-juliet/stages';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
@@ -11,7 +12,7 @@ import { coinsHeld, payCoins } from '@plugins/travel/fare';
  * (289's) has the two other drinks only and guesses why, and research NS-40 dates the beer to that quest (2009scape has
  * it too). Dragon Bitter 2, Greenman's Ale 10, each with its message; the cheap beer with its item box and "Have a super
  * day!". A drink a full inventory cannot hold lands at the player's feet. The moods are the script's; the cheap beer's
- * lines, which it lacks, take the neutral face (needs-source). Not here: Alfred Grimhand's Barcrawl (its quest).
+ * lines, which it lacks, take the neutral face (needs-source). Alfred Grimhand's Barcrawl adds a choice (extra-choices.ts).
  */
 interface Drink {
     item: string;
@@ -24,6 +25,7 @@ const CHEAP_BEER: Drink = { item: 'rs:beer', price: 2 };
 
 const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     const participants = [player, { npc, key: 'bartender' }];
+    const extra = extraChoices(player, npc);
     let drink: Drink | null = null;
     await dialogue(participants, [
         bartender => [Mood.quiz, `What can I get you?`],
@@ -55,8 +57,10 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
                 bartender => [Mood.neutral, `That'll be 2 gold coins please!`],
                 execute(() => (drink = CHEAP_BEER)),
             ],
+            ...extra.options,
         ],
     ]);
+    await extra.follow();
     if (drink) {
         await serve(player, participants, drink);
     }

@@ -74,8 +74,9 @@ const valuesOf = ({ id, name, questTabId, questTabText, journalHandler, varps }:
             sends.set(variable, (sends.get(variable) ?? new Set()).add(sent.value));
         }
     }
-    // The line of the quest tab a quest borrows is another quest's
-    return { name, tabName: questTabText === undefined ? tabName(questTabId) : undefined, sends };
+    // The line of the quest tab a quest borrows is another quest's, and a miniquest has none
+    const ownLine = questTabText === undefined && questTabId !== undefined;
+    return { name, tabName: ownLine ? tabName(questTabId) : undefined, sends };
 };
 
 const main = async (): Promise<number> => {

@@ -2029,7 +2029,6 @@
         "Bananas(5): fill": ["rs:bananas_5"],
         "Bananas(5): remove-one": ["rs:bananas_5"],
         "Bandages: heal": ["rs:bandages"],
-        "Barcrawl card: read": ["rs:barcrawl_card"],
         "Barricade: set-up": ["rs:barricade"],
         "Base schematics: assemble": ["rs:base_schematics"],
         "Basket: fill": ["rs:basket"],
