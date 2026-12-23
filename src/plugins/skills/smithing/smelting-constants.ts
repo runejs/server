@@ -6,6 +6,10 @@ import type { Bar, Smeltable } from '@plugins/skills/smithing/smelting-types';
  * Levels, ores and experience from the OSRS wiki's Smithing table (rev. 14 Mar 2023) and Lost City 377's
  * smelting.struct, which agree; the messages are Lost City's, and the OSRS captures (cap75, cap572, cap1104) say the
  * same where they have them.
+ *
+ * UNVERIFIED (MF-74): `outOfOre`, said when a batch outlasts the ore, is on film for silver (video WJ2gW6dx_vo, 10 April 2007,
+ * at 1:24) and gold (a6NobmSGBYw, 16 September 2007), after our time, and Lost City has no such line. The other bars say
+ * nothing, as no film shows them. A video of 2006 would settle it.
  */
 
 const BRONZE: Bar = {
@@ -52,6 +56,7 @@ const SILVER: Bar = {
     levelFailure: 'You need a Smithing level of 20 to smelt a silver bar.',
     processMessage: 'You place a lump of silver in the furnace.',
     productMessage: 'You retrieve a bar of silver from the furnace.',
+    outOfOre: 'You have run out of silver ore to smelt.',
 };
 
 export const STEEL: Bar = {
@@ -76,6 +81,7 @@ export const GOLD: Bar = {
     levelFailure: 'You need a Smithing level of 40 to smelt a gold bar.',
     processMessage: 'You place a lump of gold in the furnace.',
     productMessage: 'You retrieve a bar of gold from the furnace.',
+    outOfOre: 'You have run out of gold ore to smelt.',
 };
 
 /** The Family Crest's gold. No link on screen 311: only its ore used on a furnace smelts it (Lost City 377). */

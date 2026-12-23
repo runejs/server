@@ -12,6 +12,9 @@ interface Examine {
 /**
  * What a bank note says, whatever it is a note of, with no full stop (EX-1). On film: video BWQlqL4C7U0, 12 December 2006, at
  * 1:26; OSRS sends the same words.
+ *
+ * UNVERIFIED (MF-75): the film is from after our cache, and Lost City's client of May 2006 says "... for a <name>." A film from
+ * before November 2006 would settle it.
  */
 export const NOTE_TEXT = 'Swap this note at any bank for the equivalent item';
 

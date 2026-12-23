@@ -96,6 +96,9 @@ export class InterfaceState {
      * closing all widgets leaves alone. It goes away only when the player continues it or the server clears it.
      */
     private chatDialogueShown = false;
+    /** Whether the client has the chat overlay now: it is kept off while a dialogue has the chat area. */
+    private chatOverlayShown = false;
+    private fillChatOverlay: (() => void) | null = null;
 
     public constructor(player: Player) {
         this.tabs = {
@@ -123,14 +126,49 @@ export class InterfaceState {
         this.player = player;
     }
 
-    public openChatOverlayWidget(widgetId: number): void {
+    /**
+     * Keeps a widget in the chat area under any dialogue. `fill` sends what it says: the client loads the widget afresh,
+     * with the cache's own text, each time it gets it back from under a dialogue, so it is called after every showing.
+     */
+    public openChatOverlayWidget(widgetId: number, fill: (() => void) | null = null): void {
         this._chatOverlayWidget = widgetId;
-        this.player.outgoingPackets.showChatDialogue(widgetId);
+        this.fillChatOverlay = fill;
+        this.chatOverlayShown = false;
+        this.showChatOverlay();
     }
 
     public closeChatOverlayWidget(): void {
         this._chatOverlayWidget = null;
-        this.player.outgoingPackets.showChatDialogue(-1);
+        this.showChatOverlay();
+    }
+
+    /**
+     * Takes a chat dialogue that waits for nothing off the client, a level-up message say, on the player's "Click here to
+     * continue"; what they were doing goes on.
+     */
+    public dismissChatDialogue(): void {
+        if (this.widgetSlots.chatbox?.multi) {
+            this.widgetSlots.chatbox = null;
+        }
+        this.clearChatDialogue();
+        this.showChatOverlay();
+    }
+
+    /**
+     * Has the chat overlay on the client when nothing else has the chat area, and off it otherwise. The client draws a
+     * dialogue over the overlay, but its rewritten mouse handling (0f74b6e9, 2021) gives the clicks to the overlay under
+     * it: with both up, "Click here to continue" does nothing.
+     */
+    private showChatOverlay(): void {
+        const wanted = this._chatOverlayWidget !== null && !this.widgetSlots.chatbox;
+        if (wanted === this.chatOverlayShown) {
+            return;
+        }
+        this.chatOverlayShown = wanted;
+        this.player.outgoingPackets.showChatDialogue(wanted ? this._chatOverlayWidget! : -1);
+        if (wanted) {
+            this.fillChatOverlay?.();
+        }
     }
 
     /** Shows a place's overlay over the game view. The client has room for one: under a cover it waits its turn. */
@@ -194,6 +232,7 @@ export class InterfaceState {
         if (widget.slot === 'chatbox' && widget.multi) {
             this.clearChatDialogue();
         }
+        this.showChatOverlay();
         this.player.interrupt('interface');
     }
 
@@ -226,6 +265,7 @@ export class InterfaceState {
         if (!options.doNotRegister) {
             this.widgetSlots[widget.slot] = widget;
         }
+        this.showChatOverlay();
         this.showWidget(widget);
         this.player.interrupt('interface');
         return widget;

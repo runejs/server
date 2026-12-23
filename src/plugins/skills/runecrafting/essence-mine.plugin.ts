@@ -6,6 +6,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { projectileLockOn } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
 import { fireProjectile, flightDistance } from '@plugins/combat/core/projectiles';
+import { landByTeleport } from '@plugins/items/teleports/crossing';
 
 /**
  * The Rune Essence mine (2004scape's essence_mine.rs2): a wizard teleports the player in with an incantation and a
@@ -115,7 +116,7 @@ export const teleportToEssenceMine = async (player: Player, wizard: Npc, exit: P
         return;
     }
     const [x, y] = LANDINGS[randomBetween(0, LANDINGS.length - 1)];
-    player.teleport(new Position(x, y, 0));
+    landByTeleport(player, new Position(x, y, 0));
 };
 
 /** Where the mine's portals send a player: where they were sent in from, else the Wizards' Tower's basement. */
@@ -150,7 +151,7 @@ const leave: objectInteractionActionHandler = async ({ player, position }) => {
     if (!(await held(player, PORTAL_DELAY))) {
         return;
     }
-    player.teleport(essenceMineExit(player));
+    landByTeleport(player, essenceMineExit(player));
 };
 
 export default {

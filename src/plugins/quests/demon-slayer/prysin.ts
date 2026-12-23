@@ -37,7 +37,7 @@ import {
  */
 const CASE = { objectId: 17428, x: 3204, y: 3469, level: 0, type: 4, orientation: 3 } as LandscapeObject;
 const CASE_OPENS = 4596;
-/** Where 2009scape stands them: Prysin at the case, the player behind him. */
+/** Prysin at the case, the player behind him (capture 1843, t10051). */
 const PRYSIN_AT_CASE = new Position(3204, 3469, 0);
 const PLAYER_AT_CASE = new Position(3204, 3470, 0);
 const FACING_CASE = new Position(3204, 3468, 0);

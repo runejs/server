@@ -1,7 +1,8 @@
 import type { ItemInteractionAction } from '@engine/action/pipe/item-interaction.action';
 import { createPlayerHarness } from '@engine/world/actor/player/utils/_testing';
 import { combatStateOf } from '@plugins/combat/core/combat-state';
-import { action } from './eating.plugin';
+import * as eating from '../../../../data/config/eating.json';
+import { type Eating, action, tell } from './eating.plugin';
 
 jest.mock('@engine/config/config-handler', () => ({ findItem: () => null, widgets: { inventory: 149 } }));
 
@@ -61,5 +62,19 @@ describe('eating bread', () => {
         await harness.advance(3);
         eat(1);
         expect(combat.nextAttackTick).toBe(13);
+    });
+});
+
+describe('eating a pie of February 2006', () => {
+    it.each([
+        ['rs:admiral_pie:0', 'You eat half the Admiral pie.'],
+        ['rs:admiral_pie:1', 'You eat the remaining Admiral pie.'],
+        ['rs:summer_pie:1', 'You eat the remaining Summer pie.'],
+    ])('says one line of %s, and nothing of health (video MSqqe-AI9LE, 10 August 2006)', (key, line) => {
+        const { player } = createPlayerHarness();
+        const said = jest.fn();
+        Object.assign(player, { sendMessage: said });
+        tell(player, 'Admiral pie', (eating as unknown as Record<string, Eating>)[key], true);
+        expect(said.mock.calls).toEqual([[line]]);
     });
 });

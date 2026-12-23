@@ -24,12 +24,34 @@ const clickSpecial = async (player: PlayerChannel, time: Lockstep, tab: number, 
 const goblin = async (player: PlayerChannel) =>
     (await player.look(4)).entities.find(entity => entity.type === 'npc' && entity.name === 'Goblin')!;
 
+interface Special {
+    weapon: number;
+    tab: number;
+    button?: number;
+    animation: number;
+    graphic: number;
+    /** The graphic is on whom it strikes. */
+    onTarget?: boolean;
+    sound: number;
+    energy: number;
+    /** Stuns, and does no damage. */
+    harmless?: boolean;
+}
+
 describe.each([
-    ['Shatter, the dragon mace', { weapon: 1434, tab: 88, animation: 1060, graphic: 251, energy: 25, damages: true }],
-    ['Sever, the dragon scimitar', { weapon: 4587, tab: 81, animation: 1872, graphic: 347, energy: 55, damages: true }],
-    ['Powerstab, the dragon 2h sword', { weapon: 7158, tab: 82, animation: 3157, graphic: 559, energy: 60, damages: true }],
-    ['Shove, the dragon spear', { weapon: 1249, tab: 87, animation: 1064, graphic: 253, energy: 25, damages: false }],
-])('%s', (_name, expected) => {
+    ['Shatter, the dragon mace', { weapon: 1434, tab: 88, animation: 1060, graphic: 251, sound: 2541, energy: 25 }],
+    ['Sever, the dragon scimitar', { weapon: 4587, tab: 81, animation: 1872, graphic: 347, sound: 2540, energy: 55 }],
+    ['Powerstab, the dragon 2h sword', { weapon: 7158, tab: 82, animation: 3157, graphic: 559, sound: 2530, energy: 60 }],
+    ['Shove, the dragon spear', { weapon: 1249, tab: 87, animation: 1064, graphic: 253, sound: 2544, energy: 25, harmless: true }],
+    ['Cleave, the dragon longsword', { weapon: 1305, tab: 81, animation: 1058, graphic: 248, sound: 2529, energy: 25 }],
+    ['Puncture, the dragon dagger', { weapon: 1215, tab: 89, animation: 1062, graphic: 252, sound: 2537, energy: 25 }],
+    ['Sweep, the dragon halberd', { weapon: 3204, tab: 84, button: 8, animation: 1203, graphic: 282, sound: 2533, energy: 30 }],
+    ['Clobber, the dragon axe', { weapon: 6739, tab: 75, animation: 2876, graphic: 479, sound: 2531, energy: 100 }],
+    [
+        'Energy Drain, the abyssal whip',
+        { weapon: 4151, tab: 93, button: 8, animation: 1658, graphic: 341, onTarget: true, sound: 2713, energy: 50 },
+    ],
+] as [string, Special][])('%s', (_name, expected) => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
@@ -45,7 +67,7 @@ describe.each([
         });
         goblinIndex = (await scene.spawnNpc('rs:goblin', GOBLIN_TILE)).worldIndex;
         ({ player, time } = await scene.begin());
-        await clickSpecial(player, time, expected.tab);
+        await clickSpecial(player, time, expected.tab, expected.button);
         await player.click((await goblin(player)).ref, 'Attack');
         seen = (await time.until({ observation: 'self.animation', where: { id: expected.animation }, maxTicks: 8 })).observations;
         seen.push(...(await time.advance(1)).observations);
@@ -59,19 +81,23 @@ describe.each([
         expect((await player.animation(expected.animation)).exists).toBe(true);
     });
 
-    it('is the armed blow, with its animation and graphic', () => {
+    it('is the armed blow, with its animation, graphic and sound', () => {
         expect(seen.some(observation => observation.type === 'self.animation' && observation.id === expected.animation)).toBe(true);
-        expect(seen.some(observation => observation.type === 'self.graphic' && observation.id === expected.graphic)).toBe(true);
+        // One on whom it strikes is not on the attacker (core/specials.test.ts has it on the target)
+        const graphics = seen.filter(({ type, id }) => type === 'self.graphic' && id === expected.graphic);
+        expect(graphics).toHaveLength(expected.onTarget ? 0 : 1);
+        const heard = seen.filter(({ type, soundId }) => type === 'message.PlaySound' && soundId === expected.sound);
+        expect(heard).toHaveLength(1);
     });
 
     it('takes its share of the bar', async () => {
         expect((await player.varp(SPECIAL_ENERGY_VARP)).value).toBe(1000 - expected.energy * 10);
     });
 
-    it(expected.damages ? 'strikes the goblin' : 'stuns the goblin without striking it', () => {
+    it(expected.harmless ? 'stuns the goblin without striking it' : 'strikes the goblin', () => {
         const struck = seen.some(observation => observation.type === 'npc.hit' && observation.index === goblinIndex);
-        expect(struck).toBe(expected.damages);
-        if (!expected.damages) {
+        expect(struck).toBe(!expected.harmless);
+        if (expected.harmless) {
             expect(scene.truth().npcs.find(npc => npc.index === goblinIndex)?.frozen).toBe(true);
         }
     });
@@ -238,6 +264,43 @@ describe('Chain-hit, the rune thrownaxe special, among goblins', () => {
             expect(seen.some(observation => observation.type === 'npc.hit' && observation.index === index)).toBe(true);
         }
         expect((await player.varp(SPECIAL_ENERGY_VARP)).value).toBe(800);
+    });
+});
+
+/** Clobber takes from the target's Defence and Magic what it took from its hitpoints. */
+describe('Clobber, the dragon axe special, on a dark wizard', () => {
+    let scene: Scene;
+    let before: Record<string, number>;
+    let after: Record<string, number>;
+    let dealt = 0;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 107 });
+        scene.placePlayer({
+            at: PLAYER,
+            skills: { attack: 99, strength: LEVEL, hitpoints: 99, defence: 99 },
+            equipment: { main_hand: 6739 },
+            settings: { autoRetaliateEnabled: false },
+        });
+        scene.removeNpcsInView(PLAYER);
+        const wizard = (await scene.spawnNpc('rs:dark_wizard', GOBLIN_TILE, 'WEST', { respawn: false })).worldIndex;
+        const { player, time } = await scene.begin();
+        const skills = () => ({ ...scene.truth().npcs.find(npc => npc.index === wizard)!.skills }) as Record<string, number>;
+        before = skills();
+        await clickSpecial(player, time, 75);
+        await player.click(`npc:${wizard}`, 'Attack');
+        const { observations } = await time.until({ observation: 'npc.hit', where: { index: wizard }, maxTicks: 12 });
+        dealt = Number(observations.find(({ type, index }) => type === 'npc.hit' && index === wizard)!.damage);
+        after = skills();
+    }, 180_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('lowers Defence and Magic by the damage it dealt', () => {
+        expect(dealt).toBeGreaterThan(0);
+        expect([after.defence, after.magic]).toEqual([Math.max(0, before.defence - dealt), Math.max(0, before.magic - dealt)]);
     });
 });
 

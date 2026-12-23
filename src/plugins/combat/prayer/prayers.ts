@@ -281,8 +281,9 @@ export const togglePrayer = (player: Player, prayer: Prayer): void => {
 export const prayAtAltar = (player: Player, animation: number, amount = player.skills.prayer.levelForExp): void => {
     const current = player.skills.prayer.level;
     if (current >= amount) {
-        // On film, 28 February 2007 (6RNx7Sbut8A), and in OSRS; the lines below have the small letter on film
-        player.sendMessage('You already have full Prayer points.');
+        // On film with the small letter, 24 August 2005 (Rif_5-90nkI, at 0:07), and in Lost City 377. The capital came with the
+        // lines below getting theirs, by 17 December 2006 (HezTIk9ye1Q), after our cache
+        player.sendMessage('You already have full prayer points.');
         return;
     }
     const boosting = current >= player.skills.prayer.levelForExp;

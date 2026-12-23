@@ -78,10 +78,13 @@ const turnedAway = (player: Player, guard: Npc): Promise<boolean> => {
     );
 };
 
+/** How the guards' entrance opens. */
+const ENTRANCE = { sound: 'rs:sound/bigdoor_open' };
+
 /**
  * The guards' entrance. It stands on the outer tile and closes its north edge: from outside, only a player in the
  * uniform goes in, and anyone else is turned away by a guard near it (or, with none near, simply not let in). Anyone
- * inside walks out.
+ * inside walks out. Its sound as the player steps up to it, and open for two ticks: OSRS recording 1698, t3951 to 3955.
  */
 export const openEntrance: objectInteractionActionHandler = async ({ player, object }) => {
     const outside = onDoorAxis(player, object);
@@ -92,7 +95,7 @@ export const openEntrance: objectInteractionActionHandler = async ({ player, obj
         }
         return;
     }
-    await walkThroughDoor(player, object, FORTRESS_DOOR_LEAF, outside);
+    await walkThroughDoor(player, object, FORTRESS_DOOR_LEAF, outside, ENTRANCE);
 };
 
 /**

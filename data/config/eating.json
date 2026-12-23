@@ -133,6 +133,48 @@
         "healed": null,
         "ticks": 2
     },
+    "___sourceAdmiralPie": "On film, capital and all, with no line about health: video MSqqe-AI9LE, 10 August 2006, at 2:33 and 7:22.",
+    "rs:admiral_pie:0": {
+        "first": "You eat half the Admiral pie.",
+        "healed": null
+    },
+    "rs:admiral_pie:1": {
+        "first": "You eat the remaining Admiral pie.",
+        "healed": null
+    },
+    "___unverifiedPies": "UNVERIFIED (MF-76): the lines of the garden, fish, wild and summer pies are the admiral pie's, which came with them. A film from before November 2006 of one being eaten would settle it.",
+    "rs:garden_pie:0": {
+        "first": "You eat half the Garden pie.",
+        "healed": null
+    },
+    "rs:garden_pie:1": {
+        "first": "You eat the remaining Garden pie.",
+        "healed": null
+    },
+    "rs:fish_pie:0": {
+        "first": "You eat half the Fish pie.",
+        "healed": null
+    },
+    "rs:fish_pie:1": {
+        "first": "You eat the remaining Fish pie.",
+        "healed": null
+    },
+    "rs:wild_pie:0": {
+        "first": "You eat half the Wild pie.",
+        "healed": null
+    },
+    "rs:wild_pie:1": {
+        "first": "You eat the remaining Wild pie.",
+        "healed": null
+    },
+    "rs:summer_pie:0": {
+        "first": "You eat half the Summer pie.",
+        "healed": null
+    },
+    "rs:summer_pie:1": {
+        "first": "You eat the remaining Summer pie.",
+        "healed": null
+    },
     "rs:plain_pizza:0": {
         "first": "You eat half of the pizza.",
         "ticks": 1

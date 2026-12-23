@@ -6,6 +6,7 @@ import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { isDying } from '@plugins/combat/core/combat-state';
 import { teleportBlocked } from '@plugins/combat/core/teleblock';
+import { landByTeleport } from '@plugins/items/teleports/crossing';
 import type { LandscapeObject } from '@runejs/filestore';
 
 /**
@@ -63,7 +64,7 @@ const takeAway = async (player: Player, to: { x: number; y: number }): Promise<v
     player.playAnimation(LEAVE_ANIMATION);
     await player.delayManager.applyDelay(LEAVE_TICKS);
     const landing = new Position(to.x + randomBetween(-PAD_REACH, PAD_REACH), to.y + randomBetween(-PAD_REACH, PAD_REACH), 0);
-    if (player.teleport(landing)) {
+    if (landByTeleport(player, landing)) {
         player.stopAnimation();
         player.sendMessage('Ancient magic teleports you to a place within the wilderness!');
     }

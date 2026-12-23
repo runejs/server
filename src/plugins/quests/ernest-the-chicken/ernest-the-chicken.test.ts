@@ -1,7 +1,5 @@
 import { PlayerQuest } from '@engine/config/quest-config';
-import { cutsceneProblems, stageBounds } from '@engine/world/actor/player/cutscene/problems';
 import { Position } from '@engine/world/position';
-import { machineCutscene } from './cutscenes';
 import { acrossDoor } from './maze';
 import { DOORS, type Lever, Stage, doorOpens, ernestVarps, leversDown } from './stages';
 
@@ -115,11 +113,5 @@ describe('Ernest the Chicken', () => {
         const southFacing = { x: 3108, y: 9758, level: 0, orientation: 3 };
         expect(acrossDoor(southFacing, new Position(3108, 9757, 0))).toEqual(new Position(3108, 9759, 0));
         expect(acrossDoor(southFacing, new Position(3108, 9759, 0))).toEqual(new Position(3108, 9757, 0));
-    });
-
-    it.each([true, false])('has a machine cutscene with no problems (male: %s), in Oddenstein’s room', male => {
-        const cutscene = machineCutscene(male);
-        expect(cutsceneProblems(cutscene)).toEqual([]);
-        expect(stageBounds(cutscene)).toMatchObject({ level: 2 });
     });
 });

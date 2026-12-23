@@ -23,6 +23,11 @@ export interface ShotOptions {
     // The animation and launch graphic of a special, in place of the style's and the ammunition's
     animation?: number;
     launchGraphic?: number;
+    // How high the launch graphic plays, and how many client cycles on
+    launchHeight?: number;
+    launchDelay?: number;
+    // The sound of a special, in place of the bow's or the throw's; null for none
+    sound?: number | null;
     // The graphic that flies, in place of the ammunition's
     travelGraphic?: number;
     // The roll to shoot with, in place of the player's plain ranged roll
@@ -52,8 +57,12 @@ export const shoot = async (attacker: Player, target: Actor, options: ShotOption
     const delay = playerShotTicks(profile, distance);
 
     attacker.playAnimation(options.animation ?? attackAnimationFor(attacker, style));
-    playFightSound([attacker, target], swingSoundOf(attacker, style));
-    attacker.playGraphics({ id: options.launchGraphic ?? projectile.launch, delay: 0, height: LAUNCH_HEIGHT });
+    playFightSound([attacker, target], options.sound === undefined ? swingSoundOf(attacker, style) : (options.sound ?? undefined));
+    attacker.playGraphics({
+        id: options.launchGraphic ?? projectile.launch,
+        delay: options.launchDelay ?? 0,
+        height: options.launchHeight ?? LAUNCH_HEIGHT,
+    });
     fireProjectile(attacker, target, options.travelGraphic ?? projectile.travel, distance, profile);
     // The roll reads the worn bonuses, so it comes before the last dart leaves the hand
     const struck = target.position.copy();

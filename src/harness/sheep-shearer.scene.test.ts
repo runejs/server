@@ -23,7 +23,8 @@ describe('Sheep Shearer', () => {
     const CRAFTING_ICON = 7670;
     /** The Thing's the_thing_shear, and the shearing sound (shear_sheep). */
     const THE_THING_SHEAR = 3570;
-    const SHEAR_SOUND = 761;
+    const SHEAR_ONCE_SOUND = 760;
+    const ESCAPE_SOUND = 686;
     /** The pair of shears on Fred's table (Lost City 377's rework). */
     const SHEARS_ON_THE_TABLE = { x: 3192, y: 3272 };
 
@@ -151,7 +152,7 @@ describe('Sheep Shearer', () => {
         let tried: string[];
         let told: string;
         let observed: Observation[];
-        let ranFrom: number;
+        let stood: { tick: number; at: string }[];
 
         beforeAll(async () => {
             // The pair of shears on Fred's table, as he says: walked up to, and seen there by the client
@@ -175,27 +176,35 @@ describe('Sheep Shearer', () => {
             const theThing = await scene.world.spawnNpc('rs:spy_penguin_sheep', new Position(IN_THE_FIELD.x + 2, IN_THE_FIELD.y), 'WEST');
             await time.advance(3);
             const seen = (await player.look(5)).entities.find(entity => entity.type === 'npc' && entity.index === theThing.worldIndex)!;
-            const from = theThing.position.copy();
             await player.click(seen.ref, 'Shear');
             tried = [];
             observed = [];
-            for (let tick = 0; tick < 6; tick++) {
+            stood = [];
+            for (let tick = 0; tick < 14; tick++) {
                 const { observations } = await time.advance(1);
                 observed.push(...observations);
                 tried.push(...messages(observations));
+                stood.push({ tick: time.tick, at: theThing.position.key });
             }
-            ranFrom = theThing.position.distanceBetween(from);
             server().teleport(new Position(BESIDE_FRED.x, BESIDE_FRED.y));
             await time.advance(3);
             told = await talkToFred(["Fred! Fred! I've seen The Thing!"]);
         }, 180_000);
 
-        it("gets away from the shears: its own animation, and it runs (Lost City 377's rework)", () => {
+        it('gets away from the shears as OSRS recorded it: a squeak, the message, and it runs', () => {
             expect(tried).toContain('The... whatever it is... manages to get away from you!');
             expect(observed.some(each => each.type === 'npc.animation' && Number(each.animation) === THE_THING_SHEAR)).toBe(true);
-            // The shearing sound, once
-            expect(observed.filter(each => each.type === 'message.PlaySound' && Number(each.soundId) === SHEAR_SOUND)).toHaveLength(1);
-            expect(ranFrom).toBeGreaterThan(0);
+            const sound = (soundId: number) =>
+                observed.filter(each => each.type === 'message.PlaySound' && Number(each.soundId) === soundId).map(each => each.tick);
+            const sheared = observed.find(each => each.type === 'self.animation' && each.id === 893)!.tick;
+            const squirmed = observed.find(each => each.type === 'npc.animation' && Number(each.animation) === THE_THING_SHEAR)!.tick;
+            const told = observed.find(each => messages([each]).some(line => line.startsWith('The... whatever it is...')))!.tick;
+            // It stands still under the shears, whatever it was doing before
+            const held = stood.find(each => each.tick === squirmed)!.at;
+            const runs = stood.find(each => each.tick > squirmed && each.at !== held)!.tick;
+            expect(sound(SHEAR_ONCE_SOUND)).toEqual([sheared]);
+            expect(sound(ESCAPE_SOUND)).toEqual([sheared + 1]);
+            expect([squirmed, told, runs].map(tick => tick - sheared)).toEqual([1, 3, 4]);
         });
 
         it('gives the player something to tell Fred, who does not believe them', () => {

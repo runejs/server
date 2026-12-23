@@ -2,6 +2,7 @@ import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-intera
 import type { DialogueTree } from '@engine/world/actor/dialogue';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import { Position } from '@engine/world/position';
+import { landByTeleport } from '@plugins/items/teleports/crossing';
 import { Mood } from '@plugins/quests/mesanim';
 import { ESSENCE_MINE_EXITS, castCurseTeleport, teleportToEssenceMine } from '@plugins/skills/runecrafting/essence-mine.plugin';
 import { stageOf } from './stages';
@@ -143,6 +144,6 @@ export const talkToCromperty: npcInteractionActionHandler = async ({ player, npc
     if (destination === 'essence') {
         await teleportToEssenceMine(player, npc, ESSENCE_MINE_EXITS.cromperty);
     } else if (destination === 'depot' && (await castCurseTeleport(player, npc, RPDT_INCANTATION))) {
-        player.teleport(RPDT_DEPOT);
+        landByTeleport(player, RPDT_DEPOT);
     }
 };
