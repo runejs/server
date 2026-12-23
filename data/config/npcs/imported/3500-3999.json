@@ -4680,7 +4680,10 @@
             }
         },
         "respawn_time": 25,
-        "___unverified": "UNVERIFIED (CB-28): its respawn time is that of the rift's other two, the Confusion beast and the Hopeless creature. A recording of one killed would settle it"
+        "___unverified": "UNVERIFIED (CB-28): its respawn time is that of the rift's other two, the Confusion beast and the Hopeless creature. A recording of one killed would settle it",
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) lists nothing"
+        }
     },
     "rs:angry_giant_rat:3662": {
         "cache": {
@@ -4796,7 +4799,10 @@
             }
         },
         "respawn_time": 25,
-        "___unverified": "UNVERIFIED (CB-28): its respawn time is that of the rift's other two, the Confusion beast and the Hopeless creature. A recording of one killed would settle it"
+        "___unverified": "UNVERIFIED (CB-28): its respawn time is that of the rift's other two, the Confusion beast and the Hopeless creature. A recording of one killed would settle it",
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) lists nothing"
+        }
     },
     "rs:angry_bear:3664": {
         "cache": {

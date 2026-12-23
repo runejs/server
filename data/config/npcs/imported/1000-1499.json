@@ -193,8 +193,9 @@
                 "death": 538
             }
         },
-        "drop_table": [],
-        "drop_source": "OSRS wiki \"Spider\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag, Larran's key, Slayer's enchantment"
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) and Lost City 377 have nothing, and the OSRS wiki only what came after 2006"
+        }
     },
     "rs:giant_bat:1005": {
         "cache": {
@@ -7656,7 +7657,15 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): \"100%=Bones\", and nothing else"
     },
     "rs:dunstan": {
         "cache": {
@@ -37936,7 +37945,15 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): \"100%=Bones\", and nothing else"
     },
     "rs:skraeling:1368": {
         "cache": {
@@ -37990,7 +38007,15 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): \"100%=Bones\", and nothing else"
     },
     "rs:fishmonger": {
         "cache": {
@@ -38223,7 +38248,15 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): \"100%=Bones\", and nothing else"
     },
     "rs:einar": {
         "cache": {
@@ -38339,7 +38372,15 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): \"100%=Bones\", and nothing else"
     },
     "rs:thorhild": {
         "cache": {
@@ -38455,7 +38496,15 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): \"100%=Bones\", and nothing else"
     },
     "rs:yrsa:1384": {
         "cache": {
@@ -38607,7 +38656,15 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): \"100%=Bones\", and nothing else"
     },
     "rs:valgerd": {
         "cache": {
@@ -38723,7 +38780,15 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): \"100%=Bones\", and nothing else"
     },
     "rs:broddi": {
         "cache": {
@@ -38839,7 +38904,15 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): \"100%=Bones\", and nothing else"
     },
     "rs:ragnvald": {
         "cache": {
@@ -40915,8 +40988,9 @@
                 "death": 538
             }
         },
-        "drop_table": [],
-        "drop_source": "OSRS wiki \"Spider\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag, Larran's key, Slayer's enchantment"
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) lists nothing, and the OSRS wiki only what came after 2006"
+        }
     },
     "rs:spider:1474": {
         "cache": {
