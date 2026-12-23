@@ -3,6 +3,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import type { WorldInstance } from '@engine/world/instances';
 import type { Item, ItemData } from '@engine/world/items/item';
 import type { Position } from '@engine/world/position';
+import { deathLinesOf } from '@plugins/items/item-rules';
 import { isPraying } from '../prayer/prayers';
 
 /**
@@ -103,6 +104,7 @@ export const dropOnDeath = (
     if (onLost) {
         onLost(divided.lost);
     } else {
+        divided.lost.flatMap(deathLinesOf).forEach(line => player.sendMessage(line));
         // What falls to the floor leaves the player's hands: a used degrading piece breaks, and broken can be traded
         // and dropped (a keeper who holds what was lost, above, holds it as it was).
         divided.lost = divided.lost.map(item => itemFamilies.dropped(item));

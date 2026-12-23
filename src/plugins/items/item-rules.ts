@@ -20,6 +20,17 @@ export const setDropRule = (name: string, rule: DropRule): void => {
     dropRules.set(name, rule);
 };
 
+/** What a player is told as they lose the item in death, or nothing. */
+export type DeathLine = (item: Item) => string | undefined;
+
+const deathLines = new Map<string, DeathLine>();
+
+export const setDeathLine = (name: string, line: DeathLine): void => {
+    deathLines.set(name, line);
+};
+
+export const deathLinesOf = (item: Item): string[] => [...deathLines.values()].flatMap(line => line(item) ?? []);
+
 export const setPickupRule = (name: string, rule: PickupRule): void => {
     pickupRules.set(name, rule);
 };

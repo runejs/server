@@ -381,6 +381,33 @@ export class Scene {
         time.forget(this.secondClient);
     }
 
+    /**
+     * The second player opens a new client in place of the one that was lost, and logs in with it: a new login, not the
+     * reconnection of a client that still knows them. The world goes on meanwhile, a tick to every client step.
+     */
+    public async openSecondClient(time: Lockstep): Promise<PlayerChannel> {
+        const cacheDir = ensureClientCache(this.harness.builtCacheDir, resolve('.harness', 'client-cache'));
+        const client = await this.launchClient('client-2', SECOND_USERNAME, cacheDir);
+        this.secondClient = client;
+        // A character still in the world after its client went has a dead connection, whose bytes nobody will read
+        const socket = () => {
+            const theirs = this.serverPlayer(SECOND_USERNAME)?.socket;
+            return theirs && !theirs.destroyed ? theirs : null;
+        };
+        time.follow({ client, socket });
+        const index = this.client ? 1 : 0;
+        await this.reachLoginScreen(time, index);
+        await client.call('login');
+        for (let step = 0; step < LOGIN_STEP_BUDGET; step++) {
+            await time.advance(1);
+            if ((await client.call<ClientStatus>('status')).inGame) {
+                await time.advance(SETTLE_TICKS);
+                return new PlayerChannel(client);
+            }
+        }
+        throw new Error('The second player did not get into the game again.');
+    }
+
     private clientAt(index: number): ClientProcess {
         const client = index === 0 ? this.client : this.secondClient;
         if (!client) {

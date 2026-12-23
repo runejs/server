@@ -1,6 +1,6 @@
 import type { ButtonAction } from '@engine/action/pipe/button.action';
 import { createCombatActor } from '@plugins/combat/core/_testing';
-import { combatStateOf } from '@plugins/combat/core/combat-state';
+import { rememberAttack } from '@plugins/combat/core/combat-state';
 import { handler } from './logout-button.plugin';
 
 jest.mock('@engine/config/config-handler', () => ({ findNpc: jest.fn(), findItem: jest.fn(), widgets: { logoutTab: 182 } }));
@@ -14,7 +14,7 @@ describe('the log-out button after a hit', () => {
         Object.assign(player.actor, { logout });
         said = player.actor.sendMessage as jest.Mock;
         await player.advance(1);
-        combatStateOf(player.actor).attackers.set(createCombatActor('npc').actor, player.tickQueue.currentTick);
+        rememberAttack(player.actor, createCombatActor('npc').actor, 1);
         // The click comes between ticks, ahead of the one it is played in
         await player.advance(after - 1);
         await handler({ player: player.actor } as unknown as ButtonAction);

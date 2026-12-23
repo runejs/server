@@ -173,9 +173,27 @@ export enum SidebarTab {
 export { Rights };
 
 /**
- * How long a player whose connection dropped in an encounter stays in the world, in ticks: a minute.
+ * How long a player whose connection is gone stays in the world at most while something keeps them there, in ticks: a minute, as
+ * Lost City 377's engine has it (World.ts, TIMEOUT_NO_RESPONSE).
  */
 export const LINK_DEAD_TICKS = 100;
+
+/** What keeps a player in the world whose connection is gone, besides an encounter. */
+export interface LostPlayerHold {
+    /** Kept while it says so, for LINK_DEAD_TICKS at most. */
+    keeps: (player: Player) => boolean;
+    /** Kept while it says so, however long: what has begun with them is finished first. */
+    finishes?: (player: Player) => boolean;
+    /** Notes, as a new login of theirs takes the place of the one who was kept, what it is to give to that one. */
+    carries?: (player: Player) => (next: Player) => void;
+}
+
+const lostPlayerHolds = new Map<string, LostPlayerHold>();
+
+/** Sets the hold kept under this name, replacing any earlier one of that name (a plugin loaded again). */
+export const holdLostPlayers = (name: string, hold: LostPlayerHold): void => {
+    lostPlayerHolds.set(name, hold);
+};
 
 /**
  * A player character within the game world.
@@ -413,15 +431,15 @@ export class Player extends Actor {
     }
 
     /**
-     * Whether the player's connection is gone but their character is still in the world, held there by an encounter.
+     * Whether the player's connection is gone but their character is still in the world, held there by an encounter or a fight.
      */
     public get linkDead(): boolean {
         return this._linkDead;
     }
 
     /**
-     * The client's connection has gone. A player an encounter holds stays in the world, as the game kept a player in
-     * combat: the fight plays out without them (they can die in it), and they are logged out once it lets go of
+     * The client's connection has gone. A player whom an encounter or other content holds (`holdLostPlayers`: a fight, a
+     * death) stays in the world: it plays out without them (they can die in it), and they are logged out once it lets go of
      * them or after LINK_DEAD_TICKS, whichever comes first. A reconnection meanwhile picks the same character up
      * (`reattach`). Anyone else is logged out at once.
      */
@@ -429,14 +447,22 @@ export class Player extends Actor {
         if (!this.active || this._linkDead) {
             return;
         }
-        if (!this.lock.has('encounter')) {
+        const holds = [...lostPlayerHolds.values()];
+        const finishes = (): boolean => holds.some(hold => hold.finishes?.(this));
+        const kept = (): boolean => this.lock.has('encounter') || holds.some(hold => hold.keeps(this));
+        if (!kept() && !finishes()) {
             this.logout();
             return;
         }
         this._linkDead = true;
-        logger.info(`${this.username} lost their connection in an encounter; held in the world.`);
+        logger.info(`${this.username} lost their connection in a fight or the like; held in the world.`);
+        // Nobody is there to answer what is on their screen: a trade ends for the other at once, a shop is left. An encounter's own
+        // words stay up, for whoever reconnects to it
+        if (!this.lock.has('encounter')) {
+            this.interfaceState.closeAllSlots();
+        }
         const holdOut = async (): Promise<void> => {
-            for (let tick = 0; tick < LINK_DEAD_TICKS && this._linkDead && this.lock.has('encounter'); tick++) {
+            for (let tick = 0; this._linkDead && (finishes() || (tick < LINK_DEAD_TICKS && kept())); tick++) {
                 await activeWorld.ticks(1);
             }
             if (this._linkDead) {
@@ -445,6 +471,29 @@ export class Player extends Actor {
             }
         };
         void holdOut();
+    }
+
+    /**
+     * The player has logged in anew, from a client that knows nothing, while their character was kept in the world: it is saved
+     * and leaves now, so that they get themselves back as they stood, and what goes on with them goes on with the one who comes
+     * in (`carries`), which is told what by the function this resolves to. What has begun with them, as a death, is finished
+     * first. Null when they may not come in yet: an encounter cannot be entered halfway, only reconnected to.
+     */
+    public async makeWay(): Promise<((next: Player) => void) | null> {
+        const holds = [...lostPlayerHolds.values()];
+        while (this._linkDead && holds.some(hold => hold.finishes?.(this))) {
+            await activeWorld.ticks(1);
+        }
+        if (!this.active) {
+            return () => undefined;
+        }
+        if (!this._linkDead || this.lock.has('encounter')) {
+            return null;
+        }
+        const carried = holds.map(hold => hold.carries?.(this));
+        this._linkDead = false;
+        this.logout();
+        return next => carried.forEach(give => give?.(next));
     }
 
     /**
@@ -457,6 +506,10 @@ export class Player extends Actor {
         this._outCipher = outCipher;
         this._outgoingPackets.attach(socket);
         this._linkDead = false;
+        // Their client still shows what was closed while it was away
+        if (!this.interfaceState.hasAnyOpen()) {
+            this._outgoingPackets.closeActiveWidgets();
+        }
         logger.info(`${this.username} reconnected.`);
     }
 

@@ -23,7 +23,12 @@ const respawn: playerDeathActionHandler = ({ player, killer, rules }) => {
     const winner = killer && isPlayer(killer) ? killer : undefined;
     winner?.sendMessage(defeatMessage(player));
     if (rules.dropItems) {
-        dropOnDeath(player, player.position.copy(), { skulled: isSkulled(player), owner: winner, onLost: rules.onLost, instance: rules.dropIn });
+        dropOnDeath(player, player.position.copy(), {
+            skulled: isSkulled(player),
+            owner: winner,
+            onLost: rules.onLost,
+            instance: rules.dropIn,
+        });
     }
     clearSkull(player);
 
@@ -46,7 +51,8 @@ const respawn: playerDeathActionHandler = ({ player, killer, rules }) => {
 
 const plugin: ContentPlugin = {
     pluginId: 'rs:player_death',
-    hooks: [{ type: 'player_death', handler: respawn }],
+    // Before the prayers go off in the same step: Protect Item has its say while it is still lit
+    hooks: [{ type: 'player_death', priority: 10, handler: respawn }],
 };
 
 export default plugin;
