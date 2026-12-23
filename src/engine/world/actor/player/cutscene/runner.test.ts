@@ -2,13 +2,17 @@ import { MinimapState } from '@engine/net/outbound-packet-handler';
 import { PlayerLock } from '@engine/world/actor/player/lock';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
-import { playCutscene, playCutscenes } from './runner';
+import { isPerforming, playCutscene, playCutscenes } from './runner';
 import { Cutscene } from './schema';
 
 /** The world's clock, moved by the tests: each `ticks` waits for the next `tick()`. */
 const mockWaiting: (() => void)[] = [];
+const mockSpawnNpc = jest.fn();
 jest.mock('@engine/world', () => ({
-    activeWorld: { ticks: () => new Promise<void>(resolve => mockWaiting.push(resolve)) },
+    activeWorld: {
+        ticks: () => new Promise<void>(resolve => mockWaiting.push(resolve)),
+        spawnNpc: (...args: unknown[]) => mockSpawnNpc(...args),
+    },
 }));
 
 const tick = async (count = 1): Promise<void> => {
@@ -43,7 +47,8 @@ const watcher = () => {
         lock: new PlayerLock(),
         position: new Position(AT.x, AT.y, AT.level),
         arena: null,
-        personalInstance: {},
+        personalInstance: { name: 'personal' },
+        instance: { name: 'world' },
         interaction: { cancel: jest.fn() },
         walkingQueue: { clear: jest.fn(), speed: null },
         interfaceState: { closeAllSlots: jest.fn(), chatboxWidget: null },
@@ -93,5 +98,98 @@ describe('playing cutscenes', () => {
         const second = playCutscene(player, threeTicks('second'));
         await tick(4);
         await expect(second).resolves.toBe('finished');
+    });
+
+    describe("with the world's own people", () => {
+        const npc = () => {
+            const own = {
+                type: 'npc',
+                exists: true,
+                haltRandomMovement: jest.fn(),
+                resumeWandering: jest.fn(),
+                despawn: jest.fn(),
+                kill: jest.fn(() => (own.exists = false)),
+                playAnimation: jest.fn(),
+            };
+            return own;
+        };
+        const twoGuards = (steps: object[]): Cutscene =>
+            Cutscene.parse({
+                id: 'guards',
+                stage: 'shared',
+                player: { at: AT },
+                fade: false,
+                actors: { own: { npc: 'rs:guard', at: AT }, copy: { npc: 'rs:guard', at: AT } },
+                steps,
+                length: 3,
+                end: 'stay',
+            });
+
+        it('has an NPC of the world play its part, and lets it go; only a copy is made and taken away', async () => {
+            const { player } = watcher();
+            const [own, copy] = [npc(), npc()];
+            mockSpawnNpc.mockReset().mockResolvedValue(copy);
+            const played = playCutscene(player, twoGuards([{ at: 1, actor: 'own', anim: 422 }]), { cast: { own: own as never } });
+            await tick(2);
+            expect([own.haltRandomMovement.mock.calls.length, isPerforming(own as never), isPerforming(copy as never)]).toEqual([
+                1,
+                true,
+                false,
+            ]);
+            expect(own.playAnimation).toHaveBeenCalled();
+            await tick(3);
+            await expect(played).resolves.toBe('finished');
+            expect(mockSpawnNpc).toHaveBeenCalledTimes(1);
+            expect([own.resumeWandering.mock.calls.length, own.despawn.mock.calls.length, copy.despawn.mock.calls.length]).toEqual([
+                1, 0, 1,
+            ]);
+            expect(isPerforming(own as never)).toBe(false);
+        });
+
+        it('takes one out of the world as a death does when a step says so: it comes back in its time, a copy does not', async () => {
+            const { player } = watcher();
+            const [own, copy] = [npc(), npc()];
+            mockSpawnNpc.mockReset().mockResolvedValue(copy);
+            const steps = [
+                { at: 1, actor: 'own', despawn: true },
+                { at: 1, actor: 'copy', despawn: true },
+                { at: 2, actor: 'player', say: 'Gone.' },
+            ];
+            const overhead = jest.fn();
+            Object.assign(player, { overhead });
+            const played = playCutscene(player, twoGuards(steps), { cast: { own: own as never } });
+            await tick(5);
+            await expect(played).resolves.toBe('finished');
+            expect(own.kill).toHaveBeenCalledWith(true);
+            expect(copy.kill).toHaveBeenCalledWith(false);
+            expect(own.resumeWandering).not.toHaveBeenCalled();
+        });
+
+        it('plays on without one that is killed meanwhile', async () => {
+            const { player } = watcher();
+            const [own, copy] = [npc(), npc()];
+            mockSpawnNpc.mockReset().mockResolvedValue(copy);
+            const played = playCutscene(player, twoGuards([{ at: 2, actor: 'own', anim: 422 }]), { cast: { own: own as never } });
+            await tick(1);
+            own.exists = false;
+            await tick(4);
+            await expect(played).resolves.toBe('finished');
+            expect(own.playAnimation).not.toHaveBeenCalled();
+            expect(own.resumeWandering).not.toHaveBeenCalled();
+        });
+
+        it("plays in the player's own instance, or openly in the world's", async () => {
+            for (const [openly, name] of [
+                [undefined, 'personal'],
+                [true, 'world'],
+            ] as const) {
+                const { player } = watcher();
+                mockSpawnNpc.mockReset().mockImplementation(async () => npc());
+                const played = playCutscene(player, twoGuards([{ at: 0, minimap: 'black' }]), { openly });
+                await tick(5);
+                await played;
+                expect(mockSpawnNpc.mock.calls.map(call => call[4])).toEqual([{ name }, { name }]);
+            }
+        });
     });
 });

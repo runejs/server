@@ -191,6 +191,14 @@ tiles of it (the client loads 104 tiles around the player).
 In a quest's cutscene an actor may be a cast member instead of an NPC: see
 [Cast members as actors](#cast-members-as-actors).
 
+Code that plays a cutscene on a shared stage has two more ways (`CutsceneOptions` in `runner.ts`):
+
+- `cast`, NPCs of the world by actor name: they play the part themselves instead of a copy. One starts from where it
+  stands, does not wander meanwhile, and goes back to what it did afterwards. A `despawn` step takes it out of the world
+  as a death does, to come back after its respawn time. `isPerforming(npc)` says whether one is in somebody's cutscene.
+- `openly`, played in the world everyone is in: others see the actors, objects and spot animations too. The camera,
+  sounds and words stay the watching player's.
+
 ## Steps
 
 Every step has `at`, the tick it plays on (0 to 200). A step is either an actor step, which has an `actor` field, or
