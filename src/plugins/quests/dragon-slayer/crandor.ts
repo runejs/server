@@ -111,9 +111,10 @@ const inLair = (position: Position): boolean =>
     position.level === 0 && position.x >= LAIR.x1 && position.x <= LAIR.x2 && position.y >= LAIR.y1 && position.y <= LAIR.y2;
 
 /**
- * As she falls the player stands outside the gate with the scroll before
- * them, four ticks after the last blow (her death_ticks, and one for the scroll): videos of 21 July and 16 September 2006 (zmYEl97Smxs, 3:43; FZZRg4PFBj8, 0:43). Lost City's dragon_complete: out of her lair, the ship's hire and repairs forgotten, and the quest done (its
- * rewards are the quest's own, given as it completes).
+ * As she falls the player stands outside the gate with the scroll before them, four ticks after the last blow (her
+ * death_ticks, and one for the scroll): videos of 21 July and 16 September 2006 (zmYEl97Smxs, 3:43; FZZRg4PFBj8, 0:43). Lost
+ * City's dragon_complete: out of her lair, the ship's hire and repairs forgotten, and the quest done (its rewards are the
+ * quest's own, given as it completes).
  */
 export const slayElvarg = (player: Player): void => {
     if (inLair(player.position)) {

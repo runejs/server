@@ -1,7 +1,9 @@
 import { findItem } from '@engine/config/config-handler';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
+import { startCombat } from '@plugins/combat/core/combat-loop';
 import { queueHit } from '@plugins/combat/core/hits';
+import { npcStrategy } from '@plugins/combat/core/strategies/npc';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -166,6 +168,21 @@ describe('Dragon Slayer, the other ways', () => {
         await time.advance(10);
         expect([held('rs:map_part:1536'), held('rs:law_rune')]).toEqual([1, 0]);
         expect(at()).toEqual([OUTSIDE_WORMBRAINS_CELL.x, OUTSIDE_WORMBRAINS_CELL.y, 0]);
+    }, 180_000);
+
+    it('has Melzar rave nearly all the while he fights', async () => {
+        await goTo({ x: 2930, y: 9649, level: 0 });
+        const melzar = scene.world.npcList.find((npc): npc is Npc => npc?.key === 'rs:melzar_the_mad')!;
+        startCombat(melzar, server(), npcStrategy(melzar));
+        const shouts: number[] = [];
+        for (let tick = 0; tick < 100; tick++) {
+            server().skills.setHitpoints(server().skills.hitpoints.levelForExp);
+            const { observations } = await time.advance(1);
+            shouts.push(...observations.filter(each => each.type === 'npc.chat' && each.id === melzar.id).map(each => each.tick));
+        }
+        // One tick in five; a shout stands some five ticks, so one is over him about two thirds of the time
+        expect(shouts.length).toBeGreaterThanOrEqual(12);
+        expect(shouts.length).toBeLessThanOrEqual(30);
     }, 180_000);
 
     it('has the sailors to Karamja hear of Crandor, and none of them go', async () => {
