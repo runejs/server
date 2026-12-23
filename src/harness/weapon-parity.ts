@@ -52,7 +52,8 @@ export const weaponCases: Array<[string, WeaponCase]> = [
     // Recorded (OSRS 90, 26 stabs); 2080 is the Barrows spear's
     ['leaf-bladed spear', { weapon: 4158, tab: 87, animation: 428, speed: 5, sound: 2562 }],
     ['rune spear', { weapon: 1247, tab: 87, animation: 428, speed: 6, sound: 2562 }],
-    ['dragon spear', { weapon: 1249, tab: 87, animation: 381, speed: 6, sound: 2562 }],
+    // Five ticks from 9 May 2005 to 21 April 2021 (the OSRS wiki)
+    ['dragon spear', { weapon: 1249, tab: 87, animation: 381, speed: 5, sound: 2562 }],
     ['rune claws', { weapon: 3101, tab: 78, animation: 393, speed: 4, sound: 2548 }],
     ['abyssal whip', { weapon: 4151, tab: 93, animation: 1658, speed: 4, sound: 2720 }],
     ['fire battlestaff', { weapon: 1393, tab: 90, animation: 419, speed: 5, sound: 2560 }],
