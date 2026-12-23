@@ -5265,7 +5265,9 @@
                         "shoot": 4230
                     },
                     "block": 424
-                }
+                },
+                "ammunition": "bolts",
+                "attack_range": 7
             }
         },
         "metadata": {

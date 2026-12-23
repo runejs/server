@@ -129,9 +129,9 @@ export interface WeaponInfo {
      */
     attack_range?: number;
     /**
-     * The group tag of the ammunition a ranged weapon fires from the quiver, e.g. `arrows`.
+     * What a ranged weapon fires from the quiver: the group tag of its ammunition, e.g. `arrows`, or several, or items by key.
      */
-    ammunition?: string;
+    ammunition?: string | string[];
     /**
      * The weapon's special attack: the energy it costs, in percent, and the key of the plugin that performs it.
      */

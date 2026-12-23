@@ -6834,7 +6834,10 @@
                         "shoot": 426
                     },
                     "block": 424
-                }
+                },
+                "ammunition": "arrows",
+                "attack_range": 10,
+                "attack_sound": 2700
             }
         },
         "metadata": {

@@ -8939,6 +8939,29 @@
                         "shoot": 4230
                     },
                     "block": 424
+                },
+                "ammunition": [
+                    "rs:bone_bolts",
+                    "rs:barbed_bolts",
+                    "rs:bronze_bolt",
+                    "rs:bronze_bolt:p",
+                    "rs:bronze_bolts_p_plus",
+                    "rs:bronze_bolts_p_plus_plus",
+                    "rs:blurite_bolt",
+                    "rs:blurite_bolts_p",
+                    "rs:blurite_bolts_p_plus",
+                    "rs:blurite_bolts_p_plus_plus",
+                    "rs:iron_bolt",
+                    "rs:iron_bolts_p",
+                    "rs:iron_bolts_p_plus",
+                    "rs:iron_bolts_p_plus_plus"
+                ],
+                "___ammunition": "Bone bolts, barbed ones, and plain metal ones up to iron (the OSRS wiki)",
+                "attack_range": 6,
+                "attack_sound": 1081,
+                "special_attack": {
+                    "energy": 75,
+                    "key": "rs:dorgeshuun_crossbow"
                 }
             }
         },
@@ -8994,7 +9017,7 @@
         "groups": [
             "equipment",
             "quiver",
-            "bolts"
+            "bone_bolts"
         ],
         "equipment_data": {
             "equipment_slot": "quiver",
@@ -9027,8 +9050,7 @@
         "metadata": {
             "wikiId": "Bone_bolts",
             "projectile": {
-                "launch": 28,
-                "travel": 27
+                "travel": 696
             }
         }
     },

@@ -5971,10 +5971,15 @@
                 "style": "crossbow",
                 "animations": {
                     "attack": {
-                        "shoot": 4230
+                        "shoot": 2075
                     },
-                    "block": 424
-                }
+                    "block": 424,
+                    "stand": 2074,
+                    "walk": 2076,
+                    "run": 2077
+                },
+                "ammunition": "rack",
+                "attack_range": 8
             }
         },
         "metadata": {
@@ -6278,7 +6283,8 @@
                 "launch": 28,
                 "travel": 27
             },
-            "___projectile": "travel: OSRS recordings, with Karil's firing animation. UNVERIFIED (FD-12): launch, as the other bolts of the 377 cache"
+            "___projectile": "travel: OSRS recordings, with Karil's firing animation. UNVERIFIED (FD-12): launch, as the other bolts of the 377 cache",
+            "breaks": "always"
         }
     },
     "rs:bolt_rack:stack_2": {
@@ -9185,7 +9191,9 @@
                         "shoot": 426
                     },
                     "block": 424
-                }
+                },
+                "ammunition": "ogre_arrows",
+                "attack_range": 5
             }
         },
         "metadata": {

@@ -46,6 +46,9 @@ describe.each([
     ['Cleave, the dragon longsword', { weapon: 1305, tab: 81, animation: 1058, graphic: 248, sound: 2529, energy: 25 }],
     ['Puncture, the dragon dagger', { weapon: 1215, tab: 89, animation: 1062, graphic: 252, sound: 2537, energy: 25 }],
     ['Sweep, the dragon halberd', { weapon: 3204, tab: 84, button: 8, animation: 1203, graphic: 282, sound: 2533, energy: 30 }],
+    ['Impale, the rune claws', { weapon: 3101, tab: 78, animation: 923, graphic: 274, sound: 2534, energy: 25 }],
+    ['Weaken, Darklight', { weapon: 6746, tab: 81, animation: 2890, graphic: 483, sound: 225, energy: 50 }],
+    ['Backstab, the bone dagger', { weapon: 8872, tab: 89, animation: 4198, graphic: 704, sound: 1084, energy: 75 }],
     ['Clobber, the dragon axe', { weapon: 6739, tab: 75, animation: 2876, graphic: 479, sound: 2531, energy: 100 }],
     [
         'Energy Drain, the abyssal whip',

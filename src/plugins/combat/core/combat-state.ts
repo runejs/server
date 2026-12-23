@@ -1,5 +1,6 @@
 import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
+import type { Npc } from '@engine/world/actor/npc';
 import { Skill } from '@engine/world/actor/skills';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import type { Departure } from './departure';
@@ -40,6 +41,8 @@ export interface CombatState {
     // A fight content started (turnOn): where it began and how far from there the NPC follows its target, in
     // place of the leash its spawn gives it
     leash?: { x: number; y: number; range: number };
+    // Who last hit the actor, by name: a player's or an NPC's, who may have left since
+    lastHitBy?: string;
     // A player's teleports, which blows in the air do not follow them through
     departure?: Departure;
 }
@@ -63,6 +66,14 @@ export const combatStateOf = (actor: Actor): CombatState => {
     return actor.metadata.combat;
 };
 
+const nameOf = (actor: Actor): string => (isPlayer(actor) ? `player ${actor.username}` : `npc ${(actor as Npc).uuid}`);
+
+/**
+ * Whether the target does not suspect the attacker: nobody has hit it yet, or somebody else did last (Jagex's Mod Ash, 11 June
+ * 2019, on the OSRS wiki's Dorgeshuun crossbow).
+ */
+export const isUnsuspecting = (target: Actor, attacker: Actor): boolean => combatStateOf(target).lastHitBy !== nameOf(attacker);
+
 /**
  * Notes an attack, and with one that landed its damage. One who has left the world is not noted: it would be for good; and one
  * that goes unnoticed is no attacker, though its damage counts.
@@ -76,6 +87,7 @@ export const rememberAttack = (target: Actor, attacker: Actor, damage?: number):
         state.attackers.set(attacker, target.tickQueue.currentTick);
     }
     if (damage !== undefined) {
+        state.lastHitBy = nameOf(attacker);
         let dealt = state.damageLog.get(attacker) ?? 0;
         if (isPlayer(attacker)) {
             dealt += state.damageByAbsent.get(attacker.username) ?? 0;

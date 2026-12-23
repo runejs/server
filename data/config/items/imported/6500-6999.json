@@ -6911,6 +6911,11 @@
                         "stab": 386
                     },
                     "block": 388
+                },
+                "demonbane": true,
+                "special_attack": {
+                    "energy": 50,
+                    "key": "rs:darklight"
                 }
             }
         },
