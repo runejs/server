@@ -120,6 +120,42 @@ describe('a walking queue', () => {
         });
     });
 
+    /**
+     * A player who runs as they click has their walk worked out from a tile they have left by the time the server has it: from here the
+     * first step may be a diagonal round a corner. The game takes it along x, or else along y (Lost City 377, PathingEntity.takeStep).
+     */
+    describe('with a corner in the way', () => {
+        const BLOCKED = '3201,3200';
+        const walkRound = (blocked: string[], to: [number, number]): string[] => {
+            const { actor, walk, queue } = createWalker();
+            const allowed = (from: Position, at: Position) =>
+                ![`${at.x},${at.y}`, `${at.x},${from.y}`, `${from.x},${at.y}`].some(tile => blocked.includes(tile));
+            Object.assign(actor.pathfinding, { canMoveTo: allowed, canStep: allowed });
+            walk(to);
+            const tiles: string[] = [];
+            for (let turn = 0; turn < 8; turn++) {
+                const { x, y } = actor.position;
+                queue.process();
+                if (actor.position.x !== x || actor.position.y !== y) {
+                    tiles.push(`${actor.position.x},${actor.position.y}`);
+                }
+            }
+            return tiles;
+        };
+
+        it('steps along y where the diagonal and x are shut, and goes on to the tile', () => {
+            expect(walkRound([BLOCKED], [3202, 3201])).toEqual(['3200,3201', '3201,3201', '3202,3201']);
+        });
+
+        it('steps along x first where both are open', () => {
+            expect(walkRound(['3200,3201'], [3201, 3202])).toEqual(['3201,3200', '3201,3201', '3201,3202']);
+        });
+
+        it('stops where neither can be taken', () => {
+            expect(walkRound([BLOCKED, '3200,3201'], [3202, 3202])).toEqual([]);
+        });
+    });
+
     describe("a script's own step", () => {
         const EAST = 4;
         beforeEach(() => {

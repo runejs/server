@@ -75,45 +75,50 @@ export class WalkingQueue {
     }
 
     /**
-     * Adds the steps from the end of the walk to a tile, a tile at a time, straight then diagonal as the client
-     * draws a waypoint. A step that cannot be taken ends the walk there: the actor walks up to it and stops, and
-     * later waypoints are ignored, since they lay beyond it. A forced walk takes every step (set `forced` first).
+     * Adds the steps from the end of the walk to a tile, a tile at a time, diagonal then straight as the client draws a
+     * waypoint. A diagonal that cannot be taken is stepped along x, or else along y, and the walk goes on from there, as the
+     * game's engine has it (Lost City 377, PathingEntity.takeStep): a player who runs as they click has their walk worked out
+     * from a tile they have left by the time it is here. With no step to take the walk ends there: the actor walks up to it and
+     * stops, and later waypoints are ignored, since they lay beyond it. A forced walk takes every step (set `forced` first).
      */
     public add(x: number, y: number, positionMetadata?: { [key: string]: any }): void {
         if (this.blocked) {
             return;
         }
 
-        let lastPosition = this.getLastPosition();
-
-        let diffX = x - lastPosition.x;
-        let diffY = y - lastPosition.y;
-
-        const stepsBetween = Math.max(Math.abs(diffX), Math.abs(diffY));
-
-        for (let i = 0; i < stepsBetween; i++) {
-            if (diffX !== 0) {
-                diffX += diffX < 0 ? 1 : -1;
-            }
-
-            if (diffY !== 0) {
-                diffY += diffY < 0 ? 1 : -1;
-            }
-
-            const newPosition = new Position(x - diffX, y - diffY, this.actor.position.level);
-
-            if (!this.forced && !this.actor.pathfinding.canMoveTo(lastPosition, newPosition)) {
+        let last = this.getLastPosition();
+        while (last.x !== x || last.y !== y) {
+            const next = this.stepToward(last, x, y);
+            if (!next) {
                 this.blocked = true;
                 return;
             }
-
-            lastPosition = newPosition;
-            newPosition.metadata = {
-                ...newPosition.metadata,
-                ...positionMetadata,
-            };
-            this.queue.push(newPosition);
+            next.metadata = { ...next.metadata, ...positionMetadata };
+            this.queue.push(next);
+            last = next;
         }
+    }
+
+    /** The next tile from one toward another, or null when none can be stepped onto. Each is nearer than the last, so a walk ends. */
+    private stepToward(from: Position, x: number, y: number): Position | null {
+        const dx = Math.sign(x - from.x);
+        const dy = Math.sign(y - from.y);
+        const { level } = this.actor.position;
+        const ways =
+            dx !== 0 && dy !== 0 && !this.forced
+                ? [
+                      [dx, dy],
+                      [dx, 0],
+                      [0, dy],
+                  ]
+                : [[dx, dy]];
+        for (const [stepX, stepY] of ways) {
+            const to = new Position(from.x + stepX, from.y + stepY, level);
+            if (this.forced || this.actor.pathfinding.canMoveTo(from, to)) {
+                return to;
+            }
+        }
+        return null;
     }
 
     public moveIfAble(xDiff: number, yDiff: number): boolean {
