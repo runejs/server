@@ -242,7 +242,8 @@ describe('Prince Ali Rescue', () => {
         await goTo(BY_THESSALIA);
         const { npc } = await npcInReach('Thessalia', 'Trade');
         await player.click(npc.ref, 'Trade');
-        for (let tick = 0; tick < 6 && !(await player.look(0)).interfaces.screen; tick++) {
+        // She may stroll off as she is clicked: the player goes after her
+        for (let tick = 0; tick < 25 && !(await player.look(0)).interfaces.screen; tick++) {
             await time.advance(1);
         }
         const shop = ((await player.interfaces()).widgets.screen ?? [])
