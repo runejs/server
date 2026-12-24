@@ -10,6 +10,7 @@ import { guardianFor } from './core/guardians';
 import { giftFor } from './core/rewards';
 import { LANDINGS } from './core/thrown';
 import { AXE_TOOLS, PICKAXE_TOOLS } from './core/tools';
+import { contentsOf, muddle } from './gravedigger.plugin';
 import { levers } from './lost-and-found.plugin';
 import { CORNERS, amountOf, letsThrough } from './maze.plugin';
 import { CONTENTS } from './mystery-box.plugin';
@@ -256,5 +257,24 @@ describe("Prison Pete's presents", () => {
         const coins = Array.from({ length: rolls }, (_, roll) => presentFor(roll)).filter(({ itemId }) => String(itemId) === 'rs:coins');
         expect(coins).toHaveLength(1194);
         expect(coins.every(({ amount }) => amount === 500)).toBe(true);
+    });
+});
+
+describe("the gravedigger's muddle", () => {
+    it('has every coffin in a wrong grave', () => {
+        for (let each = 0; each < 200; each++) {
+            const { stones, graves } = muddle();
+            expect([...stones].sort()).toEqual([0, 1, 2, 3, 4]);
+            expect([...graves].sort()).toEqual([0, 1, 2, 3, 4]);
+            expect(graves.some((dead, grave) => dead === stones[grave])).toBe(false);
+        }
+    });
+
+    it("has a skull and three of its owner's things in each coffin, and no two alike", () => {
+        const things = [0, 1, 2, 3, 4].map(dead => contentsOf(dead));
+        expect(things.every(held => held.length === 9 && held.filter(thing => thing === 'rs:item:7611').length === 1)).toBe(true);
+        const own = things.flatMap(held => held.filter(thing => !['rs:item:7611', 'rs:item:7598'].includes(thing)));
+        expect(own).toHaveLength(15);
+        expect(new Set(own).size).toBe(15);
     });
 });

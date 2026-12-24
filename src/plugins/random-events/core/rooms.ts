@@ -70,6 +70,8 @@ export interface RoomWithTaker extends Room {
         /** What the player cries as they are swept off, in the way of a teleport spell and by nobody's hand. */
         cry?: string;
     };
+    /** Which turns at a skill may bring it, for one that belongs to a skill: any of the others comes to anyone. */
+    comesOf?: RandomEvent['comesOf'];
 }
 
 /** What a player gets for it, given as they stand where they were taken from again. */
@@ -478,7 +480,8 @@ export const roomEvent = (room: RoomWithTaker): RandomEvent => {
     addRoom(room);
     return {
         key: room.key,
-        general: true,
+        general: !room.comesOf,
+        comesOf: room.comesOf,
         begin: (player, turn) => {
             const beside = tileBeside(player);
             if (!beside) {
