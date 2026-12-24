@@ -1,6 +1,6 @@
 import { widgets } from '@engine/config/config-handler';
-import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
+import { openShop } from '@plugins/items/shopping/shop-trade';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { talkThrough } from './talk';
@@ -78,15 +78,10 @@ describe("the Rogues' Den's people", () => {
         expect(await shown()).toContain("Martin Thwait's Lost and Found.");
     });
 
-    it('has Martin sell his cape to a master for 99,000', async () => {
+    it('has Martin say nothing of his cape to a master, whose shop has it last', async () => {
         train(99, 1);
-        self().inventory.clear();
-        self().giveItem({ itemId: gameId('rs:coins'), amount: 100_000 });
-        const said = await use(martin, 'Talk-to', ['Can you tell me about your skillcape?', 'Yes, please.']);
-        expect(said).toContain('There you go! Enjoy.');
-        expect(self().inventory.amount(gameId('rs:coins'))).toBe(1_000);
-        expect(self().inventory.has(gameId('rs:thieving_cape'))).toBe(true);
-        expect(self().inventory.has(gameId('rs:thieving_hood'))).toBe(true);
+        expect((await use(martin, 'Talk-to', [FOUND])).toLowerCase()).not.toContain('cape');
+        expect(openShop(self())!.originalStock.at(-1)?.itemKey).toBe('rs:thieving_cape');
     });
 
     it('has Emerald bank for anyone, by talk or at once', async () => {
