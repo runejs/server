@@ -8,13 +8,15 @@ import { ManualTickDriver } from '@engine/world/tick-driver';
 import { logger } from '@runejs/common';
 import { loadServerConfiguration, serverConfig } from '@server/game/game-server';
 import { keepOutOfTheCatalogue } from '../dead-clicks/answers';
+import type { Waiting } from '../dead-clicks/waiting';
+import { WAITING_WAYS, deadWithoutReason, inWords, waysWaiting } from './dead';
 import { everywhereFrom } from './journey';
 import { KNOWN_UNREACHED, type Known, count, extended, newOnes, questsBuilt, trimmed, written } from './known';
 import { landingsGone, readLandings } from './landings';
 import { outOfReach, standingIn } from './standing';
 
 /**
- * `npm run ways:check [-- --trim | --add "<reason>"]`, after `npm run build`: whether players can get to every monster that fights,
+ * `npm run ways:check [-- --trim | --add "<reason>" | --doors]`, after `npm run build`: whether players can get to every monster that fights,
  * every shopkeeper and everybody else who answers, and every rock, altar and stall that gives something, or it is among what
  * known-unreached.json has, with the reason. Prints what is new and exits 1. For the merge gate, not the unit tests: half a
  * minute and some 3 GB.
@@ -24,11 +26,14 @@ import { outOfReach, standingIn } from './standing';
  * its door, its stairs or its ferryman takes nobody there, whatever the code says it does. It also fails when a tile of
  * landings.json is no longer in the file that is said to have it, and when a reason is a quest that has been built since.
  *
- * What it cannot see: a door that answers only that it is locked (every door something answers is walked through); a way in that
- * takes more than one click, or a choice on a screen, or an item used on something (those are in landings.json, by hand); an
+ * A door, a ladder, a gate or a cave mouth that a player can stand beside and that nothing answers needs its reason in
+ * waiting-ways.json, written by a person: --add gives it none.
+ *
+ * What it cannot see: that a door is locked for good (every door something answers is walked through; --doors lists those that
+ * stayed shut for the stand-in, with what they said, to be read through by somebody); a way in that takes more than one click, or a choice on a screen, or an item used on something (those are in landings.json, by hand); an
  * answer deep in a long conversation (traveller.ts tries twenty); and whether players can come by the level or fee asked for.
  *
- * --trim takes out what players get to by now. It adds nothing, and writes the file only when something goes.
+ * --trim takes out what players get to by now, and the reasons of the ways that work. It adds nothing, and writes the file only when something goes.
  * --add puts the new ones in for the reason given, for a place whose way in comes later: say so in the merge. Then it exits 0.
  */
 /** Everything the walk needs to have found: fewer, and it set out from nowhere or the map did not load. */
@@ -74,16 +79,26 @@ const check = async (saves: string): Promise<number> => {
     const { world, driver } = await loadWorld(saves);
     // A click that fails says so in the world's own errors; here it is only a way that leads nowhere
     process.on('unhandledRejection', () => undefined);
-    const { reach, placed } = await everywhereFrom(world, driver, Object.values(landings));
+    const { reach, placed, dead, shut } = await everywhereFrom(world, driver, Object.values(landings));
     if (reach.size < LEAST_TILES) {
         throw new Error(`Only ${reach.size} tiles were reached: the map did not load, or the walk set out from nowhere.`);
     }
     const unreached = outOfReach(standingIn(world, placed), placed, reach);
 
+    if (process.argv.includes('--doors')) {
+        const lines = inWords(shut, ({ placed: { object }, name, said }) => `${name} ${object.objectId}: ${said ?? '(a box, or nothing)'}`);
+        console.log(`Doors that answer and stay shut: ${lines.length}\n${lines.map(line => `  ${line}`).join('\n')}`);
+    }
+    let waiting: Waiting = JSON.parse(readFileSync(WAITING_WAYS, 'utf8'));
     let list = known;
     if (process.argv.includes('--trim')) {
         list = trimmed(known, unreached);
         console.log(`Ways: ${count(known) - count(list)} within reach since the list was written, ${count(list)} left.`);
+        const left = waysWaiting(waiting, dead);
+        if (JSON.stringify(left) !== JSON.stringify(waiting)) {
+            writeFileSync(WAITING_WAYS, `${JSON.stringify(left, null, 4)}\n`);
+        }
+        waiting = left;
     }
     const added = newOnes(unreached, known);
     if (reason) {
@@ -102,13 +117,18 @@ const check = async (saves: string): Promise<number> => {
     if (built.length) {
         console.log(`Out of reach for a quest that is built:\n${built.map(line => `  ${line}`).join('\n')}`);
     }
+    const unexplained = deadWithoutReason(dead, waiting);
+    if (unexplained.length) {
+        const lines = unexplained.map(line => `  ${line}`);
+        console.log(`Ways a player stands before, that do nothing and have no reason in ${WAITING_WAYS}:\n${lines.join('\n')}`);
+    }
     if (!added.length) {
         console.log('Ways: nothing new is out of reach.');
     } else {
         const lines = added.map(({ key, name, at }) => `  ${key} (${name}) at ${at.x}, ${at.y}, ${at.level}`);
         console.log(`Ways: ${added.length} new, which no player can get to:\n${lines.join('\n')}`);
     }
-    return moved.length || built.length || (added.length && !reason) ? 1 : 0;
+    return moved.length || built.length || unexplained.length || (added.length && !reason) ? 1 : 0;
 };
 
 const main = async (): Promise<number> => {

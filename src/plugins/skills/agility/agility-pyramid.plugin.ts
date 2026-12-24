@@ -12,7 +12,7 @@ import { scriptedStance } from '@engine/world/actor/player/sync/stance';
 import { Position } from '@engine/world/position';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import * as data from '../../../../data/config/agility/agility-pyramid.json';
-import { Glide, LOG_BALANCE, Sound, onObstacle, pDelay, tick, walkOverTo } from './obstacles';
+import { CLIMBING, Glide, LOG_BALANCE, Sound, glide, onObstacle, pDelay, tick, walkOver, walkOverTo } from './obstacles';
 
 /**
  * The Agility Pyramid (30, released 16 January 2006), as OSRS was recorded running a lap (rune-js-research,
@@ -136,6 +136,59 @@ const gapJump = async (player: Player, to: Position): Promise<void> => {
 };
 
 const CROSSINGS: Record<Kind, (player: Player, to: Position) => Promise<void>> = { lowWall, ledge, plank, gapCross, gapJump };
+
+/**
+ * The climbing rocks either side of the hollow the pyramid stands in, up in one long scramble and down in the climbing gait.
+ * Each side goes in its own time, as recorded: up both, cap2932 t163 to t185; down the western ones, cap101 t10128 and cap3199
+ * t8569; down the eastern ones, cap101 t10115, cap1757 t22284 and cap1788 t5789. No level was asked for and nobody fell.
+ */
+interface Rocks {
+    /** The tile a player stands on below them and above them, west to east. */
+    below: number;
+    above: number;
+    /** Whether the way up begins with a step onto the rocks. */
+    stepsOn: boolean;
+    upXp: number;
+    /** Whether the way down ends a tick after the last step, or with it. */
+    settles: boolean;
+}
+const ROCKS: Record<number, Rocks> = {
+    16535: { below: 3334, above: 3338, stepsOn: true, upXp: 0, settles: false },
+    16536: { below: 3348, above: 3352, stepsOn: false, upXp: 5, settles: true },
+};
+const ROCKS_DOWN_XP = 1;
+/** human_climbing_down, which the scramble up plays too, the player's face to the west. */
+const SCRAMBLE = 740;
+
+const climbingRocks = ({ player, object }: ObjectInteractionAction) => {
+    const { below, above, stepsOn, upXp, settles } = ROCKS[object.objectId];
+    const { x, y, level } = player.position;
+    return onObstacle(player, async () => {
+        if (x <= below) {
+            await pDelay(stepsOn ? 1 : 2);
+            if (stepsOn) {
+                await walkOver(player, 1, 0);
+                await pDelay(0);
+            }
+            player.playSound(Sound.CLIMBING_LOOP, 8, 15);
+            await glide(player, SCRAMBLE, 15, new Position(above, y, level), 0, 150, Glide.WEST, 4);
+            player.stopAnimation();
+            if (upXp) {
+                player.skills.addExp('agility', upXp);
+            }
+            return;
+        }
+        await pDelay(2);
+        player.playSound(Sound.CLIMBING_LOOP, 7);
+        player.overrideStance(CLIMBING);
+        await walkOver(player, below - x, 0);
+        if (settles) {
+            await tick();
+        }
+        player.overrideStance(null);
+        player.skills.addExp('agility', ROCKS_DOWN_XP);
+    });
+};
 
 /** An obstacle the route names by its tile: from the tile the lap reaches it on, across. */
 const obstacle = ({ player, position }: ObjectInteractionAction) => {
@@ -425,6 +478,7 @@ const hook = (objectIds: string | string[], options: string, handler: (action: O
 export default {
     pluginId: 'rs:agility_pyramid',
     hooks: [
+        hook(['rs:object/16535', 'rs:object/16536'], 'climb', climbingRocks),
         hook(['rs:object/10865'], 'climb-over', obstacle),
         hook(['rs:object/10860', 'rs:object/10886', 'rs:object/10888'], 'cross', obstacle),
         hook(['rs:object/10868'], 'cross', obstacle),
