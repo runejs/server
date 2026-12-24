@@ -15,6 +15,8 @@ export interface OwnedRoom {
     turn: number;
     /** What is built on each of its spots, by their keys. */
     pieces: Record<string, string>;
+    /** Where the portals on its spots lead. */
+    directed?: Record<string, string>;
     /** What is kept in them: by the spot, each line of its list, and the items of it. */
     kept?: Record<string, Record<string, string[]>>;
 }

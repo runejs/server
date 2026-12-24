@@ -1,5 +1,5 @@
 {
-    "___source": "Levels, materials and experience: Jagex's manual, articles 2558 (28 August 2006) and 2559 to 2563, 2564, 2569, 2567, 2568 and 2571 (28 August to 2 November 2006), and 2870 (5 November 2006), which has no picture for what the gilded cape rack takes besides its planks: gold leaf, as the gilded wardrobe and the RuneScape wiki of 24 December 2006. Rooms, their levels and prices: article 2556 (1 November 2006) and the 435's interface 402. Where each room is in the game's map (basic wood, square 29,79), its hotspots and the pieces' objects and pictures: the 435 cache. 'objects' go in place of the spot's 'hotspots', in their order; 'inside' is what hangs there instead when another room is behind the wall (Jagex's names, poh_curtains_1 to 3 and poh_wall_deco_1 to 3; the OSRS wiki's Curtain space); 'doors' are the sides with a doorway, as the map has the room: west 0, north 1, east 2, south 3; 'top' is where the map has the room as it is on an upper floor, its stairs leading down; 'instead' is the spot that must be empty; 'only' is a room a house has one of; 'returned' comes back when the piece is taken out; 'waiting' are hotspots nothing can be built on yet: the family crest's decorations, the servants' bell, the taxidermist's trophies, the portraits, landscapes and maps of Sir Renitee, and the heraldry of his crests; 'upgradeOf' is the piece it is made from, in its place; 'flatpack' is the piece as a workbench makes it; 'god' is whom an icon makes a chapel's, which is Saradomin's otherwise (the RuneScape wiki, 30 June 2008), 'looks' what stands there instead in a chapel of that god's, and 'lit' what it is while it burns.",
+    "___source": "Levels, materials and experience: Jagex's manual, articles 2558 (28 August 2006) and 2559 to 2563, 2564, 2569, 2567, 2568, 2570 and 2571 (28 August to 2 November 2006), and 2870 (5 November 2006), which has no picture for what the gilded cape rack takes besides its planks: gold leaf, as the gilded wardrobe and the RuneScape wiki of 24 December 2006. Rooms, their levels and prices: article 2556 (1 November 2006) and the 435's interface 402. Where each room is in the game's map (basic wood, square 29,79), its hotspots and the pieces' objects and pictures: the 435 cache. 'objects' go in place of the spot's 'hotspots', in their order; 'inside' is what hangs there instead when another room is behind the wall (Jagex's names, poh_curtains_1 to 3 and poh_wall_deco_1 to 3; the OSRS wiki's Curtain space); 'doors' are the sides with a doorway, as the map has the room: west 0, north 1, east 2, south 3; 'top' is where the map has the room as it is on an upper floor, its stairs leading down; 'instead' is the spot that must be empty; 'only' is a room a house has one of; 'returned' comes back when the piece is taken out; 'waiting' are hotspots nothing can be built on yet: the family crest's decorations, the servants' bell, the taxidermist's trophies, the portraits, landscapes and maps of Sir Renitee, and the heraldry of his crests; 'upgradeOf' is the piece it is made from, in its place; 'flatpack' is the piece as a workbench makes it; 'god' is whom an icon makes a chapel's, which is Saradomin's otherwise (the RuneScape wiki, 30 June 2008), 'looks' what stands there instead in a chapel of that god's, or in a portal's frame that leads there, and 'lit' what it is while it burns.",
     "___unverified": "UNVERIFIED (MF-109): the fern among the small plants gives 100: the manual has 70, the same as the small fern before it, but the bag is that of the reeds, the tall plant and the huge plant, which it has at 100, and OSRS has 100. A film of 2006-07 of one planted would settle it.",
     "rooms": {
         "parlour": {
@@ -440,6 +440,32 @@
                 "windows": {
                     "set": "chapel_windows",
                     "hotspots": [13730, 13728, 13732, 13729, 13733, 13731]
+                }
+            }
+        },
+        "portal_chamber": {
+            "name": "Portal chamber",
+            "level": 50,
+            "cost": 100000,
+            "button": 173,
+            "from": [1864, 5088],
+            "doors": [3],
+            "spots": {
+                "portal_1": {
+                    "set": "portals",
+                    "hotspots": [15406]
+                },
+                "portal_2": {
+                    "set": "portals",
+                    "hotspots": [15407]
+                },
+                "portal_3": {
+                    "set": "portals",
+                    "hotspots": [15408]
+                },
+                "focus": {
+                    "set": "focuses",
+                    "hotspots": [15409]
                 }
             }
         }
@@ -3665,6 +3691,103 @@
                         "zamorak": [13261, 13234, 13243, 13252, 13225, 13270],
                         "bob": [13255, 13228, 13237, 13246, 13219, 13264]
                     }
+                }
+            ]
+        },
+        "portals": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "teak_portal",
+                    "icon": "rs:teak_portal",
+                    "level": 50,
+                    "xp": 270,
+                    "materials": {
+                        "rs:teak_plank": 3
+                    },
+                    "objects": [13636],
+                    "looks": {
+                        "varrock": [13615],
+                        "lumbridge": [13616],
+                        "falador": [13617],
+                        "camelot": [13618],
+                        "ardougne": [13619],
+                        "watchtower": [13620],
+                        "kharyrll": [13621]
+                    }
+                },
+                {
+                    "key": "mahogany_portal",
+                    "icon": "rs:mahogany_portal",
+                    "level": 65,
+                    "xp": 420,
+                    "materials": {
+                        "rs:mahogany_plank": 3
+                    },
+                    "objects": [13637],
+                    "looks": {
+                        "varrock": [13622],
+                        "lumbridge": [13623],
+                        "falador": [13624],
+                        "camelot": [13625],
+                        "ardougne": [13626],
+                        "watchtower": [13627],
+                        "kharyrll": [13628]
+                    }
+                },
+                {
+                    "key": "marble_portal",
+                    "icon": "rs:marble_portal",
+                    "level": 80,
+                    "xp": 1500,
+                    "materials": {
+                        "rs:marble_block": 3
+                    },
+                    "objects": [13638],
+                    "looks": {
+                        "varrock": [13629],
+                        "lumbridge": [13630],
+                        "falador": [13631],
+                        "camelot": [13632],
+                        "ardougne": [13633],
+                        "watchtower": [13634],
+                        "kharyrll": [13635]
+                    }
+                }
+            ]
+        },
+        "focuses": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "teleport_focus",
+                    "icon": "rs:teleport_focus",
+                    "level": 50,
+                    "xp": 40,
+                    "materials": {
+                        "rs:limestone_brick": 2
+                    },
+                    "objects": [13640]
+                },
+                {
+                    "key": "greater_focus",
+                    "icon": "rs:greater_focus",
+                    "level": 65,
+                    "xp": 500,
+                    "materials": {
+                        "rs:marble_block": 1
+                    },
+                    "objects": [13641]
+                },
+                {
+                    "key": "scrying_pool",
+                    "icon": "rs:scrying_pool",
+                    "level": 80,
+                    "xp": 2000,
+                    "materials": {
+                        "rs:marble_block": 4
+                    },
+                    "objects": [13639]
                 }
             ]
         },

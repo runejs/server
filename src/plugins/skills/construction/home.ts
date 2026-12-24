@@ -45,7 +45,7 @@ export const standsFor = (
     const spot = spotOf(kind, objectId);
     if (spot) {
         const piece = spot.pieces.find(({ key }) => key === room.pieces[spot.key]);
-        const objects = piece?.looks?.[godOf(room)] ?? piece?.objects;
+        const objects = piece?.looks?.[room.directed?.[spot.key] ?? godOf(room)] ?? piece?.objects;
         const built = !outside && piece?.inside !== undefined ? piece.inside : objects?.[spot.hotspots.indexOf(objectId)];
         return built ?? (building ? objectId : aWindow ? style.window : null);
     }

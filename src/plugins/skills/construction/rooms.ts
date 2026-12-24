@@ -21,7 +21,7 @@ export interface Piece {
     inside?: number;
     /** Whom an icon makes the chapel it hangs in. */
     god?: string;
-    /** What stands there instead, in a chapel of that god's. */
+    /** What stands there instead, in a chapel of that god's, or in a frame directed there. */
     looks?: Record<string, number[]>;
     /** What it is while it burns: the lamps of a chapel are lit one by one. */
     lit?: number;

@@ -56,6 +56,12 @@ const TELEPORTS: Record<string, AncientTeleport> = {
     annakarl: { button: 231, level: 90, runes: { 'rs:law_rune': 2, 'rs:blood_rune': 2 }, centre: new Position(3288, 3888) },
     ghorrock: { button: 239, level: 96, runes: { 'rs:law_rune': 2, 'rs:water_rune': 8 }, centre: new Position(2976, 3872) },
 };
+/** Kharyrll's, as a portal in a player's house leads there: what it asks for, its experience, and a landing of it. */
+export const KHARYRLL = {
+    cast: { key: 'teleport:kharyrll', level: TELEPORTS.kharyrll.level, runes: TELEPORTS.kharyrll.runes } as CombatSpell,
+    experience: TELEPORTS.kharyrll.level + EXPERIENCE_OVER_LEVEL,
+    landing: (): Position => landingAround(TELEPORTS.kharyrll.centre, LANDING_RADIUS, activeWorld.globalInstance),
+};
 const byButton = new Map(Object.entries(TELEPORTS).map(([name, spell]) => [spell.button, { name, ...spell }]));
 
 /** block_teleport, whose looping stretch of 80 ms is recorded playing 15 times over, heard ten tiles around. */

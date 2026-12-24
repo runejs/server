@@ -239,6 +239,8 @@ const remove: objectInteractionActionHandler = async ({ player, object }) => {
     player.playAnimation(REMOVE);
     const changed = withOtherEnd(home, room, spot);
     changed.forEach(({ pieces }) => delete pieces[spot.key]);
+    // A portal in another frame has to be directed again (the RuneScape wiki's Portal chamber, 24 July 2008)
+    delete room.directed?.[spot.key];
     takeBack(player, piece);
     changed.forEach(each => home.showSpot(each, spot));
 };
