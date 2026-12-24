@@ -1,5 +1,4 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
-import { findNpc } from '@engine/config/config-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
@@ -24,37 +23,37 @@ import { visitorTicks, whileThere } from './core/visitors';
  * UNVERIFIED (MR-46): that the axe breaks at the seventh roll, how the Ent moves as it does (335) and what is heard, all of which
  * Lost City is unsure of. A film of an axe being broken would settle them.
  */
-const ENTS = new Map<number, number>([
+const ENTS = new Map<number, string>([
     // Trees and dead trees
-    [1276, 1719],
-    [1278, 1721],
-    [1330, 1744],
-    [3879, 1747],
-    [3883, 1748],
-    [1315, 1741],
-    [1316, 1742],
-    [1282, 1722],
-    [1285, 1723],
-    [1286, 1724],
-    [1365, 1725],
-    [1289, 1727],
-    [1290, 1728],
-    [1291, 1729],
-    [1383, 1731],
-    [1384, 1745],
+    [1276, 'rs:tree:1719'],
+    [1278, 'rs:tree:1721'],
+    [1330, 'rs:tree:1744'],
+    [3879, 'rs:tree:1747'],
+    [3883, 'rs:tree:1748'],
+    [1315, 'rs:evergreen'],
+    [1316, 'rs:evergreen:1742'],
+    [1282, 'rs:dead_tree'],
+    [1285, 'rs:dead_tree:1723'],
+    [1286, 'rs:dead_tree:1724'],
+    [1365, 'rs:dead_tree:1725'],
+    [1289, 'rs:dead_tree:1727'],
+    [1290, 'rs:dead_tree:1728'],
+    [1291, 'rs:dead_tree:1729'],
+    [1383, 'rs:dead_tree:1731'],
+    [1384, 'rs:dead_tree:1745'],
     // Achey, oak, willows, teak, maple, hollow trees, mahogany, yew, magic
-    [2023, 1746],
-    [1281, 1739],
-    [1308, 1736],
-    [5551, 1737],
-    [5553, 1738],
-    [9036, 2535],
-    [1307, 1735],
-    [2289, 1749],
-    [4060, 1750],
-    [9034, 2534],
-    [1309, 1740],
-    [1306, 1734],
+    [2023, 'rs:achey_tree'],
+    [1281, 'rs:oak'],
+    [1308, 'rs:willow'],
+    [5551, 'rs:willow:1737'],
+    [5553, 'rs:willow:1738'],
+    [9036, 'rs:teak'],
+    [1307, 'rs:maple_tree'],
+    [2289, 'rs:hollow_tree'],
+    [4060, 'rs:hollow_tree:1750'],
+    [9034, 'rs:mahogany'],
+    [1309, 'rs:yew'],
+    [1306, 'rs:magic_tree'],
 ]);
 const STANDS_TICKS = 60;
 const ROLLS_UNTIL_IT_BREAKS = 7;
@@ -82,7 +81,7 @@ const breaksTheAxe = (player: Player, ent: Npc): void => {
 
 /** Cut as a tree is, at the same pace, but nothing comes of it. */
 const cut = async (player: Player, ent: Npc): Promise<void> => {
-    const tree = treeOf.get(ent.id);
+    const tree = treeOf.get(ent.key);
     if (!tree || !readyToSwing(player, tree)) {
         return;
     }
@@ -134,15 +133,14 @@ addRandomEvent({
     begin: (player, turn) => {
         const tree = turn?.object;
         const ent = tree && ENTS.get(tree.objectId);
-        const key = ent === undefined ? undefined : findNpc(ent)?.key;
-        if (!tree || !key) {
+        if (!tree || !ent) {
             return false;
         }
         // The two change places on one tick, and an Ent stands in the way as its tree did (its block_walk)
         void player.instance.hideGameObjectTemporarily(tree, STANDS_TICKS);
         player.playSound(WAKES_SOUND);
         eventOver(player);
-        whileThere(wakes(player, key, new Position(tree.x, tree.y, tree.level)));
+        whileThere(wakes(player, ent, new Position(tree.x, tree.y, tree.level)));
         return true;
     },
 });
@@ -157,7 +155,7 @@ export default {
     hooks: [
         {
             type: 'npc_interaction',
-            npcs: [...ENTS.values()].map(ent => findNpc(ent).key!),
+            npcs: [...ENTS.values()],
             options: 'chop down',
             walkTo: true,
             handler: chop,
