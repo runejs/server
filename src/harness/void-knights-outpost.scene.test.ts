@@ -22,8 +22,14 @@ describe("the Void Knights' Outpost", () => {
         await player.click(`npc:${npc.worldIndex}`, 'Talk-to');
         return talkThrough(player, time, choices);
     };
-    const cross = async (plank: string) => {
-        await player.click(plank, 'Cross');
+    /** Over the gangplank of that id, by the name the client has for it. */
+    const cross = async (id: number) => {
+        const { objects } = await player.look();
+        const plank = objects.find(({ ref }) => ref.startsWith(`object:${id}@`));
+        if (!plank) {
+            throw new Error(`No gangplank ${id} in sight; in sight: ${objects.map(({ ref }) => ref).join(' ')}`);
+        }
+        await player.click(plank.ref, 'Cross');
         await time.advance(5);
     };
 
@@ -46,9 +52,9 @@ describe("the Void Knights' Outpost", () => {
     });
 
     it('is walked onto, and the ship back on board, over its gangplank', async () => {
-        await cross('object:14307@2661,2676,1');
+        await cross(14307);
         expect(at()).toBe('2659,2676,0');
-        await cross('object:14306@2660,2676,1');
+        await cross(14306);
         expect(at()).toBe('2662,2676,1');
     });
 
@@ -62,9 +68,9 @@ describe("the Void Knights' Outpost", () => {
         const said = await talkTo('rs:squire:3800', ["I'd like to go back to Port Sarim please."]);
         expect(said).toContain('The ship arrives at Port Sarim.');
         expect(at()).toBe('3041,3199,1');
-        await cross('object:14305@3041,3200,1');
+        await cross(14305);
         expect(at()).toBe('3041,3202,0');
-        await cross('object:14304@3041,3201,1');
+        await cross(14304);
         expect(at()).toBe('3041,3199,1');
     });
 });
