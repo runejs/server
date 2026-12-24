@@ -1,0 +1,110 @@
+import type { Player } from '@engine/world/actor/player/player';
+import { Position } from '@engine/world/position';
+import type { OwnedHouse, OwnedRoom } from '@plugins/skills/construction/owned-house';
+import { arriveHome } from '@plugins/skills/construction/visits';
+import type { EntityView, PlayerChannel } from '../player';
+import type { Scene } from '../scene';
+import type { Lockstep } from '../time';
+import { clickInView } from './click-in-view';
+
+/** The south-west tile of the garden a house begins with; the rooms lie around it, eight tiles each. */
+export const GARDEN = { x: 6448, y: 6448 };
+
+/**
+ * A scene in a house of the player's own, with rooms furnished beforehand: what the client sees there, and what a player does with it. Building it is
+ * player-house.scene.test.ts's.
+ */
+export class AtHome {
+    public constructor(
+        private readonly scene: Scene,
+        private readonly player: PlayerChannel,
+        private readonly time: Lockstep,
+    ) {}
+
+    public get self(): Player {
+        return this.scene.world.findPlayer(this.scene.username)!;
+    }
+
+    /** Gives the player a house of the first garden and these rooms, and puts them in it, by its portal. */
+    public async settle(rooms: Omit<OwnedRoom, 'level'>[], building = false): Promise<void> {
+        this.self.savedMetadata.house = {
+            town: 'rimmington',
+            style: 'basic_wood',
+            rooms: [
+                { kind: 'garden', x: 0, y: 0, level: 0, turn: 1, pieces: { centrepiece: 'exit_portal' } },
+                ...rooms.map(room => ({ ...room, level: 0 })),
+            ],
+        } satisfies OwnedHouse;
+        arriveHome(this.self, building);
+        await this.time.advance(3);
+    }
+
+    /** Puts the player on a tile of the room at this place of the house. */
+    public async standIn(room: { x: number; y: number }, tile: { x: number; y: number }): Promise<void> {
+        this.self.teleport(new Position(GARDEN.x + room.x * 8 + tile.x, GARDEN.y + room.y * 8 + tile.y, 0), true, true);
+        await this.time.advance(3);
+    }
+
+    public held(key: string | number): number {
+        return this.self.inventory.amount(key);
+    }
+
+    public async chat(): Promise<string[]> {
+        return (await this.player.look(0)).chat.map(({ text }) => text);
+    }
+
+    public async see(...ids: number[]): Promise<EntityView[]> {
+        return (await this.player.look(15)).entities.filter(({ type, id }) => type === 'object' && ids.includes(id!));
+    }
+
+    public async use(id: number, option: string): Promise<void> {
+        const [target] = await this.see(id);
+        if (!target) {
+            throw new Error(`No object ${id} in sight`);
+        }
+        await clickInView(this.player, this.time, target.ref, option);
+    }
+
+    /** Uses an item of the pack on an object. */
+    public async useOn(item: string | number, id: number, ticks = 5): Promise<void> {
+        await this.player.click(`item:${this.self.inventory.findIndex(item)}`, 'Use');
+        const [target] = await this.see(id);
+        const { menu } = await this.player.menuFor(target.ref);
+        await this.player.click(target.ref, menu.find(({ option }) => option.startsWith('Use'))!.option);
+        await this.time.advance(ticks);
+    }
+
+    /** Clicks this line of the chatbox once it is offered. */
+    public async choose(option: string, ticks = 8): Promise<void> {
+        for (let tick = 0; tick < ticks; tick++) {
+            await this.time.advance(1);
+            const { widgets } = await this.player.interfaces();
+            const line = [...(widgets.dialogue ?? []), ...(widgets.chatbox ?? [])].find(({ visible, text }) => visible && text === option);
+            if (line) {
+                await this.player.click(line.ref);
+                await this.time.advance(1);
+                return;
+            }
+        }
+        throw new Error(`Nobody offers "${option}"`);
+    }
+
+    public async until(done: () => boolean | Promise<boolean>, ticks = 20): Promise<void> {
+        for (let tick = 0; tick < ticks; tick++) {
+            if (await done()) {
+                return;
+            }
+            await this.time.advance(1);
+        }
+        throw new Error('It did not come to that');
+    }
+
+    public async screen(): Promise<number | null> {
+        return (await this.player.look(0)).interfaces.screen;
+    }
+
+    public async press(widget: number, child: number): Promise<void> {
+        await this.player.click(`widget:${(widget << 16) | child}`);
+        await this.time.advance(2);
+    }
+}
