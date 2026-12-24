@@ -1,9 +1,11 @@
 import type { Actor } from '@engine/world/actor/actor';
 import { hasLineOfSight } from '@engine/world/map/line-of-sight';
+import { canStandAt } from '@engine/world/map/standing';
 import { Position } from '@engine/world/position';
 import { meleeApproachTiles, withinMeleeReach } from './reach';
 
 jest.mock('@engine/world/map/line-of-sight', () => ({ hasLineOfSight: jest.fn(() => true) }));
+jest.mock('@engine/world/map/standing', () => ({ canStandAt: jest.fn(() => true) }));
 
 const actor = (x: number, y: number, overrides: Partial<Actor> & { key?: string } = {}) => {
     const canMoveTo = jest.fn((_from: Position, _to: Position) => true);
@@ -41,6 +43,17 @@ describe('melee reach against a goblin', () => {
 
         expect(withinMeleeReach(attacker, goblin)).toBe(false);
         expect(canMoveTo).toHaveBeenCalledWith(attacker.position, new Position(3200, 3200, 0));
+    });
+
+    it('should count a tile beside one that fills its own, unless a wall stands between', () => {
+        jest.mocked(canStandAt).mockReturnValue(false);
+        const { actor: attacker, canMoveTo } = actor(3199, 3200);
+        canMoveTo.mockImplementation((_from, to) => to.x !== 3200);
+        expect(withinMeleeReach(attacker, goblin)).toBe(true);
+
+        canMoveTo.mockReturnValue(false);
+        expect(withinMeleeReach(attacker, goblin)).toBe(false);
+        jest.mocked(canStandAt).mockReturnValue(true);
     });
 
     it('should not count a tile on another level', () => {

@@ -91,13 +91,6 @@
     ],
     "Cabin Fever, which is not built": ["rs:bill_teach:3158 return-home"],
     "Swan Song, which is not built: the way to Piscatoris": ["rs:unnamed_3829 travel", "rs:kathy_corkat:3831 travel"],
-    "Waterbirth Island and its dungeon, which are not built": [
-        "rs:unnamed_2435 travel",
-        "rs:jarvald:2438 travel",
-        "rs:door_support destroy",
-        "rs:door_support:2443 destroy",
-        "rs:door_support:2446 destroy"
-    ],
     "Tai Bwo Wannai Cleanup, which is not built": ["rs:unnamed_2531 send-parcel"],
     "Fairy Tale, which is not built": ["rs:unnamed_3315 pick-pocket"],
     "Recipe for Disaster, which is not built: the boat that nobody sees before it": ["rs:unnamed_3469 board", "rs:unnamed_3470 board"],

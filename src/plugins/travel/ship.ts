@@ -37,8 +37,14 @@ export const Route = {
 export interface Voyage {
     /** Where the ship arrives, as the arrival message names it. */
     place: string;
-    route: number;
-    /** The tile on the ship's deck the player arrives on. */
+    /** The ship's route on the {@link SHIP_JOURNEY}; none for a boat with a `journey` screen of its own. */
+    route?: number;
+    /** The interface shown at sea, if not the {@link SHIP_JOURNEY}, and the jingle played, if not the ships'. */
+    journey?: number;
+    jingle?: string;
+    /** The side tabs left open at sea, if not the friends and ignore lists alone. */
+    leftOpen?: ReadonlySet<number>;
+    /** The tile the player arrives on, on the ship's deck or ashore. */
     destination: Position;
     /** The script's p_delay at sea, if not the Karamja boats' recorded nine ticks (p_delay(8)). */
     delay?: number;
@@ -75,13 +81,16 @@ export const showTabs = (player: Player, shown: boolean, leftOpen: ReadonlySet<n
 
 /**
  * Sails the player: `boarding` is the message as they board, if there is one, after which they are at sea for p_delay(7)
- * and arrive at the voyage's destination, having been told what `befell` them on the way.
+ * and arrive at the voyage's destination, having been told what `befell` them on the way. Resolves to whether they arrived and
+ * read so.
  */
-export const setSail = async (player: Player, voyage: Voyage, boarding: string | null, befell: string[] = []): Promise<void> => {
-    player.outgoingPackets.updateClientConfig(JOURNEY_VARP, voyage.route);
-    player.interfaceState.openWidget(SHIP_JOURNEY, { slot: 'screen' });
-    player.music.jingle(SAILING_JINGLE);
-    showTabs(player, false);
+export const setSail = async (player: Player, voyage: Voyage, boarding: string | null, befell: string[] = []): Promise<boolean> => {
+    if (voyage.route !== undefined) {
+        player.outgoingPackets.updateClientConfig(JOURNEY_VARP, voyage.route);
+    }
+    player.interfaceState.openWidget(voyage.journey ?? SHIP_JOURNEY, { slot: 'screen' });
+    player.music.jingle(voyage.jingle ?? SAILING_JINGLE);
+    showTabs(player, false, voyage.leftOpen);
     if (boarding) {
         player.sendMessage(boarding);
     }
@@ -89,13 +98,13 @@ export const setSail = async (player: Player, voyage: Voyage, boarding: string |
         await player.delayManager.scriptDelay(voyage.delay ?? VOYAGE_DELAY);
     } catch {
         // The player left the world at sea; they log back in where they boarded
-        return;
+        return false;
     }
     befell.forEach(message => player.sendMessage(message));
-    showTabs(player, true);
+    showTabs(player, true, voyage.leftOpen);
     player.interfaceState.closeAllSlots();
     player.teleport(voyage.destination);
-    await dialogue([player], [text => voyage.arrival ?? `The ship arrives at ${voyage.place}.`]);
+    return dialogue([player], [text => voyage.arrival ?? `The ship arrives at ${voyage.place}.`]);
 };
 
 /** Port Sarim's sailors' voyage, and the customs officer's back from Musa Point. */

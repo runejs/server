@@ -15678,7 +15678,10 @@
             "colours": [[32798, 21522], [32803, 32790], [32807, 32794], [32811, 32798], [32815, 32803]],
             "turn_speed": 0,
             "minimap": false
-        }
+        },
+        "skills": { "hitpoints": 1 },
+        "defensive_stats": { "ranged": 0 },
+        "combat": { "type": "melee", "retaliates": false }
     },
     "rs:door": {
         "cache": {
@@ -15718,7 +15721,10 @@
             "colours": [[32798, 21522], [32803, 32790], [32807, 32794], [32811, 32798], [32815, 32803]],
             "turn_speed": 0,
             "minimap": false
-        }
+        },
+        "skills": { "hitpoints": 1 },
+        "defensive_stats": { "ranged": 0 },
+        "combat": { "type": "melee", "retaliates": false }
     },
     "rs:door:2444": {
         "cache": {
@@ -15758,7 +15764,10 @@
             "colours": [[32798, 21522], [32803, 32790], [32807, 32794], [32811, 32798], [32815, 32803]],
             "turn_speed": 0,
             "minimap": false
-        }
+        },
+        "skills": { "hitpoints": 1 },
+        "defensive_stats": { "ranged": 0 },
+        "combat": { "type": "melee", "retaliates": false }
     },
     "rs:door:2447": {
         "cache": {
