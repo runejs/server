@@ -3,6 +3,7 @@ import { randomBetween } from '@engine/util/rng';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import type { Graphic } from '@engine/world/actor/update-flags';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { selectedStyle, stanceBonus } from './attack-styles';
 import { effectiveLevel, maxHit, npcEffectiveLevel, product, roll } from './formulas';
@@ -21,7 +22,7 @@ const modifier = async (
     defender: Actor,
     throughDefence?: boolean,
     spell?: string,
-): Promise<{ apply: (value: number) => number; throughDefence?: boolean; stopped?: boolean }> => {
+): Promise<{ apply: (value: number) => number; throughDefence?: boolean; stopped?: boolean; shows?: Graphic }> => {
     const action: CombatModifierAction = {
         stage,
         combatType,
@@ -40,6 +41,7 @@ const modifier = async (
         apply: value => Math.max(0, Math.floor(value * multiplier) + bonus),
         throughDefence: action.throughDefence,
         stopped: action.stopped,
+        shows: action.shows,
     };
 };
 
@@ -199,9 +201,9 @@ export const resolveSwing = async (
     let damage = 0;
     // The game rolls both sides and compares, which is where the hit chance formula comes from
     const beats = options.guaranteed || through || randomBetween(0, accuracy) > randomBetween(0, defence);
-    if (beats) {
-        await modifier('beatsDefence', combatType, swing.attackType, attacker, defender, through, options.spell);
-    }
+    const shows = beats
+        ? (await modifier('beatsDefence', combatType, swing.attackType, attacker, defender, through, options.spell)).shows
+        : undefined;
     const accurate = beats && (!aimed.stopped || options.guaranteed === true || through);
     if (accurate) {
         damage = (await modifier('damage', combatType, swing.attackType, attacker, defender, through, options.spell)).apply(
@@ -218,6 +220,7 @@ export const resolveSwing = async (
         stance: swing.stance,
         delay,
         accurate,
+        ...(shows && { shows }),
     };
 };
 

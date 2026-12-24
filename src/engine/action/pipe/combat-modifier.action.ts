@@ -3,6 +3,7 @@ import type { ActionHook } from '@engine/action/hook/action-hook';
 import { getActionHooks } from '@engine/action/hook/action-hook';
 import { stringHookFilter } from '@engine/action/hook/hook-filters';
 import type { Actor } from '@engine/world/actor/actor';
+import type { Graphic } from '@engine/world/actor/update-flags';
 
 /**
  * How an attack is delivered. Decides the skill rolled, the reach and the hit delay.
@@ -67,6 +68,8 @@ export interface CombatModifierAction {
      * made regardless, and a swing through defence is not stopped.
      */
     stopped?: boolean;
+    /** Set at the beatsDefence stage: what shows on the defender in place of the blow's own impact. An actor shows one at a time. */
+    shows?: Graphic;
 }
 
 const combatModifierActionPipe = async (action: CombatModifierAction): Promise<void> => {

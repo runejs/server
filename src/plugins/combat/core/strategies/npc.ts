@@ -11,7 +11,7 @@ import { inMultiwayArea } from '../areas';
 import { IN_COMBAT_TICKS, combatStateOf, flinchTicks, isDying, underAttackBy } from '../combat-state';
 import { BREATH_BACKS_OFF, BREATH_CLOSES_IN, breathe, breatheFromAfar, breathesThisTurn } from '../dragonfire';
 import { applySpellEffects, drainStat, isDrained } from '../effects';
-import { queueHit, showBlock } from '../hits';
+import { type PendingHit, queueHit, showBlock } from '../hits';
 import { chooseAttack, drainsAllowed, farthestReach, keepsTruce, npcAttacksOf, usableAttacks } from '../npc-attacks';
 import { npcDetailsOf } from '../npc-details';
 import {
@@ -88,6 +88,14 @@ const playLanding = (target: Actor, attack: NpcAttackConfig, accurate: boolean, 
     }
 };
 
+/** Sends the blow off. What content has it show comes last, over the impact: an actor shows one graphic at a time. */
+const sendHit = (target: Actor, hit: PendingHit): void => {
+    if (hit.shows) {
+        target.playGraphics(hit.shows);
+    }
+    queueHit(target, hit);
+};
+
 /** How a ranged attack's shot flies: its profile, or a thrown weapon's. */
 const rangedProfileOf = (attack: NpcAttackConfig): ProjectileProfile => attack.projectile?.profile ?? THROWN;
 
@@ -125,7 +133,7 @@ const shoot = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Promise<
         };
     }
     playLanding(target, attack, hit.accurate === true, landing);
-    queueHit(target, hit);
+    sendHit(target, hit);
     showBlock(target, landing);
 };
 
@@ -172,7 +180,7 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
             if (!hit.accurate || attack.maxHit === undefined) {
                 hit.splat = false;
             }
-            queueHit(target, hit);
+            sendHit(target, hit);
             showBlock(target, landing);
         }
         return;
@@ -212,7 +220,7 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
             hit.splat = false;
         }
     }
-    queueHit(target, hit);
+    sendHit(target, hit);
     showBlock(target, landingCycles);
 };
 
@@ -392,7 +400,7 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
             }
             const hit = await resolveMelee(attacker, target, npcMeleeRoll(npc, attack.attackType));
             hit.poison = details?.combat?.poisonSeverity;
-            queueHit(target, hit);
+            sendHit(target, hit);
             showBlock(target);
         },
 
