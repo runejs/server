@@ -49,13 +49,6 @@
     "fault WC-1: the door 15056 of Father Urhney's hut is dead": {
         "49_49 Father Urhney's hut": ["rs:father_urhney"]
     },
-    "fault WC-2: the staircases 4493 to 4496 and doors 10527 and 10529 are dead": {
-        "53_55 Slayer Tower": ["rs:abyssal_demon","rs:bloodveld","rs:bloodveld:1619","rs:gargoyle","rs:infernal_mage","rs:infernal_mage:1644","rs:infernal_mage:1645","rs:infernal_mage:1646","rs:infernal_mage:1647","rs:nechryael"]
-    },
-    "fault WC-3: the ladders 1765 to 1768 of the Lava Maze are dead": {
-        "35_73 King Black Dragon's lair": ["rs:king_black_dragon"],
-        "47_160 Lava Maze Dungeon": ["object 2106","rs:black_dragon","rs:greater_demon","rs:poison_spider"]
-    },
     "fault WC-4: Taverley Dungeon's gate 2623 and jail doors 2631 are dead": {
         "45_151 Taverley Dungeon's jail": ["rs:dwarf","rs:rat"],
         "45_154 Taverley Dungeon, past the gate": ["object 2096","object 2097","object 2102","object 2103","object 2104","object 2105","object 2106","object 2107","rs:blue_dragon","rs:giant_bat"]

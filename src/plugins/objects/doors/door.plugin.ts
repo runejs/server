@@ -332,6 +332,14 @@ export const doors: DoorConfig[] = [
         hinge: 'RIGHT',
         sounds: BIG_DOOR,
     },
+    {
+        // The Slayer Tower's, to the gargoyles on the top floor: its open leaf stands as recorded (OSRS cap1142 t16)
+        // UNVERIFIED (MF-92): its sound, taken to be that of the tower's other doors. A recording of it opening would settle it.
+        closed: 5126,
+        open: 5128,
+        hinge: 'RIGHT',
+        sounds: BIG_DOOR,
+    },
 ];
 
 /** Whether the map itself has the object on the tile. */
@@ -460,6 +468,8 @@ export default {
                 'rs:object/11994',
                 'rs:object/13001',
                 'rs:object/13002',
+                'rs:object/5126',
+                'rs:object/5128',
                 'rs:object/11470',
                 'rs:object/11471',
                 'rs:object/7259',
