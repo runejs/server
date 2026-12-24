@@ -55,6 +55,8 @@ describe('a random event of a skill', () => {
         );
     };
     const useOn = async (from: string, onto: string): Promise<void> => {
+        // What has just been given is on the client a tick later
+        await time.advance(1);
         await player.click(from, 'Use');
         const use = (await player.menuFor(onto)).menu.find(each => each.option.startsWith('Use'))!;
         await player.click(onto, use.option);
@@ -189,12 +191,12 @@ describe('a random event of a skill', () => {
     it('is an Ent in the place of the tree, which breaks the axe', async () => {
         me().giveItem(gameId('rs:steel_axe'));
         expect(bringEvent(me(), 'ent', cutting())).toBe(true);
-        await time.advance(2);
+        const begun = (await time.advance(2)).observations;
         expect(objectThere(TREE, tree)).toBe(false);
         const ent = visitor(ENT)!;
         expect([ent.position.x, ent.position.y]).toEqual([tree.x, tree.y]);
         const { observations } = await time.advance(30);
-        expect(said(observations)).toEqual(
+        expect(said([...begun, ...observations])).toEqual(
             expect.arrayContaining(['You swing your axe at the tree.', "That's not a tree, it's an Ent!", 'The Ent damages your axe!']),
         );
         expect([held('rs:steel_axe'), held('rs:broken_axe:498'), held('rs:logs')]).toEqual([0, 1, 0]);
