@@ -7,9 +7,10 @@ describe("the Stronghold of Security's doors", () => {
         expect(new Set(choices.map(({ say }) => say)).size).toBe(choices.length);
     });
 
-    it('lets through who believes that Jagex blocks a PIN, wrong as it calls them', () => {
-        const wrong = QUESTIONS.flatMap(({ choices }) => choices).filter(({ passes, reply }) => passes && reply.startsWith('Wrong!'));
-        expect(wrong.map(({ reply }) => reply)).toEqual([expect.stringContaining('Jagex does NOT block your PIN')]);
+    it('lets nobody through whom it calls wrong', () => {
+        const wrong = QUESTIONS.flatMap(({ choices }) => choices).filter(({ reply }) => reply.startsWith('Wrong!'));
+        expect(wrong.length).toBeGreaterThan(20);
+        expect(wrong.filter(({ passes }) => passes)).toEqual([]);
     });
 
     it('names where each reply is from, if no film has it', () => {

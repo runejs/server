@@ -23,6 +23,9 @@ const THROUGH_DOOR_SOUND = 'rs:sound/sos_through_door';
  *
  * UNVERIFIED (SOS-5): 2009scape's. Of the 22 or 23 on the film of 5 November 2006 one or two asked nothing. It asks in a fight as well,
  * which 2009scape's do not. More films counted would settle it.
+ *
+ * After a wrong answer the door begins again, this chance with it: another question comes by itself (IMb-MoHY-lE, 8:32), and once the same
+ * answer that was followed by one there (6:15) was followed by the way through (e-ACKt36TYk, 27 October 2006, 6:10).
  */
 const ASKS_NOTHING = 1 / 20;
 
@@ -100,10 +103,16 @@ export const openDoor =
     async ({ player, object }) => {
         const { x, y } = player.position;
         if (betweenDoors(floor, x, y)) {
-            const asks = random() >= ASKS_NOTHING;
-            if (!asks || (await answersTheDoor(player, floor.speaker))) {
-                await passThrough(player, object, asks);
+            let spokenTo = false;
+            let passes: boolean | undefined = false;
+            while (!passes && random() >= ASKS_NOTHING) {
+                spokenTo = true;
+                passes = await answersTheDoor(player, floor.speaker);
+                if (passes === undefined) {
+                    return;
+                }
             }
+            await passThrough(player, object, spokenTo);
         } else if (floor === WAR && object.y === FIRST_DOOR_Y) {
             if (await doorSays(player, floor.speaker, GREETING)) {
                 await passThrough(player, object, true);

@@ -188,8 +188,6 @@
             "choices": [
                 {
                     "say": "Yes.",
-                    "passes": true,
-                    "___source": "Wrong, but let through: e-ACKt36TYk, 27 October 2006, 6:02 to 6:12.",
                     "reply": "Wrong! Jagex does NOT block your PIN so don't type it! Never use personal details for recoveries or bank PINs!"
                 },
                 {
