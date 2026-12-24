@@ -62,7 +62,6 @@ import type { ContainerUpdateEvent } from '@engine/world/items/item-container';
 import { ItemContainer, getItemFromContainer } from '@engine/world/items/item-container';
 import type { Chunk, ChunkUpdateItem } from '@engine/world/map/chunk';
 import { BLOCKS_PLAYERS, OCCUPIED_BY_ACTOR } from '@engine/world/map/occupancy';
-import { onCustomMap } from '@engine/world/map/region';
 import { Position } from '@engine/world/position';
 import { MusicPlayerMode } from '@engine/world/sound/music';
 import { PlayerMusic } from '@engine/world/sound/player-music';
@@ -424,9 +423,7 @@ export class Player extends Actor {
 
         activeWorld.spawnWorldItems(this);
 
-        if (!this.metadata.customMap) {
-            this.chunkChanged(playerChunk);
-        }
+        this.chunkChanged(playerChunk);
 
         this.outgoingPackets.flushQueue();
         logger.info(`${this.username}:${this.worldIndex} has logged in.`);
@@ -742,12 +739,9 @@ export class Player extends Actor {
     public async update(): Promise<void> {
         const regionSent = this.updateFlags.mapRegionUpdateRequired;
         if (regionSent) {
-            if (onCustomMap(this.position)) {
-                if (this.metadata.customMap) {
-                    this.outgoingPackets.constructMapRegion(this.metadata.customMap);
-                } else {
-                    logger.warn(`Player ${this.username} is in custom map area but has no custom map set.`);
-                }
+            const { map } = this.instance;
+            if (map?.covers(this.position)) {
+                this.outgoingPackets.sendComposedMap(map);
             } else {
                 this.outgoingPackets.updateCurrentMapChunk();
             }
