@@ -1,11 +1,8 @@
-import { findItem } from '@engine/config/config-handler';
-import type { Npc } from '@engine/world/actor/npc';
-import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
-import { readJournal, talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { type Thing, questOnFoot } from './util/quest-on-foot';
 import { walkOnFoot } from './util/walk-on-foot';
 
 /**
@@ -17,7 +14,6 @@ import { walkOnFoot } from './util/walk-on-foot';
 describe('Priest in Peril', () => {
     const QUEST = 'rs:priest_in_peril';
     const VARP = 302;
-    const INVENTORY_TAB = 3;
     const QUEST_REWARD_INTERFACE = 277;
     const MONUMENT_INTERFACE = 272;
     const PRAYER_XP = 1406;
@@ -65,132 +61,34 @@ describe('Priest in Peril', () => {
     const MURKY_WATER = 'rs:bucket_of_water:2953';
     const BLESSED_WATER = 'rs:bucket_of_water:2954';
     const WOLFBANE = 'rs:wolfbane';
-    type Thing = { id: number; at: { x: number; y: number } };
 
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
 
-    const server = () => scene.world.findPlayer(scene.username)!;
-    const id = (key: string) => findItem(key)!.gameId;
-    const quest = () => server().getQuest(QUEST);
-    const stage = () => quest().progress;
-    const held = (key: string) => server().inventory.amount(id(key));
-    const at = () => [server().position.x, server().position.y, server().position.level];
-    const messages = (observations: Observation[]): string[] =>
-        observations
-            .filter(observation => observation.type === 'message.ReceiveChatboxMessage')
-            .map(observation => String(observation.message));
-    /** The messages of the ticks until this comes true. */
-    const until = async (come: () => boolean, ticks = 30): Promise<string[]> => {
-        const said: string[] = [];
-        for (let tick = 0; tick < ticks && !come(); tick++) {
-            said.push(...messages((await time.advance(1)).observations));
-        }
-        expect({ come: come(), at: at(), said }).toEqual({ come: true, at: at(), said });
-        return said;
-    };
-    /** The messages up to this one, which has to come. */
-    const hear = async (line: string, ticks = 30): Promise<string[]> => {
-        const said: string[] = [];
-        for (let tick = 0; tick < ticks && !said.includes(line); tick++) {
-            said.push(...messages((await time.advance(1)).observations));
-        }
-        expect(said).toContain(line);
-        return said;
-    };
-    const walk = async (...landmarks: { x: number; y: number }[]) => {
-        for (const landmark of landmarks) {
-            await walkOnFoot(player, time, landmark, 1);
-        }
-    };
-    const find = async ({ id: number, at: tile }: Thing) =>
-        (await player.look(14)).entities.find(
-            seen => seen.type === 'object' && seen.id === number && seen.at.x === tile.x && seen.at.y === tile.y,
-        );
-    const use = async (thing: Thing, option: string) => {
-        const found = await find(thing);
-        if (!found) {
-            throw new Error(`No ${thing.id} at ${thing.at.x},${thing.at.y} is seen from ${at()}.`);
-        }
-        await clickInView(player, time, found.ref, option);
-    };
-    /** Uses an item on an object or an NPC, as a player does: Use on the item, then the Use row of the other. */
-    const useItemOn = async (key: string, name: string, find: () => Promise<{ ref: string } | undefined>) => {
-        await player.openTab(INVENTORY_TAB);
-        await time.advance(1);
-        for (let tries = 0; tries < 24; tries++) {
-            await player.click(`item:${server().inventory.findIndex(id(key))}`, 'Use');
-            await time.advance(1);
-            const target = await find();
-            const menu = target ? await player.menuFor(target.ref).catch(() => null) : null;
-            const row = menu?.menu.find(each => each.option.startsWith('Use'));
-            if (target && row) {
-                await player.click(target.ref, row.option);
-                return;
-            }
-            await player.camera('left', 20);
-            await time.advance(2);
-        }
-        throw new Error(`${key} is never offered for ${name}.`);
-    };
-    const useOnThing = (key: string, thing: Thing) => useItemOn(key, `${thing.id}`, () => find(thing));
-    const npcSeen = async (name: string) => (await player.look(12)).entities.find(seen => seen.type === 'npc' && seen.name === name);
-    const clickNpc = async (name: string, option: string, key?: string) => {
-        for (let tries = 0; tries < 24; tries++) {
-            const npc = (await player.look(12)).entities.find(
-                seen =>
-                    seen.type === 'npc' &&
-                    seen.name === name &&
-                    (!key || scene.world.npcList.some(each => each?.worldIndex === seen.index && each.key === key)),
-            );
-            const menu = npc ? await player.menuFor(npc.ref).catch(() => null) : null;
-            if (npc && menu?.menu.some(row => row.option.startsWith(option))) {
-                await player.click(npc.ref, option);
-                return;
-            }
-            if (npc && !menu) {
-                await player.camera('left', 20);
-            }
-            await time.advance(2);
-        }
-        throw new Error(`${name} never came within the player's reach for ${option}, seen from ${at()}.`);
-    };
-    const said = (choices: string[] = []) => talkThrough(player, time, choices, 400);
-    const talkTo = async (name: string, choices: string[] = []) => {
-        await clickNpc(name, 'Talk-to');
-        return said(choices);
-    };
-    const journal = async (): Promise<string> => {
-        server().interfaceState.closeAllSlots();
-        await time.advance(1);
-        const read = await readJournal(player, time, 'Priest in Peril');
-        expect(read.clipped).toEqual([]);
-        server().interfaceState.closeAllSlots();
-        await time.advance(1);
-        return read.text;
-    };
-    const screen = async () => {
-        const { interfaces, widgets } = await player.interfaces();
-        const text = (widgets.screen ?? []).filter(widget => widget.visible && widget.text).map(widget => widget.text!);
-        return { id: interfaces.screen, text };
-    };
-    /** Fights the nearest one of these on the player's floor until it is dead, clicking again now and then as a player does. */
-    const kill = async (name: string, key: string) => {
-        const { x, y, level } = server().position;
-        const away = (npc: Npc) => Math.max(Math.abs(npc.position.x - x), Math.abs(npc.position.y - y));
-        const [prey] = scene.world.npcList
-            .filter(npc => npc?.key === key && npc.exists && npc.position.level === level)
-            .sort((one, other) => away(one) - away(other));
-        for (let tick = 0; tick < 400 && prey.exists; tick++) {
-            if (tick % 20 === 0) {
-                await clickNpc(name, 'Attack', key).catch(() => undefined);
-            }
-            await time.advance(1);
-        }
-        expect(prey.exists).toBe(false);
-        await time.advance(1);
-    };
+    const {
+        server,
+        id,
+        quest,
+        stage,
+        held,
+        at,
+        until,
+        hear,
+        walk,
+        find,
+        use,
+        useItemOn,
+        useOnThing,
+        npcSeen,
+        clickNpc,
+        said,
+        talkTo,
+        journal,
+        screen,
+        kill,
+    } = questOnFoot(() => ({ scene, player, time }), { id: QUEST, name: 'Priest in Peril' });
+
     const throughTempleDoor = async (inwards: boolean) => {
         await use(TEMPLE_DOOR, 'Open');
         await until(() => (inwards ? server().position.x >= 3409 : server().position.x <= 3408));
