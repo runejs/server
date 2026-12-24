@@ -37,15 +37,15 @@ const howBadItIs = (player: Player): DialogueTree => [
     ],
     player => [Mood.quiz, `Why, what's happened?`],
     drezel => [
-        Mood.sad,
+        Mood.neutral,
         `From what I can tell, after you killed the guard dog who protected the entrance to the monuments, those Zamorakians forced the door into the main chamber`,
     ],
     drezel => [
-        Mood.sad,
+        Mood.neutral,
         `and have used some kind of evil potion upon the well which leads to the source of the river Salve. As they have done this at the very mouth of the river`,
     ],
     drezel => [
-        Mood.sad,
+        Mood.neutral,
         `it will spread along the entire river, disrupting the blessing placed upon it and allowing the evil creatures of Morytania to invade at their leisure.`,
     ],
     player => [Mood.shock, `What can we do to prevent that?`],
@@ -110,7 +110,7 @@ const playersIdea = (player: Player): DialogueTree => [
     ],
     player => [Mood.neutral, `It's known as 'Rune Essence' and is very absorbant of magical energy.`],
     drezel => [
-        Mood.happy,
+        Mood.neutral,
         `Saradomin truly smiled upon me when first we met adventurer! This sounds like the very answer we are looking for!`,
     ],
     player => [Mood.neutral, `I will be able to get you this essence very quickly. How many do you think we need?`],
