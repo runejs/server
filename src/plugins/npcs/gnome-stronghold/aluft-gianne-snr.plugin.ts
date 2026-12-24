@@ -148,7 +148,7 @@ const LESSONS: Lesson[] = [
         mould: TIN,
         greets: player => [
             player => [Mood.neutral, `Hello again Aluft.`],
-            aluft => [Mood.quiz, `Hello ${player.username} have you made my Cheese and tomato Batta?`],
+            aluft => [Mood.quiz, `Hello ${player.displayName} have you made my Cheese and tomato Batta?`],
         ],
         asks: [],
         notYet: beQuick,
@@ -188,7 +188,7 @@ const takesOn = (player: Player): DialogueTree => [
         [
             player => [Mood.happy, `Ok, I'll give it a go.`],
             aluft => [Mood.quiz, `Well that's great. I'm Aluft Gianne, owner of this restaurant, and you are...?`],
-            player => [Mood.neutral, `Most people call me ${player.username}.`],
+            player => [Mood.neutral, `Most people call me ${player.displayName}.`],
             aluft => [
                 Mood.confused,
                 `Really? Sorry, how rude of me. It just takes a little while to get used to the funny names you humans have.`,
@@ -210,7 +210,7 @@ const takesOn = (player: Player): DialogueTree => [
 
 const firstLesson = (player: Player): DialogueTree => [
     player => [Mood.neutral, `Hi Mr. Gianne.`],
-    aluft => [Mood.quiz, `Hello ${player.username}. So what did you think of the book?`],
+    aluft => [Mood.quiz, `Hello ${player.displayName}. So what did you think of the book?`],
     player => [Mood.confused, `I'm not too sure about toad's legs.`],
     aluft => [
         Mood.happy,
@@ -254,7 +254,7 @@ const READY: DialogueTree = [
 ];
 
 const sendsToTheBar = (player: Player): DialogueTree => [
-    aluft => [Mood.quiz, `Well your training with me is over ${player.username}. Are you interested in some work?`],
+    aluft => [Mood.quiz, `Well your training with me is over ${player.displayName}. Are you interested in some work?`],
     player => [Mood.neutral, `I may be...`],
     aluft => [
         Mood.happy,

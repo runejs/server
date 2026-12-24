@@ -215,7 +215,7 @@ const READY: DialogueTree = [
 ];
 
 const sendsToTheChef = (player: Player): DialogueTree => [
-    blurberry => [Mood.quiz, `Well your training is over ${player.username}. Are you interested in some work?`],
+    blurberry => [Mood.quiz, `Well your training is over ${player.displayName}. Are you interested in some work?`],
     player => [Mood.neutral, `I may be...`],
     blurberry => [
         Mood.happy,
