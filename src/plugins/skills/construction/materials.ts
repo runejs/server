@@ -1,6 +1,7 @@
 import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
+import type { SkillName } from '@engine/world/actor/skills';
 import { takeItems } from '@plugins/travel/fare';
 import { nailsHeld } from './nails';
 import type { Piece, Spot } from './rooms';
@@ -33,6 +34,11 @@ export const hindrance = (player: Player, { way }: Spot, piece: Piece): string |
     if (!player.skills.hasLevel('construction', piece.level)) {
         return `You need to have a Construction level of ${piece.level} to build that.`;
     }
+    const lacking = Object.entries(piece.needs ?? {}).find(([skill, level]) => !player.skills.hasLevel(skill as SkillName, level));
+    if (lacking) {
+        const [skill, level] = lacking;
+        return `You need to have a ${skill[0].toUpperCase()}${skill.slice(1)} level of ${level} to build that.`;
+    }
     if (!hasMaterials(player, piece) || nailsHeld(player) < (piece.nails ?? 0)) {
         return "You don't have the right materials.";
     }
@@ -53,3 +59,9 @@ export const takeMaterials = (player: Player, { way }: Spot, { materials }: Piec
         player.inventory.set(player.inventory.findIndex(gameId(CANS[doses])), { itemId: gameId(CANS[doses - 1]), amount: 1 });
     }
 };
+
+/** Whether these things on show would fit in the pack again. */
+export const canTakeBack = (player: Player, pieces: Piece[]): boolean =>
+    player.inventory.getOpenSlotCount() >= pieces.reduce((count, { returned = [] }) => count + returned.length, 0);
+
+export const takeBack = (player: Player, { returned = [] }: Piece): void => returned.forEach(item => void player.giveItem(item));

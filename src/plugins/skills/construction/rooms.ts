@@ -1,3 +1,4 @@
+import type { SkillName } from '@engine/world/actor/skills';
 import { WNES } from '@engine/world/direction';
 import * as data from '../../../../data/config/construction.json';
 
@@ -18,6 +19,11 @@ export interface Piece {
     objects: number[];
     /** What hangs there instead, for curtains, on a wall that another room is behind. */
     inside?: number;
+    /** Levels in other skills it takes, and experience it gives there. */
+    needs?: Partial<Record<SkillName, number>>;
+    also?: Partial<Record<SkillName, number>>;
+    /** What comes back to the pack when it is taken out: things on show. */
+    returned?: string[];
 }
 
 /** All it may be seen as. */
@@ -32,6 +38,8 @@ export interface Spot {
     hotspots: number[];
     way: Way;
     pieces: Piece[];
+    /** Another spot in the same place, which must be empty: a rug where the stairs would be. */
+    instead?: string;
 }
 
 export interface RoomKind {
@@ -43,6 +51,8 @@ export interface RoomKind {
     button: number;
     /** The corner of the room in the game's map. */
     from: { x: number; y: number };
+    /** And of the same room on an upper floor, where that is another: a hall whose stairs lead down. */
+    top?: { x: number; y: number };
     /** The sides with a doorway, as the map has the room (west 0, north 1, east 2, south 3). */
     doors: number[];
     /** Under the sky: a garden has no walls. */
@@ -52,8 +62,16 @@ export interface RoomKind {
     waiting: number[];
 }
 
+/** A room as the file has it: its corners as pairs, its spots by key with the set of pieces that goes there. */
+type RoomData = Omit<RoomKind, 'key' | 'from' | 'top' | 'spots' | 'open' | 'waiting'> &
+    Partial<Pick<RoomKind, 'open' | 'waiting'>> & {
+        from: [number, number];
+        top?: [number, number];
+        spots: Record<string, { set: string; hotspots: number[]; instead?: string }>;
+    };
+
 export const rooms = new Map<string, RoomKind>(
-    Object.entries(data.rooms).map(([key, { from, spots, ...room }]) => [
+    Object.entries(data.rooms as unknown as Record<string, RoomData>).map(([key, { from, top, spots, ...room }]) => [
         key,
         {
             open: false,
@@ -61,9 +79,10 @@ export const rooms = new Map<string, RoomKind>(
             ...room,
             key,
             from: { x: from[0], y: from[1] },
-            spots: Object.entries(spots).map(([spot, { set, hotspots }]) => ({
+            ...(top ? { top: { x: top[0], y: top[1] } } : {}),
+            spots: Object.entries(spots).map(([spot, { set, ...where }]) => ({
                 key: spot,
-                hotspots,
+                ...where,
                 ...(data.sets[set as keyof typeof data.sets] as { way: Way; pieces: Piece[] }),
             })),
         },
@@ -81,3 +100,6 @@ export const spotOf = (room: RoomKind, hotspot: number): Spot | undefined => roo
 
 /** The objects of every piece that may be on the spots with these keys, in whichever room, in the order of the menu. */
 export const piecesOf = (room: string, spot: string): Piece[] => rooms.get(room)?.spots.find(({ key }) => key === spot)?.pieces ?? [];
+
+/** The corner of a room in the game's map, as it is on this floor. */
+export const cornerOnFloor = ({ from, top }: RoomKind, level: number): { x: number; y: number } => (level > 0 && top ? top : from);

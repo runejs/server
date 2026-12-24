@@ -4,10 +4,13 @@ import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { dialogue, execute, titled } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { WorldInstance } from '@engine/world/instances';
-import { ComposedMap } from '@engine/world/map/composed-map';
+import { ComposedMap, LEVELS } from '@engine/world/map/composed-map';
+import { Position } from '@engine/world/position';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
 import type { LandscapeObject } from '@runejs/filestore';
+import { NO_ROOM_FOR_IT } from './furniture.plugin';
 import { type Home, ownHomeOf } from './home';
+import { canTakeBack, takeBack } from './materials';
 import {
     MOST_ROOMS,
     type OwnedRoom,
@@ -20,7 +23,7 @@ import {
     turnsThatMeet,
     widestAt,
 } from './owned-house';
-import { type RoomKind, rooms, spotOf } from './rooms';
+import { type Piece, type RoomKind, cornerOnFloor, rooms, spotOf } from './rooms';
 import { styles } from './styles';
 import { whileLoading } from './visits';
 
@@ -43,6 +46,9 @@ const Refusal = {
     level: ({ level }: RoomKind) => `You need a Construction level of ${level} to buy this room.`,
     coins: ({ cost }: RoomKind) => `You need ${cost} coins to buy this room.`,
     portal: "You can't remove the garden with your portal in it.",
+    supports: "You can't remove a room supporting another room.",
+    nothingBelow: "You can't build a room here, you need a room to build on.",
+    gardenAbove: 'A garden can only be on ground floor.',
     // UNVERIFIED (MF-117): ours, for the rooms that are still to come
     notYet: 'That room cannot be built yet.',
 };
@@ -52,10 +58,16 @@ const choosing = new WeakMap<Player, { home: Home; place: Place; side: number }>
 
 const tell = (player: Player, line: string) => dialogue([player], [text => line]);
 
+const piecesIn = (room: OwnedRoom): Piece[] =>
+    kindOf(room).spots.flatMap(({ key, pieces }) => pieces.find(piece => piece.key === room.pieces[key]) ?? []);
+
 const stillBuilding = (player: Player, home: Home): boolean =>
     ownHomeOf(player) === home && home.building && !player.delayManager.isDelayed();
 
-const removeRoom = async (player: Player, home: Home, room: OwnedRoom): Promise<void> => {
+/**
+ * Takes a room away once the player is sure. Who stands in it comes out on `stand`: on an upper floor there is nothing else to stand on.
+ */
+export const removeRoom = async (player: Player, home: Home, room: OwnedRoom, stand?: Position): Promise<void> => {
     let sure = false;
     await dialogue(
         [player],
@@ -69,8 +81,23 @@ const removeRoom = async (player: Player, home: Home, room: OwnedRoom): Promise<
         await tell(player, Refusal.portal);
         return;
     }
+    if (roomAt(house, { ...room, level: room.level + 1 })) {
+        await tell(player, Refusal.supports);
+        return;
+    }
+    const pieces = piecesIn(room);
+    if (!canTakeBack(player, pieces)) {
+        await tell(player, NO_ROOM_FOR_IT);
+        return;
+    }
     house.rooms.splice(house.rooms.indexOf(room), 1);
-    await whileLoading(player, () => home.compose());
+    pieces.forEach(piece => takeBack(player, piece));
+    await whileLoading(player, () => {
+        home.compose();
+        if (stand && !home.roomOf(player.position)) {
+            player.teleport(stand, true, true);
+        }
+    });
 };
 
 const atTheDoor: objectInteractionActionHandler = ({ player, object }) => {
@@ -82,11 +109,15 @@ const atTheDoor: objectInteractionActionHandler = ({ player, object }) => {
     const place = beyond(from, object.orientation);
     const there = roomAt(home.house, place);
     if (there) {
-        return removeRoom(player, home, there);
+        return removeRoom(player, home, there, new Position(object.x, object.y, object.level));
     }
     if (home.house.rooms.length >= MOST_ROOMS) {
         player.sendMessage(Refusal.full);
         return;
+    }
+    const below = roomAt(home.house, { ...place, level: place.level - 1 });
+    if (place.level > 0 && (!below || kindOf(below).open)) {
+        return tell(player, Refusal.nothingBelow).then(() => undefined);
     }
     choosing.set(player, { home, place, side: object.orientation });
     player.outgoingPackets.updateClientConfig(COINS_VARP, coinsHeld(player));
@@ -98,7 +129,12 @@ const FLOOR = 22;
 const outlineOf = (home: Home, kind: RoomKind, place: Place, turn: number): LandscapeObject[] => {
     const style = styles[home.house.style];
     const drawing = new WorldInstance('outline');
-    const map = new ComposedMap(home.cornerOf(place), [[[{ from: { ...kind.from, level: style.level }, turn }]]]);
+    const piece = { from: { ...cornerOnFloor(kind, place.level), level: style.level }, turn };
+    // Only its own floor
+    const map = new ComposedMap(
+        home.cornerOf(place),
+        Array.from({ length: LEVELS }, (_, level) => [[level === place.level ? piece : null]]),
+    );
     drawing.composeMap(map);
     return map.allObjects.filter(({ objectId, type }) => type !== FLOOR && (spotOf(kind, objectId) || objectId in style.doors));
 };
@@ -150,6 +186,10 @@ const chooseRoom: buttonActionHandler = async ({ player, buttonId }) => {
     const kind = [...rooms.values()].find(({ button }) => button === buttonId);
     if (!kind) {
         await tell(player, Refusal.notYet);
+        return;
+    }
+    if (kind.open && place.level > 0) {
+        await tell(player, Refusal.gardenAbove);
         return;
     }
     // What the player has learnt, not what they have drunk: a room stays (2009scape)

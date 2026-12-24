@@ -4,7 +4,7 @@ import { ComposedMap, LEVELS, type MapPiece, PIECE } from '@engine/world/map/com
 import { Position } from '@engine/world/position';
 import type { LandscapeObject } from '@runejs/filestore';
 import { type OwnedHouse, type OwnedRoom, type Place, beyond, houseOf, kindOf, roomAt } from './owned-house';
-import { type Spot, hasDoorway, opposite, spotOf } from './rooms';
+import { type Spot, cornerOnFloor, hasDoorway, opposite, spotOf } from './rooms';
 import { WINDOW_SPACE, styles } from './styles';
 
 /**
@@ -51,7 +51,8 @@ export const standsFor = (
         return null;
     }
     if (outside) {
-        return leaf;
+        // Nobody steps out of an upper floor
+        return room.level > 0 ? style.wall : leaf;
     }
     return hasDoorway(kindOf(next), next.turn, opposite(orientation)) ? null : style.wall;
 };
@@ -84,7 +85,10 @@ export class Home {
             ),
         );
         for (const room of house.rooms) {
-            pieces[room.level][MIDDLE + room.x][MIDDLE + room.y] = { from: { ...kindOf(room).from, level }, turn: room.turn };
+            pieces[room.level][MIDDLE + room.x][MIDDLE + room.y] = {
+                from: { ...cornerOnFloor(kindOf(room), room.level), level },
+                turn: room.turn,
+            };
         }
         const map = new ComposedMap(PLOT, pieces);
         this.instance.composeMap(map);

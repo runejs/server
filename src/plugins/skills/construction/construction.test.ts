@@ -1,7 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import { Filestore, loadXteaRegionFiles } from '@runejs/filestore';
 import { standsFor } from './home';
-import { type OwnedHouse, type OwnedRoom, beyond, exitPortals, fitsThePlot, turnsThatMeet, widestAt } from './owned-house';
+import { type OwnedHouse, type OwnedRoom, beyond, exitPortals, fitsThePlot, hallAtOtherEnd, turnsThatMeet, widestAt } from './owned-house';
 import { hasDoorway, looksOf, rooms } from './rooms';
 import { styles } from './styles';
 
@@ -23,8 +23,10 @@ describe("the rooms' data", () => {
 
     it.each([...rooms.values()])(
         '$name: every hotspot of its map is a spot or a doorway, and the other way about',
-        ({ from, spots, doors, waiting }) => {
-            const built = inRoom(from).filter(({ objectId }) => objectOf(objectId).options?.includes('Build'));
+        ({ from, top, spots, doors, waiting }) => {
+            const built = [from, ...(top ? [top] : [])]
+                .flatMap(inRoom)
+                .filter(({ objectId }) => objectOf(objectId).options?.includes('Build'));
             const [ways, places] = [true, false].map(way => built.filter(({ objectId }) => objectId in styles.basic_wood.doors === way));
             const sorted = (all: number[]) => [...new Set(all)].sort((a, b) => a - b);
             expect(sorted(places.map(({ objectId }) => objectId))).toEqual(
@@ -129,6 +131,18 @@ describe('what stands in a house', () => {
         expect(fitsThePlot(long, { x: 0, y: -1, level: 0 }, 3)).toBe(false);
         expect(fitsThePlot(long, { x: 1, y: 2, level: 0 }, 3)).toBe(true);
         expect(beyond({ x: 0, y: 2, level: 0 }, NORTH)).toEqual({ x: 0, y: 3, level: 0 });
+    });
+
+    it('has one flight of stairs between two halls that are turned alike, and walls all round above', () => {
+        const hall = (level: number, turn = 0): OwnedRoom => ({ kind: 'skill_hall', x: 0, y: 1, level, turn, pieces: {} });
+        const [below, above] = [hall(0), hall(1)];
+        const both = house(below, above);
+        expect(hallAtOtherEnd(both, below)).toBe(above);
+        expect(hallAtOtherEnd(both, above)).toBe(below);
+        expect(hallAtOtherEnd(house(below, hall(1, 1)), below)).toBeUndefined();
+        expect(hallAtOtherEnd(house(below), below)).toBeUndefined();
+        expect([NORTH, EAST].map(side => standsFor(doorway(side), both, below, false))).toEqual([13100, 13100]);
+        expect([NORTH, EAST].map(side => standsFor(doorway(side), both, above, false))).toEqual([13098, 13098]);
     });
 
     it('counts its ways out', () => {

@@ -93,3 +93,13 @@ export const turnsThatMeet = (kind: RoomKind, side: number): number[] =>
 
 export const exitPortals = ({ rooms }: OwnedHouse): number =>
     rooms.reduce((count, { pieces }) => count + Object.values(pieces).filter(piece => piece === 'exit_portal').length, 0);
+
+/** The spot whose piece two rooms share, one above the other: a flight of stairs. */
+export const STAIRS = 'stairs';
+
+/** The hall a hall's stairs lead to: above or below it, turned the same way. */
+export const hallAtOtherEnd = (house: OwnedHouse, room: OwnedRoom): OwnedRoom | undefined => {
+    const hasStairs = (one: OwnedRoom): boolean => kindOf(one).spots.some(({ key }) => key === STAIRS);
+    const other = roomAt(house, { ...room, level: room.level > 0 ? 0 : 1 });
+    return other && hasStairs(room) && hasStairs(other) && other.turn === room.turn ? other : undefined;
+};

@@ -4,10 +4,11 @@ import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { dialogue, execute, titled } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import type { SkillName } from '@engine/world/actor/skills';
 import { type Home, homeOf, ownHomeOf } from './home';
-import { hasMaterials, hindrance, materialLines, pieceName, takeMaterials } from './materials';
+import { canTakeBack, hasMaterials, hindrance, materialLines, pieceName, takeBack, takeMaterials } from './materials';
 import { hammerNail } from './nails';
-import { type OwnedRoom, exitPortals, kindOf } from './owned-house';
+import { type OwnedRoom, STAIRS, exitPortals, hallAtOtherEnd, kindOf } from './owned-house';
 import { type Piece, type Spot, type Way, looksOf, rooms, spotOf } from './rooms';
 
 /**
@@ -126,7 +127,13 @@ const hammerIn = async (player: Player, spot: Spot, nails: number): Promise<bool
 };
 
 const isFree = (player: Player, home: Home, room: OwnedRoom, spot: Spot): boolean =>
-    ownHomeOf(player) === home && home.building && home.house.rooms.includes(room) && !room.pieces[spot.key];
+    ownHomeOf(player) === home && home.building && home.house.rooms.includes(room) && !room.pieces[spot.key] && !inTheWay(home, room, spot);
+
+/** The room, and for its stairs the hall at their other end: what is built at the one is built at the other. */
+const withOtherEnd = (home: Home, room: OwnedRoom, { key }: Spot): OwnedRoom[] => {
+    const other = key === STAIRS ? hallAtOtherEnd(home.house, room) : undefined;
+    return other ? [room, other] : [room];
+};
 
 const make = async (player: Player, home: Home, room: OwnedRoom, spot: Spot, piece: Piece): Promise<void> => {
     if (player.delayManager.isDelayed() || !isFree(player, home, room, spot)) {
@@ -145,8 +152,10 @@ const make = async (player: Player, home: Home, room: OwnedRoom, spot: Spot, pie
     }
     // The materials gone, the piece in the house and the experience: one step, so a save has all of it or none
     takeMaterials(player, spot, piece);
-    room.pieces[spot.key] = piece.key;
+    const changed = withOtherEnd(home, room, spot);
+    changed.forEach(({ pieces }) => (pieces[spot.key] = piece.key));
     player.skills.addExp('construction', piece.xp);
+    Object.entries(piece.also ?? {}).forEach(([skill, xp]) => player.skills.addExp(skill as SkillName, xp));
     if (spot.way === 'plant') {
         // "For planting, you also receive the same experience in Farming" (Jagex's manual, article 2559)
         player.skills.addExp('farming', piece.xp);
@@ -155,16 +164,29 @@ const make = async (player: Player, home: Home, room: OwnedRoom, spot: Spot, pie
         showWork(player, spot);
         await player.delayManager.scriptDelay(0).catch(() => undefined);
     }
-    home.showSpot(room, spot);
+    changed.forEach(each => home.showSpot(each, spot));
 };
+
+/**
+ * Whether something is built where this would go, here or at the other end of the stairs.
+ *
+ * UNVERIFIED (MF-129): what is said of it is 2009scape's. A film of 2006-07 would settle it.
+ */
+const inTheWay = (home: Home, room: OwnedRoom, spot: Spot): boolean =>
+    !!spot.instead && withOtherEnd(home, room, spot).some(({ pieces }) => pieces[spot.instead!]);
 
 const build: objectInteractionActionHandler = ({ player, object }) => {
     const home = ownHomeOf(player);
     const room = home?.building ? home.roomOf(object) : undefined;
     const spot = room && spotOf(kindOf(room), object.objectId);
-    if (home && room && spot && !room.pieces[spot.key]) {
-        openMenu(player, home, room, spot);
+    if (!home || !room || !spot || room.pieces[spot.key]) {
+        return;
     }
+    if (inTheWay(home, room, spot)) {
+        player.sendMessage(spot.key === STAIRS ? "You can't build a staircase on a rug." : "You can't build a rug under a staircase.");
+        return;
+    }
+    openMenu(player, home, room, spot);
 };
 
 const choose: itemInteractionActionHandler = ({ player, widgetId, itemSlot }) => {
@@ -183,6 +205,12 @@ const choose: itemInteractionActionHandler = ({ player, widgetId, itemSlot }) =>
 
 // UNVERIFIED (MF-114): what is said out of building mode, and of the last portal, is 2009scape's. A film of 2006-07 would settle it.
 const NOT_BUILDING = 'You have to be in building mode to do this.';
+/**
+ * Armour and trophies come back when they are taken out (Jagex's manual, articles 2564 and 2567, 28 August 2006), so not into a full pack.
+ *
+ * UNVERIFIED (MF-129): the words are ours. A film of 2006-07 would settle them.
+ */
+export const NO_ROOM_FOR_IT = "You don't have enough inventory space to take that back.";
 const LAST_PORTAL = 'You need at least one portal, how else would you leave your house?';
 
 const remove: objectInteractionActionHandler = async ({ player, object }) => {
@@ -203,15 +231,21 @@ const remove: objectInteractionActionHandler = async ({ player, object }) => {
         player.sendMessage(LAST_PORTAL);
         return;
     }
+    if (!canTakeBack(player, [piece])) {
+        player.sendMessage(NO_ROOM_FOR_IT);
+        return;
+    }
     let sure = false;
     await dialogue([player], [options => titled('Really remove it?', ['Yes', [execute(() => (sure = true))], 'No', []])]);
     const stillThere = home.house.rooms.includes(room) && room.pieces[spot.key] === piece.key;
-    if (!sure || !stillThere || ownHomeOf(player) !== home || !home.building) {
+    if (!sure || !stillThere || ownHomeOf(player) !== home || !home.building || !canTakeBack(player, [piece])) {
         return;
     }
     player.playAnimation(REMOVE);
-    delete room.pieces[spot.key];
-    home.showSpot(room, spot);
+    const changed = withOtherEnd(home, room, spot);
+    changed.forEach(({ pieces }) => delete pieces[spot.key]);
+    takeBack(player, piece);
+    changed.forEach(each => home.showSpot(each, spot));
 };
 
 const spots = [...rooms.values()].flatMap(room => room.spots);

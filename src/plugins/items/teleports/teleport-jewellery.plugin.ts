@@ -132,6 +132,54 @@ const jewelOf = (itemId: number): Jewel | undefined => JEWELS.find(jewel => jewe
 
 const isOnline = (player: Player): boolean => activeWorld.findPlayer(player.username) === player;
 
+/**
+ * Rubs a jewel and takes the player where they choose: whether they went. `inReach` says whether it is still there to be used, `charges` how many it had
+ * before; one that never runs out has none.
+ */
+const travelBy = async (player: Player, jewel: Jewel, inReach: () => boolean, charges?: number): Promise<boolean> => {
+    player.sendMessage(jewel.rub);
+    if (jewel.menuWaits) {
+        await schedule(MENU_WAIT_TICKS);
+        if (!isOnline(player)) return false;
+    }
+
+    let chosen: Destination | 'nowhere' | undefined;
+    const choices = jewel.destinations.flatMap(destination => [destination.option, [execute(() => (chosen = destination))]]);
+    await dialogue([player], [options => titled(jewel.title ?? MENU_TITLE, [...choices, NOWHERE, [execute(() => (chosen = 'nowhere'))]])]);
+    if (chosen === undefined || !isOnline(player)) {
+        return false;
+    }
+    if (chosen === 'nowhere') {
+        player.sendMessage('You remain where you were.');
+        return false;
+    }
+    if (!inReach() || jewel.tooDeep(player) || teleportBlocked(player)) {
+        return false;
+    }
+    const landing = (chosen.spread ? freeTileAround(player, chosen.at, 0, chosen.spread) : null) ?? chosen.at;
+    if (!player.lock.mayStandOn(landing)) {
+        player.sendMessage(player.lock.leaveRefusal);
+        return false;
+    }
+
+    if (jewel.before && charges !== undefined) player.sendMessage(jewel.before(charges));
+    player.playSound(soundIds.teleport);
+    player.playAnimation(animationIds.teleport);
+    player.playGraphics({ id: gfxIds.teleport, delay: 0, height: TELEPORT_GRAPHIC_HEIGHT });
+    // Held until they land; counted in world ticks, as the choice is handled before its tick's queue runs
+    const arrived = depart(player);
+    player.delayManager.applyDelay(ARRIVE_AT + 1).catch(() => undefined);
+    await schedule(ARRIVE_AT);
+    if (!isOnline(player)) return false;
+    landByTeleport(player, landing);
+    arrived();
+    player.playAnimation(animationIds.reset);
+    return true;
+};
+
+/** The amulet of glory on the wall of a house's quest hall, which "can be used infinitely to teleport" (Jagex's manual, article 2567). */
+export const rubMountedGlory = (player: Player, inReach: () => boolean): Promise<boolean> => travelBy(player, glory, inReach);
+
 const rub: itemInteractionActionHandler = async ({ player, itemId, itemSlot }) => {
     if (itemId === UNCHARGED_GLORY) {
         player.sendMessage('The amulet has lost its charge.');
@@ -141,49 +189,11 @@ const rub: itemInteractionActionHandler = async ({ player, itemId, itemSlot }) =
     if (!jewel || player.delayManager.isDelayed()) {
         return;
     }
-    player.sendMessage(jewel.rub);
-    if (jewel.menuWaits) {
-        await schedule(MENU_WAIT_TICKS);
-        if (!isOnline(player)) return;
-    }
-
-    let chosen: Destination | 'nowhere' | undefined;
-    const choices = jewel.destinations.flatMap(destination => [destination.option, [execute(() => (chosen = destination))]]);
-    await dialogue([player], [options => titled(jewel.title ?? MENU_TITLE, [...choices, NOWHERE, [execute(() => (chosen = 'nowhere'))]])]);
-    if (chosen === undefined || !isOnline(player)) {
-        return;
-    }
-    if (chosen === 'nowhere') {
-        player.sendMessage('You remain where you were.');
-        return;
-    }
-    // The jewel must still be where it was rubbed from
-    if (player.inventory.items[itemSlot]?.itemId !== itemId) {
-        return;
-    }
-    if (jewel.tooDeep(player) || teleportBlocked(player)) {
-        return;
-    }
-    const landing = (chosen.spread ? freeTileAround(player, chosen.at, 0, chosen.spread) : null) ?? chosen.at;
-    if (!player.lock.mayStandOn(landing)) {
-        player.sendMessage(player.lock.leaveRefusal);
-        return;
-    }
-
     const charges = jewel.charges.get(itemId)!;
-    if (jewel.before) player.sendMessage(jewel.before(charges));
-    player.playSound(soundIds.teleport);
-    player.playAnimation(animationIds.teleport);
-    player.playGraphics({ id: gfxIds.teleport, delay: 0, height: TELEPORT_GRAPHIC_HEIGHT });
-    // Held until they land; counted in world ticks, as the choice is handled before its tick's queue runs
-    const arrived = depart(player);
-    player.delayManager.applyDelay(ARRIVE_AT + 1).catch(() => undefined);
-    await schedule(ARRIVE_AT);
-    if (!isOnline(player)) return;
-    landByTeleport(player, landing);
-    arrived();
-    player.playAnimation(animationIds.reset);
-
+    // The jewel must still be where it was rubbed from
+    if (!(await travelBy(player, jewel, () => player.inventory.items[itemSlot]?.itemId === itemId, charges))) {
+        return;
+    }
     const next = jewel.lessOne(charges);
     if (player.inventory.items[itemSlot]?.itemId === itemId) {
         if (next === undefined) {
