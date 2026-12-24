@@ -91,9 +91,10 @@ describe('treasure trails, level 3', () => {
     it('has a puzzle to solve before the next scroll', async () => {
         const OZIACH = 'rs:oziach';
         await setOut(2794, { x: 3222, y: 3218 });
+        let oziach: Npc | undefined;
         const talk = async (): Promise<string> => {
-            const npc =
-                about(OZIACH).find(({ position }) => position.x === 3222) ?? (await scene.spawnNpc(OZIACH, { x: 3222, y: 3220 }, 'SOUTH'));
+            const npc = (oziach ??= await scene.world.spawnNpc(OZIACH, new Position(3222, 3220, 0), 'SOUTH', 0, null, { respawn: false }));
+            await time.advance(2);
             const seen = (await player.look(8)).entities.find(e => e.type === 'npc' && e.index === npc.worldIndex)!;
             await clickInView(player, time, seen.ref, 'Talk-to');
             return talkThrough(player, time);
