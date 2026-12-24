@@ -110,7 +110,7 @@ describe('the Stronghold of Security, Vault of War', () => {
         await chat.until('beware of the various monsters that dwell within.');
         await time.advance(1);
         await player.click((await chat.widgets()).find(({ text }) => text === 'Click here to continue')!.ref);
-        expect(await watch(4)).toEqual(['1859,5239 4282 rs:sound/sos_through_door', '1858,5238 4283']);
+        expect(await watch(4)).toEqual(['1858,5239 4282 rs:sound/sos_through_door', '1858,5238 4283']);
         // Nothing more is said on films before November 2007
         expect(await chat.text()).not.toContain('Oh my! I just got sucked through that door... what a');
     });
