@@ -22,7 +22,8 @@ import { OSRS_NAMES } from './slayer-levels';
  *   not written: one that fights without moving would be worse than one that cannot be fought yet.
  * - With the three name lists, an NPC that npc-looks.ts has is matched by identity instead: Jagex's name for our id (Lost
  *   City 377's npc.pack) is its name in OSRS too, whose id picks the wiki's row, and it fights with the looks named there.
- * - Aggressive NPCs hunt within one tile, 2004scape's most common hunt range: the wiki does not give one.
+ * - The wiki does not give how far an aggressive NPC looks: as many tiles as it is wide, unless npc-looks.ts says it
+ *   (plans/server/review/aggression-radius.md).
  *   UNVERIFIED (CB-2): that range is ours for every NPC imported here. Recordings of each would settle it.
  * - The bucket lost its one ranged defence when the wiki split it into light, standard and heavy (2024), so a snapshot
  *   from after that has none and every NPC would defend ranged at 0. `--ranged` reads the single value 2006 had from
@@ -1574,7 +1575,13 @@ export const importOsrsCombat = (
 
     const combatFor = (key: string, entry: Record<string, unknown>, file: string): Record<string, unknown> | null => {
         const cache = entry.cache as
-            | { name?: string; combat_level?: number; options?: (string | null)[]; animations?: { stand?: number; walk?: number } }
+            | {
+                  name?: string;
+                  size?: number;
+                  combat_level?: number;
+                  options?: (string | null)[];
+                  animations?: { stand?: number; walk?: number };
+              }
             | undefined;
         if (entry.combat || entry.extends || !cache?.options?.includes('Attack')) {
             return null;
@@ -1695,7 +1702,7 @@ export const importOsrsCombat = (
                     }),
                 ),
                 aggressive: aggressive ? true : undefined,
-                aggression_radius: aggressive ? (captured?.aggression_radius ?? 1) : undefined,
+                aggression_radius: aggressive ? (captured?.aggression_radius ?? cache.size ?? 1) : undefined,
                 demon: attributes.includes('demon') ? true : undefined,
                 undead: attributes.includes('undead') ? true : undefined,
                 sounds: captured?.sounds

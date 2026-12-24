@@ -6740,7 +6740,8 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 448,
                 "defend": 451,
@@ -9240,7 +9241,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 5,
             "sounds": {
                 "attack": 496,
                 "defend": 500,
@@ -9666,7 +9667,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 5,
             "sounds": {
                 "attack": 496,
                 "defend": 500,
@@ -10090,7 +10091,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 5,
             "sounds": {
                 "attack": 496,
                 "defend": 500,
@@ -10516,7 +10517,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 5,
             "sounds": {
                 "attack": 496,
                 "defend": 500,
@@ -10940,7 +10941,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 5,
             "sounds": {
                 "attack": 496,
                 "defend": 500,
@@ -13385,7 +13386,7 @@
             "type": "melee",
             "attack_type": "stab",
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 3,
             "sounds": {
                 "attack": 537,
                 "defend": 539,
@@ -13450,7 +13451,8 @@
             "type": "melee",
             "attack_type": "stab",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 537,
                 "defend": 539,
@@ -13503,7 +13505,8 @@
             "type": "melee",
             "attack_type": "stab",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 537,
                 "defend": 539,
@@ -14277,7 +14280,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 12,
             "sounds": {
                 "attack": 2867
             },

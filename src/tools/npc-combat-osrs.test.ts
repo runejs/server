@@ -15,8 +15,8 @@ describe('npcs:combat-osrs', () => {
         npcsDir: join(dir, 'npcs'),
         npcRegistry: join(dir, 'npc-registry.json'),
     });
-    const npc = (name: string, level: number, stand: number, walk: number) => ({
-        cache: { name, combat_level: level, options: [null, 'Attack', null, null, null], animations: { stand, walk } },
+    const npc = (name: string, level: number, stand: number, walk: number, size?: number) => ({
+        cache: { name, size, combat_level: level, options: [null, 'Attack', null, null, null], animations: { stand, walk } },
     });
     const row = (name: string, level: number, extra: Partial<MonsterRow> = {}): MonsterRow => ({
         name,
@@ -50,13 +50,16 @@ describe('npcs:combat-osrs', () => {
         writeFileSync(join(dir, 'sounds.txt'), '2566\tunarmed_punch\n506\thuman_hit4\n505\thuman_death\n');
         writeFileSync(
             join(dir, 'npc-registry.json'),
-            JSON.stringify({ ids: { 'rs:troll': 1, 'rs:ice_troll': 10, 'rs:guard': 11, 'rs:man': 12, 'rs:crossbowman': 13, 'rs:beast': 14 } }),
+            JSON.stringify({
+                ids: { 'rs:troll': 1, 'rs:ice_troll': 10, 'rs:guard': 11, 'rs:man': 12, 'rs:crossbowman': 13, 'rs:beast': 14 },
+            }),
         );
         writeFileSync(
             join(dir, 'npcs', 'imported', 'a.json'),
             JSON.stringify({
                 'rs:troll': npc('Troll', 40, 290, 291),
-                'rs:ice_troll': npc('Ice troll', 124, 290, 291),
+                // Two tiles wide, and so it looks two tiles about it
+                'rs:ice_troll': npc('Ice troll', 124, 290, 291, 2),
                 'rs:guard': npc('Guard', 21, 808, 819),
                 'rs:man': npc('Man', 24, 808, 819),
                 'rs:crossbowman': npc('Crossbowman', 42, 808, 819),
@@ -82,7 +85,7 @@ describe('npcs:combat-osrs', () => {
             skills: { hitpoints: 80, attack: 140, strength: 120, defence: 80 },
             offensive_stats: { speed: 4 },
             animations: { attack: 284, defend: 285, death: 287 },
-            combat: { type: 'melee', attack_type: 'crush', aggressive: true, aggression_radius: 1 },
+            combat: { type: 'melee', attack_type: 'crush', aggressive: true, aggression_radius: 2 },
         });
     });
 

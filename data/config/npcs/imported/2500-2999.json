@@ -11510,7 +11510,8 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 3,
             "sounds": {
                 "attack": 389,
                 "defend": 391,
@@ -12785,7 +12786,7 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 5,
             "sounds": {
                 "attack": 244,
                 "defend": 246,
@@ -13118,7 +13119,8 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 3,
             "sounds": {
                 "attack": 605,
                 "defend": 607,
@@ -13290,7 +13292,8 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 605,
                 "defend": 607,
@@ -13467,7 +13470,8 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 605,
                 "defend": 607,
@@ -13644,7 +13648,8 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 605,
                 "defend": 607,
@@ -20878,7 +20883,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 4,
             "sounds": {
                 "defend": 1079,
                 "death": 1078
@@ -21309,7 +21314,8 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 718,
                 "defend": 720,
@@ -21812,7 +21818,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 4
         },
         "drop_table": [
             {
@@ -22162,7 +22168,7 @@
             "type": "melee",
             "attack_type": "stab",
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 3,
             "sounds": {
                 "attack": 1615,
                 "defend": 1622,
@@ -23134,7 +23140,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 10
         },
         "drop_table": [
             {
@@ -23243,7 +23249,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 10
         },
         "drop_table": [
             {
@@ -23352,7 +23358,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 10
         },
         "drop_table": [
             {

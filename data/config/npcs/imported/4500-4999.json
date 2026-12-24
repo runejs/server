@@ -2934,7 +2934,7 @@
             "type": "magic",
             "attack_type": "magic",
             "aggressive": true,
-            "aggression_radius": 5,
+            "aggression_radius": 3,
             "attack_range": 7,
             "spell": "rs:wind_strike"
         },
@@ -3161,7 +3161,7 @@
             "type": "magic",
             "attack_type": "magic",
             "aggressive": true,
-            "aggression_radius": 5,
+            "aggression_radius": 3,
             "attack_range": 7,
             "spell": "rs:wind_strike"
         },
@@ -11784,7 +11784,8 @@
             "type": "melee",
             "attack_type": "stab",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 537,
                 "defend": 539,
@@ -13342,6 +13343,8 @@
             "attack_type": "stab",
             "max_range": 8,
             "aggressive": true,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 710,
                 "defend": 713,
@@ -14971,7 +14974,8 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 5,
             "sounds": {
                 "attack": 3195,
                 "defend": 3194,

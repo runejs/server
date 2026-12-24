@@ -13,7 +13,7 @@ const targets = (scene: Scene, npc: Npc): string | null => scene.truth().npcs.fi
 describe('two scorpions in Barbarian Village, a multi-way area', () => {
     const SEED = 45;
     const START = { x: 3084, y: 3425 };
-    const WEST = { x: 3081, y: 3424 };
+    const WEST = { x: 3082, y: 3424 };
     const EAST = { x: 3086, y: 3424 };
 
     let scene: Scene;
@@ -48,8 +48,8 @@ describe('two scorpions in Barbarian Village, a multi-way area', () => {
 describe('two scorpions in Lumbridge, single-way', () => {
     const SEED = 46;
     const START = { x: 3223, y: 3221 };
-    const NEAR = { x: 3226, y: 3221 };
-    const FAR = { x: 3226, y: 3218 };
+    const NEAR = { x: 3225, y: 3221 };
+    const FAR = { x: 3225, y: 3219 };
 
     let scene: Scene;
     let time: Lockstep;
