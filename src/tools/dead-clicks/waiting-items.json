@@ -1,7 +1,6 @@
 {
     "Built on fix/water-and-sand, not merged yet": ["rs:bucket_of_sand empty"],
     "The admins' tool, no player's": ["rs:rotten_potato mash", "rs:rotten_potato slice"],
-    "The dwarf multicannon, which is not built": ["rs:cannon_base set-up", "rs:instruction_manual read"],
     "Mixing cocktails, which is not built": [
         "rs:cocktail_shaker mix-cocktail",
         "rs:odd_cocktail empty",

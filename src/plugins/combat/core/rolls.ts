@@ -181,6 +181,25 @@ export interface SwingOptions {
     spell?: string;
 }
 
+/** The attack and the defence it is up against, each with what content adds to it, ready to be rolled. */
+const contest = async (attacker: Actor, defender: Actor, swing: MeleeRoll, combatType: CombatType, spell?: string) => {
+    const aimed = await modifier('accuracy', combatType, swing.attackType, attacker, defender, undefined, spell);
+    // A swing that goes through defence (Verac's) says so to the stages after
+    const through = aimed.throughDefence === true;
+    const accuracy = aimed.apply(swing.attackRoll);
+    const defence = (await modifier('defence', combatType, swing.attackType, attacker, defender, through, spell)).apply(
+        defenceRoll(defender, swing.attackType),
+    );
+    // The game rolls both sides and compares, which is where the hit chance formula comes from
+    return { through, stopped: aimed.stopped, rollsHigher: () => randomBetween(0, accuracy) > randomBetween(0, defence) };
+};
+
+/** Whether something strikes home by its owner's own accuracy, and nothing more of theirs: a multicannon, which has a blow of its own. */
+export const strikesHome = async (attacker: Actor, defender: Actor, swing: MeleeRoll, combatType: CombatType): Promise<boolean> => {
+    const { rollsHigher, stopped } = await contest(attacker, defender, swing, combatType);
+    return rollsHigher() && !stopped;
+};
+
 export const resolveSwing = async (
     attacker: Actor,
     defender: Actor,
@@ -189,22 +208,15 @@ export const resolveSwing = async (
     delay = 0,
     options: SwingOptions = {},
 ): Promise<PendingHit> => {
-    const aimed = await modifier('accuracy', combatType, swing.attackType, attacker, defender, undefined, options.spell);
-    // A swing that goes through defence (Verac's) says so to the stages after
-    const through = aimed.throughDefence === true;
-    const accuracy = aimed.apply(swing.attackRoll);
-    const defence = (await modifier('defence', combatType, swing.attackType, attacker, defender, through, options.spell)).apply(
-        defenceRoll(defender, swing.attackType),
-    );
+    const { through, stopped, rollsHigher } = await contest(attacker, defender, swing, combatType, options.spell);
     const max = (await modifier('maxHit', combatType, swing.attackType, attacker, defender, through, options.spell)).apply(swing.maxHit);
 
     let damage = 0;
-    // The game rolls both sides and compares, which is where the hit chance formula comes from
-    const beats = options.guaranteed || through || randomBetween(0, accuracy) > randomBetween(0, defence);
+    const beats = options.guaranteed || through || rollsHigher();
     const shows = beats
         ? (await modifier('beatsDefence', combatType, swing.attackType, attacker, defender, through, options.spell)).shows
         : undefined;
-    const accurate = beats && (!aimed.stopped || options.guaranteed === true || through);
+    const accurate = beats && (!stopped || options.guaranteed === true || through);
     if (accurate) {
         damage = (await modifier('damage', combatType, swing.attackType, attacker, defender, through, options.spell)).apply(
             randomBetween(Math.min(swing.minHit ?? 0, max), max),

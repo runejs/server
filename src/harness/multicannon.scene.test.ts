@@ -1,0 +1,229 @@
+import { gameId } from '@engine/config/item-keys';
+import { questMap } from '@engine/plugins/loader';
+import type { Npc } from '@engine/world/actor/npc';
+import { Quest } from '@engine/world/actor/player/quest';
+import { setHitpoints } from '@plugins/combat/core/combat-state';
+import { QUEST, STANDS_TICKS, ballsIn, cannonOf, partsOut } from '@plugins/combat/multicannon/multicannon';
+import type { Observation } from './clock';
+import type { PlayerChannel } from './player';
+import { Scene } from './scene';
+import { talkThrough } from './talk';
+import type { Lockstep } from './time';
+
+/**
+ * The dwarf multicannon (combat/multicannon), put together, loaded and fired by the clicks a player makes, on the open beach by Rellekka,
+ * which is multi-way; and Nulodion, who gives another for one that is lost.
+ */
+const BEACH = { x: 2718, y: 3724 };
+const BY_NULODION = { x: 3011, y: 3452 };
+const PARTS = ['rs:cannon_base', 'rs:cannon_stand', 'rs:cannon_barrels', 'rs:cannon_furnace'].map(gameId);
+const [BASE, STAND, BARRELS, FURNACE] = PARTS;
+const BALL = gameId('rs:cannonball');
+const [CANNON, ON_ITS_BASE] = [6, 7];
+/** Its line in the quest tab. */
+const QUEST_LINE = 56;
+const TURN_SOUND = 2877;
+const FIRE_SOUND = 1667;
+
+describe('the dwarf multicannon', () => {
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+    const self = () => scene.world.findPlayer(scene.username)!;
+    const at = (): [number, number] => [self().position.x, self().position.y];
+    const said = async (): Promise<string[]> => (await player.look(1)).chat.map(({ text }) => text);
+    const held = (item: number): number => self().inventory.amount(item);
+
+    const begin = async (
+        where: { x: number; y: number },
+        inventory: (number | { itemId: number; amount: number })[],
+        questDone = true,
+    ): Promise<void> => {
+        scene = await Scene.create({ seed: 377 });
+        if (questDone) {
+            // Stands in for the quest until the server has it
+            questMap[QUEST] = new Quest({
+                id: QUEST,
+                questTabId: QUEST_LINE,
+                name: 'Dwarf Cannon',
+                points: 1,
+                journalHandler: { complete: 'Done.' },
+                onComplete: { questCompleteWidget: { rewardText: [] } },
+            });
+        }
+        const skills = { attack: 99, strength: 99, ranged: 1, hitpoints: 99, defence: 99 };
+        const quests = questDone ? { [QUEST]: 'complete' as const } : {};
+        scene.placePlayer({ at: where, skills, inventory, quests, settings: { autoRetaliateEnabled: false } });
+        ({ player, time } = await scene.begin());
+        // Whoever lives here would be shot at too
+        scene.world.npcList
+            .filter(npc => npc?.exists && npc.position.withinInteractionDistance(self().position, 40))
+            .forEach(npc => {
+                if (npc.key !== 'rs:nulodion') {
+                    npc.despawn();
+                }
+            });
+        await time.advance(1);
+    };
+    const until = async (done: () => boolean, ticks = 12): Promise<void> => {
+        for (let tick = 0; tick < ticks && !done(); tick++) {
+            await time.advance(1);
+        }
+        expect(done()).toBe(true);
+    };
+    const clickItem = async (item: number, option: string): Promise<void> => {
+        await player.click(`item:${self().inventory.findIndex(item)}`, option);
+    };
+    const refOf = async (id: number): Promise<string> =>
+        (await player.look(8)).entities.find(entity => entity.type === 'object' && entity.id === id)!.ref;
+    const add = async (item: number, on: number, done: () => boolean): Promise<void> => {
+        await clickItem(item, 'Use');
+        await time.advance(1);
+        const object = await refOf(on);
+        const row = (await player.menuFor(object)).menu.find(({ option }) => option.startsWith('Use'))!;
+        await player.click(object, row.option);
+        await until(done);
+    };
+    const setUp = async (): Promise<void> => {
+        await clickItem(BASE, 'Set-up');
+        await until(() => partsOut(self()) === 1);
+        await add(STAND, ON_ITS_BASE, () => partsOut(self()) === 2);
+        await add(BARRELS, 8, () => partsOut(self()) === 3);
+        await add(FURNACE, 9, () => partsOut(self()) === 4);
+    };
+    const clickCannon = async (option: string): Promise<void> => {
+        await player.click(await refOf(CANNON), option);
+    };
+    const beside = (dx: number, dy: number, key = 'rs:hill_giant'): Promise<Npc> =>
+        scene.world.spawnNpc(
+            key,
+            self()
+                .position.copy()
+                .setX(BEACH.x + dx)
+                .setY(BEACH.y + dy),
+            'SOUTH',
+            0,
+            null,
+            { respawn: false },
+        );
+
+    afterEach(async () => {
+        delete questMap[QUEST];
+        await scene.destroy();
+    });
+
+    it("is nobody's to set up or buy while the server has no Dwarf Cannon quest", async () => {
+        await begin(BY_NULODION, [BASE], false);
+        await clickItem(BASE, 'Set-up');
+        await time.advance(3);
+        expect(await said()).toContain('You need to complete the Dwarf Cannon quest.');
+        const nulodion = (await player.look(6)).entities.find(({ type, name }) => type === 'npc' && name === 'Nulodion')!;
+        await player.click(nulodion.ref, 'Trade');
+        await time.advance(6);
+        expect(await said()).toContain("The dwarf doesn't seem interested in trading.");
+        expect([partsOut(self()), held(BASE), self().interfaceState.widgetSlots.screen ?? null]).toEqual([0, 1, null]);
+    }, 240_000);
+
+    it('is laid out a part at a time, loaded, fired all round, emptied, and picked up again', async () => {
+        await begin(BEACH, [...PARTS, { itemId: BALL, amount: 34 }]);
+        await setUp();
+        // It stands where its owner stood, who has stepped back two tiles
+        expect(cannonOf(self())!.at).toMatchObject({ x: BEACH.x - 1, y: BEACH.y - 1 });
+        expect(Math.max(Math.abs(at()[0] - BEACH.x), Math.abs(at()[1] - BEACH.y))).toBeGreaterThanOrEqual(2);
+        expect(await said()).toEqual(
+            expect.arrayContaining([
+                'You place the cannon base on the ground.',
+                'You add the stand.',
+                'You add the barrels.',
+                'You add the furnace.',
+            ]),
+        );
+        await clickCannon('Fire');
+        await time.advance(3);
+        expect(await said()).toContain('Your cannon is out of ammo!');
+
+        await add(BALL, CANNON, () => ballsIn(self()) > 0);
+        expect([ballsIn(self()), held(BALL)]).toEqual([30, 4]);
+        expect(await said()).toContain('You load the cannon with 30 cannonballs.');
+
+        const [north, east] = [await beside(0, 5), await beside(7, 0)];
+        const giants = [north, east];
+        const ranged = self().skills.ranged.exp;
+        await clickCannon('Fire');
+        const seen: Observation[] = [];
+        for (let tick = 0; tick < 42; tick++) {
+            giants.forEach(giant => giant.exists && setHitpoints(giant, 35));
+            self().skills.setLevel('hitpoints', 99);
+            seen.push(...(await time.advance(1)).observations);
+        }
+        const heard = (id: number) => seen.filter(({ type, soundId }) => type === 'message.PlaySound' && Number(soundId) === id);
+        // It turns every tick, and shoots at each of the two but once a round
+        expect(heard(TURN_SOUND).length).toBeGreaterThan(36);
+        expect(heard(FIRE_SOUND).length).toBeGreaterThanOrEqual(7);
+        expect(30 - ballsIn(self())).toBe(heard(FIRE_SOUND).length);
+        const hits = seen.filter(({ type, index }) => type === 'npc.hit' && giants.some(giant => giant.worldIndex === index));
+        expect(new Set(hits.map(({ index }) => index)).size).toBe(2);
+        expect(Math.max(...hits.map(({ damage }) => Number(damage)))).toBeGreaterThan(9);
+        expect(Math.max(...hits.map(({ damage }) => Number(damage)))).toBeLessThanOrEqual(30);
+        expect(self().skills.ranged.exp).toBeGreaterThan(ranged);
+
+        await clickCannon('Fire');
+        await time.advance(2);
+        expect(await said()).toContain('Your cannon is already firing.');
+        giants.forEach(giant => giant.despawn());
+        const left = ballsIn(self());
+        await clickCannon('Pick-up');
+        await until(() => partsOut(self()) === 0);
+        expect(PARTS.map(held)).toEqual([1, 1, 1, 1]);
+        expect([held(BALL), ballsIn(self()), cannonOf(self())]).toEqual([4 + left, 0, undefined]);
+        await time.advance(2);
+        expect((await player.look(8)).entities.filter(({ type, id }) => type === 'object' && id === CANNON)).toEqual([]);
+        expect(await said()).toEqual(expect.arrayContaining(['You pick up the cannon,', "It's really heavy."]));
+    }, 400_000);
+
+    it('goes on standing without its owner, is theirs again, decays, and is given anew by Nulodion', async () => {
+        await begin(BEACH, [...PARTS, { itemId: BALL, amount: 10 }]);
+        await setUp();
+        await add(BALL, CANNON, () => ballsIn(self()) === 10);
+        await scene.relog(time);
+        expect([partsOut(self()), ballsIn(self()), cannonOf(self())?.parts]).toEqual([4, 10, 4]);
+
+        // Its time, but for its last ticks, gone by
+        cannonOf(self())!.goneAt = scene.world.currentTick + 5;
+        await until(() => cannonOf(self()) === undefined);
+        await time.advance(1);
+        expect(await said()).toContain('Your cannon has decayed.');
+        expect(partsOut(self())).toBe(4);
+        // Another may not be set up in the meantime
+        self().inventory.add({ itemId: BASE, amount: 1 });
+        await time.advance(1);
+        await clickItem(BASE, 'Set-up');
+        await time.advance(3);
+        expect(await said()).toContain('You cannot construct more than one Cannon at a time.');
+        self().inventory.clear();
+
+        self().teleport(self().position.copy().setX(BY_NULODION.x).setY(BY_NULODION.y));
+        await time.advance(4);
+        const nulodion = (await player.look(6)).entities.find(({ type, name }) => type === 'npc' && name === 'Nulodion')!;
+        await player.click(nulodion.ref, 'Talk-to');
+        const heard = await talkThrough(player, time, ["I've lost my cannon."], 60);
+        expect(heard).toContain('The dwarf gives you a new cannon.');
+        expect(PARTS.map(held)).toEqual([1, 1, 1, 1]);
+        expect([partsOut(self()), ballsIn(self())]).toEqual([0, 10]);
+        expect(STANDS_TICKS).toBe(2500);
+    }, 400_000);
+
+    it('may not be set up in the Slayer Tower, nor against a wall', async () => {
+        await begin({ x: 3429, y: 3545 }, [BASE]);
+        await clickItem(BASE, 'Set-up');
+        await time.advance(3);
+        expect(await said()).toContain("A strange magical force won't let you set up a cannon here.");
+        // In a corner inside the castle of Lumbridge
+        self().teleport(self().position.copy().setX(3206).setY(3219));
+        await time.advance(3);
+        await clickItem(BASE, 'Set-up');
+        await time.advance(3);
+        expect(await said()).toContain("There isn't enough space to set up here.");
+        expect([partsOut(self()), held(BASE)]).toEqual([0, 1]);
+    }, 240_000);
+});
