@@ -130,6 +130,11 @@ describe('the evil twin', () => {
     it('is picked out by her looks, and goes to prison', async () => {
         const { twin, others } = await goesToThePanel();
         const said = jest.spyOn(me(), 'sendMessage');
+        // Nobody stands under it yet, and it is as far north as it goes: neither costs a try
+        await presses(BUTTON.north, 1);
+        expect(said).toHaveBeenLastCalledWith("You can't move the target outside of the gallery.");
+        await presses(BUTTON.grab, 1);
+        expect(said).toHaveBeenLastCalledWith('You have no target!');
         await grabs(twin);
         expect(said).toHaveBeenCalledWith('You caught the Evil twin!');
         await talk.until('Well done! You managed to catch my sister!', 26);
@@ -142,18 +147,17 @@ describe('the evil twin', () => {
         expect(me().position.equals(FIELD)).toBe(true);
         expect(eventWith(me())).toBeUndefined();
         const gems = ['sapphire', 'emerald', 'ruby', 'diamond'].map(gem => me().inventory.amount(gameId(`rs:uncut_${gem}:noted`)));
-        expect(gems.filter(Boolean)).toHaveLength(1);
-        expect(Math.max(...gems)).toBeGreaterThanOrEqual(2);
-        expect(Math.max(...gems)).toBeLessThanOrEqual(4);
+        expect(gems.reduce((sum, gem) => sum + gem, 0)).toBe(1);
         expect(me().inventory.amount(gameId('rs:coins'))).toBe(400);
     }, 600_000);
 
     it('gets away when two others are caught, and the player is thrown far off with all they had', async () => {
         const { twin, others } = await goesToThePanel();
         await grabs(others[0]);
-        await until(() => others[0].position.equals(CAGE), 14);
-        await time.advance(12);
-        expect(me().interfaceState.widgetOpen('tabarea', PANEL)).toBe(true);
+        await until(() => !others[0].exists, 18);
+        expect(me().interfaceState.widgetOpen('tabarea', PANEL)).toBe(false);
+        await time.advance(1);
+        await usesClaw();
         await grabs(others[1]);
         await talk.until('Well, you tried your best I suppose.', 26);
         expect(twin.exists).toBe(true);

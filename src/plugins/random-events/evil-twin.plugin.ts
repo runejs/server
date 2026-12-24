@@ -2,8 +2,9 @@ import type { ButtonAction } from '@engine/action/pipe/button.action';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { gameId } from '@engine/config/item-keys';
+import { MinimapState } from '@engine/net/outbound-packet-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
-import { random, randomBetween } from '@engine/util/rng';
+import { random } from '@engine/util/rng';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { CameraSpeed } from '@engine/world/actor/player/camera';
@@ -25,12 +26,13 @@ import { visitorTicks } from './core/visitors';
  * looks like Molly into the cage. The claw has the strength for two people. One who picks the wrong two is thrown far away (Jagex's
  * article, 2 November 2006).
  *
- * The rooms, the words, the camera and every tick from the panel to the cage are recorded in OSRS (75 and 1104); the panel with its
- * parts, and the five shapes in four colours of Molly, of those behind the wall and of those in the claw, are the cache's. That it is
- * Molly herself who comes for the player is the RuneScape wiki's (26 July 2007), and two to four uncut gems, noted, the OSRS wiki's.
+ * What is said, what the claw says of nobody, of an innocent and of its edge, that one who catches nobody has lost nothing by it, and the
+ * one gem in the end are on a film of 29 September 2006 (wxhAwZKPhIc). The rooms, the camera and every tick from the panel to the cage are
+ * recorded in OSRS (75 and 1104); the panel with its parts, and the five shapes in four colours of Molly, of those behind the wall and of
+ * those in the claw, are the cache's. That it is Molly herself who comes for the player is the RuneScape wiki's (26 July 2007).
  *
- * UNVERIFIED (MR-71): what Molly says as she comes; the words for 2006; how far the claw goes; that a grab at nobody costs nothing; and
- * what comes of an innocent, who stays in the cage here. A film of 29 September 2006 (wxhAwZKPhIc) would settle most.
+ * UNVERIFIED (MR-71): what Molly says as she comes; what she says to one who asks again, opens the door too soon or has failed, which is
+ * OSRS's; how far the claw goes; and which way it carries an innocent off.
  */
 const KEY = 'evil twin';
 const SHAPES = 5;
@@ -76,8 +78,10 @@ const LEVERS: Record<number, [dx: number, dy: number]> = { 29: [0, -1], 30: [0, 
 const Seq = { WORKS: 4004, IS_GRABBED: 4001, FALLS: 4003, RAGES: 859 };
 const Gfx = { GRAB: 666, DROP: 667, GONE: { id: 188, height: 124 } };
 
-/** Ticks from the grab. */
-const Grab = { LIFTED: 5, OVER_CAGE: 8, DROPPED: 10, BACK: 11, SETTLED: 16, TOLD: 20 };
+/** Ticks from the grab, for her and, in the end, for an innocent. */
+const Grab = { LIFTED: 5, OVER_CAGE: 8, DROPPED: 10, BACK: 11, SETTLED: 16, TOLD: 20, CARRIED_OFF: 15 };
+/** Where the floor behind the railing ends. */
+const FAR_WALL = 5124;
 
 const CAMERA = { x: 1870, y: 5140, height: 675 };
 const AT_ONCE: CameraSpeed = { base: 100, scale: 100 };
@@ -117,8 +121,6 @@ const caseOf = (player: Player): { stay: Stay; twins: Case } | undefined => {
 const over = awaited<'caught' | 'failed'>();
 
 const GEMS = ['sapphire', 'emerald', 'ruby', 'diamond'];
-const FEWEST = 2;
-const MOST = 4;
 const CAUGHT_JINGLE = 'rs:jingle_101';
 
 /** The twin among them, one of each shape and all in Molly's colour. */
@@ -164,18 +166,19 @@ addRandomEvent(
                 }
             }
             mollies.delete(player);
-            if ((await over.next(stay)) === 'failed') {
+            player.outgoingPackets.setMinimapState(MinimapState.BLACK);
+            const outcome = await over.next(stay).finally(() => player.outgoingPackets.setMinimapState(MinimapState.NORMAL));
+            if (outcome === 'failed') {
                 stay.goesTo(farPlace());
                 return () => undefined;
             }
             const gem = oneOf(GEMS);
-            const amount = randomBetween(FEWEST, MOST);
             const key = `rs:uncut_${gem}:noted`;
             return back => {
                 back.music.jingle(CAUGHT_JINGLE);
-                things({ itemId: gameId(key), amount })(back);
-                const named = gem === 'ruby' ? 'rubies' : `${gem}s`;
-                void dialogue([back], [item => [key, `Molly's given you ${amount} noted uncut ${named}.`]]);
+                things({ itemId: gameId(key), amount: 1 })(back);
+                const named = `${gem.charAt(0).toUpperCase()}${gem.slice(1)}`;
+                void dialogue([back], [item => [key, `You receive a note for 1 Uncut ${named}`]]);
             };
         },
     }),
@@ -209,7 +212,7 @@ const TASK: DialogueTree = [
             player => [Mood.happy, "Yes please. I mean, it's always best to be prepared, right?"],
             molly => [
                 Mood.neutral,
-                "Ok, when you turn the machine on you'll see the glowing mark on the floor where the claw is currently aiming, and you'll see a lever and button on the right hand side of your screen.",
+                "Oh, when you turn the machine on you'll see the glowing mark on the floor where the claw is currently aiming, and you'll see a lever and button on the right hand side of your screen.",
             ],
             molly => [
                 Mood.neutral,
@@ -230,12 +233,14 @@ const TASK: DialogueTree = [
     ],
     molly => [Mood.happy, 'Good luck!'],
 ];
-const FIRST_TALK: DialogueTree = [
+const firstTalk = (name: string): DialogueTree => [
     molly => [Mood.happy, 'Thanks for coming!'],
+    player => [Mood.angry, "It's not like I had a lot of choice you know!"],
+    molly => [Mood.sad, `I'm sorry for abducting you like that, but I really need your help ${name}.`],
     player => [Mood.quiz, "What's the problem then?"],
     molly => [
         Mood.angry,
-        "It's my evil twin sister! She's been galavanting around Gielinor committing crimes and now I'm getting the blame!",
+        "It's my evil twin sister! She's been galavanting around RuneScape committing crimes and now I'm getting the blame!",
     ],
     player => [Mood.quiz, "Well what's all this got to do with me then?"],
     molly => [Mood.happy, "I'm glad you asked!"],
@@ -268,7 +273,7 @@ const talksToMolly: npcInteractionActionHandler = async ({ player }) => {
             molly => [Mood.angry, 'Get out of my sight!'],
         ]);
         over.does(player, KEY, 'failed');
-    } else if (await talks(stay, twins.isTold ? TALK_AGAIN : FIRST_TALK)) {
+    } else if (await talks(stay, twins.isTold ? TALK_AGAIN : firstTalk(player.displayName))) {
         twins.isTold = true;
     }
 };
@@ -369,92 +374,99 @@ const steers = (stay: Stay, twins: Case, [dx, dy]: [number, number]): void => {
         movesClaw(stay, twins, to);
         player.playSound('rs:sound/twin_move_crane');
         seesTheClaw(stay, twins);
+    } else {
+        player.sendMessage("You can't move the target outside of the gallery.");
     }
 };
 
 const stepTowards = (from: Position, to: Position): Position =>
     new Position(from.x + Math.sign(to.x - from.x), from.y + Math.sign(to.y - from.y), 0);
 
-/** The claw has somebody, and drops them into the cage. */
-const lifts = async (stay: Stay, twins: Case, whom: Npc): Promise<void> => {
-    const { player } = stay;
-    const isTwin = whom === twins.twin;
-    const { looks } = lineUp(twins.look);
-    const look = looks[twins.suspects.indexOf(whom)];
+const grabbed = (stay: Stay, twins: Case, whom: Npc): void => {
     twins.busy = true;
     twins.tries--;
     showsTries(stay, twins);
-    if (isTwin) {
-        player.sendMessage('You caught the Evil twin!');
-    }
-    player.playSound('rs:sound/twin_lower_crane');
+    stay.player.playSound('rs:sound/twin_lower_crane');
     whom.walkingQueue.clear();
     whom.playAnimation(Seq.IS_GRABBED);
     whom.playGraphics({ id: Gfx.GRAB, height: 0, delay: 0 });
     movesClaw(stay, twins, undefined);
-    if (twins.atPanel) {
-        player.camera.lookAt(lookAt(CAGE), DRIFTS);
-    }
-    for (let tick = 1; tick <= Grab.DROPPED; tick++) {
+};
+
+/** So many ticks with somebody in the claw, which has them at a place by a tick, and no sooner than it must set out for it. */
+const carries = async (stay: Stay, twins: Case, whom: Npc, to: Position, ticks: { there: number; end: number }): Promise<void> => {
+    const look = lineUp(twins.look).looks[twins.suspects.indexOf(whom)];
+    for (let tick = 1; tick <= ticks.end; tick++) {
         await stay.until(visitorTicks(whom, 1));
         if (tick === Grab.LIFTED) {
             whom.stopAnimation();
             whom.transformInto(inClawKey(look));
-            whom.say("You're putting me in prison?!");
+            if (whom === twins.twin) {
+                whom.say("You're putting me in prison?!");
+            }
         }
-        // It sets out in time to be over the cage by its tick
-        const togo = Math.max(Math.abs(whom.position.x - CAGE.x), Math.abs(whom.position.y - CAGE.y));
-        if (togo > 0 && togo > Grab.OVER_CAGE - tick) {
-            whom.walkingQueue.stepOnto(stepTowards(whom.position, CAGE));
+        const togo = Math.max(Math.abs(whom.position.x - to.x), Math.abs(whom.position.y - to.y));
+        if (togo > 0 && togo > ticks.there - tick) {
+            whom.walkingQueue.stepOnto(stepTowards(whom.position, to));
         }
     }
-    if (!whom.position.equals(CAGE)) {
-        whom.teleport(CAGE.copy());
+};
+
+/** An innocent is carried up and away, and the panel is there for another try, if there is one. */
+const carriesOff = async (stay: Stay, twins: Case, whom: Npc): Promise<void> => {
+    const { player } = stay;
+    grabbed(stay, twins, whom);
+    player.sendMessage('You caught an innocent civilian!');
+    player.interfaceState.closeAllSlots();
+    await carries(stay, twins, whom, new Position(whom.position.x, FAR_WALL, 0), { there: Grab.CARRIED_OFF, end: Grab.CARRIED_OFF });
+    whom.despawn();
+    movesClaw(stay, twins, CLAW_HOME.copy());
+    twins.busy = false;
+    if (twins.tries === 0) {
+        twins.outcome = 'failed';
+        void talks(stay, [molly => [Mood.sad, 'Well, you tried your best I suppose. Come next door and talk to me.']]);
     }
-    whom.transformInto(suspectKey(look));
-    whom.playGraphics({ id: Gfx.DROP, height: 0, delay: 0 });
-    whom.playAnimation(Seq.FALLS);
+};
+
+/** The claw has her, and drops her into the cage. */
+const cages = async (stay: Stay, twins: Case, twin: Npc): Promise<void> => {
+    const { player } = stay;
+    grabbed(stay, twins, twin);
+    player.sendMessage('You caught the Evil twin!');
+    if (twins.atPanel) {
+        player.camera.lookAt(lookAt(CAGE), DRIFTS);
+    }
+    await carries(stay, twins, twin, CAGE, { there: Grab.OVER_CAGE, end: Grab.DROPPED });
+    if (!twin.position.equals(CAGE)) {
+        twin.teleport(CAGE.copy());
+    }
+    twin.transformInto(suspectKey(twins.look));
+    twin.playGraphics({ id: Gfx.DROP, height: 0, delay: 0 });
+    twin.playAnimation(Seq.FALLS);
     player.playSound('rs:sound/twin_crane_drop');
-    await stay.until(visitorTicks(whom, Grab.BACK - Grab.DROPPED));
+    await stay.until(visitorTicks(twin, Grab.BACK - Grab.DROPPED));
     movesClaw(stay, twins, CLAW_HOME.copy());
     if (twins.atPanel) {
         player.camera.lookAt(lookAt(CLAW_HOME), AT_ONCE);
         player.camera.moveTo({ x: 1870, y: 5129, height: 500 }, GLIDES);
         player.camera.lookAt({ x: 1868, y: 5126, height: 250 }, GLIDES);
     }
-    await stay.until(visitorTicks(whom, Grab.SETTLED - Grab.BACK));
-    if (isTwin) {
-        whom.playAnimation(Seq.RAGES);
-        for (const other of twins.suspects.filter(suspect => suspect !== whom && suspect.exists)) {
-            other.instance.playGraphic(other.position.copy(), Gfx.GONE.id, Gfx.GONE.height);
-            player.playSound(SMOKE_SOUND.comes);
-            other.despawn();
-        }
+    await stay.until(visitorTicks(twin, Grab.SETTLED - Grab.BACK));
+    twin.playAnimation(Seq.RAGES);
+    for (const other of twins.suspects.filter(suspect => suspect !== twin && suspect.exists)) {
+        other.instance.playGraphic(other.position.copy(), Gfx.GONE.id, Gfx.GONE.height);
+        player.playSound(SMOKE_SOUND.comes);
+        other.despawn();
     }
-    await stay.until(visitorTicks(whom, Grab.TOLD - Grab.SETTLED));
+    await stay.until(visitorTicks(twin, Grab.TOLD - Grab.SETTLED));
     twins.busy = false;
-    if (isTwin) {
-        twins.outcome = 'caught';
-    } else if (twins.tries === 0) {
-        twins.outcome = 'failed';
-    } else {
-        // Another try, from where it hung at first
-        if (twins.atPanel) {
-            player.camera.moveTo(CAMERA, AT_ONCE);
-            seesTheClaw(stay, twins);
-        }
-        return;
-    }
+    twins.outcome = 'caught';
     player.interfaceState.closeAllSlots();
-    if (isTwin) {
-        player.sendMessage('Congratulations! You caught the evil twin.');
-    }
-    void talks(
-        stay,
-        isTwin
-            ? [molly => [Mood.happy, 'Well done! You managed to catch my sister!'], molly => [Mood.happy, 'Come next door and talk to me.']]
-            : [molly => [Mood.sad, 'Well, you tried your best I suppose. Come next door and talk to me.']],
-    );
+    player.sendMessage('Congratulations! You caught the evil twin.');
+    void talks(stay, [
+        molly => [Mood.happy, 'Well done! You managed to catch my sister!'],
+        molly => [Mood.happy, 'Come next door and talk to me.'],
+    ]);
 };
 
 const usesPanel = ({ player, buttonId }: ButtonAction): void => {
@@ -469,10 +481,12 @@ const usesPanel = ({ player, buttonId }: ButtonAction): void => {
     }
     player.playAnimation(Seq.WORKS);
     const whom = twins.suspects.find(({ exists, position }) => exists && position.equals(twins.claw));
-    if (whom) {
-        // It ends with the stay
-        lifts(stay, twins, whom).catch(() => undefined);
+    if (!whom) {
+        player.sendMessage('You have no target!');
+        return;
     }
+    // It ends with the stay
+    (whom === twins.twin ? cages : carriesOff)(stay, twins, whom).catch(() => undefined);
 };
 
 export default {
