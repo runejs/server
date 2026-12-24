@@ -39,6 +39,7 @@ describe('treasure trails, level 1', () => {
         self().teleport(new Position(at.x, at.y, at.level));
         await time.advance(4);
     };
+    const spawn = (key: string) => scene.world.spawnNpc(key, new Position(3222, 3220, 0), 'SOUTH', 0, null, { respawn: false });
     const use = async (id: number, at: { x: number; y: number }, option: string): Promise<void> => {
         const thing = (await player.look(8)).entities.find(e => e.type === 'object' && e.id === id && e.at.x === at.x && e.at.y === at.y);
         if (!thing) {
@@ -68,7 +69,7 @@ describe('treasure trails, level 1', () => {
         expect(clue.frequency).toBe('1/128');
         clue.frequency = 'always';
         const kill = async (): Promise<number[]> => {
-            const man = await scene.spawnNpc('rs:man', { x: 3222, y: 3220 }, 'SOUTH');
+            const man = await spawn('rs:man');
             dealDamage(man, { damage: 50, source: self() });
             await time.advance(8);
             const lying = self()
@@ -129,15 +130,15 @@ describe('treasure trails, level 1', () => {
 
     it('goes on from drawers once they are open, upstairs in Ardougne', async () => {
         const { x, y, level } = row(3505).search!;
-        await setOut(3505, 0, { x, y: y - 1, level });
+        await setOut(3505, 0, { x: x - 1, y, level });
         await use(352, { x, y }, 'Open');
-        await time.advance(4);
+        await time.advance(6);
         expect(trailItem()).toBe(3505);
         await use(353, { x, y }, 'Search');
         expect(await talkThrough(player, time)).toContain(`You've found another clue scroll!`);
     });
 
-    it('goes on in Canifis, whose ground the map has a level up', async () => {
+    it('goes on in Canifis, whose ground the map file has a level up', async () => {
         const { x, y } = row(7238).search!;
         await setOut(7238, 0, { x: x - 1, y, level: 0 });
         await use(356, { x, y }, 'Search');
@@ -162,7 +163,8 @@ describe('treasure trails, level 1', () => {
 
     it('ends with Hans on the fourth, on rewards that are in the pack once the screen is closed', async () => {
         await setOut(2681, 3, { x: 3222, y: 3218, level: 0 });
-        const hans = await scene.spawnNpc('rs:hans', { x: 3222, y: 3220 }, 'SOUTH');
+        const hans = await spawn('rs:hans');
+        await time.advance(2);
         const seen = (await player.look(8)).entities.find(e => e.type === 'npc' && e.index === hans.worldIndex)!;
         await clickInView(player, time, seen.ref, 'Talk-to');
         const said: string[] = [];

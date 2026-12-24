@@ -937,7 +937,7 @@
                     "object": 356,
                     "x": 3509,
                     "y": 3497,
-                    "level": 1
+                    "level": 0
                 },
                 "quest": "rs:priest_in_peril"
             }
@@ -1923,7 +1923,7 @@
                     "object": 356,
                     "x": 3498,
                     "y": 3507,
-                    "level": 1
+                    "level": 0
                 },
                 "waitsFor": "rs:priest_in_peril"
             },
@@ -2337,7 +2337,7 @@
                     "object": 18502,
                     "x": 2764,
                     "y": 3273,
-                    "level": 1
+                    "level": 0
                 }
             },
             {
@@ -2359,7 +2359,7 @@
                 "scroll": 7303,
                 "text": ["This crate is mine, all mine, even if it is in the middle of the desert."],
                 "search": {
-                    "object": 0,
+                    "object": 18889,
                     "x": 3289,
                     "y": 3022,
                     "level": 0

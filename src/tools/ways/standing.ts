@@ -28,7 +28,7 @@ export const isResource = (option: string, name: string): boolean => RESOURCE.te
 const NEAR = 2;
 
 /** Where the clue scrolls send players to search and dig, but for those that wait for a quest the server has not. Whom they send them to speak to answers, and is among the NPCs. */
-const trailSpots = (placed: PlacedObject[]): Standing[] =>
+const trailSpots = (): Standing[] =>
     levelNames
         .flatMap(level => levels[level].scrolls)
         .filter(waysAreBuilt)
@@ -37,10 +37,7 @@ const trailSpots = (placed: PlacedObject[]): Standing[] =>
             if (dig) {
                 return [{ key: name, name, at: dig, near: 1 }];
             }
-            // Where players find it: the map file has what stands on a bridge, and all of Canifis, a level up
-            const there =
-                search && placed.find(({ object, at }) => object.objectId === search.object && at.x === search.x && at.y === search.y);
-            return search ? [{ key: `object ${search.object}`, name, at: there?.at ?? search }] : [];
+            return search ? [{ key: `object ${search.object}`, name, at: search }] : [];
         });
 
 /**
@@ -64,7 +61,7 @@ export const standingIn = (world: World, placed: PlacedObject[]): Standing[] => 
             const { x, y, level } = npc?.position ?? {};
             return name ? [{ key: npc.key, name, at: { x: x!, y: y!, level: level! } }] : [];
         }),
-        ...trailSpots(placed),
+        ...trailSpots(),
         ...placed.flatMap(({ object, at }) => {
             const gives = optionsOf(object, at).find(({ option, name, answer }) => answer !== 'never' && isResource(option, name));
             return gives ? [{ key: `object ${object.objectId}`, name: gives.name, at }] : [];
