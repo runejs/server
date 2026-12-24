@@ -7,7 +7,7 @@ import { MELEE_POISON_CHANCE, venomOf } from '../poison';
 import { meleeApproachTiles, withinMeleeReach } from '../reach';
 import { playerMeleeRoll, resolveMelee } from '../rolls';
 import { npcSoundsOf, playFightSound, swingSoundOf } from '../sounds';
-import { takeSpecial } from '../specials';
+import { strikesBetweenSwings, takeSpecial } from '../specials';
 import type { AttackStrategy } from '../strategy';
 import { DEFAULT_ATTACK_RANGE, DEFAULT_WEAPON_SPEED, attackRangeOf, weaponSpeedOf, wieldedWeapon } from '../weapons';
 
@@ -22,6 +22,8 @@ export const melee: AttackStrategy = {
     approach: (attacker: Actor, target: Actor): Position[] => meleeApproachTiles(attacker, target),
 
     speed: (attacker: Actor): number => (isPlayer(attacker) ? weaponSpeedOf(attacker) : DEFAULT_WEAPON_SPEED),
+
+    hastens: (attacker: Actor): boolean => isPlayer(attacker) && strikesBetweenSwings(attacker),
 
     perform: async (attacker: Actor, target: Actor): Promise<void> => {
         if (!isPlayer(attacker)) {

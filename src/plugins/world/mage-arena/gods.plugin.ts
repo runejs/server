@@ -7,7 +7,7 @@ import { setEquipRule } from '@engine/world/actor/player/equip-rules';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
-import { setDropRule, setPickupRule } from '@plugins/items/item-rules';
+import { setDeathLine, setDropRule, setPickupRule } from '@plugins/items/item-rules';
 import type { LandscapeObject } from '@runejs/filestore';
 import { ArenaStage, arenaStageOf, setArenaStage } from './state';
 
@@ -222,6 +222,14 @@ setEquipRule('god-capes', (player, item) => {
     return undefined;
 });
 
+const reclaimed = (god: { name: string }): string => `${god.name} reclaims the cape as it touches the ground.`;
+
+/** Lost in death too (Lost City 377, player/scripts/death.rs2, lose_cape_message). */
+setDeathLine('god-capes', item => {
+    const god = godOfCape(item.itemId);
+    return god ? reclaimed(god) : undefined;
+});
+
 /**
  * A sacred cape dropped is reclaimed by its god as it touches the ground.
  */
@@ -233,7 +241,7 @@ setDropRule('god-capes', (player, item, slot) => {
     player.inventory.remove(slot);
     player.outgoingPackets.sendUpdateSingleWidgetItem(widgets.inventory, slot, null);
     player.playSound(PUT_DOWN);
-    player.sendMessage(`${god.name} reclaims the cape as it touches the ground.`);
+    player.sendMessage(reclaimed(god));
     return true;
 });
 

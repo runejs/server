@@ -110,9 +110,9 @@
             "message": "You catch a monkfish."
         },
         "rs:raw_karambwanji": {
-            "___source": "10 XP: Tip.It's fishing guide and calculator (October 2006) and Salmoneus's (November 2006). OSRS gives 5 today.",
+            "___source": "5 XP: Jagex's own table (Fishing - Members Table, article 1858 of the manual, 2 November 2006) and OSRS. The 10 of Tip.It and Salmoneus is the fan pages' alone.",
             "level": 5,
-            "xp": 10,
+            "xp": 5,
             "low": 100,
             "high": 250,
             "message": "You catch some karambwanji."
@@ -318,11 +318,12 @@
                     "message": "You catch some boots."
                 },
                 {
+                    "___source": "1 XP: article 1858 of Jagex's manual (2 November 2006) and Tip.It. Lost City has a tenth.",
                     "item": "rs:seaweed",
                     "level": 16,
                     "low": 10,
                     "high": 10,
-                    "xp": 0.1,
+                    "xp": 1,
                     "message": "You catch some seaweed."
                 },
                 {
@@ -571,6 +572,102 @@
         }
     },
     "moves": {
+        "mort_myre_east": [
+            [3478, 3431, 0],
+            [3479, 3434, 0],
+            [3481, 3437, 0],
+            [3482, 3430, 0],
+            [3483, 3438, 0],
+            [3483, 3449, 0],
+            [3487, 3446, 0],
+            [3490, 3444, 0]
+        ],
+        "mort_myre_north": [
+            [3424, 3409, 0],
+            [3425, 3407, 0],
+            [3425, 3410, 0],
+            [3427, 3406, 0],
+            [3429, 3405, 0],
+            [3431, 3415, 0],
+            [3432, 3405, 0],
+            [3434, 3417, 0],
+            [3440, 3410, 0]
+        ],
+        "mort_myre_south": [
+            [3437, 3272, 0],
+            [3438, 3271, 0],
+            [3439, 3276, 0],
+            [3439, 3284, 0],
+            [3440, 3271, 0],
+            [3440, 3278, 0],
+            [3440, 3280, 0],
+            [3440, 3282, 0],
+            [3441, 3284, 0],
+            [3443, 3272, 0],
+            [3443, 3282, 0],
+            [3444, 3273, 0],
+            [3444, 3280, 0],
+            [3445, 3274, 0],
+            [3445, 3279, 0]
+        ],
+        "swamp_caves_west": [[3152, 9545, 0], [3153, 9545, 0], [3154, 9544, 0], [3156, 9542, 0]],
+        "swamp_caves_east": [[3245, 9570, 0], [3246, 9569, 0], [3247, 9572, 0], [3249, 9568, 0]],
+        "piscatoris": [
+            [2307, 3700, 0],
+            [2310, 3697, 0],
+            [2310, 3704, 0],
+            [2317, 3702, 0],
+            [2326, 3700, 0],
+            [2332, 3703, 0],
+            [2337, 3703, 0],
+            [2340, 3702, 0],
+            [2341, 3702, 0],
+            [2342, 3702, 0],
+            [2343, 3702, 0],
+            [2344, 3702, 0],
+            [2345, 3702, 0],
+            [2347, 3702, 0],
+            [2348, 3702, 0],
+            [2349, 3702, 0],
+            [2352, 3703, 0],
+            [2353, 3703, 0]
+        ],
+        "karambwanji_lake": [[2789, 3015, 0], [2791, 3019, 0], [2801, 3010, 0], [2807, 3021, 0], [2810, 3017, 0]],
+        "rellekka_net": [
+            [2633, 3687, 0],
+            [2633, 3688, 0],
+            [2633, 3689, 0],
+            [2633, 3690, 0],
+            [2633, 3691, 0],
+            [2633, 3692, 0],
+            [2633, 3693, 0]
+        ],
+        "rellekka_cage": [
+            [2639, 3693, 0],
+            [2639, 3694, 0],
+            [2639, 3695, 0],
+            [2640, 3700, 0],
+            [2641, 3700, 0],
+            [2642, 3693, 0],
+            [2642, 3694, 0],
+            [2642, 3695, 0],
+            [2642, 3696, 0],
+            [2642, 3697, 0],
+            [2642, 3698, 0],
+            [2642, 3699, 0]
+        ],
+        "rellekka_harpoon": [
+            [2640, 3709, 0],
+            [2640, 3710, 0],
+            [2641, 3708, 0],
+            [2643, 3708, 0],
+            [2644, 3708, 0],
+            [2646, 3708, 0],
+            [2647, 3711, 0],
+            [2648, 3708, 0],
+            [2648, 3711, 0]
+        ],
+        "wilderness_east": [[3346, 3830, 0], [3349, 3793, 0], [3350, 3817, 0], [3351, 3827, 0], [3359, 3802, 0]],
         "catherby": [
             [2836, 3431, 0],
             [2837, 3431, 0],
@@ -757,6 +854,55 @@
         ]
     },
     "spots": [
+        {
+            "___source": "Rellekka's net and bait: the RuneScape wiki (Rellekka, 28 November 2006), and 'any sea' in Tip.it's fishing guide of October 2006.",
+            "___unverified": "UNVERIFIED (MF-84): the tiles it moves among, OSRS's recordings'. A film of 2005-07 of these waters would settle them.",
+            "kind": "salt",
+            "npc": "rs:fishing_spot:1331",
+            "options": { "net": "small_net", "bait": "sea_bait" },
+            "items": {
+                "rs:small_fishing_net": "small_net",
+                "rs:fishing_rod": "sea_bait",
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net.",
+                "rs:fly_fishing_rod": null
+            },
+            "moves": "rellekka_net"
+        },
+        {
+            "___source": "Rellekka's lobsters, tuna and swordfish: Tip.it's fishing guide of October 2006, and the RuneScape wiki from May 2006.",
+            "___unverified": "UNVERIFIED (MF-84): the tiles it moves among, OSRS's recordings'. A film of 2005-07 of these waters would settle them.",
+            "kind": "cage-harpoon",
+            "npc": "rs:fishing_spot:1332",
+            "options": { "cage": "cage", "harpoon": "harpoon" },
+            "items": {
+                "rs:harpoon": "harpoon",
+                "rs:lobster_pot": "cage",
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a big net."
+            },
+            "moves": "rellekka_cage"
+        },
+        {
+            "___source": "Rellekka's sharks and big net fish: Tip.it's fishing guide of October 2006, and the RuneScape wiki from May 2006.",
+            "___unverified": "UNVERIFIED (MF-84): the tiles it moves among, OSRS's recordings'. A film of 2005-07 of these waters would settle them.",
+            "kind": "net-harpoon",
+            "npc": "rs:fishing_spot:1333",
+            "options": { "net": "big_net", "harpoon": "shark" },
+            "items": { "rs:big_fishing_net": "big_net", "rs:harpoon": "shark" },
+            "moves": "rellekka_harpoon"
+        },
+        {
+            "___source": "'At level 35 to 38 in the Wilderness are some harpoon and cage fishing spots in the waters at the eastern edge' (the RuneScape wiki's Fishing, from 23 May 2006).",
+            "___unverified": "UNVERIFIED (MF-84): the tiles it moves among, OSRS's recordings'. A film of 2005-07 of these waters would settle them.",
+            "kind": "cage-harpoon",
+            "npc": "rs:fishing_spot:3804",
+            "options": { "cage": "cage", "harpoon": "harpoon" },
+            "items": {
+                "rs:harpoon": "harpoon",
+                "rs:lobster_pot": "cage",
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a big net."
+            },
+            "moves": "wilderness_east"
+        },
         {
             "kind": "salt",
             "npc": "rs:fishing_spot:316",
@@ -1104,6 +1250,7 @@
             "moves": "taverley_dungeon"
         },
         {
+            "___unverified": "UNVERIFIED (MF-84): the tiles it moves among, OSRS's recordings'. A film of 2005-07 of these waters would settle them.",
             "kind": "monkfish",
             "npc": "rs:fishing_spot:3848",
             "options": {
@@ -1114,9 +1261,10 @@
                 "rs:small_fishing_net": "monkfish",
                 "rs:harpoon": "harpoon"
             },
-            "moves": ""
+            "moves": "piscatoris"
         },
         {
+            "___unverified": "UNVERIFIED (MF-84): the tiles it moves among, OSRS's recordings'. A film of 2005-07 of these waters would settle them.",
             "kind": "karambwanji",
             "npc": "rs:fishing_spot:1174",
             "options": {
@@ -1125,7 +1273,7 @@
             "items": {
                 "rs:small_fishing_net": "karambwanji"
             },
-            "moves": ""
+            "moves": "karambwanji_lake"
         },
         {
             "kind": "karambwanji",
@@ -1172,6 +1320,7 @@
             "moves": ""
         },
         {
+            "___unverified": "UNVERIFIED (MF-84): the tiles it moves among, OSRS's recordings'. A film of 2005-07 of these waters would settle them.",
             "kind": "mort_myre",
             "npc": "rs:fishing_spot:1236",
             "options": {
@@ -1180,9 +1329,10 @@
             "items": {
                 "rs:fishing_rod": "mort_myre_bait"
             },
-            "moves": ""
+            "moves": "mort_myre_east"
         },
         {
+            "___unverified": "UNVERIFIED (MF-84): the tiles it moves among, OSRS's recordings'. A film of 2005-07 of these waters would settle them.",
             "kind": "mort_myre",
             "npc": "rs:fishing_spot:1237",
             "options": {
@@ -1191,9 +1341,10 @@
             "items": {
                 "rs:fishing_rod": "mort_myre_bait"
             },
-            "moves": ""
+            "moves": "mort_myre_north"
         },
         {
+            "___unverified": "UNVERIFIED (MF-84): the tiles it moves among, OSRS's recordings'. A film of 2005-07 of these waters would settle them.",
             "kind": "mort_myre",
             "npc": "rs:fishing_spot:1238",
             "options": {
@@ -1202,9 +1353,10 @@
             "items": {
                 "rs:fishing_rod": "mort_myre_bait"
             },
-            "moves": ""
+            "moves": "mort_myre_south"
         },
         {
+            "___unverified": "UNVERIFIED (MF-84): the tiles it moves among, OSRS's recordings'. A film of 2005-07 of these waters would settle them.",
             "kind": "swamp_cave",
             "npc": "rs:fishing_spot:2067",
             "options": {
@@ -1215,9 +1367,10 @@
                 "rs:small_fishing_net": "swamp_cave_net",
                 "rs:fishing_rod": "swamp_cave_bait"
             },
-            "moves": ""
+            "moves": "swamp_caves_west"
         },
         {
+            "___unverified": "UNVERIFIED (MF-84): the tiles it moves among, OSRS's recordings'. A film of 2005-07 of these waters would settle them.",
             "kind": "swamp_cave",
             "npc": "rs:fishing_spot:2068",
             "options": {
@@ -1228,7 +1381,7 @@
                 "rs:small_fishing_net": "swamp_cave_net",
                 "rs:fishing_rod": "swamp_cave_bait"
             },
-            "moves": ""
+            "moves": "swamp_caves_east"
         }
     ],
     "casket": {

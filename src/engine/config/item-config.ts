@@ -187,6 +187,8 @@ export interface EquipmentData {
     defensiveBonuses?: DefensiveBonuses;
     skillBonuses?: SkillBonuses;
     weaponInfo?: WeaponInfo;
+    /** What it weighs while worn, in kilograms, where that is not what it weighs in the pack. */
+    wornWeight?: number;
 }
 
 export interface ItemPresetConfiguration {
@@ -209,6 +211,7 @@ export interface ItemConfiguration {
         requirements?: ItemRequirements;
         offensive_bonuses?: OffensiveBonuses;
         defensive_bonuses?: DefensiveBonuses;
+        worn_weight?: number;
         skill_bonuses?: SkillBonuses;
         weapon_info?: WeaponInfoConfig;
     };
@@ -306,6 +309,7 @@ export function translateItemConfig(key: string | undefined, config: ItemConfigu
                   defensiveBonuses: config.equipment_data?.defensive_bonuses || undefined,
                   skillBonuses: config.equipment_data?.skill_bonuses || undefined,
                   weaponInfo: config.equipment_data?.weapon_info || undefined,
+                  wornWeight: config.equipment_data?.worn_weight,
               }
             : undefined,
         metadata: config.metadata ? { ...config.metadata } : {},

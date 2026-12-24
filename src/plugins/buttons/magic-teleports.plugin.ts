@@ -402,6 +402,51 @@ const homeTeleport = async (player: Player): Promise<void> => {
     player.savedMetadata[HOME_TELEPORT_CAST_AT] = Date.now();
 };
 
+/** Whether anything keeps the player from teleporting to a tile, telling them so: a Tele Block, the deep Wilderness, an encounter. */
+export const keptFromTeleporting = (player: Player, landing: Position): boolean =>
+    teleportBlocked(player) || tooDeepInTheWilderness(player) || heldHere(player, landing);
+
+/** How a teleport looks and sounds, and the ticks from its animation to the arrival. */
+export interface TeleportLook {
+    animation: number;
+    graphic: { id: number; height: number };
+    sound: (player: Player) => void;
+    arriveAt: number;
+}
+
+/**
+ * Takes the player off by magic: what they were doing ends, no blow lands on them on the way, and they are held until they
+ * arrive. `beforeArrival` is waited for between the two. False when they never got away (they logged out).
+ */
+export const leaveByTeleport = async (player: Player, look: TeleportLook, beforeArrival?: () => Promise<void>): Promise<boolean> => {
+    // First, so that a home teleport this one replaces leaves the new cast's animation alone
+    const arrived = depart(player);
+    // Lost City's p_stopaction: what the player was doing ends with the cast
+    player.interrupt('interaction');
+    player.walkingQueue.clear();
+    player.playAnimation(look.animation);
+    look.sound(player);
+    player.playGraphics({ ...look.graphic, delay: 0 });
+    try {
+        // Counted from the tick the click is played in, in which the animation shows
+        await player.delayManager.scriptDelay(look.arriveAt - 1);
+        await beforeArrival?.();
+    } catch {
+        return false;
+    } finally {
+        arrived();
+    }
+    player.playAnimation(animationIds.reset);
+    return true;
+};
+
+const STANDARD_LOOK: TeleportLook = {
+    animation: animationIds.teleport,
+    graphic: { id: gfxIds.teleport, height: 92 },
+    sound: player => player.outgoingPackets.playSound(soundIds.teleport),
+    arriveAt: ARRIVE_AT,
+};
+
 /**
  * Casts a teleport spell: the runes go and the experience comes, the player is held for the cast, then arrives.
  */
@@ -450,29 +495,14 @@ const castTeleport = async (player: Player, spell: Teleports): Promise<void> => 
 
     player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
     player.skills.addExp(Skill.MAGIC, TeleportXP[spell]);
-    // First, so that a home teleport this one replaces leaves the new cast's animation alone
-    const arrived = depart(player);
-    // Lost City's p_stopaction: what the player was doing ends with the cast
-    player.interrupt('interaction');
-    player.walkingQueue.clear();
-    player.playAnimation(animationIds.teleport);
-    player.outgoingPackets.playSound(soundIds.teleport);
-    player.playGraphics({ id: gfxIds.teleport, delay: 0, height: 92 });
-    try {
-        // Counted from the tick the click is played in, in which the animation shows
-        await player.delayManager.scriptDelay(ARRIVE_AT - 1);
-        if (!landing) {
-            // The tick before the house is there (OSRS recording 1653)
-            breakRum(player);
-            await player.delayManager.scriptDelay(ARRIVE_HOUSE_AT - ARRIVE_AT - 1);
-        }
-    } catch {
+    const intoTheHouse = async () => {
+        // The tick before the house is there (OSRS recording 1653)
+        breakRum(player);
+        await player.delayManager.scriptDelay(ARRIVE_HOUSE_AT - ARRIVE_AT - 1);
+    };
+    if (!(await leaveByTeleport(player, STANDARD_LOOK, landing ? undefined : intoTheHouse))) {
         return;
-    } finally {
-        arrived();
     }
-
-    player.playAnimation(animationIds.reset);
 
     if (!landing) {
         openHouse(player);

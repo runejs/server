@@ -1,5 +1,8 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
+import type { Npc } from '@engine/world/actor/npc';
+import type { Player } from '@engine/world/actor/player/player';
+import { closeSkillcapeSale, isMaster } from '@plugins/items/capes/skillcape-sale';
 import { Mood } from '@plugins/quests/mesanim';
 
 /**
@@ -8,22 +11,59 @@ import { Mood } from '@plugins/quests/mesanim';
  * no revision of it is of the time, and the 435 cache has no amethyst. So Lost City 377's dwarf_mining_guild.rs2, which is
  * 377 work (its greeting's mood differs from 289's), is the source, line for line: the guild's question repeats until
  * the player is fine. "atleast" is the script's spelling. The level shown is the player's current Mining level (stat).
+ *
+ * He sells the Skillcape of Mining, from 18 October 2006: Jagex's manual of 8 November 2006 has him, "guarding the ladders down to the
+ * Mining Guild".
+ * UNVERIFIED (MR-36): the sale's words are OSRS's, recorded with their faces (cap3131), less the clause about the cape's later perk. A
+ * film of 2006-07 would settle them.
  */
 const GUILD_LEVEL = 60;
+
+const sellCape = async (player: Player, npc: Npc): Promise<void> => {
+    let pays = false;
+    await dialogue(
+        [player, { npc, key: 'dwarf' }],
+        [
+            player => [Mood.quiz, `I believe I can buy a Skillcape of Mining from you?`],
+            dwarf => [
+                Mood.neutral,
+                `You believe right, miner. You have earned the right to wear one, but I'll need 99000 coins from you first.`,
+            ],
+            options => [
+                `Sorry, that's overpriced.`,
+                [
+                    player => [Mood.neutral, `Sorry, that's overpriced.`],
+                    dwarf => [Mood.neutral, `I'm sorry you feel that way; come back if you change your mind.`],
+                ],
+                `Okay then.`,
+                [player => [Mood.neutral, `Okay then.`], execute(() => (pays = true))],
+            ],
+        ],
+    );
+    if (pays) {
+        await closeSkillcapeSale(player, npc, { skill: 'mining', hood: 'rs:mining_hood', farewell: `Thanks very much, master miner.` });
+    }
+};
 
 const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     const participants = [player, { npc, key: 'dwarf' }];
     await dialogue(participants, [dwarf => [Mood.quiz, `Welcome to the Mining Guild. Can I help you with anything?`]]);
     for (;;) {
         let asks = false;
+        let wantsCape = false;
         await dialogue(participants, [
             options => [
                 `What have you got in the guild?`,
                 [execute(() => (asks = true))],
+                ...(isMaster(player, 'mining') ? [`Can I buy a Skillcape of Mining from you?`, [execute(() => (wantsCape = true))]] : []),
                 `No thanks, I'm fine.`,
                 [player => [Mood.bored, `No thanks, I'm fine.`]],
             ],
         ]);
+        if (wantsCape) {
+            await sellCape(player, npc);
+            return;
+        }
         if (!asks) {
             return;
         }

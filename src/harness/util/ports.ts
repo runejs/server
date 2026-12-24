@@ -1,25 +1,29 @@
-import { createServer } from 'net';
+import type { Server } from 'net';
 
 /**
- * Asks the operating system for a port nobody is listening on right now.
+ * The port a server listens on, once it does: for one opened on port 0, the one the system gave it. A server that cannot listen
+ * fails here.
  *
- * There is an unavoidable window between the port being released here and it being bound again by whoever asked,
- * but that is the standard trade-off for processes that must agree on a port before they start.
+ * So a port is never looked for first and opened later. Another scene testing beside this one was given the same number meanwhile
+ * (the gateway opens seconds after the rest), and this scene's client then talked to that scene's world.
  */
-export const freePort = (): Promise<number> =>
+export const portOf = (server: Server): Promise<number> =>
     new Promise((resolve, reject) => {
-        const probe = createServer();
-        probe.unref();
-        probe.on('error', reject);
-        probe.listen(0, '127.0.0.1', () => {
-            const address = probe.address();
-            if (!address || typeof address === 'string') {
-                probe.close();
-                reject(new Error('Could not determine a free port.'));
-                return;
+        const answer = (): void => {
+            const address = server.address();
+            if (address && typeof address !== 'string') {
+                resolve(address.port);
+            } else {
+                reject(new Error('The server listens on no port.'));
             }
-
-            const { port } = address;
-            probe.close(() => resolve(port));
+        };
+        if (server.listening) {
+            answer();
+            return;
+        }
+        server.once('error', reject);
+        server.once('listening', () => {
+            server.off('error', reject);
+            answer();
         });
     });

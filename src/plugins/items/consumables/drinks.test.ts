@@ -77,7 +77,7 @@ describe('the drinks', () => {
         expect(effects).toMatchObject({
             'rs:slayers_respite': [[['slayer', 1, 0]], [['hitpoints', 1, 0]]],
             'rs:slayer_s_respite_m': [[['slayer', 2, 0]], [['hitpoints', 1, 0]]],
-            'rs:cider': [[['farming', 1, 0]], [['hitpoints', 2, 0]]],
+            'rs:cider': [[['farming', 1, 0]], [['hitpoints', 1, 0]]],
             'rs:beer:3803': [[['strength', 2, 4]], [['hitpoints', 4, 0]]],
             'rs:keg_of_beer:3801': [[['strength', 2, 10]], [['hitpoints', 15, 0]]],
         });

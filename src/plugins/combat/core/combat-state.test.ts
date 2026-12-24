@@ -5,6 +5,7 @@ import {
     forgetAttackers,
     forgetDamage,
     rememberAttack,
+    stillInTheFight,
     topDamageDealer,
     underAttackBy,
 } from './combat-state';
@@ -81,6 +82,17 @@ describe('who an actor remembers fighting', () => {
             const { attackers, damageLog: log, rememberedBy, target } = combatStateOf(actor);
             expect([attackers.size, log.size, rememberedBy.size, target]).toEqual([0, 0, 0, null]);
         }
+    });
+
+    it('still keeps whom they hit from logging out for ten seconds', async () => {
+        const player = createCombatActor('player');
+        const monster = createCombatActor('npc');
+        rememberAttack(player.actor, monster.actor, 1);
+        monster.leave();
+        await player.advance(14);
+        expect(stillInTheFight(player.actor)).toBe(true);
+        await player.advance(1);
+        expect(stillInTheFight(player.actor)).toBe(false);
     });
 
     it('is gone with a clean slate', () => {

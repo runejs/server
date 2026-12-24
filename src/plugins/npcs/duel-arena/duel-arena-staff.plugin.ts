@@ -4,6 +4,7 @@ import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialog
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { hitpointsOf, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
+import { closeSkillcapeSale, isMaster } from '@plugins/items/capes/skillcape-sale';
 import { openBankInterface } from '@plugins/objects/bank/bank.plugin';
 import { Mood } from '@plugins/quests/mesanim';
 
@@ -16,8 +17,8 @@ import { Mood } from '@plugins/quests/mesanim';
  *   the player's hitpoints plus two (OSRS's rule; Lost City's fixed 12 is the same rule at 50), with the pickpocket
  *   animation (881), the heal sound and "You feel a little better.", by talk or by the Heal option; a player at full
  *   hitpoints "looks healthy". The nurses' "Hi. How can I help?" is the transcript's (Lost City: "...help you?").
- * - Surgeon General Tafani talks and heals as the nurses do (Transcript:Surgeon General Tafani 11236694). Her Hitpoints cape,
- *   for those with 99, is not sold yet.
+ * - Surgeon General Tafani talks and heals as the nurses do (Transcript:Surgeon General Tafani 11236694), and sells the Skillcape
+ *   of Hitpoints to those with 99.
  * - Mubariz (Transcript:Mubariz 11236735): his stake answer is 2009scape's older text, "offer items as a stake" with no
  *   platinum or tax (platinum is not in the 435 cache), and his duels still go by a "Duel-with option" (NS-47).
  * - Fadli (Transcript:Fadli 11310143): its choices but for the collection box, which is 2015's, "I should be winning
@@ -25,6 +26,7 @@ import { Mood } from '@plugins/quests/mesanim';
  *   gate (NS-48). His Bank and Buy options are the bank's and fadli.plugin's.
  */
 const PICKPOCKET = 881;
+const TAFANI = 'rs:surgeon_general_tafani';
 
 const heal = async (player: Player, npc: Npc, key: string, before?: string): Promise<void> => {
     if (hitpointsOf(player) >= maxHitpointsOf(player)) {
@@ -44,8 +46,41 @@ const heal = async (player: Player, npc: Npc, key: string, before?: string): Pro
     player.sendMessage('You feel a little better.');
 };
 
+/** Word for word on film, 17 December 2007 (MuGEDk6uqBA, 0:44). UNVERIFIED (MR-36): the faces, which no recording has for her. */
+const sellCape = async (player: Player, npc: Npc): Promise<void> => {
+    let pays = false;
+    await dialogue(
+        [player, { npc, key: 'tafani' }],
+        [
+            player => [Mood.quiz, `Can I buy a Skillcape of Hitpoints from you?`],
+            tafani => [
+                Mood.neutral,
+                `Why, certainly my friend. However, owning such an item makes you part of an elite group and that privilege will cost you 99000 coins.`,
+            ],
+            options => [
+                `Sorry, that's much too pricey.`,
+                [
+                    player => [Mood.neutral, `Sorry, that's much too pricey.`],
+                    tafani => [Mood.neutral, `I'm sorry you feel that way. Still if you change your mind...`],
+                ],
+                `Sure, that's not too expensive for such a magnificent cape.`,
+                [player => [Mood.happy, `Sure, that's not too expensive for such a magnificent cape.`], execute(() => (pays = true))],
+            ],
+        ],
+    );
+    if (pays) {
+        await closeSkillcapeSale(player, npc, {
+            skill: 'hitpoints',
+            hood: 'rs:hitpoints_hood',
+            farewell: `Wear this cape in good health, my friend.`,
+        });
+    }
+};
+
 const nurse: npcInteractionActionHandler = async ({ player, npc }) => {
     let heals = false;
+    let wantsCape = false;
+    const sellsCape = npc.key === TAFANI && isMaster(player, 'hitpoints');
     await dialogue(
         [player, { npc, key: 'healer' }],
         [
@@ -71,11 +106,15 @@ const nurse: npcInteractionActionHandler = async ({ player, npc }) => {
                     healer => [Mood.neutral, `I work here, so yes!`],
                     healer => [Mood.neutral, `You're silly!`],
                 ],
+                ...(sellsCape ? [`Can I buy a Skillcape of Hitpoints from you?`, [execute(() => (wantsCape = true))]] : []),
             ],
         ],
     );
     if (heals) {
         await heal(player, npc, 'healer', `Of course!`);
+    }
+    if (wantsCape) {
+        await sellCape(player, npc);
     }
 };
 

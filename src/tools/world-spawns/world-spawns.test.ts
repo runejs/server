@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
-import { classifyId, exclusionOf, itemExclusionOf, itemRenamed, placedBy2006, wanderOf } from './classify';
+import { ADDED_BY_2006, classifyId, exclusionOf, itemExclusionOf, itemMeant, itemRenamed, placedBy2006, wanderOf } from './classify';
 import { floorFlagsOf, parseNpcSection, parseSection } from './placements';
 
 describe("2004scape's NPC placements", () => {
@@ -50,10 +50,21 @@ describe("a source's ground items", () => {
         expect(itemExclusionOf({ ...facts, nameSource: 'Cog', name435: 'White cog', sameModel: true })).toBeNull();
         expect(itemRenamed({ ...facts, nameSource: 'Cog', name435: 'White cog', sameModel: true })).toBe(true);
         expect(itemRenamed(facts)).toBe(false);
+        // Renamed and redrawn, so known by name alone; the same words on another item are not enough
+        expect(itemExclusionOf({ ...facts, nameSource: 'Bolts', name435: 'Bronze bolts' })).toBeNull();
+        expect(itemExclusionOf({ ...facts, nameSource: 'Bolts', name435: 'Iron bolts' })).toEqual({ reason: 'id' });
         expect(itemExclusionOf({ ...facts, name435: null })).toEqual({ reason: 'id' });
         expect(itemExclusionOf({ ...facts, hasKey: false })).toEqual({ reason: 'key' });
         expect(itemExclusionOf({ ...facts, handSpawnNear: true })).toEqual({ reason: 'near-hand-spawn' });
         expect(itemExclusionOf({ ...facts, floorChanged: true })).toEqual({ reason: 'floor' });
+    });
+});
+
+describe("the source's slips among the ground items", () => {
+    it("are put right on their own tile alone: the seers' garlic", () => {
+        expect(itemMeant(155, { x: 2714, y: 3478, level: 0 })).toBe(1550);
+        expect(itemMeant(155, { x: 2714, y: 3479, level: 0 })).toBe(155);
+        expect(itemMeant(1550, { x: 2646, y: 3299, level: 0 })).toBe(1550);
     });
 });
 
@@ -148,6 +159,25 @@ describe("an NPC's wander range", () => {
         expect(wanderOf({})).toBe(5);
         expect(wanderOf({ moverestrict: 'nomove' })).toBe(0);
         expect(wanderOf({ moverestrict: 'nomove', wanderrange: '3' })).toBe(0);
+        expect(wanderOf({ name: 'Fishing spot' })).toBe(0);
+    });
+});
+
+describe("the desert's goats of 18 October 2006", () => {
+    it('stand in five herds, each with a billy goat, Nardah with two', () => {
+        const goats = ADDED_BY_2006.filter(({ id }) => id >= 4930 && id <= 4935);
+        const herds = new Map<string, number[]>();
+        for (const { id, source } of goats) {
+            herds.set(source, [...(herds.get(source) ?? []), id]);
+        }
+        expect([...herds.values()].map(ids => [ids.length, ids.filter(id => id === 4932 || id === 4935).length])).toEqual([
+            [7, 1],
+            [5, 1],
+            [5, 1],
+            [6, 1],
+            [7, 2],
+        ]);
+        expect(goats.every(({ wander }) => wander === 5)).toBe(true);
     });
 });
 

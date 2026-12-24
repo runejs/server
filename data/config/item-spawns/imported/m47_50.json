@@ -16,5 +16,19 @@
         "spawn_x": 3049,
         "spawn_y": 3257,
         "respawn": 100
+    },
+    {
+        "item": "rs:bronze_bolt",
+        "spawn_x": 3016,
+        "spawn_y": 3244,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_bolt",
+        "spawn_x": 3028,
+        "spawn_y": 3259,
+        "spawn_level": 1,
+        "respawn": 100
     }
 ]

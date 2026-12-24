@@ -67,8 +67,17 @@ export const showSpecial = (attacker: Player, target: Actor | null, show: Specia
 
 const handlers = new Map<string, SpecialAttackHandler>();
 
-export const registerSpecialAttack = (key: string, handler: SpecialAttackHandler): void => {
+// Specials that do not wait for the attack timer
+const betweenSwings = new Set<string>();
+
+/** `options.betweenSwings`: it is made as soon as it is armed and the target in reach, however lately its attacker struck. */
+export const registerSpecialAttack = (key: string, handler: SpecialAttackHandler, options: { betweenSwings?: boolean } = {}): void => {
     handlers.set(key, handler);
+    if (options.betweenSwings) {
+        betweenSwings.add(key);
+    } else {
+        betweenSwings.delete(key);
+    }
 };
 
 export const specialAttackHandler = (key: string): SpecialAttackHandler | undefined => handlers.get(key);
@@ -106,6 +115,12 @@ export const isSpecialArmed = (player: Player): boolean => player.metadata.speci
 export const setSpecialArmed = (player: Player, armed: boolean): void => {
     player.metadata.specialArmed = armed;
     player.outgoingPackets.updateClientConfig(SPECIAL_ARMED_VARP, armed ? 1 : 0);
+};
+
+/** Whether the player has a special armed that is made between swings, and the energy for it. */
+export const strikesBetweenSwings = (player: Player): boolean => {
+    const special = isSpecialArmed(player) ? specialOf(wieldedWeapon(player)) : undefined;
+    return special !== undefined && betweenSwings.has(special.key) && specialEnergyOf(player) >= special.energy * 10;
 };
 
 /**

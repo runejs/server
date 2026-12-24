@@ -81,6 +81,7 @@ guards in `guards.json` are the worked example: one melee base, a crossbowman as
 | `combat.sounds` | object | sounds | `{ "attack", "defend", "death" }` synth ids: the attack to the player struck, the block to whoever struck it, the death to everyone within twelve tiles |
 | `animations` | object | animations | `attack` (one id, or a list to pick from at random), `defend`, `death`. Required for anything with a combat block; without a death animation the player's 836 plays |
 | `drop_table` | list | death | `{ "itemKey", "frequency", "amount", "amountMax", "questRequirement" }`; `frequency` is `"always"` or a fraction `"1/128"`; `amountMax` makes a random amount; `questRequirement` gates a drop on `{ "questId", "stage" }` |
+| `___nothing` | object | – | `{ "drops": "<who says so>" }`: why it rightly leaves nothing. `npm run monsters:check` fails on a spawned monster that can be fought, drops nothing and gives no reason; one whose drops are still to come has its reason in `src/tools/hollow-monsters/known-dropless.json` |
 | `metadata.level` | number | nothing | The combat level, for the reader; the game shows the cache's |
 | `metadata.wikiId` | string | nothing | The wiki page name, `Giant_rat` for `https://oldschool.runescape.wiki/w/Giant_rat` |
 

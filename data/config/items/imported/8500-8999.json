@@ -11468,7 +11468,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "main_hand",
-            "equipment_type": "one_handed",
+            "equipment_type": "two_handed",
             "offensive_bonuses": {
                 "speed": 4,
                 "stab": 0,
@@ -11555,7 +11555,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "main_hand",
-            "equipment_type": "one_handed",
+            "equipment_type": "two_handed",
             "offensive_bonuses": {
                 "speed": 4,
                 "stab": 0,
@@ -11627,7 +11627,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "main_hand",
-            "equipment_type": "one_handed",
+            "equipment_type": "two_handed",
             "offensive_bonuses": {
                 "speed": 4,
                 "stab": 0,
@@ -11714,7 +11714,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "main_hand",
-            "equipment_type": "one_handed",
+            "equipment_type": "two_handed",
             "offensive_bonuses": {
                 "speed": 4,
                 "stab": 0,
@@ -11801,7 +11801,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "main_hand",
-            "equipment_type": "one_handed",
+            "equipment_type": "two_handed",
             "offensive_bonuses": {
                 "speed": 4,
                 "stab": 0,
@@ -11888,7 +11888,7 @@
         ],
         "equipment_data": {
             "equipment_slot": "main_hand",
-            "equipment_type": "one_handed",
+            "equipment_type": "two_handed",
             "offensive_bonuses": {
                 "speed": 4,
                 "stab": 0,

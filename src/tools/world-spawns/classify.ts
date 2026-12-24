@@ -113,6 +113,12 @@ export const MOVED_BY_2006: readonly {
     unverified?: string;
 }[] = [
     {
+        id: 171,
+        from: { x: 2390, y: 9810, level: 0 },
+        to: { x: 2409, y: 9817, level: 0 },
+        source: "The Eyes of Glouphrie, 15 August 2006, rebuilt his cave: Brimstail's old tile is part of the machine in the 435 map. The OSRS wiki and 2009scape's npc_spawns.json have him at the new one",
+    },
+    {
         id: 2564,
         from: { x: 1936, y: 4966, level: 0 },
         to: { x: 1936, y: 4966, level: 0 },
@@ -220,6 +226,19 @@ export const MOVED_BY_2006: readonly {
 ];
 
 /**
+ * A herd of the desert's goats: the area the RuneScape wiki had on 18 October 2006, and each goat by its id and home. The tiles are
+ * the OSRS wiki's pins, and the middles of what each goat walks in OSRS's recordings of 2024-25: a box of 11 by 11 tiles, so five from
+ * home. 4930, 4931 and the billy goat 4932 are dark; 4933, 4934 and the billy goat 4935 light.
+ */
+const herd = (area: string, goats: readonly (readonly [id: number, x: number, y: number])[]) =>
+    goats.map(([id, x, y]) => ({
+        id,
+        at: { x, y, level: 0 },
+        wander: 5,
+        source: `Desert goats, 18 October 2006: ${area} (the RuneScape wiki of that day, Goat, rev 30811, and Billy goat, rev 30356; each goat's kind and home by OSRS recordings and wiki pins)`,
+    }));
+
+/**
  * NPCs the game added by 2006-07 that the source's map does not have, each where it stood and with the source that
  * says so (skipped where the source does place it, in the same square): placed as if the source had them, checked like any placement (an NPC by its 435 id; no wander unless the
  * source gives one).
@@ -230,6 +249,54 @@ export const ADDED_BY_2006: readonly {
     wander?: number;
     source: string;
 }[] = [
+    {
+        id: 4946,
+        at: { x: 2720, y: 3430, level: 0 },
+        wander: 4,
+        source: "Capes of Achievement, 18 October 2006: Ignatius Vulcan, Master of Firemaking, in the woods south of Seers' Village (the RuneScape wiki, 10 November 2006, rev 36528). The tile and how far he wanders are the OSRS wiki's (UNVERIFIED, MR-36)",
+    },
+    // UNVERIFIED (MR-33): which kind stands on which tile is OSRS's of 2024-25, no source of 2006 has it. The goat at 3366,3034 was in no
+    // recording: its kind is a guess, that of the goat beside it. A film of the herds from 2006-07 would settle them
+    ...herd('north of Pollnivneach', [
+        [4930, 3335, 3019],
+        [4933, 3337, 3020],
+        [4931, 3338, 3021],
+        [4931, 3364, 3033],
+        [4932, 3364, 3034],
+        [4931, 3365, 3036],
+        [4931, 3366, 3034],
+    ]),
+    ...herd('north of Sophanem', [
+        [4935, 3324, 2841],
+        [4934, 3325, 2843],
+        [4934, 3325, 2845],
+        [4933, 3326, 2847],
+        [4933, 3327, 2844],
+    ]),
+    ...herd('north-west of Uzer, near the mine', [
+        [4935, 3437, 3154],
+        [4934, 3438, 3152],
+        [4933, 3438, 3153],
+        [4934, 3439, 3154],
+        [4933, 3440, 3152],
+    ]),
+    ...herd('west of the Kalphite Lair, by fairy ring BIQ', [
+        [4933, 3206, 3082],
+        [4933, 3207, 3081],
+        [4934, 3207, 3083],
+        [4935, 3208, 3080],
+        [4934, 3208, 3082],
+        [4934, 3209, 3081],
+    ]),
+    ...herd("north-west of Nardah (Jagex's manual too, 5 January 2007), and south-west of it, as the wiki had it by August 2007", [
+        [4933, 3395, 2932],
+        [4934, 3396, 2934],
+        [4935, 3397, 2932],
+        [4930, 3409, 2889],
+        [4931, 3411, 2885],
+        [4932, 3413, 2888],
+        [4931, 3415, 2885],
+    ]),
     {
         id: 3324,
         at: { x: 3159, y: 3433, level: 0 },
@@ -445,16 +512,34 @@ export const exclusionOf = (facts: PlacementFacts): Exclusion | null => {
 
 /**
  * NPCs that never take a step, whatever the source says, by id: the Dagannoth Kings' Spinolyps and the water they hide in. 244
- * of them in 14 recordings of the lair, 982 updates, and not one step, where Rex took 217.
+ * of them in 14 recordings of the lair, 982 updates, and not one step, where Rex took 217. And the rocks and boulders that are rock
+ * crabs, giant ones and rock lobsters asleep: 543 of 543 came into view on the same tile (rock-crabs.plugin.ts).
  */
-export const STANDS_STILL: ReadonlySet<number> = new Set([2891, 2892, 2893, 2894, 2895, 2896]);
+export const STANDS_STILL: ReadonlySet<number> = new Set([1266, 1268, 2453, 2886, 2890, 2891, 2892, 2893, 2894, 2895, 2896]);
 
 /**
  * How far an NPC wanders from its spawn: 2004scape's `wanderrange` (5 when unset), and none at all for a type that
- * may not move (`moverestrict=nomove`: shopkeepers, guards at their posts), as 2004scape's random walk skips them.
+ * may not move (`moverestrict=nomove`: shopkeepers, guards at their posts), as 2004scape's random walk skips them. Nor does
+ * a fishing spot, the few without that flag included: none takes a step in OSRS's recordings; they come up somewhere else.
  */
 export const wanderOf = (props: Record<string, string>): number =>
-    props.moverestrict === 'nomove' ? 0 : props.wanderrange !== undefined ? Number(props.wanderrange) : 5;
+    props.moverestrict === 'nomove' || props.name === 'Fishing spot' ? 0 : props.wanderrange !== undefined ? Number(props.wanderrange) : 5;
+
+/**
+ * The source's slips of the pen among its ground items: the id it gives on a tile, and what lies there, each with its source.
+ */
+const MISTYPED: readonly { id: number; at: { x: number; y: number; level: number }; meant: number; source: string }[] = [
+    {
+        id: 155,
+        at: { x: 2714, y: 3478, level: 0 },
+        meant: 1550,
+        source: 'garlic, not a dose of fishing potion: "another building in which someone has carelessly left some garlic", right next to the seers\' house (Jagex\'s manual, 2 November 2006); the OSRS wiki has it on this tile',
+    },
+];
+
+/** The item a source's placement means: the id it gives, but for its known slips. */
+export const itemMeant = (id: number, at: { x: number; y: number; level: number }): number =>
+    MISTYPED.find(slip => slip.id === id && slip.at.x === at.x && slip.at.y === at.y && slip.at.level === at.level)?.meant ?? id;
 
 /** Why a ground item placement is left out. */
 export type ItemExclusion = { reason: 'id' } | { reason: 'key' } | { reason: 'near-hand-spawn' } | { reason: 'floor' };
@@ -473,9 +558,25 @@ export interface ItemPlacementFacts {
     floorChanged: boolean;
 }
 
-/** Whether the 435 item of the id is the source's object renamed: another name, the same inventory model. */
-export const itemRenamed = (facts: ItemPlacementFacts): boolean =>
-    !!facts.name435 && !!facts.nameSource && facts.name435.toLowerCase() !== facts.nameSource.toLowerCase() && facts.sameModel;
+/**
+ * Items renamed and redrawn between the source and 435, so that neither name nor model tells they are the same: what the source calls
+ * them, by the 435's name. OSRS has every pile of the three on the source's tiles.
+ *
+ * - Plain bolts became bronze ones with the crossbows of July 2006. Jagex's manual of 2 November 2006 still has them in the houses west
+ *   of the Rusty Anchor.
+ * - The gnomes' ready-made cocktails: one by the glider on Karamja, one in Brimstail's cave.
+ */
+const REDRAWN: ReadonlyMap<string, string> = new Map([
+    ['bronze bolts', 'bolts'],
+    ["premade burb' sp.", 'blurberry special'],
+    ["premade choc s'dy", 'choc saturday'],
+]);
+
+/** Whether the 435 item of the id is the source's object renamed: another name, and the same inventory model or a known redrawing. */
+export const itemRenamed = ({ name435, nameSource, sameModel }: ItemPlacementFacts): boolean => {
+    const [ours, theirs] = [name435?.toLowerCase(), nameSource?.toLowerCase()];
+    return !!ours && !!theirs && ours !== theirs && (sameModel || REDRAWN.get(ours) === theirs);
+};
 
 /**
  * Why a ground item placement is left out, or null when it is imported: an id that is another item in 435 (another

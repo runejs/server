@@ -284,6 +284,7 @@ export class Interaction {
             // Already there: whatever walk was under way is abandoned, and the turn takes no step, so the last
             // step's direction must not be sent again
             this.actor.walkingQueue.clear();
+            this.actor.walkingQueue.runsThisWalk = false;
             this.actor.walkingQueue.resetDirections();
             this.arrive(current);
             return;
@@ -727,7 +728,7 @@ export class Interaction {
     private followStep(leader: Actor): void {
         const to = leader.lastMovementPosition ?? new Position(leader.position.x - 1, leader.position.y, leader.position.level);
         this.actor.walkingQueue.clear();
-        const steps = isPlayer(this.actor) && this.actor.settings.runEnabled ? 2 : 1;
+        const steps = this.actor.walkingQueue.runs() ? 2 : 1;
         let from = this.actor.position;
         for (let i = 0; i < steps; i++) {
             const step = this.actor.pathfinding.naiveStep(from, to);

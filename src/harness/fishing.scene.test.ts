@@ -6,6 +6,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { fishAtNearest } from './util/fish-at';
 
 const NET = 303;
 const FISHING_ROD = 307;
@@ -57,50 +58,7 @@ describe('fishing', () => {
         }
     };
 
-    /**
-     * Puts the player on a shore tile beside the nearest fishing spot of `npcId`, square on, and clicks its option
-     * there, or uses an item on it (`use <item id>`). (Routing from further off to a spot only a corner away is the engine's to fix; this scene tests fishing.)
-     */
-    const fishAt = async (npcId: number, option: string) => {
-        const here = self().position;
-        const spot = (await player.look(12)).entities
-            .filter(entity => entity.type === 'npc' && entity.id === npcId)
-            .sort((a, b) => Math.hypot(a.at.x - here.x, a.at.y - here.y) - Math.hypot(b.at.x - here.x, b.at.y - here.y))[0];
-        if (!spot) {
-            throw new Error(`no fishing spot ${npcId} in view from ${here.x},${here.y}`);
-        }
-        const map = await player.map(8);
-        const open = (x: number, y: number) => {
-            const row = map.lines.find(line => line.trim().startsWith(`${y} `));
-            const column = x - (map.self.x - map.radius);
-            return row !== undefined && ['.', '@'].includes(row.trimStart().slice(`${y} `.length)[column]);
-        };
-        const beside = [
-            [spot.at.x + 1, spot.at.y],
-            [spot.at.x - 1, spot.at.y],
-            [spot.at.x, spot.at.y + 1],
-            [spot.at.x, spot.at.y - 1],
-        ].find(([x, y]) => open(x, y));
-        if (!beside) {
-            throw new Error(`no shore beside the spot at ${spot.at.x},${spot.at.y}`);
-        }
-        await put(beside[0], beside[1]);
-        const again = (await player.look(4)).entities.find(
-            entity => entity.type === 'npc' && entity.id === npcId && entity.at.x === spot.at.x && entity.at.y === spot.at.y,
-        )!;
-        if (option.startsWith('use ')) {
-            // Use, then the spot's Use row
-            const slot = self().inventory.findIndex(Number(option.slice('use '.length)));
-            await player.openTab(3);
-            await time.advance(1);
-            await player.click(`item:${slot}`, 'Use');
-            await time.advance(1);
-            const row = (await player.menuFor(again.ref)).menu.find(each => each.option.startsWith('Use'))!;
-            await player.click(again.ref, row.option);
-            return;
-        }
-        await clickInView(player, time, again.ref, option);
-    };
+    const fishAt = (npcId: number, option: string) => fishAtNearest({ self, player, time, put }, npcId, option);
 
     const until = async (done: () => boolean, ticks: number) => {
         for (let tick = 0; tick < ticks && !done(); tick++) {
@@ -108,15 +66,22 @@ describe('fishing', () => {
         }
     };
 
+    /** A spot of another water, here for the test: given this one tile to move among, it stays. */
+    const still = async (key: string, water: keyof typeof fishing.moves, at: { x: number; y: number }) => {
+        const here = jest.replaceProperty(fishing.moves, water, [[at.x, at.y, 0]]);
+        await scene.spawnNpc(key, at, 'SOUTH');
+        here.restore();
+    };
+
     beforeAll(async () => {
         scene = await Scene.create({ seed: 77, leaveOutNpcSpawns: [] });
         // A monkfish spot by Rimmington for the test, the world spawning Piscatoris's only with the 2006 spawns
-        await scene.spawnNpc('rs:fishing_spot:3848', { x: 2996, y: 3157 }, 'SOUTH');
+        await still('rs:fishing_spot:3848', 'piscatoris', { x: 2996, y: 3157 });
         // Likewise a karambwan spot and a Mort Myre eel spot, by the same water
         await scene.spawnNpc('rs:fishing_spot:1176', { x: 2996, y: 3155 }, 'SOUTH');
-        await scene.spawnNpc('rs:fishing_spot:1236', { x: 2996, y: 3156 }, 'SOUTH');
+        await still('rs:fishing_spot:1236', 'mort_myre_east', { x: 2996, y: 3156 });
         // And one of the Lumbridge Swamp Caves
-        await scene.spawnNpc('rs:fishing_spot:2067', { x: 2996, y: 3158 }, 'SOUTH');
+        await still('rs:fishing_spot:2067', 'swamp_caves_west', { x: 2996, y: 3158 });
         await scene.spawnNpc('rs:master_fisher', { x: 2990, y: 3176 }, 'SOUTH');
         // A Lava Maze lava loc on open ground, where the test can stand by it
         scene.spawnObject({ id: 2630, at: { x: 3219, y: 3219 } });

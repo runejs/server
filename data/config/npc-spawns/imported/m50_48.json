@@ -1,5 +1,47 @@
 [
     {
+        "npc": "rs:goat:4933",
+        "spawn_x": 3206,
+        "spawn_y": 3082,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goat:4933",
+        "spawn_x": 3207,
+        "spawn_y": 3081,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goat:4934",
+        "spawn_x": 3207,
+        "spawn_y": 3083,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:billy_goat:4935",
+        "spawn_x": 3208,
+        "spawn_y": 3080,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goat:4934",
+        "spawn_x": 3208,
+        "spawn_y": 3082,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goat:4934",
+        "spawn_x": 3209,
+        "spawn_y": 3081,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:desert_wolf",
         "spawn_x": 3215,
         "spawn_y": 3092,

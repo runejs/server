@@ -11,13 +11,14 @@ import { seedRandom, unseedRandom } from '@engine/util/rng';
 import { activateGameWorld } from '@engine/world';
 import { IntervalTickDriver, ManualTickDriver, type TickDriver } from '@engine/world/tick-driver';
 import { World } from '@engine/world/world';
+import { logger } from '@runejs/common';
 import { startAdminServer } from '@server/admin/admin-server';
 import { openGatewayServer, serverConfig, setupConfig } from '@server/game/game-server';
 import { type LoginServerConfig, launchLoginServer } from '@server/login/login-server';
 import { launchUpdateServer } from '@server/update/update-server';
 import { listenForBrokenText } from '../broken-text';
 import { serverCacheDir } from '../client/client-cache';
-import { freePort } from '../util/ports';
+import { portOf } from '../util/ports';
 
 export interface HarnessWorldOptions {
     /**
@@ -164,8 +165,6 @@ const bootIn = async (workDir: string, options: HarnessWorldOptions): Promise<Ha
     mkdirSync(configDir);
     mkdirSync(saveDir);
 
-    const [gamePort, loginPort, updatePort] = await Promise.all([freePort(), freePort(), freePort()]);
-
     const baseConfig = JSON.parse(readFileSync(join(SERVER_ROOT, 'config', 'server-config.example.json'), 'utf8'));
     const builtCacheDir = resolve(options.builtCacheDir ?? join(SERVER_ROOT, '.harness', 'build'));
     const config = {
@@ -175,11 +174,12 @@ const bootIn = async (workDir: string, options: HarnessWorldOptions): Promise<Ha
         builtCacheDir,
         dataDir: resolve(options.dataDir ?? join(SERVER_ROOT, 'data')),
         host: '127.0.0.1',
-        port: gamePort,
+        // Each server takes a port of its own as it opens (portOf)
+        port: 0,
         loginServerHost: '127.0.0.1',
-        loginServerPort: loginPort,
+        loginServerPort: 0,
         updateServerHost: '127.0.0.1',
-        updateServerPort: updatePort,
+        updateServerPort: 0,
         playerSavePath: saveDir,
         checkCredentials: true,
         showWelcome: false,
@@ -211,15 +211,15 @@ const bootIn = async (workDir: string, options: HarnessWorldOptions): Promise<Ha
     // The login server reads the game's live config at each login: a scene may set minimumClientRelease after the build
     const loginServer = launchLoginServer({
         host: '127.0.0.1',
-        port: loginPort,
+        port: 0,
         config: () => serverConfig as unknown as LoginServerConfig,
     });
-    await new Promise<void>(resolvePromise =>
-        loginServer.listening ? resolvePromise() : loginServer.once('listening', () => resolvePromise()),
-    );
+    // The gateway reads where the other two are at each connection
+    serverConfig.loginServerPort = await portOf(loginServer);
     const stopLoginServer = () => new Promise<void>(resolvePromise => loginServer.close(() => resolvePromise()));
     // The update server is the server's own module, so it runs in this process against the cache just built.
     const { server: updateServer } = launchUpdateServer(configDir);
+    serverConfig.updateServerPort = await portOf(updateServer);
     const stopUpdateServer = () => new Promise<void>(resolvePromise => updateServer.close(() => resolvePromise()));
 
     let gateway: Server | null = null;
@@ -233,10 +233,16 @@ const bootIn = async (workDir: string, options: HarnessWorldOptions): Promise<Ha
         const failedTicks: unknown[] = [];
         const tickDriver: TickDriver = manual ?? new IntervalTickDriver(World.TICK_LENGTH, undefined, error => failedTicks.push(error));
         const world = await activateGameWorld(tickDriver);
-        gateway = openGatewayServer(serverConfig.host, serverConfig.port);
+        gateway = openGatewayServer(serverConfig.host, 0);
+        const gamePort = await portOf(gateway);
+        serverConfig.port = gamePort;
 
-        const adminPort = options.admin ? await freePort() : null;
-        const admin = adminPort !== null ? await startAdminServer(adminPort) : null;
+        const admin = options.admin ? await startAdminServer(0) : null;
+        const adminPort = admin && (await portOf(admin));
+        // The servers' own lines say port 0
+        logger.info(
+            `This world's ports: game ${gamePort}, login ${serverConfig.loginServerPort}, update ${serverConfig.updateServerPort}${adminPort ? `, admin ${adminPort}` : ''}.`,
+        );
         const stopListening = listenForBrokenText(() => world.currentTick);
 
         return {

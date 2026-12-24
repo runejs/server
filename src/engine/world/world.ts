@@ -409,7 +409,6 @@ export class World {
         const id = soundId(sound);
         // findNearbyPlayers takes a square's side: this many tiles each way is twice it and one
         this.findNearbyPlayers(position, distance * 2 + 1, instanceId).forEach(player => {
-            player.outgoingPackets.updateReferencePosition(position);
             player.outgoingPackets.playSoundAtPosition(id, position.x, position.y, plays, radius, delay);
         });
     }

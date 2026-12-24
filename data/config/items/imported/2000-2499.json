@@ -3794,7 +3794,7 @@
         "metadata": {
             "consume_effects": {
                 "skills": {
-                    "hitpoints": 10
+                    "hitpoints": 11
                 }
             }
         },
@@ -6804,9 +6804,9 @@
                 "ranged": 9
             },
             "defensive_bonuses": {
-                "stab": 2,
+                "stab": 4,
                 "slash": 3,
-                "crush": 3,
+                "crush": 5,
                 "magic": 4,
                 "ranged": 0
             },
@@ -6895,9 +6895,9 @@
                 "ranged": 10
             },
             "defensive_bonuses": {
-                "stab": 3,
+                "stab": 5,
                 "slash": 4,
-                "crush": 4,
+                "crush": 6,
                 "magic": 6,
                 "ranged": 0
             },
@@ -6986,9 +6986,9 @@
                 "ranged": 11
             },
             "defensive_bonuses": {
-                "stab": 4,
+                "stab": 6,
                 "slash": 5,
-                "crush": 5,
+                "crush": 7,
                 "magic": 8,
                 "ranged": 0
             },
@@ -7073,11 +7073,11 @@
                 "ranged": 11
             },
             "defensive_bonuses": {
-                "stab": 13,
-                "slash": 16,
-                "crush": 20,
+                "stab": 25,
+                "slash": 19,
+                "crush": 27,
                 "magic": 14,
-                "ranged": 20
+                "ranged": 25
             },
             "skill_bonuses": {
                 "strength": 0,
@@ -7160,11 +7160,11 @@
                 "ranged": 14
             },
             "defensive_bonuses": {
-                "stab": 15,
-                "slash": 18,
-                "crush": 22,
-                "magic": 18,
-                "ranged": 20
+                "stab": 28,
+                "slash": 22,
+                "crush": 30,
+                "magic": 20,
+                "ranged": 28
             },
             "skill_bonuses": {
                 "strength": 0,
@@ -7247,11 +7247,11 @@
                 "ranged": 17
             },
             "defensive_bonuses": {
-                "stab": 18,
-                "slash": 20,
-                "crush": 26,
-                "magic": 23,
-                "ranged": 26
+                "stab": 31,
+                "slash": 25,
+                "crush": 33,
+                "magic": 28,
+                "ranged": 31
             },
             "skill_bonuses": {
                 "strength": 0,
@@ -7333,11 +7333,11 @@
                 "ranged": 20
             },
             "defensive_bonuses": {
-                "stab": 23,
-                "slash": 30,
-                "crush": 30,
-                "magic": 26,
-                "ranged": 40
+                "stab": 45,
+                "slash": 37,
+                "crush": 50,
+                "magic": 30,
+                "ranged": 45
             },
             "skill_bonuses": {
                 "strength": 0,

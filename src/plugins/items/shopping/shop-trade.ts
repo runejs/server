@@ -48,7 +48,8 @@ const refresh = (player: Player): void => {
 /**
  * Buys up to `amount` of the shop's slot, one unit at a time at the stock as it falls. It stops at the first unit that
  * cannot be had: 'You don't have enough coins.' (or what the shop deals in), 'The shop has run out of stock.' or 'You don't have enough
- * inventory space.' (a unit taking the player's last coins fits in the slot they leave). Units bought are kept.
+ * inventory space.' (a unit taking the player's last coins fits in the slot they leave). Units bought are kept. What a row gives along
+ * comes with each unit, and wants its room too.
  */
 export const buyFromShop = (player: Player, shop: Shop, slot: number, itemId: number, amount: number): void => {
     const listed = shop.container.items[slot];
@@ -59,6 +60,7 @@ export const buyFromShop = (player: Player, shop: Shop, slot: number, itemId: nu
     const inventory = player.inventory;
     const stock = listed.amount;
     const purse = inventory.amount(currencyOf(shop));
+    const along = shop.originalStock[slot]?.with;
     let spent = 0;
     for (let unit = 0; unit < amount; unit++) {
         const price = shop.getBuyFromShopPrice(item, stock - unit);
@@ -70,14 +72,18 @@ export const buyFromShop = (player: Player, shop: Shop, slot: number, itemId: nu
             player.sendMessage('The shop has run out of stock.');
             break;
         }
-        const fits = inventory.hasSpace() || (item.stackable && inventory.has(itemId));
-        if (!fits && spent + price !== purse) {
+        const wanted = (item.stackable && inventory.has(itemId) ? 0 : 1) + (along ? 1 : 0);
+        const room = inventory.getOpenSlotCount() + (spent + price === purse ? 1 : 0);
+        if (room < wanted) {
             player.sendMessage("You don't have enough inventory space.");
             break;
         }
         spent += price;
         takePayment(player, shop, price);
         inventory.add({ itemId, amount: 1 });
+        if (along) {
+            inventory.add({ itemId: gameId(along), amount: 1 });
+        }
         shop.takeFromSlot(slot, 1);
     }
     refresh(player);

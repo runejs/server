@@ -308,21 +308,15 @@ export class ItemContainer {
         this._items[fromSlot] = toItem;
     }
 
-    public weight(): number {
+    /** What everything here weighs, in kilograms: as it does in the pack, or as it does worn. */
+    public weight(worn: boolean = false): number {
         let weight = 0;
 
         for (const item of this._items) {
-            if (!item) {
-                continue;
+            const itemData = item && findItem(item.itemId);
+            if (itemData) {
+                weight += (worn ? itemData.equipmentData?.wornWeight : undefined) ?? itemData.weight ?? 0;
             }
-
-            const itemData = findItem(item.itemId);
-
-            if (!itemData?.weight) {
-                continue;
-            }
-
-            weight += itemData.weight;
         }
 
         return weight;

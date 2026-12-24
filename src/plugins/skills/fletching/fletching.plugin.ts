@@ -79,7 +79,7 @@ const cutOnce = (player: Player, log: Log, product: string): boolean => {
         return false;
     }
     let made = 1;
-    let xp = log.shafts * data.shaftXpEach;
+    let xp = data.shaftsXp;
     let message = `You carefully cut the wood into ${log.shafts} arrow shafts.`;
     if (product !== ARROW_SHAFT) {
         const cut = cutFor(log, product)!;

@@ -3,9 +3,8 @@ import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
 import { inMultiwayArea } from '../core/areas';
-import { isDying } from '../core/combat-state';
 import { queueHit, showBlock } from '../core/hits';
-import { npcDetailsOf } from '../core/npc-details';
+import { isStruckBeside } from '../core/npc-rules';
 import { withinMeleeReach } from '../core/reach';
 import { playerMeleeRoll, resolveMelee } from '../core/rolls';
 import { type SpecialShow, registerSpecialAttack, showSpecial } from '../core/specials';
@@ -27,7 +26,7 @@ const bystanders = (attacker: Player, target: Actor): Actor[] => {
     }
     return activeWorld
         .findNearbyNpcs(attacker.position, 3, attacker.instance.instanceId)
-        .filter(npc => npc !== target && !isDying(npc) && npcDetailsOf(npc)?.combat && withinMeleeReach(attacker, npc))
+        .filter(npc => npc !== target && isStruckBeside(attacker, npc, 'other') && withinMeleeReach(attacker, npc))
         .slice(0, MAX_TARGETS - 1);
 };
 

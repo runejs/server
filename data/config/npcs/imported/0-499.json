@@ -2881,6 +2881,9 @@
                 "defend": 412,
                 "death": 411
             }
+        },
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) and Lost City 377 have nothing"
         }
     },
     "rs:duck:45": {
@@ -2928,6 +2931,9 @@
                 "defend": 412,
                 "death": 411
             }
+        },
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) and Lost City 377 have nothing"
         }
     },
     "rs:duckling": {
@@ -2977,6 +2983,9 @@
                 "defend": 412,
                 "death": 411
             }
+        },
+        "___nothing": {
+            "drops": "Lost City 377 has nothing, nor any source for the ducks"
         }
     },
     "rs:oomlie_bird": {
@@ -3988,8 +3997,9 @@
                 "death": 538
             }
         },
-        "drop_table": [],
-        "drop_source": "OSRS wiki \"Shadow spider\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 52; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag, Larran's key, Slayer's enchantment"
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) has nothing for the shadow spider it knows, of level 39 (\"will never drop anything\"), nor has Lost City 377 for this one; the OSRS wiki only what came after 2006"
+        }
     },
     "rs:giant_spider": {
         "cache": {
@@ -4038,8 +4048,9 @@
                 "death": 538
             }
         },
-        "drop_table": [],
-        "drop_source": "OSRS wiki \"Giant spider\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag, Larran's key, Slayer's enchantment"
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) and Lost City 377 have nothing, and the OSRS wiki only what came after 2006"
+        }
     },
     "rs:giant_spider:60": {
         "cache": {
@@ -4085,8 +4096,9 @@
                 "death": 538
             }
         },
-        "drop_table": [],
-        "drop_source": "OSRS wiki \"Giant spider\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 27; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag, Larran's key, Slayer's enchantment"
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) and Lost City 377 have nothing, and the OSRS wiki only what came after 2006"
+        }
     },
     "rs:spider": {
         "cache": {
@@ -4131,8 +4143,9 @@
                 "death": 538
             }
         },
-        "drop_table": [],
-        "drop_source": "OSRS wiki \"Spider\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag, Larran's key, Slayer's enchantment"
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) and Lost City 377 have nothing, and the OSRS wiki only what came after 2006"
+        }
     },
     "rs:jungle_spider": {
         "cache": {
@@ -4240,8 +4253,9 @@
                 "death": 538
             }
         },
-        "drop_table": [],
-        "drop_source": "OSRS wiki \"Deadly red spider\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 34; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag, Larran's key, Slayer's enchantment"
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) and Lost City 377 have nothing, and the OSRS wiki only what came after 2006"
+        }
     },
     "rs:ice_spider": {
         "cache": {
@@ -4290,6 +4304,9 @@
                 "defend": 539,
                 "death": 538
             }
+        },
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) and Lost City 377 have nothing, and the OSRS wiki only what came after 2006"
         }
     },
     "rs:leprechaun": {
@@ -5381,8 +5398,14 @@
                 "death": 293
             }
         },
-        "drop_table": [],
-        "drop_source": "OSRS wiki \"Death wing\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 83; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_bat",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): \"Bat bones\", and nothing else"
     },
     "rs:camel": {
         "cache": {
@@ -7298,8 +7321,9 @@
                 "death": 438
             }
         },
-        "drop_table": [],
-        "drop_source": "OSRS wiki \"Ghost\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 19; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag"
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) and Lost City 377 have nothing, and the OSRS wiki only what came after 2006"
+        }
     },
     "rs:ghost:104": {
         "cache": {
@@ -7349,8 +7373,9 @@
             "aggressive": true,
             "aggression_radius": 1
         },
-        "drop_table": [],
-        "drop_source": "OSRS wiki \"Ghost\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 19; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag"
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) and Lost City 377 have nothing, and the OSRS wiki only what came after 2006"
+        }
     },
     "rs:grizzly_bear": {
         "cache": {
@@ -7521,8 +7546,9 @@
                 "death": 538
             }
         },
-        "drop_table": [],
-        "drop_source": "OSRS wiki \"Pit Scorpion\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 28; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Ensouled scorpion head"
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) and Lost City 377 have nothing, and the OSRS wiki only what came after 2006"
+        }
     },
     "rs:fire_giant": {
         "cache": {
@@ -10764,8 +10790,9 @@
                 "death": 538
             }
         },
-        "drop_table": [],
-        "drop_source": "OSRS wiki \"Poison spider\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 64; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag, Larran's key, Slayer's enchantment"
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) and Lost City 377 have nothing, and the OSRS wiki only what came after 2006"
+        }
     },
     "rs:mammoth": {
         "cache": {
@@ -11253,8 +11280,9 @@
                 "death": 538
             }
         },
-        "drop_table": [],
-        "drop_source": "OSRS wiki \"King Scorpion\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 32; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag, Ensouled scorpion head, Larran's key, Slayer's enchantment"
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) and Lost City 377 have nothing, and the OSRS wiki only what came after 2006"
+        }
     },
     "rs:ice_warrior:145": {
         "cache": {
@@ -17066,12 +17094,12 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:ashes",
+                "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Bouncer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 137; the herb, gem and rare drop tables flattened into one main roll at their overall rates; plain ashes, which its Vile ashes replaced on 16 June 2021"
+        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006), 23 September 2006, and the RuneScape wiki, 26 December 2006 and November 2007: bones, and nothing else. OSRS has ashes"
     },
     "rs:khazard_ogre": {
         "cache": {
@@ -17119,8 +17147,9 @@
                 "death": 450
             }
         },
-        "drop_table": [],
-        "drop_source": "OSRS wiki \"Khazard Ogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 63; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Long bone, Curved bone"
+        "___nothing": {
+            "drops": "Lost City 377 has nothing: its death goes on with Fight Arena; the OSRS wiki only what came after 2006"
+        }
     },
     "rs:khazard_scorpion": {
         "cache": {
@@ -17169,6 +17198,9 @@
                 "defend": 539,
                 "death": 538
             }
+        },
+        "___nothing": {
+            "drops": "Lost City 377 has nothing: its death goes on with Fight Arena"
         }
     },
     "rs:lucien": {
@@ -25868,6 +25900,9 @@
                 "defend": 439,
                 "death": 438
             }
+        },
+        "___nothing": {
+            "drops": "Lost City 377 has nothing; tip.it's bestiary, October 2006 (research/captures/tipit_2006) has no page for this one, and nothing for the ghosts of 19 and 29"
         }
     },
     "rs:spirit_of_scorpius": {
@@ -25927,8 +25962,9 @@
                 "death": 538
             }
         },
-        "drop_table": [],
-        "drop_source": "OSRS wiki \"Grave scorpion\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 12; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Ensouled scorpion head"
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) and Lost City 377 have nothing, and the OSRS wiki only what came after 2006"
+        }
     },
     "rs:banker:495": {
         "cache": {

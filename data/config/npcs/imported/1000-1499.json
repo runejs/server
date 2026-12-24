@@ -193,8 +193,9 @@
                 "death": 538
             }
         },
-        "drop_table": [],
-        "drop_source": "OSRS wiki \"Spider\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag, Larran's key, Slayer's enchantment"
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) and Lost City 377 have nothing, and the OSRS wiki only what came after 2006"
+        }
     },
     "rs:giant_bat:1005": {
         "cache": {
@@ -6584,7 +6585,104 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "17/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "10/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "20/128",
+                "amount": 18,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "40/128",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 115,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:black_dart",
+                "frequency": "9/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:black_knife",
+                "frequency": "13/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_claws",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:black_claws",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_full_helm",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_bar",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_bar",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "8/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "2/128",
+                "group": "main"
+            }
+        ],
+        "drop_source": "Items: tip.it's bestiary, 12 October 2006, every one of them; rates: OSRS wiki \"Soldier (Burthorpe)\", December 2026. Only inferred: that the rates of 2006 were OSRS's",
+        "___unverified": "UNVERIFIED (MR-29): the rates are OSRS's of today, the items October 2006's. A list of 2005 to 2007 with rates, or some hundred kills on film, would settle them"
     },
     "rs:soldier:1066": {
         "cache": {
@@ -7656,7 +7754,15 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): \"100%=Bones\", and nothing else"
     },
     "rs:dunstan": {
         "cache": {
@@ -21858,7 +21964,15 @@
             ],
             "aggressive": true,
             "aggression_radius": 1
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "RuneScape wiki \"Thrower Troll\", 12 June 2007 (level 68: always big bones, other drops none), and OSRS wiki \"Thrower troll (Trollheim)\", 28 April 2026. tip.it's list for level 68 (12 October 2006) is that of the level 67 ones at Death Plateau, whom it puts there and our server has with it. Left out: the long and curved bones (OSRS)"
     },
     "rs:thrower_troll:1131": {
         "cache": {
@@ -21931,7 +22045,15 @@
             ],
             "aggressive": true,
             "aggression_radius": 1
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "RuneScape wiki \"Thrower Troll\", 12 June 2007 (level 68: always big bones, other drops none), and OSRS wiki \"Thrower troll (Trollheim)\", 28 April 2026. tip.it's list for level 68 (12 October 2006) is that of the level 67 ones at Death Plateau, whom it puts there and our server has with it. Left out: the long and curved bones (OSRS)"
     },
     "rs:thrower_troll:1132": {
         "cache": {
@@ -22004,7 +22126,15 @@
             ],
             "aggressive": true,
             "aggression_radius": 1
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "RuneScape wiki \"Thrower Troll\", 12 June 2007 (level 68: always big bones, other drops none), and OSRS wiki \"Thrower troll (Trollheim)\", 28 April 2026. tip.it's list for level 68 (12 October 2006) is that of the level 67 ones at Death Plateau, whom it puts there and our server has with it. Left out: the long and curved bones (OSRS)"
     },
     "rs:thrower_troll:1133": {
         "cache": {
@@ -22077,7 +22207,15 @@
             ],
             "aggressive": true,
             "aggression_radius": 1
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "RuneScape wiki \"Thrower Troll\", 12 June 2007 (level 68: always big bones, other drops none), and OSRS wiki \"Thrower troll (Trollheim)\", 28 April 2026. tip.it's list for level 68 (12 October 2006) is that of the level 67 ones at Death Plateau, whom it puts there and our server has with it. Left out: the long and curved bones (OSRS)"
     },
     "rs:thrower_troll:1134": {
         "cache": {
@@ -22150,7 +22288,15 @@
             ],
             "aggressive": true,
             "aggression_radius": 1
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "RuneScape wiki \"Thrower Troll\", 12 June 2007 (level 68: always big bones, other drops none), and OSRS wiki \"Thrower troll (Trollheim)\", 28 April 2026. tip.it's list for level 68 (12 October 2006) is that of the level 67 ones at Death Plateau, whom it puts there and our server has with it. Left out: the long and curved bones (OSRS)"
     },
     "rs:cook": {
         "cache": {
@@ -31182,7 +31328,247 @@
             },
             "options": [null, "Attack", null, null, null],
             "minimap": false
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 50,
+            "attack": 1,
+            "strength": 1,
+            "defence": 1,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 1312,
+            "defend": 1313,
+            "death": 1314
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "hunts_any_level": true,
+            "sounds": {
+                "attack": 717,
+                "defend": 723,
+                "death": 722
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bronze_pickaxe",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_pickaxe",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:seaweed",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:seaweed",
+                "frequency": "4/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:seaweed",
+                "frequency": "2/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:edible_seaweed",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "4/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coal",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "2/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:oyster",
+                "frequency": "12/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:oyster",
+                "frequency": "9/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:empty_oyster",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:empty_oyster",
+                "frequency": "1/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:oyster_pearl",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "29/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "6/128",
+                "amount": 8,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "8/128",
+                "amount": 36,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "2/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:opal_bolt_tips",
+                "frequency": "2/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:spinach_roll",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:casket",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/1024",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/5461.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/8192",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/16384",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/16384",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/16384",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/262144",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/524288",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/699050.67",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Rock Crab\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 13; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Reward casket (elite)"
     },
     "rs:rocks": {
         "cache": {
@@ -31195,6 +31581,46 @@
                 "walk": 1311
             },
             "minimap": false
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 50,
+            "attack": 1,
+            "strength": 1,
+            "defence": 1,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "hunts_any_level": true,
+            "sounds": {
+                "attack": 717,
+                "defend": 723,
+                "death": 722
+            }
+        },
+        "___nothing": {
+            "attackAnimation": "it wakes as its crab to fight, and dies as it (world/fremennik/rock-crabs.plugin.ts)",
+            "blockAnimation": "it wakes as its crab to fight, and dies as it (world/fremennik/rock-crabs.plugin.ts)",
+            "deathAnimation": "it wakes as its crab to fight, and dies as it (world/fremennik/rock-crabs.plugin.ts)",
+            "drops": "it wakes as its crab to fight, and dies as it (world/fremennik/rock-crabs.plugin.ts)"
         }
     },
     "rs:rock_crab:1267": {
@@ -31211,7 +31637,247 @@
             "scale_x": 84,
             "scale_y": 84,
             "minimap": false
-        }
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 50,
+            "attack": 1,
+            "strength": 1,
+            "defence": 1,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 1312,
+            "defend": 1313,
+            "death": 1314
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "hunts_any_level": true,
+            "sounds": {
+                "attack": 717,
+                "defend": 723,
+                "death": 722
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bronze_pickaxe",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_pickaxe",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:seaweed",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:seaweed",
+                "frequency": "4/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:seaweed",
+                "frequency": "2/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:edible_seaweed",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "4/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coal",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "2/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:oyster",
+                "frequency": "12/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:oyster",
+                "frequency": "9/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:empty_oyster",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:empty_oyster",
+                "frequency": "1/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:oyster_pearl",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "29/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "6/128",
+                "amount": 8,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "8/128",
+                "amount": 36,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "2/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:opal_bolt_tips",
+                "frequency": "2/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:spinach_roll",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:casket",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/1024",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/5461.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/8192",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/16384",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/16384",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/16384",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/262144",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/524288",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/699050.67",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Rock Crab\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 13; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Reward casket (elite)"
     },
     "rs:rocks:1268": {
         "cache": {
@@ -31226,6 +31892,46 @@
             "scale_x": 84,
             "scale_y": 84,
             "minimap": false
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 50,
+            "attack": 1,
+            "strength": 1,
+            "defence": 1,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "hunts_any_level": true,
+            "sounds": {
+                "attack": 717,
+                "defend": 723,
+                "death": 722
+            }
+        },
+        "___nothing": {
+            "attackAnimation": "it wakes as its crab to fight, and dies as it (world/fremennik/rock-crabs.plugin.ts)",
+            "blockAnimation": "it wakes as its crab to fight, and dies as it (world/fremennik/rock-crabs.plugin.ts)",
+            "deathAnimation": "it wakes as its crab to fight, and dies as it (world/fremennik/rock-crabs.plugin.ts)",
+            "drops": "it wakes as its crab to fight, and dies as it (world/fremennik/rock-crabs.plugin.ts)"
         }
     },
     "rs:olaf_the_bard": {
@@ -37936,7 +38642,15 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): \"100%=Bones\", and nothing else"
     },
     "rs:skraeling:1368": {
         "cache": {
@@ -37990,7 +38704,15 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): \"100%=Bones\", and nothing else"
     },
     "rs:fishmonger": {
         "cache": {
@@ -38223,7 +38945,15 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): \"100%=Bones\", and nothing else"
     },
     "rs:einar": {
         "cache": {
@@ -38339,7 +39069,15 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): \"100%=Bones\", and nothing else"
     },
     "rs:thorhild": {
         "cache": {
@@ -38455,7 +39193,15 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): \"100%=Bones\", and nothing else"
     },
     "rs:yrsa:1384": {
         "cache": {
@@ -38607,7 +39353,15 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): \"100%=Bones\", and nothing else"
     },
     "rs:valgerd": {
         "cache": {
@@ -38723,7 +39477,15 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): \"100%=Bones\", and nothing else"
     },
     "rs:broddi": {
         "cache": {
@@ -38839,7 +39601,15 @@
                 "defend": 516,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): \"100%=Bones\", and nothing else"
     },
     "rs:ragnvald": {
         "cache": {
@@ -40852,7 +41622,15 @@
                 "defend": 779,
                 "death": 777
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_monkey_skeleton_gorilla",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Skeleton (Ape Atoll)\", level 142, 27 August 2026: its own bones (3187, \"Bones (Ape Atoll)\", from 6 December 2004) and nothing else. tip.it's bestiary (12 October 2006) has 5 to 45 coins besides, with no rate and in no other source: left out. Left out too: the champion scroll"
     },
     "rs:jungle_demon": {
         "cache": {
@@ -40915,8 +41693,9 @@
                 "death": 538
             }
         },
-        "drop_table": [],
-        "drop_source": "OSRS wiki \"Spider\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag, Larran's key, Slayer's enchantment"
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) lists nothing, and the OSRS wiki only what came after 2006"
+        }
     },
     "rs:spider:1474": {
         "cache": {

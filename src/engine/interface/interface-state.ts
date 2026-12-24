@@ -337,6 +337,11 @@ export class InterfaceState {
         return this.widgetOpen('full') || this.widgetOpen('screen');
     }
 
+    /** Whether anything is open, in any of the places an interface can have. */
+    public hasAnyOpen(): boolean {
+        return Object.values(this.widgetSlots).some(widget => widget !== null && widget !== undefined);
+    }
+
     public closeAllSlots(): void {
         this.closedByClient();
         this.player.outgoingPackets.closeActiveWidgets();
@@ -379,18 +384,17 @@ export class InterfaceState {
                 packets.showChatboxWidget(widgetId);
             }
         } else if (slot === 'tabarea') {
+            if (!multi) {
+                // Over the side tabs alone, with no screen beside it
+                packets.showTabWidget(widgetId);
+                return;
+            }
             const screenWidget = this.getWidget('screen');
-
             if (!screenWidget) {
                 logger.error(`Tried to open tab widget ${widgetId} without a screen widget open`);
                 return;
             }
-
-            if (multi) {
-                packets.showScreenAndTabWidgets(screenWidget.widgetId, widgetId);
-            } else {
-                packets.showTabWidget(widgetId);
-            }
+            packets.showScreenAndTabWidgets(screenWidget.widgetId, widgetId);
         }
     }
 

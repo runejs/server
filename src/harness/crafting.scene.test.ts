@@ -352,7 +352,7 @@ describe('crafting', () => {
         expect(made[1] - made[0]).toBe(3);
     });
 
-    it('says the piece and then the reel used up, in lower case', async () => {
+    it('says the piece, with its capitals, and then the reel used up', async () => {
         give('rs:needle', 'rs:thread', 'rs:thread', ...Array.from({ length: 5 }, () => 'rs:leather'));
         const events = await timeline(async () => {
             await useOn('rs:needle', 'rs:leather');
@@ -366,7 +366,7 @@ describe('crafting', () => {
         const lines = events.filter(each => each.what === 'message').map(each => each.detail);
         const used = lines.indexOf('You use up one of your reels of thread.');
         expect(used).toBeGreaterThan(0);
-        expect(lines[used - 1]).toBe('You make a leather body.');
+        expect(lines[used - 1]).toBe('You make a Leather Body.');
     });
 
     it('cuts the first gem a tick after the choice, then one every two ticks', async () => {

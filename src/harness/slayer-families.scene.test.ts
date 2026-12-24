@@ -264,6 +264,7 @@ describe.each([
     let said: string[];
     let after: string[];
     let itemsLeft: number;
+    let onGround: string[];
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 313 });
@@ -286,6 +287,7 @@ describe.each([
             .npcs.filter(n => n.key === key)
             .map(n => n.key);
         itemsLeft = scene.world.findPlayer(scene.username)!.inventory.amount(itemId);
+        onGround = (await player.look(4)).groundItems.map(({ name }) => name ?? '');
     }, 240_000);
 
     afterAll(async () => {
@@ -296,6 +298,10 @@ describe.each([
         expect(itemsLeft).toBe(0);
         expect(said.some(line => (finishes ? /shrivels up and dies|shudders and collapses/ : /isn't weak enough/).test(line))).toBe(true);
         expect(after).toEqual(finishes ? [] : [key]);
+    });
+
+    it(finishes && key === 'rs:desert_lizard' ? 'has it leave its bones' : 'has nothing fall', () => {
+        expect(onGround.includes('Bones')).toBe(finishes && key === 'rs:desert_lizard');
     });
 });
 

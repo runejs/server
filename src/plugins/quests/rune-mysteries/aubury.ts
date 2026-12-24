@@ -1,24 +1,25 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
-import { findShop } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { DialogueTree } from '@engine/world/actor/dialogue';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { shopFor } from '@plugins/items/capes/skillcape-shops';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { teleportToEssenceMine } from '@plugins/skills/runecrafting/essence-mine.plugin';
 import { QUEST_ID, Stage, ownsAnywhere, stageOf } from './stages';
 
 /**
- * Aubury, who runs Varrock's rune shop: 2004scape's aubury.rs2. His shop is 2004scape's `runeshop` (varrock.inv).
+ * Aubury, who runs Varrock's rune shop: 2004scape's aubury.rs2. His shop is 2004scape's `runeshop` (varrock.inv), and has the
+ * Skillcape of Runecrafting for a master (skillcape-shops.ts).
  */
 const PACKAGE = 'rs:research_package';
 const NOTES = 'rs:notes';
 export const RUNE_SHOP = 'rs:auburys_rune_shop';
 
 const openShop = (player: Player): void => {
-    findShop(RUNE_SHOP)?.open(player);
+    shopFor(player, RUNE_SHOP)?.open(player);
 };
 
 const noThanks: DialogueTree = [

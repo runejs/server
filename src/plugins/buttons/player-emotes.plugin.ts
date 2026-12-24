@@ -36,8 +36,8 @@ export const skillCapeEmotes: SkillcapeEmote[] = [
     },
     {
         animationId: 4971,
-        name: 'Constitution',
-        itemIds: cape('constitution'),
+        name: 'Hitpoints',
+        itemIds: cape('hitpoints'),
         graphicId: 833,
     },
     { animationId: 4977, name: 'Agility', itemIds: cape('agility'), graphicId: 830 },

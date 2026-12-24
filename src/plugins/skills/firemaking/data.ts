@@ -55,8 +55,9 @@ export const FIREMAKING_LOGS: Burnable[] = [
         requiredLevel: 75,
         experienceGained: 303.8,
     },
-    // UNVERIFIED (MF-58): the coloured logs' XP and that they always catch are the OSRS wiki's, which logs no change. The fires
-    // are told apart by the 435's own colours. A 2006 page would settle the numbers.
+    // They always catch: Jagex's manual (Firemaking - Extra Features, article 1713, 2 November 2006). The fires are told apart by
+    // the 435's own colours. UNVERIFIED (MF-58): the coloured logs' XP is the OSRS wiki's, which logs no change. A 2006 page
+    // would settle it.
     ...COLOURS.map(({ logs, fire }) => ({
         logItem: findItem(logs)!,
         requiredLevel: 1,

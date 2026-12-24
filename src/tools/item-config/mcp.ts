@@ -14,7 +14,10 @@ import { ItemConfigTool } from './tool';
  * stdout on descriptor 3 (`node mcp.js 3>&1 1>&2`) and falls back to stdout when it is not.
  */
 
-const json = (value: unknown) => ({ content: [{ type: 'text' as const, text: JSON.stringify(value, null, 2) }] });
+/** Takes no promise: one would be sent as {}. */
+const json = <T>(value: T extends Promise<unknown> ? never : T) => ({
+    content: [{ type: 'text' as const, text: JSON.stringify(value, null, 2) }],
+});
 
 export const createItemConfigServer = (tool: ItemConfigTool): McpServer => {
     const server = new McpServer({ name: 'runejs-items', version: '0.1.0' });
@@ -26,7 +29,7 @@ export const createItemConfigServer = (tool: ItemConfigTool): McpServer => {
                 'Find configured items by name or key (substring or regular expression) or by id. Each hit names the key, the id the registry gives it, and its file.',
             inputSchema: { query: z.string(), limit: z.number().int().min(1).max(200).optional() },
         },
-        async ({ query, limit }) => json(tool.search(query, limit)),
+        async ({ query, limit }) => json(await tool.search(query, limit)),
     );
 
     server.registerTool(

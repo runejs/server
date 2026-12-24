@@ -237,6 +237,20 @@ describe("Brimhaven's Agility Arena", () => {
             expect(await cross([2806, 9588, 3], 3566, [2806, 9585], 'Swing-on', [2806, 9582, 3])).toBeCloseTo(20);
         });
 
+        it('lets nobody under level 20 at the hand holds, and others across', async () => {
+            self().skills.setLevel('agility', 19);
+            await put(2759, 9566, 3);
+            const told = jest.spyOn(self(), 'sendMessage');
+            await clickInView(player, time, await object(3583, 2759, 9566), 'Climb-across');
+            await time.advance(4);
+            expect(where()).toBe('2759,9566,3');
+            expect(told.mock.calls.flat().join()).toContain('You need an agility of at least 20');
+            told.mockRestore();
+            self().skills.setLevel('agility', 99);
+            // From end to end as OSRS records it
+            expect(await cross([2759, 9566, 3], 3583, [2759, 9566], 'Climb-across', [2759, 9559, 3])).toBeCloseTo(22);
+        });
+
         it('climbs a rope up from the floor below', async () => {
             expect(await cross([2760, 9558, 0], 3610, [2760, 9557], 'Climb', [2760, 9557, 3])).toBe(0);
         });

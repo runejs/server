@@ -97,27 +97,27 @@ describe.each([
         expect((await player.varp(SPECIAL_ENERGY_VARP)).value).toBe(1000 - expected.energy * 10);
     });
 
-    it(expected.harmless ? 'stuns the goblin without striking it' : 'strikes the goblin', () => {
+    it(expected.harmless ? 'does not strike the goblin' : 'strikes the goblin', () => {
         const struck = seen.some(observation => observation.type === 'npc.hit' && observation.index === goblinIndex);
         expect(struck).toBe(!expected.harmless);
-        if (expected.harmless) {
-            expect(scene.truth().npcs.find(npc => npc.index === goblinIndex)?.frozen).toBe(true);
-        }
     });
 });
 
 /**
- * Shove pushes what it stuns a tile straight back, as the client draws it, and the stun holds it there.
+ * Shove pushes what it stuns a tile straight back, as the client draws it, and the stun holds it there for five ticks, after which it
+ * turns on whoever shoved it.
  */
 describe("Shove's knock-back", () => {
     const DRAGON_SPEAR = 1249;
     const SPEAR_TAB = 87;
-    const STUN_TICKS = 3;
+    const STUN_TICKS = 5;
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
-    let goblinIndex: number;
     let pushedTo: { x: number; y: number } | undefined;
+    let shoved: number;
+    let turned: number | undefined;
+    let position: { x: number; y: number };
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 104 });
@@ -126,13 +126,21 @@ describe("Shove's knock-back", () => {
             skills: { attack: LEVEL, strength: LEVEL, defence: LEVEL, hitpoints: LEVEL },
             equipment: { main_hand: DRAGON_SPEAR },
         });
-        goblinIndex = (await scene.spawnNpc('rs:goblin', GOBLIN_TILE)).worldIndex;
+        const { worldIndex } = await scene.spawnNpc('rs:goblin', GOBLIN_TILE, 'WEST', { respawn: false });
         ({ player, time } = await scene.begin());
         await clickSpecial(player, time, SPEAR_TAB);
         await player.click((await goblin(player)).ref, 'Attack');
-        await time.until({ observation: 'self.animation', where: { id: 1064 }, maxTicks: 8 });
+        shoved = (await time.until({ observation: 'self.animation', where: { id: 1064 }, maxTicks: 8 })).tick;
         await time.advance(1);
-        pushedTo = (await player.look(4)).entities.find(entity => entity.type === 'npc' && entity.index === goblinIndex)?.at;
+        pushedTo = (await player.look(4)).entities.find(entity => entity.type === 'npc' && entity.index === worldIndex)?.at;
+        // The shover leaves it at that
+        scene.world.findPlayer(scene.username)!.interaction.cancel();
+        const shovedGoblin = () => scene.truth().npcs.find(npc => npc.index === worldIndex)!;
+        for (let tick = 0; tick < 2 * STUN_TICKS && turned === undefined; tick++) {
+            await time.advance(1);
+            turned = shovedGoblin().target === scene.username ? scene.world.currentTick : undefined;
+        }
+        position = shovedGoblin().position;
     }, 180_000);
 
     afterAll(async () => {
@@ -141,17 +149,53 @@ describe("Shove's knock-back", () => {
 
     it('pushes the goblin a tile straight away from the spear', () => {
         expect(pushedTo).toMatchObject({ x: GOBLIN_TILE.x + 1, y: GOBLIN_TILE.y });
-        expect(scene.truth().npcs.find(npc => npc.index === goblinIndex)?.position).toMatchObject({
-            x: GOBLIN_TILE.x + 1,
-            y: GOBLIN_TILE.y,
-        });
     });
 
-    it('holds it there while the stun lasts', async () => {
-        await time.advance(STUN_TICKS - 2);
-        const at = (await player.look(4)).entities.find(entity => entity.type === 'npc' && entity.index === goblinIndex)?.at;
-        expect(at).toMatchObject({ x: GOBLIN_TILE.x + 1, y: GOBLIN_TILE.y });
+    it('holds it there for five ticks, and then it turns on the player', () => {
+        expect(turned).toBe(shoved + STUN_TICKS);
+        expect(position).toMatchObject({ x: GOBLIN_TILE.x + 1, y: GOBLIN_TILE.y });
     });
+});
+
+/** A player is pushed and held as a monster is. */
+describe('Shove on a player in the Wilderness', () => {
+    const DRAGON_SPEAR = 1249;
+    const SPEAR_TAB = 87;
+    const STUN_TICKS = 5;
+    const FIRST = { x: 3090, y: 3530 };
+    const SECOND = { x: 3091, y: 3530 };
+    const SKILLS = { attack: LEVEL, strength: LEVEL, defence: LEVEL, hitpoints: LEVEL };
+
+    it('pushes them a tile, and holds them for five ticks', async () => {
+        const scene = await Scene.create({ seed: 105 });
+        try {
+            scene.placePlayer({ at: FIRST, skills: SKILLS, equipment: { main_hand: DRAGON_SPEAR } });
+            scene.placeSecondPlayer({ at: SECOND, skills: SKILLS, settings: { autoRetaliateEnabled: false } });
+            const { player, second, time } = await scene.begin();
+            const at = () => scene.truthOf(scene.secondUsername).player.position;
+            await clickSpecial(player, time, SPEAR_TAB);
+            const other = (await player.look(3)).entities.find(
+                ({ type, name }) => type === 'player' && name?.toLowerCase() === scene.secondUsername,
+            )!;
+            await player.click(other.ref, 'Attack');
+            const { tick: shoved } = await time.until({ observation: 'self.animation', where: { id: 1064 }, maxTicks: 8 });
+            await time.advanceAll(1);
+            const pushedTo = { ...at() };
+            const shown = (await second!.look(1)).self.position;
+            let walked: number | undefined;
+            for (let tick = 0; tick < 2 * STUN_TICKS && walked === undefined; tick++) {
+                await second!.clickTile(SECOND.x + 4, SECOND.y);
+                await time.advanceAll(1);
+                walked = at().x === SECOND.x + 1 ? undefined : scene.world.currentTick;
+            }
+            expect(pushedTo).toMatchObject({ x: SECOND.x + 1, y: SECOND.y });
+            expect(shown).toMatchObject({ x: SECOND.x + 1, y: SECOND.y });
+            expect(walked).toBeGreaterThanOrEqual(shoved + STUN_TICKS);
+            expect(walked).toBeLessThanOrEqual(shoved + STUN_TICKS + 1);
+        } finally {
+            await scene.destroy();
+        }
+    }, 240_000);
 });
 
 describe('Sanctuary, the Excalibur special', () => {

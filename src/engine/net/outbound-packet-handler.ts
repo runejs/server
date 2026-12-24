@@ -17,6 +17,9 @@ import { ByteBuffer, logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
 import { serverConfig } from '@server/game/game-server';
 
+/** How many tiles each way the map is that a client has at a time. */
+const CLIENT_MAP_SIZE = 104;
+
 /** The definition packet's type byte. */
 const DEFINITION_TYPES = { item: 0 } as const;
 
@@ -143,7 +146,9 @@ export class OutboundPacketHandler {
         slope = 16,
         startOffset = 64,
     ) {
-        this.updateReferencePosition(position);
+        if (!this.onClientMap(position.x + offsetX, position.y + offsetY) || !this.nameTile(position)) {
+            return;
+        }
 
         const packet = new Packet(1);
         packet.put(0);
@@ -166,7 +171,9 @@ export class OutboundPacketHandler {
      * `height` lifts it off the ground; `delay` holds it back, in client cycles of 20 ms.
      */
     public sendStationaryGraphic(position: Position, id: number, height: number = 0, delay: number = 0): void {
-        this.updateReferencePosition(position);
+        if (!this.nameTile(position)) {
+            return;
+        }
 
         const packet = new Packet(202);
         // The tile within the reference's chunk-local square, x in the high bits; the reference is the tile itself
@@ -241,6 +248,10 @@ export class OutboundPacketHandler {
         radius: number = 5,
         delay: number = 0,
     ): void {
+        if (!this.nameTile({ x: soundX, y: soundY })) {
+            return;
+        }
+
         const packet = new Packet(9);
         const offset = 0;
         packet.put(offset, 'BYTE');
@@ -252,11 +263,14 @@ export class OutboundPacketHandler {
     }
 
     public updateChunk(chunk: Chunk, chunkUpdates: ChunkUpdateItem[]): void {
-        const { offsetX, offsetY } = this.getChunkOffset(chunk);
+        const at = this.onClientMap((chunk.position.x + 6) * 8, (chunk.position.y + 6) * 8);
+        if (!at) {
+            return;
+        }
 
         const packet = new Packet(63, PacketType.DYNAMIC_LARGE);
-        packet.put(offsetX);
-        packet.put(offsetY);
+        packet.put(at.offsetX);
+        packet.put(at.offsetY);
 
         chunkUpdates.forEach(update => {
             if (update.type === 'ADD') {
@@ -290,17 +304,22 @@ export class OutboundPacketHandler {
     }
 
     public clearChunk(chunk: Chunk): void {
-        const { offsetX, offsetY } = this.getChunkOffset(chunk);
+        const at = this.onClientMap((chunk.position.x + 6) * 8, (chunk.position.y + 6) * 8);
+        if (!at) {
+            return;
+        }
 
         const packet = new Packet(64);
-        packet.put(offsetY, 'BYTE');
-        packet.put(offsetX);
+        packet.put(at.offsetY, 'BYTE');
+        packet.put(at.offsetX);
 
         this.queue(packet);
     }
 
     public setWorldItem(worldItem: WorldItem, position: Position, offset: number = 0): void {
-        this.updateReferencePosition(position);
+        if (!this.nameTile(position)) {
+            return;
+        }
 
         const packet = new Packet(175);
         packet.put(worldItem.itemId, 'SHORT', 'LITTLE_ENDIAN');
@@ -311,7 +330,9 @@ export class OutboundPacketHandler {
     }
 
     public removeWorldItem(worldItem: WorldItem, position: Position, offset: number = 0): void {
-        this.updateReferencePosition(position);
+        if (!this.nameTile(position)) {
+            return;
+        }
 
         const packet = new Packet(74);
         packet.put(offset, 'BYTE');
@@ -321,7 +342,9 @@ export class OutboundPacketHandler {
     }
 
     public setLocationObject(locationObject: LandscapeObject, position: Position, offset: number = 0): void {
-        this.updateReferencePosition(position);
+        if (!this.nameTile(position)) {
+            return;
+        }
 
         const packet = new Packet(241);
         packet.put((locationObject.type << 2) + (locationObject.orientation & 3));
@@ -332,7 +355,9 @@ export class OutboundPacketHandler {
     }
 
     public removeLocationObject(locationObject: LandscapeObject, position: Position, offset: number = 0): void {
-        this.updateReferencePosition(position);
+        if (!this.nameTile(position)) {
+            return;
+        }
 
         const packet = new Packet(143);
         packet.put(offset);
@@ -346,7 +371,9 @@ export class OutboundPacketHandler {
      * found by its tile and its shape; nothing new is spawned.
      */
     public animateLocationObject(locationObject: LandscapeObject, position: Position, animationId: number, offset: number = 0): void {
-        this.updateReferencePosition(position);
+        if (!this.nameTile(position)) {
+            return;
+        }
 
         const packet = new Packet(49);
         packet.put(offset);
@@ -356,15 +383,30 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
-    public updateReferencePosition(position: Position): void {
-        const offsetX = position.x - this.player.lastMapRegionUpdatePosition.chunkX * 8;
-        const offsetY = position.y - this.player.lastMapRegionUpdatePosition.chunkY * 8;
+    /** Where a tile is on the map the client has, or null when that map does not reach it. */
+    private onClientMap(x: number, y: number): { offsetX: number; offsetY: number } | null {
+        const base = this.player.lastMapRegionUpdatePosition;
+        const offsetX = x - base.chunkX * 8;
+        const offsetY = y - base.chunkY * 8;
+        const reached = offsetX >= 0 && offsetY >= 0 && offsetX < CLIENT_MAP_SIZE && offsetY < CLIENT_MAP_SIZE;
+        return reached ? { offsetX, offsetY } : null;
+    }
 
+    /**
+     * Names the tile that the next packet is about. False, with nothing sent, when it is beyond the map the client has: then the
+     * next packet must not be sent either. That happens to a player teleported this tick, who still has the map of before. The
+     * client would leave such a thing out, but not one whose offset does not fit its byte: that goes out as 0, on the map's edge.
+     */
+    private nameTile({ x, y }: { x: number; y: number }): boolean {
+        const at = this.onClientMap(x, y);
+        if (!at) {
+            return false;
+        }
         const packet = new Packet(254);
-        packet.put(offsetY);
-        packet.put(offsetX);
-
+        packet.put(at.offsetY);
+        packet.put(at.offsetX);
         this.queue(packet);
+        return true;
     }
 
     // Text dialogs = 356, 359, 363, 368, 374
@@ -928,15 +970,6 @@ export class OutboundPacketHandler {
         const offsetX = x - (chunk.position.x + 6) * 8;
         const offsetY = y - (chunk.position.y + 6) * 8;
         return offsetX * 16 + offsetY;
-    }
-
-    private getChunkOffset(chunk: Chunk): { offsetX: number; offsetY: number } {
-        let offsetX = (chunk.position.x + 6) * 8;
-        let offsetY = (chunk.position.y + 6) * 8;
-        offsetX -= this.player.lastMapRegionUpdatePosition.chunkX * 8;
-        offsetY -= this.player.lastMapRegionUpdatePosition.chunkY * 8;
-
-        return { offsetX, offsetY };
     }
 
     private strip(packet: Packet): Buffer {

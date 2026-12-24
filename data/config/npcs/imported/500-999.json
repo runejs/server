@@ -5144,8 +5144,9 @@
                 "death": 471
             }
         },
-        "drop_table": [],
-        "drop_source": "OSRS wiki \"Wormbrain\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Map part (Lozar)"
+        "___nothing": {
+            "drops": "the piece of the map alone (tip.it's bestiary, October 2006 (research/captures/tipit_2006)), which comes with Dragon Slayer"
+        }
     },
     "rs:oracle": {
         "cache": {
@@ -5286,8 +5287,9 @@
                 "death": 438
             }
         },
-        "drop_table": [],
-        "drop_source": "OSRS wiki \"Ghost\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 19; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag"
+        "___nothing": {
+            "drops": "of itself nothing, as every ghost (Lost City 377): the key it holds in Melzar's Maze comes with Dragon Slayer"
+        }
     },
     "rs:skeleton:750": {
         "cache": {
@@ -12228,6 +12230,9 @@
                 "defend": 539,
                 "death": 538
             }
+        },
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) and Lost City 377 have nothing"
         }
     },
     "rs:blessed_giant_rat": {
@@ -13388,6 +13393,9 @@
                 "defend": 539,
                 "death": 538
             }
+        },
+        "___nothing": {
+            "drops": "Iban's blood alone (tip.it's bestiary, October 2006 (research/captures/tipit_2006)), which comes with Underground Pass"
         }
     },
     "rs:othainian": {

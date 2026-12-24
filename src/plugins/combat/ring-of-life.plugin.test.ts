@@ -146,6 +146,14 @@ describe('the ring of life', () => {
         expect([wearer.saved(), world.waited]).toEqual([true, 5]);
     });
 
+    it('leaves whoever is killed on the way to their death, the ring on', async () => {
+        const wearer = wearerAt(VARROCK, 9);
+        world.onTick = () => void (combatStateOf(wearer.player).dying = true);
+        await wearer.struck();
+        expect([wearer.saved(), wearer.worn(), wearer.said]).toEqual([false, true, []]);
+        expect(combatStateOf(wearer.player).departure?.away).toBe(false);
+    });
+
     it('leaves the dying, and whoever is on their way out already', async () => {
         const dying = wearerAt(VARROCK, 9);
         combatStateOf(dying.player).dying = true;

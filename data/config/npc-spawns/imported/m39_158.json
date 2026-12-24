@@ -17,7 +17,7 @@
         "npc": "rs:boulder:2453",
         "spawn_x": 2497,
         "spawn_y": 10165,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -59,7 +59,7 @@
         "npc": "rs:boulder:2453",
         "spawn_x": 2500,
         "spawn_y": 10162,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -108,14 +108,14 @@
         "npc": "rs:boulder:2453",
         "spawn_x": 2504,
         "spawn_y": 10161,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:boulder:2453",
         "spawn_x": 2504,
         "spawn_y": 10166,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -157,14 +157,14 @@
         "npc": "rs:boulder:2453",
         "spawn_x": 2508,
         "spawn_y": 10159,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:boulder:2453",
         "spawn_x": 2508,
         "spawn_y": 10164,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -206,7 +206,7 @@
         "npc": "rs:boulder:2453",
         "spawn_x": 2512,
         "spawn_y": 10160,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -227,7 +227,7 @@
         "npc": "rs:boulder:2453",
         "spawn_x": 2513,
         "spawn_y": 10164,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -255,7 +255,7 @@
         "npc": "rs:boulder:2453",
         "spawn_x": 2516,
         "spawn_y": 10161,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -297,7 +297,7 @@
         "npc": "rs:boulder:2453",
         "spawn_x": 2518,
         "spawn_y": 10165,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -332,14 +332,14 @@
         "npc": "rs:boulder:2453",
         "spawn_x": 2521,
         "spawn_y": 10158,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:boulder:2453",
         "spawn_x": 2521,
         "spawn_y": 10163,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -388,7 +388,7 @@
         "npc": "rs:boulder:2453",
         "spawn_x": 2523,
         "spawn_y": 10166,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -423,7 +423,7 @@
         "npc": "rs:boulder:2453",
         "spawn_x": 2526,
         "spawn_y": 10163,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -437,7 +437,7 @@
         "npc": "rs:boulder:2453",
         "spawn_x": 2528,
         "spawn_y": 10161,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -493,14 +493,14 @@
         "npc": "rs:boulder:2453",
         "spawn_x": 2531,
         "spawn_y": 10165,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:boulder:2453",
         "spawn_x": 2532,
         "spawn_y": 10160,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -549,14 +549,14 @@
         "npc": "rs:boulder:2453",
         "spawn_x": 2536,
         "spawn_y": 10162,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:boulder:2453",
         "spawn_x": 2537,
         "spawn_y": 10158,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -570,7 +570,7 @@
         "npc": "rs:boulder:2453",
         "spawn_x": 2538,
         "spawn_y": 10166,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -584,7 +584,7 @@
         "npc": "rs:boulder:2453",
         "spawn_x": 2540,
         "spawn_y": 10162,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -598,7 +598,7 @@
         "npc": "rs:boulder:2453",
         "spawn_x": 2542,
         "spawn_y": 10166,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -619,7 +619,7 @@
         "npc": "rs:boulder:2453",
         "spawn_x": 2544,
         "spawn_y": 10158,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -661,21 +661,21 @@
         "npc": "rs:boulder:2453",
         "spawn_x": 2546,
         "spawn_y": 10150,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:boulder:2453",
         "spawn_x": 2546,
         "spawn_y": 10155,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:boulder:2453",
         "spawn_x": 2546,
         "spawn_y": 10165,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -689,7 +689,7 @@
         "npc": "rs:boulder:2453",
         "spawn_x": 2549,
         "spawn_y": 10153,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

@@ -112,6 +112,10 @@ export const enterDesert = async (player: Player): Promise<void> => {
     try {
         for (;;) {
             await player.tickQueue.requestTicks({ ticks: heatInterval(player) });
+            // A player a script holds is left alone until it lets go of them, as the game's timers have it
+            while (player.lock.has('cutscene')) {
+                await player.tickQueue.requestTicks({ ticks: 1 });
+            }
             if (spells.get(player) !== spell) {
                 return;
             }

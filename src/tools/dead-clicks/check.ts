@@ -7,9 +7,9 @@ import { logger } from '@runejs/common';
 import { filestore, loadServerConfiguration } from '@server/game/game-server';
 import { keepOutOfTheCatalogue } from './answers';
 import { itemOptions, npcOptions, objectOptions } from './dead';
-import { type Dead, KNOWN_DEAD, type KnownDead, extended, notKnown, trimmed, written } from './known';
+import { type Dead, KNOWN_DEAD, type Kind, type KnownDead, extended, notKnown, trimmed, written } from './known';
 import { MADE_BY, itemSources } from './report';
-import { WAITING_ITEMS, type WaitingItems, stillWaiting, withoutReason } from './waiting';
+import { type DeadOption, WAITING_ITEMS, WAITING_NPCS, type Waiting, isTalk, stillWaiting, withoutReason } from './waiting';
 
 /**
  * `npm run clicks:check [-- --trim | --add]`, after `npm run build`: whether every option on the map's objects, the spawned
@@ -21,7 +21,8 @@ import { WAITING_ITEMS, type WaitingItems, stillWaiting, withoutReason } from '.
  * file only when something goes.
  *
  * An option on an item players can come by (a shop, a drop, the ground, a plugin that names it, a skill that makes it) must work or have its reason in
- * waiting-items.json as well, which --trim shortens and nothing adds to: the reason is for a person to write.
+ * waiting-items.json as well, and so must every option but Talk-to of an NPC that stands in the world, in waiting-npcs.json.
+ * --trim shortens those two and nothing adds to them: the reason is for a person to write.
  *
  * --add puts the new ones in, for an NPC or item whose content comes later: say so in the merge. Then it exits 0.
  */
@@ -79,6 +80,20 @@ const deadOnes = (known: KnownDead): Dead[] => {
 
 let spawned: string[] = [];
 
+/** The reasons in one of the lists, without what works by now when trimming. */
+const reasonsOf = (file: string, dead: DeadOption[]): Waiting => {
+    const waiting: Waiting = JSON.parse(readFileSync(file, 'utf8'));
+    if (!process.argv.includes('--trim')) {
+        return waiting;
+    }
+    const now = new Set(dead.map(({ key, option }) => `${key} ${option}`));
+    const left = stillWaiting(waiting, entry => now.has(entry));
+    if (JSON.stringify(left) !== JSON.stringify(waiting)) {
+        writeFileSync(file, `${JSON.stringify(left, null, 4)}\n`);
+    }
+    return left;
+};
+
 const main = async (): Promise<number> => {
     const known: KnownDead = JSON.parse(readFileSync(KNOWN_DEAD, 'utf8'));
     logger.pinoLogger.level = 'silent';
@@ -118,15 +133,12 @@ const main = async (): Promise<number> => {
         console.log(`Dead clicks: ${gone - left} answered since the list was written, ${left} left.`);
     }
     const added = notKnown(dead, known);
-    const waiting: WaitingItems = JSON.parse(readFileSync(WAITING_ITEMS, 'utf8'));
-    const deadItems = dead.filter(({ kind }) => kind === 'items').map(({ id, option }) => ({ key: String(id), option }));
-    if (process.argv.includes('--trim')) {
-        const now = new Set(deadItems.map(({ key, option }) => `${key} ${option}`));
-        const left = stillWaiting(waiting, entry => now.has(entry));
-        if (JSON.stringify(left) !== JSON.stringify(waiting)) {
-            writeFileSync(WAITING_ITEMS, `${JSON.stringify(left, null, 4)}\n`);
-        }
-    }
+    const deadOf = (kind: Kind): DeadOption[] =>
+        dead.filter(each => each.kind === kind).map(({ id, option }) => ({ key: String(id), option }));
+    const deadItems = deadOf('items');
+    const deadNpcs = deadOf('npcs');
+    const waitingItems = reasonsOf(WAITING_ITEMS, deadItems);
+    const waitingNpcs = reasonsOf(WAITING_NPCS, deadNpcs);
     const sources = itemSources({
         shop: files(join('data', 'config', 'shops'), '.json'),
         drop: files(join('data', 'config', 'npcs'), '.json'),
@@ -134,21 +146,29 @@ const main = async (): Promise<number> => {
         content: files(join('src', 'plugins'), '.ts'),
         made: MADE_BY.map(skill => join('data', 'config', `${skill}.json`)),
     });
-    const unexplained = withoutReason(
+    const standing = new Set(spawned);
+    const itemsLeft = withoutReason(
         deadItems.filter(({ key }) => sources(key).length),
-        waiting,
+        waitingItems,
     );
+    const npcsLeft = withoutReason(
+        deadNpcs.filter(({ key, option }) => standing.has(key) && !isTalk(option)),
+        waitingNpcs,
+    );
+    const unexplained = [...itemsLeft, ...npcsLeft];
     if (process.argv.includes('--add')) {
         list = extended(list, dead);
     }
     if (written(list) !== written(known)) {
         writeFileSync(KNOWN_DEAD, written(list));
     }
-    if (unexplained.length) {
-        console.log(
-            `Items players can come by, with an option that does nothing and no reason in ${WAITING_ITEMS}:\n${unexplained.map(line => `  ${line}`).join('\n')}`,
-        );
-    }
+    const tell = (what: string, left: string[]): void => {
+        if (left.length) {
+            console.log(`${what}:\n${left.map(line => `  ${line}`).join('\n')}`);
+        }
+    };
+    tell(`Items players can come by, with an option that does nothing and no reason in ${WAITING_ITEMS}`, itemsLeft);
+    tell(`NPCs in the world, with an option that does nothing and no reason in ${WAITING_NPCS}`, npcsLeft);
     if (!added.length) {
         console.log('Dead clicks: no new ones.');
         return unexplained.length ? 1 : 0;

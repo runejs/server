@@ -1,5 +1,5 @@
 {
-    "___source": "The five masters of 2006 and their tasks. Which monsters each gives: tip.it's Slayer guide as last updated on 31 October 2006, and Jagex's knowledge base page 'Slayer - Masters' (12 October 2007, less what came out after our cache); a task both leave out is not given. What a master asks (combat 20, 40, 70, 100; Duradel Slayer 50): tip.it and the RuneScape wiki of 11 November 2006. UNVERIFIED (SL-1): the weights, each task's own combat level and its quest are the OSRS wiki's of late 2023, a draw Jagex made in September 2015; the 2006 draw ran down a list whose order and odds no source gives. The weights of tasks OSRS no longer has are set as low as that master's other low tasks. UNVERIFIED (SL-2): the amounts are the OSRS wiki's of late 2023, but Duradel's 150 to 199, which the 2006 wiki gives for all of his, and Chaeldar's iron dragons, wall beasts and zygomites, her page's on the RuneScape wiki of 31 December 2006, which bears her other amounts out; tip.it and that wiki speak of 200 iron and 216 steel dragons. UNVERIFIED (SL-3): icefiends are Mazchna's by the knowledge base alone; his cockatrices and hill giants are tip.it's and OSRS's, and not the knowledge base's, and tip.it's list for him is weak, with tasks that are Vannaka's. A Jagex page or a guide of late 2006 with the amounts would settle all three. A task's npcs are the NPCs it counts: Lost City 377's groups and the OSRS wiki's lists where both have them; the blue baby dragons are 52, 4665 and 4666 by their colours in the cache. The Slayer level a monster needs is data/config/slayer.json's.",
+    "___source": "The five masters of 2006 and their tasks. Which monsters each gives: tip.it's Slayer guide as last updated on 31 October 2006, and Jagex's knowledge base page 'Slayer - Masters' (12 October 2007, less what came out after our cache); a task both leave out is not given. What a master asks (combat 20, 40, 70, 100; Duradel Slayer 50): tip.it and the RuneScape wiki of 11 November 2006. UNVERIFIED (SL-1): the weights, each task's own combat level and its quest are the OSRS wiki's of late 2023, a draw Jagex made in September 2015; the 2006 draw ran down a list whose order and odds no source gives. The weights of tasks OSRS no longer has are set as low as that master's other low tasks. UNVERIFIED (SL-2): the amounts are the OSRS wiki's of late 2023, but Duradel's 150 to 199, which the 2006 wiki gives for all of his, and Chaeldar's iron dragons, wall beasts and zygomites, her page's on the RuneScape wiki of 31 December 2006, which bears her other amounts out; tip.it and that wiki speak of 200 iron and 216 steel dragons. Icefiends are Mazchna's, and cockatrices and hill giants not, by Jagex's own page of the masters' tasks (knowledge base article 2382, 12 July 2006, and the same in October 2007), where tip.it and OSRS say otherwise. A Jagex page or a guide of late 2006 with the amounts would settle SL-1 and SL-2. A task's npcs are the NPCs it counts: Lost City 377's groups and the OSRS wiki's lists where both have them; the blue baby dragons are 52, 4665 and 4666 by their colours in the cache. The Slayer level a monster needs is data/config/slayer.json's.",
     "___tips": "A task's tip, the same from every master and from the gem: Lost City 377's, which the OSRS wiki's list (Transcript:Slayer task tips) has too but where Jagex reworded it later; that list's for the ten tasks Lost City lacks or words alone. UNVERIFIED (SL-6): that these were the words of 2006, above all the shades' and the ankou's. A video of a master giving the tip would settle one.",
     "masters": {
         "turael": {
@@ -253,14 +253,6 @@
                     "weight": 8
                 },
                 {
-                    "task": "cockatrice",
-                    "amount": [
-                        40,
-                        70
-                    ],
-                    "weight": 8
-                },
-                {
                     "task": "crawling_hands",
                     "amount": [
                         40,
@@ -305,14 +297,6 @@
                     "amount": [
                         10,
                         20
-                    ],
-                    "weight": 7
-                },
-                {
-                    "task": "hill_giants",
-                    "amount": [
-                        40,
-                        70
                     ],
                     "weight": 7
                 },

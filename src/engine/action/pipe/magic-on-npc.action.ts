@@ -45,10 +45,12 @@ export interface MagicOnNPCAction {
  * @param buttonId
  */
 const magicOnNpcActionPipe = (npc: Npc, player: Player, widgetId: number, buttonId: number): RunnableHooks<MagicOnNPCAction> => {
-    //console.info(`pew pew you use magic on ${npc.name}!`);
-
-    // Find all object action plugins that reference this location object
-    const matchingHooks = getActionHooks<MagicOnNPCActionHook>('magic_on_npc');
+    const matchingHooks = getActionHooks<MagicOnNPCActionHook>('magic_on_npc').filter(
+        hook =>
+            (!hook.widgetIds || hook.widgetIds.includes(widgetId)) &&
+            (hook.buttonIds === undefined ||
+                (Array.isArray(hook.buttonIds) ? hook.buttonIds.includes(buttonId) : hook.buttonIds === buttonId)),
+    );
 
     return {
         hooks: matchingHooks,

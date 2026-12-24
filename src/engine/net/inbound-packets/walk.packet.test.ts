@@ -20,7 +20,8 @@ const createWalker = () => {
         interrupted$,
         active: true,
         interaction: { hold: jest.fn() },
-        walkingQueue: { clear: jest.fn(), add, valid: false },
+        walkingQueue: { clear: jest.fn(), add, valid: false, runsThisWalk: false },
+        _runEnergy: 10000,
         interrupt: jest.fn(),
         sendMessage,
         walkTrigger,
@@ -34,9 +35,9 @@ const createWalker = () => {
             inTurn();
         });
     /** Clicks between ticks, and says whether the walk was taken. */
-    const click = (opcode = GROUND): boolean => {
+    const click = (opcode = GROUND, ctrl = false): boolean => {
         add.mockClear();
-        const buffer = { get: () => 0 };
+        const buffer = { get: (type: string) => (type === 'byte' && ctrl ? 1 : 0) };
         const packet = { packetId: opcode, packetSize: opcode === MINIMAP ? 19 : 5, buffer } as unknown as PacketData;
         walkPackets.find(each => each.opcode === opcode)!.handler(player, packet);
         return add.mock.calls.length > 0;
@@ -101,5 +102,41 @@ describe('a walk asked for while held', () => {
         expect(walker.sendMessage.mock.calls).toEqual([[LINE]]);
         expect(walker.click(WITH_A_CLICK_ON_A_THING)).toBe(false);
         expect(walker.sendMessage).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe('Ctrl held with a click (Jagex, 2 November 2006; Lost City 377, MoveClickHandler)', () => {
+    let walker: ReturnType<typeof createWalker>;
+    const runs = () => walker.player.walkingQueue.runsThisWalk;
+
+    beforeEach(() => {
+        turnClock.inProgress = false;
+        walker = createWalker();
+    });
+
+    it.each([
+        ['the ground', GROUND],
+        ['the minimap', MINIMAP],
+        ['a thing or a person', WITH_A_CLICK_ON_A_THING],
+    ])('runs that walk, on %s, and the next click without it does not', (_, opcode) => {
+        expect(walker.click(opcode, true)).toBe(true);
+        expect(runs()).toBe(true);
+        walker.click(opcode);
+        expect(runs()).toBe(false);
+    });
+
+    it.each([
+        [100, true],
+        [99, false],
+    ])('takes one percent of the energy: with %i hundredths, %s', (energy, does) => {
+        Object.assign(walker.player, { _runEnergy: energy });
+        walker.click(GROUND, true);
+        expect(runs()).toBe(does);
+    });
+
+    it('is lost with a click refused by a hold', async () => {
+        await walker.tick(() => walker.player.freeze(3, LINE));
+        expect(walker.click(GROUND, true)).toBe(false);
+        expect(runs()).toBe(false);
     });
 });

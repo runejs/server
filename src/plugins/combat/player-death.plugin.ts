@@ -1,6 +1,7 @@
 import type { playerDeathActionHandler } from '@engine/action/pipe/player-death.action';
 import { jingleEvents } from '@engine/config/config-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
+import { FULL_RUN_ENERGY } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
 import { isPlayer } from '@engine/world/actor/util';
 import { revive } from './core/death';
@@ -10,7 +11,7 @@ import { clearSkull, isSkulled } from './core/skull';
 
 /**
  * The respawn: the player comes back where the death's rules say (Lumbridge unless content changed it) with every
- * stat at its level and full hitpoints, keeping the three priciest units of what they had (four under Protect Item,
+ * stat at its level, full hitpoints and run energy, keeping the three priciest units of what they had (four under Protect Item,
  * none under a skull); the rest lies where they died, with bones, and a player who killed them sees it first. The
  * rules may keep everything (`dropItems: false`) or take the lost items for content (`onLost`).
  */
@@ -23,7 +24,12 @@ const respawn: playerDeathActionHandler = ({ player, killer, rules }) => {
     const winner = killer && isPlayer(killer) ? killer : undefined;
     winner?.sendMessage(defeatMessage(player));
     if (rules.dropItems) {
-        dropOnDeath(player, player.position.copy(), { skulled: isSkulled(player), owner: winner, onLost: rules.onLost, instance: rules.dropIn });
+        dropOnDeath(player, player.position.copy(), {
+            skulled: isSkulled(player),
+            owner: winner,
+            onLost: rules.onLost,
+            instance: rules.dropIn,
+        });
     }
     clearSkull(player);
 
@@ -38,6 +44,9 @@ const respawn: playerDeathActionHandler = ({ player, killer, rules }) => {
         }
     });
 
+    // UNVERIFIED (CB-44): the run energy, which is Lost City 377's (player/scripts/death.rs2, healenergy(10000)). A recording with that
+    // packet read round a death would settle it.
+    player.setRunEnergy(FULL_RUN_ENERGY);
     revive(player);
     player.teleport(rules.respawnAt);
     // The death animation has no end of its own: the client keeps the pose until told otherwise
@@ -46,7 +55,8 @@ const respawn: playerDeathActionHandler = ({ player, killer, rules }) => {
 
 const plugin: ContentPlugin = {
     pluginId: 'rs:player_death',
-    hooks: [{ type: 'player_death', handler: respawn }],
+    // Before the prayers go off in the same step: Protect Item has its say while it is still lit
+    hooks: [{ type: 'player_death', priority: 10, handler: respawn }],
 };
 
 export default plugin;

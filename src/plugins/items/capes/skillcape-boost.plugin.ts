@@ -25,9 +25,7 @@ const skillOf = new Map<number, SkillName>(
     Object.entries(SKILL_CAPES).flatMap(([name, { untrimmed, trimmed }]) =>
         name === 'questpoint'
             ? []
-            : [untrimmed, trimmed].flatMap(key =>
-                  key ? [[gameId(key), (name === 'constitution' ? 'hitpoints' : name) as SkillName] as [number, SkillName]] : [],
-              ),
+            : [untrimmed, trimmed].flatMap(key => (key ? [[gameId(key), name as SkillName] as [number, SkillName]] : [])),
     ),
 );
 

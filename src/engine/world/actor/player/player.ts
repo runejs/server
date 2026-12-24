@@ -88,6 +88,8 @@ import { PlayerSyncTask } from './sync/player-sync-task';
  * Run energy is kept in hundredths of a percent, as the game keeps it.
  */
 export const FULL_RUN_ENERGY = 10000;
+/** One percent: with less, nobody starts to run. */
+export const LEAST_RUN_ENERGY = 100;
 const RUN_ENERGY_COST = 67;
 const RUN_ENERGY_RECOVERY = 8;
 const RUN_WEIGHT_CAP_KG = 64;
@@ -171,9 +173,27 @@ export enum SidebarTab {
 export { Rights };
 
 /**
- * How long a player whose connection dropped in an encounter stays in the world, in ticks: a minute.
+ * How long a player whose connection is gone stays in the world at most while something keeps them there, in ticks: a minute, as
+ * Lost City 377's engine has it (World.ts, TIMEOUT_NO_RESPONSE).
  */
 export const LINK_DEAD_TICKS = 100;
+
+/** What keeps a player in the world whose connection is gone, besides an encounter. */
+export interface LostPlayerHold {
+    /** Kept while it says so, for LINK_DEAD_TICKS at most. */
+    keeps: (player: Player) => boolean;
+    /** Kept while it says so, however long: what has begun with them is finished first. */
+    finishes?: (player: Player) => boolean;
+    /** Notes, as a new login of theirs takes the place of the one who was kept, what it is to give to that one. */
+    carries?: (player: Player) => (next: Player) => void;
+}
+
+const lostPlayerHolds = new Map<string, LostPlayerHold>();
+
+/** Sets the hold kept under this name, replacing any earlier one of that name (a plugin loaded again). */
+export const holdLostPlayers = (name: string, hold: LostPlayerHold): void => {
+    lostPlayerHolds.set(name, hold);
+};
 
 /**
  * A player character within the game world.
@@ -212,6 +232,8 @@ export class Player extends Actor {
     public quests: PlayerQuest[] = [];
     /** The stance a script has put on (a log balance's walk), sent over the weapon's; null when none. */
     public stanceOverride: number[] | null = null;
+    /** The item a script shows in the player's right hand, their weapon and shield hidden, by game id; null when none. */
+    public shownInHand: number | null = null;
     public musicTracks: Array<number> = [...SONGS_FROM_THE_START];
     public achievements: string[] = [];
     /** Their friends, ignores and private chat, which the world's `social` looks after. */
@@ -411,15 +433,15 @@ export class Player extends Actor {
     }
 
     /**
-     * Whether the player's connection is gone but their character is still in the world, held there by an encounter.
+     * Whether the player's connection is gone but their character is still in the world, held there by an encounter or a fight.
      */
     public get linkDead(): boolean {
         return this._linkDead;
     }
 
     /**
-     * The client's connection has gone. A player an encounter holds stays in the world, as the game kept a player in
-     * combat: the fight plays out without them (they can die in it), and they are logged out once it lets go of
+     * The client's connection has gone. A player whom an encounter or other content holds (`holdLostPlayers`: a fight, a
+     * death) stays in the world: it plays out without them (they can die in it), and they are logged out once it lets go of
      * them or after LINK_DEAD_TICKS, whichever comes first. A reconnection meanwhile picks the same character up
      * (`reattach`). Anyone else is logged out at once.
      */
@@ -427,14 +449,22 @@ export class Player extends Actor {
         if (!this.active || this._linkDead) {
             return;
         }
-        if (!this.lock.has('encounter')) {
+        const holds = [...lostPlayerHolds.values()];
+        const finishes = (): boolean => holds.some(hold => hold.finishes?.(this));
+        const kept = (): boolean => this.lock.has('encounter') || holds.some(hold => hold.keeps(this));
+        if (!kept() && !finishes()) {
             this.logout();
             return;
         }
         this._linkDead = true;
-        logger.info(`${this.username} lost their connection in an encounter; held in the world.`);
+        logger.info(`${this.username} lost their connection in a fight or the like; held in the world.`);
+        // Nobody is there to answer what is on their screen: a trade ends for the other at once, a shop is left. An encounter's own
+        // words stay up, for whoever reconnects to it
+        if (!this.lock.has('encounter')) {
+            this.interfaceState.closeAllSlots();
+        }
         const holdOut = async (): Promise<void> => {
-            for (let tick = 0; tick < LINK_DEAD_TICKS && this._linkDead && this.lock.has('encounter'); tick++) {
+            for (let tick = 0; this._linkDead && (finishes() || (tick < LINK_DEAD_TICKS && kept())); tick++) {
                 await activeWorld.ticks(1);
             }
             if (this._linkDead) {
@@ -443,6 +473,29 @@ export class Player extends Actor {
             }
         };
         void holdOut();
+    }
+
+    /**
+     * The player has logged in anew, from a client that knows nothing, while their character was kept in the world: it is saved
+     * and leaves now, so that they get themselves back as they stood, and what goes on with them goes on with the one who comes
+     * in (`carries`), which is told what by the function this resolves to. What has begun with them, as a death, is finished
+     * first. Null when they may not come in yet: an encounter cannot be entered halfway, only reconnected to.
+     */
+    public async makeWay(): Promise<((next: Player) => void) | null> {
+        const holds = [...lostPlayerHolds.values()];
+        while (this._linkDead && holds.some(hold => hold.finishes?.(this))) {
+            await activeWorld.ticks(1);
+        }
+        if (!this.active) {
+            return () => undefined;
+        }
+        if (!this._linkDead || this.lock.has('encounter')) {
+            return null;
+        }
+        const carried = holds.map(hold => hold.carries?.(this));
+        this._linkDead = false;
+        this.logout();
+        return next => carried.forEach(give => give?.(next));
     }
 
     /**
@@ -455,6 +508,10 @@ export class Player extends Actor {
         this._outCipher = outCipher;
         this._outgoingPackets.attach(socket);
         this._linkDead = false;
+        // Their client still shows what was closed while it was away
+        if (!this.interfaceState.hasAnyOpen()) {
+            this._outgoingPackets.closeActiveWidgets();
+        }
         logger.info(`${this.username} reconnected.`);
     }
 
@@ -633,6 +690,10 @@ export class Player extends Actor {
     }
 
     private updateRunEnergy(): void {
+        // A player a script holds neither spends nor recovers (Lost City 377, Player.updateEnergy)
+        if (this.lock.has('cutscene')) {
+            return;
+        }
         const ran = this.runDirection !== -1;
         if (ran && this.unlimitedRun) {
             return;
@@ -653,6 +714,9 @@ export class Player extends Actor {
         this._runEnergy = Math.max(0, Math.min(FULL_RUN_ENERGY, Math.floor(energy)));
         if (Math.floor(before / 100) !== Math.floor(this._runEnergy / 100)) {
             this.outgoingPackets.updateRunEnergy(Math.floor(this._runEnergy / 100));
+        }
+        if (this._runEnergy < LEAST_RUN_ENERGY) {
+            this.walkingQueue.runsThisWalk = false;
         }
         if (this._runEnergy === 0 && this.settings.runEnabled) {
             this.settings.runEnabled = false;
@@ -959,7 +1023,7 @@ export class Player extends Actor {
             return;
         }
         this.showNowPlaying(songName);
-        this.outgoingPackets.playSong(songId);
+        this.music.play(songId);
     }
 
     /**
@@ -1131,6 +1195,12 @@ export class Player extends Actor {
         this.updateFlags.appearanceUpdateRequired = true;
     }
 
+    /** Shows an item in the player's right hand, their weapon and shield hidden, or with null what they wield again. */
+    public showInHand(itemId: number | null): void {
+        this.shownInHand = itemId;
+        this.updateFlags.appearanceUpdateRequired = true;
+    }
+
     /** Gives the player an option on other players that is not there from login, or takes it away. */
     public showPlayerOption(option: string, shown: boolean): void {
         const playerOption = playerOptions.find(({ option: name }) => name === option);
@@ -1203,7 +1273,7 @@ export class Player extends Actor {
      */
     public updateCarryWeight(force: boolean = false): void {
         const oldWeight = this._carryWeight;
-        this._carryWeight = Math.round(this.inventory.weight() + this.equipment.weight());
+        this._carryWeight = Math.round(this.inventory.weight() + this.equipment.weight(true));
 
         if (oldWeight !== this._carryWeight || force) {
             this.outgoingPackets.updateCarryWeight(this._carryWeight);
@@ -1252,14 +1322,18 @@ export class Player extends Actor {
         }
 
         const config = settingsMappings[buttonId];
-        if (config.setting === 'runEnabled' && config.value && this._runEnergy < 100) {
+        if (config.setting === 'runEnabled' && config.value && this._runEnergy < LEAST_RUN_ENERGY) {
             // Out of breath: the client lit the button, so it has to be put out again. On film: video kovUX7iTHIw, 30 August
             // 2007, at 2:34, and the line alone in 91eqk3Lu_Qw, 20 August 2006, at 0:00; OSRS has the same words
             this.outgoingPackets.updateClientConfig(widgetScripts.runMode, 0);
             this.sendMessage(`You don't have enough energy left to run!`);
             return;
         }
+        const before = this.settings[config.setting];
         this.settings[config.setting] = config.value;
+        if (config.setting === 'musicVolume') {
+            this.music.volumeChanged(before);
+        }
     }
 
     /**

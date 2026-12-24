@@ -100,6 +100,7 @@ const SECOND_USERNAME = 'harness2';
  * deliberately generous: a cold client needs a few hundred steps just to check its cache against the update server.
  */
 const STARTUP_STEP_BUDGET = 3000;
+const STARTUP_STEPS_AT_ONCE = 50;
 const LOGIN_STEP_BUDGET = 600;
 const SETTLE_TICKS = 1;
 const LOGIN_SCREEN = 10;
@@ -381,6 +382,33 @@ export class Scene {
         time.forget(this.secondClient);
     }
 
+    /**
+     * The second player opens a new client in place of the one that was lost, and logs in with it: a new login, not the
+     * reconnection of a client that still knows them. The world goes on meanwhile, a tick to every client step.
+     */
+    public async openSecondClient(time: Lockstep): Promise<PlayerChannel> {
+        const cacheDir = ensureClientCache(this.harness.builtCacheDir, resolve('.harness', 'client-cache'));
+        const client = await this.launchClient('client-2', SECOND_USERNAME, cacheDir);
+        this.secondClient = client;
+        // A character still in the world after its client went has a dead connection, whose bytes nobody will read
+        const socket = () => {
+            const theirs = this.serverPlayer(SECOND_USERNAME)?.socket;
+            return theirs && !theirs.destroyed ? theirs : null;
+        };
+        time.follow({ client, socket });
+        const index = this.client ? 1 : 0;
+        await this.reachLoginScreen(time, index);
+        await client.call('login');
+        for (let step = 0; step < LOGIN_STEP_BUDGET; step++) {
+            await time.advance(1);
+            if ((await client.call<ClientStatus>('status')).inGame) {
+                await time.advance(SETTLE_TICKS);
+                return new PlayerChannel(client);
+            }
+        }
+        throw new Error('The second player did not get into the game again.');
+    }
+
     private clientAt(index: number): ClientProcess {
         const client = index === 0 ? this.client : this.secondClient;
         if (!client) {
@@ -389,9 +417,16 @@ export class Scene {
         return client;
     }
 
+    /**
+     * A client that finds no server at its first try waits some 200 ms of real time before the next: the steps are not spent
+     * faster than that lets them be, or a quick machine is through its budget before the client has tried again.
+     */
     private async reachLoginScreen(time: Lockstep, index: number): Promise<void> {
         let status: ClientStatus | null = null;
         for (let i = 0; i < STARTUP_STEP_BUDGET; i++) {
+            if (i >= STARTUP_STEPS_AT_ONCE) {
+                await new Promise(resolve => setTimeout(resolve, 1));
+            }
             status = await time.clientStep(index);
             if (status.gameStatus === LOGIN_SCREEN) {
                 return;

@@ -1,9 +1,11 @@
+import { readFileSync, readdirSync } from 'fs';
+import { join } from 'path';
 import { gameId } from '@engine/config/item-keys';
 import { seedRandom, unseedRandom } from '@engine/util/rng';
 import * as fishing from '../../../../data/config/fishing.json';
 import { landed } from './big-fish';
 
-const { fish, methods, spots, fixedSpots, burnsInLava, tools } = fishing;
+const { fish, methods, moves, spots, fixedSpots, burnsInLava, tools } = fishing;
 
 describe('the big fish', () => {
     afterEach(unseedRandom);
@@ -49,8 +51,44 @@ describe('the fishing data', () => {
 
     it("has nothing for a fly rod at the salt water's net and bait (Lost City's saltfish.rs2)", () => {
         const salt = spots.filter(({ kind }) => kind === 'salt');
-        expect(salt).toHaveLength(9);
+        expect(salt).toHaveLength(10);
         expect(salt.every(({ items }) => (items as Record<string, unknown>)['rs:fly_fishing_rod'] === null)).toBe(true);
+    });
+
+    it('has no spot that walks: each stands still, and comes up elsewhere', () => {
+        const folder = join('data', 'config', 'npc-spawns');
+        const spawns = readdirSync(folder, { recursive: true, encoding: 'utf-8' })
+            .filter(file => file.endsWith('.json'))
+            .flatMap(
+                file =>
+                    JSON.parse(readFileSync(join(folder, file), 'utf8')) as {
+                        npc: string;
+                        spawn_x: number;
+                        spawn_y: number;
+                        movement_radius?: number;
+                    }[],
+            );
+        const water = spawns.filter(({ npc }) => /^rs:fishing_spot(:|$)/.test(npc));
+        expect(water.length).toBeGreaterThan(150);
+        expect(water.filter(({ movement_radius }) => movement_radius).map(({ npc }) => npc)).toEqual([]);
+
+        // It comes up in its own water: every spawn is within five tiles of one of its list
+        const lists = moves as Record<string, number[][]>;
+        const stray = water.filter(({ npc, spawn_x, spawn_y }) => {
+            const list = lists[spots.find(spot => spot.npc === npc)?.moves ?? ''];
+            return list && !list.some(([x, y]) => Math.max(Math.abs(x - spawn_x), Math.abs(y - spawn_y)) <= 5);
+        });
+        expect(stray).toEqual([]);
+    });
+
+    it("has a water for every spot to move about, but for the karambwans' own, which stay", () => {
+        // 1175 is a karambwanji spot nothing spawns, in no recording either
+        expect(spots.filter(spot => !(spot.moves in moves)).map(({ npc }) => npc.split(':').pop())).toEqual([
+            '1175',
+            '1176',
+            '1177',
+            '1178',
+        ]);
     });
 
     it('burns every tool over lava but the oily rod', () => {

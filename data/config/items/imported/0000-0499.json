@@ -844,7 +844,7 @@
                 "ranged": 0
             },
             "defensive_bonuses": {
-                "stab": 9,
+                "stab": 0,
                 "slash": 11,
                 "crush": 10,
                 "magic": 0,

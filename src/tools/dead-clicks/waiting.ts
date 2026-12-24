@@ -7,29 +7,36 @@ import { join } from 'path';
  */
 export const WAITING_ITEMS = join('src', 'tools', 'dead-clicks', 'waiting-items.json');
 
-export type WaitingItems = Record<string, string[]>;
+/** The same for the NPCs that stand in the world (waiting-npcs.json), `rs:zealot pickpocket`: all their options but Talk-to. */
+export const WAITING_NPCS = join('src', 'tools', 'dead-clicks', 'waiting-npcs.json');
 
-export interface HeldDead {
+/** Talk-to, as the cache spells it for one NPC or another: who has nothing to say yet is a list of its own (npc-talk-coverage.md). */
+const TALKING = ['talk-to', 'talk to', 'talk'];
+export const isTalk = (option: string): boolean => TALKING.includes(option);
+
+export type Waiting = Record<string, string[]>;
+
+export interface DeadOption {
     key: string;
     option: string;
 }
 
-const entryOf = ({ key, option }: HeldDead): string => `${key} ${option}`;
+const entryOf = ({ key, option }: DeadOption): string => `${key} ${option}`;
 
-/** The dead options, among those players can come by, that no reason covers. */
-export const withoutReason = (held: HeldDead[], waiting: WaitingItems): string[] => {
+/** The dead options, among those players meet, that no reason covers. */
+export const withoutReason = (met: DeadOption[], waiting: Waiting): string[] => {
     const given = new Set(Object.values(waiting).flat());
-    return [...new Set(held.map(entryOf).filter(entry => !given.has(entry)))].sort();
+    return [...new Set(met.map(entryOf).filter(entry => !given.has(entry)))].sort();
 };
 
 /** Entries under more than one reason: only one of them can be true. */
-export const givenTwice = (waiting: WaitingItems): string[] => {
+export const givenTwice = (waiting: Waiting): string[] => {
     const all = Object.values(waiting).flat();
     return [...new Set(all.filter((entry, i) => all.indexOf(entry) !== i))].sort();
 };
 
 /** The list without what works by now, and without a reason that has nothing left under it. */
-export const stillWaiting = (waiting: WaitingItems, isDead: (entry: string) => boolean): WaitingItems =>
+export const stillWaiting = (waiting: Waiting, isDead: (entry: string) => boolean): Waiting =>
     Object.fromEntries(
         Object.entries(waiting)
             .map(([reason, entries]) => [reason, entries.filter(isDead)] as const)
