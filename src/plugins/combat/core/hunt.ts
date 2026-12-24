@@ -40,8 +40,10 @@ export const setHuntRule = (name: string, rule: HuntRule): void => {
  * The range counts from the NPC's south-west tile, whatever its size, and so does the sight, from the player's tile to that one
  * (Lost City 377: HuntIterator, and check_vis=lineofsight in all its hunts but Count Draynor's). How far each kind looks is
  * plans/server/review/aggression-radius.md: recorded in OSRS, else Lost City 377's, else as many tiles as it is wide.
+ *
+ * `anyLevel` is for one that cannot fight, and has no config to say it: an egg that hatches, a spider that calls a vampire.
  */
-export const huntTargets = (npc: Npc, radius: number): Player[] => {
+export const huntTargets = (npc: Npc, radius: number, options: { anyLevel?: boolean } = {}): Player[] => {
     const box = radius * 2 + 1;
     const peaceful = peacefulItemIds(npc);
     const combat = npcDetailsOf(npc)?.combat;
@@ -58,7 +60,7 @@ export const huntTargets = (npc: Npc, radius: number): Player[] => {
         if (!hasLineOfSight(player.position, npc.position, 1, 1, npc.instance)) {
             return false;
         }
-        if (!combat?.huntsAnyLevel && player.skills.getCombatLevel() > npc.combatLevel * 2) {
+        if (!options.anyLevel && !combat?.huntsAnyLevel && player.skills.getCombatLevel() > npc.combatLevel * 2) {
             return false;
         }
         if ([...huntRules.values()].some(rule => !rule(npc, player))) {

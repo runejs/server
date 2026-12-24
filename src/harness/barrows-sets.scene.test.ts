@@ -159,16 +159,18 @@ describe.each([
  */
 const PRAYER_TAB = 5;
 const PRAYER_WIDGET = 271;
+const PROTECT_FROM_MAGIC = 12;
+const PROTECT_FROM_MISSILES = 13;
 const PROTECT_FROM_MELEE = 14;
 
 const fightBrother = async (
     key: string,
-    { praying, brotherHitpoints }: { praying: boolean; brotherHitpoints?: number },
-): Promise<{ scene: Scene; struck: number[]; runEnergy: number; agility: number; shotWith: number }> => {
+    { praying, brotherHitpoints, ticks = 60 }: { praying: number | null; brotherHitpoints?: number; ticks?: number },
+): Promise<{ scene: Scene; struck: number[]; runEnergy: number; agility: number; strength: number; graphics: (id: number) => number }> => {
     const scene = await Scene.create({ seed: 191 });
     scene.placePlayer({
         at: AT,
-        skills: { defence: 1, prayer: 99, agility: 99, hitpoints: 99 },
+        skills: { defence: 1, prayer: 99, agility: 99, strength: 99, hitpoints: 99 },
         settings: { autoRetaliateEnabled: false },
     });
     const brother = await scene.spawnNpc(key, { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
@@ -179,19 +181,19 @@ const fightBrother = async (
     const me = scene.world.findPlayer(scene.username)!;
     // Enough to stand through the fight
     me.skills.setLevel('hitpoints', 2000);
-    if (praying) {
+    if (praying !== null) {
         await player.openTab(PRAYER_TAB);
         await time.advance(1);
-        await player.click(`widget:${(PRAYER_WIDGET << 16) | PROTECT_FROM_MELEE}`);
+        await player.click(`widget:${(PRAYER_WIDGET << 16) | praying}`);
     }
-    const seen = (await time.advance(60)).observations;
+    const seen = (await time.advance(ticks)).observations;
     return {
         scene,
         struck: seen.filter(o => o.type === 'self.hit').map(o => Number(o.damage)),
         runEnergy: me.runEnergy,
         agility: me.skills.agility.level,
-        // Karil's tainted shot on the player
-        shotWith: seen.filter(o => o.type === 'self.graphic' && o.id === 401).length,
+        strength: me.skills.strength.level,
+        graphics: id => seen.filter(o => o.type === 'self.graphic' && o.id === id).length,
     };
 };
 
@@ -205,7 +207,7 @@ describe.each([
     let fought: Awaited<ReturnType<typeof fightBrother>>;
 
     beforeAll(async () => {
-        fought = await fightBrother(key, { praying: true });
+        fought = await fightBrother(key, { praying: PROTECT_FROM_MELEE });
     }, 300_000);
 
     afterAll(async () => {
@@ -227,7 +229,7 @@ describe('Karil against a player', () => {
     let fought: Awaited<ReturnType<typeof fightBrother>>;
 
     beforeAll(async () => {
-        fought = await fightBrother('rs:karil_the_tainted', { praying: false });
+        fought = await fightBrother('rs:karil_the_tainted', { praying: null });
     }, 300_000);
 
     afterAll(async () => {
@@ -235,8 +237,30 @@ describe('Karil against a player', () => {
     });
 
     it('drains their Agility, his tainted shot (401) on them', () => {
-        expect(fought.shotWith).toBeGreaterThan(0);
+        expect(fought.graphics(401)).toBeGreaterThan(0);
         expect(fought.agility).toBeLessThan(99);
+    });
+});
+
+/** "Ahrim, Verac and Karil's passive abilities can hit through prayer" (Jagex's manual, article 1977, 11 December 2006). */
+describe.each([
+    ['Karil', 'rs:karil_the_tainted', PROTECT_FROM_MISSILES, 401, 'agility'],
+    ['Ahrim', 'rs:ahrim_the_blighted', PROTECT_FROM_MAGIC, 400, 'strength'],
+] as const)('%s against a player whose prayer stops his every blow', (_name, key, praying, graphic, stat) => {
+    let fought: Awaited<ReturnType<typeof fightBrother>>;
+
+    beforeAll(async () => {
+        fought = await fightBrother(key, { praying, ticks: 120 });
+    }, 300_000);
+
+    afterAll(async () => {
+        await fought.scene.destroy();
+    });
+
+    it(`lowers their ${stat} all the same`, () => {
+        expect(Math.max(0, ...fought.struck)).toBe(0);
+        expect(fought.graphics(graphic)).toBeGreaterThan(0);
+        expect(fought[stat]).toBeLessThan(stat === 'strength' ? 95 : 90);
     });
 });
 
@@ -244,7 +268,7 @@ describe('Torag against a player', () => {
     let fought: Awaited<ReturnType<typeof fightBrother>>;
 
     beforeAll(async () => {
-        fought = await fightBrother('rs:torag_the_corrupted', { praying: false });
+        fought = await fightBrother('rs:torag_the_corrupted', { praying: null });
     }, 300_000);
 
     afterAll(async () => {
@@ -266,7 +290,7 @@ describe.each([
     let fought: Awaited<ReturnType<typeof fightBrother>>;
 
     beforeAll(async () => {
-        fought = await fightBrother('rs:dharok_the_wretched', { praying: false, brotherHitpoints });
+        fought = await fightBrother('rs:dharok_the_wretched', { praying: null, brotherHitpoints });
     }, 300_000);
 
     afterAll(async () => {

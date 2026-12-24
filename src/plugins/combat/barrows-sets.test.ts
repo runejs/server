@@ -17,7 +17,7 @@ jest.mock('@engine/util/rng', () => ({ random: () => rolled, randomBetween: (_mi
 const drained: [string, number][] = [];
 jest.mock('./core/effects', () => ({
     baseLevelOf: () => 99,
-    drainCurrentStat: (_actor: unknown, skill: string, _constant: number, percent: number) => drained.push([skill, percent]),
+    drainCurrentStat: (_actor: unknown, skill: string, constant: number, percent: number) => drained.push([skill, constant || percent]),
 }));
 const healedTo: number[] = [];
 jest.mock('./core/combat-state', () => ({
@@ -30,8 +30,9 @@ jest.mock('./prayer/prayers', () => ({ protectsFrom: () => praying }));
 jest.mock('./core/rolls', () => ({ npcMeleeRoll: () => ({ maxHit: 24 }) }));
 
 import type { CombatHit } from '@engine/action/pipe/combat-hit.action';
+import type { CombatModifierAction } from '@engine/action/pipe/combat-modifier.action';
 import type { Actor } from '@engine/world/actor/actor';
-import { barrowsHitEffects, dharokMultiplier } from './barrows-sets.plugin';
+import { barrowsHitEffects, brothersWeaken, dharokMultiplier } from './barrows-sets.plugin';
 
 const wearer = (ids: number[]) =>
     ({ type: 'player', equipment: { items: ids.map(itemId => ({ itemId })) }, playGraphics: jest.fn() }) as unknown as Actor;
@@ -94,5 +95,43 @@ describe('the procs on a hit', () => {
         await barrowsHitEffects({ hit: hit('melee', 0), source: guthan, target: target() });
         // 50 and his max for the blow, 24 here, rolled at its most
         expect(healedTo).toEqual([74]);
+    });
+});
+
+describe('the brothers themselves, once their blow has beaten the defence', () => {
+    /** What the blow shows on the player. */
+    const swing = async (key: string, combatType: 'ranged' | 'magic', spell?: string) => {
+        const action = {
+            attacker: { type: 'npc', key } as unknown as Actor,
+            defender: target() as Actor,
+            combatType,
+            spell,
+        } as CombatModifierAction;
+        await brothersWeaken(action);
+        return action.shows;
+    };
+
+    beforeEach(() => {
+        drained.length = 0;
+        rolled = 0;
+    });
+
+    it("Karil's shot takes a fifth of the agility, with 401", async () => {
+        expect(await swing('rs:karil_the_tainted', 'ranged')).toEqual({ id: 401, delay: 0, height: 92 });
+        expect(drained).toEqual([['agility', 20]]);
+    });
+
+    it("Ahrim's Fire Wave takes five strength, with 400, and his curses nothing", async () => {
+        expect(await swing('rs:ahrim_the_blighted', 'magic', 'rs:confuse')).toBeUndefined();
+        expect(drained).toEqual([]);
+        expect(await swing('rs:ahrim_the_blighted', 'magic', 'rs:fire_wave')).toEqual({ id: 400, delay: 0, height: 92 });
+        expect(drained).toEqual([['strength', 5]]);
+    });
+
+    it('nothing three times in four, nor from anyone else', async () => {
+        await swing('rs:fire_wizard', 'magic', 'rs:fire_wave');
+        rolled = 0.25;
+        await swing('rs:ahrim_the_blighted', 'magic', 'rs:fire_wave');
+        expect(drained).toEqual([]);
     });
 });

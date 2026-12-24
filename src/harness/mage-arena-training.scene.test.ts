@@ -1,4 +1,5 @@
 import { findItem } from '@engine/config/config-handler';
+import { underAttackBy } from '@plugins/combat/core/combat-state';
 import { ArenaStage, CASTS_TO_LEARN, arenaStageOf, godSpellLearned, mageArenaOf } from '@plugins/world/mage-arena/state';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
@@ -68,6 +69,46 @@ describe('the battle mages, before Kolodion is beaten', () => {
 
     it('will not be fought', () => {
         expect(refused).toContain('You are not ready to fight the battle mages.');
+    });
+});
+
+/** Jagex's manual, article 1982, 2 November 2006: "will not attack you if you do not attack them". */
+describe('a battle mage by a follower of his own god, in the cape and with the staff', () => {
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+    const self = () => scene.world.findPlayer(scene.username)!;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 117 });
+        scene.placePlayer({
+            at: IN_THE_ARENA,
+            skills: { magic: 99, hitpoints: 99 },
+            equipment: { main_hand: id('rs:zamorak_staff'), back: id('rs:zamorak_cape') },
+            inventory: RUNES,
+            settings: { autoRetaliateEnabled: false },
+        });
+        await scene.spawnNpc('rs:battle_mage_zamorak', MAGE_TILE, 'WEST', { respawn: false });
+        ({ player, time } = await scene.begin());
+        self().savedMetadata.mageArena = { stage: ArenaStage.StaffGiven, casts: {} };
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('hails their god now and then, and never attacks: they are in no fight', async () => {
+        const seen = (await time.advance(80)).observations;
+        expect(new Set(overhead(seen))).toEqual(new Set(['Hail Zamorak!']));
+        expect(seen.filter(({ type }) => type === 'self.hit' || type === 'npc.animation')).toEqual([]);
+        expect(underAttackBy(self())).toEqual([]);
+    });
+
+    it('fights back once struck', async () => {
+        await castAt(player, time, FIRE_BLAST, 'Battle mage');
+        const seen = (await time.advance(12)).observations;
+        expect(overhead(seen)).not.toContain('Hail Zamorak!');
+        expect(underAttackBy(self())).toHaveLength(1);
     });
 });
 

@@ -47,6 +47,21 @@ export const usableAttacks = (npc: Npc, target: Actor, attacks: NpcAttackConfig[
 };
 
 /**
+ * Content's say that an NPC lets its target be, asked every tick it stands ready to attack: while a rule says true it stays by
+ * them and makes no attack, and they are in no fight with it (a battle mage by a follower of its god, training.plugin.ts).
+ */
+export type TruceRule = (npc: Npc, target: Actor) => boolean;
+
+const truceRules = new Map<string, TruceRule>();
+
+/** Sets the rule kept under this name, replacing any earlier one of that name (a plugin loaded again). */
+export const setTruceRule = (name: string, rule: TruceRule): void => {
+    truceRules.set(name, rule);
+};
+
+export const keepsTruce = (npc: Npc, target: Actor): boolean => [...truceRules.values()].some(rule => rule(npc, target));
+
+/**
  * The farthest any of its attacks reaches.
  */
 export const farthestReach = (attacks: NpcAttackConfig[]): number => Math.max(...attacks.map(attack => attack.attackRange));

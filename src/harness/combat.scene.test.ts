@@ -301,7 +301,7 @@ describe('dying to a scorpion', () => {
     const DEATH = 836;
     // The castle's east passage: far enough from the respawn tile that the scorpion cannot see the player come back
     const START = { x: 3232, y: 3218 };
-    const SCORPION_TILE = { x: 3229, y: 3218 };
+    const SCORPION_TILE = { x: 3230, y: 3218 };
     const RESPAWN = { x: 3222, y: 3218, level: 0 };
 
     let scene: Scene;
@@ -366,7 +366,7 @@ describe('a scorpion that sees a weak player', () => {
     // 248, once written as its attack, holds its last frame: the death (npc-sequence-skeletons.ts)
     const SCORPION_ATTACK = 246;
     const START = { x: 3223, y: 3221 };
-    const SCORPION_TILE = { x: 3226, y: 3221 };
+    const SCORPION_TILE = { x: 3225, y: 3221 };
 
     let scene: Scene;
     let player: PlayerChannel;

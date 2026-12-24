@@ -11,8 +11,8 @@ import { inMultiwayArea } from '../areas';
 import { IN_COMBAT_TICKS, combatStateOf, flinchTicks, isDying, underAttackBy } from '../combat-state';
 import { BREATH_BACKS_OFF, BREATH_CLOSES_IN, breathe, breatheFromAfar, breathesThisTurn } from '../dragonfire';
 import { applySpellEffects, drainStat, isDrained } from '../effects';
-import { queueHit, showBlock } from '../hits';
-import { chooseAttack, drainsAllowed, farthestReach, npcAttacksOf, usableAttacks } from '../npc-attacks';
+import { type PendingHit, queueHit, showBlock } from '../hits';
+import { chooseAttack, drainsAllowed, farthestReach, keepsTruce, npcAttacksOf, usableAttacks } from '../npc-attacks';
 import { npcDetailsOf } from '../npc-details';
 import {
     type ProjectileProfile,
@@ -88,6 +88,14 @@ const playLanding = (target: Actor, attack: NpcAttackConfig, accurate: boolean, 
     }
 };
 
+/** Sends the blow off. What content has it show comes last, over the impact: an actor shows one graphic at a time. */
+const sendHit = (target: Actor, hit: PendingHit): void => {
+    if (hit.shows) {
+        target.playGraphics(hit.shows);
+    }
+    queueHit(target, hit);
+};
+
 /** How a ranged attack's shot flies: its profile, or a thrown weapon's. */
 const rangedProfileOf = (attack: NpcAttackConfig): ProjectileProfile => attack.projectile?.profile ?? THROWN;
 
@@ -125,7 +133,7 @@ const shoot = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Promise<
         };
     }
     playLanding(target, attack, hit.accurate === true, landing);
-    queueHit(target, hit);
+    sendHit(target, hit);
     showBlock(target, landing);
 };
 
@@ -172,7 +180,7 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
             if (!hit.accurate || attack.maxHit === undefined) {
                 hit.splat = false;
             }
-            queueHit(target, hit);
+            sendHit(target, hit);
             showBlock(target, landing);
         }
         return;
@@ -197,7 +205,9 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
     playFightSound([target], spell.sounds?.cast);
 
     // An attack's own max hit over its spell's (the Bandos spiritual mage's Earth Wave hits up to 17, not 15)
-    const hit = await resolveSwing(npc, target, withOwnHits(npcMagicRoll(npc, spell.maxHit ?? 0), attack), 'magic', delay);
+    const hit = await resolveSwing(npc, target, withOwnHits(npcMagicRoll(npc, spell.maxHit ?? 0), attack), 'magic', delay, {
+        spell: spell.key,
+    });
     playFightSound([target], hit.accurate ? spell.sounds?.hit : spell.sounds?.fail, landingCycles);
     if (!hit.accurate) {
         hit.splat = false;
@@ -210,7 +220,7 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
             hit.splat = false;
         }
     }
-    queueHit(target, hit);
+    sendHit(target, hit);
     showBlock(target, landingCycles);
 };
 
@@ -319,6 +329,9 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
                     return 'wait';
                 }
             }
+            if (keepsTruce(npc, target)) {
+                return 'wait';
+            }
             return 'attack';
         },
 
@@ -387,7 +400,7 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
             }
             const hit = await resolveMelee(attacker, target, npcMeleeRoll(npc, attack.attackType));
             hit.poison = details?.combat?.poisonSeverity;
-            queueHit(target, hit);
+            sendHit(target, hit);
             showBlock(target);
         },
 
