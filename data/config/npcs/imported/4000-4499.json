@@ -13327,7 +13327,7 @@
             "type": "melee",
             "attack_type": "slash",
             "aggressive": true,
-            "aggression_radius": 2,
+            "aggression_radius": 3,
             "hunts_any_level": true,
             "sounds": {
                 "attack": 571,
