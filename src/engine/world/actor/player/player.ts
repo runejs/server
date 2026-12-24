@@ -106,18 +106,23 @@ export interface PlayerOption {
 
 export const playerOptions: PlayerOption[] = [
     {
+        // Third: "Challenge" is before it at the Duel Arena (Jagex's own picture of the menu, 2006), and the client answers a
+        // challenge in the chatbox with the first one's packet
         option: 'Follow',
-        index: 0,
+        index: 2,
         placement: 'BOTTOM',
     },
 ];
 
 /**
  * Offers another option on players, from content (a plugin's "Trade with"): players logging in from then on are shown
- * it in its place in the menu. A place already taken keeps what it has.
+ * it in its place in the menu. A place already taken keeps what it has, but options that are only there when shown may
+ * share one: they are never shown together.
  */
 export const registerPlayerOption = (option: PlayerOption): void => {
-    if (!playerOptions.some(existing => existing.index === option.index)) {
+    const inTheWay = ({ index, onlyWhenShown }: PlayerOption): boolean =>
+        index === option.index && !(onlyWhenShown && option.onlyWhenShown);
+    if (!playerOptions.some(existing => inTheWay(existing) || existing.option === option.option)) {
         playerOptions.push(option);
     }
 };
@@ -1202,6 +1207,12 @@ export class Player extends Actor {
     }
 
     /** Gives the player an option on other players that is not there from login, or takes it away. */
+    /** The option in a place of the menu: the one shown there, or else the first that ever is, which has its own answer elsewhere. */
+    public playerOptionAt(index: number): PlayerOption | undefined {
+        const here = playerOptions.filter(option => option.index === index);
+        return here.find(({ option }) => this.shownPlayerOptions.has(option)) ?? here[0];
+    }
+
     public showPlayerOption(option: string, shown: boolean): void {
         const playerOption = playerOptions.find(({ option: name }) => name === option);
         if (!playerOption) {

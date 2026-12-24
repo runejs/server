@@ -140,6 +140,7 @@ const strike = async (caster: Player, target: Actor, spell: CombatSpell): Promis
 };
 
 export const magic = (spell: CombatSpell, options: MagicOptions = {}): AttackStrategy => ({
+    means: 'magic',
     reach: (attacker: Actor, target: Actor): boolean => withinReach(attacker, target, SPELL_RANGE),
 
     speed: (): number => CAST_SPEED,

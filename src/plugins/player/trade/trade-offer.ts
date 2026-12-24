@@ -111,7 +111,7 @@ export const offerStillHeld = (inventory: (Item | null)[], offer: Offer): boolea
     });
 
 /** Adds items to a copy of an inventory as the game would, or null when they do not fit. */
-const receive = (inventory: (Item | null)[], items: Item[], stacks: Stacks): (Item | null)[] | null => {
+export const receive = (inventory: (Item | null)[], items: Item[], stacks: Stacks): (Item | null)[] | null => {
     const result = inventory.map(item => (item ? { ...item } : null));
     for (const item of items) {
         if (stacks(item.itemId)) {
