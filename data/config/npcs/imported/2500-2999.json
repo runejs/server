@@ -711,6 +711,7 @@
         }
     },
     "rs:mahogany": {
+        "block_walk": "all",
         "cache": {
             "name": "Mahogany",
             "models": [8950],
@@ -724,6 +725,7 @@
         }
     },
     "rs:teak": {
+        "block_walk": "all",
         "cache": {
             "name": "Teak",
             "models": [8951],

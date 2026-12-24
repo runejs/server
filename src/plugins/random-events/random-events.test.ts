@@ -1,9 +1,12 @@
+import { readFileSync } from 'fs';
 import { type SkillTurnActionHook, type SkillWork, skillTurnTaken } from '@engine/action/pipe/skill-turn.action';
 import { actionHookMap } from '@engine/plugins/loader';
 import type { Player } from '@engine/world/actor/player/player';
 import { logger } from '@runejs/common';
 import * as data from '../../../data/config/random-events.json';
+import { guardianFor } from './core/guardians';
 import { LANDINGS } from './core/thrown';
+import { AXE_TOOLS, PICKAXE_TOOLS } from './core/tools';
 import { giftFor } from './old-man.plugin';
 
 jest.mock('@engine/config/config-handler', () => ({
@@ -79,5 +82,39 @@ describe('a turn at a skill', () => {
         expect(skillTurnTaken(player, { work: 'cooking' })).toBe(false);
         expect(error).toHaveBeenCalled();
         error.mockRestore();
+    });
+});
+
+describe('a guardian', () => {
+    const SIX = [14, 29, 49, 79, 120, 159];
+
+    it.each([
+        [3, 14],
+        [10, 14],
+        [11, 29],
+        [20, 29],
+        [21, 49],
+        [40, 49],
+        [41, 79],
+        [60, 79],
+        [61, 120],
+        [90, 120],
+        [91, 159],
+        [126, 159],
+    ])("comes to a player of level %i at level %i, by Zybez's table", (combat, guardian) => {
+        expect(guardianFor(combat, SIX)).toBe(guardian);
+    });
+});
+
+describe('a tool', () => {
+    it('is known whole, broken and by its head, six pickaxes and eight axes', () => {
+        expect(PICKAXE_TOOLS).toHaveLength(6);
+        expect(AXE_TOOLS).toHaveLength(8);
+        const registry = JSON.stringify(JSON.parse(readFileSync('data/config/item-registry.json', 'utf8')));
+        for (const { whole, broken, head } of [...PICKAXE_TOOLS, ...AXE_TOOLS]) {
+            for (const key of [whole, broken, head]) {
+                expect(registry).toContain(`"${key}":`);
+            }
+        }
     });
 });

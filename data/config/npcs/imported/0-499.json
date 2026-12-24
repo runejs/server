@@ -20283,7 +20283,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -20425,7 +20425,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -20567,7 +20567,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -20709,7 +20709,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -20851,7 +20851,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -20993,7 +20993,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -21364,7 +21364,7 @@
                 "attack": 2321,
                 "death": 512
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         }
     },
     "rs:genie": {
@@ -21548,8 +21548,66 @@
                 "attack": 474,
                 "defend": 476,
                 "death": 475
+            },
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "30/78",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "4/78",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "4/78",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_bar",
+                "frequency": "7/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "4/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "3/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "3/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarven_stout",
+                "frequency": "13/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:hammer",
+                "frequency": "10/78",
+                "amount": 1,
+                "group": "main"
             }
-        }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_rock_golem.rs2\", its table for the four weaker; Zybez (14 August 2006) has the same things"
     },
     "rs:rock_golem:414": {
         "cache": {
@@ -21595,8 +21653,66 @@
                 "attack": 474,
                 "defend": 476,
                 "death": 475
+            },
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "30/78",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "4/78",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "4/78",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_bar",
+                "frequency": "7/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "4/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "3/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "3/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarven_stout",
+                "frequency": "13/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:hammer",
+                "frequency": "10/78",
+                "amount": 1,
+                "group": "main"
             }
-        }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_rock_golem.rs2\", its table for the four weaker; Zybez (14 August 2006) has the same things"
     },
     "rs:rock_golem:415": {
         "cache": {
@@ -21642,8 +21758,66 @@
                 "attack": 474,
                 "defend": 476,
                 "death": 475
+            },
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "30/78",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "4/78",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "4/78",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_bar",
+                "frequency": "7/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "4/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "3/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "3/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarven_stout",
+                "frequency": "13/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:hammer",
+                "frequency": "10/78",
+                "amount": 1,
+                "group": "main"
             }
-        }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_rock_golem.rs2\", its table for the four weaker; Zybez (14 August 2006) has the same things"
     },
     "rs:rock_golem:416": {
         "cache": {
@@ -21689,8 +21863,66 @@
                 "attack": 474,
                 "defend": 476,
                 "death": 475
+            },
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "30/78",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "4/78",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "4/78",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_bar",
+                "frequency": "7/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "4/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "3/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "3/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarven_stout",
+                "frequency": "13/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:hammer",
+                "frequency": "10/78",
+                "amount": 1,
+                "group": "main"
             }
-        }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_rock_golem.rs2\", its table for the four weaker; Zybez (14 August 2006) has the same things"
     },
     "rs:rock_golem:417": {
         "cache": {
@@ -21736,8 +21968,162 @@
                 "attack": 474,
                 "defend": 476,
                 "death": 475
+            },
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bronze_pickaxe",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_pickaxe",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_pickaxe",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "30/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "4/128",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "4/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coal",
+                "frequency": "25/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_ore",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_bar",
+                "frequency": "7/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_bar",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamantite_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:runite_ore",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarven_stout",
+                "frequency": "13/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:hammer",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/1024",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/2730.67",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/4096",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/8192",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/8192",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/8192",
+                "amount": 1,
+                "group": "main"
             }
-        }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_rock_golem.rs2\", its table for the two stronger; its gem roll flattened into the main one, without what only Legends' Quest opens; Zybez (14 August 2006) has the same things"
     },
     "rs:rock_golem:418": {
         "cache": {
@@ -21783,8 +22169,162 @@
                 "attack": 474,
                 "defend": 476,
                 "death": 475
+            },
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bronze_pickaxe",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_pickaxe",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_pickaxe",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "30/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "4/128",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "4/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coal",
+                "frequency": "25/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_ore",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_bar",
+                "frequency": "7/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_bar",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamantite_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:runite_ore",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarven_stout",
+                "frequency": "13/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:hammer",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/1024",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/2730.67",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/4096",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/8192",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/8192",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/8192",
+                "amount": 1,
+                "group": "main"
             }
-        }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_rock_golem.rs2\", its table for the two stronger; its gem roll flattened into the main one, without what only Legends' Quest opens; Zybez (14 August 2006) has the same things"
     },
     "rs:zombie:419": {
         "cache": {
@@ -21829,7 +22369,7 @@
                 "defend": 923,
                 "death": 922
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -21882,7 +22422,7 @@
                 "defend": 923,
                 "death": 922
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -21935,7 +22475,7 @@
                 "defend": 923,
                 "death": 922
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -21988,7 +22528,7 @@
                 "defend": 923,
                 "death": 922
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -22041,7 +22581,7 @@
                 "defend": 923,
                 "death": 922
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -22094,7 +22634,7 @@
                 "defend": 923,
                 "death": 922
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -22148,7 +22688,7 @@
                 "defend": 439,
                 "death": 438
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         }
     },
     "rs:shade:426": {
@@ -22195,7 +22735,7 @@
                 "defend": 439,
                 "death": 438
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         }
     },
     "rs:shade:427": {
@@ -22242,7 +22782,7 @@
                 "defend": 439,
                 "death": 438
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         }
     },
     "rs:shade:428": {
@@ -22289,7 +22829,7 @@
                 "defend": 439,
                 "death": 438
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         }
     },
     "rs:shade:429": {
@@ -22336,7 +22876,7 @@
                 "defend": 439,
                 "death": 438
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         }
     },
     "rs:shade:430": {
@@ -22383,7 +22923,7 @@
                 "defend": 439,
                 "death": 438
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -22446,7 +22986,7 @@
                 "defend": 516,
                 "death": 512
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -22501,7 +23041,7 @@
                 "defend": 516,
                 "death": 512
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -22556,7 +23096,7 @@
                 "defend": 516,
                 "death": 512
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -22611,7 +23151,7 @@
                 "defend": 516,
                 "death": 512
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -22666,7 +23206,7 @@
                 "defend": 516,
                 "death": 512
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -22721,7 +23261,7 @@
                 "defend": 516,
                 "death": 512
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -22787,7 +23327,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -23102,7 +23642,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -23417,7 +23957,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -23732,7 +24272,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -24047,7 +24587,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -24362,7 +24902,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
