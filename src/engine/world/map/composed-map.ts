@@ -87,7 +87,7 @@ export class ComposedMap {
     private readonly objects = new Map<string, LandscapeObject>();
 
     /**
-     * @param at The south-west tile of the map in the world, on a piece's corner: where nothing else is.
+     * @param at The south-west tile of the map in the world, on a piece's corner: where the world itself has nothing ({@link raise} sees to that).
      * @param pieces The pieces by level, then west to east, then south to north; null is nothing, and nobody walks there.
      */
     public constructor(
@@ -128,6 +128,7 @@ export class ComposedMap {
 
     /** Puts its walls, its objects and its floor into an instance's collision. What has no piece is shut. */
     public raise(instance: WorldInstance): void {
+        this.refuseTheWorldsGround();
         this.objects.clear();
         const each = (visit: (corner: Position, piece: MapPiece | null) => void): void => {
             for (let level = 0; level < LEVELS; level++) {
@@ -177,6 +178,20 @@ export class ComposedMap {
                 instance.getInstancedChunk(corner).collisionMap.markGameObject(object, true);
             }
         });
+    }
+
+    /** Walking reads the world's own floor as well as the instance's: a map laid over some of it would have both. */
+    private refuseTheWorldsGround(): void {
+        const SQUARE = 64;
+        for (let x = this.at.x; x < this.at.x + this.width * PIECE; x += PIECE) {
+            for (let y = this.at.y; y < this.at.y + this.depth * PIECE; y += PIECE) {
+                // Has the square loaded, if there is one
+                activeWorld.chunkManager.getTile(new Position(x, y, 0));
+                if (activeWorld.chunkManager.regionMap.get(`${Math.floor(x / SQUARE)},${Math.floor(y / SQUARE)}`)?.mapFile) {
+                    throw new Error(`A composed map stands where the world has nothing, and it has something at ${x},${y}.`);
+                }
+            }
+        }
     }
 
     private cornerOf({ from }: MapPiece): { x: number; y: number } {
