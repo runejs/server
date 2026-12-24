@@ -41,7 +41,7 @@ export interface Room {
     /** All who are taken there are in it together, with one cast. A room is the player's own otherwise. */
     shared?: boolean;
     /** Who is there, the host first: his ticks are the room's. */
-    cast?: { npc: string; at: Position; face: Direction; roams?: number }[];
+    cast?: CastMember[] | ((player: Player) => CastMember[]);
     /** The tabs that shut there, those of {@link SHUT} unless it says otherwise. */
     shuts?: SidebarTab[];
     /** What a player looks like there, an NPC. */
@@ -60,10 +60,18 @@ export interface Room {
     arrives?: (player: Player) => void;
 }
 
+/** Somebody there, wandering so many tiles. */
+export interface CastMember {
+    npc: string;
+    at: Position;
+    face: Direction;
+    roams?: number;
+}
+
 /** A room to which somebody takes the player, saying this. */
 export interface RoomWithTaker extends Room {
     taker: {
-        npc: string;
+        npc: string | ((player: Player) => string);
         says: (player: Player) => string;
         /** What he sounds like, besides the smoke. */
         sound?: string;
@@ -101,7 +109,7 @@ export interface Stay {
     /** Waits for something the player does. It ends with the stay as well. */
     until: <T>(asked: Promise<T>) => Promise<T>;
     /** Somebody else comes, and goes with the room. */
-    adds: (npc: string, at: Position, face: Direction, roams?: number) => Promise<void>;
+    adds: (npc: string, at: Position, face: Direction, roams?: number) => Promise<Npc>;
     /** They go there when they are done, and not to where they were taken from. */
     goesTo: (place: Position) => void;
 }
@@ -165,8 +173,8 @@ class Place {
     }
 
     /** Its people come for the first player there, and all who come later wait for the same. */
-    public fill(room: Room): Promise<void> {
-        this.filled ??= this.fills(room);
+    public fill(room: Room, player: Player): Promise<void> {
+        this.filled ??= this.fills(room, player);
         return this.filled;
     }
 
@@ -179,8 +187,9 @@ class Place {
         return npc;
     }
 
-    private async fills(room: Room): Promise<void> {
-        for (const { npc, at, face, roams } of room.cast ?? []) {
+    private async fills(room: Room, player: Player): Promise<void> {
+        const { cast = [] } = room;
+        for (const { npc, at, face, roams } of typeof cast === 'function' ? cast(player) : cast) {
             await this.adds(npc, at, face, roams);
         }
         for (const at of room.lies?.at ?? []) {
@@ -290,7 +299,7 @@ class OpenStay implements Stay {
 
     public async run(): Promise<void> {
         const { player, room } = this;
-        await this.place.fill(room);
+        await this.place.fill(room, player);
         if (!this.open) {
             return;
         }
@@ -426,7 +435,8 @@ const CASTS = 714;
 
 /** He says his word, and has the player away as soon as nothing keeps them: a trade or a bank is let finish first. */
 const takes = async (player: Player, room: RoomWithTaker, beside: Position, work: SkillWork | undefined): Promise<void> => {
-    const visit = await appears(player, beside, room.taker.npc, true);
+    const { npc: whom } = room.taker;
+    const visit = await appears(player, beside, typeof whom === 'function' ? whom(player) : whom, true);
     visit.over = true;
     visit.done = true;
     const { npc } = visit;

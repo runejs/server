@@ -10,6 +10,7 @@ import { guardianFor } from './core/guardians';
 import { giftFor } from './core/rewards';
 import { LANDINGS } from './core/thrown';
 import { AXE_TOOLS, PICKAXE_TOOLS } from './core/tools';
+import { clawReaches, lineUp } from './evil-twin.plugin';
 import { contentsOf, muddle } from './gravedigger.plugin';
 import { levers } from './lost-and-found.plugin';
 import { CORNERS, amountOf, letsThrough } from './maze.plugin';
@@ -276,5 +277,23 @@ describe("the gravedigger's muddle", () => {
         const own = things.flatMap(held => held.filter(thing => !['rs:item:7611', 'rs:item:7598'].includes(thing)));
         expect(own).toHaveLength(15);
         expect(new Set(own).size).toBe(15);
+    });
+});
+
+describe('the evil twin', () => {
+    it("stands among one of every shape, all in Molly's colour", () => {
+        for (let look = 0; look < 20; look++) {
+            const { looks, twin } = lineUp(look);
+            expect(looks[twin]).toBe(look);
+            expect(new Set(looks).size).toBe(5);
+            expect(new Set(looks.map(each => each % 4)).size).toBe(1);
+        }
+    });
+
+    it('is out of reach of the claw once she is in the cage', () => {
+        expect(clawReaches(new Position(1870, 5132, 0))).toBe(true);
+        expect(clawReaches(new Position(1868, 5124, 0))).toBe(true);
+        expect(clawReaches(new Position(1866, 5124, 0))).toBe(false);
+        expect(clawReaches(new Position(1870, 5133, 0))).toBe(false);
     });
 });
