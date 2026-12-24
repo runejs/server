@@ -65,6 +65,8 @@ describe('Lost City', () => {
     const SPIRIT = 'rs:tree_spirit:655';
     const VANISH = 3265;
     const APPEAR = 3266;
+    const FAIRY_LIGHTS = 569;
+    const FAIRY_TELEPORT = 1098;
 
     let scene: Scene;
     let player: PlayerChannel;
@@ -224,14 +226,19 @@ describe('Lost City', () => {
         await time.advance(1);
         await player.click(inPack(STAFF), 'Wield');
         await time.advance(2);
-        const crossing: Observation[] = [];
+        // Tick by tick, as OSRS records it (capture 3173, ticks 6703 to 6707)
+        const crossing: Observation[][] = [];
         await use(SHED_DOOR, 'Open');
         for (let tick = 0; tick < 30 && !quest().complete; tick++) {
-            crossing.push(...(await time.advance(1)).observations);
+            crossing.push((await time.advance(1)).observations);
         }
-        expect(messages(crossing)).toContain('The world starts to shimmer...');
-        const moved = crossing.filter(each => each.type === 'player.animation').map(each => Number(each.animation));
-        expect(moved).toEqual(expect.arrayContaining([VANISH, APPEAR]));
+        const tickOf = (sees: (seen: Observation) => boolean) => crossing.findIndex(tick => tick.some(sees));
+        const shimmers = crossing.findIndex(tick => messages(tick).includes('The world starts to shimmer...'));
+        const vanishes = tickOf(each => each.type === 'self.animation' && each.id === VANISH);
+        expect(shimmers).toBeGreaterThanOrEqual(0);
+        expect([vanishes - shimmers, tickOf(each => each.type === 'self.animation' && each.id === APPEAR) - shimmers]).toEqual([1, 4]);
+        expect(tickOf(each => each.type === 'self.graphic' && each.id === FAIRY_LIGHTS)).toBe(vanishes);
+        expect(tickOf(each => each.type === 'message.PlaySound' && each.soundId === FAIRY_TELEPORT)).toBe(vanishes);
         expect(at()).toEqual([RING.at.x, RING.at.y, 0]);
         await time.advance(3);
         const scroll = await screen();
