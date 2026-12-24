@@ -25,6 +25,16 @@ describe('drop rolls', () => {
         // Past the group's chances added up: nothing from it
         expect(keys([0.5, 0.9])).toEqual(['rs:big_bones']);
     });
+
+    it('gives one talisman above ground and another below it, in the same share of the roll', () => {
+        const talismans: DropTable[] = [
+            { itemKey: 'rs:nature_talisman', frequency: '4/128', ground: 'above', group: 'main' },
+            { itemKey: 'rs:chaos_talisman', frequency: '4/128', ground: 'below', group: 'main' },
+        ];
+        const at = (y: number, roll: number) => rollDrops(talismans, { position: { y } } as Player, () => roll).map(drop => drop.itemKey);
+        expect([at(3500, 0.01), at(9900, 0.01)]).toEqual([['rs:nature_talisman'], ['rs:chaos_talisman']]);
+        expect([at(3500, 5 / 128), at(9900, 5 / 128)]).toEqual([[], []]);
+    });
 });
 
 describe('shared drop tables', () => {
