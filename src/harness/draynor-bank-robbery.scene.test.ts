@@ -36,6 +36,8 @@ describe("the recording of Draynor's bank robbery", () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    /** Where the player stood by the guard as they closed their eyes. */
+    let watchedFrom = { x: 0, y: 0 };
     const frames = new FrameRecorder('draynor-bank-robbery', "The bank's recording of its robbery by the Wise Old Man.");
 
     const server = () => scene.world.findPlayer(scene.username)!;
@@ -57,6 +59,8 @@ describe("the recording of Draynor's bank robbery", () => {
             const { widgets, interfaces } = await player.interfaces();
             const lines = [...(widgets.chatbox ?? []), ...(widgets.dialogue ?? [])].filter(each => each.visible && each.text);
             said.push(...lines.sort((a, b) => a.y - b.y).map(each => each.text!));
+            const { x, y } = server().position;
+            watchedFrom = { x, y };
             if (
                 lines.some(each => each.text === CAPTION) ||
                 (said.length > 0 && interfaces.chatbox === null && interfaces.dialogue === null)
@@ -210,7 +214,7 @@ describe("the recording of Draynor's bank robbery", () => {
 
         it('ends where the player stood, their own again', async () => {
             expect(after).toBe('End of recording. Click here to continue');
-            expect({ x: server().position.x, y: server().position.y }).toEqual(STARTED);
+            expect({ x: server().position.x, y: server().position.y }).toEqual(watchedFrom);
             expect(server().savedMetadata.npcTransformation).toBeUndefined();
             expect(cast()).toEqual([]);
             const { interfaces } = await player.look(0);
@@ -239,18 +243,19 @@ describe("the recording of Draynor's bank robbery", () => {
             await time.advance(75);
             expect(cast()).toContain(OLD_MAN);
             expect(server().position.y).toBeGreaterThan(4900);
+            expect(watchedFrom.y).toBeLessThan(4900);
 
             await scene.relog(time);
             expect(cast()).toEqual([]);
-            expect({ x: server().position.x, y: server().position.y }).toEqual(STARTED);
+            expect({ x: server().position.x, y: server().position.y }).toEqual(watchedFrom);
             expect(server().savedMetadata.npcTransformation).toBeUndefined();
             expect(server().lock.locked).toBe(false);
             expect(server().inventory.amount(995)).toBe(70);
             const { interfaces } = await player.look(0);
             expect(interfaces.walkable).toBeNull();
-            await player.walkTo(STARTED.x + 2, STARTED.y);
+            await player.walkTo(watchedFrom.x + 2, watchedFrom.y);
             await time.advance(4);
-            expect(server().position.x).toBe(STARTED.x + 2);
+            expect(server().position.x).toBe(watchedFrom.x + 2);
         }, 240_000);
     });
 });
