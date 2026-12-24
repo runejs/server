@@ -73,5 +73,9 @@
         "in": "src/plugins/skills/agility/shortcuts.plugin.ts",
         "from": [[2580, 9512, 0]],
         "at": [[2578, 9580, 0]]
+    },
+    "The drill demon's camp, to which he takes a player": {
+        "in": "src/plugins/random-events/drill-demon.plugin.ts",
+        "at": [[3163, 4820, 0]]
     }
 }
