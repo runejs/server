@@ -79,8 +79,24 @@ const GANGPLANKS: Gangplank[] = [
 const plugin: ContentPlugin = {
     pluginId: 'rs:void_knight_ship',
     hooks: [
-        { type: 'npc_interaction', npcs: PORT_SARIM_SQUIRE, options: 'talk-to', walkTo: true, handler: atPortSarim },
-        { type: 'npc_interaction', npcs: OUTPOST_SQUIRE, options: 'talk-to', walkTo: true, handler: atOutpost },
+        {
+            type: 'npc_interaction',
+            npcs: PORT_SARIM_SQUIRE,
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: atPortSarim,
+        },
+        {
+            type: 'npc_interaction',
+            npcs: OUTPOST_SQUIRE,
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: atOutpost,
+        },
         ...gangplankHooks(GANGPLANKS),
     ],
 };
