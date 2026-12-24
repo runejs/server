@@ -42,6 +42,14 @@ const ANSWERS = 20;
 /** The menus of the chatbox, by how many rows they have, from two on. */
 const MENUS = [228, 230, 232, 234, 235];
 
+/** What came of a way. */
+export interface Outcome {
+    /** Where it leads, one place for each answer: none if nowhere, or into a map copy of the player's own. */
+    ends: Tile[];
+    /** The first line it gave: why not, if it led nowhere. */
+    said?: string;
+}
+
 /** One stand-in on one way. */
 interface Trip {
     index: number;
@@ -78,15 +86,29 @@ const samePlace = (one: Tile, other: Tile): boolean => one.x === other.x && one.
  */
 export class Traveller {
     private joined = 0;
+    /** The tiles whose object has been taken off the map for a while, as one that opens is. */
+    private readonly opened = new Set<string>();
 
     public constructor(
         private readonly world: World,
         private readonly driver: ManualTickDriver,
-    ) {}
+    ) {
+        const { globalInstance } = world;
+        const hide = globalInstance.hideGameObject.bind(globalInstance);
+        globalInstance.hideGameObject = object => {
+            this.opened.add(`${object.x},${object.y}`);
+            hide(object);
+        };
+    }
 
-    /** Where each way leads, by its place in the list, one place for each answer: none if nowhere, or into a map copy of the player's own. */
-    public async try(ways: Way[]): Promise<Tile[][]> {
-        const ends: Tile[][] = ways.map(() => []);
+    /** Whether the object there has opened, or gone some other way, for anybody so far. */
+    public hasOpened({ x, y }: Tile): boolean {
+        return this.opened.has(`${x},${y}`);
+    }
+
+    /** What comes of each way, by its place in the list. */
+    public async try(ways: Way[]): Promise<Outcome[]> {
+        const outcomes: Outcome[] = ways.map(() => ({ ends: [] }));
         const waiting = ways.map((_, index): { index: number; answers: number[] } => ({ index, answers: [] }));
         const tried = ways.map(() => 1);
         let next = 0;
@@ -96,10 +118,15 @@ export class Traveller {
             while (next < waiting.length && trips.length + setOut.length < PARTY) {
                 const { index, answers } = waiting[next++];
                 const at = ways[index].from;
+                const player = await this.standIn(at, 'placed' in ways[index]);
+                player.sendMessage = async line => {
+                    outcomes[index].said ??= String(line);
+                    return true;
+                };
                 setOut.push({
                     index,
                     answers,
-                    player: await this.standIn(at, 'placed' in ways[index]),
+                    player,
                     menus: [],
                     again: false,
                     ticks: 0,
@@ -128,7 +155,7 @@ export class Traveller {
                     continue;
                 }
                 if (trip.player.instance === this.world.globalInstance && !stayed) {
-                    ends[trip.index].push(here);
+                    outcomes[trip.index].ends.push(here);
                 }
                 // Those who were asked something go again for each other answer: a captain may sail to several ports
                 for (const answers of otherAnswers(trip.answers, trip.menus).slice(0, ANSWERS - tried[trip.index])) {
@@ -139,7 +166,7 @@ export class Traveller {
             }
             trips = [...there, ...setOut];
         }
-        return ends;
+        return outcomes;
     }
 
     /** A tick in which something failed was still a tick: a way that fails is one that leads nowhere. */
