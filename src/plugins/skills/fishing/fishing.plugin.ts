@@ -5,6 +5,7 @@ import type { ItemOnNpcAction } from '@engine/action/pipe/item-on-npc.action';
 import type { ItemOnObjectAction } from '@engine/action/pipe/item-on-object.action';
 import type { NpcInteractionAction } from '@engine/action/pipe/npc-interaction.action';
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
+import { skillTurnTaken } from '@engine/action/pipe/skill-turn.action';
 import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin, PluginHook } from '@engine/plugins/plugin.types';
@@ -209,11 +210,11 @@ const fish = (player: Player, spot: Npc, method: Method): Promise<void> | void =
         return;
     }
     const where = spot.position.copy();
-    return fishAt(player, method, () => spot.exists && spot.position.equals(where));
+    return fishAt(player, method, () => spot.exists && spot.position.equals(where), spot);
 };
 
 /** Fishing where `stillThere` says the spot stands, as long as it does. */
-const fishAt = async (player: Player, method: Method, stillThere: () => boolean): Promise<void> => {
+const fishAt = async (player: Player, method: Method, stillThere: () => boolean, spot?: Npc): Promise<void> => {
     let now = 0;
     const until = async (tick: number): Promise<boolean> => {
         const waited = await wait(player, tick - now);
@@ -240,6 +241,10 @@ const fishAt = async (player: Player, method: Method, stillThere: () => boolean)
     };
     if (!(await cast(0))) {
         return;
+    }
+    if (spot) {
+        // Whoever takes it, the fishing goes on (on film, by Lost City 377's note in freshfish.rs2)
+        skillTurnTaken(player, { work: 'fishing', npc: spot });
     }
     let next = method.firstRoll;
     while (await until(next)) {

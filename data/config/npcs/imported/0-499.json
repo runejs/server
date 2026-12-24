@@ -21415,6 +21415,31 @@
             "colours": [[12, 3988]],
             "minimap": false,
             "render_priority": true
+        },
+        "skills": {
+            "hitpoints": 255,
+            "attack": 50,
+            "strength": 10,
+            "defence": 1,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 8,
+            "attack": 0,
+            "strength": 0
+        },
+        "animations": {
+            "attack": 2,
+            "defend": 1
+        },
+        "combat": {
+            "type": "melee",
+            "retaliates": false,
+            "ignores_single_way": true,
+            "sounds": {
+                "attack": 819
+            }
         }
     },
     "rs:bat": {

@@ -1,4 +1,5 @@
 import type { ButtonAction } from '@engine/action/pipe/button.action';
+import { skillTurnTaken } from '@engine/action/pipe/skill-turn.action';
 import { widgets } from '@engine/config/config-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { activeWorld } from '@engine/world';
@@ -91,7 +92,7 @@ const cast = async ({ player, buttonId }: ButtonAction): Promise<void> => {
     }
     if (!serverConfig.bypassTeleportRequirements) {
         const asCast = { key: `teleport:${spell.name}`, level: spell.level, runes: spell.runes } as CombatSpell;
-        if (!canCast(player, asCast)) {
+        if (!canCast(player, asCast) || skillTurnTaken(player, { work: 'spells' })) {
             return;
         }
         consumeRunes(player, asCast);

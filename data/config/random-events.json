@@ -1,0 +1,49 @@
+{
+    "source": "Lost City 377 (May 2006), scripts/macro events, where nothing else is named. The landings: macro_event_fail_teleports_members (MR-42). The old man's gifts: the OSRS wiki's odds of 150, whose things are those tip.it (31 October 2006) and Zybez (14 August 2006) list (MR-41).",
+    "chance": {
+        "everyTicks": 500,
+        "oneIn": 24,
+        "oneInForWhoStays": 12
+    },
+    "landings": [
+        { "at": [3278, 3500, 1], "place": "The Jolly Boar Inn, upstairs" },
+        { "at": [3097, 3268, 1], "place": "Morgan's house in Draynor, upstairs" },
+        { "at": [2954, 3388, 2], "place": "The tower of Falador's general store" },
+        { "at": [3221, 3474, 3], "place": "Varrock Palace, the south-east tower" },
+        { "at": [3229, 3223, 1], "place": "Lumbridge Castle, the northern gate tower" },
+        { "at": [3097, 9567, 0], "place": "The Wizards' Tower's basement" },
+        { "at": [3287, 3190, 2], "place": "Zeke's scimitar shop, the top floor" },
+        { "at": [2964, 3213, 1], "place": "The north-eastern house of Rimmington, upstairs" },
+        { "at": [2519, 3426, 1], "place": "The Tourist Information Centre, upstairs" },
+        { "at": [2700, 3403, 2], "place": "The Sorcerer's Tower, by Thormac" },
+        { "at": [2536, 3076, 1], "place": "Yanille's south-western wall" },
+        { "at": [2434, 3346, 0], "place": "West of Ardougne, by the outpost" },
+        { "at": [2787, 3515, 0], "place": "Camelot, outside the topiary" },
+        { "at": [2616, 3292, 1], "place": "East Ardougne's general store, upstairs" },
+        { "at": [2898, 3423, 1], "place": "Taverley, by Sanfew" },
+        { "at": [2708, 3472, 1], "place": "Seers' Village, above the spinning wheel" },
+        { "at": [2663, 3111, 0], "place": "The second bridge to Hazelmere" },
+        { "at": [2651, 3163, 1], "place": "Port Khazard, above the anvil" },
+        { "at": [2772, 3235, 0], "place": "Brimhaven's northern dock" },
+        { "at": [2613, 3208, 1], "place": "Ardougne's monastery, the eastern tower" },
+        { "at": [3104, 3163, 2], "place": "The Wizards' Tower, by Mizgog" },
+        { "at": [3218, 9618, 0], "place": "Lumbridge Castle's cellar" },
+        { "at": [3263, 3424, 0], "place": "Varrock's eastern bank" }
+    ],
+    "oldMansGifts": {
+        "outOf": 150,
+        "gifts": [
+            { "item": "rs:coins", "amounts": [80, 160, 320, 640], "weight": 50 },
+            { "item": "rs:uncut_sapphire", "weight": 32 },
+            { "item": "rs:kebab", "weight": 16 },
+            { "item": "rs:uncut_emerald", "weight": 16 },
+            { "item": "rs:spinach_roll", "weight": 14 },
+            { "item": "rs:uncut_ruby", "weight": 8 },
+            { "item": "rs:coins", "amounts": [240], "weight": 6 },
+            { "item": "rs:cosmic_talisman", "weight": 4 },
+            { "item": "rs:uncut_diamond", "weight": 2 },
+            { "item": "rs:half_of_a_key", "weight": 1 },
+            { "item": "rs:half_of_a_key:987", "weight": 1 }
+        ]
+    }
+}

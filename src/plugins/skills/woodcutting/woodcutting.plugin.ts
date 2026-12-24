@@ -1,3 +1,4 @@
+import { skillTurnTaken } from '@engine/action/pipe/skill-turn.action';
 import { findItem } from '@engine/config/config-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { random, randomBetween } from '@engine/util/rng';
@@ -171,7 +172,7 @@ const firstSwing = async (chop: Chop): Promise<boolean> => {
     const { player, treeData } = chop;
     for (;;) {
         const axe = readyToSwing(player, treeData);
-        if (!axe) {
+        if (!axe || skillTurnTaken(player, { work: 'woodcutting', object: chop.tree })) {
             return false;
         }
         const now = turnClock.tick;

@@ -1,4 +1,5 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { skillTurnTaken } from '@engine/action/pipe/skill-turn.action';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { activeWorld } from '@engine/world';
@@ -152,7 +153,7 @@ const nextTick = async (player: Player): Promise<boolean> => {
 const firstSwing = async (player: Player, object: LandscapeObject, rock: Rock): Promise<boolean> => {
     for (;;) {
         const pickaxe = readyToSwing(player, rock);
-        if (!pickaxe) {
+        if (!pickaxe || skillTurnTaken(player, { work: 'mining', object })) {
             return false;
         }
         const now = turnClock.tick;

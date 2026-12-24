@@ -11801,6 +11801,44 @@
             },
             "options": ["Talk-to", null, null, null, null],
             "render_priority": true
+        },
+        "skills": {
+            "hitpoints": 255,
+            "attack": 50,
+            "strength": 1,
+            "defence": 1,
+            "ranged": 50,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "animations": {
+            "attack": 928
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_range": 1,
+            "projectile": {
+                "travel": 33,
+                "profile": {
+                    "start_height": 45,
+                    "end_height": 40,
+                    "delay": 51,
+                    "slope": 25,
+                    "length": 5,
+                    "offset": 11,
+                    "step": 5
+                }
+            },
+            "attacks": [{ "type": "ranged", "attack_range": 1, "max_hit": 1 }],
+            "retaliates": false,
+            "ignores_single_way": true,
+            "sounds": {
+                "attack": 2708
+            }
         }
     },
     "rs:mubariz": {

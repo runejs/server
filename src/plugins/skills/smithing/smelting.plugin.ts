@@ -1,6 +1,7 @@
 import type { ButtonActionHook, buttonActionHandler } from '@engine/action/pipe/button.action';
 import type { ItemOnObjectActionHook, itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
 import type { ObjectInteractionActionHook, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { skillTurnTaken } from '@engine/action/pipe/skill-turn.action';
 import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { questMap } from '@engine/plugins/loader';
@@ -124,6 +125,10 @@ export const smelt = async (player: Player, smeltable: Smeltable, amount: number
             return;
         }
 
+        if (skillTurnTaken(player, { work: 'smelting' })) {
+            return;
+        }
+
         player.playAnimation(animationIds.smelting);
         player.outgoingPackets.playSound(soundIds.smelting);
         if (bar.processMessage) {
@@ -237,6 +242,9 @@ export const smeltCannonballs: itemOnObjectActionHandler = async ({ player }) =>
         return;
     }
     if (!player.hasItemInInventory(gameId('rs:steel_bar'))) {
+        return;
+    }
+    if (skillTurnTaken(player, { work: 'cannonballs' })) {
         return;
     }
 

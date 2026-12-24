@@ -1,4 +1,5 @@
 import type { ItemOnObjectAction } from '@engine/action/pipe/item-on-object.action';
+import { skillTurnTaken } from '@engine/action/pipe/skill-turn.action';
 import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
@@ -102,7 +103,7 @@ const pickPiece = async ({ player, childId }: { player: Player; childId: number 
         return;
     }
     await makeInBatches(player, amount, {
-        ready: () => canCast(player, row, piece),
+        ready: () => canCast(player, row, piece) && !skillTurnTaken(player, { work: 'jewellery' }),
         start: () => atFurnace(player),
         make: () => castOnce(player, row, piece),
     });
@@ -173,7 +174,7 @@ const pickSilver = async ({ player, childId }: { player: Player; childId: number
         return;
     }
     await makeInBatches(player, amount, {
-        ready: () => canCastSilver(player, piece),
+        ready: () => canCastSilver(player, piece) && !skillTurnTaken(player, { work: 'jewellery' }),
         start: () => atFurnace(player),
         make: () => castSilver(player, piece),
     });

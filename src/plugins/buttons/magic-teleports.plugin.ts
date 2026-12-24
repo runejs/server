@@ -1,6 +1,7 @@
 import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
 import type { ButtonAction, ButtonActionHook } from '@engine/action/pipe/button.action';
 import type { combatHitActionHandler } from '@engine/action/pipe/combat-hit.action';
+import { skillTurnTaken } from '@engine/action/pipe/skill-turn.action';
 import { findItem, findQuest, widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
@@ -485,6 +486,9 @@ const castTeleport = async (player: Player, spell: Teleports): Promise<void> => 
         const refusal = questRefusal(player, spell);
         if (refusal) {
             player.sendMessage(refusal);
+            return;
+        }
+        if (skillTurnTaken(player, { work: 'spells' })) {
             return;
         }
         consumeRunes(player, asCast);

@@ -1,4 +1,5 @@
 import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
+import { skillTurnTaken } from '@engine/action/pipe/skill-turn.action';
 import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
@@ -84,6 +85,9 @@ const cookAll = async (
             return;
         }
         if (!stillThere(player, where.objectId, where.position)) {
+            return;
+        }
+        if (player.inventory.has(gameId(raw)) && skillTurnTaken(player, { work: 'cooking' })) {
             return;
         }
         if (!take(player, [raw])) {
