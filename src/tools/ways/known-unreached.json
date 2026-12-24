@@ -1,0 +1,425 @@
+{
+    "as the map has it: caged, in the water, or where nobody walks": {
+        "36_48": ["object 2023"],
+        "36_53": ["object 1281"],
+        "36_55": ["object 1281","object 1309"],
+        "37_47": ["object 2023"],
+        "37_48": ["object 2023"],
+        "37_49": ["object 1281"],
+        "37_53 Tree Gnome Stronghold": ["rs:duck","rs:duck:45","rs:gnome_child","rs:gnome_troop","rs:gnome_woman:169"],
+        "37_55": ["object 1281"],
+        "37_56": ["object 1281"],
+        "37_75 round the nature altar": ["object 1281"],
+        "40_51 Ardougne Zoo and its walls": ["rs:archer","rs:monkey","rs:wolf"],
+        "40_53": ["rs:duck","rs:duck:45"],
+        "40_54": ["object 1308"],
+        "41_48": ["rs:jungle_spider"],
+        "41_51 Ardougne Zoo": ["rs:grizzly_bear","rs:unicorn"],
+        "42_53": ["object 1281"],
+        "44_52 Entrana's church tower": ["rs:monk"],
+        "44_75 round the air altar": ["object 1281"],
+        "46_48": ["object 10089"],
+        "46_52": ["rs:duck","rs:duck:45"],
+        "47_47": ["object 3037"],
+        "47_48": ["object 3037"],
+        "48_47": ["object 3037"],
+        "48_152 Draynor Manor's cellar": ["rs:rat"],
+        "49_51": ["rs:duck","rs:duck:45","rs:duckling"],
+        "49_52": ["object 1281","object 1308","rs:duck","rs:duck:45"],
+        "49_58": ["rs:rat"],
+        "49_60": ["rs:red_dragon"],
+        "50_50": ["rs:duck","rs:duck:45"],
+        "50_51": ["rs:duck","rs:duck:45"],
+        "50_53 Varrock, east bank": ["rs:banker:495"],
+        "52_45 the river Elid": ["rs:crocodile"],
+        "52_46": ["object 2670"],
+        "52_47": ["object 2670"],
+        "52_49": ["object 2670"],
+        "52_52": ["object 1281"],
+        "58_54": ["rs:rat"]
+    },
+    "fault JM-14: nobody sails to Waterbirth Island": {
+        "28_68 Waterbirth Island and its dungeon": ["rs:bardur","rs:dagannoth_fledgeling","rs:dagannoth:2887","rs:dagannoth:2888","rs:wallasalki:2884"],
+        "29_68 Waterbirth Island and its dungeon": ["rs:dagannoth:2887","rs:dagannoth:2888","rs:giant_rock_crab:2885","rs:wallasalki:2884"],
+        "38_158 Waterbirth Island and its dungeon": ["rs:dagannoth:2455"],
+        "39_58 Waterbirth Island and its dungeon": ["rs:hobgoblin"],
+        "39_158 Waterbirth Island and its dungeon": ["rs:dagannoth:2456","rs:wallasalki"],
+        "45_69 Waterbirth Island and its dungeon": ["rs:dagannoth_prime","rs:dagannoth_rex","rs:dagannoth_supreme","rs:spinolyp","rs:spinolyp:2894","rs:spinolyp:2896"]
+    },
+    "fault WC-1: the door 15056 of Father Urhney's hut is dead": {
+        "49_49 Father Urhney's hut": ["rs:father_urhney"]
+    },
+    "fault WC-2: the staircases 4493 to 4496 and doors 10527 and 10529 are dead": {
+        "53_55 Slayer Tower": ["rs:abyssal_demon","rs:bloodveld","rs:bloodveld:1619","rs:gargoyle","rs:infernal_mage","rs:infernal_mage:1644","rs:infernal_mage:1645","rs:infernal_mage:1646","rs:infernal_mage:1647","rs:nechryael"]
+    },
+    "fault WC-3: the ladders 1765 to 1768 of the Lava Maze are dead": {
+        "35_73 King Black Dragon's lair": ["rs:king_black_dragon"],
+        "47_160 Lava Maze Dungeon": ["object 2106","rs:black_dragon","rs:greater_demon","rs:poison_spider"]
+    },
+    "fault WC-4: Taverley Dungeon's gate 2623 and jail doors 2631 are dead": {
+        "45_151 Taverley Dungeon's jail": ["rs:dwarf","rs:rat"],
+        "45_154 Taverley Dungeon, past the gate": ["object 2096","object 2097","object 2102","object 2103","object 2104","object 2105","object 2106","object 2107","rs:blue_dragon","rs:giant_bat"]
+    },
+    "fault WC-6: the TzHaar's cave entrance 9358 is dead": {
+        "38_80 TzHaar City": ["object 9390","object 15576","object 15577","object 15578","object 15579","object 15580","object 15581","rs:tzhaar_hur_lek","rs:tzhaar_hur_tel","rs:tzhaar_hur:2600","rs:tzhaar_hur:2601","rs:tzhaar_hur:2602","rs:tzhaar_hur:2603","rs:tzhaar_ket_zuh","rs:tzhaar_ket:2614","rs:tzhaar_ket:2615","rs:tzhaar_ket:2616","rs:tzhaar_mej","rs:tzhaar_mej_roh","rs:tzhaar_mej:2592","rs:tzhaar_mej:2595","rs:tzhaar_mej:2597","rs:tzhaar_xil:2606","rs:tzhaar_xil:2607","rs:tzhaar_xil:2608","rs:tzhaar_xil:2609"]
+    },
+    "fault WC-7: the Fremennik Slayer Dungeon's entrance 4499 is dead": {
+        "42_156 Fremennik Slayer Dungeon": ["rs:basilisk","rs:jelly","rs:jelly:1638","rs:jelly:1639","rs:jelly:1640","rs:jelly:1641","rs:jelly:1642","rs:kurask","rs:kurask:1609","rs:turoth:1627","rs:turoth:1628","rs:turoth:1629","rs:turoth:1630"],
+        "43_156 Fremennik Slayer Dungeon": ["rs:cave_crawler","rs:cave_crawler:1601","rs:cave_crawler:1602","rs:cave_crawler:1603","rs:cockatrice","rs:pyrefiend","rs:pyrefiend:1634","rs:pyrefiend:1635","rs:pyrefiend:1636","rs:rockslug"]
+    },
+    "fault WC-8: the Goblin Cave's entrance 2 is dead": {
+        "40_153 Goblin Cave": ["rs:dungeon_rat","rs:giant_bat","rs:goblin","rs:goblin_with_helmet","rs:goblin_with_spear","rs:rat"]
+    },
+    "fault WC-9: the staircase 1728 and gates 2154 of Yanille's dungeon are dead": {
+        "40_148 Yanille's dungeon": ["rs:chaos_druid","rs:salarin_the_twisted","rs:sigbert_the_adventurer","rs:zombie:75"],
+        "40_149 Yanille's dungeon": ["rs:poison_spider"]
+    },
+    "fault WC-10: the staircases 11888 to 11890 are dead": {
+        "45_52 Dark Wizards' Tower": ["rs:dark_wizard:3242","rs:dark_wizard:3243","rs:dark_wizard:3244","rs:dark_wizard:3245"]
+    },
+    "fault WC-11: the ladders 14745 to 14747 are dead": {
+        "47_56 Dark Warriors' Fortress": ["rs:dark_warrior"]
+    },
+    "fault WC-12: the Wilderness course's ladder 14758 is dead": {
+        "46_161 under the Wilderness course": ["rs:skeleton:92"]
+    },
+    "fault WC-13: the old ruin entrance 18266 is dead": {
+        "42_151 Witchaven's dungeon": ["object 2099","rs:hellhound","rs:hobgoblin:123","rs:ogre"]
+    },
+    "fault WC-14: Golrie's ladder 5250 is dead": {
+        "39_149 under the Tree Gnome Village": ["rs:giant_bat","rs:hobgoblin","rs:zombie","rs:zombie:75"]
+    },
+    "fault WC-15: the wyverns' cavern 10596 is dead": {
+        "47_149 Asgarnian Ice Dungeon, the wyverns": ["rs:skeletal_wyvern","rs:skeletal_wyvern:3069","rs:skeletal_wyvern:3070","rs:skeletal_wyvern:3071"]
+    },
+    "fault WC-16: Rellekka's mine gate 4311 is dead": {
+        "41_57 Rellekka's mine": ["object 2096","object 2097","object 2100","object 2101","object 2108","object 2109"],
+        "41_58 by Rellekka's mine": ["rs:hobgoblin:123"]
+    },
+    "fault WC-17: the staircases 14735 to 14737 are dead": {
+        "51_61 Rogues' Castle": ["rs:rogue"]
+    },
+    "fault WC-18: the climbing rocks 16535 and 16536 are dead": {
+        "52_44 Agility Pyramid": ["rs:simon_templeton"]
+    },
+    "freeze: Pest Control": {
+        "41_41 Void Knights' Outpost": ["object 14367","rs:banker","rs:squire:3796","rs:squire:3798","rs:squire:3799","rs:warrior:1318"]
+    },
+    "freeze: Tai Bwo Wannai Cleanup": {
+        "44_48 Hardwood Grove": ["object 9034","object 9036","rs:snake"]
+    },
+    "freeze: Temple Trekking": {
+        "32_78": ["rs:zombie:3622"]
+    },
+    "freeze: the Games Room": {
+        "34_77 under Burthorpe": ["rs:rachael"]
+    },
+    "freeze: the Ranging Guild's tower, and Hemenster's contest": {
+        "41_53 Ranging Guild": ["object 1308","rs:tower_advisor","rs:tower_advisor:685","rs:tower_advisor:686","rs:tower_advisor:687"]
+    },
+    "freeze: the swamp caves wait for light sources": {
+        "49_149 Lumbridge Swamp Caves": ["rs:big_frog","rs:cave_bug","rs:cave_crawler","rs:cave_crawler:1602","rs:cave_crawler:1603","rs:cave_slime","rs:fishing_spot:2067"],
+        "50_149 Lumbridge Swamp Caves": ["rs:big_frog","rs:cave_bug","rs:cave_goblin","rs:cave_goblin:1823","rs:cave_goblin:1824","rs:cave_goblin:1825","rs:cave_slime","rs:fishing_spot:2068","rs:giant_frog","rs:rockslug","rs:rockslug:1623"]
+    },
+    "freeze: the Warriors' Guild": {
+        "44_55 Warriors' Guild": ["object 2213","rs:anton","rs:lidio","rs:lilly"]
+    },
+    "freeze: Trouble Brewing and its island": {
+        "33_79": ["rs:fever_spider","rs:zombie_pirate","rs:zombie_pirate:2838","rs:zombie_pirate:2839","rs:zombie_pirate:2840","rs:zombie_pirate:2841","rs:zombie_pirate:2842","rs:zombie_swab","rs:zombie_swab:2844","rs:zombie_swab:2845","rs:zombie_swab:2846","rs:zombie_swab:2847","rs:zombie_swab:2848"]
+    },
+    "map copy": {
+        "30_78 random event": ["object 68","object 1281","object 1309"],
+        "36_71 Isafdar": ["object 1309","rs:chicken","rs:chicken:1017","rs:grizzly_bear_cub","rs:grizzly_bear:1195","rs:rabbit","rs:rabbit:1193","rs:rabbit:1194","rs:tyras_guard"],
+        "39_71 Karamja": ["object 452","object 453","rs:fishing_spot:1176","rs:fishing_spot:1177","rs:monkey"],
+        "40_69": ["rs:giant_bat","rs:hobgoblin","rs:zombie","rs:zombie:75"],
+        "40_71 the shipyard": ["rs:shipyard_worker","rs:shipyard_worker:39"],
+        "40_74 random event": ["rs:pheasant","rs:pheasant:2460","rs:pheasant:2461","rs:pheasant:2462"],
+        "45_73 Burthorpe": ["object 1281","rs:bartender:739","rs:soldier"]
+    },
+    "not traced: nobody has found out what leads there": {
+        "30_83": ["object 3863"],
+        "33_76": ["object 1281","object 1308","object 2213","object 5551","object 5553","object 7053"],
+        "36_150": ["object 4008"],
+        "36_161": ["object 16998","object 16999","object 17000","object 17001","object 17002","object 17003","object 17004","object 17005","object 17006"],
+        "40_152": ["object 453"],
+        "41_152": ["rs:giant_spider"],
+        "45_46": ["object 452"],
+        "47_73": ["object 2670"],
+        "51_154": ["rs:rat"]
+    },
+    "quest: A Soul's Bane": {
+        "51_153 Tolna's rift": ["rs:angry_bear:3664","rs:angry_giant_rat:3662","rs:angry_goblin:3663","rs:angry_unicorn:3661","rs:confusion_beast:3666","rs:fear_reaper:3665","rs:hopeless_creature:3667"]
+    },
+    "quest: Between a Rock...": {
+        "36_77 the arzinian mine": ["object 2098","object 2099"],
+        "37_77 the arzinian mine": ["object 2098","object 2099"],
+        "39_77 the arzinian mine": ["object 2098","object 2099"],
+        "40_77 the arzinian mine": ["object 2098","object 2099"]
+    },
+    "quest: Cabin Fever": {
+        "28_75 a pirate ship": ["rs:pirate:3188","rs:pirate:3189","rs:pirate:3190","rs:pirate:3191","rs:pirate:3192","rs:pirate:3193","rs:pirate:3194","rs:pirate:3195","rs:pirate:3196","rs:rat"],
+        "57_45 Mos Le'Harmless": ["rs:trader_crewmember:4653"],
+        "57_46 Mos Le'Harmless": ["object 11338","rs:banker:3198","rs:banker:3199","rs:charley","rs:joe:3163","rs:mama","rs:mike","rs:rat","rs:smith"],
+        "58_146 Mos Le'Harmless's caves": ["rs:cave_horror","rs:cave_horror:4354","rs:cave_horror:4355"],
+        "58_147 Mos Le'Harmless's caves": ["rs:cave_horror","rs:cave_horror:4355","rs:cave_horror:4356"],
+        "59_47 Mos Le'Harmless's east": ["object 9034","object 9036"],
+        "59_147 Mos Le'Harmless's caves": ["rs:cave_horror:4354","rs:cave_horror:4355","rs:cave_horror:4356"]
+    },
+    "quest: Clock Tower": {
+        "40_150 the thieves' cave, and the Clock Tower's cellars": ["rs:dungeon_rat:224","rs:rat"]
+    },
+    "quest: Creature of Fenkenstrain": {
+        "54_155 the experiments' cave": ["rs:experiment","rs:experiment:1677","rs:experiment:1678"],
+        "55_155 the experiments' cave": ["rs:experiment","rs:experiment:1677","rs:experiment:1678"]
+    },
+    "quest: Death Plateau": {
+        "45_55 Burthorpe Castle": ["rs:archer:1075"]
+    },
+    "quest: Desert Treasure": {
+        "41_79 the Shadow Dungeon": ["rs:giant_skeleton"],
+        "42_79 the Shadow Dungeon": ["rs:bat","rs:giant_bat","rs:giant_rat","rs:Giant_rat","rs:giant_skeleton","rs:rat","rs:shadow_hound"],
+        "43_77 the pyramid": ["rs:mummy:1961","rs:mummy:1962","rs:mummy:1963","rs:mummy:1964"],
+        "44_58 the ice path": ["rs:ice_troll:1936","rs:ice_troll:1937","rs:ice_troll:1938","rs:ice_troll:1939","rs:ice_troll:1940","rs:ice_troll:1941","rs:ice_troll:1942"],
+        "44_77 the pyramid": ["rs:mummy:1961","rs:mummy:1962","rs:mummy:1963","rs:mummy:1964"],
+        "45_58 the ice path": ["rs:ice_wolf:1951","rs:ice_wolf:1952","rs:ice_wolf:1953","rs:ice_wolf:1954","rs:ice_wolf:1955","rs:ice_wolf:1956"],
+        "45_77 the pyramid": ["rs:mummy:1962","rs:mummy:1963"],
+        "50_146 the smoky well": ["rs:dust_devil","rs:fire_elemental","rs:fire_giant","rs:pyrefiend","rs:pyrefiend:1634"],
+        "51_146 the smoky well": ["rs:fire_elemental","rs:fire_giant","rs:pyrefiend","rs:pyrefiend:1634","rs:pyrefiend:1635","rs:pyrefiend:1636"]
+    },
+    "quest: Dragon Slayer": {
+        "44_50 Crandor": ["object 2096","object 2097","object 2103","object 2105","rs:moss_giant","rs:skeleton:92"],
+        "44_51 Crandor": ["object 2097","object 2098","object 2102","rs:hobgoblin","rs:king_scorpion","rs:lesser_demon"],
+        "44_150 under Crandor": ["rs:elvarg","rs:lesser_demon","rs:rat","rs:skeleton:92","rs:skeleton:93"],
+        "45_50 Melzar's Maze": ["object 1281","rs:ghost:749","rs:giant_rat:748","rs:giant_rat:2722","rs:giant_rat:2723","rs:rat","rs:skeleton:750","rs:skeleton:2724","rs:skeleton:2725"],
+        "45_150 under Melzar's Maze": ["rs:lesser_demon:752","rs:melzar_the_mad","rs:rat","rs:spider","rs:zombie:751"]
+    },
+    "quest: Elemental Workshop I": {
+        "42_154 Elemental Workshop": ["rs:air_elemental","rs:earth_elemental","rs:fire_elemental","rs:water_elemental"]
+    },
+    "quest: Enter the Abyss": {
+        "47_75 the Abyss": ["object 7142","object 7143","object 7144","object 7145","object 7146","object 7147","object 7148","object 7149","object 7152","object 7153","rs:abyssal_guardian","rs:abyssal_leech","rs:abyssal_walker","rs:dark_mage:2262"]
+    },
+    "quest: Fairytale I - Growing Pains": {
+        "37_68 Zanaris": ["rs:baby_tanglefoot","rs:baby_tanglefoot:3320","rs:fungi:3345"]
+    },
+    "quest: Fight Arena": {
+        "40_49 the Fight Arena": ["rs:bouncer","rs:general_khazard","rs:khazard_guard","rs:khazard_guard:254","rs:khazard_guard:256","rs:khazard_ogre","rs:khazard_scorpion"]
+    },
+    "quest: Fishing Contest": {
+        "44_154 under White Wolf Mountain": ["rs:dwarf:120","rs:holoy"]
+    },
+    "quest: Ghosts Ahoy": {
+        "57_54 Port Phasmatys": ["object 5276","object 11666","rs:ghost_banker","rs:ghost_shopkeeper","rs:trader_crewmember:4652","rs:trader_crewmember:4655","rs:unnamed_1687"]
+    },
+    "quest: Hazeel Cult": {
+        "40_151 the cult's cave, and the Clock Tower's rats": ["rs:alomone","rs:clivet","rs:dungeon_rat","rs:hazeel_cultist","rs:rat"]
+    },
+    "quest: Heroes' Quest": {
+        "42_148 the lava eels' pool": ["object 2630"],
+        "43_49 Scarface Pete's mansion": ["rs:grip","rs:pirate_guard"],
+        "45_54 Heroes' Guild": ["object 409","rs:helemos"]
+    },
+    "quest: Holy Grail": {
+        "41_73 the Fisher Realm": ["object 312","object 1281","rs:duck","rs:duck:45","rs:fishing_spot:314","rs:ram:3673"],
+        "43_73 the Fisher Realm": ["object 312","rs:black_knight_titan"]
+    },
+    "quest: Horror from the Deep": {
+        "39_156 under the lighthouse": ["rs:dagannoth","rs:dagannoth:1339","rs:dagannoth:1340","rs:dagannoth:1341","rs:dagannoth:1342","rs:dagannoth:1343"]
+    },
+    "quest: Icthlarin's Little Helper": {
+        "50_145 under Sophanem": ["object 6552","rs:mummy:1961","rs:mummy:1962","rs:mummy:1963","rs:mummy:1964"],
+        "51_43 Sophanem": ["object 2644","rs:linen_worker","rs:locust","rs:plague_frog"],
+        "51_143 under Sophanem": ["rs:mummy:2015","rs:mummy:2016","rs:mummy:2017","rs:mummy:2018","rs:mummy:2019"]
+    },
+    "quest: In Search of the Myreque": {
+        "54_153 the hollows' cave": ["rs:deadly_red_spider","rs:giant_rat","rs:Giant_rat","rs:goblin","rs:goblin_with_helmet","rs:goblin_with_spear","rs:hobgoblin","rs:hobgoblin:123","rs:poison_spider","rs:rat"]
+    },
+    "quest: Jungle Potion": {
+        "44_148 the pothole cave": ["rs:jogre"]
+    },
+    "quest: Legends' Quest": {
+        "37_73": ["object 450","rs:irvig_senay","rs:lesser_demon","rs:ranalph_devere","rs:san_tojalon"],
+        "42_52 Legends' Guild": ["rs:banker","rs:banker:495","rs:fionella","rs:siegfried_erkle"],
+        "42_152 under the Legends' Guild": ["rs:giant_bat","rs:pit_scorpion","rs:shadow_warrior"],
+        "43_45 Kharazi Jungle": ["object 2887","object 2889","object 2890","object 2892","object 2893","rs:jungle_savage","rs:jungle_wolf","rs:oomlie_bird"],
+        "43_145 the Viyeldi caves": ["object 450","object 452","object 453","rs:death_wing","rs:ungadulu"],
+        "44_45 Kharazi Jungle": ["object 2887","object 2889","object 2890","object 2892","object 2893","object 9036","rs:jungle_savage","rs:jungle_wolf","rs:oomlie_bird"],
+        "45_45 Kharazi Jungle": ["object 2887","object 2889","object 2890","object 2892","object 2893","object 9036","rs:jungle_savage","rs:jungle_wolf","rs:oomlie_bird","rs:snake"]
+    },
+    "quest: Lost City": {
+        "33_75 the cosmic altar": ["object 2471","object 2484"],
+        "37_69 Zanaris": ["object 1281","object 1309","object 12100","rs:banker:498","rs:fairy","rs:fairy_shop_assistant","rs:fairy_shop_keeper","rs:fungi","rs:otherworldly_being"],
+        "38_68 Zanaris": ["object 11946","object 11947","object 11948","object 11949","object 11950","object 11951","object 11952","object 11953","object 11954","object 11955","object 11956","object 11963","object 11964","rs:baby_black_dragon","rs:black_dragon"],
+        "38_69 Zanaris": ["object 1281","object 1309","rs:chaeldar","rs:cow:3309","rs:fairy","rs:irksol","rs:jukat"]
+    },
+    "quest: Lunar Diplomacy": {
+        "32_61 Lunar Isle": ["object 2646","object 16700","rs:baba_yaga","rs:melana_moonlander","rs:rimae_sirsalis"],
+        "33_60 Lunar Isle": ["object 2646","object 17010"],
+        "33_61 Lunar Isle": ["object 2646"]
+    },
+    "quest: Monk's Friend": {
+        "40_150 the thieves' cave, and the Clock Tower's cellars": ["rs:head_thief","rs:thief:282"]
+    },
+    "quest: Monkey Madness": {
+        "41_71 a cutscene's copy": ["object 2073"],
+        "42_42 Ape Atoll": ["object 4818","object 4820","object 9034","rs:bird","rs:jungle_spider:1478","rs:snake:1479"],
+        "42_43 Ape Atoll": ["object 4818","object 4820","rs:bird","rs:jungle_spider:1478","rs:monkey_archer:1457","rs:snake:1479","rs:spider:1473"],
+        "42_142 under Ape Atoll": ["rs:monkey_zombie","rs:skeleton:1471","rs:spider:1473"],
+        "42_143 under Ape Atoll": ["object 2073","rs:spider:1473"],
+        "43_42 Ape Atoll": ["object 4818","object 4820","object 9036","rs:bird","rs:jungle_spider:1478","rs:scorpion:1477","rs:snake:1479"],
+        "43_43 Ape Atoll": ["object 4818","object 4820","object 4859","rs:bird","rs:daga","rs:hamab","rs:ifaba","rs:monkey_archer","rs:monkey_archer:1458","rs:monkey_guard:1459","rs:monkey_guard:1460","rs:padulah","rs:scorpion:1477","rs:snake:1479","rs:solihib","rs:spider:1473","rs:tutab"],
+        "43_142 under Ape Atoll": ["rs:monkey_zombie","rs:spider:1473"],
+        "43_143 under Ape Atoll": ["rs:monkey_zombie","rs:monkey_zombie:1466","rs:monkey_zombie:1467","rs:spider:1473"],
+        "45_42 Ape Atoll's east": ["object 4818","object 4820","rs:bird","rs:scorpion:1477","rs:snake:1479"],
+        "46_45 the glider's landing": ["object 2887","object 9034","rs:monkey"]
+    },
+    "quest: Mountain Daughter": {
+        "43_57 Mountain Camp": ["rs:camp_dweller","rs:camp_dweller:1815","rs:camp_dweller:1816","rs:camp_dweller:1817","rs:camp_dweller:1818"]
+    },
+    "quest: Mourning's End Part I": {
+        "36_49 Lletya": ["object 2646","object 8748","object 8749","rs:banker:2354","rs:banker:2355","rs:dalldav","rs:elf_warrior:2359","rs:elf_warrior:2360","rs:elf_warrior:2361","rs:elf_warrior:2362","rs:eudav","rs:gethin","rs:oronwen","rs:ram:3673"]
+    },
+    "quest: Mourning's End Part II": {
+        "29_72 Temple of Light": ["rs:shadow"],
+        "31_72 the mourners' mine": ["object 2107","rs:dark_beast","rs:mourner:2373"],
+        "34_75 the death altar": ["object 2475","object 2488","rs:ghost"]
+    },
+    "quest: Nature Spirit": {
+        "53_152 the grotto": ["object 3521"]
+    },
+    "quest: Observatory Quest": {
+        "37_147 the Observatory's dungeon": ["rs:goblin","rs:goblin_guard","rs:goblin_with_spear","rs:rat"]
+    },
+    "quest: Priest in Peril": {
+        "53_54 Paterdomus": ["object 409","rs:monk_of_zamorak:1044","rs:monk_of_zamorak:1045","rs:monk_of_zamorak:1046"]
+    },
+    "quest: Ratcatchers": {
+        "30_73 Keldagrim's rat pits": ["rs:rat"],
+        "44_79 a mansion": ["object 1281","object 1309"],
+        "46_150 Port Sarim's rat pits": ["rs:rat"]
+    },
+    "quest: Recipe for Disaster": {
+        "46_148 the mogres' sea bed": ["rs:crab:3421","rs:crab:3424","rs:mudskipper","rs:mudskipper:3423"],
+        "47_85": ["rs:big_snake"],
+        "48_154 Evil Dave's cellar": ["rs:giant_rat","rs:Giant_rat"]
+    },
+    "quest: Regicide": {
+        "33_48 Port Tyras": ["rs:trader_crewmember","rs:trader_crewmember:4654"],
+        "34_49 Tyras Camp": ["object 1309","rs:chicken","rs:chicken:1017","rs:grizzly_bear_cub","rs:grizzly_bear:1195","rs:quartermaster","rs:rabbit","rs:rabbit:1194","rs:tyras_guard:1203","rs:tyras_guard:1204"],
+        "34_50 Isafdar": ["rs:elf_warrior","rs:elf_warrior:1184","rs:grizzly_bear_cub","rs:grizzly_bear_cub:1197","rs:grizzly_bear:1195","rs:rabbit","rs:rabbit:1193","rs:rabbit:1194"],
+        "34_51 Isafdar": ["rs:rabbit","rs:rabbit:1193","rs:rabbit:1194"],
+        "35_49 Isafdar": ["object 1306","object 2104","rs:dire_wolf","rs:grizzly_bear_cub","rs:grizzly_bear:1195","rs:rabbit","rs:rabbit:1193","rs:rabbit:1194"],
+        "35_50 Isafdar": ["rs:rabbit","rs:rabbit:1193","rs:rabbit:1194"],
+        "35_52 Isafdar, by the wall": ["rs:mourner:2349"],
+        "36_51 Arandar": ["object 4027","object 4028","object 4029","rs:deadly_red_spider","rs:dire_wolf","rs:mourner:2350","rs:mourner:2351"]
+    },
+    "quest: Sea Slug": {
+        "43_51 Fishing Platform": ["rs:fishing_spot:316"]
+    },
+    "quest: Shades of Mort'ton": {
+        "54_151 the shades' catacombs": ["rs:asyn_shadow","rs:fiyr_shadow","rs:phrin_shadow","rs:riyl_shadow"]
+    },
+    "quest: Shadow of the Storm": {
+        "42_76 a cutscene's copy": ["rs:ghost"]
+    },
+    "quest: Shilo Village": {
+        "45_145 Rashiliyia's tomb": ["rs:undead_one","rs:undead_one:503","rs:undead_one:504","rs:undead_one:505"],
+        "45_146 Ah Za Rhoon": ["rs:undead_one","rs:undead_one:503","rs:undead_one:504","rs:undead_one:505"],
+        "45_148 Rashiliyia's tomb": ["rs:rat","rs:spider","rs:undead_one","rs:undead_one:503","rs:undead_one:504","rs:undead_one:505"]
+    },
+    "quest: Spirits of the Elid": {
+        "52_145 under Nardah": ["rs:desert_snake"]
+    },
+    "quest: Swan Song": {
+        "36_56 south of Piscatoris": ["object 1281","object 1309","object 14902","object 14903","object 14904","object 14905","object 14906","object 14907","object 14913","object 14914"],
+        "36_57 Piscatoris": ["object 14921","rs:arnold_lydspor","rs:fishing_spot:3848","rs:skeleton_mage:3851"]
+    },
+    "quest: Temple of Ikov": {
+        "41_153": ["rs:scorpion","rs:skeleton:93"],
+        "41_154": ["rs:guardian_of_armadyl","rs:guardian_of_armadyl:275","rs:lesser_demon","rs:skeleton:92","rs:skeleton:93"],
+        "42_153": ["rs:ice_spider"],
+        "49_54 Lucien's house": ["rs:lucien","rs:rat"]
+    },
+    "quest: The Dig Site": {
+        "52_152 under the Dig Site": ["object 17385","rs:doug_deeping","rs:skeleton"],
+        "52_153 under the Dig Site": ["object 17385","rs:doug_deeping","rs:skeleton"]
+    },
+    "quest: The Fremennik Trials": {
+        "39_60 Miscellania": ["object 312","object 1307","object 2096","object 2097","object 4674","rs:alrik","rs:broddi","rs:chicken:1401","rs:chicken:1402","rs:einar","rs:fishmonger:1393","rs:greengrocer:1394","rs:halla","rs:penguin","rs:rabbit:1404","rs:ragnar","rs:ragnvald","rs:rannveig","rs:rooster:1403","rs:skraeling:1389","rs:skraeling:1391","rs:thora","rs:thorhild","rs:valgerd"],
+        "39_160 under Miscellania": ["object 15246","object 15247","object 15248","rs:finn","rs:halla:3921","rs:osvald","rs:runa"],
+        "40_60 Etceteria": ["object 9034","object 9036","object 15062","rs:banker:1360","rs:chicken:1401","rs:chicken:1402","rs:fishmonger","rs:greengrocer","rs:pyrefiend","rs:rabbit:1404","rs:rooster:1403","rs:skraeling","rs:skraeling:1368"],
+        "40_61 Etceteria": ["rs:penguin"]
+    },
+    "quest: The Giant Dwarf": {
+        "30_77 Blast Furnace": ["rs:jorzik","rs:ordan"],
+        "44_158 the way to Keldagrim": ["object 2090","object 2091","object 2092","object 2093","object 2094","object 2095","object 2096","object 2097","rs:dwarf:120"],
+        "44_159 Keldagrim": ["object 6084","object 6189","rs:agmundi","rs:banker:2163","rs:banker:2164","rs:black_guard_berserker","rs:black_guard_berserker:2135","rs:black_guard_berserker:2136","rs:black_guard:2131","rs:black_guard:2132","rs:black_guard:2133","rs:gunslik","rs:santiri","rs:saro","rs:stonemason","rs:vigr"],
+        "45_159 Keldagrim": ["object 2096","object 2097","rs:black_guard","rs:black_guard:2131","rs:black_guard:2132","rs:gulldamar","rs:hervi","rs:hirko","rs:nolar","rs:randivor","rs:tati","rs:vermundi"]
+    },
+    "quest: The Grand Tree": {
+        "37_54 the gnome guards' platform": ["rs:gnome_guard","rs:gnome_troop","rs:gnome_troop:480"],
+        "38_54 Grand Tree": ["rs:gnome_banker","rs:gnome_guard:164","rs:gnome:67"],
+        "38_154 under the Grand Tree": ["object 2092","object 2093","object 2096","object 2097","object 2098","object 2100","object 2102","object 2103","object 2105","object 2108","object 2109","rs:giant_bat","rs:Giant_rat","rs:gnome_guard","rs:rat"],
+        "46_47 the shipyard": ["rs:foreman","rs:shipyard_worker","rs:shipyard_worker:39","rs:trader_crewmember:4654"]
+    },
+    "quest: The Haunted Mine": {
+        "43_70 the abandoned mine": ["rs:bat","rs:giant_bat","rs:rat"],
+        "43_71 the abandoned mine": ["rs:rat"],
+        "53_150 the way behind the abandoned mine": ["rs:bat","rs:giant_bat"]
+    },
+    "quest: The Lost Tribe": {
+        "51_150 the cave goblins' mines": ["object 6943","object 6944","object 6945","object 6946","rs:cave_goblin_guard","rs:cave_goblin_guard:2074","rs:cave_goblin_miner","rs:cave_goblin_miner:2070","rs:cave_goblin_miner:2071","rs:cave_goblin_miner:2072","rs:cave_goblin_miner:2076","rs:cave_goblin_miner:2078","rs:nardok"]
+    },
+    "quest: The Slug Menace": {
+        "42_51 Witchaven": ["rs:ezekial_lovecraft"]
+    },
+    "quest: The Tourist Trap": {
+        "51_47 Desert Mining Camp": ["object 2670","object 18991","object 18992","object 18993","object 18994","object 18995","object 18996","object 18997","object 18998","object 18999","object 19000","object 19001","object 19002","rs:rowdy_guard"],
+        "51_147 the mining camp's mine": ["object 18952","object 18953","object 18954","object 19012","object 19013","object 19014","object 19018","object 19019","object 19020","object 19024","object 19025","object 19026","rs:rowdy_guard","rs:rowdy_slave"]
+    },
+    "quest: Tree Gnome Village": {
+        "39_50 the Khazard stronghold": ["rs:khazard_commander"]
+    },
+    "quest: Troll Romance": {
+        "43_60 Trollweiss": ["rs:ice_wolf","rs:ice_wolf:1559"],
+        "43_159 the way to Trollweiss": ["rs:ice_troll","rs:ice_troll:1561","rs:ice_troll:1562","rs:ice_troll:1563","rs:ice_troll:1564","rs:ice_troll:1565","rs:ice_troll:1566"]
+    },
+    "quest: Troll Stronghold": {
+        "43_158 under Trollheim": ["rs:mountain_troll","rs:mountain_troll:1107","rs:mountain_troll:1108","rs:mountain_troll:1109","rs:mountain_troll:1110","rs:mountain_troll:1111"],
+        "44_157 Troll Stronghold": ["rs:berry:1129","rs:mountain_troll","rs:mountain_troll:1107","rs:mountain_troll:1108","rs:mountain_troll:1109","rs:mountain_troll:1110","rs:mountain_troll:1111","rs:mountain_troll:1112","rs:mountain_troll:1138","rs:troll_general","rs:troll_general:1116","rs:troll_general:1117","rs:twig:1128"]
+    },
+    "quest: Underground Pass": {
+        "31_73 Iban's temple": ["rs:iban_disciple","rs:wizard"],
+        "33_71": ["rs:doomion","rs:holthion","rs:othainian"],
+        "33_72 Iban's temple": ["rs:iban_disciple"],
+        "33_73": ["rs:souless"],
+        "36_153": ["rs:souless"],
+        "36_154": ["rs:blessed_spider","rs:kalrag","rs:souless","rs:spider:1004"],
+        "37_150": ["rs:blessed_giant_rat","rs:giant_bat","rs:goblin_with_helmet","rs:goblin_with_spear","rs:rat","rs:skeleton","rs:skeleton:92"],
+        "37_151": ["object 411","rs:blessed_spider","rs:ogre","rs:sir_carl","rs:sir_harry","rs:sir_jerro","rs:zombie","rs:zombie:75"],
+        "38_151": ["rs:blessed_spider","rs:giant_bat","rs:goblin_with_spear","rs:zombie","rs:zombie:75"]
+    },
+    "quest: Watchtower": {
+        "39_47 by Gu'Tanoth": ["rs:ogre"],
+        "39_48 by Gu'Tanoth": ["rs:ogre:115"],
+        "39_147 skavid caves": ["object 450","object 452","object 453","rs:rat"],
+        "40_47 Gorad's island": ["rs:gorad","rs:ogre:115"],
+        "40_147 the ogre enclave": ["rs:blue_dragon","rs:giant_bat","rs:greater_demon","rs:ogre_chieftain","rs:ogre_shaman","rs:skeleton","rs:spider"]
+    },
+    "quest: Waterfall Quest": {
+        "39_54 Baxtorian Falls": ["object 2027"],
+        "39_153 Glarial's tomb": ["rs:moss_giant:1681","rs:skeleton","rs:skeleton:92","rs:zombie","rs:zombie:75"],
+        "39_154": ["rs:rat"],
+        "40_154 the falls' dungeon": ["rs:fire_giant","rs:giant_bat","rs:rat","rs:shadow_spider","rs:skeleton_mage","rs:skeleton:93"]
+    },
+    "quest: Zogre Flesh Eaters": {
+        "38_47 Jiggig": ["rs:skogre","rs:skogre:2056","rs:skogre:2057","rs:zogre","rs:zogre:2045","rs:zogre:2051","rs:zogre:2052","rs:zogre:2053","rs:zogre:2054","rs:zogre:2055"],
+        "38_146 under Jiggig": ["rs:skogre:2057","rs:zogre","rs:zogre:2045","rs:zogre:2046","rs:zogre:2047","rs:zogre:2048"],
+        "38_147 under Jiggig": ["rs:skogre:2057","rs:zogre","rs:zogre:2045","rs:zogre:2046","rs:zogre:2047","rs:zogre:2048","rs:zogre:2049"]
+    },
+    "the tutorial: only a new player stands there": {
+        "48_48 Tutorial Island": ["object 409","object 450","object 452","object 3037","object 3039","object 3045","rs:banker:953","rs:brother_brace","rs:financial_advisor","rs:fishing_spot:952","rs:master_chef","rs:quest_guide","rs:runescape_guide","rs:survival_expert"],
+        "48_148 under Tutorial Island": ["object 3042","object 3043","object 3044","rs:combat_instructor","rs:giant_rat:950","rs:mining_instructor"],
+        "49_48 Tutorial Island": ["object 3037","rs:chicken:951","rs:magic_instructor"]
+    }
+}
