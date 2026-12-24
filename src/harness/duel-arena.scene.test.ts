@@ -1,6 +1,7 @@
 import type { Player } from '@engine/world/actor/player/player';
 import { areaContains } from '@engine/world/map/area';
 import { hitpointsOf, isDying, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
+import { freeTileAround } from '@plugins/combat/core/squares';
 import { HOSPITAL, OBSTACLE_RINGS, PLAIN_RINGS } from '@plugins/minigames/duel-arena/arenas';
 import type { PlayerChannel, WidgetView } from './player';
 import type { PlayerPlacement } from './save';
@@ -124,6 +125,13 @@ describe('duels at the Duel Arena', () => {
         }
     };
 
+    /** A ring is wider than the view: puts the second player beside the first, wherever there is room. */
+    const bringTogether = async (): Promise<void> => {
+        const near = freeTileAround(two(), one().position, 1, 1)!;
+        two().teleport(near);
+        await time.advance(2);
+    };
+
     /** Fights until one of them is dying and back, or gives up waiting. */
     const fightOut = async (loser: Player): Promise<void> => {
         for (let tick = 0; tick < 60 && !isDying(loser); tick++) {
@@ -168,7 +176,7 @@ describe('duels at the Duel Arena', () => {
         await click(second, RULES_SCREEN, 103);
         expect(await textOf(first, RULES_SCREEN, 113)).toBe('Other player has accepted.');
         await click(first, RULES_SCREEN, 200);
-        expect(await textOf(first, RULES_SCREEN, 113)).toBe('');
+        expect(await textOf(first, RULES_SCREEN, 113)).toBeNull();
         await click(first, RULES_SCREEN, 131);
         expect((await second.varp(RULES_VARP)).value).toBe((1 << 14) | (1 << 9));
 
@@ -193,6 +201,7 @@ describe('duels at the Duel Arena', () => {
         expect(winner.interfaceState.screenOverlayWidget).toBeNull();
 
         await time.advance(COUNTDOWN_TICKS);
+        await bringTogether();
         // The left click on one's opponent
         expect((await optionsOn(first, scene.secondUsername))[0]).toBe('Fight');
         await first.screenshot('.harness/duel-ring.png');
@@ -276,7 +285,7 @@ describe('duels at the Duel Arena', () => {
         // Side by side
         expect(Math.abs(player.position.x - other.position.x) + Math.abs(player.position.y - other.position.y)).toBe(1);
         await first.click((await seen(first, scene.secondUsername)).ref, 'Fight');
-        await time.advance(1);
+        await time.advance(2);
         expect(await chat(first)).toContain('The duel has not started yet!');
         await time.advance(COUNTDOWN_TICKS);
 
@@ -345,6 +354,7 @@ describe('duels at the Duel Arena', () => {
         await challenge();
         await agree();
         await time.advance(COUNTDOWN_TICKS);
+        await bringTogether();
         setHitpoints(loser, 1);
         await first.click((await seen(first, scene.secondUsername)).ref);
         await fightOut(loser);

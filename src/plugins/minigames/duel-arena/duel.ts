@@ -555,7 +555,7 @@ export const forfeit = async (player: Player): Promise<void> => {
         return;
     }
     let sure = false;
-    await dialogue([player], [_ => titled('Do you wish to forfeit?', ['Yes', [execute(() => (sure = true))], 'No', []])]);
+    await dialogue([player], [options => titled('Do you wish to forfeit?', ['Yes', [execute(() => (sure = true))], 'No', []])]);
     if (sure && duel.stage === 'fight' && !duel.sides.some(side => isDying(side.player))) {
         finish(duel, opponentOf(duel, player), true);
     }
