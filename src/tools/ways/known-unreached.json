@@ -60,9 +60,6 @@
         "45_151 Taverley Dungeon's jail": ["rs:dwarf","rs:rat"],
         "45_154 Taverley Dungeon, past the gate": ["object 2096","object 2097","object 2102","object 2103","object 2104","object 2105","object 2106","object 2107","rs:blue_dragon","rs:giant_bat"]
     },
-    "fault WC-5: the volcano's rocks 492 and rope 1764 are dead": {
-        "44_149 Karamja Dungeon": ["object 2098","rs:deadly_red_spider","rs:giant_bat","rs:lesser_demon","rs:skeleton"]
-    },
     "fault WC-6: the TzHaar's cave entrance 9358 is dead": {
         "38_80 TzHaar City": ["object 9390","object 15576","object 15577","object 15578","object 15579","object 15580","object 15581","rs:tzhaar_hur_lek","rs:tzhaar_hur_tel","rs:tzhaar_hur:2600","rs:tzhaar_hur:2601","rs:tzhaar_hur:2602","rs:tzhaar_hur:2603","rs:tzhaar_ket_zuh","rs:tzhaar_ket:2614","rs:tzhaar_ket:2615","rs:tzhaar_ket:2616","rs:tzhaar_mej","rs:tzhaar_mej_roh","rs:tzhaar_mej:2592","rs:tzhaar_mej:2595","rs:tzhaar_mej:2597","rs:tzhaar_xil:2606","rs:tzhaar_xil:2607","rs:tzhaar_xil:2608","rs:tzhaar_xil:2609"]
     },
