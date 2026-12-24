@@ -3,12 +3,12 @@ import type { objectInteractionActionHandler } from '@engine/action/pipe/object-
 import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
-import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { schedule } from '@engine/world/task';
 import type { LandscapeObject } from '@runejs/filestore';
 import { homeOf } from './home';
 import { piecesOf } from './rooms';
+import { type Stock, takeFrom } from './stock';
 
 /**
  * A house's kitchen: food from the larder and crockery from the shelves, as much as one likes (what each has: Jagex's manual, article 2560, 28 August
@@ -18,8 +18,6 @@ import { piecesOf } from './rooms';
  * UNVERIFIED (MF-123): the names on the lists, and every line said, are 2009scape's; which teapot and cup each shelf has are the OSRS wiki's and
  * 2009scape's; the ten seconds the kettle takes, 2009scape's. A film of 2006-07 of tea being made would settle them.
  */
-type Stock = [item: string, called: string][];
-
 const LARDER: Stock = [
     ['rs:tea_leaves', 'Tea Leaves'],
     ['rs:bucket_of_milk', 'Bucket of Milk'],
@@ -75,39 +73,15 @@ const stocks = new Map<number, { stock: Stock; from: string }>([
     }),
 ]);
 
-const A_PAGE = 4;
 /** poh_larder_examine; nothing is named for the shelves. */
 const LOOK_IN_LARDER = 3659;
 
-const search: objectInteractionActionHandler = async ({ player, object }) => {
+const search: objectInteractionActionHandler = ({ player, object }) => {
     const { stock, from } = stocks.get(object.objectId)!;
-    if (!homeOf(player)) {
-        return;
-    }
     if (from === 'larder') {
         player.playAnimation(LOOK_IN_LARDER);
     }
-    const pages = Math.ceil(stock.length / A_PAGE);
-    let wanted: string | null = null;
-    for (let page = 0; wanted === null; page = (page + 1) % pages) {
-        let more = false;
-        const row = ([item, called]: Stock[number]): [string, DialogueTree] => [called, [execute(() => (wanted = item))]];
-        await dialogue(
-            [player],
-            [
-                options => [
-                    ...stock.slice(page * A_PAGE, (page + 1) * A_PAGE).flatMap(row),
-                    ...(pages > 1 ? ['More', [execute(() => (more = true))]] : []),
-                ],
-            ],
-        );
-        if (!more) {
-            break;
-        }
-    }
-    if (wanted !== null && homeOf(player) && !player.giveItem(wanted)) {
-        await dialogue([player], [text => `You need at least one free inventory space to take from the ${from}.`]);
-    }
+    return takeFrom(player, stock, `You need at least one free inventory space to take from the ${from}.`);
 };
 
 /** What each barrel gives, in its own glass. */

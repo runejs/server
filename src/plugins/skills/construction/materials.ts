@@ -18,18 +18,44 @@ const filledCan = (player: Player): number => CANS.findIndex((can, doses) => dos
 
 export const pieceName = ({ icon }: Piece): string => nameOf(icon);
 
+/** The menu has room for so many. */
+const MOST_LINES = 4;
+
 /** The lines under a piece on the menu, as a menu of the kind is recorded ("Air rune: 500", OSRS cap75 tick 15534). */
-export const materialLines = ({ way }: Spot, { materials, nails }: Piece): string[] => [
-    ...Object.entries(materials).map(([key, amount]) => `${nameOf(key)}: ${amount}`),
-    ...(nails ? [`Nails: ${nails}`] : []),
-    ...(way === 'plant' ? ['Watering can'] : []),
-];
+export const materialLines = ({ way, pieces }: Pick<Spot, 'way' | 'pieces'>, { materials, nails, upgradeOf }: Piece): string[] => {
+    const base = pieces.find(({ key }) => key === upgradeOf);
+    const lines = [
+        ...(base ? [pieceName(base)] : []),
+        ...Object.entries(materials).map(([key, amount]) => `${nameOf(key)}: ${amount}`),
+        ...(nails ? [`Nails: ${nails}`] : []),
+        ...(way === 'plant' ? ['Watering can'] : []),
+    ];
+    if (lines.length <= MOST_LINES) {
+        return lines;
+    }
+    // A rune case's: its runes two to a line
+    const runes = Object.keys(materials).filter(key => key.endsWith('_rune'));
+    const pairs = runes.flatMap((key, at) => (at % 2 ? [] : [[key, runes[at + 1]]]));
+    return [
+        ...lines.filter(line => !/ rune: /.test(line)),
+        ...pairs.map(
+            pair =>
+                `${pair.map((key, at) => nameOf(key).split(' ')[0][at ? 'toLowerCase' : 'toString']()).join(', ')}: ${materials[runes[0]]}`,
+        ),
+    ];
+};
 
 export const hasMaterials = (player: Player, { materials }: Piece): boolean =>
     Object.entries(materials).every(([key, amount]) => player.inventory.amount(gameId(key)) >= amount);
 
+/** The hammer or the saw the player lacks, or null. */
+export const toolMissing = (player: Player): string | null => {
+    const missing = TOOLS.find(tool => !holds(player, tool));
+    return missing ? `You need a ${nameOf(missing)} to build this.` : null;
+};
+
 /** What keeps the player from building a piece, or null: a hammer and a saw are "always" needed (article 2556), for a plant a filled watering can. */
-export const hindrance = (player: Player, { way }: Spot, piece: Piece): string | null => {
+export const hindrance = (player: Player, { way }: Pick<Spot, 'way'>, piece: Piece): string | null => {
     // UNVERIFIED (MF-114): these lines are 2009scape's. A film of 2006-07 of each refusal would settle them.
     if (!player.skills.hasLevel('construction', piece.level)) {
         return `You need to have a Construction level of ${piece.level} to build that.`;
@@ -45,12 +71,11 @@ export const hindrance = (player: Player, { way }: Spot, piece: Piece): string |
     if (way === 'plant') {
         return filledCan(player) < 0 ? 'You need a watering can to plant this.' : null;
     }
-    const missing = TOOLS.find(tool => !holds(player, tool));
-    return missing ? `You need a ${nameOf(missing)} to build this.` : null;
+    return toolMissing(player);
 };
 
 /** Takes the materials, but for the nails, which are hammered in one by one; the caller has looked that they are all there. */
-export const takeMaterials = (player: Player, { way }: Spot, { materials }: Piece): void => {
+export const takeMaterials = (player: Player, { way }: Pick<Spot, 'way'>, { materials }: Piece): void => {
     for (const [key, amount] of Object.entries(materials)) {
         takeItems(player, gameId(key), amount);
     }

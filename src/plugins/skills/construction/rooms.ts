@@ -22,6 +22,10 @@ export interface Piece {
     /** Levels in other skills it takes, and experience it gives there. */
     needs?: Partial<Record<SkillName, number>>;
     also?: Partial<Record<SkillName, number>>;
+    /** The piece it is made from, in its place. */
+    upgradeOf?: string;
+    /** The item it is when made at a workbench, to be put up elsewhere. */
+    flatpack?: string;
     /** What comes back to the pack when it is taken out: things on show. */
     returned?: string[];
 }

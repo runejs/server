@@ -1,5 +1,6 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
+import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { take } from 'rxjs/operators';
 import { piecesOf } from './rooms';
@@ -25,31 +26,43 @@ const seats = new Map<number, number>([
     ...piecesOf('dining_room', 'bench_1').map(({ objects }, place): [number, number] => [objects[0], FIRST_BENCH + 2 * place]),
 ]);
 
-const sitDown: objectInteractionActionHandler = async ({ player, object }) => {
-    const { x, y, level, type, orientation, objectId } = object;
-    const seat = new Position(x, y, level);
+/**
+ * Sits the player down on a tile, and has them get up with their next step: whether they sit there. They keep their seat if they have it already;
+ * nobody sits on another's lap.
+ */
+export const sitOn = async (player: Player, seat: Position, facing: 0 | 1 | 2 | 3, turned: 0 | 1 = 0): Promise<boolean> => {
     const { instance } = player;
-    if (player.delayManager.isDelayed() || [...instance.players.values()].some(({ position }) => position.equals(seat))) {
-        return;
+    if (player.position.equals(seat)) {
+        return true;
     }
-    const turned = type === DIAGONAL ? 1 : 0;
+    if (player.delayManager.isDelayed() || [...instance.players.values()].some(({ position }) => position.equals(seat))) {
+        return false;
+    }
     player.playAnimation({ id: Sit.down[turned], delay: SIT_DELAY });
-    player.exactMove(seat, 30, FACING[orientation], true, SIT_DELAY);
+    player.exactMove(seat, 30, facing, true, SIT_DELAY);
     try {
         await player.delayManager.scriptDelay(0);
     } catch {
-        return;
+        return false;
     }
     if (!player.position.equals(seat)) {
-        return;
+        return false;
     }
-    player.playAnimation(seats.get(objectId)! + turned);
     player.walkingQueue.movementEvent$.pipe(take(1)).subscribe(position => {
         // Not when they have left by other means, and walk somewhere else
         if (player.instance === instance && position.distanceBetween(seat) < 3) {
             player.playAnimation(Sit.up[turned]);
         }
     });
+    return true;
+};
+
+const sitDown: objectInteractionActionHandler = async ({ player, object }) => {
+    const { x, y, level, type, orientation, objectId } = object;
+    const turned = type === DIAGONAL ? 1 : 0;
+    if (await sitOn(player, new Position(x, y, level), FACING[orientation], turned)) {
+        player.playAnimation(seats.get(objectId)! + turned);
+    }
 };
 
 export default {

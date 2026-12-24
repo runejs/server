@@ -40,9 +40,12 @@ describe("the rooms' data", () => {
         spots.flatMap(spot => spot.pieces.map(piece => ({ name, spot, piece }))),
     );
 
+    /** Before the workshop's benches; they come and go with those, and say nothing by themselves. */
+    const STOOLS = [15440, 15442];
+
     it.each(pieces)('$name, $spot.key: $piece.key can be built, and taken out again', ({ spot, piece }) => {
         expect(piece.objects).toHaveLength(spot.hotspots.length);
-        for (const id of looksOf(piece)) {
+        for (const id of looksOf(piece).filter((_, index) => !STOOLS.includes(spot.hotspots[index]))) {
             expect(objectOf(id).options?.[4]).toBe('Remove');
         }
         piece.objects.forEach((id, index) => {

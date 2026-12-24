@@ -1,5 +1,5 @@
 {
-    "___source": "Levels, materials and experience: Jagex's manual, articles 2558 (28 August 2006) and 2559 to 2561, 2563, 2564, 2567, 2568 and 2571 (28 August to 2 November 2006). Rooms, their levels and prices: article 2556 (1 November 2006) and the 435's interface 402. Where each room is in the game's map (basic wood, square 29,79), its hotspots and the pieces' objects and pictures: the 435 cache. 'objects' go in place of the spot's 'hotspots', in their order; 'inside' is what hangs there instead when another room is behind the wall (Jagex's names, poh_curtains_1 to 3 and poh_wall_deco_1 to 3; the OSRS wiki's Curtain space); 'doors' are the sides with a doorway, as the map has the room: west 0, north 1, east 2, south 3; 'top' is where the map has the room as it is on an upper floor, its stairs leading down; 'instead' is the spot that must be empty; 'returned' comes back when the piece is taken out; 'waiting' are hotspots nothing can be built on yet: the family crest's decorations, the servants' bell, the taxidermist's trophies, and the portraits, landscapes and maps of Sir Renitee.",
+    "___source": "Levels, materials and experience: Jagex's manual, articles 2558 (28 August 2006) and 2559 to 2563, 2564, 2567, 2568 and 2571 (28 August to 2 November 2006). Rooms, their levels and prices: article 2556 (1 November 2006) and the 435's interface 402. Where each room is in the game's map (basic wood, square 29,79), its hotspots and the pieces' objects and pictures: the 435 cache. 'objects' go in place of the spot's 'hotspots', in their order; 'inside' is what hangs there instead when another room is behind the wall (Jagex's names, poh_curtains_1 to 3 and poh_wall_deco_1 to 3; the OSRS wiki's Curtain space); 'doors' are the sides with a doorway, as the map has the room: west 0, north 1, east 2, south 3; 'top' is where the map has the room as it is on an upper floor, its stairs leading down; 'instead' is the spot that must be empty; 'returned' comes back when the piece is taken out; 'waiting' are hotspots nothing can be built on yet: the family crest's decorations, the servants' bell, the taxidermist's trophies, the portraits, landscapes and maps of Sir Renitee, and the heraldry of his crests; 'upgradeOf' is the piece it is made from, in its place; 'flatpack' is the piece as a workbench makes it.",
     "___unverified": "UNVERIFIED (MF-109): the fern among the small plants gives 100: the manual has 70, the same as the small fern before it, but the bag is that of the reeds, the tall plant and the huge plant, which it has at 100, and OSRS has 100. A film of 2006-07 of one planted would settle it.",
     "rooms": {
         "parlour": {
@@ -326,6 +326,49 @@
                     "hotspots": [15397]
                 }
             }
+        },
+        "workshop": {
+            "name": "Workshop",
+            "level": 15,
+            "cost": 10000,
+            "button": 164,
+            "from": [1856, 5096],
+            "doors": [1, 3],
+            "waiting": [15450],
+            "spots": {
+                "workbench": {
+                    "set": "workbenches",
+                    "hotspots": [15439, 15440]
+                },
+                "clockmaking": {
+                    "set": "clockmaking_tables",
+                    "hotspots": [15441, 15442]
+                },
+                "tools_1": {
+                    "set": "tool_stores",
+                    "hotspots": [15443]
+                },
+                "tools_2": {
+                    "set": "tool_stores",
+                    "hotspots": [15444]
+                },
+                "tools_3": {
+                    "set": "tool_stores",
+                    "hotspots": [15445]
+                },
+                "tools_4": {
+                    "set": "tool_stores",
+                    "hotspots": [15446]
+                },
+                "tools_5": {
+                    "set": "tool_stores",
+                    "hotspots": [15447]
+                },
+                "repair": {
+                    "set": "repair_benches",
+                    "hotspots": [15448]
+                }
+            }
         }
     },
     "sets": {
@@ -341,7 +384,8 @@
                         "rs:plank": 2
                     },
                     "nails": 2,
-                    "objects": [13581]
+                    "objects": [13581],
+                    "flatpack": "rs:crude_chair"
                 },
                 {
                     "key": "wooden_chair",
@@ -352,7 +396,8 @@
                         "rs:plank": 3
                     },
                     "nails": 3,
-                    "objects": [13582]
+                    "objects": [13582],
+                    "flatpack": "rs:wooden_chair:8498"
                 },
                 {
                     "key": "rocking_chair",
@@ -363,7 +408,8 @@
                         "rs:plank": 3
                     },
                     "nails": 3,
-                    "objects": [13583]
+                    "objects": [13583],
+                    "flatpack": "rs:rocking_chair:8500"
                 },
                 {
                     "key": "oak_chair",
@@ -373,7 +419,8 @@
                     "materials": {
                         "rs:oak_plank": 2
                     },
-                    "objects": [13584]
+                    "objects": [13584],
+                    "flatpack": "rs:oak_chair:8502"
                 },
                 {
                     "key": "oak_armchair",
@@ -383,7 +430,8 @@
                     "materials": {
                         "rs:oak_plank": 3
                     },
-                    "objects": [13585]
+                    "objects": [13585],
+                    "flatpack": "rs:oak_armchair:8504"
                 },
                 {
                     "key": "teak_armchair",
@@ -393,7 +441,8 @@
                     "materials": {
                         "rs:teak_plank": 2
                     },
-                    "objects": [13586]
+                    "objects": [13586],
+                    "flatpack": "rs:teak_armchair:8506"
                 },
                 {
                     "key": "mahogany_armchair",
@@ -403,7 +452,8 @@
                     "materials": {
                         "rs:mahogany_plank": 2
                     },
-                    "objects": [13587]
+                    "objects": [13587],
+                    "flatpack": "rs:mahogany_armchair:8508"
                 }
             ]
         },
@@ -532,7 +582,8 @@
                         "rs:plank": 4
                     },
                     "nails": 4,
-                    "objects": [13597]
+                    "objects": [13597],
+                    "flatpack": "rs:bookcase"
                 },
                 {
                     "key": "oak_bookcase",
@@ -542,7 +593,8 @@
                     "materials": {
                         "rs:oak_plank": 3
                     },
-                    "objects": [13598]
+                    "objects": [13598],
+                    "flatpack": "rs:oak_bookcase:8512"
                 },
                 {
                     "key": "mahogany_bookcase",
@@ -552,7 +604,8 @@
                     "materials": {
                         "rs:mahogany_plank": 3
                     },
-                    "objects": [13599]
+                    "objects": [13599],
+                    "flatpack": "rs:mahogany_b_kcase:8514"
                 }
             ]
         },
@@ -904,7 +957,8 @@
                         "rs:plank": 3
                     },
                     "nails": 3,
-                    "objects": [13577]
+                    "objects": [13577],
+                    "flatpack": "rs:kitchen_table"
                 },
                 {
                     "key": "oak_table",
@@ -914,7 +968,8 @@
                     "materials": {
                         "rs:oak_plank": 3
                     },
-                    "objects": [13578]
+                    "objects": [13578],
+                    "flatpack": "rs:oak_kitchen_table:8530"
                 },
                 {
                     "key": "teak_table",
@@ -924,7 +979,8 @@
                     "materials": {
                         "rs:teak_plank": 3
                     },
-                    "objects": [13579]
+                    "objects": [13579],
+                    "flatpack": "rs:teak_kitchen_table:8532"
                 }
             ]
         },
@@ -1175,7 +1231,8 @@
                         "rs:plank": 3
                     },
                     "nails": 3,
-                    "objects": [13568]
+                    "objects": [13568],
+                    "flatpack": "rs:beer_barrel:8516"
                 },
                 {
                     "key": "cider_barrel",
@@ -1187,7 +1244,8 @@
                         "rs:cider": 8
                     },
                     "nails": 3,
-                    "objects": [13569]
+                    "objects": [13569],
+                    "flatpack": "rs:cider_barrel:8518"
                 },
                 {
                     "key": "asgarnian_ale",
@@ -1198,7 +1256,8 @@
                         "rs:oak_plank": 3,
                         "rs:asgarnian_ale": 8
                     },
-                    "objects": [13570]
+                    "objects": [13570],
+                    "flatpack": "rs:asgarnian_ale:8520"
                 },
                 {
                     "key": "greenmans_ale",
@@ -1209,7 +1268,8 @@
                         "rs:oak_plank": 3,
                         "rs:greenman_s_ale": 8
                     },
-                    "objects": [13571]
+                    "objects": [13571],
+                    "flatpack": "rs:greenman_s_ale:8522"
                 },
                 {
                     "key": "dragon_bitter",
@@ -1221,7 +1281,8 @@
                         "rs:dragon_bitter": 8,
                         "rs:steel_bar": 2
                     },
-                    "objects": [13572]
+                    "objects": [13572],
+                    "flatpack": "rs:dragon_bitter:8524"
                 },
                 {
                     "key": "chefs_delight",
@@ -1233,7 +1294,8 @@
                         "rs:chefs_delight": 8,
                         "rs:steel_bar": 2
                     },
-                    "objects": [13573]
+                    "objects": [13573],
+                    "flatpack": "rs:chef_s_delight:8526"
                 }
             ]
         },
@@ -1287,7 +1349,8 @@
                         "rs:plank": 4
                     },
                     "nails": 4,
-                    "objects": [13293]
+                    "objects": [13293],
+                    "flatpack": "rs:wood_dining_table:8548"
                 },
                 {
                     "key": "oak_dining_table",
@@ -1297,7 +1360,8 @@
                     "materials": {
                         "rs:oak_plank": 4
                     },
-                    "objects": [13294]
+                    "objects": [13294],
+                    "flatpack": "rs:oak_dining_table:8550"
                 },
                 {
                     "key": "carved_oak_table",
@@ -1307,7 +1371,8 @@
                     "materials": {
                         "rs:oak_plank": 6
                     },
-                    "objects": [13295]
+                    "objects": [13295],
+                    "flatpack": "rs:carved_oak_table:8552"
                 },
                 {
                     "key": "teak_table",
@@ -1317,7 +1382,8 @@
                     "materials": {
                         "rs:teak_plank": 4
                     },
-                    "objects": [13296]
+                    "objects": [13296],
+                    "flatpack": "rs:teak_table:8554"
                 },
                 {
                     "key": "carved_teak_table",
@@ -1328,7 +1394,8 @@
                         "rs:teak_plank": 6,
                         "rs:bolt_of_cloth": 4
                     },
-                    "objects": [13297]
+                    "objects": [13297],
+                    "flatpack": "rs:carved_teak_table:8556"
                 },
                 {
                     "key": "mahogany_table",
@@ -1338,7 +1405,8 @@
                     "materials": {
                         "rs:mahogany_plank": 6
                     },
-                    "objects": [13298]
+                    "objects": [13298],
+                    "flatpack": "rs:mahogany_table:8558"
                 },
                 {
                     "key": "opulent_table",
@@ -1351,7 +1419,8 @@
                         "rs:gold_leaf:8784": 4,
                         "rs:marble_block": 2
                     },
-                    "objects": [13299]
+                    "objects": [13299],
+                    "flatpack": "rs:opulent_table:8560"
                 }
             ]
         },
@@ -1367,7 +1436,8 @@
                         "rs:plank": 4
                     },
                     "nails": 4,
-                    "objects": [13300]
+                    "objects": [13300],
+                    "flatpack": "rs:wooden_bench:8562"
                 },
                 {
                     "key": "oak_bench",
@@ -1377,7 +1447,8 @@
                     "materials": {
                         "rs:oak_plank": 4
                     },
-                    "objects": [13301]
+                    "objects": [13301],
+                    "flatpack": "rs:oak_bench:8564"
                 },
                 {
                     "key": "carved_oak_bench",
@@ -1387,7 +1458,8 @@
                     "materials": {
                         "rs:oak_plank": 4
                     },
-                    "objects": [13302]
+                    "objects": [13302],
+                    "flatpack": "rs:carved_oak_bench:8566"
                 },
                 {
                     "key": "teak_dining_bench",
@@ -1397,7 +1469,8 @@
                     "materials": {
                         "rs:teak_plank": 4
                     },
-                    "objects": [13303]
+                    "objects": [13303],
+                    "flatpack": "rs:teak_dining_bench:8568"
                 },
                 {
                     "key": "carved_teak_bench",
@@ -1407,7 +1480,8 @@
                     "materials": {
                         "rs:teak_plank": 4
                     },
-                    "objects": [13304]
+                    "objects": [13304],
+                    "flatpack": "rs:carved_teak_bench:8570"
                 },
                 {
                     "key": "mahogany_bench",
@@ -1417,7 +1491,8 @@
                     "materials": {
                         "rs:mahogany_plank": 4
                     },
-                    "objects": [13305]
+                    "objects": [13305],
+                    "flatpack": "rs:mahogany_bench:8572"
                 },
                 {
                     "key": "gilded_bench",
@@ -1428,7 +1503,8 @@
                         "rs:mahogany_plank": 4,
                         "rs:gold_leaf:8784": 4
                     },
-                    "objects": [13306]
+                    "objects": [13306],
+                    "flatpack": "rs:gilded_bench:8574"
                 }
             ]
         },
@@ -1445,7 +1521,8 @@
                         "rs:bolt_of_cloth": 2
                     },
                     "nails": 3,
-                    "objects": [13148]
+                    "objects": [13148],
+                    "flatpack": "rs:wooden_bed:8576"
                 },
                 {
                     "key": "oak_bed",
@@ -1456,7 +1533,8 @@
                         "rs:oak_plank": 3,
                         "rs:bolt_of_cloth": 2
                     },
-                    "objects": [13149]
+                    "objects": [13149],
+                    "flatpack": "rs:oak_bed:8578"
                 },
                 {
                     "key": "large_oak_bed",
@@ -1467,7 +1545,8 @@
                         "rs:oak_plank": 5,
                         "rs:bolt_of_cloth": 2
                     },
-                    "objects": [13150]
+                    "objects": [13150],
+                    "flatpack": "rs:large_oak_bed:8580"
                 },
                 {
                     "key": "teak_bed",
@@ -1478,7 +1557,8 @@
                         "rs:teak_plank": 3,
                         "rs:bolt_of_cloth": 2
                     },
-                    "objects": [13151]
+                    "objects": [13151],
+                    "flatpack": "rs:teak_bed:8582"
                 },
                 {
                     "key": "large_teak_bed",
@@ -1489,7 +1569,8 @@
                         "rs:teak_plank": 5,
                         "rs:bolt_of_cloth": 2
                     },
-                    "objects": [13152]
+                    "objects": [13152],
+                    "flatpack": "rs:large_teak_bed:8584"
                 },
                 {
                     "key": "4_poster",
@@ -1500,7 +1581,8 @@
                         "rs:mahogany_plank": 3,
                         "rs:bolt_of_cloth": 2
                     },
-                    "objects": [13153]
+                    "objects": [13153],
+                    "flatpack": "rs:four_poster_bed"
                 },
                 {
                     "key": "gilded_4_poster",
@@ -1512,7 +1594,8 @@
                         "rs:bolt_of_cloth": 2,
                         "rs:gold_leaf:8784": 2
                     },
-                    "objects": [13154]
+                    "objects": [13154],
+                    "flatpack": "rs:gilded_four_poster"
                 }
             ]
         },
@@ -1528,7 +1611,8 @@
                         "rs:plank": 2
                     },
                     "nails": 2,
-                    "objects": [13155]
+                    "objects": [13155],
+                    "flatpack": "rs:shoe_box:8610"
                 },
                 {
                     "key": "oak_drawers",
@@ -1538,7 +1622,8 @@
                     "materials": {
                         "rs:oak_plank": 2
                     },
-                    "objects": [13156]
+                    "objects": [13156],
+                    "flatpack": "rs:oak_drawers:8612"
                 },
                 {
                     "key": "oak_wardrobe",
@@ -1548,7 +1633,8 @@
                     "materials": {
                         "rs:oak_plank": 3
                     },
-                    "objects": [13157]
+                    "objects": [13157],
+                    "flatpack": "rs:oak_wardrobe:8614"
                 },
                 {
                     "key": "teak_drawers",
@@ -1558,7 +1644,8 @@
                     "materials": {
                         "rs:teak_plank": 2
                     },
-                    "objects": [13158]
+                    "objects": [13158],
+                    "flatpack": "rs:teak_drawers:8616"
                 },
                 {
                     "key": "teak_wardrobe",
@@ -1568,7 +1655,8 @@
                     "materials": {
                         "rs:teak_plank": 3
                     },
-                    "objects": [13159]
+                    "objects": [13159],
+                    "flatpack": "rs:teak_wardrobe:8618"
                 },
                 {
                     "key": "mahogany_wardrobe",
@@ -1578,7 +1666,8 @@
                     "materials": {
                         "rs:mahogany_plank": 3
                     },
-                    "objects": [13160]
+                    "objects": [13160],
+                    "flatpack": "rs:mahogany_drobe:8620"
                 },
                 {
                     "key": "gilded_wardrobe",
@@ -1589,7 +1678,8 @@
                         "rs:mahogany_plank": 3,
                         "rs:gold_leaf:8784": 1
                     },
-                    "objects": [13161]
+                    "objects": [13161],
+                    "flatpack": "rs:gilded_wardrobe:8622"
                 }
             ]
         },
@@ -1606,7 +1696,8 @@
                         "rs:molten_glass": 1
                     },
                     "nails": 1,
-                    "objects": [13162]
+                    "objects": [13162],
+                    "flatpack": "rs:shaving_stand:8596"
                 },
                 {
                     "key": "oak_shaving_stand",
@@ -1617,7 +1708,8 @@
                         "rs:oak_plank": 1,
                         "rs:molten_glass": 1
                     },
-                    "objects": [13163]
+                    "objects": [13163],
+                    "flatpack": "rs:oak_shaving_stand:8598"
                 },
                 {
                     "key": "oak_dresser",
@@ -1628,7 +1720,8 @@
                         "rs:oak_plank": 2,
                         "rs:molten_glass": 1
                     },
-                    "objects": [13164]
+                    "objects": [13164],
+                    "flatpack": "rs:oak_dresser:8600"
                 },
                 {
                     "key": "teak_dresser",
@@ -1639,7 +1732,8 @@
                         "rs:teak_plank": 2,
                         "rs:molten_glass": 1
                     },
-                    "objects": [13165]
+                    "objects": [13165],
+                    "flatpack": "rs:teak_dresser:8602"
                 },
                 {
                     "key": "fancy_teak_dresser",
@@ -1650,7 +1744,8 @@
                         "rs:teak_plank": 2,
                         "rs:molten_glass": 2
                     },
-                    "objects": [13166]
+                    "objects": [13166],
+                    "flatpack": "rs:fancy_teak_dresser:8604"
                 },
                 {
                     "key": "mahogany_dresser",
@@ -1661,7 +1756,8 @@
                         "rs:mahogany_plank": 2,
                         "rs:molten_glass": 1
                     },
-                    "objects": [13167]
+                    "objects": [13167],
+                    "flatpack": "rs:mahogany_dresser:8606"
                 },
                 {
                     "key": "gilded_dresser",
@@ -1673,7 +1769,8 @@
                         "rs:molten_glass": 2,
                         "rs:gold_leaf:8784": 1
                     },
-                    "objects": [13168]
+                    "objects": [13168],
+                    "flatpack": "rs:gilded_dresser:8608"
                 }
             ]
         },
@@ -1689,7 +1786,8 @@
                         "rs:oak_plank": 2,
                         "rs:clockwork": 1
                     },
-                    "objects": [13169]
+                    "objects": [13169],
+                    "flatpack": "rs:oak_clock:8590"
                 },
                 {
                     "key": "teak_clock",
@@ -1700,7 +1798,8 @@
                         "rs:teak_plank": 2,
                         "rs:clockwork": 1
                     },
-                    "objects": [13170]
+                    "objects": [13170],
+                    "flatpack": "rs:teak_clock:8592"
                 },
                 {
                     "key": "gilded_clock",
@@ -1712,7 +1811,8 @@
                         "rs:clockwork": 1,
                         "rs:gold_leaf:8784": 1
                     },
-                    "objects": [13171]
+                    "objects": [13171],
+                    "flatpack": "rs:gilded_clock:8594"
                 }
             ]
         },
@@ -2563,6 +2663,211 @@
                     },
                     "objects": [13519],
                     "returned": ["rs:silverlight"]
+                }
+            ]
+        },
+        "workbenches": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "wooden_workbench",
+                    "icon": "rs:wooden_workbench",
+                    "level": 17,
+                    "xp": 143,
+                    "materials": {
+                        "rs:plank": 5
+                    },
+                    "nails": 5,
+                    "objects": [13704, 13719]
+                },
+                {
+                    "key": "oak_workbench",
+                    "icon": "rs:oak_workbench",
+                    "level": 32,
+                    "xp": 300,
+                    "materials": {
+                        "rs:oak_plank": 5
+                    },
+                    "objects": [13705, 13719]
+                },
+                {
+                    "key": "steel_framed_bench",
+                    "icon": "rs:steel_framed_bench",
+                    "level": 46,
+                    "xp": 440,
+                    "materials": {
+                        "rs:oak_plank": 6,
+                        "rs:steel_bar": 4
+                    },
+                    "objects": [13706, 13720]
+                },
+                {
+                    "key": "bench_with_vice",
+                    "icon": "rs:bench_with_vice",
+                    "level": 62,
+                    "xp": 140,
+                    "materials": {
+                        "rs:oak_plank": 2,
+                        "rs:steel_bar": 1
+                    },
+                    "objects": [13707, 13720],
+                    "upgradeOf": "steel_framed_bench"
+                },
+                {
+                    "key": "bench_with_lathe",
+                    "icon": "rs:bench_with_lathe",
+                    "level": 77,
+                    "xp": 140,
+                    "materials": {
+                        "rs:oak_plank": 2,
+                        "rs:steel_bar": 1
+                    },
+                    "objects": [13708, 13720],
+                    "upgradeOf": "bench_with_vice"
+                }
+            ]
+        },
+        "clockmaking_tables": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "crafting_table_1",
+                    "icon": "rs:crafting_table_1",
+                    "level": 16,
+                    "xp": 240,
+                    "materials": {
+                        "rs:oak_plank": 4
+                    },
+                    "objects": [13709, 13719]
+                },
+                {
+                    "key": "crafting_table_2",
+                    "icon": "rs:crafting_table_2",
+                    "level": 25,
+                    "xp": 1,
+                    "materials": {
+                        "rs:molten_glass": 1
+                    },
+                    "objects": [13710, 13719],
+                    "upgradeOf": "crafting_table_1"
+                },
+                {
+                    "key": "crafting_table_3",
+                    "icon": "rs:crafting_table_3",
+                    "level": 34,
+                    "xp": 2,
+                    "materials": {
+                        "rs:molten_glass": 2
+                    },
+                    "objects": [13711, 13719],
+                    "upgradeOf": "crafting_table_2"
+                },
+                {
+                    "key": "crafting_table_4",
+                    "icon": "rs:crafting_table_4",
+                    "level": 42,
+                    "xp": 120,
+                    "materials": {
+                        "rs:oak_plank": 2
+                    },
+                    "objects": [13712, 13719],
+                    "upgradeOf": "crafting_table_3"
+                }
+            ]
+        },
+        "tool_stores": {
+            "way": "wall",
+            "pieces": [
+                {
+                    "key": "tool_store_1",
+                    "icon": "rs:tool_store_1",
+                    "level": 15,
+                    "xp": 120,
+                    "materials": {
+                        "rs:oak_plank": 2
+                    },
+                    "objects": [13699]
+                },
+                {
+                    "key": "tool_store_2",
+                    "icon": "rs:tool_store_2",
+                    "level": 25,
+                    "xp": 120,
+                    "materials": {
+                        "rs:oak_plank": 2
+                    },
+                    "objects": [13700],
+                    "upgradeOf": "tool_store_1"
+                },
+                {
+                    "key": "tool_store_3",
+                    "icon": "rs:tool_store_3",
+                    "level": 35,
+                    "xp": 120,
+                    "materials": {
+                        "rs:oak_plank": 2
+                    },
+                    "objects": [13701],
+                    "upgradeOf": "tool_store_2"
+                },
+                {
+                    "key": "tool_store_4",
+                    "icon": "rs:tool_store_4",
+                    "level": 44,
+                    "xp": 120,
+                    "materials": {
+                        "rs:oak_plank": 2
+                    },
+                    "objects": [13702],
+                    "upgradeOf": "tool_store_3"
+                },
+                {
+                    "key": "tool_store_5",
+                    "icon": "rs:tool_store_5",
+                    "level": 55,
+                    "xp": 120,
+                    "materials": {
+                        "rs:oak_plank": 2
+                    },
+                    "objects": [13703],
+                    "upgradeOf": "tool_store_4"
+                }
+            ]
+        },
+        "repair_benches": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "repair_bench",
+                    "icon": "rs:repair_bench",
+                    "level": 15,
+                    "xp": 120,
+                    "materials": {
+                        "rs:oak_plank": 2
+                    },
+                    "objects": [13713]
+                },
+                {
+                    "key": "whetstone",
+                    "icon": "rs:whetstone",
+                    "level": 35,
+                    "xp": 260,
+                    "materials": {
+                        "rs:oak_plank": 4,
+                        "rs:limestone_brick": 1
+                    },
+                    "objects": [13714]
+                },
+                {
+                    "key": "armour_stand",
+                    "icon": "rs:armour_stand",
+                    "level": 55,
+                    "xp": 500,
+                    "materials": {
+                        "rs:oak_plank": 8,
+                        "rs:limestone_brick": 1
+                    },
+                    "objects": [13715]
                 }
             ]
         }
