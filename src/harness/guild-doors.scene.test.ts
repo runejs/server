@@ -93,6 +93,10 @@ describe('the guild doors', () => {
     let fishingIn: Used;
 
     const CHAMPIONS_DOOR = { x: 3191, y: 3363 };
+    const CHAMPIONS_INSIDE = { x: 3191, y: 3362 };
+    const BEFORE_THE_CHAMPIONS = { x: 3191, y: 3366 };
+    let championsIn: Used;
+    let championsOut: Used;
     let championsShort: Used;
 
     // The Mining Guild, under Falador: its door, and the ladder down to it
@@ -164,8 +168,15 @@ describe('the guild doors', () => {
         skills.setLevel('fishing', 68);
         fishingIn = await use(2025, FISHING_DOOR, 'Open', look => isTile(look, FISHING_DOOR));
 
-        await standAt({ x: 3191, y: 3360 });
+        await standAt(BEFORE_THE_CHAMPIONS);
         championsShort = await use(1805, CHAMPIONS_DOOR, 'Open', talking);
+        await standAt(BEFORE_THE_CHAMPIONS);
+        const points = jest.spyOn(self(), 'getQuestPoints').mockReturnValue(32);
+        championsIn = await use(1805, CHAMPIONS_DOOR, 'Open', look => talking(look) && isTile(look, CHAMPIONS_INSIDE));
+        self().interfaceState.closeAllSlots();
+        await time.advance(4);
+        championsOut = await use(1805, CHAMPIONS_DOOR, 'Open', look => isTile(look, CHAMPIONS_DOOR));
+        points.mockRestore();
 
         await standAt({ x: 3046, y: 9759 });
         skills.setLevel('mining', 1);
@@ -270,6 +281,13 @@ describe('the guild doors', () => {
             expect(championsShort.shownBeside).toBe(1);
             expect(championsShort.text).toContain('You have not proved yourself worthy to enter here yet.');
             expect(championsShort.look.chat.map(line => line.text)).toContain("The door won't open - you need at least 32 Quest Points.");
+            expect(championsShort.look.self.position.y).toBeGreaterThanOrEqual(CHAMPIONS_DOOR.y);
+        });
+
+        it('lets one with 32 in, welcomed by the Guild master, and out again', () => {
+            expect(isTile(championsIn.look, CHAMPIONS_INSIDE)).toBe(true);
+            expect(championsIn.text).toContain('Greetings bold adventurer. Welcome to the guild of Champions.');
+            expect(isTile(championsOut.look, CHAMPIONS_DOOR)).toBe(true);
         });
     });
 
