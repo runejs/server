@@ -191,9 +191,12 @@ describe('ScapeRune', () => {
 
     it('is a prison, until three keys have fitted', async () => {
         me().giveItem({ itemId: gameId('rs:coins'), amount: 700 });
-        await taken('prison pete', 'Aaarrrrgh!');
-        expect((await talk.through([])).join(' ')).toContain("Bring me any keys you get and I'll try them on the doors.");
+        await taken('prison pete', 'Aaaarrrrgh!');
         const pete = about('rs:prison_pete')[0];
+        await clickNpc(pete, 'Talk-to');
+        await talk.until('What would you like to say?', 12);
+        await talk.click('How do I get out of here?');
+        expect((await talk.through([])).join(' ')).toContain("Bring me any keys you get, and I'll try them on the doors.");
 
         const pulls = async (first: boolean): Promise<string> => {
             await clickInView(player, time, `object:${LEVER}`, 'Pull');
@@ -231,14 +234,17 @@ describe('ScapeRune', () => {
         await talk.until("You're meant to pull the lever", 30);
         for (let right = 0; right < 3; right++) {
             await pops(await pulls(false));
-            await returns(right < 2 ? 'Hooray, you got the right one!' : "You're my friend FOREVER!");
+            await returns(right < 2 ? 'Hooray - you got the right one!' : "YOU'RE MY FRIEND FOREVER!");
         }
         expect(pete.exists).toBe(true);
-        await player.walkTo(2085, 4428);
-        await until(inTheWorld, 40);
+        await player.walkTo(2086, 4428);
+        const seen = await until(inTheWorld, 40);
+        expect(seen.filter(o => o.type === 'message.ReceiveChatboxMessage').map(o => String(o.message))).toEqual(
+            expect.arrayContaining(['You quickly escape the prison with Pete...', 'Welcome back to RuneScape.']),
+        );
         wentHome();
         expect(held('rs:prison_key:6966')).toBe(0);
-        await talk.until('Here, have a present:', 5);
+        await talk.until('Here, have a present!', 5);
         const got = me().inventory.items.filter(item => item && item.itemId !== gameId('rs:coins'));
         expect(got.length === 1 || held('rs:coins') === 1200).toBe(true);
         expect(held('rs:coins')).toBeGreaterThanOrEqual(700);
@@ -247,7 +253,7 @@ describe('ScapeRune', () => {
     }, 900_000);
 
     it('begins again for one who logs out in either', async () => {
-        await taken('prison pete', 'Aaarrrrgh!');
+        await taken('prison pete', 'Aaaarrrrgh!');
         me().giveItem(gameId('rs:prison_key:6966'));
         await scene.relog(time);
         await time.advance(3);

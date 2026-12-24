@@ -1,18 +1,18 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { gameId } from '@engine/config/item-keys';
+import { setDarkness } from '@engine/interface/fade';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { randomBetween } from '@engine/util/rng';
 import { setVarbit } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
-import { type DialogueTree, dialogue } from '@engine/world/actor/dialogue';
+import { type DialogueTree, dialogue, titled } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
-import type { Player } from '@engine/world/actor/player/player';
+import { type Player, SidebarTab } from '@engine/world/actor/player/player';
 import type { Item } from '@engine/world/items/item';
 import { Position } from '@engine/world/position';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
-import type { LandscapeObject } from '@runejs/filestore';
 import * as data from '../../../data/config/random-events.json';
 import { addRandomEvent } from './core/events';
 import { Gesture, gesture } from './core/manners';
@@ -24,13 +24,13 @@ import { appears, tileBeside, vanish, visitorTicks, whileThere } from './core/vi
  * The prison of ScapeRune, where Evil Bob leaves the player with Prison Pete: a lever shows an animal made of balloons, popping one of
  * its kind gives the right key, and any other a wrong one. Three right ones and the way out is open (tip.it, 31 October 2006).
  *
- * All that is done and said there, and its ticks, are recorded in OSRS (555 and 4067). The prison and its animals are the cache's, and
- * so are the pictures: each is the model of its animal once more. What a player cries as they are taken is the RuneScape wiki's
- * (1 August 2007).
+ * What is said there, what a player cries as they are taken, the black screen on the way out and the tabs they keep are on films of 13 July
+ * and 21 November 2006 (A3Yc6gQjo1I, fGR35_ydiFU), with other players in the same prison. Its ticks are recorded in OSRS (555 and
+ * 4067). The prison and its animals are the cache's, and so are the pictures: each is the model of its animal once more.
  *
- * UNVERIFIED (MR-68): the words for 2006, that a wrong key costs only itself, and how much he gives and how often. That it is coins, noted
- * uncut gems, runes, a kebab or unidentified herbs is Zybez's (14 August 2006); the amounts and odds are the OSRS wiki's of 5,656 rewards,
- * without its arrowtips, which Zybez does not have. A film of 16 June 2006 (anasaTy5c00) would settle some of it.
+ * UNVERIFIED (MR-68): what he says of the lever, of a wrong key and to one who dawdles, which is OSRS's; that a wrong key costs only
+ * itself; and how much he gives and how often. That it is coins, noted uncut gems, runes, a kebab or unidentified herbs is Zybez's
+ * (14 August 2006); the amounts and odds are the OSRS wiki's of 5,656 rewards, without its arrowtips, which Zybez does not have.
  */
 const KEY = 'prison pete';
 const PETE = 'rs:prison_pete';
@@ -70,18 +70,14 @@ const MENAGERIE: [npc: string, x: number, y: number][] = [
     ['rs:balloon_animal:3122', 2102, 4429],
 ];
 
-/** The energy barriers, in the order they go: the farthest first. The varbit has the client show those that are left. */
-const BARRIERS: LandscapeObject[] = [10823, 10822, 10821].map((objectId, place) => ({
-    objectId,
-    x: 2083 + place,
-    y: 4428,
-    level: 0,
-    type: 10,
-    orientation: 2,
-}));
+/** The energy barriers across the way out. The varbit has each player's own client show those that are left to them. */
+const BARRIERS = 3;
 const BARRIERS_GONE = 1547;
-const WAY_OUT_X = 2085;
+/** As near as anyone gets to them: they are there for others still. */
+const WAY_OUT_X = 2086;
 const WAY_OUT_TICKS = 7;
+/** The darkest the screen gets. */
+const BLACK = 4;
 const FREEDOM = 'rs:jingle_150';
 
 const Seq = { PULLS: 798, LEVER: 450, POPS: 794, PICKS_UP: 827, TRIES_KEY: { id: 881, delay: 15 } };
@@ -106,16 +102,12 @@ const sentenceOf = (player: Player): Sentence | undefined => {
 const talks = (player: Player, tree: DialogueTree): Promise<boolean> => dialogue([player, { npc: PETE, key: 'pete' }], tree);
 
 const HOW_TO: DialogueTree = [
-    player => [Mood.angry, "How do I get out of here? I can't be held captive by a cat!"],
+    player => [Mood.quiz, 'How do I get out of here?'],
     pete => [
         Mood.sad,
         'Some of these balloon animals have keys in them, and if you pull the big lever it tells you which shape animal contains the correct key, but I can never find it.',
     ],
-    pete => [
-        Mood.sad,
-        'You need to pull the lever to find out which shape animal contains the key, then pop that sort of animal to get the key.',
-    ],
-    pete => [Mood.sad, "Bring me any keys you get and I'll try them on the doors."],
+    pete => [Mood.sad, "Bring me any keys you get, and I'll try them on the doors."],
 ];
 const COME_ON: DialogueTree = [
     pete => [Mood.happy, "Come on, we should leave before Evil Bob comes back! You go first; I'll follow along."],
@@ -150,7 +142,7 @@ const givesPresent: Gift = player => {
             visit.done = true;
             gesture(visit.npc, Gesture.wave);
             await talks(player, [
-                pete => [Mood.happy, 'Thanks a lot for your help! Here, have a present:'],
+                pete => [Mood.happy, 'Thanks a lot for your help! Here, have a present!'],
                 player => [Mood.happy, 'Thanks! See you around!'],
             ]);
             await visitorTicks(visit.npc, 2);
@@ -159,21 +151,26 @@ const givesPresent: Gift = player => {
     );
 };
 
-/** Out past where the barriers were, a step every other tick, with nothing to be done about it. */
+/** Out past where the barriers were, a step every other tick, into the dark, with nothing to be done about it. */
 const escapes = async (stay: Stay): Promise<void> => {
     const { player } = stay;
     const hold = player.lock.hold('cutscene');
     try {
         player.walkingQueue.clear();
-        player.sendMessage('You quickly escape the prison with Pete.');
         player.music.jingle(FREEDOM);
         for (let tick = 0; tick < WAY_OUT_TICKS; tick++) {
-            if (tick % 2 === 1) {
+            if (tick % 2 === 0) {
                 player.walkingQueue.stepOnto(new Position(player.position.x - 1, player.position.y, 0));
+            }
+            const dark = tick - (WAY_OUT_TICKS - 1 - BLACK);
+            if (dark >= 1) {
+                setDarkness(player, dark as 1 | 2 | 3 | 4);
             }
             await stay.ticks(1);
         }
+        player.sendMessage(['You quickly escape the prison with Pete...', '', 'Welcome back to RuneScape.']);
     } finally {
+        setDarkness(player, 0);
         hold.release();
     }
 };
@@ -181,29 +178,24 @@ const escapes = async (stay: Stay): Promise<void> => {
 addRandomEvent(
     roomEvent({
         key: KEY,
-        taker: { npc: 'rs:evil_bob', says: () => 'Meow!', sound: 'rs:sound/cat_attack', cry: 'Aaarrrrgh!' },
+        taker: { npc: 'rs:evil_bob', says: () => 'Meow!', sound: 'rs:sound/cat_attack', cry: 'Aaaarrrrgh!' },
         lands: new Position(2089, 4429, 0),
+        shared: true,
         bounds: { x: 2076, y: 4419, w: 34, h: 21, level: 0 },
         cast: [
             { npc: PETE, at: new Position(2089, 4428, 0), face: 'NORTH' },
             ...MENAGERIE.map(([npc, x, y]) => ({ npc, at: new Position(x, y, 0), face: 'SOUTH' as const, roams: ROAMS })),
         ],
         // There has to be room for a key
-        shuts: [],
+        shuts: [SidebarTab.SETTINGS, SidebarTab.EMOTES, SidebarTab.MUSIC],
         takenBack: [PRISON_KEY],
         plays: async stay => {
             const { player } = stay;
             const sentence: Sentence = { pulled: false, keyFits: false, opened: 0, busy: false };
             sentences.set(stay, sentence);
             setVarbit(player, BARRIERS_GONE, 0);
-            player.sendMessage('Welcome to ScapeRune.');
-            void talks(player, [
-                pete => [Mood.sad, "So you've been captured too?"],
-                player => [Mood.quiz, 'Captured?'],
-                pete => [Mood.sad, 'Yes, Evil Bob captured me and stuck me in this prison.'],
-                ...HOW_TO,
-            ]);
-            while (sentence.opened < BARRIERS.length || player.position.x > WAY_OUT_X) {
+            player.sendMessage(['', 'Welcome to ScapeRune.']);
+            while (sentence.opened < BARRIERS || player.position.x > WAY_OUT_X) {
                 await stay.ticks(1);
             }
             await escapes(stay);
@@ -216,7 +208,7 @@ addRandomEvent(
 
 /** What he says to one who should be about something else; undefined when there is nothing to say. */
 const objection = (player: Player, { opened }: Sentence): DialogueTree | undefined => {
-    if (opened === BARRIERS.length) {
+    if (opened === BARRIERS) {
         return COME_ON;
     }
     return player.inventory.has(gameId(PRISON_KEY)) ? BRING_KEY : undefined;
@@ -280,9 +272,11 @@ const pops: npcInteractionActionHandler = async ({ player, npc }) => {
     player.playAnimation(Seq.POPS);
     try {
         await player.delayManager.applyDelay(1);
-        if (npc.exists) {
-            npc.despawn();
+        if (!npc.exists) {
+            // Somebody else was there first
+            return;
         }
+        npc.despawn();
         player.instance.playGraphic(at, BURSTS.graphic);
         activeWorld.playLocationSound(at, player.instance.instanceId, BURSTS.sound, 1, BURSTS.radius);
         await player.delayManager.applyDelay(1);
@@ -321,15 +315,14 @@ const triesKey = async (stay: Stay, sentence: Sentence, pete: Npc): Promise<void
         return;
     }
     player.playSound('rs:sound/locked');
-    player.instance.hideGameObject(BARRIERS[sentence.opened]);
     sentence.opened++;
     setVarbit(player, BARRIERS_GONE, sentence.opened);
     await talks(
         player,
-        sentence.opened < BARRIERS.length
-            ? [pete => [Mood.laugh, "Hooray, you got the right one! Now pull the lever again and let's get the next portal unlocked!"]]
+        sentence.opened < BARRIERS
+            ? [pete => [Mood.laugh, "Hooray - you got the right one! Now pull the lever again and let's get the next portal unlocked!"]]
             : [
-                  pete => [Mood.laugh, "You did it, you got all the keys right!\nThank you! You're my friend FOREVER!"],
+                  pete => [Mood.laugh, "You did it - you got all the keys right! THANK YOU! YOU'RE MY FRIEND FOREVER!"],
                   player => [Mood.happy, "Let's get out of here before that cat notices."],
               ],
     );
@@ -342,7 +335,7 @@ const meets = (player: Player, npc: Npc): void => {
         void talks(player, [pete => [Mood.happy, "Don't mind me, I was just leaving..."]]);
         return;
     }
-    if (sentence.opened === BARRIERS.length) {
+    if (sentence.opened === BARRIERS) {
         void talks(player, COME_ON);
         return;
     }
@@ -352,18 +345,19 @@ const meets = (player: Player, npc: Npc): void => {
         return;
     }
     void talks(player, [
-        options => [
-            'What is this place?',
-            [
-                player => [Mood.quiz, 'What is this place?'],
-                pete => [Mood.sad, "Don't you remember? This is ScapeRune's prison. Evil Bob caught you and brought you here."],
-                player => [Mood.angry, 'What gives him the right to lock me up? I demand to see a lawyer! I know my rights!'],
-                pete => [Mood.sad, "Evil Bob doesn't care about people's rights. He's cruel and utterly merciless. He's a cat."],
-                ...HOW_TO,
-            ],
-            'How do I get out of here?',
-            HOW_TO,
-        ],
+        options =>
+            titled('What would you like to say?', [
+                'What is this place?',
+                [
+                    player => [Mood.quiz, 'What is this place?'],
+                    pete => [Mood.sad, "Don't you remember? This is ScapeRune's prison - Evil Bob caught you and brought you here."],
+                    player => [Mood.angry, 'What gives him the right to lock me up? I demand to see a lawyer! I know my rights!'],
+                    pete => [Mood.sad, "Evil Bob doesn't care about people's rights. He's cruel and utterly merciless. He's a cat."],
+                    ...HOW_TO,
+                ],
+                'How do I get out of here?',
+                HOW_TO,
+            ]),
     ]);
 };
 
