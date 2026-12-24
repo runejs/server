@@ -10,6 +10,7 @@ import { activeWorld } from '@engine/world';
 import { type Player, SidebarTab } from '@engine/world/actor/player/player';
 import { type CombatSpell, canCast, consumeRunes, runesSpent } from '@plugins/combat/core/spells';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { staysWithPlayer } from '@plugins/items/item-rules';
 import { displayTeaGuarded } from '@plugins/npcs/varrock/display-tea';
 import * as data from '../../../../data/config/utility-spells.json';
 
@@ -120,6 +121,9 @@ const alchemy =
         const refusal = refusalOf(data.refusals.alchemy, item.itemId);
         if (refusal) {
             player.sendMessage(refusal);
+            return;
+        }
+        if (staysWithPlayer(player, item.itemId)) {
             return;
         }
         const value = findItem(item.itemId)?.value ?? 0;

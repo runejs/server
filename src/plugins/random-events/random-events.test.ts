@@ -2,15 +2,20 @@ import { readFileSync } from 'fs';
 import { type SkillTurnActionHook, type SkillWork, skillTurnTaken } from '@engine/action/pipe/skill-turn.action';
 import { actionHookMap } from '@engine/plugins/loader';
 import type { Player } from '@engine/world/actor/player/player';
+import { Position } from '@engine/world/position';
+import { detourNextLanding, landByTeleport } from '@plugins/items/teleports/crossing';
 import { logger } from '@runejs/common';
 import * as data from '../../../data/config/random-events.json';
 import { guardianFor } from './core/guardians';
 import { giftFor } from './core/rewards';
 import { LANDINGS } from './core/thrown';
 import { AXE_TOOLS, PICKAXE_TOOLS } from './core/tools';
+import { levers } from './lost-and-found.plugin';
+import { CORNERS, amountOf, letsThrough } from './maze.plugin';
 import { CONTENTS } from './mystery-box.plugin';
 import { question } from './quiz-master.plugin';
 import { SNACKS } from './sandwich-lady.plugin';
+import { cube } from './strange-box.plugin';
 
 jest.mock('@engine/config/item-keys', () => ({
     ...jest.requireActual('@engine/config/item-keys'),
@@ -155,5 +160,85 @@ describe("the sandwich lady's tray", () => {
         for (const { item } of SNACKS.values()) {
             expect(registry).toContain(`"${item}":`);
         }
+    });
+});
+
+describe('the maze', () => {
+    it('gives what a recorded player had, by one number for all three things', () => {
+        // OSRS recording 1764. Their levels are not known: 1,939 with three quarters left is one sum that makes all three
+        expect([180, 2, 3].map(worth => amountOf(worth, 1939, 75))).toEqual([26, 2423, 1615]);
+        expect(amountOf(1, 1500, 0)).toBe(0);
+    });
+
+    it('has four corners to begin in, and four doors that let through one way', () => {
+        expect(new Set(CORNERS.map(({ key }) => key)).size).toBe(4);
+        expect([true, false].map(fromAcross => letsThrough('rs:object/3628', fromAcross))).toEqual([true, true]);
+        // The recorded player came to 3630 from its own tile, and was told it is not the way
+        expect([true, false].map(fromAcross => letsThrough('rs:object/3630', fromAcross))).toEqual([true, false]);
+        expect([true, false].map(fromAcross => letsThrough('rs:object/3629', fromAcross))).toEqual([false, true]);
+    });
+
+    it('has only things that are known', () => {
+        const registry = readFileSync('data/config/item-registry.json', 'utf8');
+        for (const { item } of [...data.maze.rewards, ...data.maze.chest]) {
+            expect(registry).toContain(`"${item}":`);
+        }
+    });
+});
+
+describe("the strange box's question", () => {
+    it('has one right answer of three', () => {
+        const asked = new Set<string>();
+        for (let each = 0; each < 300; each++) {
+            const { shapes, numbers, question: words, answers, right } = cube();
+            expect([new Set(shapes).size, new Set(numbers).size, new Set(answers).size]).toEqual([3, 3, 3]);
+            const [kind] = words.split(' ');
+            asked.add(`${kind}${right}`);
+            if (kind === 'Which') {
+                expect(words).toBe(`Which shape has the number ${numbers[right]}?`);
+            } else {
+                expect(answers[right]).toBe(String(numbers[right]));
+            }
+        }
+        expect(asked.size).toBe(6);
+    });
+});
+
+describe('the levers of the Lost and Found office', () => {
+    it('are three alike and one that is not', () => {
+        const places = new Set<number>();
+        for (let each = 0; each < 200; each++) {
+            const { shapes, odd } = levers();
+            expect(new Set(shapes.filter((_, place) => place !== odd)).size).toBe(1);
+            expect(shapes.filter(shape => shape === shapes[odd])).toHaveLength(1);
+            places.add(odd);
+        }
+        expect(places.size).toBe(4);
+    });
+});
+
+describe('a landing by teleport', () => {
+    const landing = new Position(3212, 3424, 0);
+    const teleporting = () => {
+        const teleport = jest.fn(() => true);
+        return { player: { teleport, inventory: { findAll: () => [] } } as unknown as Player, teleport };
+    };
+
+    it('is taken over once by what sends the player elsewhere first', () => {
+        const { player, teleport } = teleporting();
+        const detour = jest.fn(() => true);
+        detourNextLanding(player, detour);
+        expect(landByTeleport(player, landing)).toBe(true);
+        expect(detour).toHaveBeenCalledWith(landing);
+        expect(teleport).not.toHaveBeenCalled();
+        landByTeleport(player, landing);
+        expect(teleport).toHaveBeenCalledWith(landing);
+    });
+
+    it('is as ever when that will not have it after all', () => {
+        const { player, teleport } = teleporting();
+        detourNextLanding(player, () => false);
+        landByTeleport(player, landing);
+        expect(teleport).toHaveBeenCalledWith(landing);
     });
 });

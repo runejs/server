@@ -45,5 +45,33 @@
             { "item": "rs:half_of_a_key", "weight": 1 },
             { "item": "rs:half_of_a_key:987", "weight": 1 }
         ]
+    },
+    "maze": {
+        "ticksPerPercent": 4,
+        "rolls": 3,
+        "rewards": [
+            { "item": "rs:coins", "worth": 1 },
+            { "item": "rs:bronze_arrow", "worth": 1 },
+            { "item": "rs:feather", "worth": 2 },
+            { "item": "rs:iron_arrow", "worth": 3 },
+            { "item": "rs:chaos_rune", "worth": 9 },
+            { "item": "rs:steel_arrow", "worth": 12 },
+            { "item": "rs:death_rune", "worth": 18 },
+            { "item": "rs:silver_ore", "worth": 75, "noted": true },
+            { "item": "rs:mithril_ore", "worth": 162, "noted": true },
+            { "item": "rs:nature_rune", "worth": 180 }
+        ],
+        "chest": [
+            { "item": "rs:air_rune", "amount": 15 },
+            { "item": "rs:water_rune", "amount": 10 },
+            { "item": "rs:earth_rune", "amount": 10 },
+            { "item": "rs:fire_rune", "amount": 10 },
+            { "item": "rs:bronze_arrow", "amount": 20 },
+            { "item": "rs:bronze_bolt", "amount": 10 },
+            { "item": "rs:iron_arrow", "amount": 15 },
+            { "item": "rs:attack_potion_2", "amount": 1 },
+            { "item": "rs:strength_potion_2", "amount": 1 },
+            { "item": "rs:defence_potion_2", "amount": 1 }
+        ]
     }
 }

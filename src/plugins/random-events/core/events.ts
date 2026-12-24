@@ -29,6 +29,8 @@ export interface RandomEvent {
     general?: boolean;
     /** Whether this turn at a skill may bring it, for one that belongs to a skill. */
     comesOf?: (turn: SkillTurn) => boolean;
+    /** The turn that brings it goes on all the same: it waits for what comes of it. */
+    leavesTurn?: boolean;
     /** It comes again to one who logged out before it was done with them. */
     comesBack?: boolean;
     /** Brings it, now. False when it cannot come here, for want of room beside the player say: its chance stays due. */
@@ -109,27 +111,29 @@ export const bringEvent = (player: Player, key: string, turn?: SkillTurn): boole
     return false;
 };
 
-const bringOneOf = (player: Player, candidates: RandomEvent[], turn?: SkillTurn): boolean => {
+/** The event it has brought, if one came. */
+const bringOneOf = (player: Player, candidates: RandomEvent[], turn?: SkillTurn): RandomEvent | undefined => {
     const event = candidates[Math.floor(roll() * candidates.length)];
     if (!event || !bringEvent(player, event.key, turn)) {
-        return false;
+        return undefined;
     }
     due.delete(player);
-    return true;
+    return event;
 };
 
 /**
- * A turn at a skill, with a chance due: one of the events that come to anyone, or one of the skill's own.
+ * A turn at a skill, with a chance due: one of the events that come to anyone, or one of the skill's own. True when it takes the turn.
  */
 export const turnBringsEvent = (player: Player, turn: SkillTurn): boolean => {
     if (!due.has(player) || player.lock.locked || player.interfaceState.hasModalOpen()) {
         return false;
     }
-    return bringOneOf(
+    const brought = bringOneOf(
         player,
         [...events.values()].filter(event => event.general || event.comesOf?.(turn)),
         turn,
     );
+    return brought !== undefined && !brought.leavesTurn;
 };
 
 /** Has a chance due for the player, as the draw every five minutes does. */

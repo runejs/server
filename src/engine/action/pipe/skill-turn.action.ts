@@ -3,6 +3,7 @@ import { getActionHooks } from '@engine/action/hook/action-hook';
 import { stringHookFilter } from '@engine/action/hook/hook-filters';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import type { Item } from '@engine/world/items/item';
 import { logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
 
@@ -21,7 +22,8 @@ export type SkillWork =
     | 'pickpocketing'
     | 'stalls'
     | 'chests'
-    | 'spells';
+    | 'spells'
+    | 'essence mine';
 
 /** One turn at a skill: a swing at a rock, a fish cooked, a spell cast. */
 export interface SkillTurn {
@@ -32,6 +34,8 @@ export interface SkillTurn {
     npc?: Npc;
     /** The key of the tool in use, where the work may be done with more than one: a rod, a net, a harpoon. */
     tool?: string;
+    /** The teleport the turn is about to make, by a spell of theirs or one worked on them, with the runes it costs them. */
+    teleport?: { runes: Item[] };
 }
 
 export interface SkillTurnAction extends SkillTurn {

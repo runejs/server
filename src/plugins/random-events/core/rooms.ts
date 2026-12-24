@@ -12,6 +12,7 @@ import { depart } from '@plugins/combat/core/departure';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { v4 } from 'uuid';
 import { type RandomEvent, eventOver, eventStays, isFree, mayBeVisited } from './events';
+import { oneOf } from './rewards';
 import { SMOKE_SOUND, puffOfSmoke } from './smoke';
 import { appears, tileBeside, vanish, visitorTicks, whileThere } from './visitors';
 
@@ -31,15 +32,20 @@ import { appears, tileBeside, vanish, visitorTicks, whileThere } from './visitor
 export interface Room {
     /** The event's name, and what a save knows the room by. */
     key: string;
-    /** Who comes for the player, and what he says as he takes them. */
-    taker: { npc: string; says: (player: Player) => string };
-    /** Where the player lands, and the tiles they may stand on. */
-    lands: Position;
+    /** Where the player lands, in one of several places as it may be, and the tiles they may stand on. */
+    lands: Position | Position[];
     bounds: Area;
     /** Who is there, the host first: his ticks are the room's. */
-    cast: { npc: string; at: Position; face: Direction }[];
+    cast?: { npc: string; at: Position; face: Direction }[];
     /** All that happens there. The player goes back when it is done, and has what it gives once they are. */
     plays: (stay: Stay) => Promise<Gift>;
+    /** How they come back, as heard: in a puff of smoke unless the room has its own way. */
+    arrives?: (player: Player) => void;
+}
+
+/** A room to which somebody takes the player, saying this. */
+export interface RoomWithTaker extends Room {
+    taker: { npc: string; says: (player: Player) => string };
 }
 
 /** What a player gets for it, given as they stand where they were taken from again. */
@@ -56,6 +62,8 @@ export interface Stay {
     readonly player: Player;
     readonly host: Npc;
     readonly cast: readonly Npc[];
+    /** What is owed to the player who was sent here, kept through a logout. */
+    readonly owed: Item[];
     /** The room's ticks. They end with the stay, by a rejection. */
     ticks: (count: number) => Promise<void>;
     /** Waits for something the player does. It ends with the stay as well. */
@@ -65,7 +73,9 @@ export interface Stay {
 /** What the save keeps while a player is away. */
 interface Away {
     room: string;
+    /** The tile they go to when they are done: the one they were taken from, or the one they were on their way to. */
     from: [x: number, y: number, level: number];
+    owed?: Item[];
 }
 const SAVED = 'randomEventRoom';
 const awayOf = (player: Player): Away | undefined => player.savedMetadata[SAVED];
@@ -106,7 +116,7 @@ class OpenStay implements Stay {
         });
         this.ended.catch(() => undefined);
         player.instance = new WorldInstance(`room:${player.username}:${v4()}`);
-        player.teleport(room.lands.copy());
+        player.teleport((Array.isArray(room.lands) ? oneOf(room.lands) : room.lands).copy());
         player.refreshChunks();
         this.hold = player.lock.hold('room', { bounds: room.bounds });
         // Their save keeps them here; whoever is here goes with them
@@ -118,8 +128,13 @@ class OpenStay implements Stay {
         return this.cast[0];
     }
 
+    public get owed(): Item[] {
+        return awayOf(this.player)?.owed ?? [];
+    }
+
     public ticks(count: number): Promise<void> {
-        return this.until(visitorTicks(this.host, count));
+        // The player's own queue would shut what they have open
+        return this.until(this.cast.length > 0 ? visitorTicks(this.host, count) : activeWorld.ticks(count));
     }
 
     public until<T>(asked: Promise<T>): Promise<T> {
@@ -128,7 +143,7 @@ class OpenStay implements Stay {
 
     public async run(): Promise<void> {
         const { player, room } = this;
-        for (const { npc, at, face } of room.cast) {
+        for (const { npc, at, face } of room.cast ?? []) {
             this.cast.push(await activeWorld.spawnNpc(npc, at.copy(), face, 0, player.instance, { respawn: false }));
         }
         if (!this.open) {
@@ -153,7 +168,8 @@ class OpenStay implements Stay {
         player.teleport(new Position(...from));
         player.refreshChunks();
         player.stopAnimation();
-        player.playSound(SMOKE_SOUND.comes);
+        const { arrives = (back: Player) => back.playSound(SMOKE_SOUND.comes) } = this.room;
+        arrives(player);
     }
 
     /** The player is in the world again, and the event over; where they stand is for whoever moves them. */
@@ -194,13 +210,35 @@ export const stayIn = (player: Player, key: string): Stay | undefined => {
     return stay && awayOf(player)?.room === key ? stay : undefined;
 };
 
+/** One thing the player does in a room, for the script there that waits for it. */
+export const awaited = <T>() => {
+    const waiting = new WeakMap<Stay, (did: T) => void>();
+    return {
+        next: (stay: Stay): Promise<T> => stay.until(new Promise<T>(resolve => waiting.set(stay, resolve))),
+        does: (player: Player, room: string, did: T): void => {
+            const stay = stayIn(player, room);
+            if (stay) {
+                waiting.get(stay)?.(did);
+                waiting.delete(stay);
+            }
+        },
+    };
+};
+
 const enter = (player: Player, room: Room): void => whileThere(new OpenStay(player, room).run());
+
+/** Puts the player in a room now; `backTo` is where they go when they are done with it, and `owed` what they are to have then. */
+export const sendTo = (player: Player, room: Room, backTo: Position, owed?: Item[]): void => {
+    const away: Away = { room: room.key, from: [backTo.x, backTo.y, backTo.level], owed };
+    player.savedMetadata[SAVED] = away;
+    enter(player, room);
+};
 
 /** human_castteleport */
 const CASTS = 714;
 
 /** He says his word, and has the player away as soon as nothing keeps them: a trade or a bank is let finish first. */
-const takes = async (player: Player, room: Room, beside: Position): Promise<void> => {
+const takes = async (player: Player, room: RoomWithTaker, beside: Position): Promise<void> => {
     const visit = await appears(player, beside, room.taker.npc, true);
     visit.over = true;
     visit.done = true;
@@ -225,19 +263,22 @@ const takes = async (player: Player, room: Room, beside: Position): Promise<void
             eventOver(player);
             return;
         }
-        const { x, y, level } = player.position;
-        const away: Away = { room: room.key, from: [x, y, level] };
-        player.savedMetadata[SAVED] = away;
         puffOfSmoke(player.instance, player.position);
-        enter(player, room);
+        sendTo(player, room, player.position);
     } finally {
         arrived();
     }
 };
 
-/** A room's event: whoever takes a player there comes for them. */
-export const roomEvent = (room: Room): RandomEvent => {
+/** Has a save know a room. */
+export const addRoom = (room: Room): Room => {
     rooms.set(room.key, room);
+    return room;
+};
+
+/** A room's event: whoever takes a player there comes for them. */
+export const roomEvent = (room: RoomWithTaker): RandomEvent => {
+    addRoom(room);
     return {
         key: room.key,
         general: true,

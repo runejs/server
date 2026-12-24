@@ -26,9 +26,9 @@ export const single = (item: string): Item => ({ itemId: gameId(item), amount: 1
  */
 const { gifts, outOf } = data.gifts;
 
-export const giftFor = (roll: number): Item => {
+export const giftFor = (roll: number, from: { item: string; amounts?: number[]; weight: number }[] = gifts): Item => {
     let left = roll;
-    for (const gift of gifts) {
+    for (const gift of from) {
         left -= gift.weight;
         if (left < 0) {
             return { itemId: gameId(gift.item), amount: gift.amounts ? oneOf(gift.amounts) : 1 };
@@ -38,3 +38,9 @@ export const giftFor = (roll: number): Item => {
 };
 
 export const aGift = (): Item => giftFor(randomBetween(0, outOf - 1));
+
+/** One of these alone, each as likely beside the others as it is among all his gifts. */
+export const aGiftOf = (...items: string[]): Item => {
+    const some = gifts.filter(({ item }) => items.includes(item));
+    return giftFor(randomBetween(0, some.reduce((sum, { weight }) => sum + weight, 0) - 1), some);
+};
