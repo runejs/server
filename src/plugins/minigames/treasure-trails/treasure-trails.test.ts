@@ -4,6 +4,7 @@ import { Filestore, loadXteaRegionFiles } from '@runejs/filestore';
 import * as furniture from '../../../../data/config/furniture.json';
 import * as items from '../../../../data/config/item-registry.json';
 import * as npcs from '../../../../data/config/npc-registry.json';
+import { beside, mixed, slid, whole } from './puzzle.plugin';
 import { type Scroll, drawScroll, levels } from './scrolls';
 import { coordinatesOf, pickedUp, turned } from './sextant.plugin';
 import { drawRewards, endsAfter } from './trail';
@@ -20,7 +21,7 @@ const rolling =
     () =>
         rolls.length > 1 ? rolls.shift()! : rolls[0];
 
-const { easy, medium } = levels;
+const { easy, medium, hard } = levels;
 
 describe('the scrolls', () => {
     let store: Filestore;
@@ -51,14 +52,24 @@ describe('the scrolls', () => {
         expect(medium.scrolls.filter(({ talk }) => talk?.challenge && nameOf(talk.challenge.scroll) !== 'Challenge scroll')).toEqual([]);
     });
 
+    it("are the cache's of level 3 too", () => {
+        const ids = [2722, ...span(2723, 2799), ...span(3520, 3581), ...span(7239, 7272)].filter(id => nameOf(id) === 'Clue scroll');
+        expect(hard.scrolls.map(({ scroll }) => scroll)).toEqual(ids);
+        expect(ids).toHaveLength(87);
+        expect(hard.scrolls.filter(({ dig, casket }) => dig && nameOf(casket!) !== 'Casket')).toEqual([]);
+        expect(hard.scrolls.filter(({ talk }) => talk?.puzzle && nameOf(talk.puzzle.box) !== 'Puzzle box')).toEqual([]);
+        expect(hard.scrolls.filter(({ talk }) => talk?.challenge && nameOf(talk.challenge.scroll) !== 'Challenge scroll')).toEqual([]);
+        expect(hard.scrolls.filter(({ sextant, guardian }) => sextant !== (guardian !== undefined || undefined))).toEqual([]);
+    });
+
     it('have coordinates that are those of their spots, by the sextant', () => {
-        const written = medium.scrolls.filter(({ sextant }) => sextant);
-        expect(written).toHaveLength(27);
+        const written = [...medium.scrolls, ...hard.scrolls].filter(({ sextant }) => sextant);
+        expect(written).toHaveLength(64);
         const shown = ({ dig }: Scroll) => coordinatesOf(dig!).map(part => part.replace(',', '').replace(/\b(\d)\b/g, '0$1'));
         expect(written.filter(scroll => shown(scroll).join() !== scroll.text!.join()).map(({ scroll }) => scroll)).toEqual([]);
     });
 
-    const all = [...easy.scrolls, ...medium.scrolls];
+    const all = [...easy.scrolls, ...medium.scrolls, ...hard.scrolls];
 
     it('say or show where to go, and send there in one way', () => {
         const ways = ({ search, dig, talk }: Scroll): number => [search, dig, talk].filter(Boolean).length;
@@ -177,5 +188,34 @@ describe('the sextant', () => {
     it('gives degrees and minutes from the Observatory', () => {
         expect(coordinatesOf({ x: 3160, y: 3251 })).toEqual(['2 degrees, 48 minutes North', '22 degrees, 30 minutes East']);
         expect(coordinatesOf({ x: 2383, y: 3158 })).toEqual(['0 degrees, 5 minutes South', '1 degrees, 46 minutes West']);
+    });
+});
+
+describe('a puzzle box', () => {
+    const pieces = (board: (number | null)[]): (number | null)[] => [...board].sort((one, other) => (one ?? 0) - (other ?? 0));
+
+    it('has all its pieces, mixed by moves that can be taken back', () => {
+        let seed = 7;
+        const roll = (): number => (seed = (seed * 16807) % 2147483647) / 2147483647;
+        for (const picture of ['castle', 'tree', 'troll'] as const) {
+            const board = mixed(picture, roll);
+            expect(board).not.toEqual(whole(picture));
+            expect(pieces(board)).toEqual(pieces(whole(picture)));
+            expect(board.filter(piece => piece === null)).toHaveLength(1);
+        }
+    });
+
+    it('lets a piece slide into the hole from beside it, along its row or column only', () => {
+        const board = whole('castle');
+        expect(beside(24).sort()).toEqual([19, 23]);
+        expect(beside(5).sort((one, other) => one - other)).toEqual([0, 6, 10]);
+        const next = slid(board, 23);
+        expect([next[23], next[24]]).toEqual([null, board[23]]);
+        expect(slid(next, 24)).toEqual(board);
+        expect(slid(board, 18)).toBe(board);
+        // The hole at the start of a row is not beside the piece at the end of the row above
+        const cornered = [...board];
+        [cornered[20], cornered[24]] = [null, board[20]];
+        expect(slid(cornered, 19)).toBe(cornered);
     });
 });
