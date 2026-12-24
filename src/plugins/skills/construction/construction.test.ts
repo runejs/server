@@ -23,11 +23,13 @@ describe("the rooms' data", () => {
 
     it.each([...rooms.values()])(
         '$name: every hotspot of its map is a spot or a doorway, and the other way about',
-        ({ from, spots, doors }) => {
+        ({ from, spots, doors, waiting }) => {
             const built = inRoom(from).filter(({ objectId }) => objectOf(objectId).options?.includes('Build'));
             const [ways, places] = [true, false].map(way => built.filter(({ objectId }) => objectId in styles.basic_wood.doors === way));
             const sorted = (all: number[]) => [...new Set(all)].sort((a, b) => a - b);
-            expect(sorted(places.map(({ objectId }) => objectId))).toEqual(sorted(spots.flatMap(({ hotspots }) => hotspots)));
+            expect(sorted(places.map(({ objectId }) => objectId))).toEqual(
+                sorted([...spots.flatMap(({ hotspots }) => hotspots), ...waiting]),
+            );
             expect(sorted(ways.map(({ orientation }) => orientation))).toEqual(doors);
         },
     );
@@ -102,6 +104,13 @@ describe('what stands in a house', () => {
         const both = house(room, parlour(1, 1));
         expect([WEST, EAST, SOUTH].map(side => standsFor(curtain(side), both, room, false))).toEqual([13605, 13608, 13605]);
         expect(builtAs(rooms.get('parlour')!, 13608)?.piece.key).toBe('opulent_curtains');
+    });
+
+    it('shows no hotspot nothing can be built on yet', () => {
+        const room: OwnedRoom = { kind: 'dining_room', x: 0, y: 1, level: 0, turn: 0, pieces: {} };
+        for (const objectId of rooms.get('dining_room')!.waiting) {
+            expect(standsFor({ objectId, orientation: 1 }, house(room), room, true)).toBeNull();
+        }
     });
 
     it('lets a room be turned only so that a doorway meets the one it is built from', () => {

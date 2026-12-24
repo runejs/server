@@ -36,6 +36,9 @@ export const standsFor = (
         const built = !outside && piece?.inside !== undefined ? piece.inside : piece?.objects[spot.hotspots.indexOf(objectId)];
         return built ?? (building ? objectId : null);
     }
+    if (kind.waiting.includes(objectId)) {
+        return null;
+    }
     if (objectId === WINDOW_SPACE) {
         // Plain wall with another room behind it (on film: WeXMyY1Xn1s, 14 August 2006, 3:52 to 5:18)
         return outside ? style.window : style.wall;

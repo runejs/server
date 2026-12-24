@@ -1,5 +1,5 @@
 {
-    "___source": "Levels, materials and experience: Jagex's manual, articles 2558 (28 August 2006) and 2559 (2 November 2006). Rooms, their levels and prices: article 2556 (1 November 2006) and the 435's interface 402. Where each room is in the game's map (basic wood, square 29,79), its hotspots and the pieces' objects and pictures: the 435 cache. 'objects' go in place of the spot's 'hotspots', in their order; 'inside' is what hangs there instead when another room is behind the wall (Jagex's names, poh_curtains_1 to 3 and poh_wall_deco_1 to 3; the OSRS wiki's Curtain space); 'doors' are the sides with a doorway, as the map has the room: west 0, north 1, east 2, south 3.",
+    "___source": "Levels, materials and experience: Jagex's manual, articles 2558 (28 August 2006) and 2559 to 2561 (2 November and 28 August 2006). Rooms, their levels and prices: article 2556 (1 November 2006) and the 435's interface 402. Where each room is in the game's map (basic wood, square 29,79), its hotspots and the pieces' objects and pictures: the 435 cache. 'objects' go in place of the spot's 'hotspots', in their order; 'inside' is what hangs there instead when another room is behind the wall (Jagex's names, poh_curtains_1 to 3 and poh_wall_deco_1 to 3; the OSRS wiki's Curtain space); 'doors' are the sides with a doorway, as the map has the room: west 0, north 1, east 2, south 3; 'waiting' are hotspots nothing can be built on yet: the family crest's decorations and the servants' bell.",
     "___unverified": "UNVERIFIED (MF-109): the fern among the small plants gives 100: the manual has 70, the same as the small fern before it, but the bag is that of the reeds, the tall plant and the huge plant, which it has at 100, and OSRS has 100. A film of 2006-07 of one planted would settle it.",
     "rooms": {
         "parlour": {
@@ -76,6 +76,75 @@
                 "small_plant_2": {
                     "set": "small_plants_2",
                     "hotspots": [15367]
+                }
+            }
+        },
+        "kitchen": {
+            "name": "Kitchen",
+            "level": 5,
+            "cost": 5000,
+            "button": 162,
+            "from": [1872, 5112],
+            "doors": [0, 3],
+            "spots": {
+                "table": {
+                    "set": "kitchen_tables",
+                    "hotspots": [15405]
+                },
+                "larder": {
+                    "set": "larders",
+                    "hotspots": [15403]
+                },
+                "sink": {
+                    "set": "sinks",
+                    "hotspots": [15404]
+                },
+                "shelves": {
+                    "set": "shelves",
+                    "hotspots": [15399, 15400]
+                },
+                "stove": {
+                    "set": "stoves",
+                    "hotspots": [15398]
+                },
+                "barrel": {
+                    "set": "barrels",
+                    "hotspots": [15401]
+                },
+                "cat_basket": {
+                    "set": "cat_baskets",
+                    "hotspots": [15402]
+                }
+            }
+        },
+        "dining_room": {
+            "name": "Dining room",
+            "level": 10,
+            "cost": 5000,
+            "button": 163,
+            "from": [1888, 5112],
+            "doors": [0, 2, 3],
+            "waiting": [15303, 15304],
+            "spots": {
+                "table": {
+                    "set": "dining_tables",
+                    "hotspots": [15298]
+                },
+                "bench_1": {
+                    "set": "benches",
+                    "hotspots": [15300]
+                },
+                "bench_2": {
+                    "set": "benches",
+                    "hotspots": [15299]
+                },
+                "fireplace": {
+                    "set": "fireplaces",
+                    "hotspots": [15301]
+                },
+                "curtains": {
+                    "set": "curtains",
+                    "hotspots": [15302]
                 }
             }
         }
@@ -641,6 +710,546 @@
                         "rs:bagged_plant_3": 1
                     },
                     "objects": [13436]
+                }
+            ]
+        },
+        "kitchen_tables": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "wood_table",
+                    "icon": "rs:wood_kitchen_table",
+                    "level": 12,
+                    "xp": 87,
+                    "materials": {
+                        "rs:plank": 3
+                    },
+                    "nails": 3,
+                    "objects": [13577]
+                },
+                {
+                    "key": "oak_table",
+                    "icon": "rs:oak_kitchen_table",
+                    "level": 32,
+                    "xp": 180,
+                    "materials": {
+                        "rs:oak_plank": 3
+                    },
+                    "objects": [13578]
+                },
+                {
+                    "key": "teak_table",
+                    "icon": "rs:teak_kitchen_table",
+                    "level": 52,
+                    "xp": 270,
+                    "materials": {
+                        "rs:teak_plank": 3
+                    },
+                    "objects": [13579]
+                }
+            ]
+        },
+        "larders": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "wooden_larder",
+                    "icon": "rs:wooden_larder",
+                    "level": 9,
+                    "xp": 228,
+                    "materials": {
+                        "rs:plank": 8
+                    },
+                    "nails": 8,
+                    "objects": [13565]
+                },
+                {
+                    "key": "oak_larder",
+                    "icon": "rs:oak_larder",
+                    "level": 33,
+                    "xp": 480,
+                    "materials": {
+                        "rs:oak_plank": 8
+                    },
+                    "objects": [13566]
+                },
+                {
+                    "key": "teak_larder",
+                    "icon": "rs:teak_larder",
+                    "level": 43,
+                    "xp": 750,
+                    "materials": {
+                        "rs:teak_plank": 8,
+                        "rs:bolt_of_cloth": 2
+                    },
+                    "objects": [13567]
+                }
+            ]
+        },
+        "sinks": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "pump_and_drain",
+                    "icon": "rs:pump_and_drain",
+                    "level": 7,
+                    "xp": 100,
+                    "materials": {
+                        "rs:steel_bar": 5
+                    },
+                    "objects": [13559]
+                },
+                {
+                    "key": "pump_and_tub",
+                    "icon": "rs:pump_and_tub",
+                    "level": 27,
+                    "xp": 200,
+                    "materials": {
+                        "rs:steel_bar": 10
+                    },
+                    "objects": [13561]
+                },
+                {
+                    "key": "sink",
+                    "icon": "rs:sink",
+                    "level": 47,
+                    "xp": 300,
+                    "materials": {
+                        "rs:steel_bar": 15
+                    },
+                    "objects": [13563]
+                }
+            ]
+        },
+        "shelves": {
+            "way": "wall",
+            "pieces": [
+                {
+                    "key": "wooden_shelves_1",
+                    "icon": "rs:wooden_shelves_1",
+                    "level": 6,
+                    "xp": 87,
+                    "materials": {
+                        "rs:plank": 3
+                    },
+                    "nails": 3,
+                    "objects": [13545, 13552]
+                },
+                {
+                    "key": "wooden_shelves_2",
+                    "icon": "rs:wooden_shelves_2",
+                    "level": 12,
+                    "xp": 147,
+                    "materials": {
+                        "rs:plank": 3,
+                        "rs:soft_clay": 6
+                    },
+                    "nails": 3,
+                    "objects": [13546, 13553]
+                },
+                {
+                    "key": "wooden_shelves_3",
+                    "icon": "rs:wooden_shelves_3",
+                    "level": 23,
+                    "xp": 147,
+                    "materials": {
+                        "rs:plank": 3,
+                        "rs:soft_clay": 6
+                    },
+                    "nails": 3,
+                    "objects": [13547, 13554]
+                },
+                {
+                    "key": "oak_shelves_1",
+                    "icon": "rs:oak_shelves_1",
+                    "level": 34,
+                    "xp": 240,
+                    "materials": {
+                        "rs:oak_plank": 3,
+                        "rs:soft_clay": 6
+                    },
+                    "objects": [13548, 13555]
+                },
+                {
+                    "key": "oak_shelves_2",
+                    "icon": "rs:oak_shelves_2",
+                    "level": 45,
+                    "xp": 240,
+                    "materials": {
+                        "rs:oak_plank": 3,
+                        "rs:soft_clay": 6
+                    },
+                    "objects": [13549, 13556]
+                },
+                {
+                    "key": "teak_shelves_1",
+                    "icon": "rs:teak_shelves_1",
+                    "level": 56,
+                    "xp": 330,
+                    "materials": {
+                        "rs:teak_plank": 3,
+                        "rs:soft_clay": 6
+                    },
+                    "objects": [13550, 13557]
+                },
+                {
+                    "key": "teak_shelves_2",
+                    "icon": "rs:teak_shelves_2",
+                    "level": 67,
+                    "xp": 930,
+                    "materials": {
+                        "rs:teak_plank": 3,
+                        "rs:soft_clay": 6,
+                        "rs:gold_leaf:8784": 2
+                    },
+                    "objects": [13551, 13558]
+                }
+            ]
+        },
+        "stoves": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "firepit",
+                    "icon": "rs:firepit",
+                    "level": 5,
+                    "xp": 40,
+                    "materials": {
+                        "rs:steel_bar": 1,
+                        "rs:soft_clay": 2
+                    },
+                    "objects": [13528]
+                },
+                {
+                    "key": "firepit_with_hook",
+                    "icon": "rs:firepit_with_hook",
+                    "level": 11,
+                    "xp": 60,
+                    "materials": {
+                        "rs:steel_bar": 2,
+                        "rs:soft_clay": 2
+                    },
+                    "objects": [13529]
+                },
+                {
+                    "key": "firepit_with_pot",
+                    "icon": "rs:fireplace_with_pot",
+                    "level": 17,
+                    "xp": 80,
+                    "materials": {
+                        "rs:steel_bar": 3,
+                        "rs:soft_clay": 2
+                    },
+                    "objects": [13531]
+                },
+                {
+                    "key": "small_oven",
+                    "icon": "rs:small_oven",
+                    "level": 24,
+                    "xp": 80,
+                    "materials": {
+                        "rs:steel_bar": 4
+                    },
+                    "objects": [13533]
+                },
+                {
+                    "key": "large_oven",
+                    "icon": "rs:large_oven",
+                    "level": 29,
+                    "xp": 100,
+                    "materials": {
+                        "rs:steel_bar": 5
+                    },
+                    "objects": [13536]
+                },
+                {
+                    "key": "steel_range",
+                    "icon": "rs:steel_range",
+                    "level": 34,
+                    "xp": 120,
+                    "materials": {
+                        "rs:steel_bar": 6
+                    },
+                    "objects": [13539]
+                },
+                {
+                    "key": "fancy_range",
+                    "icon": "rs:fancy_range",
+                    "level": 42,
+                    "xp": 160,
+                    "materials": {
+                        "rs:steel_bar": 8
+                    },
+                    "objects": [13542]
+                }
+            ]
+        },
+        "barrels": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "beer_barrel",
+                    "icon": "rs:beer_barrel",
+                    "level": 7,
+                    "xp": 87,
+                    "materials": {
+                        "rs:plank": 3
+                    },
+                    "nails": 3,
+                    "objects": [13568]
+                },
+                {
+                    "key": "cider_barrel",
+                    "icon": "rs:cider_barrel",
+                    "level": 12,
+                    "xp": 91,
+                    "materials": {
+                        "rs:plank": 3,
+                        "rs:cider": 8
+                    },
+                    "nails": 3,
+                    "objects": [13569]
+                },
+                {
+                    "key": "asgarnian_ale",
+                    "icon": "rs:asgarnian_ale:8241",
+                    "level": 18,
+                    "xp": 184,
+                    "materials": {
+                        "rs:oak_plank": 3,
+                        "rs:asgarnian_ale": 8
+                    },
+                    "objects": [13570]
+                },
+                {
+                    "key": "greenmans_ale",
+                    "icon": "rs:greenman_s_ale:8242",
+                    "level": 26,
+                    "xp": 184,
+                    "materials": {
+                        "rs:oak_plank": 3,
+                        "rs:greenman_s_ale": 8
+                    },
+                    "objects": [13571]
+                },
+                {
+                    "key": "dragon_bitter",
+                    "icon": "rs:dragon_bitter:8243",
+                    "level": 36,
+                    "xp": 224,
+                    "materials": {
+                        "rs:oak_plank": 3,
+                        "rs:dragon_bitter": 8,
+                        "rs:steel_bar": 2
+                    },
+                    "objects": [13572]
+                },
+                {
+                    "key": "chefs_delight",
+                    "icon": "rs:chef_s_delight:8244",
+                    "level": 48,
+                    "xp": 224,
+                    "materials": {
+                        "rs:oak_plank": 3,
+                        "rs:chefs_delight": 8,
+                        "rs:steel_bar": 2
+                    },
+                    "objects": [13573]
+                }
+            ]
+        },
+        "cat_baskets": {
+            "way": "floor",
+            "pieces": [
+                {
+                    "key": "cat_blanket",
+                    "icon": "rs:cat_blanket",
+                    "level": 5,
+                    "xp": 15,
+                    "materials": {
+                        "rs:bolt_of_cloth": 1
+                    },
+                    "objects": [13574]
+                },
+                {
+                    "key": "cat_basket",
+                    "icon": "rs:cat_basket",
+                    "level": 19,
+                    "xp": 58,
+                    "materials": {
+                        "rs:plank": 2
+                    },
+                    "nails": 2,
+                    "objects": [13575]
+                },
+                {
+                    "key": "cushioned_basket",
+                    "icon": "rs:cushioned_basket",
+                    "level": 33,
+                    "xp": 58,
+                    "materials": {
+                        "rs:plank": 2,
+                        "rs:wool": 2
+                    },
+                    "nails": 2,
+                    "objects": [13576]
+                }
+            ]
+        },
+        "dining_tables": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "wood_dining_table",
+                    "icon": "rs:wood_dining_table",
+                    "level": 10,
+                    "xp": 115,
+                    "materials": {
+                        "rs:plank": 4
+                    },
+                    "nails": 4,
+                    "objects": [13293]
+                },
+                {
+                    "key": "oak_dining_table",
+                    "icon": "rs:oak_dining_table",
+                    "level": 22,
+                    "xp": 240,
+                    "materials": {
+                        "rs:oak_plank": 4
+                    },
+                    "objects": [13294]
+                },
+                {
+                    "key": "carved_oak_table",
+                    "icon": "rs:carved_oak_table",
+                    "level": 31,
+                    "xp": 360,
+                    "materials": {
+                        "rs:oak_plank": 6
+                    },
+                    "objects": [13295]
+                },
+                {
+                    "key": "teak_table",
+                    "icon": "rs:teak_table",
+                    "level": 38,
+                    "xp": 360,
+                    "materials": {
+                        "rs:teak_plank": 4
+                    },
+                    "objects": [13296]
+                },
+                {
+                    "key": "carved_teak_table",
+                    "icon": "rs:carved_teak_table",
+                    "level": 45,
+                    "xp": 600,
+                    "materials": {
+                        "rs:teak_plank": 6,
+                        "rs:bolt_of_cloth": 4
+                    },
+                    "objects": [13297]
+                },
+                {
+                    "key": "mahogany_table",
+                    "icon": "rs:mahogany_table",
+                    "level": 52,
+                    "xp": 840,
+                    "materials": {
+                        "rs:mahogany_plank": 6
+                    },
+                    "objects": [13298]
+                },
+                {
+                    "key": "opulent_table",
+                    "icon": "rs:opulent_table",
+                    "level": 72,
+                    "xp": 3100,
+                    "materials": {
+                        "rs:mahogany_plank": 6,
+                        "rs:bolt_of_cloth": 4,
+                        "rs:gold_leaf:8784": 4,
+                        "rs:marble_block": 2
+                    },
+                    "objects": [13299]
+                }
+            ]
+        },
+        "benches": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "wooden_bench",
+                    "icon": "rs:wooden_bench",
+                    "level": 10,
+                    "xp": 115,
+                    "materials": {
+                        "rs:plank": 4
+                    },
+                    "nails": 4,
+                    "objects": [13300]
+                },
+                {
+                    "key": "oak_bench",
+                    "icon": "rs:oak_bench",
+                    "level": 22,
+                    "xp": 240,
+                    "materials": {
+                        "rs:oak_plank": 4
+                    },
+                    "objects": [13301]
+                },
+                {
+                    "key": "carved_oak_bench",
+                    "icon": "rs:carved_oak_bench",
+                    "level": 31,
+                    "xp": 240,
+                    "materials": {
+                        "rs:oak_plank": 4
+                    },
+                    "objects": [13302]
+                },
+                {
+                    "key": "teak_dining_bench",
+                    "icon": "rs:teak_dining_bench",
+                    "level": 38,
+                    "xp": 360,
+                    "materials": {
+                        "rs:teak_plank": 4
+                    },
+                    "objects": [13303]
+                },
+                {
+                    "key": "carved_teak_bench",
+                    "icon": "rs:carved_teak_bench",
+                    "level": 44,
+                    "xp": 360,
+                    "materials": {
+                        "rs:teak_plank": 4
+                    },
+                    "objects": [13304]
+                },
+                {
+                    "key": "mahogany_bench",
+                    "icon": "rs:mahogany_bench",
+                    "level": 52,
+                    "xp": 560,
+                    "materials": {
+                        "rs:mahogany_plank": 4
+                    },
+                    "objects": [13305]
+                },
+                {
+                    "key": "gilded_bench",
+                    "icon": "rs:gilded_bench",
+                    "level": 61,
+                    "xp": 1760,
+                    "materials": {
+                        "rs:mahogany_plank": 4,
+                        "rs:gold_leaf:8784": 4
+                    },
+                    "objects": [13306]
                 }
             ]
         }

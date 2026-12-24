@@ -48,6 +48,8 @@ export interface RoomKind {
     /** Under the sky: a garden has no walls. */
     open: boolean;
     spots: Spot[];
+    /** Hotspots there is nothing to build on yet, which are not shown. */
+    waiting: number[];
 }
 
 export const rooms = new Map<string, RoomKind>(
@@ -55,6 +57,7 @@ export const rooms = new Map<string, RoomKind>(
         key,
         {
             open: false,
+            waiting: [],
             ...room,
             key,
             from: { x: from[0], y: from[1] },
@@ -86,3 +89,6 @@ export const builtAs = (room: RoomKind, objectId: number): { spot: Spot; piece: 
     }
     return undefined;
 };
+
+/** The objects of every piece that may be on the spots with these keys, in whichever room, in the order of the menu. */
+export const piecesOf = (room: string, spot: string): Piece[] => rooms.get(room)?.spots.find(({ key }) => key === spot)?.pieces ?? [];

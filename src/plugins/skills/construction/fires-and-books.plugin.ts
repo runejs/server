@@ -8,63 +8,12 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import type { LandscapeObject } from '@runejs/filestore';
-import { take } from 'rxjs/operators';
 import { homeOf } from './home';
-import { rooms } from './rooms';
+import { piecesOf } from './rooms';
 
-/** What the furniture of the parlour is for: chairs to sit on, a fire to light, and books to take from the bookcase. */
+/** What a fireplace and a bookcase are for, in whichever room: a fire to light, and books to take. */
 
-const objectsOf = (spot: string): number[] =>
-    rooms
-        .get('parlour')!
-        .spots.find(({ key }) => key === spot)!
-        .pieces.flatMap(({ objects }) => objects);
-
-const CHAIRS = objectsOf('chair_1');
-/**
- * chair_sit, chair_get_up, and how one sits in each chair, square to the room or a corner turned: Jagex's names for them. The way down is recorded
- * for a workshop's stool (OSRS, cap91 ticks 22552 to 22559): over to it from a tile in front, late in the tick, sitting from the next; up again with
- * the first step away.
- */
-const Sit = { down: [4103, 4104], up: [4105, 4106], first: 4073 };
-const SIT_DELAY = 17;
-/** The rocking chair has two pairs, still and rocking, and those after it stand two further. */
-const ROCKING = 13583;
-const seatedIn = (chair: number): number => {
-    const place = CHAIRS.indexOf(chair);
-    return Sit.first + 2 * (chair >= ROCKING ? place + 1 : place);
-};
-/** A corner turned. */
-const DIAGONAL = 11;
-/** Where a chair faces by its turn: south as it is made, then round with the clock. */
-const FACING = [2, 3, 0, 1] as const;
-
-const sitDown: objectInteractionActionHandler = async ({ player, object }) => {
-    const { x, y, level, type, orientation, objectId } = object;
-    const seat = new Position(x, y, level);
-    const { instance } = player;
-    if (player.delayManager.isDelayed() || [...instance.players.values()].some(({ position }) => position.equals(seat))) {
-        return;
-    }
-    const turned = type === DIAGONAL ? 1 : 0;
-    player.playAnimation({ id: Sit.down[turned], delay: SIT_DELAY });
-    player.exactMove(seat, 30, FACING[orientation], true, SIT_DELAY);
-    try {
-        await player.delayManager.scriptDelay(0);
-    } catch {
-        return;
-    }
-    if (!player.position.equals(seat)) {
-        return;
-    }
-    player.playAnimation(seatedIn(objectId) + turned);
-    player.walkingQueue.movementEvent$.pipe(take(1)).subscribe(position => {
-        // Not when they have left by other means, and walk somewhere else
-        if (player.instance === instance && position.distanceBetween(seat) < 3) {
-            player.playAnimation(Sit.up[turned]);
-        }
-    });
-};
+const objectsOf = (spot: string): number[] => piecesOf('parlour', spot).flatMap(({ objects }) => objects);
 
 const FIREPLACES = objectsOf('fireplace');
 const LOGS = 'rs:logs';
@@ -147,9 +96,8 @@ const searchBookcase: objectInteractionActionHandler = async ({ player }) => {
 };
 
 export default {
-    pluginId: 'rs:house_parlour',
+    pluginId: 'rs:house_fires_and_books',
     hooks: [
-        { type: 'object_interaction', objectIds: CHAIRS, options: 'sit-on', walkTo: true, handler: sitDown },
         { type: 'object_interaction', objectIds: FIREPLACES, options: 'light', walkTo: true, handler: lightFire },
         { type: 'item_on_object', objectIds: FIREPLACES, itemIds: [LOGS, TINDERBOX], walkTo: true, handler: useOnFireplace },
         { type: 'object_interaction', objectIds: objectsOf('bookcase'), options: 'search', walkTo: true, handler: searchBookcase },

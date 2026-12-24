@@ -67,8 +67,25 @@ const arrivalIn = (home: Home): Position => {
 /** Puts the player in their house at once, by a spell say, or by the portal behind the loading picture. They come out `returnTo`. */
 export const arriveHome = (player: Player, building: boolean, returnTo?: Position): void => {
     const home = new Home(player, building);
-    openArena(player, { around: arrivalIn(home), instance: home.instance, returnTo: returnTo ?? townOf(houseOf(player)!).outside });
+    const arena = openArena(player, {
+        around: arrivalIn(home),
+        instance: home.instance,
+        returnTo: returnTo ?? townOf(houseOf(player)!).outside,
+    });
+    arena.onClose(() => leaveBehind(player));
 };
+
+/**
+ * The tea things and the drinks of a house's kitchen, poh_kettle_empty to poh_chefs_delight by Jagex's names, stay in it: whoever goes out has none of
+ * them left, logging out included (the OSRS wiki; 2009scape has the same span of items).
+ */
+const STAYS = { from: 7688, to: 7755 };
+const leaveBehind = ({ inventory }: Player): void =>
+    inventory.items.forEach((item, slot) => {
+        if (item && item.itemId >= STAYS.from && item.itemId <= STAYS.to) {
+            inventory.set(slot, null);
+        }
+    });
 
 export const townOf = ({ town }: OwnedHouse): Town => towns[town];
 
