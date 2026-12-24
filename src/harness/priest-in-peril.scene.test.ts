@@ -346,7 +346,7 @@ describe('Priest in Peril', () => {
     it('has the golden key of a hooded monk, which does not fit', async () => {
         await downFromTheCell();
         await kill('Monk of Zamorak', 'rs:monk_of_zamorak:1046');
-        const lies = (await player.look(12)).entities.find(seen => seen.name === 'Golden key');
+        const lies = (await player.look(12)).groundItems.find(item => item.id === id(GOLDEN_KEY));
         expect(lies).toBeDefined();
         await clickInView(player, time, lies!.ref, 'Take');
         await until(() => held(GOLDEN_KEY) === 1);
