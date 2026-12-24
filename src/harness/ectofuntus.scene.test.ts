@@ -2,6 +2,7 @@ import { equipmentIndex } from '@engine/config/item-config';
 import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
+import { Position } from '@engine/world/position';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -62,6 +63,17 @@ describe('the Ectofuntus', () => {
         const npc = activeWorld.npcList.find(
             (each): each is Npc => !!each && each.exists && each.key === key && each.position.level === level,
         )!;
+        // Up to them first: the machine hides the one upstairs from the stairs, and the fountain the one below
+        npc.haltRandomMovement();
+        const { x, y } = npc.position;
+        const beside = [
+            [0, -1],
+            [-1, 0],
+            [1, 0],
+            [0, 1],
+        ].map(([dx, dy]) => new Position(x + dx, y + dy, level));
+        const free = beside.find(tile => npc.pathfinding.canMoveTo(npc.position, tile))!;
+        await feet.walk([free.x, free.y]);
         await clickInView(player, time, `npc:${npc.worldIndex}`, 'Talk-to');
         return talkThrough(player, time, choices, 120);
     };
@@ -173,12 +185,13 @@ describe('the Ectofuntus', () => {
         await feet.use(9308, [3670, 9888], 'Jump-down');
         expect(said()).toContain('You need an agility level of at least 58 to climb down this wall.');
 
-        const flights: { at: [number, number]; to: [number, number, number] }[] = [
-            { at: [3689, 9887], to: [3688, 9888, 2] },
-            { at: [3672, 9887], to: [3675, 9888, 1] },
-            { at: [3684, 9887], to: [3683, 9888, 0] },
+        const flights: { from: [number, number]; at: [number, number]; to: [number, number, number] }[] = [
+            { from: [3692, 9887], at: [3689, 9887], to: [3688, 9888, 2] },
+            { from: [3671, 9886], at: [3672, 9887], to: [3675, 9888, 1] },
+            { from: [3687, 9887], at: [3684, 9887], to: [3683, 9888, 0] },
         ];
-        for (const { at, to } of flights) {
+        for (const { from, at, to } of flights) {
+            await feet.walk(from);
             await feet.use(DOWN, at, 'Climb-down');
             expect(feet.where()).toEqual(to);
         }
@@ -196,11 +209,12 @@ describe('the Ectofuntus', () => {
     }, 120_000);
 
     it('is climbed out of the same way', async () => {
-        const flights: { at: [number, number]; to: [number, number, number] }[] = [
-            { at: [3684, 9887], to: [3687, 9887, 1] },
-            { at: [3672, 9887], to: [3671, 9886, 2] },
+        const flights: { from: [number, number]; at: [number, number]; to: [number, number, number] }[] = [
+            { from: [3683, 9888], at: [3684, 9887], to: [3687, 9887, 1] },
+            { from: [3675, 9888], at: [3672, 9887], to: [3671, 9886, 2] },
         ];
-        for (const { at, to } of flights) {
+        for (const { from, at, to } of flights) {
+            await feet.walk(from);
             await feet.use(UP, at, 'Climb-up');
             expect(feet.where()).toEqual(to);
         }
