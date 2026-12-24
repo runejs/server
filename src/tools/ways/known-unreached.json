@@ -56,10 +56,6 @@
         "35_73 King Black Dragon's lair": ["rs:king_black_dragon"],
         "47_160 Lava Maze Dungeon": ["object 2106","rs:black_dragon","rs:greater_demon","rs:poison_spider"]
     },
-    "fault WC-4: Taverley Dungeon's gate 2623 and jail doors 2631 are dead": {
-        "45_151 Taverley Dungeon's jail": ["rs:dwarf","rs:rat"],
-        "45_154 Taverley Dungeon, past the gate": ["object 2096","object 2097","object 2102","object 2103","object 2104","object 2105","object 2106","object 2107","rs:blue_dragon","rs:giant_bat"]
-    },
     "fault WC-5: the volcano's rocks 492 and rope 1764 are dead": {
         "44_149 Karamja Dungeon": ["object 2098","rs:deadly_red_spider","rs:giant_bat","rs:lesser_demon","rs:skeleton"]
     },
