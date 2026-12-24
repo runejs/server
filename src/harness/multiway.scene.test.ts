@@ -1,4 +1,5 @@
 import type { Npc } from '@engine/world/actor/npc';
+import { underAttackBy } from '@plugins/combat/core/combat-state';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -71,9 +72,14 @@ describe('two scorpions in Lumbridge, single-way', () => {
 
     it('leaves the player to one of them', async () => {
         await time.until({ observation: 'self.hit', maxTicks: 20 });
-        await time.advance(6);
-        const after = [targets(scene, near), targets(scene, far)];
-        expect(after.filter(target => target === scene.username).length).toBe(1);
+        // Both may set out, seeing the player in the same tick; only the first to strike goes on to
+        const player = scene.world.findPlayer(scene.username)!;
+        const struck = new Set<unknown>();
+        for (let tick = 0; tick < 20; tick++) {
+            underAttackBy(player).forEach(attacker => struck.add(attacker));
+            await time.advance(1);
+        }
+        expect([near, far].filter(npc => struck.has(npc)).length).toBe(1);
     });
 });
 
