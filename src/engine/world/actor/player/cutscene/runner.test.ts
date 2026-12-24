@@ -1,6 +1,7 @@
 import { MinimapState } from '@engine/net/outbound-packet-handler';
 import { PlayerLock } from '@engine/world/actor/player/lock';
 import type { Player } from '@engine/world/actor/player/player';
+import { DamageType } from '@engine/world/actor/update-flags';
 import { Position } from '@engine/world/position';
 import { isPerforming, playCutscene, playCutscenes } from './runner';
 import { Cutscene } from './schema';
@@ -190,6 +191,84 @@ describe('playing cutscenes', () => {
                 await played;
                 expect(mockSpawnNpc.mock.calls.map(call => call[4])).toEqual([{ name }, { name }]);
             }
+        });
+    });
+
+    describe('what it does to the screen', () => {
+        const PICTURE = 385;
+        const captioned = (steps: object[], more: object = {}): Cutscene =>
+            Cutscene.parse({
+                id: 'captioned',
+                stage: 'shared',
+                player: { at: AT },
+                fade: false,
+                actors: { guard: { npc: 'rs:guard', at: AT } },
+                steps,
+                length: 3,
+                end: 'stay',
+                ...more,
+            });
+        const screen = () => {
+            const { player, setMinimapState } = watcher();
+            const sendTabWidget = jest.fn();
+            const setSidebarWidget = jest.fn();
+            const playSoundAtPosition = jest.fn();
+            const showPicture = jest.fn();
+            Object.assign(player.outgoingPackets, { sendTabWidget, playSoundAtPosition });
+            Object.assign(player.interfaceState, { showPicture, coverScreen: jest.fn(), uncoverScreen: jest.fn() });
+            Object.assign(player, { setSidebarWidget, sidebarWidget: (index: number) => index + 100 });
+            return { player, setMinimapState, sendTabWidget, setSidebarWidget, playSoundAtPosition, showPicture };
+        };
+        const guard = () => ({ exists: true, updateFlags: { addDamage: jest.fn() }, despawn: jest.fn() });
+
+        it('hides the minimap and all tabs but those named from before the first fade, and gives them back', async () => {
+            const { player, setMinimapState, sendTabWidget, setSidebarWidget } = screen();
+            mockSpawnNpc.mockReset().mockResolvedValue(guard());
+            const played = playCutscene(
+                player,
+                captioned([{ at: 0, sound: { id: 1 } }], { fade: true, hides: { minimap: 'black', tabs: { but: ['friends', 'music'] } } }),
+            );
+            // Before the first step, and before the stage is set
+            await Promise.resolve();
+            expect(setMinimapState.mock.calls).toEqual([[MinimapState.BLACK]]);
+            const hidden = sendTabWidget.mock.calls.map(([index]) => index);
+            expect(hidden).toContain(0);
+            expect(hidden).not.toContain(8);
+            expect(hidden).not.toContain(13);
+            await tick(20);
+            await expect(played).resolves.toBe('finished');
+            expect(setMinimapState).toHaveBeenLastCalledWith(MinimapState.NORMAL);
+            expect(setSidebarWidget).toHaveBeenCalledWith(0, 100);
+        });
+
+        it('takes its picture off again at the end', async () => {
+            const { player, showPicture } = screen();
+            mockSpawnNpc.mockReset().mockResolvedValue(guard());
+            const played = playCutscene(player, captioned([{ at: 1, overlay: PICTURE }]));
+            await tick(5);
+            await played;
+            expect(showPicture.mock.calls).toEqual([[PICTURE], [null]]);
+        });
+
+        it('shows a hit without anyone hurt, and plays a sound from its tile', async () => {
+            const { player, playSoundAtPosition } = screen();
+            const actor = guard();
+            mockSpawnNpc.mockReset().mockResolvedValue(actor);
+            const played = playCutscene(
+                player,
+                captioned([
+                    { at: 0, actor: 'guard', hit: { damage: 11, left: 12, of: 23 } },
+                    { at: 1, actor: 'guard', hit: { damage: 0, left: 12, of: 23 } },
+                    { at: 1, sound: { id: 906, from: { x: 3201, y: 3202 }, radius: 15, delay: 4 } },
+                ]),
+            );
+            await tick(5);
+            await played;
+            expect(actor.updateFlags.addDamage.mock.calls).toEqual([
+                [11, DamageType.DAMAGE, 12, 23],
+                [0, DamageType.NO_DAMAGE, 12, 23],
+            ]);
+            expect(playSoundAtPosition).toHaveBeenCalledWith(906, 3201, 3202, 1, 15, 4);
         });
     });
 });

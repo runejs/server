@@ -88,7 +88,9 @@ export class InterfaceState {
     private readonly player: Player;
     /** What the place the player is in shows over the game view: a run's count, the Wilderness level. */
     private placeOverlay: number | null;
-    /** What lies over that for a while: a step of a fade, or darkness. */
+    /** What a scene draws over the game view, over the place's own: a cracked lens. */
+    private picture: number | null;
+    /** What lies over them all for a while: a step of a fade, or darkness. */
     private screenCover: number | null;
     private _chatOverlayWidget: number | null;
     /**
@@ -119,6 +121,7 @@ export class InterfaceState {
 
         this.widgetSlots = {};
         this.placeOverlay = null;
+        this.picture = null;
         this.screenCover = null;
         this._chatOverlayWidget = null;
         this.clearSlots();
@@ -183,7 +186,12 @@ export class InterfaceState {
         }
     }
 
-    /** Covers the game view and the place's overlay, for a fade or darkness. */
+    /** Draws a scene's picture over the game view, in the place's overlay's stead, or with null takes it away. */
+    public showPicture(widgetId: number | null): void {
+        this.setOverlay(() => (this.picture = widgetId));
+    }
+
+    /** Covers the game view and what else is over it, for a fade or darkness. */
     public coverScreen(widgetId: number): void {
         this.setOverlay(() => (this.screenCover = widgetId));
     }
@@ -430,6 +438,6 @@ export class InterfaceState {
     }
 
     public get screenOverlayWidget(): number | null {
-        return this.screenCover ?? this.placeOverlay;
+        return this.screenCover ?? this.picture ?? this.placeOverlay;
     }
 }
