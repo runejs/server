@@ -2,7 +2,7 @@ import { gameId } from '@engine/config/item-keys';
 import { Filestore, loadXteaRegionFiles } from '@runejs/filestore';
 import { standsFor } from './home';
 import { type OwnedHouse, type OwnedRoom, beyond, exitPortals, fitsThePlot, turnsThatMeet, widestAt } from './owned-house';
-import { builtAs, hasDoorway, looksOf, rooms } from './rooms';
+import { hasDoorway, looksOf, rooms } from './rooms';
 import { styles } from './styles';
 
 jest.mock('@engine/world/instances', () => ({ WorldInstance: jest.fn() }));
@@ -101,7 +101,6 @@ describe('what stands in a house', () => {
         const curtain = (orientation: number) => ({ objectId: 15419, orientation });
         const both = house(room, parlour(1, 1));
         expect([WEST, EAST, SOUTH].map(side => standsFor(curtain(side), both, room, false))).toEqual([13605, 13608, 13605]);
-        expect(builtAs(rooms.get('parlour')!, 13608)?.piece.key).toBe('opulent_curtains');
     });
 
     it('lets a room be turned only so that a doorway meets the one it is built from', () => {

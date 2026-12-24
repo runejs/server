@@ -75,14 +75,3 @@ export const opposite = (side: number): number => (side + 2) % SIDES;
 export const hasDoorway = ({ doors }: RoomKind, turn: number, side: number): boolean => doors.includes((side - turn + SIDES) % SIDES);
 
 export const spotOf = (room: RoomKind, hotspot: number): Spot | undefined => room.spots.find(({ hotspots }) => hotspots.includes(hotspot));
-
-/** The spot a built object stands on, and the piece it is. */
-export const builtAs = (room: RoomKind, objectId: number): { spot: Spot; piece: Piece } | undefined => {
-    for (const spot of room.spots) {
-        const piece = spot.pieces.find(piece => looksOf(piece).includes(objectId));
-        if (piece) {
-            return { spot, piece };
-        }
-    }
-    return undefined;
-};

@@ -129,6 +129,13 @@ export class Home {
         return roomAt(this.house, this.placeOf(tile));
     }
 
+    /** The spot a hotspot or a built piece is on, by its tile: the same chair may stand on three. */
+    public spotAt({ x, y, level, type }: LandscapeObject): Spot | undefined {
+        const room = this.roomOf({ x, y, level });
+        const hotspots = room ? this.hotspotsIn(room).filter(object => object.x === x && object.y === y && object.type === type) : [];
+        return hotspots.map(({ objectId }) => spotOf(kindOf(room!), objectId)).find(Boolean);
+    }
+
     /** The south-west tile of a place. */
     public cornerOf({ x, y }: Place): { x: number; y: number } {
         return { x: PLOT.x + (MIDDLE + x) * PIECE, y: PLOT.y + (MIDDLE + y) * PIECE };
