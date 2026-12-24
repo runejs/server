@@ -78,5 +78,10 @@
         "in": "src/plugins/quests/priest-in-peril/mausoleum.ts",
         "from": [[3440, 9887, 0]],
         "at": [[3423, 3485, 0]]
+    },
+    "Zanaris, through the shed in Lumbridge Swamp with a Dramen staff": {
+        "in": "src/plugins/quests/lost-city/way-to-zanaris.ts",
+        "from": [[3202, 3169, 0]],
+        "at": [[2452, 4473, 0]]
     }
 }

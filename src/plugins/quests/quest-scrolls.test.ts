@@ -34,6 +34,8 @@ const SCROLLS: { [questId: string]: string[] } = {
     'rs:imp_catcher': ['You have completed the Imp Catcher Quest!', '1 Quest Point', '875 Magic XP', 'Amulet of Accuracy'],
     'rs:black_knights_fortress': ["You have completed Black Knights' Fortress!", '3 Quest Points', '2500 Coins'],
     'rs:the_knights_sword': ["You have completed the Knight's Sword Quest!", '1 Quest Point', '12,725 Smithing XP'],
+    // Not among those screenshots: ycZSArj7FPE (26 June 2013, 8:26)
+    'rs:lost_city': ['You have completed the Lost City Of Zanaris Quest!', '3 Quest Points', 'Access to Zanaris'],
     'rs:pirates_treasure': ["You have completed the Pirate's Treasure Quest!", '2 Quest Points', "One-Eyed Hector's Treasure", 'Chest'],
     // Not among those screenshots: _YOX1OcqCvI (18 April 2007, 8:41)
     'rs:priest_in_peril': [
@@ -65,6 +67,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:imp_catcher': 200,
     'rs:black_knights_fortress': 260,
     'rs:the_knights_sword': 200,
+    'rs:lost_city': 250,
     'rs:pirates_treasure': 260,
     'rs:priest_in_peril': 250,
     'rs:prince_ali_rescue': 260,

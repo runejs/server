@@ -5,6 +5,7 @@ import blackKnights from './black-knights-fortress/black-knights-fortress.plugin
 import demonSlayer from './demon-slayer/demon-slayer.plugin';
 import ernest from './ernest-the-chicken/ernest-the-chicken.plugin';
 import goblins from './goblin-diplomacy/goblin-diplomacy.plugin';
+import lostCity from './lost-city/lost-city.plugin';
 import pirates from './pirates-treasure/pirates-treasure.plugin';
 import priest from './priest-in-peril/priest-in-peril.plugin';
 import princeAli from './prince-ali-rescue/prince-ali-rescue.plugin';
@@ -33,6 +34,7 @@ const playerAt = (progress: number | 'complete', holds: boolean): Player =>
         hasItemInInventory: () => holds,
         isItemEquipped: () => false,
         getQuestPoints: () => (holds ? 12 : 0),
+        skills: { getLevel: () => (holds ? 99 : 1) },
         getQuest: () => ({ progress, complete: progress === 'complete', metadata: holds ? { turnedAway: true } : {} }),
     }) as unknown as Player;
 
@@ -41,6 +43,7 @@ const QUESTS = [
     demonSlayer,
     ernest,
     goblins,
+    lostCity,
     pirates,
     priest,
     princeAli,
