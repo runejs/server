@@ -25,13 +25,13 @@ export interface Cocktail extends GnomeDish {
 
 const GLASS = 'rs:wizard_blizzard:9489'; // aluft_coctail_glass_empty_dummy
 const BLACK: Record<string, string> = {
-    'rs:vodka': 'rs:unnamed_9491',
+    'rs:vodka': 'rs:unnamed_9557',
     'rs:gin': 'rs:unnamed_9491',
     'rs:whisky': 'rs:unnamed_9491',
-    'rs:brandy': 'rs:unnamed_9491',
+    'rs:brandy': 'rs:unnamed_9556',
     'rs:lemon': 'rs:unnamed_9492',
     'rs:orange': 'rs:unnamed_9493',
-    'rs:lime': 'rs:unnamed_9492', // the cache has none of its own
+    'rs:lime': 'rs:unnamed_9555',
     'rs:equa_leaves': 'rs:unnamed_9494',
     'rs:bucket_of_milk': 'rs:unnamed_9495',
     'rs:dwellberries': 'rs:unnamed_9496',

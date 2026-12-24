@@ -20,7 +20,7 @@ export interface GnomeDish {
 }
 
 /** How large the pictures are drawn, in percent of an item in the pack. */
-// UNVERIFIED (MT-43): both, and the black copy a lime has of the lemon's, fitted by eye to a film of 28 May 2007 (YouTube cC26OwAULXM at 4:05 and 7:44)
+// UNVERIFIED (MT-43): both, fitted by eye to a film of 28 May 2007 (YouTube cC26OwAULXM at 4:05 and 7:44)
 const DISH_SIZE = 200;
 const INGREDIENT_SIZE = 100;
 
