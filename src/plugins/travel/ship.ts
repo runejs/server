@@ -187,7 +187,7 @@ const cross =
 /** The hooks for a ship's gangplanks. */
 export const gangplankHooks = (planks: readonly Gangplank[]) =>
     planks.map(plank => ({
-        type: 'object_interaction',
+        type: 'object_interaction' as const,
         objectIds: plank.object,
         options: 'cross',
         walkTo: true,
