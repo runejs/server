@@ -99,8 +99,17 @@ describe('the procs on a hit', () => {
 });
 
 describe('the brothers themselves, once their blow has beaten the defence', () => {
-    const swing = (key: string, combatType: 'ranged' | 'magic', defender: Actor, spell?: string) =>
-        brothersWeaken({ attacker: { type: 'npc', key } as unknown as Actor, defender, combatType, spell } as CombatModifierAction);
+    /** What the blow shows on the player. */
+    const swing = async (key: string, combatType: 'ranged' | 'magic', spell?: string) => {
+        const action = {
+            attacker: { type: 'npc', key } as unknown as Actor,
+            defender: target() as Actor,
+            combatType,
+            spell,
+        } as CombatModifierAction;
+        await brothersWeaken(action);
+        return action.shows;
+    };
 
     beforeEach(() => {
         drained.length = 0;
@@ -108,25 +117,21 @@ describe('the brothers themselves, once their blow has beaten the defence', () =
     });
 
     it("Karil's shot takes a fifth of the agility, with 401", async () => {
-        const struck = target();
-        await swing('rs:karil_the_tainted', 'ranged', struck);
+        expect(await swing('rs:karil_the_tainted', 'ranged')).toEqual({ id: 401, delay: 0, height: 92 });
         expect(drained).toEqual([['agility', 20]]);
-        expect(struck.playGraphics).toHaveBeenCalledWith({ id: 401, height: 92 });
     });
 
     it("Ahrim's Fire Wave takes five strength, with 400, and his curses nothing", async () => {
-        const struck = target();
-        await swing('rs:ahrim_the_blighted', 'magic', struck, 'rs:confuse');
+        expect(await swing('rs:ahrim_the_blighted', 'magic', 'rs:confuse')).toBeUndefined();
         expect(drained).toEqual([]);
-        await swing('rs:ahrim_the_blighted', 'magic', struck, 'rs:fire_wave');
+        expect(await swing('rs:ahrim_the_blighted', 'magic', 'rs:fire_wave')).toEqual({ id: 400, delay: 0, height: 92 });
         expect(drained).toEqual([['strength', 5]]);
-        expect(struck.playGraphics).toHaveBeenCalledWith({ id: 400, height: 92 });
     });
 
     it('nothing three times in four, nor from anyone else', async () => {
-        await swing('rs:fire_wizard', 'magic', target(), 'rs:fire_wave');
+        await swing('rs:fire_wizard', 'magic', 'rs:fire_wave');
         rolled = 0.25;
-        await swing('rs:ahrim_the_blighted', 'magic', target(), 'rs:fire_wave');
+        await swing('rs:ahrim_the_blighted', 'magic', 'rs:fire_wave');
         expect(drained).toEqual([]);
     });
 });

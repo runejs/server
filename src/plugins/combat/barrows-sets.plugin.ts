@@ -42,11 +42,8 @@ const isBrother = (actor: Actor | null, key: string): boolean => actor !== null 
 /** How much Strength Ahrim's own aura takes. */
 const AHRIM_TAKES = 5;
 
-/** Karil's tainted shot: a fifth of the Agility they have. */
-const taint = (target: Actor): void => {
-    drainCurrentStat(target, 'agility', 0, 20);
-    target.playGraphics({ id: KARIL_GRAPHIC, height: PROC_HEIGHT });
-};
+/** Karil's tainted shot, his own or his set's: a fifth of the Agility they have. */
+const TAINT_PERCENT = 20;
 
 const procs = (): boolean => random() < PROC_CHANCE;
 
@@ -149,7 +146,8 @@ export const barrowsHitEffects: combatHitActionHandler = ({ hit, source, target 
     }
     // Karil's: a player struck loses a fifth of their agility (the 2007 page)
     if (combatType === 'ranged' && wearsSet(source, 'karil') && isPlayer(target) && procs()) {
-        taint(target);
+        drainCurrentStat(target, 'agility', 0, TAINT_PERCENT);
+        target.playGraphics({ id: KARIL_GRAPHIC, height: PROC_HEIGHT });
         return;
     }
     // Ahrim's, in 2006: the target's strength lowered by a tenth (the 2007 page, the only source; OSRS lowers it by
@@ -170,15 +168,18 @@ export const barrowsHitEffects: combatHitActionHandler = ({ hit, source, target 
  * UNVERIFIED (CB-49): that Ahrim himself took 5 in 2006. The manual says only that he "can lower your strength level", and the page
  * of 2007 on his set, a tenth. A film of 2005-07 with the Strength of a player he strikes would settle it.
  */
-export const brothersWeaken: combatModifierActionHandler = ({ attacker, defender, combatType, spell }) => {
+export const brothersWeaken: combatModifierActionHandler = action => {
+    const { attacker, defender, combatType, spell } = action;
     if (!isPlayer(defender)) {
         return;
     }
     if (isBrother(attacker, KARIL) && combatType === 'ranged' && procs()) {
-        taint(defender);
+        drainCurrentStat(defender, 'agility', 0, TAINT_PERCENT);
+        action.shows = { id: KARIL_GRAPHIC, delay: 0, height: PROC_HEIGHT };
     } else if (isBrother(attacker, AHRIM) && spell === 'rs:fire_wave' && procs()) {
         drainCurrentStat(defender, 'strength', AHRIM_TAKES, 0);
-        defender.playGraphics({ id: AHRIM_GRAPHIC, height: PROC_HEIGHT });
+        // In place of the wave's own impact, in all 30 recorded where the tick shows both
+        action.shows = { id: AHRIM_GRAPHIC, delay: 0, height: PROC_HEIGHT };
     }
 };
 
