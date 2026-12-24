@@ -46,7 +46,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
 
 const plugin: ContentPlugin = {
     pluginId: 'rs:litara',
-    hooks: [{ type: 'npc_interaction', npcs: 'rs:litara', options: 'talk-to', walkTo: true, handler: talk }],
+    hooks: [{ type: 'npc_interaction', npcs: 'rs:litara', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talk }],
 };
 
 export default plugin;
