@@ -83,7 +83,7 @@ export const walkOnFoot = async (player: PlayerChannel, time: Lockstep, to: Tile
         if (between(from, at) === 0 && (await objects()) === before) {
             throw new Error(`${wanted}, and the ${name} at ${door.x},${door.y} does not open.`);
         }
-        opened.push({ name, at: { x: door.x, y: door.y } });
+        opened.push({ name: name ?? '', at: { x: door.x, y: door.y } });
     }
     throw new Error(`No way on foot to ${to.x},${to.y} through ${opened.length} doors.`);
 };
