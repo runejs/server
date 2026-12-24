@@ -53,7 +53,7 @@ const challenges = new Map<number, Challenge>(
 );
 
 const read: itemInteractionActionHandler = ({ player, itemId }) => {
-    const { map, text = [] } = scrollOf(itemId)?.scroll ?? challenges.get(itemId)!;
+    const { map, text = [] }: Pick<Scroll, 'map' | 'text'> = scrollOf(itemId)?.scroll ?? challenges.get(itemId)!;
     if (map === undefined) {
         onParchment(text.flatMap(line => wrapText(line, LINE_WIDTH, QUILL))).forEach((line, index) =>
             player.modifyWidget(PARCHMENT, { childId: FIRST_LINE + index, text: line }),
