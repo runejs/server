@@ -8,7 +8,7 @@ import { ManualTickDriver } from '@engine/world/tick-driver';
 import { logger } from '@runejs/common';
 import { loadServerConfiguration, serverConfig } from '@server/game/game-server';
 import { keepOutOfTheCatalogue } from '../dead-clicks/answers';
-import type { Waiting } from '../dead-clicks/waiting';
+import { type Waiting, writtenWaiting } from '../dead-clicks/waiting';
 import { SHUT_DOORS, type ShutDoors, WAITING_WAYS, deadWithoutReason, doorsIn, inWords, shutWithoutReason, waysWaiting } from './dead';
 import { everywhereFrom } from './journey';
 import { KNOWN_UNREACHED, type Known, count, extended, newOnes, questsBuilt, trimmed, written } from './known';
@@ -106,7 +106,7 @@ const check = async (saves: string): Promise<number> => {
         console.log(`Ways: ${count(known) - count(list)} within reach since the list was written, ${count(list)} left.`);
         const left = waysWaiting(waiting, dead);
         if (JSON.stringify(left) !== JSON.stringify(waiting)) {
-            writeFileSync(WAITING_WAYS, `${JSON.stringify(left, null, 4)}\n`);
+            writeFileSync(WAITING_WAYS, writtenWaiting(left));
         }
         waiting = left;
     }

@@ -35,6 +35,21 @@ export const givenTwice = (waiting: Waiting): string[] => {
     return [...new Set(all.filter((entry, i) => all.indexOf(entry) !== i))].sort();
 };
 
+/** What fits on a line, as Biome lays the lists out. */
+const LINE = 140;
+
+/** The list as a file has it, laid out as Biome would: a trim then changes the lines of what it takes out, and no others. */
+export const writtenWaiting = (waiting: Waiting): string => {
+    const reasons = Object.entries(waiting).map(([reason, entries], at, { length }) => {
+        const start = `    ${JSON.stringify(reason)}: [`;
+        const comma = at < length - 1 ? ',' : '';
+        const quoted = entries.map(entry => JSON.stringify(entry));
+        const line = `${start}${quoted.join(', ')}]${comma}`;
+        return line.length <= LINE ? line : `${start}\n${quoted.map(entry => `        ${entry}`).join(',\n')}\n    ]${comma}`;
+    });
+    return `{\n${reasons.join('\n')}\n}\n`;
+};
+
 /** The list without what works by now, and without a reason that has nothing left under it. */
 export const stillWaiting = (waiting: Waiting, isDead: (entry: string) => boolean): Waiting =>
     Object.fromEntries(

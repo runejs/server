@@ -9,7 +9,7 @@ import { keepOutOfTheCatalogue } from './answers';
 import { itemOptions, npcOptions, objectOptions } from './dead';
 import { type Dead, KNOWN_DEAD, type Kind, type KnownDead, extended, notKnown, trimmed, written } from './known';
 import { MADE_BY, itemSources } from './report';
-import { type DeadOption, WAITING_ITEMS, WAITING_NPCS, type Waiting, isTalk, stillWaiting, withoutReason } from './waiting';
+import { type DeadOption, WAITING_ITEMS, WAITING_NPCS, type Waiting, isTalk, stillWaiting, withoutReason, writtenWaiting } from './waiting';
 
 /**
  * `npm run clicks:check [-- --trim | --add]`, after `npm run build`: whether every option on the map's objects, the spawned
@@ -89,7 +89,7 @@ const reasonsOf = (file: string, dead: DeadOption[]): Waiting => {
     const now = new Set(dead.map(({ key, option }) => `${key} ${option}`));
     const left = stillWaiting(waiting, entry => now.has(entry));
     if (JSON.stringify(left) !== JSON.stringify(waiting)) {
-        writeFileSync(file, `${JSON.stringify(left, null, 4)}\n`);
+        writeFileSync(file, writtenWaiting(left));
     }
     return left;
 };

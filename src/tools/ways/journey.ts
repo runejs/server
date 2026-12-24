@@ -70,6 +70,20 @@ const placeOf = ({ object, at }: PlacedObject): string => `${object.objectId}@${
 
 /** How far a player goes to stand before a door, or through one to its other side. */
 const BESIDE = 2;
+const STRAIGHT_WALL = 0;
+
+/** Whether a tile lies across the edge that a door in a straight wall closes: its own tile's west, north, east or south one. */
+const isAcross = ({ x, y, orientation }: PlacedObject['object'], tile: Tile): boolean =>
+    [tile.x < x, tile.y > y, tile.x > x, tile.y < y][orientation & 3];
+
+/**
+ * Whether a click on a door took somebody through it, or away. One who only steps up to it has moved too, to another tile before
+ * it: the door has to lie between.
+ */
+export const tookThrough = ({ object }: PlacedObject, from: Tile, end: Tile, said?: string): boolean =>
+    Math.max(Math.abs(end.x - from.x), Math.abs(end.y - from.y)) > BESIDE ||
+    end.level !== from.level ||
+    (object.type === STRAIGHT_WALL ? isAcross(object, from) !== isAcross(object, end) : !said);
 
 /** The doors a player has clicked from every side they got to, and neither got through nor saw open. */
 const staysShut = (gone: Gone[], traveller: Traveller, worked: ReadonlySet<PlacedObject>): Journey['shut'] => {
@@ -80,9 +94,8 @@ const staysShut = (gone: Gone[], traveller: Traveller, worked: ReadonlySet<Place
             continue;
         }
         const key = placeOf(way.placed);
-        // One who is told something, and is still beside it, has only stepped up to it
-        const taken = ends.some(end => !said || Math.max(Math.abs(end.x - way.from.x), Math.abs(end.y - way.from.y)) > BESIDE);
-        if (taken || traveller.hasOpened(way.placed)) {
+        const { placed, from } = way;
+        if (ends.some(end => tookThrough(placed, from, end, said)) || traveller.hasOpened(placed)) {
             open.add(key);
         }
         doors.set(key, { placed: way.placed, option: way.option, name, said: doors.get(key)?.said ?? said });
