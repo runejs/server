@@ -80,6 +80,11 @@ const doubleDoors = [
         closed: [12446, 12448],
         open: [12447, 12449],
     },
+    {
+        // A player's house of basic wood's (door.plugin.ts)
+        closed: [13101, 13100],
+        open: [13103, 13102],
+    },
 ];
 
 const closingDelta = {
@@ -235,6 +240,10 @@ export default {
                 'rs:object/4490',
                 'rs:object/4491',
                 'rs:object/4492',
+                'rs:object/13100',
+                'rs:object/13101',
+                'rs:object/13102',
+                'rs:object/13103',
             ],
             options: ['open', 'close'],
             walkTo: true,

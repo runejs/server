@@ -1,0 +1,150 @@
+import type { Player } from '@engine/world/actor/player/player';
+import { WorldInstance } from '@engine/world/instances';
+import { ComposedMap, LEVELS, type MapPiece, PIECE } from '@engine/world/map/composed-map';
+import { Position } from '@engine/world/position';
+import type { LandscapeObject } from '@runejs/filestore';
+import { type OwnedHouse, type OwnedRoom, type Place, beyond, houseOf, kindOf, roomAt } from './owned-house';
+import { type Spot, hasDoorway, opposite, spotOf } from './rooms';
+import { WINDOW_SPACE, styles } from './styles';
+
+/**
+ * A house somebody is in: an instance whose map is put together from its rooms. The rooms come from the game's map with everything in them that can be
+ * built on; what the owner has built stands in its place, and out of building mode the rest is gone and the doorways have doors.
+ */
+
+/** Where houses stand, each in an instance of its own: past the end of the game's map. */
+const PLOT = { x: 6400, y: 6400 };
+/** The rooms' places on the plot each way, the first garden's in the middle: seven rooms, the most, fit whichever way they go. */
+const PLOT_ROOMS = 13;
+const MIDDLE = 6;
+const GRASS = { x: 1864, y: 5056 };
+
+/** What stands in a room where the map has this object: the same, another, or null for nothing. */
+export const standsFor = (
+    { objectId, orientation }: Pick<LandscapeObject, 'objectId' | 'orientation'>,
+    house: OwnedHouse,
+    room: OwnedRoom,
+    building: boolean,
+): number | null => {
+    const style = styles[house.style];
+    const kind = kindOf(room);
+    const spot = spotOf(kind, objectId);
+    if (spot) {
+        const piece = spot.pieces.find(({ key }) => key === room.pieces[spot.key]);
+        return piece ? piece.objects[spot.hotspots.indexOf(objectId)] : building ? objectId : null;
+    }
+    if (objectId === WINDOW_SPACE) {
+        return style.window;
+    }
+    const leaf = style.doors[objectId];
+    if (leaf === undefined || building) {
+        return objectId;
+    }
+    if (kind.open) {
+        return null;
+    }
+    const next = roomAt(house, beyond(room, orientation));
+    if (!next || kindOf(next).open) {
+        return leaf;
+    }
+    return hasDoorway(kindOf(next), next.turn, opposite(orientation)) ? null : style.wall;
+};
+
+const homes = new WeakMap<WorldInstance, Home>();
+
+export class Home {
+    public readonly instance: WorldInstance;
+
+    public constructor(
+        public readonly owner: Player,
+        public building: boolean,
+    ) {
+        this.instance = new WorldInstance(`house:${owner.username}`);
+        homes.set(this.instance, this);
+        this.compose();
+    }
+
+    public get house(): OwnedHouse {
+        return houseOf(this.owner)!;
+    }
+
+    /** Puts the house together as it is now, for everybody in it. What lies on the floor stays. */
+    public compose(): void {
+        const { house } = this;
+        const { level } = styles[house.style];
+        const pieces: (MapPiece | null)[][][] = Array.from({ length: LEVELS }, (_, floor) =>
+            Array.from({ length: PLOT_ROOMS }, () =>
+                Array.from({ length: PLOT_ROOMS }, () => (floor === 0 ? { from: { ...GRASS, level }, turn: 0 } : null)),
+            ),
+        );
+        for (const room of house.rooms) {
+            pieces[room.level][MIDDLE + room.x][MIDDLE + room.y] = { from: { ...kindOf(room).from, level }, turn: room.turn };
+        }
+        const map = new ComposedMap(PLOT, pieces);
+        this.instance.composeMap(map);
+        map.allObjects.forEach(object => this.stand(object));
+    }
+
+    /** Has what is built on a spot now stand there, or its hotspots, for everybody in the house. */
+    public showSpot(room: OwnedRoom, { hotspots }: Spot): void {
+        this.hotspotsIn(room)
+            .filter(({ objectId }) => hotspots.includes(objectId))
+            .forEach(object => this.stand(object));
+    }
+
+    /** Puts in place of one of the map's objects what should stand for it now. */
+    private stand(object: LandscapeObject): void {
+        const room = this.roomOf(object);
+        const instead = room ? standsFor(object, this.house, room, this.building) : object.objectId;
+        const { mods } = this.instance.getTileModifications(new Position(object.x, object.y, object.level));
+        const alike = ({ type, orientation }: LandscapeObject): boolean => type === object.type && orientation === object.orientation;
+        const standing = mods.spawnedObjects.find(alike);
+        const hidden = mods.hiddenObjects.some(alike);
+        if (standing) {
+            this.instance.despawnGameObject(standing);
+        }
+        if (instead === object.objectId) {
+            if (hidden) {
+                this.instance.showGameObject(object);
+            }
+            return;
+        }
+        if (!hidden) {
+            this.instance.hideGameObject(object);
+        }
+        if (instead !== null) {
+            this.instance.spawnGameObject({ ...object, objectId: instead });
+        }
+    }
+
+    /** Which place of the plot a tile is in, there being a room or not. */
+    public placeOf({ x, y, level }: { x: number; y: number; level: number }): Place {
+        return { x: Math.floor((x - PLOT.x) / PIECE) - MIDDLE, y: Math.floor((y - PLOT.y) / PIECE) - MIDDLE, level };
+    }
+
+    public roomOf(tile: { x: number; y: number; level: number }): OwnedRoom | undefined {
+        return roomAt(this.house, this.placeOf(tile));
+    }
+
+    /** The south-west tile of a place. */
+    public cornerOf({ x, y }: Place): { x: number; y: number } {
+        return { x: PLOT.x + (MIDDLE + x) * PIECE, y: PLOT.y + (MIDDLE + y) * PIECE };
+    }
+
+    /** The map's own objects in a room, hidden or not: what is built on, and what stands for it. */
+    public hotspotsIn(place: Place): LandscapeObject[] {
+        return this.instance.map!.allObjects.filter(object => {
+            const { x, y, level } = this.placeOf(object);
+            return x === place.x && y === place.y && level === place.level;
+        });
+    }
+}
+
+/** The house a player is in, their own or not. */
+export const homeOf = (player: Player): Home | undefined => homes.get(player.instance);
+
+/** The house a player is in, if it is their own: the same player, not one of their name who was here before they logged out. */
+export const ownHomeOf = (player: Player): Home | undefined => {
+    const home = homeOf(player);
+    return home?.owner === player ? home : undefined;
+};

@@ -346,11 +346,29 @@ export const doors: DoorConfig[] = [
         hinge: 'RIGHT',
         sounds: BIG_DOOR,
     },
+    {
+        // A player's house of basic wood's, which open on film (WeXMyY1Xn1s, 14 August 2006)
+        // UNVERIFIED (MF-122): their sound, the ordinary door's: the film has none. A recording of one opening would settle it.
+        closed: 13101,
+        open: 13103,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 13100,
+        open: 13102,
+        hinge: 'RIGHT',
+    },
 ];
 
 /** Whether the map itself has the object on the tile. */
 const onTheMap = (objectId: number, at: Position): boolean =>
     !!activeWorld.chunkManager.getChunkForWorldPosition(at).getFilestoreLandscapeObject(objectId, at);
+
+/** Whether the map's own object is out of sight there, for something that stands in its place. */
+const isHidden = (instance: WorldInstance, { objectId, type, orientation, x, y, level }: LandscapeObject): boolean =>
+    instance
+        .getTileModifications(new Position(x, y, level))
+        .mods.hiddenObjects.some(hidden => hidden.objectId === objectId && hidden.type === type && hidden.orientation === orientation);
 
 /**
  * The latest swing of each door that is not as the map has it, by the tile the map has it on, so that only the
@@ -436,11 +454,16 @@ export const swingDoor = ({ player, object: door, position, cacheOriginal }: Obj
     };
 
     const instance = player.instance;
-    instance.toggleGameObjects(replacementDoor, door, !cacheOriginal);
     if (cacheOriginal) {
         // Swung away from the way the map has it: it swings back by itself
+        instance.toggleGameObjects(replacementDoor, door, false);
         swingBackLater(instance, door, replacementDoor);
+    } else if (!isHidden(instance, replacementDoor)) {
+        // Content put the door there, the map having none (a house's): it stays as it is left
+        instance.despawnGameObject(door);
+        instance.spawnGameObject(replacementDoor);
     } else {
+        instance.toggleGameObjects(replacementDoor, door, true);
         // Swung back the way the map has it: any swing back still pending is moot
         swings.delete(swingKey(instance, replacementDoor));
     }

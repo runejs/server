@@ -1,0 +1,645 @@
+{
+    "___source": "Levels, materials and experience: Jagex's manual, articles 2558 (28 August 2006) and 2559 (2 November 2006). Rooms, their levels and prices: article 2556 (1 November 2006) and the 435's interface 402. Where each room is in the game's map (basic wood, square 29,79), its hotspots and the pieces' objects and pictures: the 435 cache. 'objects' go in place of the spot's 'hotspots', in their order; 'doors' are the sides with a doorway, as the map has the room: west 0, north 1, east 2, south 3.",
+    "___unverified": "UNVERIFIED (MF-109): the fern among the small plants gives 100: the manual has 70, the same as the small fern before it, but the bag is that of the reeds, the tall plant and the huge plant, which it has at 100, and OSRS has 100. A film of 2006-07 of one planted would settle it.",
+    "rooms": {
+        "parlour": {
+            "name": "Parlour",
+            "level": 1,
+            "cost": 1000,
+            "button": 160,
+            "from": [1856, 5112],
+            "doors": [0, 2, 3],
+            "spots": {
+                "chair_1": {
+                    "set": "chairs",
+                    "hotspots": [15410]
+                },
+                "chair_2": {
+                    "set": "chairs",
+                    "hotspots": [15411]
+                },
+                "chair_3": {
+                    "set": "chairs",
+                    "hotspots": [15412]
+                },
+                "rug": {
+                    "set": "rugs",
+                    "hotspots": [15413, 15414, 15415]
+                },
+                "fireplace": {
+                    "set": "fireplaces",
+                    "hotspots": [15418]
+                },
+                "curtains": {
+                    "set": "curtains",
+                    "hotspots": [15419]
+                },
+                "bookcase": {
+                    "set": "bookcases",
+                    "hotspots": [15416]
+                }
+            }
+        },
+        "garden": {
+            "name": "Garden",
+            "level": 1,
+            "cost": 1000,
+            "button": 161,
+            "from": [1856, 5064],
+            "doors": [0, 1, 2, 3],
+            "open": true,
+            "spots": {
+                "centrepiece": {
+                    "set": "garden_centrepieces",
+                    "hotspots": [15361]
+                },
+                "big_tree": {
+                    "set": "big_trees",
+                    "hotspots": [15362]
+                },
+                "tree": {
+                    "set": "trees",
+                    "hotspots": [15363]
+                },
+                "big_plant_1": {
+                    "set": "big_plants_1",
+                    "hotspots": [15364]
+                },
+                "big_plant_2": {
+                    "set": "big_plants_2",
+                    "hotspots": [15365]
+                },
+                "small_plant_1": {
+                    "set": "small_plants_1",
+                    "hotspots": [15366]
+                },
+                "small_plant_2": {
+                    "set": "small_plants_2",
+                    "hotspots": [15367]
+                }
+            }
+        }
+    },
+    "sets": {
+        "chairs": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "crude_wooden_chair",
+                    "icon": "rs:crude_wooden_chair",
+                    "level": 1,
+                    "xp": 58,
+                    "materials": {
+                        "rs:plank": 2
+                    },
+                    "nails": 2,
+                    "objects": [13581]
+                },
+                {
+                    "key": "wooden_chair",
+                    "icon": "rs:wooden_chair",
+                    "level": 8,
+                    "xp": 87,
+                    "materials": {
+                        "rs:plank": 3
+                    },
+                    "nails": 3,
+                    "objects": [13582]
+                },
+                {
+                    "key": "rocking_chair",
+                    "icon": "rs:rocking_chair",
+                    "level": 14,
+                    "xp": 87,
+                    "materials": {
+                        "rs:plank": 3
+                    },
+                    "nails": 3,
+                    "objects": [13583]
+                },
+                {
+                    "key": "oak_chair",
+                    "icon": "rs:oak_chair",
+                    "level": 19,
+                    "xp": 120,
+                    "materials": {
+                        "rs:oak_plank": 2
+                    },
+                    "objects": [13584]
+                },
+                {
+                    "key": "oak_armchair",
+                    "icon": "rs:oak_armchair",
+                    "level": 26,
+                    "xp": 180,
+                    "materials": {
+                        "rs:oak_plank": 3
+                    },
+                    "objects": [13585]
+                },
+                {
+                    "key": "teak_armchair",
+                    "icon": "rs:teak_armchair",
+                    "level": 35,
+                    "xp": 180,
+                    "materials": {
+                        "rs:teak_plank": 2
+                    },
+                    "objects": [13586]
+                },
+                {
+                    "key": "mahogany_armchair",
+                    "icon": "rs:mahogany_armchair",
+                    "level": 50,
+                    "xp": 280,
+                    "materials": {
+                        "rs:mahogany_plank": 2
+                    },
+                    "objects": [13587]
+                }
+            ]
+        },
+        "rugs": {
+            "way": "floor",
+            "pieces": [
+                {
+                    "key": "brown_rug",
+                    "icon": "rs:brown_rug",
+                    "level": 2,
+                    "xp": 30,
+                    "materials": {
+                        "rs:bolt_of_cloth": 2
+                    },
+                    "objects": [13590, 13589, 13588]
+                },
+                {
+                    "key": "rug",
+                    "icon": "rs:rug",
+                    "level": 13,
+                    "xp": 60,
+                    "materials": {
+                        "rs:bolt_of_cloth": 4
+                    },
+                    "objects": [13593, 13592, 13591]
+                },
+                {
+                    "key": "opulent_rug",
+                    "icon": "rs:opulent_rug",
+                    "level": 65,
+                    "xp": 360,
+                    "materials": {
+                        "rs:bolt_of_cloth": 4,
+                        "rs:gold_leaf:8784": 1
+                    },
+                    "objects": [13596, 13595, 13594]
+                }
+            ]
+        },
+        "fireplaces": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "clay_fireplace",
+                    "icon": "rs:clay_fireplace",
+                    "level": 3,
+                    "xp": 30,
+                    "materials": {
+                        "rs:soft_clay": 3
+                    },
+                    "objects": [13609]
+                },
+                {
+                    "key": "stone_fireplace",
+                    "icon": "rs:stone_fireplace",
+                    "level": 33,
+                    "xp": 40,
+                    "materials": {
+                        "rs:limestone_brick": 2
+                    },
+                    "objects": [13611]
+                },
+                {
+                    "key": "marble_fireplace",
+                    "icon": "rs:marble_fireplace",
+                    "level": 63,
+                    "xp": 500,
+                    "materials": {
+                        "rs:marble_block": 1
+                    },
+                    "objects": [13613]
+                }
+            ]
+        },
+        "curtains": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "torn_curtains",
+                    "icon": "rs:torn_curtains",
+                    "level": 2,
+                    "xp": 132,
+                    "materials": {
+                        "rs:plank": 3,
+                        "rs:bolt_of_cloth": 3
+                    },
+                    "nails": 3,
+                    "objects": [13603]
+                },
+                {
+                    "key": "curtains",
+                    "icon": "rs:curtains",
+                    "level": 18,
+                    "xp": 225,
+                    "materials": {
+                        "rs:oak_plank": 3,
+                        "rs:bolt_of_cloth": 3
+                    },
+                    "objects": [13604]
+                },
+                {
+                    "key": "opulent_curtains",
+                    "icon": "rs:opulent_curtains",
+                    "level": 40,
+                    "xp": 315,
+                    "materials": {
+                        "rs:teak_plank": 3,
+                        "rs:bolt_of_cloth": 3
+                    },
+                    "objects": [13605]
+                }
+            ]
+        },
+        "bookcases": {
+            "way": "wall",
+            "pieces": [
+                {
+                    "key": "wooden_bookcase",
+                    "icon": "rs:wooden_bookcase",
+                    "level": 4,
+                    "xp": 115,
+                    "materials": {
+                        "rs:plank": 4
+                    },
+                    "nails": 4,
+                    "objects": [13597]
+                },
+                {
+                    "key": "oak_bookcase",
+                    "icon": "rs:oak_bookcase",
+                    "level": 29,
+                    "xp": 180,
+                    "materials": {
+                        "rs:oak_plank": 3
+                    },
+                    "objects": [13598]
+                },
+                {
+                    "key": "mahogany_bookcase",
+                    "icon": "rs:mahogany_b_kcase",
+                    "level": 40,
+                    "xp": 420,
+                    "materials": {
+                        "rs:mahogany_plank": 3
+                    },
+                    "objects": [13599]
+                }
+            ]
+        },
+        "garden_centrepieces": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "exit_portal",
+                    "icon": "rs:exit_portal",
+                    "level": 1,
+                    "xp": 100,
+                    "materials": {
+                        "rs:iron_bar": 10
+                    },
+                    "objects": [13405]
+                },
+                {
+                    "key": "decorative_rock",
+                    "icon": "rs:decorative_rock",
+                    "level": 5,
+                    "xp": 100,
+                    "materials": {
+                        "rs:limestone_brick": 5
+                    },
+                    "objects": [13406]
+                },
+                {
+                    "key": "pond",
+                    "icon": "rs:pond",
+                    "level": 10,
+                    "xp": 100,
+                    "materials": {
+                        "rs:soft_clay": 10
+                    },
+                    "objects": [13407]
+                },
+                {
+                    "key": "imp_statue",
+                    "icon": "rs:imp_statue",
+                    "level": 15,
+                    "xp": 150,
+                    "materials": {
+                        "rs:limestone_brick": 5,
+                        "rs:soft_clay": 5
+                    },
+                    "objects": [13408]
+                }
+            ]
+        },
+        "big_trees": {
+            "way": "plant",
+            "pieces": [
+                {
+                    "key": "tree",
+                    "icon": "rs:tree",
+                    "level": 5,
+                    "xp": 31,
+                    "materials": {
+                        "rs:bagged_dead_tree": 1
+                    },
+                    "objects": [13411]
+                },
+                {
+                    "key": "nice_tree",
+                    "icon": "rs:nice_tree",
+                    "level": 10,
+                    "xp": 44,
+                    "materials": {
+                        "rs:bagged_nice_tree": 1
+                    },
+                    "objects": [13412]
+                },
+                {
+                    "key": "oak_tree",
+                    "icon": "rs:oak_tree",
+                    "level": 15,
+                    "xp": 70,
+                    "materials": {
+                        "rs:bagged_oak_tree": 1
+                    },
+                    "objects": [13413]
+                },
+                {
+                    "key": "willow_tree",
+                    "icon": "rs:willow_tree",
+                    "level": 30,
+                    "xp": 100,
+                    "materials": {
+                        "rs:bagged_willow_tree": 1
+                    },
+                    "objects": [13414]
+                },
+                {
+                    "key": "maple_tree",
+                    "icon": "rs:maple_tree",
+                    "level": 45,
+                    "xp": 122,
+                    "materials": {
+                        "rs:bagged_maple_tree": 1
+                    },
+                    "objects": [13415]
+                },
+                {
+                    "key": "yew_tree",
+                    "icon": "rs:yew_tree",
+                    "level": 60,
+                    "xp": 141,
+                    "materials": {
+                        "rs:bagged_yew_tree": 1
+                    },
+                    "objects": [13416]
+                },
+                {
+                    "key": "magic_tree",
+                    "icon": "rs:magic_tree",
+                    "level": 75,
+                    "xp": 223,
+                    "materials": {
+                        "rs:bagged_magic_tree": 1
+                    },
+                    "objects": [13417]
+                }
+            ]
+        },
+        "trees": {
+            "way": "plant",
+            "pieces": [
+                {
+                    "key": "tree",
+                    "icon": "rs:tree",
+                    "level": 5,
+                    "xp": 31,
+                    "materials": {
+                        "rs:bagged_dead_tree": 1
+                    },
+                    "objects": [13418]
+                },
+                {
+                    "key": "nice_tree",
+                    "icon": "rs:nice_tree",
+                    "level": 10,
+                    "xp": 44,
+                    "materials": {
+                        "rs:bagged_nice_tree": 1
+                    },
+                    "objects": [13419]
+                },
+                {
+                    "key": "oak_tree",
+                    "icon": "rs:oak_tree",
+                    "level": 15,
+                    "xp": 70,
+                    "materials": {
+                        "rs:bagged_oak_tree": 1
+                    },
+                    "objects": [13420]
+                },
+                {
+                    "key": "willow_tree",
+                    "icon": "rs:willow_tree",
+                    "level": 30,
+                    "xp": 100,
+                    "materials": {
+                        "rs:bagged_willow_tree": 1
+                    },
+                    "objects": [13421]
+                },
+                {
+                    "key": "maple_tree",
+                    "icon": "rs:maple_tree",
+                    "level": 45,
+                    "xp": 122,
+                    "materials": {
+                        "rs:bagged_maple_tree": 1
+                    },
+                    "objects": [13423]
+                },
+                {
+                    "key": "yew_tree",
+                    "icon": "rs:yew_tree",
+                    "level": 60,
+                    "xp": 141,
+                    "materials": {
+                        "rs:bagged_yew_tree": 1
+                    },
+                    "objects": [13422]
+                },
+                {
+                    "key": "magic_tree",
+                    "icon": "rs:magic_tree",
+                    "level": 75,
+                    "xp": 223,
+                    "materials": {
+                        "rs:bagged_magic_tree": 1
+                    },
+                    "objects": [13424]
+                }
+            ]
+        },
+        "big_plants_1": {
+            "way": "plant",
+            "pieces": [
+                {
+                    "key": "fern",
+                    "icon": "rs:fern:8186",
+                    "level": 1,
+                    "xp": 31,
+                    "materials": {
+                        "rs:bagged_plant_1": 1
+                    },
+                    "objects": [13425]
+                },
+                {
+                    "key": "bush",
+                    "icon": "rs:bush",
+                    "level": 6,
+                    "xp": 70,
+                    "materials": {
+                        "rs:bagged_plant_2": 1
+                    },
+                    "objects": [13426]
+                },
+                {
+                    "key": "tall_plant",
+                    "icon": "rs:tall_plant",
+                    "level": 12,
+                    "xp": 100,
+                    "materials": {
+                        "rs:bagged_plant_3": 1
+                    },
+                    "objects": [13427]
+                }
+            ]
+        },
+        "big_plants_2": {
+            "way": "plant",
+            "pieces": [
+                {
+                    "key": "short_plant",
+                    "icon": "rs:short_plant",
+                    "level": 1,
+                    "xp": 31,
+                    "materials": {
+                        "rs:bagged_plant_1": 1
+                    },
+                    "objects": [13428]
+                },
+                {
+                    "key": "large_leaf_bush",
+                    "icon": "rs:large_leaf_plant",
+                    "level": 6,
+                    "xp": 70,
+                    "materials": {
+                        "rs:bagged_plant_2": 1
+                    },
+                    "objects": [13429]
+                },
+                {
+                    "key": "huge_plant",
+                    "icon": "rs:huge_plant",
+                    "level": 12,
+                    "xp": 100,
+                    "materials": {
+                        "rs:bagged_plant_3": 1
+                    },
+                    "objects": [13430]
+                }
+            ]
+        },
+        "small_plants_1": {
+            "way": "plant",
+            "pieces": [
+                {
+                    "key": "plant",
+                    "icon": "rs:plant",
+                    "level": 1,
+                    "xp": 31,
+                    "materials": {
+                        "rs:bagged_plant_1": 1
+                    },
+                    "objects": [13431]
+                },
+                {
+                    "key": "small_fern",
+                    "icon": "rs:small_fern",
+                    "level": 6,
+                    "xp": 70,
+                    "materials": {
+                        "rs:bagged_plant_2": 1
+                    },
+                    "objects": [13432]
+                },
+                {
+                    "key": "fern",
+                    "icon": "rs:fern",
+                    "level": 12,
+                    "xp": 100,
+                    "materials": {
+                        "rs:bagged_plant_3": 1
+                    },
+                    "objects": [13433]
+                }
+            ]
+        },
+        "small_plants_2": {
+            "way": "plant",
+            "pieces": [
+                {
+                    "key": "dock_leaf",
+                    "icon": "rs:dock_leaf",
+                    "level": 1,
+                    "xp": 31,
+                    "materials": {
+                        "rs:bagged_plant_1": 1
+                    },
+                    "objects": [13434]
+                },
+                {
+                    "key": "thistle",
+                    "icon": "rs:thistle",
+                    "level": 6,
+                    "xp": 70,
+                    "materials": {
+                        "rs:bagged_plant_2": 1
+                    },
+                    "objects": [13435]
+                },
+                {
+                    "key": "reeds",
+                    "icon": "rs:reeds",
+                    "level": 12,
+                    "xp": 100,
+                    "materials": {
+                        "rs:bagged_plant_3": 1
+                    },
+                    "objects": [13436]
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,109 @@
+import { gameId } from '@engine/config/item-keys';
+import { Filestore, loadXteaRegionFiles } from '@runejs/filestore';
+import { standsFor } from './home';
+import { type OwnedHouse, type OwnedRoom, beyond, exitPortals, fitsThePlot, turnsThatMeet, widestAt } from './owned-house';
+import { hasDoorway, rooms } from './rooms';
+import { styles } from './styles';
+
+jest.mock('@engine/world/instances', () => ({ WorldInstance: jest.fn() }));
+jest.mock('@engine/world/map/composed-map', () => ({ ComposedMap: jest.fn(), LEVELS: 4, PIECE: 8 }));
+
+describe("the rooms' data", () => {
+    const store = new Filestore('cache', { xteas: {} });
+    const objectOf = (id: number) => store.configStore.objectStore.getObject(id)!;
+    let placed: { objectId: number; x: number; y: number; level: number; orientation: number }[];
+    const FIRST_ROOMS = { x: 29, y: 79 };
+
+    beforeAll(async () => {
+        const withKeys = new Filestore('cache', { xteas: await loadXteaRegionFiles('data/config/xteas') });
+        placed = withKeys.regionStore.getLandscapeFile(FIRST_ROOMS.x, FIRST_ROOMS.y)!.landscapeObjects;
+    });
+    const inRoom = ({ x, y }: { x: number; y: number }) =>
+        placed.filter(object => (object.x & ~7) === x && (object.y & ~7) === y && object.level === styles.basic_wood.level);
+
+    it.each([...rooms.values()])(
+        '$name: every hotspot of its map is a spot or a doorway, and the other way about',
+        ({ from, spots, doors }) => {
+            const built = inRoom(from).filter(({ objectId }) => objectOf(objectId).options?.includes('Build'));
+            const [ways, places] = [true, false].map(way => built.filter(({ objectId }) => objectId in styles.basic_wood.doors === way));
+            const sorted = (all: number[]) => [...new Set(all)].sort((a, b) => a - b);
+            expect(sorted(places.map(({ objectId }) => objectId))).toEqual(sorted(spots.flatMap(({ hotspots }) => hotspots)));
+            expect(sorted(ways.map(({ orientation }) => orientation))).toEqual(doors);
+        },
+    );
+
+    const pieces = [...rooms.values()].flatMap(({ name, spots }) =>
+        spots.flatMap(spot => spot.pieces.map(piece => ({ name, spot, piece }))),
+    );
+
+    it.each(pieces)('$name, $spot.key: $piece.key can be built, and taken out again', ({ spot, piece }) => {
+        expect(piece.objects).toHaveLength(spot.hotspots.length);
+        piece.objects.forEach((id, index) => {
+            expect(objectOf(id).options?.[4]).toBe('Remove');
+            const size = (object: ReturnType<typeof objectOf>) => [object.rendering?.sizeX ?? 1, object.rendering?.sizeY ?? 1];
+            expect(size(objectOf(id))).toEqual(size(objectOf(spot.hotspots[index])));
+        });
+        for (const key of [piece.icon, ...Object.keys(piece.materials)]) {
+            expect([key, gameId(key) > 0]).toEqual([key, true]);
+        }
+    });
+});
+
+describe('what stands in a house', () => {
+    const garden: OwnedRoom = { kind: 'garden', x: 0, y: 0, level: 0, turn: 1, pieces: { centrepiece: 'exit_portal' } };
+    const parlour = (x: number, y: number, turn = 0, pieces = {}): OwnedRoom => ({ kind: 'parlour', x, y, level: 0, turn, pieces });
+    const house = (...more: OwnedRoom[]): OwnedHouse => ({ town: 'rimmington', style: 'basic_wood', rooms: [garden, ...more] });
+    const [WEST, NORTH, EAST, SOUTH] = [0, 1, 2, 3];
+    const CHAIR = { objectId: 15410, orientation: 0 };
+    const doorway = (orientation: number) => ({ objectId: 15313, orientation });
+
+    it('is what was built, and the hotspots only while building', () => {
+        const room = parlour(0, 1, 0, { chair_1: 'oak_chair', rug: 'rug' });
+        expect(standsFor(CHAIR, house(room), room, true)).toBe(13584);
+        expect(standsFor(CHAIR, house(room), room, false)).toBe(13584);
+        expect([15413, 15414, 15415].map(objectId => standsFor({ objectId, orientation: 0 }, house(room), room, false))).toEqual([
+            13593, 13592, 13591,
+        ]);
+        const other = { objectId: 15411, orientation: 0 };
+        expect(standsFor(other, house(room), room, true)).toBe(15411);
+        expect(standsFor(other, house(room), room, false)).toBeNull();
+    });
+
+    it('has doors to the garden and the open, none between rooms, and a wall where the next room has no doorway', () => {
+        const room = parlour(0, 1);
+        expect(standsFor(doorway(SOUTH), house(room), room, true)).toBe(15313);
+        expect(standsFor(doorway(SOUTH), house(room), room, false)).toBe(13100);
+        expect(standsFor(doorway(EAST), house(room), room, false)).toBe(13100);
+        expect(standsFor(doorway(NORTH), house(room), garden, false)).toBeNull();
+        const facing = parlour(1, 1);
+        expect(standsFor(doorway(EAST), house(room, facing), room, false)).toBeNull();
+        // A parlour has no doorway on its fireplace's side: turned three quarters, that is the west
+        const back = parlour(1, 1, 3);
+        expect(hasDoorway(rooms.get('parlour')!, 3, WEST)).toBe(false);
+        expect(standsFor(doorway(EAST), house(room, back), room, false)).toBe(13098);
+    });
+
+    it('lets a room be turned only so that a doorway meets the one it is built from', () => {
+        const kind = rooms.get('parlour')!;
+        for (const side of [WEST, NORTH, EAST, SOUTH]) {
+            const turns = turnsThatMeet(kind, side);
+            expect(turns).toHaveLength(3);
+            expect(turns.every(turn => hasDoorway(kind, turn, (side + 2) % 4))).toBe(true);
+        }
+        expect(turnsThatMeet(rooms.get('garden')!, EAST)).toEqual([0, 1, 2, 3]);
+    });
+
+    it('fits the plot of its owner, which grows with their level', () => {
+        expect([1, 14, 15, 44, 60, 99].map(widestAt)).toEqual([3, 3, 4, 5, 7, 7]);
+        const long = house(parlour(0, 1), parlour(0, 2));
+        expect(fitsThePlot(long, { x: 0, y: 3, level: 0 }, 3)).toBe(false);
+        expect(fitsThePlot(long, { x: 0, y: -1, level: 0 }, 3)).toBe(false);
+        expect(fitsThePlot(long, { x: 1, y: 2, level: 0 }, 3)).toBe(true);
+        expect(beyond({ x: 0, y: 2, level: 0 }, NORTH)).toEqual({ x: 0, y: 3, level: 0 });
+    });
+
+    it('counts its ways out', () => {
+        expect(exitPortals(house(parlour(0, 1)))).toBe(1);
+        expect(exitPortals(house({ ...garden, x: 1 }))).toBe(2);
+    });
+});

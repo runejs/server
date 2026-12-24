@@ -1286,7 +1286,6 @@ export class Player extends Actor {
             2: { setting: 'splitPrivateChatEnabled', value: !this.settings['splitPrivateChatEnabled'] },
             3: { setting: 'twoMouseButtonsEnabled', value: !this.settings['twoMouseButtonsEnabled'] },
             4: { setting: 'acceptAidEnabled', value: !this.settings['acceptAidEnabled'] },
-            // 5 is house options
             // 6 is unknown, might not even exist
             7: { setting: 'screenBrightness', value: 1 },
             8: { setting: 'screenBrightness', value: 2 },

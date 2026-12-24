@@ -1,0 +1,96 @@
+import { MinimapState } from '@engine/net/outbound-packet-handler';
+import type { Player } from '@engine/world/actor/player/player';
+import { openArena } from '@engine/world/arena';
+import { Position } from '@engine/world/position';
+import { Home, homeOf } from './home';
+import { type OwnedHouse, houseOf, kindOf } from './owned-house';
+import { spotOf } from './rooms';
+
+/**
+ * Into a house and out of it, and the loading picture as it is put together: "There's no place like home...". The steps are recorded (OSRS, cap75 ticks
+ * 13427 to 13447, cap1102 ticks 10797 to 10814): the picture, the jingle and no map in the click's tick, the house in the next, and in the one after that
+ * the picture is gone; out again in the click's own tick.
+ */
+const LOADING = 399;
+/** poh_teleport, on the way in and on the way out. */
+export const TELEPORT_SOUND = 'rs:sound/poh_teleport';
+/** poh_rimmington, the jingle of a house of basic wood wherever it stands: recorded so at Brimhaven. */
+const JINGLE = 'rs:jingle_20';
+
+/**
+ * The towns with a portal, by its object in the 435's map, and where a player comes out who did not go in by it: before the
+ * middle of its front, as recorded at Brimhaven (cap75).
+ */
+interface Town {
+    name: string;
+    portal: number;
+    outside: Position;
+}
+export const towns: Record<string, Town> = {
+    rimmington: { name: 'Rimmington', portal: 15478, outside: new Position(2953, 3224) },
+    taverley: { name: 'Taverley', portal: 15477, outside: new Position(2893, 3465) },
+    pollnivneach: { name: 'Pollnivneach', portal: 15479, outside: new Position(3340, 3003) },
+    rellekka: { name: 'Rellekka', portal: 15480, outside: new Position(2670, 3631) },
+    brimhaven: { name: 'Brimhaven', portal: 15481, outside: new Position(2757, 3178) },
+    yanille: { name: 'Yanille', portal: 15482, outside: new Position(2544, 3096) },
+};
+
+/** Shows the loading picture while `change` puts the player in a house, or puts the house they are in together anew. */
+export const whileLoading = async (player: Player, change: () => void): Promise<void> => {
+    const { outgoingPackets, interfaceState, delayManager } = player;
+    interfaceState.openWidget(LOADING, { slot: 'screen' });
+    outgoingPackets.setMinimapState(MinimapState.BLACK);
+    player.music.jingle(JINGLE);
+    try {
+        await delayManager.scriptDelay(0);
+        change();
+        await delayManager.scriptDelay(0);
+    } catch {
+        // Logged out meanwhile
+        return;
+    } finally {
+        interfaceState.closeWidget('screen', LOADING);
+        outgoingPackets.setMinimapState(MinimapState.NORMAL);
+    }
+};
+
+/** Two tiles north of the exit portal: recorded, and on film (WeXMyY1Xn1s, 14 August 2006, 3:08). */
+const arrivalIn = (home: Home): Position => {
+    const room = home.house.rooms.find(({ pieces }) => Object.values(pieces).includes('exit_portal'))!;
+    const portal = home.hotspotsIn(room).find(({ objectId }) => {
+        const spot = spotOf(kindOf(room), objectId);
+        return spot && room.pieces[spot.key] === 'exit_portal';
+    })!;
+    return new Position(portal.x, portal.y + 2, portal.level);
+};
+
+/** Puts the player in their house at once, by a spell say, or by the portal behind the loading picture. They come out `returnTo`. */
+export const arriveHome = (player: Player, building: boolean, returnTo?: Position): void => {
+    const home = new Home(player, building);
+    openArena(player, { around: arrivalIn(home), instance: home.instance, returnTo: returnTo ?? townOf(houseOf(player)!).outside });
+};
+
+export const townOf = ({ town }: OwnedHouse): Town => towns[town];
+
+export const enterByPortal = (player: Player, building: boolean): Promise<void> => {
+    player.playSound(TELEPORT_SOUND);
+    const outside = player.position.copy();
+    return whileLoading(player, () => arriveHome(player, building, outside));
+};
+
+export const leaveHouse = (player: Player): void => {
+    if (homeOf(player)) {
+        player.playSound(TELEPORT_SOUND);
+        player.arena?.close();
+    }
+};
+
+/** Building mode on or off, for an owner at home: the house is put together anew, and they stand by the portal. */
+export const setBuildingMode = (player: Player, home: Home, building: boolean): Promise<void> => {
+    player.sendMessage(`Building mode is now ${building ? 'on' : 'off'}.`);
+    return whileLoading(player, () => {
+        home.building = building;
+        home.compose();
+        player.teleport(arrivalIn(home), true, true);
+    });
+};

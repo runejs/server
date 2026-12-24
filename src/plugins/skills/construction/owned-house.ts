@@ -1,0 +1,95 @@
+import type { Player } from '@engine/world/actor/player/player';
+import { type RoomKind, SIDES, hasDoorway, opposite, rooms } from './rooms';
+
+/**
+ * A player's house as it is kept: in its owner's own save, with their coins, their pack and their experience, so that one write has both the planks
+ * gone and the chair there, or neither. A piece is kept by what it is, not by its object's number.
+ */
+export interface OwnedRoom {
+    kind: string;
+    /** Where it is, in rooms east and north of the garden the house began with. */
+    x: number;
+    y: number;
+    level: number;
+    /** Quarter turns to the right. */
+    turn: number;
+    /** What is built on each of its spots, by their keys. */
+    pieces: Record<string, string>;
+}
+
+export interface OwnedHouse {
+    town: string;
+    style: string;
+    rooms: OwnedRoom[];
+    locked?: boolean;
+}
+
+const KEY = 'house';
+
+export const houseOf = (player: Player): OwnedHouse | undefined => player.savedMetadata[KEY];
+
+/**
+ * The house as it is sold: "just a garden and one room" (Jagex's manual, article 2556, 1 November 2006), the portal in the garden, and the
+ * parlour north of it, as a house of two rooms is recorded (OSRS, cap1102 tick 10799).
+ */
+export const giveHouse = (player: Player): void => {
+    player.savedMetadata[KEY] = {
+        town: 'rimmington',
+        style: 'basic_wood',
+        rooms: [
+            { kind: 'garden', x: 0, y: 0, level: 0, turn: 1, pieces: { centrepiece: 'exit_portal' } },
+            { kind: 'parlour', x: 0, y: 1, level: 0, turn: 0, pieces: {} },
+        ],
+    } satisfies OwnedHouse;
+};
+
+export interface Place {
+    x: number;
+    y: number;
+    level: number;
+}
+
+/** "There is a limit of 20 rooms" (Jagex's manual, article 2578, 2 November 2006); more came with levels on 9 July 2007. */
+export const MOST_ROOMS = 20;
+
+/**
+ * How many rooms a house may be long and wide, by Construction level.
+ *
+ * UNVERIFIED (MF-110): 2009scape's and OSRS's; the manual of November 2006 speaks of the 20 rooms alone, and the update of July 2007 raised only
+ * those. A film of 2006 of a house of a low level, or of a room refused for this, would settle it.
+ */
+const WIDEST: [level: number, rooms: number][] = [
+    [60, 7],
+    [45, 6],
+    [30, 5],
+    [15, 4],
+    [1, 3],
+];
+export const widestAt = (level: number): number => WIDEST.find(([from]) => level >= from)![1];
+
+/** The step to the room on a side. */
+const STEPS = [
+    { x: -1, y: 0 },
+    { x: 0, y: 1 },
+    { x: 1, y: 0 },
+    { x: 0, y: -1 },
+];
+export const beyond = ({ x, y, level }: Place, side: number): Place => ({ x: x + STEPS[side].x, y: y + STEPS[side].y, level });
+
+export const roomAt = (house: OwnedHouse, { x, y, level }: Place): OwnedRoom | undefined =>
+    house.rooms.find(room => room.x === x && room.y === y && room.level === level);
+
+export const kindOf = ({ kind }: OwnedRoom): RoomKind => rooms.get(kind)!;
+
+/** Whether a room there would leave the house no longer and no wider than may be. */
+export const fitsThePlot = ({ rooms }: OwnedHouse, { x, y }: Place, widest: number): boolean => {
+    const span = (all: number[]): number => Math.max(...all) - Math.min(...all) + 1;
+    return span([x, ...rooms.map(room => room.x)]) <= widest && span([y, ...rooms.map(room => room.y)]) <= widest;
+};
+
+/** The ways a room may be turned that is built through a doorway on this side of the one it is built from: those that have a doorway to meet it. */
+export const turnsThatMeet = (kind: RoomKind, side: number): number[] =>
+    Array.from({ length: SIDES }, (_, turn) => turn).filter(turn => hasDoorway(kind, turn, opposite(side)));
+
+export const exitPortals = ({ rooms }: OwnedHouse): number =>
+    rooms.reduce((count, { pieces }) => count + Object.values(pieces).filter(piece => piece === 'exit_portal').length, 0);
