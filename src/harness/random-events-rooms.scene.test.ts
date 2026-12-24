@@ -11,6 +11,7 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { Conversation } from './util/conversation';
 import { atFeet, fillPack } from './util/full-pack';
+import { leaveRoom } from './util/leave-room';
 
 /**
  * The random events that take a player to a room (plans/server/review/random-events.md, part 4): the drill demon, the mime and the
@@ -79,11 +80,11 @@ describe('a random event in a room of its own', () => {
         const mat = shown.indexOf(right ? wanted : (wanted + 1) % 4);
         await player.click(`object:${10076 + mat}@${MATS[mat]},4820`, 'Use');
         const seen: Observation[] = [];
-        for (let tick = 0; tick < 25 && !seen.some(o => o.type === 'self.animation' && EXERCISES.includes(Number(o.animation))); tick++) {
+        for (let tick = 0; tick < 25 && !seen.some(o => o.type === 'self.animation' && EXERCISES.includes(Number(o.id))); tick++) {
             seen.push(...(await time.advance(1)).observations);
         }
         expect(me().position.x).toBe(MATS[mat]);
-        expect(seen.some(o => o.type === 'self.animation' && Number(o.animation) === EXERCISES[shown[mat]])).toBe(true);
+        expect(seen.some(o => o.type === 'self.animation' && Number(o.id) === EXERCISES[shown[mat]])).toBe(true);
         return seen;
     };
 
@@ -95,6 +96,7 @@ describe('a random event in a room of its own', () => {
     }, 300_000);
 
     beforeEach(async () => {
+        await leaveRoom(me(), time);
         me().interfaceState.closeAllSlots();
         me().inventory.clear();
         setHitpoints(me(), 50);
@@ -153,7 +155,7 @@ describe('a random event in a room of its own', () => {
             const answer = wrong ? Number(Object.keys(EMOTES).find(emote => Number(emote) !== shown && Number(emote) !== CRY)) : shown!;
             await talk.click(EMOTES[answer]);
             const { observations } = await time.advance(ACT_TICKS + 1);
-            const did = observations.filter(o => o.type === 'self.animation').map(o => Number(o.animation));
+            const did = observations.filter(o => o.type === 'self.animation').map(o => Number(o.id));
             expect(did.at(-1)).toBe(wrong ? CRY : CHEER);
             right += wrong ? 0 : 1;
         }
