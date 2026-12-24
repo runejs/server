@@ -43,10 +43,6 @@
         "29_68 Waterbirth Island and its dungeon": ["rs:dagannoth:2887","rs:dagannoth:2888","rs:giant_rock_crab:2885","rs:wallasalki:2884"],
         "45_69 Waterbirth Island and its dungeon": ["rs:dagannoth_prime","rs:dagannoth_rex","rs:dagannoth_supreme","rs:spinolyp","rs:spinolyp:2894","rs:spinolyp:2896"]
     },
-    "fault WC-4: Taverley Dungeon's gate 2623 and jail doors 2631 are dead": {
-        "45_151 Taverley Dungeon's jail": ["rs:dwarf","rs:rat"],
-        "45_154 Taverley Dungeon, past the gate": ["object 2096","object 2097","object 2102","object 2103","object 2104","object 2105","object 2106","object 2107","rs:blue_dragon","rs:giant_bat"]
-    },
     "fault WC-9: the staircase 1728 and gates 2154 of Yanille's dungeon are dead": {
         "40_148 Yanille's dungeon": ["rs:chaos_druid","rs:salarin_the_twisted","rs:sigbert_the_adventurer","rs:zombie:75"],
         "40_149 Yanille's dungeon": ["rs:poison_spider"]
@@ -179,7 +175,8 @@
     "quest: Heroes' Quest": {
         "42_148 the lava eels' pool": ["object 2630"],
         "43_49 Scarface Pete's mansion": ["rs:grip","rs:pirate_guard"],
-        "45_54 Heroes' Guild": ["object 409","rs:helemos"]
+        "45_54 Heroes' Guild": ["object 409","rs:helemos"],
+        "45_154 The mine under the Heroes' Guild": ["object 2096","object 2097","object 2102","object 2103","object 2104","object 2105","object 2106","object 2107","rs:blue_dragon","rs:giant_bat"]
     },
     "quest: Holy Grail": {
         "41_73 the Fisher Realm": ["object 312","object 1281","rs:duck","rs:duck:45","rs:fishing_spot:314","rs:ram:3673"],
