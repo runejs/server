@@ -21,6 +21,9 @@ export const LANDINGS = data.landings.map(({ at: [x, y, level], place }) => ({ a
 
 const roll = streamOf('random-events:landings');
 
+/** One of them. */
+export const farPlace = (): Position => LANDINGS[Math.floor(roll() * LANDINGS.length)].at.copy();
+
 /** How a player is sent there: how it looks, how many ticks it takes, and what they are told as they land. */
 export interface Throw {
     begins?: (player: Player) => void;
@@ -52,7 +55,7 @@ export const throwFar = async (player: Player, { begins, ticks, smoke, lands }: 
                 puffOfSmoke(player.instance, player.position);
                 player.playSound(SMOKE_SOUND.goes);
             }
-            landByTeleport(player, LANDINGS[Math.floor(roll() * LANDINGS.length)].at.copy());
+            landByTeleport(player, farPlace());
             lands?.(player);
         }
     } catch {

@@ -17844,6 +17844,9 @@
         }
     },
     "rs:pheasant": {
+        "___nothing": {
+            "drops": "The Freaky Forester's plugin gives them their meat, which is one of two items: of the bird he asked for, and of another."
+        },
         "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
         "cache": {
             "name": "Pheasant",
@@ -17887,22 +17890,18 @@
         "combat": {
             "type": "melee",
             "attack_type": "stab",
+            "experience_share": 0,
             "sounds": {
                 "attack": 690,
                 "defend": 692,
                 "death": 691
             }
-        },
-        "drop_table": [
-            {
-                "itemKey": "rs:raw_pheasant",
-                "frequency": "always",
-                "amount": 1
-            }
-        ],
-        "drop_source": "OSRS wiki \"Pheasant\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 3; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        }
     },
     "rs:pheasant:2460": {
+        "___nothing": {
+            "drops": "The Freaky Forester's plugin gives them their meat, which is one of two items: of the bird he asked for, and of another."
+        },
         "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
         "cache": {
             "name": "Pheasant",
@@ -17947,22 +17946,18 @@
         "combat": {
             "type": "melee",
             "attack_type": "stab",
+            "experience_share": 0,
             "sounds": {
                 "attack": 690,
                 "defend": 692,
                 "death": 691
             }
-        },
-        "drop_table": [
-            {
-                "itemKey": "rs:raw_pheasant",
-                "frequency": "always",
-                "amount": 1
-            }
-        ],
-        "drop_source": "OSRS wiki \"Pheasant\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 3; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        }
     },
     "rs:pheasant:2461": {
+        "___nothing": {
+            "drops": "The Freaky Forester's plugin gives them their meat, which is one of two items: of the bird he asked for, and of another."
+        },
         "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
         "cache": {
             "name": "Pheasant",
@@ -18007,22 +18002,18 @@
         "combat": {
             "type": "melee",
             "attack_type": "stab",
+            "experience_share": 0,
             "sounds": {
                 "attack": 690,
                 "defend": 692,
                 "death": 691
             }
-        },
-        "drop_table": [
-            {
-                "itemKey": "rs:raw_pheasant",
-                "frequency": "always",
-                "amount": 1
-            }
-        ],
-        "drop_source": "OSRS wiki \"Pheasant\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 3; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        }
     },
     "rs:pheasant:2462": {
+        "___nothing": {
+            "drops": "The Freaky Forester's plugin gives them their meat, which is one of two items: of the bird he asked for, and of another."
+        },
         "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
         "cache": {
             "name": "Pheasant",
@@ -18067,20 +18058,13 @@
         "combat": {
             "type": "melee",
             "attack_type": "stab",
+            "experience_share": 0,
             "sounds": {
                 "attack": 690,
                 "defend": 692,
                 "death": 691
             }
-        },
-        "drop_table": [
-            {
-                "itemKey": "rs:raw_pheasant",
-                "frequency": "always",
-                "amount": 1
-            }
-        ],
-        "drop_source": "OSRS wiki \"Pheasant\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 3; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        }
     },
     "rs:evil_chicken": {
         "cache": {

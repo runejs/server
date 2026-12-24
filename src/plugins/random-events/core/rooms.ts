@@ -1,3 +1,4 @@
+import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Hold } from '@engine/world/actor/player/lock';
@@ -36,7 +37,13 @@ export interface Room {
     lands: Position | Position[];
     bounds: Area;
     /** Who is there, the host first: his ticks are the room's. */
-    cast?: { npc: string; at: Position; face: Direction }[];
+    cast?: { npc: string; at: Position; face: Direction; roams?: number }[];
+    /** The tabs that shut there, those of {@link SHUT} unless it says otherwise. */
+    shuts?: SidebarTab[];
+    /** What a player looks like there, an NPC. */
+    looks?: string;
+    /** Things that lie about there and stay behind. Whatever else the player leaves on the ground goes with them. */
+    props?: string[];
     /** All that happens there. The player goes back when it is done, and has what it gives once they are. */
     plays: (stay: Stay) => Promise<Gift>;
     /** How they come back, as heard: in a puff of smoke unless the room has its own way. */
@@ -68,6 +75,10 @@ export interface Stay {
     ticks: (count: number) => Promise<void>;
     /** Waits for something the player does. It ends with the stay as well. */
     until: <T>(asked: Promise<T>) => Promise<T>;
+    /** Somebody else comes, and goes with the room. */
+    adds: (npc: string, at: Position, face: Direction, roams?: number) => Promise<void>;
+    /** They go there when they are done, and not to where they were taken from. */
+    goesTo: (place: Position) => void;
 }
 
 /** What the save keeps while a player is away. */
@@ -84,7 +95,7 @@ const rooms = new Map<string, Room>();
 const stays = new WeakMap<Player, OpenStay>();
 
 /** The tabs that shut, by Lost City's list: friends, ignores, logout and options stay. */
-const SHUT = [
+export const SHUT = [
     SidebarTab.COMBAT,
     SidebarTab.SKILL,
     SidebarTab.QUEST,
@@ -95,6 +106,9 @@ const SHUT = [
     SidebarTab.EMOTES,
     SidebarTab.MUSIC,
 ];
+
+/** How long what they left on the ground there lies at their feet. */
+const COMES_ALONG_TICKS = 300;
 
 const OVER = 'The stay is over';
 
@@ -116,6 +130,9 @@ class OpenStay implements Stay {
         });
         this.ended.catch(() => undefined);
         player.instance = new WorldInstance(`room:${player.username}:${v4()}`);
+        if (room.looks) {
+            player.transformInto(room.looks);
+        }
         player.teleport((Array.isArray(room.lands) ? oneOf(room.lands) : room.lands).copy());
         player.refreshChunks();
         this.hold = player.lock.hold('room', { bounds: room.bounds });
@@ -141,10 +158,25 @@ class OpenStay implements Stay {
         return Promise.race([asked, this.ended]);
     }
 
+    public async adds(key: string, at: Position, face: Direction, roams = 0): Promise<void> {
+        const npc = await activeWorld.spawnNpc(key, at.copy(), face, roams, this.player.instance, { respawn: false });
+        this.cast.push(npc);
+        if (!this.open) {
+            npc.despawn();
+        }
+    }
+
+    public goesTo({ x, y, level }: Position): void {
+        const away = awayOf(this.player);
+        if (away) {
+            away.from = [x, y, level];
+        }
+    }
+
     public async run(): Promise<void> {
         const { player, room } = this;
-        for (const { npc, at, face } of room.cast ?? []) {
-            this.cast.push(await activeWorld.spawnNpc(npc, at.copy(), face, 0, player.instance, { respawn: false }));
+        for (const { npc, at, face, roams } of room.cast ?? []) {
+            await this.adds(npc, at, face, roams);
         }
         if (!this.open) {
             return;
@@ -175,13 +207,33 @@ class OpenStay implements Stay {
     /** The player is in the world again, and the event over; where they stand is for whoever moves them. */
     public letGo(): void {
         const { player } = this;
+        const from = awayOf(player)?.from;
+        const comesAlong = this.leftLying();
         this.close();
         delete player.savedMetadata[SAVED];
+        if (this.room.looks) {
+            player.transformInto(null);
+        }
         player.interfaceState.closeAllSlots();
         this.tabs.forEach((widget, tab) => player.setSidebarWidget(tab, widget));
         // Which leaves the room empty, and its people with it
         player.instance = activeWorld.globalInstance;
+        if (from) {
+            comesAlong.forEach(item =>
+                player.instance.spawnWorldItem(item, new Position(...from), { owner: player, expires: COMES_ALONG_TICKS }),
+            );
+        }
         eventOver(player);
+    }
+
+    /** The player's things on the ground there: nobody else has been. */
+    private leftLying(): Item[] {
+        const { props = [] } = this.room;
+        const stays = props.map(prop => gameId(prop));
+        return [...this.player.instance.chunkModifications.values()]
+            .flatMap(({ mods }) => [...mods.values()].flatMap(({ worldItems }) => worldItems))
+            .filter(({ itemId }) => !stays.includes(itemId))
+            .map(({ itemId, amount, data }) => ({ itemId, amount, ...(data ? { data } : {}) }));
     }
 
     private close(): void {
@@ -197,7 +249,7 @@ class OpenStay implements Stay {
     }
 
     private shutTabs(): void {
-        for (const tab of SHUT) {
+        for (const tab of this.room.shuts ?? SHUT) {
             this.tabs.set(tab, this.player.sidebarWidget(tab));
             this.player.setSidebarWidget(tab, null);
         }
@@ -231,6 +283,7 @@ const enter = (player: Player, room: Room): void => whileThere(new OpenStay(play
 export const sendTo = (player: Player, room: Room, backTo: Position, owed?: Item[]): void => {
     const away: Away = { room: room.key, from: [backTo.x, backTo.y, backTo.level], owed };
     player.savedMetadata[SAVED] = away;
+    eventStays(player, room.key);
     enter(player, room);
 };
 
@@ -306,6 +359,8 @@ export const stayOn = (player: Player): void => {
         return;
     }
     delete player.savedMetadata[SAVED];
+    // As it may have left them
+    player.transformInto(null);
     player.teleport(new Position(...away.from));
 };
 
