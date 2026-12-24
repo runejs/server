@@ -36,6 +36,9 @@ const SCRIPT_ARRIVE_DELAYED_IDS = [
     'rs:object/4494',
     'rs:object/4495',
     'rs:object/4496',
+    // The mayor of Nardah's, two ticks as recorded (cap1788)
+    'rs:object/10525',
+    'rs:object/10526',
 ];
 
 /** Climbed, or walked: Draynor Manor's basement stairs say Walk-Down and Walk-up. */
