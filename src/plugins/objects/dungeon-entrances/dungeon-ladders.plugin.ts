@@ -11,8 +11,12 @@ import type { ObjectInteractionAction, objectInteractionActionHandler } from '@e
  */
 const DUNGEON_OFFSET_Y = 6400;
 
-/** Down into a dungeon: 1754, and 1759 (Taverley's among them). */
-const DOWN_LADDERS = ['rs:object/1754', 'rs:object/1759'];
+/**
+ * Down into a dungeon: 1754, and 1759 (Taverley's among them); the one under the Wilderness Agility course (14758), recorded
+ * just so (OSRS cap458 t601 to t604); and Golrie's, in the hut north-west of the Tree Gnome Village (5250): the same two ticks
+ * and bend (cap1694 t2862 to t2865), to the cellar the 435 map has below it.
+ */
+const DOWN_LADDERS = ['rs:object/1754', 'rs:object/1759', 'rs:object/14758', 'rs:object/5250'];
 /** Up out of one: 1755, and 1757. */
 const UP_LADDERS = ['rs:object/1755', 'rs:object/1757'];
 
