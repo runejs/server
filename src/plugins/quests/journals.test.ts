@@ -6,6 +6,7 @@ import demonSlayer from './demon-slayer/demon-slayer.plugin';
 import ernest from './ernest-the-chicken/ernest-the-chicken.plugin';
 import goblins from './goblin-diplomacy/goblin-diplomacy.plugin';
 import pirates from './pirates-treasure/pirates-treasure.plugin';
+import priest from './priest-in-peril/priest-in-peril.plugin';
 import princeAli from './prince-ali-rescue/prince-ali-rescue.plugin';
 import { WIDEST_JOURNAL_LINE, journalLines } from './quest-journal.plugin';
 import romeo from './romeo-and-juliet/romeo-and-juliet.plugin';
@@ -35,9 +36,22 @@ const playerAt = (progress: number | 'complete', holds: boolean): Player =>
         getQuest: () => ({ progress, complete: progress === 'complete', metadata: holds ? { turnedAway: true } : {} }),
     }) as unknown as Player;
 
-const QUESTS = [blackKnights, demonSlayer, ernest, goblins, pirates, princeAli, romeo, runes, sheep, sword, ghost, vampire, witch].map(
-    plugin => plugin.quests[0] as Quest,
-);
+const QUESTS = [
+    blackKnights,
+    demonSlayer,
+    ernest,
+    goblins,
+    pirates,
+    priest,
+    princeAli,
+    romeo,
+    runes,
+    sheep,
+    sword,
+    ghost,
+    vampire,
+    witch,
+].map(plugin => plugin.quests[0] as Quest);
 
 const pages = async (quest: Quest): Promise<[string, string][]> => {
     const written: [string, string][] = [];

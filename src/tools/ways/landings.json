@@ -73,5 +73,10 @@
         "in": "src/plugins/skills/agility/shortcuts.plugin.ts",
         "from": [[2580, 9512, 0]],
         "at": [[2578, 9580, 0]]
+    },
+    "Morytania, through the holy barrier, once Priest in Peril is done": {
+        "in": "src/plugins/quests/priest-in-peril/mausoleum.ts",
+        "from": [[3440, 9887, 0]],
+        "at": [[3423, 3485, 0]]
     }
 }

@@ -35,6 +35,14 @@ const SCROLLS: { [questId: string]: string[] } = {
     'rs:black_knights_fortress': ["You have completed Black Knights' Fortress!", '3 Quest Points', '2500 Coins'],
     'rs:the_knights_sword': ["You have completed the Knight's Sword Quest!", '1 Quest Point', '12,725 Smithing XP'],
     'rs:pirates_treasure': ["You have completed the Pirate's Treasure Quest!", '2 Quest Points', "One-Eyed Hector's Treasure", 'Chest'],
+    // Not among those screenshots: _YOX1OcqCvI (18 April 2007, 8:41)
+    'rs:priest_in_peril': [
+        'You have completed the Priest In Peril Quest!',
+        '1 Quest Point',
+        '1406 Prayer XP',
+        'Wolfbane dagger',
+        'Route to Canifis',
+    ],
     'rs:prince_ali_rescue': ['You have completed the Prince Ali Rescue Quest!', '3 Quest Points', '700 coins'],
     'rs:the_restless_ghost': ['You have completed the Restless Ghost Quest!', '1 Quest Point', '1125 Prayer XP'],
     'rs:romeo_and_juliet': ['You have completed the Romeo & Juliet Quest!', '5 Quest Points'],
@@ -58,6 +66,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:black_knights_fortress': 260,
     'rs:the_knights_sword': 200,
     'rs:pirates_treasure': 260,
+    'rs:priest_in_peril': 250,
     'rs:prince_ali_rescue': 260,
     'rs:the_restless_ghost': 200,
     'rs:romeo_and_juliet': 200,

@@ -3,6 +3,7 @@ import { randomBetween } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
 import { scriptedStance } from '@engine/world/actor/player/sync/stance';
 import { Position } from '@engine/world/position';
+import { QUEST_ID as PRIEST_IN_PERIL } from '@plugins/quests/priest-in-peril/stages';
 import {
     CLIMBING,
     Glide,
@@ -512,7 +513,19 @@ const salveNorthRailing = ({ player, position }: ObjectInteractionAction) => {
     const to = new Position(position.x, player.position.y >= SALVE.northRailingY ? position.y - 1 : position.y, position.level);
     return onObstacle(player, () => squeezeRailing(player, to));
 };
+/**
+ * The way in starts at the south railing and asks for Priest in Peril: "you will still need to complete the Priest in Peril quest to
+ * access Morytania initially" (Jagex's news post of 6 September 2005); "Can be used after completing the Priest in Peril quest"
+ * (tip.it's Agility page, 3 October 2006). The way out does not: whoever is there got there.
+ *
+ * UNVERIFIED (CQ-81): the refusal's words, 2009scape's, and that the way out is open to everybody. A film of 2005 to 2007 of
+ * somebody refused, or of somebody going west, would settle it.
+ */
 const salveSouthRailing = ({ player, position }: ObjectInteractionAction) => {
+    if (player.position.x < position.x && !player.hasQuestRequirement(PRIEST_IN_PERIL)) {
+        player.sendMessage('You need to have completed Priest in Peril in order to do this.');
+        return;
+    }
     if (!hasAgility(player, SALVE.level)) {
         return;
     }

@@ -6,6 +6,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
+import { roaldOnDrezel } from '@plugins/quests/priest-in-peril/king-roald';
 import { takeItems } from '@plugins/travel/fare';
 import { BLACK_ARM_HALF, CERTIFICATE, COINS, PHOENIX_HALF, carried, completeQuest, isBlackArm, isComplete, isPhoenix } from './stages';
 
@@ -13,8 +14,7 @@ const HEAP_OF_COINS = 'rs:coins:stack_250';
 
 /**
  * King Roald in Varrock's palace: 377's king_roald.rs2. He pays half the old bounty for the shield, 600 coins, to each
- * gang member who shows the curator's certificate, once. His Priest in Peril lines, which 377 has him open with for
- * anyone who has not finished it, are left out while that quest is not built.
+ * gang member who shows the curator's certificate, once. To anybody else who has not finished Priest in Peril he speaks of that.
  */
 
 /** Half the 1200-coin bounty: the king's own words. */
@@ -81,13 +81,14 @@ const tree = (player: Player): DialogueTree => {
             ],
         ];
     }
-    return [
-        ...greeting,
-        king => [Mood.neutral, `Do you have anything of importance to say?`],
-        player => [Mood.neutral, `...Not really.`],
-        king => [Mood.neutral, `You will have to excuse me, then. I am very busy as I have a kingdom to run!`],
-    ];
+    return [...greeting, ...(roaldOnDrezel(player) ?? nothingOfImportance)];
 };
+
+const nothingOfImportance: DialogueTree = [
+    king => [Mood.neutral, `Do you have anything of importance to say?`],
+    player => [Mood.neutral, `...Not really.`],
+    king => [Mood.neutral, `You will have to excuse me, then. I am very busy as I have a kingdom to run!`],
+];
 
 const talk = (player: Player, npc: Npc): Promise<boolean> => dialogue([player, { npc, key: 'king' }], tree(player));
 

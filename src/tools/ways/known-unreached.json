@@ -228,9 +228,6 @@
     "quest: Observatory Quest": {
         "37_147 the Observatory's dungeon": ["rs:goblin","rs:goblin_guard","rs:goblin_with_spear","rs:rat"]
     },
-    "quest: Priest in Peril": {
-        "53_54 Paterdomus": ["object 409","rs:monk_of_zamorak:1044","rs:monk_of_zamorak:1045","rs:monk_of_zamorak:1046"]
-    },
     "quest: Ratcatchers": {
         "30_73 Keldagrim's rat pits": ["rs:rat"],
         "44_79 a mansion": ["object 1281","object 1309"],
