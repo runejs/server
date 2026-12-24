@@ -21,9 +21,11 @@ export type Stance = 'accurate' | 'aggressive' | 'defensive' | 'controlled' | 'r
 
 /**
  * The points in a roll at which content may adjust the outcome: the attacker's accuracy roll, the defender's
- * defence roll, the maximum hit, and the damage about to be dealt.
+ * defence roll, the maximum hit, and the damage about to be dealt. Between the last two, `beatsDefence` comes with every
+ * attack whose roll beat the defender's, one a prayer stops all the same (`stopped`) too: there is nothing to scale at it,
+ * but content may do what goes with such a blow (Karil's taint).
  */
-export type CombatStage = 'accuracy' | 'defence' | 'maxHit' | 'damage';
+export type CombatStage = 'accuracy' | 'defence' | 'maxHit' | 'beatsDefence' | 'damage';
 
 /**
  * Defines a combat modifier hook: content that scales a roll, such as a prayer, a potion effect or a piece of
@@ -60,6 +62,11 @@ export interface CombatModifierAction {
      * accuracy stage, and seen by the later stages of the same swing, so a protection prayer leaves it alone.
      */
     throughDefence?: boolean;
+    /**
+     * Whatever the roll, the swing does nothing: a protection prayer against an NPC. Set at the accuracy stage; the rolls are
+     * made regardless, and a swing through defence is not stopped.
+     */
+    stopped?: boolean;
 }
 
 const combatModifierActionPipe = async (action: CombatModifierAction): Promise<void> => {

@@ -21,7 +21,7 @@ const modifier = async (
     defender: Actor,
     throughDefence?: boolean,
     spell?: string,
-): Promise<{ apply: (value: number) => number; throughDefence?: boolean }> => {
+): Promise<{ apply: (value: number) => number; throughDefence?: boolean; stopped?: boolean }> => {
     const action: CombatModifierAction = {
         stage,
         combatType,
@@ -36,7 +36,11 @@ const modifier = async (
     await attacker.actionPipeline.call('combat_modifier', action);
     const multiplier = product(action.multipliers);
     const bonus = action.bonuses.reduce((sum, add) => sum + add, 0);
-    return { apply: value => Math.max(0, Math.floor(value * multiplier) + bonus), throughDefence: action.throughDefence };
+    return {
+        apply: value => Math.max(0, Math.floor(value * multiplier) + bonus),
+        throughDefence: action.throughDefence,
+        stopped: action.stopped,
+    };
 };
 
 /**
@@ -194,7 +198,11 @@ export const resolveSwing = async (
 
     let damage = 0;
     // The game rolls both sides and compares, which is where the hit chance formula comes from
-    const accurate = options.guaranteed || through || randomBetween(0, accuracy) > randomBetween(0, defence);
+    const beats = options.guaranteed || through || randomBetween(0, accuracy) > randomBetween(0, defence);
+    if (beats) {
+        await modifier('beatsDefence', combatType, swing.attackType, attacker, defender, through, options.spell);
+    }
+    const accurate = beats && (!aimed.stopped || options.guaranteed === true || through);
     if (accurate) {
         damage = (await modifier('damage', combatType, swing.attackType, attacker, defender, through, options.spell)).apply(
             randomBetween(Math.min(swing.minHit ?? 0, max), max),
