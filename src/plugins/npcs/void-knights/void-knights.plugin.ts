@@ -23,9 +23,33 @@ const talk =
 const plugin: ContentPlugin = {
     pluginId: 'rs:void_knights',
     hooks: [
-        { type: 'npc_interaction', npcs: KNIGHTS, options: 'talk-to', walkTo: true, handler: talk(VOID_KNIGHT_TALK) },
-        { type: 'npc_interaction', npcs: SQUIRES, options: 'talk-to', walkTo: true, handler: talk(OUTPOST_SQUIRE_TALK) },
-        { type: 'npc_interaction', npcs: SMITH, options: 'talk-to', walkTo: true, handler: talk(ASK_TO_MEND) },
+        {
+            type: 'npc_interaction',
+            npcs: KNIGHTS,
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talk(VOID_KNIGHT_TALK),
+        },
+        {
+            type: 'npc_interaction',
+            npcs: SQUIRES,
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talk(OUTPOST_SQUIRE_TALK),
+        },
+        {
+            type: 'npc_interaction',
+            npcs: SMITH,
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talk(ASK_TO_MEND),
+        },
         { type: 'item_on_npc', npcs: SMITH, walkTo: true, handler: mendWornItem },
     ],
 };
