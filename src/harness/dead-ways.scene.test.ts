@@ -15,7 +15,8 @@ interface Shown {
 /**
  * The ways in that `npm run ways:check` found shut, each walked in from outside, on to somebody who lives there, and out
  * again: the Fremennik Slayer Dungeon, the wyverns' cavern, the Goblin Cave, Golrie's cellar, the dungeon under the Wilderness
- * Agility course, the Dark Warriors' Fortress and the rocks round the Agility Pyramid. Nobody is put inside.
+ * Agility course, the Dark Warriors' Fortress, the rocks round the Agility Pyramid, and the houses whose ladder, stairs or door
+ * did nothing. Nobody is put inside.
  */
 describe('the ways in that were shut', () => {
     let scene: Scene;
@@ -181,6 +182,33 @@ describe('the ways in that were shut', () => {
         await user.use(down, [...at], 'Climb-down');
         await time.advance(8);
         expect([down, user.self().position.level]).toEqual([down, 0]);
+    });
+
+    it("climb the stairs of Nardah's mayor and come down again", async () => {
+        await user.put([3441, 2914]);
+        const up = await take(10525, [3446, 2911], 'Climb-up', [3449, 2911, 1]);
+        expect(until(up, [3449, 2911, 1])).toBe(2);
+        await player.walkTo(3446, 2910);
+        await time.advance(5);
+        const down = await take(10526, [3447, 2911], 'Climb-down', [3445, 2911]);
+        expect(until(down, [3445, 2911])).toBe(2);
+    });
+
+    it("open the Exam Centre's door, and walk through the house and out at the other", async () => {
+        await user.put([3350, 3341]);
+        shown = [];
+        await user.use(17316, [3352, 3337], 'Open');
+        await time.advance(10);
+        const opened = shown.findIndex(({ sounds }) => sounds.includes(62));
+        expect(opened - shown.findIndex(each => each.at === '3352,3338,0')).toBe(1);
+        await player.walkTo(3352, 3335);
+        await time.advance(6);
+        expect(user.where()).toBe('3352,3335,0');
+        await user.use(17316, [3357, 3344], 'Open');
+        await time.advance(18);
+        await player.walkTo(3354, 3346);
+        await time.advance(10);
+        expect(user.where()).toBe('3354,3346,0');
     });
 
     it('scramble over the rocks to the foot of the Agility Pyramid, up its first steps, and all the way back', async () => {

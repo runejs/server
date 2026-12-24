@@ -221,6 +221,12 @@ export const doors: DoorConfig[] = [
         hinge: 'RIGHT',
     },
     {
+        // The Exam Centre's by the Dig Site, open to anybody (OSRS cap1703 t877, cap3231 t4544)
+        closed: 17316,
+        open: 17317,
+        hinge: 'RIGHT',
+    },
+    {
         closed: 12444,
         open: 12445,
         hinge: 'RIGHT',
@@ -478,6 +484,8 @@ export default {
                 'rs:object/1515',
                 'rs:object/1513',
                 'rs:object/1514',
+                'rs:object/17316',
+                'rs:object/17317',
                 'rs:object/12444',
                 'rs:object/12445',
                 'rs:object/2997',
